@@ -1,0 +1,160 @@
+{
+  "id": "deteccion/07",
+  "titulo": "Medir una detección: cuánto acierta y cuánto se le escapa",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Calcular cuántos avisos son ciertos cuando lo que se busca es raro, y leer un rango del 95 %, como en las clases 5 y 13 de Probabilidad y estadística. La clase recuerda las dos ideas.",
+    "Leer una consulta con `WHERE`, `COUNT` y `NULL`, como en las clases 2, 3 y 5 de Datos y bases de datos.",
+    "Completar tres renglones de una función en Python y usar una terminal para correr un comando.",
+    "No hace falta haber hecho otra clase de este tramo. La regla y los registros vienen hechos, y lo que se usa de ellos se explica acá."
+  ],
+  "entender": [
+    "Por qué una regla que acertó 98 de cada 100 avisos en un ensayo puede acertar uno de cada 100 en un día común sin haber cambiado.",
+    "Por qué revisar los avisos, aunque sean todos, no dice cuántos problemas se escaparon.",
+    "Por qué cero fallas en 30 pruebas deja lugar para cerca de una de cada diez, y solo en casos como los probados."
+  ],
+  "construir": {
+    "que": "La medición de una regla: un criterio escrito antes de mirar, 40 alertas sorteadas y decididas, un rango para la parte que sirve, un tope para lo que se escapa y la lista de lo que no se midió.",
+    "comprobar": "Al final se abre la lista completa, que cambia en cada ronda. Tu rango suele contener la cantidad real de alertas útiles, y el tope, lo que se escapó de noche. Compará el tope también con todo lo que se escapó en el mes: si no explicás por qué ahí no vale, le estás pidiendo de más a los 30 casos."
+  },
+  "objetivos": [
+    "Distinguir la precisión de la sensibilidad de una regla por el número que divide a cada una.",
+    "Calcular qué se puede esperar de una regla en un día común a partir de su ensayo y de la tasa base.",
+    "Escribir un criterio antes de mirar, sortear una muestra de alertas y dar un rango para la parte que sirve.",
+    "Calcular hasta cuánto podría escaparse con cero fallas en los casos puestos, y decir para qué casos vale.",
+    "Escribir la medición de una regla con lo que se midió, sobre cuántos casos, y lo que no se midió."
+  ],
+  "requiere": [
+    "datos/03"
+  ],
+  "minutos": 310,
+  "bibliografia": [
+    {
+      "ref": "sre-precision",
+      "grupo": "base",
+      "para_que": "En inglés, solo «Alerting Considerations». Las definiciones de precisión y sensibilidad (*recall*) para una alerta. Es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "wiki-precision-es",
+      "grupo": "base",
+      "para_que": "En español: la introducción y «Concepto». Las mismas medidas, con documentos en lugar de alertas. Trae una frase falsa que se busca en la práctica."
+    },
+    {
+      "ref": "wiki-intervalo-proporcion",
+      "grupo": "base",
+      "para_que": "En inglés. «Clopper–Pearson interval», el método que descarta los valores que harían raro el resultado. Las fórmulas se pueden saltear."
+    },
+    {
+      "ref": "wiki-hipergeometrica",
+      "grupo": "base",
+      "para_que": "En inglés, la introducción. La cuenta de sacar una muestra sin repetir de un total que se conoce, que es la que hace `rango.py`."
+    },
+    {
+      "ref": "wiki-regla-tres",
+      "grupo": "base",
+      "para_que": "En inglés. El atajo para cuando no hubo ninguna falla, de dónde sale y desde cuántos casos es bueno."
+    },
+    {
+      "ref": "nist-medicion",
+      "grupo": "base",
+      "para_que": "En inglés, §3.1.5. Por qué una medida se informa con su incertidumbre. Ocupa menos de una página."
+    },
+    {
+      "ref": "wiki-precision-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés, y más completa que la española. Agrega cómo se combinan las dos medidas en una sola y qué se pierde al hacerlo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Noventa de noventa y dos (10 min)",
+      "texto": "Caso ficticio. Una cadena de viveros quiere usar una regla que avisa cuando alguien cambia datos sin permiso. La ensayan con 100 cambios sin permiso y 100 normales: avisa en 90 de los primeros y en 2 de los otros. Quien dirige dice: «90 de 92 avisos son ciertos. Acierta el 98 %: pongámosla hoy». En un día común hay 20.000 cambios y 4 son sin permiso. Sin buscar nada: de cada 100 avisos de ese día, ¿cuántos creés que van a ser ciertos, y por qué? ¿Y cómo te enterarías de los cambios sin permiso en los que la regla no avisó? Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "El mismo acierto, otro día",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Por qué número se divide (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Cuarenta para hablar de cuatrocientas",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Criterio, sorteo y rango (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo que no avisó",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué se puede escribir (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Una regla, cuarenta alertas y treinta casos puestos",
+      "archivo": "practica.md",
+      "lab": "labs/07-medir-una-deteccion",
+      "verifica": "labs/07-medir-una-deteccion/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de la distribuidora (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación preguntate por qué número se divide y de dónde salieron los casos."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu medición, corregida (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

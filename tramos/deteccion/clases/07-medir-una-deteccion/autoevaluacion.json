@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un puerto hubo 50 entradas sin permiso en un mes; se sabe porque revisaron todas las cámaras. La regla A dio 20 avisos y 15 eran por esas entradas. La regla B dio 200 y 40 eran por esas entradas. Cada aviso es por una entrada distinta. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "A es mejor: sirven 75 de cada 100 avisos, contra 20 de cada 100",
+        "B es mejor en todo: encontró 40 entradas, y A solo 15",
+        "B encuentra más y cuesta más: hay que leer 160 avisos por error"
+      ],
+      "correcta": 2,
+      "explicacion": "A tiene precisión 75 % y sensibilidad 30 %. B tiene precisión 20 % y sensibilidad 80 %. Ninguna gana en todo. Con A se leen 5 avisos por error y se escapan 35 entradas; con B se leen 160 y se escapan 10. Elegir depende de cuánto cuesta leer un aviso y de cuánto cuesta una entrada que nadie vio. Mirar una sola medida siempre deja una ganadora fácil, y esconde lo que se paga."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En marzo sirvió el 30 % de los avisos de una regla. En abril, el 60 %. Se revisaron todos los avisos de los dos meses con el mismo criterio, y nadie tocó la regla. ¿Qué conclusión se apoya en eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "En abril se le escaparon menos problemas que en marzo",
+        "No alcanza para decir que la regla detecta mejor: pudo cambiar cuántos problemas hubo",
+        "La regla aprendió de los avisos de marzo y ahora se equivoca menos"
+      ],
+      "correcta": 1,
+      "explicacion": "La precisión sube sola si hay más problemas o menos actividad normal, sin que la regla cambie. La primera opción habla de sensibilidad, y nadie contó cuántos problemas hubo. La tercera inventa un cambio que el caso descarta: nadie tocó la regla. Antes de festejar o de alarmarse por un cambio en la precisión, hay que preguntar qué pasó con la tasa base."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Para probar una regla, alguien corre 30 veces seguidas el mismo programa, que hace el mismo cambio desde la misma cuenta y el mismo equipo. La regla avisa las 30 veces. ¿Qué tope pondrías para «cambios sin permiso»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cerca del 10 %, porque son 30 pruebas sin fallas",
+        "Ninguno: es un solo caso, repetido 30 veces",
+        "0 %, porque la regla avisó siempre"
+      ],
+      "correcta": 1,
+      "explicacion": "Ninguno. La regla del tres supone 30 casos separados, que puedan salir distinto. Acá se repitió uno: si la regla ve ese cambio, lo ve las 30 veces. Sirve para decir que ese cambio, desde esa cuenta y ese equipo, da aviso. El 10 % usa bien la cuenta y mal el supuesto, que es el error más fácil de cometer porque el número sale igual."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una regla exceptúa al servicio de copias con `AND NOT actor = 'copias'`. Se pusieron 30 cambios de prueba, todos con el actor escrito, y avisó en los 30. En los registros reales, 8 de cada 100 cambios llegan con `actor` en `NULL`. ¿Qué pasa con esos?",
+      "tipo": "opcion",
+      "opciones": [
+        "La regla no los ve, y el tope de los 30 casos no habla de ellos",
+        "La regla avisa en todos, porque no son del servicio de copias",
+        "Se escapan hasta 10 de cada 100, como dice la regla del tres"
+      ],
+      "correcta": 0,
+      "explicacion": "La condición da desconocido cuando el actor es `NULL`, y la fila queda afuera: la regla no avisa en ninguno. Los 30 casos tenían el actor escrito, así que nunca probaron esa forma. Se juntan dos criterios: cómo trata SQL un dato que falta, de la clase 3 de Datos, y que el tope vale para casos como los puestos. Un buen juego de casos incluye uno con cada dato que puede faltar."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Dos personas deciden por separado los mismos 40 avisos sorteados. Una encuentra 8 útiles y la otra 14. Al comparar, ven que una contó como permitido lo que se autorizó después del hecho y la otra no. ¿Qué número va al informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "11, el promedio de las dos",
+        "Todavía ninguno: falta escribir qué cuenta como útil y decidir de nuevo",
+        "14, porque conviene quedarse con el que encontró más problemas"
+      ],
+      "correcta": 1,
+      "explicacion": "Ninguno todavía. No discrepan sobre los avisos sino sobre qué quiere decir «útil», y eso se decide y se escribe antes de contar. El promedio mezcla dos preguntas y no contesta ninguna. Elegir el más alto, o el más bajo, es elegir el resultado. Una vez escrito el criterio, se deciden los 40 otra vez y recién ahí se calcula el rango."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente resume la medición de una regla en una estación de esquí: «Precisión del 96 %. El mes pasado, unos 864 de los 900 avisos fueron ciertos. Además detectó los 20 casos de prueba, así que no se le escapa nada». Esto es lo que se hizo. Ensayo con 50 pases falsos y 50 buenos: avisó en 48 y en 2. Del mes: se sortearon 45 de los 900 avisos y 9 eran ciertos; el rango del 95 % va de 89 a 308. Los 20 casos de prueba se pusieron en un solo molinete, en días distintos. Corregí el texto: qué se sostiene, qué está equivocado, qué falta y cómo lo escribirías.",
+      "respuesta_modelo": "Se sostiene que en el ensayo la precisión fue del 96 %: 48 de 50 avisos. Está equivocado el 864: aplica el 96 % del ensayo a los avisos del mes, y la muestra dio 9 de 45, con un rango de 89 a 308. «No se le escapa nada» no se sostiene: con 20 casos y ninguno perdido, podría escaparse hasta cerca del 15 % en ese molinete, y en el ensayo se le pasaron 2 de 50. Falta medir los demás molinetes. Texto: «En un ensayo con mitad de pases falsos, 48 de 50 avisos fueron ciertos. El mes pasado, de 45 avisos sorteados entre 900, 9 fueron ciertos: entre 89 y 308 en total. De 20 casos puestos en un molinete avisó en todos: de casos así podría escaparse hasta cerca del 15 %. No medimos los demás molinetes».",
+      "explicacion": "El texto original tiene un dato cierto y dos saltos: del ensayo al mes, y de «no vi fallas» a «no hay fallas». Tu versión puede ser otra: fijate que cada número diga sobre cuántos casos se midió y de dónde salieron. Con 20 casos la regla del tres da 15 % y la cuenta sin atajo, cerca del 14 %: las dos valen. Si además dijiste que en el ensayo la sensibilidad también fue del 96 %, mejor: son 48 de 50 pases falsos, otro 50."
+    }
+  ]
+}
