@@ -1,0 +1,107 @@
+{
+  "original": "737f9b167b0f",
+  "titulo": "Updating and checking which version is running",
+  "saber_antes": [
+    "Use the terminal of your own Linux virtual machine: move between folders, install a package with `apt` and read an exit code, as in classes 11 and 13 of Computer architecture and operating systems. Without a virtual machine, the class is done with saved outputs.",
+    "Tell a program from a process, as in class 4 of that stage.",
+    "Say what a matching hash shows and what it doesn’t, as in class 2 of Introduction to security."
+  ],
+  "entender": [
+    "Why a package coming from Debian, its version having the fix and the running program being the new one are three different things.",
+    "Why a version with a lower number can have the fix and a higher one may not."
+  ],
+  "construir": {
+    "que": "Three answers with their evidence: the signature and the hashes of a package, the comparison of its version with Debian’s security tracker, and what `/proc` shows about a program replaced while it was running.",
+    "comprobar": "Before each command, write down what you expect. Then run `bash check.sh`: it checks your altered copy, your eight decisions and the process. If you only see that `apt` ended without errors, the old program can carry on running without you noticing."
+  },
+  "objetivos": [
+    "Verify the signature of a Debian index and follow the hashes to a package.",
+    "Decide whether a CVE reaches an installed version, using the right row of Debian’s tracker.",
+    "Check in `/proc` whether a process uses today’s program and libraries, and what changes when it’s restarted.",
+    "Correct a report that answers one of the three questions with another one’s evidence."
+  ],
+  "bibliografia": {
+    "debian-autenticidad-es": {
+      "para_que": "In Spanish, for Debian 11. The chain from the signature to the hashes. It’s the first reading in the practice."
+    },
+    "debian-autenticidad-en": {
+      "para_que": "The same section, in English."
+    },
+    "debian-seguridad-faq": {
+      "para_que": "In English, with a Spanish edition. Why a version that looks old can have the fix. It’s the second reading in the practice."
+    },
+    "debian-rastreador": {
+      "para_que": "In English. The pages for each package and each CVE, to decide whether a flaw reaches your version."
+    },
+    "debian-rastreador-guia": {
+      "para_que": "In English. What `not-affected`, `unfixed` and `unimportant` mean, from the people who enter the data."
+    },
+    "apt-secure-man": {
+      "para_que": "In English. What the index signature protects against and what it doesn’t."
+    },
+    "sqv-man": {
+      "para_que": "In English. The options of the program that checks the signature in the practice."
+    },
+    "openpgp-rfc": {
+      "para_que": "In English. §7: which part of a signed text the signature covers."
+    },
+    "dsa-xz": {
+      "para_que": "In English. Debian’s advisory on the malicious code in `xz`: which branches had it and how it was rolled back."
+    },
+    "deb-version-man": {
+      "para_que": "In English. The parts of a version number and how they sort."
+    },
+    "proc-exe-man": {
+      "para_que": "In English. What `/proc/PID/exe` shows and when it says `(deleted)`."
+    },
+    "needrestart-man": {
+      "para_que": "In English. The tool that looks for services with old libraries, and its list-only mode."
+    },
+    "debian-actualizar-es": {
+      "para_que": "In Spanish, for Debian 11. How to automate the updates that this class does by hand."
+    },
+    "debian-actualizar-en": {
+      "para_que": "The same section, in English."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Are we covered now? (8 min)",
+      "texto": "Fictional case. A beekeepers’ cooperative has a server with Debian 13. An advisory comes out about a security flaw in a library its web server uses. The project that makes it says: “fixed in version 2.5.0”. Ofelia updates, the command ends without errors and 2.4.1 is installed. The web server is still running, without interruption, as it has been for two months. Someone asks: “are we covered now?”. What do you tell them? What does the version number tell you and what doesn’t it? Answer without looking anything up and explain why. Also write down what evidence would change your mind. Save your answer: you’ll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Where the package comes from (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Where the chain breaks (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Whether it has the fix (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which row counts? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Whether what’s running is already the new one (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Installed and in use (5 min)"
+    },
+    "practica": {
+      "titulo": "Three questions with evidence (185 min)"
+    },
+    "error": {
+      "titulo": "The guide for the next update (18 min)",
+      "pista": "For each statement, ask yourself which of the three questions it answers and whether the evidence it names belongs to that same question."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "original": "a2d963091107",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In a library, the name server (DNS) writes down what it’s asked. At 15:10 it says that a computer asked for the address of `rifas.example` and received it. What is proven with that line alone?",
+      "opciones": [
+        "That someone typed that name in the browser",
+        "That the raffle site was opened from that computer",
+        "That a question for that name came from that computer"
+      ],
+      "explicacion": "Only that the question was asked. Opening the site is another step, which leaves its trace in another log: you have to look for packets towards the address received. And nobody has to type anything: a browser can ask for the links on a page before they’re clicked, and any other program asks too. The most common mistake is jumping from the question to the visit, because they almost always go together."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. `10.9.1.33` asks for `tarimas.example` at 16:00:05 UTC and receives `192.0.2.140`. There are three flows towards that address. Which one lets you say that this host tried to connect after asking?",
+      "opciones": [
+        "16:00:06, from `10.9.1.33:40112` to `192.0.2.140:443`",
+        "16:00:07, from `10.9.1.35:51822` to `192.0.2.140:443`",
+        "15:42:30, from `10.9.1.33:40090` to `192.0.2.140:443`"
+      ],
+      "explicacion": "The one at 16:00:06 meets the three conditions: same host, later than the query and towards the address received. The one from `10.9.1.35` is another host’s, even though it’s almost at the same time. The one at 15:42 is earlier: that connection didn’t come from this question. The three conditions are always reviewed together, because usually only one of them fails."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A host asks for `sorteo.example`, receives an address and nothing towards it appears in the flows. Write a sentence that holds and name a piece of data that could change it.",
+      "respuesta_modelo": "“That host asked for `sorteo.example` and received an address; the sensor didn’t see a connection from it to that address afterwards.” It would change if I learned that the sensor wasn’t watching all of that host’s traffic, that it dropped packets during that time or that the host also goes out through another network.",
+      "explicacion": "The sentence stays with what the logs show and says who was watching. “It didn’t go to the site” is already more than is known: the sensor sees what passes through its location. If your sentence says what was seen and from where, it’s fine even if it uses other words."
+    }
+  }
+}

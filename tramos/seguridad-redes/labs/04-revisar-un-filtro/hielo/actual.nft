@@ -1,0 +1,13 @@
+# Reglas inventadas del router de la fábrica de hielo, con los contadores de nueve días.
+table inet filtro {
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related counter packets 96110 bytes 40212020 accept     # 1
+        ct state invalid counter packets 12 bytes 720 drop     # 2
+        iifname "planta" oifname "servicios" counter packets 5220 bytes 326160 accept     # 3
+        iifname "planta" ip daddr 10.83.30.12 tcp dport 9100 counter packets 0 bytes 0 drop     # 4
+        iifname "planta" ip saddr 10.83.10.12 ip daddr 10.83.30.12 tcp dport 9100 counter packets 0 bytes 0 accept     # 5
+        iifname "despacho" ip daddr 10.83.30.11 tcp dport 8443 counter packets 188 bytes 11280 accept     # 6
+        iifname "despacho" ip6 daddr 2001:db8:83:30::11 tcp dport 8443 counter packets 95 bytes 7600 accept     # 7
+    }
+}

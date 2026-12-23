@@ -1,0 +1,8 @@
+# Para probar un cambio en la lista de la fundición.
+proxy CONNECT campanas.nube.example:443
+proxy CONNECT k7.nube.example:443
+proxy CONNECT nube.example:443
+proxy CONNECT pedidos.campanas.example:443
+proxy CONNECT api.modelo.example:443
+directo UDP 203.0.113.9:53
+directo UDP 192.168.50.3:53

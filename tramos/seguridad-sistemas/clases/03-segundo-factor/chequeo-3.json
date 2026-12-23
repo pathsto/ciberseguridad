@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Abrís un enlace y llegás a una copia exacta de la página donde entrás siempre. Escribís tu contraseña y el código de seis cifras que muestra tu teléfono, que cambia cada 30 segundos. ¿Qué puede hacer con eso quien armó la copia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: cuando quiera usar el código, ya habrá cambiado",
+        "Entrar una vez, si los manda enseguida al sitio verdadero",
+        "Entrar cuando quiera: con un código puede calcular los que siguen"
+      ],
+      "correcta": 1,
+      "explicacion": "Entrar, si es rápido. Un programa manda las dos cosas al sitio verdadero en un segundo, y el código todavía vale. El error más probable es la primera opción, porque pensamos en una persona copiando a mano. La tercera exagera: de un código no se saca el secreto con ningún método práctico conocido. Pero con una sola entrada ya tiene una sesión abierta."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un sitio acepta passkeys y las comprueba bien. En la misma página hay un botón que dice «no puedo usar mi passkey» y pide un código de seis cifras. ¿Qué protección tienen contra una página falsa las cuentas con passkey?",
+      "tipo": "opcion",
+      "opciones": [
+        "La de la passkey, porque es el método que la persona eligió",
+        "La de los dos métodos juntos, porque el sitio ofrece los dos",
+        "La del código, porque la página falsa puede pedir ese"
+      ],
+      "correcta": 2,
+      "explicacion": "La del código. Quien arma la página falsa elige qué botón mostrar, y va a mostrar el que le sirve. La cuenta queda tan protegida como su camino más débil. El error más probable es sumar los métodos: se suman cuando el sitio pide los dos, no cuando deja elegir uno."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una biblioteca promete a sus socios que la passkey vale por dos factores. Pide la verificación de la persona al navegador. A su servidor le llega una respuesta con banderas en 1 y todo lo demás bien. Presencia vale 1 y verificación, 4. ¿Qué tiene que hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Rechazarla: nadie comprobó a la persona",
+        "Aceptarla: el sitio ya había pedido la verificación",
+        "Aceptarla: una passkey siempre cuenta como dos factores"
+      ],
+      "correcta": 0,
+      "explicacion": "Rechazarla. El 1 dice que alguien tocó, y falta el aviso de que se comprobó a la persona. Pedir algo no es lo mismo que recibirlo: lo que cuenta es la bandera que vuelve firmada. El error más probable es la tercera opción. Una passkey puede valer por dos factores si el dispositivo pidió el PIN o la huella, y el servidor lo sabe solo por esa bandera. Es lo que le faltaba al club de aeromodelismo de la lectura: su frase no se sostiene hasta que mire la respuesta."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "38ef19cd123b",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In a sail loft, each order (`pedido`) is for a single sail. Sails repaired on the spot have no order number. The query `SELECT pedido, COUNT(*) FROM velas GROUP BY pedido HAVING COUNT(*) > 1` returns a single row: `NULL|7`. What does it say?",
+      "opciones": [
+        "That order `NULL` was entered seven times and six rows are extra",
+        "That there are seven sails without an order, and no order on more than one row",
+        "That the query is wrong: `GROUP BY` drops the rows with `NULL`"
+      ],
+      "explicacion": "Seven sails without a number, which the rule allows. `GROUP BY` puts all the `NULL`s in one group, even though they don’t say they are the same. Whoever deletes six loses six real repairs. The third option is false: the group does come out, and that’s why you have to know how to read it. If you only care about the orders, add `WHERE pedido IS NOT NULL`."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a spinning-top tournament, a query looks for entries without a payment and returns nothing. What shows that the query works?",
+      "opciones": [
+        "Running it again and still getting nothing",
+        "Counting entries and payments, and getting the same number",
+        "Deleting a payment in a copy and seeing that entry show up"
+      ],
+      "explicacion": "Showing it a fault you know about. Repeating it gives the same if the query is badly written. Equal numbers aren’t enough either: one entry may have two payments and another none. The test goes in a copy, so you don’t break the database you’re reviewing."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A hot-air balloon company keeps gas cylinders in three sheds. Adding up all three, the ones bought minus the ones used is exactly the ones left. What can you say?",
+      "opciones": [
+        "That the total adds up; per shed, one may have too many and another too few",
+        "That each shed is right, because the total for the three matches",
+        "That no cylinder was lost in any of the three"
+      ],
+      "explicacion": "Only that the total adds up. If one shed has three too many and another three too few, the total doesn’t show it. To see it you have to group by shed and compare one at a time. The other two options ask a total for something the total has already erased."
+    }
+  }
+}

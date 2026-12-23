@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una casa que alquila disfraces cargó dos veces el recibo 51. Una de las dos filas tiene su devolución anotada y la otra no. Según el papel, el alquiler fue uno solo. Querés dejarlo bien y que no vuelva a pasar. ¿Qué hacés?",
+      "opciones": [
+        "Borrar la fila sin devolución y después agregar `UNIQUE (recibo)`, en una transacción",
+        "Agregar primero `UNIQUE (recibo)`, para que la base borre la repetida",
+        "Borrar la fila sin devolución y pedirle al mostrador que revise antes de cargar"
+      ],
+      "correcta": 0,
+      "explicacion": "Primero limpiar y después poner la regla. La segunda opción falla: con dos filas iguales la base rechaza la regla, y nunca elige cuál borrar. La tercera deja bien lo de hoy, pero mañana depende de que nadie se distraiga. Se borra la que no tiene devolución porque la otra tiene una fila que la nombra."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un amarradero querés pasar la lancha 12 al lugar B4. Esperás cambiar una fila. Dentro de una transacción corrés el `UPDATE` con `RETURNING *` y devuelve una fila. ¿Qué falta antes del `COMMIT`?",
+      "opciones": [
+        "Nada: la cantidad de filas es la que esperabas",
+        "Correrlo de nuevo, para ver que devuelve una fila otra vez",
+        "Leer la fila: que sea la lancha 12 y diga lo que querías"
+      ],
+      "correcta": 2,
+      "explicacion": "Leer qué fila es. Un `WHERE` con el número equivocado también cambia una sola, la de otra lancha. La cantidad descarta algunos errores, no todos. Repetir el cambio no comprueba nada, y si restara o sumara lo haría dos veces."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un taller que arregla porcelana, cada etiqueta numerada es de una sola pieza, para siempre. Alguien agregó `UNIQUE (etiqueta, dia)`. ¿Qué pasa?",
+      "opciones": [
+        "Rechaza dos piezas distintas que llegan el mismo día",
+        "Deja entrar la misma etiqueta si es otro día",
+        "Frena lo mismo que `UNIQUE (etiqueta)` y además ordena por día"
+      ],
+      "correcta": 1,
+      "explicacion": "Deja pasar la etiqueta repetida en otro día. La regla compara la combinación entera: agregar una columna la vuelve más tolerante. La primera opción sería cierta con `UNIQUE (dia)`. Esta falla no se nota al ponerla, porque nada la rechaza; se encuentra intentando cargar el caso que tiene que fallar."
+    }
+  ]
+}

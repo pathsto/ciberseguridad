@@ -1,0 +1,25 @@
+# Reglas inventadas del router de la velería, con sus contadores.
+# Cargadas el 2027-03-09 a las 07:40, UTC. Los contadores empezaron en cero ese día
+# y se copiaron el 2027-03-18 a las 18:00, UTC. Los números de # son para ubicarse.
+table inet filtro {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related counter packets 40312 bytes 5239870 accept     # 1
+        icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } counter packets 9120 bytes 656640 accept     # 2
+        iifname "oficina" ip saddr 10.47.10.21 tcp dport 22 counter packets 6 bytes 360 accept comment "motivo: P6 administrar el router; dueño: sistemas; revisar: 2027-09-15"     # 3
+        iifname "oficina" ip6 saddr 2001:db8:47:10::21 tcp dport 22 counter packets 11 bytes 880 accept comment "motivo: P6 administrar el router; dueño: sistemas; revisar: 2027-09-15"     # 4
+    }
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related counter packets 1846220 bytes 1310816200 accept     # 1
+        ct state invalid counter packets 73 bytes 4380 drop     # 2
+        iifname "oficina" oifname "servidores" counter packets 1490 bytes 101520 accept     # 3
+        iifname "taller" ip daddr 10.47.30.30 tcp dport 8080 counter packets 903 bytes 54180 accept     # 4
+        iifname "taller" ip6 daddr 2001:db8:47:30::30 tcp dport 8080 counter packets 512 bytes 40960 accept     # 5
+        ip saddr 10.47.20.31 ip daddr 10.47.30.20 tcp dport 8443 counter packets 95 bytes 5700 accept     # 6
+        ip6 saddr 2001:db8:47:20::31 ip6 daddr 2001:db8:47:30::20 tcp dport 8443 counter packets 61 bytes 4880 accept     # 7
+        iifname "oficina" ip daddr 10.47.30.40 tcp dport 22 counter packets 0 bytes 0 drop     # 8
+        iifname "taller" ip saddr 10.47.20.0/24 ip daddr 10.47.30.30 tcp dport 8080 counter packets 0 bytes 0 accept     # 9
+        iifname "taller" ip saddr 10.47.20.33 ip daddr 10.47.30.40 tcp dport 9000 counter packets 0 bytes 0 accept     # 10
+    }
+}

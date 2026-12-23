@@ -1,0 +1,71 @@
+$ bash intentar.sh agente "SELECT * FROM clientes_sin_telefono"
+rol: agente
+ id | nombre 
+----+--------
+  1 | Odila
+  2 | Fermín
+  3 | Ivonne
+  4 | Tadeo
+  5 | Selva
+(5 rows)
+
+código: 00000
+
+$ bash intentar.sh agente "SELECT telefono FROM clientes"
+rol: agente
+ERROR:  permission denied for table clientes
+código: 42501
+
+$ bash intentar.sh agente "SELECT codigo, quedan FROM fieltros"
+rol: agente
+ codigo | quedan 
+--------+--------
+ F1     |      5
+ F2     |      8
+ F3     |      9
+ F4     |      9
+ F5     |      6
+ F6     |      7
+(6 rows)
+
+código: 00000
+
+$ bash intentar.sh agente "UPDATE fieltros SET quedan = 0"
+rol: agente
+UPDATE 6
+código: 00000
+
+$ bash intentar.sh agente "INSERT INTO encargos (cliente, fieltro, piezas) VALUES (2, 'F1', 1)"
+rol: agente
+INSERT 0 1
+código: 00000
+
+$ bash intentar.sh agente "INSERT INTO encargos (cliente, fieltro, piezas, estado) VALUES (2, 'F1', 1, 'armado')"
+rol: agente
+ERROR:  permission denied for table encargos
+código: 42501
+
+$ bash intentar.sh agente "UPDATE encargos SET estado = 'armado' WHERE id = 4"
+rol: agente
+ERROR:  permission denied for table encargos
+código: 42501
+
+$ bash intentar.sh informe "SELECT telefono FROM clientes"
+rol: informe
+ERROR:  permission denied for table clientes
+código: 42501
+
+$ bash intentar.sh informe "DELETE FROM salidas"
+rol: informe
+ERROR:  permission denied for table salidas
+código: 42501
+
+$ bash intentar.sh mostrador "UPDATE fieltros SET quedan = quedan - 1 WHERE codigo = 'F6'"
+rol: mostrador
+UPDATE 1
+código: 00000
+
+$ bash intentar.sh mostrador "DELETE FROM encargos WHERE id = 4"
+rol: mostrador
+ERROR:  permission denied for table encargos
+código: 42501
