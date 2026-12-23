@@ -16,8 +16,8 @@ Estos son los campos que vas a usar. La segunda columna cuenta desde el principi
 | Campo | En la cabecera IP | En la trama | En el pedido |
 | --- | --- | --- | --- |
 | Versión e IHL | 0 | 14 | `45`: IPv4, 20 bytes |
-| Longitud total | 2 y 3 | 16 y 17 | `0066`: 102 bytes |
-| Protocolo | 9 | 23 | `06`: TCP |
+| Longitud total (*Total Length*; en el libro, *Length*) | 2 y 3 | 16 y 17 | `0066`: 102 bytes |
+| Protocolo (*Protocol*) | 9 | 23 | `06`: TCP |
 | Dirección de origen | 12 a 15 | 26 a 29 | `c000 020a`: 192.0.2.10 |
 | Dirección de destino | 16 a 19 | 30 a 33 | `c000 0250`: 192.0.2.80 |
 
@@ -65,6 +65,6 @@ Completá la columna del medio y, sobre todo, la de la derecha:
 | UDP | … | … |
 | Datos | … | Lo ves en la lectura que sigue |
 
-Lleva una opción de IP, para que haya que mirar el IHL. En la práctica son poco frecuentes, y ahí está el riesgo: quien se acostumbra a sumar 20 acierta casi siempre y, el día que hay una opción, lee otra cosa **sin que nada le avise**. El chequeo te pide esas posiciones.
+Lleva una opción de IP, para que haya que mirar el IHL. En esta clase aparecen a propósito mucho más que en una red corriente: en 3 de las 9 tramas y en al menos una de cada ronda. En una red casi no se usan, y ahí está el riesgo: quien se acostumbra a sumar 20 acierta casi siempre y, el día que hay una opción, lee otra cosa **sin que nada le avise**. El chequeo te pide esas posiciones.
 
 > **Fuente:** los campos de IPv4, que HLen cuenta grupos de 4 bytes, que sin opciones son 20 y que las opciones se usan poco, de «Packet Format», §3.3.2 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), que llama HLen al IHL; ahí están también los números 6 y 17 y los fragmentos. El campo que dice cuánto mide la cabecera de TCP, de su [§5.2.2](https://book.systemsapproach.org/e2e/tcp.html) y del [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html), §3.1. Los 8 bytes de UDP, del [RFC 768](https://www.rfc-editor.org/rfc/rfc768.html). Todo está en inglés y solo se enlaza. Las tramas, las tablas y las cuentas son propias.

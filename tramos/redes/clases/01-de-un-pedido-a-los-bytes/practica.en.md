@@ -3,7 +3,7 @@ original: 565c2a9a67db
 ---
 # Mark the boundaries of a frame
 
-**Help allowed: documentation** in parts 1 to 3: the class texts, the linked book and the `tcpdump` manual. It’s for looking up what a field measures, not for having a program give you the cuts. In part 4, **no help**. Everything is free and needs no account.
+**Help allowed: documentation** in parts 1 to 3: the class texts, the linked book and the `tcpdump` manual. It’s for looking up what a field measures, not for having a program give you the cuts. In part 4, **no help**: only your table of fields. Everything is free and needs no account.
 
 **Before checking**, write down what you expect to see. **Afterwards**, compare and explain the difference. The calculations are done by hand, on paper or in a text file; you can use an ordinary calculator to add and multiply.
 
@@ -11,7 +11,7 @@ The frames in this practice were built by a published program, `tramas.py`, with
 
 You need a terminal with Bash and Python 3 only for part 3. The virtual machine from Architecture will do. If you don’t have one, that part comes with a printed round.
 
-**If a count doesn’t add up, don’t force it.** Go back to the first boundary you can’t justify with a fixed size or with a field, and go on from there. The most common causes are being off by one position or having forgotten that a field counts in groups of 4 bytes.
+**If a count doesn’t add up, don’t force it.** Go back to the first boundary you can’t justify with a fixed size or with a field, and go on from there. First check whether you’re off by one position or forgot that a field counts in groups of 4 bytes.
 
 ## 1. Your table of fields (20 min)
 
@@ -19,6 +19,8 @@ You need a terminal with Bash and Python 3 only for part 3. The virtual machine 
 2. In [Computer Networks: A Systems Approach, §1.3.2](https://book.systemsapproach.org/foundation/architecture.html), read “Encapsulation,” in English. It uses two invented protocols, RRP and HHP. Write in your own words what the receiving program sees and what it doesn’t. Does your drawing match the order in the book?
 3. In [§3.3.2, “Packet Format”](https://book.systemsapproach.org/internetworking/basic-ip.html), find the fields HLen and Length. What unit does each one count in? Which one includes the header?
 4. Write your table of fields on a sheet, with five rows: Ethernet type, IHL, total length, protocol and the TCP field that says how long its header is. For each one: where you count from, at which position it is and in what unit.
+
+If the book page doesn’t open, build the table in item 4 from readings 1 and 2 and note which questions were left unchecked.
 
 **To pick up later:** keep the table. It’s the only thing you need for the rest.
 
@@ -79,7 +81,7 @@ The checker looks only at the numbers. It doesn’t know whether you justified e
 
 ## 4. Iván’s report (30 min)
 
-No help and on paper. Fictional case.
+No help and on paper: you can use your table of fields and nothing else. Fictional case.
 
 In Nora’s medical office there’s a screen that shows the appointments and a device that measures the level of a water tank. Both send messages to a server in the office. Iván went over a capture made on that server, chose two 60-byte frames and wrote:
 
@@ -101,7 +103,7 @@ Frame 8
 0x0030:  3400 0000 0000 0000 0000 0000
 ```
 
-In the example, both devices go out with the same source address: take it as a simplification. Hand in:
+In the example, both devices go out with the same source addresses, IP and Ethernet: take it as a simplification. Hand in:
 
 - the lengths of both frames, with the reason for each boundary;
 - a verdict on each paragraph: what the evidence supports, what it doesn’t and what was explained wrongly;

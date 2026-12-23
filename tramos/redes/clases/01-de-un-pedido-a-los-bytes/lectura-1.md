@@ -10,7 +10,7 @@ Host: ferreteria.test
 
 ```
 
-Son 50 bytes: uno por cada letra, espacio o signo, y dos por cada fin de línea. La línea vacía del final también cuenta. Pero lo que sale hacia la red mide 116. Los otros 66 los agregó el sistema en tres pasos, uno por **capa**, y cada paso le dio su resultado al siguiente:
+Son 50 bytes: uno por cada letra, espacio o signo, y dos por cada fin de línea. La línea vacía del final también cuenta. Pero lo que sale hacia la red mide 116. Los otros 66 los agregó el sistema en tres pasos, uno por **capa** (*layer*), y cada paso le dio su resultado al siguiente:
 
 | Capa | Qué agrega adelante | Para qué | Bytes en este caso |
 | --- | --- | --- | --- |
@@ -19,9 +19,9 @@ Son 50 bytes: uno por cada letra, espacio o signo, y dos por cada fin de línea.
 | IP | Su cabecera, con dos direcciones IP | A qué equipo va | 20 |
 | Ethernet | Su cabecera, con dos direcciones Ethernet | A qué equipo de la red local se le entrega ahora | 14 |
 
-50 + 32 + 20 + 14 = 116. Una **cabecera** (*header*) es un grupo de bytes con un orden fijado de antemano, que una capa escribe para la misma capa del otro equipo. Envolver el mensaje así, una y otra vez, se llama **encapsular**. Quien recibe lo desarma al revés: cada capa lee su cabecera, la saca y entrega el resto a la de arriba. Al servidor web le llegan los 50 bytes del pedido y ninguna cabecera de las otras.
+50 + 32 + 20 + 14 = 116. Una **cabecera** (*header*) es un grupo de bytes con un orden fijado de antemano, que una capa escribe para la misma capa del otro equipo. Envolver el mensaje así, una y otra vez, se llama **encapsular** (*encapsulation*, en el libro que vas a leer). Quien recibe lo desarma al revés: cada capa lee su cabecera, la saca y entrega el resto a la de arriba. Al servidor web le llegan los 50 bytes del pedido y ninguna cabecera de las otras.
 
-Dos nombres para no mezclar: la **trama** es todo, desde la cabecera de Ethernet; el **paquete** es lo que empieza en la cabecera IP.
+Dos nombres para no mezclar: la **trama** (*frame*) es todo, desde la cabecera de Ethernet; el **paquete** (*packet*) es lo que empieza en la cabecera IP.
 
 ## Cómo se lee una captura
 
@@ -56,12 +56,12 @@ La de Ethernet es de tamaño fijo, 14 bytes:
 | --- | --- | --- |
 | 0 a 5 | `00 00 5e 00 53 50` | Dirección Ethernet de destino, la del servidor |
 | 6 a 11 | `00 00 5e 00 53 0a` | Dirección Ethernet de origen, la del mostrador |
-| 12 y 13 | `08 00` | Tipo: qué hay adentro |
+| 12 y 13 | `08 00` | Tipo (*type*): qué hay adentro |
 
 - **Dónde termina:** en la 13, porque siempre son 6 + 6 + 2. Lo que sigue empieza en la 14.
 - **Qué viene después:** lo dice el tipo. `0800` es IPv4. Con `86dd` sería IPv6, y con `0806`, ARP, otro protocolo de la red local.
 
-Fijate en que el destino va primero. Y en que los bytes de la posición 14, `45`, no dicen «soy IPv4»: eso lo dijo la cabecera de afuera. **Cada cabecera anuncia la que sigue.**
+Fijate en que el destino va primero. Y en que el byte de la posición 14, `45`, no dice «soy IPv4»: eso lo dijo la cabecera de afuera. **Cada cabecera anuncia la que sigue.**
 
 Dos límites de esta cuenta. Ethernet también agrega 4 bytes de control al final de la trama, pero en general no aparecen en las capturas. Y si el tipo es `8100`, hay 4 bytes más antes de lo que sigue: es una etiqueta que separa redes dentro de un mismo switch. En esta clase no hay ninguna.
 

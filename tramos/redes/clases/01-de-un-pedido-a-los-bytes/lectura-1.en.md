@@ -22,7 +22,7 @@ That’s 50 bytes: one for each letter, space or sign, and two for each line end
 | IP | Its header, with two IP addresses | Which machine it goes to | 20 |
 | Ethernet | Its header, with two Ethernet addresses | Which machine on the local network gets it now | 14 |
 
-50 + 32 + 20 + 14 = 116. A **header** is a group of bytes in an order fixed beforehand, which one layer writes for the same layer on the other machine. Wrapping the message like this, again and again, is called **encapsulating**. The receiver takes it apart the other way round: each layer reads its header, removes it and hands the rest to the one above. The web server gets the 50 bytes of the request and none of the others’ headers.
+50 + 32 + 20 + 14 = 116. A **header** is a group of bytes in an order fixed beforehand, which one layer writes for the same layer on the other machine. Wrapping the message like this, again and again, is called **encapsulating** (“encapsulation” in the book you’re going to read). The receiver takes it apart the other way round: each layer reads its header, removes it and hands the rest to the one above. The web server gets the 50 bytes of the request and none of the others’ headers.
 
 Two names to keep apart: the **frame** is everything, from the Ethernet header on; the **packet** is what starts at the IP header.
 

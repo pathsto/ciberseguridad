@@ -26,7 +26,7 @@
     },
     {
       "id": "c3-3",
-      "enunciado": "Caso ficticio. Una trama guardada tiene 96 bytes. Su cabecera IPv4 dice IHL 5 y longitud total 1040. ¿Qué anotás sobre los datos?",
+      "enunciado": "Caso ficticio. Una trama guardada tiene 96 bytes. La captura se pidió con un máximo de 96 bytes por trama. Su cabecera IPv4 dice IHL 5 y longitud total 1040. ¿Qué anotás sobre los datos?",
       "tipo": "opcion",
       "opciones": [
         "Que terminan en la 96, donde termina lo guardado: el campo está mal, porque no puede superar a la trama",
@@ -34,7 +34,7 @@
         "Que están incompletos: el paquete llega hasta la 1054, y desde la 96 no hay nada guardado que mirar"
       ],
       "correcta": 2,
-      "explicacion": "Que están incompletos. 14 + 1040 = 1054, y hay 96 bytes: faltan 958. Lo más común es que la captura se haya hecho con un máximo por trama. La primera opción le cree a lo que se guardó antes que a lo que dice el paquete, y presenta un pedazo como si fuera todo. La segunda usa la palabra «relleno» para algo distinto: el relleno se agrega a paquetes cortos y no entra en la longitud total. Lo honesto es decir hasta dónde se pudo mirar."
+      "explicacion": "Que están incompletos. 14 + 1040 = 1054, y hay 96 bytes: faltan 958. El máximo de 96 bytes por trama explica por qué. La primera opción le cree a lo que se guardó antes que a lo que dice el paquete, y presenta un pedazo como si fuera todo. La segunda usa la palabra «relleno» para algo distinto: el relleno se agrega a paquetes cortos y no entra en la longitud total. Lo honesto es decir hasta dónde se pudo mirar."
     }
   ]
 }

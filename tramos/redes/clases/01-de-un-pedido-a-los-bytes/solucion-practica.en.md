@@ -49,7 +49,7 @@ The first four bytes of data are `68 61 79 20`: “hay” (there are) and a spac
 
 ## 3. A new round
 
-Your round is different from any other, so there’s no list of results: the test is `check.sh`. These are the lengths for the **printed round**:
+Your round is picked at random from thousands, so its result isn’t here: the test is `check.sh`. These are the lengths for the **printed round**:
 
 | Frame | Ethernet | IP | Transport | Data | Padding | First data byte |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Your round is different from any other, so there’s no list of results: the tes
 | 3 | 14 | 20 | 20 (TCP) | 0 | 6 | — |
 | 4 | 14 | 20 | 20 (TCP) | 43 | 0 | 54 |
 
-Four assumptions lead to almost all the mistakes: that IPv4 is 20 long, that TCP is as long as in the example, that the data goes up to the end and that zeros are padding. In every round there’s at least one frame where IPv4 isn’t 20 long and at least one with padding.
+If something doesn’t match, check these four assumptions first: that IPv4 is 20 long, that TCP is as long as in the example, that the data goes up to the end and that zeros are padding. In every round there’s at least one frame where IPv4 isn’t 20 long and at least one with padding.
 
 ## 4. Iván’s report
 
@@ -71,8 +71,8 @@ Four assumptions lead to almost all the mistakes: that IPv4 is 20 long, that TCP
 
 - What the evidence supports: those bytes really went out in the frame. If that password exists, whoever saw that frame could read it, and it also stayed in the capture.
 - What it doesn’t support: that the screen’s program sent it. It’s outside the packet, so changing the message fixes nothing.
-- What was explained wrongly: where the flaw is. The frame was put together by the system on the machine that sent it, and the padding should be zeros. It looks like the 2003 flaw the reading tells about: leftovers from memory that slip into short frames.
-- What I’d do: treat the password as exposed and change it; update the screen’s system or network driver, and capture again to see whether the padding has become zeros. Asking for a change in the program isn’t enough, and neither is changing the password: the new one could show up just the same.
+- What was explained wrongly: where the flaw is. Padding isn’t added by the program but by the network card or its driver, and it should be zeros. It looks like the 2003 flaw the reading tells about, but looking like it doesn’t prove it’s the same one.
+- What I’d do: treat the password as exposed and change it; update the screen’s system or network driver, and capture several short frames again on the server, while the screen also sends long messages. A single all-zero padding doesn’t prove the fix; a non-zero one proves the flaw is still there. Asking for a change in the program isn’t enough, and neither is changing the password: the new one could show up just the same.
 
 **Frame 8.** The total length is `002e`, 46, and 14 + 46 = 60. **There’s no padding.** The data is 18 bytes: “nivel 4” and eleven zeros. UDP’s length, `001a`, is 26 = 8 + 18.
 
@@ -80,6 +80,6 @@ Four assumptions lead to almost all the mistakes: that IPv4 is 20 long, that TCP
 - What it doesn’t: that the zeros are padding. Iván looked at their value and not at the length.
 - What I’d do: ask or look in the device’s documentation for what those eleven bytes mean, before ignoring them. They could be other measurements that are 0 today.
 
-**What can’t be known.** Where the text in the padding came from, whether it’s a real password or whether it’s complete: it’s cut off at 59. Nor what the zeros mean. For the first, more short frames from the screen: if the padding changes, it’s leftovers from other things. For the second, frames from another moment, with other values.
+**What can’t be known.** Where the text in the padding came from, whether it’s a real password or whether it’s complete: it’s cut off at 59. Nor what added the padding: the driver, the card or another piece along the way. And, for frame 8, what the zeros mean. For the padding, more short frames from the screen: if it repeats pieces of its other messages, the leftovers explanation gets stronger; a change alone doesn’t prove it. For the zeros, frames from another moment: if those bytes change, they carry some data; if they stay at zero, you need the documentation.
 
 The two frames mislead in the same way: in one, letters that aren’t message; in the other, zeros that are. What decides is the total length, in both.

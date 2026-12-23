@@ -20,13 +20,13 @@
       "explicacion": "0 bytes of data. `0028` is 40: 20 of IP and 20 of TCP, and the packet ends right there, at 14 + 40 = 54. The lengths are 14, 20, 20, 0 and 6. The second option correctly finds where the data would start and doesn’t look at where the packet ends. The third subtracts only one header. A TCP packet without data is normal: it’s used, for example, to say that something arrived."
     },
     "c3-3": {
-      "enunciado": "Fictional case. A saved frame has 96 bytes. Its IPv4 header says IHL 5 and total length 1040. What do you write down about the data?",
+      "enunciado": "Fictional case. A saved frame has 96 bytes. The capture was requested with a maximum of 96 bytes per frame. Its IPv4 header says IHL 5 and total length 1040. What do you write down about the data?",
       "opciones": [
         "That it ends at 96, where what was saved ends: the field is wrong, because it can’t exceed the frame",
         "That the packet carries 944 bytes of padding, which the capture doesn’t show because they’re all zeros",
         "That it’s incomplete: the packet goes up to 1054, and from 96 on nothing was saved to look at"
       ],
-      "explicacion": "That it’s incomplete. 14 + 1040 = 1054, and there are 96 bytes: 958 are missing. The most common reason is that the capture was made with a maximum per frame. The first option believes what was saved over what the packet says, and presents a piece as if it were everything. The second uses the word “padding” for something else: padding is added to short packets and isn’t part of the total length. The honest thing is to say how far you were able to look."
+      "explicacion": "That it’s incomplete. 14 + 1040 = 1054, and there are 96 bytes: 958 are missing. The maximum of 96 bytes per frame explains why. The first option believes what was saved over what the packet says, and presents a piece as if it were everything. The second uses the word “padding” for something else: padding is added to short packets and isn’t part of the total length. The honest thing is to say how far you were able to look."
     }
   }
 }

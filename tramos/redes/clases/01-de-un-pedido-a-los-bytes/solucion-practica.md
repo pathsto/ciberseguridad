@@ -46,7 +46,7 @@ Los primeros cuatro datos son `68 61 79 20`: «hay» y un espacio; el quinto es 
 
 ## 3. Una ronda nueva
 
-Tu ronda es distinta de cualquier otra, así que no hay una lista de resultados: la prueba es `check.sh`. Estas son las medidas de la **ronda impresa**:
+Tu ronda sale al azar entre miles, así que acá no está su resultado: la prueba es `check.sh`. Estas son las medidas de la **ronda impresa**:
 
 | Trama | Ethernet | IP | Transporte | Datos | Relleno | Primer dato |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -55,7 +55,7 @@ Tu ronda es distinta de cualquier otra, así que no hay una lista de resultados:
 | 3 | 14 | 20 | 20 (TCP) | 0 | 6 | — |
 | 4 | 14 | 20 | 20 (TCP) | 43 | 0 | 54 |
 
-Cuatro suposiciones llevan a casi todos los errores: que IPv4 mide 20, que TCP mide lo mismo que en el ejemplo, que los datos llegan hasta el final y que los ceros son relleno. En toda ronda hay al menos una trama donde IPv4 no mide 20 y al menos una con relleno.
+Si algo no coincide, revisá primero estas cuatro suposiciones: que IPv4 mide 20, que TCP mide lo mismo que en el ejemplo, que los datos llegan hasta el final y que los ceros son relleno. En toda ronda hay al menos una trama donde IPv4 no mide 20 y al menos una con relleno.
 
 ## 4. El informe de Iván
 
@@ -68,8 +68,8 @@ Cuatro suposiciones llevan a casi todos los errores: que IPv4 mide 20, que TCP m
 
 - Lo que la evidencia sostiene: esos bytes salieron de verdad en la trama. Si esa clave existe, la pudo leer quien haya visto esa trama, y quedó además en la captura.
 - Lo que no sostiene: que la haya mandado el programa de la pantalla. Está fuera del paquete, así que cambiar el mensaje no arregla nada.
-- Qué quedó mal explicado: el lugar de la falla. La trama la armó el sistema del equipo que la mandó, y el relleno tendría que ser ceros. Se parece a la falla de 2003 que cuenta la lectura: restos de memoria que se cuelan en las tramas cortas.
-- Qué haría: tratar la clave como expuesta y cambiarla; actualizar el sistema o el controlador de red de la pantalla, y volver a capturar para ver si el relleno pasó a ser ceros. No alcanza con pedir un cambio en el programa, ni tampoco con cambiar la clave: la nueva podría aparecer igual.
+- Qué quedó mal explicado: el lugar de la falla. El relleno no lo pone el programa, sino la placa de red o su controlador, y tendría que ser ceros. Se parece a la falla de 2003 que cuenta la lectura, pero parecerse no prueba que sea la misma.
+- Qué haría: tratar la clave como expuesta y cambiarla; actualizar el sistema o el controlador de red de la pantalla, y volver a capturar en el servidor varias tramas cortas, mientras la pantalla manda también mensajes largos. Un solo relleno en ceros no prueba el arreglo; uno distinto de cero prueba que sigue la falla. No alcanza con pedir un cambio en el programa, ni tampoco con cambiar la clave: la nueva podría aparecer igual.
 
 **Trama 8.** La longitud total es `002e`, 46, y 14 + 46 = 60. **No hay relleno.** Los datos son 18 bytes: «nivel 4» y once ceros. La longitud de UDP, `001a`, son 26 = 8 + 18.
 
@@ -77,6 +77,6 @@ Cuatro suposiciones llevan a casi todos los errores: que IPv4 mide 20, que TCP m
 - Lo que no: que los ceros sean relleno. Iván miró su valor y no la longitud.
 - Qué haría: preguntar o buscar en la documentación del aparato qué significan esos once bytes, antes de ignorarlos. Podrían ser otras mediciones que hoy dan 0.
 
-**Qué no se puede saber.** De dónde salió el texto del relleno, si es una clave de verdad ni si está completa: se corta en la 59. Tampoco qué significan los ceros. Para lo primero, más tramas cortas de la pantalla: si el relleno cambia, son restos de otras cosas. Para lo segundo, tramas de otro momento, con otros valores.
+**Qué no se puede saber.** De dónde salió el texto del relleno, si es una clave de verdad ni si está completa: se corta en la 59. Tampoco qué puso el relleno: el controlador, la placa u otra pieza del camino. Y de la trama 8, qué significan los ceros. Para el relleno, más tramas cortas de la pantalla: si repite pedazos de otros mensajes suyos, la explicación de los restos gana fuerza; que cambie, solo, no la prueba. Para los ceros, tramas de otro momento: si esos bytes cambian, llevan algún dato; si siguen en cero, hace falta la documentación.
 
 Las dos tramas engañan por el mismo lado: en una, letras que no son mensaje; en la otra, ceros que sí lo son. Lo que decide es la longitud total, en las dos.

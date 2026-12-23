@@ -1,6 +1,6 @@
 # Marcar los límites de una trama
 
-**Ayuda permitida: documentación** en las partes 1 a 3: los textos de la clase, el libro que se enlaza y el manual de `tcpdump`. Sirve para buscar qué mide un campo, no para que un programa te dé los cortes. En la parte 4, **sin ayuda**. Todo es gratis y sin cuenta.
+**Ayuda permitida: documentación** en las partes 1 a 3: los textos de la clase, el libro que se enlaza y el manual de `tcpdump`. Sirve para buscar qué mide un campo, no para que un programa te dé los cortes. En la parte 4, **sin ayuda**: solo con tu tabla de campos. Todo es gratis y sin cuenta.
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Las cuentas van a mano, en papel o en un archivo de texto; podés usar una calculadora común para sumar y multiplicar.
 
@@ -8,7 +8,7 @@ Las tramas de esta práctica las armó un programa publicado, `tramas.py`, con d
 
 Hace falta una terminal con Bash y Python 3 solo para la parte 3. Sirve la máquina virtual de Arquitectura. Si no tenés, esa parte trae una ronda impresa.
 
-**Si una cuenta no cierra, no la fuerces.** Volvé al primer límite que no puedas justificar con un tamaño fijo o con un campo, y seguí desde ahí. Lo más común es haberse corrido una posición o haber olvidado que un campo cuenta de a 4 bytes.
+**Si una cuenta no cierra, no la fuerces.** Volvé al primer límite que no puedas justificar con un tamaño fijo o con un campo, y seguí desde ahí. Revisá primero si te corriste una posición o si olvidaste que un campo cuenta de a 4 bytes.
 
 ## 1. Tu tabla de campos (20 min)
 
@@ -16,6 +16,8 @@ Hace falta una terminal con Bash y Python 3 solo para la parte 3. Sirve la máqu
 2. En [Computer Networks: A Systems Approach, §1.3.2](https://book.systemsapproach.org/foundation/architecture.html), leé «Encapsulation», en inglés. Usa dos protocolos inventados, RRP y HHP. Anotá con tus palabras qué ve el programa que recibe y qué no ve. ¿Tu dibujo coincide con el orden del libro?
 3. En [§3.3.2, «Packet Format»](https://book.systemsapproach.org/internetworking/basic-ip.html), buscá los campos HLen y Length. ¿En qué unidad cuenta cada uno? ¿Cuál incluye la cabecera?
 4. Escribí en una hoja tu tabla de campos, con cinco filas: tipo de Ethernet, IHL, longitud total, protocolo y el campo de TCP que dice cuánto mide su cabecera. Para cada una: desde dónde se cuenta, en qué posición está y en qué unidad.
+
+Si la página del libro no abre, armá la tabla del punto 4 con las lecturas 1 y 2 y anotá qué preguntas quedaron sin cotejar.
 
 **Para retomar:** guardá la tabla. Es lo único que necesitás para el resto.
 
@@ -76,13 +78,13 @@ El verificador mira solo los números. No sabe si justificaste cada límite: eso
 
 ## 4. El informe de Iván (30 min)
 
-Sin ayuda y en papel. Caso ficticio.
+Sin ayuda y en papel: podés usar tu tabla de campos y nada más. Caso ficticio.
 
 En el consultorio de Nora hay una pantalla que muestra los turnos y un aparato que mide el nivel de un tanque de agua. Los dos mandan mensajes a un servidor del consultorio. Iván revisó una captura hecha en ese servidor, eligió dos tramas de 60 bytes y escribió:
 
 > **Trama 7.** La pantalla manda una clave sin cifrar junto con cada turno: al final del mensaje se lee «clave=olm». Es una falla del programa de la pantalla. Hay que pedir que la saquen del mensaje, y con eso queda resuelto.
 >
-> **Trama 8.** El aparato manda «nivel 4». Lo que sigue es relleno, porque son todos ceros: el que hace el programa del servidor lo puede ignorar.
+> **Trama 8.** El aparato manda «nivel 4». Lo que sigue es relleno, porque son todos ceros: quien hace el programa del servidor los puede ignorar.
 
 ```text
 Trama 7
@@ -98,7 +100,7 @@ Trama 8
 0x0030:  3400 0000 0000 0000 0000 0000
 ```
 
-En el ejemplo, los dos aparatos salen con la misma dirección de origen: tomalo como una simplificación. Entregá:
+En el ejemplo, los dos aparatos salen con las mismas direcciones de origen, la IP y la Ethernet: tomalo como una simplificación. Entregá:
 
 - las medidas de las dos tramas, con la razón de cada límite;
 - un dictamen de cada párrafo: qué sostiene la evidencia, qué no y qué quedó mal explicado;

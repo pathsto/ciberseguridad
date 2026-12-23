@@ -11,7 +11,7 @@
       "explicacion": "At 38. The 4 is the version and the 6 is the IHL, which counts groups of 4 bytes: 24 bytes. At 38 you find the ports, `c4f4` and `c6d4`, and the data starts at 38 + 8 = 46. The first option assumes IPv4 is always 20 long: it’s the shortcut that works until there are options. The second sees that the 6 matters, but takes it as extra bytes."
     },
     "c2-2": {
-      "enunciado": "Fictional case. About that same frame, someone reports: “the source port is 37892,” which in hexadecimal is `9404`. What happened?",
+      "enunciado": "Fictional case. About that same frame, someone reports: “the source port is 37892,” which in hexadecimal is `9404`. The row that starts at position 32 says `0250 9404 0000 c4f4 c6d4`. What happened?",
       "opciones": [
         "They read at 34, inside the IPv4 options: the source port is at 38",
         "They read the two bytes backwards: the source port is `0494`, which in decimal is 1172",

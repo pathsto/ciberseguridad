@@ -31,7 +31,7 @@
       "opciones": [
         "Que está bien: sin ese paso, cada mensaje corto le llegaría al programa con ceros de más",
         "Que lo haga solo si el mensaje mide menos de 18 bytes, que es cuando Ethernet rellena",
-        "Que no lo haga: el relleno no le llega al programa, y puede borrar ceros que son del mensaje"
+        "Que no lo haga: el relleno no le llega, y puede borrar ceros que son del mensaje"
       ],
       "correcta": 2,
       "explicacion": "Que no lo haga. Las capas de abajo sacan sus cabeceras y cortan en la longitud que dicen los campos: al programa le llega lo que mandó el otro programa. Si hay ceros al final, son del mensaje, y borrarlos lo cambia. La primera opción toma lo que se ve en una captura como si fuera lo que ve el programa. La segunda saca bien la cuenta de cuándo hay relleno (46 − 20 − 8 = 18, sin opciones), pero sigue borrando ceros que el relleno no puso."
@@ -41,7 +41,7 @@
       "enunciado": "Caso ficticio. En una escuela guardan dos capturas del mismo paquete de TCP. En la del equipo A mide 54 bytes; en la del equipo B, 60, con 6 ceros al final. En las dos, el IHL es 5, la longitud total es 40 y todo lo demás es igual. ¿Qué explicación sostiene mejor la evidencia?",
       "tipo": "opcion",
       "opciones": [
-        "A mandó el paquete y su captura lo copió antes de que se agregara el relleno, que B sí recibió",
+        "A mandó el paquete y lo copió antes de que se agregara el relleno, que B sí recibió",
         "La captura de A se cortó antes del final, y por eso le faltan 6 bytes que eran del paquete",
         "B recibió 6 bytes de datos, y A no los tiene porque cada captura guarda solo las cabeceras"
       ],
@@ -52,20 +52,20 @@
       "id": "final-5",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Una trama tiene 72 bytes. En las posiciones 12 y 13 dice `0800`; en la 14, `46`; en la 16 y la 17, `003a`; en la 23, `06`; en la 46, `03`, y en la 50, `50`. Una compañera anota: «Los datos empiezan en la 54 y son 18 bytes. No hay relleno». Sacá las cinco medidas y la posición del primer byte de datos, con la razón de cada límite. Decí qué está bien y qué está mal en la nota, de dónde sale el error y qué hay de verdad en las posiciones 54 a 57. Terminá con lo que tendría que decir la trama, y en qué posiciones, para que su cuenta fuera correcta.",
-      "respuesta_modelo": "Ethernet, 14: tamaño fijo, y `0800` anuncia IPv4. IPv4, 24: IHL 6 × 4; empieza en la 14 y lo que sigue, en la 38. TCP, 20: el protocolo es `06`, su byte 12 está en 38 + 12 = 50 y dice `50`, 5 × 4 = 20. Los datos empiezan en 38 + 20 = 58. La longitud total es `003a`, 58: 58 − 24 − 20 = 14 bytes de datos. El paquete termina en 14 + 58 = 72, igual que la trama: 0 de relleno. 14 + 24 + 20 + 14 + 0 = 72. Está bien que no hay relleno. Está mal dónde empiezan los datos y cuántos son: supuso una cabecera IPv4 de 20 bytes. Las posiciones 54 a 57 son los últimos 4 bytes de la cabecera de TCP. Su cuenta sería correcta si el byte de la 14 fuera `45` y el de la 46 fuera `50`, porque ahí TCP empezaría en la 34.",
-      "explicacion": "Hay que leer el IHL antes de buscar cualquier campo de TCP. Con 20 en lugar de 24, el byte 12 de TCP parece estar en la 46, donde hay un `03`: 0 × 4 = 0 bytes, menos de los 20 que mide como mínimo esa cabecera. Era una señal de que se estaba leyendo en el lugar equivocado. La compañera llegó al 54 sumando 14 + 20 + 20 de memoria, así que ni la vio. Sus medidas también suman 72, y por eso la suma no la salvó. Si para el final pusiste solo el IHL, falta una parte: con `45` en la 14, TCP empezaría en la 34 y habría que volver a mirar qué dice su byte 12, que pasaría a ser el de la 46."
+      "respuesta_modelo": "Ethernet, 14: tamaño fijo, y `0800` anuncia IPv4. IPv4, 24: IHL 6 × 4; empieza en la 14 y lo que sigue, en la 38. TCP, 20: el protocolo es `06`, su byte 12 está en 38 + 12 = 50 y dice `50`, 5 × 4 = 20. Los datos empiezan en 38 + 20 = 58. La longitud total es `003a`, 58: 58 − 24 − 20 = 14 bytes de datos. El paquete termina en 14 + 58 = 72, igual que la trama: 0 de relleno. 14 + 24 + 20 + 14 + 0 = 72. Está bien que no hay relleno. Está mal dónde empiezan los datos y cuántos son: supuso una cabecera IPv4 de 20 bytes. Las posiciones 54 a 57 son los últimos 4 bytes de la cabecera de TCP. Su cuenta sería correcta si el byte de la 14 fuera `45` y el de la 46 fuera `50`, porque ahí TCP empezaría en la 34. En la 46 alcanza con que la primera cifra sea `5`. Hay otra salida válida: `48` en la 14 y `11` en la 23. Sería UDP desde la 46, los datos también empezarían en la 54 y 58 − 32 − 8 = 18; la longitud de UDP, en la 50 y la 51, tendría que decir `001a`. Vale cualquier respuesta en la que cierren las dos cuentas.",
+      "explicacion": "Hay que leer el IHL antes de buscar cualquier campo de TCP. Con 20 en lugar de 24, el byte 12 de TCP parece estar en la 46, donde hay un `03`: 0 × 4 = 0 bytes, menos de los 20 que mide como mínimo esa cabecera. Era una señal de que se estaba leyendo en el lugar equivocado. La compañera llegó al 54 sumando 14 + 20 + 20 de memoria, así que ni la vio. Sus medidas también suman 72, y por eso la suma no la salvó. Si para el final pusiste solo que el IHL tendría que ser 5, falta una parte: con `45` en la 14, TCP empezaría en la 34 y habría que volver a mirar qué dice su byte 12, que pasaría a ser el de la 46."
     },
     {
       "id": "final-6",
-      "enunciado": "Caso ficticio. En un servidor, `ss -ltn` muestra una sola línea para el puerto 8080: `127.0.0.1:8080`. Una captura hecha en la placa de red del servidor muestra una trama de otra computadora, con IPv4, TCP y puerto de destino 8080, sin errores en sus medidas. ¿Qué se puede afirmar?",
+      "enunciado": "Caso ficticio. En un servidor, `ss -ltn` muestra que un programa escucha en `0.0.0.0:8080`. Una captura hecha en su placa de red tiene una trama que llegó de otra computadora: 60 bytes, IPv4 con IHL 6 y longitud total 44, TCP con `50` en su byte 12 y puerto de destino 8080. ¿Qué se puede afirmar?",
       "tipo": "opcion",
       "opciones": [
-        "Que el programa recibió el pedido: la trama está completa y el puerto de destino es el suyo",
-        "Que la trama llegó hasta la placa del servidor, pero ese programa no acepta conexiones que vengan de afuera",
-        "Que la captura está mal: si el programa escucha en `127.0.0.1`, no puede llegar una trama a ese puerto"
+        "Que el programa recibió un pedido corto: el puerto es el suyo y escucha en todas las direcciones",
+        "Que llegó a la placa un paquete de TCP sin datos: en esta trama no hay ningún pedido",
+        "Que el pedido llegó cortado: hay 2 bytes, y el resto quedó afuera de la captura"
       ],
       "correcta": 1,
-      "explicacion": "Que llegó hasta la placa. La captura muestra lo que vio la placa, no lo que recibió el programa. Y ese programa escucha en `127.0.0.1`, que solo acepta conexiones hechas desde el mismo servidor, como en la clase 13 de Arquitectura. La primera opción toma una trama bien formada como un mensaje entregado. La tercera cree que lo que escucha un programa decide qué tramas pueden llegar: la otra computadora puede mandar la trama igual, y el sistema decide después qué hace con ella."
+      "explicacion": "Que llegó un paquete sin datos. 44 − 24 − 20 = 0, y los 2 bytes del final son relleno. La primera opción junta dos cosas ciertas, el puerto y la dirección en la que escucha, como en la clase 13 de Arquitectura, y de ahí saca un pedido que no está: que un programa pueda recibir conexiones no dice que haya recibido algo. La tercera toma el relleno por datos; además, 14 + 44 = 58, así que al paquete no le falta nada."
     }
   ]
 }

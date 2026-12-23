@@ -19,7 +19,7 @@ These are the fields you’re going to use. The second column counts from the st
 | Field | In the IP header | In the frame | In the request |
 | --- | --- | --- | --- |
 | Version and IHL | 0 | 14 | `45`: IPv4, 20 bytes |
-| Total length | 2 and 3 | 16 and 17 | `0066`: 102 bytes |
+| Total length (*Length* in the book) | 2 and 3 | 16 and 17 | `0066`: 102 bytes |
 | Protocol | 9 | 23 | `06`: TCP |
 | Source address | 12 to 15 | 26 to 29 | `c000 020a`: 192.0.2.10 |
 | Destination address | 16 to 19 | 30 to 33 | `c000 0250`: 192.0.2.80 |
@@ -68,6 +68,6 @@ Complete the middle column and, above all, the one on the right:
 | UDP | … | … |
 | Data | … | You’ll see it in the next reading |
 
-It carries an IP option, so that you have to look at the IHL. In practice they’re uncommon, and that’s the risk: someone who gets used to adding 20 is right almost every time and, the day there’s an option, reads something else **without any warning**. The check asks you for those positions.
+It carries an IP option, so that you have to look at the IHL. In this class they show up on purpose far more than on an ordinary network: in 3 of the 9 frames and in at least one per round. On a network they’re hardly used, and that’s the risk: someone who gets used to adding 20 is right almost every time and, the day there’s an option, reads something else **without any warning**. The check asks you for those positions.
 
 > **Source:** the IPv4 fields, that HLen counts groups of 4 bytes, that without options it’s 20 and that options are rarely used, from “Packet Format,” §3.3.2 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), which calls the IHL HLen; the numbers 6 and 17 and the fragments are there too. The field that says how long the TCP header is, from its [§5.2.2](https://book.systemsapproach.org/e2e/tcp.html) and from [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html), §3.1. UDP’s 8 bytes, from [RFC 768](https://www.rfc-editor.org/rfc/rfc768.html). All of it is in English and only linked. The frames, the tables and the calculations are our own.
