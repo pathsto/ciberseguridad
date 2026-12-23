@@ -103,6 +103,6 @@ It’s better to **finish**, by 350.
 - **“We lose the 900 for the readers”.** The 900 has already gone out. What depends on the decision is the 150 from the sale.
 - **“Let’s add 18 for the labels”.** It’s 0. There are 40 left of the 400, exactly the number needed. The 18 comes from 0.45 per label. It’s true that they don’t depend on the decision, because they work with both programs.
 
-**What would make me change.** One is enough. The options tie if finishing cost 2,450, if the ready-made program cost 1,550, if the readers sold for 500 or if entering the data took 17 and a half hours.
+**What would make me change.** One is enough; these are examples. It would be better to switch if finishing cost more than 2,450, if the ready-made program cost less than 1,550, if the readers sold for more than 500, if entering the data took less than 17 and a half hours or if an hour cost less than 10. At exactly those numbers, they tie.
 
 At the removals company it was better to switch and here it’s better to finish. What’s sunk doesn’t decide in favour of either one.

@@ -100,6 +100,6 @@ Conviene **terminar**, por 350.
 - **«Perdemos los 900 de los lectores».** Los 900 ya salieron. Lo que depende de la decisión son los 150 de la venta.
 - **«Sumemos 18 por las etiquetas».** Es 0. Quedan 40 de las 400, justo las que hacen falta. Los 18 salen de 0,45 por etiqueta. Es cierto que no dependen de la decisión, porque sirven con los dos programas.
 
-**Qué me haría cambiar.** Alcanza con uno. Las opciones empatan si terminar costara 2450, si el programa ya hecho saliera 1550, si por los lectores dieran 500 o si pasar los datos llevara 17 horas y media.
+**Qué me haría cambiar.** Alcanza con uno; estos son ejemplos. Convendría cambiar si terminar costara más de 2450, si el programa ya hecho saliera menos de 1550, si por los lectores dieran más de 500, si pasar los datos llevara menos de 17 horas y media o si la hora costara menos de 10. Justo en esos números, empatan.
 
 En la mudanza convenía cambiar y acá conviene terminar. Lo hundido no decide a favor de ninguna de las dos.

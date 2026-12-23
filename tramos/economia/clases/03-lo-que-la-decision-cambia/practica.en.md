@@ -32,6 +32,8 @@ Then read the start of [Sunk cost](https://en.wikipedia.org/wiki/Sunk_cost), on 
 
 **If a page doesn’t open,** make a note of it and use this summary. The Green Book says that a sunk cost has already been incurred and can’t be changed, that it shouldn’t affect what is done next and that you look only at the costs and benefits of decisions still to be made. It adds that carrying on using something already paid for has an opportunity cost: perhaps it could be sold or used for something else. On Wikipedia, a half-built factory has already cost 30 million. Finishing it costs 70 million, and at first it was going to be worth 120; now it will be worth 65.
 
+> **Source:** summary of “Sunk costs”, in [The Green Book 2026](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026#sunk-costs), by HM Treasury, [Open Government Licence 3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), and of [Sunk cost](https://en.wikipedia.org/wiki/Sunk_cost), by Wikipedia contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: summary.
+
 ## 2. The table (18 min)
 
 Go back to the fact sheet. Before doing any calculations, write down which option looks better to you.
@@ -64,7 +66,7 @@ Three other people built theirs. All three put the 9,000, the 6,500 and the 1,00
 | 0 | | | | |
 
 3. In which tables does the difference stay still? In which does it move?
-4. One of the three decides correctly in all three rows and is still built wrong. Which one? How can you tell?
+4. One of the three decides correctly in all three rows and still gets wrong by how much it’s better. Which one? How can you tell?
 5. Suppose switching cost 12,000 in total, and what has already been spent is 18,000. Which is really better? What would the table you chose in point 4 say?
 
 **To pick it up again:** save the table and your answer to point 4.

@@ -29,6 +29,8 @@ Después leé la sección «Descripción» de [Costo hundido](https://es.wikiped
 
 **Si una página no abre,** anotalo y usá este resumen. The Green Book dice que un costo hundido ya se produjo y no se puede cambiar, que no tiene que influir en lo que se haga después y que se miran solo los costos y beneficios de las decisiones que faltan tomar. Agrega que seguir usando algo ya pagado tiene un costo de oportunidad: tal vez se podría vender o usar para otra cosa. En Wikipedia, una planta a medio construir ya costó 20 millones y hoy no vale nada. Terminarla cuesta 10 millones y hacer otra equivalente, 5.
 
+> **Fuente:** resumen de «Sunk costs», en [The Green Book 2026](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026#sunk-costs), de HM Treasury, [Open Government Licence 3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), y de [Costo hundido](https://es.wikipedia.org/wiki/Costo_hundido), de colaboradores de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: resumen y traducción.
+
 ## 2. La tabla (18 min)
 
 Volvé a la ficha. Antes de hacer cuentas, escribí qué opción te parece mejor.
@@ -61,7 +63,7 @@ Otras tres personas armaron la suya. Las tres pusieron bien los 9000, los 6500 y
 | 0 | | | | |
 
 3. ¿En qué tablas la diferencia queda quieta? ¿En cuáles se mueve?
-4. Una de las tres decide bien en las tres filas y, aun así, está mal armada. ¿Cuál es? ¿Cómo se nota?
+4. Una de las tres decide bien en las tres filas y, aun así, dice mal por cuánto conviene. ¿Cuál es? ¿Cómo se nota?
 5. Suponé que cambiar costara 12 000 en total, y que lo ya gastado son 18 000. ¿Qué conviene de verdad? ¿Qué diría la tabla que elegiste en el punto 4?
 
 **Para retomar:** guardá la tabla y tu respuesta al punto 4.
