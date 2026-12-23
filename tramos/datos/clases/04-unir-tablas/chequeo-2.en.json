@@ -1,0 +1,32 @@
+{
+  "original": "0d7aed3de21a",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Back to the group: Nadia has two loans, Bruno has one and Inés has none. There is also a loan with no member written down and another with a number that doesn’t exist. How many rows does `FROM socios AS s LEFT JOIN prestamos AS p ON p.socio = s.numero` give?",
+      "opciones": [
+        "Three: one for each member, which is the table that comes out whole",
+        "Four: three for the pairs and one for Inés, with `NULL`",
+        "Six: three for the pairs, one for Inés and two for the loose loans"
+      ],
+      "explicacion": "Four. Three arrows give three rows, and the only member with no arrow adds one, with `NULL` in `id` and in `equipo`. “Comes out whole” means that each member comes out at least once, not only once: Nadia contributes two rows. The third option adds what was left loose on both sides, and a LEFT JOIN keeps only the first table: loans 4 and 5 don’t appear here."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An animal shelter has the tables `animales` (animals, with their `id`) and `controles` (check-ups), where each veterinary check-up says which animal it’s for in the `animal` column. You want the list of animals that have never had a check-up. Which one gives it?",
+      "opciones": [
+        "`FROM animales AS a JOIN controles AS c ON c.animal = a.id WHERE c.animal IS NULL`",
+        "`FROM controles AS c LEFT JOIN animales AS a ON c.animal = a.id WHERE a.id IS NULL`",
+        "`FROM animales AS a LEFT JOIN controles AS c ON c.animal = a.id WHERE c.animal IS NULL`"
+      ],
+      "explicacion": "The one that starts from animals with LEFT JOIN. What may be missing is the check-up, so the animals table has to come out whole; then you choose the ones left with `NULL` on the check-ups side. The first returns nothing: an INNER JOIN leaves no unmatched rows, and the ones that remain have a value in `c.animal`. The second answers another question: which check-ups don’t find their animal. Before writing, say out loud who has to appear no matter what, and start from that table."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Someone wants a list with **all** the loans and the person’s name when it’s known. They write `FROM prestamos AS p LEFT JOIN socios AS s ON p.socio = s.numero WHERE s.barrio <> 'Sur'`, because they aren’t interested in the people from the Sur neighbourhood. What happens to the loans that found no member?",
+      "opciones": [
+        "They don’t come out: their neighbourhood was left as `NULL` and the `WHERE` condition isn’t true",
+        "They come out with `NULL` as the name, because the LEFT JOIN keeps all the loans",
+        "They come out, because a loan with no member isn’t from Sur and meets the condition"
+      ],
+      "explicacion": "They don’t come out. The LEFT JOIN added them, with `NULL` in the member’s columns, and `WHERE` is applied afterwards. `NULL <> 'Sur'` isn’t true: nothing is known about the neighbourhood. The second option stops at the first step and forgets that the `WHERE` comes later. The third reasons as if “not known” meant “a different one”. If those loans have to be there, you have to ask for them: `WHERE s.barrio <> 'Sur' OR s.numero IS NULL`."
+    }
+  }
+}

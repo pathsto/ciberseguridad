@@ -1,5 +1,5 @@
 ---
-original: 2b1c4c372d1d
+original: e96446b66bf2
 ---
 # Solution: the notes of whoever split the spreadsheet
 
