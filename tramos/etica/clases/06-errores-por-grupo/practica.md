@@ -1,6 +1,6 @@
-**Ayuda permitida:** sin ayuda. Usá papel, calculadora o planilla y las lecturas de esta clase. Escribí cada respuesta antes de comprobarla.
+**Ayuda permitida:** sin ayuda. Usá papel, calculadora o planilla y las lecturas de esta clase. En la parte 6 podés usar un traductor. Escribí cada respuesta antes de comprobarla.
 
-# Dos reglas para las mismas 200 cuentas (149 min)
+# Dos reglas para las mismas 200 cuentas (144 min)
 
 **Caso ficticio.** Una feria en línea vende juguetes de madera. Un detector marca las cuentas de vendedores que parecen robadas. La feria probó dos reglas del detector con las mismas 200 cuentas: 100 de gente que vive en la **sierra** y 100 de gente que vive en el **puerto**. Tenés que contar los errores de cada grupo y decidir con qué regla sigue.
 
@@ -92,7 +92,7 @@ Antes de calcular, anotá qué parte de las marcadas esperás que sean robadas. 
 
 Contestá en dos líneas: ¿qué verían casi siempre quienes revisan? ¿Qué pasó con la diferencia entre los grupos en la regla 2, y por qué?
 
-## 6. Un caso real: COMPAS (35 min)
+## 6. Un caso real: COMPAS (30 min)
 
 COMPAS es un programa que le pone a cada persona acusada de un delito un puntaje de riesgo de reincidir. Lo usaban tribunales de Estados Unidos. En 2016, ProPublica, una redacción de periodismo de investigación, comparó los puntajes de un condado de Florida con lo que pasó en los dos años siguientes. Contó como reincidencia un **nuevo arresto**.
 
@@ -104,10 +104,10 @@ COMPAS es un programa que le pone a cada persona acusada de un delito un puntaje
 
 Con los cuatro números de cada tabla, calculá las tres proporciones para personas negras y para personas blancas. Compará con PPV, FP rate y FN rate. Si no te da, revisá qué total usaste para dividir.
 
-**El trabajo.** Abrí [Inherent Trade-Offs in the Fair Determination of Risk Scores](https://arxiv.org/pdf/1609.05807), en inglés, y leé la sección 1 hasta donde empieza la 1.1 (páginas 1 a 3). Buscá:
+**El trabajo.** Abrí [Inherent Trade-Offs in the Fair Determination of Risk Scores](https://arxiv.org/pdf/1609.05807), en inglés, y leé dos partes de la sección 1: el párrafo que empieza «First, at various points» (página 1), y desde «Providing guarantees for decision procedures» (página 2) hasta donde empieza la 1.1 (página 3). Podés saltear los ejemplos de publicidad y de medicina. Buscá:
 
 - qué le criticaba el informe a COMPAS y qué observaron otros análisis;
-- las tres condiciones que propone. Se parecen a tus tres proporciones, pero no son las mismas: miran el puntaje, no un sí o un no;
+- las tres condiciones que propone. Se parecen a tus tres proporciones, pero no son las mismas: miran el puntaje, no un sí o un no. «Calibration» se parece a la primera; «balance for the positive class», a la segunda, y «balance for the negative class», a la tercera. La diferencia: tus proporciones cuentan marcas; las dos de «balance» comparan el puntaje promedio;
 - qué demuestra sobre cumplirlas a la vez. Habla de casos especiales; son dos, y los nombra la sección 1.2: que se pueda predecir sin error, o que los grupos tengan la misma tasa base.
 
 Escribí:
@@ -131,7 +131,7 @@ La feria va a seguir con una sola de las dos. En diez líneas como máximo, escr
 
 No hay una elección esperada. Comprobala con esta lista:
 
-- cada número está en tus tablas y dice de qué total es;
+- cada número sale de tus tablas o de una cuenta que escribiste, y dice de qué total es;
 - cada razón sobre lo que le pasa a alguien nombra una línea de la ficha;
 - está escrito a quién perjudica, sin «un poco» ni «algunos»;
 - la razón a favor de la otra regla la firmaría alguien que la prefiere;

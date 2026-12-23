@@ -1,5 +1,5 @@
 ---
-original: fe0907a46088
+original: e0c8181e8926
 ---
 # Solution: two rules for the same 200 accounts
 
@@ -73,9 +73,9 @@ That both calculations can be correct doesn’t mean they come to the same thing
 
 ## Part 7. Two choices that can be defended
 
-**Rule 2.** “It evens out the third: a good account runs the same risk in both groups, 10%. It leaves the port worse off: 8 good accounts suspended instead of 4. The sellers pay for it, with two days without sales (line 1). I prefer it because in the highlands the fair is the main income (line 6), and there the ones suspended by mistake drop from 10 to 5. Against it: an account from the port sells twice as much (line 7). If we count 1 for each account from the highlands and 2 for each one from the port, rule 1 costs 18 and rule 2 costs 21. A possible cause is the network address (lines 4 and 5). I’d look at how many of the 10 accounts from the highlands flagged by mistake had only that signal. I’d change if the review took an hour.”
+**Rule 2.** “It evens out the third: a good account runs the same risk in both groups, 10%: 5 out of 50 and 8 out of 80. It leaves the port worse off: 8 good accounts suspended out of 80, instead of 4. The sellers pay for it, with two days without sales (line 1). I prefer it because in the highlands the fair is the main income (line 6), and there the ones suspended by mistake drop from 10 to 5, out of 50 good ones. Against it: an account from the port sells twice as much (line 7). If we count 1 for each account from the highlands and 2 for each one from the port, rule 1 costs 10 + 2 × 4 = 18 and rule 2 costs 5 + 2 × 8 = 21. A possible cause is the network address (lines 4 and 5). I’d look at how many of the 10 accounts from the highlands flagged by mistake had only that signal. I’d change if the review took an hour.”
 
-**Rule 1.** “It evens out the first: ‘possible theft’ is worth the same in both groups, 80%. The reviewer doesn’t see the group (line 3), and with rule 2 an alert from the port is wrong 1 time in 3 and one from the highlands, 1 time in 9. It leaves the highlands worse off: 10 good accounts suspended instead of 5, where the fair is the main income (line 6). The best reason against it is that a good account there runs four times the risk it does in the port. A possible cause is the network address. I’d change if in an ordinary month both had the same share of stolen accounts (line 9): rule 2 would even out all three proportions.”
+**Rule 1.** “It evens out the first: ‘possible theft’ is worth the same in both groups, 80% of the flagged ones (40 out of 50 and 16 out of 20). The reviewer doesn’t see the group (line 3), and with rule 2 an alert is wrong for 8 of the 24 flagged in the port and 5 of the 45 in the highlands. It leaves the highlands worse off: 10 good accounts suspended out of 50, instead of 5. The sellers pay for it, with two days without sales (line 1), where the fair is the main income (line 6). The best reason against it is that a good account there runs four times the risk it does in the port: 10 out of 50 against 4 out of 80. A possible cause is the network address (lines 4 and 5). I’d look at how many of those 10 had only that signal. I’d change if in an ordinary month both groups had the same share of stolen accounts (line 9): rule 2 would even out all three proportions.”
 
 Both pass the list. “I choose rule 2 because it’s fair” doesn’t pass, and neither does “rule 1 doesn’t discriminate because it doesn’t see the group”: one doesn’t say in what, and the other confuses the lack of the information with the lack of a difference.
 

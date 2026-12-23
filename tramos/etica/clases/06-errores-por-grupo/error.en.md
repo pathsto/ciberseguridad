@@ -1,5 +1,5 @@
 ---
-original: b343619d1205
+original: 96c1470823f2
 ---
 # The tools report
 
@@ -26,7 +26,7 @@ Someone wrote this report. The tables are right. **Three of the nine statements 
 > 3. By phone, 5 out of every 6 held requests were fake.
 > 4. On the web, 3 out of every 4 held requests were fake.
 > 5. Even though the risk is the same, more real requests were held on the web: 18 against 6.
-> 6. On the web 5 fakes got through and by phone, 10: the program is better at finding them there.
+> 6. On the web 5 fakes got through and by phone, 10: the program is better at finding them on the web.
 > 7. The program doesn’t know which way each request came: having more or fewer fakes doesn’t change what a flag is worth.
 > 8. The tables show how many errors fell on each group, and they aren’t enough to tell whether someone wanted to harm one of them.
 > 9. In total, 24 real requests waited a day because of a mistake by the program: 6 by phone and 18 on the web.

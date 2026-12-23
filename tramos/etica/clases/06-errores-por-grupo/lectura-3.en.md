@@ -1,5 +1,5 @@
 ---
-original: 31bd2490e38b
+original: 4115c8bc969e
 ---
 # Which error matters and who it falls on (8 min)
 
@@ -42,7 +42,7 @@ And the lack of an intention doesn’t close the matter. If your honest notice w
 
 - Count by group and always write which total each percentage is of.
 - Two correct calculations can lead to opposite conclusions, because they look at different proportions.
-- If the base rate changes from one group to the other and the rule makes mistakes, evening out one proportion moves another apart. Say who your choice leaves worse off.
+- If the base rate changes from one group to the other and the rule finds cases and sometimes flags by mistake, the three proportions can’t all be the same. Say who your choice leaves worse off.
 - A measured difference doesn’t prove an intention, and the lack of an intention doesn’t make it acceptable.
 
 > **For reference only:** NIST SP 1270, [Towards a Standard for Identifying and Managing Bias in Artificial Intelligence](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf), page 9, “Statistical and Computational”, on errors without intention; and page 20, on measuring one thing in place of another. Kleinberg and others, [page 4](https://arxiv.org/pdf/1609.05807), on a rule that doesn’t see the group. Paraphrased; the examples are our own.

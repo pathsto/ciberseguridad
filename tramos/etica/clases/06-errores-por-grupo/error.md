@@ -23,7 +23,7 @@ Alguien escribió este informe. Las tablas están bien. **Tres de las nueve afir
 > 3. Por teléfono, 5 de cada 6 pedidos frenados eran falsos.
 > 4. Por la web, 3 de cada 4 pedidos frenados eran falsos.
 > 5. Aunque el riesgo sea el mismo, por la web hubo más pedidos reales frenados: 18 contra 6.
-> 6. Por la web se escaparon 5 falsos y por teléfono, 10: ahí el programa los encuentra mejor.
+> 6. Por la web se escaparon 5 falsos y por teléfono, 10: por la web el programa los encuentra mejor.
 > 7. El programa no sabe por dónde llegó cada pedido: que haya más o menos falsos no cambia cuánto vale una marca.
 > 8. Las tablas muestran cuántos errores le tocaron a cada grupo, y no alcanzan para saber si alguien quiso perjudicar a uno.
 > 9. En total, 24 pedidos reales esperaron un día por un error del programa: 6 por teléfono y 18 por la web.

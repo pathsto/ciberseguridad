@@ -39,7 +39,7 @@ Y que no haya intención no cierra el asunto. A quien le retuvieron un aviso hon
 
 - Contá por grupo y escribí siempre de qué total es cada porcentaje.
 - Dos cuentas correctas pueden dar conclusiones opuestas, porque miran proporciones distintas.
-- Si la tasa base cambia de un grupo a otro y la regla se equivoca, igualar una proporción separa otra. Decí a quién perjudica tu elección.
+- Si la tasa base cambia de un grupo a otro, y la regla encuentra casos y a veces marca por error, las tres proporciones no pueden quedar iguales. Decí a quién perjudica tu elección.
 - Una diferencia medida no prueba una intención, y la falta de intención no la vuelve aceptable.
 
 > **Solo consulta, en inglés:** NIST SP 1270, [Towards a Standard for Identifying and Managing Bias in Artificial Intelligence](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf), página 9, «Statistical and Computational», sobre errores sin intención; y página 20, sobre medir una cosa en lugar de otra. Kleinberg y otros, [página 4](https://arxiv.org/pdf/1609.05807), sobre una regla que no ve el grupo. Paráfrasis; los ejemplos son propios.

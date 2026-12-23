@@ -1,14 +1,14 @@
 {
-  "original": "3a3b2d683e07",
+  "original": "5c0dc5db4944",
   "preguntas": {
     "c3-1": {
-      "enunciado": "Fictional case. A program flags the public bicycles that seem to have worn brakes. A flagged one is swapped for another on the spot. One with worn brakes that isn’t flagged stays on the street. You want to know whether one neighborhood is in more danger than another. Which proportion do you compare first?",
+      "enunciado": "Fictional case. A program flags the public bicycles that seem to have worn brakes. A flagged one is swapped for another on the spot. One with worn brakes that isn’t flagged stays on the street. You want to know whether the program protects one neighborhood less well than another. Which proportion do you compare first?",
       "opciones": [
         "Of the flagged ones, how many had worn brakes",
         "Of the ones that were fine, how many were flagged by mistake",
         "Of the ones with worn brakes, how many were flagged"
       ],
-      "explicacion": "Of the ones with worn brakes, how many were flagged. The danger lies in the ones that aren’t detected, and this proportion says how many are left. Flagging too much costs little here, because there’s a replacement on the spot. The first one matters to whoever does the swaps and wants to know how far to believe the flag. None is the right one in general: what happens after the error decides."
+      "explicacion": "Of the ones with worn brakes, how many were flagged. The serious thing is a worn one going undetected, and this proportion says what share of them the program finds in each neighborhood. How many stay on the street also depends on how many there were. Flagging too much costs little here, because there’s a replacement on the spot. The first one matters to whoever does the swaps and wants to know how far to believe the flag. None is the right one in general: what happens after the error decides."
     },
     "c3-2": {
       "enunciado": "Fictional case. A program flags by mistake three times as many good accounts in one neighborhood as in another. The team shows that the program doesn’t receive the neighborhood. What follows from that?",

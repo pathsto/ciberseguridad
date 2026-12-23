@@ -1,9 +1,9 @@
 ---
-original: c5402815029c
+original: d486d02631e3
 ---
-**Help allowed:** no help. Use paper, a calculator or a spreadsheet, and the readings from this class. Write each answer before checking it.
+**Help allowed:** no help. Use paper, a calculator or a spreadsheet, and the readings from this class. In part 6 you can use a translator. Write each answer before checking it.
 
-# Two rules for the same 200 accounts (149 min)
+# Two rules for the same 200 accounts (144 min)
 
 **Fictional case.** An online fair sells wooden toys. A detector flags sellers’ accounts that look stolen. The fair tried two rules of the detector on the same 200 accounts: 100 belonging to people who live in the **highlands** and 100 to people who live in the **port**. You have to count the errors for each group and decide which rule it carries on with.
 
@@ -95,7 +95,7 @@ Before calculating, write down what share of the flagged ones you expect to be s
 
 Answer in two lines: what would the reviewers see almost every time? What happened to the difference between the groups in rule 2, and why?
 
-## 6. A real case: COMPAS (35 min)
+## 6. A real case: COMPAS (30 min)
 
 COMPAS is a program that gives each person accused of a crime a score for the risk of reoffending. Courts in the United States used it. In 2016, ProPublica, an investigative newsroom, compared the scores from a county in Florida with what happened over the following two years. It counted a **new arrest** as reoffending.
 
@@ -107,10 +107,10 @@ COMPAS is a program that gives each person accused of a crime a score for the ri
 
 With the four numbers in each table, work out the three proportions for Black people and for white people. Compare with PPV, FP rate and FN rate. If yours don’t match, check which total you divided by.
 
-**The paper.** Open [Inherent Trade-Offs in the Fair Determination of Risk Scores](https://arxiv.org/pdf/1609.05807) and read section 1 up to where 1.1 begins (pages 1 to 3). Look for:
+**The paper.** Open [Inherent Trade-Offs in the Fair Determination of Risk Scores](https://arxiv.org/pdf/1609.05807) and read two parts of section 1: the paragraph that begins “First, at various points” (page 1), and from “Providing guarantees for decision procedures” (page 2) up to where 1.1 begins (page 3). You can skip the advertising and medical examples. Look for:
 
 - what the report criticized about COMPAS and what other analyses observed;
-- the three conditions it proposes. They’re similar to your three proportions, but they aren’t the same: they look at the score, not at a yes or a no;
+- the three conditions it proposes. They’re similar to your three proportions, but they aren’t the same: they look at the score, not at a yes or a no. “Calibration” is similar to the first; “balance for the positive class”, to the second; and “balance for the negative class”, to the third. The difference: your proportions count flags; the two “balance” ones compare the average score;
 - what it proves about meeting them all at once. It mentions special cases; there are two, and section 1.2 names them: being able to predict without error, or the groups having the same base rate.
 
 Write:
@@ -134,7 +134,7 @@ The fair will carry on with only one of the two. In ten lines at most, write:
 
 There’s no expected choice. Check yours with this list:
 
-- every number is in your tables and says which total it’s out of;
+- every number comes from your tables or from a calculation you wrote down, and says which total it’s out of;
 - every reason about what happens to someone names a line on the fact sheet;
 - it says who is worse off, without “a bit” or “some”;
 - the reason in favor of the other rule is one that somebody who prefers it would sign;
