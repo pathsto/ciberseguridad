@@ -1,9 +1,9 @@
 ---
-original: eff8b79e9dda
+original: 6d1be15606e3
 ---
 # A noisy rule and four ways to silence it
 
-The practice adds up to 180 minutes in six parts. You can stop at the end of any of them: the note “To pick up later” says what to keep. If you do it in two sessions, the best break is at the end of part 3.
+The practice adds up to 190 minutes in six parts. You can stop at the end of any of them: the note “To pick up later” says what to keep. If you do it in two sessions, the best break is at the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 5: the class texts, the lab’s README, the manuals and the linked pages. It’s for looking up how something is used, not for getting the result. In part 6, **no help**. Everything is free and needs no account.
 
@@ -18,7 +18,7 @@ All the data is made up. The programs read files: none of them captures traffic 
 
 **If something fails, don’t go on to the next step.** Write down the command and the message, and look at “If something fails” in the README.
 
-## 1. The guide and the calculation (25 min)
+## 1. The guide and the calculation (35 min)
 
 1. Get the lab, if you don’t have it: `git clone --depth 1 https://github.com/pathsto/ciberseguridad`. Without `git`, on that same page, **Code** and **Download ZIP**. If you downloaded the ZIP, the first folder is called `ciberseguridad-main`. Then:
 
@@ -139,12 +139,12 @@ It’s Monday, 23 November 2026. Whoever reads the queue has a little time each 
 1. Design it with week 1. You can combine several `cambio:` lines. Besides the ones you’ve seen, there are these forms:
 
    ```text
-   cambio: ruta contiene /admin/
-   cambio: excepto respaldos ruta /admin/respaldo
-   cambio: excepto gestion desde 11:00 hasta 20:00
+   cambio: ruta contiene /precios
+   cambio: excepto gestion ruta /admin/usuarios
+   cambio: excepto ventas desde 12:00 hasta 14:00
    ```
 
-   `contiene` means contains. `ruta` in an exception is the exact path. `desde` is from and `hasta`, until; `hasta` doesn’t include that time. The rule is always applied first, then the exceptions and finally the limit.
+   These are examples of how to write it, not a suggestion. `contiene` means contains. `ruta` in an exception is the exact path. `desde` is from and `hasta`, until; `hasta` doesn’t include that time. The rule is always applied first, then the exceptions and finally the limit.
 2. Write it in `trabajo/cambio.txt`, with the reason (`motivo`), the scope (`alcance`), the review date (`revisar`), the three numbers for week 1 before and after (`antes` and `despues`), and, in `no ve` (doesn’t see), something the rule won’t see with your change. The date goes as `2027-02-01`: it has to be later than 23 November 2026 and no later than 23 May 2027. Measure it like this:
 
    ```sh
@@ -161,7 +161,7 @@ It’s Monday, 23 November 2026. Whoever reads the queue has a little time each 
 
    The translation of that last file is in output D.
 4. Also try `cambios/c-excepto.txt` with week 2. In week 1 it missed no further case. What happened now?
-5. If your change doesn’t meet the conditions, correct it and write down what showed you. If it does, look in week 2 for a new useless alert that your change lets through, or explain why there isn’t one. Then:
+5. If your change doesn’t meet the conditions, correct it and write down what showed you. From then on week 2 has also been used for choosing: meeting the conditions now isn’t a separate test. Write down which alerts you’d measure it with next. If it does, look in week 2 for a new useless alert that your change lets through, or explain why there isn’t one. Then:
 
    ```sh
    bash check.sh cambio

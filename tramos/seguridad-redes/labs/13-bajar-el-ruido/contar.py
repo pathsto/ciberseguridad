@@ -20,10 +20,10 @@ EQUIPOS = {
 }
 FORMAS = """Las formas son:
   cambio: ruta empieza /admin/
-  cambio: ruta contiene /admin/
+  cambio: ruta contiene /precios
   cambio: excepto respaldos
-  cambio: excepto respaldos ruta /admin/respaldo
-  cambio: excepto gestion desde 11:00 hasta 20:00
+  cambio: excepto gestion ruta /admin/usuarios
+  cambio: excepto ventas desde 12:00 hasta 14:00
   cambio: limite 1 cada 60
   cambio: apagar"""
 

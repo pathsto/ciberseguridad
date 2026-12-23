@@ -38,7 +38,7 @@
     },
     {
       "id": "final-4",
-      "enunciado": "Caso ficticio. Una regla avisa una vez por cada flujo hacia un destino. Ayer dio 240 avisos y hoy, 60. Nadie tocó la regla. Ayer los flujos se armaron con 30 segundos de silencio y hoy, con 10 minutos. Los paquetes y los bytes hacia ese destino son los mismos. ¿Bajó el ruido porque hubo menos actividad?",
+      "enunciado": "Caso ficticio. Una regla avisa una vez por cada flujo hacia un destino. Ayer dio 240 avisos y hoy, 60. Nadie tocó la regla. Un flujo es un renglón que resume los paquetes de una comunicación. Ayer se cerraba después de 30 segundos sin paquetes y hoy, después de 10 minutos. Los paquetes y los bytes hacia ese destino son los mismos. ¿Bajó el ruido porque hubo menos actividad?",
       "tipo": "opcion",
       "opciones": [
         "Sí: 60 avisos son la cuarta parte de 240",
@@ -46,7 +46,7 @@
         "No: con menos flujos, el sensor perdió paquetes"
       ],
       "correcta": 1,
-      "explicacion": "No. Como en la clase 8, el silencio cambia en cuántos flujos se reparten los paquetes, no cuántos son. Con un aviso por flujo, menos flujos dan menos avisos. La primera opción compara dos colas armadas con reglas distintas. La tercera inventa una pérdida que los totales desmienten: los paquetes son los mismos. Antes de decir que un ajuste funcionó, se mira si algo más cambió."
+      "explicacion": "No. Como en la clase 8, ese tiempo sin paquetes, el silencio, cambia en cuántos flujos se reparten los paquetes, no cuántos son. Con un aviso por flujo, menos flujos dan menos avisos. La primera opción compara dos colas armadas con reglas distintas. La tercera inventa una pérdida que los totales desmienten: los paquetes son los mismos. Antes de decir que un ajuste funcionó, se mira si algo más cambió."
     },
     {
       "id": "final-5",

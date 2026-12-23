@@ -173,6 +173,12 @@ ficha 1 'exceptuar a gestion entero' '5 0 2' <<< "$buena
 cambio: excepto gestion"
 dice 'semana 1: se deja de ver P3'
 ficha 1 'apagar' '0 0 5' <<< 'cambio: apagar'
+for ejemplo in 'ruta contiene /precios' 'excepto gestion ruta /admin/usuarios' 'excepto ventas desde 12:00 hasta 14:00'; do
+    ficha 1 "un ejemplo de la consigna solo: $ejemplo" '7 5 1' <<< "cambio: $ejemplo"
+    dice 'REVISAR  semana 1'
+done
+ficha 1 'los tres ejemplos juntos' '7 5 1' <<< $'cambio: ruta contiene /precios\ncambio: excepto gestion ruta /admin/usuarios\ncambio: excepto ventas desde 12:00 hasta 14:00'
+dice 'REVISAR  semana 1'
 ficha 1 'los números de antes, mal' '7 5 0' <<< "$buena"
 dice 'REVISAR  despues'
 antes='7 37 0' ficha 1 'sin contar el caso que ya se perdía' '7 5 1' <<< "$buena"

@@ -1,6 +1,6 @@
 # Una regla ruidosa y cuatro maneras de callarla
 
-La práctica suma 180 minutos en seis partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+La práctica suma 190 minutos en seis partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, el README del laboratorio, los manuales y las páginas enlazadas. Sirve para buscar cómo se usa algo, no para que te den el resultado. En la parte 6, **sin ayuda**. Todo es gratis y sin cuenta.
 
@@ -15,7 +15,7 @@ Todos los datos son inventados. Los programas leen archivos: ninguno captura tr�
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje, y mirá «Si algo falla» en el README.
 
-## 1. La guía y la cuenta (25 min)
+## 1. La guía y la cuenta (35 min)
 
 1. Conseguí el laboratorio, si no lo tenés: `git clone --depth 1 https://github.com/pathsto/ciberseguridad`. Sin `git`, en esa misma página, **Code** y **Download ZIP**. Si bajaste el ZIP, la primera carpeta se llama `ciberseguridad-main`. Después:
 
@@ -135,12 +135,12 @@ Es el lunes 23 de noviembre de 2026. Quien lee la cola tiene un rato por semana 
 1. Diseñalo con la semana 1. Podés juntar varios renglones `cambio:`. Además de los que ya viste, hay estas formas:
 
    ```text
-   cambio: ruta contiene /admin/
-   cambio: excepto respaldos ruta /admin/respaldo
-   cambio: excepto gestion desde 11:00 hasta 20:00
+   cambio: ruta contiene /precios
+   cambio: excepto gestion ruta /admin/usuarios
+   cambio: excepto ventas desde 12:00 hasta 14:00
    ```
 
-   `ruta` en una excepción es la ruta exacta. `hasta` no incluye esa hora. Siempre se aplica primero la regla, después las excepciones y al final el límite.
+   Son ejemplos de cómo se escribe, no una propuesta. `ruta` en una excepción es la ruta exacta. `hasta` no incluye esa hora. Siempre se aplica primero la regla, después las excepciones y al final el límite.
 2. Escribilo en `trabajo/cambio.txt`, con el motivo, el alcance, la fecha de revisión, los tres números de la semana 1 antes y después, y, en `no ve`, algo que la regla no va a ver con tu cambio. La fecha va como `2027-02-01`: tiene que ser posterior al 23 de noviembre de 2026 y no pasar del 23 de mayo de 2027. Medilo así:
 
    ```sh
@@ -156,7 +156,7 @@ Es el lunes 23 de noviembre de 2026. Quien lee la cola tiene un rato por semana 
    ```
 
 4. Probá también `cambios/c-excepto.txt` con la semana 2. En la semana 1 no perdía ningún caso más. ¿Qué pasó ahora?
-5. Si tu cambio no cumple, corregilo y anotá qué te lo mostró. Si cumple, buscá en la semana 2 un aviso inútil nuevo que tu cambio deje pasar, o explicá por qué no hay ninguno. Después:
+5. Si tu cambio no cumple, corregilo y anotá qué te lo mostró. Desde ahí la semana 2 también sirvió para elegir: que ahora cumpla no es una prueba aparte. Anotá con qué avisos lo medirías después. Si cumple, buscá en la semana 2 un aviso inútil nuevo que tu cambio deje pasar, o explicá por qué no hay ninguno. Después:
 
    ```sh
    bash check.sh cambio

@@ -1,5 +1,5 @@
 {
-  "original": "e8b3ca45c0cd",
+  "original": "660baa9474a3",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. Two mosaic factories use the same rule and have 10,000 connections a day. In both, the rule detects 9 out of every 10 problems and alerts on 1% of everything else. At the North factory, two out of every three alerts are useful. At the South one, one in twenty. What explains it best?",
@@ -29,13 +29,13 @@
       "explicacion": "Only H1. The 01:00 noise silences `horno` until 02:00, and H1’s only alert falls there. At 03:00 it can alert again, so the first one for H2 goes out and the second, which repeated it, is silenced. H3 is from `molino`, which keeps its own count. Anyone who answers H1 and H2 is counting silenced alerts instead of cases. Anyone who answers H1 and H3 is using a single clock for all the hosts."
     },
     "final-4": {
-      "enunciado": "Fictional case. A rule alerts once for each flow towards a destination. Yesterday it gave 240 alerts and today, 60. Nobody touched the rule. Yesterday the flows were built with 30 seconds of silence and today, with 10 minutes. The packets and bytes towards that destination are the same. Did the noise drop because there was less activity?",
+      "enunciado": "Fictional case. A rule alerts once for each flow towards a destination. Yesterday it gave 240 alerts and today, 60. Nobody touched the rule. A flow is a line that sums up the packets of one communication. Yesterday it was closed after 30 seconds without packets and today, after 10 minutes. The packets and bytes towards that destination are the same. Did the noise drop because there was less activity?",
       "opciones": [
         "Yes: 60 alerts are a quarter of 240",
         "No: it’s the same activity, spread over fewer lines",
         "No: with fewer flows, the sensor lost packets"
       ],
-      "explicacion": "No. As in class 8, the silence changes how many flows the packets are spread over, not how many packets there are. With one alert per flow, fewer flows give fewer alerts. The first option compares two queues built with different rules. The third invents a loss that the totals disprove: the packets are the same. Before saying that some tuning worked, you check whether something else changed."
+      "explicacion": "No. As in class 8, that time without packets, the silence, changes how many flows the packets are spread over, not how many packets there are. With one alert per flow, fewer flows give fewer alerts. The first option compares two queues built with different rules. The third invents a loss that the totals disprove: the packets are the same. Before saying that some tuning worked, you check whether something else changed."
     },
     "final-5": {
       "enunciado": "Fictional case. An exception says: “`10.9.1.60`, the supplier’s test host; review on 1 April”. On 1 April, the supplier has already left, and that address is now used by an AI agent’s host. Since January there’s been no problem with that address. What do you do?",

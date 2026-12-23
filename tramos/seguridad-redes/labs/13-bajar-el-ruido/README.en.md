@@ -1,5 +1,5 @@
 ---
-original: 8900862c2653
+original: 8c120350af9e
 ---
 # A noisy rule
 
@@ -39,10 +39,10 @@ bash check.sh cambio                                                 # reviews t
 ```text
 # What follows a hash sign is a comment
 cambio: ruta empieza /admin/
-cambio: ruta contiene /admin/
+cambio: ruta contiene /precios
 cambio: excepto respaldos
-cambio: excepto respaldos ruta /admin/respaldo
-cambio: excepto gestion desde 11:00 hasta 20:00
+cambio: excepto gestion ruta /admin/usuarios
+cambio: excepto ventas desde 12:00 hasta 14:00
 cambio: limite 1 cada 60
 cambio: apagar
 ```
