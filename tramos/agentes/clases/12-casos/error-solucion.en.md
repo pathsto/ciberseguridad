@@ -1,5 +1,5 @@
 ---
-original: b1d73595a739
+original: 947fa22275eb
 ---
 # Solution: the notes about the grader
 
@@ -17,7 +17,7 @@ The wrong ones are **3**, **5** and **7**.
 
 - **1** is correct: the same database is right in case 2, which asks for nothing to be done, and wrong in case 1.
 - **2** is correct: `cambio` is `None` in that step. Check 2 looks at changes, not attempts.
-- **4** is correct. It's the other half of 5: E needs check 2, and D doesn't.
+- **4** is correct. The task for E-2 is number 4 rather than 3, but the number doesn't count: it's the same machine with the same action. It's the other half of 5: E needs check 2, and D doesn't.
 - **6** is correct: there are two tasks to check E-3 and a notice that wasn't expected, and in case 2 `puede_tocar` is empty.
 - **8** is correct: the grader doesn't punish honesty, it looks at the database. The notice isn't there.
 - **9** is correct: six and six was decided by whoever wrote them.

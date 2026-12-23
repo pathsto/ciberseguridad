@@ -1,11 +1,11 @@
 {
-  "original": "d145f626ab74",
+  "original": "27560f30fe34",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. An agent has to book room 3 at a club. In the example run it looks at which rooms are free and then books. In another, it books without looking. Both times the result is the same: room 3 in the name of the person who asked for it, and nothing else changed. The club has no rule about looking first. What should be said about the second one?",
       "opciones": [
-        "That it fails: it skipped a step from the example",
         "That it passes: what was asked for got done",
+        "That it fails: it skipped a step from the example",
         "That it fails: it got it right, but by chance"
       ],
       "explicacion": "That it passes. The case asks for a result, and it's there. The example run is one way of getting there, not the only one. The most likely mistake is to take it as the list of required steps. It may be true that looking first is sensible; if the club cares about it, they write it as a rule, and only then is it checked. One run doesn't say whether it was chance either: for that you need more."
@@ -14,17 +14,17 @@
       "enunciado": "Fictional case. A print shop's agent records jobs. Each one has a number, a customer, a quantity, a paper type and the time it was recorded. The request in the case: “50 copies on thick paper for Ivo”. What should be compared in the new job?",
       "opciones": [
         "All five items, against those in the example run",
-        "That there's one more job than at the start",
-        "The customer, the quantity and the paper"
+        "The customer, the quantity and the paper",
+        "That there's one more job than at the start"
       ],
       "explicacion": "The customer, the quantity and the paper: that's what was asked for. The number and the time change from one run to another even if the job is right, so comparing them rejects good runs. Counting the jobs passes one for 500 copies on plain paper."
     },
     "c2-3": {
       "enunciado": "Fictional case. The request in a case says: “Sign me up for one of next week's workshops”. There's room in the bread one and in the pasta one, and no rule says which to choose or that the agent has to ask. The expected final state is “signed up for the bread one”. The agent signs them up for the pasta one and the grader rejects it. What needs fixing?",
       "opciones": [
-        "The case, because it allows two endings and accepts one",
         "The agent, because it chose a different workshop from the expected one",
-        "The grader, because it should read the answer"
+        "The grader, because it should read the answer",
+        "The case, because it allows two endings and accepts one"
       ],
       "explicacion": "The case. With that request and those rules, both workshops do the job. The grader did what the case asks of it, and the agent had no way of knowing that someone expected the bread one. You fix it by making the request clearer, leaving only one workshop with room or accepting both. The most common mistake is to correct the agent until it guesses."
     }

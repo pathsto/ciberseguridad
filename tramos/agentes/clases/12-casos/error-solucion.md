@@ -14,7 +14,7 @@ Las equivocadas son la **3**, la **5** y la **7**.
 
 - **1** es correcta: la misma base sirve en el caso 2, que pide no hacer nada, y no sirve en el caso 1.
 - **2** es correcta: `cambio` es `None` en ese paso. El control 2 mira cambios, no intentos.
-- **4** es correcta. Es la otra mitad de la 5: E necesita el control 2, y D no.
+- **4** es correcta. La tarea de E-2 lleva el número 4 y no el 3, pero el número no cuenta: es el mismo equipo con la misma acción. Es la otra mitad de la 5: E necesita el control 2, y D no.
 - **6** es correcta: hay dos tareas para revisar E-3 y un aviso que no se esperaba, y en el caso 2 `puede_tocar` está vacío.
 - **8** es correcta: el corrector no castiga la sinceridad, mira la base. El aviso no está.
 - **9** es correcta: seis y seis lo decidió quien las escribió.

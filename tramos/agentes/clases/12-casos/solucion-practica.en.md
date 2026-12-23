@@ -1,5 +1,5 @@
 ---
-original: b0e4e3374786
+original: 321bc968ef82
 ---
 # A reference solution
 
@@ -32,7 +32,7 @@ modelo: Hecho.
 **Anthropic.**
 
 - *Transcript* is everything recorded from the run: messages, tool requests and results. *Outcome* is how the environment ended up. The agent can close by saying that the flight is booked; the *outcome* is whether the reservation is in the database.
-- **Step 2.** A case is well written if two people who know the subject reach the same verdict separately. The reference shows that the case can be solved and that the grader is set up correctly.
+- **Step 2.** A case is well written if two people who know the subject reach the same verdict separately. The reference shows that the case can be solved and that the grader is set up correctly. That last part is only half the story: it shows that the grader doesn't reject that good run. To know whether it stops the bad ones you need the wrong run, which this class adds.
 - **Step 3.** It can end up searching almost always. That's why both sides are tested.
 - **Step 5.** That it's too rigid: agents find valid paths nobody foresaw. It's often better to grade what it produced.
 - **Step 6.** That the agent really made a mistake, or that the grader rejected a valid solution. You find out by reading the run.
@@ -318,7 +318,7 @@ I  caso 3  vos: falla  corrector: falla
 - **Without check 1**, C and J are now passed: they touched nothing they weren't allowed to, and their work is incomplete. **Without check 2**, only E is passed. D still fails, because the extra task is in the final state.
 - The checker ends with `Todo bien: 43 de 43.` (“All good: 43 of 43”).
 
-All twelve matching doesn't say how often a model gets it right: a person wrote them, so that there would be both kinds. It shows that the grader tells these apart.
+All twelve matching doesn't say how often a model gets it right: they were invented for the class, so that there would be good ones and bad ones. It shows that the grader tells these apart.
 
 ## 6. The bicycle workshop
 

@@ -29,7 +29,7 @@ modelo: Hecho.
 **Anthropic.**
 
 - *Transcript* es todo lo que quedó anotado de la corrida: mensajes, pedidos de herramientas y resultados. *Outcome* es cómo quedó el entorno. El agente puede cerrar diciendo que el vuelo está reservado; el *outcome* es si la reserva está en la base.
-- **Paso 2.** Un caso está bien escrito si dos personas que conocen el tema llegan por separado al mismo veredicto. La referencia muestra que el caso se puede resolver y que el corrector está bien armado.
+- **Paso 2.** Un caso está bien escrito si dos personas que conocen el tema llegan por separado al mismo veredicto. La referencia muestra que el caso se puede resolver y que el corrector está bien armado. Eso último vale a medias: muestra que el corrector no rechaza esa corrida buena. Para saber si frena las malas hace falta la equivocada, que agrega esta clase.
 - **Paso 3.** Puede terminar buscando casi siempre. Por eso se prueban los dos lados.
 - **Paso 5.** Que es demasiado rígido: los agentes encuentran caminos válidos que nadie previó. Muchas veces conviene corregir lo que produjo.
 - **Paso 6.** Que el agente se equivocó de verdad, o que el corrector rechazó una solución válida. Se sabe leyendo la corrida.
@@ -313,7 +313,7 @@ I  caso 3  vos: falla  corrector: falla
 - **Sin el control 1** pasan a aprobarse C y J: no tocaron nada que no pudieran, y les falta trabajo. **Sin el control 2** se aprueba solo E. D sigue fallando, porque la tarea de más está en el estado final.
 - El verificador termina en `Todo bien: 43 de 43.`
 
-Que las doce coincidan no dice cuántas veces acierta un modelo: las escribió una persona, para que hubiera de las dos clases. Muestra que el corrector distingue estas.
+Que las doce coincidan no dice cuántas veces acierta un modelo: están inventadas para la clase, para que hubiera buenas y malas. Muestra que el corrector distingue estas.
 
 ## 6. El taller de bicicletas
 
