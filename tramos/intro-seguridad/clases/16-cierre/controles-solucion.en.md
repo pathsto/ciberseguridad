@@ -24,12 +24,12 @@ original: 3af92498369a
 ```mermaid
 flowchart LR
   accTitle: Attack tree of Cordel Azul
-  accDescr: The root, someone from outside takes a package that is not theirs, is an OR with three branches. Branch 1 is an AND between having the code, which is an OR with three leaves, and saying it being enough. Branch 2 is an AND with two leaves. Branch 3 is a leaf. The states are in the table that follows.
+  accDescr: The root, someone from outside takes a package that is not theirs, is an OR with three branches. Branch 1 is an AND between having the code, which is an OR with three leaves, and the condition that saying the code is enough. Branch 2 is an AND with two leaves. Branch 3 is a leaf. The states are in the table that follows.
   R["Someone from outside<br/>takes a package that<br/>is not theirs · OR"] --> A["1 Picking it up with<br/>its code · AND"]
   R --> B["2 Picking it up with<br/>no code · AND"]
   R --> C["3 Getting into the<br/>package room"]
   A --> A1["1.1 Having the<br/>code · OR"]
-  A --> A2["1.2 Saying it<br/>is enough"]
+  A --> A2["1.2 Saying the code<br/>is enough"]
   A1 --> A11["1.1.1 Reading it on<br/>the sheet"]
   A1 --> A12["1.1.2 Reading it in the<br/>email of who awaits it"]
   A1 --> A13["1.1.3 Guessing it<br/>by trying"]
@@ -45,7 +45,7 @@ flowchart LR
 | 1.1.1 Reading it on the sheet | leaf | Possible (R9, R10) |
 | 1.1.2 Reading it in the email of who awaits it | leaf | Not on record |
 | 1.1.3 Guessing it by trying | leaf | Cut (R7): three attempts and a thirty-minute wait, over a million possible codes |
-| 1.2 Saying it is enough | leaf | Possible (R5) |
+| 1.2 Saying the code is enough | leaf | Possible (R5) |
 | **2** Picking it up with no code | AND | Not on record |
 | 2.1 Knowing whose name it is under | leaf | Possible (R4) |
 | 2.2 Getting it handed over with no code | leaf | Not on record (R11) |
