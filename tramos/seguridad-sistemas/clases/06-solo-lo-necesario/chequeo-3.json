@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. A un servicio que contesta pedidos por la red le ponen todo el disco en solo lectura, salvo su carpeta. En el mismo equipo hay un archivo con los teléfonos de los clientes, que cualquier cuenta puede leer. ¿Qué logra ese cambio con los teléfonos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el servicio no los pueda leer ni cambiar",
+        "Que el servicio no los pueda cambiar; leerlos, todavía puede",
+        "Nada: un servicio que atiende por la red necesita escribir en el disco"
+      ],
+      "correcta": 1,
+      "explicacion": "No los puede cambiar y sí leer. Solo lectura quiere decir justamente eso. Un servicio que contesta por la red y puede leer los teléfonos los puede mandar, sin escribir nada en el disco. La primera opción es la más común: suena a que quedó cerrado. La tercera parte de algo falso, y además se exceptuó su carpeta. En el planetario de la lectura faltaba `InaccessiblePaths=/srv/planetario/escuelas`, con dos pruebas: que se sigan viendo las funciones y que la sonda ya no pueda leer los teléfonos."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una unidad lleva `InaccessiblePaths=-/srv/club/socio`. La carpeta se llama `/srv/club/socios`. El servicio arranca y contesta bien. ¿Qué prueba muestra el problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Intentar leer `/srv/club/socios` con la misma unidad",
+        "Mirar que `systemctl status` diga `active (running)`",
+        "Pedirle una página al servicio y ver que contesta"
+      ],
+      "correcta": 0,
+      "explicacion": "Intentar lo que tenía que estar prohibido. El guion le dice a systemd que saltee la ruta si no existe, y con ese nombre no existe: arranca sin tapar nada y sin avisar. Las otras dos miran el lado que anda, y van a dar bien. Sin el guion, el servicio no habría arrancado y el error se habría visto enseguida. El guion sirve cuando una ruta puede faltar de verdad; conviene no ponerlo por costumbre."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. `systemd-analyze security` baja de 9,2 a 3,1 después de varios cambios. Quien los hizo quiere cerrar la tarea con ese número. ¿Qué le pedís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que siga hasta llegar a 0, y entonces sí",
+        "Nada más: bajó de alto a bajo, y eso es lo que mide",
+        "Las pruebas de lo que puede y de lo que no"
+      ],
+      "correcta": 2,
+      "explicacion": "Las pruebas de los dos lados. El programa lee la configuración: no sabe qué carpeta importa en ese equipo ni intenta abrirla. Un número bajo puede convivir con un archivo que quedó a la vista, o con un servicio que ya no contesta. Bajar es una buena señal y sirve para encontrar qué falta. Llegar a 0 no es una meta: algunas restricciones cortan cosas que el servicio usa, como la red."
+    }
+  ]
+}

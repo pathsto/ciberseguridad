@@ -276,6 +276,50 @@
       "revisado": null
     },
     {
+      "id": "debian-systemd-es",
+      "titulo": "El manual del Administrador de Debian, §9.1.1, «El sistema de inicio systemd» (edición para Debian 11)",
+      "autor": "Raphaël Hertzog y Roland Mas",
+      "url": "https://debian-handbook.info/browse/es-ES/stable/unix-services.html",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "es",
+      "por_que": "Clase 6. Leído: §9.1.1. Explica qué es una unidad y cómo se arranca, se para, se desactiva y se consulta un servicio. Una parte sigue en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "debian-systemd-en",
+      "titulo": "The Debian Administrator's Handbook, §9.1.1, «The systemd init system» (Debian 11 edition)",
+      "autor": "Raphaël Hertzog y Roland Mas",
+      "url": "https://debian-handbook.info/browse/en-US/stable/unix-services.html",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §9.1.1. Es la edición en inglés de la misma sección.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "systemctl-man",
+      "titulo": "systemctl(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: stop, enable, disable, mask, cat y list-dependencies. Separa parar un servicio de sacarlo del arranque. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "systemd-service-man",
+      "titulo": "systemd.service(5)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/systemd/systemd.service.5.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: Type=. Dice en qué momento systemd da por arrancado un servicio. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "systemd-analyze-man",
       "titulo": "systemd-analyze(1)",
       "autor": "Debian Manpages, con los autores de cada programa",

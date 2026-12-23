@@ -11,6 +11,7 @@ import sys
 ESTADO = "/var/lib/turnos"
 SRV = "/srv/vivero-quintral"
 UNA = "solo CAP_NET_BIND_SERVICE"
+COMPARTIDA = "nobody no es una cuenta propia: la usan otros servicios"
 NECESITA = {
     "leer-planillas": "no puede leer la planilla de la semana",
     "escribir-estado": f"no puede escribir en {ESTADO}",
@@ -71,8 +72,14 @@ def capabilities(d, clave):
 
 
 def de_mas(d):
-    """ReadWritePaths que abre más que la carpeta del servicio. La sonda no lo ve todo; el archivo sí."""
-    return [f"ReadWritePaths={r} abre más que {ESTADO}" for r in rutas(d, "ReadWritePaths") if not contiene(ESTADO, r)]
+    """Lo que la sonda no ve y el archivo sí: un ExecStart sin límites o un ReadWritePaths que abre de más."""
+    mal = []
+    for valor in d.get("ExecStart", []):
+        prefijo = valor[: len(valor) - len(valor.lstrip("@-:+!|"))]
+        prefijo = prefijo.replace("!!", "")  # con un kernel actual, !! no cambia nada
+        if "+" in prefijo or "!" in prefijo:
+            mal.append("ExecStart lleva + o ! adelante: systemd arranca el programa como root, sin aplicar User=")
+    return mal + [f"ReadWritePaths={r} abre más que {ESTADO}" for r in rutas(d, "ReadWritePaths") if not contiene(ESTADO, r)]
 
 
 def por_archivo(d):
@@ -83,6 +90,8 @@ def por_archivo(d):
         mal.append("ExecStart no arranca /opt/vivero-quintral/turnos.py")
     if cuenta in ("root", "0") or not (cuenta or dinamica):
         mal.append("el servicio corre como root")
+    elif cuenta == "nobody":
+        mal.append(COMPARTIDA)
 
     en_uso, techo = capabilities(d, "AmbientCapabilities"), capabilities(d, "CapabilityBoundingSet")
     if en_uso is None:
@@ -123,6 +132,9 @@ def por_archivo(d):
         else:
             mal.append(SOBRA["ver-tmp-ajeno"])
 
+    if any(not contiene(ESTADO, r) for r in rutas(d, "BindPaths")):
+        duda.append("BindPaths puede dejar escribir en otra carpeta")
+
     tapadas = rutas(d, "InaccessiblePaths")
     planilla = f"{SRV}/planillas/semana.csv"
     if any(contiene(r, planilla) for r in tapadas):
@@ -145,6 +157,8 @@ def por_sonda(texto):
     mal = [aviso for prueba, aviso in NECESITA.items() if not datos[prueba].startswith("sí")]
     if datos["cuenta"] in ("root", "0"):
         mal.append("el servicio corre como root")
+    elif datos["cuenta"] == "nobody":
+        mal.append(COMPARTIDA)
     elif datos["en"] != UNA and datos["puerto-bajo"].startswith("sí"):
         mal.append(f"tiene en uso {datos['en']}")
     if datos["techo"] != UNA:

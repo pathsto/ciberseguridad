@@ -29,7 +29,7 @@ StandardOutput=truncate:$salida
 StandardError=journal
 FIN
 # Sin User=, la cuenta de DynamicUser= sale del nombre de la unidad: se pide la misma que tiene turnos.service.
-if [[ $(systemctl show -P DynamicUser turnos.service) == yes && -z $(systemctl show -P User turnos.service) ]]; then
+if [[ $(systemctl show -P DynamicUser turnos.service) == yes ]] && ! grep -Eq '^User=[^[:space:]]' "$unidad"; then
     echo 'User=turnos' >> "$unidad"
 fi
 rm -f "$aviso"

@@ -1,0 +1,18 @@
+cuenta            root
+en uso            41 capabilities
+techo             41 capabilities
+-- lo que necesita
+leer-planillas    sí
+escribir-estado   sí
+puerto-bajo       sí
+-- lo que no necesita
+leer-shadow       sí
+escribir-etc      sí
+subir-a-root      sí
+escribir-comun    sí
+ver-tmp-ajeno     sí
+leer-pagos        sí
+-- para mirar aparte
+ver-home          sí
+leer-passwd       sí
+escribir-shm      sí

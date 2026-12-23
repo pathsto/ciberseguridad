@@ -1,0 +1,80 @@
+{
+  "id": "seguridad-sistemas/06",
+  "titulo": "Un servicio que puede solo lo que necesita",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Trabajar en la terminal de una máquina virtual con Debian, usar `sudo` y distinguir un servicio que está andando de uno que arranca con el equipo, como en la clase 13 de Arquitectura de computadoras y sistemas operativos. Sin máquina virtual, la clase trae salidas guardadas.",
+    "Decir qué puede hacer una cuenta con un archivo según sus permisos, como en la clase 9 de ese tramo.",
+    "Probar los dos lados de un permiso, como en la clase 14 de Introducción a la seguridad.",
+    "No hace falta haber escrito una unidad de systemd ni saber Python: la clase explica lo necesario."
+  ],
+  "entender": [
+    "Por qué un servicio alcanza lo que alcanza su cuenta, y no lo que su programa quiere hacer.",
+    "Por qué un sistema de archivos en solo lectura no impide leer, y qué hay que hacer con lo que un servicio no tiene que ver."
+  ],
+  "construir": {
+    "que": "La unidad de systemd de un servicio chico, con cuenta propia, una sola capability y restricciones agregadas de a una, y una tabla que muestra qué cambió con cada línea.",
+    "comprobar": "Antes de cada línea, escribí si el servicio va a contestar y qué va a dejar de poder. Después hacele un pedido y corré la sonda. Si tu tabla da por protegida la carpeta `pagos` porque pusiste `ProtectSystem=strict`, hay un error: buscá `leer-pagos` en la sonda. `sudo bash check.sh` prueba los dos lados con tu unidad."
+  },
+  "objetivos": [
+    "Decidir si un servicio hace falta, desactivarlo y comprobar que no corre ni vuelve con el equipo.",
+    "Escribir qué necesita un servicio a partir de su programa, antes de limitarlo.",
+    "Pasar un servicio de root a una cuenta propia y darle solo la capability que necesita.",
+    "Agregar restricciones de a una y probar en cada paso lo que tiene que poder y lo que no.",
+    "Explicar qué deja al alcance una unidad aunque tenga un buen puntaje."
+  ],
+  "requiere": [
+    "intro-seguridad/14",
+    "arquitectura-so/09",
+    "arquitectura-so/13"
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    { "ref": "systemd-exec-man", "grupo": "base", "para_que": "En inglés. Es la lectura de la práctica: qué hace cada restricción de la unidad y qué deja afuera." },
+    { "ref": "anssi-linux", "grupo": "base", "para_que": "En inglés. R62, al comienzo del capítulo 7, pide apagar lo que nadie justifica; R35, en §6.2, una cuenta por servicio." },
+    { "ref": "debian-systemd-es", "grupo": "base", "para_que": "En español. Qué es una unidad y cómo se arranca, se para y se desactiva un servicio. Llama «activo» a lo que `systemctl` llama `enabled`." },
+    { "ref": "debian-systemd-en", "grupo": "base", "para_que": "La misma sección, en inglés." },
+    { "ref": "systemctl-man", "grupo": "base", "para_que": "En inglés. La diferencia entre `stop`, `disable` y `mask`, y cómo ver qué unidades piden un servicio." },
+    { "ref": "systemd-service-man", "grupo": "base", "para_que": "En inglés. `Type=`: por qué `restart` puede volver sin error aunque el programa falle enseguida." },
+    { "ref": "capabilities-man", "grupo": "base", "para_que": "En inglés. En qué partes se divide el poder de root y qué permite `CAP_NET_BIND_SERVICE`." },
+    { "ref": "systemd-analyze-man", "grupo": "base", "para_que": "En inglés. Qué mide el puntaje de `security` y qué no dice de un servicio." }
+  ],
+  "decision": { "paso": "chequeo-3", "pregunta": "c3-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Dos servicios en el vivero (8 min)",
+      "texto": "Caso ficticio. En un equipo de Vivero Quintral corren dos programas de fondo, los dos sin que nadie los mire. `turnos` muestra en una página los turnos de riego: lee una planilla y anota cada consulta. Corre como root, la cuenta que puede todo. `etiquetas` mandaba etiquetas a una impresora que ya no está. ¿Qué harías con cada uno, y qué mirarías antes? Si una falla de `turnos` dejara que otra persona lo maneje, ¿hasta dónde podría llegar? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    { "id": "repaso", "tipo": "autoevaluacion", "archivo": "repaso.json", "sin_ia": true, "titulo": "Lo que ya traés (5 min)" },
+    { "id": "lectura", "tipo": "lectura", "archivo": "lectura-1.md", "titulo": "¿Hace falta este servicio? (8 min)" },
+    { "id": "chequeo-1", "tipo": "autoevaluacion", "archivo": "chequeo-1.json", "sin_ia": true, "titulo": "Apagado, ¿de verdad? (5 min)" },
+    { "id": "lectura-2", "tipo": "lectura", "archivo": "lectura-2.md", "titulo": "Una cuenta propia y un solo permiso (9 min)" },
+    { "id": "chequeo-2", "tipo": "autoevaluacion", "archivo": "chequeo-2.json", "sin_ia": true, "titulo": "Dar y limitar (5 min)" },
+    { "id": "lectura-3", "tipo": "lectura", "archivo": "lectura-3.md", "titulo": "Achicar lo que alcanza (9 min)" },
+    { "id": "chequeo-3", "tipo": "autoevaluacion", "archivo": "chequeo-3.json", "sin_ia": true, "titulo": "Lo que sigue a la vista (5 min)" },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/06-solo-lo-necesario",
+      "verifica": "labs/06-solo-lo-necesario/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "El servicio de turnos, línea por línea (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate de qué habla: de dar o de limitar, de escribir o de leer, de lo que dice un comando o de lo que hace el programa.",
+      "titulo": "La guía para servicios chicos (16 min)"
+    },
+    { "id": "final", "tipo": "autoevaluacion", "archivo": "autoevaluacion.json", "sin_ia": true, "titulo": "Casos nuevos (25 min)" },
+    { "id": "entrega", "tipo": "entrega", "plantilla": "entrega.md", "va_a": "progreso", "titulo": "Tu decisión revisada (20 min)" }
+  ]
+}

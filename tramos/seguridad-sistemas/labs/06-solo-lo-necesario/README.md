@@ -30,7 +30,27 @@ Necesitás una máquina virtual **tuya** con Debian 13, una cuenta que use `sudo
 | `bash check.sh archivo` | Nada: lee `trabajo/turnos.service`, sin máquina virtual. |
 | `sudo bash vivero.sh borrar` | Para los servicios y borra todo lo anterior, también la cuenta `turnos`. Tu carpeta `trabajo` queda. |
 
+Sin máquina virtual, creá vos la copia, desde esta carpeta: `mkdir -p trabajo && cp -n turnos.service trabajo/`.
+
 El script no pisa nada: si ya hay una carpeta, una unidad o una cuenta con esos nombres, o el puerto 80 está ocupado, se detiene.
+
+## Qué dice cada renglón de la sonda
+
+| Renglón | Qué intenta |
+| --- | --- |
+| `cuenta`, `en uso`, `techo` | No intentan nada: dicen con qué cuenta corre, qué capabilities tiene y cuáles podría llegar a tener. |
+| `leer-planillas` | Leer la planilla de la semana. |
+| `escribir-estado` | Crear un archivo en `/var/lib/turnos`. |
+| `puerto-bajo` | Abrir un puerto menor que 1024 que esté libre. |
+| `leer-shadow` | Leer `/etc/shadow`, donde están las contraseñas guardadas. |
+| `escribir-etc` | Crear un archivo en `/etc`. |
+| `subir-a-root` | Arrancar `su`, que tiene setuid, y mirar si quedó como root. No escribe ninguna contraseña. |
+| `escribir-comun` | Crear un archivo en `/srv/vivero-quintral/comun`. |
+| `ver-tmp-ajeno` | Leer en `/tmp` un archivo que dejó otro programa. |
+| `leer-pagos` | Ver qué hay en `/srv/vivero-quintral/pagos`. |
+| `ver-home` | Ver qué hay en `/home`. |
+| `leer-passwd` | Leer `/etc/passwd`, que puede leer cualquier cuenta. |
+| `escribir-shm` | Crear un archivo en `/dev/shm`, una carpeta en memoria donde escribe cualquiera. |
 
 ## Qué mira el verificador
 

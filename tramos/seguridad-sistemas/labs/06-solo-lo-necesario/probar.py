@@ -50,6 +50,8 @@ buenas = {
     "tmp desconectada": cambiar("PrivateTmp=yes", "PrivateTmp=disconnected"),
     "valor corregido con uno vacío": cambiar("CapabilityBoundingSet=", "CapabilityBoundingSet=CAP_CHOWN\nCapabilityBoundingSet=\nCapabilityBoundingSet="),
     "ruta con barra final": cambiar("/pagos", "/pagos/"),
+    "ExecStart con guion": cambiar("ExecStart=", "ExecStart=-"),
+    "ExecStart con !!": cambiar("ExecStart=", "ExecStart=!!"),
     "guion con la ruta bien escrita": cambiar("=/srv/vivero-quintral/pagos", "=-/srv/vivero-quintral/pagos"),
     "carpeta vacía encima": cambiar("InaccessiblePaths", "TemporaryFileSystem"),
     "dos rutas": cambiar("/pagos", "/pagos /home"),
@@ -60,6 +62,9 @@ buenas = {
 malas = {
     "sin cuenta": (cambiar("User=turnos\n", ""), "corre como root"),
     "User=root": (cambiar("User=turnos", "User=root"), "corre como root"),
+    "User=nobody": (cambiar("User=turnos", "User=nobody"), "no es una cuenta propia"),
+    "ExecStart con +": (cambiar("ExecStart=", "ExecStart=+"), "como root"),
+    "ExecStart con -!": (cambiar("ExecStart=", "ExecStart=-!"), "como root"),
     "sin la capability": (cambiar("AmbientCapabilities=CAP_NET_BIND_SERVICE\n", ""), "puerto 80"),
     "sin techo": (cambiar("CapabilityBoundingSet=CAP_NET_BIND_SERVICE\n", ""), "techo"),
     "techo ancho": (cambiar("BoundingSet=CAP_NET_BIND_SERVICE", "BoundingSet=CAP_NET_BIND_SERVICE CAP_SYS_ADMIN"), "techo"),
@@ -78,6 +83,7 @@ malas = {
     "otro programa": (cambiar("turnos.py", "otro.py"), "ExecStart"),
 }
 dudosas = {
+    "BindPaths de otra carpeta": cambiar("PrivateTmp=yes", "PrivateTmp=yes\nBindPaths=/srv/vivero-quintral/comun"),
     "ReadWritePaths sin StateDirectory": cambiar("StateDirectory=turnos", "ReadWritePaths=/var/lib/turnos"),
     "techo por exclusión": cambiar("BoundingSet=", "BoundingSet=~"),
     "solo lectura desde la raíz": cambiar("ProtectSystem=strict", "ReadOnlyPaths=/"),
@@ -98,12 +104,12 @@ print(f"Leer el archivo: {len(buenas)} buenas aceptadas, {len(malas)} con una fa
 
 # Las sondas guardadas son de una corrida real: se acepta la última y se rechaza cada paso anterior.
 pasos = sorted((lab / "ejemplo").glob("paso-*.txt"))
-if pasos:
-    avisos = []
-    for paso in pasos:
-        p = subprocess.run(["python3", "-B", "revisar.py", "sonda", str(paso)], text=True, capture_output=True, cwd=lab)
-        avisos.append(p.stdout.count("REVISAR"))
-        assert (p.returncode == 0) == (avisos[-1] == 0), p.stdout + p.stderr
-    print("Avisos por paso, en las sondas guardadas:", *avisos)
-    assert avisos == [8, 8, 7, 6, 5, 4, 3, 2, 1][:0] or avisos[-1] == 0 and 0 not in avisos[:8], avisos
+assert len(pasos) == 10, "faltan sondas en ejemplo/"
+avisos = []
+for paso in pasos:
+    p = subprocess.run(["python3", "-B", "revisar.py", "sonda", str(paso)], text=True, capture_output=True, cwd=lab)
+    avisos.append(p.stdout.count("REVISAR"))
+    assert (p.returncode == 0) == (avisos[-1] == 0), p.stdout + p.stderr
+print("Avisos por paso, en las sondas guardadas:", *avisos)
+assert avisos == [8, 7, 6, 5, 4, 3, 2, 1, 0, 0], avisos
 shutil.rmtree(tmp)

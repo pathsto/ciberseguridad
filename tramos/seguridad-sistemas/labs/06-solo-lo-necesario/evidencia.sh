@@ -89,9 +89,9 @@ agregar 'ProtectSystem=strict'
 paso 'ProtectSystem' 200 escribir-etc escribir-comun
 agregar 'PrivateTmp=yes'
 paso 'PrivateTmp' 200 ver-tmp-ajeno
-mostrar systemd-analyze security --no-pager turnos.service
 agregar 'InaccessiblePaths=/srv/vivero-quintral/pagos'
 paso 'InaccessiblePaths' 200 leer-pagos
+mostrar systemd-analyze security --no-pager turnos.service
 cp trabajo/turnos.service /tmp/referencia.service
 mostrar bash check.sh; bash check.sh > /dev/null || falla 'check rechazó la referencia'
 agregar 'ProtectHome=yes'
@@ -122,9 +122,12 @@ base() { printf '[Service]\nExecStart=/usr/bin/python3 /opt/vivero-quintral/turn
 aceptar() { cat > trabajo/turnos.service; aplicar 2> /dev/null < /dev/null || true; bash check.sh > /tmp/r.txt 2>&1 || { cat trabajo/turnos.service /tmp/r.txt; falla "check rechazó: $1"; }; echo "aceptada: $1"; }
 { base; printf 'User=turnos\nNoNewPrivileges=yes\nProtectSystem=strict\nReadWritePaths=/var/lib/turnos\nPrivateTmp=disconnected\nTemporaryFileSystem=/srv/vivero-quintral/pagos\n'; } | aceptar 'ReadWritePaths y TemporaryFileSystem'
 { base; printf 'User=turnos\nNoNewPrivileges=yes\nProtectSystem=strict\nStateDirectory=turnos\nPrivateTmp=yes\nTemporaryFileSystem=/srv\nBindReadOnlyPaths=/srv/vivero-quintral/planillas\n'; } | aceptar 'solo la planilla a la vista'
-userdel turnos
+systemctl stop turnos; userdel turnos || falla 'no se pudo borrar la cuenta turnos'
 { base; printf 'DynamicUser=yes\nStateDirectory=turnos\nInaccessiblePaths=/srv/vivero-quintral/pagos\n'; } | aceptar 'DynamicUser'
-bash sonda.sh; mostrar ls -ld /var/lib/turnos; mostrar getent passwd turnos
+if grep -q '^turnos:' /etc/passwd; then falla 'DynamicUser se probó con la cuenta fija'; fi
+bash sonda.sh | tee /tmp/dinamica.txt; mostrar ls -ld /var/lib/turnos
+exigir 'la sonda usa la cuenta del servicio' turnos "$(awk '/^cuenta/ {print $2}' /tmp/dinamica.txt)"
+exigir 'turnos contesta después de la sonda' 200 "$(codigo)"
 
 titulo '8. Unidades a las que les falta algo'
 bash vivero.sh borrar; rm -f trabajo/turnos.service; bash vivero.sh crear; systemctl disable --now etiquetas 2> /dev/null
@@ -148,6 +151,9 @@ sed 's/^ProtectSystem=strict/ProtectSystem=full/' /tmp/referencia.service > trab
 sed 's#^InaccessiblePaths=.*#InaccessiblePaths=/srv/vivero-quintral#' /tmp/referencia.service > trabajo/turnos.service; rechazar 'tapa todo' 'contesta 500' 2
 sed 's#^InaccessiblePaths=.*#&/octubre.csv#' /tmp/referencia.service > trabajo/turnos.service; rechazar 'tapa un archivo' 'pagos' 1
 sed 's#^StateDirectory=.*#&\nReadWritePaths=/var#' /tmp/referencia.service > trabajo/turnos.service; rechazar 'ReadWritePaths=/var' 'abre más' 1
+sed 's/^User=.*/User=nobody/' /tmp/referencia.service > trabajo/turnos.service; rechazar 'User=nobody' 'cuenta propia' 1
+sed 's/^ExecStart=/&+/' /tmp/referencia.service > trabajo/turnos.service; rechazar 'ExecStart=+' 'como root' 1
+exigir 'con + corre como root' root "$(ps -o user= -p "$(systemctl show -P MainPID turnos)")"
 cp /tmp/referencia.service trabajo/turnos.service; aplicar; systemctl start etiquetas; rechazar 'etiquetas corriendo' 'sigue corriendo' 1
 systemctl stop etiquetas; systemctl enable --quiet etiquetas; rechazar 'etiquetas habilitada' 'volver a arrancar' 1
 systemctl disable --quiet etiquetas; bash check.sh > /dev/null || falla 'check rechazó la referencia al final'
