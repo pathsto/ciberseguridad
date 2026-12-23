@@ -46,6 +46,6 @@ Completá la última antes de seguir.
 
 Si el mismo pedido viaja por HTTPS, la regla no avisa. No es porque lo haya descartado: **no lo puede leer**. El sensor ve las direcciones, los puertos y el comienzo de TLS, pero no la ruta.
 
-En la tabla de pruebas va como «no avisa», y al lado se anota otra cosa: **esta regla no contesta la pregunta para el tráfico cifrado**. Para eso hace falta mirar donde el pedido ya está descifrado, por ejemplo en el registro del propio servidor.
+En la tabla de pruebas va como «no avisa», y al lado se anota otra cosa: **esta regla no dice si alguien pidió la página por HTTPS**. Para eso hace falta mirar donde el pedido ya está descifrado, por ejemplo en el registro del propio servidor.
 
 > **Fuente:** sobre el tráfico cifrado, SP 800-94, §4.3.3.4, con la misma licencia. Cambios: síntesis en español.

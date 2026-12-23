@@ -1,5 +1,5 @@
 {
-  "original": "8f650c4a4296",
+  "original": "906d413874aa",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. At a trout farm, a rule looks for the text `/apagar` in all HTTP traffic. An alert arrives: source `10.15.2.6:80`, destination `10.15.1.12:51820`. The pump server is `10.15.2.6`. What does that alert show?",
@@ -44,12 +44,12 @@
         "The flow from the server to `10.18.1.7`, at 15:02, and its bytes",
         "The number of alerts from the rule between 15:02 and 15:10"
       ],
-      "explicacion": "The copy travels in the response, from the server to the host, and in flows that direction is another line, as in class 8. If it has about 40 MB, it’s compatible with the copy having left; if it has 500 bytes, the whole copy didn’t leave that way. The first one looks at the request, which is always small. The third one counts matches of the rule, which don’t measure how much went by. To know what was sent you need the capture or the server’s log."
+      "explicacion": "The copy travels in the response, from the server to the host, and in flows that direction is another line. If it has about 40 MB, it’s compatible with the copy having left; if it has 500 bytes, the whole copy didn’t leave that way. The first one looks at the request, which is always small. The third one counts matches of the rule, which don’t measure how much went by. To know what was sent you need the capture or the server’s log."
     },
     "final-6": {
       "enunciado": "Fictional case. A bocce club uploads the scores to the server `10.16.2.7`, with `POST /puntos`, over unencrypted HTTP. Only the office network, `10.16.1.0/24`, should do it. You want an alert when the upload comes from **anywhere else**. Write the rule, two captures that have to raise an alert and three that must not, and which part each of those three tests.",
       "respuesta_modelo": "alert http !10.16.1.0/24 any -> 10.16.2.7 any (msg:\"Puntos cargados desde otra red\"; flow:established,to_server; http.method; content:\"POST\"; http.uri; content:\"/puntos\"; startswith; sid:1000051; rev:1;)\n\nThey have to raise an alert: POST /puntos from 10.16.3.4 to port 80, and POST /puntos?cancha=2 from 10.16.3.4 to 8080, even if it gets a 403. They must not: POST /puntos from 10.16.1.4, which tests the source; GET /puntos from 10.16.3.4, which tests the method; and POST /fotos/puntos from 10.16.3.4, which tests startswith.",
-      "explicacion": "What’s new is the `!`: the source is everything **except** that network. With plain `10.16.1.0/24`, the rule would raise alerts for exactly what is permitted. Your rule may be different, with other ports or without `startswith`, if your tests show that it answers the question. Check that each capture that must not raise an alert changes a single thing. And write down what is left out: whatever travels encrypted, and someone in the office who uploads the wrong scores."
+      "explicacion": "The key is the `!`: the source is everything **except** that network. With plain `10.16.1.0/24`, the rule would raise alerts for exactly what is permitted. Your rule may be different, with other ports or without `startswith`, if your tests show that it answers the question. Check that each capture that must not raise an alert changes a single thing. And write down what is left out: whatever travels encrypted, and someone in the office who uploads the wrong scores."
     }
   }
 }

@@ -1,5 +1,5 @@
 ---
-original: b08e041331f6
+original: d5aec8f24cbe
 ---
 # One rule, eight captures and three candidates
 
@@ -48,6 +48,7 @@ The networks, the hosts and the captures are made up. Suricata reads saved files
    - Does the port number decide which protocol it is?
    - Does `<-` exist? What would you write if you were interested in what goes from the server to the client?
    - Can you change the order of the options without anything changing?
+   - How do you write “this whole network except one host”? Write it down: you’ll use it in part 6.
 4. In that page’s example rule, mark the action, the addresses, the direction, the state of the connection and the two texts it looks for. Write in one sentence which question it answers.
 
 **To pick up later:** keep your answers to points 3 and 4.
@@ -77,7 +78,7 @@ It counts on any port, with or without something after a `?`, and whatever the s
    Repeat it with the other five, changing the number.
 2. Make a table with one row per capture: source, destination and port, what is requested, where the text `/interno/respaldo` appears and **whether the answer to the question is yes**. Two have to raise an alert and four must not.
 3. For each of the four, write **what makes it different** from the request you’re looking for.
-4. One of the four is unlike the others: the rule has to stay silent, but not because you know that the answer to the question is no. Which one is it, and what would you write next to it?
+4. One of the four is unlike the others: the rule has to stay silent, because the question is about unencrypted HTTP, but the capture doesn’t let you know whether the old path was requested anyway. Which one is it, and what would you write next to it?
 
 Without a computer: **output A**.
 
@@ -94,7 +95,7 @@ Without a computer: **output A**.
    mkdir trabajo/una
    suricata -T -S trabajo/mia.rules -l trabajo/una
    suricata -r datos/captura-2.pcap -S trabajo/mia.rules -l trabajo/una
-   python3 -m json.tool --json-lines trabajo/una/eve.json | head -40
+   python3 -m json.tool --json-lines < trabajo/una/eve.json | head -40
    ```
 
    | Option | What it does |

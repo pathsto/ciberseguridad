@@ -1,5 +1,5 @@
 ---
-original: 81bc3c807ce1
+original: 0c71a8136990
 ---
 # Testing also what must not raise an alert (8 min)
 
@@ -49,6 +49,6 @@ Complete the last one before going on.
 
 If the same request travels over HTTPS, the rule raises no alert. It’s not because it ruled the request out: **it can’t read it**. The sensor sees the addresses, the ports and the start of TLS, but not the path.
 
-In the test table it goes as “no alert”, and next to it you write something else: **this rule doesn’t answer the question for encrypted traffic**. For that you have to look where the request is already decrypted, for example in the server’s own log.
+In the test table it goes as “no alert”, and next to it you write something else: **this rule doesn’t say whether someone requested the page over HTTPS**. For that you have to look where the request is already decrypted, for example in the server’s own log.
 
 > **Source:** on encrypted traffic, SP 800-94, §4.3.3.4, under the same terms. Changes: a summary in our own words.

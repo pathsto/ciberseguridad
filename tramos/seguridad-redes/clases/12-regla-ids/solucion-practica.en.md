@@ -1,5 +1,5 @@
 ---
-original: 126a71d1fb25
+original: 8bbc5ddbe9d9
 ---
 # A reference solution
 
@@ -10,6 +10,7 @@ The alerts are from Suricata 7.0.10, the one in Debian 13. If yours says somethi
 - **The port doesn’t decide the protocol.** The page says “the port does not dictate which protocol is used in the communication”. That’s why an `http` rule with port `any` finds HTTP on 8080.
 - **There’s no `<-`.** “There is no 'reverse' style direction, i.e. there is no <-.” For what goes from the server to the client you write the server on the left, and combine it with `to_client` in `flow`.
 - **The order counts.** “Rule options have a specific ordering and changing their order would change the meaning of the rule.”
+- **A whole network except one host:** `[10.0.0.0/24, !10.0.0.5]`. The brackets group and the `!` makes an exception.
 - **The example rule.** Action, `alert`. From `$HOME_NET`, any port, to `$EXTERNAL_NET`, any port, in that direction. Established connection, towards the server. It looks for `GET` in the method and `rule` in what is requested. The question: does any of our own hosts request, over HTTP and towards the outside, something that contains “rule”? `$HOME_NET` and `$EXTERNAL_NET` are names defined in the configuration.
 
 **What this doesn’t show:** that the example rule is any use on your network. It’s there to learn the format.
@@ -20,7 +21,7 @@ The alerts are from Suricata 7.0.10, the one in Debian 13. If yours says somethi
 | --- | --- | --- | --- | --- | --- |
 | 1 | Work | `pedidos:80` | `/ayuda` | In the response | No: nobody requested it |
 | 2 | Work | `pedidos:80` | `/interno/respaldo` | At the start of what is requested | **Yes** |
-| 3 | Work | `pedidos:8443` | Can’t be read | Can’t be seen | Unknown: it’s encrypted |
+| 3 | Work | `pedidos:8443` | Can’t be read | Can’t be seen | No: it isn’t unencrypted HTTP. Whether the path was requested over HTTPS is unknown |
 | 4 | Work | `archivo:80` | `/interno/respaldo` | At the start of what is requested | No: that server is the right one |
 | 5 | Work | `pedidos:8080` | `/interno/respaldo?dia=lunes` | At the start of what is requested | **Yes**, even though the reply was 404 |
 | 6 | Work | `pedidos:80` | `/buscar?texto=/interno/respaldo` | After the `?` | No: it searched for that text |
@@ -115,7 +116,7 @@ In C’s `eve.json` for 8 there isn’t a single `http` event: Suricata never go
 **Verdict:**
 
 1. **Wrong.** There are three alerts, but 1 is from the authorized computer and 5 goes to another path. Besides, 3 is missing: it wasn’t allowed and there was no alert. Among the readable requests, two pattern changes weren’t allowed: 2 and 3.
-2. **Wrong.** `allowed` says that Suricata didn’t stop the packet.
+2. **Wrong.** `allowed` says that Suricata didn’t stop the packet. And in this case only the design computer may change a pattern: request 2 came from another one.
 3. **Wrong.** The sensor receives a copy, so `drop` stops nothing. And the 200 response shows that the server answered it.
 4. **Evidence is missing.** It can’t be read. The server’s log knows.
 

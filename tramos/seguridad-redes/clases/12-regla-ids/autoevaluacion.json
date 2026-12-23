@@ -58,14 +58,14 @@
         "La cantidad de avisos de la regla entre las 15:02 y las 15:10"
       ],
       "correcta": 1,
-      "explicacion": "La copia viaja en la respuesta, del servidor al equipo, y en los flujos ese sentido es otro renglón, como en la clase 8. Si tiene unos 40 MB, es compatible con que haya salido; si tiene 500 bytes, no salió entera por ahí. La primera mira el pedido, que es chico siempre. La tercera cuenta coincidencias de la regla, que no miden cuánto pasó. Para saber qué se mandó hace falta la captura o el registro del servidor."
+      "explicacion": "La copia viaja en la respuesta, del servidor al equipo, y en los flujos ese sentido es otro renglón. Si tiene unos 40 MB, es compatible con que haya salido; si tiene 500 bytes, no salió entera por ahí. La primera mira el pedido, que es chico siempre. La tercera cuenta coincidencias de la regla, que no miden cuánto pasó. Para saber qué se mandó hace falta la captura o el registro del servidor."
     },
     {
       "id": "final-6",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Una cancha de bochas carga los puntos en el servidor `10.16.2.7`, con `POST /puntos`, por HTTP sin cifrar. Solo debería hacerlo la red de la oficina, `10.16.1.0/24`. Querés un aviso cuando la carga venga de **cualquier otro lado**. Escribí la regla, dos capturas que tengan que avisar y tres que no, y qué parte prueba cada una de esas tres.",
       "respuesta_modelo": "alert http !10.16.1.0/24 any -> 10.16.2.7 any (msg:\"Puntos cargados desde otra red\"; flow:established,to_server; http.method; content:\"POST\"; http.uri; content:\"/puntos\"; startswith; sid:1000051; rev:1;)\n\nTienen que avisar: POST /puntos desde 10.16.3.4 al puerto 80, y POST /puntos?cancha=2 desde 10.16.3.4 al 8080, aunque reciba un 403. No tienen que avisar: POST /puntos desde 10.16.1.4, que prueba el origen; GET /puntos desde 10.16.3.4, que prueba el método; y POST /fotos/puntos desde 10.16.3.4, que prueba startswith.",
-      "explicacion": "Lo nuevo es el `!`: el origen es todo **menos** esa red. Con `10.16.1.0/24` a secas, la regla avisaría justo por lo permitido. Tu regla puede ser distinta, con otros puertos o sin `startswith`, si tus pruebas muestran que contesta la pregunta. Fijate que cada captura que no avisa cambie una sola cosa. Y anotá lo que queda afuera: lo que vaya cifrado, y alguien de la oficina que cargue puntos que no son."
+      "explicacion": "La clave es el `!`: el origen es todo **menos** esa red. Con `10.16.1.0/24` a secas, la regla avisaría justo por lo permitido. Tu regla puede ser distinta, con otros puertos o sin `startswith`, si tus pruebas muestran que contesta la pregunta. Fijate que cada captura que no avisa cambie una sola cosa. Y anotá lo que queda afuera: lo que vaya cifrado, y alguien de la oficina que cargue puntos que no son."
     }
   ]
 }

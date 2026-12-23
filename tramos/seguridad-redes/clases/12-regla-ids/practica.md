@@ -45,6 +45,7 @@ Las redes, los equipos y las capturas son inventados. Suricata lee archivos guar
    - ¿El número de puerto decide qué protocolo es?
    - ¿Existe `<-`? ¿Qué escribirías si te interesara lo que va del servidor al cliente?
    - ¿Se puede cambiar el orden de las opciones sin que cambie nada?
+   - ¿Cómo se escribe «toda esta red menos un equipo»? Anotalo: lo vas a usar en la parte 6.
 4. En la regla de ejemplo de esa página, marcá la acción, las direcciones, el sentido, el estado de la conexión y los dos textos buscados. Escribí en una frase qué pregunta contesta.
 
 **Para retomar:** guardá tus respuestas de los puntos 3 y 4.
@@ -74,7 +75,7 @@ Vale por cualquier puerto, con o sin algo después de un `?`, y conteste lo que 
    Repetilo con las otras cinco, cambiando el número.
 2. Hacé una tabla con un renglón por captura: origen, destino y puerto, qué se pide, dónde aparece el texto `/interno/respaldo` y **si la pregunta se contesta que sí**. Dos tienen que dar aviso y cuatro no.
 3. Para cada una de las cuatro, escribí **qué la diferencia** del pedido que buscás.
-4. Una de las cuatro es distinta de las demás: la regla tiene que callar, pero no porque sepas que la pregunta se contesta que no. ¿Cuál es, y qué escribirías al lado?
+4. Una de las cuatro es distinta de las demás: la regla tiene que callar, porque la pregunta es por HTTP sin cifrar, pero la captura no te deja saber si igual pidieron la ruta vieja. ¿Cuál es, y qué escribirías al lado?
 
 Sin computadora: **salidas A**.
 
@@ -91,7 +92,7 @@ Sin computadora: **salidas A**.
    mkdir trabajo/una
    suricata -T -S trabajo/mia.rules -l trabajo/una
    suricata -r datos/captura-2.pcap -S trabajo/mia.rules -l trabajo/una
-   python3 -m json.tool --json-lines trabajo/una/eve.json | head -40
+   python3 -m json.tool --json-lines < trabajo/una/eve.json | head -40
    ```
 
    | Opción | Qué hace |

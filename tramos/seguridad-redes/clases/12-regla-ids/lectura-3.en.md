@@ -1,5 +1,5 @@
 ---
-original: 6fc9bec364f6
+original: 36a34ff556a8
 ---
 # Alert or block, and what no rule sees (8 min)
 
@@ -11,7 +11,7 @@ So far the rule raises an alert. If you change the first word, it does something
 | `drop` | Discard the packet and raise an alert. |
 | `reject` | Send a rejection to whoever sent the packet. |
 
-A system that also stops traffic is called an **intrusion prevention system** (IPS). And writing `drop` isn’t enough to stop it: the program has to be **inline**, in the middle of the path, so that every packet goes through it. If it receives a copy or reads a file, the original has already arrived.
+A system that also stops traffic is called an **intrusion prevention system** (IPS). And writing `drop` isn’t enough to stop it: the program has to be **inline**, in the middle of the path, so that every packet goes through it. If it receives a copy or reads a file, the original has already arrived. `reject` can try to cut a TCP connection from outside the path, but it often arrives too late.
 
 > **Reference only:** [Rules Format](https://docs.suricata.io/en/suricata-7.0.10/rules/intro.html), §8.1.1, and [Eve JSON Format](https://docs.suricata.io/en/suricata-7.0.10/output/eve/eve-json-format.html), §17.1.2.2.1, “Action field”. Paraphrase.
 
@@ -32,7 +32,7 @@ Blocking doesn’t fix an imprecise rule: it makes it more expensive. That’s w
 
 **When** the decision is made changes too. Reading a copy, Suricata may raise the alert when the server has already replied. Inline, it has to decide before letting the request through.
 
-> **Source:** the simulation mode and the risk of blocking harmless activity come from SP 800-94, §4.3.4, by Karen Scarfone and Peter Mell, NIST, public domain in the United States. Changes: a summary in our own words and our own table.
+> **Source:** the simulation mode, the risk of blocking harmless activity and the limits of cutting a connection from outside the path come from SP 800-94, §4.3.4, by Karen Scarfone and Peter Mell, NIST, public domain in the United States. Changes: a summary in our own words and our own table.
 
 ## What happened before it was watching
 

@@ -7,6 +7,7 @@ Los avisos son de Suricata 7.0.10, el de Debian 13. Si el tuyo dice otra cosa, v
 - **El puerto no decide el protocolo.** La página dice «the port does not dictate which protocol is used in the communication». Por eso una regla `http` con puerto `any` encuentra HTTP en el 8080.
 - **No existe `<-`.** «There is no 'reverse' style direction, i.e. there is no <-.» Para lo que va del servidor al cliente se escribe el servidor a la izquierda, y se combina con `to_client` en `flow`.
 - **El orden cuenta.** «Rule options have a specific ordering and changing their order would change the meaning of the rule.»
+- **Toda una red menos un equipo:** `[10.0.0.0/24, !10.0.0.5]`. Los corchetes agrupan y el `!` exceptúa.
 - **La regla de ejemplo.** Acción, `alert`. De `$HOME_NET`, cualquier puerto, a `$EXTERNAL_NET`, cualquier puerto, en ese sentido. Conexión establecida, hacia el servidor. Busca `GET` en el método y `rule` en lo que se pide. La pregunta: ¿algún equipo propio pide, por HTTP y hacia afuera, algo que contenga «rule»? `$HOME_NET` y `$EXTERNAL_NET` son nombres que se definen en la configuración.
 
 **Lo que esto no demuestra:** que la regla de ejemplo sirva en tu red. Es para aprender el formato.
@@ -17,7 +18,7 @@ Los avisos son de Suricata 7.0.10, el de Debian 13. Si el tuyo dice otra cosa, v
 | --- | --- | --- | --- | --- | --- |
 | 1 | Trabajo | `pedidos:80` | `/ayuda` | En la respuesta | No: nadie la pidió |
 | 2 | Trabajo | `pedidos:80` | `/interno/respaldo` | Al comienzo de lo pedido | **Sí** |
-| 3 | Trabajo | `pedidos:8443` | No se lee | No se ve | No se sabe: va cifrado |
+| 3 | Trabajo | `pedidos:8443` | No se lee | No se ve | No: no es HTTP sin cifrar. Si pidieron la ruta por HTTPS, no se sabe |
 | 4 | Trabajo | `archivo:80` | `/interno/respaldo` | Al comienzo de lo pedido | No: ese servidor es el correcto |
 | 5 | Trabajo | `pedidos:8080` | `/interno/respaldo?dia=lunes` | Al comienzo de lo pedido | **Sí**, aunque contestó 404 |
 | 6 | Trabajo | `pedidos:80` | `/buscar?texto=/interno/respaldo` | Después del `?` | No: buscó ese texto |
@@ -112,7 +113,7 @@ En el `eve.json` de C para la 8 no hay ni un evento `http`: Suricata no llegó a
 **Dictamen:**
 
 1. **Equivocado.** Los avisos son tres, pero el 1 es de la computadora autorizada y el 5 va a otra ruta. Además falta el 3, que no correspondía y no avisó. De los pedidos legibles, los cambios de moldes que no correspondían son dos: el 2 y el 3.
-2. **Equivocado.** `allowed` dice que Suricata no frenó el paquete.
+2. **Equivocado.** `allowed` dice que Suricata no frenó el paquete. Y según el caso solo la computadora de diseño puede cambiar un molde: el pedido 2 salió de otra.
 3. **Equivocado.** El sensor recibe una copia, así que `drop` no frena nada. Y la respuesta 200 muestra que el servidor lo contestó.
 4. **Falta evidencia.** No se puede leer. Lo sabe el registro del servidor.
 

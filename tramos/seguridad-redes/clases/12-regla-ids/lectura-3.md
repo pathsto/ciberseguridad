@@ -8,7 +8,7 @@ Hasta acá la regla avisa. Si cambiás la primera palabra, hace otra cosa:
 | `drop` | Descartar el paquete y avisar. |
 | `reject` | Mandar un rechazo al que envió el paquete. |
 
-Un sistema que además frena el tráfico se llama **sistema de prevención de intrusiones** (*intrusion prevention system*, IPS). Y para frenar no alcanza con escribir `drop`: el programa tiene que estar **en línea** (*inline*), en el medio del camino, de modo que cada paquete pase por él. Si recibe una copia o lee un archivo, el original ya llegó.
+Un sistema que además frena el tráfico se llama **sistema de prevención de intrusiones** (*intrusion prevention system*, IPS). Y para frenar no alcanza con escribir `drop`: el programa tiene que estar **en línea** (*inline*), en el medio del camino, de modo que cada paquete pase por él. Si recibe una copia o lee un archivo, el original ya llegó. `reject` puede intentar cortar una conexión TCP desde afuera del camino, pero muchas veces llega tarde.
 
 > **Solo consulta:** [Rules Format](https://docs.suricata.io/en/suricata-7.0.10/rules/intro.html), §8.1.1, y [Eve JSON Format](https://docs.suricata.io/en/suricata-7.0.10/output/eve/eve-json-format.html), §17.1.2.2.1, «Action field», en inglés. Paráfrasis.
 
@@ -29,7 +29,7 @@ Bloquear no arregla una regla imprecisa: la vuelve más cara. Por eso conviene m
 
 También cambia **cuándo** se decide. Leyendo una copia, Suricata puede avisar cuando el servidor ya contestó. En línea tiene que resolverlo antes de dejar pasar el pedido.
 
-> **Fuente:** el modo de simulación y el riesgo de bloquear actividad inofensiva salen de SP 800-94, §4.3.4, de Karen Scarfone y Peter Mell, NIST, dominio público en Estados Unidos. Cambios: síntesis en español y tabla propia.
+> **Fuente:** el modo de simulación, el riesgo de bloquear actividad inofensiva y el límite de cortar desde afuera del camino salen de SP 800-94, §4.3.4, de Karen Scarfone y Peter Mell, NIST, dominio público en Estados Unidos. Cambios: síntesis en español y tabla propia.
 
 ## Lo que pasó antes de que mirara
 
