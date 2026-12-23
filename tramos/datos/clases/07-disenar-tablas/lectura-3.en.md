@@ -1,5 +1,5 @@
 ---
-original: 2fbcaef7c858
+original: 37275cf82511
 ---
 # Joining again and counting
 
@@ -60,7 +60,7 @@ Why did it happen? In studio A there are two people and two shows. The column th
 
 ## Comparing without going by eye
 
-With five rows, reading is enough. With thousands, it isn’t. `A EXCEPT B` returns the rows of A that aren’t in B. You need two, one in each direction, and the count as well (`unida` is the joined result):
+With five rows, reading is enough. With thousands, it isn’t. `A EXCEPT B` returns the rows of A that aren’t in B. It’s best to run two, one in each direction, and count as well (`unida` is the joined result):
 
 | Check | What it finds | What escapes it |
 | --- | --- | --- |

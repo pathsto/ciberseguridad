@@ -1,5 +1,5 @@
 ---
-original: PENDIENTE
+original: e82616f41a84
 ---
 # Designing tables · local practice
 

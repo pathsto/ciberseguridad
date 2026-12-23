@@ -57,7 +57,7 @@ Están las cinco originales. La que sobra dice que Lía conduce Ronda, y es fals
 
 ## Comparar sin mirar a ojo
 
-Con cinco filas alcanza con leer. Con miles, no. `A EXCEPT B` devuelve las filas de A que no están en B. Hacen falta dos, una en cada sentido, y además la cuenta:
+Con cinco filas alcanza con leer. Con miles, no. `A EXCEPT B` devuelve las filas de A que no están en B. Conviene correr dos, una en cada sentido, y además contar:
 
 | Comprobación | Qué encuentra | Qué se le escapa |
 | --- | --- | --- |
