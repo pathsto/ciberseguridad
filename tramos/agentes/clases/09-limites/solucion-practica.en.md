@@ -1,5 +1,5 @@
 ---
-original: 38b512f6739b
+original: 0df1e4a38e9e
 ---
 # A reference solution
 
@@ -211,7 +211,7 @@ espera    cumplida   el modelo cerró         7        68     49      1      0
 - **Seconds** adds nothing with these scripts and fast tools. It's useful when the turns are few and slow, as on the slow day.
 - **Cost** doesn't add anything either while it's worth the same as 20 turns. If someone raises the cap on turns, it still holds back spending. With charges per token, it would also stop short conversations with huge texts.
 
-**What this choice leaves out.** A model that looks up each machine before creating its task needs 26 turns for the `larga` request, and with 20 it's cut. That's another legitimate path. Going up to 30 turns and 900 of cost lets it through, and also lets the ones that don't end spend more. No number solves both things: that's why the reason is written down.
+**What this choice leaves out.** A model that looks up each machine before creating its task needs 26 turns for the `larga` request, and with 20 it's cut. That's another legitimate path. It takes 258 seconds, so raising turns and cost isn't enough either: the cap of 240 seconds would cut it. Going up to 30 turns, 300 seconds and 900 of cost lets it through, and also lets the ones that don't end spend more. No number solves both things: that's why the reason is written down.
 
 **A slow day.** `larga` with `--tarda 30`:
 

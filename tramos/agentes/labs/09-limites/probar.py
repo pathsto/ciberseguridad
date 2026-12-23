@@ -125,6 +125,30 @@ def probar(sufijo, base):
     exigir(fila(tabla, "repite")[3] == "5" and fila(tabla, "espera")[1] == "cortada", f"{sufijo} nota 2")
     exigir("derivada" in correr(fin, "correr.py", "dice-listo"), f"{sufijo} nota 8")
 
+    # El otro camino legítimo de «larga»: buscar cada equipo antes de crear su tarea.
+    for topes_, sale in (("20, 8, 240, 400", "cortada vueltas 20 200 400"), ("30, 8, 240, 900", "cortada segundos 24 240 576"),
+                         ("30, 8, 300, 900", "cumplida el modelo cerró 26 258 676")):
+        exigir(correr(fin, "-c", BUSCA_ANTES.replace("ESTOS", topes_)) == sale + "\n", f"{sufijo} busca antes, con {topes_}")
+    for caso, segundo, estado in (("larga", "135", "cumplida"), ("dice-listo", "4", "derivada")):
+        texto = correr(fin, "correr.py", caso, "--aviso-en", segundo)
+        exigir(texto.startswith(f"estado:   {estado} "), f"{sufijo} aviso mientras {caso} cierra")
+
+
+BUSCA_ANTES = '''
+from agente import atender
+from guiones import CASOS, larga, pide
+from laboratorio import correr
+
+def busca_antes(vuelta):
+    if vuelta <= 24 and vuelta % 2:
+        return pide(vuelta, "buscar_equipo", equipo=f"E-{(vuelta + 1) // 2}")
+    return larga(vuelta // 2 if vuelta <= 24 else vuelta - 12)
+
+CASOS["larga"] = (busca_antes, *CASOS["larga"][1:])
+fin = correr(atender, "larga", dict(zip(("vueltas", "iguales", "segundos", "costo"), (ESTOS))))
+print(*(fin[c] for c in ("estado", "motivo", "vueltas", "segundos", "costo")))
+'''
+
 
 OTRA_FORMA = '''
 import json

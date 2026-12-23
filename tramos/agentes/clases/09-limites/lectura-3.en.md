@@ -1,5 +1,5 @@
 ---
-original: cc0293b2039d
+original: 5ac31d5bcb06
 ---
 # How it ends and what you say
 
@@ -12,7 +12,7 @@ When the program stops looping, it has to say how it ended. In this class there 
 | **Completed** (`cumplida`) | The model closed and the database shows everything that was asked for |
 | **Handed over** (`derivada`) | The model closed and something is missing: a person carries on |
 | **Cut** (`cortada`) | A cap was reached before the model closed |
-| **Stopped** (`detenida`) | Someone turned on the stop notice |
+| **Stopped** (`detenida`) | The program saw the stop notice before the model closed |
 
 The first is the most misleading. If the program writes “completed” as soon as a final answer arrives, it's enough for the model to write “Done, the task was created” for a task that doesn't exist to be listed as done. The final answer is text. What was done is looked up in the database.
 

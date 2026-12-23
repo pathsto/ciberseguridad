@@ -206,7 +206,7 @@ espera    cumplida   el modelo cerró         7        68     49      1      0
 - **Segundos** no agrega nada con estos guiones y herramientas rápidas. Sirve cuando las vueltas son pocas y lentas, como en el día lento.
 - **Costo** tampoco agrega nada mientras valga lo mismo que 20 vueltas. Si alguien sube el de vueltas, sigue frenando el gasto. Con un cobro por token, también frenaría conversaciones cortas con textos enormes.
 
-**Lo que esta elección deja afuera.** Un modelo que busca cada equipo antes de crear su tarea necesita 26 vueltas para el pedido de `larga`, y con 20 se corta. Es otro camino legítimo. Subir a 30 vueltas y 900 de costo lo deja pasar, y también deja gastar más a las que no terminan. No hay un número que resuelva las dos cosas: por eso se escribe el motivo.
+**Lo que esta elección deja afuera.** Un modelo que busca cada equipo antes de crear su tarea necesita 26 vueltas para el pedido de `larga`, y con 20 se corta. Es otro camino legítimo. Tarda 258 segundos, así que tampoco alcanza con subir las vueltas y el costo: lo cortaría el tope de 240 segundos. Subir a 30 vueltas, 300 segundos y 900 de costo lo deja pasar, y también deja gastar más a las que no terminan. No hay un número que resuelva las dos cosas: por eso se escribe el motivo.
 
 **Un día lento.** `larga` con `--tarda 30`:
 

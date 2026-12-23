@@ -139,7 +139,7 @@ El aviso va primero: si coincide con un tope, la persona tiene que ver que se le
 Los topes tienen que cortar `repite`, `alterna` y `avanza`, y dejar terminar `larga` y `espera`. Además:
 
 - una actualización de E-4 puede tardar hasta 70 segundos, y `espera` tiene que terminar también ese día. Se prueba con `--demora 70`;
-- los topes de vueltas, de segundos y de costo tienen que lograr eso cada uno por su cuenta. El de llamadas iguales solo tiene que cortar `repite` y `alterna`, y dejar terminar los otros dos. Se prueba con `--solo`, que saca los demás;
+- los topes de vueltas, de segundos y de costo tienen que lograr eso cada uno por su cuenta. El de llamadas iguales solo tiene que cortar `repite` y `alterna`, y dejar terminar los otros dos. Se prueba con `--solo`, que saca los demás. Así, si mañana alguien sube uno, los otros siguen frenando;
 - tienen que actuar antes de las 200 vueltas del laboratorio.
 
 1. Con tu tabla de la parte 3, completá esta antes de correr nada:

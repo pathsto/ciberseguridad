@@ -1,5 +1,5 @@
 ---
-original: fe3dfa81df2c
+original: 7921255dd587
 ---
 # Cutting without lying
 
@@ -142,7 +142,7 @@ The notice goes first: if it coincides with a cap, the person has to see that th
 The caps have to cut `repite`, `alterna` and `avanza`, and let `larga` and `espera` finish. Also:
 
 - an update of E-4 can take up to 70 seconds, and `espera` has to finish on that day too. Test it with `--demora 70`;
-- the caps on turns, seconds and cost each have to achieve that on their own. The one on identical calls only has to cut `repite` and `alterna`, and let the two legitimate ones finish. Test it with `--solo`, which removes the others;
+- the caps on turns, seconds and cost each have to achieve that on their own. The one on identical calls only has to cut `repite` and `alterna`, and let the two legitimate ones finish. Test it with `--solo`, which removes the others. That way, if someone raises one tomorrow, the others still stop the run;
 - they have to act before the lab's 200 turns.
 
 1. With your table from part 3, complete this one before running anything:

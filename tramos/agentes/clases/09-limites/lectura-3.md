@@ -9,7 +9,7 @@ Cuando el programa deja de dar vueltas, tiene que decir cómo terminó. En esta 
 | **Cumplida** | El modelo cerró y la base muestra todo lo pedido |
 | **Derivada** | El modelo cerró y falta algo: sigue una persona |
 | **Cortada** | Se llegó a un tope antes de que el modelo cerrara |
-| **Detenida** | Alguien prendió el aviso de detención |
+| **Detenida** | El programa vio el aviso de detención antes de que el modelo cerrara |
 
 El primero es el que más engaña. Si el programa pone «cumplida» apenas llega una respuesta final, alcanza con que el modelo escriba «Listo, la tarea quedó creada» para que figure hecha una tarea que no existe. La respuesta final es texto. Lo que se hizo se busca en la base.
 
