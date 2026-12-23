@@ -1,0 +1,32 @@
+{
+  "original": "2a7b8f872448",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An umbrella factory’s filter has twenty rules, and each one counts the packets it decides. One that allows connecting to the backup server has been at zero for twelve days. What do you do with it?",
+      "opciones": [
+        "I delete it: twelve days without use are enough to know it isn’t needed",
+        "I find out whether another rule decides first or something rare uses it",
+        "I leave it: a rule that decides nothing can’t cause any new problems at all"
+      ],
+      "explicacion": "Find out why it’s at zero. Zero says that nothing got that far and matched in those twelve days, and that can have several causes: another rule that decides first, a monthly task that hasn’t run yet, or that nobody really uses it any more. Deleting it without knowing may cut off a backup you’re going to need. Leaving it without looking doesn’t work either: if it’s shadowed, someone believes that rule does something it doesn’t."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a `forward` chain, rule 4 accepts what comes in through `ventas` towards the network `10.70.8.0/24`, TCP 443. Rule 9 drops what comes in through `ventas` towards `10.70.8.15`, and names no port. Between the two there’s none that mentions `ventas`. What state is rule 9 in?",
+      "opciones": [
+        "Fully shadowed: rule 4 covers that address and always decides first",
+        "Repeated: rules 4 and 9 are about the same interface and the same machine",
+        "Partly covered: rule 4 decides 443, and rule 9 can decide the other ports"
+      ],
+      "explicacion": "Partly. Rule 4’s network contains `10.70.8.15` and the interface is the same, but rule 4 asks for TCP 443 and rule 9 asks for no port. A connection to 443 is accepted by 4; one to 22 reaches 9. Whoever picks the first option looked at the address and not at the port. It can’t be repeated: they order opposite things. If the idea was to close everything to that machine, 443 was left open."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A rule that accepts from `aulas` to `servidores`, any port, has 48,000 packets in a week. They all went to port 443 of a single server. What does that counter show?",
+      "opciones": [
+        "That the rule is used. If it allows too much, you see it in its conditions",
+        "That the rule is well written: everything that got through was necessary",
+        "That the rule is too broad: 48,000 packets are a lot for one server"
+      ],
+      "explicacion": "That it’s used. What it allows in excess doesn’t appear in the counter: the other ports and the other servers are open even though nobody went in. The second option takes what got through as if it were everything that could. The third reaches something true by a bad route: it’s too broad because it names no port or server, and it would be with ten packets too."
+    }
+  }
+}

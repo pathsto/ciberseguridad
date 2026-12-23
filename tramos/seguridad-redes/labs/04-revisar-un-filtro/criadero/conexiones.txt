@@ -1,0 +1,8 @@
+# espera  entra por  origen  destino  protocolo  puerto  nota
+si estanques 10.58.20.11 10.58.30.20 tcp 8080 C1 IPv4, sonda a registro
+si estanques 2001:db8:58:20::11 2001:db8:58:30::20 tcp 8080 C1 IPv6, sonda a registro
+si oficina 10.58.10.10 10.58.30.20 tcp 8080 C2 IPv4, gerencia a registro
+si oficina 2001:db8:58:10::10 2001:db8:58:30::20 tcp 8080 C2 IPv6, gerencia a registro
+si estanques 10.58.20.12 10.58.30.25 tcp 9000 C3 IPv4, comedero a alarmas
+no estanques 10.58.20.12 10.58.30.20 tcp 8080 IPv4, comedero a registro
+no estanques 2001:db8:58:20::11 2001:db8:58:30::25 tcp 8080 IPv6, sonda a alarmas, puerto 8080

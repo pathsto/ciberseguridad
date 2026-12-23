@@ -1,0 +1,55 @@
+{
+  "original": "fe39c1de7fe8",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A tailor’s shop lets its agent’s host go out to any address, but only over TCP 443. “That way we close off outside DNS and everything odd,” they say. What can that host still do?",
+      "opciones": [
+        "Nothing beyond what was planned: DNS uses port 53",
+        "Use an outside DNS server over HTTPS, and upload files to any site",
+        "Use an outside DNS server over 53, if the reply comes back over 443"
+      ],
+      "explicacion": "Both things. 443 is the port of almost the whole web, and there’s also DNS inside HTTPS. Closing 53 and 853 stops the other kinds of DNS. The most likely mistake is the first option: a port number doesn’t say what’s spoken there or with whom. The destinations are missing: a list of names in a proxy and a router that forces its use."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A poster printer builds its egress list by copying the 23 destinations that appeared in a month of logs. “Nothing broke,” they say. What’s the main problem?",
+      "opciones": [
+        "A month is too little: with a year, copying the log would be right",
+        "The list is long, and the proxy will take longer to decide",
+        "It approved what was there, without knowing which task needs each one"
+      ],
+      "explicacion": "It approved what was there. If any of the 23 was a program nobody asked for or data leaving, it’s now allowed. The most likely mistake is the first option: more time helps you not forget a task, and it also collects more that doesn’t belong. You have to match each destination with a task and ask about the ones left loose. That nothing breaks is what you’d expect if everything is approved."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A wooden boatyard has a proxy with a list. Its router uses an nftables `ip` table, with a `drop` policy, that lets the agent’s host reach only the proxy and the DNS server. The boatyard also has IPv6, and no other rule. What can go out?",
+      "opciones": [
+        "Any direct request over IPv6: that table doesn’t see it",
+        "Nothing more: the `drop` policy holds for everything that crosses the router",
+        "Requests over IPv6 to the names in the proxy’s list"
+      ],
+      "explicacion": "Whatever goes directly over IPv6. As in class 14 of Data networks, an `ip` table sees only IPv4, and so does its policy. With no other rule, the router forwards IPv6 to any destination. The most likely mistake is the second option. The last one mixes the two controls: the list decides about what the proxy is asked for, and this doesn’t go through it. It’s fixed with an `inet` table or with rules for `ip6`, and it’s checked with one attempt per family."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. It’s Monday and you’re looking at the egress log of an agent’s host, in a violin workshop. On Saturday there were 400 rejections towards one unknown name. On Sunday at 04:00, an accepted request uploaded 200 MB to a file service that’s in the list. The agent doesn’t work on Sundays. What do you look at first?",
+      "opciones": [
+        "The 400 rejections: there are many more, and to an unknown name",
+        "Sunday’s upload: there something did get out",
+        "Neither: one was stopped and the other was allowed"
+      ],
+      "explicacion": "The upload. The rejections show attempts that didn’t get through that way; the 200 MB went out. The most likely mistake is the first option, because 400 draws more attention than one. The last one confuses allowed with expected: the list says where, and not whether that upload made sense on a Sunday. The rejections are looked at afterwards, and they may tell the same story. Neither of the two proves an attack."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An amateur radio club has an agent that reads messages from anyone. With them it builds a schedule at `agenda.club.example`, port 443, and it downloads maps from `mapas.example`, port 8443. The maps sometimes come from `cache7.mapas.example`, and the number changes. The host also stores the spreadsheet with the members’ home addresses, which none of those tasks uses. The router lets it reach only the proxy and the club’s DNS server, which looks outside for what it doesn’t know. Write the proxy’s list and decide what to do with the names that change. Then say how the spreadsheet could get out even with your list, two changes that aren’t the list, and which two tests you’d use to check that it came out right.",
+      "respuesta_modelo": "List: `agenda.club.example` 443, for the schedule, and `mapas.example` 8443, for the maps. For the names that change, I’d first ask the supplier whether there’s a fixed name. If there isn’t, `*.mapas.example` 8443, with the reason written down, after finding out whether anyone can publish under that domain. It’s broader and I accept it knowing that. The spreadsheet could leave through the schedule, if the account writes where a stranger reads, or in names the club’s DNS server is asked for. First change: take the spreadsheet off that host, because no task uses it. Second: have the DNS server answer it only for internal names, or have the schedule account only add appointments. Tests: `agenda.club.example:443` through the proxy has to go through, and `otro.example:443` through the proxy and a direct request to 443 have to fail. I’d change my mind if a task really needed the home addresses.",
+      "explicacion": "The key is that no destination is the main problem: there’s data on the host that doesn’t need to be there. The most likely mistake is to spend the whole answer on the list. The second is to treat the wildcard as if it could only be right or wrong: here the names really do change, and what counts is who can publish or receive something under that domain, and that the reason it was accepted is written down. The third is to forget DNS. Check your answer with four questions: does each line have its task? Did you say what the wildcard opens? Does one change take the spreadsheet away or limit the account? Does one test have to go through and another fail?"
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a watchmaker’s, the agent answers messages with a mail account that can send. The network already limits the destinations. You have to choose a single change for this week, and the biggest worry is that the customer list will reach a stranger by mail. Which one cuts off that path?",
+      "opciones": [
+        "Having the account save drafts, for a person to read and send",
+        "Writing in the agent’s instructions that the list is confidential",
+        "Replacing the mail service’s address with its name in the proxy’s list"
+      ],
+      "explicacion": "The account that can’t send. Even if a message convinces the agent, the sending waits for someone who looks at who it’s going to and what it carries. It depends on that person really looking: if they approve a hundred a day without reading, the path is back. The most likely mistake is the second option, which asks the agent to behave just when another text is asking for the opposite. The third adjusts where it can get to, and mail has to keep working."
+    }
+  }
+}

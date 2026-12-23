@@ -1,0 +1,10 @@
+# Conexiones nuevas que aceptó la regla 3 de forward, agrupadas (inventado).
+# Desde el 2027-03-09 07:40 hasta el 2027-03-18 18:00, UTC: el mismo rato que los contadores.
+# desde     hacia     protocolo puerto familia  conexiones
+cuentas     pedidos   tcp       8080   ipv4     655
+diseno      pedidos   tcp       8080   ipv6     388
+diseno      pedidos   tcp       8080   ipv4     214
+cuentas     pedidos   tcp       8080   ipv6     121
+diseno      moldes    tcp       8443   ipv6      97
+cuentas     moldes    tcp       8443   ipv4      12
+cuentas     copias    tcp       22     ipv4       3

@@ -1,0 +1,86 @@
+{
+  "original": "c08a4baec6fc",
+  "titulo": "Reviewing a filter’s rules: reason, owner and expiry date",
+  "objetivos": [
+    "Tell apart a shadowed rule, a repeated one, one that is too broad and one that is needed even though its counter is at zero, with a connection that shows it.",
+    "Rewrite a filter so that it allows only what a table asks for, over IPv4 and over IPv6, with a reason, an owner and a review date.",
+    "Reject the sources that can’t come from an interface and say what remains unseen.",
+    "Write down how to go back before loading a change, and which result would make you go back."
+  ],
+  "saber_antes": [
+    "Read nftables rules and say which one decides a packet, as in class 14 of Data networks.",
+    "Turn a permission table into rules and test them over IPv4 and over IPv6, with a control test, as in class 15 of Data networks.",
+    "Explain why an unneeded permission is a risk even if nobody uses it, as in class 14 of Introduction to security."
+  ],
+  "entender": [
+    "Why a counter at zero doesn’t prove that a rule is unnecessary, nor a high one that it’s well written.",
+    "Why changing one rule can make another, which never decided, start to decide."
+  ],
+  "construir": {
+    "que": "The review of a ten-rule filter and its corrected version: only what the table asks for, over IPv4 and over IPv6, with a reason, an owner and a date on each rule, the rejection of impossible sources and a plan for going back.",
+    "comprobar": "Run the same list of 25 connections with the earlier filter and with yours. The 11 necessary ones have to get through both times and, with yours, none of the other 14 may get through. If you only test what is forbidden, a filter that cuts everything off comes out fine too."
+  },
+  "bibliografia": {
+    "nist-firewall-politica": {
+      "para_que": "In English. §§5.2.2 and 5.5, on how rules are written and reviewed, are the reading for part 1. §4.1.1 talks about invalid sources."
+    },
+    "nft-contadores": {
+      "para_que": "In English. What a counter counts, how a rule is commented, and how a rule set is saved, checked and loaded again."
+    },
+    "nft-comentario": {
+      "para_que": "In English, C code. The maximum length of a rule’s comment."
+    },
+    "origen-falso-rfc": {
+      "para_que": "In English. §3: why a source that can’t come from that interface is rejected, and why it’s worth logging."
+    },
+    "systemd-run-vuelta": {
+      "para_que": "In English. How to leave the way back scheduled before loading a change."
+    },
+    "man-netns-filtro": {
+      "para_que": "In English. How the simulated machines in the optional part are created, used and deleted."
+    },
+    "man-veth-filtro": {
+      "para_que": "In English. The virtual cable the optional part uses to join those machines."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Let’s delete the ones at zero” (8 min)",
+      "texto": "Fictional case. A workshop’s router filters what passes between its networks with ten rules written by someone who has left. Each one counts the packets it decides. In nine days, three stayed at zero and another counted many more than the rest. Someone proposes: “Let’s delete the three at zero, keep the one that’s used most, and that’s that.” What can go wrong with each part of that proposal? What would you find out before touching anything, and where? After the change, how would you know you hadn’t cut off anything necessary? Answer without looking anything up and explain your reasoning. Also write down what would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Three zeros that don’t say the same thing (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What a counter says (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Narrowing without cutting (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What stays and what you ask (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Where it comes from and how to go back (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Before loading (5 min)"
+    },
+    "practica": {
+      "titulo": "The sail loft’s filter (185 min)"
+    },
+    "error": {
+      "titulo": "The review notes (18 min)",
+      "pista": "For each note, ask yourself which machine, which interface and which family the connection it talks about belongs to. Then, which rule really decides it."
+    },
+    "final": {
+      "titulo": "New cases (23 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

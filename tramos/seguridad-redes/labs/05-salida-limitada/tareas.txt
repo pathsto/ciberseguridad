@@ -1,0 +1,22 @@
+# CASO INVENTADO. Un taller restaura tranvías viejos. En el equipo «agente» trabaja un agente de IA
+# que lee mensajes de desconocidos. Esta es la lista completa de sus tareas.
+
+1. Leer los mensajes de los clientes y mandar presupuestos.
+   Cuándo: de lunes a sábado.  Servicio: correo.tranvias.example, puerto 443.
+
+2. Consultar el modelo que redacta los presupuestos.
+   Cuándo: de lunes a sábado.  Servicio: api.modelo.example, puerto 443.
+
+3. Bajar la lista de precios de barnices y las fotos de los colores.
+   Cuándo: lunes, miércoles y viernes.  Servicio: precios.barnices.example, puerto 8443.
+   Las fotos las baja un minuto después, de otro equipo del mismo proveedor. Falta anotar cuál.
+
+4. Actualizar los programas del equipo.
+   Cuándo: todos los días.  Servicio: paquetes.sistema.example, puerto 443.
+
+5. Bajar el índice de costos, para ajustar los precios.
+   Cuándo: el 15 de cada mes.  Servicio: indices.costos.example, puerto 443.
+
+Para todo eso, los programas salen por el proxy del taller, que atiende en 192.168.50.2, puerto 3128.
+Lo buscan por su nombre en el servidor de DNS del taller, que atiende en 192.168.50.3, puerto 53.
+Si ese servidor no sabe un nombre, lo pregunta afuera y trae la respuesta.

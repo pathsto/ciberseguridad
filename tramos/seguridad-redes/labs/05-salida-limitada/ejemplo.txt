@@ -1,0 +1,7 @@
+# Seis pedidos inventados, para probar una lista.
+proxy CONNECT correo.tranvias.example:443
+proxy CONNECT correo.tranvias.example:25
+proxy CONNECT foro.barnices.example:443
+directo UDP 192.168.50.3:53
+directo UDP 203.0.113.9:53
+directo TCP 192.0.2.30:443
