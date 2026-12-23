@@ -1,5 +1,5 @@
 {
-  "original": "9cf59da596d5",
+  "original": "e41acff6fd4e",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -40,6 +40,14 @@
     "swc-join": {
       "titulo": "Databases and SQL: Combining Data",
       "por_que": "Class 4. Read: up to the exercises. Starts from every possible combination and then filters the matching ones. It does not teach LEFT JOIN: that part is taken from the SQLite documentation."
+    },
+    "pg-join": {
+      "titulo": "PostgreSQL 17, §2.6: Joins Between Tables",
+      "por_que": "Class 4. Read: complete. A city with no match disappears from the INNER JOIN and comes back with a LEFT OUTER JOIN. It says each row on the left appears at least once."
+    },
+    "join-wiki": {
+      "titulo": "The SQL JOIN clause (in Spanish)",
+      "por_que": "Class 4, in Spanish. Read: from the sample tables to the cross join. Shows each kind of join with two small tables and its result. The diagrams with circles hide repeated rows, and one example uses a column that isn’t in its tables (IDEmpleado)."
     },
     "swc-cambios": {
       "titulo": "Databases and SQL: Creating and Modifying Data",

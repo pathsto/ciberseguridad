@@ -1,5 +1,5 @@
 ---
-original: c16e0f824434
+original: 1cf51fb84c88
 ---
 
 # Introduction to Security assessment
@@ -80,7 +80,7 @@ The threshold of 49 points out of 60 (almost 82 % of the points, close to the pi
 
 - **The project:** the threat model of an everyday system that you choose, published with its verification report. Validate it with the prompt in [`validar-proyecto.en.md`](validar-proyecto.en.md), which you paste into your assistant, or with the short checklist on that same page. Then you decide whether it is done. It is not part of the rule above.
 - **The final assessment:** 30 minutes without help with a system you have not seen. You draw its diagram, find three threats and defend which one you would deal with first. Those are questions 6 to 8 of the cases. You do them against the clock, out loud or in writing, and mark yourself with the [checklist](lista.md). If you want follow-up questions, use the [examiner](examinador.md).
-- **The challenges:** problems with no steps or hints, for practice. There is one today, [Audit a workshop's server](../desafios/01-auditar-taller/consigna.md), on classes 1 to 3. You validate them yourself too. They do not hold back “passed for you” or anything that comes next. My progress, on the site, still asks for challenge 1 to mark the stage: the rule on this page is the one that counts.
+- **The challenges:** problems with no steps or hints, for practice. There is one today, [Audit a workshop's server](../desafios/01-auditar-taller/consigna.md), on classes 1 to 3. You validate them yourself too. They do not hold back “passed for you” or anything that comes next. My progress, on the site, shows whether you marked its tests as passed, but it does not ask for that to count the stage as passed.
 
 **Cordel Azul does not count as your project.** It is class 16's prepared system and it is there for practice, but its full reference is published. The cases in this kit do not count either, for the same reason. If you do not have a system of your own, choose another one: a fictional one you make up yourself, or a disposable one that you set up for practice and can delete.
 
