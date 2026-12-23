@@ -6,6 +6,15 @@ numero=${PUERTO:-2222}
 [[ $numero =~ ^[0-9]+$ ]] && ((numero > 1023 && numero < 65536)) || aviso 'El puerto tiene que ser un número entre 1024 y 65535.'
 [[ ! $aca =~ [^A-Za-z0-9/._-] ]] || aviso "La ruta de esta carpeta tiene espacios o signos: $aca
 Copiá la carpeta del laboratorio a otro lugar, por ejemplo a tu carpeta personal, y probá de nuevo."
+# sshd no usa una lista de claves que otra cuenta pueda cambiar: mira cada carpeta, desde ahí hasta tu carpeta personal.
+subiendo=$aca
+while true; do
+    [[ -z $(find "$subiendo" -maxdepth 0 \( -perm /022 -o ! -user "$(id -u)" ! -user 0 \)) ]] ||
+        aviso "Otras cuentas pueden cambiar la carpeta $subiendo, y sshd rechazaría las claves.
+Si es tuya, corré: chmod go-w $subiendo    Si no, copiá el laboratorio a tu carpeta personal."
+    [[ $subiendo != "$HOME" && $subiendo != / ]] || break
+    subiendo=$(dirname "$subiendo")
+done
 [[ ! -e $servidor ]] || aviso 'Ya hay un servidor en trabajo/. Seguí con el próximo paso, o empezá de nuevo como dice el README.'
 ! escucha "$numero" || aviso "El puerto $numero está ocupado. Probá con otro: PUERTO=2223 bash crear.sh"
 mkdir -p "$servidor/sshd_config.d"

@@ -47,6 +47,10 @@ echo '== parte 1'
 ssh -V
 bash crear.sh
 cat $S/sshd_config
+echo '-- 10-instalacion.conf'
+cat $S/sshd_config.d/10-instalacion.conf
+echo '-- authorized_keys'
+cat $S/authorized_keys
 if bash crear.sh; then falla 'crear.sh pisó lo que había'; fi
 mostrar 0 '384 SHA256:.*ECDSA' ssh-keygen -lf $S/clave_host.pub
 ssh-keygen -q -t ecdsa -b 384 -N "$FRASE" -C renata -f trabajo/renata
@@ -103,7 +107,13 @@ echo '-- con las dos'
 mostrar 0 'Nivel del canal' "${cartel[@]}" esclusa 'echo hola'
 no_dice hola
 mostrar x 'administratively prohibited' "${cartel[@]}" "${paso[@]}"
-mostrar 0 'PTY allocation request failed' "${cartel[@]}" -tt esclusa
+mostrar 255 'PTY allocation request failed' "${cartel[@]}" -tt esclusa
+no_dice 'Nivel del canal'
+echo '-- lo mismo desde una terminal: script crea una'
+mostrar 255 'PTY allocation request failed' script -qec "${cartel[*]} -t esclusa" /dev/null
+no_dice 'Nivel del canal'
+mostrar 0 'PTY allocation request failed' script -qec "${cartel[*]} esclusa" /dev/null
+grep -q 'Nivel del canal' "$tmp/salida" || falla 'sin -t tenía que mostrar el nivel'
 echo '-- vencida ayer'
 renglon "restrict,$mandato,expiry-time=\"$(date -d yesterday +%Y%m%d)\""
 mostrar 255 'Permission denied' "${cartel[@]}" esclusa
@@ -112,6 +122,15 @@ echo '-- vence dentro de 30 días'
 dentro=$(date -d '+30 days' +%Y%m%d)
 renglon "restrict,$mandato,expiry-time=\"$dentro\""
 mostrar 0 'Nivel del canal' "${cartel[@]}" esclusa
+echo '-- la fecha se cumple con la sesión abierta'
+renglon "restrict,command=\"bash -c 'for i in 1 2 3 4 5 6 7 8 9 10; do echo sigo; sleep 1; done'\",expiry-time=\"$(date -d '+5 seconds' +%Y%m%d%H%M%S)\""
+"${cartel[@]}" esclusa > "$tmp/larga" 2>&1 < /dev/null &
+larga=$!
+sleep 7
+mostrar 255 'Permission denied' "${cartel[@]}" esclusa
+wait "$larga" || falla 'la sesión se cortó al vencer la clave'
+[[ $(grep -c sigo "$tmp/larga") == 10 ]] || falla 'la sesión no terminó'
+echo 'La sesión que estaba abierta terminó sola, con sus 10 renglones.'
 echo '-- con una opción mal escrita'
 renglon "restric,$mandato"
 mostrar 255 'Permission denied' "${cartel[@]}" esclusa
@@ -154,6 +173,9 @@ grep -q '^PasswordAuthentication yes' $S/sshd_config || falla 'no volvió sola'
 cat $S/vuelta.txt
 bash vuelta.sh 5
 sed -i 's/^PasswordAuthentication yes/PasswordAuthentication no/' $S/sshd_config $S/sshd_config.d/10-instalacion.conf
+echo '-- sshd -T antes de recargar: lee los archivos, y el servidor todavía usa lo anterior'
+[[ $(valen) == *'passwordauthentication no'* ]] || falla 'sshd -T no leyó los archivos'
+mostrar 255 'Permission denied \(publickey,password,keyboard-interactive\)' "${sola[@]}"
 bash servidor.sh recargar
 valen
 : > "$PREGUNTAS"
@@ -181,7 +203,7 @@ perdida=$(tail -n 1 trabajo/perdida.txt)
 for t in a b; do if ssh-keygen -lf trabajo/tablet-$t.pub | grep -qF "$perdida"; then mala=$t; else buena=$t; fi; done
 mostrar 0 adentro "${con[@]}" -i trabajo/tablet-$mala esclusa 'echo adentro'
 kill "$abierta"
-"${con[@]}" -i trabajo/tablet-$mala esclusa 'while sleep 1; do date +%s > '"$aca"'/trabajo/viva.txt; done' > /dev/null 2>&1 &
+"${con[@]}" -tt -i trabajo/tablet-$mala esclusa "tty > '$aca/trabajo/tty.txt'; while sleep 1; do date +%s > '$aca/trabajo/viva.txt'; done" > /dev/null 2>&1 &
 abierta=$!
 sleep 3
 grep -vF "$(cut -d' ' -f2 trabajo/tablet-$mala.pub)" $S/authorized_keys > "$tmp/sin"
@@ -191,14 +213,19 @@ mostrar 255 'Permission denied' "${con[@]}" -i trabajo/tablet-$mala esclusa 'ech
 mostrar 0 adentro "${con[@]}" -i trabajo/tablet-$buena esclusa 'echo adentro'
 viva 'con la clave ya retirada'
 echo '-- los procesos'
-ps -u "$(id -u)" -o pid,ppid,args | grep '[s]shd'
+cat trabajo/tty.txt
+ps -u "$(id -u)" -o pid,args | grep '[s]shd'
 echo '-- qué anotó el registro'
 grep -E 'Accepted|Failed' $S/registro.txt | tail -n 4
 grep -F "$perdida" $S/registro.txt | tail -n 2
 sesion=$(grep -F "$perdida" $S/registro.txt | grep Accepted | tail -n 1 | grep -oE 'port [0-9]+' | cut -d' ' -f2)
 echo "puerto del cliente: $sesion"
-kill "$abierta"
+terminal=$(sed 's|^/dev/||' trabajo/tty.txt)
+kill "$(ps -u "$(id -u)" -o pid,args | grep '[s]shd' | grep -F "@$terminal" | awk '{ print $1 }')"
+for _ in {1..20}; do kill -0 "$abierta" 2> /dev/null || break; sleep 0.25; done
+if kill -0 "$abierta" 2> /dev/null; then falla 'la sesión siguió después de cerrarla en el servidor'; fi
 abierta=
+echo 'La sesión se cerró desde el servidor.'
 revisar 0 'resuelto'
 cp $S/authorized_keys "$tmp/bueno"
 bash servidor.sh detener
@@ -262,7 +289,8 @@ ssh-keygen -q -t ecdsa -b 384 -N '' -C renata -f trabajo/renata
 cat trabajo/renata.pub >> $S/authorized_keys
 revisar 1 'renata sin frase'
 rm trabajo/renata trabajo/renata.pub
-ssh-keygen -q -t ed25519 -N "$FRASE" -C renata -f trabajo/renata
+ssh-keygen -q -N "$FRASE" -C renata -f trabajo/renata
+mostrar 0 ED25519 ssh-keygen -lf trabajo/renata.pub
 cat trabajo/renata.pub >> $S/authorized_keys
 revisar 1 'renata con el tipo que ssh-keygen elige solo'
 echo '== todo bien'

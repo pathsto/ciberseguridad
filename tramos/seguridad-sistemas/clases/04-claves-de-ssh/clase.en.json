@@ -1,0 +1,96 @@
+{
+  "original": "X",
+  "titulo": "Remote access with SSH keys",
+  "saber_antes": [
+    "Use a terminal on a virtual machine running Debian: go into a folder, edit a text file and install a package with sudo, as in Computer architecture and operating systems. Without a virtual machine, the class is done with saved output.",
+    "Read the permissions `ls -l` shows, as in class 9 of that stage.",
+    "Tell two factors from two steps and recognise least privilege, as in classes 5 and 14 of Introduction to security."
+  ],
+  "entender": [
+    "Why both sides introduce themselves in a connection, and what is checked about each one.",
+    "Why limiting, expiring and withdrawing a key are three different things, and which one doesn't cut what's already open."
+  ],
+  "construir": {
+    "que": "A practice SSH server where each key has its own scope, with no password entry, and a table of who gets in, with what and to do what.",
+    "comprobar": "Before each change, write who will be able to get in and who won't. Then test both sides with a new client and run `bash check.sh`. If you only test that whoever should get in does, a server that lets everyone through also passes."
+  },
+  "objetivos": [
+    "Check a server's fingerprint before accepting it and get in with an ECDSA P-384 key protected with a passphrase.",
+    "Predict and check what a key with `command`, `restrict` and `expiry-time` allows and rejects, together and separately.",
+    "Close password entry with a session open and a way back, and show with two tests that it's closed.",
+    "Withdraw a key by its fingerprint and close the session that was already open with it.",
+    "Decide, with a configuration and a log, who can get in, to do what, and what is left to correct."
+  ],
+  "bibliografia": {
+    "sshd-man": {
+      "para_que": "In English. “AUTHORIZED_KEYS FILE FORMAT” is the first reading of the practice: what each option on a line limits."
+    },
+    "debian-ssh-es": {
+      "para_que": "In Spanish, with parts in English. §9.2.1 is the second reading: what the passphrase is for and what to do if a key is copied."
+    },
+    "debian-ssh-en": {
+      "para_que": "The same section, in English."
+    },
+    "sshd-config-man": {
+      "para_que": "In English. The server's options, what Debian comes with and why the first value read applies."
+    },
+    "ssh-man": {
+      "para_que": "In English. “Verifying host keys” explains how the server's fingerprint is compared."
+    },
+    "ssh-keygen-man": {
+      "para_que": "In English. How to choose the type of key, which one it creates if you don't and what a good passphrase is like."
+    },
+    "openssh-poscuantica": {
+      "para_que": "In English. Why agreeing the encryption is more urgent than signing, explained by the people who make OpenSSH."
+    },
+    "openssh-notas": {
+      "para_que": "In English. In versions 10.4 and 10.6: since when OpenSSH signs with ML-DSA."
+    },
+    "nist-ir-8547": {
+      "para_que": "In English. §4.1.1, with table 2: until when NIST allows signatures such as P-384."
+    },
+    "nist-poscuantica": {
+      "para_que": "In English. Half a page: the request to speed up the change and the announcement of stricter dates."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The sign, the password and the tablet (8 min)",
+      "texto": "Fictional case. A computer operates a canal lock from a control cabin. Renata, who is in charge, gets in remotely from home, with a username and password. Today she has three things to sort out. One: on the dock there's a sign showing the water level, and to ask for it the sign gets into that computer by itself, every minute. Someone suggests giving it Renata's username and password. Two: she wants nobody else to be able to get in remotely with a password, and the cabin is two hours' drive away. Three: yesterday one of the two maintenance tablets, which also got in, was lost. What could whoever opens the sign do? How would you turn off the password without locking yourself out, and how would you know it's off? If Renata deletes the tablet's permission, is that enough? Answer without looking anything up and explain why. Also note what evidence would change your mind. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Two keys and a fingerprint (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who's at the other end? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "A key that's good for one thing only (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What stays open? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Closing the password without locking yourself out (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Is it closed? (5 min)"
+    },
+    "practica": {
+      "titulo": "Who gets into the cabin (190 min)"
+    },
+    "error": {
+      "titulo": "The guide for the sign on the other bank (18 min)",
+      "pista": "For each statement, ask yourself when each thing is checked and who checks it."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

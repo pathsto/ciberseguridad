@@ -1,0 +1,55 @@
+{
+  "original": "X",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A librarian gets into the catalogue server every day. Today `ssh` warns that the server's key has changed and stops. In the corridor people say a disk was replaced yesterday. What should they do?",
+      "opciones": [
+        "Delete the saved record and accept the new key: the disk explains it",
+        "Ask the administrator for the new fingerprint, by phone, and compare it",
+        "Get in with a password, which doesn't depend on the server's key"
+      ],
+      "explicacion": "Ask for the fingerprint by another route and compare it. A new disk can explain the change, because perhaps everything was installed again and another key was created. Someone in the middle would explain it too, and the warning is the same. The most likely mistake is the first option: a believable explanation isn't a check. The third is the worst: if there's an impostor, they receive the password."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An agent that sorts a mountaineering club's photos gets in over SSH with this line: `restrict,command=\"/srv/tarea.sh\"`. The script `tarea.sh` runs whatever comes in `SSH_ORIGINAL_COMMAND`, “to keep it flexible”. What can the agent do?",
+      "opciones": [
+        "Only what its author had written in `tarea.sh`",
+        "Nothing: `restrict` makes what it asks for be ignored",
+        "Any command that account can run"
+      ],
+      "explicacion": "Any command of that account. `sshd` does its part: it runs `tarea.sh` and nothing else. What opens the door is the script, which takes the client's request and runs it. The most likely mistake is the first option, because the line is well written. A limit is worth as much as the program left inside. `restrict` denies the terminal and forwarding, and doesn't look at that variable."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. On a theatre cooperative's server, `sshd -T` shows `passwordauthentication no` and `kbdinteractiveauthentication no`. A client that only offers a password is still asked to type it. What's the firmest explanation?",
+      "opciones": [
+        "The files changed and the server wasn't reloaded",
+        "Another configuration file says `yes` and wins",
+        "That client's key has expired, and it uses the password"
+      ],
+      "explicacion": "It wasn't reloaded. `sshd -T` reads the files as they are now; the server that's answering uses the ones it read before. If another file won, `sshd -T` would show that `yes`: that's why the second option, the most tempting one, doesn't fit what's seen. With an expired key the client could try a password, but the server only asks for it if it accepts it. You reload and test again."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. On a vivarium's server, a key has `restrict,command=\"/srv/luz.sh\"` and gets in with the account `luces`. Every account on the machine can traverse `/srv`. `ls -l` shows `-rwxr-xrwx 1 luces luces 210 Nov 30 08:00 /srv/luz.sh`. Who can change what that key does?",
+      "opciones": [
+        "Any account on that machine",
+        "Only whoever administers `authorized_keys`",
+        "The account `luces` and its group"
+      ],
+      "explicacion": "Any account on that machine. The last group of letters is `rwx`: everyone else can write to `luz.sh`, as in class 9 of Computer architecture. Whatever they write there will run with the account `luces` the next time the key is used. The most likely mistake is the second option, because the limit is in `authorized_keys`. The line says which file gets run; the permissions say who decides its contents. The group, besides, can't write."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An observatory changed all its SSH keys to ECDSA P-384 and uses Debian 13. In its report it wants to write a sentence about quantum computing. Which one is correct?",
+      "opciones": [
+        "“With the new keys, the connections and the signatures already withstand a quantum computer”",
+        "“The connections already agree the encryption with a hybrid method, and the keys will have to be changed”",
+        "“As long as the keys are P-384, what's saved from the network today will be readable”"
+      ],
+      "explicacion": "The second. In Debian 13, each connection's encryption is agreed with `mlkem768x25519-sha256`, if both sides have it. The signatures are P-384, which isn't post-quantum: it's used for now. The most likely mistake is the first option, because changing keys feels like a complete security step. The third mixes up the two jobs: the P-384 key signs, it doesn't encrypt what goes over the network."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A community radio station has its server in the mountains, three hours' drive away. People get in over SSH with the account `radio`. Today four get in: **(a)** Iris, the technician, with a password; **(b)** a sensor on the antenna, which has to send the temperature with `/srv/temperatura.sh`, with a key without options; **(c)** an agent that publishes the programmes with `/srv/publicar.sh` and will only be used in January 2027, with `command` and nothing else; **(d)** a volunteer who left the station yesterday and has a session open right now with their key. Write how each one ends up, in what order you'd make the changes from far away, with which tests you'd consider them done and what observation would make you stop.",
+      "respuesta_modelo": "(a) Iris creates a P-384 pair with a passphrase, her public key is added and only then is the password turned off. (b) `restrict,command=\"/srv/temperatura.sh\"` before the sensor's key. (c) `restrict`, which is missing, and `expiry-time=\"20270201\"`: it expires as 1 February starts. (d) Their line is deleted, found by the fingerprint, and their session is closed. Then you look at what they did and whether any key has appeared that nobody recognises. Order: first (d), who is inside now. Then Iris gets in with her key on a new connection and leaves that session open; prepares a way back; sets `PasswordAuthentication` and `KbdInteractiveAuthentication` to no; looks at `sshd -T`; reloads; tests. Tests: Iris gets in with the key on another connection; a client that only offers a password is left out without being asked for it; the sensor and the agent do their job and are refused another command and a forwarding; the volunteer's key doesn't get in. Only then is the way back cancelled. What would make me stop is Iris's key not getting in on a new connection, or `sshd -T` showing a value different from the one I wrote.",
+      "explicacion": "The key is not to mix up three things: who gets in, what they can do and what is already open. The most likely mistake is deleting the volunteer's key and calling it closed: their session carries on. The second is turning off the password before testing Iris's key, with the server three hours away. The third is giving the agent `expiry-time=\"20270131\"`: it expires at 00:00 on the 31st, and loses the last day. Writing the time is also valid, for example `202701312359`. If you left (d) for the end, think about what someone with a full terminal can do in the meantime."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "X",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A beekeeper gets into her cooperative's server for the first time. `ssh` shows a fingerprint and asks whether to carry on. A colleague sends her, by chat, the fingerprint that appeared to him last week, at that same question, and that he accepted without looking. They're the same. What does that show?",
+      "opciones": [
+        "That it's the cooperative's server",
+        "That both of them reached a server with the same key",
+        "That both of their connections are unencrypted"
+      ],
+      "explicacion": "That both of them reached a server with the same key. It rules out a different one having appeared today, and doesn't say whose it is: he accepted it without checking too. The most likely mistake is the first option, because comparing feels like having verified. You need a fingerprint that comes from the server itself: for example, read on its screen by whoever installed it. The connection is encrypted in all three cases; the doubt is with whom."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A photographer's laptop is stolen. On it is their private SSH key, protected with a long passphrase. The studio's server accepts that key. What's the best thing to do today?",
+      "opciones": [
+        "Change the key's passphrase from another computer",
+        "Nothing urgent: without the passphrase, the file is useless",
+        "Delete the public key from the server and create a new pair"
+      ],
+      "explicacion": "Delete the public key from the server and create a new pair. The passphrase buys time, because it has to be guessed. Whoever has the file can try passphrases on their own computer, without the server noticing. Changing the passphrase doesn't help: it changes the file you have, and the stolen copy keeps the old one. The Debian handbook recommends the same: disable the key on the machines where it was installed and replace it."
+    },
+    "c1-3": {
+      "enunciado": "In a connection between two machines running Debian 13, someone sees `mlkem768x25519-sha256` and an ECDSA P-384 server key. Which sentence describes the situation well?",
+      "opciones": [
+        "The connection is post-quantum hybrid when agreeing the encryption, and not when signing",
+        "The connection is post-quantum throughout: the hybrid method also covers the signatures",
+        "The connection has nothing post-quantum about it as long as the key is P-384"
+      ],
+      "explicacion": "It is when agreeing the encryption, and not when signing. They're two separate jobs. The first protects what someone saves today to decrypt later. The second shows who each side is, on the spot, and P-384 does it with a method that will have to be replaced. The second option is the most comfortable mistake: seeing a post-quantum name and taking everything as solved."
+    }
+  }
+}

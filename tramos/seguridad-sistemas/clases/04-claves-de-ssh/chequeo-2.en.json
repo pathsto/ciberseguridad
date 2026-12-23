@@ -1,0 +1,32 @@
+{
+  "original": "X",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A greenhouse gives a sensor a key with `command=\"bash /srv/guardar.sh\"` and no other option. The sensor is stolen. What can whoever has the key do?",
+      "opciones": [
+        "Run `guardar.sh` and forward ports through the server",
+        "Run `guardar.sh` and nothing else",
+        "Run any command, if they ask for it after `guardar.sh`"
+      ],
+      "explicacion": "Run `guardar.sh` and forward ports. `command` decides what gets run, and forwarding runs nothing: it asks for a corridor. The `sshd(8)` page warns about it under that same option. The most likely mistake is the second one, because the fixed command seems to close everything. The third doesn't happen: what the client asks for is ignored entirely. `restrict` is missing."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. On a server, a cleaning robot's line says `restrict` and the key, with nothing else. Whoever set it up wanted it only to be able to report that it has finished. What stays open?",
+      "opciones": [
+        "Opening a terminal like a person's",
+        "Using the server as a way through to another port",
+        "Running a single command, such as deleting a file"
+      ],
+      "explicacion": "Running a single command. `restrict` denies the terminal and forwarding, which are the other two options. It says nothing about what gets run: `ssh server 'rm datos.csv'` doesn't need a terminal. It takes `command` with the report and nothing else. If you hesitated, look at what each attempt needs: a terminal, a corridor or a command."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A key has `expiry-time=\"20270301\"`, and the server uses its local time. Until when can it be used to get in?",
+      "opciones": [
+        "Until 1 March 2027 ends, in that time zone",
+        "Until 1 March 2027 starts, in that time zone",
+        "Until 1 March 2027 starts, in UTC"
+      ],
+      "explicacion": "Until that day starts, in the server's time zone. A date without a time means 00:00, so on 1 March it no longer gets in. The most likely mistake is the first option, because in daily life “expires on the 1st” usually includes the 1st. For it to be good for that whole day, you write the time: `202703012359`. With a `Z` at the end, it counts in UTC."
+    }
+  }
+}
