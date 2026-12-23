@@ -1,5 +1,5 @@
 {
-  "original": "04bae9db821b",
+  "original": "e48a321d4b0b",
   "recursos": {
     "ss-inventario": {
       "titulo": "ss(8)",
@@ -59,7 +59,7 @@
     },
     "dhcp-seguridad-rfc": {
       "titulo": "RFC 2131: Dynamic Host Configuration Protocol",
-      "por_que": "Class 3. Read: §§3.1 and 7. Acknowledges that DHCP does not authenticate and that an unauthorized server can hand out a false configuration. Link only."
+      "por_que": "Classes 3 and 9. Read: §§3.1 and 7. Acknowledges that DHCP does not authenticate, that an unauthorized server can hand out a false configuration and that a client can pass itself off as another. Class 9 uses §7. Link only."
     },
     "arp-rfc": {
       "titulo": "RFC 826: An Ethernet Address Resolution Protocol",
@@ -119,7 +119,7 @@
     },
     "connect-rfc": {
       "titulo": "RFC 9110: HTTP Semantics",
-      "por_que": "Class 5. Read: §9.3.6. Defines CONNECT and asks for it to be limited to known ports or a list of destinations. Link only."
+      "por_que": "Classes 5 and 9. Read: for class 5, §9.3.6, which defines CONNECT and asks for it to be limited to known ports or a list of destinations; for class 9, §7.2, which explains how a server tells apart several names that share its address. Link only."
     },
     "tinyproxy-filtro": {
       "titulo": "tinyproxy.conf(5)",
@@ -183,7 +183,7 @@
     },
     "tcpdump-perdidos": {
       "titulo": "tcpdump(1)",
-      "por_que": "Class 7. Read: the counters shown when it ends. Says what “dropped by kernel” means, a sign that the capture is incomplete. Link only."
+      "por_que": "Classes 3 and 7. Read: the options `-r`, `-e`, `-n` and `-#`, and the counters shown when it ends. Says what “dropped by kernel” means, a sign that the capture is incomplete. Link only."
     },
     "flujo-rfc": {
       "titulo": "RFC 7011: Specification of the IP Flow Information Export (IPFIX) Protocol",
