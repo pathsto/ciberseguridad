@@ -1,5 +1,5 @@
 ---
-original: 172abaec66cc
+original: e3620d58cc8b
 ---
 # Two numbers to say “the usual” (8 min)
 
@@ -53,4 +53,4 @@ Sending much less is also being outside. If the loom sends 2 MB, something stopp
 
 > **Source:** the idea of building a profile from what is observed over a period and comparing against it comes from [SP 800-94](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf), §2.3.2, by Karen Scarfone and Peter Mell, NIST, public domain in the United States. Changes: summary in Spanish, with our own measures, rules and case.
 >
-> **For reference only:** Python’s [`statistics` documentation](https://docs.python.org/3/library/statistics.html#statistics.median) defines the median and says that outliers move it less than the mean.
+> **For reference only:** Python’s [`statistics` documentation](https://docs.python.org/3/library/statistics.html#statistics.median) defines the median and says that outliers, the values very far from the rest, move it less than the mean.

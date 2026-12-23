@@ -1,5 +1,5 @@
 ---
-original: ff714b3b7c6c
+original: a88306658ef1
 ---
 # Fourteen days, a day fifteen and three traps
 
@@ -34,7 +34,7 @@ The servers are `pedidos` (orders, 10.9.2.10), `archivo` (archive, 10.9.2.20), `
 
 The history goes from Tuesday 17 to Monday 30 November 2026. Day 15 is Tuesday 1 December. The files only hold the outbound direction, what each host sent, and the days are cut at midnight UTC.
 
-In the output, `fecha` is the date, `día` the day (lun, mar, mié, jue, vie, sáb, dom: Monday to Sunday), `destinos` the destinations and `horas` the hours; `mediana`, `mínimo` and `máximo` are the median, the minimum and the maximum.
+In the output, `fecha` is the date, `día` the day (lun, mar, mié, jue, vie, sáb, dom: Monday to Sunday), `destinos` the destinations and `horas` the hours; `mediana`, `mínimo` and `máximo` are the median, the minimum and the maximum. `equipo` is the host, `medida` the measure, `días` the number of days, `flujos` the flows, `prot` the protocol, `rango … a …` the range from … to …, and `--habiles` keeps only working days.
 
 ## 1. The guide and one host’s table (20 min)
 
@@ -140,7 +140,7 @@ Without Linux or macOS: do the calculation in point 1 in a spreadsheet, which ha
    python3 linea.py destinos datos/dia-15.csv oficina
    ```
 
-2. Now open the four files in `registros/`: `tareas.txt` (tasks), `copias.log` (backups), `actualizaciones.txt` (updates) and `destinos.txt` (destinations). They’re in Spanish; what each one says is in output D. For each deviation, decide whether it’s **explained**, **unwanted** or **open**, and copy the line you rely on. Make sure the explanation covers **everything** that changed.
+2. Now open the four files in `registros/`: `tareas.txt` (tasks), `copias.log` (backups), `actualizaciones.txt` (updates) and `destinos.txt` (destinations). They’re in Spanish; what each one says is in output D. For each deviation, decide whether it’s **explained**, **unwanted** or **open**, and copy the line you rely on. Make sure the explanation covers **everything** that changed. A destination missing from `destinos.txt` is a reason to find out more. To call it unwanted you also need a record that shows it wasn’t supposed to happen.
 3. **`agente`** has no baseline. What can you compare it with today? Do it:
 
    ```sh
@@ -209,7 +209,7 @@ The sensor is on the router and sees only what goes from one subnet to another o
 - Changes: on 16 November at 22:00, `deposito` moved to the same subnet as the stock server.
 - Stock server: on the 17th it received the 13:00 and 16:00 uploads from `deposito`, complete.
 - Destinations each host needs: `camara`, just one, the video recorder (10.4.2.9). `corte-2`, three.
-- The two destinations of `camara`, on the fourteen days and on the 17th, are 10.4.2.9 and 192.0.2.50.
+- The two destinations of `camara`, on the fourteen days and on the 17th, are 10.4.2.9 and 192.0.2.50, which is on the internet.
 - `corte-2` was installed on the 17th.
 
 This is the report you’re handed:

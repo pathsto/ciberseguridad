@@ -50,4 +50,4 @@ Mandar mucho menos también es quedar fuera. Si el telar manda 2 MB, algo dejó 
 
 > **Fuente:** la idea de armar un perfil con lo que se observa durante un período y comparar contra él es de [SP 800-94](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf), §2.3.2, de Karen Scarfone y Peter Mell, NIST, dominio público en Estados Unidos. Cambios: síntesis en español, medidas, reglas y caso propios.
 >
-> **Solo consulta:** la [documentación de `statistics`](https://docs.python.org/es/3/library/statistics.html#statistics.median), de Python, define la mediana y dice que los valores atípicos la mueven menos que al promedio.
+> **Solo consulta:** la [documentación de `statistics`](https://docs.python.org/es/3/library/statistics.html#statistics.median), de Python, define la mediana y dice que los valores atípicos, los que están muy lejos del resto, la mueven menos que al promedio.

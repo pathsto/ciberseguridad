@@ -56,14 +56,14 @@ Tus explicaciones pueden ser otras. Lo que importa es que el registro que elegis
 - **`oficina`.** Las actualizaciones salen los miércoles a las 18, desde una sola dirección, y el 1 de diciembre no hay ninguna anotada. Esa explicación cae, y ninguna de las doce direcciones está en `destinos.txt`. No es prueba de un ataque: una página web también puede pedir cosas a muchas direcciones. Lo que sigue es mirar qué nombres consultó `oficina` alrededor de las 14 y qué programa abrió esas conexiones.
 - **`secado`.** El apagado previsto, de 14 a 20, cubre justo las dos horas que faltan. La tabla dice qué estaba **previsto**. Para confirmar que ocurrió, se puede mirar si el filtro está cambiado o si el equipo anotó que se apagó. Si lo dejaste abierto por eso, también está bien.
 
-**`agente`** se compara con su alta: necesita tres destinos y habló con cuatro. El que sobra es `copias`, a las 13:05. `copias.log` muestra que ese servidor lo rechazó por falta de permiso. No se sabe por qué lo intentó: puede ser una configuración de más, un pedido mal entendido o un texto ajeno que el agente obedeció. Se mira el registro del agente a esa hora. Queda **abierto**.
+**`agente`** se compara con su alta: necesita tres destinos y habló con cuatro. El que sobra es `copias`, a las 13:05. `copias.log` muestra que ese servidor lo rechazó por falta de permiso. Es un intento **no deseado**: su alta no pide ese destino y el servidor no le dio permiso. La causa sigue abierta: puede ser una configuración de más, un pedido mal entendido o un texto ajeno que el agente obedeció. Se mira el registro del agente a esa hora. Si lo dejaste **abierto** porque falta la causa, también está bien.
 
 **Lo que nadie marcó.** `mostrador` manda unos 41.500 bytes todos los días, a las 06 UTC, las 3 de la mañana en el taller, a `198.51.100.77:443`. `destinos.txt` lo tiene dado de baja: es la ayuda remota de un proveedor anterior, y falta quitar el programa. Es **no deseado**. La comparación no lo mostró porque estaba en los catorce días: suma en la mediana, en los destinos y en las horas. El 1 de diciembre no cambió nada.
 
 **Las tres trampas:**
 
 1. `grabadora`: parecía el desvío más grave y era la copia mensual. Los catorce días van del 17 al 30, y nunca tocó un día 1.
-2. `mostrador`: parecía el equipo más tranquilo y tiene la única conexión que ya se sabe que sobra.
+2. `mostrador`: parecía el equipo más tranquilo y todos los días usa una conexión que está dada de baja.
 3. `agente`: no se puede decir si 4,8 MB es mucho o poco, porque llegó ese día.
 
 **El arreglo.** Una versión posible:
@@ -100,7 +100,7 @@ Las 22 de B y de C se vieron solo tres días de catorce: no son habituales, y el
 
 **`corte`:**
 
-- **Qué cambió:** mandó 1.150 MB, con una mediana de 120, a los mismos tres destinos y en las horas de siempre.
+- **Qué cambió:** mandó 1.150 MB, con una mediana de 120, a tres destinos, la cantidad de siempre, y en las horas de siempre.
 - **Qué hay que descartar:** que se haya vuelto a mandar el catálogo, o una parte.
 - **Qué registro lo hace:** los flujos del 17 separados por destino. Si lo que sobra fue a la imprenta, sigue el registro de la imprenta o del programa que manda el catálogo. Si fue a otro destino, esa explicación cae.
 

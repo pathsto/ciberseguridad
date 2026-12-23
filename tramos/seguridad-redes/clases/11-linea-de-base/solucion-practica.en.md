@@ -1,5 +1,5 @@
 ---
-original: 38752f4db6c1
+original: 35a5d00d647d
 ---
 # A reference solution
 
@@ -59,14 +59,14 @@ Your explanations may be others. What matters is that the record you chose can c
 - **`oficina`.** Updates run on Wednesdays at 18, from a single address, and none is noted down for 1 December. That explanation falls, and none of the twelve addresses is in `destinos.txt`. It isn’t proof of an attack: a web page can also request things from many addresses. What comes next is to look at which names `oficina` looked up around 14 and which program opened those connections.
 - **`secado`.** The planned switch-off, from 14 to 20, covers exactly the two missing hours. The table says what was **planned**. To confirm that it happened, you can look at whether the filter has been changed or whether the host noted that it was switched off. If you left it open because of that, that’s fine too.
 
-**`agente`** is compared with its registration: it needs three destinations and talked to four. The extra one is `copias`, at 13:05. `copias.log` shows that the server rejected it for lack of permission. It isn’t known why it tried: it may be an extra setting, a misunderstood request or someone else’s text that the agent obeyed. You look at the agent’s record at that time. It stays **open**.
+**`agente`** is compared with its registration: it needs three destinations and talked to four. The extra one is `copias`, at 13:05. `copias.log` shows that the server rejected it for lack of permission. It’s an **unwanted** attempt: its registration doesn’t ask for that destination and the server gave it no permission. The cause is still open: it may be an extra setting, a misunderstood request or someone else’s text that the agent obeyed. You look at the agent’s record at that time. If you left it **open** because the cause is missing, that’s fine too.
 
 **What nobody marked.** `mostrador` sends around 41,500 bytes every day, at 06 UTC, 3 in the morning at the workshop, to `198.51.100.77:443`. `destinos.txt` has it as retired: it’s the remote support of a previous supplier, and the program still has to be removed. It’s **unwanted**. The comparison didn’t show it because it was there on all fourteen days: it adds to the median, the destinations and the hours. On 1 December nothing changed.
 
 **The three traps:**
 
 1. `grabadora`: it looked like the most serious deviation and it was the monthly backup. The fourteen days go from the 17th to the 30th, and never included a day 1.
-2. `mostrador`: it looked like the calmest host and it has the only connection already known to be unnecessary.
+2. `mostrador`: it looked like the calmest host and every day it uses a connection that has been retired.
 3. `agente`: you can’t say whether 4.8 MB is a lot or a little, because it arrived that day.
 
 **The fix.** One possible version:
@@ -103,7 +103,7 @@ Hour 22 for B and C was seen on only three days out of fourteen: it isn’t usua
 
 **`corte`:**
 
-- **What changed:** it sent 1,150 MB, with a median of 120, to the same three destinations and at the usual hours.
+- **What changed:** it sent 1,150 MB, with a median of 120, to three destinations, the usual number, and at the usual hours.
 - **What has to be ruled out:** that the catalogue, or part of it, was sent again.
 - **Which record does it:** the flows of the 17th separated by destination. If the extra went to the print shop, next comes the record of the print shop or of the program that sends the catalogue. If it went to another destination, that explanation falls.
 

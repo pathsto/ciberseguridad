@@ -135,7 +135,7 @@ Sin Linux ni macOS: hacé la cuenta del punto 1 en una planilla de cálculo, que
    python3 linea.py destinos datos/dia-15.csv oficina
    ```
 
-2. Ahora abrí los cuatro archivos de `registros/`: `tareas.txt`, `copias.log`, `actualizaciones.txt` y `destinos.txt`. Para cada desvío, decidí si queda **explicado**, **no deseado** o **abierto**, y copiá la línea en la que te apoyás. Fijate que la explicación cubra **todo** lo que cambió.
+2. Ahora abrí los cuatro archivos de `registros/`: `tareas.txt`, `copias.log`, `actualizaciones.txt` y `destinos.txt`. Para cada desvío, decidí si queda **explicado**, **no deseado** o **abierto**, y copiá la línea en la que te apoyás. Fijate que la explicación cubra **todo** lo que cambió. Que un destino falte en `destinos.txt` es motivo para averiguar. Para llamarlo no deseado hace falta, además, un registro que muestre que no tenía que pasar.
 3. **`agente`** no tiene línea. ¿Con qué lo podés comparar hoy? Hacelo:
 
    ```sh
@@ -204,7 +204,7 @@ El sensor está en el router y ve solo lo que pasa de una subred a otra o a inte
 - Cambios: el 16 de noviembre a las 22:00, `deposito` pasó a la misma subred que el servidor de existencias.
 - Servidor de existencias: el 17 recibió de `deposito` las cargas de las 13:00 y las 16:00, completas.
 - Destinos que necesita cada equipo: `camara`, uno solo, el grabador de video (10.4.2.9). `corte-2`, tres.
-- Los dos destinos de `camara`, en los catorce días y el 17, son 10.4.2.9 y 192.0.2.50.
+- Los dos destinos de `camara`, en los catorce días y el 17, son 10.4.2.9 y 192.0.2.50, que es de internet.
 - `corte-2` se instaló el 17.
 
 Este es el informe que te pasan:
