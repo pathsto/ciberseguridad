@@ -1,5 +1,5 @@
 {
-  "original": "3298e33bd98b",
+  "original": "ad7afe98c141",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A program reads its memory addresses 1234 and 1278. One diagram, made with pages of 100 places, shows them on the same page. Another, with pages of 50, shows them on different pages. Both number the pages starting from address 0. Who got it wrong?",
@@ -20,13 +20,13 @@
       "explicacion": "The owner went from `rw-` to `r--` and the group, from `r--` to `rw-`. As in class 9 of Architecture, each digit is a sum of 4 (read), 2 (write) and 1 (execute). 6 can only be made as 4 + 2, and 4 is read alone. The second option assigns the values wrongly. The third looks at the whole number, and each digit belongs to a different class: besides, it was 640 before, which is bigger. Splitting a number into 4, 2 and 1 is converting it to binary with three places. Today you’re going to do the same with eight, from 128 to 1."
     },
     "rep-3": {
-      "enunciado": "Fictional case. On a Linux virtual machine there’s a container that has its own network and publishes no ports. Inside, a web server listens on `127.0.0.1:8080`. Outside the container, on the same virtual machine, nobody listens on 8080. From there someone runs `curl http://127.0.0.1:8080/`. What do you expect?",
+      "enunciado": "Fictional case. In a capture, a packet’s source IPv4 address takes up four bytes: `0a 14 04 82`. An address is written with one decimal number per byte, separated by dots. Which one is it?",
       "opciones": [
-        "That the container’s server answers: there’s only one kernel, so `127.0.0.1` is the same inside and outside",
-        "That it answers, but only if `curl` runs as root, which is who can enter a container’s network",
-        "That it fails: `127.0.0.1` is the user’s own network, and outside the container nobody listens on that port"
+        "`2580.1154`: each group of four digits is a two-byte number",
+        "`10.14.4.82`: only the digits that are letters have to be converted",
+        "`10.20.4.130`: each pair of digits is a byte and is converted separately"
       ],
-      "explicacion": "That it fails. As in class 10 of Architecture, a container with its own network is in another network namespace, with its own interfaces and its own `127.0.0.1`. The same address, seen from two places, names different things. The first option starts from something true, the shared kernel, and draws a conclusion that doesn’t follow. The second changes the account, not the network: root outside is still outside. Today the idea comes back in another form: two machines look at the same address and don’t conclude the same thing."
+      "explicacion": "`10.20.4.130`. As in class 1 of this stage, two hexadecimal digits are one byte and the first is worth 16 times its value: `0a` is 10, `14` is 16 + 4 = 20, `04` is 4 and `82` is 8 × 16 + 2 = 130. The first option joins the bytes in twos, as in the total length; an address is written byte by byte. The second takes `14` and `82` as if they were already decimal: having no letters doesn’t change which base they’re in. Today you’re going to write those same four bytes in binary, to see at which bit the address is cut."
     }
   }
 }

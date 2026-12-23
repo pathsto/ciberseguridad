@@ -1,14 +1,14 @@
 {
-  "original": "c81c6a03c549",
+  "original": "5122674f8d01",
   "preguntas": {
     "rep-1": {
-      "enunciado": "Fictional case. On a virtual machine, `ss -Hltn` shows a single line, with `127.0.0.1:8080`. From another computer on the same network, a request to port 8080 of the virtual machine fails. What explains it?",
+      "enunciado": "Fictional case. A gym’s computer gets a UDP message in a 60-byte frame. The Ethernet header is 14 bytes long; the IPv4 one is 20 and says total length 35; the UDP one is 8. How many bytes does the system hand to the program?",
       "opciones": [
-        "The server accepts only requests made from the machine itself: it listens on `127.0.0.1`",
-        "The server is stopped: if it were running, it would answer anyone who reaches the port",
-        "Port 8080 is too high: only those below 1024 can be seen from another machine"
+        "7: the total length, minus the IPv4 header and the UDP one",
+        "15: the total length, minus the IPv4 header",
+        "18: the frame’s 60, minus the three headers"
       ],
-      "explicacion": "It listens on `127.0.0.1`, which can only be reached from the same machine. It’s what you saw in class 13 of the Architecture stage with the hardware store’s site. The second option contradicts the output: `ss` shows that something is listening. The third makes up a rule: the number doesn’t decide where it can be reached from. You had to look at the address that goes with the port. Today both programs use `127.0.0.1` for the same reason: nothing leaves your machine."
+      "explicacion": "7. As in class 1 of this stage, the data ends where the total length says, and that includes the IPv4 header: 35 − 20 − 8 = 7. The second option leaves in the 8 bytes of the UDP header, which the system reads and the program doesn’t. The third counts to the end of the frame: 60 − 14 − 35 = 11 of those bytes are Ethernet padding. Today you’re going to write the program that receives those 7 bytes, and see what the system uses the header it keeps for."
     },
     "rep-2": {
       "enunciado": "Fictional case. `avisar.py` catches all its exceptions, writes “no se pudo avisar” (couldn’t notify) and finishes normally. A Bash script does `if python3 avisar.py; then echo \"aviso enviado\"; fi` (notice sent). The notice fails. What do you see?",

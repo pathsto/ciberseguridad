@@ -26,15 +26,15 @@
     },
     {
       "id": "rep-3",
-      "enunciado": "Caso ficticio. En una máquina virtual corre un contenedor con su propia red y sin puertos publicados. Adentro, un servidor web acepta conexiones en `127.0.0.1:8080`. Desde la máquina virtual, afuera del contenedor, alguien corre `curl http://127.0.0.1:8080/` y no se puede conectar. ¿Por qué?",
+      "enunciado": "Caso ficticio. En Linux, un programa con un socket UDP conectado le pregunta la temperatura a dos sensores, cada uno en su equipo. Con el primero ve «rechazado» enseguida. Con el segundo, un timeout a los dos segundos. ¿Qué sabe de cada uno?",
       "tipo": "opcion",
       "opciones": [
-        "Porque el contenedor tiene otro kernel, y dos kernels distintos no comparten conexiones",
-        "Porque el servidor del contenedor está caído: si anduviera, se vería desde la máquina",
-        "Porque cada red tiene su propio `127.0.0.1`: afuera, en ese puerto no hay nadie"
+        "De los dos, que su programa está cerrado: ninguno contestó la pregunta",
+        "Del primero, que su equipo está apagado; del segundo, que recibió la pregunta y tarda",
+        "Del primero, que volvió un aviso de rechazo; del segundo, que en ese plazo no llegó nada"
       ],
       "correcta": 2,
-      "explicacion": "Porque hay dos `127.0.0.1`. Un contenedor con su propia red tiene sus propias direcciones y sus propios puertos, y `127.0.0.1` nombra siempre a la red en la que se corre el comando. La primera opción falla en el dato: un contenedor usa el mismo kernel que la máquina, y lo que lo separa son los namespaces. La segunda saca una conclusión que la prueba no permite: desde afuera se miró otro lugar. Antes de decir que un servidor no anda, conviene preguntar desde dónde se lo está probando. Hoy vas a hacer esa pregunta varias veces."
+      "explicacion": "Volvió un aviso, o no llegó nada. Como en la clase 7 de este tramo, un rechazo es algo que alguien mandó: lo más común es el sistema de ese equipo, porque nadie usa el puerto, aunque también puede mandarlo un filtro. Un timeout no dice la causa: pudo perderse la pregunta o la respuesta, o el programa puede estar trabado. La primera opción trata igual a dos resultados distintos. La segunda es al revés: un equipo apagado no manda avisos, y del silencio no se sabe si la pregunta llegó. Hoy vas a separar lo mismo con conexiones TCP, donde `curl` le da un número a cada caso."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "original": "84f79d43021f",
+  "original": "9d09e7d538a2",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. On a virtual machine with Linux, someone creates a new network namespace and runs `curl http://127.0.0.1:8080/` inside it. On the machine, outside the namespace, there is a server that answers on `127.0.0.1:8080`. What happens to that request?",
@@ -11,13 +11,13 @@
       "explicacion": "It doesn’t reach it. As in class 10 of Architecture, a network namespace is a separate copy of the network: it has its own interfaces, ports and routes. Its `127.0.0.1` is a different one, and there is no server there. The first option starts from something true, the shared kernel, but the network is exactly what the namespace separates. The third confuses permissions with view: root inside the namespace sees the same empty network. Today that’s used to simulate several machines on a single one: each with its own routing table."
     },
     "rep-2": {
-      "enunciado": "Fictional case. A script creates a folder with `mkdir datos` and copies a file into it. It has `set -e`, which stops it at the first command that fails. The first time it worked. The second time it ends at once, without copying anything. Which change makes it possible to run it as many times as needed and still have it report if the copy fails?",
+      "enunciado": "Fictional case. In a bakery, `mostrador` has the address `192.168.3.20` and its router is `192.168.3.1`. The order server, `192.168.8.5`, is on another network, behind that router. A capture shows `mostrador` asking over ARP who has `192.168.8.5`, and nobody answers. What do you check first?",
       "opciones": [
-        "Remove the `set -e`, so that the script carries on when some command fails",
-        "Put `|| true` at the end of each line, so that no command stops the script",
-        "Use `mkdir -p datos`, which leaves the folder created and doesn’t fail if it already existed"
+        "The server: if it doesn’t answer the question, it’s off or has another address",
+        "The router: it should have passed the question on to the server’s network",
+        "`mostrador`’s prefix: it looks for the server as if it were on its own network"
       ],
-      "explicacion": "`mkdir -p datos`. The second time the folder was already there, `mkdir` exited with an error and `set -e` stopped the script. With `-p`, the result is the same whether or not there is a folder. The other two also avoid the stop, but they hide all errors, including the copy’s, which the question asks not to lose. What you had to look at is which of the commands can’t be repeated. Today’s lab achieves the same in another way: before setting up the network, it deletes the one left over from last time."
+      "explicacion": "`mostrador`’s prefix. As in class 3 of this stage, a machine asks for the destination’s IP only if it believes it’s on its own network; if not, it asks for its router’s. With `/16` instead of `/24`, `192.168.8.5` looks to it like part of its network. The first option takes the silence as proof, but the server never heard the question. The second asks the router for something it doesn’t do: an ARP broadcast doesn’t cross to another network. Today you’re going to see where that decision is written down: in the routing table, the row for the connected network comes from the address with its prefix."
     },
     "rep-3": {
       "enunciado": "Fictional case. A web server listens on `127.0.0.1:8080` and answers fine when asked from the same machine. From another computer on the same network, the request to the machine’s address, port 8080, is refused at once. There is no filter. What explains the refusal?",

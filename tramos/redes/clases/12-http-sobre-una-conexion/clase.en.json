@@ -1,5 +1,5 @@
 {
-  "original": "012e85260868",
+  "original": "5cf03292f1b0",
   "titulo": "HTTP over a connection",
   "objetivos": [
     "Write a complete HTTP/1.1 request by hand and predict what the server answers if a part is missing.",
@@ -58,7 +58,7 @@
       "texto": "Fictional case. Marta’s nephew wrote a program that asks the hardware store’s server for the price list and reads until the connection closes. The list has three lines, but the program always takes five seconds too long. To speed it up, he changes it: now it stops reading if a tenth of a second goes by without anything arriving. It’s faster, and sometimes it shows a single line. The next day the screen says “502 Bad Gateway,” and Marta restarts the router because “there’s no Internet.” Why might it have taken five seconds? Why does the list sometimes appear cut off now? What does that 502 say about the store’s connection? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
     },
     "repaso": {
-      "titulo": "What you bring from Architecture (5 min)"
+      "titulo": "What you already bring (5 min)"
     },
     "lectura": {
       "titulo": "Where a message ends (9 min)"

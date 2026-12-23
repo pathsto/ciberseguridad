@@ -26,15 +26,15 @@
     },
     {
       "id": "rep-3",
-      "enunciado": "Caso ficticio. En una máquina virtual con Linux corre un contenedor que tiene su propia red y no publica ningún puerto. Adentro, un servidor web escucha en `127.0.0.1:8080`. Afuera del contenedor, en la misma máquina virtual, nadie escucha en el 8080. Desde ahí alguien corre `curl http://127.0.0.1:8080/`. ¿Qué esperás?",
+      "enunciado": "Caso ficticio. En una captura, la dirección IPv4 de origen de un paquete ocupa cuatro bytes: `0a 14 04 82`. Una dirección se escribe con un número decimal por byte, separados con puntos. ¿Cuál es?",
       "tipo": "opcion",
       "opciones": [
-        "Que conteste el servidor del contenedor: el kernel es uno solo, así que `127.0.0.1` es el mismo adentro y afuera",
-        "Que conteste, pero solo si `curl` corre como root, que es quien puede entrar a la red de un contenedor",
-        "Que falle: `127.0.0.1` es la propia red de quien lo usa, y afuera del contenedor nadie escucha en ese puerto"
+        "`2580.1154`: cada grupo de cuatro cifras es un número de dos bytes",
+        "`10.14.4.82`: solo hay que convertir las cifras que son letras",
+        "`10.20.4.130`: cada par de cifras es un byte y se convierte por separado"
       ],
       "correcta": 2,
-      "explicacion": "Que falle. Como en la clase 10 de Arquitectura, un contenedor con su propia red está en otro network namespace, con sus propias interfaces y su propio `127.0.0.1`. La misma dirección, vista desde dos lugares, nombra cosas distintas. La primera opción parte de algo cierto, el kernel compartido, y saca una conclusión que no se sigue. La segunda cambia la cuenta, no la red: root afuera sigue estando afuera. Hoy vuelve la idea con otra forma: dos equipos miran la misma dirección y no concluyen lo mismo."
+      "explicacion": "`10.20.4.130`. Como en la clase 1 de este tramo, dos cifras hexadecimales son un byte y la primera vale por 16: `0a` es 10, `14` es 16 + 4 = 20, `04` es 4 y `82` es 8 × 16 + 2 = 130. La primera opción junta los bytes de a dos, como en la longitud total; una dirección se escribe byte por byte. La segunda toma `14` y `82` como si ya fueran decimales: que no tengan letras no cambia en qué base están. Hoy vas a escribir esos mismos cuatro bytes en binario, para ver en qué bit se corta la dirección."
     }
   ]
 }

@@ -2,15 +2,15 @@
   "preguntas": [
     {
       "id": "rep-1",
-      "enunciado": "Caso ficticio. En una máquina virtual, `ss -Hltn` muestra una sola línea, con `127.0.0.1:8080`. Desde otra computadora de la misma red, un pedido al puerto 8080 de la máquina virtual falla. ¿Qué lo explica?",
+      "enunciado": "Caso ficticio. A la computadora de un gimnasio le llega un mensaje por UDP en una trama de 60 bytes. La cabecera de Ethernet mide 14; la de IPv4 mide 20 y dice longitud total 35; la de UDP mide 8. ¿Cuántos bytes le entrega el sistema al programa?",
       "tipo": "opcion",
       "opciones": [
-        "El servidor acepta solo pedidos hechos desde la propia máquina: escucha en `127.0.0.1`",
-        "El servidor está parado: si anduviera, contestaría a cualquiera que llegue al puerto",
-        "El puerto 8080 es demasiado alto: solo los menores de 1024 se ven desde otra máquina"
+        "7: la longitud total, menos la cabecera de IPv4 y la de UDP",
+        "15: la longitud total, menos la cabecera de IPv4",
+        "18: los 60 de la trama, menos las tres cabeceras"
       ],
       "correcta": 0,
-      "explicacion": "Escucha en `127.0.0.1`, que solo se alcanza desde la misma máquina. Es lo que viste en la clase 13 de Arquitectura con el sitio de la ferretería. La segunda opción contradice la salida: `ss` muestra que algo está escuchando. La tercera inventa una regla: el número no decide desde dónde se llega. Había que mirar la dirección que acompaña al puerto. Hoy los dos programas usan `127.0.0.1` por lo mismo: nada sale de tu máquina."
+      "explicacion": "7. Como en la clase 1 de este tramo, los datos terminan donde dice la longitud total, que incluye la cabecera IPv4: 35 − 20 − 8 = 7. La segunda opción deja adentro los 8 bytes de la cabecera de UDP, que lee el sistema y no el programa. La tercera cuenta hasta el final de la trama: 60 − 14 − 35 = 11 de esos bytes son relleno de Ethernet. Hoy vas a escribir el programa que recibe esos 7 bytes, y a ver para qué usa el sistema la cabecera que se guarda."
     },
     {
       "id": "rep-2",

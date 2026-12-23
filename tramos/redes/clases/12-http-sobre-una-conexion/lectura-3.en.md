@@ -1,5 +1,5 @@
 ---
-original: a9dccb202b35
+original: d04ae73d1f3b
 ---
 # Was it the name, the connection or the server?
 
@@ -24,7 +24,7 @@ Three confusing details:
 - **6 and 7 don’t tell the whole story.** With 6, the name may not exist or the DNS server may not be answering. 7 is “couldn’t connect”: a refusal is the most common cause, and `curl -v` adds the reason, for example `Connection refused`.
 - **With a 404 or a 500, `curl` exits with 0.** For `curl` the transfer went well, and that’s true: it asked, and it got an answer.
 
-Between you and the program there may be a **filter** (a firewall): rules, on the destination machine or along the way, that decide which packets get through. It can treat each port differently. If it refuses, you see the same as with a closed port; if it silently discards, you see a timeout. Class 14 shows how to write those rules.
+Between you and the program there may be a **filter** (a firewall): rules, on the destination machine or along the way, that decide which packets get through. It can treat each port differently. If it refuses, you see the same as with a closed port; if it silently discards, you see a timeout.
 
 ## What the first digit says
 

@@ -1,5 +1,5 @@
 {
-  "original": "7c131119be80",
+  "original": "4c16320d814d",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -19,7 +19,7 @@
     },
     "sa-ipv6": {
       "titulo": "Computer Networks: A Systems Approach, §4.2 IP Version 6",
-      "por_que": "Class 6. Read: §§4.2.1 and 4.2.2. Explains why the address space was enlarged and how IPv6 addresses are written and allocated."
+      "por_que": "No class asks for it: it is here to read on your own. Read: §§4.2.1 and 4.2.2. Explains why the address space was enlarged and how IPv6 addresses are written and allocated."
     },
     "sa-udp": {
       "titulo": "Computer Networks: A Systems Approach, §5.1 Simple Demultiplexor (UDP)",
@@ -55,7 +55,7 @@
     },
     "direcciones-especiales": {
       "titulo": "IANA IPv4 Special-Purpose Address Space",
-      "por_que": "Classes 2 and 14. Read: the explanation of the columns and the start of the table. States which blocks are private, local or reserved, and whether they can travel beyond one organization."
+      "por_que": "Classes 1, 2 and 14. Read: the explanation of the columns and the start of the table. States which blocks are private, local or reserved, and whether they can travel beyond one organization."
     },
     "privadas-rfc": {
       "titulo": "RFC 1918: Address Allocation for Private Internets",
@@ -79,7 +79,7 @@
     },
     "ipv6-vecinos-rfc": {
       "titulo": "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)",
-      "por_que": "Class 6. Read: §§3, 4.2, 6.3.4 and 11.1: the messages, what a router’s advertisement carries and what can’t be checked about whoever sends it. Use it to compare how a host finds its neighbour in IPv6 and with ARP. Link only."
+      "por_que": "Classes 3 and 6. Read: §§3, 4.2, 6.3.4 and 11.1: the messages, what a router’s advertisement carries and what can’t be checked about whoever sends it. Use it to compare how a host finds its neighbour in IPv6 and with ARP. Link only."
     },
     "ipv6-autoconfig-rfc": {
       "titulo": "RFC 4862: IPv6 Stateless Address Autoconfiguration",
@@ -95,7 +95,7 @@
     },
     "tcp-rfc": {
       "titulo": "RFC 9293: Transmission Control Protocol (TCP)",
-      "por_que": "Classes 8, 12 and 16. Read: §3.5.2. States when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
+      "por_que": "Classes 1, 8, 12 and 16. Read: §§3.1 and 3.5.2. States where the field with the header length is and when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
     },
     "rto-rfc": {
       "titulo": "RFC 6298: Computing TCP's Retransmission Timer",
@@ -119,7 +119,7 @@
     },
     "debian-red-es": {
       "titulo": "Debian Reference, chapter 5: Network setup (in Spanish)",
-      "por_que": "Classes 4 and 11. Read: §§5.1.1, 5.5.1 and 5.5.2, in the Spanish edition. Explains the order in which the system looks up a name and which command shows each part of the network without changing it."
+      "por_que": "Classes 4, 5 and 11. Read: §§5.1.1, 5.5.1 and 5.5.2, in the Spanish edition. Explains the order in which the system looks up a name and which command shows each part of the network without changing it."
     },
     "mdn-http-es": {
       "titulo": "An overview of HTTP (in Spanish)",
@@ -167,7 +167,7 @@
     },
     "man-veth": {
       "titulo": "veth(4): Virtual Ethernet Device",
-      "por_que": "Classes 3 and 4. Read: the full description. Explains the virtual cable that joins two simulated hosts."
+      "por_que": "Classes 3, 4 and 5. Read: the full description. Explains the virtual cable that joins two simulated hosts."
     },
     "man-tcpdump": {
       "titulo": "tcpdump(1)",
@@ -179,7 +179,7 @@
     },
     "man-rutas": {
       "titulo": "ip-route(8)",
-      "por_que": "Class 4. Read: selection by prefix and “ip route get”. That command shows which route the kernel would use, to compare with your prediction."
+      "por_que": "Classes 4 and 5. Read: selection by prefix and “ip route get”. That command shows which route the kernel would use, to compare with your prediction."
     },
     "man-tracepath": {
       "titulo": "tracepath(8)",
@@ -199,7 +199,7 @@
     },
     "man-dnsmasq": {
       "titulo": "dnsmasq(8)",
-      "por_que": "Classes 6, 10, 11 and 15. Read: the --no-daemon, --address, --log-dhcp, --dhcp-leasefile and --enable-ra options, and the IPv6 modes of --dhcp-range. It serves DHCP and advertises the IPv6 prefix on the isolated network; for the host to build its address you have to ask for the slaac mode. It does not delegate zones: use it for forwarding and caching, not as a root."
+      "por_que": "Classes 10, 11 and 15. Read: the --no-daemon, --address, --log-dhcp, --dhcp-leasefile and --enable-ra options, and the IPv6 modes of --dhcp-range. It serves DHCP and advertises the IPv6 prefix on the isolated network; for the host to build its address you have to ask for the slaac mode. It does not delegate zones: use it for forwarding and caching, not as a root."
     },
     "man-dig": {
       "titulo": "dig(1): DNS lookup utility",
@@ -215,7 +215,7 @@
     },
     "man-nft": {
       "titulo": "nft(8)",
-      "por_que": "Classes 14 and 15. Read: chain policy, “Conntrack expressions”, “Reject statement” and “NAT statements”. It is the reference for writing the rules of your own router. The program is GPL-2.0, but its documentation is CC BY-SA 4.0: it can be adapted."
+      "por_que": "Classes 5, 14 and 15. Read: chain policy, “Conntrack expressions”, “Reject statement” and “NAT statements”. It is the reference for writing the rules of your own router. The program is GPL-2.0, but its documentation is CC BY-SA 4.0: it can be adapted."
     },
     "sa-ethernet": {
       "titulo": "Computer Networks: A Systems Approach, §2.6 Multi-Access Networks",
@@ -235,15 +235,15 @@
     },
     "icmpv6-rfc": {
       "titulo": "RFC 4443: Internet Control Message Protocol (ICMPv6) for the IPv6 Specification",
-      "por_que": "Classes 6 and 14. Read: §3.2, “Packet Too Big Message”. In IPv6 the router does not split large packets: it reports them with this message. Link only."
+      "por_que": "Classes 5 and 14. Read: §3.2, “Packet Too Big Message”. In IPv6 the router does not split large packets: it reports them with this message. Link only."
     },
     "icmpv6-filtrado-rfc": {
       "titulo": "RFC 4890: Recommendations for Filtering ICMPv6 Messages in Firewalls",
-      "por_que": "Classes 14 and 15. Read: §§4.3.1 and 4.4.1. States which ICMPv6 messages must not be dropped, in transit and on the router itself. Dropping the neighbour ones cuts off all IPv6. Link only."
+      "por_que": "Classes 5, 14 and 15. Read: §§4.3.1 and 4.4.1. States which ICMPv6 messages must not be dropped, in transit and on the router itself. Dropping the neighbour ones cuts off all IPv6. Link only."
     },
     "kernel-tcp": {
       "titulo": "The Linux Kernel documentation: IP Sysctl",
-      "por_que": "Classes 3, 4, 6, 8 and 9. Read: arp_evict_nocarrier, ip_forward, IPv6 conf/all/forwarding and forwarding, rp_filter, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled, that in IPv6 it is a different setting and makes the machine ignore announcements from other routers unless accept_ra is 2, whether neighbours are forgotten when an interface loses its link, and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
+      "por_que": "Classes 3, 4, 5, 8 and 9. Read: arp_evict_nocarrier, ip_forward, IPv6 conf/all/forwarding and forwarding, rp_filter, ip_default_ttl, icmp_ratelimit, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled, that in IPv6 it is a different setting and makes the machine ignore announcements from other routers unless accept_ra is 2, whether neighbours are forgotten when an interface loses its link, which TTL packets leave with, what limit ICMP notices have and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
     },
     "man-bridge": {
       "titulo": "bridge(8)",

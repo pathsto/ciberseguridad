@@ -21,7 +21,7 @@ Tres detalles que confunden:
 - **El 6 y el 7 no dicen todo.** Con el 6, el nombre puede no existir o puede no contestar el servidor DNS. El 7 es «no se pudo conectar»: un rechazo es lo más común, y `curl -v` agrega la causa, por ejemplo `Connection refused`.
 - **Con un 404 o un 500, `curl` sale con 0.** Para `curl` la transferencia salió bien, y es verdad: pidió, y le contestaron.
 
-Entre vos y el programa puede haber un **filtro** (*firewall*): reglas, en el equipo de destino o en el camino, que deciden qué paquetes pasan. Puede tratar distinto a cada puerto. Si rechaza, ves lo mismo que con un puerto cerrado; si descarta en silencio, ves un timeout. La clase 14 muestra cómo se escriben esas reglas.
+Entre vos y el programa puede haber un **filtro** (*firewall*): reglas, en el equipo de destino o en el camino, que deciden qué paquetes pasan. Puede tratar distinto a cada puerto. Si rechaza, ves lo mismo que con un puerto cerrado; si descarta en silencio, ves un timeout.
 
 ## Qué dice la primera cifra
 

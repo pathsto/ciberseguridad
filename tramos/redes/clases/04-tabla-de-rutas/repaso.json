@@ -14,15 +14,15 @@
     },
     {
       "id": "rep-2",
-      "enunciado": "Caso ficticio. Un script crea una carpeta con `mkdir datos` y copia adentro un archivo. Tiene `set -e`, que lo corta en el primer comando que falla. La primera vez anduvo. La segunda vez termina enseguida, sin copiar nada. ¿Qué cambio hace que se pueda correr las veces que haga falta y siga avisando si la copia falla?",
+      "enunciado": "Caso ficticio. En una panadería, `mostrador` tiene la dirección `192.168.3.20` y su router es `192.168.3.1`. El servidor de pedidos, `192.168.8.5`, está en otra red, detrás de ese router. Una captura muestra que `mostrador` pregunta por ARP quién tiene `192.168.8.5`, y nadie contesta. ¿Qué revisás primero?",
       "tipo": "opcion",
       "opciones": [
-        "Sacar el `set -e`, para que el script siga de largo cuando algún comando falle",
-        "Poner `|| true` al final de cada línea, así ningún comando corta el script",
-        "Usar `mkdir -p datos`, que deja la carpeta creada y no falla si ya existía"
+        "El servidor: si no contesta la pregunta, está apagado o tiene otra dirección",
+        "El router: tendría que haber pasado la pregunta a la red del servidor",
+        "El prefijo de `mostrador`: busca al servidor como si estuviera en su propia red"
       ],
       "correcta": 2,
-      "explicacion": "`mkdir -p datos`. La segunda vez la carpeta ya estaba, `mkdir` salió con error y `set -e` cortó el script. Con `-p`, el resultado es el mismo haya carpeta o no. Las otras dos también evitan el corte, pero esconden todos los errores, también el de la copia, que el enunciado pide no perder. Lo que había que mirar es cuál de los comandos no se puede repetir. El laboratorio de hoy cumple lo mismo de otra manera: antes de armar la red, borra la que haya dejado la vez anterior."
+      "explicacion": "El prefijo de `mostrador`. Como en la clase 3 de este tramo, un equipo pregunta por la IP del destino solo si cree que está en su red; si no, pregunta por la de su router. Con `/16` en lugar de `/24`, `192.168.8.5` le parece de su red. La primera opción toma el silencio como prueba, pero el servidor nunca oyó la pregunta. La segunda le pide al router algo que no hace: un broadcast de ARP no cruza a otra red. Hoy vas a ver dónde queda escrita esa decisión: en la tabla de rutas, la fila de la red conectada sale de la dirección con su prefijo."
     },
     {
       "id": "rep-3",

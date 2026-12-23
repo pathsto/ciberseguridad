@@ -1,5 +1,5 @@
 {
-  "original": "76343600c747",
+  "original": "38b3141aa4c9",
   "titulo": "Ports, sockets and UDP",
   "objetivos": [
     "Explain what a UDP port identifies and where each side gets the other’s from.",
@@ -78,7 +78,7 @@
       "texto": "Fictional case. In a takeaway, the program at the counter sends each order to the one in the kitchen in a message over the network, and the kitchen answers “noted”. One Friday, the counter sends “2 pizzas”, waits two seconds and nothing arrives. The attendant presses “send” again and now “noted” does appear. What may have happened to the first message? Write every possibility you can think of. How many pizzas may the kitchen end up making? Would anything change if, instead of silence, “connection refused” had appeared the first time? Answer without looking anything up and explain why. Also write down what you’d look at to know what really happened. Keep your answer: you’ll review it at the end."
     },
     "repaso": {
-      "titulo": "What you bring from the Architecture stage (5 min)"
+      "titulo": "What you already bring (5 min)"
     },
     "lectura": {
       "titulo": "Who each message is for (9 min)"
