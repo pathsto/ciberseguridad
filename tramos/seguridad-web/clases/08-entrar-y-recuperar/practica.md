@@ -21,7 +21,7 @@ python3 -m pip install -r requirements.txt
 
 `-m venv .venv` crea el entorno, y `. .venv/bin/activate` lo activa en esa terminal. `pip` es el instalador de Python, y `requirements.txt` dice qué versión de Flask instalar. Si cerrás la terminal, volvé a la carpeta y repetí solo la línea que activa.
 
-Sin `git`, bajá el ZIP desde la página del repositorio y copiá esa carpeta a mano. En Windows, creá el entorno con `py -m venv .venv`, activalo con `.venv\Scripts\activate` y después escribí `python` donde dice `python3`. No probamos la práctica en Windows ni en Mac: si algo da distinto, anotalo.
+Sin `git`, bajá el ZIP desde la página del repositorio y copiá esa carpeta a mano. En Windows, creá el entorno con `py -m venv .venv`, activalo con `.venv\Scripts\activate` y después escribí `python` donde dice `python3`. No probamos la práctica en Windows ni en Mac: si algo da distinto, anotalo. Los minutos de cada parte no cuentan esta preparación.
 
 | Archivo | Qué es |
 | --- | --- |
@@ -160,7 +160,7 @@ Estas son las reglas:
    | De otra cuenta | Con el enlace de `ana` y `bruno` en el formulario, la clave de `bruno` sigue siendo la suya |
 
    Tenés `pedir_enlace(nombre, cabeceras)`, `mensajes()`, que da una lista de diccionarios con `para` y `texto`, `enlace()`, que da la dirección del último mensaje, `restablecimientos()`, que da las filas guardadas, y `restablecer(enlace, nombre, clave)`. La clave nueva puede ser `NUEVA`. Que no cambió se mira **entrando**: el código del formulario es lo que la aplicación dice que hizo.
-2. **Predicción.** ¿Cuántas fallan? Corré y guardá la salida en `antes-enlace.txt`.
+2. **Predicción.** ¿Cuántas fallan? Corré y guardá la salida en `antes-enlace.txt`. Podés cortar acá: guardá `test_cuenta.py` y la salida, y seguí otro día con el arreglo.
 3. Arreglá `pedir_enlace`, `buscar_enlace` y `cambiar_clave`. Si preferís, de a una prueba por vez.
 4. Para que valga una sola vez hay que **gastar** el enlace en la misma operación que cambia la clave, antes del `commit`. Podés borrar la fila. `DELETE FROM restablecimientos WHERE huella = ?` devuelve un resultado con `rowcount`, la cantidad de filas que borró: si no es 1, otro pedido lo usó recién.
 5. Corré todo, guardá la salida en `despues-enlace.txt` y volvé a correr `explorar.py`. Compará con la salida de la parte 1.

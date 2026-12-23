@@ -77,7 +77,7 @@ AssertionError: 1 != 0
 
 En el del medio, `assertEqual` muestra las dos páginas enteras; acá quedaron solo los renglones que cambian.
 
-**`CLAVE_DE_NADIE` se calcula una vez** porque hacerla también cuesta un hash. Adentro de la función, la prueba contaría 1 con `ana` y 2 con `nadie`: la diferencia seguiría, al revés.
+**`CLAVE_DE_NADIE` se calcula una vez** porque hacerla también cuesta un hash. Adentro de la función, depende de dónde la pongas. Si movés la línea entera, se calcula siempre: la prueba cuenta 2 con `ana` y 2 con `nadie`, y pasa, pero cada ingreso cuesta el doble. Si la calculás solo cuando la cuenta no existe, cuenta 1 con `ana` y 2 con `nadie`: la diferencia sigue, al revés.
 
 ## 3. El límite, con un reloj simulado
 
@@ -382,7 +382,7 @@ E -> 200, 200
 
 **El dictamen.**
 
-1. «Reciben los mismos códigos, también después de varios fallos»: **se sostiene** con A y B, en los cuatro intentos. Cuenta por lo escrito y siempre llama a `comprobar`.
+1. «Reciben los mismos códigos, también después de varios fallos»: **se sostiene** con A y B, en los cuatro intentos. Cuenta por lo escrito y siempre llama a `comprobar`. Si anotaste que, cuando Irene entra bien, su cuenta de fallos vuelve a cero y la de `nadie` no, también es cierto: es la diferencia de la parte 5, y ninguno de estos renglones la prueba.
 2. «Nadie puede probar cuatro claves seguidas contra una socia»: **falsa**, por C. Las cuatro escrituras llegan a la misma ficha, porque `buscar` recibe el nombre ya arreglado, y suman en cuatro cuentas distintas. Con un espacio más cada vez, no hay límite.
 3. «Cada enlace sirve una sola vez, porque se borra»: **falsa**, por E. Se borra, pero en el lugar equivocado: solo cuando la contraseña se rechaza por corta. D muestra el otro lado del mismo error: Irene se equivoca una vez y se queda sin enlace.
 

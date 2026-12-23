@@ -150,7 +150,12 @@ mostrar("los tres motivos", "".join(motivos))
 pedir("OK\n" in unittest(armar("parte2", PARTE2)), "con el ingreso igualado pasan las tres")
 adentro = cambiar(PARTE2, "    cuenta = buscar_cuenta(nombre)\n    guardada = cuenta[\"clave\"] if cuenta else CLAVE_DE_NADIE",
                   "    cuenta = buscar_cuenta(nombre)\n    guardada = cuenta[\"clave\"] if cuenta else generate_password_hash(secrets.token_urlsafe())")
-pedir("AssertionError: 1 != 2" in unittest(armar("adentro", adentro)), "calculada adentro, la prueba cuenta 1 y 2")
+pedir("AssertionError: 1 != 2" in unittest(armar("adentro", adentro)), "calculada adentro solo si no hay cuenta, la prueba cuenta 1 y 2")
+movida = cambiar(cambiar(PARTE2, DE_NADIE, ""), "    cuenta = buscar_cuenta(nombre)\n    guardada",
+                 "    CLAVE_DE_NADIE = generate_password_hash(secrets.token_urlsafe())\n    cuenta = buscar_cuenta(nombre)\n    guardada")
+movida = armar("movida", movida)
+pedir("OK\n" in unittest(movida), "con la línea entera movida adentro, las tres pasan")
+pedir(re.findall(r"(\d+) hash", correr(movida, "explorar.py"))[:2] == ["2", "2"], "y cuenta 2 y 2")
 
 # Parte 3.
 mostrar("antes-limite.txt", renglones(unittest(armar("antes3", PARTE2, pruebas(PRUEBAS_LIMITE)))))

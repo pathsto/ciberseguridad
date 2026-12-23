@@ -1,5 +1,5 @@
 ---
-original: 820f70dcf6cb
+original: 278a540fb1be
 ---
 # Solution: from the flaw to the test, at both doors
 
@@ -84,7 +84,7 @@ AssertionError: 1 != 0
 
 In the middle one, `assertEqual` shows both whole pages; only the lines that change were kept here.
 
-**`CLAVE_DE_NADIE` is calculated once** because making it also costs a hash. Inside the function, the test would count 1 with `ana` and 2 with `nadie`: the difference would still be there, the other way round.
+**`CLAVE_DE_NADIE` is calculated once** because making it also costs a hash. Inside the function, it depends on where you put it. If you move the whole line, it is always calculated: the test counts 2 with `ana` and 2 with `nadie`, and it passes, but every sign-in costs twice as much. If you calculate it only when the account does not exist, it counts 1 with `ana` and 2 with `nadie`: the difference is still there, the other way round.
 
 ## 3. The limit, with a simulated clock
 
@@ -391,7 +391,7 @@ E -> 200, 200
 
 **The verdict.**
 
-1. “They get the same codes, also after several failures”: **it holds** with A and B, on all four attempts. It counts by what was typed and always calls `comprobar`.
+1. “They get the same codes, also after several failures”: **it holds** with A and B, on all four attempts. It counts by what was typed and always calls `comprobar`. If you noted that, when Irene signs in properly, her failure count goes back to zero and the one for `nadie` does not, that is true too: it is the difference from part 5, and none of these rows tests it.
 2. “Nobody can try four passwords in a row against a member”: **false**, because of C. The four spellings reach the same record, because `buscar` receives the name already tidied up, and they add to four different counts. With one more space each time, there is no limit.
 3. “Each link works only once, because it is deleted”: **false**, because of E. It is deleted, but in the wrong place: only when the password is rejected for being short. D shows the other side of the same mistake: Irene slips up once and is left without a link.
 

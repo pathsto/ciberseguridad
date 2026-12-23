@@ -27,7 +27,7 @@ if not check_password_hash(cuenta["clave"], clave):
     return render_template("ingresar.html", aviso="La clave no es correcta."), 401
 ```
 
-La base no guarda la contraseña. Guarda su **hash**, el resultado de una cuenta que no se puede deshacer, hecha junto con un valor al azar por cuenta, el **salt**. Para comprobar una clave, `check_password_hash` repite esa cuenta con lo que se escribió y compara. Y es lenta a propósito, para que quien se lleve la base pueda probar pocas contraseñas por segundo.
+La base no guarda la contraseña. Guarda su **hash**, el resultado de un cálculo que no se puede deshacer, hecho junto con un valor al azar para cada cuenta, el **salt**. Para comprobar una clave, `check_password_hash` repite ese cálculo con lo que se escribió y compara. Y es lento a propósito, para que quien se lleve la base pueda probar pocas contraseñas por segundo.
 
 Ahora seguí los dos caminos. Si la cuenta existe, se calcula un hash lento. Si no existe, la función termina antes y no se calcula ninguno. Con la misma página y el mismo código, una respuesta puede tardar mucho más que la otra. La causa es salir antes: OWASP lo llama *quick exit*.
 
@@ -53,7 +53,7 @@ if cuenta is None or not coincide:
 2. **`check_password_hash`** se llama siempre, antes de decidir.
 3. **Un solo `return`** para los dos casos: el mismo código y el mismo texto.
 
-El hash de nadie tiene que salir de la misma función que los demás. Si se hace con una cuenta más liviana, el trabajo vuelve a ser distinto.
+El hash de nadie tiene que salir de la misma función que los demás. Si se hace con un cálculo más liviano, el trabajo vuelve a ser distinto.
 
 ## La prueba que lo cuida
 

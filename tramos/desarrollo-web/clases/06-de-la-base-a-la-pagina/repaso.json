@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa busca en SQLite los socios de un club de ajedrez con `filas = con.execute(\"SELECT id, nombre FROM socios WHERE apellido = ?\", (apellido,)).fetchall()`. Nadie tiene ese apellido. ¿Qué hay en `filas`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`None`, porque no se encontró nada",
+        "Una lista vacía, `[]`",
+        "Nada: el programa se frena con un error"
+      ],
+      "correcta": 1,
+      "explicacion": "Una lista vacía. Como en la clase 12 de Datos y bases de datos, cero filas es una respuesta correcta, no un error. `None` es lo que devuelve `fetchone()`, que pide una sola fila. La diferencia importa al seguir: un `for` sobre `[]` no hace nada, y `filas[0]` se frena. Hoy una lista vacía va a llegar a una página, y alguien tiene que decidir qué se lee ahí."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la base de un vivero, `riegos.planta_id` dice `REFERENCES plantas (id)`. Un programa que activa las claves foráneas rechaza un riego de la planta 99, que no existe. Después, alguien abre el mismo archivo desde otro programa, que no las activa, y carga ese riego. En esa computadora, SQLite las trae desactivadas. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo rechaza: el otro programa ya las había activado en ese archivo",
+        "Lo rechaza: la regla está escrita en la tabla",
+        "Entra"
+      ],
+      "correcta": 2,
+      "explicacion": "Entra. Como en la clase 8 de Datos y bases de datos, si SQLite trae las claves foráneas desactivadas, cada conexión tiene que pedirlas con `PRAGMA foreign_keys = ON`. La regla está en la tabla, pero esa conexión no la controla. Y activarlas en un programa no deja nada anotado en el archivo para los demás. Hoy tu aplicación va a abrir una conexión nueva en cada pedido."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Pedís la ficha 40 a la aplicación de una videoteca y llega un 500. Pedís la 41 y llega un 404 con el texto «Esa película no está». ¿Cuál de los dos dice que el programa falló?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 500",
+        "El 404",
+        "Los dos: en ninguno llegó una ficha"
+      ],
+      "correcta": 0,
+      "explicacion": "El 500. Los códigos que empiezan con 5 dicen que falló el servidor; los que empiezan con 4 hablan del pedido, como en la clase 12 de Redes de datos. En el 404 el programa anduvo bien: buscó, no encontró y lo dijo. Que las dos veces falte la ficha no las iguala: la primera se arregla en el programa o en la base; en la segunda puede no haber nada que arreglar."
+    }
+  ]
+}

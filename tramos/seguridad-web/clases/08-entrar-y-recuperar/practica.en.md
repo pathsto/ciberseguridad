@@ -1,5 +1,5 @@
 ---
-original: 59d8e7907ebb
+original: 203c80bf9e69
 ---
 # From the flaw to the test, at both doors
 
@@ -24,7 +24,7 @@ python3 -m pip install -r requirements.txt
 
 `-m venv .venv` creates the environment, and `. .venv/bin/activate` turns it on in that terminal. `pip` is Python’s installer, and `requirements.txt` says which version of Flask to install. If you close the terminal, go back to the folder and repeat only the line that activates it.
 
-Without `git`, download the ZIP from the repository page and copy that folder by hand. On Windows, create the environment with `py -m venv .venv`, activate it with `.venv\Scripts\activate` and then type `python` where it says `python3`. We did not test the practice on Windows or on a Mac: if something comes out differently, write it down.
+Without `git`, download the ZIP from the repository page and copy that folder by hand. On Windows, create the environment with `py -m venv .venv`, activate it with `.venv\Scripts\activate` and then type `python` where it says `python3`. We did not test the practice on Windows or on a Mac: if something comes out differently, write it down. The minutes for each part do not include this setup.
 
 The programs keep their names and messages in Spanish. Each file is explained here:
 
@@ -166,7 +166,7 @@ These are the rules:
    | From another account | With `ana`’s link and `bruno` in the form, `bruno`’s password is still his own |
 
    You have `pedir_enlace(nombre, cabeceras)`, which requests a link with those headers; `mensajes()`, which gives a list of dictionaries with `para` (to) and `texto` (text); `enlace()`, which gives the address in the last message; `restablecimientos()`, which gives the stored rows; and `restablecer(enlace, nombre, clave)`, which sends the new password. The new password can be `NUEVA`. You check that it did not change by **signing in**: the form’s code is what the application says it did.
-2. **Prediction.** How many fail? Run them and save the output in `antes-enlace.txt`.
+2. **Prediction.** How many fail? Run them and save the output in `antes-enlace.txt`. You can stop here: save `test_cuenta.py` and the output, and carry on with the fix another day.
 3. Fix `pedir_enlace`, `buscar_enlace` and `cambiar_clave`. If you prefer, one test at a time.
 4. For it to work only once, the link has to be **used up** in the same operation that changes the password, before the `commit`. You can delete the row. `DELETE FROM restablecimientos WHERE huella = ?` returns a result with `rowcount`, the number of rows it deleted: if it is not 1, another request has just used it.
 5. Run everything, save the output in `despues-enlace.txt` and run `explorar.py` again. Compare with the output from part 1.
