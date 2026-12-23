@@ -312,9 +312,9 @@ Se cumplen las dos cosas:
 - Todos los criterios esenciales en «logrado» o «destacado», con evidencia, **en el caso nuevo y en su variante**, resueltos en días distintos.
 - El verdadero o falso aprobado por separado, si el tramo lo trae. Un mismo intento tiene que llegar al puntaje total (`aprueba` en `tramo.json`: 16 de 20 en el piloto) y al mínimo en cada criterio (`minimo_por_criterio`: 2 de 4 en el piloto; si el tramo no lo declara, el sitio pide 1). Si un criterio queda por debajo, el intento no aprueba aunque alcance el total, y el sitio dice qué repasar. En un tramo corto sin verdadero o falso alcanzan el caso, su variante y la lista.
 
-No se promedia: un criterio en «todavía no» no se compensa con otro ni con el puntaje del verdadero o falso. La devolución del examinador no cuenta, ni a favor ni en contra. El umbral de 16 sobre 20 es una decisión de diseño, no un número que haya fijado la investigación: se ajusta cuando haya datos de quienes cursen.
+No se promedia: un criterio en «todavía no» no se compensa con otro ni con el puntaje del verdadero o falso. La devolución del examinador no cuenta, ni a favor ni en contra. El umbral de 16 sobre 20 y el mínimo de 2 por criterio son decisiones de diseño, no números que haya fijado la investigación: se ajustan cuando haya datos de quienes cursen.
 
-Esta regla dice si alguien está listo para seguir, y la cumple por su cuenta. El proyecto lo valida aparte, con `validar-proyecto.md`. Los desafíos son para practicar y no la frenan. Mi avance, en el sitio, todavía pide las pruebas del desafío donde hay uno: falta cambiarlo en la app.
+Esta regla dice si alguien está listo para seguir, y la cumple por su cuenta. El proyecto lo valida aparte, con `validar-proyecto.md`. Mi avance, en el sitio, pide lo mismo: el verdadero o falso, si el tramo lo trae, y un caso y su variante en días distintos. Los desafíos son para practicar: Mi avance muestra si marcaste que pasaste sus pruebas, pero no cuentan para aprobar.
 
 ### El examinador
 
