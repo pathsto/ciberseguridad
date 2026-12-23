@@ -1,5 +1,5 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "1542fb28f24c",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -232,6 +232,34 @@
     "mtu-camino-rfc": {
       "titulo": "RFC 1191: Path MTU Discovery",
       "por_que": "Class 5. Read: §§3 and 4. Explains what a host does when it is told that a packet does not fit and which value the router puts in that message. Link only."
+    },
+    "routers-ipv4-rfc": {
+      "titulo": "RFC 1812: Requirements for IP Version 4 Routers",
+      "por_que": "Class 5. Read: §§4.3.2.7, 4.3.2.8, 5.2.7.1, 5.2.7.3 and 5.3.1. States when a router reports that the network is missing and when the host is, how it decreases the TTL and in which cases it sends no notices. Link only."
+    },
+    "mtu-problemas-rfc": {
+      "titulo": "RFC 2923: TCP Problems with Path MTU Discovery",
+      "por_que": "Class 5. Read: §§2.1 and 3. Describes the black hole: the connection opens, small things get through and large ones don’t, almost always because a filter discards all ICMP. Link only."
+    },
+    "mtu-ipv6-rfc": {
+      "titulo": "RFC 8201: Path MTU Discovery for IP version 6",
+      "por_que": "Class 5. Read: §1. Explains how the MTU is discovered in IPv6 and what happens if the notices are blocked. Link only."
+    },
+    "ipv6-rfc": {
+      "titulo": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification",
+      "por_que": "Class 5. Read: §3, the start of §4.5 and §5. Shows the 40-byte header and the Hop Limit, and states that only the machine that creates the packet can fragment it. Link only."
+    },
+    "man-ping": {
+      "titulo": "ping(8)",
+      "por_que": "Class 5. Read: the options -s, -M, -t, -W and “ICMP PACKET DETAILS”. States that -s counts only the data and what each value of -M does with DF. Link only."
+    },
+    "ping-codigo": {
+      "titulo": "iputils: ping/ping.c, version 20250605",
+      "por_que": "Class 5. Read: the texts it uses to show each ICMP notice and the local error for size. It helps you recognize on screen who is speaking."
+    },
+    "man-traceroute": {
+      "titulo": "traceroute(8)",
+      "por_que": "Class 5. Read: the description and the options -I, -T, -q, -w and --mtu. Explains how it uses the TTL, what an asterisk means and the marks !H, !N and !F."
     },
     "icmpv6-rfc": {
       "titulo": "RFC 4443: Internet Control Message Protocol (ICMPv6) for the IPv6 Specification",

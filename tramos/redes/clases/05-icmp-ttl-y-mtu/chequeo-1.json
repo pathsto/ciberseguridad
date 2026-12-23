@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un `ping` de una oficina a un depósito vuelve con un aviso *Host unreachable*. Lo manda el router `sur`, que está conectado directo a la red del depósito. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La tabla de `sur`: el aviso dice que no encontró ninguna fila para la red del depósito",
+        "El equipo del depósito: si está encendido, conectado y con esa misma dirección",
+        "La tabla de la oficina: el paquete se perdió antes de llegar a la red del depósito"
+      ],
+      "correcta": 1,
+      "explicacion": "El equipo del depósito. `sur` está conectado a esa red, preguntó por la dirección y nadie contestó: eso es *host unreachable*. Si le faltara la fila, el aviso sería *net unreachable*, que es lo que describe la primera opción. La tercera no cuadra con quién avisa: para que `sur` diga algo, el paquete tuvo que llegar hasta `sur`. Lo que hay que leer antes que el texto es el remitente. Tampoco alcanza para decir «está apagado»: puede tener otra dirección, por ejemplo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Entre dos equipos hay cuatro routers. El primero manda un paquete con TTL 3. ¿Quién avisa que se agotó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El tercer router: lo recibe con TTL 1, le resta uno y queda en 0",
+        "El cuarto router: los tres primeros gastan uno cada uno, y al cuarto le llega en 0",
+        "El segundo router: el equipo que lo crea ya le resta uno antes de mandarlo"
+      ],
+      "correcta": 0,
+      "explicacion": "El tercero. El primero lo pasa con 2, el segundo con 1, y el tercero le resta uno, queda en 0 y no lo reenvía. La segunda opción imagina que un router manda un paquete con TTL 0: no lo hace, lo descarta antes. La tercera le hace restar también al origen, pero resta quien reenvía. La cuenta corta: el TTL con el que sale es el número del router que avisa, si hay al menos esa cantidad."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. La computadora `192.168.7.20/24` hace `ping` a `192.168.7.90`. Aparece *Destination Host Unreachable*, y el remitente que se lee es `192.168.7.20`. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El router de la red avisó que no tiene una fila para `192.168.7.90`",
+        "El equipo `192.168.7.90` recibió el pedido y contestó que no lo acepta",
+        "La propia computadora preguntó en su red por esa dirección y nadie contestó"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo dijo la propia computadora. `192.168.7.90` entra en su `/24`, así que la entrega es directa y no hace falta ningún router. Preguntó por esa dirección en su red, no tuvo respuesta y su sistema le dio el error a `ping`. La primera opción pone un router donde no interviene. La segunda le hace contestar a alguien que justamente no contestó. La pista está en el remitente: es la misma dirección que hizo el `ping`."
+    }
+  ]
+}

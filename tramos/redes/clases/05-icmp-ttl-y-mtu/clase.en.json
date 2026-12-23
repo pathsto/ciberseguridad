@@ -1,0 +1,123 @@
+{
+  "original": "b1b87cd1de9b",
+  "titulo": "When a packet does not arrive: ICMP, TTL and MTU",
+  "objetivos": [
+    "Say which machine sent the notice for each of four faults, to whom and what has to be checked.",
+    "Tell an absent machine in the same network from a destination with no route.",
+    "Calculate by hand which packet fits in a link, over IPv4 and over IPv6, and what the router does with the one that doesn’t.",
+    "Explain why small things get through and large ones don’t when ICMP is blocked, and check the repair.",
+    "Read a trace with asterisks without stating more than it shows."
+  ],
+  "saber_antes": [
+    "Read the error number the kernel returns when a call fails, as in class 7 of Computer architecture and operating systems.",
+    "Explain what a network namespace separates, as in class 10 of Architecture.",
+    "Read a Bash script and a short Python function before running them. What you need about routing tables and headers is recalled in the readings."
+  ],
+  "entender": [
+    "Why a notice talks about one packet and reaches only whoever sent it, and why a silence doesn’t say the cause.",
+    "Why an ordinary `ping` can get a reply on a path where large packets disappear."
+  ],
+  "construir": {
+    "que": "The prediction of who sends the notice, what it says and whether it arrives, for the four faults in several small networks, with the header sums over IPv4 and over IPv6. One of those networks is set up with network namespaces on your own virtual machine or traced with a program that applies the rules.",
+    "comprobar": "Write each prediction before checking it. Try the exact size and the one that goes over it by one byte: if one doesn’t arrive and the other does, the sum is right. If to explain a silence you chose a single cause without another test, there’s a mistake."
+  },
+  "bibliografia": {
+    "icmp-rfc": {
+      "para_que": "In English. “Destination Unreachable Message” and “Time Exceeded Message”: what each code says and who sends it. You read it in part 1 of the practice."
+    },
+    "routers-ipv4-rfc": {
+      "para_que": "In English. §§5.2.7.1 and 5.3.1 separate an unreachable network from an unreachable host and set how the TTL is decreased; §§4.3.2.7 and 4.3.2.8, when no notice is sent."
+    },
+    "sa-ip": {
+      "para_que": "In English. §3.3.2, “Fragmentation and Reassembly”: what the MTU is and how a router splits a packet."
+    },
+    "mtu-camino-rfc": {
+      "para_que": "In English. §§3 and 4: which number the router puts in the notice and what the receiver does."
+    },
+    "icmpv6-rfc": {
+      "para_que": "In English. §3.2, *Packet Too Big*: the notice that in IPv6 replaces fragmentation at the router."
+    },
+    "ipv6-rfc": {
+      "para_que": "In English. §§3 and 4.5: the 40-byte header, the *Hop Limit* and that only the source can split a packet."
+    },
+    "mtu-ipv6-rfc": {
+      "para_que": "In English. §1 describes the connection that opens fine and stands still when the notices are blocked."
+    },
+    "mtu-problemas-rfc": {
+      "para_que": "In English. §§2.1 and 3: the black hole, why it misleads whoever looks for it and the mistake of blocking all ICMP."
+    },
+    "icmpv6-filtrado-rfc": {
+      "para_que": "In English. §4.3.1: the list of ICMPv6 notices a filter must not discard."
+    },
+    "man-ping": {
+      "para_que": "In English. `-s`, `-M` and `-t`, and the sum of the headers added to the data."
+    },
+    "ping-codigo": {
+      "para_que": "In English. The code of `ping`, to see the text it uses to show each notice and each error of its own."
+    },
+    "man-traceroute": {
+      "para_que": "In English. How it uses the TTL, what the asterisk means and the marks `!H`, `!N` and `!F`."
+    },
+    "man-tracepath": {
+      "para_que": "In English. The tool in part 4, which shows the hops and the MTU of the path."
+    },
+    "kernel-tcp": {
+      "para_que": "In English. `ip_default_ttl`, `icmp_ratelimit` and `rp_filter`: the initial TTL, the limit on notices and a discard that gives no notice."
+    },
+    "man-netns": {
+      "para_que": "In English. How a network namespace with a name is created and deleted, for the lab."
+    },
+    "man-veth": {
+      "para_que": "In English. The virtual cable the lab uses to join two namespaces."
+    },
+    "man-rutas": {
+      "para_que": "In English. The lab’s route commands."
+    },
+    "man-nft": {
+      "para_que": "In English. The form of the filter that `laboratorio.sh callar` puts on `r1`. It comes written: in this class you only read it."
+    },
+    "debian-red-es": {
+      "para_que": "Chapter 5 of the Debian Reference, to see which command looks at each part of the network without changing it. The link opens the Spanish edition; it is also published in English."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“If ping works, the network works” (10 min)",
+      "texto": "Fictional case. In a veterinary clinic, the front desk computer and the X-ray server are in different networks, joined by two devices that pass the messages on. Last week the link between those two devices was changed. Since then, the patient list opens fine and `ping` to the server always gets a reply. But when an X-ray is uploaded, the upload starts and stands still, without any error. Whoever installed the link says: “if ping works, the network works; the problem is the program.” Is that test enough? What could the path have that lets small things through and not large ones? If one of the devices discards a message, who should send a notice, and to whom? Why might no notice appear? Answer without looking anything up and explain your reasoning. Also write down which test would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from before (5 min)"
+    },
+    "lectura": {
+      "titulo": "Who sends the notice, to whom and what it says (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Reading the sender (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "What fits and what doesn’t (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Sums with headers (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "When the notice doesn’t arrive (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What an asterisk says (6 min)"
+    },
+    "practica": {
+      "titulo": "Who sends the notice and what fits (175 min)"
+    },
+    "error": {
+      "titulo": "The clinic’s guide (20 min)",
+      "pista": "For each statement, ask yourself which machine discards or sends the notice, who had sent that packet and which headers the given number counts."
+    },
+    "final": {
+      "titulo": "New cases (26 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

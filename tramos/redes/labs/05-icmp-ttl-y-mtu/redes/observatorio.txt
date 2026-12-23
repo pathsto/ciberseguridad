@@ -1,0 +1,25 @@
+# Caso ficticio: el observatorio, parte 5.
+equipo sala
+  interfaz 172.22.1.15/24
+  ruta 0.0.0.0/0 via 172.22.1.1
+
+router r1
+  interfaz 172.22.1.1/24
+  interfaz 10.40.0.1/30 mtu 1420
+  ruta 172.22.2.0/24 via 10.40.0.2
+
+router r2
+  calla
+  interfaz 10.40.0.2/30 mtu 1420
+  interfaz 10.40.0.5/30
+  ruta 172.22.1.0/24 via 10.40.0.1
+  ruta 172.22.2.0/24 via 10.40.0.6
+
+router r3
+  interfaz 10.40.0.6/30
+  interfaz 172.22.2.1/24
+  ruta 172.22.1.0/24 via 10.40.0.5
+
+equipo cupula
+  interfaz 172.22.2.40/24
+  ruta 0.0.0.0/0 via 172.22.2.1

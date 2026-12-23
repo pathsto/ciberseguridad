@@ -639,6 +639,83 @@
       "revisado": null
     },
     {
+      "id": "routers-ipv4-rfc",
+      "titulo": "RFC 1812: Requirements for IP Version 4 Routers",
+      "autor": "F. Baker (editor)",
+      "url": "https://www.rfc-editor.org/rfc/rfc1812.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: §§4.3.2.7, 4.3.2.8, 5.2.7.1, 5.2.7.3 y 5.3.1. Dice cuándo un router avisa que falta la red y cuándo el equipo, cómo descuenta el TTL y en qué casos no manda avisos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mtu-problemas-rfc",
+      "titulo": "RFC 2923: TCP Problems with Path MTU Discovery",
+      "autor": "K. Lahey",
+      "url": "https://www.rfc-editor.org/rfc/rfc2923.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: §§2.1 y 3. Describe el agujero negro: la conexión se abre, lo chico pasa y lo grande no, casi siempre porque un filtro descarta todo ICMP. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mtu-ipv6-rfc",
+      "titulo": "RFC 8201: Path MTU Discovery for IP version 6",
+      "autor": "J. McCann y otros",
+      "url": "https://www.rfc-editor.org/rfc/rfc8201.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: §1. Explica cómo se descubre el MTU en IPv6 y qué pasa si se bloquean los avisos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-rfc",
+      "titulo": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification",
+      "autor": "S. Deering y R. Hinden",
+      "url": "https://www.rfc-editor.org/rfc/rfc8200.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: §3, el comienzo del §4.5 y §5. Muestra la cabecera de 40 bytes y el Hop Limit, y dice que solo el equipo que crea el paquete lo puede partir. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-ping",
+      "titulo": "ping(8)",
+      "autor": "Proyecto iputils",
+      "url": "https://man7.org/linux/man-pages/man8/ping.8.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: las opciones -s, -M, -t, -W y «ICMP PACKET DETAILS». Dice que -s cuenta solo los datos y qué hace cada valor de -M con DF. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ping-codigo",
+      "titulo": "iputils: ping/ping.c, versión 20250605",
+      "autor": "Proyecto iputils",
+      "url": "https://github.com/iputils/iputils/blob/20250605/ping/ping.c",
+      "licencia": "BSD de 3 cláusulas (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: los textos con que muestra cada aviso de ICMP y el error local por tamaño. Sirve para reconocer en pantalla quién habla.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-traceroute",
+      "titulo": "traceroute(8)",
+      "autor": "Dmitry Butskoy",
+      "url": "https://man7.org/linux/man-pages/man8/traceroute.8.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: la descripción y las opciones -I, -T, -q, -w y --mtu. Explica cómo usa el TTL, qué quiere decir un asterisco y las marcas !H, !N y !F.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "icmpv6-rfc",
       "titulo": "RFC 4443: Internet Control Message Protocol (ICMPv6) for the IPv6 Specification",
       "autor": "A. Conta y otros",

@@ -1,0 +1,55 @@
+{
+  "original": "ca579ee8060d",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A winery sends a `ping` to `10.60.3.8`. The path is: router `norte`, router `centro`, router `cava`. A *Net unreachable* notice comes back with `centro`’s address. What do you check first?",
+      "opciones": [
+        "Whether `10.60.3.8` is on: the notice says that the destination can’t be reached",
+        "`norte`’s table: it’s the first router, and the one that has to know the whole path",
+        "`centro`’s table: the packet got that far and there was no row for `10.60.3.8`"
+      ],
+      "explicacion": "`centro`’s table. The notice is sent by whoever couldn’t go on, and *net unreachable* means that it found no row. `norte` did its part: if it hadn’t known who to hand it to, the notice would carry its address. The second option also asks a router for more than it does, because each one decides only the next hop. The first corresponds to another notice, *host unreachable*, and it would have to come from `cava`. About the final machine, nothing is known yet."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An ordinary `ping`, which leaves with TTL 64, comes back with *Time exceeded*. A trace shows: hop 1 `10.8.0.1`, hop 2 `10.8.0.6`, hop 3 `10.8.0.1`, hop 4 `10.8.0.6`, and it goes on like that. What should you do?",
+      "opciones": [
+        "Compare those two routers’ rows for that destination: they are passing it to each other",
+        "Repeat the `ping` with a higher TTL: the destination is more than 64 routers away",
+        "Look for a filter on `10.8.0.6`: it’s the last one to answer before the trace repeats"
+      ],
+      "explicacion": "Compare the two rows. The addresses repeat: the packet goes from one to the other and back. It’s a loop, and the TTL did its job by stopping it. Raising the TTL only makes it go around more times. The third option looks for a lost notice, and here all the notices arrive. The repair is a row in a table, and of the two you have to change the one that is wrong: the network plan tells you that, not the trace."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. The narrowest link between two sites allows 1360 bytes. You want to test it with a `ping` over **IPv6** that is exactly that long. How many data bytes do you ask for?",
+      "opciones": [
+        "1312, which is 1360 minus 40 for the IPv6 header and minus 8 for the ICMPv6 one",
+        "1332, which is 1360 minus 20 for the IP header and minus 8 for the ICMP one",
+        "1360, because you give the command the packet size and it subtracts its own part"
+      ],
+      "explicacion": "1312: 1360 − 40 − 8. The second option does the sum right, but with the IPv4 header: with 1332 of data the IPv6 packet would be 1380 long and wouldn’t fit. The third mixes up the packet size with the data size: with `-s 1360`, 1408 bytes would go out. That the 1312 one gets a reply and the 1313 one doesn’t, with a *Packet Too Big* notice of MTU 1360, would be the complete test."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A server sends large files and the downloads stand still. A capture at the server’s interface shows that it sends packets of 1500 with DF, and that a notice from a router **comes in** several times: type 3, code 4, MTU 1380. The server keeps sending 1500. Where do you go on?",
+      "opciones": [
+        "At the router that sends the notice: some filter is discarding the notices before they go out",
+        "At the client that downloads: it’s the one that receives the data and has to ask for it smaller",
+        "At the server itself: the notice reached its interface, and something keeps it from using it"
+      ],
+      "explicacion": "At the server. The notice left the router, crossed the network and came in through its interface: the capture shows it. What is missing is for the system to apply it, and one possible cause is a filter on the server itself, which may discard a packet even though the capture saw it. The first option would be good if the notice **didn’t** show up. The second gives the task to the wrong one: the notice goes to whoever sent the large packet. You check it by looking at the server’s filters and, after correcting them, at whether the new packets are 1380 or less."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In a historical archive, `escaner` (a scanner) sends images to `estante` (a storage server), which is in another network. The images don’t arrive and no error appears. With `ping` over IPv4 and DF, from `escaner`: with 1412 bytes of data it gets a reply; with 1444 and with 1472, silence. On `ra`, the first router, someone finds a filter that discarded all ICMP leaving that router. They change it so that `ra` can send its notices and repeat: with 1412 it gets a reply, and with 1444 a notice from `ra` now appears saying that it doesn’t fit, MTU 1440. They write: “Before there were no errors and now there are. The change broke something, I’m undoing it.” Do the sums for the three sizes, explain what was happening before and what happens now, say whether the change has to be undone and how you would check that the images arrive. Also say which evidence would change your mind and what isn’t known from this data.",
+      "respuesta_modelo": "The packets are 1412 + 28 = 1440, 1444 + 28 = 1472 and 1472 + 28 = 1500 long. The first fits exactly in 1440; the other two don’t. Before, `ra` discarded them all the same and couldn’t send a notice: `escaner` kept sending large ones without finding out. Now it discards them and sends a notice, with the number that is needed. Nothing has to be undone: the 1444 packet didn’t arrive before and doesn’t arrive now, and what is new is that `escaner` knows what size to shrink to. To check it, seeing the notice isn’t enough: I would send a complete image and look in a capture, at `escaner`, at whether after the notice the packets are 1440 or less, and at `estante`, at whether the image arrives whole. It would change my mind if 1413 bytes of data got a reply, because then the limit isn’t 1440, or if `escaner` kept sending 1500 after receiving the notice. It isn’t known whether there is another filter further on, whether the link allows 1440 on purpose, or whether the images have another problem as well.",
+      "explicacion": "The mistake of whoever wrote the note is measuring progress by the number of errors on the screen. A notice where there was silence is information: it says who discards, why and what size to go down to. The sum confirms it: 1412 + 28 gives exactly the MTU that `ra` reports. The other frequent mistake is taking everything as fixed on seeing the notice. The notice is the means; the proof is that the image arrives. Raising the MTU of that link is also valid, if it can be done, but it doesn’t replace letting the notices out: the next narrow link would give the same silence."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. `taller` (a workshop computer) has the address `10.3.4.20/24` and its table has only the row of its connected network. Someone runs `ping` from there to `10.3.5.9` and *Network is unreachable* appears at once. What does that say about `10.3.5.9`?",
+      "opciones": [
+        "That it’s off: if it were on, it would have answered when `taller` asked for it",
+        "Nothing yet: `taller` has no row that covers it, and didn’t send any packet",
+        "That it’s in a network with no connection: a router on the path reported that it can’t reach it"
+      ],
+      "explicacion": "Nothing. With `/24`, `10.3.5.9` is outside `taller`’s network, and there is no default route. The error comes from its own system, instantly and without sending anything. The first option describes another case, that of an absent machine in the same network: there `taller` asks, waits and the message is *Host Unreachable*. The third invents a router that never saw the packet. To go on you have to give `taller` a row that covers the destination, and only then ask again."
+    }
+  }
+}

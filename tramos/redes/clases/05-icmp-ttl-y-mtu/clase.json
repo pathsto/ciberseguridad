@@ -1,0 +1,218 @@
+{
+  "id": "redes/05",
+  "titulo": "Cuando un paquete no llega: ICMP, TTL y MTU",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Leer el número de error que devuelve el kernel cuando una llamada falla, como en la clase 7 de Arquitectura de computadoras y sistemas operativos.",
+    "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura.",
+    "Leer un script de Bash y una función corta de Python antes de correrlos. Lo que hace falta de tablas de rutas y de cabeceras se recuerda en las lecturas."
+  ],
+  "entender": [
+    "Por qué un aviso habla de un paquete y le llega solo a quien lo mandó, y por qué un silencio no dice la causa.",
+    "Por qué un `ping` común puede contestar en un camino donde los paquetes grandes desaparecen."
+  ],
+  "construir": {
+    "que": "La predicción de quién avisa, qué dice y si el aviso llega, para las cuatro fallas en varias redes chicas, con las cuentas de cabeceras por IPv4 y por IPv6. Una de esas redes se arma con network namespaces en la máquina virtual propia o se recorre con un programa que aplica las reglas.",
+    "comprobar": "Escribí cada predicción antes de comprobarla. Probá el tamaño justo y el que lo pasa por un byte: si uno no llega y el otro sí, la cuenta está bien. Si para explicar un silencio elegiste una sola causa sin otra prueba, hay un error."
+  },
+  "objetivos": [
+    "Decir qué equipo avisó de cada una de cuatro fallas, a quién y qué hay que revisar.",
+    "Distinguir un equipo ausente en la misma red de un destino sin ruta.",
+    "Calcular a mano qué paquete entra en un enlace, por IPv4 y por IPv6, y qué hace el router con el que no entra.",
+    "Explicar por qué pasa lo chico y no lo grande cuando se bloquea ICMP, y comprobar la reparación.",
+    "Leer una traza con asteriscos sin afirmar más de lo que muestra."
+  ],
+  "requiere": [
+    "arquitectura-so/13"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "icmp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. «Destination Unreachable Message» y «Time Exceeded Message»: qué dice cada código y quién lo manda. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "routers-ipv4-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§5.2.7.1 y 5.3.1 separan red de equipo inalcanzable y fijan cómo se descuenta el TTL; los §§4.3.2.7 y 4.3.2.8, cuándo no se avisa."
+    },
+    {
+      "ref": "sa-ip",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.3.2, «Fragmentation and Reassembly»: qué es el MTU y cómo un router parte un paquete."
+    },
+    {
+      "ref": "mtu-camino-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3 y 4: qué número pone el router en el aviso y qué hace quien lo recibe."
+    },
+    {
+      "ref": "icmpv6-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.2, *Packet Too Big*: el aviso que en IPv6 reemplaza a la fragmentación en el router."
+    },
+    {
+      "ref": "ipv6-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3 y 4.5: la cabecera de 40 bytes, el *Hop Limit* y que solo el origen puede partir un paquete."
+    },
+    {
+      "ref": "mtu-ipv6-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §1 describe la conexión que se abre bien y se queda quieta cuando se bloquean los avisos."
+    },
+    {
+      "ref": "mtu-problemas-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§2.1 y 3: el agujero negro, por qué engaña a quien lo busca y el error de bloquear todo ICMP."
+    },
+    {
+      "ref": "icmpv6-filtrado-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §4.3.1: la lista de avisos de ICMPv6 que un filtro no debe descartar."
+    },
+    {
+      "ref": "man-ping",
+      "grupo": "base",
+      "para_que": "En inglés. `-s`, `-M` y `-t`, y la cuenta de las cabeceras que se suman a los datos."
+    },
+    {
+      "ref": "ping-codigo",
+      "grupo": "base",
+      "para_que": "En inglés. El código de `ping`, para ver el texto con que muestra cada aviso y cada error propio."
+    },
+    {
+      "ref": "man-traceroute",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo usa el TTL, qué quiere decir el asterisco y las marcas `!H`, `!N` y `!F`."
+    },
+    {
+      "ref": "man-tracepath",
+      "grupo": "base",
+      "para_que": "En inglés. La herramienta de la parte 4, que muestra los saltos y el MTU del camino."
+    },
+    {
+      "ref": "kernel-tcp",
+      "grupo": "base",
+      "para_que": "En inglés. `ip_default_ttl`, `icmp_ratelimit` y `rp_filter`: el TTL inicial, el límite de avisos y un descarte que no avisa."
+    },
+    {
+      "ref": "man-netns",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se crea y se borra un network namespace con nombre, para el laboratorio."
+    },
+    {
+      "ref": "man-veth",
+      "grupo": "base",
+      "para_que": "En inglés. El cable virtual con el que el laboratorio une dos namespaces."
+    },
+    {
+      "ref": "man-rutas",
+      "grupo": "base",
+      "para_que": "En inglés. Las órdenes de rutas del laboratorio."
+    },
+    {
+      "ref": "man-nft",
+      "grupo": "base",
+      "para_que": "En inglés. La forma del filtro que `laboratorio.sh callar` pone en `r1`. Viene escrito: en esta clase solo se lee."
+    },
+    {
+      "ref": "debian-red-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano. El capítulo 5 de la Referencia de Debian, para ver con qué comando se mira cada parte de la red sin cambiarla."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Si el ping anda, la red anda» (10 min)",
+      "texto": "Caso ficticio. En una clínica veterinaria, la computadora de recepción y el servidor de radiografías están en redes distintas, unidas por dos aparatos que pasan los mensajes. La semana pasada cambiaron el enlace entre esos dos aparatos. Desde entonces, la lista de pacientes abre bien y el `ping` al servidor contesta siempre. Pero al subir una radiografía, la carga empieza y se queda quieta, sin ningún error. Quien instaló el enlace dice: «si el ping anda, la red anda; el problema es el programa». ¿Alcanza con esa prueba? ¿Qué podría tener el camino para que pase lo chico y no lo grande? Si uno de los aparatos descarta un mensaje, ¿quién tendría que avisar, y a quién? ¿Por qué podría no aparecer ningún aviso? Contestá sin buscar y explicá tu razonamiento. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de antes (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Quién avisa, a quién y qué dice (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Leer el remitente (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Lo que entra y lo que no (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Cuentas con cabeceras (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuando el aviso no llega (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué dice un asterisco (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/05-icmp-ttl-y-mtu",
+      "verifica": "labs/05-icmp-ttl-y-mtu/check.sh",
+      "titulo": "Quién avisa y qué entra (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué equipo descarta o avisa, quién había mandado ese paquete y qué cabeceras cuenta el número que se da.",
+      "titulo": "La guía de la clínica (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (26 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}
