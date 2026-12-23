@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca hizo un ejercicio de mesa. El plan dice que el catálogo se restaura en 1 hora, y las cuatro personas estuvieron de acuerdo. ¿Qué falta para saber si es cierto?",
+      "opciones": [
+        "Restaurarlo en un lugar aparte y medir cuánto tarda",
+        "Repetir el ejercicio con una falla más difícil",
+        "Preguntarle a la persona que escribió el plan"
+      ],
+      "correcta": 0,
+      "explicacion": "Restaurarlo y medir. Un ejercicio de mesa muestra si el plan dice qué hacer; no toca los sistemas, así que no mide nada. Otra falla inventada puede encontrar otros huecos, pero tampoco mide. Quien escribió el plan puede contar de dónde sacó la hora, y hasta que se pruebe sigue siendo su estimación."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una cooperativa imprime su plan. Una hoja queda en la oficina y dos personas guardan otra en su casa. La copia de los datos se abre con una clave. ¿Qué conviene poner en la hoja?",
+      "opciones": [
+        "La clave, para no depender de nadie",
+        "Que la clave se pide por correo a la oficina",
+        "Dónde está guardada y quién puede abrirla"
+      ],
+      "correcta": 2,
+      "explicacion": "Dónde está guardada y quién puede abrirla. Con la clave escrita, cualquiera que encuentre una de las tres hojas tiene la mitad del camino hecho. Pedirla por correo hace que el plan dependa del correo, que puede ser lo que se cayó. Con la tercera, además, hay que comprobar que ese lugar se abra durante la falla."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El plan de una granja educativa dice: «Llamar a Pedro, que sabe entrar al sistema de visitas». En el ensayo sale la carta: «Pedro está internado». ¿Qué hueco encontró la carta y qué tendría que decir la línea corregida? Nombrá también algo que haya que comprobar.",
+      "respuesta_modelo": "El plan depende de una sola persona. La línea corregida dice a quién se llama después de Pedro y con qué teléfono. Hay que comprobar que esa persona tenga acceso y que ya lo haya hecho alguna vez.",
+      "explicacion": "Sumar un nombre es la mitad del arreglo. Si quien reemplaza no puede entrar, el plan se traba diez minutos después en el mismo lugar. Si no sabés quién puede ser, sirve escribir «propuesto» y quién lo decide."
+    }
+  ]
+}

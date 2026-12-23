@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un gimnasio tolera perder hasta 1 hora de inscripciones. Copia su sistema cada 6 horas en otra empresa y lo recupera en 30 minutos. ¿Qué cambio hace que cumpla ese límite?",
+      "opciones": [
+        "Recuperarlo en 10 minutos",
+        "Guardar cada copia en dos empresas",
+        "Copiarlo cada hora"
+      ],
+      "correcta": 2,
+      "explicacion": "Copiarlo cada hora: así, la última copia nunca tiene más de una hora. Recuperar más rápido achica el tiempo parado, no lo perdido. Guardar cada copia en dos lugares protege por si una falla, y está bien hacerlo, pero las dos siguen siendo de hasta 6 horas antes."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una editorial tolera hasta 6 horas sin vender. Red, 1 hora; catálogo, 3, necesita la red; tienda, 1, necesita el catálogo; impresoras, 1, necesitan la red. Al volver la tienda hay que cargar 1 hora de ventas en papel, y recién ahí se da por recuperada la venta. Todo lo hace una persona. ¿Qué orden cumple?",
+      "opciones": [
+        "Red, impresoras, catálogo, tienda, carga",
+        "Red, catálogo, tienda, impresoras, carga",
+        "Red, catálogo, tienda, carga, impresoras"
+      ],
+      "correcta": 2,
+      "explicacion": "El tercero: 1 + 3 + 1 + 1 = 6, justo. En los otros dos, las impresoras se meten antes de la carga y la venta se recupera a las 7 horas. El segundo engaña más, porque la tienda anda a las 5: falta cargar los papeles."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El plan de una escuela de música recupera primero el gestor de contraseñas y después el sitio, siempre en ese orden. La clave del sitio está en el gestor, y el plan lo dice. Alguien propone frenar todo hasta cambiar eso, porque «la clave está en un sistema que se cae». ¿Tiene razón?",
+      "opciones": [
+        "Sí: nada de lo que usa el plan puede estar en un sistema",
+        "No: cuando la clave hace falta, el gestor ya volvió",
+        "No: una clave nunca traba una recuperación"
+      ],
+      "correcta": 1,
+      "explicacion": "No, porque el gestor ya volvió. Lo que importa no es si algo está en un sistema, sino si ese sistema anda **en el momento** en que hace falta. La primera opción obligaría a imprimir claves, que trae otro riesgo. La tercera exagera para el otro lado: con el orden al revés, la clave sí trabaría."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El plan de un hostel está en un documento que solo se abre por internet, y no queda guardado en ningún equipo. Hoy se cortó internet en todo el barrio y nadie lo pudo leer. ¿Qué arreglo sirve para la próxima vez?",
+      "opciones": [
+        "Imprimirlo y dejarlo en la recepción y en la casa de quien lo usa",
+        "Copiarlo en otra carpeta de internet, con otra contraseña",
+        "Darle acceso al documento a todo el equipo"
+      ],
+      "correcta": 0,
+      "explicacion": "Imprimirlo. Las otras dos opciones agregan copias o personas, pero todas siguen necesitando internet, que es lo que falló. Antes de elegir un arreglo, preguntá qué tiene que andar para que funcione. Con el papel queda una tarea: cambiar todas las hojas cuando cambia el plan."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un archivo histórico tolera hasta 7 horas sin atender consultas. La red y el buscador llevan 3 horas en total, medidas. Restaurar la base llevó entre 2 y 5 horas en cuatro pruebas. Los tres pasos van uno detrás del otro y no hay nada que cargar. ¿Se puede prometer que llega? ¿Qué harías?",
+      "respuesta_modelo": "No se puede prometer: da entre 5 y 8 horas, y 8 pasa el límite. Buscaría por qué una de las pruebas llevó 5 horas y cambiaría eso hasta que la base lleve 4 o menos, o sacaría tiempo de otro paso.",
+      "explicacion": "Con un rango, el plan se compara con la punta peor. Usar el promedio de 3 horas y media da 6 y media, y parece que llega. También vale decir que llega si la base tarda 4 horas o menos: eso es una condición, no una promesa."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En el inventario de una peluquería, la fila de la agenda dice: «Depende de internet y de Marcia, la única que sabe la clave». El plan dice: «Internet, 1 hora; agenda, 1 hora. Total: 2 horas. Toleramos 3». Hoy Marcia no atiende el teléfono. ¿Qué dependencia se perdió entre el inventario y el plan? ¿Cuánto tarda en volver la agenda?",
+      "respuesta_modelo": "Marcia. Con lo que dice el caso no se sabe cuánto tarda: hasta que aparezca, la agenda no vuelve. Falta otra persona que pueda entrar, o la clave guardada en un lugar que alguien más pueda abrir y que el plan nombre.",
+      "explicacion": "El plan sumó los sistemas y se olvidó de la persona. En la clase 1 de este tramo se siguen las dependencias hasta llegar a proveedores y personas; esas filas también van en la suma. Si contestaste 2 horas, copiaste el total del plan sin mirar qué usa cada paso."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un refugio de animales tolera hasta 4 horas sin su planilla de medicación y perder hasta 1 hora de anotaciones. Copia la planilla cada hora en otra empresa. En un ejercicio de mesa vieron que el plan se puede seguir y que las horas suman 3. Nadie restauró nunca una copia. Escribí una frase que puedan afirmar y otra que todavía no. ¿Qué harías primero?",
+      "respuesta_modelo": "Pueden afirmar que el plan dice qué hacer y que, en el papel, entra en los dos límites. No pueden afirmar que recuperan la planilla en 3 horas, ni que las copias sirven. Primero restauraría una copia en un lugar aparte, con reloj, y miraría de qué hora es la última anotación.",
+      "explicacion": "Una sola prueba contesta las dos preguntas: cuánto tarda y hasta dónde llega la copia. Decir «cumplimos» sin haber restaurado nada confunde lo escrito con lo comprobado. Mientras tanto, conviene que la medicación del día también esté en papel."
+    }
+  ]
+}
