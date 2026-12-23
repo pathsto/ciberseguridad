@@ -584,6 +584,50 @@
       "revisado": null
     },
     {
+      "id": "mdn-dns-prefetch",
+      "titulo": "Using dns-prefetch",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/dns-prefetch",
+      "licencia": "CC-BY-SA-2.5 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la introducción. Muestra que un navegador puede preguntar por un nombre antes de que alguien toque el enlace. No hay versión en español. Solo enlace.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "chromium-nombres-al-azar",
+      "titulo": "Chromium: intranet_redirect_detector.cc",
+      "autor": "The Chromium Authors",
+      "url": "https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/intranet_redirect_detector.cc",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la descripción del pedido y el bucle que arma los nombres. Muestra que el navegador pide tres nombres al azar, de 7 a 15 letras, para saber si la red redirige los que no existen. Viene apagado: lo decide `GetInterceptionChecksBehavior`, en `intranet_redirector_state.cc`. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cymru-huellas-dns",
+      "titulo": "Malware Hash Registry: DNS API",
+      "autor": "Team Cymru",
+      "url": "https://hash.cymru.com/docs_dns",
+      "licencia": "sin licencia abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído completo. Muestra un servicio que recibe la huella de un archivo dentro del nombre consultado y contesta 127.0.0.2 o NXDOMAIN. Solo enlace: ninguna práctica lo consulta.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mitre-dga",
+      "titulo": "MITRE ATT&CK T1568.002: Domain Generation Algorithms",
+      "autor": "The MITRE Corporation",
+      "url": "https://attack.mitre.org/techniques/T1568/002/",
+      "licencia": "Términos de uso de ATT&CK (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la descripción y la detección. Explica por qué un programa malicioso pide muchos nombres generados y que conviene cruzar los NXDOMAIN con el programa que pregunta. Solo enlace.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
       "id": "cifrado-efectos-rfc",
       "titulo": "RFC 8404: Effects of Pervasive Encryption on Operators",
       "autor": "K. Moriarty y A. Morton",

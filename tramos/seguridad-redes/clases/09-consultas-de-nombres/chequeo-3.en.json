@@ -1,0 +1,28 @@
+{
+  "original": "ee6446949fa5",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A host connects to `203.0.113.77`, port 443. In that day’s queries there’s none of its own that gave that address. What do you conclude?",
+      "opciones": [
+        "Nothing yet about the cause: the cache, for example, would look the same",
+        "That it used encrypted DNS: otherwise the question would be in the log",
+        "That the log is incomplete: every connection starts with a question"
+      ],
+      "explicacion": "Several causes leave the same gap: an answer stored since yesterday, an address the program already has, encrypted DNS with another server or a log with parts missing. The other two options pick one possible cause and take it for certain. The second forgets about the cache. The third, besides, says something false: a program that already has the address doesn’t need to ask. The next step is to look for a piece of data that separates them, for example a flow to another name server."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A computer made 300 queries in one hour, all `NXDOMAIN` and all for the same name: `impresora-vieja.oficina.test`. Which explanation best fits that shape?",
+      "opciones": [
+        "A program that makes up names until it hits a registered one",
+        "A program that takes data out by writing it in the names",
+        "A program configured with a name that no longer exists"
+      ],
+      "explicacion": "The name is always the same and belongs to the office’s own network, so the most likely thing is an old setting that keeps trying. Whatever makes up names asks for many different ones, and whatever takes data out does too, because each piece changes the name. The amount is what stands out most and says least: first it’s worth looking at how many **distinct** names there are."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. An office’s query log shows that one host asked 4 times for `noticias.example` and another, 40. The TTL is 60 seconds. Someone says the second one read ten times more news. What do you answer?",
+      "respuesta_modelo": "That counting questions isn’t counting reading. With a TTL of one minute, an open page that refreshes itself asks again every so often, and the first one may have read a lot with few questions if there was no need to repeat them. To compare how much it was used I’d look at the flows towards that address, and not even that would say what was read.",
+      "explicacion": "The number of queries depends on the TTL, on the cache and on how each program works. It’s also fine if you said that several programs on the same host can ask for the same name. What doesn’t hold is going from a count of lines to what a person did."
+    }
+  }
+}
