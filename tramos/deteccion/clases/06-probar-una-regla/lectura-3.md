@@ -22,13 +22,13 @@ Qué le hacen a tu excepción lo vas a encontrar vos.
 
 Todas las pruebas pasan. ¿La regla está bien, o las pruebas no miran lo que importa? Con el resultado solo no se sabe.
 
-Se averigua al revés: se rompe la regla a propósito, de a una condición, y se corren las mismas pruebas. **Si con la regla rota siguen pasando todas, a esas pruebas les falta un caso.** Si alguna falla, esa condición está vigilada.
+Se averigua al revés: se rompe la regla a propósito, de a una condición, y se corren las mismas pruebas. **Si con la regla rota siguen pasando todas, a esas pruebas les falta un caso.** Si alguna falla, ese cambio se descubre.
 
 En el club, alguien saca `a.tarjeta = p.tarjeta`. Los casos 1, 2 y 7 siguen avisando. El 4 tiene que callar, y ahora avisa: la prueba falla y descubre el cambio. Sin el caso 4, nadie se enteraría.
 
 Sirve también para más adelante. Las reglas se tocan seguido, y una prueba que vigila cada condición avisa el día que alguien borra una sin querer.
 
-Que descubran cuatro versiones rotas no quiere decir que descubran cualquier error. Dice que esas cuatro condiciones están vigiladas.
+Que descubran cuatro versiones rotas no quiere decir que descubran cualquier error. Dice que descubren esos cuatro cambios.
 
 ## La ficha
 

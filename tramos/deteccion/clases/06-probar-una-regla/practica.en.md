@@ -1,5 +1,5 @@
 ---
-original: 9cc013a20353
+original: 8730d511f9c6
 ---
 # A rule for the members list
 
@@ -19,7 +19,7 @@ The lab’s files are in Spanish. `exportar` is export, `socios` is members, `li
 
 **The hypothesis is already written:**
 
-> Someone uses administrator permissions to take the members list. You’d see a successful `sudo` (source `ingresos`) and then, **on the same host**, a successful export of `socios` (source `base`). Between the two there are 0 to 600 seconds, with both edges included. It doesn’t matter if the accounts are different: with `sudo` you can switch to another one. Exports known to be by `copias` are routine and raise no alert. A repeated line isn’t another export.
+> Someone uses administrator permissions to take the members list. You’d see a successful `sudo` (source `ingresos`) and then, **on the same host**, a successful export of `socios` (source `base`). Between the two there are 0 to 600 seconds, with both edges included. If they fall in the same second, it isn’t known which came first; here the decision was to raise an alert anyway. It doesn’t matter if the accounts are different: with `sudo` you can switch to another one. Exports known to be by `copias` are routine and raise no alert. A repeated line isn’t another export.
 
 ## 1. Get the files and read Sigma (25 min)
 
@@ -95,7 +95,7 @@ All the tests start from a single successful `sudo`, by `irene`, on `servidor`, 
    cd ..
    ```
 
-   If they all pass, it says `OK`. If not, for each failure it shows the case, what came out and what was expected. `Lists differ: [] != ['E1']` means that the rule stayed silent and should have raised an alert.
+   If they all pass, it says `OK`. If not, for each failure it shows the case, what came out and what was expected. `Lists differ: [] != ['E1']` means that the rule stayed silent and should have raised an alert. If they all pass, your empty actor case also stays silent for another reason: load one that changes only the actor.
 4. Look for the cause. This command opens SQLite in memory and asks it about three actors. Before running it, complete a table with three rows and two columns on paper:
 
    ```sh
@@ -167,7 +167,7 @@ All the tests start from a single successful `sudo`, by `irene`, on `servidor`, 
 
 ## 6. The rule in Sigma and its card (25 min)
 
-1. Complete `trabajo/regla.yml`: the gaps, the exception and what to do if there’s no actor. Use spaces, not tabs. A hint from “Special Field Values”: `null` goes in a group of its own.
+1. Complete `trabajo/regla.yml`: the gaps, the exception and what to do if there’s no actor. Use spaces, not tabs. A hint: put `actor: null` in a separate group. Inside `seleccion` it would be joined with “and”, and the piece would only look at exports with no actor.
 2. No program reviews it. Check it against this list:
    - It names both sources, each one in its piece.
    - `group-by` names what joins the two events, and `timespan`, the time limit.

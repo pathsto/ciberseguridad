@@ -1,5 +1,5 @@
 {
-  "original": "5eb43e29e6f4",
+  "original": "2d31680eae90",
   "preguntas": {
     "c1-1": {
       "enunciado": "Fictional case. A rule has to raise an alert if a cold room stays open for 90 seconds or more. It has two tests and both pass: at 20 seconds it stays silent and at 300 it raises an alert. Which pair of tests would you add first?",
@@ -13,11 +13,11 @@
     "c1-2": {
       "enunciado": "Fictional case. A rule looks for print jobs of more than 50 pages made outside working hours. A test loads a 3-page print job, during working hours, and the rule stays silent. What did that test show about the two conditions?",
       "opciones": [
-        "That the rule checks the hours correctly",
-        "That the rule checks the pages correctly",
-        "That at least one works, without saying which"
+        "That the rule correctly checks the hours when it was printed",
+        "That the rule correctly checks how many pages were printed",
+        "That the rule stayed silent for that event, without saying which of the two did it"
       ],
-      "explicacion": "It stayed silent, and it could have been because of the pages, the hours or both. If one condition were badly written, the other would cover for it. You need two tests: 80 pages during working hours and 3 pages outside them. The most common mistake is building the “perfectly normal” case, which changes everything at once and points to nothing."
+      "explicacion": "It stayed silent, and it could have been because of the pages, the hours or both. It doesn’t even show that one of the two is right: a rule that asks for more than 500 pages and checks the hours the wrong way round also stays silent for that event. You need two tests: 80 pages during working hours and 3 pages outside them. The most common mistake is building the “perfectly normal” case, which changes everything at once and points to nothing."
     },
     "c1-3": {
       "enunciado": "Fictional case. A plant nursery wants an alert if someone turns off the watering and doesn’t turn it back on within 30 minutes. Shutdowns known to be by `mantenimiento` (maintenance) don’t count. Write one case that has to raise an alert and two that don’t, and what changes in each one.",

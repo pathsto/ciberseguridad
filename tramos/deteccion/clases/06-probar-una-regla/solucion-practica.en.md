@@ -1,5 +1,5 @@
 ---
-original: cc31720fbdb3
+original: 57b6f341ded5
 ---
 # A reference solution
 
@@ -9,7 +9,7 @@ The output is from the lab, with Python 3.14.3 and SQLite 3.53.4 on macOS. Your 
 
 - **`definition`** describes the log: what level of detail is needed or what has to be configured for it to exist. The converter doesn’t use it: “It is not automatically evaluated by the converters”. It’s for whoever reads it.
 - **In a map, “and”; in a list, “or”.** “All elements of a map are joined with a logical 'AND'”. In the example’s `EventID` list, one of the two numbers is enough.
-- **`null`** asks for special care, goes in a group of its own and can’t be in a list of values. The effect depends on the system where the rule runs: “The application of these values depends on the target SIEM system”. A SIEM is the system that gathers the logs and runs the rules.
+- **`null`** asks for special care and can’t be in a list of values. To say “not `null`” you need a group of its own, which is negated in the condition. The effect depends on the system where the rule runs: “The application of these values depends on the target SIEM system”. A SIEM is the system that gathers the logs and runs the rules.
 
 **The five parts:** it looks for a successful export of `socios`; nearby there had to be a successful `sudo`; the host joins them; the time limit is 0 to 600 seconds, with the edges included; what is excepted is what is known to be by `copias`.
 

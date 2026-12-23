@@ -6,7 +6,7 @@ Las salidas son del laboratorio, con Python 3.14.3 y SQLite 3.53.4 en macOS. Tus
 
 - **`definition`** describe el registro: qué nivel de detalle hace falta o qué hay que configurar para que exista. El conversor no la usa: «It is not automatically evaluated by the converters». Es para quien lee.
 - **En un mapa, «y»; en una lista, «o».** «All elements of a map are joined with a logical 'AND'». En la lista de `EventID` del ejemplo, alcanza con uno de los dos números.
-- **`null`** pide cuidado especial, va en un grupo propio y no puede estar en una lista de valores. El efecto depende del sistema donde corre la regla: «The application of these values depends on the target SIEM system». Un SIEM es el sistema que junta los registros y corre las reglas.
+- **`null`** pide cuidado especial y no puede estar en una lista de valores. Para decir «no es `null`» hace falta un grupo propio, que se niega en la condición. El efecto depende del sistema donde corre la regla: «The application of these values depends on the target SIEM system». Un SIEM es el sistema que junta los registros y corre las reglas.
 
 **Las cinco partes:** se busca una exportación de `socios` con éxito; cerca tuvo que haber un `sudo` con éxito; los une el equipo; el plazo es de 0 a 600 segundos, con los bordes adentro; se exceptúa lo que se sabe que hizo `copias`.
 

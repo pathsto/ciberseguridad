@@ -14,7 +14,7 @@ Necesitás Linux o macOS, con Bash y Python 3.9 o posterior. En Windows sirve WS
 
 **La hipótesis ya está escrita:**
 
-> Alguien usa permisos de administración para llevarse la lista de socios. Se vería un `sudo` con éxito (fuente `ingresos`) y después, **en el mismo equipo**, una exportación de `socios` con éxito (fuente `base`). Entre los dos pasan de 0 a 600 segundos, con los dos bordes adentro. No importa si las cuentas son distintas: con `sudo` se puede pasar a otra. Las exportaciones que se sabe que hizo `copias` son habituales y no avisan. Una línea repetida no es otra exportación.
+> Alguien usa permisos de administración para llevarse la lista de socios. Se vería un `sudo` con éxito (fuente `ingresos`) y después, **en el mismo equipo**, una exportación de `socios` con éxito (fuente `base`). Entre los dos pasan de 0 a 600 segundos, con los dos bordes adentro. Si caen en el mismo segundo no se sabe cuál fue primero; acá se decidió avisar igual. No importa si las cuentas son distintas: con `sudo` se puede pasar a otra. Las exportaciones que se sabe que hizo `copias` son habituales y no avisan. Una línea repetida no es otra exportación.
 
 ## 1. Conseguir los archivos y leer Sigma (25 min)
 
@@ -90,7 +90,7 @@ Todas las pruebas parten de un solo `sudo` con éxito, de `irene`, en `servidor`
    cd ..
    ```
 
-   Si pasan todas, dice `OK`. Si no, por cada falla muestra el caso, lo que salió y lo que se esperaba. `Lists differ: [] != ['E1']` quiere decir que la regla calló y tenía que avisar.
+   Si pasan todas, dice `OK`. Si no, por cada falla muestra el caso, lo que salió y lo que se esperaba. `Lists differ: [] != ['E1']` quiere decir que la regla calló y tenía que avisar. Si pasan todas, tu caso del actor vacío calla también por otra cosa: cargá uno que solo cambie el actor.
 4. Buscá la causa. Esta orden abre SQLite en memoria y le pregunta por tres actores. Antes de correrla, completá en papel una tabla de tres renglones y dos columnas:
 
    ```sh
@@ -162,7 +162,7 @@ Todas las pruebas parten de un solo `sudo` con éxito, de `irene`, en `servidor`
 
 ## 6. La regla en Sigma y su ficha (25 min)
 
-1. Completá `trabajo/regla.yml`: los huecos, la excepción y qué hacer si no hay actor. Usá espacios, no tabulaciones. Una pista de «Special Field Values»: `null` va en un grupo propio.
+1. Completá `trabajo/regla.yml`: los huecos, la excepción y qué hacer si no hay actor. Usá espacios, no tabulaciones. Una pista: poné `actor: null` en un grupo aparte. Adentro de `seleccion` se uniría con «y», y la pieza solo miraría exportaciones sin actor.
 2. Ningún programa la revisa. Controlala con esta lista:
    - Dice las dos fuentes, cada una en su pieza.
    - `group-by` nombra lo que une los dos hechos, y `timespan`, el plazo.

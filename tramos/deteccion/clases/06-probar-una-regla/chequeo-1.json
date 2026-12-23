@@ -17,12 +17,12 @@
       "enunciado": "Caso ficticio. Una regla busca impresiones de más de 50 páginas hechas fuera de horario. Una prueba carga una impresión de 3 páginas, en horario, y la regla calla. ¿Qué mostró esa prueba sobre las dos condiciones?",
       "tipo": "opcion",
       "opciones": [
-        "Que la regla mira bien el horario",
-        "Que la regla mira bien las páginas",
-        "Que al menos una funciona, sin decir cuál"
+        "Que la regla mira bien el horario en que se imprimió",
+        "Que la regla mira bien cuántas páginas se imprimieron",
+        "Que la regla calló con ese evento, sin decir por cuál de las dos"
       ],
       "correcta": 2,
-      "explicacion": "Calló, y pudo ser por las páginas, por el horario o por los dos. Si una condición estuviera mal escrita, la otra la taparía. Hacen falta dos pruebas: 80 páginas en horario y 3 páginas fuera de horario. El error más común es armar el caso «bien normal», que cambia todo junto y no señala nada."
+      "explicacion": "Calló, y pudo ser por las páginas, por el horario o por los dos. Ni siquiera muestra que una de las dos esté bien: una regla que pide más de 500 páginas y mira el horario al revés también calla con ese evento. Hacen falta dos pruebas: 80 páginas en horario y 3 páginas fuera de horario. El error más común es armar el caso «bien normal», que cambia todo junto y no señala nada."
     },
     {
       "id": "c1-3",
