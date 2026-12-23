@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un sensor abre una conexión con `seq 300` y, ya abierta, manda 50 bytes. Nada se perdió. ¿Qué `ack` confirma que llegaron los 50?",
+      "tipo": "opcion",
+      "opciones": [
+        "350: los 300 del comienzo más los 50 bytes",
+        "351: el 300 lo ocupó el SYN y los datos van del 301 al 350",
+        "352: un número por el SYN, otro por el ACK de la apertura y 50 por los datos"
+      ],
+      "correcta": 1,
+      "explicacion": "351. El SYN ocupa el 300; los 50 bytes, del 301 al 350; el `ack` dice cuál se espera ahora. La primera opción se olvida del SYN: es el error más común, y deja toda la cuenta corrida en uno. La tercera le da un número al ACK de la apertura, que no ocupa ninguno: por eso el primer segmento de datos repite el `seq` del ACK que lo antecede."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El programa de una boletería llamó a `listen` y después quedó trabado en otra tarea: no llama a `accept`. Un cliente llama a `connect`. Hay lugar en la cola y la red anda. ¿Qué ve el cliente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un rechazo: sin `accept`, el kernel contesta que en ese puerto no hay nadie",
+        "Que espera hasta su timeout: sin `accept`, nadie contesta el SYN",
+        "Que `connect` termina bien: la apertura la completa el kernel, sin el programa"
+      ],
+      "correcta": 2,
+      "explicacion": "Termina bien. `listen` ya le dijo al kernel que podía aceptar conexiones en ese puerto, y es él quien contesta la apertura. La conexión queda en la cola hasta que el programa llame a `accept`. Las otras dos opciones le dan a `accept` un trabajo que no hace. El cliente va a notar el problema después, cuando pida algo y la respuesta no llegue."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un servidor escucha en el puerto 9000 y tiene tres clientes conectados. ¿Cuántos puertos TCP distintos usa **en su equipo** para esas conexiones?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno: las tres usan el 9000, y se distinguen por la dirección y el puerto del cliente",
+        "Cuatro: el 9000 para escuchar y uno nuevo por cada socket que devuelve `accept`",
+        "Tres: al aceptar, cada conexión pasa a otro puerto para dejar libre el 9000"
+      ],
+      "correcta": 0,
+      "explicacion": "Uno. `accept` devuelve un socket nuevo, pero con el mismo puerto local. El kernel separa las conexiones por los cuatro datos: las dos direcciones y los dos puertos. Las otras opciones confunden «otro socket» con «otro puerto». Se ve en `ss`: en el lado del servidor, todas las conexiones muestran el mismo puerto local."
+    }
+  ]
+}

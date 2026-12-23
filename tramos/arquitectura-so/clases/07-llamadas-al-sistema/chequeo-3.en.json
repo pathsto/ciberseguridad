@@ -1,5 +1,5 @@
 {
-  "original": "d7df986d0a80",
+  "original": "aacdec01e28d",
   "preguntas": {
     "c3-1": {
       "enunciado": "In `agenda`’s trace, what explains why it starts at 8 with 30-minute appointments?",
@@ -15,13 +15,13 @@
       "explicacion": "`O_WRONLY|O_CREAT|O_APPEND` is “open for writing only, create it if it doesn’t exist and always write at the end”: that’s how a log is opened. `EACCES` is lack of permission for that access. It’s a real failure, but a different one: `agenda` won’t leave its log, and that doesn’t change the times. Whoever takes it as the cause of the complaint is mixing up two files. And it doesn’t say the file or the directory is missing: that would be `ENOENT`. Which permissions are missing and how to fix them is the topic of class 9.",
       "opciones": [
         "That `agenda` has no permission to read its configuration, and that’s why it uses the system’s values",
-        "That `agenda` asked to open its log to add lines to it and the kernel denied it for permissions: it’s another failure",
+        "That `agenda` asked to open its log to add lines to it and the kernel refused because of permissions: it’s another failure",
         "That the file `/var/log/agenda.log` doesn’t exist and the kernel can’t create it because the directory is missing"
       ]
     },
     "c3-3": {
       "enunciado": "Before touching anything, what can’t `agenda`’s trace prove, and what would you look at next to decide the fix? Also say what result would make you change your mind.",
-      "explicacion": "What decides it is separating what the trace shows from what it can’t show. It shows the kernel’s requests and answers; it doesn’t show what the program decides inside, nor files it never asked for. That’s why the next step is to look at the disk (`ls -a`) and the manual, and then repeat the trace to check the fix. An answer that changes the permissions of `/etc/agenda.conf` or of `/var/log` fixes something that doesn’t explain the complaint; one that edits `/etc/agenda.conf` changes the times for every account, not only Sofía’s.",
+      "explicacion": "What decides it is separating what the trace shows from what it can’t show. It shows the program’s requests and the kernel’s answers; it doesn’t show what the program decides inside, nor files it never asked for. That’s why the next step is to look at the disk (`ls -a`) and the manual, and then repeat the trace to check the fix. An answer that changes the permissions of `/etc/agenda.conf` or of `/var/log` fixes something that doesn’t explain the complaint; one that edits `/etc/agenda.conf` changes the times for every account, not only Sofía’s.",
       "respuesta_modelo": "The trace proves which paths `agenda` asked for and what the kernel answered: `/home/sofia/.agenda.conf` doesn’t exist and `/etc/agenda.conf` does, with a start at 8 and 30-minute appointments. It doesn’t prove where Sofía saved her configuration, nor whether her file’s contents are written correctly, nor why the program looks for those two paths and not others: that happens inside the program. I would first look with `ls -a /home/sofia` at which file she left and under what name (for example, `agenda.conf` without the dot, or in another directory), and at `agenda`’s manual to know what name it expects. If the file is there, under another name, I would rename it to `.agenda.conf` and run the trace again to see that `openat` returns a file descriptor and the `read` shows her values. I would change my mind if `/home/sofia/.agenda.conf` existed and still gave `ENOENT`, for example because `agenda` runs under another account with another home directory. The log without permission is a separate fix."
     }
   }

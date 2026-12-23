@@ -1,0 +1,14 @@
+# Caso ficticio: la radio de la parte 5. Se usa con reglas/radio.nft.
+interfaz dentro 192.168.40.1/24 2001:db8:40::1/64 fe80::1/64
+interfaz fuera  203.0.113.60/24 2001:db8:f::60/64 fe80::1/64
+fuera tcp 198.51.100.44:39000 > 203.0.113.60:8000 S            # un oyente, por IPv4
+fuera tcp [2001:db8:99::44]:39000 > [2001:db8:40::10]:8000 S   # un oyente, por IPv6
+fuera tcp 198.51.100.44:39100 > 203.0.113.60:8080 S            # la prueba del informe
+fuera tcp 203.0.113.77:39100 > 192.168.40.30:8080 S            # la consola, desde el cable de afuera
+fuera tcp [2001:db8:99::44]:39100 > [2001:db8:40::30]:8080 S   # la consola, por IPv6
+dentro tcp [2001:db8:40::21]:51000 > [2001:db8:40::30]:8080 S  # la consola, desde la cabina
+dentro tcp [2001:db8:40::21]:51000 > [2001:db8:99::7]:443 S    # la cabina sale por IPv6
+fuera tcp [2001:db8:99::7]:443 > [2001:db8:40::21]:51000 S.
+dentro icmpv6 fe80::21 > ff02::1:ff00:1 nd-neighbor-solicit    # la cabina busca al router
+dentro icmpv6 fe80::21 > fe80::1 nd-neighbor-advert            # y le contesta
+fuera icmpv6 fe80::99 > ff02::1:ff00:60 nd-neighbor-solicit    # el router del proveedor busca al nuestro

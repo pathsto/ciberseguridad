@@ -1,9 +1,9 @@
 {
-  "original": "e1388ad91183",
+  "original": "b95a4827a893",
   "preguntas": {
     "c3-1": {
-      "enunciado": "A computer stores programs and data in the same memory. One cell holds the number 600. What is that 600?",
-      "explicacion": "It depends on how the CPU reaches the cell. LDA reads 600 as data. When the program counter points to the cell, the CPU fetches and executes 600, which means BRA 00 on the Little Man Computer. Memory in this model has no tags to identify each number. The answer about regions assumes an automatic separation between code and data, but the program counter can reach any mailbox. The answer about the number confuses a valid encoding with actual execution. Even though 600 can run, it’s still data when LDA loads it.",
+      "enunciado": "A simple computer stores programs and data in the same memory, with no protection separating them. One cell holds the number 600. What is that 600?",
+      "explicacion": "It depends on how the CPU reaches the cell. LDA reads 600 as data. When the program counter points to the cell, the CPU fetches and executes 600, which means BRA 00 on the Little Man Computer. Memory in this model has no tags to identify each number. The answer about regions assumes an automatic separation between code and data. Without a protection such as the NX bit, nothing marks the region, and the program counter can reach any mailbox. The answer about the number confuses a valid encoding with actual execution. Even though 600 can run, it’s still data when LDA loads it.",
       "opciones": [
         "It depends on how the CPU reaches the cell. An instruction that reads the cell as an operand gets data. When the program counter points there, the CPU gets an instruction.",
         "It depends on the region. If the cell sits among the program’s data, the CPU reads it as data and never executes it.",

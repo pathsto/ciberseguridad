@@ -1,0 +1,32 @@
+{
+  "original": "38a9faa843aa",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "An office shares a single public address among twenty computers. No one wrote any rule for filtering. A packet that isn’t a reply to anything arrives at the router from the internet. Why doesn’t it end up at one of the twenty?",
+      "opciones": [
+        "Because the router compares where it comes from and drops what it doesn’t recognize as safe",
+        "Because the packet carries the router’s address, and nothing says which of the twenty it’s for",
+        "Because all twenty have private addresses, and with that no packet from outside can get in"
+      ],
+      "explicacion": "Because there is nothing that says which one. The packet is addressed to the public address, which is the router’s. Without an entry in the table or a fixed rule, the router takes it as its own. The first option imagines a security decision nobody made. The third has something true in it, because from the internet there is no path to a private address, but it goes too far: replies get in all the time, and a machine on the same outside cable can write the private address and hand the packet to the router. Something not arriving because no one knows whom to give it to isn’t the same as forbidding it."
+    },
+    "c1-2": {
+      "enunciado": "A router has these two entries, for the same server `198.51.100.20:443`: `10.0.0.5:40000` is seen outside as `192.0.2.9:40000`, and `10.0.0.8:40000` is seen as `192.0.2.9:1025`. A packet arrives from `198.51.100.20:443` to `192.0.2.9:1025`. With which destination does it leave towards the inside?",
+      "opciones": [
+        "`10.0.0.8:1025`",
+        "`10.0.0.5:40000`",
+        "`10.0.0.8:40000`"
+      ],
+      "explicacion": "`10.0.0.8:40000`. Port 1025 leads to the second entry, and on the way back the whole change is undone: address and port. If only the address were changed, the packet would reach the right machine on a port its program didn’t use. The second option goes by 40000, which both machines used: that’s precisely why the router had to change one."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A site reports that yesterday at 15:04 it received strange requests from `203.0.113.5:1024`. That is your network’s public address, shared by twelve machines. What do you need to know which one it was?",
+      "opciones": [
+        "The router’s translation log for that moment: only there is the mapping",
+        "Checking which machine has a program using port 1024: the router keeps the port",
+        "Nothing, it can’t be done: translating loses the data, and not even the router can recover it"
+      ],
+      "explicacion": "The router’s log, with the time. The pair `203.0.113.5:1024` was assigned to one machine during that conversation, and afterwards it may have been another’s. The second option assumes that the outside port is the inside one: sometimes they match, and there is no way to know by looking from outside. The third is right that the packet no longer says it, but the router did know at that moment. The practical problem is whether someone kept it: the live table clears itself when the entries expire."
+    }
+  }
+}

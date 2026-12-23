@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una pileta, el programa de la entrada le manda «entró 1» por UDP al que cuenta la gente. Espera un segundo, no recibe «anotado» y lo manda otra vez. ¿Qué sabe con seguridad en ese momento?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que su mensaje no llegó: si hubiera llegado, el otro programa habría contestado",
+        "Que en ese segundo no recibió nada: el mensaje pudo llegar y perderse la respuesta",
+        "Que el otro programa está cerrado: uno abierto contesta o manda un rechazo"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que no recibió nada en ese plazo. Pudo perderse el mensaje, perderse la respuesta o estar tardando. Desde la entrada, los tres casos se ven igual: es la idea de la clase 7 de este tramo. La primera opción toma el silencio como prueba de una causa. La tercera también, y además un rechazo puede no llegar. Hoy vas a ver qué hace TCP con la misma duda: también repite sin saber, pero numera los bytes, y así la copia no hace daño."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Desde una escribanía se mandan paquetes a un servidor de otra ciudad. Un router del camino descarta uno porque no tiene fila para esa red, y manda un aviso de ICMP. ¿A quién se lo manda? ¿Y qué se puede concluir si en la escribanía no aparece ningún aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "A quien mandó el paquete. Sin aviso no se sabe: pudo haber un descarte y no enterarse",
+        "A quien mandó el paquete. Sin aviso se sabe que ningún router descartó el paquete",
+        "Al servidor, para que lo pida otra vez. Sin aviso, el que tiene la falla es el servidor"
+      ],
+      "correcta": 0,
+      "explicacion": "A quien mandó el paquete: es la dirección de origen que el router lee en la cabecera. Y la falta de aviso no prueba nada, porque el aviso también puede perderse, filtrarse o no haberse mandado. Es la idea de la clase 5 de este tramo. La segunda opción acierta el destinatario y toma el silencio como buena noticia. La tercera le avisa a un equipo que ni sabe que el paquete existía. Hoy vas a ver cómo se arregla TCP sin contar con ese aviso."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En un paquete de TCP sobre IPv4, el IHL dice 5, la longitud total es 1040 y el largo de la cabecera de TCP dice 8. ¿Cuántos bytes de datos lleva?",
+      "tipo": "opcion",
+      "opciones": [
+        "1027: a la longitud total se le restan el 5 y el 8 que dicen los dos campos",
+        "1020: la longitud total ya descuenta la cabecera de TCP, y falta la de IP",
+        "988: las dos cabeceras se cuentan en grupos de 4 bytes y miden 20 y 32"
+      ],
+      "correcta": 2,
+      "explicacion": "988: 1040 − 20 − 32. Los dos campos cuentan grupos de 4 bytes: 5 × 4 = 20 y 8 × 4 = 32. La primera opción los toma como bytes. La segunda olvida que la longitud total de IP cuenta todo lo que viene desde su propia cabecera, también la de TCP. Es la cuenta de la clase 1 de este tramo. Hoy importa porque lo que TCP numera y confirma son esos 988 bytes, no el paquete entero."
+    }
+  ]
+}

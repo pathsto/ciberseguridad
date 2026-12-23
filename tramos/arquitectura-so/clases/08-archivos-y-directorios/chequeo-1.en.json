@@ -11,7 +11,7 @@
       "explicacion": "In the directory. A directory is a list of (name, inode number) pairs; the inode stores the size, the owner, the timestamps, where the bytes are and how many names point to it, but not the name. The most likely mistake is to think the name is one more property of the file, like its size: if it were, a file couldn’t have two names, and in the next block you’ll see that it can. Nor is it in the file’s bytes: `stock.txt` has 24 bytes, and they are the 24 of `tornillos 40` and `tuercas 25`. That’s why renaming a file doesn’t touch its data: it changes an entry in a directory."
     },
     "c1-2": {
-      "enunciado": "In the video, `df -hP` showed a file system at 100 %. What was done next to find what was filling it, and why wasn’t `df` enough?",
+      "enunciado": "In the video, `df -hP` showed a file system at 100%. What was done next to find what was filling it, and why wasn’t `df` enough?",
       "opciones": [
         "`du` was run from `/`, which walks the directories and adds up what each takes: `df` says how much is used in total, not what uses it",
         "`df` was run with other options, which show the size of each directory: the first time it lacked the `-P` option",

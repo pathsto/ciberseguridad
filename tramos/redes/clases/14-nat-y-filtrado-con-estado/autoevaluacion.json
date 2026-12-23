@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un sensor de un invernadero manda cada diez minutos una medición por UDP a un servidor de internet, y el servidor le manda órdenes por la misma conversación. El invernadero sale con NAT. Las órdenes que se mandan enseguida después de una medición llegan. Las que se mandan cinco minutos después, no. ¿Qué lo explica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Al router le falta la ruta de vuelta hacia el sensor",
+        "La entrada de la tabla venció por falta de uso, y la orden ya no tiene a quién ir",
+        "Un filtro del router no permite el puerto del que salen las órdenes"
+      ],
+      "correcta": 1,
+      "explicacion": "Venció la entrada. La medición la crea, y mientras existe las órdenes vuelven. Sin tráfico, el router la olvida; en Linux, para UDP, los tiempos de la documentación son de 30 segundos a 2 minutos. La orden que llega después va dirigida al router y no a nadie de adentro. Las otras dos opciones no cuadran con el dato principal: si faltara una ruta o el puerto estuviera cerrado, tampoco llegarían las primeras. Un arreglo es que el sensor mande algo cada menos tiempo del que dura la entrada."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un gimnasio, el filtro `forward` tiene política `drop` y tres reglas, en este orden: 1, descartar lo que entra por afuera; 2, aceptar `established,related`; 3, aceptar lo que entra por adentro. Nadie puede abrir una página. En una captura en la interfaz de afuera se ven salir los `SYN` y volver los `SYN-ACK`. ¿Qué regla los está cortando?",
+      "tipo": "opcion",
+      "opciones": [
+        "La 1: la respuesta entra por afuera, y ahí termina la lectura",
+        "La 3: deja salir el pedido, pero no dice nada de la respuesta",
+        "Ninguna: es la política, porque no hay una regla que nombre el puerto de las páginas"
+      ],
+      "correcta": 0,
+      "explicacion": "La 1. El `SYN` sale: por adentro coincide con la 3. La respuesta entra por la interfaz de afuera y coincide con la 1 antes de que la 2 pueda reconocerla. La segunda opción describe bien la 3, pero para la respuesta está la 2, que no se llega a mirar. La tercera también falla: la política decide cuando ninguna regla coincide, y acá coincidió la primera. Alcanza con poner la 2 arriba. La 1 pasa a ser redundante con la política."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un museo carga un filtro nuevo. En `input`, con política `drop`, acepta `established,related`, `packet-too-big` y el SSH desde adentro. En `forward`, con política `drop`, acepta `established,related` y lo que empieza adentro. Un rato después, ningún equipo sale por IPv6. IPv4 anda. ¿Qué regla falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una en `forward` que acepte `packet-too-big`, que hoy está solo en `input`",
+        "Una en `forward` que acepte los mensajes de vecinos, que tienen que llegar a todos los equipos",
+        "Una en `input` que acepte los mensajes de vecinos, que van dirigidos al router"
+      ],
+      "correcta": 2,
+      "explicacion": "La de vecinos, en `input`. Los equipos preguntan al router cuál es su dirección física, y el router les pregunta a ellos: esos mensajes van dirigidos a él. No son `established`, porque Linux no los sigue como conversación, así que los descarta la política. El «rato después» es lo que tardan en olvidarse los que ya se conocían. En `forward` no harían nada: no cruzan routers. Y si faltara el aviso de tamaño, andaría lo chico; además ahí ya lo cubre `related`."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Para entrar por SSH a un equipo de un taller, alguien pone una regla fija de NAT: lo que llega a `203.0.113.9`, puerto 2222, va a `10.6.0.40`, puerto 22. En `forward`, con política `drop`, la primera regla acepta `established,related` y la segunda, lo que entra por afuera con destino `203.0.113.9` y puerto 2222. No conecta. ¿Qué corregís?",
+      "tipo": "opcion",
+      "opciones": [
+        "La segunda regla va en `input`, porque el paquete llega a la dirección del router",
+        "La segunda regla tiene que nombrar `10.6.0.40` y el puerto 22, que es lo que ve `forward`",
+        "Falta una tercera regla que acepte lo que sale de `10.6.0.40` desde el puerto 22"
+      ],
+      "correcta": 1,
+      "explicacion": "Nombrar lo de adentro. La regla fija cambia el destino apenas entra el paquete, antes de decidir si es para el router o si lo cruza. Cuando llega a `forward` ya dice `10.6.0.40:22`, la segunda regla no coincide y decide la política. La primera opción sería buena si no hubiera regla fija; como la hay, el paquete no pasa por `input`. La tercera no hace falta: la respuesta es `established`, y la primera regla la acepta. Además, el pedido ni siquiera llegó."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela de música tiene una `table inet` con política `drop` en `forward` y estas reglas: 1, aceptar lo que entra por `dentro`; 2, aceptar lo que entra por `fuera` a TCP 443; 3, descartar lo que entra por `fuera` con estado `new`; 4, aceptar `established,related`. Lo único que se quiere abrir a los de afuera es el servidor de partituras, `2001:db8:50::8`, en TCP 443. `2001:db8:50::21` es la computadora de una docente. Predecí qué regla decide cada uno de estos cuatro paquetes de afuera, y si pasa: **a)** un `SYN` a `[2001:db8:50::8]:443`; **b)** un `SYN` a `[2001:db8:50::21]:443`; **c)** el `SYN-ACK` de una página que la docente abrió; **d)** un *Packet Too Big* sobre esa misma conexión. Después decí qué cambio harías, si conviene invertir las reglas 3 y 4, con qué prueba lo comprobarías y desde dónde, y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "a) Decide la 2 y pasa: es lo que se quería. b) También decide la 2 y pasa, y no se quería: la regla no dice hacia quién. c) No es a TCP 443, porque el destino es el puerto que eligió la computadora de la docente. No es `new`. Decide la 4 y pasa. d) Es `related`: decide la 4 y pasa. El cambio es agregar a la 2 el destino, `ip6 daddr 2001:db8:50::8`. Entonces b) llega a la 3, que lo descarta. Invertir la 3 y la 4 no cambia nada: ningún paquete es `new` y `established` a la vez. La 3 tampoco hace falta, porque lo que descarta lo descartaría la política. Lo comprobaría desde una red mía de afuera, por IPv6: el 443 de `::8` abre y el de `::21` no. Para que lo segundo diga algo, en `::21` tiene que haber un programa de prueba escuchando en el 443. Si la escuela también tiene IPv4, haría la misma prueba por ahí. Me haría cambiar de idea que las reglas cargadas en el router fueran otras, o que `::8` tampoco abriera: en ese caso no sé si lo frenó el filtro o falta un camino.",
+      "explicacion": "El error más probable es decir que b) lo frena la 3, porque es un intento nuevo desde afuera. Lo es, pero la 2 coincide antes. Otro es suponer que el aviso de tamaño necesita una regla propia: `related` lo cubre, y ninguna regla anterior lo descarta. El tercero es ver un problema en el orden de la 3 y la 4 y dejar pasar el de la 2. El orden importa cuando un mismo paquete puede cumplir dos reglas. En la prueba, un puerto donde nadie escucha tampoco abre: sin un programa del otro lado, no se distingue de uno filtrado."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un club publica un servidor detrás de su router. Desde afuera la conexión queda esperando hasta que se corta. En el router, la captura en la interfaz de afuera muestra entrar el `SYN`; la de adentro muestra salir el `SYN` hacia el servidor, y ningún `SYN-ACK` de vuelta. ¿Dónde seguís?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el servidor: si recibe el `SYN`, si escucha en ese puerto y qué ruta usa para contestar",
+        "En `forward`, por la regla que tiene que dejar entrar las conexiones nuevas",
+        "En `forward`, por la regla que tiene que dejar volver las respuestas"
+      ],
+      "correcta": 0,
+      "explicacion": "En el servidor o en el cable hacia él. El `SYN` salió por la interfaz de adentro, así que la traducción y el filtro lo dejaron pasar. La respuesta no apareció en esa interfaz, y ahí se la vería llegar **antes** de que una regla la descarte: no se llegó a ese punto. Como en la clase 4 de este tramo, un servidor puede recibir el pedido y no tener ruta para contestarle a esa dirección; también puede tener su propio filtro o estar apagado. La tercera opción sería buena si el `SYN-ACK` se viera entrar por adentro y no salir por afuera."
+    }
+  ]
+}

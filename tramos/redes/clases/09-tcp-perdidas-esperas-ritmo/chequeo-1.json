@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una farmacia manda 8 segmentos. De todas las confirmaciones, le llega una sola: `ack 6`. ¿Qué puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que llegó el segmento 6, y que de los otros siete todavía no se sabe nada",
+        "Que llegaron los segmentos del 1 al 5, aunque falten las otras confirmaciones",
+        "Que llegaron 6 segmentos, pero no cuáles: la confirmación dice una cantidad"
+      ],
+      "correcta": 1,
+      "explicacion": "Que llegaron del 1 al 5. `ack 6` nombra el próximo que falta, y eso habla de todo lo anterior. Las confirmaciones que no llegaron ya no hacen falta. La primera opción es el error más común: leer el número como «recibí este». La tercera se queda corta: no es una cantidad suelta, es hasta dónde está completo. Del 6 en adelante no se sabe nada todavía."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una veterinaria manda 5 segmentos juntos y se pierde el 4. Con las reglas clásicas, ¿cómo se entera de que tiene que repetirlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por timeout: después del 4 llega solo el 5, y provoca una sola confirmación repetida",
+        "Por confirmaciones repetidas: el 1, el 2, el 3 y el 5 llegaron, y son más de tres",
+        "Por un aviso: quien recibe el 5 contesta que le falta el 4 y pide que lo repitan ya"
+      ],
+      "correcta": 0,
+      "explicacion": "Por timeout. Las repetidas las provocan los segmentos que llegan **después** del hueco, y acá hay uno solo. La regla clásica pide tres. La segunda opción cuenta los que llegaron antes: esos provocan `ack 2`, `ack 3` y `ack 4`, que son todas distintas. La tercera se parece a lo que pasa, porque `ack 4` dice que falta el 4, pero con una repetida sola la regla clásica no actúa: podría estar llegando desordenado. Linux puede repetir antes; lo vas a ver en la lectura 2."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una captura hecha en quien manda se ve salir cada segmento **una sola vez**. Entre las confirmaciones hay `ack 3`, `ack 3`, `ack 3` y enseguida `ack 7`. ¿Qué explica mejor lo que pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se perdió el 3 y se reparó: sin una repetición, la cuenta no podría haber pasado del 3",
+        "Se perdieron confirmaciones: por eso hay varias iguales y después un salto al 7",
+        "El 3 llegó tarde: otros le ganaron de mano, y cuando apareció se completó la cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "El 3 llegó, pero después que otros. Mientras faltaba, cada segmento que llegaba provocaba otro `ack 3`. Cuando apareció, la cuenta saltó. Lo decisivo es que cada segmento salió una sola vez: no hubo repetición, así que la primera opción queda descartada. La segunda explica un salto, porque una confirmación perdida deja un hueco en la lista, pero no explica por qué hay tres iguales. Este caso muestra por qué la regla clásica espera tres repetidas: acá llegaron dos y repetir habría sido de más."
+    }
+  ]
+}

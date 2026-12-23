@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. La zona `test.` tiene un NS que dice que de `coro.test.` se ocupa `ns.coro.test.`, con su dirección de ayuda. Un resolver le pregunta a un servidor de `test.` por `ensayos.coro.test`, tipo `A`. El nombre no figura en ningún registro de esa zona. ¿Qué contesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el nombre no existe: buscó en su zona y no tiene ningún registro con ese nombre",
+        "A qué servidor preguntarle, y su dirección: lo que está debajo de `coro.test.` lo delegó",
+        "La dirección de `ensayos.coro.test`: se la pide a `ns.coro.test.` antes de contestar"
+      ],
+      "correcta": 1,
+      "explicacion": "Contesta con una derivación. El NS marca que lo que está debajo de `coro.test.` lo sabe otro, así que este servidor no puede decir si `ensayos` existe. La primera opción es el error más probable: no tener un registro propio no es lo mismo que saber que el nombre no existe, y solo lo sabe quien tiene la zona. La tercera describe a un resolver, que busca por otro. Un servidor con autoridad contesta con lo que tiene."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En la zona `test.` figura `coro.test. NS ns.coro.test.` y nadie cargó la dirección de ese servidor. El servidor anda bien. Un resolver que arranca con la caché vacía busca `ensayos.coro.test`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Le pregunta a la raíz por la dirección de `ns.coro.test.`, y con ella termina el recorrido",
+        "Tarda más la primera vez, porque tiene que averiguar la dirección, y después anda normalmente",
+        "No puede seguir: la dirección de `ns.coro.test.` está en la zona que ese mismo servidor atiende"
+      ],
+      "correcta": 2,
+      "explicacion": "No puede seguir. Para saber dónde está `ns.coro.test.` hay que preguntarle a quien atiende `coro.test.`, que es `ns.coro.test.`. La raíz tampoco lo sabe: contesta que preguntes en `test.`, y `test.` vuelve a dar el NS sin dirección. Por eso no es una demora, como dice la segunda opción: la segunda vez pasa lo mismo. Se arregla con la dirección de ayuda, o con un NS que nombre a un servidor de afuera de `coro.test.`."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un resolver acaba de recorrer la raíz, `test.` y `coro.test.` para encontrar `ensayos.coro.test`. Diez segundos después le piden `entradas.coro.test`, que nunca buscó. Los TTL son de una hora. ¿A cuántos servidores les pregunta?",
+      "tipo": "opcion",
+      "opciones": [
+        "A uno: ya sabe quién atiende `coro.test.` y solo le falta este registro",
+        "A tres: es un nombre nuevo, y todo recorrido tiene que empezar por la raíz",
+        "A ninguno: guardó la zona `coro.test.` entera cuando buscó el primer nombre"
+      ],
+      "correcta": 0,
+      "explicacion": "A uno. Guardó también las derivaciones, así que empieza por el servidor de `coro.test.`. La segunda opción olvida que las derivaciones tienen TTL y se guardan como cualquier otro dato: por eso la raíz recibe muchas menos consultas de las que uno imagina. La tercera exagera al revés: el resolver recibe la respuesta a lo que preguntó, no una copia de la zona, y de `entradas` no sabe nada."
+    }
+  ]
+}

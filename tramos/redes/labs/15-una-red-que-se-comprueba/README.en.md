@@ -1,5 +1,5 @@
 ---
-original: 58e30c11085b
+original: 47d672f57f38
 ---
 # A small network that can be checked · local practice
 
@@ -77,4 +77,4 @@ It doesn’t set up DHCP, IPv6 advertisements, DNS or HTTPS: that’s for your p
 
 ## Maintenance
 
-`bash probar.sh`, as a regular user, checks the results the class cites, good and bad tables and rules against the checkers, more than forty one-at-a-time changes to a good set of rules, rules that confuse link-local addresses with neighbor messages and forty thousand random requests against a list written by hand. For `laboratorio.sh` it only looks, with a fake `ip`, at whether the commands name those four namespaces, the addresses are the ones in `red.txt`, it can be repeated and it doesn’t empty the rules if the new ones have an error. CI doesn’t set up the real network: `laboratorio.sh` is tested on a virtual machine.
+`bash probar.sh`, as a regular user, checks the results the class cites, good and bad tables and rules against the checkers, more than forty one-at-a-time changes to a good set of rules, rules that confuse link-local addresses with neighbor messages and forty thousand random requests against a list written by hand. For `laboratorio.sh` it only looks, with a fake `ip`, at whether the commands name those four namespaces, the addresses are the ones in `red.txt`, it can be repeated and it doesn’t empty the rules if the new ones have an error. CI doesn’t set up the real network: `laboratorio.sh` has to be tested on a virtual machine, and that hasn’t been done yet.

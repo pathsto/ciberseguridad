@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El router de un vivero tiene tres rutas: `0.0.0.0/0` por A, `10.4.0.0/16` por B y `10.4.9.0/24` por C. Alguien mueve la de C al final del archivo «para que se use solo si las otras fallan». ¿Qué cambia para un paquete que va a `10.4.9.7`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ahora sale por B: es la primera de la lista, después de la ruta por defecto, que lo incluye",
+        "Ahora sale por A: la ruta por defecto quedó primera, y sirve para cualquier destino",
+        "Nada: sale por C, porque entre las que lo incluyen se usa la más específica"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Como en la clase 4 de este tramo, en una tabla de rutas gana el prefijo más largo, esté donde esté escrito. Las tres filas incluyen a `10.4.9.7` y la `/24` es la más larga. Las otras dos opciones leen la tabla de arriba abajo, como una lista de pasos. Guardá la diferencia: las reglas que vas a leer hoy sí dependen del orden."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Por IPv6, `estudio` manda un paquete de 1500 bytes hacia otra ciudad. Un router del camino tiene que pasarlo por un enlace que admite 1400. ¿Qué hace ese router?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo descarta y le avisa a `estudio` qué tamaño entra",
+        "Lo parte en dos y el equipo de destino lo vuelve a unir",
+        "Lo descarta y le avisa al equipo de destino que falta un paquete"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo descarta y le avisa al origen, con un mensaje *Packet Too Big*. Como en las clases 5 y 6 de este tramo, en IPv6 los routers no parten paquetes: solo puede hacerlo quien los crea. Partirlo es lo que puede pasar en IPv4. La tercera opción manda el aviso a quien no puede hacer nada: el que tiene que achicar es el origen. Hoy importa por otra razón: ese aviso es un paquete que entra a tu red desde afuera, y un filtro puede cortarlo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una computadora, la ruta por defecto de IPv6 es `via fe80::1 dev eth0`. Por IPv6 no sale nada, y `ip -6 neigh` muestra `fe80::1 dev eth0 FAILED`. ¿Qué dice esa línea?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el router no tiene salida a internet por IPv6, así que devuelve los paquetes",
+        "Que la computadora preguntó por la dirección física de `fe80::1` y nadie le contestó",
+        "Que la ruta está mal: una dirección `fe80:` no sirve como router para salir a otras redes"
+      ],
+      "correcta": 1,
+      "explicacion": "Preguntó y nadie contestó. Como en la clase 6 de este tramo, IPv6 averigua la dirección física de un vecino con mensajes de ICMPv6, y la respuesta queda en esa tabla. Sin ella no se puede entregar ni una trama al router. La primera opción habla de algo que pasa más allá del router, y la computadora ni siquiera llegó a él. La tercera confunde: la `fe80:` del router es lo normal en una ruta por defecto, porque el siguiente salto es un vecino. Lo que la línea no dice es por qué no contestó: puede estar apagado, o puede haber algo que descarta la pregunta."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "011d41e3bd11",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On Linux, a connected UDP client sends the same order three times and sees: timeout, refused, refused. Was the order carried out?",
+      "opciones": [
+        "No: two refusals are enough to know the server was closed from the start",
+        "It can’t be known: the first send only got silence, and it may have been carried out without the answer arriving",
+        "Yes: if the first one hadn’t arrived, a refusal notice would have come back too"
+      ],
+      "explicacion": "It can’t be known. As in class 7, each refusal is about one send, and there are two refusals for three sends. The missing one may have got lost, or it may have been carried out and its answer lost before the server closed. The first option stretches the notices to a send they say nothing about. The third assumes the notice always comes back, and it can get lost or be filtered. Today you’ll see what changes when both sides agree on something before sending data, and which doubt stays the same."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. From `caja`, the `ping` to `deposito`, which is on another network, gets no answer. On `deposito`’s interface, a capture shows that the requests come in and nothing goes out. `deposito` has no filters and answers the hosts on its own network fine. What do you look at first?",
+      "opciones": [
+        "`deposito`’s routing table: it may have no row for answering `caja`’s network",
+        "`caja`’s routing table: it may have no row for reaching `deposito`’s network",
+        "The router’s forwarding: it may be off and not let the requests through to `deposito`"
+      ],
+      "explicacion": "`deposito`’s table. As in class 4, the answer is a new packet and its route is decided by whoever answers. It reaches the hosts on its network through the connected row; for `caja` it needs another one. The other two options are about the way there, and the capture shows that it works: the requests arrive. Today the same thing will be missing for a TCP connection, and you’ll see what shows at each end."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A service opens a file for each request and never closes it. It works fine for weeks and one day it starts failing every time it tries to open something. When it’s restarted, it works again. What’s the most likely explanation?",
+      "opciones": [
+        "The disk filled up with the open files, and when the service restarts the system deletes them",
+        "The files got damaged from so much use, and when the service restarts they’re repaired",
+        "The process reached its maximum of descriptors, and when it ended the kernel closed them all"
+      ],
+      "explicacion": "It ran out of descriptors. As in class 7 of Architecture, each open file takes up a number in the process’s table, and that table has a maximum. When the process ends, the kernel closes whatever was left open, and that’s why the restart seems to fix it. Opening a file doesn’t take up more disk or damage it. A socket takes up a descriptor too: today you’ll see the same fault with connections."
+    }
+  }
+}

@@ -1,0 +1,27 @@
+# Caso ficticio: la radio de la parte 5. No se cargó en ningún equipo.
+table ip nat {
+    chain prerouting {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "fuera" ip daddr 203.0.113.60 tcp dport 8000 dnat to 192.168.40.10
+    }
+    chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+        oifname "fuera" masquerade
+    }
+}
+
+table inet filtro {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        iifname "lo" accept
+        ct state established,related accept
+        meta l4proto ipv6-icmp drop
+        iifname "dentro" tcp dport 22 accept
+    }
+    chain forward {
+        type filter hook forward priority filter; policy accept;
+        ct state established,related accept
+        iifname "fuera" tcp dport 8000 accept
+        iifname "fuera" ip daddr 192.168.40.0/24 drop
+    }
+}

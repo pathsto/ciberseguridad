@@ -1,0 +1,32 @@
+{
+  "original": "50e72826741b",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A plant nursery’s router has three routes: `0.0.0.0/0` via A, `10.4.0.0/16` via B and `10.4.9.0/24` via C. Someone moves C’s to the end of the file “so that it’s used only if the others fail.” What changes for a packet going to `10.4.9.7`?",
+      "opciones": [
+        "Now it goes out via B: it’s the first in the list, after the default route, that covers it",
+        "Now it goes out via A: the default route ended up first, and it works for any destination",
+        "Nothing: it goes out via C, because among those that cover it the most specific is used"
+      ],
+      "explicacion": "Nothing. As in class 4 of this stage, in a routing table the longest prefix wins, wherever it’s written. All three rows cover `10.4.9.7` and the `/24` is the longest. The other two options read the table from top to bottom, like a list of steps. Keep the difference in mind: the rules you’re going to read today do depend on order."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Over IPv6, `estudio` sends a 1500-byte packet to another city. A router along the path has to pass it over a link that allows 1400. What does that router do?",
+      "opciones": [
+        "It drops it and tells `estudio` what size fits",
+        "It splits it in two and the destination machine joins it back together",
+        "It drops it and tells the destination machine that a packet is missing"
+      ],
+      "explicacion": "It drops it and tells the source, with a *Packet Too Big* message. As in classes 5 and 6 of this stage, on IPv6 routers don’t split packets: only whoever creates them can. Splitting it is what can happen on IPv4. The third option sends the notice to someone who can’t do anything: the one that has to make it smaller is the source. Today it matters for another reason: that notice is a packet that enters your network from outside, and a filter can cut it off."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. On a computer, the IPv6 default route is `via fe80::1 dev eth0`. Nothing goes out over IPv6, and `ip -6 neigh` shows `fe80::1 dev eth0 FAILED`. What does that line say?",
+      "opciones": [
+        "That the router has no way out to the internet over IPv6, so it returns the packets",
+        "That the computer asked for the physical address of `fe80::1` and nobody replied",
+        "That the route is wrong: an `fe80:` address can’t be used as a router to get to other networks"
+      ],
+      "explicacion": "It asked and nobody replied. As in class 6 of this stage, IPv6 finds out a neighbor’s physical address with ICMPv6 messages, and the reply is kept in that table. Without it not a single frame can be delivered to the router. The first option talks about something that happens beyond the router, and the computer didn’t even get to it. The third is a mix-up: the router’s `fe80:` address is normal in a default route, because the next hop is a neighbor. What the line doesn’t say is why it didn’t reply: it may be off, or something may be dropping the question."
+    }
+  }
+}

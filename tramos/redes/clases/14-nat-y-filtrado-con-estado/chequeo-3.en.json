@@ -1,0 +1,32 @@
+{
+  "original": "52d86b7b8de8",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "On a Linux router with IPv4 and IPv6 there is a single filtering table, `table ip`, with a `forward` chain with policy `drop` and two rules that allow what is planned. What happens to an IPv6 packet that starts outside and goes to a machine inside?",
+      "opciones": [
+        "The policy drops it: with `drop`, what isn’t allowed doesn’t go through",
+        "It goes through: that table sees only IPv4, so neither its rules nor its policy look at it",
+        "The router drops it: without a table for IPv6, it doesn’t forward IPv6"
+      ],
+      "explicacion": "It goes through. `table ip` is for IPv4, and the policy belongs to that chain: it applies to the packets the chain sees. Without a table that looks at IPv6, there is nothing to stop it. The first option takes the policy as if it were the whole router’s. The third mixes two things: forwarding is a kernel setting, and the question says the network has IPv6; not having rules doesn’t turn it off. You need a `table ip6` or a `table inet`, with rules that name IPv6 addresses when they name addresses."
+    },
+    "c3-2": {
+      "enunciado": "In `forward` in a `table inet`, someone puts first the rule “drop all ICMPv6.” It’s followed by `ct state established,related accept` and others that allow what is planned. They didn’t touch `input`. Over IPv6 sites open, and some large uploads stall. What is being lost?",
+      "opciones": [
+        "The neighbor messages: without them, the machine can’t find the router",
+        "TCP’s replies: the rule that accepts them ended up second",
+        "The notice that a packet doesn’t fit: it’s ICMPv6 and comes from a distant router"
+      ],
+      "explicacion": "The *Packet Too Big* notice. It crosses the router to reach the machine that sent the packet, so `forward` sees it. It’s `related` and the second rule would accept it, but the first has already decided. The neighbor ones are addressed to the router, through `input`, which nobody touched; and if they were missing nothing would work, not even small things. TCP’s replies aren’t ICMPv6: the first rule doesn’t match and the second accepts them. The fix is to remove that rule or put it afterwards. In the reading’s club the symptom is the same and the cause is different: its first rule accepts only `established`, and the notice is `related`. It’s fixed in `forward`, by adding `related`; not with more ports."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A veterinary clinic allows TCP 443 from outside to its appointments server, over IPv6, and nothing else. You want to check that TCP 22 on that server is closed to those outside. Which test shows it best?",
+      "opciones": [
+        "From a computer on the same network: test 22. If it doesn’t open there, it certainly won’t open from outside",
+        "From a network of yours outside, over IPv6: test 443 and 22. The first opens and the second doesn’t",
+        "From the router itself, over IPv6: test 22. It’s the machine that has the rules"
+      ],
+      "explicacion": "From outside, over IPv6 and with both ports. 443 opening proves that there is a path, and so 22 not opening says something about 22. From the same network the packet doesn’t cross the router: if it doesn’t open, maybe nothing is listening there, and if it does, that says nothing about those outside. From the router, the packets it creates don’t go through `forward`. Even the best test leaves something out: it shows that 22 didn’t open, not which of the rules stopped it. And if nothing is listening on 22 it doesn’t open either, filter or no filter: check first, from inside, that something replies there. All of it is done on your own machines."
+    }
+  }
+}

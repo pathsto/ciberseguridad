@@ -1,15 +1,15 @@
 {
-  "original": "17a1ecda27e6",
+  "original": "a1e40c94cd29",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A form encloses a field between 7b and 7d. You expect 31 32 inside. You receive two rows: 7b 32 31 7d and 7b 31 32 7d. Which one do you accept, and what comparison rules out the other?",
       "respuesta_modelo": "The second. In the first, the initial data byte is 32, not 31.",
-      "explicacion": "The second keeps the limits and the order. The first has the same groups but in a different order. Planned review: class 10."
+      "explicacion": "The second keeps the limits and the order. The first has the same groups but in a different order."
     },
     "rep-2": {
       "enunciado": "Fictional case. A record adds up to 73 bytes between two headers of 20 and 24 bytes and a payload. There are no other parts. How long is the payload? Check it.",
       "respuesta_modelo": "29 bytes. 20 + 24 + 29 = 73.",
-      "explicacion": "29 bytes remain after subtracting both headers. The total by itself includes more than the payload. Planned review: class 10."
+      "explicacion": "29 bytes remain after subtracting both headers. The total by itself includes more than the payload."
     },
     "rep-3": {
       "enunciado": "Fictional case. A club gives written permission to count the boxes in a room without opening them. There are only closed boxes with index cards and uninventoried files. A member asks for a breakdown of the contents. What would you hand over within the permission?",
@@ -18,7 +18,7 @@
         "The total number of boxes in the room",
         "The total number of files in the room"
       ],
-      "explicacion": "The total number of boxes in the room. The other answers require examining the contents, which was left out of the agreement. Planned review: class 08."
+      "explicacion": "The total number of boxes in the room. The other answers require examining the contents, which was left out of the agreement."
     }
   }
 }
