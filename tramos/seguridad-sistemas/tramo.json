@@ -73,6 +73,7 @@
     {
       "numero": 8,
       "titulo": "Cuentas y permisos en Windows",
+      "carpeta": "08-cuentas-y-permisos-windows",
       "practica": "Qué se aprende: predecir si un proceso de Windows puede usar un archivo a partir de su token y de la lista de permisos. Leer «How AccessCheck Works» y «How User Account Control works» de Microsoft, en inglés. Con listados de ejemplo, marcados como tales, de whoami /all e icacls, relacionar cada cuenta con su SID, recorrer la lista en orden y decidir seis pedidos, uno de ellos sin ninguna entrada que alcance. Comparar el token común y el de administrador de la misma persona. Después escribir en Python una función que aplique la misma regla y contrastar las seis respuestas. Quien tenga un Windows propio puede repetir una prueba en una carpeta nueva; no hace falta. Resultado: la tabla de decisiones con la entrada que definió cada una. No necesita otra clase del tramo; la compara con los permisos y con sudo."
     },
     {

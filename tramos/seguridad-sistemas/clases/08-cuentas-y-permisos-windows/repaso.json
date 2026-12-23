@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio, en Linux. `ls -l` muestra `-rw-r--rw- 1 irma coro 90 May 4 10:00 repertorio.txt`. Bruno no es la cuenta dueña y está en el grupo `coro`. ¿Puede escribir en el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: las demás cuentas pueden escribir, y Bruno no puede tener menos que ellas",
+        "No: le tocan los permisos del grupo, que son solo de lectura",
+        "Sí: se juntan los del grupo y los de las demás"
+      ],
+      "correcta": 1,
+      "explicacion": "No puede. En Linux, el kernel elige una sola clase, la primera que corresponde: dueña, grupo o las demás. Bruno está en el grupo, así que valen `r--` y no se sigue buscando. Las otras dos opciones suponen que los permisos se suman o que se elige el mejor. Guardá esta idea: hoy vas a ver un sistema que sí junta permisos de varios renglones."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa pasa a limpio las planillas de una liga de ajedrez: lee una carpeta y escribe en otra. Para no tener problemas, lo instalan con una cuenta administradora. ¿Qué cambiarías primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Darle una cuenta propia que lea una carpeta y escriba en la otra",
+        "Dejarle la cuenta y revisar cada mes qué archivos cambió",
+        "Dejarle la cuenta y ponerle una contraseña más larga"
+      ],
+      "correcta": 0,
+      "explicacion": "Una cuenta propia con esos dos permisos. Es el privilegio mínimo de la clase 14 de Introducción a la seguridad: lo que la tarea necesita y nada más. Si el programa falla o alguien lo controla, el daño queda en esas carpetas. Revisar cada mes avisa tarde. Una contraseña mejor dificulta que otra persona entre, pero no achica lo que el programa puede hacer."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Seguí este programa sin correrlo:\n\n```python\nfaltan = [\"pan\", \"sal\"]\nfor bolsa in [[\"sal\"], [\"té\"], [\"pan\", \"miel\"], [\"sal\"]]:\n    for cosa in bolsa:\n        if cosa in faltan:\n            faltan.remove(cosa)\n    print(len(faltan))\n    if len(faltan) == 0:\n        break\n```\n\n`remove` saca un elemento de la lista. ¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "`1`, `1`, `0`",
+        "`1`, `1`, `0`, `0`",
+        "`1`, `0`"
+      ],
+      "correcta": 0,
+      "explicacion": "`1`, `1`, `0`. La primera bolsa trae la sal y falta el pan. La segunda no trae nada de lo que falta. La tercera trae el pan: no falta nada y `break` corta, así que la cuarta ni se mira. `1`, `1`, `0`, `0` se olvida del `break`. `1`, `0` se olvida de que la segunda vuelta también muestra algo. En la práctica vas a escribir un recorrido con esta misma forma."
+    }
+  ]
+}
