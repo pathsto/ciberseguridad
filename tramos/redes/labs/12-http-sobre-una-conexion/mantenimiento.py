@@ -58,7 +58,7 @@ def contrastar():
             assert separar(datos, base=10) != esperadas, numero
         except (ValueError, IndexError):
             pass
-        finales.add((mensajes[-1][1], mensajes[-1][3]))
+        finales.add((mensajes[-1][1], mensajes[-1][3], b"chunked" in mensajes[-1][0]))
     assert len(finales) == 3, finales
     print("Mil rondas: las dos vías coinciden y los atajos fallan.")
 
