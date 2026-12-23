@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa de chat manda, en cada llamada, todos los mensajes anteriores. Una persona escribe tres mensajes de 100 tokens y el modelo contesta cada uno con 50. ¿Cuántos tokens recibió el modelo, sumando las tres llamadas?",
+      "tipo": "opcion",
+      "opciones": [
+        "300",
+        "400",
+        "750"
+      ],
+      "correcta": 2,
+      "explicacion": "750. La primera llamada lleva 100; la segunda, 100 + 50 + 100 = 250; la tercera, 250 + 50 + 100 = 400. Como en la clase 13 de Cómo funcionan los modelos de IA, la suma de lo enviado no es el último pedido, que es 400, ni lo que escribió la persona, que es 300. El error más probable es contar cada mensaje una sola vez. Hoy le vas a poner precio a esa suma."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El agente de un club contesta: «Listo, reservé la cancha». La reserva solo se puede guardar en la agenda. Alguien la abre enseguida, sin que nadie más la haya tocado, y no hay ninguna reserva nueva. ¿Cómo se cuenta esa tarea?",
+      "tipo": "opcion",
+      "opciones": [
+        "Como cumplida, porque el agente lo confirmó",
+        "Como no cumplida, porque la reserva no está",
+        "Como cumplida a medias, porque contestó"
+      ],
+      "correcta": 1,
+      "explicacion": "Como no cumplida. Lo pedido era una reserva, y no quedó. Como en la clase 15 de Cómo funcionan los modelos de IA, un modelo puede escribir algo falso con el mismo tono que algo cierto. El error más probable es tomar la frase final como prueba. Hoy importa porque vas a dividir por la cantidad de tareas cumplidas, y contar mal ahí cambia todo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, `gasto = 12` y `hechas = 0`. ¿Qué pasa con `gasto / hechas`?",
+      "tipo": "opcion",
+      "opciones": [
+        "El programa se corta con un error",
+        "Da 0, porque no se hizo ninguna",
+        "Da 12, el gasto completo"
+      ],
+      "correcta": 0,
+      "explicacion": "Se corta, con `ZeroDivisionError`. No hay un número que diga cuánto costó cada una si no se hizo ninguna. El error más probable es esperar un 0, que además se leería como «salió gratis». En la práctica vas a tener que mirar ese caso antes de dividir."
+    }
+  ]
+}

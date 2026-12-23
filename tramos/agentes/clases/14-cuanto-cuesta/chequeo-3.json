@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Por tarea cumplida, el diseño A gasta 30 créditos en modelo y 4 minutos de revisión. El B gasta 50 créditos y 2 minutos. ¿Desde qué precio del minuto conviene B?",
+      "tipo": "opcion",
+      "opciones": [
+        "Desde más de 10 créditos",
+        "Desde más de 5 créditos",
+        "Desde ninguno: B siempre gasta más en modelo"
+      ],
+      "correcta": 0,
+      "explicacion": "Desde más de 10. B gasta 20 créditos más en modelo y ahorra 2 minutos: 20 ÷ 2 = 10, y ahí empatan en 70. El error más probable es 5, que sale de dividir 20 por los 4 minutos de A en vez de por la diferencia. El tercero mira solo una parte del costo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Antes de probar, un club escribió: «Tiene que cumplir al menos 9 de cada 10 tareas». De los tres diseños, el de menor costo por tarea cumplida cumplió 6 de 10. ¿Qué corresponde hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Elegirlo igual: ese costo ya cuenta las que fallaron",
+        "Bajar la condición a 6, ahora que se sabe qué se puede",
+        "Dejarlo afuera y comparar los que cumplen la condición"
+      ],
+      "correcta": 2,
+      "explicacion": "Dejarlo afuera. La condición dice cuánto tiene que funcionar para que sirva; el costo decide entre los que sirven. El error más probable es el primero: es cierto que el costo cuenta las que fallaron, pero no dice que cuatro tareas de cada diez queden sin hacer sea aceptable. Cambiar la condición después de ver el resultado la vuelve inútil."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un equipo cambia el modelo de su agente por uno más chico. El gasto en modelo baja un 40 %. Alguien propone dejarlo así porque «ya se ahorra». ¿Qué falta mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si el precio del modelo chico va a seguir bajando",
+        "Cuántas tareas cumple ahora y cuánto lleva revisarlas",
+        "Nada: la misma tarea se hace con menos gasto"
+      ],
+      "correcta": 1,
+      "explicacion": "Cuántas cumple y cuánto lleva revisarlas. Si falla más o deja más para mirar, el costo por tarea cumplida puede subir aunque la factura baje. El error más probable es el tercero, que da por hecho justo lo que hay que medir: que se hacen las mismas tareas. Lo que pase con el precio más adelante no dice si hoy conviene."
+    }
+  ]
+}

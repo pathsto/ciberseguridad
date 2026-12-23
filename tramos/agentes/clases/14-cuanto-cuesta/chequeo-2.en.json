@@ -1,0 +1,32 @@
+{
+  "original": "68d29ca94a45",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Two programs handled the same twenty orders. One spent 40 credits and solved 4. The other spent 90 and solved 18. Reviewing what they did cost the same for both. If you want to know which one gives you each solved order more cheaply, what do you compare?",
+      "opciones": [
+        "What each one spent in total",
+        "The spending divided by the solved ones",
+        "The spending divided by the handled ones"
+      ],
+      "explicacion": "The spending divided by the solved ones: 10 credits against 5, not counting the review. The second spends more and each result costs it half as much. The other two numbers, 40 against 90 and 2 against 4.50, make the first one win because they don't look at the sixteen orders it left unsolved. Since the review cost the same, adding it widens the second one's advantage: it's spread over 18 and not over 4."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An agent handled 10 orders and completed 6. To get the cost per completed task, someone adds up what those 6 cost and divides by 6. What is missing?",
+      "opciones": [
+        "Dividing by 10, which is the orders handled",
+        "Nothing: the same six are on top and at the bottom",
+        "Adding what the other four cost as well"
+      ],
+      "explicacion": "Adding the other four. They were paid for all the same, and without them you don't get to those six completed. The most likely mistake is the second: it looks tidy for the same ones to be on top and at the bottom, but that way the design that fails the most erases its own spending. Dividing by 10 gives the cost per attempt, which answers another question."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An agent spent 180 credits, review included. In its log there are 12 answers that say “done”. In the database, which is where they had to end up, there are 9 tasks done. What is the cost per completed task?",
+      "opciones": [
+        "20 credits",
+        "15 credits",
+        "It can't be calculated: the two numbers don't match"
+      ],
+      "explicacion": "20: 180 ÷ 9. Completed means it was left done, and the database shows that. The most likely mistake is 15, which comes from believing the final sentence. The numbers not matching doesn't prevent the calculation: it says that in three cases the agent answered something that hadn't happened, and that's worth reporting too."
+    }
+  }
+}

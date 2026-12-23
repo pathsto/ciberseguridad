@@ -1,0 +1,78 @@
+{
+  "original": "dbaa6704fcaf",
+  "titulo": "What a job well done costs",
+  "objetivos": [
+    "Calculate by hand the cost of a task in which each call sends everything before it again, and predict what happens when the turns double.",
+    "Complete a program that calculates the cost per completed task, with the ones that failed and the minutes of review.",
+    "Choose among three designs with conditions written before looking at the results.",
+    "Find the price of the minute that changes the choice and point out what the calculation left out."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with lists, dictionaries, `for` and `if`, as in Problem solving and programming.",
+    "Know that a model splits text into tokens and answers from what it receives on each call, as in How AI models work. The first reading recalls it.",
+    "Divide and multiply with decimals, with a calculator. Open a terminal, move between folders and run a program."
+  ],
+  "entender": [
+    "What happens to the cost as turns are added, when each call sends everything before it again.",
+    "What is added up and what you divide by in the cost per completed task, and what is hidden if you leave out the ones that failed or the review.",
+    "How to find the value that changes a choice and what the calculation left out."
+  ],
+  "construir": {
+    "que": "A Python program that reads the logs of three designs of an agent and calculates how much each completed task costs, with the time of whoever reviews. It comes with invented prices and logs: it runs on your computer, with no key and no internet.",
+    "comprobar": "First do a four-turn task by hand and compare it, line by line. Then run the table without the tasks that failed: if the design that fails the most becomes the cheapest, you know which mistake your calculation avoids."
+  },
+  "bibliografia": {
+    "ms-produccion-es": {
+      "para_que": "In Spanish, automatically translated. The same lesson as the next entry."
+    },
+    "ms-produccion-en": {
+      "para_que": "In English. “Managing Costs” is the first reading of the practice: three ways to spend less, to then measure whether they're enough."
+    },
+    "agentes-que-importan": {
+      "para_que": "In English. §2 is the second reading: why accuracy and cost are looked at together."
+    },
+    "atajo-agent-evals": {
+      "para_que": "In Spanish and in English. Block 9 goes back over the cost per completed task with another case, a fictional shop."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Two assistants for a bookshop (8 min)",
+      "texto": "Fictional case. A bookshop is trying out two assistants that write down book orders. Each call to the first one's model costs little; each call to the second one's, five times more. Both make several calls per order, and on each one they send the whole previous conversation again. Afterwards, someone from the bookshop looks at how each order ended up. First: with the same assistant, one order took four calls and another, eight. How much do you think the second costs compared with the first, and why? Then: what would you need to know about the two assistants to decide which one is better? Answer without looking anything up. Also write down which fact would make you change your mind. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Every turn pays for what came before (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Adding up calls (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Divide by what got done (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What goes on top and what goes at the bottom (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What would turn the choice around (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Conditions and values that change (6 min)"
+    },
+    "practica": {
+      "titulo": "Three designs and one calculation (165 min)"
+    },
+    "error": {
+      "titulo": "The report for the cooperative (20 min)",
+      "pista": "For each statement, ask yourself which column it comes from and whether it talks about a sum, a division or each task separately."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

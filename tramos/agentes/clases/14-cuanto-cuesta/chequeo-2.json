@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Dos programas atendieron los mismos veinte pedidos. Uno gastó 40 créditos y resolvió 4. El otro gastó 90 y resolvió 18. Revisar lo que hicieron costó lo mismo en los dos. Si querés saber cuál te da más barato cada pedido resuelto, ¿qué comparás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo que gastó cada uno en total",
+        "El gasto dividido por los resueltos",
+        "El gasto dividido por los atendidos"
+      ],
+      "correcta": 1,
+      "explicacion": "El gasto dividido por los resueltos: 10 créditos contra 5, sin contar la revisión. El segundo gasta más y cada resultado le sale a la mitad. Los otros dos números, 40 contra 90 y 2 contra 4,50, hacen ganar al primero porque no miran que dejó dieciséis pedidos sin resolver. Como la revisión costó lo mismo, sumarla agranda la ventaja del segundo: se reparte entre 18 y no entre 4."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un agente atendió 10 pedidos y cumplió 6. Para sacar el costo por tarea cumplida, alguien suma lo que costaron esos 6 y divide por 6. ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dividir por 10, que son los pedidos atendidos",
+        "Nada: arriba y abajo están los mismos seis",
+        "Sumar también lo que costaron los otros cuatro"
+      ],
+      "correcta": 2,
+      "explicacion": "Sumar los otros cuatro. Se pagaron igual, y sin ellos no se llega a esos seis cumplidos. El error más probable es el segundo: parece prolijo que arriba y abajo estén los mismos, pero así el diseño que más falla borra su propio gasto. Dividir por 10 da el costo por intento, que contesta otra pregunta."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un agente gastó 180 créditos, con la revisión incluida. En su registro hay 12 respuestas que dicen «listo». En la base, que es donde tenían que quedar, hay 9 tareas hechas. ¿Cuál es el costo por tarea cumplida?",
+      "tipo": "opcion",
+      "opciones": [
+        "20 créditos",
+        "15 créditos",
+        "No se puede calcular: los dos números no coinciden"
+      ],
+      "correcta": 0,
+      "explicacion": "20: 180 ÷ 9. Cumplida es la que quedó hecha, y eso lo muestra la base. El error más probable es 15, que sale de creerle a la frase final. Que los números no coincidan no impide la cuenta: dice que en tres casos el agente contestó algo que no había pasado, y eso también conviene informarlo."
+    }
+  ]
+}
