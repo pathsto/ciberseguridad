@@ -174,7 +174,7 @@ def explicar(error):
     for paso in traceback.extract_tb(error.__traceback__):
         if Path(paso.filename).resolve().parent in (TRABAJO, TRABAJO / "templates"):
             donde = f" ({Path(paso.filename).name}:{paso.lineno})"
-    return f"{type(error).__name__}: {error}{donde}"
+    return f"{type(error).__name__}: {(str(error).splitlines() or [''])[0]}{donde}"
 
 
 def cargar_app(ruta):
@@ -219,7 +219,9 @@ def leer(app, ruta, esperado=200, metodo="GET"):
 
 def crear_base(app):
     """Corre crear-base y devuelve el error, si lo hubo."""
-    resultado = app.test_cli_runner().invoke(args=["crear-base"])
+    from flask.cli import FlaskGroup  # el comando «flask»: prepara el contexto igual que en la terminal
+    grupo = FlaskGroup(create_app=lambda: app, load_dotenv=False)
+    resultado = app.test_cli_runner().invoke(grupo, ["crear-base"])
     if isinstance(resultado.exception, Falla):
         raise resultado.exception
     if resultado.exit_code == 0:
