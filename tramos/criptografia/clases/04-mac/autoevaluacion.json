@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un aserradero recibe avisos de su horno de secado. Acepta hasta cinco minutos de diferencia. Desde anoche rechaza todos por «fuera de hora», aunque el MAC de todos pasa. El reloj del horno coincide con la hora oficial; el del aserradero atrasa doce minutos. ¿Qué arreglás?",
+      "tipo": "opcion",
+      "opciones": [
+        "El margen: lo subís a quince minutos, para que entren todos",
+        "El reloj del aserradero, y buscás por qué dejó de ajustarse",
+        "El control: sacás la hora y te quedás solo con los números"
+      ],
+      "correcta": 1,
+      "explicacion": "El reloj del aserradero. La hora sirve si los dos relojes miden lo mismo, y se sabe cuál está mal. Subir el margen a quince hace entrar los avisos de hoy, pero agranda el tiempo en que una copia pasa por la hora, y va a volver a fallar si el reloj sigue atrasando. Sacar la hora deja todo en manos de la lista: cuando un número se borre, su copia vuelve a pasar. Que el MAC pase en todos ya decía que el problema no era la clave."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un campamento tiene 40 cabañas. Cada una manda avisos a la central cuando se abre su puerta. Las 40 y la central usan la misma clave. Se llevaron el aparato de la cabaña 12, y de ahí se puede sacar la clave. ¿Qué avisos falsos podría hacer quien lo tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo de la 12, porque el aparato es de esa cabaña",
+        "Ninguno, porque el MAC cubre el número de cabaña",
+        "De cualquiera de las 40, y todos pasarían"
+      ],
+      "correcta": 2,
+      "explicacion": "De cualquiera de las 40. La clave no sabe de cabañas: quien la tiene escribe «cabaña 31» y calcula el MAC de ese texto. Que el MAC cubra el número de cabaña impide que lo cambie alguien sin la clave, y esta persona la tiene. Con una clave por cabaña, solo podría fabricar avisos de la 12, y alcanzaría con dejar de aceptar esa. Hoy hay que cambiarla en las 40."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un club de astronomía publica un programa para que lo descargue cualquiera. Quiere que cada persona pueda comprobar que lo publicó el club, sin que ninguna de ellas pueda hacer pasar otro programa por el del club. ¿Qué usa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una firma digital, con la clave pública a la vista de todos",
+        "Un MAC, con la clave publicada en la misma página",
+        "Un MAC, con la clave enviada a cada persona que la pida"
+      ],
+      "correcta": 0,
+      "explicacion": "Una firma digital. Acá comprueba mucha gente que no tiene que poder fabricar, y con un MAC las dos cosas van juntas: quien recibe la clave para comprobar también puede calcular el MAC de otro programa. Mandarla de a una persona no lo cambia, porque cada una queda con el mismo poder. El MAC va bien cuando los que comprueban son pocos y se les confía la clave, como la cuadra y una sucursal."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un taller recibe avisos en una dirección de internet, siempre por HTTPS. Los programas que mandan verifican bien el certificado del taller. Alguien propone sacar el MAC: «TLS ya cifra y detecta cambios». ¿Qué perdería el taller?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: lo que el MAC detecta ya lo detecta TLS en el viaje",
+        "Saber si el aviso lo hizo alguien que tiene la clave",
+        "Que los avisos viajen sin que otros los lean en el camino"
+      ],
+      "correcta": 1,
+      "explicacion": "Saber si lo hizo alguien con la clave. Como en la clase 6 de Introducción a la seguridad, TLS cuida lo que viaja entre dos puntas y, acá, le muestra al programa que llegó al taller verdadero. No le dice al taller quién está del otro lado: cualquiera puede abrir una conexión HTTPS y mandarle un aviso inventado, que llegaría sin cambios. La última opción es al revés: eso lo da TLS, y el MAC no. Se usan juntos."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un club de remo, la puerta del galpón se abre cuando le llega un aviso de la aplicación del club. El cuerpo es `{\"puerta\":\"galpon\",\"accion\":\"abrir\",\"hora\":\"07:00\"}`. El MAC cubre el cuerpo. El número de aviso viaja al lado, sin MAC. La puerta acepta hasta cinco minutos de diferencia y recuerda los números, incluso si se reinicia. La misma clave está en la aplicación, en la puerta del galpón y en la puerta del bar, que maneja otra empresa. El registro de la puerta del galpón dice: «07:00, número 340, aceptado. 07:02, número 341, aceptado», y los dos tienen **el mismo cuerpo y el mismo MAC**. La aplicación mandó uno solo. Explicá qué pasó y si hizo falta la clave, qué control lo tendría que haber frenado, qué corregís y con qué pruebas. Después encontrá otro problema del diseño, que no sea la causa de esto, y decí cómo lo achicás.",
+      "respuesta_modelo": "El de las 07:02 es una copia del de las 07:00: mismo cuerpo, misma hora adentro, mismo MAC. Alguien o algo lo volvió a mandar con otro número. No hizo falta la clave, porque no se calculó ningún MAC nuevo. La hora no lo frenó: habían pasado dos minutos. El control de los números sí tendría que haberlo hecho, pero el número está fuera del MAC y se pudo cambiar. Corrijo poniendo el número adentro del cuerpo. Pruebas: una copia exacta, dentro de los cinco minutos, se rechaza por repetida; una copia con el número cambiado se rechaza por el MAC; un aviso nuevo de la aplicación sigue abriendo. Otro problema: la empresa del bar tiene la clave, así que puede fabricar un aviso que abra el galpón. Lo achico con una clave para cada puerta, y pruebo que un aviso hecho con la del bar no abra el galpón. No sé quién mandó la copia ni si entró alguien.",
+      "explicacion": "La pista es que los dos MAC son iguales. Si alguien hubiera usado la clave para hacer un aviso nuevo, habría puesto la hora de ese momento y el MAC sería otro. El error más probable es culpar a la empresa del bar porque tiene la clave: es un problema real del diseño, pero para esta copia no hacía falta. El segundo es achicar el margen: con un minuto esta copia no pasaba, y una más rápida, sí. El tercero es corregir y probar solo que la copia se rechaza: una puerta que no abre nunca también pasa esa prueba."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una fábrica de velas prepara lo que le piden sus tres locales, con una clave para cada uno. Llega un aviso del local de la costa: 90.000 velas. Nunca pidió más de 300. El MAC pasa, la hora es de ahora y el número es nuevo. ¿Qué tiene que hacer el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Prepararlas: pasó los tres controles, así que el pedido es bueno",
+        "Rechazarlo como falso: con esa cantidad, el MAC tiene que estar mal",
+        "Frenarlo por la cantidad y confirmarlo con el local por otro medio"
+      ],
+      "correcta": 2,
+      "explicacion": "Frenarlo y confirmar. Los tres controles dicen que lo hizo alguien con la clave de ese local, que es reciente y que no se repitió. Ninguno mira si la cantidad tiene sentido. Puede ser un error al escribir, una clave copiada o un pedido de verdad. La segunda opción mezcla dos cosas: el MAC está bien, y decir que está mal haría buscar el problema en el lugar equivocado. Hace falta un tope que el propio programa conozca, y preguntar por un medio que no use esa clave."
+    }
+  ]
+}

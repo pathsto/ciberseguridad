@@ -1,0 +1,55 @@
+{
+  "original": "aed53c07d014",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A sawmill receives notices from its drying kiln. It accepts a difference of up to five minutes. Since last night it rejects them all as “out of time”, although every MAC passes. The kiln’s clock matches the official time; the sawmill’s is twelve minutes slow. What do you fix?",
+      "opciones": [
+        "The margin: raise it to fifteen minutes, so that they all fit",
+        "The sawmill’s clock, and find out why it stopped being adjusted",
+        "The check: remove the time and keep only the numbers"
+      ],
+      "explicacion": "The sawmill’s clock. The time is useful if both clocks measure the same, and we know which one is wrong. Raising the margin to fifteen lets today’s notices in, but it makes the time during which a copy gets past the time check longer, and it will fail again if the clock keeps losing time. Removing the time leaves everything to the list: when a number is deleted, its copy passes again. Every MAC passing already said that the key wasn’t the problem."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A campsite has 40 cabins. Each one sends notices to the central office when its door opens. All 40 and the office use the same key. The device from cabin 12 was taken, and the key can be extracted from it. Which fake notices could whoever has it make?",
+      "opciones": [
+        "Only from 12, because the device belongs to that cabin",
+        "None, because the MAC covers the cabin number",
+        "From any of the 40, and they would all pass"
+      ],
+      "explicacion": "From any of the 40. The key knows nothing about cabins: whoever has it writes “cabin 31” and calculates the MAC of that text. The MAC covering the cabin number stops someone without the key from changing it, and this person has it. With one key per cabin, they could only make notices from 12, and it would be enough to stop accepting that one. Today it has to be changed in all 40."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An astronomy club publishes a program for anyone to download. It wants each person to be able to verify that the club published it, without any of them being able to pass off another program as the club’s. What does it use?",
+      "opciones": [
+        "A digital signature, with the public key in plain view",
+        "A MAC, with the key published on the same page",
+        "A MAC, with the key sent to each person who asks for it"
+      ],
+      "explicacion": "A digital signature. Here many people verify who mustn’t be able to make one, and with a MAC the two things go together: whoever receives the key to verify can also calculate the MAC of another program. Sending it to one person at a time doesn’t change that, because each one ends up with the same power. A MAC is a good fit when those who verify are few and are trusted with the key, like the bakehouse and a shop."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A workshop receives notices at an internet address, always over HTTPS. The programs that send them verify the workshop’s certificate properly. Someone suggests removing the MAC: “TLS already encrypts and detects changes”. What would the workshop lose?",
+      "opciones": [
+        "Nothing: what the MAC detects, TLS already detects on the way",
+        "Knowing whether the notice was made by someone who has the key",
+        "Notices travelling without others reading them along the way"
+      ],
+      "explicacion": "Knowing whether it was made by someone with the key. As in class 6 of Introduction to security, TLS protects what travels between two ends and, here, shows the program that it reached the real workshop. It doesn’t tell the workshop who is at the other end: anyone can open an HTTPS connection and send it a made-up notice, which would arrive unchanged. The last option is the other way round: that’s what TLS gives, and the MAC doesn’t. They’re used together."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a rowing club, the boathouse door opens when it gets a notice from the club’s app. The body is `{\"puerta\":\"galpon\",\"accion\":\"abrir\",\"hora\":\"07:00\"}`: door, boathouse; action, open; time, 07:00. The MAC covers the body. The notice number travels next to it, without a MAC. The door accepts a difference of up to five minutes and remembers the numbers, even if it restarts. The same key is in the app, in the boathouse door and in the door of the bar, which is run by another company. The boathouse door’s log says: “07:00, number 340, accepted. 07:02, number 341, accepted”, and both have **the same body and the same MAC**. The app sent only one. Explain what happened and whether the key was needed, which check should have stopped it, what you correct and with which tests. Then find another problem in the design, one that isn’t the cause of this, and say how you reduce it.",
+      "respuesta_modelo": "The 07:02 one is a copy of the 07:00 one: same body, same time inside, same MAC. Someone or something sent it again with another number. The key wasn’t needed, because no new MAC was calculated. The time didn’t stop it: two minutes had gone by. The number check should have, but the number is outside the MAC and could be changed. I correct it by putting the number inside the body. Tests: an exact copy, within the five minutes, is rejected as repeated; a copy with the number changed is rejected because of the MAC; a new notice from the app still opens the door. Another problem: the bar’s company has the key, so it can make a notice that opens the boathouse. I reduce it with one key for each door, and I test that a notice made with the bar’s key doesn’t open the boathouse. I don’t know who sent the copy or whether anyone went in.",
+      "explicacion": "The clue is that the two MACs are the same. If someone had used the key to make a new notice, they’d have put the time of that moment and the MAC would be different. The most likely mistake is blaming the bar’s company because it has the key: it’s a real problem in the design, but it wasn’t needed for this copy. The second is reducing the margin: with one minute this copy wouldn’t have passed, and a quicker one would. The third is correcting it and testing only that the copy is rejected: a door that never opens passes that test too."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A candle factory prepares what its three shops ask for, with one key for each. A notice arrives from the coast shop: 90,000 candles. It has never asked for more than 300. The MAC passes, the time is right now and the number is new. What does the program have to do?",
+      "opciones": [
+        "Prepare them: it passed all three checks, so the order is good",
+        "Reject it as fake: with that quantity, the MAC has to be wrong",
+        "Hold it because of the quantity and confirm it with the shop another way"
+      ],
+      "explicacion": "Hold it and confirm. The three checks say that it was made by someone with that shop’s key, that it’s recent and that it wasn’t repeated. None of them looks at whether the quantity makes sense. It could be a typing mistake, a copied key or a real order. The second option mixes up two things: the MAC is fine, and saying it’s wrong would send you looking for the problem in the wrong place. You need a limit that the program itself knows, and to ask by a means that doesn’t use that key."
+    }
+  }
+}

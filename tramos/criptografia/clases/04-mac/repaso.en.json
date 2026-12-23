@@ -1,0 +1,32 @@
+{
+  "original": "3139849a95e3",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A publisher emails a contract and, in the same message, its SHA-256 hash. Whoever receives it calculates the contract’s hash and it matches. Could someone able to change the message along the way have got that same result with a different contract?",
+      "opciones": [
+        "No: for it to match you need the original contract",
+        "Yes: they change the contract, calculate its hash and replace both",
+        "No: SHA-256 can’t be calculated without the publisher’s permission"
+      ],
+      "explicacion": "Yes. A hash is calculated from the data and nothing else, so whoever changes the contract can calculate the new hash. The check compares two things that travelled together and changed together. As in class 2 of Introduction to security, a match shows that the contents are the same, not who made them. The most likely mistake is the first one: it’s true that another contract gives another hash, but nothing forces anyone to leave the old one. Today you’ll see a code that someone along the way can’t redo."
+    },
+    "rep-2": {
+      "enunciado": "Trace this program without running it. `anotar` writes a number down, `vistos` is the list of numbers seen, `ya estaba` means “already there” and `nuevo`, “new”:\n\n```python\ndef anotar(numero, vistos):\n    if numero in vistos:\n        return \"ya estaba\"\n    vistos.append(numero)\n    return \"nuevo\"\n\nlista = []\nfor n in [7, 9, 7]:\n    print(anotar(n, lista))\n```\n\nWhat does it print?",
+      "opciones": [
+        "`nuevo`, `nuevo`, `nuevo`",
+        "`nuevo`, `ya estaba`, `ya estaba`",
+        "`nuevo`, `nuevo`, `ya estaba`"
+      ],
+      "explicacion": "`nuevo`, `nuevo`, `ya estaba`. The list is created only once, outside the function, and `append` adds each number to it. When the second 7 arrives, the list is `[7, 9]` and 7 is already there. All three would be `nuevo` if the list were created empty on each call. A list that remembers from one call to the next is what you’ll use today to recognize a repeated message."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a bocce court, three people sign in to the system with the same account, `mostrador`. The log says that `mostrador` deleted a booking at 18:20. What does that line show?",
+      "opciones": [
+        "That it was deleted by someone who was able to use that account",
+        "That it was deleted by whoever was on shift at 18:20",
+        "That all three deleted it, because they share the account"
+      ],
+      "explicacion": "That it was deleted by someone who was able to use that account: one of the three people, or someone else who got hold of the password. The log names an account, not a person. To say it was whoever was on shift you need other evidence. It’s the criterion from class 2 of Introduction to security: having access isn’t enough to attribute an action. It comes back today with a shared key instead of an account."
+    }
+  }
+}
