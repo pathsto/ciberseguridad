@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El pedido de una pista de patinaje tiene una frase que nadie entiende. La cambiás por una clara, sin tocar nada más. Lo volvés a revisar y sigue sin valer. ¿Qué concluís?",
+      "opciones": [
+        "Que la frase confusa no era una falla",
+        "Que ese pedido no se puede arreglar",
+        "Que hay al menos otra falla para buscar"
+      ],
+      "correcta": 2,
+      "explicacion": "Que hay al menos otra falla para buscar. La frase confusa era un motivo bueno: con ella sola el pedido ya no valía. Que siga sin valer muestra que no era el único. La primera opción tira un motivo correcto. La segunda se apura: todavía no miraste qué otra cosa falla."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un laboratorio de fotos pregunta: «¿Podemos quedarnos con una copia de tus fotos? ☐ Sí ☐ No». Quien marca «No» paga lo mismo, y quien marcó «Sí» puede pedir después que borren la copia. El pedido no dice nada más. ¿Vale? Decí qué decidió el caso y cómo lo comprobarías.",
+      "respuesta_modelo": "No vale. Lo decide algo que falta: para qué las quieren y quién las va a ver. Lo compruebo agregando solo eso, por ejemplo «para mostrarlas en la vidriera durante marzo». Ahora sí se puede elegir, así que era lo único que fallaba.",
+      "explicacion": "No vale, y lo que decidió no es una frase: es lo que falta. No dice para qué quieren las fotos ni quién las va a ver. Se comprueba agregando solo eso. Como lo demás está bien (es una sola pregunta, se puede decir que no y no se pierde nada), pasa a valer. El error más probable es buscar una frase mala: acá no hay ninguna."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una regla obliga a una empresa de ascensores a guardar el nombre de quien pide cada reparación. Lo guarda siempre, le digan lo que le digan. ¿Qué texto corresponde?",
+      "opciones": [
+        "«Guardamos tu nombre porque lo exige una regla. No es optativo»",
+        "«¿Nos dejás guardar tu nombre? Podés contestar que no»",
+        "«Marcá acá si aceptás que cumplamos la regla con tu nombre»"
+      ],
+      "correcta": 0,
+      "explicacion": "«Guardamos tu nombre porque lo exige una regla. No es optativo». La respuesta no cambia lo que va a pasar, así que no hay nada para elegir y corresponde informar. El segundo texto promete un «no» que nadie va a respetar. El tercero nombra la regla, pero igual pide una aceptación: quien no marca queda guardado de todos modos. Al aviso le faltaría sumar para qué se usa el nombre y quién lo ve."
+    }
+  ]
+}
