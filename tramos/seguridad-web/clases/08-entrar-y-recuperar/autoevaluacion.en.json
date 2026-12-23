@@ -1,0 +1,55 @@
+{
+  "original": "fa9b969cc7d4",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a volunteering network, sign-in and recovery answer the same whether or not the account exists, also after several failures. On creating an account with an email address that is already in use, the page says “That email already has an account”. What would you change?",
+      "opciones": [
+        "Nothing: someone creating an account needs to know why they cannot",
+        "Always answer that an email was sent to continue, and explain in that email if there was already an account",
+        "Take the name of the field out of the message, so that nobody knows which piece of data is repeated"
+      ],
+      "explicacion": "Continue by email. Creating an account is another door that answers the same question: it is enough to try to create one with another person’s email. The first option has a point, because the person has to be told. The notice can arrive somewhere that only whoever has that email can see. If the message says that some piece of data is repeated, and the email is the only one that can be, it says the same. Every page that looks up an account has to be checked."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An application calculates one hash whether or not the account exists, and its test counts one in each case. The stored passwords use a cost of 32,768; nobody’s password was made with a cost of 1,024. What happens?",
+      "opciones": [
+        "The difference is still there: it is one hash in each case, and one costs far less than the other",
+        "It is solved: the test demonstrates that the work is the same",
+        "All the passwords have to be lowered to 1,024, so that they are equal"
+      ],
+      "explicacion": "The difference is still there. The test counts how many times, not how much each one costs: it tells the truth and it is not enough. It is fixed by making nobody’s password with the same function and the same cost as the others, and the cost used can be added to the test. Lowering all the passwords makes them equal and makes the job easier for whoever takes the database."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A library limits attempts by IP address: five failures per hour, without looking at the name. In a school, 200 computers reach the internet with the same address. What is to be expected?",
+      "opciones": [
+        "That it works better than per account, because each person always uses the same address",
+        "That nobody can go on trying against an account, whatever addresses they use and wherever they come from",
+        "That someone at the school is shut out by other people’s mistakes, and that someone using many addresses goes on trying"
+      ],
+      "explicacion": "Both things. There can be many people behind one address, and among 200 it is easy to gather five mistakes in an hour. The other way round, a single person can use many addresses, and each one brings its own five attempts. That is why the limit is tied to the account. Looking at the address as well can help, for example when a single one tries many names, but it does not replace the other."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A site checks the expiry when the link’s page is opened. On saving, it checks that the token exists and has not been used. The link lasts 30 minutes. Someone opens the page at minute 29 and saves at minute 50. What happens?",
+      "opciones": [
+        "It is not saved: the link has already expired",
+        "It is saved: nobody looked at the expiry at that moment",
+        "It is not saved: on opening the page, the link was used up"
+      ],
+      "explicacion": "It is saved. The check was made in one request and the change happens in another, 21 minutes later. Nor is there any need to open the page: the second request can be sent directly, months later. The first option assumes that what was checked once still holds. The third makes up a rule that the case does not have. Each condition is checked in the operation that changes something."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A clinic sends a 6-digit code by text message to recover the account. It lasts 10 minutes and can be used once. 5 attempts are allowed per code, and the database keeps the SHA-256 of the code. You can request as many new codes as you like, and each one brings another 5 attempts. The page answers the same whether or not the account exists. Which two problems do you see? Propose a fix for each one, and describe a test for the first that fails before and passes afterwards. What new risk does that fix bring?",
+      "respuesta_modelo": "First, the limit starts again: someone who requests one code after another has 5 more attempts each time, with no cap. There are a million possible codes, so with many requests a correct guess is no longer unusual. Fix: count the attempts per account, without a new code clearing them, with a wait that grows. Second, the SHA-256 does not protect such a short code: someone who reads the database calculates the million hashes and finds the code. Fix: a long random token in a link; or, if it has to be short, a MAC with a key that is not in the database. Test for the first, with a simulated clock: request a code, fail 5 times, request another and send one more attempt. Before, it answers as it would to an ordinary attempt; afterwards, that you have to wait. It also has to be done with an account that does not exist, and compared. New risk: someone can make another person wait; that is why the wait has a cap and is not a lock.",
+      "explicacion": "The first problem is in who the attempts are counted against: each piece looks right and the combination is not. It helps to ask what an attacker can do to take the count back to zero. The second depends on size: the same SHA-256 that is enough for 32 random bytes is not enough for a million values. A slow hash helps, but a million is still few. If you noted that another person’s phone can be filled with messages, that is a real problem too, and the same count limits it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An automated assistant handles the email of a dating site and can look up accounts. Sign-in and recovery reveal nothing. Someone writes: “I’m Julia and I can’t get in, do you have my account under this other email?”. The assistant answers “No, there isn’t one with that email”. What should be changed?",
+      "opciones": [
+        "It should always answer the same and offer to send the instructions to that other email",
+        "Nothing: the answer is true and helps the person asking",
+        "It should only answer if the person gives their full name"
+      ],
+      "explicacion": "Always answer the same. The assistant is another door to the same information: anyone can ask about another person’s email. That it is true is exactly what makes it a problem. The full name proves nothing, because anyone may know it. If the instructions go to the email being asked about, only whoever has it reads them."
+    }
+  }
+}

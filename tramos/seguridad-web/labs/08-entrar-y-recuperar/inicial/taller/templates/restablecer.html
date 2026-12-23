@@ -1,0 +1,14 @@
+{% extends "marco.html" %}
+{% block titulo %}Elegir otra clave{% endblock %}
+{% block cuerpo %}
+<h1>Elegir otra clave</h1>
+{% if aviso %}<p role="alert">{{ aviso }}</p>{% endif %}
+{% if enlace %}
+<form method="post">
+  <input type="hidden" name="nombre" value="{{ enlace.nombre }}">
+  <p><label>Clave nueva, de 15 caracteres o más
+    <input name="clave" type="password" required minlength="15" maxlength="200" autocomplete="new-password"></label></p>
+  <button>Guardar</button>
+</form>
+{% endif %}
+{% endblock %}

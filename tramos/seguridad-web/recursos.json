@@ -480,7 +480,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: «Authentication and Error Messages» y «Login Throttling». Compara respuestas que revelan si una cuenta existe y formas de limitar intentos.",
+      "por_que": "Clase 8. Leído: «Authentication and Error Messages», «Protect Against Automated Attacks» y «Login Throttling». Compara respuestas que revelan si una cuenta existe y formas de limitar intentos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -502,7 +502,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: «Forgot Password Request», «URL Tokens» y las notas sobre la cabecera Host. Da las condiciones de un enlace de recuperación.",
+      "por_que": "Clase 8. Leído: «Forgot Password Request», «User Resets Password», «URL Tokens» y las notas sobre la cabecera Host. Da las condiciones de un enlace de recuperación.",
       "tipo": "documento",
       "revisado": null
     },
@@ -514,6 +514,61 @@
       "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 8. Leído: §3.2.2. Fija un máximo de intentos fallidos seguidos y propone esperas crecientes. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "secrets-python-es",
+      "titulo": "secrets: Genera números aleatorios seguros para trabajar con secretos",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/secrets.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 8. Leído: «Generando tokens» y «¿Cuántos bytes deben tener los tokens?». Da la función que arma el token del enlace y su tamaño. En español, con partes en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "secrets-python-en",
+      "titulo": "secrets: Generate secure random numbers for managing secrets",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/secrets.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: «Generating tokens» y «How many bytes should tokens use?». Es la misma documentación en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "host-mdn-es",
+      "titulo": "Host",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Headers/Host",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 8. Leída entera. Es una cabecera del pedido: dice a qué servidor se le habla, y la manda quien pide.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "host-mdn-en",
+      "titulo": "Host header",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Host",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 8. Leída entera. Es la misma página en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mock-python",
+      "titulo": "unittest.mock: mock object library",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/unittest.mock.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: wraps, call_count y «Where to patch». Es lo que usa la práctica para contar cuántas veces se calcula un hash sin cambiar su resultado. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

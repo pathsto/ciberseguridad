@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El enlace de recuperación de un sitio termina en `?cuenta=12&token=…`. El servidor comprueba que el token exista y no esté vencido, y le cambia la contraseña a la cuenta 12. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el token sea más largo",
+        "Que el número de cuenta vaya en un campo oculto y no en la dirección",
+        "Que la cuenta salga de la fila donde está guardado el token"
+      ],
+      "correcta": 2,
+      "explicacion": "La cuenta tiene que salir de la fila del token. Así como está, quien pide un enlace para su propia cuenta cambia el 12 por otro número. El token es válido y nadie mira de quién es. Hacerlo más largo no cambia nada, porque nadie lo está adivinando. Un campo oculto también viaja desde el navegador y se cambia igual."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Un servidor guarda el SHA-256 de cada token de recuperación, que son 32 bytes al azar. Alguien propone usar el hash lento de las contraseñas. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no hace falta: probar tokens hasta acertar no es posible con 32 bytes al azar",
+        "Que sí: todo lo que da acceso a una cuenta necesita un hash lento",
+        "Que conviene guardar el token tal cual, así se puede volver a mandar el mismo enlace"
+      ],
+      "correcta": 0,
+      "explicacion": "No hace falta. El hash lento compensa que las contraseñas se pueden adivinar: salen de listas y se repiten. Un token de 32 bytes al azar no tiene ese problema, así que un hash rápido alcanza. La segunda opción aplica la regla sin mirar de qué protege. Guardarlo tal cual le da los enlaces pendientes a quien lea la base; si alguien perdió el correo, se genera otro."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Pediste un enlace para una cuenta que no existe. La página dice «Si esa cuenta existe, le mandamos un enlace». Querés saber si el servidor mandó algún mensaje. ¿Dónde lo mirás?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la página: si hubiera mandado algo, lo diría",
+        "En el código de la respuesta",
+        "En los mensajes que salieron"
+      ],
+      "correcta": 2,
+      "explicacion": "En los mensajes. La página y el código son iguales en los dos casos a propósito, así que no pueden contestar esa pregunta. En el laboratorio, el archivo de mensajes tiene la respuesta. Es la misma idea de mirar la base y no solo lo que la aplicación dice: el efecto se comprueba donde queda."
+    }
+  ]
+}

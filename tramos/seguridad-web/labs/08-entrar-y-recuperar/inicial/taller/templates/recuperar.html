@@ -1,0 +1,10 @@
+{% extends "marco.html" %}
+{% block titulo %}Recuperar la cuenta{% endblock %}
+{% block cuerpo %}
+<h1>Recuperar la cuenta</h1>
+{% if aviso %}<p role="alert">{{ aviso }}</p>{% endif %}
+<form method="post">
+  <p><label>Nombre <input name="nombre" required autocomplete="username"></label></p>
+  <button>Pedir un enlace</button>
+</form>
+{% endblock %}

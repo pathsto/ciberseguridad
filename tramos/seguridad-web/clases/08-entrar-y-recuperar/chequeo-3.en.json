@@ -1,0 +1,32 @@
+{
+  "original": "a198765d6b08",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A site’s recovery link ends in `?cuenta=12&token=…`, where `cuenta` is the account. The server checks that the token exists and has not expired, and changes the password of account 12. What is missing?",
+      "opciones": [
+        "Making the token longer",
+        "Putting the account number in a hidden field and not in the address",
+        "Taking the account from the row where the token is stored"
+      ],
+      "explicacion": "The account has to come from the token’s row. As it stands, someone who requests a link for their own account replaces the 12 with another number. The token is valid and nobody looks at whose it is. Making it longer changes nothing, because nobody is guessing it. A hidden field also travels from the browser and can be changed just the same."
+    },
+    "c3-2": {
+      "enunciado": "A server stores the SHA-256 of each recovery token, which is 32 random bytes. Someone proposes using the slow hash used for passwords. What do you answer?",
+      "opciones": [
+        "That it is not needed: trying tokens until one is right is not possible with 32 random bytes",
+        "That they are right: everything that gives access to an account needs a slow hash",
+        "That it is better to store the token as it is, so that the same link can be sent again"
+      ],
+      "explicacion": "It is not needed. The slow hash makes up for the fact that passwords can be guessed: they come from lists and are reused. A token of 32 random bytes does not have that problem, so a fast hash is enough. The second option applies the rule without looking at what it protects from. Storing it as it is hands the pending links to anyone who reads the database; if someone lost the email, another one is generated."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. You requested a link for an account that does not exist. The page says “If that account exists, we are sending it a link”. You want to know whether the server sent any message. Where do you look?",
+      "opciones": [
+        "On the page: if it had sent something, it would say so",
+        "At the response code",
+        "At the messages that went out"
+      ],
+      "explicacion": "At the messages. The page and the code are the same in both cases on purpose, so they cannot answer that question. In the lab, the message file has the answer. It is the same idea as looking at the database and not only at what the application says: the effect is checked where it ends up."
+    }
+  }
+}

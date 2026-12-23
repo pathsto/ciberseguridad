@@ -1,0 +1,177 @@
+{
+  "id": "seguridad-web/08",
+  "titulo": "Entrar y recuperar la cuenta",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decir por qué una contraseña se guarda con un hash lento y un salt, y qué hace que un token no se pueda adivinar, como en las clases 7 y 2 de Criptografía aplicada. El repaso y la lectura 1 lo recuerdan.",
+    "Leer un pedido y una respuesta HTTP: método, ruta, cabeceras y código de estado, como en la clase 12 de Redes de datos.",
+    "Leer y completar un programa corto en Python, con funciones, diccionarios e `if`, y una consulta con parámetros, como en la clase 12 de Datos y bases de datos.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Flask y las pruebas se explican acá."
+  ],
+  "entender": [
+    "Por qué dos respuestas con el mismo texto todavía pueden decir quién tiene cuenta.",
+    "Qué frena un límite de intentos, qué no frena y a quién puede dejar afuera.",
+    "Qué hace que un enlace de recuperación valga una sola vez, para una sola cuenta y por poco tiempo."
+  ],
+  "construir": {
+    "que": "El ingreso y la recuperación de una aplicación en Flask, que no dicen quién tiene cuenta, con un límite de intentos y un enlace de un solo uso, y las pruebas que cuidan cada regla.",
+    "comprobar": "Compará una cuenta que existe con una que no: el código, la página y la cantidad de hashes tienen que coincidir, en el primer intento y también en el cuarto. El caso que descubre un trabajo mal hecho es contar los fallos solo de las cuentas que existen: la primera comparación sigue pasando y la segunda no. Comprobá también que la clave buena entre cuando se termina la espera y que un enlace nuevo funcione."
+  },
+  "objetivos": [
+    "Comparar las respuestas para una cuenta que existe y una que no, por código, página y trabajo, e igualarlas.",
+    "Escribir un límite de intentos que cuente por el nombre escrito, espere cada vez más y tenga un tope, y probarlo con un reloj simulado.",
+    "Explicar qué ataques no frena ese límite y qué lo complementa.",
+    "Hacer un enlace de recuperación con token al azar, guardado como hash, con vencimiento, de un solo uso y atado a su cuenta.",
+    "Comprobar con pruebas que no sirve un enlace usado, vencido o de otra cuenta, y decir qué queda sin probar."
+  ],
+  "minutos": 306,
+  "bibliografia": [
+    {
+      "ref": "ingreso-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Authentication and Error Messages» y «Login Throttling» son las lecturas de la parte 1: qué respuestas revelan una cuenta y cómo se limita."
+    },
+    {
+      "ref": "ingreso-owasp-es",
+      "grupo": "base",
+      "para_que": "En castellano. Lista corta para repasar tu trabajo: respuestas que no dicen qué dato falló, enlaces que vencen pronto y aviso al cambiar la contraseña."
+    },
+    {
+      "ref": "recuperacion-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «URL Tokens» es la otra lectura de la parte 1. «User Resets Password» dice qué hacer después de guardar la contraseña nueva."
+    },
+    {
+      "ref": "asvs-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. El requisito 6.3.8, del capítulo V6: mensajes, códigos y tiempos no deben revelar qué cuentas existen."
+    },
+    {
+      "ref": "intentos-nist",
+      "grupo": "base",
+      "para_que": "En inglés. §3.2.2: el máximo de 100 fallos seguidos y las maneras de no dejar afuera a la persona dueña de la cuenta."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. «Sending Requests with the Test Client» y «Form Data»: cómo se manda un pedido sin levantar un servidor. Usa pytest; acá se usa unittest."
+    },
+    {
+      "ref": "secrets-python-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes en inglés. `token_urlsafe` y cuántos bytes conviene usar."
+    },
+    {
+      "ref": "secrets-python-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma documentación."
+    },
+    {
+      "ref": "host-mdn-es",
+      "grupo": "base",
+      "para_que": "En castellano. Qué lleva la cabecera `Host`, que manda quien hace el pedido."
+    },
+    {
+      "ref": "host-mdn-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma página."
+    },
+    {
+      "ref": "mock-python",
+      "grupo": "profundizar",
+      "para_que": "En inglés. `patch` y `wraps`: con eso `apoyo.py` cuenta los hashes sin cambiar lo que hacen."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una biblioteca de barrio deja renovar préstamos por internet. Si escribís un nombre que no está, dice «No hay ninguna cuenta con ese nombre». Si el nombre está y te equivocás de contraseña, dice «Contraseña incorrecta». Después de cinco errores bloquea la cuenta hasta que la persona vaya al mostrador. Quien olvidó la contraseña recibe un enlace por correo para elegir otra. ¿Qué puede averiguar o provocar alguien que solo conoce nombres, sin entrar nunca? ¿A quién protege el bloqueo y a quién perjudica? ¿Qué tendría que cumplir ese enlace para que no sirva en otras manos? Contestá sin buscar y explicá por qué. Guardá la respuesta: la vas a revisar al final.",
+      "titulo": "La biblioteca que quiere ayudar (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dos respuestas que tendrían que ser iguales (10 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué se puede comparar (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un límite que se termina solo (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "A quién frena el límite (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un enlace que vale una sola vez (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "De quién es el enlace (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/08-entrar-y-recuperar",
+      "verifica": "labs/08-entrar-y-recuperar/check.sh",
+      "titulo": "De la falla a la prueba, en las dos puertas (190 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué se cuenta y dónde queda el efecto. Si dice que algo no hace falta, buscá qué riesgo cuidaba.",
+      "titulo": "Las notas sobre las dos puertas (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}
