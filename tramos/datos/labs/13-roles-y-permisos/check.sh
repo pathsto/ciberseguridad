@@ -147,14 +147,13 @@ if [[ $falta_vista == no ]]; then
 fi
 
 # Lo que recibe PUBLIC lo recibe también cualquier rol que se cree después.
-publicos=$(psql -X -w -At -U propietario <<'S'
-SELECT string_agg(DISTINCT c.relname, ', ')
-FROM pg_class AS c,
-     LATERAL (SELECT c.relacl AS acl UNION ALL SELECT a.attacl FROM pg_attribute AS a WHERE a.attrelid = c.oid) AS x,
-     LATERAL aclexplode(x.acl) AS e
-WHERE c.relnamespace = 'public'::regnamespace AND e.grantee = 0;
-S
-)
+publicos=$(psql -X -w -At -U propietario -c "
+    SELECT string_agg(DISTINCT c.relname, ', ')
+    FROM pg_class AS c,
+         LATERAL (SELECT c.relacl AS acl UNION ALL
+                  SELECT a.attacl FROM pg_attribute AS a WHERE a.attrelid = c.oid) AS x,
+         LATERAL aclexplode(x.acl) AS e
+    WHERE c.relnamespace = 'public'::regnamespace AND e.grantee = 0")
 if [[ -n $publicos ]]; then
     echo "MAL   PUBLIC tiene permisos sobre: $publicos"
     mal=$((mal + 1))
