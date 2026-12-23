@@ -75,7 +75,7 @@ No hay ningún error: hay un resultado que nadie quería. Pasa seguido, porque *
 
 ## Abrir la consola
 
-Con la página abierta, apretá `F12` y elegí la pestaña «Consola» o «Console». En una Mac, si `F12` hace otra cosa, usá el menú contextual, «Inspeccionar», y después la pestaña.
+Con la página abierta, apretá `F12` y elegí la pestaña «Consola» o «Console». En una Mac, si `F12` hace otra cosa, usá el menú contextual, «Inspeccionar», y después la pestaña. En Safari hay que activar antes las funciones para desarrolladores web, en Ajustes, «Avanzado».
 
 Si un error corta el programa, el renglón rojo dice qué pasó, en qué archivo y en qué línea. Es el primer lugar para mirar cuando algo no responde. Una consola vacía, en cambio, dice solo que ningún error quedó a la vista.
 

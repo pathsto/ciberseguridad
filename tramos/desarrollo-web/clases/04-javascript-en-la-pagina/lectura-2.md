@@ -64,7 +64,7 @@ ocultar.addEventListener("change", mostrar);
 
 Si el nombre del evento está mal escrito, no hay ningún error. El navegador se queda esperando algo que no pasa nunca, y la página no responde.
 
-La última línea, `mostrar()`, sí lleva paréntesis: corre una vez al abrir, para que el aviso y la lista coincidan con la casilla desde el comienzo. Algunos navegadores recuerdan lo que estaba elegido antes de recargar.
+La última línea, `mostrar()`, sí lleva paréntesis: corre una vez al abrir, para que el aviso y la lista coincidan con la casilla desde el comienzo. Firefox, por ejemplo, puede recordar si una casilla estaba marcada antes de recargar.
 
 ## Esconder no es sacar
 
@@ -82,4 +82,4 @@ for (const cosa of compras.children) {
 
 Después pensá: ¿qué se ve si alguien elige una opción «Todos», con `value=""`? ¿Qué habría que agregar?
 
-> **Fuente:** los eventos, `addEventListener()` y por qué la función va sin llamarla, adaptado de [Introducción a los eventos](https://developer.mozilla.org/es/docs/Learn_web_development/Core/Scripting/Events); el árbol y `querySelector`, de [DOM scripting introduction](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting), en inglés; `dataset`, de [Uso de atributos de datos](https://developer.mozilla.org/es/docs/Web/HTML/How_to/Use_data_attributes); `hidden`, de [su página](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden), en inglés; `change`, de [la suya](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/change_event), en inglés. Todas, de colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es). Cambios: resumen, otro caso y ejemplos propios.
+> **Fuente:** los eventos, `addEventListener()` y por qué la función va sin llamarla, adaptado de [Introducción a los eventos](https://developer.mozilla.org/es/docs/Learn_web_development/Core/Scripting/Events); el árbol y `querySelector`, de [DOM scripting introduction](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting), en inglés; `dataset`, de [Uso de atributos de datos](https://developer.mozilla.org/es/docs/Web/HTML/How_to/Use_data_attributes); `hidden`, de [su página](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden), en inglés; `change`, de [la suya](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/change_event), en inglés; que Firefox recuerde la casilla, de [`<input type="checkbox">`](https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/input/checkbox). Todas, de colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es). Cambios: resumen, otro caso y ejemplos propios.

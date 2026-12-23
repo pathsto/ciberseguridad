@@ -1,9 +1,9 @@
 ---
-original: b64eac63d0d6
+original: 1ec79e36991b
 ---
 # Solution: the filter and the new row
 
-There are many correct programs. Compare what you see in each case, not the lines. The outputs come from the lab’s automated test, on Linux, with Chrome VERSION_CHROME and Firefox VERSION_FIREFOX. We have not looked at it in Safari, in Edge or on a phone.
+There are many correct programs. Compare what you see in each case, not the lines. The outputs come from the lab’s automated test, on Linux, with Chrome 158 and Firefox 161. We have not looked at it in Safari, in Edge or on a phone.
 
 ## 1. Reading the sources
 

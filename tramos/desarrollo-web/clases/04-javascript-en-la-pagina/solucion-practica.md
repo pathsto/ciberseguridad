@@ -1,6 +1,6 @@
 # Solución: el filtro y la fila nueva
 
-Hay muchos programas correctos. Compará qué se ve en cada caso, no los renglones. Las salidas son de la prueba automática del laboratorio, en Linux, con Chrome VERSION_CHROME y Firefox VERSION_FIREFOX. No lo miramos en Safari, en Edge ni en un teléfono.
+Hay muchos programas correctos. Compará qué se ve en cada caso, no los renglones. Las salidas son de la prueba automática del laboratorio, en Linux, con Chrome 158 y Firefox 161. No lo miramos en Safari, en Edge ni en un teléfono.
 
 ## 1. Leer las fuentes
 

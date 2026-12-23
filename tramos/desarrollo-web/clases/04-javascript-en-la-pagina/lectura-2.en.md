@@ -1,5 +1,5 @@
 ---
-original: 5c79cd9ca3f1
+original: 8b84f2b4ecd0
 ---
 # The page responds
 
@@ -67,7 +67,7 @@ ocultar.addEventListener("change", mostrar);
 
 If the name of the event is misspelt, there is no error. The browser is left waiting for something that never happens, and the page does not respond.
 
-The last line, `mostrar()`, does take parentheses: it runs once on opening, so that the notice and the list match the box from the start. Some browsers remember what was chosen before reloading.
+The last line, `mostrar()`, does take parentheses: it runs once on opening, so that the notice and the list match the box from the start. Firefox, for example, may remember whether a box was ticked before reloading.
 
 ## Hiding is not removing
 
@@ -85,4 +85,4 @@ for (const cosa of compras.children) {
 
 Then think: what do you see if someone chooses an “All” option, with `value=""`? What would you have to add?
 
-> **Source:** events, `addEventListener()` and why the function goes in without being called, adapted from [Introduction to events](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events); the tree and `querySelector`, from [DOM scripting introduction](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting); `dataset`, from [Use data attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes); `hidden`, from [its page](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden); `change`, from [its own](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/change_event). All of them by MDN contributors, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). Changes: summary, a different case and our own examples.
+> **Source:** events, `addEventListener()` and why the function goes in without being called, adapted from [Introduction to events](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events); the tree and `querySelector`, from [DOM scripting introduction](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting); `dataset`, from [Use data attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes); `hidden`, from [its page](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden); `change`, from [its own](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/change_event); Firefox remembering the box, from [`<input type="checkbox">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox). All of them by MDN contributors, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). Changes: summary, a different case and our own examples.

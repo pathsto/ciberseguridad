@@ -1,5 +1,5 @@
 ---
-original: bdad353577b9
+original: 76bf16def821
 ---
 # From Python to JavaScript
 
@@ -78,7 +78,7 @@ There is no error: there is a result nobody wanted. It happens often, because **
 
 ## Opening the console
 
-With the page open, press `F12` and choose the “Console” tab. On a Mac, if `F12` does something else, use the context menu, “Inspect”, and then the tab.
+With the page open, press `F12` and choose the “Console” tab. On a Mac, if `F12` does something else, use the context menu, “Inspect”, and then the tab. In Safari you first have to turn on the features for web developers, in Settings, “Advanced”.
 
 If an error cuts the program short, the red line says what happened, in which file and on which line. It is the first place to look when something does not respond. An empty console, on the other hand, only says that no error was left in sight.
 
