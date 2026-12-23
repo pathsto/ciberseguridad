@@ -122,6 +122,25 @@ def prueba_lee_la_clave_de_afuera():
 
 
 '''],
+    # Aparta clave.txt mientras corre, como en la solución.
+    "sin-archivo": [NONCE_BIEN, ERROR_BIEN, CODIGO_BIEN, FRASE_BIEN, '''def prueba_sin_archivo_de_clave():
+    ruta = os.path.join(copias.CARPETA, "clave.txt")
+    if os.path.exists(ruta):
+        os.rename(ruta, ruta + ".x")
+    try:
+        assert se_rechaza(copias.leer_clave)
+    finally:
+        if os.path.exists(ruta + ".x"):
+            os.rename(ruta + ".x", ruta)
+
+
+'''],
+    # La misma, sin apartarlo: falla también con el programa bueno.
+    "sin-apartar": [NONCE_BIEN, '''def prueba_sin_archivo_de_clave():
+    assert se_rechaza(copias.leer_clave)
+
+
+'''],
     # Dos frases que empiezan con los mismos 32 bytes.
     "frase-cortada": [NONCE_BIEN, ERROR_BIEN, CODIGO_BIEN, '''def prueba_frase_larga():
     comienzo = "treinta y dos letras justas aqui"

@@ -102,7 +102,7 @@ Sin instalar: hacé las lecturas y abrí los programas en la [página del labora
    | `with open(…) as archivo` | Abre un archivo, para leerlo o para escribirlo si dice `"w"`, y lo cierra al terminar |
    | `json.dump` y `json.load` | Guardan un diccionario en un archivo y lo leen |
 
-6. **Buscá las cinco fallas.** Son de uso, no de programación: el programa hace lo que dice. Para cada una anotá:
+6. **Buscá las cinco fallas.** Son de uso, no de programación: el programa hace lo que dice. Las lecturas ya mostraron algunas: acá las tenés que ubicar en el programa y decir qué rompen. Para cada una anotá:
 
    | Línea | Qué promesa rompe | Pregunta de OWASP que la encuentra | ¿Se ve en un resultado, armando la situación o solo leyendo? |
    | --- | --- | --- | --- |
@@ -136,7 +136,7 @@ Las cinco fallas: el nonce es fijo, el error de verificación se ignora, el cód
    `bytearray` es una lista de bytes que se puede cambiar, y `^= 1` da vuelta un bit. A `se_rechaza`, que ya está en el archivo, se le pasa la función **sin paréntesis** y después sus datos: `se_rechaza(copias.abrir, …)`.
 3. **El código con `random`, sola.** `random.seed(7)` fija la semilla. Agregá `import random` arriba, con los otros. ¿Qué tiene que pasar con dos códigos pedidos con la misma semilla?
 4. **La frase como clave, sola.** Hacé una copia con `cifrar_con_frase`. Después ponete en el lugar de quien leyó el programa y prueba una frase: fabricá la clave completándola con ceros, como hace `clave_de_frase`, y dásela a `copias.abrir`. Una copia bien hecha tiene que rechazarla. No olvides el control: con `abrir_con_frase`, la frase correcta abre.
-5. **La clave en el código.** Decidí: ¿la mostraría alguna prueba que compare lo que sale? Si no, escribí qué línea la delata y qué tuvo que pasar para que alguien la vea.
+5. **La clave en el código.** Decidí: ¿la mostraría alguna prueba que compare lo que sale? Si no, escribí qué línea la delata y qué tuvo que pasar para que alguien la vea. Si además escribís una prueba que quite el archivo de la clave, hacé que aparte `clave.txt` si existe y lo devuelva al terminar: el verificador le da uno al programa bueno, y vos vas a tener el tuyo en la parte 4.
 6. Tu prueba del punto 4 falla hoy. ¿Podés estar seguro de que es por la frase? Mirá qué devuelve `abrir` cuando la clave no es la correcta.
 7. Corré el verificador. Prueba **tus pruebas**: las corre contra un programa bueno y contra otros a los que les dejó una sola falla. Antes, anotá qué esperás:
 
@@ -222,7 +222,7 @@ Este es el informe:
 1. «Nuestro programa rechaza un inventario alterado: lo muestran las pruebas 2 y 4.»
 2. «El nonce no se repite. Lo probamos con mil inventarios.»
 3. «La clave no está en el código, así que quien mira el repositorio no la tiene.»
-4. «La prueba 1 no muestra que esté protegido, así que se puede borrar.»
+4. «La prueba 1 no muestra nada, así que se puede borrar.»
 5. «La biblioteca rechaza esos 81 tags alterados.»
 
 Entregá:

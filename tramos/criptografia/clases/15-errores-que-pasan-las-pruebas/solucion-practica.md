@@ -57,7 +57,19 @@ Las cuatro fallan hoy. Hay otras buenas. Para la frase, sirve mirar que dos copi
 
 **No alcanza** con pedir mil códigos y ver que son distintos: con `random` también lo son.
 
-**La clave.** Comparar lo que sale no la muestra: con esa clave o con otra, cifra y abre. La delata la línea `return bytes.fromhex("5f0c…")`. Para que alguien la vea alcanza con que reciba el programa. También es buena respuesta una prueba que mire de dónde sale: sin ningún archivo de clave, el programa tendría que negarse a cifrar, y hoy cifra.
+**La clave.** Comparar lo que sale no la muestra: con esa clave o con otra, cifra y abre. La delata la línea `return bytes.fromhex("5f0c…")`. Para que alguien la vea alcanza con que reciba el programa. También es buena respuesta una prueba que mire de dónde sale: sin ningún archivo de clave, el programa tendría que negarse a cifrar, y hoy cifra. Si existe `clave.txt`, la prueba lo tiene que apartar mientras corre:
+
+```python
+def prueba_sin_archivo_de_clave():
+    ruta = os.path.join(copias.CARPETA, "clave.txt")
+    if os.path.exists(ruta):
+        os.rename(ruta, ruta + ".x")
+    try:
+        assert se_rechaza(copias.leer_clave)
+    finally:
+        if os.path.exists(ruta + ".x"):
+            os.rename(ruta + ".x", ruta)
+```
 
 **El punto 6.** No. Hoy `abrir` no rechaza nunca: con una clave equivocada devuelve un texto vacío, y `se_rechaza` da `False`. La prueba de la frase fallaría aunque la frase estuviera bien tratada. Recién después de corregir `abrir`, si sigue fallando, la causa es la frase. Por eso conviene empezar por ahí.
 
@@ -103,7 +115,7 @@ Las cuatro fallan hoy. Hay otras buenas. Para la frase, sirve mirar que dos copi
 1. **Sin sustento.** La prueba 2 terminó en un error porque faltaba un dato, no por la alteración (B). La 4 probó la biblioteca y no `abrir` (E). Ninguna fila dice qué hace `abrir` con un inventario alterado: puede estar bien. Si pusiste «equivocado» porque las pruebas no muestran lo que el informe dice, tu razón es la misma.
 2. **Equivocado.** En una corrida no se repite (C). Pero el contador vuelve a 1 cada vez que se abre (D), se abre todos los jueves (G) y la clave es siempre la misma (F). El segundo jueves repite.
 3. **Equivocado.** No está en el código y está al lado, en la misma carpeta que se publica (F).
-4. **Equivocado.** La primera mitad es cierta y la conclusión no sale de ahí. Es la única que muestra que un inventario sano abre. Sin ella, un programa que da error siempre parecería seguro, y la prueba 2 muestra qué fácil es que pase.
+4. **Equivocado.** No muestra que esté protegido, pero algo muestra: los 500 inventarios sanos abren y vuelven iguales (A). Es la única que lo hace. Sin ella, un programa que da error siempre parecería seguro, y la prueba 2 muestra qué fácil es que pase.
 5. **Correcto.** Es lo que muestra E, ni más ni menos.
 
 **Las pruebas:**

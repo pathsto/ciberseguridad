@@ -12,8 +12,8 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 4. Cuando probamos que una copia alterada se rechaza, probamos también que la misma copia, sin tocar, abre.
 > 5. Que nuestro `abrir` rechace los 81 casos `ModifiedTag` no nos dice si elegimos bien los nonces.
 > 6. Al sacar la clave del código y ponerla en un archivo aparte, podemos dejar la misma: así las copias viejas siguen abriendo.
-> 7. Si hacemos dos copias del mismo cuaderno el mismo día, salen distintas aunque el texto no haya cambiado, y las dos abren.
+> 7. Si ciframos dos veces el mismo cuaderno con la misma fecha, los dos resultados salen distintos aunque el texto no haya cambiado, y los dos abren.
 > 8. Para las copias con frase también vale SHA-256 con un salt al azar: la frase sola ya no abre nada.
-> 9. Que el programa cifre bien no nos dice si la clave está en el código. Para saberlo lo leemos, o le sacamos el archivo de la clave y vemos si cifra igual.
+> 9. Que el programa cifre bien no nos dice si la clave está en el código. Para saberlo, lo leemos. Y si le sacamos el archivo de la clave y cifra igual, la está sacando de otro lado.
 
 Quien reciba la guía la va a seguir al pie de la letra: lo que no corrijas, lo va a hacer.

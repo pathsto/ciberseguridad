@@ -1,5 +1,5 @@
 ---
-original: f3d0f80e4831
+original: 662f3c1ffad3
 ---
 # The guide for reviewing the next program
 
@@ -15,8 +15,8 @@ For each statement, decide whether it's correct. For each one you mark as wrong,
 > 4. When we test that an altered backup is rejected, we also test that the same backup, untouched, opens.
 > 5. That our `abrir` rejects the 81 `ModifiedTag` cases doesn't tell us whether we choose nonces well.
 > 6. When we take the key out of the code and put it in a separate file, we can leave the same one: that way the old backups still open.
-> 7. If we make two backups of the same notebook on the same day, they come out different even though the text hasn't changed, and both open.
+> 7. If we encrypt the same notebook twice with the same date, the two results come out different even though the text hasn't changed, and both open.
 > 8. For the backups with a phrase, SHA-256 with a random salt is fine too: the phrase on its own no longer opens anything.
-> 9. That the program encrypts correctly doesn't tell us whether the key is in the code. To find out we read it, or we take away its key file and see if it encrypts just the same.
+> 9. That the program encrypts correctly doesn't tell us whether the key is in the code. To find out, we read it. And if we take away its key file and it encrypts just the same, it's getting the key from somewhere else.
 
 Whoever gets the guide will follow it to the letter: whatever you don't correct, they'll do.

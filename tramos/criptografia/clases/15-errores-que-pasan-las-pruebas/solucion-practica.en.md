@@ -1,5 +1,5 @@
 ---
-original: 41a83be79bdf
+original: ab3c094a36eb
 ---
 # A reference solution
 
@@ -60,7 +60,19 @@ All four fail today. There are other good ones. For the phrase, it also works to
 
 **It isn't enough** to ask for a thousand codes and see that they're different: with `random` they are too.
 
-**The key.** Comparing what comes out doesn't show it: with that key or another, it encrypts and opens. The line `return bytes.fromhex("5f0c…")` gives it away. For someone to see it, it's enough to receive the program. A test that looks at where the key comes from is also a good answer: without any key file, the program should refuse to encrypt, and today it encrypts.
+**The key.** Comparing what comes out doesn't show it: with that key or another, it encrypts and opens. The line `return bytes.fromhex("5f0c…")` gives it away. For someone to see it, it's enough to receive the program. A test that looks at where the key comes from is also a good answer: without any key file, the program should refuse to encrypt, and today it encrypts. If `clave.txt` exists, the test has to move it aside while it runs:
+
+```python
+def prueba_sin_archivo_de_clave():
+    ruta = os.path.join(copias.CARPETA, "clave.txt")
+    if os.path.exists(ruta):
+        os.rename(ruta, ruta + ".x")
+    try:
+        assert se_rechaza(copias.leer_clave)
+    finally:
+        if os.path.exists(ruta + ".x"):
+            os.rename(ruta + ".x", ruta)
+```
 
 **Point 6.** No. Today `abrir` never rejects: with a wrong key it returns an empty text, and `se_rechaza` gives `False`. The phrase test would fail even if the phrase were handled well. Only after fixing `abrir`, if it still fails, is the phrase the cause. That's why it's a good idea to start there.
 
@@ -106,7 +118,7 @@ All four fail today. There are other good ones. For the phrase, it also works to
 1. **Unsupported.** Test 2 ended in an error because a piece of data was missing, not because of the alteration (B). Test 4 tested the library and not `abrir` (E). No row says what `abrir` does with an altered inventory: it may be fine. If you put “wrong” because the tests don't show what the report says, your reason is the same.
 2. **Wrong.** Within one run it doesn't repeat (C). But the counter goes back to 1 each time the program is opened (D), it's opened every Thursday (G) and the key is always the same (F). The second Thursday, it repeats.
 3. **Wrong.** It isn't in the code and it's right beside it, in the same folder that gets published (F).
-4. **Wrong.** The first half is true and the conclusion doesn't follow from it. It's the only one that shows that a healthy inventory opens. Without it, a program that always gives an error would look secure, and test 2 shows how easily that happens.
+4. **Wrong.** It doesn't show that it's protected, but it does show something: the 500 healthy inventories open and come back the same (A). It's the only one that does. Without it, a program that always gives an error would look secure, and test 2 shows how easily that happens.
 5. **Correct.** It's what E shows, no more and no less.
 
 **The tests:**

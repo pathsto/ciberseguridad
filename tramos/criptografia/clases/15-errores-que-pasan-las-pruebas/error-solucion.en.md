@@ -1,5 +1,5 @@
 ---
-original: f5ec3c17a96b
+original: 8fb39f203b7c
 ---
 # Solution: the guide for reviewing the next program
 
@@ -19,7 +19,7 @@ The wrong ones are **3**, **6** and **8**.
 - **2** is correct: a test that passes with the bad program doesn't tell it from the good one.
 - **4** is correct: it's the control. Without it, a program that rejects everything would pass too.
 - **5** is correct and looks like 3. In both, a good result falls short. Statement 5 admits it and 3 doesn't.
-- **7** is correct: the nonce is new on each backup, and another nonce gives another ciphertext. Each backup carries its own, so both open.
-- **9** is correct and looks like 6: both are about taking the key out of the code. Statement 9 says how to find it, and not what to do if it has already been seen.
+- **7** is correct: the nonce is new on each encryption, and another nonce gives another ciphertext. Each result carries its own, so both open. You can see it by calling `cifrar` twice. The `guardar` command is no use for showing it: with the same date, the second backup overwrites the first.
+- **9** is correct and looks like 6: both are about taking the key out of the code. Statement 9 says how to find it, and not what to do if it has already been seen. Taking the file away works in one direction only: if the program stops encrypting, the old key may still be written there, in a comment for example. That's why you have to read.
 
-Shortcuts don't work here: the wrong ones aren't the longest or the shortest, and there isn't one per pair.
+Shortcuts don't work here: the length of a sentence doesn't separate the wrong ones from the correct ones, and there isn't one per pair.

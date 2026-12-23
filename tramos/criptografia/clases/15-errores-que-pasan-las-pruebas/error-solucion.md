@@ -16,7 +16,7 @@ Las equivocadas son la **3**, la **6** y la **8**.
 - **2** es correcta: una prueba que pasa con el programa malo no lo separa del bueno.
 - **4** es correcta: es el control. Sin él, un programa que rechaza todo también pasaría.
 - **5** es correcta y se parece a la 3. En las dos, un resultado bueno se queda corto. La 5 lo reconoce y la 3 no.
-- **7** es correcta: el nonce es nuevo en cada copia, y con otro nonce sale otro texto cifrado. Cada copia lleva el suyo, así que las dos abren.
-- **9** es correcta y se parece a la 6: las dos hablan de sacar la clave del código. La 9 dice cómo encontrarla, y no qué hacer si ya la vieron.
+- **7** es correcta: el nonce es nuevo en cada cifrado, y con otro nonce sale otro texto cifrado. Cada resultado lleva el suyo, así que los dos abren. Se ve llamando dos veces a `cifrar`. El comando `guardar` no sirve para mostrarlo: con la misma fecha, la segunda copia pisa a la primera.
+- **9** es correcta y se parece a la 6: las dos hablan de sacar la clave del código. La 9 dice cómo encontrarla, y no qué hacer si ya la vieron. Sacar el archivo sirve en un solo sentido: si el programa deja de cifrar, la clave vieja todavía puede estar escrita, por ejemplo en un comentario. Por eso hay que leer.
 
-Los atajos no sirven acá: las equivocadas no son las más largas ni las más cortas, y no hay una por cada par.
+Los atajos no sirven acá: el largo de la frase no separa las equivocadas de las correctas, y no hay una por cada par.

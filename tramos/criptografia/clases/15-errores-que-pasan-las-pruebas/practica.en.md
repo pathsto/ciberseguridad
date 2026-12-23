@@ -1,5 +1,5 @@
 ---
-original: 14d0bc3607af
+original: 8e1d91b650f6
 ---
 # Five flaws the test doesn't see
 
@@ -137,7 +137,7 @@ Without installing: do the readings and open the programs on the [lab's page](ht
    | `cifrar_con_frase` | A backup to take away: it opens with the phrase, without the key file |
    | `nuevo_codigo` | A code of 32 random hexadecimal digits: 128 bits |
 
-6. **Look for the five flaws.** They're flaws of use, not of programming: the program does what it says. For each one write down:
+6. **Look for the five flaws.** They're flaws of use, not of programming: the program does what it says. The readings already showed some of them: here you have to find them in the program and say what they break. For each one write down:
 
    | Line | Which promise it breaks | OWASP question that finds it | Does it show in a result, by setting up the situation or only by reading? |
    | --- | --- | --- | --- |
@@ -171,7 +171,7 @@ The five flaws: the nonce is fixed, the verification error is ignored, the code 
    `bytearray` is a list of bytes that can be changed, and `^= 1` flips one bit. `se_rechaza`, which is already in the file, is given the function **without parentheses** and then its data: `se_rechaza(copias.abrir, …)`.
 3. **The code made with `random`, on your own.** `random.seed(7)` sets the seed. Add `import random` at the top, with the others. What has to happen with two codes requested with the same seed?
 4. **The phrase as a key, on your own.** Make a backup with `cifrar_con_frase`. Then put yourself in the place of someone who read the program and is trying a phrase: make the key by padding it with zeros, as `clave_de_frase` does, and give it to `copias.abrir`. A well-made backup has to reject it. Don't forget the control: with `abrir_con_frase`, the right phrase opens.
-5. **The key in the code.** Decide: would any test that compares what comes out show it? If not, write down which line gives it away and what had to happen for someone to see it.
+5. **The key in the code.** Decide: would any test that compares what comes out show it? If not, write down which line gives it away and what had to happen for someone to see it. If you also write a test that takes the key file away, make it move `clave.txt` aside if it exists and put it back at the end: the checker gives one to the good program, and you'll have your own in part 4.
 6. Your test from point 4 fails today. Can you be sure it's because of the phrase? Look at what `abrir` returns when the key isn't the right one.
 7. Run the checker. It tests **your tests**: it runs them against a good program and against others in which it left a single flaw. Before that, write down what you expect:
 
@@ -257,7 +257,7 @@ This is the report:
 1. “Our program rejects an altered inventory: tests 2 and 4 show it.”
 2. “The nonce doesn't repeat. We tested it with a thousand inventories.”
 3. “The key isn't in the code, so whoever looks at the repository doesn't have it.”
-4. “Test 1 doesn't show that it's protected, so it can be deleted.”
+4. “Test 1 shows nothing, so it can be deleted.”
 5. “The library rejects those 81 altered tags.”
 
 Hand in:

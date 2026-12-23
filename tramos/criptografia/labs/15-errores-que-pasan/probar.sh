@@ -58,6 +58,10 @@ practica() {
     correr 1 "$t/pruebas.py"; tiene 'pasa   prueba_ida_y_vuelta'
     for una in nonce_distinto copia_alterada codigo_sin_semilla frase_completada; do tiene "FALLA  prueba_$una"; done
     correr 0 comprobar.py pruebas "$t"; tiene 'la clave escrita en el código: tus pruebas no la notan'
+    "$python" mantenimiento.py pruebas sin-archivo "$t/pruebas.py"
+    correr 1 "$t/pruebas.py"; tiene 'FALLA  prueba_sin_archivo_de_clave'
+    correr 0 comprobar.py pruebas "$t"; tiene 'la clave escrita en el código: tus pruebas la notan'
+    "$python" mantenimiento.py pruebas resuelto "$t/pruebas.py"
     correr 1 comprobar.py programa "$t"
     [[ $(grep -c '^REVISAR' "$tmp/salida") == 7 ]] || falla 'el programa entregado tendría que tener 7 marcas'
 
@@ -95,6 +99,13 @@ practica() {
     done
     armar resuelto frase-cortada; correr 0 comprobar.py pruebas "$t"
     armar resuelto otras; correr 0 comprobar.py pruebas "$t"; tiene 'la clave escrita en el código: tus pruebas la notan'
+    armar resuelto sin-archivo
+    (cd "$tmp" && "$python" "$OLDPWD/crear_clave.py")
+    cp "$t/clave.txt" "$tmp/clave-antes"
+    correr 0 "$t/pruebas.py"; tiene 'pasa   prueba_sin_archivo_de_clave'
+    cmp "$tmp/clave-antes" "$t/clave.txt" || falla 'la prueba no devolvió la clave'
+    correr 0 comprobar.py "$t"; tiene 'Todo pasa.'; tiene 'la clave escrita en el código: tus pruebas la notan'
+    armar resuelto sin-apartar; correr 1 comprobar.py pruebas "$t"; tiene 'REVISAR tus pruebas pasan con un programa sin'
     armar resuelto flojas; correr 1 comprobar.py pruebas "$t"
     [[ $(grep -c '^REVISAR' "$tmp/salida") == 4 ]] || falla 'las pruebas flojas tendrían que dar 4 marcas'
     armar resuelto exagerada; correr 1 comprobar.py pruebas "$t"; tiene 'REVISAR tus pruebas pasan con un programa sin'
