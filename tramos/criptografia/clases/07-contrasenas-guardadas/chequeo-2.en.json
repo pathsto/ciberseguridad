@@ -1,0 +1,32 @@
+{
+  "original": "507e4b4dc257",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A table uses a slow function, and whoever copied it does 40 calculations per second. They have a list of eight million passwords, ordered from most to least used. `rita`’s is in position 1,200. How long do they take to find it?",
+      "opciones": [
+        "About 56 hours, the time it takes to go through all eight million",
+        "About 30 seconds, the time it takes to reach that position",
+        "They don’t find it: at that speed the search isn’t practical"
+      ],
+      "explicacion": "About 30 seconds: 1,200 ÷ 40. The search stops when it hits, not at the end of the list. The 56 hours are 8,000,000 ÷ 40, and hold for a password that’s last or isn’t there. The third option confuses “slow” with “impossible”. The slow function multiplied the time, but 1,200 tries are few at any speed. The deciding data is the position, not the length of the list."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. On the same laptop, a team measures 3,000,000 SHA-256 per second and 30 of scrypt. Which of these sentences can they write in their report?",
+      "opciones": [
+        "“Whoever copies our table is going to do 30 tries per second”",
+        "“With scrypt, our passwords can no longer be found”",
+        "“On this laptop, one scrypt calculation cost a hundred thousand times more”"
+      ],
+      "explicacion": "The last one: it says what was measured, where and what was compared. 3,000,000 ÷ 30 is 100,000. The first passes that laptop’s speed on to another person, who may have more machines or a better program. The second promises something no speed measurement shows: it also depends on which passwords there are. Two numbers coming from the same machine lets you compare them with each other, not predict a third party."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A neighborhood library chooses the cost of Argon2id. Its server has 2 GiB free and at peak time 40 people sign in together. The guide gives several equivalent minimums: for example, 19 MiB with 2 passes or 7 MiB with 5. Which of these measurements of theirs would you choose?",
+      "opciones": [
+        "1 GiB and 3 passes, which takes 1.6 seconds",
+        "7 MiB and 1 pass, which takes 3 milliseconds",
+        "19 MiB and 2 passes, which takes 20 milliseconds"
+      ],
+      "explicacion": "The 19 MiB one. It meets one of the guide’s minimums, and 40 calculations together take 760 MiB, which fit in the 2 GiB. With 1 GiB per calculation, two sign-ins fill the memory, and it also goes over a second: it’s more expensive for an attacker, and it also keeps people out. With 7 MiB the guide asks for 5 passes, and that measurement has 1: being comfortable for the server doesn’t make it enough. You have to look at both ends, the guide’s minimum and what your machine can take. It’s the same comparison you completed in the reading."
+    }
+  }
+}

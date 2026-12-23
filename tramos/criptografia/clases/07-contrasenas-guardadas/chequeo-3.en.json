@@ -1,0 +1,32 @@
+{
+  "original": "f10f9ddd3012",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A kayak rental app wants to move 500 records to a higher cost. What’s it missing to leave them, today, the same as those from a new sign-up?",
+      "opciones": [
+        "The passwords: the table doesn’t have them, and they only go through the program when someone signs in",
+        "The salts: they’re deleted after sign-up, and each person has to be asked to sign up again",
+        "Nothing: the old result and the new cost give the same record a sign-up would"
+      ],
+      "explicacion": "The passwords. A sign-up calculates with the password, the salt and the cost; the other two are there, the password isn’t. That’s why you wait for the person to sign in. The second option is false: the salt is always stored, because without it no sign-in could be checked. The third confuses wrapping with recalculating: using the old result as input is a valid way out, but it leaves a two-step record, different from a sign-up’s."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. `mora` has a record with an old cost. She mistypes her password and tries to sign in. What should the program do with the record?",
+      "opciones": [
+        "Raise it to the new cost with what she typed, and tell her to check the password",
+        "Leave it exactly as it is, and answer no",
+        "Delete it, because the old cost is no longer safe, and ask her to sign up again"
+      ],
+      "explicacion": "Leave it as it is. What was typed didn’t match, so there’s no knowing who it comes from: it could be `mora` or anyone. The first option would make the new record with a wrong password. From then on, the wrong one is the one that counts: `mora` is out, and whoever typed it is in. The third lets anyone delete accounts just by getting it wrong. First you check; only then do you change."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A chess club raised the cost in March, and by April everyone had signed in. In May it’s discovered that someone has a copy of the table from February. What did the March change achieve against that copy?",
+      "opciones": [
+        "That the copied records stop working, because the salts are now different",
+        "That trying against the copy costs more, because the cost in force now is higher",
+        "Nothing: the copy keeps the old records, and the passwords are the same"
+      ],
+      "explicacion": "Nothing. The copy is a file in someone else’s hands: it has February’s salts, costs and results, and that’s enough for trying. The first two options imagine that a change in today’s table reaches the copy. What takes away its value is each person changing their password: whatever’s found in the copy no longer opens the account, unless they’ve reused it on another site. Raising the cost protects against the next copy."
+    }
+  }
+}

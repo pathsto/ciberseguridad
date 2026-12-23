@@ -1,0 +1,32 @@
+{
+  "original": "b5f800b061eb",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A luthier is told that the password they use in a timber shop has leaked. They use the same one for their email. The bank’s is different. There are no signs that anyone got into any account. What do they change first?",
+      "opciones": [
+        "Only the shop’s: it’s the only account the notice names, and nothing happened in the others",
+        "The shop’s and the email’s, putting a different one in each",
+        "None yet: first it has to be confirmed that someone used the password"
+      ],
+      "explicacion": "The shop’s and the email’s. What was exposed is the password, not the shop: it works wherever it’s reused. The first option looks at the name in the notice and not at which data leaked. The third confuses exposure with use: nobody has to get in for it to stop working as proof. The bank’s doesn’t share that data, so this notice gives no reason to change it. It’s the idea of class 5 of Introduction to security. Today you’re going to see the shop from the inside: how it should have stored it."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A sheet music archive keeps the hash of each document. Today the hash of `vals.pdf` is the same as the one stored a year ago, and the record of hashes was out of everyone’s reach. What can be stated?",
+      "opciones": [
+        "That today’s content is the same as a year ago",
+        "That nobody opened or copied the file all year",
+        "That whoever stored it a year ago is who the record says"
+      ],
+      "explicacion": "That the content is the same. The same content always gives the same hash, and nobody knows a way to find another one that matches with current functions. It says nothing about who looked at it: reading or copying doesn’t change the content. Nor about who stored it: a hash compares contents, it doesn’t identify people. You saw it in class 2 of Introduction to security with manifests. Today the same property is used to recognize a password without storing it."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. What does this program show? (`anotar` is “book”, `turnos`, “turns”, `nombre`, “name” and `hora`, “time”.)\n\n```python\ndef anotar(turnos, nombre, hora):\n    if nombre in turnos:\n        return False\n    turnos[nombre] = hora\n    return True\nturnos = {\"ana\": 9}\nanotar(turnos, \"beto\", 10)\nprint(anotar(turnos, \"beto\", 11), turnos[\"beto\"])\n```",
+      "opciones": [
+        "`True 11`: the second call replaces `beto`’s time",
+        "`True 10`: the function works with a copy, and each call starts with the original dictionary",
+        "`False 10`: the first call already booked `beto`, and the second ends before changing anything"
+      ],
+      "explicacion": "`False 10`. The dictionary the function receives is the same one as outside, not a copy: the first call changes it and that change stays. In the second, `beto` is already there, and `return False` ends the call before reaching the assignment. The first option skips that `return`. The second assumes a copy. In today’s practice, the table of accounts is a dictionary your functions change, and what gets checked before changing it is the most important part."
+    }
+  }
+}

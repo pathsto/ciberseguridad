@@ -67,6 +67,7 @@
     {
       "numero": 7,
       "titulo": "Contraseñas: guardar lo que no se puede leer",
+      "carpeta": "07-contrasenas-guardadas",
       "practica": "Idea: una contraseña se guarda con una función lenta y un salt distinto por cuenta, porque quien se lleva la tabla puede probar sin que nadie lo frene. Leer «Salting», «Using Work Factors» y «Argon2id» en la guía de contraseñas de OWASP, en inglés. Medir en la propia máquina cuántos cálculos por segundo permiten SHA-256 y Argon2id con los valores de la guía, y calcular cuánto llevaría probar una lista de diez millones con cada uno, sin probar ninguna contraseña ajena. Escribir el alta y el ingreso de tres cuentas ficticias, comprobar que dos contraseñas iguales dejan registros distintos y subir el costo sin pedir a nadie que la cambie. Sin instalar nada, se hace con hashlib.scrypt. Introducción a la seguridad 5 trató qué exigirle a una contraseña; acá se ve cómo guardarla. Usa ideas de las clases 2 y 3."
     },
     {

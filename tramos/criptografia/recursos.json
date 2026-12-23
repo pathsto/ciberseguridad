@@ -172,7 +172,18 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: desde la introducción hasta «PBKDF2». Trae el salt, el costo, cómo subirlo cuando la persona vuelve a entrar y valores mínimos de Argon2id y scrypt. Los valores cambian: hay que mirarlos al escribir la clase.",
+      "por_que": "Clase 7. Leído: desde la introducción hasta «PBKDF2». Trae el salt, el costo, cómo subirlo cuando la persona vuelve a entrar y valores mínimos de Argon2id y scrypt. Los valores cambian: los de la clase se miraron el 23 de diciembre de 2026.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "contrasenas-nist",
+      "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
+      "autor": "David Temoshok y otros, NIST",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el §3.1.1.2 y, en el apéndice A, la parte sobre el largo. Pide guardar cada contraseña con un salt, una función con costo y los datos para subirlo después, y explica por qué contra una copia nadie limita los intentos.",
       "tipo": "documento",
       "revisado": null
     },
