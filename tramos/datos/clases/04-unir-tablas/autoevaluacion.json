@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un centro cultural tiene cuatro reservas, para las salas A, A, B y C. En la tabla de salas hay cuatro filas: A, B, B (cargada dos veces por error) y D. ¿Cuántas filas dan el INNER JOIN y el LEFT JOIN que empieza por reservas, unidos por el nombre de la sala?",
+      "opciones": [
+        "3 y 4: tres reservas encuentran su sala, y la de C se agrega con `NULL`",
+        "4 y 4: hay cuatro reservas, y cada una sale una vez en los dos resultados",
+        "4 y 5: la reserva de B pone dos filas, y la de C sale solo en el LEFT JOIN"
+      ],
+      "correcta": 2,
+      "explicacion": "4 y 5. Las flechas son una por cada reserva de A, dos por la de B y ninguna por la de C: cuatro. El LEFT JOIN agrega la de C, que quedó sin pareja: cinco. La primera opción cuenta reservas con sala, no parejas. La segunda ve que el INNER JOIN da 4, igual que las reservas, y cree que están todas: falta la de C y la de B está dos veces. La cuenta de control lo muestra: 4 con sala más 1 sin sala da 5, y las reservas son 4."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una cooperativa tiene un inventario con todas sus computadoras y una tabla con las que hoy mandaron su informe de antivirus. Quiere saber qué computadoras **del inventario** no mandaron nada. En las dos tablas la computadora se identifica por el mismo código. ¿Qué consulta sirve?",
+      "opciones": [
+        "LEFT JOIN desde el inventario hacia los informes, y quedarse con las filas sin informe",
+        "LEFT JOIN desde los informes hacia el inventario, y quedarse con las filas sin inventario",
+        "INNER JOIN de las dos, y comparar cuántas filas da con cuántas tiene el inventario"
+      ],
+      "correcta": 0,
+      "explicacion": "Desde el inventario. Lo que puede faltar es el informe, así que tiene que salir entera la lista de computadoras. La segunda contesta otra pregunta, también útil: qué equipos mandaron un informe y no figuran en el inventario. La tercera da a lo sumo una cantidad, no los nombres, y ni siquiera la cantidad es segura si alguna mandó dos informes. Ojo con la conclusión: que una computadora no haya mandado informe no prueba que no tenga antivirus. Puede estar apagada."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una mesa de ayuda tiene 30 reclamos, numerados del 1 al 30, y 30 empleados, con legajos del 1 al 30. Cada reclamo guarda en la columna `legajo` quién lo hizo. Alguien une con `ON r.id = e.legajo`. Encuentran pareja 30 reclamos y ninguno queda afuera: 30 + 0 = 30. ¿Qué muestra esa cuenta?",
+      "opciones": [
+        "Que cada reclamo quedó con el empleado que lo hizo, porque nada falta ni sobra",
+        "Que no falta ni se repite ningún reclamo; no dice si el empleado es el que lo hizo",
+        "Que la cuenta está mal hecha: con una condición equivocada no podría cerrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Que están los 30, una vez cada uno, y nada más. La condición compara el número del reclamo con el legajo, dos números que no tienen relación: el reclamo 5 queda a nombre del empleado 5, lo haya hecho o no. Cierra porque los dos van del 1 al 30. Tendría que decir `r.legajo = e.legajo`. La primera opción le pide a la cuenta algo que no mide. La tercera cree que una condición sin sentido siempre se nota. Para encontrar esto hay que leer la condición en voz alta y revisar dos o tres filas contra los reclamos originales."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una escuela de natación quiere la lista de **todos** sus alumnos y, al lado, el pago de marzo si lo hicieron. Escribe `FROM alumnos AS a LEFT JOIN pagos AS p ON p.alumno = a.id WHERE p.mes = 'marzo'`. En la lista faltan alumnos. ¿Qué cambio la arregla?",
+      "opciones": [
+        "Pasar la condición del mes a la unión: `ON p.alumno = a.id AND p.mes = 'marzo'`, sin `WHERE`",
+        "Empezar por la otra tabla: `FROM pagos AS p LEFT JOIN alumnos AS a`, con el mismo `WHERE`",
+        "Sumar los vacíos al filtro: `WHERE p.mes = 'marzo' OR p.mes IS NULL`, sin tocar la unión"
+      ],
+      "correcta": 0,
+      "explicacion": "Pasar la condición a `ON`. Así son pareja solo los pagos de marzo, y el alumno que no tiene ninguno sale igual, con `NULL`. En `WHERE` la condición se aplica después de unir y saca a quien no pagó marzo. La segunda deja entera la tabla de pagos: los alumnos sin pagos no aparecen nunca. La tercera parece buena y funciona con quien no pagó ningún mes, pero pierde a quien pagó solo febrero: ese alumno encontró pareja, así que no tiene `NULL`, y su mes no es marzo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo anota las llaves que entrega y a qué legajo. Las entregas son: 1, Depósito, legajo 7; 2, Taller, legajo 8; 3, Archivo, legajo 8; 4, Azotea, legajo 12. La tabla de personal, que nadie declaró con clave, tiene: 7 Elsa, 8 Raúl, 8 Rocío, 9 Vera y 10 Nora. Alguien une por legajo con INNER JOIN y dice: «salen más filas que entregas, así que no falta ninguna». Sin correr nada, decí cuántas filas dan el INNER JOIN, el LEFT JOIN desde entregas y el LEFT JOIN desde personal, y por qué. Contestá si tiene razón, hacé la cuenta de control y decí quién tiene la llave del Taller, qué corregirías y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "INNER JOIN: 5 filas. La entrega 1 encuentra a Elsa; la 2 y la 3 encuentran cada una a Raúl y a Rocío; la 4 no encuentra a nadie. LEFT JOIN desde entregas: 6, las 5 más la 4. LEFT JOIN desde personal: 7, las 5 más Vera y Nora. No tiene razón: falta la Azotea. Que sobren filas no quiere decir que no falte ninguna, porque las repetidas tapan a la que se perdió. Cuenta de control: 5 con persona + 1 sin persona = 6, y las entregas son 4. Se pasa por dos, una por cada entrega del legajo 8. Con estas tablas no se puede saber quién tiene la llave del Taller: el 8 señala a dos personas. No usaría `DISTINCT`, porque las filas son distintas y porque el problema está en los datos. Averiguaría cuál es el legajo correcto de Raúl y de Rocío, lo corregiría en la tabla de personal, haría que el legajo no se pueda repetir y buscaría quién es el 12. Me haría cambiar de idea encontrar dos filas de personal que no comparten el 8, o un recibo firmado que diga quién se llevó cada llave.",
+      "explicacion": "El total de 5 contra 4 tienta a pensar que lo único raro es que sobra algo. Hay dos fallas juntas: una entrega perdida y dos repetidas. Por eso la cuenta usa los que encontraron y los que no, y no solo el total del INNER JOIN. El otro error común es elegir a Raúl porque figura primero: el orden de las filas no dice nada. La repetición acá no viene de haber elegido mal la columna, porque el legajo es la que corresponde, sino de que alguien lo cargó dos veces."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca une préstamos con lectores por el apellido. Hoy la cuenta de control cierra y ningún préstamo sale dos veces. Alguien concluye: «entonces no hay dos lectores con el mismo apellido». ¿Se sigue?",
+      "opciones": [
+        "Sí: si hubiera dos lectores con el mismo apellido, algún préstamo saldría dos veces",
+        "No: puede haber dos con el mismo apellido y que hoy ninguno tenga un préstamo",
+        "No: la cuenta de control solo encuentra préstamos perdidos, no los que se repiten"
+      ],
+      "correcta": 1,
+      "explicacion": "No se sigue. Si el apellido es único, ningún préstamo se repite; pero que ninguno se repita no prueba que sea único. Es una implicación leída al revés, como en la clase 2 de Lógica. Dos lectores Sosa sin préstamos no reciben flechas y no se notan hasta que uno pida un libro. La primera opción supone que todos tienen préstamos. La tercera llega al «no» por una razón falsa: si un préstamo se repite, la suma se pasa y la cuenta lo muestra. Para saber si el apellido es único hay que mirar la tabla de lectores, y para que lo siga siendo hace falta una regla."
+    }
+  ]
+}

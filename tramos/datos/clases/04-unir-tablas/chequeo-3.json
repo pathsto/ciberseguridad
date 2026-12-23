@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller de costura tiene 40 pedidos. Alguien arma una planilla nueva que junta cada pedido con los datos de su cliente, y la planilla también tiene 40 filas. ¿Qué falta para saber si están los 40 pedidos?",
+      "opciones": [
+        "Nada más: había 40 y salieron 40, así que no se perdió ninguno",
+        "Ver si hay pedidos repetidos: uno que sobra puede tapar a otro que falta",
+        "Contar los clientes: si también son 40, a cada pedido le tocó el suyo"
+      ],
+      "correcta": 1,
+      "explicacion": "Hay que ver si alguno se repite. Un pedido que encontró dos clientes pone dos filas y uno que no encontró ninguno no pone nada: el total queda igual. La primera opción es el error de esta lectura. La tercera cuenta otra cosa: un cliente puede tener varios pedidos, así que no hace falta que sean 40, y que lo sean no dice qué pasó con cada pedido. Los números que sirven son los que encontraron cliente y los que no."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un consultorio tiene 12 turnos cargados. El INNER JOIN de turnos con pacientes da 14 filas, y el LEFT JOIN desde turnos, buscando los que no encontraron paciente, da cero. ¿Qué pasó?",
+      "opciones": [
+        "Dos pacientes no tienen turno, y la unión los agregó al final",
+        "Se cargaron dos turnos nuevos entre una consulta y la otra",
+        "Al menos un turno encontró a más de un paciente"
+      ],
+      "correcta": 2,
+      "explicacion": "Algún turno tiene más de una flecha. Ninguno quedó sin paciente, así que los 12 están, y las dos filas de más son parejas de más. Puede ser un turno con tres pacientes o dos turnos con dos cada uno: la cuenta no dice cuál. Los pacientes sin turno no aparecen en un INNER JOIN, así que la primera no explica nada. La segunda inventa un cambio que nadie contó. Se empieza por mirar qué `id` de turno se repite y si la columna usada para unir es única entre los pacientes."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una empresa une sus vehículos con los garajes donde duermen, por el código de garaje. Quiere que cada vehículo salga como mucho una vez. ¿En qué tabla hace falta que el código no se repita?",
+      "opciones": [
+        "En la de garajes: ahí cada código tiene que señalar una sola fila",
+        "En la de vehículos: si un código se repite, el vehículo sale dos veces",
+        "En las dos: si se repite en cualquiera de ellas, el resultado está mal"
+      ],
+      "correcta": 0,
+      "explicacion": "En la de garajes. Un vehículo se repite si su código encuentra dos garajes. En la tabla de vehículos el código se puede repetir sin problema: quiere decir que en un garaje duermen varios, y cada uno sale una vez. La segunda opción confunde el código con el vehículo. La tercera prohíbe algo normal. La pregunta que ordena esto es: desde la fila que no se tiene que repetir, ¿cuántas puede encontrar del otro lado?"
+    }
+  ]
+}
