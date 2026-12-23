@@ -1,0 +1,32 @@
+{
+  "original": "f43458c8601d",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A plant nursery summarizes each chat before going on. The summary says: “The customer wants plants for a balcony and has already chosen the pots”. In the chat they had said that the balcony gets no sun. How do you find out what is missing?",
+      "opciones": [
+        "By reading the summary carefully, because an incomplete sentence is noticeable",
+        "By summarizing the summary again, so that only what matters is left",
+        "By comparing it with the chat or with a list of facts that had to stay"
+      ],
+      "explicacion": "By comparing it with something outside it. The summary is well written and shows no gap: that's why reading it on its own isn't enough, which is the most likely mistake. Summarizing it again may remove more, but doesn't bring back what is no longer there."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In the agent of a football pitch, the pinned message is “Book for 10 people”. Later, the customer writes “In the end there are 14 of us”. The function always sends what is pinned and, if there is room, the latest. What should be done with the pinned messages?",
+      "opciones": [
+        "Pin the message about the 14 too, because it corrects a pinned fact",
+        "Leave them as they are, because new messages go in only when they matter",
+        "Pin all of the customer's messages, so as not to have to choose"
+      ],
+      "explicacion": "Pin the correction. While it's recent it may go in because there is room, but the function looks at size, not importance: when the chat goes on, the 14 may be left out and the 10 will still be there. The first message is needed anyway, because it brings the task. Pinning everything chooses nothing: in a long chat it doesn't fit. In the case in the reading, step 5 is that 2 doesn't go in, because it would take the count to 59. Message 1 brings Tuesday and 6, Thursday: without 6, the model would read only Tuesday. With a cap of 35, 5 doesn't travel alone: with its request it would be 42, so neither of the two goes in."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A program trims message by message. Sometimes it sends the result `{\"libre\": true}`, which means free, and leaves out the request `ver_sala`, which said which room and which day. Which fix avoids the problem with any conversation?",
+      "opciones": [
+        "Raise the cap a little, until both fit in this chat",
+        "Count and choose the request and its result as a single block",
+        "Remove all the results from the context, since they are the extra ones"
+      ],
+      "explicacion": "Treat them as a block: both go in or neither. Raising the cap fixes this chat and moves the cut somewhere else in the next. Removing all the results avoids loose ones, but leaves requests that look as if they hadn't been done and loses what the tools found out."
+    }
+  }
+}

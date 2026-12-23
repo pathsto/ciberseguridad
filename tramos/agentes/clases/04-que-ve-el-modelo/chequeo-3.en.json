@@ -1,0 +1,32 @@
+{
+  "original": "3c2e26366026",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A veterinary clinic's check looks in the context for the animal's name and the cap. Both pass. What can be stated?",
+      "opciones": [
+        "That the name is written in what is going to be sent",
+        "That the model is going to answer about that animal",
+        "That nothing important is missing from the context"
+      ],
+      "explicacion": "That it's written there, and nothing more. Whether the model uses it is another matter, and is seen in what it answers. The third is the most likely mistake: several passes together seem to say that everything is complete, but they only speak about what was asked."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A pinned rule says “Don't cancel appointments without confirming with the person”. It was in the context, and the model asked to cancel one without having confirmed. Where can it be prevented next time?",
+      "opciones": [
+        "In the context, by repeating the rule at the beginning and the end",
+        "In the check, by adding a question that looks for the rule",
+        "In the program, which doesn't run that request without the confirmation"
+      ],
+      "explicacion": "In the program, which is what runs things. Repeating the rule may help the model to follow it, but doesn't guarantee it. Looking for it with the check would have passed: the rule was there. Something similar happens in the print shop case: the model receives 200, the check gives no warning because nobody asked it about the current quantity, and the fix is to pin the message about the 300."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A fake model always uses the first date it receives. With your context it asks for the right date. What does that tell you about a real model?",
+      "opciones": [
+        "That it will ask for the right one if it receives the same context",
+        "That the right date was available, not that it will choose it",
+        "That it's best always to put the right date in first place"
+      ],
+      "explicacion": "That it was available. The fake model chose the first one because that is its rule, written by a person. Another with the rule “the last one” would have chosen differently with the same text. The third draws general advice from an invented rule: for that you would have to measure with the model that is going to be used."
+    }
+  }
+}
