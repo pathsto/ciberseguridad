@@ -1,0 +1,28 @@
+{
+  "original": "f66f37badd1d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A program flags accounts that look stolen. Of the ones it flags, 8 out of every 10 were stolen, and that’s the same in two groups of customers. Did the people whose account was fine run the same risk in both groups of having it flagged by mistake?",
+      "opciones": [
+        "Yes: 2 out of every 10 flags were a mistake in both",
+        "You can’t tell: how many good accounts each had is missing",
+        "No: the group with more flagged accounts ran a higher risk"
+      ],
+      "explicacion": "You can’t tell. “2 out of every 10 flags” is about the flagged accounts. The question is about the ones that were fine, and for that you need to know how many there were in each group and how many were flagged. The first option is the most common mistake: it uses a correct percentage to answer another question. The third isn’t enough either: a group can have more flags because it had more stolen accounts."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A filter checked 50 messages: 10 scams and 40 that were fine. It held back 12: 9 scams and 3 that were fine. Of the ones that were fine, what share did it hold back by mistake?",
+      "opciones": [
+        "3 out of 40",
+        "3 out of 12",
+        "3 out of 50"
+      ],
+      "explicacion": "3 out of 40, about 8%. The total is the ones that were fine. 3 out of 12 answers another question: of the ones held back, how many were a mistake (25%). 3 out of 50 divides by all the messages, and doesn’t say what risk someone who sent an honest one ran."
+    },
+    "c1-3": {
+      "enunciado": "About the music school’s notice board, someone says: “It finds 15 of the 20 scams among the typed notices and also among the dictated ones. It treats both groups the same.” What do you answer? Use a number from the reading.",
+      "respuesta_modelo": "The calculation is correct, but it’s only about the scams. Among the notices that were fine, it held back by mistake 25 out of 50 dictated ones and 10 out of 50 typed ones. For someone who dictates an honest notice, treatment isn’t the same.",
+      "explicacion": "If you don’t remember the numbers, the idea is enough: the notices that were fine still have to be looked at. There’s no need to say the first calculation is wrong, because it isn’t. It answers another question."
+    }
+  }
+}

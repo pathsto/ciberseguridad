@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una planilla de un gimnasio no tiene nombres: trae año de nacimiento, barrio y lesión. Una vecina sabe que cierta persona está en la planilla. Conoce su año de nacimiento y su barrio, pero no su lesión. ¿Cuándo puede saber con seguridad cuál es su fila?",
+      "opciones": [
+        "Cuando ese año y ese barrio aparecen juntos en una sola fila",
+        "Cuando la lesión de esa persona aparece en una sola fila",
+        "Nunca: sin nombres, no hay forma de saber de quién es una fila"
+      ],
+      "correcta": 0,
+      "explicacion": "La vecina busca con lo que conoce. Si su combinación está una sola vez, llega a la fila y ahí lee la lesión. Que la lesión sea rara no la ayuda a encontrarla, porque es justo lo que no sabe. Y sacar los nombres no borra las otras columnas."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una planilla sin nombres, el grupo «nació entre 1960 y 1969, barrio Lagunas» tiene cinco filas. Las cinco dicen «hipertensión». Alguien sabe que su compañero de trabajo está en la planilla y en ese grupo. ¿Qué puede saber y qué no?",
+      "respuesta_modelo": "No puede saber cuál de las cinco filas es la de su compañero. Pero sabe que tiene hipertensión, porque las cinco dicen lo mismo. La repetición escondió la fila y no el diagnóstico.",
+      "explicacion": "Es el mismo problema que el tercer grupo del gimnasio, donde las dos filas decían «espalda». La cuenta de repeticiones mira año y barrio, y ahí está bien. El error más común es contestar «nada, porque son cinco». Hay que hacer una segunda revisión: leer qué dice la columna sensible en cada grupo."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En 2026, un centro de jubilados necesita saber cuántas personas de una planilla cumplen 65 años o más ese año, o sea, cuántas nacieron en 1961 o antes. Los años están agrupados por década: de 1950 a 1959, de 1960 a 1969… ¿Qué conviene hacer?",
+      "opciones": [
+        "Dejar las décadas y contar también a la década de 1960",
+        "Volver a los años exactos y sacar la columna del barrio",
+        "Cortar en «1961 o antes» y «1962 o después», y recontar"
+      ],
+      "correcta": 2,
+      "explicacion": "El corte sale de la pregunta: con dos tramos se contesta exacto y se entrega menos detalle que con décadas o con años. Contar toda la década de 1960 suma a quienes nacieron después de 1961. Los años exactos contestan, pero dan mucho más de lo pedido. En cualquier caso hay que volver a contar los grupos."
+    }
+  ]
+}

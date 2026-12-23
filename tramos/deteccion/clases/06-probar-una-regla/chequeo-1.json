@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una regla tiene que avisar si una cámara de frío queda abierta 90 segundos o más. Tiene dos pruebas y las dos pasan: con 20 segundos calla y con 300 avisa. ¿Qué par de pruebas agregarías primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "10 y 600 segundos",
+        "89 y 90 segundos",
+        "90 y 91 segundos"
+      ],
+      "correcta": 1,
+      "explicacion": "89 y 90: con 89 tiene que callar y con 90, avisar. Ese par descubre un plazo corrido para cualquiera de los dos lados. 10 y 600 repiten lo que ya se probó. 90 y 91 tienen que avisar los dos: una regla que avisa desde los 60 los pasa sin problema. El borde se prueba de los dos lados."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una regla busca impresiones de más de 50 páginas hechas fuera de horario. Una prueba carga una impresión de 3 páginas, en horario, y la regla calla. ¿Qué mostró esa prueba sobre las dos condiciones?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la regla mira bien el horario en que se imprimió",
+        "Que la regla mira bien cuántas páginas se imprimieron",
+        "Que la regla calló con ese evento, sin decir por cuál de las dos"
+      ],
+      "correcta": 2,
+      "explicacion": "Calló, y pudo ser por las páginas, por el horario o por los dos. Ni siquiera muestra que una de las dos esté bien: una regla que pide más de 500 páginas y mira el horario al revés también calla con ese evento. Hacen falta dos pruebas: 80 páginas en horario y 3 páginas fuera de horario. El error más común es armar el caso «bien normal», que cambia todo junto y no señala nada."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un vivero quiere un aviso si alguien apaga el riego y no lo prende dentro de los 30 minutos. Los apagados que se sabe que hizo `mantenimiento` no cuentan. Escribí un caso que tiene que avisar y dos que no, y qué cambia en cada uno.",
+      "respuesta_modelo": "Avisa: `luz` apaga el riego a las 8:00 y nadie lo prende hasta las 9:00. No avisa: lo mismo, pero lo prende a las 8:10. No avisa: lo mismo que el primero, pero lo apagó `mantenimiento`. Cada uno que calla cambia una sola cosa del primero.",
+      "explicacion": "Los tuyos pueden ser otros. Fijate en dos cosas: que los dos que callan se parezcan al que avisa en todo menos en un dato, y que ninguno caiga en un punto que el pedido no aclara. Prenderlo a los 30 minutos justos es un buen caso, pero antes hay que decidir qué se quiere."
+    }
+  ]
+}

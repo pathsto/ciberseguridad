@@ -1,0 +1,145 @@
+{
+  "id": "deteccion/01",
+  "titulo": "Qué puede contestar un registro antes de buscar en él",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir una consulta con `WHERE`, `GROUP BY` y `HAVING`, unir dos tablas con `LEFT JOIN` y saber qué hace `NULL` en una cuenta, como en las clases 2 a 5 de Datos y bases de datos.",
+    "Leer una hora en UTC, como `2026-11-09T14:05:00Z`, y usar una terminal para correr un comando y editar un archivo de texto.",
+    "No hace falta haber hecho otra clase de este tramo ni conocer SQLite. Lo que se usa se explica acá."
+  ],
+  "entender": [
+    "Por qué cero eventos puede querer decir dos cosas distintas y qué dato las separa.",
+    "Por qué un equipo o una hora que faltan no aparecen en una cuenta, y contra qué hay que compararla."
+  ],
+  "construir": {
+    "que": "Las respuestas a seis preguntas sobre una semana de registros, cada una con la parte que se puede contestar y la cuenta que la sostiene, y las consultas SQL que encuentran lo que falta, lo que llegó tarde y lo que se repitió.",
+    "comprobar": "Tus consultas tienen que encontrar cinco horas sin datos y otras cinco sin eventos, y no confundirlas. Después correlas con otra semana, que cambia en cada ronda: si dan un hueco donde el registro todavía no había empezado, falta mirar desde cuándo se espera cada fuente."
+  },
+  "objetivos": [
+    "Decidir, con el campo, los equipos, el período y la llegada, si un registro alcanza para contestar una pregunta.",
+    "Distinguir con una consulta SQL «no hubo eventos registrados» de «no hay datos».",
+    "Encontrar equipos y horas que faltan, comparando lo que llegó con la lista de lo que tendría que estar.",
+    "Reconocer un lote que llegó tarde y otro repetido, y explicar qué cambian en una respuesta.",
+    "Escribir una respuesta en parte, con la parte que cubre, la cuenta que la sostiene y lo que no demuestra."
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    {
+      "ref": "ncsc-registros",
+      "grupo": "base",
+      "para_que": "En inglés. Pasos A y D: partir de las preguntas y comprobar que los registros sigan llegando. Es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "owasp-registros",
+      "grupo": "base",
+      "para_que": "En inglés. «Event attributes»: cuándo, dónde, quién y qué, y por qué la hora del hecho puede ser distinta de la del registro."
+    },
+    {
+      "ref": "ncsc-fuentes",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Divide las fuentes en aplicación, equipo, red y nube, y dice cuáles conviene tener primero. Sirve para armar tu propia ficha."
+    },
+    {
+      "ref": "stp-telemetria",
+      "grupo": "profundizar",
+      "para_que": "En inglés, de «Fidelity» a «Coverage». Una forma de comparar fuentes con puntajes. Son una propuesta del proyecto, no una medida probada."
+    },
+    {
+      "ref": "otel-herramientas",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Qué se puede anotar cuando un agente usa una herramienta. Está en desarrollo y puede cambiar."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La noche del vivero (10 min)",
+      "texto": "Caso ficticio. Un vivero tiene cinco computadoras. Cada una guarda en un lugar común una línea cada vez que alguien entra con su cuenta. El lunes preguntan: «¿Alguien usó la computadora del depósito entre las 2 y las 6 de la mañana del domingo?». Buscás y no hay ninguna línea de esas horas. Además, hacés una cuenta de ingresos por computadora y salen cuatro, no cinco. El encargado dice: «Entonces nadie entró, y la quinta no se usó en toda la semana». ¿Qué queda probado y qué no de cada parte de la frase? ¿Qué le pedirías a ese registro para poder contestar la próxima vez? Contestá sin buscar nada y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Primero la pregunta, después el registro",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué contesta cada registro (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "«No hubo eventos» no es «no hay datos»",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Dos ceros distintos (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cuándo llegó, cuántas veces y qué no prueba la señal",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Tarde, repetido o tranquilo (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Seis preguntas y una semana con huecos",
+      "archivo": "practica.md",
+      "lab": "labs/01-que-puede-contestar",
+      "verifica": "labs/01-que-puede-contestar/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El estado de los registros (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación buscá qué horas y qué equipos nombra, y preguntate si de todos ellos hay datos. Después mirá si la frase dice qué pasó o por qué."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Seis respuestas que se pueden defender (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

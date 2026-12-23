@@ -1,0 +1,131 @@
+{
+  "id": "etica/01",
+  "titulo": "A quién afecta un sistema, aunque no lo use",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Distinguir lo que dice un texto de lo que suponés, como en la clase 1 de Pensamiento crítico y argumentación.",
+    "Encontrar la premisa que un argumento usa sin decirla, como en la clase 2 de ese mismo tramo.",
+    "No hace falta programar ni saber cómo funciona un agente."
+  ],
+  "entender": [
+    "Por qué un sistema le puede cambiar algo a quien nunca lo usó ni lo eligió.",
+    "Qué diferencia hay entre estar afectado, salir perdiendo y tener razón."
+  ],
+  "construir": {
+    "que": "Una tabla de personas afectadas por un agente que suspende cuentas en una mutual ficticia, en dos versiones: antes y después de cambiar un solo dato del caso.",
+    "comprobar": "Leé de cada fila solo las líneas de la ficha que cita: tienen que alcanzar para escribir la fila, o la parte que falta tiene que decir «lo supongo». Después compará las dos tablas: si corregiste una fila solo porque algo podría pasar más seguido, volvé a leer la regla de la lectura 3."
+  },
+  "objetivos": [
+    "Encontrar en una ficha a personas a las que un sistema les cambia algo, incluidas las que no lo usan.",
+    "Anotar para cada una qué le cambia, si pudo opinar, a quién puede reclamarle y qué línea lo muestra.",
+    "Separar lo que dice la ficha, lo que no dice y lo que suponés.",
+    "Predecir qué filas cambian con un dato nuevo y corregir solo esas.",
+    "Decidir un caso de borde con una regla escrita y decir qué te haría cambiarla."
+  ],
+  "requiere": [
+    "pensamiento-critico/02"
+  ],
+  "minutos": 250,
+  "bibliografia": [
+    {
+      "ref": "menlo",
+      "grupo": "base",
+      "para_que": "En inglés, de 2012, y archivado por el organismo que lo publicó. El §C.1, en las páginas 8 y 9: hasta quién puede llegar un daño y qué hacer con quien ataca. Está escrito para investigaciones."
+    },
+    {
+      "ref": "nist-ai-rmf",
+      "grupo": "base",
+      "para_que": "En inglés. La definición de «Affected individuals/communities», en la página 37. Es la versión 1.0, de 2023. En diciembre de 2026 el NIST publicó un borrador de la que la reemplazaría."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La puerta del supermercado (8 min)",
+      "texto": "Caso ficticio. Un supermercado cambia tres de sus cinco cajas por cajas automáticas. Un programa compara lo que se pagó con lo que pesa la bolsa. Si no coincide, la puerta de salida no se abre hasta que venga alguien del local. ¿A quién le cambia algo este programa? Hacé una lista con todas las personas o grupos que se te ocurran y, al lado, qué le cambia a cada uno. Marcá a quienes no usan las cajas automáticas. Elegí después a una persona de la que dudes y escribí por qué la pondrías o la dejarías afuera. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Usar no es lo mismo que estar afectado (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Quién va en la lista (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cuatro preguntas y una línea (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo dice, no lo dice, lo supongo (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un dato nuevo y los casos de borde (7 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué fila se corrige (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "El agente que suspende cuentas (140 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "Las entradas anuladas (18 min)",
+      "pista": "Para cada afirmación, buscá la línea que la sostiene. Si no hay ninguna, fijate si avisa que es un supuesto."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (20 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "original": "e9aa6e015a99",
+  "titulo": "What a log can answer before you search it",
+  "objetivos": [
+    "Decide, using the field, the machines, the period and the arrival, whether a log is good enough to answer a question.",
+    "Tell “no events were recorded” from “there is no data” with a SQL query.",
+    "Find missing machines and hours by comparing what arrived with the list of what should be there.",
+    "Recognize a batch that arrived late and another that is repeated, and explain what they change in an answer.",
+    "Write a partial answer, with the part it covers, the count that supports it and what it doesn’t show."
+  ],
+  "saber_antes": [
+    "Write a query with `WHERE`, `GROUP BY` and `HAVING`, join two tables with `LEFT JOIN` and know what `NULL` does in a count, as in classes 2 to 5 of Data and databases.",
+    "Read a time in UTC, such as `2026-11-09T14:05:00Z`, and use a terminal to run a command and edit a text file.",
+    "You don’t need to have done another class in this stage or to know SQLite. What gets used is explained here."
+  ],
+  "entender": [
+    "Why zero events can mean two different things and which piece of data separates them.",
+    "Why a missing machine or hour doesn’t show up in a count, and what it has to be compared with."
+  ],
+  "construir": {
+    "que": "The answers to six questions about a week of logs, each with the part that can be answered and the count that supports it, and the SQL queries that find what’s missing, what arrived late and what was repeated.",
+    "comprobar": "Your queries have to find five hours with no data and another five with no events, and not mix them up. Then run them on another week, which changes in each round: if they show a gap where the log hadn’t started yet, they’re not looking at since when each source is expected."
+  },
+  "bibliografia": {
+    "ncsc-registros": {
+      "para_que": "In English. Steps A and D: start from the questions and check that the logs keep arriving. It’s the reading for part 1 of the practice."
+    },
+    "owasp-registros": {
+      "para_que": "In English. “Event attributes”: when, where, who and what, and why the time of the event may differ from the time of logging."
+    },
+    "ncsc-fuentes": {
+      "para_que": "In English. It splits sources into application, host, network and cloud, and says which are worth having first. Useful for building your own card."
+    },
+    "stp-telemetria": {
+      "para_que": "In English, from “Fidelity” to “Coverage”. One way of comparing sources with scores. They’re a proposal by the project, not a proven measure."
+    },
+    "otel-herramientas": {
+      "para_que": "In English. What can be recorded when an agent uses a tool. It’s in development and may change."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The night at the plant nursery (10 min)",
+      "texto": "Fictional case. A plant nursery has five computers. Each one stores a line in a shared place every time someone signs in with their account. On Monday they ask: “Did anyone use the storeroom computer between 2 and 6 on Sunday morning?”. You search and there isn’t a single line from those hours. You also count sign-ins by computer and get four, not five. The manager says: “So nobody signed in, and the fifth wasn’t used all week”. What has been proven and what hasn’t in each part of the sentence? What would you ask of that log so you could answer next time? Answer without looking anything up and explain why. Also write down what piece of data would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (5 min)"
+    },
+    "lectura": {
+      "titulo": "The question first, then the log"
+    },
+    "chequeo-1": {
+      "titulo": "What each log answers (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "“There were no events” isn’t “there is no data”"
+    },
+    "chequeo-2": {
+      "titulo": "Two different zeros (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "When it arrived, how many times and what the signal doesn’t prove"
+    },
+    "chequeo-3": {
+      "titulo": "Late, repeated or quiet (5 min)"
+    },
+    "practica": {
+      "titulo": "Six questions and a week with gaps"
+    },
+    "error": {
+      "titulo": "The state of the logs (20 min)",
+      "pista": "In each statement look for which hours and which machines it names, and ask yourself whether there is data from all of them. Then see whether the sentence says what happened or why."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Six answers you can defend (20 min)"
+    }
+  }
+}

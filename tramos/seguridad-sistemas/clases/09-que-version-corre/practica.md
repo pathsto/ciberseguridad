@@ -231,7 +231,7 @@ Sin máquina virtual: usá los ocho casos de las **salidas F** y contestalos en 
    grep -m1 'libc\.so' /proc/$pid/maps
    ```
 
-   Corré `bash check.sh proceso`. Después reiniciala con los comandos del punto 7, sin el `cp`, y corrélo otra vez.
+   Corré `bash check.sh proceso`. Después reiniciala con los comandos del punto 7, sin el `cp`, y correlo otra vez.
 9. **¿Pasa con `apt` de verdad?** Mirá las **salidas E**, en las dos vías. Se obtuvieron dejando `sleep` andando mientras `apt` reinstalaba dos paquetes. ¿Qué dos archivos viejos siguen en uso? ¿Qué habría que hacer si fuera un servicio?
 10. Cerrá la balanza con `kill $pid`.
 

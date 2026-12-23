@@ -1,0 +1,55 @@
+{
+  "original": "d8a039e36908",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a plant nursery’s table, `riego` in the source `ingresos` (sign-ins) is Teo’s, in force since January. `riego` in the source `sensores` (sensors) belongs to a service, in force since March. In April, the source `sensores` logs that `riego` opened a valve at 3:00. Who opened it, according to the table?",
+      "opciones": [
+        "Teo",
+        "The service",
+        "It can’t be separated: it’s doubtful"
+      ],
+      "explicacion": "The service. The event is from `sensores`, and in that source `riego` has a single row that holds. It isn’t doubtful, even though the name is in the table twice: doubtful is when the source, the name and the time aren’t enough to separate, and here they are. A join that forgets to compare the source would give two rows, one with each."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a sailing club, an event is from 9 October at 13:30 UTC, with card 8. The notebook is in local time, `-03:00`, and says that on that day Iván had card 8 from 8:00 to 11:00, and Sol from 11:00 to 15:00. Whom is it joined with?",
+      "opciones": [
+        "With Iván",
+        "With Sol",
+        "With nobody"
+      ],
+      "explicacion": "With Iván. 13:30 UTC is 10:30 in local time, inside his period. You can also convert the notebook to UTC: Iván from 11:00 to 14:00 and Sol from 14:00 to 18:00. Comparing 13:30 with the notebook’s times without converting gives Sol, and nothing warns you of the mistake: the time falls right inside a period and the control count adds up."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a publishing house, the account `ines` belongs to Inés Bravo. To get ahead with work, she gave her password to an AI agent on 2 May, and she still uses the account. On 6 May, at 3:10, `ines` deleted a chapter. How does that event end up?",
+      "opciones": [
+        "It’s Inés Bravo’s, because the account is hers",
+        "It’s the agent’s, because she doesn’t work at that hour",
+        "It’s doubtful, because two have been using it since 2 May"
+      ],
+      "explicacion": "Doubtful. Since 2 May the account has been shared, even though it carries one person’s name, and the log is the same whether she or the agent acted. The hour is a lead to investigate, not proof. In the table, Inés’s period ends that day and another one begins, marked as shared. Going forward, the fix is for the agent to have its own account and for the log to say at whose request it acts."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An orchestra has 200 events. The join gives 200 rows, with 200 distinct ids. Then, `SELECT COUNT(*), COUNT(quien)` on that result gives 200 and 188 (`quien` is the identity). What are the 12 in between?",
+      "opciones": [
+        "Events that were lost in the join",
+        "Events that found no identity",
+        "Doubtful events, from a shared account"
+      ],
+      "explicacion": "The ones that found no identity. `COUNT(*)` counts rows and `COUNT(quien)`, the ones that have something in that column, as in class 5 of Data and databases. They weren’t lost: they’re still in the 200 rows, with `NULL`. The doubtful ones do have something written, the name of the shared account, so they’re among the 188. That’s why 188 isn’t the number of events attributed to someone."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a toy library, the join gives 806 rows for 800 events. Someone suggests adding `GROUP BY e.id`, which leaves one row per event, and now it gives 800. What do you say?",
+      "opciones": [
+        "It works: now there are as many rows as events",
+        "It works if the rows it removes are from shared accounts",
+        "It doesn’t work: it picks an identity without saying why"
+      ],
+      "explicacion": "It doesn’t work. There were events with more than one possible identity, and this way only one is left with no reason to prefer it: the count adds up and the problem disappears from view. A shared account that is written down properly goes in a single row, so it doesn’t repeat events. What you should do is look for which periods overlap, go back to the papers and correct the table. What can’t be resolved goes to the doubtful ones, with the candidates written down."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a pottery workshop, an AI assistant read the logs and wrote: “Vera deleted the inventory on 14 July at 16:40 UTC. The account `deposito`, which is hers, proves it, and so does the connection from `10.3.0.12`, which is her laptop. The agent `inventarista` also touched the inventory, but it did so at Vera’s request, so it’s the same thing.” The papers say: `deposito` was Hugo’s until 14 July at 14:00, local time (`-03:00`), and Vera’s from that time. `10.3.0.12` belonged to `notebook-vera` until 15:00 UTC that day, and to nobody afterwards. The permission the agent used was requested by Vera and was in force. Correct the text: what holds up, what is wrong, what’s missing and how you would write it.",
+      "respuesta_modelo": "It holds up that at 16:40 UTC the inventory was deleted with the account `deposito`, and that the agent acted with a permission Vera requested. Whose the account was is wrong: the change was at 14:00 local, which is 17:00 UTC, so at 16:40 UTC it was still Hugo’s. The address is wrong too: at that time, according to the leases, `10.3.0.12` didn’t belong to any machine. And it isn’t the same for the agent to act as for Vera to act. What’s missing is who used the account, which machine had that address and what task the agent was given. Text: “On 14 July at 16:40 UTC, the account `deposito`, which at that moment was Hugo’s, deleted the inventory. The connection came from `10.3.0.12`, an address that doesn’t appear as leased at that moment. Separately, the agent `inventarista` modified it with a permission requested by Vera; we don’t know whether she asked for that change.”",
+      "explicacion": "There are three chained mistakes and all three point to the same person, which is why the text is convincing. The first compares a UTC time with a local one. The second looks at whose an address was and not until when. The third merges an agent’s two columns into one. Your version may be different: check that it doesn’t shift the blame to Hugo, because the table says whose the account was and not who used it, and that it says what still has to be found out."
+    }
+  }
+}

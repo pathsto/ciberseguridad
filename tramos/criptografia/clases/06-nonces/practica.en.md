@@ -1,5 +1,5 @@
 ---
-original: 84e39bbdba18
+original: fb69cf8b47ff
 ---
 # Read a message without the key, and review how nonces are chosen
 

@@ -1,0 +1,32 @@
+{
+  "original": "d6b6024e3b7c",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club’s page is a file that names a style sheet, a script and two different photos, and has a link to another page. Someone opens it for the first time and touches nothing. Of what’s written in that file, what does the browser ask the server for in order to show it?",
+      "opciones": [
+        "One request: the server sends the page with everything that file names",
+        "Five requests: the file, the style sheet, the script and the two photos",
+        "Six requests: the previous five and the other page, in case they visit it"
+      ],
+      "explicacion": "Five. The first one brings the file, and on reading it the browser discovers the other four things it needs to show the page. The most common mistake is thinking that everything arrives together: the server answers what it’s asked for, and the first request was for a single file. The link names another page, but it isn’t needed to show this one: it’s requested when someone follows it. What to look at: what each thing the file names is for."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In the log of a first visit, the request for the logo always appears after the one for the page. Why can’t it be the other way round?",
+      "opciones": [
+        "Because the browser finds out there’s a logo by reading the HTML",
+        "Because the server answers the lightest files first",
+        "Because images are requested once the page has finished showing"
+      ],
+      "explicacion": "Because before reading the HTML it doesn’t know that the logo exists. Nobody else tells it: the server gives no notice. Size decides nothing, and besides, the server only answers what it’s already been asked for. The last one is close, but it says too much: the browser can request the images while it’s still putting the page together. All it needs is to have read the line that names them."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A bakery’s page looks fine, except for the photo. The HTML says `<img src=\"Local.jpg\">`. In the server’s folder, which tells upper case from lower case, the file is called `local.jpg`. The log has `\"GET /Local.jpg HTTP/1.1\" 404`. What fixes the photo?",
+      "opciones": [
+        "Restarting the server, because it answered with an error",
+        "Naming the photo in the style sheet too",
+        "Making the name in the HTML and the file’s name the same"
+      ],
+      "explicacion": "Making both names match. The request carries the name exactly as it’s written in the HTML, and the server looks for that one. Restarting it changes no name: it answered correctly, because `Local.jpg` doesn’t exist. The style sheet is for the appearance, and if it named `Local.jpg` it would give the same 404. What to look at: the path in the log, letter by letter, against the file’s name."
+    }
+  }
+}

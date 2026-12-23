@@ -27,7 +27,7 @@ ONE  DAT 1
 2. Con la entrada 3, anotá qué salidas esperás y cuántas instrucciones va a ejecutar la CPU. Después hacé la traza completa.
 3. Sin hacer más trazas, escribí una fórmula para la cantidad de instrucciones que ejecuta la CPU con una entrada $n$, para $n$ de 0 en adelante. Justificala contando qué instrucciones se repiten en cada vuelta y cuáles se ejecutan una sola vez.
 4. Comprobá la fórmula con la traza de $n = 0$ y la de $n = 1$.
-5. Si tenés el simulador, cargá el programa y corrélo con 3. Antes, anotá qué esperás ver en la salida.
+5. Si tenés el simulador, cargá el programa y correlo con 3. Antes, anotá qué esperás ver en la salida.
 
 **Para retomar:** dejá juntos la tabla de buzones, las tres trazas y la fórmula con su justificación.
 
@@ -53,7 +53,7 @@ Escribí un programa para la LMC que pida tres números y muestre su suma.
 1. Escribilo en códigos numéricos, buzón por buzón. Marcá cuáles buzones son instrucciones y cuáles son datos.
 2. Mostrá que el contador de programa nunca llega a un buzón de datos: señalá dónde está HLT y dónde quedan los datos.
 3. Elegí tres entradas que distingan tu programa de uno equivocado que suma solo los dos últimos números. Anotá la salida esperada y hacé la traza.
-4. Si tenés el simulador, anotá qué esperás y corrélo con las mismas entradas. Si la salida no coincide, buscá la primera fila de tu traza donde difiere.
+4. Si tenés el simulador, anotá qué esperás y correlo con las mismas entradas. Si la salida no coincide, buscá la primera fila de tu traza donde difiere.
 
 **Para retomar:** guardá el programa, la traza y la razón por la que elegiste esas entradas.
 

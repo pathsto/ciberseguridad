@@ -1,0 +1,55 @@
+{
+  "original": "178ee94f8a23",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A currency exchange looks for four rejected payments and then an accepted one, from the same card, within eight minutes, with the edge in. A card has rejections at 23:55:10, 23:57:00, 23:59:30 and 00:01:05, and an accepted payment at 00:03:10. What does the rule give?",
+      "opciones": [
+        "No alert: the sequence starts on one day and ends on another",
+        "Alert: the first rejection is exactly eight minutes away",
+        "No alert: the first rejection was left out by ten seconds"
+      ],
+      "explicacion": "Alert. From 23:55:10 to 00:03:10 there are 480 seconds, which is eight minutes. The change of day cuts nothing if the window is measured in seconds; it would if someone grouped by date. The third option comes from subtracting the minutes wrongly across midnight. With times like these, turning everything into seconds saves you the mental arithmetic."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A fishing boat gathers its logs on the high seas and sends them all when it reaches port, at 18:00:02. A rule of five failures and a successful sign-in within ten minutes measures the window with `hora_llegada`. What is going to happen that day?",
+      "opciones": [
+        "It won’t raise alerts, because the boat’s logs arrived late",
+        "It will raise alerts an hour later, with the same cases as always",
+        "It can raise an alert for failures spread over the whole day"
+      ],
+      "explicacion": "For that rule, everything on the boat happened at 18:00:02. Five separate failures, one in the morning and another at nap time, fall in the same window. Measuring with `hora_llegada` puts together what travelled together. The second option would be reasonable if the window used `hora`: the cases would appear late, but they would be the right ones. `hora_llegada` is for knowing from when something could be seen."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A rule asks for four failures within six minutes before a successful sign-in. In a sign-in’s window there are three failures with an empty `repite`, one of them with the same time as the sign-in, and two with a value in `repite`. How many are certain, how many possible and what’s the verdict?",
+      "opciones": [
+        "2 certain and 5 possible: doubtful",
+        "3 certain and 5 possible: doubtful",
+        "2 certain and 3 possible: no"
+      ],
+      "explicacion": "The certain ones have an empty `repite` and happened before: 3 minus the tied one, 2. The possible ones are all five. Since 2 doesn’t reach four and 5 does, it’s left doubtful. The second option reaches the same verdict with a wrong count, and with one more failure it would say “alert” without being able to support it. The third leaves out the repeated ones, which are precisely the ones nobody knows whether to count."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A printing house joins two logs: the door’s, in local time (three hours behind UTC), and the computers’, in UTC. It looks for a rejected card and a sign-in to a computer by the same person within ten minutes. On a day when several people say it happened to them, the query gives nothing. What do you check first?",
+      "opciones": [
+        "Whether both times were converted to the same zone before subtracting them",
+        "Whether ten minutes is too little and it’s worth trying three hours",
+        "Whether the query uses `ROWS`, which looks at very few rows"
+      ],
+      "explicacion": "The zone. Two events a minute apart end up three hours apart, and no ten-minute window brings them together. It’s the care from class 9 of Network security and monitoring: first the zone, then the comparison. Stretching the time limit to three hours would make cases appear, and it would also join anyone with anything that happened that morning. A surprising zero is a reason to check the data before the rule."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A hotel runs its rule twice on the logs of the same month. With a time limit of 10 minutes it gives 6 alerts and with one of 45, 90. What can be said with that?",
+      "opciones": [
+        "That with 10 minutes, 84 real cases were getting away",
+        "That the 84 new ones are failures unrelated to each other",
+        "That there are 84 sequences of over 10 minutes to look at"
+      ],
+      "explicacion": "Only that: 84 sequences that didn’t fit in 10 minutes and fit in 45. The first option takes them as real and the second as noise, and the number says neither of the two things. To know, you have to look at a sample of those alerts and write down what was found. Only then can you compare what you gain with the hours it costs to deal with them."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An aquarium looks for three failed sign-ins and then a successful one, by the same identity, within five minutes, with the edge in. An agent reads the logs at 12:00 and writes: “Pablo raises an alert: failures at 10:58:00, 10:59:30 and 11:01:00 and a sign-in at 11:03:00. There’s no need to look at Julia: failures at 11:20:00 and 11:21:00, a sign-in at 11:22:00, and the line that only arrived at 11:50 is a repeat of the 11:21:00 one. Besides, the pond pump restarted at 11:02:58, two seconds before Pablo got in, so the restart opened the account for Pablo”. All the other lines arrived right away. Correct the text: what holds up, what doesn’t, what’s missing and how you would write it.",
+      "respuesta_modelo": "It holds up that Pablo raises an alert: three certain failures, and the first is exactly 300 seconds from 11:03:00. The part about Julia doesn’t: there are two certain failures and three possible ones, so from 11:50 on it’s a doubtful case; before that time the rule said no. The part about the pump has no support: two seconds of distance don’t show that one thing caused the other, and none of the records quoted joins them. What’s missing is the original line of Pablo’s sign-in and that of the restart, to see whether either names the other, and finding out whether the 11:50 batch was sent twice. Text: “At 12:00, the rule raises an alert for Pablo (11:03:00) and leaves Julia (11:22:00) on the doubtful list, because the third failure may be a repeated line. The pump restarted two seconds before Pablo’s sign-in; we have no data that relates them”.",
+      "explicacion": "There are three pieces mixed together and each asks for a different criterion. With Pablo the edge decides, and the change of hour doesn’t matter. With Julia the repeated line decides: it isn’t enough to raise an alert or to rule it out. With the pump, closeness was taken for a cause. Your version can be different: check that it says “doubtful” for Julia with its reason, that it doesn’t claim or deny too much about the pump, and that it carries the time you looked."
+    }
+  }
+}

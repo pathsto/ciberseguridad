@@ -1,0 +1,82 @@
+{
+  "original": "3afb088f7921",
+  "titulo": "From a suspicion to a hypothesis you can search for",
+  "objetivos": [
+    "Turn a suspicion into a hypothesis with an actor, an action, a place and a time limit.",
+    "Write, before searching, the rows that would support it, what you would see if it weren’t true and the ordinary explanation that would have to be ruled out.",
+    "Find with SQL what an account did outside a list of permitted tasks or destinations.",
+    "Distinguish “it appears”, “it does not appear” and “it cannot be seen”, with the source’s signals and a control test.",
+    "Write a result that says where and between which dates you searched, and what it doesn’t prove."
+  ],
+  "saber_antes": [
+    "Write a query with `WHERE` and `GROUP BY`, join two tables with `LEFT JOIN` and know what `NULL` does in a comparison, as in classes 2 to 5 of Data and databases.",
+    "Read a time in UTC, such as `2026-11-16T15:00:00Z`, and use a terminal to run a command and edit a text file.",
+    "You don’t need to have done another class in this stage. What you need about sources, signals and the events table is explained here."
+  ],
+  "entender": [
+    "Why it’s better to write what you would see, and what you would see if it weren’t so, before looking at the logs.",
+    "Why zero rows can mean “it does not appear” or “it cannot be seen”, and which two pieces of data separate them.",
+    "Why finding a row out of place doesn’t say who did it or what for."
+  ],
+  "construir": {
+    "que": "Four search cards on two weeks of logs. Each one has the hypothesis written before looking, the SQL query, the period, the machines, what was found and what it doesn’t prove.",
+    "comprobar": "`check.sh` runs your queries and adds test rows to a copy of the logs: if the query doesn’t find them, its “it does not appear” isn’t valid. Then look in your card for the other week at whether a stretch of the log is missing: if your answer doesn’t say so, it’s wrong."
+  },
+  "bibliografia": {
+    "attack-cuentas": {
+      "para_que": "In English. The first three paragraphs: why an account that exists goes unnoticed, especially if nobody uses it any more. It’s reading for part 1 of the practice."
+    },
+    "attack-deteccion": {
+      "para_que": "In English, the Linux part (AN1544). Which logs are needed to notice that technique and what has to be adjusted in each place. It’s reading for part 1 of the practice."
+    },
+    "ncsc-enfoques": {
+      "para_que": "In English, “Custom detection use-cases” and “Threat hunting”. The difference between a rule that runs by itself and a search done by a person."
+    },
+    "ncsc-registros": {
+      "para_que": "In English, step D. Why you have to watch that logs keep arriving, which is what lets you write “it does not appear”."
+    },
+    "playbook-hipotesis": {
+      "para_que": "In English. A published search with a hypothesis, context, data and a query. The case is about Windows: look at the form and at which sections were left empty."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“See if someone is using the agent’s permission” (10 min)",
+      "texto": "Fictional case. The Biblioteca Rodante Amancay, a travelling library, has an AI agent with its own account, `asistente-catalogo`, which corrects book records when asked to. Rocío writes to you: “I think someone is using the agent’s permission for something else. Look at the week’s logs and tell me if it’s true”. There are logs of who logs in to each machine, of the changes in the database and of what the agent does. Without looking anything up, answer: which row would you look for, with what data?, what would you expect to see if nothing odd happened? and, if you find nothing, what would you answer Rocío? Save your answer: you’ll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "Saying what you would see"
+    },
+    "chequeo-1": {
+      "titulo": "From the suspicion to the hypothesis (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "It appears, it does not appear or it cannot be seen"
+    },
+    "chequeo-2": {
+      "titulo": "What zero means (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What doesn’t fit and what isn’t proven"
+    },
+    "chequeo-3": {
+      "titulo": "How far a row goes (6 min)"
+    },
+    "practica": {
+      "titulo": "Three suspicions and a week of logs"
+    },
+    "error": {
+      "titulo": "The week’s report (20 min)",
+      "pista": "In each claim look for the word that says more than the logs do, and ask yourself whether another explanation would leave the same rows."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your report for Rocío (20 min)"
+    }
+  }
+}

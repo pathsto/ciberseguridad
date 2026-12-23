@@ -1,0 +1,86 @@
+{
+  "original": "6d5fcd25af7e",
+  "titulo": "Writing a rule and testing when it should not raise an alert",
+  "objetivos": [
+    "Separate a hypothesis into its parts: which event is searched for, what had to happen nearby, what joins them, within what time limit and what is excepted.",
+    "Write, before the rule, cases that raise an alert and similar cases that don’t, with the edge of the time limit and an empty value.",
+    "Explain why an exception discards the events with no actor, and fix it.",
+    "Check the tests with broken versions of the rule and add the missing cases.",
+    "Write the same rule in Sigma and a card that says what it doesn’t see."
+  ],
+  "saber_antes": [
+    "Read and complete a SQL query with `WHERE`, `AND` and one query inside another, and know that comparing with `NULL` gives neither true nor false, as in classes 2 to 4 of Data and databases.",
+    "Read a short Python program and add a function to it similar to one that’s already there. `unittest` is explained here.",
+    "Use a terminal to run a command and edit a text file.",
+    "You don’t need to have done another class in this stage: the hypothesis, the logs and what is used from them are given."
+  ],
+  "entender": [
+    "Why a case that must raise no alert teaches more if it changes only one thing.",
+    "Why an exception can silence a rule when a piece of data is missing.",
+    "Why tests that pass say little until you see them fail with a broken rule."
+  ],
+  "construir": {
+    "que": "A detection rule in SQL and in Sigma, with eight cases and a test written before it, and the card needed by whoever receives the alert.",
+    "comprobar": "Your tests have to pass with your rule and fail with each of the lab’s four broken versions. If a broken version passes them all, you’re missing a case. A rule that always raises an alert also passes a single test that expects one."
+  },
+  "bibliografia": {
+    "sigma-reglas": {
+      "para_que": "In English: “LogSource”, “Detection” and “Special Field Values”, the reading for part 1 of the practice. It’s where how to write a piece and the warning about `null` come from."
+    },
+    "sigma-correlacion": {
+      "para_que": "In English: “Grouping”, “Time Selection” and “Ordered Temporal Proximity”. How one piece is joined to another, with the data they share and the time limit."
+    },
+    "sqlite-expresiones": {
+      "para_que": "In English, §§2, 6 and 10. What `IS` and `IS NOT` do with `NULL`, what `BETWEEN` includes and what `EXISTS` answers."
+    },
+    "sqlite-fechas": {
+      "para_que": "In English, §§1 and 4. How `strftime('%s', …)` turns a time into seconds."
+    },
+    "ads-ficha": {
+      "para_que": "In English. The parts of the card come from here. It also asks for someone else to approve the rule; that isn’t needed here."
+    },
+    "python-unittest-es": {
+      "para_que": "In Spanish: the basic example, `setUp()` and `subTest()`, which are what `test_regla.py` uses. The page has a language menu with the English edition."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“I tested it and it works” (8 min)",
+      "texto": "Fictional case. The Biblioteca Rodante Amancay, a travelling library, wants to find out if someone exports the members list shortly after using administrator permissions on the same host. The backup service does it every day and must raise no alert. Tomás writes a rule and tests it once: they get the permissions, export the list two minutes later and the rule raises an alert. “I tested it and it works,” they say. What other tests would you do before trusting it, and what should happen in each one? And if an export’s log doesn’t say who did it? Answer without looking anything up and explain why. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (5 min)"
+    },
+    "lectura": {
+      "titulo": "The cases first, then the rule"
+    },
+    "chequeo-1": {
+      "titulo": "Cases that point to something (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "A rule someone else can read"
+    },
+    "chequeo-2": {
+      "titulo": "Reading a rule (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Testing the tests too"
+    },
+    "chequeo-3": {
+      "titulo": "What’s missing and what nobody watches (5 min)"
+    },
+    "practica": {
+      "titulo": "A rule for the members list"
+    },
+    "error": {
+      "titulo": "The note about the recipe rule (18 min)",
+      "pista": "For each statement, pick a concrete event and go through the query line by line with it."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your rule, tested (20 min)"
+    }
+  }
+}

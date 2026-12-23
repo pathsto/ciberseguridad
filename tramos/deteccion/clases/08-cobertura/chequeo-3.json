@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una tabla de cobertura se arma con un `LEFT JOIN` entre 12 parejas de hipótesis y equipo y las reglas de cada hipótesis, sin agrupar. Una hipótesis que vale en tres equipos tiene dos reglas. Las demás tienen una o ninguna. ¿Cuántas filas salen?",
+      "tipo": "opcion",
+      "opciones": [
+        "12",
+        "13",
+        "15"
+      ],
+      "correcta": 2,
+      "explicacion": "15. Cada una de esas tres parejas sale dos veces, una por regla: 12 + 3. Las que no tienen regla salen una vez, con NULL. 12 sería el resultado con `EXISTS`, o después de agrupar. 13 suma una fila por la regla extra y se olvida de que la hipótesis está en tres equipos. Sirve comparar la cantidad de filas con las de `alcance`: tienen que ser las mismas."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un `CASE` pregunta primero «¿hay una prueba con aviso?», después «¿falta el dato?» y al final «¿falta la regla?». El equipo `muelle` tiene una prueba buena de la versión actual y dejó de mandar registros hace dos días. ¿Qué sale?",
+      "tipo": "opcion",
+      "opciones": [
+        "`sin dato`, porque hoy no llega nada de `muelle`",
+        "`probada`, porque esa pregunta se hace primero",
+        "Las dos filas, porque se cumplen dos condiciones"
+      ],
+      "correcta": 1,
+      "explicacion": "`probada`. `CASE` se queda con el primer `WHEN` que se cumple y no mira los demás. `sin dato` es lo que debería salir, y para eso el dato se pregunta antes. Nunca salen dos valores: `CASE` da uno por fila. Este error no se nota mientras todos los equipos mandan sus registros; se nota al quitar uno."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En una tabla de cobertura, `faro` tiene tres filas `probada`. En una copia borrás todos sus registros, volvés a correr la consulta y las tres siguen igual. ¿Qué mostró la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las tres reglas resisten la falta de un equipo",
+        "Que los registros de `faro` llegaban con huecos",
+        "Que la tabla no mira si llegan los datos"
+      ],
+      "correcta": 2,
+      "explicacion": "Que la tabla no mira los datos. Sin registros, ninguna regla puede avisar de lo que pase en `faro`, así que `probada` ya no es cierto y la tabla no lo notó. La primera opción lee como fortaleza algo que solo muestra que la tabla está quieta. La segunda no sale de esta prueba: para saber si había huecos hay que contar las señales antes de borrar."
+    }
+  ]
+}
