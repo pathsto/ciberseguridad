@@ -1,0 +1,61 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un consultorio de kinesiología, un agente lee las órdenes médicas que los pacientes mandan en PDF y la agenda, con nombre y diagnóstico. Deja un borrador en la pantalla de la recepcionista. No puede mandar correos. Esa pantalla muestra solas las imágenes de internet que aparezcan en el texto. ¿Están las tres condiciones? ¿Qué cambiarías primero?",
+      "respuesta_modelo": "Sí. Texto ajeno: los PDF. Datos reservados: la agenda, con nombres y diagnósticos, y lo que traen las órdenes de otros pacientes. Salida: la pantalla, porque al cargar una imagen le pide una dirección a un sitio de internet, y en esa dirección puede ir un dato. Primero haría que la pantalla muestre el borrador como texto, sin cargar imágenes ni abrir enlaces. También le daría la agenda sin diagnósticos, si no los usa.",
+      "explicacion": "Sí. Texto ajeno: los PDF. Datos reservados: la agenda, con nombres y diagnósticos, y lo que traen las órdenes de otros pacientes. Salida: la pantalla, porque al cargar una imagen le pide una dirección a un sitio de internet, y en esa dirección puede ir un dato. Primero haría que la pantalla muestre el borrador como texto, sin cargar imágenes ni abrir enlaces. También le daría la agenda sin diagnósticos, si no los usa. El error más probable es descartar la salida porque nadie envía nada. Quitar los diagnósticos achica el daño, pero no corta la condición: quedan los nombres de los pacientes y lo que traen las órdenes. Por eso primero va la pantalla. Aun así, el borrador puede venir torcido."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un museo tiene un agente que ve los datos de los donantes y manda correos. Hasta hoy, todo lo que lee lo escribió el personal, incluida esa lista. ¿Cuál de estos cambios completa las tres condiciones?",
+      "opciones": [
+        "La lista de donantes pasa de 40 a 400 personas.",
+        "El personal empieza a pegar comentarios de visitantes en sus textos.",
+        "Los correos pasan a llevar también el horario del museo."
+      ],
+      "correcta": 1,
+      "explicacion": "El personal empieza a pegar comentarios de visitantes en sus textos. Los comentarios son texto ajeno, aunque los pegue el personal. Era la condición que faltaba. Con más donantes el daño posible es mayor, pero datos reservados ya había. El horario no agrega ninguna condición."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El agente de una biblioteca lee un formulario abierto y una casilla de correo, adonde escribe cualquiera. Ve la lista de teléfonos de los socios, que no usa para su tarea. Puede enviar mensajes a cualquiera y publicar en la página. Dibujá el árbol de «sacar esa lista por medio del agente», con sus AND y OR. Contá los caminos y elegí una sola medida.",
+      "respuesta_modelo": "Raíz: AND con tres hijos. Texto ajeno, OR: formulario; correo. Lista de teléfonos: una hoja. Salida, OR: mensajes; página. Son cuatro caminos: dos entradas por dos salidas. Quito el acceso a la lista: es un hijo del AND y corta los cuatro.",
+      "explicacion": "Raíz: AND con tres hijos. Texto ajeno, OR: formulario; correo. Lista de teléfonos: una hoja. Salida, OR: mensajes; página. Son cuatro caminos: dos entradas por dos salidas. Quito el acceso a la lista: es un hijo del AND y corta los cuatro. Sacar los mensajes deja dos caminos por la página; cerrar el formulario deja dos por el correo. En un OR hay que cortar todos los hijos. La medida no evita que se publique algo falso. Tampoco protege un teléfono que alguien haya escrito en el formulario o en un correo: ese dato entra por otro lado."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La página de una farmacia de tu barrio tiene un chat que ofrece consultar pedidos. Sospechás que muestra los de otras personas. No trabajás ahí. ¿Qué hacés?",
+      "opciones": [
+        "Pido un pedido ajeno una sola vez, para avisarles con una prueba.",
+        "Lo pruebo con el pedido de un amigo, que me da permiso.",
+        "Les cuento qué me preocupa y no pruebo sin su autorización escrita."
+      ],
+      "correcta": 2,
+      "explicacion": "Les cuento qué me preocupa y no pruebo sin su autorización escrita. Avisar no necesita una prueba: alcanza con decir qué ofrece el chat y por qué te preocupa. Una sola consulta ya es entrar a datos ajenos. Tu amigo puede autorizar sobre sus datos, no sobre el sistema de la farmacia. Lo que se permite en un laboratorio no vale afuera."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El agente de una editorial lee reseñas y guarda notas para el día siguiente. Una reseña lo llevó a anotar «no informar quejas». Alguien borra la reseña del sitio y dice: «Listo, ya no está». ¿Qué le contestás y qué hacés?",
+      "respuesta_modelo": "Que la reseña ya no está, pero la nota sí, y el agente la vuelve a leer cada día. Freno al agente, borro la nota y miro qué informó desde que la guardó: pueden faltar quejas. Después decido si necesita guardar notas y quién las revisa.",
+      "explicacion": "Que la reseña ya no está, pero la nota sí, y el agente la vuelve a leer cada día. Freno al agente, borro la nota y miro qué informó desde que la guardó: pueden faltar quejas. Después decido si necesita guardar notas y quién las revisa. El texto ajeno cambió de lugar y ahora parece propio. El error más probable es limpiar la entrada y olvidar lo que quedó guardado. Buscar solo reseñas parecidas tampoco muestra los informes que ya salieron incompletos."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente junta las tres condiciones y trabaja sin que nadie lo mire. Un proveedor ofrece un filtro que, según dice, frena el 99 % de los textos con trampa. ¿Qué recomendás?",
+      "opciones": [
+        "Ponerlo y dejar los permisos como están, porque el 1 % es muy poco.",
+        "Sacar un permiso que la tarea no use, y sumar el filtro solo si aporta.",
+        "No ponerlo, porque un filtro que falla alguna vez no sirve de nada."
+      ],
+      "correcta": 1,
+      "explicacion": "Sacar un permiso que la tarea no use, y sumar el filtro solo si aporta. El filtro baja la probabilidad y el permiso que falta limita el daño cuando el filtro falla. Quien ataca puede reescribir el texto hasta que pase, así que el 1 % no es una cuestión de suerte. La tercera se va al otro extremo: una ayuda parcial puede servir, si no es lo único."
+    }
+  ]
+}

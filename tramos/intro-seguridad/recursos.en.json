@@ -1,5 +1,5 @@
 {
-  "original": "e2e1b48623db",
+  "original": "810aeccd4946",
   "recursos": {
     "medios-extraibles-dhs": {
       "titulo": "Hardware Asset Management (HWAM) Capability Description",
@@ -256,6 +256,38 @@
     "general-skills": {
       "titulo": "Learners: Learning paths",
       "por_que": "Find General Skills, the plan's optional reference, without going into the challenges."
+    },
+    "trifecta-willison": {
+      "titulo": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
+      "por_que": "It gave a name to the three conditions that, together, make it possible to steal data through an agent."
+    },
+    "inyeccion-owasp": {
+      "titulo": "LLM01:2026 Prompt Injection",
+      "por_que": "Defines prompt injection and its variants, and separates the measures that lower the likelihood from those that limit the harm."
+    },
+    "agencia-owasp": {
+      "titulo": "LLM03:2026 Excessive Agency",
+      "por_que": "Explains what happens when an agent has more tools, permissions or autonomy than it needs."
+    },
+    "inyeccion-ncsc": {
+      "titulo": "Prompt injection is not SQL injection (it may be worse)",
+      "por_que": "Compares prompt injection with SQL injection and explains why it is better to limit the impact."
+    },
+    "web-llm-portswigger": {
+      "titulo": "Web LLM attacks",
+      "por_que": "Shows how a site connects a model to its functions and which controls go outside the model."
+    },
+    "laboratorio-llm-portswigger": {
+      "titulo": "Lab: Exploiting LLM APIs with excessive agency",
+      "por_que": "Lets you see, in an authorized practice environment, a chat with more permissions than it needs."
+    },
+    "regla-dos-meta": {
+      "titulo": "Agents Rule of Two: A Practical Approach to AI Agent Security",
+      "por_que": "Proposes that an agent should have at most two of three properties, and says what that rule does not cover."
+    },
+    "patrones-agentes": {
+      "titulo": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "por_que": "Describes six designs that limit what an outside text can cause, with their costs."
     },
     "cifrado-eff": {
       "titulo": "¿Qué debo saber sobre el cifrado? (What Should I Know About Encryption?)",

@@ -320,6 +320,94 @@
       "revisado": null
     },
     {
+      "id": "trifecta-willison",
+      "titulo": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
+      "autor": "Simon Willison",
+      "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+      "licencia": "sin-licencia-abierta-verificada",
+      "idioma": "en",
+      "por_que": "Le puso nombre a las tres condiciones que, juntas, permiten robar datos por medio de un agente.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "inyeccion-owasp",
+      "titulo": "LLM01:2026 Prompt Injection",
+      "autor": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Define prompt injection y sus variantes, y separa las medidas que bajan la probabilidad de las que limitan el daño.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "agencia-owasp",
+      "titulo": "LLM03:2026 Excessive Agency",
+      "autor": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Explica qué pasa cuando un agente tiene más herramientas, permisos o autonomía de los que necesita.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "inyeccion-ncsc",
+      "titulo": "Prompt injection is not SQL injection (it may be worse)",
+      "autor": "National Cyber Security Centre, Reino Unido",
+      "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+      "licencia": "OGL-UK-3.0",
+      "idioma": "en",
+      "por_que": "Compara prompt injection con SQL injection y explica por qué conviene limitar el impacto.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "web-llm-portswigger",
+      "titulo": "Web LLM attacks",
+      "autor": "PortSwigger, Web Security Academy",
+      "url": "https://portswigger.net/web-security/llm-attacks",
+      "licencia": "Derechos reservados (solo enlace)",
+      "idioma": "en",
+      "por_que": "Muestra cómo un sitio conecta un modelo con sus funciones y qué controles van fuera del modelo.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "laboratorio-llm-portswigger",
+      "titulo": "Lab: Exploiting LLM APIs with excessive agency",
+      "autor": "PortSwigger, Web Security Academy",
+      "url": "https://portswigger.net/web-security/llm-attacks/lab-exploiting-llm-apis-with-excessive-agency",
+      "licencia": "Derechos reservados (solo enlace)",
+      "idioma": "en",
+      "por_que": "Permite ver, en un entorno de práctica autorizado, un chat con más permisos de los que necesita.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "regla-dos-meta",
+      "titulo": "Agents Rule of Two: A Practical Approach to AI Agent Security",
+      "autor": "Meta AI",
+      "url": "https://ai.meta.com/blog/practical-ai-agent-security/",
+      "licencia": "Derechos reservados (solo enlace)",
+      "idioma": "en",
+      "por_que": "Propone que un agente reúna como máximo dos de tres propiedades, y dice qué no cubre esa regla.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "patrones-agentes",
+      "titulo": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "autor": "Luca Beurer-Kellner y colegas",
+      "url": "https://arxiv.org/abs/2506.08837",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Describe seis diseños que limitan lo que un texto ajeno puede provocar, con sus costos.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
       "id": "cifrado-eff",
       "titulo": "¿Qué debo saber sobre el cifrado?",
       "autor": "Electronic Frontier Foundation",

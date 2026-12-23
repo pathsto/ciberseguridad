@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un gimnasio dice que su agente solo puede escribirle a la recepción. ¿Cuál de estas constancias lo apoya mejor?",
+      "opciones": [
+        "Las instrucciones del agente dicen que le escriba solo a la recepción.",
+        "En cincuenta pruebas, el agente le escribió siempre a la recepción.",
+        "En una prueba se pidió otro destinatario, y el programa lo rechazó."
+      ],
+      "correcta": 2,
+      "explicacion": "En una prueba se pidió otro destinatario, y el programa lo rechazó. Ahí se ve algo que frena la acción aunque el modelo la pida. Las instrucciones son un pedido. Las cincuenta pruebas dicen qué hizo esas veces, no qué puede hacer. Es la más tentadora porque el número es grande."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "abierta",
+      "enunciado": "Volvé a la cancha El Rebote. ¿Qué herramienta sacaste, cuál achicaste y qué le contestaste al encargado? ¿Qué queda?",
+      "respuesta_modelo": "Saco d y e: la tarea no las usa. La d cambia reservas; la e es una salida y además trae texto ajeno. Achico b: que muestre solo horario y libre u ocupado. Dejo a y c. Al encargado le digo que el destinatario fijo no cuida la agenda: quien escribe el mensaje es quien recibe la respuesta. Queda que el agente conteste un horario equivocado. Si dice que está libre uno ocupado, el encargado puede notarlo al anotar; si dice que está ocupado uno libre, quizá no se entere nadie.",
+      "explicacion": "Saco d y e: la tarea no las usa. La d cambia reservas; la e es una salida y además trae texto ajeno. Achico b: que muestre solo horario y libre u ocupado. Dejo a y c. Al encargado le digo que el destinatario fijo no cuida la agenda: quien escribe el mensaje es quien recibe la respuesta. Queda que el agente conteste un horario equivocado. Si dice que está libre uno ocupado, el encargado puede notarlo al anotar; si dice que está ocupado uno libre, quizá no se entere nadie. Con la agenda completa, a trae texto ajeno, b da datos reservados y c es la salida: están las tres. La e suma otra entrada y otra salida. El error más probable es dar por buena la c porque el programa pone el destinatario. Ese control impide elegir otro chat; no frena que el dato le llegue a quien escribió."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un estudio contable, el agente necesita leer correos de cualquiera, ver el expediente del cliente y contestar. Deciden que una persona apruebe cada respuesta. ¿Qué tiene que ver esa persona antes de aprobar?",
+      "opciones": [
+        "El correo exacto que va a salir y a quién le llega.",
+        "Un resumen del correo, escrito por el agente.",
+        "La lista de correos en los que el agente tuvo dudas."
+      ],
+      "correcta": 0,
+      "explicacion": "El correo exacto que va a salir y a quién le llega. El resumen y la lista de dudas los escribe el mismo agente que pudo ser engañado: pueden no nombrar justo lo que importa. Ver el texto exacto tampoco garantiza que alguien lo note, sobre todo si aprueba muchos por día."
+    }
+  ]
+}

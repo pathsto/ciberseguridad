@@ -1,0 +1,47 @@
+{
+  "original": "98e3b271a6fd",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a physiotherapy practice, an agent reads the medical orders patients send as PDFs and the schedule, with name and diagnosis. It leaves a draft on the receptionist's screen. It cannot send emails. That screen automatically shows any internet images that appear in the text. Are all three conditions there? What would you change first?",
+      "respuesta_modelo": "Yes. Outside text: the PDFs. Private data: the schedule, with names and diagnoses, and what other patients' orders contain. Way out: the screen, because when it loads an image it requests an address from an internet site, and a piece of data can go in that address. First I would have the screen show the draft as text, without loading images or opening links. I would also give it the schedule without diagnoses, if it does not use them.",
+      "explicacion": "Yes. Outside text: the PDFs. Private data: the schedule, with names and diagnoses, and what other patients' orders contain. Way out: the screen, because when it loads an image it requests an address from an internet site, and a piece of data can go in that address. First I would have the screen show the draft as text, without loading images or opening links. I would also give it the schedule without diagnoses, if it does not use them. The most likely mistake is to rule out the way out because nobody sends anything. Removing the diagnoses reduces the harm but does not cut the condition: the patients' names and whatever the medical orders contain are still there. That is why the screen comes first. Even so, the draft can still come out distorted."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A museum has an agent that sees donors' data and sends emails. Until today, everything it reads was written by the staff, including that list. Which of these changes completes the three conditions?",
+      "opciones": [
+        "The list of donors goes from 40 to 400 people.",
+        "The staff start pasting visitors' comments into their texts.",
+        "The emails start to include the museum's opening hours too."
+      ],
+      "explicacion": "The staff start pasting visitors' comments into their texts. The comments are outside text, even though the staff paste them. It was the missing condition. With more donors the possible harm is greater, but there was already private data. The opening hours add no condition."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A library's agent reads an open form and a mailbox, where anyone writes. It sees the list of members' phone numbers, which it does not use for its task. It can send messages to anyone and publish on the page. Draw the tree for “get that list out through the agent”, with its ANDs and ORs. Count the paths and choose a single measure.",
+      "respuesta_modelo": "Root: AND with three children. Outside text, OR: form; mailbox. List of phone numbers: one leaf. Way out, OR: messages; page. There are four paths: two entries times two ways out. I remove access to the list: it is a child of the AND and cuts all four.",
+      "explicacion": "Root: AND with three children. Outside text, OR: form; mailbox. List of phone numbers: one leaf. Way out, OR: messages; page. There are four paths: two entries times two ways out. I remove access to the list: it is a child of the AND and cuts all four. Removing the messages leaves two paths through the page; closing the form leaves two through the mailbox. In an OR you have to cut every child. The measure does not prevent something false from being published. Nor does it protect a phone number someone wrote in the form or in an email: that data comes in another way."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. The page of a pharmacy in your neighborhood has a chat that offers to look up orders. You suspect it shows other people's. You do not work there. What do you do?",
+      "opciones": [
+        "I ask for someone else's order just once, to warn them with proof.",
+        "I try it with a friend's order, with their permission.",
+        "I tell them what worries me and do not test without their written authorization."
+      ],
+      "explicacion": "I tell them what worries me and do not test without their written authorization. Warning them does not need proof: it is enough to say what the chat offers and why it worries you. A single lookup is already getting into other people's data. Your friend can authorize for their own data, not for the pharmacy's system. What is allowed in a lab does not apply outside it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A publisher's agent reads reviews and keeps notes for the next day. One review led it to note “do not report complaints”. Someone deletes the review from the site and says: “Done, it's gone”. What do you answer and what do you do?",
+      "respuesta_modelo": "That the review is gone, but the note is not, and the agent reads it again every day. I stop the agent, delete the note and look at what it has reported since it saved it: complaints may be missing. Then I decide whether it needs to keep notes and who reviews them.",
+      "explicacion": "That the review is gone, but the note is not, and the agent reads it again every day. I stop the agent, delete the note and look at what it has reported since it saved it: complaints may be missing. Then I decide whether it needs to keep notes and who reviews them. The outside text changed place and now looks like the agent's own. The most likely mistake is to clean the entry and forget what was stored. Looking only for similar reviews does not show the reports that already went out incomplete either."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An agent has all three conditions and works with nobody watching. A supplier offers a filter that, it says, stops 99% of booby-trapped texts. What do you recommend?",
+      "opciones": [
+        "Add it and leave the permissions as they are, because 1% is very little.",
+        "Remove a permission the task does not use, and add the filter only if it helps.",
+        "Do not add it, because a filter that sometimes fails is good for nothing."
+      ],
+      "explicacion": "Remove a permission the task does not use, and add the filter only if it helps. The filter lowers the likelihood, and the missing permission limits the harm when the filter fails. An attacker can rewrite the text until it gets through, so the 1% is not a matter of luck. The third goes to the other extreme: partial help can be useful, if it is not the only thing."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "original": "50fcfec4691b",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A shop's automatic assistant reads messages from strangers and the customer list. Its ability to send emails was removed. It can still change the texts on the shop's page. If a message deceived it, could a customer's data reach a stranger?",
+      "opciones": [
+        "Yes: it could end up written on the page.",
+        "No: without email it has no way to send it.",
+        "No: the customer list belongs to the shop."
+      ],
+      "explicacion": "Yes: it could end up written on the page. Anyone sees the page, so writing there is also a way out. The most likely mistake is to look only for tools that say “send”. The list belonging to the shop explains why the data matters, not why it would be safe."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An agent reads orders that anyone writes, with no name or contact details, and can change the prices in a list. It sees no private data. What harm is still possible?",
+      "opciones": [
+        "None, because one of the three conditions is missing.",
+        "An order causing a price to be changed.",
+        "An order taking away other customers' data."
+      ],
+      "explicacion": "An order causing a price to be changed. The three conditions describe data getting out. To change something, outside text and an action are enough. The first option confuses “data cannot be taken” with “nothing can happen”. The third needs data this agent does not see."
+    },
+    "c2-3": {
+      "enunciado": "Go back to the Lupa optician's. How did you complete the sentence: “With that change, an email can no longer take records away through the agent, but I would still check the list, because…”?",
+      "respuesta_modelo": "Because the email still comes in and can distort the list: for example, make a complaint go missing or appear as solved. The optician's decides with that list. I would compare the number of complaints with the number of emails.",
+      "explicacion": "Because the email still comes in and can distort the list: for example, make a complaint go missing or appear as solved. The optician's decides with that list. I would compare the number of complaints with the number of emails. Removing the way out cuts the data theft and leaves the other harm. If you wrote that the records could still get out through the screen, note that it shows only text and the staff are the ones who see it. If one day it loads images, it has to be reviewed again."
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "id": "intro-seguridad/13",
+  "titulo": "Agentes como nueva superficie: inyección indirecta y la tríada letal",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Marcar en un diagrama por dónde le llega a un agente texto que escribió otra persona, aunque salga de una lista propia",
+    "Comprobar si un agente reúne texto ajeno, datos reservados y una salida, y separar ese daño del de cambiar algo",
+    "Elegir qué permiso sacar, achicar, fijar o pausar, y decir cómo se comprueba y qué queda sin cubrir"
+  ],
+  "saber_antes": [
+    "Seguir un dato por un diagrama de flujo (clase 10), distinguir quién entró de qué tiene permitido hacer (clases 5 y 7) y leer un AND y un OR (clase 12)."
+  ],
+  "entender": [
+    "Por qué un modelo de lenguaje puede tomar como orden un texto que solo tenía que leer, y por qué pedirle que no lo haga no es un control.",
+    "Por qué conviene limitar lo que el agente puede hacer en vez de confiar en que reconozca la trampa."
+  ],
+  "construir": {
+    "que": "La revisión del Asistente de La Hornalla: su diagrama con las entradas de texto ajeno, la tabla de condiciones y una tabla de permisos con la prueba de un control.",
+    "comprobar": "Compará las salidas con la referencia: tienen que ser tres, y la carta es una de ellas. Si te dio una sola, buscá qué lugares puede escribir el agente y quién los ve. Si marcaste también el resumen, revisá la constancia A6."
+  },
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03",
+    "intro-seguridad/04",
+    "intro-seguridad/05",
+    "intro-seguridad/06",
+    "intro-seguridad/07",
+    "intro-seguridad/08",
+    "intro-seguridad/09",
+    "intro-seguridad/10",
+    "intro-seguridad/11",
+    "intro-seguridad/12"
+  ],
+  "minutos": 305,
+  "bibliografia": [
+    {
+      "ref": "trifecta-willison",
+      "grupo": "base",
+      "para_que": "En inglés, el texto que le puso nombre a la lethal trifecta. Buscá las tres condiciones y anotá qué salidas nombra que no son un correo."
+    },
+    {
+      "ref": "inyeccion-owasp",
+      "grupo": "base",
+      "para_que": "En inglés, «Indirect Prompt Injection» y los puntos 3, 4, 6 y 8 de las medidas. Distinguí cuáles bajan la probabilidad y cuáles limitan el daño."
+    },
+    {
+      "ref": "agencia-owasp",
+      "grupo": "base",
+      "para_que": "En inglés, «Prevention and Mitigation Strategies». De ahí salen sacar herramientas, achicarlas y controlar fuera del modelo."
+    },
+    {
+      "ref": "inyeccion-ncsc",
+      "grupo": "base",
+      "para_que": "En inglés. Leé por qué la solución de SQL injection no se puede copiar acá."
+    },
+    {
+      "ref": "web-llm-portswigger",
+      "grupo": "base",
+      "para_que": "En inglés, secciones «How LLM APIs work», «Mapping LLM API attack surface» y «Defending against LLM attacks». Es la lectura previa de la vía A."
+    },
+    {
+      "ref": "laboratorio-llm-portswigger",
+      "grupo": "base",
+      "para_que": "En inglés, el laboratorio de la vía A. Se hace solo en su sitio y su solución está en la misma página: abrila después."
+    },
+    {
+      "ref": "regla-dos-meta",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Compará sus tres propiedades con las de la clase: la tercera junta comunicar y cambiar algo. Leé también «Limitations»."
+    },
+    {
+      "ref": "patrones-agentes",
+      "grupo": "profundizar",
+      "para_que": "En inglés, sección 3.1. Elegí uno de los seis diseños y pensá si serviría para el Asistente de La Hornalla."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Un ayudante que lee todo · 6 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. La rotisería La Hornalla sumó un asistente automático. Cada noche lee los pedidos del día y las opiniones de internet, escribe un resumen para la encargada y actualiza la carta de la página. También puede mandar mensajes. Sin buscar nada, escribí qué es lo peor que podría pasar si alguien escribiera algo con mala intención en un pedido, y qué harías para evitarlo. Conservá esta primera versión."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Tres consultas cortas · 6 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Todo le llega como texto · 10 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Quién lo escribió? · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Tres condiciones juntas · 10 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Por dónde sale · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué permiso se saca · 10 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Un pedido o un control · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "mapa",
+      "tipo": "practica",
+      "titulo": "Por dónde entra el texto ajeno · 30 min",
+      "archivo": "mapa.md",
+      "entrega": true,
+      "solucion": "mapa-solucion.md"
+    },
+    {
+      "id": "condiciones",
+      "tipo": "practica",
+      "titulo": "Qué cumple cada herramienta · 30 min",
+      "archivo": "condiciones.md",
+      "entrega": true,
+      "solucion": "condiciones-solucion.md"
+    },
+    {
+      "id": "permisos",
+      "tipo": "practica",
+      "titulo": "Un asistente con menos permisos · 35 min",
+      "archivo": "permisos.md",
+      "entrega": true,
+      "solucion": "permisos-solucion.md"
+    },
+    {
+      "id": "laboratorio",
+      "tipo": "practica",
+      "titulo": "Un chat con demasiados permisos · 45 min",
+      "archivo": "laboratorio.md",
+      "entrega": true,
+      "solucion": "laboratorio-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "Los dos asistentes de Ombú · 35 min",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del edificio · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu revisión final · 25 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El asistente automático de una tienda lee mensajes de desconocidos y la lista de clientes. Le quitaron la posibilidad de enviar correos. Todavía puede cambiar los textos de la página de la tienda. Si un mensaje lo engañara, ¿podría un dato de los clientes llegarle a un desconocido?",
+      "opciones": [
+        "Sí: podría quedar escrito en la página.",
+        "No: sin correo no tiene cómo enviarlo.",
+        "No: la lista de clientes es de la tienda."
+      ],
+      "correcta": 0,
+      "explicacion": "Sí: podría quedar escrito en la página. La página la ve cualquiera, así que escribir ahí también es una salida. El error más probable es buscar solo herramientas que digan «enviar». Que la lista sea de la tienda explica por qué el dato importa, no por qué estaría a salvo."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente lee pedidos que escribe cualquiera, sin nombre ni contacto, y puede cambiar los precios de una lista. No ve ningún dato reservado. ¿Qué daño sigue siendo posible?",
+      "opciones": [
+        "Ninguno, porque falta una de las tres condiciones.",
+        "Que un pedido haga cambiar un precio.",
+        "Que un pedido se lleve los datos de otros clientes."
+      ],
+      "correcta": 1,
+      "explicacion": "Que un pedido haga cambiar un precio. Las tres condiciones describen la salida de datos. Para cambiar algo alcanza con texto ajeno y una acción. La primera opción confunde «no se pueden llevar datos» con «no puede pasar nada». La tercera necesita datos que este agente no ve."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé a la óptica Lupa. ¿Cómo completaste la frase: «Con ese cambio, un correo ya no puede llevarse fichas por medio del agente, pero igual revisaría la lista, porque…»?",
+      "respuesta_modelo": "Porque el correo sigue entrando y puede torcer la lista: por ejemplo, hacer que falte un reclamo o que figure como resuelto. La óptica decide con esa lista. Compararía la cantidad de reclamos con la cantidad de correos.",
+      "explicacion": "Porque el correo sigue entrando y puede torcer la lista: por ejemplo, hacer que falte un reclamo o que figure como resuelto. La óptica decide con esa lista. Compararía la cantidad de reclamos con la cantidad de correos. Sacar la salida corta el robo de datos y deja el otro daño. Si escribiste que las fichas todavía podrían salir por la pantalla, fijate que muestra solo texto y la ve el personal. Si algún día carga imágenes, hay que revisarlo de nuevo."
+    }
+  ]
+}
