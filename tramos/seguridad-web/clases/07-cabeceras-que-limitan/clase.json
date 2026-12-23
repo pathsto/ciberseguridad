@@ -1,0 +1,177 @@
+{
+  "id": "seguridad-web/07",
+  "titulo": "Cabeceras que le ponen límites al navegador",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una respuesta HTTP: código de estado, cabeceras y cuerpo, como en la clase 12 de Redes de datos.",
+    "Decir por qué un valor al azar no se puede adivinar y uno armado con la hora sí, como en la clase 2 de Criptografía aplicada.",
+    "Leer y completar un programa corto en Python, con funciones y diccionarios, como en Resolución de problemas y programación.",
+    "Reconocer una etiqueta y un atributo en una página, y abrir una terminal. Qué es XSS, Flask y las herramientas del navegador se explican acá."
+  ],
+  "entender": [
+    "Qué limita cada cabecera de seguridad, qué deja pasar y por qué ninguna arregla una falla de XSS.",
+    "Por qué una política nueva se manda primero en solo aviso, y qué se adapta antes de activarla.",
+    "Por qué una cabecera tiene que estar en todas las respuestas, también en las de error."
+  ],
+  "construir": {
+    "que": "Una política de seguridad con nonce y otras tres defensas para una aplicación en Flask, con las pruebas que recorren sus respuestas y una tabla de qué limita cada una.",
+    "comprobar": "Con la falla puesta, los dos comentarios con código cambian el título; con la política activa, no lo cambian, y el paso, el contador, el botón y el costo siguen andando. El caso que descubre un trabajo mal hecho es una respuesta 404 o 500 sin cabeceras, o un nonce que se repite: tus pruebas tienen que fallar en los dos. Comprobá también que el comentario con `<strong>` siga saliendo en negrita hasta que arregles la causa."
+  },
+  "objetivos": [
+    "Explicar qué limita y qué no limita cada cabecera, y distinguirla del arreglo de la causa.",
+    "Escribir una política con un nonce nuevo por respuesta y usar el modo de solo aviso para decidir qué adaptar.",
+    "Adaptar los scripts propios a la política sin aprobar los ajenos.",
+    "Comprobar con pruebas que las cabeceras están en respuestas normales, 404 y 500, y que el nonce cambia.",
+    "Decidir en papel cuándo y con qué plazo activar HSTS."
+  ],
+  "minutos": 295,
+  "bibliografia": [
+    {
+      "ref": "csp-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Strict CSP» es la lectura de la parte 1. «Policy Delivery» explica el modo de solo aviso."
+    },
+    {
+      "ref": "cabeceras-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «X-Content-Type-Options» y «Referrer-Policy», para la parte 1; «Strict-Transport-Security», para la 6."
+    },
+    {
+      "ref": "csp-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo compara el navegador el nonce y qué código en línea bloquea. La versión en castellano es más vieja y no trata los nonces."
+    },
+    {
+      "ref": "marcos-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. `frame-ancestors`: quién puede mostrar la página en un marco, y por qué `default-src` no la reemplaza."
+    },
+    {
+      "ref": "nosniff-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hace el navegador con el tipo declarado."
+    },
+    {
+      "ref": "referrer-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Qué manda cada valor, y cuáles dejan `Origin` en `null`."
+    },
+    {
+      "ref": "hsts-mdn-es",
+      "grupo": "base",
+      "para_que": "En castellano, con una frase en inglés. Qué recuerda el navegador, y que ignora la cabecera si llega por HTTP."
+    },
+    {
+      "ref": "hsts-mdn-en",
+      "grupo": "base",
+      "para_que": "En inglés. La versión más completa: direcciones IP, subdominios y cómo se desactiva."
+    },
+    {
+      "ref": "hsts-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. Un plazo corto para empezar, y las consecuencias de `preload`."
+    },
+    {
+      "ref": "flask-api",
+      "grupo": "base",
+      "para_que": "En inglés. `after_request`: a qué respuestas llega cuando se anota en la aplicación o en un blueprint."
+    },
+    {
+      "ref": "flask-seguridad",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «Security Headers»: las mismas cabeceras, vistas desde Flask."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La reseña que cambió la página (8 min)",
+      "texto": "Caso ficticio. Un club de lectura publica en su sitio las reseñas que manda cualquiera, tal como llegan. Una reseña traía código, y el navegador de quienes la leían lo ejecutó. En la reunión, alguien propone: «Hay una regla que el servidor le manda al navegador, para que ejecute solo nuestro código. La ponemos en la portada y listo». ¿Qué más podría hacer una reseña así, aparte de ejecutar código? ¿Alcanza con esa regla? ¿Qué podría dejar de andar en el sitio el día que la pongan? Por último, ¿en qué páginas la pondrías y cómo comprobarías que está? Contestá sin buscar y explicá por qué. Guardá la respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una segunda barrera (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué frena y qué pasa (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Primero avisar, después bloquear (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué se adapta (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Otras cabeceras, y todas las respuestas (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Hasta dónde llega cada una (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/07-cabeceras-que-limitan",
+      "verifica": "labs/07-cabeceras-que-limitan/check.sh",
+      "titulo": "Una política para el taller (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, leé la política palabra por palabra y preguntate quién decide: el servidor, que la manda, o el navegador, que la aplica. Si habla de un valor, preguntate cuándo se inventó.",
+      "titulo": "Las notas de quien activó la política (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

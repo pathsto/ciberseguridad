@@ -1,5 +1,5 @@
 {
-  "original": "8f4ca12a33ce",
+  "original": "846009b22c18",
   "recursos": {
     "ncsc-registros": {
       "titulo": "Introduction to logging for security purposes",
@@ -47,7 +47,7 @@
     },
     "python-sqlite-es": {
       "titulo": "sqlite3: DB-API 2.0 interface for SQLite databases (Spanish edition)",
-      "por_que": "Classes 2 to 6. Read: the tutorial and the placeholders. It is how to load and query the table from Python without pasting values into the SQL. This is the Spanish edition. Link only."
+      "por_que": "Class 4. Read: the tutorial and the placeholders. It is how to load and query the table from Python without pasting values into the SQL. This is the Spanish edition. Link only."
     },
     "nist-registros": {
       "titulo": "SP 800-92: Guide to Computer Security Log Management",
@@ -55,7 +55,7 @@
     },
     "nist-forense": {
       "titulo": "SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
-      "por_que": "Classes 3 and 12. Read: §§3.3, 3.4, 6.4.2.1 and 6.4.3. It ties an address to a machine through the DHCP log, asks for each possible explanation to be considered and accepts that sometimes no conclusion can be drawn. It is from 2006: use the method, not the tools."
+      "por_que": "Classes 3, 12 and 13. Read: §§3.3, 3.4, 4.2.3, 6.4.2.1 and 6.4.3. It ties an address to a machine through the DHCP log, says why a stored time may not be accurate, asks for each possible explanation to be considered and accepts that sometimes no conclusion can be drawn. It is from 2006: use the method, not the tools."
     },
     "ecs-usuarios": {
       "titulo": "Elastic Common Schema: “User fields usage and examples”",
@@ -119,7 +119,7 @@
     },
     "ncsc-practicas": {
       "titulo": "Building a Security Operations Centre: “Detection practices”",
-      "por_que": "Classes 6, 8, 11 and 15. Read: the whole page. It covers testing, exceptions with an end date, rule reviews and why a rule that has never fired is not invalid for that reason."
+      "por_que": "Classes 8, 11 and 15. Read: the whole page. It covers testing, exceptions with an end date, rule reviews and why a rule that has never fired is not invalid for that reason."
     },
     "sre-precision": {
       "titulo": "The Site Reliability Workbook, chapter 5: “Alerting on SLOs”",
@@ -163,11 +163,19 @@
     },
     "indicadores-rfc": {
       "titulo": "RFC 9424: Indicators of Compromise (IoCs) and Their Role in Attack Defence",
-      "por_que": "Class 9. Read: §§3.2.7, 5.1.1 and 5.2. An indicator expires, may be shared by legitimate uses and loses value without its context. Link only."
+      "por_que": "Class 9. Read: §§3.2.7, 4.1.6, 5.1.1 and 5.2. An indicator expires, may be shared by legitimate uses and loses value without its context. Link only."
     },
     "nist-amenazas": {
       "titulo": "SP 800-150: Guide to Cyber Threat Information Sharing",
-      "por_que": "Class 9. Read: §4.3. What is expected of an indicator you receive: that it is timely, relevant, accurate, specific and actionable."
+      "por_que": "Class 9. Read: §4.3 and table 3-2. What is asked of an indicator you receive: that it be timely, relevant, accurate, specific and actionable. The table warns what a set of network indicators can reveal about an organization."
+    },
+    "vt-funciona": {
+      "titulo": "VirusTotal: “How it works”",
+      "por_que": "Class 9. Read: the whole page. It says that reports are shared with its public community and that the contents of files may reach its paying customers. Link only."
+    },
+    "dns-privacidad": {
+      "titulo": "RFC 9076: DNS Privacy Considerations",
+      "por_que": "Class 9. Read: §§4.1 and 4.2. The data in a name lookup may be public and the lookup isn’t: it shows who is asking and what they are interested in. Link only."
     },
     "nist-incidentes": {
       "titulo": "SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
@@ -177,9 +185,13 @@
       "titulo": "National Cyber Incident Scoring System",
       "por_que": "Class 10. Read: “Overview”, “Formula” and “Priority Levels”. A real example of a weighted score, which makes clear that the weights depend on each organization. The document does not state its licence. Link only."
     },
+    "python-orden-es": {
+      "titulo": "Sorting techniques (Spanish edition)",
+      "por_que": "Class 10. Read: “Sort Stability and Complex Sorts”. It says that items with the same key keep the order they came in. This is the Spanish edition. Link only."
+    },
     "alarmas-soc": {
       "titulo": "99% False Positives: A Qualitative Study of SOC Analysts’ Perspectives on Security Alarms",
-      "por_que": "Classes 11 and 12. Read: the abstract and §§5 and 6. It separates the rule that was wrong from the one that was right about something allowed. The “99%” is what one interviewee said, not a general measurement. Link only."
+      "por_que": "Classes 11 and 12. Read: the abstract, the introduction and §§5 and 6. It separates the rule that was wrong from the one that was right about something allowed, and tells what happens where people are assessed on the tickets they close. The “99%” is what one interviewee said, not a general measurement. Link only."
     },
     "sre-guardia": {
       "titulo": "Site Reliability Engineering, chapter 11: “Being On-Call”",
@@ -195,11 +207,15 @@
     },
     "heuer-hipotesis": {
       "titulo": "Psychology of Intelligence Analysis, chapter 8: “Analysis of Competing Hypotheses”",
-      "por_que": "Class 12. Read: the eight steps and the discussion of steps 1 to 3. It proposes a table of evidence by explanation and looking for what rules out, not what confirms. It uses military examples; the method applies to an alert. The book warns that it may be subject to copyright and allows copies for educational, non-commercial purposes. Link only."
+      "por_que": "Class 12. Read: the eight steps and the discussion of steps 1 to 7. It proposes a table of evidence by explanation and looking for what rules out, not what confirms. It uses military examples; the method applies to an alert. The book warns that it may be subject to copyright and allows copies for educational, non-commercial purposes. Link only."
     },
     "ncsc-incidentes": {
       "titulo": "Building a Security Operations Centre: “Incidents”",
       "por_que": "Classes 12 and 14. Read: the whole page. Not every alert is an incident; it asks for each step to be recorded and for clear ways to escalate."
+    },
+    "inyeccion-ncsc": {
+      "titulo": "Prompt injection is not SQL injection (it may be worse)",
+      "por_que": "Class 12. Read: up to “How can we build secure AI systems?”. It explains that a model doesn’t reliably separate instructions from data, and how someone else’s text ends up treated as an order."
     },
     "cisa-respuesta": {
       "titulo": "Cybersecurity Incident & Vulnerability Response Playbooks",

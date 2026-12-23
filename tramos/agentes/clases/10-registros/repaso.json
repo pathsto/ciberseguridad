@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El agente de una ferretería contesta «Ya descontamos los 12 tornillos». En la lista de mensajes hay un pedido de `descontar` y ningún resultado. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los tornillos se descontaron, y el resultado se perdió",
+        "Que se pidió, y falta saber si se ejecutó",
+        "Que no se descontaron, porque falta el resultado"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se pidió. En un agente, el modelo escribe pedidos y el programa los ejecuta: un pedido es un dato hasta que alguien hace algo con él. Falta el mensaje que contaría cómo salió. El error más probable es el tercero, porque un hueco parece una respuesta. Pudo ejecutarse sin que se anotara: se mira el stock y se lo compara con el de antes."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la base de un club, el programa de la página puede cambiar la tabla `cuotas`. También tiene permiso para agregar filas en `cambios`, la tabla donde se anota quién cambió qué. Hoy hay una fila que dice que la tesorera bajó una cuota. ¿Qué muestra esa fila?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien con permiso para agregar filas la escribió",
+        "Que la tesorera bajó la cuota, porque está su nombre",
+        "Que la cuota bajó, aunque quizás lo hizo otra persona"
+      ],
+      "correcta": 0,
+      "explicacion": "Que alguien con ese permiso la escribió. Como en la clase 15 de Datos y bases de datos, un registro vale como prueba en la medida en que quien cambia los datos no pueda escribirlo a su gusto. La tercera opción parece prudente y todavía da por cierto el cambio: la fila pudo agregarse sin tocar `cuotas`. Para eso se mira la cuota. Hoy la misma pregunta se la vas a hacer al registro de un agente."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, `ficha = {\"nombre\": \"Ada\", \"clave\": \"9\"}`. Se escribe `copia = ficha` y después `copia[\"clave\"] = \"oculta\"`. ¿Qué da `ficha[\"clave\"]`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`\"9\"`, porque se cambió solo la copia",
+        "Un error, porque `ficha` ya no existe",
+        "`\"oculta\"`, porque los dos nombres son del mismo diccionario"
+      ],
+      "correcta": 2,
+      "explicacion": "Da `\"oculta\"`. El `=` no copia un diccionario: le pone otro nombre al mismo. Para tener dos, se arma uno nuevo, por ejemplo con `dict(ficha)` o empezando con `{}` y agregando de a uno. El error más probable es el primero, porque el nombre `copia` sugiere que lo es. Hoy importa: vas a tapar una clave para el registro, y otra función necesita la original."
+    }
+  ]
+}

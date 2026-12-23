@@ -1,5 +1,5 @@
 {
-  "original": "352f3ef713ff",
+  "original": "2ed0b56041cd",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -213,6 +213,66 @@
       "titulo": "Node: textContent property",
       "por_que": "Class 4. Read: “Differences from innerHTML”. It says why textContent is the better choice when what you add is text."
     },
+    "mdn-innerhtml-es": {
+      "titulo": "element.innerHTML (in Spanish)",
+      "por_que": "Class 4. Read: the Spanish edition’s part on security. It says what the risk is in using innerHTML to insert something another person wrote. It is older than the English edition."
+    },
+    "mdn-innerhtml-en": {
+      "titulo": "Element: innerHTML property",
+      "por_que": "Class 4. Read: “Security considerations”. It says what the risk is in using innerHTML to insert something another person wrote."
+    },
+    "mdn-script-es": {
+      "titulo": "<script>: The Script element (in Spanish)",
+      "por_que": "Class 4. Read: defer. It says when a program runs relative to the page that brings it."
+    },
+    "mdn-script-en": {
+      "titulo": "<script> HTML script element",
+      "por_que": "Class 4. Read: defer. It says when a program runs relative to the page that brings it."
+    },
+    "mdn-dom-en": {
+      "titulo": "DOM scripting introduction",
+      "por_que": "Class 4. Read: “The document object model” and “Creating and placing new nodes”. It shows how to find, create and place elements. It has no Spanish edition."
+    },
+    "mdn-datos-es": {
+      "titulo": "Use data attributes (in Spanish)",
+      "por_que": "Class 4. Read: the Spanish edition’s parts on HTML syntax and access from JavaScript. It explains data-* and dataset, and that the value is always a string."
+    },
+    "mdn-datos-en": {
+      "titulo": "Use data attributes",
+      "por_que": "Class 4. Read: “HTML syntax” and “JavaScript access”. It explains data-* and dataset, and that the value is always a string."
+    },
+    "mdn-hidden-en": {
+      "titulo": "hidden HTML global attribute",
+      "por_que": "Class 4. Read: “The hidden state”. It says that the browser does not render that element."
+    },
+    "mdn-change-en": {
+      "titulo": "HTMLElement: change event",
+      "por_que": "Class 4. Read: the introduction and the <select> example. It says when change happens, depending on the field."
+    },
+    "mdn-casilla-es": {
+      "titulo": "<input type=\"checkbox\"> HTML attribute value (in Spanish)",
+      "por_que": "Class 4. Read: the note on Firefox. It says that it may keep a box ticked between one load of the page and the next."
+    },
+    "mdn-casilla-en": {
+      "titulo": "<input type=\"checkbox\"> HTML attribute value",
+      "por_que": "Class 4. Read: the note on Firefox. It says that it may keep a box ticked between one load of the page and the next."
+    },
+    "mdn-submit-en": {
+      "titulo": "HTMLFormElement: submit event",
+      "por_que": "Class 4. Read: “Description”. It says that submit happens on the form, and that it does not happen if a field fails validation."
+    },
+    "mdn-consola-es": {
+      "titulo": "What are browser developer tools? (in Spanish)",
+      "por_que": "Class 4. Read: how to open them and the part on the JavaScript console. It is enough for reading an error."
+    },
+    "mdn-bfcache-es": {
+      "titulo": "bfcache (in Spanish)",
+      "por_que": "Class 4. Read: the whole page. It explains why “Back” may show a page just as it was left."
+    },
+    "mdn-bfcache-en": {
+      "titulo": "bfcache",
+      "por_que": "Class 4. Read: the whole page. It explains why “Back” may show a page just as it was left."
+    },
     "python-venv-es": {
       "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages” (in Spanish)",
       "por_que": "Classes 5 and 13. Read: §§12.1 to 12.3. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
@@ -233,9 +293,69 @@
       "titulo": "Flask: Debugging Application Errors",
       "por_que": "Classes 5 and 14. Read: “In Production” and “The Built-In Debugger”. It warns that the debugger allows running code from the browser."
     },
+    "jinja-plantillas": {
+      "titulo": "Jinja: Template Designer Documentation",
+      "por_que": "Classes 5 and 6. Read: “Variables”, “HTML Escaping” and “For”. It says what happens with a name that doesn’t exist, how a part is repeated, what else shows when there are no elements, and what |safe does."
+    },
+    "mdn-405-es": {
+      "titulo": "405 Method Not Allowed (in Spanish)",
+      "por_que": "Class 5. Read: the whole page. It says what the code means and that the response has to carry Allow."
+    },
+    "mdn-405-en": {
+      "titulo": "405 Method Not Allowed",
+      "por_que": "Class 5. Read: the whole page. It says what the code means and that the response has to carry Allow."
+    },
+    "mdn-entidad-es": {
+      "titulo": "Entity (in Spanish)",
+      "por_que": "Class 5. Read: the whole page. It says which characters HTML reserves and how they are written as text."
+    },
+    "mdn-entidad-en": {
+      "titulo": "Character reference",
+      "por_que": "Class 5. Read: the whole page. It says which characters HTML reserves and the three ways of writing them as text."
+    },
+    "mdn-b-en": {
+      "titulo": "<b> HTML bring attention to element",
+      "por_que": "Class 5. Read: the definition and the usage notes. It says that most browsers show it in bold; the Spanish edition is older."
+    },
+    "firefox-fuente": {
+      "titulo": "View Source (Firefox DevTools)",
+      "por_que": "Class 5. Read: the whole page. It gives the shortcut for viewing a page’s source in Firefox."
+    },
+    "mdn-servidor-es": {
+      "titulo": "Introduction to the server side (in Spanish)",
+      "por_que": "Class 5. Read: “Sitios dinámicos” (dynamic sites). It shows a request’s journey to the template, with a database in between."
+    },
+    "mdn-servidor-en": {
+      "titulo": "Introduction to the server side",
+      "por_que": "Class 5. Read: “Dynamic sites”. It shows a request’s journey to the template, with a database in between."
+    },
     "flask-base": {
       "titulo": "Flask tutorial: Define and Access the Database",
       "por_que": "Class 6. Read: the whole page. It shows one connection per request and how to close it. Its schema drops the tables every time the database is created: fine for starting out, not for a database with data."
+    },
+    "flask-contexto": {
+      "titulo": "Flask: The Application Context",
+      "por_que": "Class 6. Read: the whole page. It says what g is, that it’s emptied when each request ends and how to close what was left there."
+    },
+    "flask-sqlite": {
+      "titulo": "Flask: Using SQLite 3 with Flask",
+      "por_que": "Class 6. Read: the whole page. It shows another way of tying the connection to the request and a function that shortens the queries."
+    },
+    "sqlite-claves": {
+      "titulo": "SQLite Foreign Key Support",
+      "por_que": "Class 6. Read: §2. Foreign keys come turned off and are turned on in each connection; it warns that this default might change."
+    },
+    "sqlite-select": {
+      "titulo": "SQLite: SELECT",
+      "por_que": "Class 6. Read: §4, “The ORDER BY clause”. Without ORDER BY, the order of the rows is undefined."
+    },
+    "sqlite-create": {
+      "titulo": "SQLite: CREATE TABLE",
+      "por_que": "Class 6. Read: §2, the part about IF NOT EXISTS. If there’s already a table with that name, the statement does nothing and gives no error."
+    },
+    "sqlite-isolation": {
+      "titulo": "Isolation In SQLite",
+      "por_que": "Class 6. Read: the whole page. A connection doesn’t see another’s changes until they’re committed."
     },
     "python-sqlite-es": {
       "titulo": "sqlite3 — DB-API 2.0 interface for SQLite databases (in Spanish)",
@@ -327,7 +447,7 @@
     },
     "flask-errores": {
       "titulo": "Flask: Handling Application Errors",
-      "por_que": "Classes 11 and 12. Read: “Error Handlers”, “Unhandled Exceptions” and “Returning API Errors as JSON”. It shows how to separate what the person sees from what stays in the log."
+      "por_que": "Classes 5, 11 and 12. Read: “Error Handlers”, “Unhandled Exceptions” and “Returning API Errors as JSON”. It shows how to separate what the person sees from what stays in the log."
     },
     "owasp-registros": {
       "titulo": "Logging Cheat Sheet",

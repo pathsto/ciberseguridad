@@ -1,0 +1,143 @@
+{
+  "id": "economia/06",
+  "titulo": "Lo que se premia es lo que se consigue: incentivos",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Calcular un promedio y ver cómo lo mueve un valor muy grande, como en la clase 9 de Probabilidad y estadística.",
+    "Copiar una fórmula en una hoja de cálculo. También se puede hacer todo con papel y calculadora."
+  ],
+  "entender": [
+    "Por qué una medida deja de contar lo que contaba cuando se la usa para premiar.",
+    "Por qué dos personas que trabajan igual de bien hacen cosas opuestas si se las mide distinto.",
+    "Por qué una segunda medida sirve solo si mira lo que la primera deja afuera."
+  ],
+  "construir": {
+    "que": "Tres jornadas de una mesa de seguridad ficticia, una por cada regla para premiar, con lo que queda sin atender en cada una; y una regla propia con su trampa y la segunda medida que la muestra.",
+    "comprobar": "Cada jornada entra en 480 minutos, y lo que se evita más lo que queda sin atender da 4160 en las tres. Para saber si tu segunda medida detecta la trampa, calculala en la jornada que más daño evita y en la jornada con trampa: la medida propia tiene que mejorar en la segunda y la otra tiene que empeorar. Si las dos mejoran, la segunda medida mira lo mismo que la primera."
+  },
+  "objetivos": [
+    "Predecir qué va a hacer alguien a partir de la regla con la que se lo mide, antes de mirar el resultado.",
+    "Armar la jornada que mejor queda con cada una de tres reglas y contar qué deja sin atender.",
+    "Encontrar cómo se queda bien con una regla propia sin evitar más daño.",
+    "Elegir una segunda medida que empeore cuando alguien usa esa trampa.",
+    "Separar lo que una medida explica de lo que el registro no dice sobre una persona."
+  ],
+  "minutos": 252,
+  "bibliografia": [
+    {
+      "ref": "goodhart-es",
+      "grupo": "base",
+      "para_que": "En español. La introducción: qué pierde una medida cuando se la convierte en objetivo."
+    },
+    {
+      "ref": "goodhart-en",
+      "grupo": "base",
+      "para_que": "En inglés. La introducción, el ejemplo de las ventas de autos en «Priority and background» y los casos de «Examples»."
+    },
+    {
+      "ref": "core-agencia-es",
+      "grupo": "base",
+      "para_que": "En español. Por qué un contrato no puede pedir todo lo que le importa a quien encarga un trabajo."
+    },
+    {
+      "ref": "core-agencia-en",
+      "grupo": "base",
+      "para_que": "La misma sección, en inglés."
+    },
+    {
+      "ref": "sre-riesgo",
+      "grupo": "base",
+      "para_que": "Está solo en inglés. «Motivation for Error Budgets»: dos equipos medidos con metas opuestas y la medida que pasaron a compartir. La práctica trae un resumen en español."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Más casos cerrados, más quejas (8 min)",
+      "texto": "Caso ficticio. Una empresa de mudanzas tiene una mesa de ayuda. Desde este mes, quien cierra más casos por semana recibe un premio. Los casos cerrados pasaron de 200 a 320, y las quejas también subieron. La gerencia quiere reemplazar a la persona que acumula más quejas. ¿Qué pudo haber pasado? ¿Qué mirarías antes de hablar con esa persona? ¿Qué cambiarías primero? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Noventa avisos",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Prever antes de mirar (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La regla elige el trabajo",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué queda sin atender (7 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Una segunda medida que mire lo que falta",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Corregir la regla (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Doce casos y una jornada",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del premio (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Rehacé cada cuenta con las horas de la ficha. Cuando una afirmación compare meses o imagine otra regla, probala con otra mezcla de graves y leves."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu regla y su trampa (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

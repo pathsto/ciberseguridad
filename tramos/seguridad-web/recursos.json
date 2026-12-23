@@ -23,6 +23,39 @@
       "revisado": null
     },
     {
+      "id": "proceso-owasp",
+      "titulo": "Threat Modeling Process",
+      "autor": "OWASP",
+      "url": "https://community.owasp.org/Threat_Modeling_Process",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Data Flow Diagrams» y «Trust Levels». Define el límite de confianza como el lugar donde cambia el nivel de confianza, y muestra un modelo completo con el ejemplo de una biblioteca.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "modelado-owasp-es",
+      "titulo": "Modelado de amenazas en la práctica",
+      "autor": "OWASP Developer Guide",
+      "url": "https://devguide.owasp.org/es/04-design/01-threat-modeling/01-threat-modeling/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Clase 1. Leída entera. En español: para qué sirve el modelo, cuándo rehacerlo y las respuestas posibles a cada amenaza, con consejos para hacerlo en grupo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-rutas",
+      "titulo": "Quickstart: Routing (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/quickstart/#routing",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Routing» y «HTTP Methods». Explica cómo una ruta une una dirección con una función, qué son sus partes variables y qué métodos acepta. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "validacion-owasp",
       "titulo": "Input Validation Cheat Sheet",
       "autor": "Equipo de OWASP Cheat Sheet Series",
@@ -51,7 +84,84 @@
       "url": "https://flask.palletsprojects.com/en/stable/testing/",
       "licencia": "BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 2 a 4, 6 a 11, 13, 15 y 16. Leído: «Sending Requests with the Test Client», «Form Data» y «Accessing and Modifying the Session». Muestra cómo mandar pedidos a la aplicación sin abrir un puerto. Los ejemplos usan pytest; las prácticas usan unittest. Solo enlace.",
+      "por_que": "Clases 1 a 4, 6 a 11, 13, 15 y 16. Leído: «Sending Requests with the Test Client», «Form Data» y «Accessing and Modifying the Session». Muestra cómo mandar pedidos a la aplicación sin abrir un puerto. Los ejemplos usan pytest; las prácticas usan unittest. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "validacion-mdn-es",
+      "titulo": "Validación de formularios en el lado del cliente",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 2. Leído: qué es la validación de formularios, los tipos de validación en el lado del cliente y las advertencias sobre confiar en ella. Dice que se puede eludir y que el servidor tiene que comprobar igual.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "validacion-mdn-en",
+      "titulo": "Client-side form validation",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: las mismas partes, en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "oculto-mdn-es",
+      "titulo": "<input type=\"hidden\">",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/input/hidden",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 2. Leído: el valor del campo y la nota sobre seguridad. Dice que el valor se puede ver y modificar con las herramientas del navegador. Tiene una parte sin traducir.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "oculto-mdn-en",
+      "titulo": "<input type=\"hidden\">",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/hidden",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: las mismas partes, en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "unittest-es",
+      "titulo": "unittest: Unit testing framework",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/unittest.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 2. Leído: el ejemplo básico, la organización del código de pruebas, subTest y addCleanup. Tiene partes en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "unittest-en",
+      "titulo": "unittest: Unit testing framework",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/unittest.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: las mismas partes, en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "fechas-python",
+      "titulo": "datetime: date.fromisoformat",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/datetime.html#datetime.date.fromisoformat",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: esa función. Dice qué formas de escribir una fecha acepta y que hasta la versión 3.10 solo aceptaba AAAA-MM-DD. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -63,6 +173,28 @@
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
       "por_que": "Clase 3. Leído: «Identifier complexity», «Verifying access controls» y «Mitigation». Muestra la consulta limitada por la cuenta y explica por qué un identificador difícil de adivinar no reemplaza al permiso.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "http-codigos-rfc",
+      "titulo": "RFC 9110: HTTP Semantics",
+      "autor": "Roy T. Fielding, Mark Nottingham y Julian Reschke, IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "licencia": "IETF Trust Legal Provisions (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §§15.5.4 y 15.5.5. Define los códigos 403 y 404 y permite contestar 404 para no decir que algo existe. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-expresiones",
+      "titulo": "SQL Language Expressions (SQLite)",
+      "autor": "Proyecto SQLite",
+      "url": "https://sqlite.org/lang_expr.html",
+      "licencia": "Dominio público",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: el comienzo del §2, con la tabla de operadores por orden. Muestra que AND se resuelve antes que OR.",
       "tipo": "documento",
       "revisado": null
     },
@@ -84,7 +216,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 3, 4 y 16. Leído: «Deny by Default», «Validate the Permissions on Every Request» y «Create Unit and Integration Test Cases for Authorization Logic». Da los principios de la matriz de permisos y de sus pruebas.",
+      "por_que": "Clases 3, 4 y 16. Leído: «Deny by Default», «Validate the Permissions on Every Request», «Ensure Lookup IDs are Not Accessible Even When Guessed or Cannot Be Tampered With» y «Create Unit and Integration Test Cases for Authorization Logic». Da los principios de la matriz de permisos y de sus pruebas.",
       "tipo": "documento",
       "revisado": null
     },
@@ -117,7 +249,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 3, 5, 12 y 15. Leído: §§1, 2 y 4. Trata las herramientas de un agente con el permiso mínimo y sus entradas como datos ajenos.",
+      "por_que": "Clases 3, 5, 12 y 15. Leído: §§1 a 4. Trata las herramientas de un agente con el permiso mínimo y sus entradas como datos ajenos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -272,6 +404,72 @@
       "licencia": "CC-BY-SA-2.5",
       "idioma": "en",
       "por_que": "Clases 7 y 11. Leída entera. Explica qué hace el navegador con el tipo declarado cuando recibe nosniff.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "marcos-mdn",
+      "titulo": "Content-Security-Policy: frame-ancestors directive",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 7. Leída entera. Dice quién puede mostrar una página en un marco, que default-src no la reemplaza y que no vale en una etiqueta <meta>.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "referrer-mdn",
+      "titulo": "Referrer-Policy header",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: los valores, el efecto sobre la cabecera Origin y los ejemplos. La versión en castellano todavía da como predeterminado un valor que cambió.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "hsts-mdn-es",
+      "titulo": "Strict-Transport-Security",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 7. Leída entera. Explica en castellano qué recuerda el navegador, por cuánto tiempo, y que ignora la cabecera si llega por HTTP.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "hsts-mdn-en",
+      "titulo": "Strict-Transport-Security header",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 7. Leída entera. Es más completa que la versión en castellano: direcciones IP, subdominios, certificados vencidos y cómo se desactiva.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "hsts-owasp",
+      "titulo": "HTTP Strict Transport Security Cheat Sheet",
+      "autor": "Equipo de OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: «Threats» y «Examples». Propone un plazo corto al empezar y avisa qué consecuencias tiene preload.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-api",
+      "titulo": "API (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/api/",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: after_request en Flask y en Blueprint, y handle_exception. Dice a qué respuestas llega cada una. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

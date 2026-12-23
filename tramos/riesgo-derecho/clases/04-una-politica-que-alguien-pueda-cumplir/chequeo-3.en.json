@@ -1,0 +1,28 @@
+{
+  "original": "85c542e5249f",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "At the fictional dance school, Rocío grants exceptions in writing and with a date. Today is 15 May. Lara uses a security key until 30 June. Simón logs in with the password only “until he gets a phone”. Rocío put herself down, until 30 June. Ciro uses a security key until 31 March. Which ones are valid today as they stand?",
+      "opciones": [
+        "Only Lara’s",
+        "Lara’s and Rocío’s",
+        "Lara’s, Rocío’s and Simón’s"
+      ],
+      "explicacion": "Only Lara’s: it has someone who granted it, a date that has not passed and another proof in the meantime. Rocío’s has a date, but she granted it to herself, and nobody else looked at whether it is a good idea. Simón’s does not expire: getting a phone may happen tomorrow or never. Ciro’s expired in March; today he has to ask for it again or use the code."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A radio production company wants to move a sentence from its advice list to its obligations, without adding anything to it. The only records it has are those of the folder, which keeps who shares each file and with whom, and those of the phone, which keep each call. Which one can move?",
+      "opciones": [
+        "“Think twice before opening an attachment”",
+        "“Choose a password that is not used anywhere else”",
+        "“Share the script only with the account of whoever records it”"
+      ],
+      "explicacion": "The one about the script: the folder keeps who it was shared with, and that can be compared with who records it. The other two are good advice, but with those records nobody can show whether they were followed. The password one matters a lot, and that is why it misleads: being important does not make something checkable. To make it mandatory you would have to add a record."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a photo lab, the invoicing program does not support two factors. The rule asks for two factors in every program. It is the only program they have for invoicing, and the supplier promises the change for 1 October. Exceptions are granted by Beatriz. Write the exception Franco asks for.",
+      "explicacion": "Another measure for the meantime is valid too, if it makes the danger smaller: fewer people, a single computer, reviewing the logins every week. If the date arrives and the supplier has not delivered, it does not stretch by itself: Franco asks again and Beatriz decides again, now with one more fact. “Until the supplier fixes it” would have left the exception open for ever.",
+      "respuesta_modelo": "Rule: two factors in every program. Why: the invoicing one does not support them yet. Franco asks for it and Beatriz grants it, in writing. It expires on 1 October. In the meantime: only Franco logs in, from the office computer, with a password he does not use anywhere else."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "En la escuela de danza ficticia, Rocío da las excepciones por escrito y con fecha. Hoy es 15 de mayo. Lara usa una llave física hasta el 30 de junio. Simón entra solo con la contraseña «hasta que consiga un teléfono». Rocío se anotó a sí misma, hasta el 30 de junio. Ciro usa una llave física hasta el 31 de marzo. ¿Cuáles sirven hoy tal como están?",
+      "opciones": [
+        "Solo la de Lara",
+        "La de Lara y la de Rocío",
+        "La de Lara, la de Rocío y la de Simón"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo la de Lara: tiene quién la dio, fecha que no pasó y otra prueba mientras tanto. La de Rocío tiene fecha, pero se la dio ella misma, y nadie más miró si conviene. La de Simón no vence: conseguir un teléfono puede pasar mañana o nunca. La de Ciro venció en marzo; hoy tiene que volver a pedirla o usar el código."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una productora de radio quiere pasar una frase de su lista de consejos a la de obligaciones, sin agregarle nada. Los únicos registros que tiene son los de la carpeta, que guarda quién comparte cada archivo y con quién, y los del teléfono, que guarda cada llamada. ¿Cuál puede pasar?",
+      "opciones": [
+        "«Pensar dos veces antes de abrir un adjunto»",
+        "«Elegir una contraseña que no se use en otro lado»",
+        "«Compartir el guion solo con la cuenta de quien lo graba»"
+      ],
+      "correcta": 2,
+      "explicacion": "La del guion: la carpeta guarda con quién se compartió, y se puede comparar con quién lo graba. Las otras dos son buenos consejos, pero con esos registros nadie puede mostrar si se siguieron. La de la contraseña importa mucho y engaña por eso: que algo sea importante no lo vuelve comprobable. Para hacerla obligatoria habría que sumar un dato."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un laboratorio fotográfico, el programa de facturación no permite dos factores. La regla pide dos factores en todos los programas. Es el único programa que tienen para facturar, y el proveedor promete el cambio para el 1 de octubre. Las excepciones las da Beatriz. Escribí la excepción que pide Franco.",
+      "respuesta_modelo": "Regla: dos factores en todos los programas. Por qué: el de facturación todavía no los permite. La pide Franco y la da Beatriz, por escrito. Vence el 1 de octubre. Mientras tanto: entra solo Franco, desde la computadora de la oficina, con una contraseña que no usa en otro lado.",
+      "explicacion": "Otra medida para el mientras tanto también vale, si achica el peligro: menos personas, un solo equipo, revisar las entradas cada semana. Si la fecha llega y el proveedor no cumplió, no se estira sola: Franco la vuelve a pedir y Beatriz decide de nuevo, ahora con un dato más. «Hasta que el proveedor lo arregle» habría dejado la excepción abierta para siempre."
+    }
+  ]
+}

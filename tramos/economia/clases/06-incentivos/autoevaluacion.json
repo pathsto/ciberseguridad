@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un astillero le paga a una empresa por cada regla que agrega al firewall. Nadie del astillero sabe leer las reglas. ¿Qué conviene prever?",
+      "opciones": [
+        "Que lo que entraba en una regla aparezca repartido en varias",
+        "Que haya menos reglas, porque escribir cada una lleva trabajo",
+        "Que el astillero quede mejor protegido, porque hay más reglas"
+      ],
+      "correcta": 0,
+      "explicacion": "Que aparezcan repartidas. Se paga por regla, y nadie puede comprobar si hacía falta cada una: partir una en cuatro cobra cuatro veces. La segunda mira el trabajo y olvida el pago. La tercera confunde la medida con lo que se quiere: cuatro reglas pueden dejar pasar lo mismo que una. Sirve pagar por algo que se pueda probar desde afuera, por ejemplo qué conexiones quedan cerradas."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Tenés 90 minutos y cuatro casos que se atienden enteros: W, 10 minutos y 5 de daño; X, 20 y 30; Y, 50 y 40; Z, 70 y 280. ¿Qué hace alguien a quien premian por cantidad de casos? ¿Qué hace alguien a quien premian por daño evitado? ¿Qué deja cada uno?",
+      "respuesta_modelo": "Por cantidad: W, X e Y, 80 minutos y 75 de daño evitado. Deja Z, con 280. Por daño: Z y X, 90 minutos y 310. Deja W e Y, con 45.",
+      "explicacion": "Los dos usan casi todo el tiempo. Uno cierra tres casos y deja 280; el otro cierra dos y deja 45. Podés comprobar la segunda jornada sin listar todo: Z y X son los que más evitan por minuto (4 y 1,5) y llenan justo los 90. En los dos casos, lo evitado más lo que queda da 355."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una bodega premia a las áreas donde más gente termina el curso sobre correos falsos. Terminan casi todos. Se sospecha que muchos pasan las pantallas sin leer. ¿Qué segunda medida lo mostraría?",
+      "opciones": [
+        "Cuántas personas terminan el curso antes de la fecha límite",
+        "Cuántas áreas llegaron a que lo terminara todo el mundo",
+        "Cuántas reconocen un correo falso nuevo un mes después"
+      ],
+      "correcta": 2,
+      "explicacion": "Reconocer un correo que no vieron. Quien pasó las pantallas sin leer termina el curso igual, pero no aprende a reconocerlo, y ahí se nota. Las otras dos cuentan otra vez cuánta gente termina, por fecha o por área: pasar sin leer también las mejora."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una mesa de ayuda, el premio por cantidad de casos cerrados empezó en mayo, y nadie lo sabía antes. El registro completo muestra que 9 de cada 10 casos cerrados eran cortos en febrero, en marzo, en abril y también en mayo. ¿Qué se puede afirmar?",
+      "opciones": [
+        "Que el premio hizo que en mayo se eligieran los casos cortos",
+        "Que esa proporción no empezó con el premio, porque ya estaba en febrero",
+        "Que el premio no empuja a nadie, porque en mayo no cambió nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no empezó con el premio. Algo que ya pasaba en febrero no lo puede haber causado una regla que nadie conocía hasta mayo. Hay que buscar otra explicación: quizás casi todos los casos que llegan son cortos. La tercera va demasiado lejos: el premio puede empujar igual, por ejemplo a que siga así aunque lleguen casos más largos. Prever por la medida es útil, pero después hay que mirar las fechas."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una empresa de alquiler de herramientas, a Ventas se la premia por cuentas nuevas de clientes. A Seguridad, por que no haya ni una cuenta falsa. Ventas pide menos controles y Seguridad pide más. Proponé una medida que les sirva a las dos, una forma de quedar bien con ella sin ayudar y algo que la muestre.",
+      "respuesta_modelo": "Las dos comparten una medida: cuentas nuevas que a los 60 días siguen siendo de un cliente real, con un tope acordado de cuentas falsas por mes. La trampa: no anotar una cuenta como falsa. Lo muestra una muestra de cuentas revisada por alguien sin premio.",
+      "explicacion": "Tu medida puede ser otra. Fijate en tres cosas: que a las dos áreas les convenga que mejore, que el número no lo anote quien cobra y que la segunda medida empeore con tu trampa. Si propusiste cero cuentas falsas para las dos, mirá qué conviene entonces: no abrir ninguna cuenta. Un tope acordado, como el del presupuesto de errores, deja lugar para trabajar."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. A Tadeo le quedan dos horas. Puede cerrar cuatro casos que evitan 10 cada uno, o uno solo que evita 300. Le pagan por caso cerrado. ¿Qué le conviene a Tadeo? ¿Cuánto le cuesta esa elección a quien encarga? ¿Quién paga ese costo?",
+      "respuesta_modelo": "A Tadeo le convienen los cuatro casos: cobra por cuatro en lugar de uno. A quien encarga esa elección le cuesta los 300 que habría evitado la mejor alternativa. Recibe 40, así que pierde 260. Lo paga quien encarga, no Tadeo.",
+      "explicacion": "El costo de usar esas dos horas en los cuatro casos es lo que daba la mejor alternativa, 300, como en la clase 2 de este tramo. Lo nuevo es que ese costo no aparece en lo que cobra Tadeo. Mientras decida una persona y pague otra, la regla tiene que acercar las dos cuentas: por ejemplo, que el pago mire el daño y no la cantidad."
+    },
+    {
+      "id": "final-7",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un observatorio cuenta cada semana cuántas actualizaciones tiene pendientes. No hay premio ni castigo, nadie se compara con nadie y el número sirve para pedir ayuda cuando crece. Alguien leyó sobre la ley de Goodhart y pide dejar de contarlas. ¿Qué le contestás?",
+      "opciones": [
+        "Que tiene razón: todo lo que se cuenta deja de servir en poco tiempo",
+        "Que la ley habla de medidas usadas como objetivo, y esta hoy no lo es",
+        "Que conviene premiar a quien tenga menos, para que el número importe"
+      ],
+      "correcta": 1,
+      "explicacion": "Que hoy no es un objetivo. La ley no dice que medir arruine las cosas: dice qué pasa cuando el número se vuelve la meta. La primera la lleva demasiado lejos y deja al observatorio sin saber cuándo pedir ayuda. La tercera crea justo el problema: con un premio convendría, por ejemplo, no anotar algunas pendientes. Si un día se empieza a premiar, hay que volver a hacerse las cuatro preguntas."
+    }
+  ]
+}

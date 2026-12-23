@@ -1,0 +1,137 @@
+{
+  "id": "etica/03",
+  "titulo": "Cuando dos buenas razones chocan",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Encontrar las premisas y la conclusión de un argumento, como en la clase 2 de Pensamiento crítico y argumentación.",
+    "Separar lo que está probado de lo que se supone, como en ese mismo tramo.",
+    "No hace falta otra clase de este tramo: lo que se usa de las dos primeras se recuerda acá."
+  ],
+  "entender": [
+    "Por qué dos personas pueden aceptar los mismos hechos y decidir distinto.",
+    "Qué parte de un desacuerdo se resuelve averiguando algo y qué parte pide elegir."
+  ],
+  "construir": {
+    "que": "Las dos posturas de un caso ficticio, abrir o no una lista de contraseñas robadas para avisar, escritas con el mismo cuidado, y tu decisión en diez líneas.",
+    "comprobar": "Tapá la conclusión y leé solo las razones. Si alguien que decidió lo contrario podría usarlas todas sin cambiar una palabra, falta la que decide. Después hacé de cuenta que es cierto el dato que, según vos, te haría cambiar: si seguís decidiendo lo mismo, no era ese."
+  },
+  "objetivos": [
+    "Separar, en una lista de razones, los hechos que se pueden averiguar de los valores.",
+    "Decir en qué se apoya un valor: el resultado, un deber o un derecho, o el reparto.",
+    "Escribir la mejor versión de una postura que no es la tuya.",
+    "Tomar una decisión y decir qué razón la sostiene, qué se pierde y qué dato la cambiaría."
+  ],
+  "minutos": 265,
+  "bibliografia": [
+    {
+      "ref": "etica-utilitarismo",
+      "grupo": "base",
+      "para_que": "En inglés. Qué es decidir mirando los resultados y la objeción más seria: que unas pocas personas paguen para que ganen muchas. Se lee en la práctica."
+    },
+    {
+      "ref": "etica-deberes",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué algo puede estar mal aunque salga bien, y los problemas de esa respuesta. Se lee en la práctica, solo las partes que indica la consigna."
+    },
+    {
+      "ref": "marco-markkula",
+      "grupo": "base",
+      "para_que": "En inglés. «Six Ethical Lenses»: resultados, derechos y justicia, que son las tres de esta clase, y otras tres que acá no se usan."
+    },
+    {
+      "ref": "datos-robados",
+      "grupo": "profundizar",
+      "para_que": "En inglés, para después de la práctica. Los §§4.2 y 5.1: qué razones dieron investigadores reales para usar contraseñas filtradas y qué les contestan los autores."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Una lista en un foro (8 min)",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Cuidás los sistemas de una cooperativa. En un foro que cualquiera puede leer aparece un archivo: «Correos y contraseñas de 200 socios». Si lo abrís, sabés a quién llamar para avisarle. Y para saberlo tenés que leer datos robados. ¿Lo abrirías? Escribí tu decisión, la razón que más pesa y lo mejor que podría decir alguien que decide lo contrario. Contestá sin buscar nada: vas a volver a esto al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "sin_ia": true,
+      "archivo": "repaso.json"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Qué haría caer esa razón (9 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "En qué se apoya (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-1.json"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La mejor versión de la otra postura (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Sin caricatura (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-2.json"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Decidir y probar la decisión (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "La razón que decide (8 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-3.json"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "¿Abrimos la lista? (145 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El correo abierto de la biblioteca (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Volvé a las frases exactas de cada persona y preguntá qué las haría caer."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "sin_ia": true,
+      "archivo": "autoevaluacion.json"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión, revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

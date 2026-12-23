@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un consorcio usa un agente. La pantalla dice: «El agente quiere actualizar la agenda. ¿Seguimos?». Lo que se va a ejecutar es `cambiar_turno {\"salon\": \"jueves 19 h\", \"accion\": \"cancelar\", \"avisar\": true}`. ¿Qué le falta a la pantalla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un segundo botón, para confirmar dos veces",
+        "El nombre del modelo que lo pidió",
+        "Que se cancela el jueves a las 19 y que sale un aviso"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo que se va a hacer: qué turno, que se cancela y que alguien recibe un aviso. «Actualizar la agenda» es un resumen, y esconde las tres cosas. El error más probable es el primero: confirmar dos veces algo que no se ve es no verlo dos veces. Saber qué modelo fue puede servir en un registro, y no ayuda a decidir sobre este turno."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un registro figura: «20:14:10, se mostraron los 12 renglones del pedido. 20:14:50, respuesta: si. 20:15:02, ejecutada». ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hubo un sí para ese pedido antes de ejecutarlo",
+        "Que la persona no leyó los 12 renglones",
+        "Que la persona estuvo de acuerdo con los 12 renglones"
+      ],
+      "correcta": 0,
+      "explicacion": "Que hubo un sí para ese pedido, y antes. En cuarenta segundos se puede leer o no: el registro no mira a la persona. El error más probable es el tercero, que toma la respuesta como prueba de lo que pensaba. El segundo se equivoca hacia el otro lado y da por probado algo que solo se sospecha. El registro muestra qué se contestó y cuándo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. El agente de una radio barrial hace 30 preguntas por día: 24 son para leer la grilla o cambiar un borrador que ve solo quien lo usa y se puede volver atrás; 6 son para mandar mensajes a los oyentes. Quieren que moleste menos sin perder ningún freno que evite un daño. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cada sí dure todo el día",
+        "Sacar las 24",
+        "Pedir un solo sí a la mañana para los mensajes del día"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacar las 24. Leer no cambia nada, y el borrador vuelve atrás y no le llega a nadie más. Un no ahí no evitaría ningún daño. Los otros dos bajan la cuenta tocando justo las seis que importan: un sí que dura todo el día, o uno dado antes de que exista el mensaje, ya no es para un mensaje concreto. El error más probable es el tercero, porque parece más ordenado."
+    }
+  ]
+}

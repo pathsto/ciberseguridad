@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Hacés `ping` a la impresora de otra oficina y no llega ninguna respuesta en el tiempo que esperaste. ¿Qué se puede afirmar solo con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la impresora no recibió el pedido",
+        "Que en ese tiempo no te llegó una respuesta",
+        "Que la impresora está apagada"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que no te llegó una respuesta a tiempo. Como en la clase 4 de Redes de datos, el silencio es el mismo si se perdió el pedido, si se perdió la respuesta o si el equipo está apagado. El error más probable es elegir la causa más común. Hoy el silencio va a venir de una herramienta que, mientras tanto, pudo haber hecho su trabajo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la base de un club, `carnet` es `INTEGER UNIQUE`. Ya está la fila `Ana, 40`. Un programa hace `INSERT` de `Bruno, 40`. ¿Cómo queda la tabla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con Bruno en lugar de Ana, porque es el último dato",
+        "Con las dos filas, y un aviso para revisarlas",
+        "Con Ana sola, y el programa recibe un error"
+      ],
+      "correcta": 2,
+      "explicacion": "Queda Ana sola. Como en la clase 8 de Datos y bases de datos, `UNIQUE` rechaza la fila que repite un valor: la base no la guarda y contesta con un error. No reemplaza la anterior: para eso hay que pedir otra cosa. Hoy ese error va a querer decir algo bueno: «esto ya estaba»."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa tiene `try: precio = int(leer(\"precio.txt\"))` y después `except Exception: print(\"falta el archivo\")`. El archivo existe y adentro dice `gratis`. ¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "«falta el archivo», aunque el archivo esté",
+        "El error de `int`, porque no es un archivo que falte",
+        "Nada, y `precio` queda en 0"
+      ],
+      "correcta": 0,
+      "explicacion": "Muestra «falta el archivo». `except Exception` atrapa también el `ValueError` de `int(\"gratis\")`, y el texto no lo distingue. En la clase 12 de Datos y bases de datos se atrapaba solo la excepción esperada, para que las otras se vieran. Hoy vas a encontrar un programa que atrapa todo y responde siempre igual, y vas a ver qué le cuesta."
+    }
+  ]
+}

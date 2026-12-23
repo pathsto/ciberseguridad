@@ -1,0 +1,32 @@
+{
+  "original": "b142c24427f4",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A page sells tickets. The price the person sees also travels in a hidden field, and the server charges that number. Someone paid 1 peso for a ticket that costs 9000. What should be changed?",
+      "opciones": [
+        "Encrypt the hidden field, so that nobody can read it or change it",
+        "Reject prices that are not numbers or that are less than 1",
+        "Have the server look up that ticket’s price in its own data"
+      ],
+      "explicacion": "Have the server look it up. It already knows how much each ticket costs, so it does not need to be told. Encrypting the field covers the number, but leaves the server charging what arrives: someone can send the encrypted value of a cheaper ticket. The payment of 1 peso complies with the second rule. The most common mistake is looking for how to protect the data, when the question that comes first is whether it needs to be asked for."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a form, the field `motivo` (reason) has `required`. In the database there is a row with an empty reason. The server checks nothing. What can be stated?",
+      "opciones": [
+        "That a submission with no reason arrived and was saved; what sent it is not known",
+        "That someone wanted to harm the site and used a program to do it",
+        "That this person’s browser does not work properly and has to be updated"
+      ],
+      "explicacion": "Only that it arrived and was saved. `required` is applied by the browser, and the request brings no trace of that page. It could have been sent by a program, an agent, an old version of the page or someone who changed the HTML. The other two options choose one of those stories without any fact that singles it out. To fix it you do not need to know which it was: the rule goes on the server."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A hotel receives a booking: arrival on 20 May 2027, departure on 18 May 2027, two people. Today is 1 May. The server checks that both dates exist and are not past, and that there are between 1 and 4 people. What happens?",
+      "opciones": [
+        "It is rejected, because one of the two dates does not meet its rule",
+        "It is saved: each piece of data complies, and nobody compared the two dates",
+        "It is saved, and that is fine: the order of the dates does not affect the booking"
+      ],
+      "explicacion": "It is saved, and it should not be. Both dates have the right form and neither is past. What makes no sense is the combination: leaving before arriving. A rule per field does not see it, you need one that compares two. The first option assumes that the server notices on its own. It is worth asking, for each pair of data, whether one limits the other."
+    }
+  }
+}

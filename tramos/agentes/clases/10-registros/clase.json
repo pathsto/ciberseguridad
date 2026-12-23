@@ -1,0 +1,136 @@
+{
+  "id": "agentes/10",
+  "titulo": "Registros: lo que el agente dijo y lo que pasó",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con diccionarios, `for` e `if`, como en Resolución de problemas y programación. Escribir en un archivo se muestra acá.",
+    "Saber que una tabla de una base tiene filas y columnas, como en Datos y bases de datos. No hace falta escribir consultas.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Qué es un agente y cómo se decide un permiso se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Qué anota el programa de cada acción y por qué escribe antes y después de ejecutar.",
+    "Qué no tiene que quedar en un registro y cómo taparlo sin romper lo que recibe la herramienta.",
+    "Cómo comparar el mensaje final, el registro y la base, y qué queda sin saber aunque los tres coincidan."
+  ],
+  "construir": {
+    "que": "El registro de un agente en Python: una línea por cada decisión y cada resultado, con los datos reservados tapados. Corre en tu computadora con un fake model, sin clave ni internet.",
+    "comprobar": "Corré un caso que trae un PIN y buscalo en el registro: no tiene que estar, y en la base sí. Después cortá el programa justo cuando guarda una tarea: tiene que quedar una decisión sin resultado. Si solo probás una corrida que sale bien, un registro que se escribe al final parece completo."
+  },
+  "objetivos": [
+    "Escribir un registro con una línea por hecho, que tape los datos reservados sin cambiar lo que reciben la herramienta y el modelo.",
+    "Reconstruir tres corridas comparando el mensaje final, el registro y la base.",
+    "Predecir qué señal deja una línea borrada y comprobarlo en cuatro copias.",
+    "Señalar qué no se puede afirmar con un registro, aunque no se le vean huecos."
+  ],
+  "requiere": [],
+  "minutos": 287,
+  "bibliografia": [
+    {
+      "ref": "owasp-registros",
+      "grupo": "base",
+      "para_que": "En inglés. «Event attributes» y «Data to exclude» son la primera lectura de la práctica: qué anotar de cada hecho y qué no copiar."
+    },
+    {
+      "ref": "owasp-evidencia",
+      "grupo": "base",
+      "para_que": "En inglés. La introducción y las preguntas 1 y 4 son la segunda lectura de la práctica: quién pudo cambiar un registro y si se notaría lo que falta."
+    },
+    {
+      "ref": "otel-herramienta",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Los nombres que propone OpenTelemetry para anotar el uso de una herramienta. Sirve para compararlos con los de la clase; está en desarrollo y puede cambiar."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una imprenta de barrio usa un agente, un programa con un modelo de lenguaje, que puede pedir papel a los proveedores y mandar avisos. El lunes le contesta a Elvira: «Pedí 20 resmas y le avisé a Omar». El jueves no llegó ningún papel y Omar dice que nadie le avisó. ¿Qué tendría que haber quedado anotado el lunes para saber hoy qué pasó? ¿Quién o qué tendría que haberlo escrito, y en qué momento? ¿Quién podría haber cambiado esas anotaciones desde el lunes, y cómo te darías cuenta? ¿Qué dato del pedido no dejarías escrito ahí? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "El papel que no llegó (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una línea por hecho (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué anotar y cuándo (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Lo que no tiene que quedar escrito (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Copiar o tapar (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Comparar tres relatos (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué se puede afirmar (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/10-registros",
+      "verifica": "labs/10-registros/check.sh",
+      "titulo": "El registro que no le cree al relato (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate quién escribió ese dato, en qué momento y quién lo pudo cambiar. Después buscá la corrida o la copia que daría otra cosa.",
+      "titulo": "Las notas para leer el registro (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

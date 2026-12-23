@@ -1,0 +1,32 @@
+{
+  "original": "08fc903c2f03",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. You sign in to a sheet music library’s site with your account. The address of your receipt ends in `/recibos/118`. You change the 118 to 119 and see another person’s receipt. Which change fixes the cause?",
+      "opciones": [
+        "The page no longer showing the number in the address",
+        "The server checking, when it looks up the receipt, that it belongs to your account",
+        "Having to type the password again to see receipts"
+      ],
+      "explicacion": "The server checking whose it is. The most likely mistake is hiding the number: the request can be put together anyway, and whoever receives that address gets in. Asking for the password again confirms who you are, and that was already known. The cause is a question nobody asked: whether that receipt is yours."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Three versions of the route that shows a receipt. All three require being signed in. Which one protects it?",
+      "opciones": [
+        "`WHERE numero = ? AND cuenta_id = ?`, with the account kept in the session",
+        "`WHERE numero = ? AND cuenta_id = ?`, with the account that comes in a hidden field",
+        "`WHERE numero = ?`, with the number checked to be a positive integer"
+      ],
+      "explicacion": "The one that takes the account from the session. The most likely mistake is the one with the hidden field, because the query is identical. What changes is where the value comes from: a hidden field isn’t seen on the screen, but whoever sends the request writes it. Checking that the number is an integer helps with other problems, and 119 meets it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In a community garden’s application, the “Edit” button appears only on your own plots. Someone says: “so nobody can edit another person’s plot”. Which test puts that to the test?",
+      "opciones": [
+        "Going through every screen and confirming the button doesn’t appear on other people’s",
+        "Asking to view someone else’s plot and checking that it answers 404",
+        "Sending the request to edit someone else’s plot and looking at whether it changed in the database"
+      ],
+      "explicacion": "Sending the request and looking at the database. The button belongs to the screen; the server is the one that decides, and it answers requests that came from no button. The most likely mistake is the second: “view” may be well protected and “edit” not, because they’re two routes. And it’s worth looking at the database, as well as the code it answers: what matters is whether something changed."
+    }
+  }
+}

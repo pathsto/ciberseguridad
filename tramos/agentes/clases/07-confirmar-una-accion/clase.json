@@ -1,0 +1,142 @@
+{
+  "id": "agentes/07",
+  "titulo": "Confirmar una acción concreta",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta en Python con diccionarios, `if` y `return`, como en Resolución de problemas y programación.",
+    "Saber que un modelo de lenguaje devuelve texto y que puede escribir algo falso con seguridad, como en Cómo funcionan los modelos de IA.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Qué es un agente y qué decide el programa que lo rodea se explica acá.",
+    "Leer un `SELECT` y un `UPDATE` con `WHERE`, y saber qué es un rol de la base, como en Datos y bases de datos. Lo usan el repaso y una pregunta del final; la práctica no."
+  ],
+  "entender": [
+    "Qué acciones conviene que esperen a una persona y cuáles solo le hacen perder tiempo.",
+    "Por qué un sí sirve para una acción exacta, una sola vez y por un rato.",
+    "Qué muestra que alguien haya dicho que sí, y qué no."
+  ],
+  "construir": {
+    "que": "La pausa de un agente de mesa de ayuda ficticio: un programa en Python que guarda la acción, la muestra, se detiene y la ejecuta solo si la confirmación sirve.",
+    "comprobar": "Corré los cinco casos y contá los avisos que quedan en la base: solo tiene que haber uno en el caso confirmado y uno en el que se usa dos veces. El que muestra el error es el de la hora cambiada: si el programa guarda una marca de «confirmado» en lugar de la acción, el aviso sale con la hora que nadie aceptó. Mirá la base, no el mensaje del agente."
+  },
+  "objetivos": [
+    "Clasificar una acción según si se deshace del todo y a quién le llega, y decidir si espera.",
+    "Escribir la pausa de un agente: guardar la acción exacta, mostrarla, detenerse y retomar.",
+    "Comprobar que una confirmación sea para esa acción, tenga un sí, no haya vencido y no se haya usado.",
+    "Contar cuántas preguntas haría un agente y sacar las que no evitan ningún daño, diciendo qué se deja de ver.",
+    "Distinguir lo que muestra una confirmación registrada de lo que no demuestra."
+  ],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Human-in-the-Loop Controls» y «High-Impact Action Integrity Controls», la primera lectura de la parte 1: qué mostrar, qué guardar y cuándo no ejecutar."
+    },
+    {
+      "ref": "doce-factores-8",
+      "grupo": "base",
+      "para_que": "En inglés. La segunda lectura de la parte 1: cortar el bucle entre que el modelo elige una herramienta y que el programa la ejecuta."
+    },
+    {
+      "ref": "estudio-permisos",
+      "grupo": "base",
+      "para_que": "En inglés. El estudio de la lectura 3, con 113 personas: la tabla 4 trae qué proporción de acciones de más aprobaron, y el §9.6, sus límites."
+    },
+    {
+      "ref": "owasp-exceso",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La medida 6, «Require user approval», y la 7, que propone dejar pasar lo que se revierte fácil y mandar a una persona lo que no."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una feria de artesanos usa un agente para organizarse. Nora la coordina. El agente puede hacer tres cosas: armar un borrador de la lista de puestos, que ve solo Nora; cambiar la hora de apertura en la página de la feria; y mandarles un mensaje a los 60 puesteros. Ayer mostró «¿Les aviso a los puesteros que abrimos a las 9?» y Nora contestó que sí. El programa anotó «Nora confirmó». Veinte minutos después, el agente mandó: «Abrimos a las 11». ¿En cuáles de las tres acciones te parece que tendría que esperar a Nora, y por qué? ¿Para qué servía su sí? ¿Qué tendría que haber anotado el programa para que ese mensaje no saliera? Contestá sin buscar y explicá por qué. Guardala: la vas a revisar al final.",
+      "titulo": "El sí de Nora (10 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué acciones esperan a una persona (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Sigue o espera (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un sí para una sola acción (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Si ese sí todavía sirve (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que un sí no demuestra (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué se mostró y qué se sabe (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/07-confirmar-una-accion",
+      "verifica": "labs/07-confirmar-una-accion/check.sh",
+      "titulo": "Frenar, mostrar y volver (165 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué compara el programa y en qué momento. Después buscá una corrida que la contradiga.",
+      "titulo": "Las notas para cancelar una visita (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un refugio de montaña, el requisito dice: «Quien hace voluntariado no puede cancelar la reserva de otra persona, y se nota porque recibe un 403». Lo prueban en una copia que no usa nadie más, y llega el 403. Pero la reserva, que justo antes del pedido estaba activa, después figura como cancelada. ¿Qué conclusión corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "La aplicación frena la acción: contestó lo que el requisito pedía",
+        "La acción se hizo igual, y el resultado del requisito tenía que mirar también la reserva",
+        "La base tiene un error, porque un 403 quiere decir que no se cambió nada"
+      ],
+      "correcta": 1,
+      "explicacion": "La reserva se canceló. El código de respuesta es lo que la aplicación dice; la fila es lo que hizo. Puede haber cambiado el dato antes de comprobar el permiso. El error más probable es el tercero: un 403 dice que el pedido se rechazó, y no garantiza que nada haya cambiado. Para una acción que cambia algo, el resultado nombra las dos cosas: la respuesta y el dato que sigue igual."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una imprenta, `/turnos/nuevo` muestra el formulario con `GET` y guarda el turno con `POST`. El único requisito para esa ruta dice: «Quien no entró no puede ver el formulario, y se nota porque recibe un 302 a la pantalla de ingreso». Un script dice que la ruta está cubierta. ¿Qué queda sin mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: sin ver el formulario, no hay forma de guardar un turno",
+        "Si el 302 lleva de verdad a la pantalla de ingreso",
+        "Si alguien que no entró puede guardar un turno mandando el `POST`"
+      ],
+      "correcta": 2,
+      "explicacion": "El `POST`. Un programa puede mandarlo sin haber visto la página. El script cuenta que la ruta tiene un requisito, no que haya uno por cada cosa que hace. El error más probable es el primero, confundir la pantalla con la puerta. El segundo ya está dentro del resultado que el requisito pide mirar."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una editorial chica tiene una página que lista todos los contratos. Quien la hizo escribió: «No hace falta un requisito: solo la oficina conoce esa dirección». El código no comprueba nada. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alcanza, mientras la dirección no figure en el README ni en el menú",
+        "Que falta una regla: la página le contesta a cualquiera que la pida",
+        "Que alcanza si todas las personas de la oficina son de confianza"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta una regla. La dirección puede quedar en el historial de un navegador, en un correo o en un registro, y la aplicación no distingue quién la pide. El error más probable es el primero: no anotar una ruta no la cierra, y hace que nadie la revise. El tercero cambia de tema: la oficina puede ser de confianza y el pedido venir de otro lado."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un festival de títeres vende entradas por su sitio. Hay tres amenazas sin frenar: **M**, cualquier cuenta puede entrar como otra persona sabiendo solo su correo; **N**, quien acomoda puede ver qué butaca compró cada quien, y no lo necesita; **O**, el programa de la función se puede bajar sin haber entrado, y es el mismo que se reparte en la puerta. ¿Qué orden se sostiene mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "M, N, O",
+        "N, M, O",
+        "O, M, N"
+      ],
+      "correcta": 0,
+      "explicacion": "M, N, O. Con M, las demás reglas miran a quien no es: abre todo lo que puede hacer cada cuenta, y hace falta solo un correo. N muestra un dato de más a alguien de adentro. O no expone nada: ese papel se reparte. El error más probable es poner N primero, porque ya se sabe quién puede verlo; pero M también deja ver butacas, y además usar las entradas. O llama la atención por ser lo único sin ingreso, y eso solo importa si el dato no es público."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un mercado de trueque de libros tiene tres roles: quien no entró, quien ofrece libros y quien modera. Estas son todas sus rutas. **1.** `GET /libros`: la lista, para cualquiera. **2.** `POST /libros/<n>/editar`: comprueba que el libro sea de quien pide y guarda **todos** los campos que llegan. Uno de los campos es `destacado`, que según las reglas del mercado pone solo quien modera. **3.** `POST /libros/<n>/ocultar`: comprueba que quien pide modere y no anota nada. Escribí un requisito para la 2 y otro para la 3, cada uno por una amenaza distinta que el código **no** frena. Decí cuál va primero y por qué. Después escribí la nota completa si decidieras aceptar el riesgo de la otra.",
+      "respuesta_modelo": "2: «Quien ofrece libros no puede marcar el suyo como destacado, y se nota porque manda ese campo al editar y el libro sigue sin destacar». 3: «Quien modera no puede negar que ocultó un libro, y se nota porque el registro tiene su nombre, el libro y la hora». Primero la 2: la puede hacer cualquiera que ofrezca, con un pedido, y les saca lugar a los demás. Nota para la 3: podría pasar que alguien que modera oculte un libro y no se sepa quién fue; le pasa a quien lo ofreció; no se resuelve ahora porque modera una sola persona, así que se sabe; se revisa cuando sean dos. Vale otro orden con una razón, y otro motivo para aceptar si dice qué lo haría cambiar.",
+      "explicacion": "En la 2 el dato es propio, así que «no puede editar un libro ajeno» ya está frenado: lo que falta es una regla por campo. Es el error más probable. En la 3 el permiso está bien; lo que falta es poder mostrar quién fue. Un requisito como «quien ofrece no puede ocultar» también está frenado. Revisá tus dos resultados con la pregunta de siempre: si la regla faltara, ¿verías otra cosa? Y en la nota, buscá los cuatro datos: qué podría pasar, a quién, por qué no ahora y qué la haría cambiar."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En un cineclub, alguien que no tiene cuenta manda un pedido con el nombre de la tesorera escrito en un campo, y el programa le cree: guarda la acción como si la hubiera hecho ella. ¿Qué pregunta de STRIDE describe **cómo lo logró**?",
+      "tipo": "opcion",
+      "opciones": [
+        "Denial of service: la tesorera se quedó sin poder usar el sitio",
+        "Information disclosure: el pedido dejó ver un dato de la tesorera",
+        "Spoofing: el programa lo tomó por otra persona"
+      ],
+      "correcta": 2,
+      "explicacion": "Spoofing: se hizo pasar por la tesorera, y el programa no lo comprobó. Es de la clase 11 de Introducción a la seguridad. No le mostró ningún dato ni dejó a nadie sin servicio. Que después se guardara algo es otra fila, con su propio requisito. La regla que falta: quién pide se saca de la sesión, no de lo que escribe quien manda el pedido."
+    }
+  ]
+}

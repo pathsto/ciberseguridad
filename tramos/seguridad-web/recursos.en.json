@@ -1,5 +1,5 @@
 {
-  "original": "1f1ac5ac8f86",
+  "original": "a6afae5bfd39",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -8,6 +8,18 @@
     "asvs-owasp": {
       "titulo": "OWASP Application Security Verification Standard (ASVS) 5.0",
       "por_que": "Classes 1, 3 to 5, 7 to 9 and 11 to 16. Read: V8.1 to V8.3, and parts of V1.2, V3.4, V3.5, V5.2 to V5.4, V6.3, V6.4, V7.2 to V7.4, V13.2 to V13.4, V15.1 to V15.3 and V16.2 to V16.5. It is a numbered list of requirements that can be checked; use it to compare with your own list, not to copy it whole."
+    },
+    "proceso-owasp": {
+      "titulo": "Threat Modeling Process",
+      "por_que": "Class 1. Read: “Data Flow Diagrams” and “Trust Levels”. It defines the trust boundary as the place where the level of trust changes, and shows a complete model with the example of a library."
+    },
+    "modelado-owasp-es": {
+      "titulo": "Threat Modeling in practice (OWASP Developer Guide, in Spanish)",
+      "por_que": "Class 1. Read in full. In Spanish: what the model is for, when to redo it and the possible responses to each threat, with advice for doing it as a group. This card opens the Spanish edition."
+    },
+    "flask-rutas": {
+      "titulo": "Quickstart: Routing (Flask)",
+      "por_que": "Class 1. Read: “Routing” and “HTTP Methods”. It explains how a route joins an address to a function, what its variable parts are and which methods it accepts. Link only."
     },
     "validacion-owasp": {
       "titulo": "Input Validation Cheat Sheet",
@@ -19,11 +31,47 @@
     },
     "flask-pruebas": {
       "titulo": "Testing Flask Applications",
-      "por_que": "Classes 2 to 4, 6 to 11, 13, 15 and 16. Read: “Sending Requests with the Test Client”, “Form Data” and “Accessing and Modifying the Session”. It shows how to send requests to the application without opening a port. Its examples use pytest; the practices use unittest. Link only."
+      "por_que": "Classes 1 to 4, 6 to 11, 13, 15 and 16. Read: “Sending Requests with the Test Client”, “Form Data” and “Accessing and Modifying the Session”. It shows how to send requests to the application without opening a port. Its examples use pytest; the practices use unittest. Link only."
+    },
+    "validacion-mdn-es": {
+      "titulo": "Validación de formularios en el lado del cliente",
+      "por_que": "Class 2. Read: what form validation is, the types of client-side validation and the warnings about trusting it. It says that it can be bypassed and that the server has to check anyway. In Spanish."
+    },
+    "validacion-mdn-en": {
+      "titulo": "Client-side form validation",
+      "por_que": "Class 2. Read: the same parts, in English."
+    },
+    "oculto-mdn-es": {
+      "titulo": "<input type=\"hidden\">",
+      "por_que": "Class 2. Read: the field’s value and the note on security. It says that the value can be seen and modified with the browser’s tools. In Spanish, with one part untranslated."
+    },
+    "oculto-mdn-en": {
+      "titulo": "<input type=\"hidden\">",
+      "por_que": "Class 2. Read: the same parts, in English."
+    },
+    "unittest-es": {
+      "titulo": "unittest: Unit testing framework",
+      "por_que": "Class 2. Read: the basic example, organizing test code, subTest and addCleanup. In Spanish, with parts in English. Link only."
+    },
+    "unittest-en": {
+      "titulo": "unittest: Unit testing framework",
+      "por_que": "Class 2. Read: the same parts, in English. Link only."
+    },
+    "fechas-python": {
+      "titulo": "datetime: date.fromisoformat",
+      "por_que": "Class 2. Read: that function. It says which ways of writing a date it accepts and that up to version 3.10 it only accepted YYYY-MM-DD. Link only."
     },
     "idor-owasp": {
       "titulo": "Insecure Direct Object Reference Prevention Cheat Sheet",
       "por_que": "Class 3. Read: “Identifier complexity”, “Verifying access controls” and “Mitigation”. It shows the query limited by account and explains why an identifier that is hard to guess does not replace the permission."
+    },
+    "http-codigos-rfc": {
+      "titulo": "RFC 9110: HTTP Semantics",
+      "por_que": "Class 3. Read: §§15.5.4 and 15.5.5. It defines codes 403 and 404 and allows answering 404 so as not to say that something exists. Link only."
+    },
+    "sqlite-expresiones": {
+      "titulo": "SQL Language Expressions (SQLite)",
+      "por_que": "Class 3. Read: the start of §2, with the table of operators in order. It shows that AND is resolved before OR."
     },
     "acceso-top10": {
       "titulo": "A01:2025 Broken Access Control",
@@ -31,7 +79,7 @@
     },
     "autorizacion-owasp": {
       "titulo": "Authorization Cheat Sheet",
-      "por_que": "Classes 3, 4 and 16. Read: “Deny by Default”, “Validate the Permissions on Every Request” and “Create Unit and Integration Test Cases for Authorization Logic”. It gives the principles behind the permission matrix and its tests."
+      "por_que": "Classes 3, 4 and 16. Read: “Deny by Default”, “Validate the Permissions on Every Request”, “Ensure Lookup IDs are Not Accessible Even When Guessed or Cannot Be Tampered With” and “Create Unit and Integration Test Cases for Authorization Logic”. It gives the principles behind the permission matrix and its tests."
     },
     "autorizacion-owasp-es": {
       "titulo": "Enforce Access Controls (OWASP Developer Guide, in Spanish)",
@@ -43,7 +91,7 @@
     },
     "agente-owasp": {
       "titulo": "AI Agent Security Cheat Sheet",
-      "por_que": "Classes 3, 5, 12 and 15. Read: §§1, 2 and 4. It gives an agent’s tools the least permission and treats its inputs as someone else’s data."
+      "por_que": "Classes 3, 5, 12 and 15. Read: §§1 to 4. It gives an agent’s tools the least permission and treats its inputs as someone else’s data."
     },
     "subtest-python": {
       "titulo": "unittest: Distinguishing test iterations using subtests",
@@ -100,6 +148,30 @@
     "nosniff-mdn": {
       "titulo": "X-Content-Type-Options header",
       "por_que": "Classes 7 and 11. Read in full. It explains what the browser does with the declared type when it receives nosniff."
+    },
+    "marcos-mdn": {
+      "titulo": "Content-Security-Policy: frame-ancestors directive",
+      "por_que": "Class 7. Read in full. It says who can show a page in a frame, that default-src does not replace it and that it does not count in a <meta> tag."
+    },
+    "referrer-mdn": {
+      "titulo": "Referrer-Policy header",
+      "por_que": "Class 7. Read: the values, the effect on the Origin header and the examples. The Spanish version still gives as the default a value that has changed."
+    },
+    "hsts-mdn-es": {
+      "titulo": "Strict-Transport-Security (in Spanish)",
+      "por_que": "Class 7. Read in full. It explains in Spanish what the browser remembers, for how long, and that it ignores the header if it arrives over HTTP."
+    },
+    "hsts-mdn-en": {
+      "titulo": "Strict-Transport-Security header",
+      "por_que": "Class 7. Read in full. It is more complete than the Spanish version: IP addresses, subdomains, expired certificates and how to turn it off."
+    },
+    "hsts-owasp": {
+      "titulo": "HTTP Strict Transport Security Cheat Sheet",
+      "por_que": "Class 7. Read: “Threats” and “Examples”. It proposes a short period to begin with and warns about the consequences of preload."
+    },
+    "flask-api": {
+      "titulo": "API (Flask)",
+      "por_que": "Class 7. Read: after_request in Flask and in Blueprint, and handle_exception. It says which responses each one reaches. Link only."
     },
     "ingreso-owasp": {
       "titulo": "Authentication Cheat Sheet",

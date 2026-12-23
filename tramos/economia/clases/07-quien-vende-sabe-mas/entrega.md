@@ -1,0 +1,29 @@
+# Tus tres pedidos
+
+## Volvé a la clínica (6 min)
+
+Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
+
+- Dije que cada empresa sabía… y la clínica no. Ahora agregaría…
+- A cada una le pedí… ¿Las dos me lo podrían dar igual de fácil? Ahora pediría… y la descartaría si…
+- Una decisión que cambié en la práctica fue… La prueba que la cambió fue… (por ejemplo, una ronda del mercado o una línea de la lista de la red). Si no cambié ninguna, la prueba que la sostuvo fue…
+
+## Presentá tu trabajo (6 min)
+
+Dejá en limpio:
+
+- la tabla de rondas, con las auditorías que quedaron y el último precio;
+- las diez frases, cada una con su lugar y la línea que usaste;
+- las que son solo su palabra, separadas en antes y después de firmar;
+- tus tres pedidos, cada uno con el resultado que descarta al proveedor;
+- tu respuesta al club de remo.
+
+## Informe de verificación (5 min)
+
+- Hice por mi cuenta… Consulté…
+- Comprobé las rondas con… Encontré y corregí…
+- De las tres lecturas, abrí… y reemplacé por el resumen…
+- La predicción que más se alejó del resultado fue… porque…
+- Un pedido que cambié después de hacerme la pregunta de los dos proveedores fue…
+- Aunque el proveedor cumpla con mis tres pedidos, seguiría sin saber…
+- Si recibí ayuda, pedí… Descarté esta sugerencia porque… Comprobé lo que acepté de esta manera… No incluyas conversaciones completas ni datos de personas o proveedores reales.

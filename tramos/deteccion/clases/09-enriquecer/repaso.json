@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un refugio tiene 8 perros y una tabla de vacunas. Luna tiene 3 vacunas anotadas, cinco perros tienen una cada uno y dos no tienen ninguna. Un `LEFT JOIN` empieza por los perros y busca sus vacunas. ¿Cuántas filas da?",
+      "tipo": "opcion",
+      "opciones": [
+        "8",
+        "9",
+        "10"
+      ],
+      "correcta": 2,
+      "explicacion": "Son 10: tres de Luna, cinco de los que tienen una y dos con `NULL`. Contestar 8 es pensar que un `LEFT JOIN` da siempre una fila por cada fila de la izquierda. No es así: conserva a los que no tienen pareja y repite a los que tienen varias. Con las 8 vacunas anotadas también se llega a 8, y es otra cuenta: la de un `INNER JOIN`. Es lo de la clase 4 de Datos y bases de datos. Hoy una alerta que encuentra dos filas también va a salir dos veces."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una alerta del 10 de mayo señala a `10.9.0.4`. Hoy es 20 de mayo y esa dirección es de `pc-diseño`. Según los préstamos, hasta el 15 fue de `pc-ventas`. ¿Qué equipo se agrega a la alerta?",
+      "tipo": "opcion",
+      "opciones": [
+        "`pc-diseño`, que es el que la tiene",
+        "`pc-ventas`, que la tenía el 10",
+        "Los dos, para no perder información"
+      ],
+      "correcta": 1,
+      "explicacion": "`pc-ventas`. Vale el préstamo de la hora del evento, como en la clase 9 de Seguridad de redes y monitoreo. Mirar quién la tiene hoy es rápido y acusa a otro. Poner los dos parece prudente, y deja bajo sospecha a un equipo que los préstamos descartan. Hoy vas a hacer lo mismo con el dueño de un equipo y con el rol de una cuenta."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una panadería estaba previsto: «actualizar la caja, a cargo de `soporte`, de 6:00 a 7:00». Hay dos avisos de `soporte` en la caja, uno a las 6:20 y otro a las 9:40. ¿Qué explica lo previsto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los dos avisos, porque son del mismo equipo y la misma cuenta",
+        "Puede explicar el de las 6:20, y no dice nada del otro",
+        "Ninguno, porque una planilla no es un registro"
+      ],
+      "correcta": 1,
+      "explicacion": "Puede explicar el primero. El segundo es casi tres horas más tarde, y queda por averiguar. La primera opción estira la planilla más allá de su horario. La tercera la descarta de más: es un dato útil, que se compara con lo que muestran los registros. Lo viste en la clase 14 de Seguridad de redes y monitoreo, al cerrar un aviso solo si un registro lo explica entero."
+    }
+  ]
+}

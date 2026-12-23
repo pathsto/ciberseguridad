@@ -1,0 +1,229 @@
+{
+  "id": "desarrollo-web/04",
+  "titulo": "JavaScript: cambiar la página que ya llegó",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir y probar una función corta en Python con listas, `for` e `if`, y leer un error para encontrar la causa, como en el tramo Resolución de problemas y programación.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. La práctica trae las páginas hechas, y la clase recuerda lo que hace falta de HTML."
+  ],
+  "entender": [
+    "Qué cambia un programa en el navegador, y por qué ese cambio se pierde al recargar.",
+    "Por qué lo que escribió una persona se muestra como texto y no como parte de la página."
+  ],
+  "construir": {
+    "que": "El script de una lista de arreglos: un filtro por estado con su aviso y un formulario que agrega una fila, con la tabla de los casos que probaste.",
+    "comprobar": "Probá el filtro con ninguna coincidencia, con una y con todas, y agregá un arreglo que se llame `<b>gotera</b>`. El caso que descubre una prueba incompleta es ese: con «Timbre roto», un script que trata el título como HTML se ve igual que uno que lo trata como texto. Al final, recargá: si esperabas que la fila siguiera, falta revisar qué guarda la página."
+  },
+  "objetivos": [
+    "Comparar un programa corto en Python con el mismo en JavaScript y predecir qué hace una versión con un cambio.",
+    "Completar un filtro que esconde y muestra filas, y comprobarlo con ninguna coincidencia, una y varias.",
+    "Escribir sin guía el script que agrega una fila desde un formulario, sin salir de la página.",
+    "Elegir entre `innerHTML` y `textContent` con una prueba que muestre la diferencia.",
+    "Explicar, con lo observado al recargar, qué cambió en el navegador y qué no quedó guardado."
+  ],
+  "minutos": 293,
+  "bibliografia": [
+    {
+      "ref": "mdn-js-es",
+      "grupo": "base",
+      "para_que": "En español, más vieja que la inglesa. «Variables», «Estructuras de control» y «Funciones»: se leen en la parte 1 de la práctica. Ahí «arreglo» es un array."
+    },
+    {
+      "ref": "mdn-js-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y más al día: «Variables», «Control structures» y «Functions»."
+    },
+    {
+      "ref": "mdn-eventos-es",
+      "grupo": "base",
+      "para_que": "En español. «Uso de addEventListener()» y «Evitar el comportamiento por defecto»: cómo responder a un clic o a un envío. Se lee en la parte 1."
+    },
+    {
+      "ref": "mdn-eventos-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés: «Using addEventListener()» y «Preventing default behavior»."
+    },
+    {
+      "ref": "mdn-textcontent-es",
+      "grupo": "base",
+      "para_que": "En español. «Diferencias con innerHTML»: por qué usar `textContent` cuando lo que se pone es texto."
+    },
+    {
+      "ref": "mdn-textcontent-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés: «Differences from innerHTML»."
+    },
+    {
+      "ref": "mdn-innerhtml-es",
+      "grupo": "base",
+      "para_que": "En español. «Consideración de seguridad»: qué riesgo hay en poner con `innerHTML` algo que escribió otra persona."
+    },
+    {
+      "ref": "mdn-innerhtml-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y más al día: «Security considerations»."
+    },
+    {
+      "ref": "mdn-script-es",
+      "grupo": "base",
+      "para_que": "En español. Qué hace `defer` y por qué importa cuando el programa busca elementos de la página."
+    },
+    {
+      "ref": "mdn-script-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "mdn-dom-en",
+      "grupo": "base",
+      "para_que": "En inglés, sin edición en español. Cómo buscar, crear y ubicar elementos con `querySelector`, `createElement` y `textContent`."
+    },
+    {
+      "ref": "mdn-datos-es",
+      "grupo": "base",
+      "para_que": "En español. Qué son los atributos `data-*` y cómo se leen con `dataset`."
+    },
+    {
+      "ref": "mdn-datos-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "mdn-hidden-en",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hace el navegador con un elemento que tiene `hidden`."
+    },
+    {
+      "ref": "mdn-change-en",
+      "grupo": "base",
+      "para_que": "En inglés. Cuándo ocurre `change` según el campo."
+    },
+    {
+      "ref": "mdn-casilla-es",
+      "grupo": "base",
+      "para_que": "En español. La nota que dice que Firefox puede conservar una casilla marcada al recargar."
+    },
+    {
+      "ref": "mdn-casilla-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "mdn-submit-en",
+      "grupo": "base",
+      "para_que": "En inglés. Cuándo ocurre `submit`, y por qué no ocurre si un campo no pasa la validación."
+    },
+    {
+      "ref": "mdn-consola-es",
+      "grupo": "base",
+      "para_que": "En español. Cómo abrir las herramientas del navegador y para qué sirve la consola."
+    },
+    {
+      "ref": "mdn-herramientas-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "mdn-bfcache-es",
+      "grupo": "profundizar",
+      "para_que": "Por qué al volver con «Atrás» la página puede aparecer como la dejaste, con la fila que al recargar se pierde."
+    },
+    {
+      "ref": "mdn-bfcache-en",
+      "grupo": "profundizar",
+      "para_que": "La misma página, en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. La página de una peluquería muestra los cuarenta turnos de la semana. Arriba hay un selector: al elegir «Solo los de hoy», la lista se achica al instante. Alguien lo prueba con el teléfono sin conexión, con la página ya abierta, y también anda. ¿Quién hizo el trabajo, y qué tuvo que llegar antes para que se pudiera hacer? Segunda parte: en el campo «Nombre» alguien escribió `Teo <el del martes>`. En una lista se lee «Teo <el del martes>» y en otra, hecha por otra persona, se lee solo «Teo». ¿Qué pudo haber hecho distinto cada una? ¿Cuál preferís, y por qué? Contestá sin buscar. Anotá también qué harías para comprobar cada respuesta. Guardala: la vas a revisar al final.",
+      "titulo": "El selector que anda sin conexión (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "De Python a JavaScript (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué hace este renglón (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "La página responde (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué cambió y para quién (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que alguien escribió es texto (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Quedarse en la página y mostrar texto (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/04-filtro-y-fila",
+      "verifica": "labs/04-filtro-y-fila/check.sh",
+      "titulo": "El filtro y la fila nueva (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada frase, separá lo que se vio en la pantalla de la explicación que da. Después buscá una prueba en la que esa explicación haría esperar otra cosa.",
+      "titulo": "La explicación del cambio (16 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

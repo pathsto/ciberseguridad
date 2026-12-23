@@ -1,0 +1,143 @@
+{
+  "id": "economia/03",
+  "titulo": "Solo cuenta lo que la decisión puede cambiar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Sumar, restar y encontrar el número que falta para que dos cuentas den lo mismo, como al comparar costos en la clase 8 de Probabilidad y estadística.",
+    "Calcular cuánto se gasta en promedio cuando algo falla 1 de cada tantas veces, como en la clase 7 de ese tramo. Aparece en el repaso y en una pregunta del final."
+  ],
+  "entender": [
+    "Por qué lo que ya se gastó no sirve para decidir si conviene seguir, y para qué sí sirve recordarlo.",
+    "Por qué un pago futuro puede no contar y algo ya comprado puede contar.",
+    "Por qué sumar a una persona más puede costar nada o un paquete entero, y casi nunca el promedio."
+  ],
+  "construir": {
+    "que": "Una tabla que compara terminar un proyecto con cambiarlo, solo con los montos que dependen de la decisión, el costo de cancelación que dejaría empatadas las dos opciones y la cuenta de sumar a la persona 50 y a la 51.",
+    "comprobar": "Cambiá lo ya gastado de 18 000 a 2000 y a 0: la decisión no se tiene que mover, y la diferencia entre las dos opciones tampoco. Mirá las dos cosas. Una tabla que le suma lo gastado solo a «Terminar» decide igual en los tres casos, pero su diferencia pasa de 19 500 a 3500 y a 1500."
+  },
+  "objetivos": [
+    "Separar en un caso los montos que cambian según lo que se elija de los que no.",
+    "Comprobar que lo ya gastado no se metió en la cuenta, mirando la diferencia entre las opciones.",
+    "Distinguir lo que se pagó por algo de lo que todavía se puede hacer con eso.",
+    "Calcular desde qué monto cambia una decisión y comprobarlo con un número menor y uno mayor.",
+    "Calcular cuánto cuesta agregar o sacar una unidad cuando algo se vende de a paquetes."
+  ],
+  "minutos": 260,
+  "bibliografia": [
+    {
+      "ref": "green-book-2026",
+      "grupo": "base",
+      "para_que": "En inglés. «Sunk costs», un solo párrafo: qué es un costo hundido y qué hay que mirar sobre lo que ya está pago."
+    },
+    {
+      "ref": "costo-hundido-es",
+      "grupo": "base",
+      "para_que": "En español. «Descripción»: el ejemplo de la planta a medio construir, que se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "costo-hundido-en",
+      "grupo": "base",
+      "para_que": "En inglés, sobre el mismo tema. El comienzo y el primer párrafo de «Bygones principle», con otro ejemplo de una fábrica a medio hacer."
+    },
+    {
+      "ref": "costo-marginal-es",
+      "grupo": "base",
+      "para_que": "En español. El comienzo: en qué se diferencia el costo de una unidad más del costo promedio."
+    },
+    {
+      "ref": "costo-marginal-en",
+      "grupo": "base",
+      "para_que": "El comienzo del artículo en inglés, con la misma diferencia."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Ya pusimos 6000 (8 min)",
+      "texto": "Caso ficticio. Una fábrica de pastas encargó un programa para llevar sus pedidos. Ya pagó 6000 y va por la mitad. Terminarlo cuesta 4000 más. Esta semana apareció otro, listo para usar, que hace lo mismo y cuesta 2500. Alguien dice: «No podemos tirar los 6000». ¿Qué harías? ¿Qué números usaste para decidir? Si en lugar de 6000 hubieran pagado 600, ¿contestarías otra cosa? Respondé sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (7 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que ya no cambia",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué cuenta decide (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Viejo no quiere decir hundido",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Los totales del club (8 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Una más no cuesta el promedio",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Cuánto cambia el total (6 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Terminar o cambiar",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota del control de ingreso (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, armá los dos totales con los números que nombra. En las tarjetas, contá cuántas cajas hacen falta antes y después."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una cuenta que mira para adelante (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
