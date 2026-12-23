@@ -1,0 +1,32 @@
+{
+  "original": "53392711a79e",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A sensor in a wine cellar is going to agree on a secret with the main office, which has already published its ML-KEM-768 key. What does the sensor send?",
+      "opciones": [
+        "An encapsulated secret, which opens with the main office's private key",
+        "Its own public key, so that the main office does the same calculation",
+        "A fingerprint of the public key, so that the main office completes it"
+      ],
+      "explicacion": "An encapsulated secret. The sensor uses the main office's public key, gets a new secret and sends that secret encapsulated. The second option describes Diffie–Hellman, where both parties publish. It's the most likely mistake, because both serve the same purpose. A fingerprint is for comparing a key and carries no secret."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A sensor's encapsulated secret reaches the main office with one bit changed. `decapsulate` finishes without an error. Then the sensor's first message arrives, intact and with authenticated encryption. What happens?",
+      "opciones": [
+        "It opens: if there was no error, the secret is the same",
+        "It's rejected: the main office got another secret",
+        "It opens, with a letter changed here or there"
+      ],
+      "explicacion": "It's rejected. With ML-KEM, an altered encapsulated secret gives another secret and no warning: that's implicit rejection. The difference appears when it's used. The first option takes the lack of an error as a check. The last one happens with some ways of encrypting that check nothing; authenticated encryption delivers the text or a rejection. In the reading's table, the row with 1087 bytes does give an error, because the size is wrong."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A program calls `decapsulate` and, if there's no error, paints a green padlock that says “connected to the main office.” Which change fixes it best?",
+      "opciones": [
+        "Using ML-KEM-1024, because its keys and its encapsulated secrets are bigger",
+        "Calling `decapsulate` twice and painting the padlock if it gives the same",
+        "Waiting for an encrypted message to open, and not claiming whom it connected to"
+      ],
+      "explicacion": "Waiting for a message to open shows that both parties have the same secret. And not even that says who is on the other side: that's what the next reading is about. A bigger size doesn't change that an altered encapsulated secret gives no error. Calling it twice with the same data gives the same thing twice, also if it's altered."
+    }
+  }
+}
