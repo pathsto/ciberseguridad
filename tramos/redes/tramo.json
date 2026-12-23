@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "saber_antes": [
     "Administrar una máquina virtual Linux propia: instalar un programa, leer su registro y deshacer un cambio, como en el tramo Arquitectura de computadoras y sistemas operativos.",
-    "Escribir un script de Bash que mire el estado antes de cambiarlo y leer un programa corto en Python."
+    "Escribir un script de Bash que mire el estado antes de cambiarlo y leer un programa corto en Python.",
+    "Ayuda, pero no hace falta: la clase 6 de Introducción a la seguridad, sobre qué protege TLS. La clase 13 recuerda lo mínimo."
   ],
   "entender": [
     "Cómo ubicar en qué punto del recorrido se corta una comunicación y qué observación descarta las otras causas.",
@@ -12,8 +13,8 @@
     "Por qué una red deja pasar o frena un paquete: qué ruta, qué traducción y qué regla lo deciden."
   ],
   "construir": {
-    "que": "Una red chica dentro de una máquina virtual propia, con tres subredes, un router, DHCP, DNS y un servicio HTTPS, armada con scripts y acompañada por una tabla de qué puede hablar con qué.",
-    "comprobar": "Escribí la tabla antes que las reglas. Armá la red en una máquina virtual limpia y probá cada fila desde la subred que corresponde, por IPv4 y por IPv6, también las que tienen que fallar. Compará cada resultado con una captura en el router. Si las reglas filtran solo IPv4, una fila prohibida va a funcionar por IPv6; si probás todo desde el router, no te vas a dar cuenta."
+    "que": "Una red chica dentro de una máquina virtual propia, con tres subredes, un router, DHCP, anuncios de IPv6, DNS y un servicio HTTPS, armada con scripts y acompañada por una tabla de qué puede hablar con qué entre las subredes.",
+    "comprobar": "Escribí la tabla antes que las reglas. Armá la red en una máquina virtual limpia y probá cada fila desde la subred que corresponde, por IPv4 y por IPv6, también las que tienen que fallar. Compará cada resultado con capturas en las dos interfaces del router: un paquete descartado aparece en la de entrada y no en la de salida. Si las reglas filtran solo IPv4, una fila prohibida va a funcionar por IPv6; si probás todo desde el router, no te vas a dar cuenta."
   },
   "objetivo": "Seguir un pedido desde el programa que lo hace hasta el que lo contesta, mostrar con evidencia en qué punto se corta y armar una red chica que deje pasar solo lo previsto.",
   "contenidos": [
@@ -28,13 +29,13 @@
     "Capturas y diagnóstico con tcpdump y Wireshark"
   ],
   "horas": 80,
-  "proyecto": "Una red chica para una organización ficticia, dentro de una máquina virtual propia: una subred para el trabajo, otra para los servicios y otra para invitados, unidas por un router. Tiene que entregar la configuración por DHCP, resolver nombres propios, publicar un servicio HTTPS interno y permitir solo el tráfico previsto, por IPv4 y por IPv6. Todo se arma con scripts en una máquina limpia y no toca redes ajenas. Publicá en un repositorio el plano, la tabla de qué puede hablar con qué, los scripts y un informe de verificación con la evidencia de cada fila, sin claves privadas ni capturas de tráfico personal. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron el tramo y quien mantiene el camino.",
-  "evaluacion_sin_ia": "Práctica en vivo, sin asistencia y en una máquina virtual sin conexión: diagnosticar y reparar una red que tiene más de una falla, y decir antes de cada cambio qué se espera observar. En el oral sin asistencia, leer una captura nueva, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo. El oral incluye preguntas de dos tramos anteriores.",
+  "proyecto": "Una red chica para una organización ficticia, dentro de una máquina virtual propia: una subred para el trabajo, otra para los servicios y otra para invitados, unidas por un router. Tiene que entregar la configuración de IPv4 por DHCP y la de IPv6 con anuncios del router, resolver nombres propios, publicar un servicio HTTPS interno y permitir entre las subredes solo el tráfico previsto, por IPv4 y por IPv6. Todo se arma con scripts en una máquina limpia y no toca redes ajenas. Publicá en un repositorio el plano, la tabla de qué puede hablar con qué entre las subredes, los scripts y un informe de verificación con la evidencia de cada fila, sin claves privadas ni capturas de tráfico personal. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron el tramo y quien mantiene el camino.",
+  "evaluacion_sin_ia": "Práctica en vivo, sin asistencia y en una máquina virtual sin conexión y con las herramientas ya instaladas: diagnosticar y reparar una red que tiene más de una falla, y decir antes de cada cambio qué se espera observar. En el oral sin asistencia, leer una captura nueva, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo. El oral incluye preguntas de dos tramos anteriores.",
   "clases": [
     {
       "numero": 1,
       "titulo": "De un pedido a los bytes que viajan",
-      "practica": "Leer «Encapsulation» en Computer Networks: A Systems Approach en inglés, §1.3.2. Abrir una captura ya guardada del laboratorio, marcar dónde empieza y termina cada cabecera y comprobar con los campos de longitud que no sobra ni falta ningún byte."
+      "practica": "Leer «Encapsulation» en Computer Networks: A Systems Approach en inglés, §1.3.2, y ubicar los campos de longitud de IPv4 en el §3.3.2. Abrir una captura ya guardada del laboratorio, marcar dónde empieza y termina cada cabecera y justificar cada límite con un tamaño fijo o con un campo de longitud. Si al final de una trama corta sobran bytes, decidir si son relleno de Ethernet."
     },
     {
       "numero": 2,
@@ -44,7 +45,7 @@
     {
       "numero": 3,
       "titulo": "La red local: el switch y ARP",
-      "practica": "Consultar en Computer Networks: A Systems Approach en inglés, §§3.2.1 y 3.3.6, cómo aprende un switch y qué pregunta ARP. En la máquina virtual propia, unir tres equipos simulados, predecir a quién le llega cada trama y comprobarlo con tcpdump y la tabla de vecinos."
+      "practica": "Consultar en Computer Networks: A Systems Approach en inglés, §§3.2.1 y 3.3.6, cómo aprende un switch y qué pregunta ARP. En la máquina virtual propia, unir tres equipos simulados, predecir a quién le llega cada trama y comprobarlo con tcpdump, la tabla del switch y la tabla de vecinos de cada equipo."
     },
     {
       "numero": 4,
@@ -54,12 +55,12 @@
     {
       "numero": 5,
       "titulo": "Cuando un paquete no llega: ICMP, TTL y MTU",
-      "practica": "Distinguir en el RFC 792 en inglés «Destination Unreachable» de «Time Exceeded». Provocar en la red propia cuatro fallas, predecir qué equipo avisa y con qué mensaje, y explicar un caso en el que un envío chico pasa y uno grande no."
+      "practica": "Distinguir en el RFC 792 en inglés «Destination Unreachable» de «Time Exceeded». Con un script que provoca cuatro fallas en la red propia (sin ruta, equipo ausente, TTL agotado y paquete mayor que el MTU), predecir qué equipo avisa y con qué mensaje, y explicar por qué un envío chico pasa y uno grande no."
     },
     {
       "numero": 6,
       "titulo": "IPv6 en la misma red",
-      "practica": "Leer en inglés el §4 del RFC 4862 para seguir cómo un equipo arma su dirección. Sumar IPv6 a la red de la clase 4, identificar para qué sirve cada dirección de una interfaz y comprobar qué sigue funcionando si se quita IPv4."
+      "practica": "Leer en inglés el §4 del RFC 4862 para seguir cómo un equipo arma su dirección. Sumar IPv6 a la red de la clase 4, hacer que el router anuncie el prefijo, identificar para qué sirve cada dirección de una interfaz y comprobar qué sigue funcionando si se quita IPv4."
     },
     {
       "numero": 7,
@@ -69,12 +70,12 @@
     {
       "numero": 8,
       "titulo": "TCP: abrir y cerrar una conexión",
-      "practica": "Seguir la apertura y el cierre en Computer Networks: A Systems Approach en inglés, §5.2.3. Capturar en la red propia una conexión aceptada, una rechazada y una que no recibe respuesta, y nombrar qué ve el programa en cada caso y qué estado muestra ss."
+      "practica": "Seguir la apertura y el cierre en Computer Networks: A Systems Approach en inglés, §5.2.3. Capturar en la red propia una conexión aceptada, una rechazada y una sin respuesta porque falta la ruta de vuelta, como en la clase 4, y nombrar qué ve el programa en cada caso y qué estado muestra ss."
     },
     {
       "numero": 9,
       "titulo": "TCP: pérdidas, esperas y ritmo",
-      "practica": "Leer en inglés los §§2 y 5 del RFC 6298 para saber cuándo se vuelve a enviar un segmento. Agregar demora y pérdida a la red propia con netem, predecir cuánto tarda una transferencia chica y una grande y señalar en la captura qué la demoró."
+      "practica": "Leer en inglés los §§2 y 5 del RFC 6298 para saber cuándo se vuelve a enviar un segmento y buscar en la documentación del kernel qué valores usa Linux. Agregar a la red propia, por separado, demora y pérdida con netem y una semilla fija, predecir si cada una pesa más en una transferencia chica o en una grande y señalar en la captura qué la demoró."
     },
     {
       "numero": 10,
@@ -84,7 +85,7 @@
     {
       "numero": 11,
       "titulo": "DNS: del nombre a la dirección",
-      "practica": "Seguir una resolución en Computer Networks: A Systems Approach en inglés, §9.3.1. Con servidores propios y nombres terminados en .test, recorrer la delegación con dig, predecir cuánto dura una respuesta vieja en caché y distinguir un nombre que no existe de un servidor que no contesta."
+      "practica": "Seguir una resolución en Computer Networks: A Systems Approach en inglés, §9.3.1. Con tres servidores BIND propios que un script deja armados (una raíz de prueba, .test y un dominio), recorrer la delegación con dig. Con dnsmasq delante, predecir cuánto dura una respuesta vieja en caché y distinguir un nombre que no existe de un servidor que no contesta."
     },
     {
       "numero": 12,
@@ -94,17 +95,17 @@
     {
       "numero": 13,
       "titulo": "TLS: por qué un cliente acepta o rechaza a un servidor",
-      "practica": "Ubicar en el §2 del RFC 8446 en inglés qué mensajes del handshake viajan cifrados. Crear una autoridad de prueba propia, predecir cómo responde el cliente ante un nombre que no coincide, un certificado vencido y una autoridad desconocida, y comprobarlo sin desactivar la verificación."
+      "practica": "Recordar lo mínimo de TLS (qué cifra, qué queda a la vista y qué une un certificado) y ubicar en el §2 del RFC 9846 en inglés qué mensajes del handshake viajan cifrados. Con una autoridad de prueba propia, creada con un script que se lee antes de correrlo, predecir cómo responde el cliente ante un nombre que no coincide, un certificado vencido y una autoridad desconocida, y comprobarlo sin desactivar la verificación."
     },
     {
       "numero": 14,
       "titulo": "NAT y filtrado con estado",
-      "practica": "Seguir la traducción de direcciones y puertos en el §2.2 del RFC 3022 en inglés. En el router propio, agregar NAT y reglas que acepten solo lo previsto, predecir qué regla decide cada paquete y comprobar que lo que se cierra en IPv4 no quede abierto en IPv6."
+      "practica": "Seguir la traducción de direcciones y puertos en el §2.2 del RFC 3022 en inglés y reconocerla en dos capturas, antes y después del router, con una regla de NAT ya escrita. En el router propio, escribir reglas que acepten solo lo previsto, predecir qué regla decide cada paquete y comprobar que lo que se cierra en IPv4 no quede abierto en IPv6 y que IPv6 siga encontrando a sus vecinos."
     },
     {
       "numero": 15,
       "titulo": "Una red chica que se puede comprobar",
-      "practica": "Usar el §4.1 de la guía SP 800-41 del NIST en inglés para justificar cada regla. Escribir primero qué puede hablar con qué, armar con scripts las tres redes del proyecto y probar cada fila de esa tabla, también las que tienen que fallar."
+      "practica": "Usar el §4.1 de la guía SP 800-41 del NIST en inglés para justificar cada regla. Escribir primero qué puede hablar con qué entre las subredes, armar con scripts las tres redes del proyecto y probar cada fila de esa tabla, también las que tienen que fallar."
     },
     {
       "numero": 16,
@@ -120,7 +121,7 @@
     },
     {
       "numero": 2,
-      "titulo": "Explicar con una captura por qué una conexión falla o se demora",
+      "titulo": "Explicar con una captura, por IPv4 o por IPv6, por qué una conexión falla o se demora",
       "clases": [6, 7, 8, 9]
     },
     {

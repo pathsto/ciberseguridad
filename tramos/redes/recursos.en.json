@@ -1,5 +1,5 @@
 {
-  "original": "401a752ae24c",
+  "original": "fbde58c7f4d3",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -11,11 +11,11 @@
     },
     "sa-switch": {
       "titulo": "Computer Networks: A Systems Approach, §3.2 Switched Ethernet",
-      "por_que": "Classes 3 and 15. Read: §§3.2.1 and 3.2.4, and §3.2.5 up to the header format. Explains how a switch learns where each host is, what it does with an unknown one, and how a VLAN separates networks over the same equipment."
+      "por_que": "Class 3. Read: §§3.2.1 and 3.2.4, and §3.2.5 up to the header format. Explains how a switch learns where each host is, what it does with an unknown one, and how a VLAN separates networks over the same equipment: that last part is only a mention, the stage does not practise VLANs."
     },
     "sa-ip": {
       "titulo": "Computer Networks: A Systems Approach, §3.3 Internet (IP)",
-      "por_que": "Classes 2, 3, 4, 5 and 10. Read: §§3.3.4 to 3.3.8. It is the main source for the first unit: forwarding with the routing table, prefixes and the longest-match rule, ARP, DHCP and ICMP error messages."
+      "por_que": "Classes 1, 2, 3, 4, 5 and 10. Read: §3.3.2, “Packet Format” and “Fragmentation and Reassembly”, and §§3.3.4 to 3.3.8. It is the main source for the first unit: the IPv4 length fields, the MTU, forwarding with the routing table, prefixes and the longest-match rule, ARP, DHCP and ICMP error messages."
     },
     "sa-ipv6": {
       "titulo": "Computer Networks: A Systems Approach, §4.2 IP Version 6",
@@ -23,15 +23,15 @@
     },
     "sa-udp": {
       "titulo": "Computer Networks: A Systems Approach, §5.1 Simple Demultiplexor (UDP)",
-      "por_que": "Class 7. Read: §5.1 up to the checksum. Explains what a port identifies, how the client knows which one to use, and what UDP does not promise."
+      "por_que": "Classes 1 and 7. Read: §5.1 up to the checksum. Gives the header format and explains what a port identifies, how the client knows which one to use, and what UDP does not promise."
     },
     "sa-tcp": {
       "titulo": "Computer Networks: A Systems Approach, §5.2 Reliable Byte Stream (TCP)",
-      "por_que": "Classes 8 and 9. Read: §5.2.3 and the start of §5.2.6. Follows the three opening messages, the closing states and the idea of waiting according to the round-trip time."
+      "por_que": "Classes 1, 8 and 9. Read: §§5.2.2 and 5.2.3 and the start of §5.2.6. Gives the header format, with the field that states its length, and follows the three opening messages, the closing states and the idea of waiting according to the round-trip time."
     },
     "sa-congestion": {
       "titulo": "Computer Networks: A Systems Approach, §6.3 TCP Congestion Control",
-      "por_que": "Class 9. Read: §6.3.1 and the start of §6.3.3. Explains why TCP slows down when it loses a packet and what it does after three duplicate acknowledgements."
+      "por_que": "Class 9. Read: §§6.3.1, 6.3.2 and 6.3.4 and the start of §6.3.3. Explains why TCP starts slowly and slows down when it loses a packet. The rule of three duplicate acknowledgements is the classic one: Linux detects losses by time, with RACK, and its default congestion control is CUBIC."
     },
     "sa-dns": {
       "titulo": "Computer Networks: A Systems Approach, §9.3 Infrastructure Applications",
@@ -43,7 +43,7 @@
     },
     "cnp3-tls": {
       "titulo": "Computer Networking: Principles, Protocols and Practice (3rd edition), Transport Layer Security",
-      "por_que": "Class 13. Read: “The TLS handshake”. Explains why the client sends the server name and where trust in a certificate comes from. The exchange it draws belongs to versions before TLS 1.3: the current order is taken from RFC 8446."
+      "por_que": "Class 13. Read: “The TLS handshake”. Explains why the client sends the server name and where trust in a certificate comes from. The exchange it draws belongs to versions before TLS 1.3: the current order is taken from RFC 9846."
     },
     "ipaddress-es": {
       "titulo": "Introduction to the ipaddress module (in Spanish)",
@@ -87,19 +87,19 @@
     },
     "sockets-es": {
       "titulo": "Socket Programming HOWTO (in Spanish)",
-      "por_que": "Classes 7 and 8. Read: from “Using a Socket” to the end, in the Spanish edition. Explains why one read may return only part of the message and what receiving zero bytes means. It presents HTTP with a single response per connection: class 12 shows that connections are now reused."
+      "por_que": "Class 8. Read: from “Using a Socket” to the end, in the Spanish edition. Covers TCP sockets only. Explains why one read may return only part of the message and what receiving zero bytes means: neither applies to UDP. It presents HTTP with a single response per connection: class 12 shows that connections are now reused."
     },
     "sockets-en": {
       "titulo": "Socket Programming HOWTO",
-      "por_que": "Classes 7 and 8. Read: the example in “Using a Socket”. It is the English edition of the same guide."
+      "por_que": "Class 8. Read: “Using a Socket” up to the first example. It is the English edition of the same guide: it also covers TCP only."
     },
     "tcp-rfc": {
       "titulo": "RFC 9293: Transmission Control Protocol (TCP)",
-      "por_que": "Classes 8 and 16. Read: §3.5.2. States when a host answers with RST, which a program sees as a refused connection. Link only."
+      "por_que": "Classes 8 and 16. Read: §3.5.2. States when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
     },
     "rto-rfc": {
       "titulo": "RFC 6298: Computing TCP's Retransmission Timer",
-      "por_que": "Class 9. Read: §§2 and 5. Gives the calculation for how long TCP waits before repeating a segment and why the wait doubles. Link only."
+      "por_que": "Class 9. Read: §§2 and 5. Gives the calculation for how long TCP waits before repeating a segment and why the wait doubles. It recommends a one-second minimum; the Linux one is 200 ms: the calculation explains the shape of the wait, not the number in the capture. Link only."
     },
     "dhcp-rfc": {
       "titulo": "RFC 2131: Dynamic Host Configuration Protocol",
@@ -115,7 +115,7 @@
     },
     "nombres-de-prueba-rfc": {
       "titulo": "RFC 6761: Special-Use Domain Names",
-      "por_que": "Classes 11 and 15. Read: §6.2. Reserves names ending in .test, which the labs use so they never query other people’s domains. Link only."
+      "por_que": "Classes 11 and 15. Read: §6.2. Reserves names ending in .test, which the labs use so they never query other people’s domains. It recommends that a caching DNS server answer that they do not exist unless configured otherwise. Link only."
     },
     "debian-red-es": {
       "titulo": "Debian Reference, chapter 5: Network setup (in Spanish)",
@@ -127,7 +127,7 @@
     },
     "mdn-http-en": {
       "titulo": "An overview of HTTP",
-      "por_que": "Class 12. Read: from the components to how HTTP relates to connections. It is the English edition of the same page."
+      "por_que": "Class 12. Read: from the components to how HTTP relates to connections. It is the English edition of the same page. It mentions QUIC, which runs over UDP. HTTP/3 uses it: a rule that looks only at TCP does not see it."
     },
     "mdn-mensajes-es": {
       "titulo": "HTTP messages (in Spanish)",
@@ -146,8 +146,8 @@
       "por_que": "Class 12. Read: §2.1 and the rules in §6.3 for knowing where a message ends. Needed to separate two responses that travel over the same connection. Link only."
     },
     "tls-rfc": {
-      "titulo": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
-      "por_que": "Class 13. Read: §2, without its subsections. The diagram marks which messages are encrypted and which are not, and when the certificate is presented. Link only."
+      "titulo": "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3",
+      "por_que": "Class 13. Read: §2, without its subsections. The diagram marks which messages are encrypted and which are not, and when the certificate is presented. Replaces RFC 8446 since July 2026. Link only."
     },
     "identidad-tls-rfc": {
       "titulo": "RFC 9525: Service Identity in TLS",
@@ -163,7 +163,7 @@
     },
     "man-netns": {
       "titulo": "ip-netns(8): network namespace management",
-      "por_que": "Classes 3 to 15. Read: the description and the add, attach and delete commands. A network namespace is a separate copy of the network inside the same machine: it is how the simulated hosts are built."
+      "por_que": "Classes 3 to 6, 8 to 11, 14 and 15. Read: the description and the add, attach and delete commands. A network namespace is a separate copy of the network inside the same machine: it is how the simulated hosts are built. Each one can have its own resolv.conf in /etc/netns/<name>/, without touching the machine’s."
     },
     "man-veth": {
       "titulo": "veth(4): Virtual Ethernet Device",
@@ -171,7 +171,7 @@
     },
     "man-tcpdump": {
       "titulo": "tcpdump(1)",
-      "por_que": "Classes 1, 3 and 8. Read: the -r, -w, -n and -e options and the start of “TCP Packets”. Use it to read a saved capture and understand each field in a TCP line."
+      "por_que": "Classes 1, 3 and 8. Read: the -r, -w, -n, -e, -x and -xx options and the start of “TCP Packets”. Use it to read a saved capture, see its bytes (-xx includes the Ethernet header) and understand each field in a TCP line."
     },
     "man-vecinos": {
       "titulo": "ip-neighbour(8)",
@@ -191,7 +191,7 @@
     },
     "man-netem": {
       "titulo": "tc-netem(8): Network Emulator",
-      "por_que": "Class 9. Read: the description and the delay, loss and rate options. Lets you cause all three on your own network, one at a time."
+      "por_que": "Class 9. Read: the description and the delay, loss, rate and seed options. Lets you cause delay and loss separately, and repeat the same losses with the seed."
     },
     "wireshark-tcp-analisis": {
       "titulo": "Wireshark User’s Guide, §7.5 TCP Analysis",
@@ -199,7 +199,7 @@
     },
     "man-dnsmasq": {
       "titulo": "dnsmasq(8)",
-      "por_que": "Classes 10 and 11. Read: the --no-daemon, --address, --log-dhcp and --dhcp-leasefile options. It is a small DHCP and DNS server for the isolated network."
+      "por_que": "Classes 6, 10, 11 and 15. Read: the --no-daemon, --address, --log-dhcp, --dhcp-leasefile and --enable-ra options, and the IPv6 modes of --dhcp-range. It serves DHCP and advertises the IPv6 prefix on the isolated network; for the host to build its address you have to ask for the slaac mode. It does not delegate zones: use it for forwarding and caching, not as a root."
     },
     "man-dig": {
       "titulo": "dig(1): DNS lookup utility",
@@ -215,7 +215,83 @@
     },
     "man-nft": {
       "titulo": "nft(8)",
-      "por_que": "Classes 14 and 15. Read: chain policy, “Conntrack expressions”, “Reject statement” and “NAT statements”. It is the reference for writing the rules of your own router."
+      "por_que": "Classes 14 and 15. Read: chain policy, “Conntrack expressions”, “Reject statement” and “NAT statements”. It is the reference for writing the rules of your own router. The program is GPL-2.0, but its documentation is CC BY-SA 4.0: it can be adapted."
+    },
+    "sa-ethernet": {
+      "titulo": "Computer Networks: A Systems Approach, §2.6 Multi-Access Networks",
+      "por_que": "Classes 1 and 3. Read: “Frame Format” and “Addresses”, in §2.6.2. States how long the Ethernet header is, what the type field indicates and why a short frame carries padding."
+    },
+    "udp-python-es": {
+      "titulo": "socketserver: UDP server and client example (in Spanish)",
+      "por_que": "Class 7. Read: “socketserver.UDPServer Example”, in the Spanish edition. A short, complete UDP server and client. The client sends without opening a connection."
+    },
+    "udp-python-en": {
+      "titulo": "socketserver: UDPServer Example",
+      "por_que": "Class 7. Read: “socketserver.UDPServer Example”. It is the English edition of the same example."
+    },
+    "mtu-camino-rfc": {
+      "titulo": "RFC 1191: Path MTU Discovery",
+      "por_que": "Class 5. Read: §§3 and 4. Explains what a host does when it is told that a packet does not fit and which value the router puts in that message. Link only."
+    },
+    "icmpv6-rfc": {
+      "titulo": "RFC 4443: Internet Control Message Protocol (ICMPv6) for the IPv6 Specification",
+      "por_que": "Classes 6 and 14. Read: §3.2, “Packet Too Big Message”. In IPv6 the router does not split large packets: it reports them with this message. Link only."
+    },
+    "icmpv6-filtrado-rfc": {
+      "titulo": "RFC 4890: Recommendations for Filtering ICMPv6 Messages in Firewalls",
+      "por_que": "Classes 14 and 15. Read: §§4.3.1 and 4.4.1. States which ICMPv6 messages must not be dropped, in transit and on the router itself. Dropping the neighbour ones cuts off all IPv6. Link only."
+    },
+    "kernel-tcp": {
+      "titulo": "The Linux Kernel documentation: IP Sysctl",
+      "por_que": "Classes 4, 8 and 9. Read: ip_forward, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
+    },
+    "man-bridge": {
+      "titulo": "bridge(8)",
+      "por_que": "Class 3. Read: “bridge fdb” and “bridge fdb show”. Shows the switch table: on which port it learned each address. It is not the neighbour table, which belongs to each host."
+    },
+    "man-dhcpcd": {
+      "titulo": "dhcpcd(8): a DHCP client",
+      "por_que": "Class 10. Read: the description and the --nohook, --oneshot, --ipv4only and --timeout options. It is the DHCP client. By default it writes to resolv.conf: with --nohook resolv.conf it leaves it alone."
+    },
+    "bind-zonas": {
+      "titulo": "BIND 9 Administrator Reference Manual, chapter 3: Configurations and Zone Files",
+      "por_que": "Class 11. Read: §3.2 and the start of §3.3. Shows the configuration of a server that answers only for its own zones and looks nothing up for anyone, and how it differs from a caching one."
+    },
+    "man-req": {
+      "titulo": "openssl-req(1)",
+      "por_que": "Class 13. Read: -x509, -CA, -CAkey, -addext, -days, -not_before and -not_after. Lets you read the script that creates the test authority and its certificates, including the expired one."
+    },
+    "debian-ipv6-es": {
+      "titulo": "The Debian Administrator’s Handbook, §10.6, “IPv6” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 6. Read: the whole section, in the Spanish edition. Explains how a host builds its address from what the router advertises and what temporary addresses are for. Part of it is still in English. It can be adapted with attribution."
+    },
+    "debian-ipv6-en": {
+      "titulo": "The Debian Administrator’s Handbook, §10.6, “IPv6” (Debian 11 edition)",
+      "por_que": "Class 6. Read: the whole section. It is the English edition of the same section."
+    },
+    "debian-dns-es": {
+      "titulo": "The Debian Administrator’s Handbook, §10.7, “Domain Name Servers (DNS)” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 11. Read: the whole section, in the Spanish edition. Gives BIND zones and explains the NS record that delegates. Example 10.13 puts an IP address in an NS record: it has to be a name. Part of it is still in English. It can be adapted with attribution."
+    },
+    "debian-dns-en": {
+      "titulo": "The Debian Administrator’s Handbook, §10.7, “Domain Name Servers (DNS)” (Debian 11 edition)",
+      "por_que": "Class 11. Read: the whole section. It is the English edition of the same section. Example 10.13 has the same mistake."
+    },
+    "debian-dhcp-es": {
+      "titulo": "The Debian Administrator’s Handbook, §10.8, “DHCP” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 10. Read: the whole section, in the Spanish edition. Shows which values a DHCP server supplies besides the address. It uses isc-dhcp-server and the stage uses dnsmasq: read it for the concepts. It can be adapted with attribution."
+    },
+    "debian-dhcp-en": {
+      "titulo": "The Debian Administrator’s Handbook, §10.8, “DHCP” (Debian 11 edition)",
+      "por_que": "Class 10. Read: the whole section. It is the English edition of the same section."
+    },
+    "debian-filtrado-es": {
+      "titulo": "The Debian Administrator’s Handbook, §14.2, “Firewall or Packet Filtering” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 14. Read: the start and §§14.2.1, 14.2.3 and 14.2.4, in the Spanish edition. Explains nftables tables, chains and rules, and why IPv6 does not work without ICMPv6. Part of it is still in English. It can be adapted with attribution."
+    },
+    "debian-filtrado-en": {
+      "titulo": "The Debian Administrator’s Handbook, §14.2, “Firewall or Packet Filtering” (Debian 11 edition)",
+      "por_que": "Class 14. Read: the start and §§14.2.1, 14.2.3 and 14.2.4. It is the English edition of the same section."
     }
   }
 }

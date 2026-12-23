@@ -1,9 +1,10 @@
 {
-  "original": "8a6127995947",
+  "original": "b8b11537cfa0",
   "titulo": "Data networks",
   "saber_antes": [
     "Administer your own Linux virtual machine: install a program, read its log and undo a change, as in the Computer architecture and operating systems stage.",
-    "Write a Bash script that looks at the current state before changing it, and read a short Python program."
+    "Write a Bash script that looks at the current state before changing it, and read a short Python program.",
+    "Helpful but not required: class 6 of Introduction to security, on what TLS protects. Class 13 recalls the minimum."
   ],
   "entender": [
     "How to locate the point on the path where communication breaks, and which observation rules out the other causes.",
@@ -11,8 +12,8 @@
     "Why a network lets a packet through or stops it: which route, which translation and which rule decide."
   ],
   "construir": {
-    "que": "A small network inside your own virtual machine, with three subnets, a router, DHCP, DNS and an HTTPS service, built with scripts and accompanied by a table of what may talk to what.",
-    "comprobar": "Write the table before the rules. Build the network on a clean virtual machine and test each row from the matching subnet, over IPv4 and over IPv6, including the rows that have to fail. Compare each result with a capture on the router. If the rules filter only IPv4, a forbidden row will work over IPv6; if you test everything from the router, you will not notice."
+    "que": "A small network inside your own virtual machine, with three subnets, a router, DHCP, IPv6 advertisements, DNS and an HTTPS service, built with scripts and accompanied by a table of what may talk to what between the subnets.",
+    "comprobar": "Write the table before the rules. Build the network on a clean virtual machine and test each row from the matching subnet, over IPv4 and over IPv6, including the rows that have to fail. Compare each result with captures on both router interfaces: a dropped packet shows up on the incoming one and not on the outgoing one. If the rules filter only IPv4, a forbidden row will work over IPv6; if you test everything from the router, you will not notice."
   },
   "objetivo": "Follow a request from the program that makes it to the one that answers it, show with evidence where it breaks, and build a small network that lets through only what is planned.",
   "contenidos": [
@@ -26,12 +27,12 @@
     "NAT, stateful filtering and segmentation",
     "Captures and diagnosis with tcpdump and Wireshark"
   ],
-  "proyecto": "A small network for a fictional organization, inside your own virtual machine: one subnet for work, another for services and another for guests, joined by a router. It has to supply configuration through DHCP, resolve its own names, publish an internal HTTPS service and allow only the planned traffic, over IPv4 and over IPv6. Everything is built with scripts on a clean machine and does not touch anyone else’s networks. Publish in a repository the network plan, the table of what may talk to what, the scripts and a verification report with the evidence for each row, without private keys or captures of personal traffic. If you got help, state what you asked for, what you discarded and why, and how you checked what you accepted. It is reviewed by two peers who have already passed the stage and by whoever maintains the path.",
-  "evaluacion_sin_ia": "Live practical exam, without assistance and on an offline virtual machine: diagnose and repair a network that has more than one fault, stating before each change what you expect to observe. In the oral exam without assistance, read a new capture, solve part of a randomly chosen challenge with a new instance, explain a decision, predict the effect of a change and check it. The oral exam includes questions from two previous stages.",
+  "proyecto": "A small network for a fictional organization, inside your own virtual machine: one subnet for work, another for services and another for guests, joined by a router. It has to supply the IPv4 configuration through DHCP and the IPv6 configuration through router advertisements, resolve its own names, publish an internal HTTPS service and allow only the planned traffic between the subnets, over IPv4 and over IPv6. Everything is built with scripts on a clean machine and does not touch anyone else’s networks. Publish in a repository the network plan, the table of what may talk to what between the subnets, the scripts and a verification report with the evidence for each row, without private keys or captures of personal traffic. If you got help, state what you asked for, what you discarded and why, and how you checked what you accepted. It is reviewed by two peers who have already passed the stage and by whoever maintains the path.",
+  "evaluacion_sin_ia": "Live practical exam, without assistance and on an offline virtual machine with the tools already installed: diagnose and repair a network that has more than one fault, stating before each change what you expect to observe. In the oral exam without assistance, read a new capture, solve part of a randomly chosen challenge with a new instance, explain a decision, predict the effect of a change and check it. The oral exam includes questions from two previous stages.",
   "clases": {
     "1": {
       "titulo": "From a request to the bytes that travel",
-      "practica": "Read “Encapsulation” in Computer Networks: A Systems Approach, §1.3.2. Open a capture already saved from the lab, mark where each header starts and ends, and use the length fields to check that no byte is missing or left over."
+      "practica": "Read “Encapsulation” in Computer Networks: A Systems Approach, §1.3.2, and locate the IPv4 length fields in §3.3.2. Open a capture already saved from the lab, mark where each header starts and ends, and justify each boundary with a fixed size or a length field. If bytes are left over at the end of a short frame, decide whether they are Ethernet padding."
     },
     "2": {
       "titulo": "IP addresses and prefixes",
@@ -39,7 +40,7 @@
     },
     "3": {
       "titulo": "The local network: the switch and ARP",
-      "practica": "Look up in Computer Networks: A Systems Approach, §§3.2.1 and 3.3.6, how a switch learns and what ARP asks. On your own virtual machine, connect three simulated hosts, predict who receives each frame, and check it with tcpdump and the neighbour table."
+      "practica": "Look up in Computer Networks: A Systems Approach, §§3.2.1 and 3.3.6, how a switch learns and what ARP asks. On your own virtual machine, connect three simulated hosts, predict who receives each frame, and check it with tcpdump, the switch table and each host’s neighbour table."
     },
     "4": {
       "titulo": "From one network to another: the routing table",
@@ -47,11 +48,11 @@
     },
     "5": {
       "titulo": "When a packet does not arrive: ICMP, TTL and MTU",
-      "practica": "Tell “Destination Unreachable” apart from “Time Exceeded” in RFC 792. Cause four failures on your own network, predict which host reports each one and with which message, and explain a case where a small message gets through and a large one does not."
+      "practica": "Tell “Destination Unreachable” apart from “Time Exceeded” in RFC 792. With a script that causes four failures on your own network (no route, absent host, expired TTL and a packet larger than the MTU), predict which device reports each one and with which message, and explain why a small message gets through and a large one does not."
     },
     "6": {
       "titulo": "IPv6 on the same network",
-      "practica": "Read §4 of RFC 4862 to follow how a host builds its address. Add IPv6 to the network from class 4, identify what each address on an interface is for, and check what still works when IPv4 is removed."
+      "practica": "Read §4 of RFC 4862 to follow how a host builds its address. Add IPv6 to the network from class 4, have the router advertise the prefix, identify what each address on an interface is for, and check what still works when IPv4 is removed."
     },
     "7": {
       "titulo": "Ports, sockets and UDP",
@@ -59,11 +60,11 @@
     },
     "8": {
       "titulo": "TCP: opening and closing a connection",
-      "practica": "Follow how a connection opens and closes in Computer Networks: A Systems Approach, §5.2.3. On your own network, capture a connection that is accepted, one that is refused and one that gets no reply, and state what the program sees in each case and which state ss shows."
+      "practica": "Follow how a connection opens and closes in Computer Networks: A Systems Approach, §5.2.3. On your own network, capture a connection that is accepted, one that is refused and one that gets no reply because the return route is missing, as in class 4, and state what the program sees in each case and which state ss shows."
     },
     "9": {
       "titulo": "TCP: losses, waits and pace",
-      "practica": "Read §§2 and 5 of RFC 6298 to learn when a segment is sent again. Add delay and loss to your own network with netem, predict how long a small and a large transfer take, and point out in the capture what slowed them down."
+      "practica": "Read §§2 and 5 of RFC 6298 to learn when a segment is sent again, and look up in the kernel documentation which values Linux uses. On your own network, add delay and loss separately with netem and a fixed seed, predict whether each one weighs more on a small or a large transfer, and point out in the capture what slowed it down."
     },
     "10": {
       "titulo": "How a host gets its configuration: DHCP",
@@ -71,7 +72,7 @@
     },
     "11": {
       "titulo": "DNS: from the name to the address",
-      "practica": "Follow a resolution in Computer Networks: A Systems Approach, §9.3.1. With your own servers and names ending in .test, walk through the delegation with dig, predict how long an old answer stays in the cache, and tell a name that does not exist from a server that does not reply."
+      "practica": "Follow a resolution in Computer Networks: A Systems Approach, §9.3.1. With three BIND servers of your own that a script sets up (a test root, .test and one domain), walk through the delegation with dig. With dnsmasq in front of them, predict how long an old answer stays in the cache, and tell a name that does not exist from a server that does not reply."
     },
     "12": {
       "titulo": "HTTP over a connection",
@@ -79,15 +80,15 @@
     },
     "13": {
       "titulo": "TLS: why a client accepts or rejects a server",
-      "practica": "Locate in §2 of RFC 8446 which handshake messages travel encrypted. Create your own test authority, predict how the client responds to a name that does not match, an expired certificate and an unknown authority, and check it without turning verification off."
+      "practica": "Recall the minimum about TLS (what it encrypts, what stays visible and what a certificate binds together) and locate in §2 of RFC 9846 which handshake messages travel encrypted. With your own test authority, created by a script you read before running it, predict how the client responds to a name that does not match, an expired certificate and an unknown authority, and check it without turning verification off."
     },
     "14": {
       "titulo": "NAT and stateful filtering",
-      "practica": "Follow the translation of addresses and ports in §2.2 of RFC 3022. On your own router, add NAT and rules that accept only what is planned, predict which rule decides each packet, and check that what is closed on IPv4 is not left open on IPv6."
+      "practica": "Follow the translation of addresses and ports in §2.2 of RFC 3022 and recognize it in two captures, before and after the router, with a NAT rule already written. On your own router, write rules that accept only what is planned, predict which rule decides each packet, and check that what is closed on IPv4 is not left open on IPv6 and that IPv6 can still find its neighbours."
     },
     "15": {
       "titulo": "A small network you can check",
-      "practica": "Use §4.1 of NIST SP 800-41 to justify each rule. First write down what may talk to what, then build the three networks of the project with scripts and test every row of that table, including the ones that have to fail."
+      "practica": "Use §4.1 of NIST SP 800-41 to justify each rule. First write down what may talk to what between the subnets, then build the three networks of the project with scripts and test every row of that table, including the ones that have to fail."
     },
     "16": {
       "titulo": "Integrative review",
@@ -99,7 +100,7 @@
       "titulo": "Find out why two networks cannot communicate and repair the path"
     },
     "2": {
-      "titulo": "Use a capture to explain why a connection fails or is slow"
+      "titulo": "Use a capture, over IPv4 or IPv6, to explain why a connection fails or is slow"
     },
     "3": {
       "titulo": "Restore a network service without allowing extra traffic"
