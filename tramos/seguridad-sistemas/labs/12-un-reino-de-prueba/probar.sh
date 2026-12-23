@@ -159,11 +159,11 @@ ver 'Pedido' python3 pedir.py planillas
 ver '' klist
 ver '' kadmin.local modify_principal -allow_tix celia
 ver 'ENTRA' python3 servicio.py planillas
-sleep 30
+sleep 20
 ver 'Pedido' python3 pedir.py boyas
 ver 'ENTRA' python3 servicio.py boyas
 ver 'boyas/' klist
-sleep 40
+sleep 65 # vence al minuto y se toleran 30 segundos
 ver 'No se pudo' python3 pedir.py planillas
 ver 'No se pudo' python3 pedir.py boyas
 ver 'xpired' kvno boyas/faro.example

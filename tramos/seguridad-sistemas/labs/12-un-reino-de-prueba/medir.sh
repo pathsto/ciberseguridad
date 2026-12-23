@@ -35,13 +35,14 @@ bien() { local dijo; dijo=$("$@" 2>&1) || falla "$*: $dijo"; }
 
 # La baja, con tickets que duran poco para poder verlos vencer. Omar es el control: a él nada se le corta.
 como omar; entrar omar; bien probar planillas
-como celia; entrar celia -l 40s; bien probar planillas
-venció=$((SECONDS + 40 + 5 + 3)) # la duración, la tolerancia del reloj y un margen
+como celia; entrar celia -l 30s; bien probar planillas
+inicio=$SECONDS
+venció=$((inicio + 30 + 30 + 3)) # la duración, la tolerancia del reloj y un margen
 administrar 'modify_principal -allow_tix celia'
 anotar baja-planillas-con-el-ticket-que-tenia 'expired' probar planillas
 anotar baja-boyas-con-el-ticket-inicial 'expired|revoked' probar boyas
 KRB5CCNAME=FILE:$reino/trabajo/tickets/nuevo anotar baja-kinit-nuevo 'revoked' entrar celia
-(( SECONDS < venció - 10 )) || falla 'tardó tanto que los tickets pudieron vencer'
+(( SECONDS < inicio + 25 )) || falla 'tardó tanto que los tickets pudieron vencer'
 while (( SECONDS < venció )); do sleep 1; done
 anotar vencido-planillas 'expired' probar planillas
 anotar vencido-boyas 'expired' probar boyas

@@ -29,7 +29,7 @@ cat > trabajo/krb5.conf <<FIN
     dns_canonicalize_hostname = false
     qualify_shortname = ""
     ticket_lifetime = 8h
-    clockskew = 5
+    clockskew = 30
 [realms]
     $reino = {
         kdc = 127.0.0.1:$puerto
