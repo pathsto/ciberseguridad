@@ -7,7 +7,7 @@
       "opciones": [
         "Que el archivo no existe",
         "Nada sobre el archivo: no pudo entrar a mirar",
-        "Que el archivo existe y está protegido"
+        "Que el archivo existe y está protegido con los permisos de root"
       ],
       "correcta": 1,
       "explicacion": "Nada. `[[ -f … ]]` contesta que no tanto si el archivo falta como si no puede llegar a él, y la línea convierte los dos casos en «todo bien». El error más probable es el primero: es lo que dice la pantalla. El tercero también inventa una respuesta. El script tiene que distinguir los dos casos y decir que no pudo, o correr con permiso."
@@ -17,7 +17,7 @@
       "enunciado": "Caso ficticio. El informe de un astillero de canoas dice: 24 filas iguales, ninguna distinta y una sin comprobar, la de las reglas de sudo. Hay que mandar una frase a la dirección. ¿Cuál se sostiene?",
       "tipo": "opcion",
       "opciones": [
-        "«El equipo está como se decidió»",
+        "«El equipo está como se decidió: la revisión no encontró ninguna diferencia»",
         "«El equipo está casi bien: 24 de 25»",
         "«Lo que miramos está como se decidió. Falta mirar quién puede usar sudo»"
       ],
@@ -30,7 +30,7 @@
       "tipo": "opcion",
       "opciones": [
         "Lo que se podía averiguar mirando la cuenta antes de tocarla",
-        "Nada más: la cuenta se puede crear otra vez igual",
+        "Nada más: la cuenta se puede crear otra vez igual, con el mismo nombre",
         "La línea de base, que ya no sirve para comparar"
       ],
       "correcta": 0,

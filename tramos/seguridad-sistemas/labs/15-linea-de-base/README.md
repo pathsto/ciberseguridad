@@ -74,6 +74,7 @@ Son comandos de uso general: cuál hace falta, y si hace falta, lo decidís vos.
 - **`IndentationError` o `SyntaxError`**: hay un error de escritura en `mirar.py`, en el renglón que dice el mensaje. Lo que va adentro de un `for` o de un `if` lleva cuatro espacios más.
 - **«un cambio no se pudo hacer»**: volvé a la snapshot y probá otra vez.
 - **«ya hay cambios hechos y sin contestar»**: encontralos y pedí la respuesta antes de otra ronda.
+- **«dejaste un cambio que no rompía nada»**: volvelo atrás en el equipo, o en la foto con `reparar`, y en `decidido.json`.
 - **Querés empezar un archivo de nuevo**: descomprimí otra vez el laboratorio en otra carpeta y copiá el original.
 
 ## Mantenimiento

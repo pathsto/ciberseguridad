@@ -1,10 +1,10 @@
 {
-  "original": "ec6d5cb7c9f8",
+  "original": "439f791266b2",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. At a cowbell factory, a script stores and compares the rules in `/etc/pam.d/sshd`. So that a change of place doesn’t get in the way, it **sorts the lines alphabetically** before comparing. Someone moves a `sufficient` rule from the end to the start of the file. What does the report say, and is it right?",
       "opciones": [
-        "It says “the same”, and it’s right: the rules are the same ones",
+        "It says “the same”, and it’s right: the rules are the same as before, line by line",
         "It says “the same”, and it’s a mistake: in PAM the order changes who gets in",
         "It says “different”, because the file is no longer the same"
       ],
@@ -23,7 +23,7 @@
       "enunciado": "Fictional case. At a broom factory, the decision says: “Irene can run with sudo only `/home/irene/limpiar.sh`, which deletes temporary files.” The folder and the file belong to Irene. The rule is the same as on the first day, and the review script compares only the rule. What doesn’t that “the same” say?",
       "opciones": [
         "Whether the rule allows more than one command",
-        "Whether Irene knows the password sudo asks for",
+        "Whether Irene knows the password sudo asks for before running the program",
         "What `limpiar.sh` does today: Irene can change what runs as root"
       ],
       "explicacion": "What the file does today. The rule names a path, and Irene can rewrite what’s at that path: anything can then run as root without a single letter of the rule changing. It’s fixed by putting the program in a folder only root writes to, and watched with another row, the one for its permissions. The comparison does answer the first: if the rule is the same, it allows that command and no other. Nobody looks at the second here, but it doesn’t change what the rule gives."
@@ -40,7 +40,7 @@
     "final-5": {
       "enunciado": "Fictional case. At a wicker workshop with Windows, a script compares the **names** of the members of the group that administers the machine. In March the `lautaro` account was deleted and another was created with the same name. In April, the script shows `lautaro` in the group and reports “the same”. What would it have to compare to notice that it isn’t the same account?",
       "opciones": [
-        "The full name shown on each account",
+        "The full name and the description shown on each account in the group",
         "Each member’s SID, which isn’t repeated when a new account is created",
         "The number of members the group has"
       ],

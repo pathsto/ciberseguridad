@@ -1,5 +1,5 @@
 {
-  "original": "9e8c599b2e25",
+  "original": "e0a7ce456f6d",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. At a pencil factory, `sudo journalctl -u mezcladora --since yesterday` shows no messages. Someone writes in the daily report: “The mixer wasn’t used yesterday.” What would you look at first to know whether that sentence holds up?",
@@ -13,7 +13,7 @@
     "rep-2": {
       "enunciado": "Fictional case. At a flour mill, Tobías’s account is closed. Someone tries to log in again with it, the machine rejects it, and they note: “closed”. What’s left to test?",
       "opciones": [
-        "Logging in once more, from a different computer",
+        "Logging in once more, from another computer and another network",
         "That the password it had was a long one",
         "What was already open or handed over before the closure"
       ],
@@ -23,7 +23,7 @@
       "enunciado": "Fictional case. A heritage tram line uses an agent that draws up the trip schedule. Its permission says read and write in `diagramas` (schedules), and read in `sueldos` (salaries). The gate’s log, which is complete, shows that in three months it never opened `sueldos`. Is the permission right?",
       "opciones": [
         "No: it can read something its task doesn’t need",
-        "Yes: the log shows it didn’t abuse it",
+        "Yes: three months of log show that it didn’t abuse it",
         "Yes, because in `sueldos` it can only read"
       ],
       "explicacion": "No. A permission is measured by what it allows, not by what was done. If tomorrow the agent reads a deceptive instruction, `sueldos` is within its reach. The most likely mistake is the second: three months without using it are a reason to remove it, not to leave it."

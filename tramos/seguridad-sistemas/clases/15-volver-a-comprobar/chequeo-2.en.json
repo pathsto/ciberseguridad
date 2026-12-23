@@ -1,19 +1,19 @@
 {
-  "original": "83816d651a99",
+  "original": "656cc86d9de4",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. At an ice factory, a Bash script reviews whether anyone left a file that shouldn’t be there in `/root/pendientes`. It uses this line and runs with an ordinary account, which can’t get into `/root`:\n\n```sh\n[[ -f /root/pendientes/clave.txt ]] && echo 'THERE IS A FILE' || echo 'all fine'\n```\n\nIt shows `all fine`. What’s known?",
       "opciones": [
         "That the file doesn’t exist",
         "Nothing about the file: it couldn’t get in to look",
-        "That the file exists and is protected"
+        "That the file exists and is protected by root’s permissions"
       ],
       "explicacion": "Nothing. `[[ -f … ]]` answers no both when the file is missing and when it can’t get to it, and the line turns both cases into “all fine”. The most likely mistake is the first: it’s what the screen says. The third makes up an answer too. The script has to tell the two cases apart and say it couldn’t, or run with permission."
     },
     "c2-2": {
       "enunciado": "Fictional case. A canoe boatyard’s report says: 24 rows the same, none different and one not checked, the one with the sudo rules. A sentence has to be sent to management. Which one holds up?",
       "opciones": [
-        "“The machine is as decided”",
+        "“The machine is as decided: today’s review didn’t find a single difference in it”",
         "“The machine is almost fine: 24 out of 25”",
         "“What we looked at is as decided. Who can use sudo still has to be looked at”"
       ],
@@ -23,7 +23,7 @@
       "enunciado": "Fictional case. At a mosaic workshop, a script finds an account it wasn’t expecting and deletes it on its own. The next day it notes: “1 difference, repaired.” It was the account of a technician who had started that Monday. Apart from leaving them without access, what was lost?",
       "opciones": [
         "What could be found out by looking at the account before touching it",
-        "Nothing else: the account can be created again just the same",
+        "Nothing else: the account can be created again just the same, with the same name",
         "The baseline, which is no longer any use for comparing"
       ],
       "explicacion": "The evidence. With the account in front of you, you could see how long it had been there, which keys it had and what it was running, and ask. The most likely mistake is the second: a new account with the same name doesn’t bring back the keys or the files. The baseline is still useful. What it lacked was the decision about the technician. That’s why the script looks and a person decides."

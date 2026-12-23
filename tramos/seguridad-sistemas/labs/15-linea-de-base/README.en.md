@@ -1,5 +1,5 @@
 ---
-original: 8ba040e04e46
+original: ddec06014682
 ---
 # A baseline that comes from what was decided
 
@@ -79,6 +79,7 @@ They’re general-purpose commands: which one is needed, and whether one is need
 - **`IndentationError` or `SyntaxError`**: there’s a typing mistake in `mirar.py`, on the line the message says. What goes inside a `for` or an `if` takes four more spaces.
 - **«un cambio no se pudo hacer»** (a change couldn’t be made): go back to the snapshot and try again.
 - **«ya hay cambios hechos y sin contestar»** (there are changes already made and not answered): find them and ask for the answer before another round.
+- **«dejaste un cambio que no rompía nada»** (you left a change that broke nothing): change it back on the machine, or in the photo with `reparar`, and in `decidido.json`.
 - **You want to start a file over**: unpack the lab again in another folder and copy the original.
 
 ## Maintenance

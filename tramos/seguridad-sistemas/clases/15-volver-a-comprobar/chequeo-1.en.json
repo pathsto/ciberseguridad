@@ -1,10 +1,10 @@
 {
-  "original": "ece0f691c06f",
+  "original": "9a87502e8d46",
   "preguntas": {
     "c1-1": {
       "enunciado": "Fictional case. On a saltworks’ machine, nobody ever wrote down how it was supposed to be. Today someone saves the list of accounts there are, to compare it every month. In August an account had been created without permission, and nobody knows. What will January’s comparison show, if nothing else changes?",
       "opciones": [
-        "The August account, because nobody authorized it",
+        "The August account, because nobody authorized it when it was created",
         "The August account, because it’s the newest",
         "No difference: that account is already on the list"
       ],
@@ -23,7 +23,7 @@
       "enunciado": "Fictional case. A row in a sledge factory’s baseline says: “Amparo’s key: check that it’s fine.” What does it need so that someone else, or a program, can check it?",
       "opciones": [
         "How it has to be, for example which fingerprint and with what limits",
-        "The date it was last reviewed",
+        "The date it was last reviewed, and the name of whoever reviewed it then",
         "The name of whoever is going to review it"
       ],
       "explicacion": "How it has to be. “Fine” can’t be compared with anything: two people can look at the same key and answer differently. The date and the name help you know whether the review was done, not what it should have given. Test your rows like this: if someone who doesn’t know the machine can’t say the same or different, the expected value is missing."

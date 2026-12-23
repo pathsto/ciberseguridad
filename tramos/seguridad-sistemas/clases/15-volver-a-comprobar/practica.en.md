@@ -1,5 +1,5 @@
 ---
-original: da133f697c40
+original: 1c54109ae495
 ---
 # A machine you can check again
 
@@ -176,7 +176,7 @@ No notes, no search engine and no AI. You can keep `decisiones.en.md` and the RE
 
 ### Another round (15 min)
 
-Repeat part 5 with new changes, up to `check.sh`. Start a new `trabajo/hallazgos.txt`. Note down what you found without hesitating and what you didn’t.
+If you left a change that broke nothing, change it back on the machine and in `decidido.json`; with the photo, with `reparar`. Then repeat part 5 with new changes, up to `check.sh`. Start a new `trabajo/hallazgos.txt`. Note down what you found without hesitating and what you didn’t.
 
 ### The typewriter museum (20 min)
 

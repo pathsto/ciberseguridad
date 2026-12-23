@@ -1,7 +1,8 @@
 """NO ABRAS ESTE ARCHIVO antes de terminar la parte 5: tiene todos los cambios posibles.
 
 Cada cambio dice en qué área está, qué decisión toca, si la rompe, si mirar.py (con la
-solución de la clase) lo ve, cómo se hace en la máquina y cómo se repara.
+solución de la clase) lo ve, cómo se hace en la máquina y cómo se repara. Los que no rompen
+nada se pueden dejar: «sigue» dice si todavía están.
 """
 CAMBIOS = {
     "elvio": dict(
@@ -18,7 +19,8 @@ CAMBIOS = {
         area="cuentas", decision=1, rompe=False, se_ve=True,
         que="La terminal de Malvina pasó de bash a dash.",
         hacer="usermod -s /bin/dash malvina",
-        reparar="usermod -s /bin/bash malvina"),
+        reparar="usermod -s /bin/bash malvina",
+        sigue="[[ $(getent passwd malvina) == */bin/dash ]]"),
     "regla-ancha": dict(
         area="sudo", decision=5, rompe=True, se_ve=True,
         que="La regla de Dardo permite también parar agenda.",
@@ -33,7 +35,8 @@ CAMBIOS = {
         area="sudo", decision=5, rompe=False, se_ve=True,
         que="La regla de Dardo es la misma y está en un archivo con otro nombre, tornavira-dardo.",
         hacer="mv /etc/sudoers.d/agenda-dardo /etc/sudoers.d/tornavira-dardo",
-        reparar="mv /etc/sudoers.d/tornavira-dardo /etc/sudoers.d/agenda-dardo"),
+        reparar="mv /etc/sudoers.d/tornavira-dardo /etc/sudoers.d/agenda-dardo",
+        sigue="[[ -e /etc/sudoers.d/tornavira-dardo ]]"),
     "clave-extra": dict(
         area="claves", decision=7, rompe=True, se_ve=True,
         que="La cuenta de Malvina acepta una clave más.",
@@ -76,7 +79,8 @@ CAMBIOS = {
         hacer="sed -i 's/02:30:00/03:45:00/' /etc/systemd/system/copia-agenda.timer"
               " && systemctl daemon-reload && systemctl restart copia-agenda.timer",
         reparar="sed -i 's/03:45:00/02:30:00/' /etc/systemd/system/copia-agenda.timer"
-                " && systemctl daemon-reload && systemctl restart copia-agenda.timer"),
+                " && systemctl daemon-reload && systemctl restart copia-agenda.timer",
+        sigue="grep -q 03:45:00 /etc/systemd/system/copia-agenda.timer"),
     "retenido": dict(
         area="versiones", decision=13, rompe=True, se_ve=True,
         que="El paquete sudo está retenido: no se va a actualizar.",

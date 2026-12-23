@@ -171,7 +171,7 @@ Sin apuntes, sin buscador y sin IA. Podés tener a la vista `decisiones.md` y la
 
 ### Otra ronda (15 min)
 
-Repetí la parte 5 con cambios nuevos, hasta `check.sh`. Empezá un `trabajo/hallazgos.txt` nuevo. Anotá qué encontraste sin dudar y qué no.
+Si dejaste un cambio que no rompía nada, volvelo atrás en el equipo y en `decidido.json`; con la foto, con `reparar`. Después repetí la parte 5 con cambios nuevos, hasta `check.sh`. Empezá un `trabajo/hallazgos.txt` nuevo. Anotá qué encontraste sin dudar y qué no.
 
 ### El museo de máquinas de escribir (20 min)
 

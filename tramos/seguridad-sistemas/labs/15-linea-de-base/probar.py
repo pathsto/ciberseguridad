@@ -153,6 +153,18 @@ def main():
             codigo, texto = correr(bueno, "bash", "check.sh", "foto")
             exigir("reparado todo, se cumplen las decisiones", codigo == 0, texto)
 
+        # Otra ronda no empieza sobre un cambio que quedó puesto.
+        import cambiar as otra
+        parches = json.loads((AQUI / "foto/cambios.json").read_text(encoding="utf-8"))
+        guardada = (bueno / "trabajo/foto.json").read_text(encoding="utf-8")
+        for nombre in [n for n, c in CAMBIOS.items() if not c["rompe"]]:
+            datos = json.loads(guardada)
+            otra.aplicar(datos["ve"], parches[nombre])
+            (bueno / "trabajo/foto.json").write_text(json.dumps(datos), encoding="utf-8")
+            codigo, texto = cambiar(bueno)
+            exigir(f"no empieza otra ronda con {nombre} puesto", codigo != 0 and "volvelo atrás" in texto, texto)
+        exigir("cada cambio que no rompe tiene cómo saber si sigue", all(("sigue" in c) == (not c["rompe"]) for c in CAMBIOS.values()))
+
         # Un cambio que no rompe se puede dejar: check foto lo acepta.
         import cambiar as modulo
         import revisar

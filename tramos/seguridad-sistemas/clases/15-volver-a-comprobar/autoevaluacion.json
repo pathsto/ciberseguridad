@@ -5,7 +5,7 @@
       "enunciado": "Caso ficticio. En una fábrica de cencerros, un script guarda y compara las reglas de `/etc/pam.d/sshd`. Para que un cambio de lugar no moleste, **ordena los renglones por el abecedario** antes de comparar. Alguien pasa una regla `sufficient` del final al principio del archivo. ¿Qué dice el informe, y está bien?",
       "tipo": "opcion",
       "opciones": [
-        "Dice «igual», y está bien: las reglas son las mismas",
+        "Dice «igual», y está bien: las reglas son las mismas de antes, renglón por renglón",
         "Dice «igual», y es un error: en PAM el orden cambia quién entra",
         "Dice «distinto», porque el archivo ya no es el mismo"
       ],
@@ -30,7 +30,7 @@
       "tipo": "opcion",
       "opciones": [
         "Si la regla permite más de un comando",
-        "Si Irene sabe la contraseña que le pide sudo",
+        "Si Irene sabe la contraseña que le pide sudo antes de correr el programa",
         "Qué hace hoy `limpiar.sh`: Irene puede cambiar lo que corre como root"
       ],
       "correcta": 2,
@@ -53,7 +53,7 @@
       "enunciado": "Caso ficticio. En un taller de mimbre con Windows, un script compara los **nombres** de los miembros del grupo que administra el equipo. En marzo se borró la cuenta `lautaro` y se creó otra con el mismo nombre. En abril, el script muestra `lautaro` en el grupo e informa «igual». ¿Qué tendría que comparar para notar que no es la misma cuenta?",
       "tipo": "opcion",
       "opciones": [
-        "El nombre completo que figura en cada cuenta",
+        "El nombre completo y la descripción que figuran en cada cuenta del grupo",
         "El SID de cada miembro, que no se repite al crear una cuenta nueva",
         "La cantidad de miembros que tiene el grupo"
       ],

@@ -60,6 +60,16 @@ def orden(texto):
         raise RuntimeError(p.stderr.strip() or f"terminó con {p.returncode}")
 
 
+def quedo_alguno(actual):
+    """Si sigue puesto un cambio de los que no rompen nada. actual es la foto, o None en la máquina."""
+    libres = [n for n, c in CAMBIOS.items() if "sigue" in c]
+    if actual is None:
+        return any(subprocess.run(["bash", "-c", CAMBIOS[n]["sigue"]], capture_output=True).returncode == 0 for n in libres)
+    ve, parches = cargar(actual)["ve"], cargar(AQUI / "foto" / "cambios.json")
+    return any(all(uno in (ve.get(clave) if isinstance(ve.get(clave), list) else (ve.get(clave) or "").splitlines())
+                   for clave, d in parches[n].items() for uno in d["pone"]) for n in libres)
+
+
 def guardar(ruta, salen):
     ruta.write_text(base64.b64encode(json.dumps(salen).encode()).decode() + "\n", encoding="utf-8")
 
@@ -143,6 +153,9 @@ def main():
         sys.exit(__doc__)
     if respuesta.exists() and not mostrada.exists():
         falla("ya hay cambios hechos y sin contestar. Encontralos, escribí trabajo/hallazgos.txt y pedí la respuesta.")
+    if quedo_alguno(actual if foto else None):
+        falla("dejaste un cambio que no rompía nada. Para otra ronda, volvelo atrás en el equipo y en decidido.json: "
+              "así los cambios nuevos parten del mismo lugar.")
     if not foto:
         print("Voy a cambiar cuentas, permisos y servicios de ESTA máquina. Seguí solo si es una máquina")
         print("virtual tuya y le acabás de sacar una snapshot.")

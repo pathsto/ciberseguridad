@@ -81,6 +81,9 @@ for id in $(python3 -Bc 'from cambios import CAMBIOS; print(*CAMBIOS)'); do
     esperado=''; [[ $(dato rompe) == False ]] || esperado=$(dato decision)
     exigir "$id, decisión" "$esperado" "$(python3 -B revisar.py decisiones | sed -n 's/^REVISAR  la decisión \([0-9]*\) .*/\1/p' | paste -sd' ')"
     python3 grabar.py parche /tmp/limpio.json "/tmp/parche-$id.json"
+    if [[ $(dato rompe) == False ]]; then
+        if python3 cambiar.py --semilla 1 > /tmp/otra.txt 2>&1 || ! grep -q 'volvelo atrás' /tmp/otra.txt; then falla "$id puesto, y empezó otra ronda"; fi
+    fi
     bash -euo pipefail -c "$(dato reparar)" > /tmp/reparar.txt 2>&1 || { falla "$id no se pudo reparar"; cat /tmp/reparar.txt; }
     python3 mirar.py > /tmp/cambio.txt || { falla "$id: quedó distinto después de reparar"; cat /tmp/cambio.txt; }
     bash check.sh equipo > /tmp/check.txt || { falla "$id: check después de reparar"; cat /tmp/check.txt; }
