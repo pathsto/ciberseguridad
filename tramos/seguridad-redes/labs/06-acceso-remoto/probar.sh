@@ -54,6 +54,12 @@ grep -v '# 4$' marmol/filtro.nft > sin4.nft
 cuenta '7 de 7' marmol angosto.conf sin4.nft
 
 echo '== los paquetes'
+mkdir trabajo; echo mio > trabajo/notas
+if bash preparar.sh 2> /dev/null; then falla 'pisó trabajo/ con otros archivos'; fi
+[[ $(ls trabajo) == notas ]] || falla 'agregó archivos a una carpeta ajena'
+rm trabajo/notas
+bash preparar.sh > /dev/null || falla 'no aceptó una carpeta vacía'
+rm -r trabajo
 bash preparar.sh > /dev/null
 if bash preparar.sh 2> /dev/null; then falla 'pisó trabajo/'; fi
 if bash check.sh paquetes > salida; then falla 'aceptó respuestas vacías'; fi

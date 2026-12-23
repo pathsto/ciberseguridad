@@ -799,9 +799,9 @@ def comprobar_ssh():
 
 
 def preparar():
-    if TRABAJO.exists():
+    if TRABAJO.exists() and not (TRABAJO.is_dir() and not any(TRABAJO.iterdir())):      # una vacía no pierde nada
         raise Error("ya hay una carpeta trabajo/: si querés empezar de nuevo, cambiale el nombre")
-    TRABAJO.mkdir()
+    TRABAJO.mkdir(exist_ok=True)
     for origen, destino in (("organillos/respuestas-vacias.txt", "paquetes.txt"), ("organillos/filtro.nft", "filtro.nft"),
                             ("organillos/wg0.conf", "wg0.conf"), ("ssh/authorized_keys", "authorized_keys")):
         shutil.copyfile(AQUI / origen, TRABAJO / destino)
