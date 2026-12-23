@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En los préstamos de DHCP de una biblioteca aparece un equipo llamado `impresora-sala`. Su MAC no está en el plano. ¿Qué anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que falta en el plano una impresora, la de la sala",
+        "Que hay un equipo sin anotar que dice llamarse así",
+        "Que entró un intruso que se hace pasar por impresora"
+      ],
+      "correcta": 1,
+      "explicacion": "Que hay un equipo sin anotar, que dice llamarse así. El nombre lo manda el propio equipo al pedir la dirección, y el archivo lo repite. La primera opción lo toma como identificación. La tercera también concluye de más, para el otro lado: nada muestra mala intención. Falta averiguar qué es y de quién, y para eso el nombre sirve como pista de a quién preguntarle."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El plano dice que `reloj` usa la `10.2.0.15`. En los vecinos del router, la `10.2.0.15` dice `FAILED` y la `10.2.0.62` tiene la MAC que el plano le da a `reloj`. ¿Qué es lo más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `reloj` cambió de dirección y el plano quedó viejo",
+        "Que `reloj` se apagó y la `.62` es un equipo nuevo",
+        "Que hay dos equipos nuevos y `reloj` ya no está"
+      ],
+      "correcta": 0,
+      "explicacion": "Que `reloj` cambió de dirección. La MAC es la misma y la IP es otra. La segunda opción compara por IP: ve una que no contesta y otra que no conocía, y cuenta dos novedades donde hay una. No es una certeza, porque una MAC se puede cambiar. Se confirma mirando el aparato."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Alguien copió del plano las ocho direcciones de una red y probó sus puertos. Contestó lo esperado en las ocho. Escribe: «No hay equipos de más». ¿Qué le decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se sostiene: probó la red y no apareció nada raro",
+        "Que se sostiene si repite la prueba otro día y da igual",
+        "Que no se sostiene: solo probó lo que ya estaba anotado"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sostiene. Un noveno equipo no podía aparecer, porque su dirección no estaba en la lista de pruebas. Repetirlo otro día repite el mismo hueco. Para buscar lo que falta en el plano hace falta una fuente que no salga del plano: los préstamos de DHCP, los vecinos del router, los puertos del switch."
+    }
+  ]
+}

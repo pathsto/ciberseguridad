@@ -1,0 +1,169 @@
+{
+  "id": "seguridad-redes/01",
+  "titulo": "Qué hay en la red y qué hace falta",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decir qué identifica un puerto y en qué se diferencian TCP y UDP, como en la clase 7 del tramo Redes de datos.",
+    "Leer una dirección IPv4 con su prefijo y decir si dos equipos están en la misma subred, como en la clase 2 de Redes de datos.",
+    "Moverte entre carpetas y correr un comando en una terminal, como en el tramo Arquitectura de computadoras y sistemas operativos.",
+    "Qué son un préstamo de DHCP y la tabla de vecinos se recuerda en la segunda lectura. No hace falta otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué cada fuente muestra una parte de la red, y por qué que algo no aparezca en una no prueba que no exista.",
+    "Por qué un servicio que no hace falta se apaga antes de pensar en una regla, y qué hay que averiguar antes de apagarlo."
+  ],
+  "construir": {
+    "que": "El inventario de una red inventada: catorce servicios con su alcance, las tareas que los usan y su dueño, más el equipo que nadie anotó y el servicio expuesto que nadie usa, con los dos archivos que muestran cada uno.",
+    "comprobar": "Antes de mirar los intentos de conexión, anotá qué esperás de cada servicio. Después corré el verificador, que compara tu inventario con los archivos, y repetilo con una red nueva. Si solo comparás las direcciones IP con el plano, vas a contar como desconocido un equipo que sí está anotado."
+  },
+  "objetivos": [
+    "Decir, a partir de `ss`, qué servicios de un equipo se alcanzan desde afuera y cuáles solo desde el propio equipo.",
+    "Encontrar un equipo que falta en el plano cruzando dos fuentes, y distinguirlo de uno que cambió de dirección.",
+    "Armar un inventario con equipo, servicio, quién lo usa y dueño, y comprobarlo contra los archivos.",
+    "Decidir qué hacer con un servicio que nadie usa: qué preguntar, cómo apagarlo, cómo comprobarlo y cómo volver atrás."
+  ],
+  "requiere": [
+    "redes/07",
+    "arquitectura-so/11"
+  ],
+  "minutos": 257,
+  "bibliografia": [
+    {
+      "ref": "ss-inventario",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `-l`, `-t`, `-u`, `-n` y `-p`, que se leen en la parte 1. No explica el asterisco ni cuándo queda vacía la columna del programa."
+    },
+    {
+      "ref": "ip-manual",
+      "grupo": "base",
+      "para_que": "En inglés. Qué significan `0.0.0.0` y `127.0.0.1` cuando un programa elige dónde escuchar."
+    },
+    {
+      "ref": "vecinos-manual",
+      "grupo": "base",
+      "para_que": "En inglés. Los estados de un vecino, para leer `vecinos.txt`: `REACHABLE`, `STALE` y `FAILED`."
+    },
+    {
+      "ref": "dnsmasq-manual",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `--dhcp-leasefile` y `--dhcp-ignore-names`: dónde quedan los préstamos y que el nombre lo da cada equipo."
+    },
+    {
+      "ref": "nist-servidor",
+      "grupo": "base",
+      "para_que": "En inglés. El §4.2.1: por qué se quita o se deshabilita lo que no hace falta, y cuál de las dos cosas conviene."
+    },
+    {
+      "ref": "ncsc-movimiento-lateral",
+      "grupo": "base",
+      "para_que": "En inglés. El punto 7: mantener al día una lista de los equipos que pueden conectarse a la red."
+    },
+    {
+      "ref": "systemctl-manual",
+      "grupo": "base",
+      "para_que": "En inglés. `disable` y `--now`, y el aviso de que otra unidad puede volver a activar un servicio."
+    },
+    {
+      "ref": "nc-manual",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `-n`, `-v`, `-z` y `-w`, con las que se hicieron los intentos."
+    },
+    {
+      "ref": "csf-inventario",
+      "grupo": "profundizar",
+      "para_que": "En español, con original en inglés. La categoría ID.AM: qué inventarios espera el NIST de una organización, además del de equipos y servicios."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una imprenta de partituras tiene una lista con sus seis equipos y sus direcciones. Alguien los probó de a uno desde la oficina, que está en otra red, y anotó: «Los seis contestan lo que tienen que contestar. La red está bajo control». Una semana después aparece, en el servidor donde se guardan las partituras, un programa que espera conexiones y que nadie recuerda haber pedido. La primera idea es bloquearlo en el router. ¿Qué te dice la prueba de los seis equipos y qué no? ¿Dónde buscarías un séptimo? Con el programa, ¿qué harías primero y qué averiguarías antes? ¿Qué equipos podrían seguir llegando a él después de bloquearlo en el router? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "La lista de la imprenta (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Quién puede llegar a cada servicio (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Local o de la red (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "El equipo que nadie anotó (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué prueba cada fuente (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que sobra se apaga (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Apagar, limitar o preguntar (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/01-inventario",
+      "verifica": "labs/01-inventario/check.sh",
+      "titulo": "El inventario del criadero (150 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá el renglón del que sale y preguntate qué vio esa fuente y desde dónde. Un silencio, un nombre o un casillero vacío pueden tener más de una causa.",
+      "titulo": "Las notas del club de planeadores (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# En balanza, 3 de diciembre de 2026, 09:17: sudo ss -ltunp
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+tcp   LISTEN 0      5      192.168.60.30:5000      0.0.0.0:*    users:(("python3",pid=733,fd=3))
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=671,fd=6))
+tcp   LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=671,fd=7))

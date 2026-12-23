@@ -1,0 +1,32 @@
+{
+  "original": "15ece4734036",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The DHCP leases of a library show a host called `impresora-sala` (reading room printer). Its MAC isn’t on the plan. What do you note?",
+      "opciones": [
+        "That the plan is missing a printer, the one in the reading room",
+        "That there’s a host not on the plan that says that’s its name",
+        "That an intruder got in and is posing as a printer"
+      ],
+      "explicacion": "That there’s a host not on the plan, which says that’s its name. The host itself sends the name when it asks for the address, and the file repeats it. The first option takes it as identification. The third also concludes too much, in the other direction: nothing shows bad intent. You still have to find out what it is and whose it is, and for that the name is a clue about who to ask."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The plan says `reloj` (clock) uses `10.2.0.15`. Among the router’s neighbours, `10.2.0.15` says `FAILED` and `10.2.0.62` has the MAC that the plan gives for `reloj`. What is most likely?",
+      "opciones": [
+        "That `reloj` changed address and the plan is out of date",
+        "That `reloj` was turned off and `.62` is a new host",
+        "That there are two new hosts and `reloj` is gone"
+      ],
+      "explicacion": "That `reloj` changed address. The MAC is the same and the IP is different. The second option compares by IP: it sees one that doesn’t answer and another it didn’t know, and counts two changes where there’s one. It isn’t certain, because a MAC can be changed. You confirm it by looking at the device."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Someone copied a network’s eight addresses from the plan and tried their ports. All eight answered as expected. They write: “There are no extra hosts”. What do you tell them?",
+      "opciones": [
+        "That it holds up: they tested the network and nothing odd appeared",
+        "That it holds up if they repeat the test another day and get the same",
+        "That it doesn’t hold up: they only tested what was already written down"
+      ],
+      "explicacion": "It doesn’t hold up. A ninth host couldn’t appear, because its address wasn’t on the list of tests. Repeating it another day repeats the same gap. To look for what’s missing from the plan you need a source that doesn’t come from the plan: the DHCP leases, the router’s neighbours, the switch’s ports."
+    }
+  }
+}
