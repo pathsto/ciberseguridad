@@ -76,9 +76,9 @@ Rocío Vera  43              9
 Tomás Luna  33              5
 ```
 
-**El límite es 2:** 180 minutos dividido por 90. Coincide con el del libro por casualidad, porque los tiempos son otros. Poner 1 también entra en las 3 horas, pero con estas reglas no se puede cumplir: el 26 de noviembre de día sonaron dos asuntos distintos, de «muchas lecturas» y de «permiso nuevo», y las dos reglas tienen que seguir interrumpiendo por C19 y C44.
+**El límite es 2:** 180 minutos dividido por 90. Coincide con el del libro por casualidad, porque los tiempos son otros. Un límite de 1 sería más cómodo, pero con estas reglas no se puede cumplir: el 26 de noviembre de día sonaron dos asuntos distintos, de «muchas lecturas» y de «permiso nuevo», y las dos reglas tienen que seguir interrumpiendo por C19 y C44.
 
-Pasaron el límite **14 turnos de 56**, y el promedio es justo 2:
+Contando interrupciones, pasaron el límite **14 turnos de 56**, y el promedio es justo 2. Contando casos serían 3: la noche del 11, la del 24 y el día 26. En los otros 11, lo que sobra repite una causa:
 
 ```text
 $ python3 guardia.py consultar "SELECT dia, turno, persona, interrupciones, repetidas, sin_accion FROM por_turno WHERE interrupciones > 2 ORDER BY interrupciones DESC, dia"

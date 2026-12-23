@@ -1,5 +1,5 @@
 ---
-original: 7ae749a88bac
+original: cda849297e6b
 ---
 # Attention runs out too (8 min)
 
@@ -13,7 +13,7 @@ In other words, a useless alert takes attention away from another one.
 
 The same chapter does a calculation. It uses *incident* for a set of events and alerts with **the same cause**. In its experience, dealing with one takes 6 hours on average, counting the fix and what gets written afterwards. At most two fit in a 12-hour shift.
 
-That 2 belongs to one company, with its own times and people. What works for anyone is the calculation: **time that can be spent during the shift, divided by what a case takes**. In this class, a **case** gathers the alerts that have the same cause.
+That 2 belongs to one company, with its own times and people. What works for anyone is the calculation: **time that can be spent during the shift, divided by what a case takes**. In this class, a **case** gathers the alerts that have the same cause. The limit comes out in cases, and in this class it’s compared with interruptions: every alert that goes off cuts into work or sleep, even if it repeats a cause. It’s stricter on purpose. If each case goes off only once, both counts give the same.
 
 ## A solved case
 
@@ -44,7 +44,7 @@ A 0 is good news. Google’s chapter expects at least half the days to bring non
 
 ## What the limit doesn’t fix
 
-A limit looks after whoever responds, and doesn’t replace missing people. With two people on call at a time and week-long shifts, the book works out that covering day and night from a single place takes at least eight. A place with three people can lower its interruptions and still need rest, replacements or fewer hours covered. It’s better to say so, and not to present the limit as the whole solution.
+A limit looks after whoever responds, and doesn’t replace missing people. With two people on call at a time, week-long shifts and each person on call one week a month, the book works out that covering day and night from a single place takes at least eight. A place with three people can lower its interruptions and still need rest, replacements or fewer hours covered. It’s better to say so, and not to present the limit as the whole solution.
 
 Before the check, cover the text and say what you count for each shift and why the average isn’t enough.
 

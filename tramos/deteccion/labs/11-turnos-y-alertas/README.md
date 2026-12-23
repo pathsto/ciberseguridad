@@ -58,7 +58,7 @@ En `nano`, Ctrl-O y Enter guardan, y Ctrl-X sale. `bash check.sh`, sin nada más
 - **«SQLite no pudo correr la consulta»**: el final del mensaje dice cerca de qué palabra. Suele ser una coma o un paréntesis.
 - **«no es una de las ocho reglas»**: en `decisiones.csv`, dejá los nombres como estaban. Si el motivo tiene una coma sin comillas, el renglón se corre: fijate también en el responsable y la fecha.
 - **«quedan 3 interrupciones»**: corré `python3 guardia.py mostrar datos/alertas.csv` con las horas de ese turno, y mirá qué reglas siguen sonando.
-- **Con un límite de 1 no hay manera**: es cierto. El 26 de noviembre de día hubo dos asuntos distintos de dos reglas que tienen que seguir interrumpiendo para no perder un caso real. El límite que sale de la cuenta es otro.
+- **«todavía sobra tiempo para otro caso»**: el límite es el número más grande que entra en las 3 horas, no uno que entre.
 
 ## Mantenimiento
 

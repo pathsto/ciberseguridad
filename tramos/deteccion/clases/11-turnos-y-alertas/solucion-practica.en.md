@@ -1,5 +1,5 @@
 ---
-original: bcde462c0361
+original: 324ae6d2b2db
 ---
 # Reference solution
 
@@ -79,9 +79,9 @@ Rocío Vera  43              9
 Tomás Luna  33              5
 ```
 
-**The limit is 2:** 180 minutes divided by 90. It matches the book’s by chance, because the times are different. Setting 1 also fits in the 3 hours, but with these rules it can’t be met: during the day on 26 November two different matters went off, from “muchas lecturas” and “permiso nuevo”, and both rules have to keep interrupting because of C19 and C44.
+**The limit is 2:** 180 minutes divided by 90. It matches the book’s by chance, because the times are different. A limit of 1 would be more comfortable, but with these rules it can’t be met: during the day on 26 November two different matters went off, from “muchas lecturas” and “permiso nuevo”, and both rules have to keep interrupting because of C19 and C44.
 
-**14 of the 56 shifts** went over the limit, and the average is exactly 2:
+Counting interruptions, **14 of the 56 shifts** went over the limit, and the average is exactly 2. Counting cases it would be 3: the night of the 11th, the night of the 24th and the day of the 26th. In the other 11, what’s surplus repeats a cause:
 
 ```text
 $ python3 guardia.py consultar "SELECT dia, turno, persona, interrupciones, repetidas, sin_accion FROM por_turno WHERE interrupciones > 2 ORDER BY interrupciones DESC, dia"

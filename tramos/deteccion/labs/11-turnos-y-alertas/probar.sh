@@ -116,7 +116,7 @@ rechaza limite 'sin número' 'falta el número'
 echo 3 > $l; rechaza limite 'tres casos en tres horas' 'no entran en las 3 horas'
 echo 0 > $l; rechaza limite 'nadie interrumpe' 'con 0 no se puede'
 echo '2 por turno' > $l; rechaza limite 'con palabras' 'un número entero y nada más'
-echo 1 > $l; acepta limite 'un límite más estricto'
+echo 1 > $l; rechaza limite 'menos de lo que entra' 'sobra tiempo para otro caso'
 printf '# comentario\n\n2\n' > $l; acepta limite 'la solución'
 
 echo '== parte 5: las decisiones'
@@ -181,7 +181,7 @@ nod 's/^\(cinco.*\)Tomás Luna/\1Beto/' 'otra persona' 'el responsable tiene que
 nod 's/^\(cinco.*\)2026-12-29/\12026-11-29/' 'una fecha que ya pasó' 'tiene que ser después de hoy'
 nod 's/^\(cinco.*\)2026-12-29/\1pronto/' 'sin fecha' 'escribí la fecha de revisión'
 cp decisiones $d
-echo 1 > $l; rechaza decisiones 'un límite que no se puede cumplir' 'el límite es 1'
+echo 1 > $l; rechaza decisiones 'un límite más bajo que el que entra' 'sobra tiempo para otro caso'
 echo 2 > $l
 bash check.sh
 

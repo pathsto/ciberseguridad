@@ -138,6 +138,8 @@ def revisar_limite():
         raise Aviso("limite.txt: con 0 no se puede interrumpir a nadie, tampoco por un problema real.")
     if limite * MINUTOS_POR_CASO > MINUTOS_POR_TURNO:
         raise Aviso(f"limite.txt: {limite} casos de {MINUTOS_POR_CASO} minutos no entran en las 3 horas acordadas.")
+    if (limite + 1) * MINUTOS_POR_CASO <= MINUTOS_POR_TURNO:
+        raise Aviso(f"limite.txt: con {limite} todavía sobra tiempo para otro caso. Se pide cuántas entran como mucho.")
     print(f"Límite: {limite} por turno entra en las 3 horas acordadas.")
 
 

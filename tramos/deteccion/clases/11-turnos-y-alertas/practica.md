@@ -133,7 +133,7 @@ Sin Linux ni macOS: en la **salida B** está la consulta. Escribí en papel las 
    bash check.sh limite
    ```
 
-4. ¿Cuántos turnos pasaron ese límite? Listalos, cambiando el 0 por tu número:
+4. ¿Cuántos turnos pasaron ese límite, contando interrupciones y no casos? Listalos, cambiando el 0 por tu número:
 
    ```sh
    python3 guardia.py consultar "SELECT dia, turno, persona, interrupciones, repetidas, sin_accion FROM por_turno WHERE interrupciones > 0 ORDER BY interrupciones DESC, dia"
@@ -222,7 +222,7 @@ Sin Linux ni macOS: **salidas A, D y E**.
 
 Las dos vías hacen esta parte igual, en papel y **sin ayuda**. Caso ficticio.
 
-En una escuela de música, Beto y Lila se turnan de 8 a 20 y de 20 a 8. Un caso lleva una hora, y acordaron dedicarle hasta dos por turno. La cola de horario se mira de lunes a viernes a las 9:00. Esta es una semana, de lunes a domingo, en 14 turnos:
+En una escuela de música, Beto y Lila se turnan de 8 a 20 y de 20 a 8. Un caso lleva una hora, y acordaron dedicar a la guardia hasta dos horas por turno: el límite es de 2 interrupciones. La cola de horario se mira de lunes a viernes a las 9:00. Esta es una semana, de lunes a domingo, en 14 turnos:
 
 | Regla | Cuándo sonó | Casos anotados | Cerradas sin hacer nada | Qué era |
 | --- | --- | --- | --- | --- |

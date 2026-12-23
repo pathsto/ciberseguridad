@@ -10,7 +10,7 @@ O sea que una alerta inútil le saca atención a otra.
 
 El mismo capítulo hace una cuenta. Llama *incident* a un conjunto de hechos y alertas con **la misma causa**. En su experiencia, ocuparse de uno lleva 6 horas en promedio, contando el arreglo y lo que se escribe después. En un turno de 12 horas entran, como mucho, dos.
 
-Ese 2 es de una empresa, con sus tiempos y su gente. Lo que sirve para cualquiera es la cuenta: **tiempo que se puede dedicar en el turno, dividido por lo que lleva un caso**. En esta clase, un **caso** junta las alertas que tienen la misma causa.
+Ese 2 es de una empresa, con sus tiempos y su gente. Lo que sirve para cualquiera es la cuenta: **tiempo que se puede dedicar en el turno, dividido por lo que lleva un caso**. En esta clase, un **caso** junta las alertas que tienen la misma causa. El límite sale en casos, y en esta clase se lo compara con las interrupciones: cada alerta que suena corta el trabajo o el sueño, aunque repita una causa. Es más exigente a propósito. Si cada caso suena una sola vez, las dos cuentas dan lo mismo.
 
 ## Un caso resuelto
 
@@ -41,7 +41,7 @@ El 0 es una buena noticia. El capítulo de Google espera que por lo menos la mit
 
 ## Lo que el límite no arregla
 
-Un límite cuida a quien atiende, y no reemplaza a la gente que falta. Con dos personas de guardia a la vez y turnos de una semana, el libro calcula que para cubrir día y noche desde un solo lugar hacen falta por lo menos ocho. Un lugar con tres personas puede bajar las interrupciones y seguir necesitando descanso, reemplazos o menos horas cubiertas. Conviene decirlo así, y no presentar el límite como la solución completa.
+Un límite cuida a quien atiende, y no reemplaza a la gente que falta. Con dos personas de guardia a la vez, turnos de una semana y cada persona de guardia una semana por mes, el libro calcula que para cubrir día y noche desde un solo lugar hacen falta por lo menos ocho. Un lugar con tres personas puede bajar las interrupciones y seguir necesitando descanso, reemplazos o menos horas cubiertas. Conviene decirlo así, y no presentar el límite como la solución completa.
 
 Antes del chequeo, tapá el texto y decí qué se cuenta de cada turno y por qué no alcanza el promedio.
 

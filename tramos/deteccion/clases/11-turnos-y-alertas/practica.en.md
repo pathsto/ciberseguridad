@@ -1,5 +1,5 @@
 ---
-original: 3daea3b670df
+original: 4e469f526825
 ---
 # Four weeks at Amancay
 
@@ -162,7 +162,7 @@ Without Linux or macOS: **output B** has the query. Write the corrections on pap
    bash check.sh limite
    ```
 
-4. How many shifts went over that limit? List them, replacing the 0 with your number:
+4. How many shifts went over that limit, counting interruptions and not cases? List them, replacing the 0 with your number:
 
    ```sh
    python3 guardia.py consultar "SELECT dia, turno, persona, interrupciones, repetidas, sin_accion FROM por_turno WHERE interrupciones > 0 ORDER BY interrupciones DESC, dia"
@@ -222,6 +222,8 @@ Without Linux or macOS: **outputs C**.
    ```
 
    `antes` is before and `después`, after. `se ve más tarde` is how much later each real case is seen, and `puede esperar`, how long it could wait.
+
+   In the first table, `de noche` is at night, `el turno más cargado`, the busiest shift, and `turnos sobre el límite`, shifts over the limit. `Cola de horario` is the working-hours queue. `check.sh` can answer `quedan 3 interrupciones` (3 interruptions are left), `se queda sin ningún aviso` (it’s left with no alert) or `podía esperar … y se ve … más tarde` (it could wait … and is seen … later). `Todavía no` means not yet.
 5. If a shift goes over the limit or a case is left without an alert, change **one decision at a time** and write down what changed. When you’re happy with it:
 
    ```sh
@@ -262,7 +264,7 @@ Without Linux or macOS: **outputs A, D and E**.
 
 Both routes do this part the same way, on paper and with **no help**. Fictional case.
 
-At a music school, Beto and Lila take turns from 8 to 20 and from 20 to 8. A case takes an hour, and they agreed to spend up to two per shift. The working-hours queue is looked at Monday to Friday at 9:00. This is one week, Monday to Sunday, in 14 shifts:
+At a music school, Beto and Lila take turns from 8 to 20 and from 20 to 8. A case takes an hour, and they agreed to spend up to two hours per shift on call work: the limit is 2 interruptions. The working-hours queue is looked at Monday to Friday at 9:00. This is one week, Monday to Sunday, in 14 shifts:
 
 | Rule | When it went off | Cases written down | Closed without doing anything | What it was |
 | --- | --- | --- | --- | --- |

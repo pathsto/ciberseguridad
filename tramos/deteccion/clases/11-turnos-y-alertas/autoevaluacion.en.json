@@ -1,5 +1,5 @@
 {
-  "original": "f05eb1daa7d7",
+  "original": "89c51b02bd7e",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A printing house counts the alerts in its 20 shifts: 12 shifts with 0, 6 with 1, one with 2 and one with 12. Its limit is 3. What do you write in the report?",
@@ -38,7 +38,7 @@
       "explicacion": "Seven. `date(hora)` cuts at midnight and splits a single night into two groups, of 4 and 3. The maximum it shows is lower than what the person went through, and the overall total doesn’t give it away, because it’s still 7. You fix it by joining on the time each shift starts and the time it ends."
     },
     "final-5": {
-      "enunciado": "Fictional case. At a cooperative, `resguardo` deletes old files on Sundays from 4:00 to 5:00, with authorization. The rule “many deletions” always goes off then, with about 900. Last month, on a Wednesday, it went off for 300 deletions by another account, and it was a real problem. Which fix keeps that case?",
+      "enunciado": "Fictional case. At a cooperative, `resguardo` deletes old files on Sundays from 4:00 to 5:00, with authorization. The rule “many deletions” always goes off then, with about 900. Last month, on a Wednesday, it went off for 300 deletions by another account, and it was a real problem. Which fix silences what is authorized and nothing else?",
       "opciones": [
         "Raising the threshold to 1,000 deletions for every account",
         "An exception for `resguardo` on Sundays from 4:00 to 5:00, with a review",

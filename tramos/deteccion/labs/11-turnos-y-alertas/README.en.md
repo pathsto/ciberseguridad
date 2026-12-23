@@ -1,5 +1,5 @@
 ---
-original: d3b1c1e5a49a
+original: ce69048dd932
 ---
 # Four weeks of shifts
 
@@ -61,7 +61,7 @@ In `nano`, Ctrl-O and Enter save, and Ctrl-X exits. `bash check.sh`, with nothin
 - **«SQLite no pudo correr la consulta»** (SQLite couldn’t run the query): the end of the message says near which word. It’s usually a comma or a bracket.
 - **«no es una de las ocho reglas»** (it isn’t one of the eight rules): in `decisiones.csv`, leave the names as they were. If the reason has a comma without quotes, the row shifts along: check the person responsible and the date too.
 - **«quedan 3 interrupciones»** (3 interruptions are left): run `python3 guardia.py mostrar datos/alertas.csv` with that shift’s times, and see which rules still go off.
-- **With a limit of 1 there’s no way**: that’s right. During the day on 26 November there were two different matters from two rules that have to keep interrupting so as not to lose a real case. The limit that comes out of the calculation is a different one.
+- **«todavía sobra tiempo para otro caso»** (there is still time for another case): the limit is the largest number that fits in the 3 hours, not just one that fits.
 
 ## Maintenance
 
