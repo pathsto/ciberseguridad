@@ -15,7 +15,7 @@ Los scripts dejan las claves en una carpeta nueva bajo `/tmp`, fuera del reposit
 | Certificado, de servidor a cliente | No se lee | Se lee, en el tercer registro |
 | Respuesta | No se lee | No se lee |
 
-En 1.3, lo que va a la vista termina en el `ServerHello`. Después hay cuatro registros cifrados. Que sean cuatro y uno mida 495 bytes hace pensar en el certificado, pero `mirar.py` no puede confirmarlo.
+En 1.3, lo que va a la vista termina en el `ServerHello`. Después hay cuatro registros cifrados. Que sean cuatro y uno mida 554 bytes hace pensar en el certificado, pero `mirar.py` no puede confirmarlo.
 
 **Lo que esto no demuestra:** que nadie pueda saber nada. Las direcciones, los tamaños y el nombre pedido quedaron a la vista. Tampoco qué hace un cliente con ECH: el del laboratorio no lo usa.
 
