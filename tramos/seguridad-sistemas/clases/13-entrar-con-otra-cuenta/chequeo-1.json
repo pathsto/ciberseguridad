@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una aplicación de recetas quiere saludar a cada persona por su cuenta. El proveedor le entregó un token de identidad y uno de acceso. ¿Con cuál abre la sesión?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con el de acceso: si permite pedir datos, la persona ya entró",
+        "Con cualquiera de los dos: los firmó el mismo proveedor",
+        "Con el de identidad: es el que se hizo para decirle quién entró"
+      ],
+      "correcta": 2,
+      "explicacion": "Con el de identidad. La sesión necesita saber quién entró, y ese token se hizo para contestarle eso a la aplicación. El error más probable es el primero: tener permiso para pedir datos no dice quién está del otro lado. Que los dos vengan del mismo proveedor tampoco los vuelve iguales. Hay que mirar para qué se hizo cada uno."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Darío entra en una aplicación de sellos postales con la cuenta de su club. Pone la contraseña en la página del club. Más tarde alguien roba la base de datos de la aplicación. ¿Está ahí esa contraseña?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: la aplicación nunca la recibió",
+        "Sí: la necesitó para comprobar que era Darío",
+        "Sí, aunque cifrada: vino adentro del token"
+      ],
+      "correcta": 0,
+      "explicacion": "No. Darío la escribió en la página del proveedor, y a la aplicación le llegó un token. El error más probable es el segundo: la que comprobó la contraseña fue la del club. Y un token no la lleva adentro. Igual hay que mirar qué más se llevaron: si había tokens de acceso guardados y vigentes, permiten pedir cosas."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una persona vuelve del proveedor a la aplicación. En la dirección viene `?code=5be1`, un código de un solo uso. La aplicación todavía no hizo nada con él. ¿Qué sabe de la persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quién es: si volvió, el proveedor la reconoció",
+        "Todavía nada: falta cambiar el código por los tokens",
+        "Que es alguien sin cuenta: si no, habría llegado su nombre"
+      ],
+      "correcta": 1,
+      "explicacion": "Todavía nada. El código no trae un nombre: sirve para que la aplicación le pida los tokens directo al proveedor. El error más probable es el primero, porque volver parece prueba de haber entrado. Cualquiera puede escribir esa dirección en un navegador. Lo que cuenta es lo que el proveedor contesta cuando recibe el código."
+    }
+  ]
+}

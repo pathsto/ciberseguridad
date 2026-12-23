@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una aplicación comprueba firma, emisor, destinatario y vencimiento, pero no el nonce. Alguien consiguió copiar un token de identidad que se usó hace dos minutos y que vence en tres. Si logra presentarlo de nuevo, ¿qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La aplicación lo rechaza: la firma se gastó con el primer uso",
+        "La aplicación lo rechaza: es de otra sesión, y el emisor cambia",
+        "La aplicación lo acepta: nada le dice que es de otro intento"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo acepta. El token no cambió: la firma pasa, el emisor y el destinatario son los mismos y todavía vale. Una firma no se gasta. Con el nonce, la aplicación notaría que el token responde a un intento distinto del que empezó este navegador. Es también lo que pasa en `campanario`, el caso de la lectura. Ahí, a un token de acceso ya lo frena el destinatario, que es `planos`. Por eso conviene empezar por el nonce: un vencimiento corto achica el rato, no lo cierra. El tipo suma una segunda barrera."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un programa rechaza los tokens de acceso con esta regla: «si el tipo es exactamente `at+jwt`, rechazar». Llega uno con el tipo `application/at+jwt`. ¿Qué cambio lo arregla mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aceptar solo los tipos esperados y rechazar cualquier otro",
+        "Agregar `application/at+jwt` a los tipos que se rechazan",
+        "Rechazar los tokens que no traigan ningún tipo"
+      ],
+      "correcta": 0,
+      "explicacion": "Aceptar solo los esperados. Con la segunda opción pasa el próximo que se escriba distinto, como `at+JWT`: esos nombres no distinguen mayúsculas. La tercera rechazaría tokens de identidad buenos, porque el tipo es opcional, y dejaría pasar este. El error más probable es el segundo: arregla el caso que se vio y no la regla."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Alguien le pide a PyJWT que compruebe firma, algoritmo, emisor y destinatario, y no le pide nada más. Llega un token que cumple todo eso y no trae vencimiento. ¿Qué contesta la biblioteca?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un error: sin vencimiento no se puede comprobar nada",
+        "Lo acepta: mira el vencimiento solo cuando está",
+        "Lo acepta por un día, el plazo por defecto"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo acepta. PyJWT compara la fecha si el campo está, y no avisa que falta. No hay ningún plazo por defecto. El error más probable es el primero, porque con un token vencido sí da un error, y parece que el tema está cubierto. Se arregla pidiendo que el campo sea obligatorio."
+    }
+  ]
+}
