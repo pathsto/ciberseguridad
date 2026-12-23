@@ -68,6 +68,14 @@ recorrido() {
     mostrar $antes lectura 'SELECT titulo FROM mapas'
     mostrar $antes lectura 'SELECT titulo FROM mapa'
     for rol in aplicacion agente; do pedir 42501 $rol 'SELECT titulo FROM mapas'; done
+    # Con punto y coma al final tiene que verse el mismo código que sin él.
+    pedir 42501 lectura 'SELECT titulo FROM mapas;'
+    pedir 42501 lectura 'SELECT titulo FROM mapas; '
+    pedir 42P01 lectura 'SELECT titulo FROM mapa;'
+    pedir 00000 propietario "SELECT 'a;b';"
+    grep -Fq 'a;b' salida.txt || { cat salida.txt; fallar 'cambió un punto y coma de adentro de un texto'; }
+    echo '== Por qué intentar.sh saca el punto y coma: el código después de otro suelto'
+    printf 'BEGIN;\nSELECT titulo FROM mapas;\n;\n\\echo código: :SQLSTATE\nROLLBACK;\n' | psql -X -w -U lectura 2>&1
     super -d mapoteca -c 'SELECT titulo FROM mapas;' > super.txt
     paginas antes
 
@@ -143,6 +151,9 @@ recorrido() {
     aceptar "$solucion"
     aceptar "${solucion/SELECT, INSERT, UPDATE ON socios, pedidos TO aplicacion/SELECT, INSERT (numero, nombre, telefono), UPDATE (nombre, telefono) ON socios TO aplicacion;
         GRANT SELECT, INSERT (mapa, socio, estado), UPDATE (mapa, socio, estado) ON pedidos TO aplicacion}"
+    # El mostrador puede anotar sin el estado, que tiene un valor por defecto, y corregirlo después.
+    aceptar "${solucion/SELECT, INSERT, UPDATE ON socios, pedidos TO aplicacion/SELECT, INSERT, UPDATE ON socios TO aplicacion;
+        GRANT SELECT, INSERT (mapa, socio), UPDATE (mapa, socio, estado) ON pedidos TO aplicacion}"
     aceptar "${solucion/SELECT numero, nombre FROM socios/SELECT DISTINCT numero, nombre FROM socios ORDER BY nombre}"
 
     echo '== El verificador rechaza lo que no cumple'
@@ -151,6 +162,8 @@ recorrido() {
     cp salida.txt obtenidas/8-permiso-de-mas.txt
     rechazar 1 "UPDATE pedidos SET estado" "$solucion GRANT UPDATE (estado) ON pedidos TO agente;"
     rechazar 2 'aplicacion, pedidos' "$solucion GRANT ALL ON pedidos TO aplicacion;"
+    rechazar 1 'aplicacion, pedidos: tendría que andar y le falta permiso' "$solucion REVOKE INSERT ON pedidos FROM aplicacion; GRANT INSERT (mapa) ON pedidos TO aplicacion;"
+    rechazar 1 'aplicacion, pedidos: tendría que andar y le falta permiso' "$solucion REVOKE UPDATE ON pedidos FROM aplicacion; GRANT UPDATE (mapa, socio) ON pedidos TO aplicacion;"
     rechazar 4 'agente, socios_sin_telefono' "$solucion GRANT ALL ON socios_sin_telefono TO agente;"
     rechazar 1 'lectura, mapas: tendría que andar y le falta permiso' "$solucion REVOKE SELECT ON mapas FROM lectura;"
     rechazar 1 'muestra teléfonos' "${solucion/numero, nombre FROM/numero, nombre, telefono AS dato FROM}"

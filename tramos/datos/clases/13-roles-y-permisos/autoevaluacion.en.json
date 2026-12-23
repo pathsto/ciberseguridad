@@ -1,5 +1,5 @@
 {
-  "original": "97fff74ea309",
+  "original": "da3ec1f02f47",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A pigeon loft keeps its homing pigeons in `palomas` and its releases in `sueltas`. Someone logs in as `visitante` and writes down: `SELECT * FROM sueltas` gives `42501`; `DELETE FROM palomas WHERE anillo = 0` gives `00000` and `DELETE 0`; `SELECT * FROM paloma` gives `42P01`. Which privilege should be reviewed first?",
@@ -43,7 +43,7 @@
       "explicacion": "There’s a weak test with a true conclusion and a good test with a conclusion that goes further. It’s worth separating the two questions: which privileges there are and what each attempt shows. The most common mistake is accepting the second half, because the code is the right one: it answers for `UPDATE`, and you can also get to “aceptada” with `INSERT`. The other is running only the per-column `GRANT`: without the `REVOKE`, the privilege on the whole table is still there. Using only attempts that fail isn’t enough either: an agent with no privileges at all would pass them all."
     },
     "final-6": {
-      "enunciado": "Fictional case. A gym has the view `nombres`, created by `duenia` with `SELECT numero, nombre FROM clientes`. The role `cartelera` was given `GRANT ALL ON nombres` and nothing on `clientes`. No other table references `clientes`. Can `cartelera` delete a customer?",
+      "enunciado": "Fictional case. A gym has the table `clientes` and the view `nombres`, both created by `duenia`. The view is `SELECT numero, nombre FROM clientes`. The role `cartelera` was given `GRANT ALL ON nombres` and nothing on `clientes`. No other table references `clientes`. Can `cartelera` delete a customer?",
       "opciones": [
         "No: deleting in `clientes` would give it `42501`, because it has nothing on the table",
         "No: a view is a saved query, and through a query you can only read",

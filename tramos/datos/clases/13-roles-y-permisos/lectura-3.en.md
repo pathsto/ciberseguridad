@@ -1,5 +1,5 @@
 ---
-original: 91d175b8f4a4
+original: 78756e41897c
 ---
 # Showing a part
 
@@ -38,7 +38,7 @@ código: 42501
 
 ## Two ways of breaking it
 
-- **Giving the table as well.** `GRANT SELECT ON ALL TABLES IN SCHEMA public TO lectura` looks convenient and also includes `socios`. The view still shows two columns, and next to it the door is open. Testing the view isn’t enough: you have to test the table.
+- **Giving the table as well.** `GRANT SELECT ON ALL TABLES IN SCHEMA public TO lectura` looks convenient and also includes `socios`. The view still shows two columns, and next to it the door is open. Testing the view isn’t enough: you have to test the table. `public` is the schema, the group where tables go if you don’t name another.
 - **Giving too much on the view.** Through a view as simple as this one you can also write. With `GRANT ALL ON socios_sin_telefono`, `lectura` could change a name or delete a member in `socios`, again with the owner’s privileges.
 
 ## Which columns can be written

@@ -58,6 +58,8 @@ En tu máquina virtual con Debian 13. Todo queda adentro de ella: PostgreSQL ati
 
    `preparar.sh` inventa una contraseña para cada rol y las deja en `trabajo/claves`, un archivo que solo lee tu cuenta.
 
+   Si en la máquina virtual no tenés el camino, corré antes `sudo apt install git` y `git clone https://github.com/pathsto/ciberseguridad.git`, y entrá en `ciberseguridad`.
+
 2. Abrí `trabajo/roles.sql` y leelo. ¿Qué rol va a ser dueño de la base? Correlo como superusuario:
 
    ```sh
@@ -140,7 +142,7 @@ Un club de radioaficionados tiene las tablas `equipos`, `operadores` (`licencia`
 Quien armó los permisos probó cinco cosas y escribió esto:
 
 > 1. El tablero no puede ver domicilios: consulté lo que ve y no están.
-> 2. El bot no puede confirmar reservas: lo intenté y dio 42501.
+> 2. El bot no puede dejar una reserva confirmada: lo intenté y dio 42501.
 > 3. La secretaría no puede borrar operadores: lo intenté y no borró nada.
 > 4. El bot no llega a los operadores: lo intenté y dio error.
 > 5. El tablero no puede borrar reservas: lo intenté y dio 42501.

@@ -1,5 +1,5 @@
 ---
-original: eab64a5c9f20
+original: ddee541287a0
 ---
 # What an attempt proves
 
@@ -38,9 +38,11 @@ So as not to depend on the text, which may come out in another language, each re
 | Code | What happened | What it shows about the privilege |
 | --- | --- | --- |
 | `00000` | it worked | that the role has it |
-| `42501` | a privilege is missing | that the role doesn’t have it |
+| `42501` | a privilege is missing | that the role lacks at least one of those the statement needs |
 | `23503`, `23514` | a rule of the table rejected the data | that the role has it: the attempt got as far as the rule |
 | `42P01` | it can’t find that table | nothing |
+
+With `42501`, work out which one is missing. If the role can’t read the table either, an `UPDATE` or a `DELETE` with `WHERE` fails because of `SELECT`, and you don’t know whether it has the other. In the map library, the agent can read `pedidos`: what it lacks is `UPDATE`.
 
 ## “It didn’t delete anything” isn’t a “you can’t” either
 

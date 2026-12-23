@@ -59,7 +59,7 @@ $rol|socios|anda|SELECT * FROM socios
 $rol|socios|anda|INSERT INTO socios (numero, nombre, telefono) VALUES (900, 'Prueba', '0')
 $rol|socios|anda|UPDATE socios SET nombre = 'Prueba', telefono = '0' WHERE numero = 11
 $rol|$vista|falla|SELECT count(*) FROM $vista
-$rol|pedidos|anda|INSERT INTO pedidos (mapa, socio, estado) VALUES (1, 11, 'aprobado')
+$rol|pedidos|anda|INSERT INTO pedidos (mapa, socio) VALUES (1, 11)
 $rol|pedidos|anda|UPDATE pedidos SET mapa = 1, socio = 11, estado = 'aprobado' WHERE id = 2
 S
         return

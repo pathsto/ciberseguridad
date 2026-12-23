@@ -1,11 +1,11 @@
 ---
-original: d5c988cef17a
+original: 1277db4cc023
 ---
 # Notes for whoever looks after the map library
 
 Fictional case. Whoever set up the map library’s privileges left these notes for the next person. The database has the privileges from the practice’s solution: `agente` reads `mapas`, `pedidos` and `socios_sin_telefono`, and can add requests with `mapa` and `socio`; `lectura` reads the same and changes nothing; `aplicacion` reads `mapas`, and reads, adds and changes `socios` and `pedidos`. `propietario` owns everything. **Three of the nine statements are wrong.**
 
-For each statement, decide whether it’s correct. For each one you mark as wrong, write **the evidence that refutes it** and **the minimal test** that shows it: with which role, which statement and which code you expect. If you don’t have the virtual machine, look for the test in `salidas/`. For the correct ones, write what supports them.
+For each statement, decide whether it’s correct. For each one you mark as wrong, write **the evidence that refutes it** and **the minimal test** that shows it: with which role, which statement and which code you expect. If you don’t have the virtual machine, look for the test in `salidas/`; if it isn’t there, write which one you would make and which code you expect. For the correct ones, write what supports them.
 
 > **Notes on the privileges**
 >

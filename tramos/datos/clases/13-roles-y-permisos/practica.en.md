@@ -1,5 +1,5 @@
 ---
-original: 050005238541
+original: 3e893852e4bc
 ---
 # The table first, the privileges later
 
@@ -60,6 +60,8 @@ On your virtual machine with Debian 13. Everything stays inside it: PostgreSQL o
    ```
 
    `preparar.sh` makes up a password for each role and leaves them in `trabajo/claves`, a file only your account can read.
+
+   If the path isn’t on the virtual machine, first run `sudo apt install git` and `git clone https://github.com/pathsto/ciberseguridad.git`, and go into `ciberseguridad`.
 
 2. Open `trabajo/roles.sql` and read it. Which role is going to own the database? Run it as superuser:
 
@@ -143,7 +145,7 @@ An amateur radio club has the tables `equipos` (equipment), `operadores` (operat
 Whoever set up the privileges tested five things and wrote this:
 
 > 1. The screen can’t see home addresses: I queried what it sees and they aren’t there.
-> 2. The bot can’t confirm bookings: I tried it and it gave 42501.
+> 2. The bot can’t leave a booking confirmed: I tried it and it gave 42501.
 > 3. The secretary’s office can’t delete operators: I tried it and it deleted nothing.
 > 4. The bot doesn’t reach the operators: I tried it and it gave an error.
 > 5. The screen can’t delete bookings: I tried it and it gave 42501.

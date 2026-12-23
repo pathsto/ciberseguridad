@@ -35,9 +35,11 @@ Para no depender del texto, que puede salir en otro idioma, cada respuesta tiene
 | Código | Qué pasó | Qué muestra sobre el permiso |
 | --- | --- | --- |
 | `00000` | anduvo | que lo tiene |
-| `42501` | falta un permiso | que no lo tiene |
+| `42501` | falta un permiso | que le falta al menos uno de los que pide esa instrucción |
 | `23503`, `23514` | una regla de la tabla rechazó el dato | que lo tiene: el intento llegó hasta la regla |
 | `42P01` | no encuentra esa tabla | nada |
+
+Con `42501`, fijate cuál falta. Si el rol tampoco puede leer la tabla, un `UPDATE` o un `DELETE` con `WHERE` falla por `SELECT`, y no sabés si tiene el otro. En la mapoteca, el agente sí puede leer `pedidos`: lo que le falta es `UPDATE`.
 
 ## «No borró nada» tampoco es un «no podés»
 

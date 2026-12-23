@@ -58,7 +58,7 @@
     {
       "id": "final-6",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Un gimnasio tiene la vista `nombres`, creada por `duenia` con `SELECT numero, nombre FROM clientes`. Al rol `cartelera` le dieron `GRANT ALL ON nombres` y nada sobre `clientes`. Ninguna otra tabla hace referencia a `clientes`. ¿Puede `cartelera` borrar a un cliente?",
+      "enunciado": "Caso ficticio. Un gimnasio tiene la tabla `clientes` y la vista `nombres`, las dos creadas por `duenia`. La vista es `SELECT numero, nombre FROM clientes`. Al rol `cartelera` le dieron `GRANT ALL ON nombres` y nada sobre `clientes`. Ninguna otra tabla hace referencia a `clientes`. ¿Puede `cartelera` borrar a un cliente?",
       "opciones": [
         "No: borrar en `clientes` le daría `42501`, porque no tiene nada sobre la tabla",
         "No: una vista es una consulta guardada, y por una consulta solo se lee",

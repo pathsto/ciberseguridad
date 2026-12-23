@@ -1,5 +1,5 @@
 ---
-original: 7e425cb38a5b
+original: d3327af581e8
 ---
 # A reference solution
 
@@ -101,7 +101,7 @@ That the agent can still record an ordinary request warns you of nothing: that w
 | | Does the test support it? | Is it true with these privileges? |
 | --- | --- | --- |
 | 1. The screen doesn’t see home addresses | No: it looked at the view and not at the table | **No.** `tablero=r` appears on `operadores`: it reads them |
-| 2. The bot doesn’t confirm bookings | Halfway: it shows that it doesn’t change one that’s already there | **No.** It has `a` on the whole table: it can record one already confirmed |
+| 2. The bot can’t leave a booking confirmed | Halfway: it shows that it doesn’t change one that’s already there | **No.** It has `a` on the whole table: it can record one already confirmed |
 | 3. The secretary’s office doesn’t delete operators | No: `DELETE 0` with `00000` means it didn’t find that licence | **No.** It has the `d` on `operadores`, and on `reservas` too |
 | 4. The bot doesn’t reach the operators | No: `42P01` is a misspelled name, `operador` | **Yes**, according to `\dp`: it doesn’t appear on `operadores` or on the view |
 | 5. The screen doesn’t delete bookings | Yes: it logged in with its role and it gave `42501` | **Yes** |

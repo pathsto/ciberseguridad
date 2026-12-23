@@ -35,7 +35,7 @@ código: 42501
 
 ## Dos maneras de romperla
 
-- **Dar además la tabla.** `GRANT SELECT ON ALL TABLES IN SCHEMA public TO lectura` parece cómodo y también incluye `socios`. La vista sigue mostrando dos columnas, y al lado queda la puerta abierta. Probar la vista no alcanza: hay que probar la tabla.
+- **Dar además la tabla.** `GRANT SELECT ON ALL TABLES IN SCHEMA public TO lectura` parece cómodo y también incluye `socios`. La vista sigue mostrando dos columnas, y al lado queda la puerta abierta. Probar la vista no alcanza: hay que probar la tabla. `public` es el esquema (*schema*), el grupo donde quedan las tablas si no decís otro.
 - **Dar de más sobre la vista.** Por una vista tan simple como esta también se puede escribir. Con `GRANT ALL ON socios_sin_telefono`, `lectura` podría cambiar un nombre o borrar un socio en `socios`, otra vez con los permisos del dueño.
 
 ## Qué columnas se pueden escribir

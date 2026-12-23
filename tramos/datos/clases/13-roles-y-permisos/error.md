@@ -2,7 +2,7 @@
 
 Caso ficticio. Quien armó los permisos de la mapoteca le dejó estas notas a la próxima persona. La base tiene los permisos de la solución de la práctica: `agente` lee `mapas`, `pedidos` y `socios_sin_telefono`, y puede agregar pedidos con `mapa` y `socio`; `lectura` lee lo mismo y no cambia nada; `aplicacion` lee `mapas`, y lee, agrega y cambia `socios` y `pedidos`. `propietario` es el dueño de todo. **Tres de las nueve afirmaciones están equivocadas.**
 
-Para cada afirmación, decidí si es correcta. Para cada una que marques como equivocada, escribí **la evidencia que la refuta** y **la prueba mínima** que lo muestra: con qué rol, qué instrucción y qué código esperás. Si no tenés la máquina virtual, buscá la prueba en `salidas/`. Para las correctas, escribí qué la sostiene.
+Para cada afirmación, decidí si es correcta. Para cada una que marques como equivocada, escribí **la evidencia que la refuta** y **la prueba mínima** que lo muestra: con qué rol, qué instrucción y qué código esperás. Si no tenés la máquina virtual, buscá la prueba en `salidas/`; si no está, escribí cuál harías y qué código esperás. Para las correctas, escribí qué la sostiene.
 
 > **Notas sobre los permisos**
 >

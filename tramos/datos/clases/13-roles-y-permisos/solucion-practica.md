@@ -98,7 +98,7 @@ Que el agente siga pudiendo anotar un pedido común no avisa nada: eso andaba an
 | | ¿La prueba la sostiene? | ¿Es cierta con estos permisos? |
 | --- | --- | --- |
 | 1. El tablero no ve domicilios | No: miró la vista y no la tabla | **No.** En `operadores` figura `tablero=r`: los lee |
-| 2. El bot no confirma reservas | A medias: muestra que no cambia una que ya está | **No.** Tiene `a` sobre toda la tabla: puede anotar una ya confirmada |
+| 2. El bot no puede dejar una reserva confirmada | A medias: muestra que no cambia una que ya está | **No.** Tiene `a` sobre toda la tabla: puede anotar una ya confirmada |
 | 3. La secretaría no borra operadores | No: `DELETE 0` con `00000` quiere decir que no encontró esa licencia | **No.** Tiene la `d` en `operadores`, y también en `reservas` |
 | 4. El bot no llega a los operadores | No: `42P01` es un nombre mal escrito, `operador` | **Sí**, según `\dp`: no figura en `operadores` ni en la vista |
 | 5. El tablero no borra reservas | Sí: entró con su rol y dio `42501` | **Sí** |
