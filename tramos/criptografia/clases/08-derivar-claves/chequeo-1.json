@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un archivo cifra cada documento con una clave distinta. Todas se calculan con una función hecha para eso, a partir de un secreto al azar de 32 bytes y del nombre del documento. El programa y los nombres son públicos. Se filtra la clave de **un** documento. ¿Qué puede abrir quien la tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Todos: tiene el programa y los nombres, y con eso calcula las demás",
+        "Ese documento: para calcular las demás le falta el secreto",
+        "Ese documento y, con paciencia, los demás: deshace la cuenta y llega al secreto"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo ese. Las otras claves salen del secreto, y el secreto no está en la clave filtrada: la cuenta va en un solo sentido. La primera opción olvida que el programa y los nombres no alcanzan. La tercera es la más razonable si no conocías estas funciones: con una cuenta cualquiera podría pasar. Las que se hacen para derivar claves tienen que impedirlo, y con un secreto de 32 bytes al azar tampoco se llega probando. Si elegiste otra antes de leer, está bien: para eso era la pregunta."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un equipo cifra un solo archivo con AES-GCM. Alguien objeta: «la misma clave cifra y además detecta cambios. Son dos usos, así que rompe la regla del NIST». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: hace falta una clave para cifrar y otra para detectar cambios",
+        "Que la regla no se aplica, porque el archivo es uno solo",
+        "Que es una sola operación que da las dos cosas, y la regla lo admite"
+      ],
+      "correcta": 2,
+      "explicacion": "Es una sola operación. El §5.2 aclara que una clave puede dar varios servicios si los da el mismo proceso, y pone como ejemplo el cifrado autenticado. La primera opción aplica la regla sin mirar esa aclaración. La segunda llega a dejar la clave como está, por una razón equivocada: con un solo archivo también se puede romper la regla, por ejemplo si la misma clave se usara además para otro proceso."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un herbario deriva cinco claves de un secreto. El salt y los info están escritos en el programa, que es público. Se filtró **el secreto**. La encargada le cambia el info a la colección más delicada y la vuelve a cifrar con la clave nueva. ¿Queda protegida?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: con el secreto y el info nuevo se calcula también esa clave",
+        "Sí: el info nuevo da una clave que no se filtró",
+        "Sí, mientras no cambie también el salt"
+      ],
+      "correcta": 0,
+      "explicacion": "No. Quien tiene el secreto hace la misma cuenta que la encargada, y el info está a la vista. Hace falta un secreto nuevo y volver a cifrar las cinco. La segunda opción sería buena si se hubiera filtrado una clave derivada: ahí el info nuevo alcanza para lo que se cifre desde entonces. Lo primero que hay que preguntar es qué se filtró. El salt no entra en esto: está en el programa."
+    }
+  ]
+}

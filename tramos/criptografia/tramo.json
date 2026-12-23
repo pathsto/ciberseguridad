@@ -72,7 +72,8 @@
     {
       "numero": 8,
       "titulo": "Derivar claves: una para cada uso",
-      "practica": "Idea: de un secreto fuerte salen varias claves separadas, una por uso; una contraseña no es un secreto fuerte. Leer en inglés los §§3.2 y 4 del RFC 5869 y el §5.2 de la SP 800-57 del NIST. Con HKDF de la biblioteca cryptography, reproducir el primer caso del apéndice A y derivar dos claves que cambian solo en el campo info. Predecir qué se puede abrir si se filtra una de las dos y comprobarlo; repetir con el mismo salt y el mismo info y ver qué se perdió. Después, decidir para cinco secretos ficticios si va HKDF o una función lenta, y justificar por qué HKDF no arregla una contraseña débil. Se apoya en las clases 4, 5 y 7."
+      "practica": "Idea: de un secreto fuerte salen varias claves separadas, una por uso; una contraseña no es un secreto fuerte. Leer en inglés los §§3.2 y 4 del RFC 5869 y el §5.2 de la SP 800-57 del NIST. Con HKDF de la biblioteca cryptography, reproducir el primer caso del apéndice A y derivar dos claves que cambian solo en el campo info. Predecir qué se puede abrir si se filtra una de las dos y comprobarlo; repetir con el mismo salt y el mismo info y ver qué se perdió. Después, decidir para cinco secretos ficticios si va HKDF o una función lenta, y justificar por qué HKDF no arregla una contraseña débil. Se apoya en las clases 4, 5 y 7.",
+      "carpeta": "08-derivar-claves"
     },
     {
       "numero": 9,
