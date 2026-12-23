@@ -1,0 +1,32 @@
+{
+  "original": "429c9875e05d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A desk trusts a root. It receives a clock's certificate, signed by the intermediate `norte`. The clock didn't bring `norte`'s certificate, and the desk doesn't have it. What does a desk that verifies do?",
+      "opciones": [
+        "It rejects it: it can't get from the clock to the root",
+        "It accepts it: the root had already authorized `norte`",
+        "It rejects it: the clock's certificate is badly signed"
+      ],
+      "explicacion": "It rejects it because a step is missing. The root authorized `norte`, but the record of that is precisely the missing certificate: without it, the desk doesn't have `norte`'s key to check the signature. For the same reason it can't say it's badly signed, which is the most likely mistake. It's fixed by sending `norte`'s certificate, without touching the clock's."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A bookbinder's machine has a certificate with `CA:FALSE` and its private key. With it, it signs a certificate for a friend's machine. What happens?",
+      "opciones": [
+        "It can't: with `CA:FALSE`, that key doesn't manage to make the signature",
+        "It signs it, and it's good: the chain reaches the root",
+        "It signs it, and whoever verifies the limits rejects it"
+      ],
+      "explicacion": "It signs it, and whoever looks at the limits rejects it. `CA:FALSE` is text inside the certificate, not a lock on the key: making the signature is always possible. The second option stops halfway through the check. The signatures reach the root, and besides that each of the signers had to be an authority."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A greenhouse's sensor network has an intermediate. A technician wants one of the sensors to be able to sign others, so they open its certificate file and change `CA:FALSE` to `CA:TRUE`. What do they achieve?",
+      "opciones": [
+        "The sensor is an authority, if the desk doesn't compare it with the original",
+        "The intermediate's signature stops passing",
+        "The sensor can sign others, but only once"
+      ],
+      "explicacion": "The signature doesn't pass. The limits are inside what the intermediate signed: with one change, the whole certificate stops being good. You don't need the original to notice, and that's why the first option fails. To have that permission, the intermediate would have to issue another certificate."
+    }
+  }
+}

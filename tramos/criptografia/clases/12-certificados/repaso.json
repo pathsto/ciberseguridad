@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un taller de relojería guarda en una planilla quién abrió cada caja fuerte y a qué hora. Hace un año que nadie la lee. Desaparece una pieza. ¿Qué lugar tenía esa planilla entre los controles del taller?",
+      "tipo": "opcion",
+      "opciones": [
+        "Prevenía: quien abre una caja sabe que queda anotado",
+        "Todavía no detectaba: el dato estaba y nadie se enteraba",
+        "Detectaba: la apertura quedó registrada con su hora"
+      ],
+      "correcta": 1,
+      "explicacion": "Todavía no detectaba. Como en la clase 14 de Introducción a la seguridad, un registro que nadie mira no avisa. El error más probable es la última opción: el dato existe, y parece que con eso alcanza. Sirve ahora, para reconstruir lo que pasó. Que alguien se frene porque queda anotado es posible, y nada del caso lo muestra. Hoy vas a ver un aviso que se publica, firmado y correcto, y que tampoco sirve si nadie lo consulta."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El programa de un coro acepta mensajes firmados por `delia` y tiene su clave pública en una lista. Llega un mensaje con el nombre `delia`, una firma y una clave pública. La firma pasa con esa clave, que no es la de la lista. ¿Qué se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo firmó quien tiene la privada de la clave que vino adjunta",
+        "Que lo firmó `delia`, con una clave más nueva",
+        "Que alguien cambió el mensaje después de firmarlo"
+      ],
+      "correcta": 0,
+      "explicacion": "Que lo firmó quien tiene la pareja de esa clave, y nada más. Como en la clase 11, el nombre y la clave adjunta los escribió quien armó el mensaje: pudo crear las dos claves. El error más probable es la segunda opción, porque `delia` pudo cambiar de clave, pero el mensaje no puede probarlo por sí mismo. Si lo hubieran cambiado después de firmarlo, la firma no pasaría. Hoy vas a ver un modo de aceptar una clave que no está en tu lista: que responda por ella alguien en quien ya confiás."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un vivero, la persona que riega recibió una llave que abre también la caja y la oficina, porque era la única copia que había. No pasó nada raro. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarla: en un año no hubo ningún problema",
+        "Pedirle que firme que no va a entrar en la oficina",
+        "Cambiarla por una que abra solo donde trabaja"
+      ],
+      "correcta": 2,
+      "explicacion": "Cambiarla por una que abra solo donde trabaja: es el privilegio mínimo de la clase 14 de Introducción a la seguridad. Si pierde la llave, quien la encuentre entra en un lugar y no en tres. Que no haya pasado nada no dice cuánto podría pasar, y una promesa firmada no cambia lo que la llave abre. Hoy el límite no va en la llave: lo escribe quien entrega la credencial, y alguien tiene que mirarlo."
+    }
+  ]
+}
