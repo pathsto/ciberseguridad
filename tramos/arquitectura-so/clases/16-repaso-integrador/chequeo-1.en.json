@@ -1,0 +1,32 @@
+{
+  "original": "1a2b81efdde5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a print shop, a copying script shows `cp: cannot open '/srv/imprenta/plano.pdf' for reading: Permission denied`, with Debian’s `cp`. What do you look at first?",
+      "opciones": [
+        "The script’s `x`: it couldn’t be executed",
+        "The `x` of `/srv/imprenta`: it couldn’t be passed through",
+        "The `r` of `plano.pdf`: it was reached"
+      ],
+      "explicacion": "The file’s `r`. The message was written by `cp`, so the script did run. And it says `cannot open … for reading`: `cp` had already asked for the file’s data, which requires passing through every folder. If the `x` of `/srv/imprenta` were missing, it would have failed earlier, with `cannot stat`, as at the shelter. The `Permission denied` is the same; the words in front tell them apart."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a restaurant, `ls` shows `carta.txt` in the folder. With the same account and from the same place, `cat carta.txt` says `No such file or directory`. Which test explains both things?",
+      "opciones": [
+        "`df -h`, to see whether the disk filled up",
+        "`ls -l carta.txt`, to see what type of file it is",
+        "`cat` with `sudo`, to rule out permissions"
+      ],
+      "explicacion": "`ls -l`. A symbolic link is a name that exists and leads to a path. If that path is no longer there, `ls` shows the name and `cat` finds nothing: `ls -l` starts with `l` and shows where it points. A full disk doesn’t stop you from reading and gives another message. So does a permission: it would say `Permission denied`, and with `sudo` the link would still be broken. Another possible explanation is a name with a space at the end; to see that you also start by listing in detail, not with `sudo`."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A program numbers the parcel labels at two packing tables. They nearly always come out different; a couple of times a week, two parcels carry the same number. Which hypothesis fits that “sometimes” better?",
+      "opciones": [
+        "Two threads that read and add on the same counter",
+        "Two processes, each with its counter in its own memory",
+        "A counter kept in a file without write permission"
+      ],
+      "explicacion": "Two threads on a shared counter. If one reads before the other saves, both print the same number, and that depends on the moment: it’s a race condition, a result that changes with the order they run in. With one counter per process, each table would give 1, 2, 3… and there would be repeats every day. Without write permission it wouldn’t be “sometimes” either. It’s a hypothesis: `ps -L` shows whether there’s one process with two threads, and the code, whether the addition is protected."
+    }
+  }
+}

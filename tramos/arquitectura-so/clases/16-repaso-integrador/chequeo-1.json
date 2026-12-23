@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una imprenta, un script de copia muestra `cp: cannot open '/srv/imprenta/plano.pdf' for reading: Permission denied`, con el `cp` de Debian. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La `x` del script: no se pudo ejecutar",
+        "La `x` de `/srv/imprenta`: no se pudo pasar",
+        "La `r` de `plano.pdf`: se llegó hasta él"
+      ],
+      "correcta": 2,
+      "explicacion": "La `r` del archivo. El mensaje lo escribió `cp`, así que el script corrió. Y dice `cannot open … for reading`: `cp` ya había preguntado por los datos del archivo, cosa que exige pasar por todas las carpetas. Si faltara la `x` de `/srv/imprenta`, habría fallado antes, con `cannot stat`, como en el refugio. El `Permission denied` es el mismo; las palabras de adelante los separan."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un restaurante, `ls` muestra `carta.txt` en la carpeta. Con la misma cuenta y desde el mismo lugar, `cat carta.txt` dice `No such file or directory`. ¿Qué prueba explica las dos cosas?",
+      "tipo": "opcion",
+      "opciones": [
+        "`df -h`, para ver si el disco se llenó",
+        "`ls -l carta.txt`, para ver qué tipo de archivo es",
+        "`cat` con `sudo`, para descartar los permisos"
+      ],
+      "correcta": 1,
+      "explicacion": "`ls -l`. Un enlace simbólico es un nombre que existe y lleva a una ruta. Si esa ruta ya no está, `ls` muestra el nombre y `cat` no encuentra nada: `ls -l` empieza con `l` y muestra adónde apunta. Un disco lleno no impide leer y da otro mensaje. Un permiso también: diría `Permission denied`, y con `sudo` el enlace seguiría roto. Otra explicación posible es un nombre con un espacio al final; para verlo también se empieza por listar con detalle, no por `sudo`."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un programa numera las etiquetas de los paquetes en dos mesas de empaque. Casi siempre salen distintas; un par de veces por semana, dos paquetes llevan el mismo número. ¿Qué hipótesis va mejor con ese «a veces»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dos hilos que leen y suman sobre el mismo contador",
+        "Dos procesos, cada uno con su contador en su memoria",
+        "Un contador guardado en un archivo sin permiso de escritura"
+      ],
+      "correcta": 0,
+      "explicacion": "Dos hilos sobre un contador común. Si uno lee antes de que el otro guarde, los dos imprimen el mismo número, y eso depende del momento: es una race condition, un resultado que cambia según el orden en que corren. Con un contador por proceso, las dos mesas darían 1, 2, 3… cada una, y los repetidos serían de todos los días. Sin permiso de escritura, tampoco sería «a veces». Es una hipótesis: `ps -L` muestra si hay un proceso con dos hilos, y el código, si la suma está protegida."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "844dd16db226",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A music school wants to know whether its installation scripts are enough to set up another server like the one it has. There’s room for a single test. Which one does it choose?",
+      "opciones": [
+        "Running them on a freshly installed machine, doing only what the sheet says",
+        "Running them on a clone of the current machine and seeing that they all exit with 0",
+        "Running them twice on the current machine and comparing the state before and after"
+      ],
+      "explicacion": "The freshly installed one. It’s the only one that brings nothing from the first, and that’s why it shows what’s missing from the sheet. The clone is a copy of the disk: it also has whatever someone did by hand and didn’t write down. Running them twice checks that they can be repeated, which is another question. It’s from class 15."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A library changed the opening hours on its page. They reload the service, request the file and get a `200 OK`. What’s missing before they can state that the new hours are being published?",
+      "opciones": [
+        "Restarting the machine, because a reload doesn’t pick up the files that changed",
+        "Requesting it again a few minutes later, to see whether the code is still 200",
+        "Comparing what arrived with the file they meant to publish"
+      ],
+      "explicacion": "Comparing the content. The 200 says that someone answered and found a file with that name. It could be the old hours, or the ones from another site on the same port. Repeating the request gives another 200 with the same doubt. Restarting isn’t needed for a file that’s published as it is: a server such as nginx reads it from the disk on each request. It’s from classes 13 to 15."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a folder belonging to `eva`, with `rwx` for her and without the sticky bit (the mark that lets only the owners delete), there’s a file of root’s with permissions `r--r--r--`. Can `eva` delete it?",
+      "opciones": [
+        "No: it’s root’s, and only root can delete its files",
+        "Yes: deleting changes the folder, and the folder lets her",
+        "No, not until someone adds the `w` to the file"
+      ],
+      "explicacion": "Yes. Deleting means removing a name from the folder: it takes `w` and `x` on it, and `eva` has them. The other two options look at the file’s permissions, which decide who reads and writes its content. `rm` may ask first, because the file is read-only; that’s `rm` being careful, not a refusal by the kernel. It’s from classes 8 and 9."
+    }
+  }
+}

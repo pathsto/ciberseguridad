@@ -1,0 +1,32 @@
+{
+  "original": "447697c1bd64",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. You’re going to publish your server. In your working folder you have four scripts, the sheet, loose notes, screenshots and two pictures of the state. How do you put together what gets published?",
+      "opciones": [
+        "I copy the whole folder and delete whatever has data of mine",
+        "I create an empty folder and copy the files I chose",
+        "I copy the whole folder and put a notice in the `README.md`"
+      ],
+      "explicacion": "An empty folder with what you chose. What you didn’t copy can’t get out. Deleting from a full copy depends on your remembering everything, and it’s easy to miss a hidden item such as `.git`, which keeps the earlier versions. It can be done well that way; it’s harder to go over. The notice doesn’t take anything out."
+    },
+    "c3-2": {
+      "enunciado": "A search script goes through your folder and says it found no keys, email addresses or network addresses. Is it ready to publish?",
+      "opciones": [
+        "Yes: it searched every file and there’s nothing to take out",
+        "No: a searcher like that is never any use, and it’s better not to use it",
+        "Not yet: the files still have to be read for what it wasn’t asked to look for"
+      ],
+      "explicacion": "They still have to be read. The script finds the patterns you gave it. A surname, the name of a real business or a short password on a line without the word “password” go by without a sound, and so does an image. That doesn’t make it useless, as the second option says: in seconds it finds what the eye misses. It does one part, and the report has to say which."
+    },
+    "c3-3": {
+      "enunciado": "You tested the scripts in a folder, with the imitator. You don’t have a virtual machine. What do you write in the verification report?",
+      "opciones": [
+        "“Run in a folder with an imitator. Still to be run on Debian 13 with nginx”",
+        "“It works on Debian 13,” because the scripts are written for that system",
+        "Nothing about where it was tested, so that the peers don’t dismiss it before reading it"
+      ],
+      "explicacion": "What you did and what’s left. The second turns an intention into a result, and a peer who runs it on Debian can refute it in ten minutes. Keeping quiet is worse: whoever reads it will assume it was tested where it should be. The project also asks you to check the installation on a virtual machine of your own: that row stays pending, in plain sight, until you run it."
+    }
+  }
+}
