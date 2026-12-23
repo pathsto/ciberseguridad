@@ -22,7 +22,7 @@ npm run validar -- ../ciberseguridad     # tiene que terminar en «Contenido vá
 npm run traducir -- ../ciberseguridad    # qué falta traducir, con la huella a anotar
 ```
 
-Si tocaste un laboratorio, corré su prueba: `.github/probar-lab.sh <carpeta del laboratorio> linux` (o `docker`), con un usuario común. En el pull request, el CI corre solo los laboratorios y desafíos que cambiaron; al entrar a `main`, todos. Si tu laboratorio lee archivos de su clase o de otra carpeta, escribí entero en su código el nombre de esa carpeta (`clases/03-switch-y-arp`): así el CI también lo corre cuando cambian esos archivos.
+Si tocaste un laboratorio, corré su prueba: `.github/probar-lab.sh <carpeta del laboratorio> linux` (o `docker`), con un usuario común. En el pull request, el CI corre solo los laboratorios y desafíos que cambiaron; al entrar a `main`, todos. Si tu laboratorio lee archivos de su clase o de otra carpeta, escribí entero en su código el nombre de esa carpeta (`clases/03-switch-y-arp`), sin enlaces simbólicos: así el CI también lo corre cuando cambian esos archivos.
 
 ## Reglas propias del camino
 
@@ -36,6 +36,6 @@ Si tocaste un laboratorio, corré su prueba: `.github/probar-lab.sh <carpeta del
 
 This repository follows the [Paths To contribution guide](https://github.com/pathsto/.github/blob/main/CONTRIBUTING.md#english). The guides above are in Spanish, the language the material starts from: [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md) (how to build a class, translate it and review it) and [DESAFIOS.md](DESAFIOS.md) (how to build a challenge). Shared stages are proposed in [pathsto/base](https://github.com/pathsto/base).
 
-Before opening a pull request, run `npm run validar -- ../ciberseguridad` from the app (cloned next to this repository, with `base`): it must end with `Contenido válido`. If you changed a lab, run `.github/probar-lab.sh <lab folder> linux` (or `docker`) as a regular user. On the pull request, CI runs only the labs and challenges that changed; once it reaches `main`, all of them. If your lab reads files from its class or from another folder, write that folder's full name in its code (`clases/03-switch-y-arp`), so CI also runs the lab when those files change.
+Before opening a pull request, run `npm run validar -- ../ciberseguridad` from the app (cloned next to this repository, with `base`): it must end with `Contenido válido`. If you changed a lab, run `.github/probar-lab.sh <lab folder> linux` (or `docker`) as a regular user. On the pull request, CI runs only the labs and challenges that changed; once it reaches `main`, all of them. If your lab reads files from its class or from another folder, write that folder's full name in its code (`clases/03-switch-y-arp`), without symbolic links, so CI also runs the lab when those files change.
 
 Only attack what is yours or what you have written permission to test: no practice targets third-party systems.

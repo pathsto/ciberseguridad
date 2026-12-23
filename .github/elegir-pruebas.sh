@@ -12,7 +12,7 @@
 # por partes. Los .md no cuentan como código.
 #
 # Los nombres de archivo vienen del pull request: se tratan siempre como texto, y
-# %q evita que un nombre raro se lea como una orden de GitHub Actions o como Markdown.
+# mostrar() evita que un nombre raro se lea como una orden de GitHub Actions o como Markdown.
 set -euo pipefail
 shopt -s nullglob
 
@@ -22,6 +22,14 @@ case $tipo in
     desafios) clave=desafio; dockerfile=entorno/Dockerfile ;;
     *) echo "Tipo desconocido: $tipo" >&2; exit 2 ;;
 esac
+
+# Escribe un nombre ajeno en una sola línea. %q alcanza para «::orden::», que solo vale
+# al principio; «##[orden]» vale en cualquier parte de la línea y se corta aparte.
+mostrar() {
+    local texto orden='##[' corte='# #['
+    printf -v texto %q "$1"
+    printf '%s' "${texto//"$orden"/$corte}"
+}
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -66,7 +74,7 @@ revisar_cambios() {
             INICIO.md | INICIO.en.md | LICENSE | camino.json | camino.en.json)
                 continue ;;
         esac
-        todo="cambió $(printf %q "$archivo")"
+        todo="cambió $(mostrar "$archivo")"
         return
     done < "$tmp/cambios"
 }
@@ -88,7 +96,7 @@ elegidos=0
 for carpeta in tramos/*/"$tipo"/*/; do
     carpeta=${carpeta%/}
     if [[ $tipo == desafios && ! -f $carpeta/desafio.json ]]; then
-        echo "::error::$(printf %q "$carpeta") no tiene desafio.json"
+        echo "::error::$(mostrar "$carpeta") no tiene desafio.json"
         exit 1
     fi
     total=$((total + 1))
@@ -96,7 +104,7 @@ for carpeta in tramos/*/"$tipo"/*/; do
     elegidos=$((elegidos + 1))
     modos=(linux)
     if [[ -f $carpeta/$dockerfile ]]; then modos+=(docker); fi
-    printf '    %q (%s)\n' "$carpeta" "${modos[*]}" >> "$tmp/lista"
+    printf '    %s (%s)\n' "$(mostrar "$carpeta")" "${modos[*]}" >> "$tmp/lista"
     for modo in "${modos[@]}"; do
         pruebas=$(jq -c --arg clave "$clave" --arg carpeta "$carpeta" --arg modo "$modo" \
             '. + [{($clave): $carpeta, modo: $modo}]' <<< "$pruebas")

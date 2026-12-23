@@ -33,14 +33,17 @@ jobs:
       - name: Leer todos los JSON
         run: |
           git ls-files -z '*.json' | xargs -0 -r node -e '
+            // Los nombres y los errores citan texto del pull request: van en una línea y sin
+            // la marca con la que GitHub Actions reconoce una orden.
+            const mostrar = (texto) => JSON.stringify(texto).replaceAll("##[", "# #[")
             let fallas = 0
             for (const archivo of process.argv.slice(1)) {
               try {
                 JSON.parse(require("fs").readFileSync(archivo, "utf8"))
-                console.log("bien  " + archivo)
+                console.log("bien  " + mostrar(archivo))
               } catch (e) {
                 fallas++
-                console.log("MAL   " + archivo + ": " + e.message)
+                console.log("MAL   " + mostrar(archivo) + ": " + mostrar(e.message))
               }
             }
             process.exit(fallas ? 1 : 0)
