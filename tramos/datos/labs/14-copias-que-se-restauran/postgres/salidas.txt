@@ -2,6 +2,12 @@
 
 $ pg_dump -h "$ORIGEN" -d orquideario > trabajo/copia.sql
 
+$ grep -A 3 "^COPY public.plantas" trabajo/copia.sql
+COPY public.plantas (id, genero, sala) FROM stdin;
+1	Cattleya	norte
+2	Miltonia	norte
+3	Oncidium	sur
+
 $ createdb -h "$NUEVO" -T template0 ensayo
 
 $ psql -X -q -h "$NUEVO" -d ensayo < trabajo/copia.sql; echo "código: $?"
@@ -58,6 +64,11 @@ Indexes:
 Foreign-key constraints:
     "floraciones_planta_fkey" FOREIGN KEY (planta) REFERENCES plantas(id)
 
+
+$ psql -X -h "$NUEVO" -d ensayo -c "INSERT INTO floraciones VALUES (9, 99, '2026-10-01')"
+ERROR:  insert or update on table "floraciones" violates foreign key constraint "floraciones_planta_fkey"
+DETAIL:  Key (planta)=(99) is not present in table "plantas".
+[salió con 1]
 
 $ psql -X -h "$ORIGEN" -d orquideario -c "\dt" -c "\dp"
              List of relations

@@ -16,6 +16,7 @@ titulo() { echo "### $1"; echo; }
 
 titulo 'A. Copiar y restaurar sin mirar nada más'
 ver 'pg_dump -h "$ORIGEN" -d orquideario > trabajo/copia.sql'
+ver 'grep -A 3 "^COPY public.plantas" trabajo/copia.sql'
 ver 'createdb -h "$NUEVO" -T template0 ensayo'
 ver 'psql -X -q -h "$NUEVO" -d ensayo < trabajo/copia.sql; echo "código: $?"'
 
@@ -27,6 +28,7 @@ for tabla in plantas floraciones; do
 done
 ver 'psql -X -h "$ORIGEN" -d orquideario -c "\d floraciones"'
 ver 'psql -X -h "$NUEVO" -d ensayo -c "\d floraciones"'
+ver "psql -X -h \"\$NUEVO\" -d ensayo -c \"INSERT INTO floraciones VALUES (9, 99, '2026-10-01')\""
 ver 'psql -X -h "$ORIGEN" -d orquideario -c "\dt" -c "\dp"'
 ver 'psql -X -h "$NUEVO" -d ensayo -c "\dt" -c "\dp"'
 ver 'psql -X -h "$ORIGEN" -U orq_lectura -d orquideario -c "SELECT COUNT(*) FROM plantas"'

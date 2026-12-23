@@ -143,6 +143,16 @@ bash postgres/resolver.sh > obtenida.txt 2>&1 || { cat obtenida.txt; fallar 'la 
 echo '--- salida de PostgreSQL'; cat obtenida.txt; echo '--- fin'
 diff postgres/salidas.txt obtenida.txt || fallar 'postgres/salidas.txt no es lo que sale'
 bash check.sh postgres
+# Con ON_ERROR_STOP y -1, una restauración que falla no deja nada a medias.
+sed 's/TO orq_app;/TO orq_nadie;/' trabajo/copia.sql > rota.sql
+createdb -h "$NUEVO" -T template0 ensayo3
+codigo=0; psql -X -q -v ON_ERROR_STOP=1 -1 -h "$NUEVO" -d ensayo3 < rota.sql > salida.txt 2>&1 || codigo=$?
+cat salida.txt; grep -Fq 'role "orq_nadie" does not exist' salida.txt || fallar 'falló por otra cosa'
+igual 'código con ON_ERROR_STOP' 3 "$codigo"
+igual 'tablas después de fallar' 0 "$(psql -X -At -h "$NUEVO" -d ensayo3 -c "SELECT COUNT(*) FROM pg_tables WHERE schemaname = 'public'")"
+# El archivo completo de roles choca con el administrador, que ya existe.
+if psql -X -q -v ON_ERROR_STOP=1 -h "$NUEVO" -d postgres < trabajo/roles.sql > salida.txt 2>&1; then fallar 'entraron todos los roles'; fi
+cat salida.txt
 # Parar y volver a iniciar conserva los datos.
 bash postgres/servidor.sh parar; bash postgres/servidor.sh iniciar
 bash check.sh postgres > /dev/null || fallar 'se perdió algo al reiniciar'
