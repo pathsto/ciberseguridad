@@ -101,4 +101,23 @@ strftime('%Y-%m-%d %H', '2026-09-14 09:03:12')   -- da 2026-09-14 09
 
 Dos momentos caen en el mismo montón si ese texto es igual. Lo que dejás afuera del texto deja de separar.
 
+```sql
+SELECT strftime('%Y-%m', fecha) AS mes, torre, COUNT(*) AS visitas
+FROM visitas
+GROUP BY mes, torre;
+```
+
+```text
+┌─────────┬───────────────┬─────────┐
+│   mes   │     torre     │ visitas │
+├─────────┼───────────────┼─────────┤
+│ 2026-08 │ Estación      │ 2       │
+│ 2026-08 │ Mercado       │ 1       │
+│ 2026-08 │ Municipalidad │ 3       │
+│ 2026-08 │ Parroquia     │ 2       │
+└─────────┴───────────────┴─────────┘
+```
+
+Con dos columnas en `GROUP BY` hay un montón por cada combinación: acá, una torre en un mes. Salen cuatro filas, porque todas las visitas son de agosto.
+
 > **Fuente:** el orden de la explicación y la advertencia sobre la columna sin agrupar siguen a «Aggregation», de [Databases and SQL](https://swcarpentry.github.io/sql-novice-survey/06-agg.html), de The Carpentries, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: explicación en español, caso, datos y consultas propios. Que otros motores suelen rechazarla, de §6 de [Quirks, Caveats, and Gotchas In SQLite](https://www.sqlite.org/quirks.html). `strftime`, de [Date And Time Functions](https://www.sqlite.org/lang_datefunc.html). Las dos son del proyecto SQLite, de dominio público. Las salidas son de una corrida propia con SQLite 3.51.0; en otras versiones, el dibujo de los bordes puede cambiar.

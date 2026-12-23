@@ -1,5 +1,5 @@
 ---
-original: a0b3bda81640
+original: 07efa3a82703
 ---
 # From loose rows to groups
 
@@ -103,5 +103,24 @@ strftime('%Y-%m-%d %H', '2026-09-14 09:03:12')   -- gives 2026-09-14 09
 ```
 
 Two moments land in the same pile if that text is equal. Whatever you leave out of the text stops separating them.
+
+```sql
+SELECT strftime('%Y-%m', fecha) AS mes, torre, COUNT(*) AS visitas
+FROM visitas
+GROUP BY mes, torre;
+```
+
+```text
+┌─────────┬───────────────┬─────────┐
+│   mes   │     torre     │ visitas │
+├─────────┼───────────────┼─────────┤
+│ 2026-08 │ Estación      │ 2       │
+│ 2026-08 │ Mercado       │ 1       │
+│ 2026-08 │ Municipalidad │ 3       │
+│ 2026-08 │ Parroquia     │ 2       │
+└─────────┴───────────────┴─────────┘
+```
+
+With two columns in `GROUP BY` there’s one pile per combination: here, one tower in one month (`mes`). Four rows come out, because all the visits are from August.
 
 > **Source:** the order of the explanation and the warning about the ungrouped column follow “Aggregation”, from [Databases and SQL](https://swcarpentry.github.io/sql-novice-survey/06-agg.html), by The Carpentries, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: our own explanation, case, data and queries. That other engines usually reject it, from §6 of [Quirks, Caveats, and Gotchas In SQLite](https://www.sqlite.org/quirks.html). `strftime`, from [Date And Time Functions](https://www.sqlite.org/lang_datefunc.html). Both are by the SQLite project, in the public domain. The outputs are from a run of our own with SQLite 3.51.0; in other versions, the way the borders are drawn may change.

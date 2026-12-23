@@ -8,7 +8,7 @@ Las equivocadas son la **2**, la **5** y la **9**. Las salidas son de una corrid
 
 **5. Cuenta visitas con nombre, no personas.** **Evidencia:** en la tabla hay dos nombres, Elsa y Bruno, y seis visitas que tienen uno. **Prueba mínima:** `SELECT COUNT(relojero), COUNT(DISTINCT relojero) FROM visitas;` da 6 y 2. Y tampoco 2 es seguro como cantidad de personas: en las dos visitas sin nombre pudo haber ido alguien más. **Qué hacía falta:** completar «una fila es…». Una fila es una visita, así que sin `DISTINCT` se cuentan visitas.
 
-**9. Descarta minutos repetidos, no visitas repetidas.** **Evidencia:** las visitas 3 y 7 duraron 30 minutos cada una. Para `DISTINCT` son el mismo valor y suma uno solo. **Prueba mínima:** `SELECT SUM(DISTINCT minutos) FROM visitas LEFT JOIN repuestos ON repuestos.visita = visitas.id;` da 435, y `SELECT SUM(minutos) FROM visitas;` da 465. La diferencia son esos 30. **Qué hacía falta:** buscar dos visitas distintas con el mismo valor. Si los ocho valores fueran distintos, la consulta daría bien y el error seguiría ahí, esperando.
+**9. Descarta minutos repetidos, no visitas repetidas.** **Evidencia:** las visitas 3 y 7 duraron 30 minutos cada una. Para `DISTINCT` son el mismo valor y suma uno solo. **Prueba mínima:** `SELECT SUM(DISTINCT minutos) FROM visitas LEFT JOIN repuestos ON repuestos.visita = visitas.id;` da 435, y `SELECT SUM(minutos) FROM visitas;` da 465. La diferencia son esos 30. Agrupada por torre daría bien, pero solo porque las dos visitas de 30 minutos son a torres distintas. **Qué hacía falta:** buscar dos visitas distintas con el mismo valor. Si los ocho valores fueran distintos, la consulta daría bien y el error seguiría ahí, esperando.
 
 ## Las correctas que se les parecen
 

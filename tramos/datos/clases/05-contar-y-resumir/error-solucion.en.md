@@ -1,5 +1,5 @@
 ---
-original: d2cf49d1103c
+original: e1a86b5f6066
 ---
 # Solution: Delfina’s notes
 
@@ -11,7 +11,7 @@ The wrong ones are **2**, **5** and **9**. The outputs are from a run with SQLit
 
 **5. It counts visits with a name, not people.** **Evidence:** the table has two names, Elsa and Bruno, and six visits that have one. **Smallest test:** `SELECT COUNT(relojero), COUNT(DISTINCT relojero) FROM visitas;` gives 6 and 2. And 2 isn’t certain as a number of people either: someone else may have gone on the two visits with no name. **What it took:** completing “one row is…”. One row is a visit, so without `DISTINCT` you count visits.
 
-**9. It discards repeated minutes, not repeated visits.** **Evidence:** visits 3 and 7 took 30 minutes each. For `DISTINCT` they’re the same value and it adds only one. **Smallest test:** `SELECT SUM(DISTINCT minutos) FROM visitas LEFT JOIN repuestos ON repuestos.visita = visitas.id;` gives 435, and `SELECT SUM(minutos) FROM visitas;` gives 465. The difference is that 30. **What it took:** looking for two different visits with the same value. If all eight values were different, the query would come out right and the mistake would still be there, waiting.
+**9. It discards repeated minutes, not repeated visits.** **Evidence:** visits 3 and 7 took 30 minutes each. For `DISTINCT` they’re the same value and it adds only one. **Smallest test:** `SELECT SUM(DISTINCT minutos) FROM visitas LEFT JOIN repuestos ON repuestos.visita = visitas.id;` gives 435, and `SELECT SUM(minutos) FROM visitas;` gives 465. The difference is that 30. Grouped by tower it would come out right, but only because the two 30-minute visits are to different towers. **What it took:** looking for two different visits with the same value. If all eight values were different, the query would come out right and the mistake would still be there, waiting.
 
 ## The correct ones that look like them
 

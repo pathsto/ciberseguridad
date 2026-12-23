@@ -11,13 +11,14 @@ Todo es ficticio: el taller, las cuentas y los registros. Trabajás con archivos
 **Qué necesitás.**
 
 - Python 3.7 o más nuevo (`python3 --version`; en Windows puede ser `py --version`).
-- La consola de SQLite (`sqlite3 --version`). macOS la trae. En Debian y Ubuntu se instala con `sudo apt install sqlite3`. Para Windows está en la [página de descargas de SQLite](https://www.sqlite.org/download.html).
+- La consola de SQLite (`sqlite3 --version`). macOS la trae. En Debian y Ubuntu se instala con `sudo apt install sqlite3`. Para Windows está en la [página de descargas de SQLite](https://www.sqlite.org/download.html). Si no la tenés, no hace falta instalarla: mirá el primer punto de «Si algo falla».
 - Una copia de este camino: `git clone https://github.com/pathsto/ciberseguridad`.
 
 **Si algo falla:**
 
 - Si no tenés la consola, escribí cada consulta en un archivo, por ejemplo `trabajo/prueba.sql`, y corré `python3 taller.py consulta trabajo/prueba.sql`. Muestra las mismas filas.
 - Si la consola dice `unable to open database file`, no estás en la carpeta del laboratorio o falta correr `preparar`.
+- Si dice `no such column`, revisá el nombre y que los textos estén entre comillas simples, como `'falla'`. Si dice `ambiguous column name`, la columna está en las dos tablas: escribí de cuál, como `intentos.cuenta`.
 - Si apretás Enter y la consola no muestra filas ni un error, sino otro renglón para seguir escribiendo, falta el punto y coma del final. Escribilo y apretá Enter.
 - Si tu cuenta a mano y la consulta no coinciden, no cambies ninguna de las dos todavía: buscá una fila que una cuente y la otra no.
 
@@ -55,8 +56,7 @@ El sistema del taller anota cada intento de entrar en la tabla `intentos`. `cuen
 2. Completá `por-cuenta.sql` y `por-hora.sql`. Corré las dos y compará fila por fila con el papel.
 3. ¿Qué cuenta está en `intentos` y no aparece en `por-cuenta`? ¿Por qué no sale con un 0?
 4. En la consola, corré tu consulta por hora usando solo `%H`. Antes, predecí cuántas filas da y cuánto suman. ¿La suma coincide con el total de fallos? ¿Sirve ese resumen para saber en qué momento hubo más?
-5. Corré `SELECT cuenta, equipo, COUNT(*) FROM intentos GROUP BY cuenta;`. Elegí una cuenta y mostrá, con filas de `intentos`, por qué esa salida puede engañar. ¿Qué haría con esta consulta la mayoría de los otros motores?
-6. En otra terminal, en la misma carpeta, comprobá las dos:
+5. En otra terminal, en la misma carpeta, comprobá las dos:
 
    ```sh
    python3 taller.py comprobar por-cuenta
@@ -72,7 +72,7 @@ El sistema del taller anota cada intento de entrar en la tabla `intentos`. `cuen
 1. Con tu tabla a mano, buscá qué cuentas fallaron tres veces o más **en una misma hora de un mismo día**. Después completá `tres-o-mas.sql` y comprobala.
 2. Los fallos de ese resultado no suman 14. Mostrá dónde están los que faltan sin usar `HAVING`.
 3. Un compañero quiere una alerta con otra regla: cuentas con cuatro fallos o más en total. ¿A quién muestra? ¿A quién deja de mostrar, comparada con la tuya? Decí qué pregunta contesta cada regla.
-4. Predecí `COUNT(*)`, `COUNT(equipo)` y `COUNT(DISTINCT equipo)` para la cuenta `admin` y para `deposito`. Completá `equipos.sql` con todas las cuentas y comprobala.
+4. Predecí `COUNT(*)`, `COUNT(equipo)` y `COUNT(DISTINCT equipo)` para la cuenta `admin` y para `deposito`, sobre todos sus intentos. Completá `equipos.sql` con todas las cuentas y comprobala.
 5. Si alguien cuenta los fallos con `COUNT(equipo)`, ¿cuántos informa? ¿Qué cuenta queda en 0 y por qué eso importa en un registro de accesos?
 6. De los tres fallos de `admin`, escribí una cosa que el registro muestra y dos que no.
 
@@ -102,7 +102,7 @@ GROUP BY area;
 
 Sin ayuda. Podés usar la consola y tus consultas anteriores.
 
-La puerta del depósito se abre con tarjeta. El sistema guarda los rechazos en la tabla `rechazos`: cuando una misma tarjeta es rechazada varias veces seguidas, las junta en una sola fila, con la hora de la primera en `desde` y la cantidad en `veces`. La tabla `turnos` tiene una fila por cada turno en el que trabaja una persona.
+La puerta del depósito se abre con tarjeta. El sistema guarda los rechazos en la tabla `rechazos`: cuando una misma tarjeta es rechazada varias veces en el mismo minuto, las junta en una sola fila, con la hora de la primera en `desde` y la cantidad en `veces`. La tabla `turnos` tiene una fila por cada turno en el que trabaja una persona.
 
 Delfina presentó este informe:
 

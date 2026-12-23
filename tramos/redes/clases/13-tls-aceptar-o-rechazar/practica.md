@@ -43,7 +43,7 @@ Sin Linux: **salidas A**.
 
 ## 2. Leer los certificados (25 min)
 
-1. Ahora sí, leé `emitir.sh` completo. Contestá con la línea que lo muestra: ¿quién crea la clave privada del servidor?, ¿con qué clave se firma?, ¿quién decide qué nombre queda escrito?, ¿el pedido de firma lleva la clave privada?
+1. Ahora sí, leé `emitir.sh` completo. Para firmar usamos P-384 por ahora. No es poscuántica: habrá que reemplazarla. Contestá con la línea que lo muestra: ¿quién crea la clave privada del servidor?, ¿con qué clave se firma?, ¿quién decide qué nombre queda escrito?, ¿el pedido de firma lleva la clave privada?
 2. Hay cinco certificados de servidor: `bueno`, `nombre`, `vencido`, `ajeno` y `doble`. Mirá cada uno con este comando, cambiando `bueno`:
 
    ```sh
@@ -170,8 +170,8 @@ cliente  -> servidor    512 bytes  handshake, a la vista: ClientHello
 servidor -> cliente     122 bytes  handshake, a la vista: ServerHello
 servidor -> cliente       1 bytes  ChangeCipherSpec
 servidor -> cliente      23 bytes  datos cifrados
-servidor -> cliente     495 bytes  datos cifrados
-servidor -> cliente      96 bytes  datos cifrados
+servidor -> cliente     554 bytes  datos cifrados
+servidor -> cliente     129 bytes  datos cifrados
 servidor -> cliente      69 bytes  datos cifrados
 cliente  -> servidor      1 bytes  ChangeCipherSpec
 cliente  -> servidor     69 bytes  datos cifrados
@@ -188,8 +188,8 @@ la respuesta del servidor no se lee
 ```text
 cliente  -> servidor    210 bytes  handshake, a la vista: ClientHello
 servidor -> cliente      65 bytes  handshake, a la vista: ServerHello
-servidor -> cliente     475 bytes  handshake, a la vista: Certificate
-servidor -> cliente     116 bytes  handshake, a la vista: ServerKeyExchange
+servidor -> cliente     534 bytes  handshake, a la vista: Certificate
+servidor -> cliente     147 bytes  handshake, a la vista: ServerKeyExchange
 servidor -> cliente       4 bytes  handshake, a la vista: ServerHelloDone
 cliente  -> servidor     37 bytes  handshake, a la vista: ClientKeyExchange
 cliente  -> servidor      1 bytes  ChangeCipherSpec
@@ -209,20 +209,20 @@ la respuesta del servidor no se lee
 
 ```text
 bueno.crt    issuer=CN = Autoridad de prueba del club
-             notBefore=Dec 23 05:30:42 2026 GMT
-             notAfter=Dec 20 05:30:42 2036 GMT
+             notBefore=Dec 23 17:19:33 2026 GMT
+             notAfter=Dec 20 17:19:33 2036 GMT
              DNS:reservas.remo.test
 nombre.crt   issuer=CN = Autoridad de prueba del club
-             notBefore=Dec 23 05:30:42 2026 GMT
-             notAfter=Dec 20 05:30:42 2036 GMT
+             notBefore=Dec 23 17:19:33 2026 GMT
+             notAfter=Dec 20 17:19:33 2036 GMT
              DNS:turnos.remo.test
 vencido.crt  issuer=CN = Autoridad de prueba del club
              notBefore=Jan  1 00:00:00 2024 GMT
              notAfter=Mar 31 23:59:59 2024 GMT
              DNS:reservas.remo.test
 ajeno.crt    issuer=CN = Otra autoridad de prueba
-             notBefore=Dec 23 05:30:42 2026 GMT
-             notAfter=Dec 20 05:30:42 2036 GMT
+             notBefore=Dec 23 17:19:33 2026 GMT
+             notAfter=Dec 20 17:19:33 2036 GMT
              DNS:reservas.remo.test
 doble.crt    issuer=CN = Autoridad de prueba del club
              notBefore=Jan  1 00:00:00 2024 GMT

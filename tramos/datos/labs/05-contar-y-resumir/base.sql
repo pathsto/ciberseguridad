@@ -78,8 +78,8 @@ INSERT INTO permisos (cuenta, area) VALUES
     ('deposito', 'repuestos'),
     ('nadia',    'clientes');
 
--- Práctica, parte 5. La puerta junta en una fila los rechazos iguales y
--- seguidos de una misma tarjeta, y anota cuántos fueron en veces.
+-- Práctica, parte 5. La puerta junta en una fila los rechazos de una misma
+-- tarjeta en un mismo minuto, y anota cuántos fueron en veces.
 CREATE TABLE rechazos (
     id      INTEGER PRIMARY KEY,
     desde   TEXT NOT NULL,       -- AAAA-MM-DD HH:MM, el primero de los que junta

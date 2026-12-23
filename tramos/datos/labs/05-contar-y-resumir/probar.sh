@@ -59,6 +59,15 @@ da '435' 'SELECT SUM(DISTINCT minutos) FROM visitas'
 da 'Estación 2 2 0 / Mercado 1 1 1 / Municipalidad 5 3 4 / Parroquia 3 2 2' \
     'SELECT torre, COUNT(*), COUNT(DISTINCT visitas.id), COUNT(repuestos.pieza) FROM visitas LEFT JOIN repuestos ON repuestos.visita = visitas.id GROUP BY torre ORDER BY torre'
 
+da '2026-08 Estación 2 / 2026-08 Mercado 1 / 2026-08 Municipalidad 3 / 2026-08 Parroquia 2' \
+    "SELECT strftime('%Y-%m', fecha) AS mes, torre, COUNT(*) FROM visitas GROUP BY mes, torre ORDER BY torre"
+# Error plantado: 4 y 9.
+da 'Municipalidad 180 / Parroquia 150' \
+    'SELECT torre, SUM(minutos) FROM visitas GROUP BY torre HAVING SUM(minutos) > 100 ORDER BY torre'
+da '435' 'SELECT SUM(DISTINCT minutos) FROM visitas LEFT JOIN repuestos ON repuestos.visita = visitas.id'
+da 'Estación 90 / Mercado 45 / Municipalidad 180 / Parroquia 150' \
+    'SELECT torre, SUM(DISTINCT minutos) FROM visitas LEFT JOIN repuestos ON repuestos.visita = visitas.id GROUP BY torre ORDER BY torre'
+
 # --- Práctica: los números de la solución ---
 da '24' 'SELECT COUNT(*) FROM intentos'
 da '14' "SELECT COUNT(*) FROM intentos WHERE resultado = 'falla'"
@@ -98,6 +107,8 @@ rechazar 1 'se piden 2 columnas' por-cuenta 'SELECT COUNT(*) FROM intentos'
 rechazar 2 'SQLite no pudo correr la consulta' por-cuenta 'SELECT cuenta, COUNT(*) FROM intento GROUP BY cuenta'
 rechazar 2 'SQLite no pudo correr la consulta' por-cuenta 'DELETE FROM intentos'
 rechazar 2 'SQLite no pudo correr la consulta' por-cuenta 'SELECT 1, 2; SELECT 3, 4'
+rechazar 2 'no such column: falla' por-cuenta 'SELECT cuenta, COUNT(*) FROM intentos WHERE resultado = falla GROUP BY cuenta'
+rechazar 2 'ambiguous column name: cuenta' con-areas 'SELECT cuenta, COUNT(*), 0 FROM intentos LEFT JOIN permisos ON permisos.cuenta = intentos.cuenta GROUP BY intentos.cuenta'
 rechazar 2 'todavía no tiene una consulta' por-cuenta '-- nada'
 
 # --- Otras formas válidas ---

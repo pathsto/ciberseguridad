@@ -132,9 +132,9 @@ def base_con_otros_datos(azar):
         for area in azar.sample(areas, cuantas):
             base.execute("INSERT INTO permisos VALUES (?, ?)", (cuenta, area))
     for tarjeta in (sin_area, dos_horas, seguidos):
-        for veces in (azar.randint(2, 6), 1):
+        for hora, veces in ((azar.randint(8, 13), azar.randint(2, 6)), (azar.randint(14, 19), 1)):
             base.execute("INSERT INTO rechazos (desde, tarjeta, veces) VALUES (?, ?, ?)",
-                         (f"{dia_1} {azar.randint(8, 19):02}:00", tarjeta, veces))
+                         (f"{dia_1} {hora:02}:00", tarjeta, veces))
     for tarjeta, turno in ((dos_horas, "mañana"), (dos_horas, "tarde"), (seguidos, "tarde")):
         base.execute("INSERT INTO turnos VALUES (?, ?)", (tarjeta, turno))
     base.commit()

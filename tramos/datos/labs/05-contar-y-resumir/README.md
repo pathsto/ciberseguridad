@@ -20,7 +20,7 @@ sqlite3 -readonly -box -nullvalue NULL trabajo/taller.db
 | `repuestos` | una pieza que se cambió en una visita |
 | `intentos` | un intento de entrar al sistema |
 | `permisos` | un área que una cuenta puede abrir |
-| `rechazos` | uno o más rechazos seguidos de una misma tarjeta; `veces` dice cuántos |
+| `rechazos` | uno o más rechazos de una misma tarjeta en un mismo minuto; `veces` dice cuántos |
 | `turnos` | un turno en el que trabaja una persona |
 
 Para comprobar una consulta, o las seis:

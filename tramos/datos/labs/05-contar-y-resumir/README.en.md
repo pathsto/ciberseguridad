@@ -1,5 +1,5 @@
 ---
-original: 32b3d3411067
+original: d30d2c8aa304
 ---
 # Counting and summarizing by group
 
@@ -23,7 +23,7 @@ sqlite3 -readonly -box -nullvalue NULL trabajo/taller.db
 | `repuestos` | a part that was replaced on a visit |
 | `intentos` | an attempt to get into the system |
 | `permisos` | an area an account can open |
-| `rechazos` | one or more rejections in a row of the same card; `veces` says how many |
+| `rechazos` | one or more rejections of the same card in the same minute; `veces` says how many |
 | `turnos` | a shift a person works |
 
 The files keep their Spanish names and comments. This is what each one asks for, with its columns in order:

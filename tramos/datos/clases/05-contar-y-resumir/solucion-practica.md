@@ -54,8 +54,6 @@ ORDER BY hora;
 
 **Solo con `%H`** salen tres filas, no cuatro: 08 con 2, 09 con 9 y 21 con 3. Suman 14 y coinciden con el total. Pero el 9 junta los 5 del lunes y los 4 del martes. Puede servir para preguntar a qué hora del día se falla más; no dice cuándo pasó. La suma prueba que ninguna fila se perdió ni se repitió. No prueba que los grupos sean los que hacían falta.
 
-**La columna sin agrupar.** En una corrida, `irene` salió con `pc-taller` y 5 intentos, y dos de esos cinco, el 9 y el 10, son desde `tablet`. `deposito` salió con `tablet` y 5, y en dos de ellos el equipo no se reconoció. Cualquiera de esas sirve como prueba. `nadia` no: sus cinco intentos son desde el mismo equipo. La mayoría de los otros motores rechaza la consulta con un error.
-
 ## 3. Tres o más, y qué cuenta COUNT
 
 ```sql
@@ -157,7 +155,7 @@ ORDER BY fallos DESC;
 
 ## 5. La puerta del depósito
 
-**Lo que se sostiene.** Hubo 15 rechazos en 9 filas. El 15 sale de `SUM(veces)`, porque una fila no es un rechazo: es una seguidilla. Contar filas daría 9.
+**Lo que se sostiene.** Hubo 15 rechazos en 9 filas. El 15 sale de `SUM(veces)`, porque una fila no es un rechazo: puede juntar varios. Contar filas daría 9.
 
 ```sql
 SELECT tarjeta, SUM(veces) AS veces_rechazada

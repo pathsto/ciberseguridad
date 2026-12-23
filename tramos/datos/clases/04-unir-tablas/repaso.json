@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un edificio anota qué persona tiene cada llave: llave 1, Marta; llave 2, Raúl; llave 2, Celia; llave 3, Raúl. Hay cuatro llaves, de la 1 a la 4. Querés usar esa lista para contestar «¿quién tiene esta llave?» con un solo nombre, para cualquiera de las cuatro. ¿Qué te lo impide?",
+      "opciones": [
+        "Que Raúl aparezca con dos llaves: cada persona tendría que tener una sola",
+        "La llave 2, que lleva a dos personas, y la llave 4, que no lleva a ninguna",
+        "Solo la llave 4: donde hay dos nombres alcanza con tomar el primero"
+      ],
+      "correcta": 1,
+      "explicacion": "Las llaves 2 y 4. Como en la clase 6 de Lógica, una relación es función si cada elemento del primer conjunto tiene exactamente una imagen. La 2 tiene dos y la 4, ninguna. La primera opción mira el lado equivocado: que dos llaves lleven a la misma persona no impide contestar. La tercera elige un nombre sin ninguna razón: la lista no dice cuál vale. Hoy vas a ver las dos fallas dentro de una base de datos: la que no lleva a nadie se pierde y la que lleva a dos se repite."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Este programa de Python recorre dos listas:\n\n```python\npedidos = [7, 7, 9, 5]\nclientes = [7, 9, 9]\ntotal = 0\nfor p in pedidos:\n    for c in clientes:\n        if p == c:\n            total = total + 1\nprint(total)\n```\n\n¿Qué muestra?",
+      "opciones": [
+        "3, porque tres de los cuatro pedidos están en la lista de clientes",
+        "12, porque el bucle de adentro se repite entero por cada pedido",
+        "4, porque el pedido 9 suma dos veces y el pedido 5 no suma ninguna"
+      ],
+      "correcta": 2,
+      "explicacion": "Muestra 4. Cada 7 encuentra un solo 7 y suma 1; el 9 encuentra dos y suma 2; el 5 no encuentra ninguno. La primera opción cuenta pedidos, y el programa cuenta parejas. La segunda da las veces que se hace la comparación, no las que resulta verdadera. Si dudaste, hacé el seguimiento del bucle como en la clase 12 de Programación. Unir dos tablas da el mismo resultado que este programa: una fila por cada pareja que cumple la condición."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un programa le agrega a cada turno de un taller el teléfono de la persona, que busca por su nombre. Se probó con cinco personas y anduvo bien. Podés hacer una sola prueba más. ¿Cuál sirve más para encontrar una falla?",
+      "opciones": [
+        "Cargar a dos personas que se llaman igual, con teléfonos distintos",
+        "Cargar a cincuenta personas más, todas con nombres diferentes",
+        "Repetir las cinco del principio, cargadas en el orden inverso"
+      ],
+      "correcta": 0,
+      "explicacion": "Las dos que se llaman igual. Como en la clase 14 de Programación, una prueba vale por el caso que podría contradecir lo que creés. Acá se da por hecho que un nombre señala a una sola persona, y ese es el caso que lo rompe. Cincuenta nombres diferentes repiten la situación que ya anduvo. Cambiar el orden puede encontrar otras fallas, pero no toca esa suposición. Hoy la vas a poner a prueba con una consulta."
+    }
+  ]
+}

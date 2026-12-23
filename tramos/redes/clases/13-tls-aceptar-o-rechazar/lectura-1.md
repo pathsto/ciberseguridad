@@ -45,8 +45,8 @@ cliente  -> servidor    512 bytes  handshake, a la vista: ClientHello
 servidor -> cliente     122 bytes  handshake, a la vista: ServerHello
 servidor -> cliente       1 bytes  ChangeCipherSpec
 servidor -> cliente      23 bytes  datos cifrados
-servidor -> cliente     495 bytes  datos cifrados
-servidor -> cliente      96 bytes  datos cifrados
+servidor -> cliente     554 bytes  datos cifrados
+servidor -> cliente     129 bytes  datos cifrados
 servidor -> cliente      69 bytes  datos cifrados
 ```
 

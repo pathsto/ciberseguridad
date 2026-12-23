@@ -1,0 +1,32 @@
+{
+  "original": "6a4a00b5a752",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A print shop has four orders, with these customer numbers: 7, 7, 9 and `NULL`. The customers table, where the number doesn’t repeat, has 7, 8 and 9. How many rows does the INNER JOIN of orders with customers on that number give?",
+      "opciones": [
+        "Two, one for each customer who has an order",
+        "Three, one for each order that finds its customer",
+        "Four, one for each order, and the last one with no name"
+      ],
+      "explicacion": "Three. Each 7 has an arrow to customer 7 and the 9 has one to customer 9. The order with `NULL` has none. The first option counts customers: 7 is in two pairs and contributes two rows. The fourth row in the last option doesn’t exist in an INNER JOIN: what finds no match doesn’t come out, not even with an empty name. Count arrows, not orders or customers."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Repair 58 doesn’t appear in the INNER JOIN of repairs with customers. What can you claim from that fact alone?",
+      "opciones": [
+        "That repair 58 isn’t loaded in its table",
+        "That repair 58 has an empty customer number",
+        "That no pair with 58 met the condition"
+      ],
+      "explicacion": "That there was no pair. That can happen for several reasons: 58 isn’t in its table, it has `NULL` as the customer or it has a number that isn’t in the other table. The first two options are possible, but each picks a cause that the result doesn’t show. To find out which it is, look for 58 in the repairs table and, if it’s there, see what its customer column says."
+    },
+    "c1-3": {
+      "enunciado": "Two fictional lists were turned into tables without checking anything. The deliveries table has a row with the customer as `NULL`. The customers table has a row with the number as `NULL`. Are those two rows joined by `ON e.cliente = c.numero`?",
+      "opciones": [
+        "No: comparing two unknown values doesn’t give true",
+        "Yes: both have the same value in the column being compared",
+        "Yes, but the resulting row has `NULL` in every column"
+      ],
+      "explicacion": "They aren’t joined. `NULL` means the value isn’t known, and of two values that aren’t known you can’t say they are equal. The comparison gives `NULL`, and `ON` lets through only what is true. The most common mistake is to read `NULL` as if it were a word stored in both rows. The third option mixes this up with what a LEFT JOIN does, which you’ll see now: there the unmatched row does come out, with `NULL` in the other table’s columns."
+    }
+  }
+}

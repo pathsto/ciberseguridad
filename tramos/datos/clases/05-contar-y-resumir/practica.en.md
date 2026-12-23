@@ -1,5 +1,5 @@
 ---
-original: d09b60358d71
+original: 96389cabbdca
 ---
 # Access failures, counted
 
@@ -14,15 +14,16 @@ Everything is fictional: the workshop, the accounts and the logs. You work with 
 **What you need.**
 
 - Python 3.7 or newer (`python3 --version`; on Windows it may be `py --version`).
-- The SQLite console (`sqlite3 --version`). macOS comes with it. On Debian and Ubuntu you install it with `sudo apt install sqlite3`. For Windows it’s on the [SQLite download page](https://www.sqlite.org/download.html).
+- The SQLite console (`sqlite3 --version`). macOS comes with it. On Debian and Ubuntu you install it with `sudo apt install sqlite3`. For Windows it’s on the [SQLite download page](https://www.sqlite.org/download.html). If you don’t have it, you don’t need to install it: see the first item in “If something fails”.
 - A copy of this path: `git clone https://github.com/pathsto/ciberseguridad`.
 
-The lab keeps its Spanish names and messages: `intentos` (attempts), `momento` (moment), `cuenta` (account), `resultado` (result), `bien` (fine), `falla` (failure), `equipo` (device), `permisos` (permissions), `planos` (blueprints), `clientes` (customers), `repuestos` (parts), `rechazos` (rejections), `desde` (since), `tarjeta` (card), `veces` (times), `turnos` (shifts), `mañana` (morning), `tarde` (afternoon), `MAL` (wrong). Its README is also in English: it explains the messages and what each file asks for.
+The lab keeps its Spanish names and messages: `intentos` (attempts), `momento` (moment), `cuenta` (account), `resultado` (result), `bien` (fine), `falla` (failure), `equipo` (device), `permisos` (permissions), `planos` (blueprints), `clientes` (customers), `repuestos` (parts), `rechazos` (rejections), `desde` (since), `tarjeta` (card), `veces` (times), `turnos` (shifts), `suplente` (substitute), `mañana` (morning), `tarde` (afternoon), `MAL` (wrong). Its README is also in English: it explains the messages and what each file asks for.
 
 **If something fails:**
 
 - If you don’t have the console, write each query in a file, for example `trabajo/prueba.sql`, and run `python3 taller.py consulta trabajo/prueba.sql`. It shows the same rows.
 - If the console says `unable to open database file`, you’re not in the lab folder or you still have to run `preparar`.
+- If it says `no such column`, check the name and that texts are in single quotes, like `'falla'`. If it says `ambiguous column name`, the column is in both tables: write which one, like `intentos.cuenta`.
 - If you press Enter and the console shows neither rows nor an error, just another line to keep typing on, the final semicolon is missing. Type it and press Enter.
 - If your count by hand and the query don’t match, don’t change either of them yet: look for a row that one counts and the other doesn’t.
 
@@ -60,8 +61,7 @@ The workshop’s system logs every attempt to get in, in the `intentos` table. `
 2. Complete `por-cuenta.sql` and `por-hora.sql`. Run both and compare them with the paper, row by row.
 3. Which account is in `intentos` and doesn’t appear in `por-cuenta`? Why doesn’t it come out with a 0?
 4. In the console, run your query by hour using only `%H`. First, predict how many rows it gives and what they add up to. Does the sum match the total number of failures? Is that summary any use for knowing at what moment there were most?
-5. Run `SELECT cuenta, equipo, COUNT(*) FROM intentos GROUP BY cuenta;`. Choose an account and show, with rows from `intentos`, why that output can be misleading. What would most other engines do with this query?
-6. In another terminal, in the same folder, check both:
+5. In another terminal, in the same folder, check both:
 
    ```sh
    python3 taller.py comprobar por-cuenta
@@ -77,7 +77,7 @@ The workshop’s system logs every attempt to get in, in the `intentos` table. `
 1. With your table made by hand, find which accounts failed three times or more **in the same hour of the same day**. Then complete `tres-o-mas.sql` and check it.
 2. The failures in that result don’t add up to 14. Show where the missing ones are without using `HAVING`.
 3. A colleague wants an alert with another rule: accounts with four failures or more in total. Who does it show? Who does it stop showing, compared with yours? Say which question each rule answers.
-4. Predict `COUNT(*)`, `COUNT(equipo)` and `COUNT(DISTINCT equipo)` for the `admin` account and for `deposito`. Complete `equipos.sql` with all the accounts and check it.
+4. Predict `COUNT(*)`, `COUNT(equipo)` and `COUNT(DISTINCT equipo)` for the `admin` account and for `deposito`, over all their attempts. Complete `equipos.sql` with all the accounts and check it.
 5. If someone counts the failures with `COUNT(equipo)`, how many do they report? Which account is left at 0, and why does that matter in an access log?
 6. About the three `admin` failures, write one thing the log shows and two it doesn’t.
 
@@ -107,7 +107,7 @@ GROUP BY area;
 
 No help. You can use the console and your earlier queries.
 
-The storeroom door opens with a card. The system keeps the rejections in the `rechazos` table: when the same card is rejected several times in a row, it puts them together in a single row, with the time of the first one in `desde` and the number in `veces`. The `turnos` table has one row for each shift a person works.
+The storeroom door opens with a card. The system keeps the rejections in the `rechazos` table: when the same card is rejected several times in the same minute, it puts them together in a single row, with the time of the first one in `desde` and the number in `veces`. The `turnos` table has one row for each shift a person works.
 
 Delfina presented this report:
 

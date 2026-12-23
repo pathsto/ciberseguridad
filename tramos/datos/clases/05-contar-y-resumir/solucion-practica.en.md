@@ -1,5 +1,5 @@
 ---
-original: ef92bbb3218e
+original: 6675cae39d05
 ---
 # A reference solution
 
@@ -56,8 +56,6 @@ ORDER BY hora;
 **The missing one is `nadia`.** That account made five attempts and failed none. `WHERE` discarded its rows before grouping, so there was nothing left to make its group from.
 
 **With only `%H`** you get three rows, not four: 08 with 2, 09 with 9 and 21 with 3. They add up to 14 and match the total. But the 9 puts together Monday’s 5 and Tuesday’s 4. It can be useful for asking at what time of day there are most failures; it doesn’t say when it happened. The sum proves that no row was lost or repeated. It doesn’t prove that the groups are the ones you needed.
-
-**The ungrouped column.** In one run, `irene` came out with `pc-taller` and 5 attempts, and two of those five, 9 and 10, are from `tablet`. `deposito` came out with `tablet` and 5, and in two of them the device wasn’t recognized. Either of those works as evidence. `nadia` doesn’t: all five attempts are from the same device. Most other engines reject the query with an error.
 
 ## 3. Three or more, and what COUNT counts
 
@@ -160,7 +158,7 @@ ORDER BY fallos DESC;
 
 ## 5. The storeroom door
 
-**What holds up.** There were 15 rejections in 9 rows. The 15 comes from `SUM(veces)`, because one row isn’t one rejection: it’s a run of them. Counting rows would give 9.
+**What holds up.** There were 15 rejections in 9 rows. The 15 comes from `SUM(veces)`, because one row isn’t one rejection: it can put several together. Counting rows would give 9.
 
 ```sql
 SELECT tarjeta, SUM(veces) AS veces_rechazada
