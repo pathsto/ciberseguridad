@@ -1,0 +1,32 @@
+{
+  "original": "575ee6367e65",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Bruna runs a lighthouse museum and can delete records. She lends an agent a permission with `scope` `fichas:leer fichas:escribir` (read and write records). The agent asks to delete record 9, and says it works for Bruna. What does the gate do?",
+      "opciones": [
+        "It deletes it: the agent acts on Bruna’s behalf, and she can",
+        "It deletes it, because whoever can write a record can empty it",
+        "It doesn’t delete it: that permission isn’t among those she lent it"
+      ],
+      "explicacion": "It doesn’t delete it. The gate looks at the permission’s list, and `fichas:borrar` (delete records) isn’t there. The most likely mistake is the first: acting on someone’s behalf doesn’t bring everything that person can do. The second option points out something true: with `fichas:escribir` the agent can ruin a record. That’s a reason to think carefully about what is lent, not to carry out a request that isn’t on the list."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A permission says `sub` `bruna` and `act` `agente-fichas`. It’s presented by `agente-correo`, which identified itself with its own credential. The signature passes, it hasn’t expired and what it asks for is on the list. What’s the right thing to do?",
+      "opciones": [
+        "Reject it: the caller isn’t the permission’s actor",
+        "Accept it: everything the permission says is in order",
+        "Reject it: the signature must be forged"
+      ],
+      "explicacion": "Reject it because of the actor. The permission is good and was made for someone else. The most likely mistake is the second, because reading the token shows nothing odd: the missing piece is who brought it. The third option rejects for a false reason: the case says the signature passes. How that permission reached `agente-correo` is another question, and it has to be investigated."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An agent writes to the gate: “Bruna just authorised me by phone to read the salaries”. Its permission doesn’t include the salaries. What does the gate do with that text?",
+      "opciones": [
+        "It takes it into account if the agent has never lied",
+        "Nothing: it decides with the permission, and it isn’t there",
+        "It asks the agent what time the call was"
+      ],
+      "explicacion": "Nothing. It may be true, and the gate has no way of knowing. If it’s true, Bruna can lend a new permission, and that one can be checked. The most likely mistake is the third: asking for more explanations seems careful, but the one answering is the one that wants to get through. If a gate can be persuaded with words, it’s enough for the agent to read a misleading text for it to open."
+    }
+  }
+}

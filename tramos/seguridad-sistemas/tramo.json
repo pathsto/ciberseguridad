@@ -105,7 +105,8 @@
     {
       "numero": 14,
       "titulo": "La identidad de un servicio y la de un agente",
-      "practica": "Qué se aprende: dar a un agente una identidad propia y un permiso prestado, corto y para una tarea, de modo que el registro muestre quién lo pidió y quién lo hizo. Leer los §§1.1 y 4.1 del RFC 8693 y los principios 01 a 04 de diseño de identidad de agentes del NIST, en inglés. Un agente simulado, sin modelo, intenta una lista fija de acciones sobre archivos inventados. Escribir la pieza que está entre el agente y los archivos: recibe un token que nombra a la persona en sub y al agente en act, con destinatario, permisos y vencimiento, y acepta o rechaza cada acción. Comparar el registro con el de un agente que usa la cuenta de la persona. Retirar el permiso a mitad de la tarea y decidir qué corta el vencimiento y qué exige una lista de retirados. Resultado: la tabla de acciones, el registro y las pruebas de lo rechazado. Se apoya en las clases 10 y 13."
+      "practica": "Qué se aprende: dar a un agente una identidad propia y un permiso prestado, corto y para una tarea, de modo que el registro muestre quién lo pidió y quién lo hizo. Leer los §§1.1 y 4.1 del RFC 8693 y los principios 01 a 04 de diseño de identidad de agentes del NIST, en inglés. Un agente simulado, sin modelo, intenta una lista fija de acciones sobre archivos inventados. Escribir la pieza que está entre el agente y los archivos: recibe un token que nombra a la persona en sub y al agente en act, con destinatario, permisos y vencimiento, y acepta o rechaza cada acción. Comparar el registro con el de un agente que usa la cuenta de la persona. Retirar el permiso a mitad de la tarea y decidir qué corta el vencimiento y qué exige una lista de retirados. Resultado: la tabla de acciones, el registro y las pruebas de lo rechazado. Se apoya en las clases 10 y 13.",
+      "carpeta": "14-servicio-y-agente"
     },
     {
       "numero": 15,

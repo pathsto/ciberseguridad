@@ -1,0 +1,55 @@
+{
+  "original": "e45f30e92997",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a funicular railway, an agent’s permissions last one hour. The gate looks up withdrawn permissions in a copy of the list, which it fetches from the issuer every fifteen minutes. They want a withdrawal to take effect **in under a minute**. Which change achieves it?",
+      "opciones": [
+        "Making permissions last ten minutes instead of an hour",
+        "Having the gate ask the issuer on every request",
+        "Recording every withdrawal in the gate’s log"
+      ],
+      "explicacion": "Consulting the list on every request: the first one after the withdrawal is already rejected. The most likely mistake is shortening the permission. It’s a good idea, and it cuts the wait to ten minutes in the worst case, not to one. Recording the withdrawal helps reconstruct what happened and stops nothing. Before choosing, ask yourself when the gate finds out."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Ciro lends `agente-a` a permission to read and write cave maps. `agente-a` asks `agente-b` to read three maps. What should the permission `agente-b` uses look like?",
+      "opciones": [
+        "The same one `agente-a` received, so as not to lose track of Ciro",
+        "One with `sub` `agente-a`, actor `agente-b` and permission only to read",
+        "One with `sub` `ciro`, actor `agente-b` and only for reading"
+      ],
+      "explicacion": "`sub` `ciro`, actor `agente-b`, read only. The task is still on Ciro’s behalf, someone else acts, and the permission is cut down to what’s needed. `agente-a` can stay as a prior actor, inside `act`. The most likely mistake is the first: the trace of Ciro is kept, but the gate rejects it, because the caller isn’t `agente-a`; and if it didn’t look, `agente-b` could write. The second loses the person: the log would say a program asked for it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. So that an agent can read her calendar, Nora gives it the ID token an application received when she signed in. It’s signed by the usual issuer and hasn’t expired. What should the calendar’s gate do?",
+      "opciones": [
+        "Reject it: it doesn’t say what the agent can request",
+        "Accept it: the same issuer signed it and Nora agrees",
+        "Accept it only for reading, because reading changes nothing"
+      ],
+      "explicacion": "Reject it. An ID token tells an application who signed in. It carries no permissions for the calendar and doesn’t name the agent. The most likely mistake is the second: Nora’s agreement is expressed by lending a permission, not by handing over her identity. If the gate accepted it, the agent would appear as Nora, and so would the log. Reading someone else’s calendar isn’t harmless either."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A log has three lines from the same afternoon. 15:02, asked `leo`, acted `leo`, read letters, accepted. 15:10, asked `leo`, acted `agente-cartas`, read letters, accepted. 15:11, asked `leo`, acted `agente-cartas`, delete letters, rejected because of the permission. Leo wants to know whether to worry. Which reading is supported by the three lines?",
+      "opciones": [
+        "Someone signed in with Leo’s account at 15:10 and at 15:11",
+        "The agent tried something it had no permission for, and failed",
+        "Leo ordered the letters to be deleted, and the gate was wrong to reject it"
+      ],
+      "explicacion": "The agent tried something its permission didn’t include, and it wasn’t carried out. It’s worth looking into why it tried: the log doesn’t say. The most likely mistake is the third, because “asked leo” reads like an order; it only says on whose behalf. The first confuses the names: if Leo’s account had been used, the one who acted would also be `leo`, as at 15:02."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A watchmaking school has a gate, `piezas` (parts), which checks everything in the class and looks at the list of withdrawn permissions on every request. There are two permissions signed by the right issuer. **m-4**: `sub` `ines`, `act` `agente-stock`, `aud` `piezas`, `scope` `piezas:leer pedidos:escribir` (read parts, write orders), expires 11:30. **m-5**: `sub` `respaldo`, no `act`, `aud` `piezas`, `scope` `piezas:leer`, expires 23:00. At 11:20, Inés withdraws m-4. Say what the gate answers and what decides it: **(a)** 11:05, `agente-stock` asks to write in `pedidos` with m-4. **(b)** 11:10, `agente-stock` asks to read `piezas` with m-5. **(c)** 11:15, `agente-stock` asks to write in `piezas` with m-4. **(d)** 11:25, `agente-stock` asks to read `piezas` with m-4. **(e)** 12:00, the service `respaldo` asks to read `piezas` with m-5. Then write the log line for (b) and say what would change in (d) if the gate didn’t look at the list. What data would make you change your mind about (b)?",
+      "respuesta_modelo": "(a) It’s carried out: the actor is the caller, it hasn’t expired and `pedidos:escribir` is on the list. (b) It’s rejected because of the actor: m-5 has no `act`, so only `respaldo` can use it. (c) It’s rejected because of the permission: there’s `piezas:leer` and not `piezas:escribir`. (d) It’s rejected as withdrawn: m-4 has been on the list since 11:20. (e) It’s carried out: the service acts on its own behalf, with its permission. Log for (b): 11:10, asked `respaldo`, acted `agente-stock`, m-5, read `piezas`, rejected because of the actor. Without looking at the list, (d) would be carried out, because m-4 expires at 11:30. I’d change my mind about (b) if m-5 had an `act` with `agente-stock`, or if the caller had identified itself as `respaldo`.",
+      "explicacion": "Each request is decided by one field. The most likely mistake is in (b): the permission is enough to read, and it’s easy not to look at who brings it. Without `act`, the actor is `sub`. In its log line, the one who acted is `agente-stock`, not `respaldo`: the caller is recorded. In (c) the names mislead, because the agent can write and can touch `piezas`, but not both together. In (d) the expiry hasn’t arrived yet: the list decides."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. One night, a sound archive’s gate can’t read the list of withdrawn permissions. An agent has a permission that expires in eight minutes, and asks to delete a duplicate recording. What’s the best thing for the gate to do?",
+      "opciones": [
+        "Reject it and report that it couldn’t look at the list",
+        "Carry it out: the permission expires soon, so the risk is small",
+        "Carry it out and note that the list still has to be looked at"
+      ],
+      "explicacion": "Reject and report. The gate doesn’t know whether the permission is still valid, and deleting can’t be undone. The duplicate recording can wait. The most likely mistake is the second: eight minutes is a short time, and more than enough for a deletion. The third leaves evidence of what happened, after it happened."
+    }
+  }
+}
