@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En tu red de prueba, una regla del router tiene que impedir que los invitados abran el servidor de archivos. Probás desde un equipo de invitados y no abre. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la regla funciona: se hizo el pedido que tenía que fallar, y falló",
+        "Que ahora no abre desde ahí. Falta ver si abriría sin la regla",
+        "Que los invitados no llegan a ningún servicio de ese servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Que ahora no abre desde ahí. Puede ser por la regla, y también porque falta una ruta, porque el servidor está apagado o porque escucha solo en otra dirección. Para saberlo se repite el mismo pedido sin la regla, en la red de prueba: si anda, lo que lo frenaba era el filtro. La primera opción es la más común, y es la que deja un permiso abierto tapado por otra falla. La tercera estira un puerto a todos. Si elegiste la primera antes de leer, es el error que esta clase quiere evitar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Un pedido de `invitados` a `archivo`, TCP 9000, queda sin respuesta. En el router, una captura en la interfaz `invitados` muestra entrar el pedido. Otra, en la interfaz `servicios`, muestra salir ese mismo pedido y nada más. La tabla dice que ese pedido no tiene que pasar. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "La fila se cumple: quien pidió no recibió nada, y eso es lo que pide la tabla",
+        "El filtro descartó la respuesta, así que falta una regla de `established`",
+        "El filtro lo dejó pasar. Lo que falta es la respuesta, y hay que buscar por qué"
+      ],
+      "correcta": 2,
+      "explicacion": "El filtro lo dejó pasar: el pedido salió por la otra interfaz. La fila **no** se cumple, aunque desde afuera parezca que sí. La respuesta nunca apareció en `servicios`, y ahí se la vería llegar antes de que una regla la descarte; por eso la segunda opción no cierra. Lo más probable es que `archivo` no tenga ruta de vuelta, o que un filtro propio lo haga callar. Si alguien lo arregla, el 9000 queda abierto para los invitados. Primero se corrige la regla."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Las reglas de un router solo usan `accept` y `drop`, nunca `reject`. La fila dice que `invitados` no llega a `archivo`, TCP 9000. Desde un equipo de `invitados`, el intento da «conexión rechazada» al instante. ¿Qué te dice eso de la fila?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no se cumple: el rechazo no lo mandó el filtro, así que el pedido cruzó",
+        "Que se cumple: el pedido fue rechazado, que es lo que tiene que pasar con un «no»",
+        "Que no se puede saber: un rechazo y una espera larga son la misma falla"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no se cumple. Un `drop` no contesta nada: quien pide espera hasta el timeout. Si hubo un rechazo y el router no usa `reject`, lo más probable es que lo haya mandado `archivo`, porque en ese momento nadie escuchaba en el 9000. Entonces el pedido cruzó. Cuando el programa vuelva a escuchar, los invitados entran. La segunda opción lee la palabra «rechazada» como si fuera la decisión del filtro. Se confirma mirando la interfaz de salida del router."
+    }
+  ]
+}

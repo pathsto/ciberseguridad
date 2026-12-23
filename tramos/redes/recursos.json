@@ -227,7 +227,7 @@
       "url": "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml",
       "licencia": "CC0-1.0",
       "idioma": "en",
-      "por_que": "Clases 1, 2 y 14. Leído: la explicación de las columnas y el comienzo de la tabla. Dice qué bloques son privados, locales o reservados y si pueden circular fuera de una organización.",
+      "por_que": "Clases 1 y 2. Leído: la explicación de las columnas y el comienzo de la tabla. Dice qué bloques son privados, locales o reservados y si pueden circular fuera de una organización.",
       "tipo": "documento",
       "revisado": null
     },
@@ -315,7 +315,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc792.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 4, 5 y 7. Leído: «Destination Unreachable Message» y «Time Exceeded Message». Dice qué códigos manda un router y cuáles manda el equipo de destino. Solo enlace.",
+      "por_que": "Clases 4, 5, 7 y 8. Leído: «Destination Unreachable Message» y «Time Exceeded Message». Dice qué códigos manda un router y cuáles manda el equipo de destino. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -337,7 +337,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc4861.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 3 y 6. Leído: §§3, 4.2, 6.3.4 y 11.1: los mensajes, qué trae el anuncio de un router y qué no se puede comprobar de quien lo manda. Sirve para comparar cómo encuentra un equipo a su vecino en IPv6 y con ARP. Solo enlace.",
+      "por_que": "Clases 3, 6 y 15. Leído: §§3, 4.2, 6.3.4, 7.2.2 y 11.1: los mensajes, con qué dirección se pregunta, qué trae el anuncio de un router y qué no se puede comprobar de quien lo manda. Sirve para comparar cómo encuentra un equipo a su vecino en IPv6 y con ARP. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -524,7 +524,7 @@
       "url": "https://docs.python.org/es/3/howto/sockets.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 8. Leído: desde «Usando un socket» hasta el final. Trata solo sockets TCP. Explica por qué una lectura puede traer solo una parte del mensaje y qué significa recibir cero bytes: ninguna de las dos cosas vale para UDP. Presenta a HTTP con una sola respuesta por conexión: la clase 12 muestra que hoy se reutiliza.",
+      "por_que": "Clase 8. Leído: desde «Usando un socket» hasta el final. Trata solo sockets TCP. Explica por qué una lectura puede traer solo una parte del mensaje y qué significa recibir cero bytes: ninguna de las dos cosas vale para UDP. Presenta a HTTP con una sola respuesta por conexión: hoy se suele reutilizar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -546,7 +546,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 1, 8, 12 y 16. Leído: §§3.1, 3.3.2, 3.4, 3.4.1, 3.4.2, 3.5, 3.5.1, 3.5.2, 3.6 y 3.6.1. Dice dónde está el campo con el largo de la cabecera, qué ocupa un número de secuencia, qué quiere decir cada estado, cómo se abre y se cierra una conexión y en qué casos un equipo contesta con RST. Si contesta así a un SYN, el programa ve una conexión rechazada; en una conexión ya abierta, ve un corte. Solo enlace.",
+      "por_que": "Clases 1, 8, 12, 15 y 16. Leído: §§3.1, 3.3.2, 3.4, 3.4.1, 3.4.2, 3.5, 3.5.1, 3.5.2, 3.6 y 3.6.1. Dice dónde está el campo con el largo de la cabecera, qué ocupa un número de secuencia, qué quiere decir cada estado, cómo se abre y se cierra una conexión y en qué casos un equipo contesta con RST. Si contesta así a un SYN, el programa ve una conexión rechazada; en una conexión ya abierta, ve un corte. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1140,7 +1140,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clases 14 y 15. Leído: §§2.1.2, 2.4 y 3.2, y del comienzo del §4.1 al §4.1.2. Trae un ejemplo de tabla de estado, dice que NAT no es un tipo de firewall y explica por qué se permite solo lo necesario, también en IPv6. Es de 2009: sirve por el criterio, no por los productos.",
+      "por_que": "Clases 14 y 15. Leído: §§2.1.2, 2.4 y 3.2, la introducción del capítulo 4 y del comienzo del §4.1 al §4.1.4. Trae un ejemplo de tabla de estado, dice que NAT no es un tipo de firewall y explica por qué se permite solo lo necesario, también en IPv6. Es de 2009: sirve por el criterio, no por los productos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1162,7 +1162,7 @@
       "url": "https://man7.org/linux/man-pages/man4/veth.4.html",
       "licencia": "GPL-2.0-or-later (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 3, 4, 5, 8, 9 y 14. Leído: la descripción completa. Explica el cable virtual que une dos equipos simulados.",
+      "por_que": "Clases 3, 4, 5, 8, 9, 14 y 15. Leído: la descripción completa. Explica el cable virtual que une dos equipos simulados.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1173,7 +1173,7 @@
       "url": "https://www.tcpdump.org/manpages/tcpdump.1.html",
       "licencia": "BSD de 4 cláusulas (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 1, 3 y 8. Leído: las opciones -r, -w, -n, -e, -p, -x y -xx y el comienzo de «TCP Packets». Sirve para leer una captura guardada, ver sus bytes (-xx incluye la cabecera de Ethernet) y entender cada campo de una línea de TCP.",
+      "por_que": "Clases 1, 3, 8 y 9. Leído: las opciones -r, -w, -n, -e, -p, -x y -xx y el comienzo de «TCP Packets». Sirve para leer una captura guardada, ver sus bytes (-xx incluye la cabecera de Ethernet) y entender cada campo de una línea de TCP.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1228,7 +1228,7 @@
       "url": "https://man7.org/linux/man-pages/man8/ip-route.8.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 4 y 5. Leído: la elección por prefijo y «ip route get». Ese comando muestra qué ruta usaría el kernel, para comparar con la predicción.",
+      "por_que": "Clases 4, 5 y 10. Leído: la elección por prefijo y «ip route get». Ese comando muestra qué ruta usaría el kernel, para comparar con la predicción.",
       "tipo": "documento",
       "revisado": null
     },

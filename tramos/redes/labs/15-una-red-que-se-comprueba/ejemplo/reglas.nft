@@ -1,0 +1,19 @@
+# La carpintería de las lecturas. No se cargó en ningún equipo.
+table inet filtro {
+    chain input {
+        type filter hook input priority filter; policy drop;                 # lo que no está en la tabla
+        ct state established,related accept                                  # lo que sigue de la 4
+        icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } accept       # filas 5, 6 y 7
+        iifname "trabajo" tcp dport 22 accept                                # fila 4
+    }
+    chain forward {
+        type filter hook forward priority filter; policy drop;               # lo que no está en la tabla
+        ct state established,related accept                                  # lo que sigue de la 1, la 2 y la 3
+        iifname "trabajo" ip daddr 10.51.20.30 tcp dport 8080 accept         # fila 1, IPv4
+        iifname "trabajo" ip6 daddr 2001:db8:51:20::30 tcp dport 8080 accept # fila 1, IPv6
+        iifname { "trabajo", "invitados" } ip daddr 10.51.20.53 udp dport 53 accept          # filas 2 y 3
+        iifname { "trabajo", "invitados" } ip daddr 10.51.20.53 tcp dport 53 accept          # filas 2 y 3
+        iifname { "trabajo", "invitados" } ip6 daddr 2001:db8:51:20::53 udp dport 53 accept  # filas 2 y 3
+        iifname { "trabajo", "invitados" } ip6 daddr 2001:db8:51:20::53 tcp dport 53 accept  # filas 2 y 3
+    }
+}

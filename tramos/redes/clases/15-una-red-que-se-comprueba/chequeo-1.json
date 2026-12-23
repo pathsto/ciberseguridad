@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "En una tabla de permisos está la fila «`trabajo` → `archivo`, TCP 9000, sí». Una persona agrega «`archivo` → `trabajo`, TCP, cualquier puerto, sí», para que vuelvan las respuestas. ¿Qué pensás de la segunda fila?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hace falta: sin ella, `archivo` recibe el pedido y la respuesta no vuelve",
+        "Sobra para las respuestas y permite otra cosa: que `archivo` empiece conexiones",
+        "Está bien, pero le falta el puerto: tendría que decir TCP 9000"
+      ],
+      "correcta": 1,
+      "explicacion": "Sobra y abre. Una fila dice quién **empieza**. Las respuestas vuelven por la conexión que ya se abrió, y un filtro con estado las reconoce. La fila agregada deja que `archivo` empiece conexiones nuevas hacia cualquier puerto de `trabajo`. La primera opción piensa en paquetes sueltos y no en conexiones. La tercera achica el problema sin resolverlo: el 9000 es el puerto de `archivo`, y la fila igual permitiría un pedido que nadie necesita."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una biblioteca de barrio quiere escribir filas que se puedan probar. ¿Cuál de estas lo permite tal como está escrita?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Los invitados no pueden ver datos privados», por IPv4 y por IPv6",
+        "«`invitados` → `servicios`, solo lo necesario», por IPv4 y por IPv6",
+        "«`invitados` → `prestamos`, TCP 8443, no», por IPv4 y por IPv6"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera: dice desde dónde, hacia dónde, qué pedido y qué se espera. Se puede hacer y el resultado es uno u otro. Las otras dos son intenciones razonables y sirven para empezar la conversación. Pero dos personas pueden probar cosas distintas y las dos decir que se cumplen. ¿Qué es «lo necesario»? Eso es justo lo que la tabla tiene que contestar."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Dos computadoras, `caja` y `deposito`, están en la red `trabajo`. Alguien agrega a la tabla del router la fila «`caja` → `deposito`, TCP 22, no». Las reglas del router tienen política `drop`. ¿Qué pasa cuando `caja` lo intenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "El router no lo ve: el pedido va directo y puede andar",
+        "El router lo descarta por la política, porque la tabla dice que no",
+        "El router lo deja pasar, porque el origen y el destino están en `trabajo`"
+      ],
+      "correcta": 0,
+      "explicacion": "El router no lo ve. Los dos están en la misma red, así que `caja` le entrega las tramas a `deposito` sin pasar por el router. Que ande depende de si algo escucha en el 22 y del filtro que tenga `deposito`. La segunda opción supone que el router está en el medio de todo. La tercera llega casi al mismo resultado por una razón equivocada: no hubo una decisión del router. Si tienen que quedar separados, van en redes distintas, o `deposito` lleva su propio filtro."
+    }
+  ]
+}

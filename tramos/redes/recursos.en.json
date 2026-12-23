@@ -1,5 +1,5 @@
 {
-  "original": "95b559c28eca",
+  "original": "3fa1848a4ed4",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -55,7 +55,7 @@
     },
     "direcciones-especiales": {
       "titulo": "IANA IPv4 Special-Purpose Address Space",
-      "por_que": "Classes 1, 2 and 14. Read: the explanation of the columns and the start of the table. States which blocks are private, local or reserved, and whether they can travel beyond one organization."
+      "por_que": "Classes 1 and 2. Read: the explanation of the columns and the start of the table. States which blocks are private, local or reserved, and whether they can travel beyond one organization."
     },
     "privadas-rfc": {
       "titulo": "RFC 1918: Address Allocation for Private Internets",
@@ -71,7 +71,7 @@
     },
     "icmp-rfc": {
       "titulo": "RFC 792: Internet Control Message Protocol",
-      "por_que": "Classes 4, 5 and 7. Read: “Destination Unreachable Message” and “Time Exceeded Message”. States which codes a router sends and which ones the destination host sends. Link only."
+      "por_que": "Classes 4, 5, 7 and 8. Read: “Destination Unreachable Message” and “Time Exceeded Message”. States which codes a router sends and which ones the destination host sends. Link only."
     },
     "ipv6-direcciones-rfc": {
       "titulo": "RFC 4291: IP Version 6 Addressing Architecture",
@@ -79,7 +79,7 @@
     },
     "ipv6-vecinos-rfc": {
       "titulo": "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)",
-      "por_que": "Classes 3 and 6. Read: §§3, 4.2, 6.3.4 and 11.1: the messages, what a router’s advertisement carries and what can’t be checked about whoever sends it. Use it to compare how a host finds its neighbour in IPv6 and with ARP. Link only."
+      "por_que": "Classes 3, 6 and 15. Read: §§3, 4.2, 6.3.4, 7.2.2 and 11.1: the messages, which address the question is sent with, what a router’s advertisement carries and what can’t be checked about whoever sends it. Use it to compare how a host finds its neighbour in IPv6 and with ARP. Link only."
     },
     "ipv6-autoconfig-rfc": {
       "titulo": "RFC 4862: IPv6 Stateless Address Autoconfiguration",
@@ -87,7 +87,7 @@
     },
     "sockets-es": {
       "titulo": "Socket Programming HOWTO (in Spanish)",
-      "por_que": "Class 8. Read: from “Using a Socket” to the end, in the Spanish edition. Covers TCP sockets only. Explains why one read may return only part of the message and what receiving zero bytes means: neither applies to UDP. It presents HTTP with a single response per connection: class 12 shows that connections are now reused."
+      "por_que": "Class 8. Read: from “Using a Socket” to the end, in the Spanish edition. Covers TCP sockets only. Explains why one read may return only part of the message and what receiving zero bytes means: neither applies to UDP. It presents HTTP with a single response per connection: today connections are usually reused."
     },
     "sockets-en": {
       "titulo": "Socket Programming HOWTO",
@@ -95,7 +95,7 @@
     },
     "tcp-rfc": {
       "titulo": "RFC 9293: Transmission Control Protocol (TCP)",
-      "por_que": "Classes 1, 8, 12 and 16. Read: §§3.1, 3.3.2, 3.4, 3.4.1, 3.4.2, 3.5, 3.5.1, 3.5.2, 3.6 and 3.6.1. States where the field with the header length is, what takes up a sequence number, what each state means, how a connection opens and closes, and when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
+      "por_que": "Classes 1, 8, 12, 15 and 16. Read: §§3.1, 3.3.2, 3.4, 3.4.1, 3.4.2, 3.5, 3.5.1, 3.5.2, 3.6 and 3.6.1. States where the field with the header length is, what takes up a sequence number, what each state means, how a connection opens and closes, and when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
     },
     "tcp-rfc-llegada": {
       "titulo": "RFC 9293, §3.10.7: what is done with each segment that arrives",
@@ -303,7 +303,7 @@
     },
     "nist-firewalls": {
       "titulo": "SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
-      "por_que": "Classes 14 and 15. Read: §§2.1.2, 2.4 and 3.2, and from the start of §4.1 to §4.1.2. Gives an example of a state table, says NAT is not a type of firewall and explains why only what is necessary is allowed, on IPv6 too. It dates from 2009: use it for the criteria, not the products."
+      "por_que": "Classes 14 and 15. Read: §§2.1.2, 2.4 and 3.2, the introduction to chapter 4, and from the start of §4.1 to §4.1.4. Gives an example of a state table, says NAT is not a type of firewall and explains why only what is necessary is allowed, on IPv6 too. It dates from 2009: use it for the criteria, not the products."
     },
     "man-netns": {
       "titulo": "ip-netns(8): network namespace management",
@@ -311,11 +311,11 @@
     },
     "man-veth": {
       "titulo": "veth(4): Virtual Ethernet Device",
-      "por_que": "Classes 3, 4, 5, 8, 9 and 14. Read: the full description. Explains the virtual cable that joins two simulated hosts."
+      "por_que": "Classes 3, 4, 5, 8, 9, 14 and 15. Read: the full description. Explains the virtual cable that joins two simulated hosts."
     },
     "man-tcpdump": {
       "titulo": "tcpdump(1)",
-      "por_que": "Classes 1, 3 and 8. Read: the -r, -w, -n, -e, -p, -x and -xx options and the start of “TCP Packets”. Use it to read a saved capture, see its bytes (-xx includes the Ethernet header) and understand each field in a TCP line."
+      "por_que": "Classes 1, 3, 8 and 9. Read: the -r, -w, -n, -e, -p, -x and -xx options and the start of “TCP Packets”. Use it to read a saved capture, see its bytes (-xx includes the Ethernet header) and understand each field in a TCP line."
     },
     "man-vecinos": {
       "titulo": "ip-neighbour(8)",
@@ -323,7 +323,7 @@
     },
     "man-rutas": {
       "titulo": "ip-route(8)",
-      "por_que": "Classes 4 and 5. Read: selection by prefix and “ip route get”. That command shows which route the kernel would use, to compare with your prediction."
+      "por_que": "Classes 4, 5 and 10. Read: selection by prefix and “ip route get”. That command shows which route the kernel would use, to compare with your prediction."
     },
     "man-tracepath": {
       "titulo": "tracepath(8)",

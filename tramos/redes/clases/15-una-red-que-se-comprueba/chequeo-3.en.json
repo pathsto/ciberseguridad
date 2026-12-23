@@ -1,0 +1,32 @@
+{
+  "original": "8a9e9e656411",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. On your test network, a rule on the router has to keep guests from opening the file server. You test from a guest machine and it doesn’t open. What can you state?",
+      "opciones": [
+        "That the rule works: the request that had to fail was made, and it failed",
+        "That right now it doesn’t open from there. It remains to be seen whether it would without the rule",
+        "That guests don’t reach any service on that server"
+      ],
+      "explicacion": "That right now it doesn’t open from there. It may be because of the rule, and also because a route is missing, because the server is off or because it listens only on another address. To find out, you repeat the same request without the rule, on the test network: if it works, what was stopping it was the filter. The first option is the most common, and it’s the one that leaves an open permission hidden by another fault. The third stretches one port to all of them. If you chose the first one before reading, it’s the mistake this class wants to prevent."
+    },
+    "c3-2": {
+      "enunciado": "A request from `invitados` to `archivo`, TCP 9000, gets no reply. On the router, a capture on the `invitados` interface shows the request coming in. Another, on the `servicios` interface, shows that same request going out and nothing else. The table says that request must not get through. What do you conclude?",
+      "opciones": [
+        "The row is met: whoever asked received nothing, and that is what the table asks for",
+        "The filter dropped the reply, so an `established` rule is missing",
+        "The filter let it through. What is missing is the reply, and you have to find out why"
+      ],
+      "explicacion": "The filter let it through: the request went out on the other interface. The row is **not** met, even if from outside it looks as if it were. The reply never appeared on `servicios`, and there you would see it arrive before a rule drops it; that’s why the second option doesn’t fit. The most likely thing is that `archivo` has no route back, or that a filter of its own keeps it quiet. If someone fixes that, 9000 is left open to guests. First you correct the rule."
+    },
+    "c3-3": {
+      "enunciado": "A router’s rules use only `accept` and `drop`, never `reject`. The row says `invitados` doesn’t reach `archivo`, TCP 9000. From a machine on `invitados`, the attempt gives “connection refused” instantly. What does that tell you about the row?",
+      "opciones": [
+        "That it isn’t met: the filter didn’t send the refusal, so the request crossed",
+        "That it’s met: the request was refused, which is what has to happen with a “no”",
+        "That it can’t be known: a refusal and a long wait are the same fault"
+      ],
+      "explicacion": "That it isn’t met. A `drop` answers nothing: whoever asks waits until the timeout. If there was a refusal and the router doesn’t use `reject`, the most likely thing is that `archivo` sent it, because at that moment nobody was listening on 9000. So the request crossed. When the program listens again, guests get in. The second option reads the word “refused” as if it were the filter’s decision. You confirm it by looking at the router’s outgoing interface."
+    }
+  }
+}

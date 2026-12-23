@@ -1,0 +1,11 @@
+# n | desde | hacia | protocolo | puerto | familias | ¿pasa? | por qué
+1 | trabajo | sierra | tcp | 8080 | ipv4 ipv6 | sí | quien corta mira en el panel cuánto falta
+2 | trabajo | nombres | udp tcp | 53 | ipv4 ipv6 | sí | los equipos usan nombres, no direcciones
+3 | invitados | nombres | udp tcp | 53 | ipv4 ipv6 | sí | lo mismo
+4 | trabajo | router | tcp | 22 | ipv4 ipv6 | sí | desde ahí se administra
+5 | trabajo | router | vecinos | - | ipv6 | sí | sin esto, IPv6 no funciona
+6 | servicios | router | vecinos | - | ipv6 | sí | lo mismo, del lado de los servicios
+7 | invitados | router | vecinos | - | ipv6 | sí | lo mismo, del lado de los invitados
+8 | invitados | sierra | tcp | 8080 | ipv4 ipv6 | no | desde el panel se puede parar la sierra
+9 | invitados | router | tcp | 22 | ipv4 ipv6 | no | nadie de visita administra el router
+10 | sierra | banco | tcp | 22 | ipv4 ipv6 | no | un panel no tiene nada que empezar

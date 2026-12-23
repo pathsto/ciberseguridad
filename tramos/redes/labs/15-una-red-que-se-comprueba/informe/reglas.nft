@@ -1,0 +1,18 @@
+# El planetario de la parte 5. No se cargó en ningún equipo.
+table inet filtro {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related accept                                    # 1
+        icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } accept         # 2: filas 5, 6 y 7
+        tcp dport 22 accept                                                    # 3: fila 4
+    }
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept                                    # 1
+        iifname "invitados" ip daddr 10.73.20.70 drop                          # 2: fila 8
+        iifname { "trabajo", "invitados" } ip daddr 10.73.20.15 tcp dport 8443 accept            # 3: filas 1 y 2
+        iifname { "trabajo", "invitados" } ip6 daddr 2001:db8:73:20::15 tcp dport 8443 accept    # 4: filas 1 y 2
+        iifname "trabajo" ip daddr 10.73.20.70 tcp dport 7000 accept           # 5: fila 3
+        ip6 daddr 2001:db8:73:20::70 tcp dport 7000 accept                     # 6: fila 3
+    }
+}
