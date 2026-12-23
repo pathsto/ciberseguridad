@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En la página de un torneo, el botón «Cargar resultado» aparece solo para quien arbitra. La ruta que guarda el resultado comprueba que la persona haya entrado, y nada más. Un jugador, que tiene cuenta, manda ese pedido con un programa. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se guarda: la ruta no pregunta quién puede",
+        "Da 403: el botón no está en su página",
+        "Da 404: esa dirección no existe para él"
+      ],
+      "correcta": 0,
+      "explicacion": "Se guarda. El servidor recibe un pedido completo, de alguien que entró, y no pregunta nada más. No sabe si había un botón en la página. Las otras dos opciones le atribuyen al botón una decisión que nadie escribió en el servidor. Qué había que mirar: qué comprueba la ruta, no qué muestra la página."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un consorcio, cada propietario ve sus reclamos. El 58 es de Nora. Darío, otro propietario, manda `POST /reclamos/58/cerrar`. La regla es no revelar qué reclamos existen, y nadie más que administración puede cerrar. ¿Qué conviene contestarle?",
+      "tipo": "opcion",
+      "opciones": [
+        "403, porque entendió el pedido y no puede cerrarlo",
+        "404, igual que si pidiera uno que no existe",
+        "303 a la entrada, para que use otra cuenta"
+      ],
+      "correcta": 1,
+      "explicacion": "404. Darío no puede ver el 58, así que decirle «no podés cerrarlo» le confirma que existe. El 403 es la respuesta tentadora porque la frase es cierta: tampoco puede cerrarlo. Pero primero va la pregunta «¿puede verlo?». A Nora, que ve el suyo y tampoco puede cerrarlo, sí le corresponde el 403. El 303 es para quien no entró, y Darío entró."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un servidor contesta 404 por un documento ajeno y también por uno que no existe. En el primer caso la página dice «Este documento es de otra persona»; en el segundo, «No encontramos ese documento». ¿Se oculta que el documento existe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí, porque el código es el mismo",
+        "Sí, siempre que nadie mire el código",
+        "No, porque el texto los distingue"
+      ],
+      "correcta": 2,
+      "explicacion": "No. Quien lee la página sabe cuál es cuál. El código es solo una parte de la respuesta, y las dos tienen que ser iguales. Escribir los dos casos en la misma línea del programa ayuda, porque hay un solo texto. La primera opción es el error más común: mirar el código y no lo que llega."
+    }
+  ]
+}

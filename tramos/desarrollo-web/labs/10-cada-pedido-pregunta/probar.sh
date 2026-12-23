@@ -39,12 +39,20 @@ export TRABAJO=$tmp/trabajo
 "$python" mantenimiento.py resolver solucion-practica.md
 bash check.sh
 
-# Cada parte corre aunque falle otra: así una corrida muestra todo lo que hay que corregir.
-mal=()
-for parte in etapas caso variantes "salidas $puerto" "navegador $puerto"; do
-    echo "== $parte"
+# Las partes no dependen una de otra: corren a la vez, cada una con su puerto, y todas
+# informan aunque falle alguna. «variantes» ya reparte su trabajo, así que va sola al final.
+partes=(etapas caso lecturas error "salidas $puerto" "navegador $((puerto + 1))")
+procesos=() mal=()
+for i in "${!partes[@]}"; do
     # shellcheck disable=SC2086
-    "$python" mantenimiento.py $parte || mal+=("$parte")
+    "$python" mantenimiento.py ${partes[i]} > "$tmp/parte-$i" 2>&1 & procesos+=($!)
 done
+for i in "${!partes[@]}"; do
+    wait "${procesos[i]}" || mal+=("${partes[i]}")
+    echo "== ${partes[i]}"
+    cat "$tmp/parte-$i"
+done
+echo '== variantes'
+"$python" mantenimiento.py variantes || mal+=(variantes)
 [[ ${#mal[@]} -eq 0 ]] || falla "${mal[*]}"
 echo '== todo bien'

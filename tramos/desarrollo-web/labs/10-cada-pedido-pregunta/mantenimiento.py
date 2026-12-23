@@ -15,6 +15,7 @@ import tempfile
 import textwrap
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -219,23 +220,28 @@ INVALIDAS = {
 }
 
 
+def revisar_variante(cambios):
+    with tempfile.TemporaryDirectory() as tmp:
+        carpeta = copia(tmp)
+        for cambio in cambios:
+            if callable(cambio):
+                cambio(carpeta)
+            else:
+                cambiar(carpeta / cambio[0], *cambio[1:])
+        return correr(carpeta, str(AQUI / "laboratorio.py"), "revisar")
+
+
 def variantes():
     mal = []
-    for grupo, sale in ((VALIDAS, 0), (INVALIDAS, 1)):
-        for nombre, cambios in grupo.items():
-            with tempfile.TemporaryDirectory() as tmp:
-                carpeta = copia(tmp)
-                for cambio in cambios:
-                    if callable(cambio):
-                        cambio(carpeta)
-                    else:
-                        cambiar(carpeta / cambio[0], *cambio[1:])
-                salida = correr(carpeta, str(AQUI / "laboratorio.py"), "revisar")
-            motivo = [renglon for renglon in salida.stdout.splitlines() if renglon.startswith("falta")]
-            print("rechaza" if sale else "acepta ", nombre, *motivo[:1], sep=" | ")
-            if salida.returncode != sale or "Traceback" in salida.stdout or len(motivo) != sale:
-                mal.append(nombre)
-                print(f"^^^ MAL: salió con {salida.returncode}\n{salida.stdout}")
+    casos = [(nombre, cambios, sale) for grupo, sale in ((VALIDAS, 0), (INVALIDAS, 1)) for nombre, cambios in grupo.items()]
+    with ThreadPoolExecutor(min(4, os.cpu_count() or 1)) as grupo:  # cada una, en su propia carpeta
+        resultados = list(grupo.map(revisar_variante, [cambios for _, cambios, _ in casos]))
+    for (nombre, _, sale), salida in zip(casos, resultados):
+        motivo = [renglon for renglon in salida.stdout.splitlines() if renglon.startswith("falta")]
+        print("rechaza" if sale else "acepta ", nombre, *motivo[:1], sep=" | ")
+        if salida.returncode != sale or "Traceback" in salida.stdout or len(motivo) != sale:
+            mal.append(nombre)
+            print(f"^^^ MAL: salió con {salida.returncode}\n{salida.stdout}")
     if mal:
         falla(f"variantes: {mal}")
 
@@ -350,6 +356,98 @@ def caso():
                 print("bien", final, "dado" if cual == 3 else "corregido", *fila[:3], llego)
 
 
+def lecturas():
+    """Los ejemplos de la sala de ensayo y la pregunta abierta, en los dos idiomas."""
+    from flask import Flask, abort, redirect, request
+    banda, otra, sala = {"id": 1, "rol": "banda"}, {"id": 2, "rol": "banda"}, {"id": 3, "rol": "sala"}
+    reservas = {40: {"id": 40, "pedida_por": 1}, 41: {"id": 41, "pedida_por": 2}}
+    for final in (".md", ".en.md"):
+        quien = [None]
+        app = Flask("sala")
+        espacio = {"app": app, "abort": abort, "redirect": redirect, "request": request, "PUBLICA": "publica",
+                   "buscar": reservas.get, "persona_actual": lambda: quien[0], "todas_las_bandas": lambda: [],
+                   "render_template": lambda *_, **__: "teléfonos"}
+        exec(bloque("lectura-1" + final, "def puede"), espacio)
+        exec(bloque("lectura-2" + final, "def pedir_reserva"), espacio)
+        exec(bloque("lectura-3" + final, '@app.get("/telefonos")'), espacio)
+        app.add_url_rule("/entrar", "entrar", lambda: "x")
+        app.add_url_rule("/reservas/<int:numero>", "ver_reserva",
+                         lambda numero: str(espacio["pedir_reserva"](quien[0], "ver", numero)["id"]))
+        app.add_url_rule("/reservas/<int:numero>/confirmar", "confirmar_reserva", methods=["POST"],
+                         view_func=lambda numero: str(espacio["pedir_reserva"](quien[0], "confirmar", numero)["id"]))
+        app.add_url_rule("/reservas/<int:numero>/imprimir", "imprimir_reserva", lambda numero: str(reservas[numero]["id"]))
+        if app.test_client().get("/telefonos").status_code != 200:
+            falla("sin el control, /telefonos no contestó 200")
+        app = espacio["app"] = Flask("sala2")  # una aplicación que ya atendió no acepta cambios
+        exec(bloque("lectura-3" + final, "RUTAS"), espacio)
+        espacio["RUTAS"]["imprimir_reserva"] = "ver"
+        exec(bloque("lectura-3" + final, '@app.get("/telefonos")'), espacio)
+        for ruta, nombre, accion in (("", "ver_reserva", "ver"), ("/confirmar", "confirmar_reserva", "confirmar")):
+            app.add_url_rule(f"/reservas/<int:numero>{ruta}", nombre, methods=["GET", "POST"],
+                             view_func=lambda numero, accion=accion: str(espacio["pedir_reserva"](quien[0], accion, numero)["id"]))
+        app.add_url_rule("/reservas/<int:numero>/imprimir", "imprimir_reserva", lambda numero: str(reservas[numero]["id"]))
+        for persona, ruta, espera in (
+                (None, "/telefonos", 403), (sala, "/telefonos", 403), (None, "/no-existe", 404), (None, "/reservas/40", 303),
+                (banda, "/reservas/40", 200), (banda, "/reservas/41", 404), (banda, "/reservas/99", 404),
+                (banda, "/reservas/40/confirmar", 403), (banda, "/reservas/41/confirmar", 404), (sala, "/reservas/41/confirmar", 200),
+                ({"id": 9, "rol": "equipos"}, "/reservas/40", 404), (banda, "/reservas/41/imprimir", 200), (None, "/static/x.css", 403)):
+            quien[0] = persona
+            llego = app.test_client().get(ruta).status_code
+            if llego != espera:
+                falla(f"lecturas {final}: {persona} {ruta}: {llego}, no {espera}")
+            print("bien lectura", final, persona and persona["rol"], ruta, llego)
+        if espacio["puede"](otra, "ver", reservas[40]) or not espacio["puede"](banda, "pedir") or espacio["puede"](sala, "pedir"):
+            falla("la función de la lectura 1 no coincide con su tabla")
+        datos = json.loads((CLASE / f"autoevaluacion{final[:-2]}json").read_text(encoding="utf-8"))["preguntas"]
+        abierta = datos["final-5"] if isinstance(datos, dict) else datos[-1]
+        codigo = re.search(r"```python\n(.*?)```", abierta["enunciado"], re.S)[1]
+        for nombre, persona, espera in (("Abril", {"id": 1, "rol": "lee"}, 303), ("Bruno", {"id": 2, "rol": "lee"}, 403),
+                                        ("Inés", {"id": 3, "rol": "coordina"}, 303)):
+            club, borradas = Flask("club"), []
+            exec(codigo, {"app": club, "abort": abort, "redirect": redirect, "PUBLICA": "publica",
+                          "buscar": lambda numero: {"id": numero, "autor_id": 1}, "borrar": borradas.append,
+                          "persona_actual": lambda persona=persona: persona})
+            llego = club.test_client().post("/notas/5/borrar").status_code
+            if llego != espera or len(borradas) != 1:
+                falla(f"final-5, {nombre}: {llego}, borradas {len(borradas)}")
+            print("bien final-5", final, nombre, llego, "borrada")
+
+
+def error():
+    """Las pruebas mínimas del error plantado."""
+    def pedir_en(carpeta, *pedidos):
+        guion = ("import apoyo\nwith apoyo.aplicacion() as app:\n"
+                 f"    print(*[apoyo.pedir(app, *p).status_code for p in {pedidos!r}])")
+        return correr(carpeta, "-c", guion).stdout.strip()
+
+    with tempfile.TemporaryDirectory() as tmp:  # 2 y 5
+        carpeta = copia(tmp)
+        cambiar(carpeta / app, "\n    return app\n", '\n    @app.get("/arreglos/<int:numero>/imprimir")\n'
+                '    def imprimir(numero):\n        return base.filas("SELECT * FROM arreglos WHERE id = ?", (numero,))[0]["titulo"]\n'
+                '\n    return app\n')
+        cambiar(carpeta / permisos, '    "entrar": PUBLICA,\n', '    "entrar": PUBLICA,\n    "imprimir": "ver",\n')
+        llego = pedir_en(carpeta, ("vive", "POST", "/arreglos/7/estado", {"estado": "cerrado"}),
+                         ("vive", "GET", "/arreglos/13/imprimir"), ("vive", "GET", "/arreglos/13"))
+        print("error 2 y 5:", llego)
+        if llego != "403 200 404":
+            falla("el error plantado, 2 o 5")
+    with tempfile.TemporaryDirectory() as tmp:  # 7
+        carpeta = copia(tmp)
+        cambiar(carpeta / app, NO_VE, "if not encontrados:")
+        fallan, final = fallas_de(carpeta)
+        print("error 7:", final, sorted({prueba for prueba, _ in fallan}))
+        if {prueba for prueba, _ in fallan} != {"test_pedidos"}:
+            falla("el error plantado, 7")
+    with tempfile.TemporaryDirectory() as tmp:  # 9
+        carpeta = copia(tmp)
+        cambiar(carpeta / permisos, '("listar", "ver", "cambiar_estado")', '("listar", "ver", "cambiar_estado", "cargar")')
+        cambiar(carpeta / tabla, '("mantenimiento", "cargar", None, False, 403)', '("mantenimiento", "cargar", None, True, 303)')
+        fallan, final = fallas_de(carpeta)
+        print("error 9:", final)
+        if fallan:
+            falla("el error plantado, 9")
+
+
 def textos(codigo, nodos):
     lineas = codigo.splitlines()
     for nodo in nodos:
@@ -364,7 +462,7 @@ def navegador(puerto):
     if not driver:
         print("Sin chromedriver: esta parte no se probó.")
         return
-    puerto_driver = str(int(puerto) + 1)
+    puerto_driver = str(int(puerto) + 1)  # el servidor usa «puerto»
 
     def orden(metodo, ruta, datos=None):
         cuerpo = None if datos is None else json.dumps(datos).encode()
@@ -424,5 +522,5 @@ if __name__ == "__main__":
     if orden_pedida == "resolver":
         resolver(TRABAJO, *resto)
     else:
-        {"variantes": variantes, "etapas": etapas, "salidas": salidas, "caso": caso,
+        {"variantes": variantes, "etapas": etapas, "salidas": salidas, "caso": caso, "lecturas": lecturas, "error": error,
          "navegador": navegador}[orden_pedida](*resto)

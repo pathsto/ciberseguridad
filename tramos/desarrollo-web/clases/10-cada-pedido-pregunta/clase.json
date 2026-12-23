@@ -1,0 +1,160 @@
+{
+  "id": "desarrollo-web/10",
+  "titulo": "Cada pedido pregunta quién puede",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Seguir un pedido en Flask desde la dirección hasta la función que lo atiende, y reconocer un 404 y un 405, como en la clase 5 de este tramo.",
+    "Leer una consulta SQL con parámetros, como en Datos y bases de datos.",
+    "Escribir una función en Python con condiciones y recorrer una lista, como en Programación.",
+    "No hace falta haber hecho cuentas, sesiones ni pruebas automáticas: el laboratorio trae las cuentas y las sesiones, y la clase explica lo que usa de las pruebas."
+  ],
+  "entender": [
+    "Por qué saber quién entró no alcanza para decidir qué puede hacer, y por qué ocultar un botón no decide nada.",
+    "Qué cuida un control que corre antes de cada pedido y qué tiene que preguntar igual cada ruta."
+  ],
+  "construir": {
+    "que": "Los permisos de una aplicación chica en Flask, que corre en tu computadora: la tabla de quién puede hacer qué, la función que decide, un control que cierra las rutas olvidadas y las pruebas de lo que se puede y de lo que no.",
+    "comprobar": "Escribí la tabla antes que el código y predecí cuántas filas van a fallar en cada paso. `python ../laboratorio.py revisar` compara tu tabla con las reglas, hace los pedidos con cada cuenta y corre tus pruebas sobre copias con una falla puesta, para ver si avisan. Para probar que lo entendiste, explicá qué ruta podría mostrar un arreglo ajeno aunque el control esté bien: si decís «ninguna», falta ver qué sabe el control."
+  },
+  "objetivos": [
+    "Escribir una tabla de permisos que diga quién puede hacer qué y sobre cuál dato, y qué código contesta cada caso.",
+    "Convertir la tabla en una sola función que niega lo que no está previsto, y llamarla en cada pedido.",
+    "Decidir entre 403 y 404 según lo que la persona ya puede ver.",
+    "Cerrar las rutas que nadie declaró con un control que corre antes de cada pedido, y decir qué no cubre.",
+    "Generar las pruebas desde la tabla, también las de lo que tiene que fallar, y comprobar que avisan."
+  ],
+  "requiere": [
+    "desarrollo-web/05",
+    "datos/12"
+  ],
+  "minutos": 297,
+  "bibliografia": [
+    {
+      "ref": "owasp-autorizacion",
+      "grupo": "base",
+      "para_que": "En inglés: no hay edición en español. «Deny by Default» y «Validate the Permissions on Every Request» son la lectura de la práctica."
+    },
+    {
+      "ref": "rfc9110",
+      "grupo": "base",
+      "para_que": "En inglés. §15.5.4: qué dice un 403 y cuándo se puede contestar 404 en su lugar."
+    },
+    {
+      "ref": "flask-api",
+      "grupo": "base",
+      "para_que": "En inglés. `before_request`: qué pasa si la función que corre antes devuelve algo."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. «Sending Requests with the Test Client»: cómo hacen los pedidos las ayudas de `apoyo.py`, sin levantar un servidor."
+    },
+    {
+      "ref": "python-unittest-es",
+      "grupo": "base",
+      "para_que": "En español, con partes sin traducir. `subTest`: probar muchas filas y ver cuáles fallan."
+    },
+    {
+      "ref": "python-unittest-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "mdn-403-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés: la edición en español es más corta y no habla del 404. Un ejemplo de 403 y en qué se diferencia del 401."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El enlace que ya no está (8 min)",
+      "texto": "Caso ficticio. Un vivero toma pedidos por una página. Cada cliente entra con su cuenta y ve los suyos, en direcciones como `/pedidos/204`. Quien atiende ve todos y los marca como entregados. Gael, que mantiene la aplicación, encontró que los clientes también veían el enlace «Marcar como entregado» y lo sacó de su página. Dice que con eso quedó resuelto. Además, una clienta escribió `/pedidos/205`, que es de otra persona, y leyó: «Ese pedido no es tuyo». Y el viernes Gael sumó una página nueva, con los teléfonos de todos los clientes, para quien hace el reparto. ¿Alcanza con sacar el enlace? ¿Qué debería contestar el servidor por el pedido 205? ¿Qué haría falta para que la página del viernes no la pueda abrir cualquiera, aunque Gael se olvide de pensarlo? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Quién, qué y sobre cuál (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué contesta la función? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "En el servidor, y en cada pedido (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿403 o 404? (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "La ruta que se olvidó de preguntar (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Quién cuida qué? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/10-cada-pedido-pregunta",
+      "verifica": "labs/10-cada-pedido-pregunta/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Quién puede, en cada pedido (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué código corre y qué sabe en ese momento: el control, la función, la ruta o la prueba. Después buscá la fila de la tabla que habla de ese caso.",
+      "titulo": "Las notas para quien siga (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}
