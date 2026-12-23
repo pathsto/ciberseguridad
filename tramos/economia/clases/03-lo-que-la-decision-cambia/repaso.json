@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "«Si un gasto ya se pagó, no se puede evitar. Este gasto todavía no se pagó. Por lo tanto, se puede evitar». ¿Qué le pasa a este argumento?",
+      "opciones": [
+        "Está bien armado: lo que no se pagó se puede evitar",
+        "No se sigue: nada dice qué pasa con lo que no se pagó",
+        "La primera frase es falsa: lo pagado a veces se evita"
+      ],
+      "correcta": 1,
+      "explicacion": "La conclusión no se sigue. La primera frase habla solo de lo que ya se pagó. Un gasto que falta pagar puede ser igual de inevitable, por ejemplo la última cuota de un contrato que no se puede cortar. La primera opción lee la regla al revés. La tercera confunde evitar con recuperar: aunque te devuelvan la plata, el pago ya ocurrió."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un arreglo cuesta 120. De cada 4 veces, 3 sale bien. La otra falla y hay que pagar 200 más. ¿Cuánto se gasta en promedio, si se repite muchas veces?",
+      "respuesta_modelo": "170. En cuatro arreglos se pagan 4 veces 120, 480, más una vez 200: 680. Dividido 4 da 170.",
+      "explicacion": "Son 170: los 120 se pagan siempre y los 200, una de cada cuatro veces, o sea 50 en promedio. Si te dio 320, sumaste los 200 como si fallara siempre. Si te dio 220, los contaste la mitad de las veces."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un aviso puede configurarse de dos formas. Con la primera hay 6 avisos de más y se escapa 1 caso. Con la segunda hay 2 avisos de más y se escapan 3 casos. Cada aviso de más cuesta 10. ¿Cuánto tiene que costar un caso que se escapa para que convenga la primera? ¿Cómo lo comprobás?",
+      "respuesta_modelo": "Más de 20. La primera cuesta 60 más un caso; la segunda, 20 más tres casos. La primera ahorra dos casos y gasta 40 más, así que empatan con 20 por caso. Con 20 dan 80 las dos. Con 21 dan 81 y 83.",
+      "explicacion": "Empatan en 20. El método es escribir las dos cuentas con el número que falta y buscar cuándo dan lo mismo. Después se prueba con un número apenas más grande. Si te dio 40, encontraste la diferencia entre los avisos y faltó repartirla entre los dos casos."
+    }
+  ]
+}
