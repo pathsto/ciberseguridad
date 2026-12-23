@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "En la huerta hay 20 horas y tres trabajos: F, 12 horas y 100 de ahorro por año; G, 10 y 90; H, 8 y 70. La herramienta pide 10 horas. ¿Cuánto tiene que ahorrar, por lo menos, para que convenga?",
+      "opciones": [
+        "Más de 90 por año",
+        "Más de 85 por año",
+        "Más de 80 por año"
+      ],
+      "correcta": 2,
+      "explicacion": "Más de 80. Sin la herramienta, lo mejor es F y H: 20 horas y 170. Con ella quedan 10 horas y lo mejor es G, con 90. 170 menos 90 da 80. La opción de 90 compara con G porque lleva las mismas horas, pero G es justo el que se hace si entra la herramienta. La de 85 sale de repartir 170 entre 20 horas y multiplicar por 10. Ninguna de las dos vuelve a armar la combinación."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un refugio de montaña, Iván tiene que quedarse 6 horas al lado de la radio. Se revisó la lista de pendientes: ninguno se puede hacer desde ahí. Puede instalar un programa gratis que ahorra 5 horas por año, sin dejar de atender la radio. ¿Cuál es el costo de oportunidad de esas horas?",
+      "opciones": [
+        "Cero: no había otra cosa para hacer con ellas",
+        "Seis horas, las que Iván pasa junto a la radio",
+        "El ahorro del mejor pendiente de la lista"
+      ],
+      "correcta": 0,
+      "explicacion": "Cero. Iván iba a estar ahí igual, y se comprobó que ningún pendiente se podía hacer desde la radio. Por eso alcanza con ahorrar 5 horas por año. Las seis horas son el tiempo que pasa, no lo que se deja. El mejor pendiente no es una alternativa: no se puede hacer desde ahí. Si mañana aparece algo que sí se puede, la cuenta cambia."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "La huerta decide sin la herramienta: hace F y H, que ahorran 170 por año. Escribí la elección y su costo de oportunidad en una frase.",
+      "respuesta_modelo": "Elegimos F y H, que ahorran 170 horas por año. Dejamos G y H, la mejor alternativa, que ahorraba 160.",
+      "explicacion": "La mejor alternativa es G y H: 18 horas y 160. F y G llevan 22 y no entran. También vale mirar solo lo que cambia, porque H está en las dos: elegimos F (100) y dejamos G (90). Las dos frases dan la misma diferencia, 10. Lo que no vale es mezclarlas y comparar 170 con 90."
+    }
+  ]
+}

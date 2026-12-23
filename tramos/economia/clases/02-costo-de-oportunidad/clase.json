@@ -1,0 +1,143 @@
+{
+  "id": "economia/02",
+  "titulo": "Lo que se deja de hacer: costo de oportunidad",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir en orden todos los casos posibles, sin saltear ni repetir ninguno, como en la clase 2 de Probabilidad y estadística.",
+    "Calcular cuánto se espera ganar en promedio cuando algo sale bien 1 de cada tantas veces, como en la clase 7 de ese tramo. Aparece en el repaso y en una pregunta del final."
+  ],
+  "entender": [
+    "Por qué una herramienta gratis tiene un costo cuando pide horas que servían para otra cosa.",
+    "Por qué ese costo es lo que daba la mejor alternativa, y no la suma de todo lo que quedó afuera.",
+    "Por qué elegir por el que más ahorra, o por ahorro por hora, puede dejar afuera la mejor combinación."
+  ],
+  "construir": {
+    "que": "Una elección entre cinco trabajos con un tope de horas, con la lista de las combinaciones que entran, su costo de oportunidad dicho en una frase y el ahorro mínimo que se le pide a una herramienta gratis para darle lugar.",
+    "comprobar": "Recorré la lista completa: ninguna otra combinación que entre en 120 horas puede ahorrar más que la tuya. Para saber si tu método detecta un error, probalo con tres trabajos y un tope de 10 horas: 6 horas y 66 de ahorro, 5 y 52, 5 y 50. Tiene que dar 102. Si te da 66, seguiste una regla rápida y no miraste la lista."
+  },
+  "objetivos": [
+    "Decir en una frase qué se elige, cuál es la mejor alternativa que se deja y cuánto daba.",
+    "Listar todas las combinaciones que entran en un tope de horas y encontrar la que más ahorra.",
+    "Mostrar con un caso cuándo falla una regla rápida para elegir.",
+    "Calcular cuánto tiene que ahorrar una herramienta sin licencia para ocupar horas que ya tenían un uso.",
+    "Reconocer cuándo el costo de oportunidad de unas horas es cero."
+  ],
+  "minutos": 254,
+  "bibliografia": [
+    {
+      "ref": "core-oportunidad-es",
+      "grupo": "base",
+      "para_que": "En español. Es la lectura de la parte 1 de la práctica: el costo que anota un contador y el que cuenta un economista en la misma elección."
+    },
+    {
+      "ref": "core-oportunidad-en",
+      "grupo": "base",
+      "para_que": "La misma sección, en inglés."
+    },
+    {
+      "ref": "mochila-es",
+      "grupo": "base",
+      "para_que": "En español. La definición y «Algoritmos voraces», «Concepto de solución óptima»: cuándo alcanza con ordenar por lo que rinde cada unidad."
+    },
+    {
+      "ref": "mochila-en",
+      "grupo": "base",
+      "para_que": "En inglés. «Greedy approximation algorithm»: por qué esa regla puede quedar lejos de lo mejor cuando cada cosa está una sola vez."
+    },
+    {
+      "ref": "mochila-continua-en",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo de «Algorithm». El caso en que las cosas se pueden partir, donde la regla sí da lo mejor."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Es gratis, instalémoslo (8 min)",
+      "texto": "Caso ficticio. Dos personas llevan los sistemas de una editorial y este mes tienen 40 horas libres. Encontraron un programa sin licencia paga que revisa solo las copias de seguridad. Instalarlo y dejarlo andando lleva esas 40 horas. Alguien dice: «Es gratis, instalémoslo». ¿Cuánto cuesta instalarlo? ¿Qué preguntarías antes de contestar? ¿Qué respuesta te haría decir que no? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que cuesta algo gratis",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué se pierde al elegir (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Trabajos que se hacen enteros",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "La regla y la lista (6 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cuando aparece algo nuevo",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Darle lugar o no (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Ciento veinte horas",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota del trimestre (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, armá la mejor combinación con las horas que nombra. Después fijate con qué la está comparando."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu elección en una frase (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

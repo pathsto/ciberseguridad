@@ -1,0 +1,28 @@
+{
+  "original": "8c6bcc36bc2d",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "The garden has 20 hours and three jobs: F, 12 hours and a saving of 100 per year; G, 10 and 90; H, 8 and 70. The tool needs 10 hours. How much does it have to save, at least, to be worth it?",
+      "opciones": [
+        "More than 90 per year",
+        "More than 85 per year",
+        "More than 80 per year"
+      ],
+      "explicacion": "More than 80. Without the tool, the best is F and H: 20 hours and 170. With it, 10 hours are left and the best is G, with 90. 170 minus 90 is 80. The option of 90 compares it with G because it takes the same hours, but G is exactly the one that gets done if the tool comes in. The one of 85 comes from spreading 170 over 20 hours and multiplying by 10. Neither of them puts the combination together again."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a mountain hut, Iván has to stay by the radio for 6 hours. The list of pending jobs was checked: none can be done from there. Iván can install a free program that saves 5 hours per year, while still attending to the radio. What is the opportunity cost of those hours?",
+      "opciones": [
+        "Zero: there was nothing else to do with them",
+        "Six hours, the ones Iván spends by the radio",
+        "The saving of the best pending job on the list"
+      ],
+      "explicacion": "Zero. Iván was going to be there anyway, and it was checked that no pending job could be done from the radio. That’s why saving 5 hours per year is enough. The six hours are the time that goes by, not what is given up. The best pending job isn’t an alternative: it can’t be done from there. If something that can be done turns up tomorrow, the calculation changes."
+    },
+    "c3-3": {
+      "enunciado": "The garden decides without the tool: it does F and H, which save 170 per year. Write the choice and its opportunity cost in one sentence.",
+      "respuesta_modelo": "We choose F and H, which save 170 hours per year. We give up G and H, the best alternative, which saved 160.",
+      "explicacion": "The best alternative is G and H: 18 hours and 160. F and G take 22 and don’t fit. Looking only at what changes also works, because H is in both: we choose F (100) and give up G (90). Both sentences give the same difference, 10. What doesn’t work is mixing them and comparing 170 with 90."
+    }
+  }
+}
