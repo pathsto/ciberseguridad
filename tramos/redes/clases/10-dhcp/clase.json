@@ -1,0 +1,179 @@
+{
+  "id": "redes/10",
+  "titulo": "Cómo recibe su configuración un equipo: DHCP",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura de computadoras y sistemas operativos.",
+    "Leer un registro y anotar un cambio con su comprobación, como en la clase 13 de Arquitectura.",
+    "Decir para qué se pregunta por ARP y leer una tabla de rutas, como en las clases 3 y 4 de este tramo.",
+    "Leer un número en hexadecimal y un script de Bash antes de correrlo. Lo que hace falta de prefijos, ARP, rutas y broadcast se recuerda en las lecturas."
+  ],
+  "entender": [
+    "Por qué un equipo puede tener dirección y no tener salida, y qué dato lo causa.",
+    "Por qué que las demás computadoras anden no prueba que el servidor DHCP esté bien, ni que un arreglo todavía sin efecto esté mal."
+  ],
+  "construir": {
+    "que": "El diagnóstico de una red chica con tres equipos que fallan por causas distintas, con cada dato leído del mensaje que lo entregó, los cambios en orden y la configuración del servidor reparada.",
+    "comprobar": "Escribí el dictamen antes de correr el programa. Si le encontraste una sola causa a los tres, o esperás que un cambio en el servidor se note enseguida en un equipo ya conectado, hay un error: compará qué recibió cada uno y a qué hora."
+  },
+  "objetivos": [
+    "Seguir los cuatro mensajes de DHCP y explicar quién los manda, a qué dirección y cuándo se puede usar la entregada.",
+    "Leer en los bytes de un ACK la dirección, la máscara, el router, los servidores DNS y la duración.",
+    "Distinguir un equipo que no recibió nada de uno que recibió un dato malo, y señalar cuál es.",
+    "Predecir cuándo se nota una caída del servidor o una corrección, según el momento del préstamo de cada equipo."
+  ],
+  "requiere": [
+    "redes/04",
+    "redes/07"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "dhcp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §3.1 para los cuatro mensajes, §4.3.1 para lo que tiene que traer cada respuesta y §4.4.5 para la renovación. Es la lectura de la parte 1."
+    },
+    {
+      "ref": "dhcp-opciones-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El código y el formato de cada opción: máscara, router, DNS, duración y servidor."
+    },
+    {
+      "ref": "sa-ip",
+      "grupo": "base",
+      "para_que": "En inglés. §3.3.7, para qué sirve DHCP y qué hace un *relay agent* cuando el servidor está en otra red."
+    },
+    {
+      "ref": "link-local-ipv4-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Qué es una dirección `169.254.x.x` y por qué ningún router la reenvía."
+    },
+    {
+      "ref": "dhcp-switch-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §4.2.2, para cómo un switch acepta respuestas de DHCP solo desde los puertos autorizados."
+    },
+    {
+      "ref": "man-rutas",
+      "grupo": "base",
+      "para_que": "En inglés. Qué error recibe un programa cuando no hay ruta."
+    },
+    {
+      "ref": "man-dnsmasq",
+      "grupo": "base",
+      "para_que": "En inglés. `--dhcp-range` y `--dhcp-option`: qué entrega el servidor del laboratorio, y qué router entrega si nadie escribe uno."
+    },
+    {
+      "ref": "man-dhcpcd",
+      "grupo": "base",
+      "para_que": "En inglés. El cliente del laboratorio: qué configura, qué archivos toca y qué hace si no consigue una dirección."
+    },
+    {
+      "ref": "man-netns",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se crea y se borra un network namespace con nombre, para el laboratorio."
+    },
+    {
+      "ref": "debian-dhcp-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano. La configuración de otro servidor, `isc-dhcp-server`: buscá dónde se escriben el router, el DNS, el rango y la duración."
+    },
+    {
+      "ref": "debian-dhcp-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La misma sección."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Imprime, así que la red anda» (10 min)",
+      "texto": "Caso ficticio. Una veterinaria estrena una notebook. Se la enchufa a la red y, sin que nadie la configure, a los pocos segundos imprime en la impresora del local. Pero no abre el sistema de turnos, que está en otra red, ni ningún sitio de afuera. Las demás computadoras andan. Alguien dice: «imprime, así que la red de la notebook anda; el problema es el sistema de turnos». ¿Qué prueba que imprima y qué no? Si nadie la configuró, ¿de dónde sacó sus datos y cuáles pudo recibir mal? ¿Qué mirarías primero y por qué? Contestá sin buscar y explicá tu razonamiento. Anotá también qué observación te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Pedir una dirección sin tener ninguna (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Quién oye cada mensaje (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Con dirección, pero sin salida (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué dato falló (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Una dirección prestada (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Cuándo se nota (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/10-dhcp",
+      "verifica": "labs/10-dhcp/check.sh",
+      "titulo": "Leer lo que recibió un equipo (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué dato usa el equipo en ese momento y cuándo lo recibió. Después fijate si la conclusión vale para todos los destinos de los que habla.",
+      "titulo": "Las notas de la veterinaria (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

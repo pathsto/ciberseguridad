@@ -1,0 +1,213 @@
+{
+  "id": "redes/14",
+  "titulo": "NAT y filtrado con estado",
+  "version": "0.2.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Leer una tabla de rutas, decir a quién le llega el aviso de que un paquete no entra y cómo encuentra IPv6 a un vecino, como en las clases 4, 5 y 6 de este tramo.",
+    "Reconocer los paquetes que abren una conexión TCP, como en la clase 8.",
+    "Decir qué acepta un programa que escucha en una dirección y un puerto, como en la clase 13 de Arquitectura de computadoras y sistemas operativos. Los network namespaces, de su clase 10, hacen falta solo para la parte optativa."
+  ],
+  "entender": [
+    "Por qué que un paquete no llegue porque el router no sabe a quién dárselo no es lo mismo que haberlo prohibido.",
+    "Por qué en una lista de reglas importa el orden, y por qué cerrar algo en IPv4 no dice nada de IPv6."
+  ],
+  "construir": {
+    "que": "La tabla de traducciones de una mañana, reconstruida con dos capturas; la predicción de qué regla decide cada paquete; y un filtro propio para IPv4 e IPv6 que permite solo lo previsto, con la razón de cada regla.",
+    "comprobar": "Escribí cada predicción antes de correr el programa. Si una regla no cumple ninguna fila de lo previsto, sobra. Si probaste solo desde adentro o solo por IPv4, todavía no sabés qué está abierto: hacé la prueba desde el otro lado, por los dos, con un intento que tenga que andar al lado del que tiene que fallar."
+  },
+  "objetivos": [
+    "Seguir una conexión a través de NAT en dos capturas y decir qué cambió en cada paquete.",
+    "Predecir el estado de un paquete, la cadena que lo mira y la regla que decide.",
+    "Escribir reglas que permitan solo lo previsto, por IPv4 y por IPv6, sin cortar los mensajes que IPv6 necesita.",
+    "Elegir una prueba, y desde dónde hacerla, que muestre si algo está cerrado."
+  ],
+  "requiere": [
+    "redes/06",
+    "redes/08"
+  ],
+  "minutos": 320,
+  "bibliografia": [
+    {
+      "ref": "nat-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.2 sigue un paquete a la ida y a la vuelta, con sus puertos. Se busca en la parte 1 de la práctica."
+    },
+    {
+      "ref": "privadas-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3: qué direcciones son privadas y por qué no hay un camino hacia ellas en internet."
+    },
+    {
+      "ref": "nat-udp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §5: a quién deja entrar cada router por un puerto que está en uso."
+    },
+    {
+      "ref": "nist-firewalls",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§2.1.2, 2.4, 3.2 y 4.1.2: la tabla de estado, por qué NAT no es un firewall y por qué se filtra igual en IPv6."
+    },
+    {
+      "ref": "sa-firewalls",
+      "grupo": "base",
+      "para_que": "En inglés. El §8.5.6: por qué mirar cada paquete por separado no alcanza."
+    },
+    {
+      "ref": "man-nft",
+      "grupo": "base",
+      "para_que": "En inglés. Las familias de tablas, las cadenas, la política y las órdenes de traducción. Es la referencia para escribir las reglas de la parte 4."
+    },
+    {
+      "ref": "man-estados",
+      "grupo": "base",
+      "para_que": "En inglés. La sección «conntrack»: qué quiere decir cada estado."
+    },
+    {
+      "ref": "kernel-conntrack",
+      "grupo": "base",
+      "para_que": "En inglés. Cuánto dura una entrada de la tabla según el protocolo."
+    },
+    {
+      "ref": "linux-nat",
+      "grupo": "base",
+      "para_que": "En inglés, código en C. Cómo elige Linux el puerto de afuera."
+    },
+    {
+      "ref": "linux-conntrack-tcp",
+      "grupo": "base",
+      "para_que": "En inglés, código en C. Por qué un `SYN-ACK` que nadie pidió es inválido."
+    },
+    {
+      "ref": "linux-conntrack-icmpv6",
+      "grupo": "base",
+      "para_que": "En inglés, código en C. Qué mensajes de vecinos no se siguen."
+    },
+    {
+      "ref": "icmpv6-filtrado-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§4.3.1 y 4.4.1: qué mensajes de ICMPv6 no se deben descartar, en lo que cruza y en el propio router."
+    },
+    {
+      "ref": "icmpv6-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.2, sobre el aviso *Packet Too Big*."
+    },
+    {
+      "ref": "linux-vecinos-ipv6",
+      "grupo": "base",
+      "para_que": "En inglés, código en C. Por qué un anuncio del router deja su dirección física sin confirmar."
+    },
+    {
+      "ref": "man-netns",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se crea, se usa y se borra un network namespace con nombre, para la parte optativa."
+    },
+    {
+      "ref": "man-veth",
+      "grupo": "base",
+      "para_que": "En inglés. El cable virtual con el que la parte optativa une los equipos simulados."
+    },
+    {
+      "ref": "debian-filtrado-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano, con una parte en inglés. Las mismas ideas de tablas, cadenas y reglas, contadas para quien administra Debian."
+    },
+    {
+      "ref": "debian-filtrado-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La edición en inglés de la misma sección, por si preferís leerla completa en un solo idioma."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una librería de barrio tiene tres computadoras y un router que comparte entre ellas una sola dirección pública. Alguien dice: «Las computadoras tienen direcciones privadas y el router las esconde, así que no hace falta un filtro. Además, esta semana activamos IPv6». ¿Qué frena ese router y por qué? ¿Qué cambia, si algo cambia, al activar IPv6? ¿Con qué prueba lo comprobarías, en tu propia red, y desde dónde la harías? Contestá sin buscar y explicá tu razonamiento. Anotá también qué observación te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "«No hace falta un filtro» (10 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dos direcciones para la misma conexión (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "A quién le toca (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "La primera regla que coincide decide (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Orden y estado (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que cerraste en IPv4 (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "También por IPv6 (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/14-nat-y-filtrado",
+      "verifica": "labs/14-nat-y-filtrado/check.sh",
+      "titulo": "Predecir qué entra y qué no (190 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, seguí un paquete: a qué dirección va cuando se lo mira, por qué cadena pasa y qué regla coincide primero. Después fijate si la nota habla de ese paquete o de otro.",
+      "titulo": "Las notas del router (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (28 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (21 min)"
+    }
+  ]
+}

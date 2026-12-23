@@ -1,0 +1,55 @@
+{
+  "original": "10041b245093",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A greenhouse sensor sends a reading over UDP every ten minutes to a server on the internet, and the server sends it orders over the same conversation. The greenhouse goes out through NAT. Orders sent right after a reading arrive. Those sent five minutes later don’t. What explains it?",
+      "opciones": [
+        "The router is missing the route back to the sensor",
+        "The table entry expired from lack of use, and the order no longer has anyone to go to",
+        "A filter on the router doesn’t allow the port the orders come from"
+      ],
+      "explicacion": "The entry expired. The reading creates it, and while it exists the orders come back. Without traffic, the router forgets it; in Linux, for UDP, the times in the documentation are 30 seconds to 2 minutes. The order that arrives afterwards is addressed to the router and not to anyone inside. The other two options don’t fit the main fact: if a route were missing or the port were closed, the first ones wouldn’t arrive either. One fix is for the sensor to send something at intervals shorter than the entry lasts."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a gym, the `forward` filter has policy `drop` and three rules, in this order: 1, drop what comes in from outside; 2, accept `established,related`; 3, accept what comes in from inside. Nobody can open a page. In a capture on the outside interface you see the `SYN`s go out and the `SYN-ACK`s come back. Which rule is cutting them off?",
+      "opciones": [
+        "Rule 1: the reply comes in from outside, and the reading ends there",
+        "Rule 3: it lets the request out, but says nothing about the reply",
+        "None: it’s the policy, because no rule names the port pages use"
+      ],
+      "explicacion": "Rule 1. The `SYN` goes out: coming from inside, it matches rule 3. The reply comes in on the outside interface and matches rule 1 before rule 2 can recognize it. The second option describes rule 3 well, but rule 2 is there for the reply, and it’s never looked at. The third fails too: the policy decides when no rule matches, and here the first one matched. Putting rule 2 at the top is enough. Rule 1 becomes redundant with the policy."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A museum loads a new filter. In `input`, with policy `drop`, it accepts `established,related`, `packet-too-big` and SSH from inside. In `forward`, with policy `drop`, it accepts `established,related` and what starts inside. A while later, no machine gets out over IPv6. IPv4 works. Which rule is missing?",
+      "opciones": [
+        "One in `forward` that accepts `packet-too-big`, which today is only in `input`",
+        "One in `forward` that accepts the neighbor messages, which have to reach every machine",
+        "One in `input` that accepts the neighbor messages, which are addressed to the router"
+      ],
+      "explicacion": "The neighbor one, in `input`. The machines ask the router for its physical address, and the router asks them: those messages are addressed to it. They aren’t `established`, because Linux doesn’t track them as a conversation, so the policy drops them. The “while later” is how long it takes to forget the ones already known. In `forward` they would do nothing: they don’t cross routers. And if the size notice were missing, small things would work; besides, `related` already covers it there."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. To get in by SSH to a machine at a workshop, someone adds a fixed NAT rule: what arrives at `203.0.113.9`, port 2222, goes to `10.6.0.40`, port 22. In `forward`, with policy `drop`, the first rule accepts `established,related` and the second, what comes in from outside with destination `203.0.113.9` and port 2222. It doesn’t connect. What do you correct?",
+      "opciones": [
+        "The second rule goes in `input`, because the packet arrives at the router’s address",
+        "The second rule has to name `10.6.0.40` and port 22, which is what `forward` sees",
+        "A third rule is missing that accepts what leaves `10.6.0.40` from port 22"
+      ],
+      "explicacion": "Name what is inside. The fixed rule changes the destination as soon as the packet comes in, before deciding whether it’s for the router or crosses it. By the time it reaches `forward` it already says `10.6.0.40:22`, the second rule doesn’t match and the policy decides. The first option would be good if there were no fixed rule; since there is one, the packet doesn’t go through `input`. The third isn’t needed: the reply is `established`, and the first rule accepts it. Besides, the request didn’t even arrive."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A music school has a `table inet` with policy `drop` in `forward` and these rules: 1, accept what comes in on `dentro`; 2, accept what comes in on `fuera` to TCP 443; 3, drop what comes in on `fuera` with state `new`; 4, accept `established,related`. `dentro` is the inside interface and `fuera` the outside one. The only thing they want to open to those outside is the sheet music server, `2001:db8:50::8`, on TCP 443. `2001:db8:50::21` is a teacher’s computer. Predict which rule decides each of these four packets from outside, and whether it goes through: **a)** a `SYN` to `[2001:db8:50::8]:443`; **b)** a `SYN` to `[2001:db8:50::21]:443`; **c)** the `SYN-ACK` from a page the teacher opened; **d)** a *Packet Too Big* about that same connection. Then say which change you would make, whether it’s worth swapping rules 3 and 4, which test you would check it with and from where, and which evidence would change your mind.",
+      "respuesta_modelo": "a) Rule 2 decides and it goes through: that’s what was wanted. b) Rule 2 also decides and it goes through, and that wasn’t wanted: the rule doesn’t say to whom. c) It isn’t to TCP 443, because the destination is the port the teacher’s computer chose. It isn’t `new`. Rule 4 decides and it goes through. d) It’s `related`: rule 4 decides and it goes through. The change is to add the destination to rule 2, `ip6 daddr 2001:db8:50::8`. Then b) reaches rule 3, which drops it. Swapping 3 and 4 changes nothing: no packet is `new` and `established` at once. Rule 3 isn’t needed either, because the policy would drop what it drops. I would check it from a network of mine outside, over IPv6: 443 on `::8` opens and on `::21` it doesn’t. For the second to say anything, there has to be a test program on `::21` listening on 443. If the school also has IPv4, I would run the same test over it. It would change my mind if the rules loaded on the router were different, or if `::8` didn’t open either: in that case I don’t know whether the filter stopped it or a path is missing.",
+      "explicacion": "The most likely mistake is saying that rule 3 stops b), because it’s a new attempt from outside. It is, but rule 2 matches first. Another is assuming that the size notice needs a rule of its own: `related` covers it, and no earlier rule drops it. The third is seeing a problem in the order of 3 and 4 and overlooking the one in rule 2. Order matters when the same packet can meet two rules. In the test, a port nobody is listening on doesn’t open either: without a program on the other side, it can’t be told apart from a filtered one."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A club publishes a server behind its router. From outside the connection keeps waiting until it’s cut off. On the router, the capture on the outside interface shows the `SYN` coming in; the one on the inside interface shows the `SYN` going out towards the server, and no `SYN-ACK` coming back. Where do you go next?",
+      "opciones": [
+        "To the server: whether it gets the `SYN`, listens there and can reply",
+        "To `forward`, for the rule that has to let new connections in",
+        "To `forward`, for the rule that has to let the replies back"
+      ],
+      "explicacion": "To the server, or the cable to it. The `SYN` went out on the inside interface, so the translation and the filter let it through. The reply didn’t appear on that interface, and there you would see it arrive **before** a rule drops it: it never got to that point. As in class 4 of this stage, a server can receive the request and have no route to reply to that address; it may also have its own filter or be off. The third option would be good if the `SYN-ACK` were seen coming in on the inside and not going out on the outside."
+    }
+  }
+}

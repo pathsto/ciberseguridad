@@ -1,0 +1,220 @@
+{
+  "id": "redes/08",
+  "titulo": "TCP: abrir y cerrar una conexión",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Escribir en Python un cliente y un servidor cortos con sockets, y decir qué identifica un puerto, como en la clase 7 de este tramo.",
+    "Seguir la ida y la vuelta de un paquete por separado, con la tabla de rutas de cada equipo, como en la clase 4.",
+    "Ver con `ss` en qué dirección y puerto escucha un programa, como en la clase 13 de Arquitectura de computadoras y sistemas operativos."
+  ],
+  "entender": [
+    "Qué prueba y qué no prueba una conexión aceptada, una rechazada y una que no contesta.",
+    "Por qué el mismo intento puede verse distinto en cada extremo, y por qué el estado que muestra un equipo es solo lo que ese equipo recuerda.",
+    "Por qué una conexión en `TIME-WAIT` es normal y muchas en `CLOSE-WAIT` señalan una falla del programa."
+  ],
+  "construir": {
+    "que": "La tabla completa de una conexión, segmento por segmento, y la misma conexión abierta y cerrada a mano en dos consolas de Python, con el estado de cada extremo en cada paso. Además, un servidor que dejaba conexiones sin cerrar, arreglado.",
+    "comprobar": "Sumá cuántos números ocupó cada lado y compará con el último `ack` que recibió: si te da uno de menos, falta contar el SYN o el FIN. En el servidor, los casos que descubren un arreglo a medias son los clientes que no piden nada: uno se queda callado y otro se va. Si alguna de esas conexiones no se cierra, falta un `close` en ese camino."
+  },
+  "objetivos": [
+    "Seguir a mano los números de secuencia de una conexión, de la apertura al cierre, contando el SYN y el FIN.",
+    "Distinguir una conexión aceptada, una rechazada y una sin respuesta, y decir qué prueba cada una sobre la ida, la vuelta y el programa.",
+    "Predecir qué estado muestra `ss` en cada extremo al abrir y al cerrar, y comprobarlo.",
+    "Explicar quién queda en `TIME-WAIT`, para qué sirve y por qué puede impedir que un servidor arranque.",
+    "Encontrar un `CLOSE-WAIT` que no se va y corregir el programa que lo causa."
+  ],
+  "requiere": [
+    "redes/04",
+    "redes/07"
+  ],
+  "minutos": 325,
+  "bibliografia": [
+    {
+      "ref": "sa-tcp",
+      "grupo": "base",
+      "para_que": "En inglés. §5.2.2 para los campos y §5.2.3 para la apertura, el cierre y el diagrama de estados. Es la lectura de la parte 1."
+    },
+    {
+      "ref": "tcp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §3.4 para qué ocupa un número, §3.5.2 para cuándo se contesta con un RST y §3.6 para el cierre."
+    },
+    {
+      "ref": "man-ss",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `-t`, `-a`, `-n`, `-p` y `-o`, y los nombres de los estados."
+    },
+    {
+      "ref": "man-listen",
+      "grupo": "base",
+      "para_que": "En inglés. Las notas: la cola guarda conexiones ya abiertas que esperan un `accept`."
+    },
+    {
+      "ref": "man-tcpdump",
+      "grupo": "base",
+      "para_que": "En inglés. «TCP Packets», para las letras de los flags, los números relativos y `-S`."
+    },
+    {
+      "ref": "kernel-tcp",
+      "grupo": "base",
+      "para_que": "En inglés. `tcp_syn_retries`, para cuánto insiste Linux antes de abandonar, `tcp_fin_timeout` y `rp_filter`."
+    },
+    {
+      "ref": "icmp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. «Destination Unreachable», para el aviso de un router que no tiene ruta."
+    },
+    {
+      "ref": "kernel-tcp-entrada",
+      "grupo": "base",
+      "para_que": "En inglés. Código en C, para quien quiera ver que un intento sin ruta de vuelta se descarta sin guardarlo."
+    },
+    {
+      "ref": "kernel-tcp-ipv4",
+      "grupo": "base",
+      "para_que": "En inglés. Código en C: qué hace el kernel con un aviso de ICMP según el estado de la conexión."
+    },
+    {
+      "ref": "kernel-tcp-constantes",
+      "grupo": "base",
+      "para_que": "En inglés. Código en C: el valor de `TCP_TIMEWAIT_LEN`, los 60 segundos de la parte 4."
+    },
+    {
+      "ref": "kernel-tcp-diag",
+      "grupo": "base",
+      "para_que": "En inglés. Código en C: qué cuenta `Recv-Q` en un socket que escucha y en una conexión, para las partes 3 y 4."
+    },
+    {
+      "ref": "kernel-tcp-bind",
+      "grupo": "base",
+      "para_que": "En inglés. Código en C: cuándo un `TIME-WAIT` impide volver a usar el puerto, la prueba del paso 5 de la parte 4."
+    },
+    {
+      "ref": "sockets-es",
+      "grupo": "base",
+      "para_que": "En castellano. «Usando un socket», para qué quiere decir recibir cero bytes. La edición en inglés es la ficha siguiente."
+    },
+    {
+      "ref": "sockets-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma guía."
+    },
+    {
+      "ref": "reuseaddr-python-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes en inglés. El último ejemplo: `Address already in use` y `SO_REUSEADDR`."
+    },
+    {
+      "ref": "reuseaddr-python-en",
+      "grupo": "base",
+      "para_que": "En inglés. El mismo ejemplo."
+    },
+    {
+      "ref": "man-netns",
+      "grupo": "base",
+      "para_que": "En inglés. Solo para el laboratorio opcional: qué separa un network namespace."
+    },
+    {
+      "ref": "man-veth",
+      "grupo": "base",
+      "para_que": "En inglés. Solo para el laboratorio opcional: el cable virtual entre dos equipos."
+    },
+    {
+      "ref": "tcp-rfc-llegada",
+      "grupo": "profundizar",
+      "para_que": "En inglés. §3.10.7: qué hace TCP con cada segmento que llega, estado por estado. Para buscar una fila de tus tablas, no para leerlo entero."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Tres mañanas en la radio (10 min)",
+      "texto": "Caso ficticio. En una radio comunitaria, un programa del estudio se conecta con otro de la fonoteca, que está en otra computadora, para saber si un disco está disponible. El lunes aparece «conexión rechazada» al instante. El martes, el programa espera cinco segundos y se rinde sin haber recibido nada. El miércoles se conecta al instante, pide el disco y la respuesta no llega nunca. Para cada mañana: ¿la computadora de la fonoteca estaba encendida? ¿El programa estaba abierto? ¿El pedido de conexión llegó? Contestá «sí», «no» o «no se sabe», sin buscar, y explicá por qué. ¿Cuál de las tres te da más información? Anotá también qué mirarías en la fonoteca para salir de la duda. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Los dos lados se ponen de acuerdo (10 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Números y colas (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Aceptada, rechazada o sin respuesta (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué prueba cada final (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cerrar también lleva pasos (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Quién espera a quién (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/08-tcp-abrir-y-cerrar",
+      "verifica": "labs/08-tcp-abrir-y-cerrar/check.sh",
+      "titulo": "Abrir, cerrar y quedarse esperando (200 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación sobre un estado, preguntate qué equipo lo muestra y qué tiene que pasar para salir de ahí. Para cada una sobre un silencio, buscá otra causa que se vea igual.",
+      "titulo": "La guía para la próxima guardia (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

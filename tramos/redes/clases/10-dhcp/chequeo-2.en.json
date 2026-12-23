@@ -1,0 +1,32 @@
+{
+  "original": "3f5f87e7c304",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A laptop connects to a shop’s network and receives its configuration by itself. It uses the shop’s printer, which is on the same network. It can’t reach any machine on another network, not even when you type its numeric address instead of the name. The other computers work fine and there is no filter. Which setting in its configuration do you check first?",
+      "opciones": [
+        "The name server: without it, the laptop can’t locate any machine outside",
+        "The address it received: it may be one that works inside the shop and not for getting out",
+        "The machine it was told to hand whatever goes to other networks"
+      ],
+      "explicacion": "The router it was given. With the printer it talks directly, without going through it. For any other network it needs it, and that’s exactly what fails. The first option is the most common, because “it won’t open anything” is usually read as a problem with names. But typing the number avoids the lookup, and it fails all the same. The second imagines addresses “for inside” and “for outside”: the other computers have addresses on the same network, they get out, and there’s no filter separating them."
+    },
+    "c2-2": {
+      "enunciado": "At the distribution company, `reparto` received `10.60.4.73/16`, with the right router and DNS. The real network is `/23`. What does the person using it notice?",
+      "opciones": [
+        "It reaches the printer and the outside site, but not the invoices, at `10.60.20.8`",
+        "It reaches the printer and nothing else, because with a wrong mask it can’t use the router",
+        "Nothing: `/16` includes `/23`, so it has the same neighbors and a few more"
+      ],
+      "explicacion": "It loses only the invoices. With `/16`, `reparto` believes all of `10.60.x.x` is on its network. So it looks for `10.60.20.8` with ARP, on its cable, and it isn’t there. The outside site doesn’t start with `10.60`: for that one it uses the router, and it works. The second option is the most likely mistake: a wrong mask doesn’t cancel the router, it changes **which destinations** it’s used for. The third is right that it includes the real neighbors and forgets the false ones, which are the ones that are lost."
+    },
+    "c2-3": {
+      "enunciado": "In the options of an ACK you read `03 08 0a 3c 04 01 0a 3c 04 02 06 04 0a 3c 04 09 ff`. What did the machine receive?",
+      "opciones": [
+        "Eight routers, and the rest of the bytes are their addresses",
+        "Two routers, `10.60.4.1` and `10.60.4.2`, and one DNS server, `10.60.4.9`",
+        "One router, `10.60.4.1`, and two DNS servers, `10.60.4.2` and `10.60.4.9`"
+      ],
+      "explicacion": "Two routers and one DNS server. `03` is the router code and `08`, the length of its value: eight bytes, two addresses of four. Only after that does another option start: `06`, DNS, with four bytes. The first option reads the length as a number of items. The third cuts the value at four bytes, as if every option carried a single address. The second byte is the one that says where it ends."
+    }
+  }
+}

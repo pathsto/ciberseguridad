@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Desde ayer, `clases.yoga.test` da SERVFAIL en todos los resolvers que probaste, y los demás nombres de `yoga.test` también. Le preguntás directo a `203.0.113.61`, que es el servidor de esa zona, y contesta la dirección correcta. ¿Qué revisás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué contestan los servidores de `test.` cuando se les pregunta por `yoga.test`",
+        "Qué TTL tiene el registro de `clases.yoga.test`, para saber cuánto falta",
+        "Si el registro de `clases.yoga.test` está bien escrito en la zona `yoga.test`"
+      ],
+      "correcta": 0,
+      "explicacion": "La delegación. Quien sabe a dónde ir llega y recibe la respuesta: el servidor y el registro están bien. Los resolvers no saben esa dirección de antemano, la aprenden de `test.`. Si ahí falta la dirección de ayuda o apunta a otro equipo, no llegan nunca, y les pasa a todos y con todos los nombres. La segunda opción espera algo que no va a vencer: SERVFAIL no es una copia de ese registro. La tercera quedó descartada con la consulta directa."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El registro de un vivero tiene TTL 7200. La dirección cambia hoy a las 20:00 en punto y el servidor viejo se apaga a las 20:05. ¿Cuál es la última hora para bajar el TTL a 300 y que a las 20:05 no quede ninguna copia vieja, en los resolvers que lo respetan?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las 19:55, porque el TTL nuevo es de cinco minutos",
+        "Las 18:05, porque el TTL que hay ahora es de dos horas",
+        "Las 20:00, junto con el cambio de la dirección"
+      ],
+      "correcta": 1,
+      "explicacion": "Las 18:05. Una copia guardada justo antes de bajar el TTL dura 7200 segundos: si es de las 18:05, vence a las 20:05. Las copias cortas, guardadas hasta las 20:00, vencen también a las 20:05 como mucho. La primera opción usa el TTL nuevo para una copia que se guardó con el viejo: con esa hora habría copias hasta las 21:55. La tercera llega todavía más tarde, hasta las 22:00. En la práctica conviene más margen: este cálculo no deja ni un segundo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una computadora con Linux, `dig` le pregunta al resolver por `stock.libreria.test` y da `203.0.113.45`, la dirección correcta. En la misma computadora, `curl` va a `203.0.113.9`, que era la de hace un año. El TTL es de diez minutos y nadie reinició nada. ¿Qué conviene mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "La caché del resolver, que puede haber guardado las dos direcciones",
+        "La delegación de `libreria.test`, que puede apuntar al servidor viejo",
+        "El archivo `/etc/hosts` de esa computadora, que se mira antes que el DNS"
+      ],
+      "correcta": 2,
+      "explicacion": "`/etc/hosts`. `dig` le pregunta al servidor DNS; `curl` le pide el nombre al sistema, que puede mirar primero ese archivo. Una línea vieja ahí no tiene TTL: queda hasta que alguien la borre. Las otras dos opciones pasan antes de llegar a la computadora, y ahí la respuesta es correcta: lo mostró `dig`. El dato que separa los casos es que dos programas de la misma máquina, en el mismo momento, reciben cosas distintas."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una veterinaria, `caja` usa el resolver `10.0.7.53`, que está en otra red. Después de un cambio en `caja`, ningún nombre se resuelve desde ahí y `dig @10.0.7.53` no recibe respuesta. Una computadora de su misma red usa ese resolver sin problemas, y `caja` abre por su dirección un servidor que está en su propia red. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La caché del resolver, que puede tener guardado un «no» para cada nombre",
+        "La tabla de rutas de `caja`: qué ruta usa para llegar a `10.0.7.53`",
+        "La delegación de esas zonas, que puede apuntar a un servidor equivocado"
+      ],
+      "correcta": 1,
+      "explicacion": "La ruta. Lo que falla es llegar a la otra red: en la propia, `caja` anda. El resolver está vivo, porque otra computadora lo usa. Un «no» guardado sería una respuesta, y acá no llega ninguna. Una delegación equivocada daría SERVFAIL en las dos computadoras y solo para esa zona. Es lo que viste en la clase 4 de este tramo, con otro servicio. No toda falla de nombres es una falla de DNS."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un coro tiene `coro.test`. El registro `ensayos.coro.test` `A` tiene TTL 3600, y el SOA, TTL 1800 y `MINIMUM` 600. El único servidor de la zona se cae a las 12:10 y vuelve a las 13:40. Tres resolvers respetan los TTL y no usan respuestas vencidas. **Norte** consultó `ensayos` a las 11:30. **Sur** nunca consultó nada. **Este** consultó a las 12:05 `gira.coro.test`, que no existe. A las 12:20, cada uno recibe una consulta por `ensayos.coro.test` `A`, y a las 12:40, otra igual. A Este también le preguntan a las 12:12 y a las 12:20 por `gira.coro.test`. Predecí qué contesta cada uno y por qué. Después decí qué concluirías si solo tuvieras el dato de Norte a las 12:20, y qué consulta harías para no equivocarte.",
+      "respuesta_modelo": "**Norte:** a las 12:20 contesta la dirección, porque su copia vale hasta las 12:30. A las 12:40 ya venció y el servidor está caído: SERVFAIL. **Sur:** SERVFAIL las dos veces, porque no tiene copia. **Este:** para `ensayos`, SERVFAIL las dos veces: haber preguntado por `gira` no le dio ese dato. Para `gira`, a las 12:12 contesta NXDOMAIN, porque guardó el «no» por 600 segundos, el menor de los dos números, hasta las 12:15. A las 12:20 venció, así que SERVFAIL: ahora no sabe si existe. Con solo el dato de Norte a las 12:20 diría que el dominio anda, y es falso: esa respuesta es de las 11:30. Le preguntaría directo al servidor de `coro.test`, o le pediría a Norte un nombre de esa zona que no pueda tener guardado. Si el directo no contesta, el problema es de ahora, aunque Norte siga dando la dirección.",
+      "explicacion": "Hay tres vencimientos distintos y ninguno se cuenta desde la caída. El error más común es dar por bueno el servicio porque un resolver contesta: una copia prueba que el servidor andaba cuando se guardó. El segundo es leer el cambio de `gira`, de NXDOMAIN a SERVFAIL, como si el nombre hubiera cambiado. Lo que cambió es lo que se sabe de él. El tercero es usar 1800 para el «no»: daría hasta las 12:35 y a las 12:20 todavía saldría NXDOMAIN. Si los resolvers pudieran usar respuestas vencidas, Norte podría seguir contestando después de las 12:30: por eso el enunciado lo descarta."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. `taller.test` tiene dos registros NS, cada uno con su dirección de ayuda, en dos edificios. Se corta la luz en uno y ese servidor deja de contestar. ¿Qué recibe quien consulta un nombre de `taller.test` que su resolver no tiene guardado?",
+      "tipo": "opcion",
+      "opciones": [
+        "La dirección, quizás con demora: si uno no contesta, el resolver prueba con el otro",
+        "Un SERVFAIL la mitad de las veces: el resolver elige uno de los dos y se queda con ese",
+        "Un NXDOMAIN hasta que vuelva la luz: con un servidor menos, la zona queda incompleta"
+      ],
+      "correcta": 0,
+      "explicacion": "La dirección. Los NS son alternativas, y el resolver recorre la lista hasta que uno contesta: para eso hay más de uno. La demora puede venir de esperar al que está caído. La segunda opción deja afuera ese segundo intento; SERVFAIL aparece cuando fallan todos. La tercera confunde «no contesta» con «no existe»: además, cada servidor tiene la zona entera, no la mitad."
+    }
+  ]
+}

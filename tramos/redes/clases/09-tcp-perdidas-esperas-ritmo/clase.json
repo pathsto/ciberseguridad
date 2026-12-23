@@ -1,0 +1,193 @@
+{
+  "id": "redes/09",
+  "titulo": "TCP: pérdidas, esperas y ritmo",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura de computadoras y sistemas operativos.",
+    "Leer un script de Bash y un programa corto de Python antes de correrlos.",
+    "Hacer cuentas con fracciones simples, como 3/4 de 50. Lo que hace falta de TCP, de la apertura de una conexión y de los números de secuencia se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Por qué la misma pérdida puede costar una ida y vuelta o un timeout entero, según cuántos segmentos vengan detrás.",
+    "Por qué no hay una respuesta única a si pesa más la demora o la pérdida, y qué hay que mirar para decidirlo en un caso."
+  ],
+  "construir": {
+    "que": "Una tabla que compara un enlace lento y uno que pierde, para un envío chico y uno grande, con la predicción, el resultado y la causa de cada uno, y una regla con su condición. Los tiempos salen de un simulador con semilla fija o de una red de network namespaces en la máquina virtual propia.",
+    "comprobar": "Predecí el orden antes de medir. En el simulador, con 8 segmentos y 40 ms de ida y vuelta, perder el quinto tiene que dar 120 ms y perder el sexto, 1120: si te dan parecido, estás contando mal las confirmaciones repetidas. Si tu regla no cambia al pasar la ventana del receptor de 44 a 1000 segmentos, le falta una condición."
+  },
+  "objetivos": [
+    "Decir, a partir de las confirmaciones, qué segmentos llegaron y por qué se repitió uno.",
+    "Calcular a mano SRTT, RTTVAR y RTO, y aplicar el piso del RFC 6298 y el de Linux.",
+    "Reconocer si lo que frena una transferencia es la ventana del receptor, la de congestión o una espera.",
+    "Predecir si pesa más la demora o la pérdida en un envío chico y en uno grande, y decir bajo qué condición.",
+    "Señalar en un listado o en una captura qué demoró una transferencia, sin afirmar más de lo que muestra."
+  ],
+  "requiere": [
+    "redes/08"
+  ],
+  "minutos": 330,
+  "bibliografia": [
+    {
+      "ref": "rto-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§2 y 5: la cuenta del timeout, el piso de un segundo y cómo se maneja el reloj. Se leen en la parte 1 de la práctica."
+    },
+    {
+      "ref": "congestion-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3.1 y 3.2: las dos ventanas, el arranque lento, las tres confirmaciones repetidas y cuánto se baja en cada caso. El §4.2: cuándo contesta quien recibe."
+    },
+    {
+      "ref": "newreno-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.2: qué hace quien manda si al tapar un hueco aparece otro de la misma tanda. Es la regla que usa el simulador."
+    },
+    {
+      "ref": "sa-tcp",
+      "grupo": "base",
+      "para_que": "En inglés. El §5.2: la confirmación acumulativa, la ventana que anuncia el receptor, el timeout y SACK."
+    },
+    {
+      "ref": "sa-congestion",
+      "grupo": "base",
+      "para_que": "En inglés. El §6.3: por qué TCP empieza de a poco, qué hace con una pérdida y qué cambia CUBIC."
+    },
+    {
+      "ref": "sa-rendimiento",
+      "grupo": "base",
+      "para_que": "En inglés. El §1.5.1: por qué lo que limita un envío chico no es lo que limita uno grande."
+    },
+    {
+      "ref": "kernel-tcp",
+      "grupo": "base",
+      "para_que": "En inglés. `tcp_rto_min_us`, `tcp_early_retrans`, `tcp_recovery` y `tcp_rmem`: los valores de Linux para el timeout, la sonda, la detección por tiempo y la ventana del receptor."
+    },
+    {
+      "ref": "kernel-tcp-entrada",
+      "grupo": "base",
+      "para_que": "En inglés. Código en C, para quien quiera ver que el piso de 200 ms va sobre el margen y no sobre el total."
+    },
+    {
+      "ref": "man-netem",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones de demora, pérdida y semilla, y por qué conviene no ponerlas en el equipo que manda."
+    },
+    {
+      "ref": "man-ethtool",
+      "grupo": "base",
+      "para_que": "En inglés. La opción `-K`, con la que el laboratorio apaga `tso`, `gso` y `gro`."
+    },
+    {
+      "ref": "man-netns",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se crea y se borra un network namespace con nombre, para el laboratorio."
+    },
+    {
+      "ref": "man-veth",
+      "grupo": "base",
+      "para_que": "En inglés. El cable virtual con el que el laboratorio une dos namespaces."
+    },
+    {
+      "ref": "man-tcpdump",
+      "grupo": "base",
+      "para_que": "En inglés. `-n` y `-ttttt`, y cómo se lee una línea de TCP con `seq`, `ack` y `win`."
+    },
+    {
+      "ref": "wireshark-tcp-analisis",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Las marcas que Wireshark agrega a una captura, como *Retransmission* o *Dup ACK*. Son deducciones del programa, no datos del paquete: compará sus reglas con las tuyas."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Dos enlaces para un cineclub (10 min)",
+      "texto": "Caso ficticio. Un cineclub barrial manda a su videoteca, que está en otro edificio, dos cosas por charla: una ficha de texto muy corta y la grabación, que es enorme. Le ofrecen dos enlaces. El primero es lento para ir y volver: cada mensaje y su respuesta tardan un quinto de segundo, pero no se pierde nada. El segundo es diez veces más rápido, y pierde 2 de cada 100 mensajes; los perdidos se mandan de nuevo. ¿Cuál elegirías para la ficha? ¿Y para la grabación? ¿Cómo se entera quien manda de que un mensaje no llegó, si nadie le avisa? ¿Cuánto esperarías antes de mandarlo otra vez, y qué pasa si esperás muy poco o demasiado? Contestá sin buscar y explicá tu razonamiento. Anotá también qué medirías para saber si te equivocaste. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de antes (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Hasta dónde llegó (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué dice un ack (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cuánto esperar (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Plazos y silencios (7 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuánto mandar sin esperar (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué frena y qué cuesta (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/09-tcp-perdidas",
+      "verifica": "labs/09-tcp-perdidas/check.sh",
+      "titulo": "Qué demoró esta transferencia (205 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, hacé un dibujo o una cuenta antes de decidir. Que un número esté bien no alcanza: mirá también la razón que da.",
+      "titulo": "El informe para el cineclub (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

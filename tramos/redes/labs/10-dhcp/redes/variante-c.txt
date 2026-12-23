@@ -1,0 +1,18 @@
+# La veterinaria, variante c. Caso ficticio.
+red 10.40.0.0/24
+equipo router    10.40.0.1  00:00:5e:00:53:01 reenvia
+equipo servidor  10.40.0.2  00:00:5e:00:53:02
+equipo impresora 10.40.0.30 00:00:5e:00:53:30
+afuera turnos 10.40.7.20
+afuera sitio  203.0.113.50
+nombre turnos.veterinaria.test 10.40.7.20
+resuelve 10.40.0.2
+cliente recepcion 00:00:5e:00:53:21
+
+# Lo que entrega el servidor DHCP. Si falta una línea, ese dato no se entrega.
+dhcp 10.40.0.2
+  rango 10.40.0.114 10.40.0.150
+  mascara 255.255.0.0
+  router 10.40.0.1
+  dns 10.40.0.2
+  duracion 8h

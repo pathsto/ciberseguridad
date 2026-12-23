@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En el wifi de un bar, abrís `https://turnos.clinica.test/dermatologia` con TLS 1.3 y sin ECH. Alguien de la misma red copia los paquetes. ¿Qué puede leer?",
+      "tipo": "opcion",
+      "opciones": [
+        "El nombre `turnos.clinica.test`, pero no la ruta ni la respuesta",
+        "El nombre y la ruta `/dermatologia`, pero no la respuesta",
+        "Nada de eso: el nombre, la ruta y la respuesta van cifrados"
+      ],
+      "correcta": 0,
+      "explicacion": "El nombre, y nada más de esas tres cosas. Va en el `ClientHello`, antes de que haya claves. La ruta es parte del pedido HTTP, que viaja después y cifrado. El error más probable es la última opción: «https» suena a que no se ve nada. También quedan a la vista las direcciones, los horarios y los tamaños."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Tenés la captura completa de una conexión con TLS 1.3 que terminó bien, desde el primer paquete. Buscás el certificado del servidor y no lo encontrás. El cliente no conocía al servidor de antes. ¿Qué explicación es la más firme?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servidor no lo mandó: en TLS 1.3 el certificado es opcional para un sitio web",
+        "El cliente lo tenía guardado: el servidor manda solo un aviso de cuál usar",
+        "El servidor lo mandó cifrado: en TLS 1.3 viaja después del `ServerHello`"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo mandó cifrado. Después del `ServerHello` los dos lados ya tienen claves, y desde ahí todo el handshake va cifrado. La primera opción sale de leer rápido la figura del RFC, que marca el mensaje como opcional: se omite cuando el servidor no se identifica con un certificado, por ejemplo al retomar una sesión anterior, y acá el cliente no lo conocía. En una captura de TLS 1.2 sí lo habrías encontrado."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Alguien se conecta al sitio de un banco, guarda el certificado que recibe y lo pone en un servidor propio. ¿Por qué un cliente que verifica no lo acepta como el banco?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el certificado dice la dirección IP del banco, y la del otro servidor es distinta",
+        "Porque le falta la clave privada, y sin ella no puede firmar el handshake",
+        "Porque la autoridad se entera de la copia y anula el certificado"
+      ],
+      "correcta": 1,
+      "explicacion": "Le falta la clave privada. El certificado es público: se lo muestran a cualquiera. Lo que prueba quién es el servidor es `CertificateVerify`, una firma hecha en el momento con la clave que forma pareja con la del certificado. La primera opción es razonable, pero lo común es que un certificado web traiga nombres y no direcciones, y el cliente no compara la dirección a la que se conectó. Y ninguna autoridad se entera de que alguien guardó una copia."
+    }
+  ]
+}

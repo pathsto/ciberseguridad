@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El dominio `museo.test` tiene un SOA con TTL 3600 y `MINIMUM` 300. A las 9:58 alguien prueba `visitas.museo.test`, que no existe. A las 10:00 lo crean, con TTL 7200. ¿Desde qué hora puede verlo esa persona, con el mismo resolver?",
+      "tipo": "opcion",
+      "opciones": [
+        "Desde las 10:03, cinco minutos después de su prueba",
+        "Desde las 10:58, una hora después de su prueba",
+        "Desde las 11:58, dos horas después de su prueba"
+      ],
+      "correcta": 0,
+      "explicacion": "Desde las 10:03. El resolver guardó un «no», y ese plazo sale del SOA: el menor entre 3600 y 300. La segunda opción usa el otro número. La tercera usa el TTL del registro nuevo, que el resolver nunca vio: cuando guardó el «no», ese registro no existía. Fijate también desde cuándo se cuenta: desde la prueba, no desde que se creó el nombre."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Tu resolver da SERVFAIL para tres nombres de `museo.test` que nadie había consultado antes, y contesta bien los de otros dominios. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si tu resolver está encendido y si hay camino desde tu equipo hasta él",
+        "Si los tres registros figuran entre los que tiene la zona `museo.test`",
+        "Si los servidores de `museo.test` contestan cuando les preguntás directo"
+      ],
+      "correcta": 2,
+      "explicacion": "Los servidores de esa zona, y cómo están delegados. SERVFAIL quiere decir que el resolver no pudo conseguir la respuesta. La primera opción queda descartada: SERVFAIL lo mandó el resolver, y además contesta otros nombres. La segunda confunde SERVFAIL con NXDOMAIN: si los servidores contestaran y los registros faltaran, el resultado sería «no existe». Que fallen los tres juntos también apunta a algo que comparten, no a cada registro."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un programa pide el `AAAA` de `sala.museo.test`. La respuesta llega sin error y sin ningún registro, con el SOA de la zona. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `sala.museo.test` no existe, porque la respuesta vino vacía",
+        "Que existe y no tiene un `AAAA`; puede tener una dirección IPv4",
+        "Que existe y tiene una dirección IPv4, y por eso no tiene un `AAAA`"
+      ],
+      "correcta": 1,
+      "explicacion": "Es un NODATA: el nombre existe y no hay registros del tipo pedido. Si no existiera, la respuesta traería NXDOMAIN, que sí es un código. La tercera opción agrega algo que nadie dijo: el nombre puede existir sin ninguna dirección, por ejemplo porque solo tiene otro tipo de registro o porque hay nombres debajo de él. Para saber si hay IPv4, se pregunta por el `A`."
+    }
+  ]
+}

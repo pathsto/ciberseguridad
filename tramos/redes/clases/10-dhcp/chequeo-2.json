@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una notebook se conecta a la red de un comercio y recibe su configuración sola. Usa la impresora del local, que está en la misma red. No llega a ningún equipo de otra red, tampoco cuando se escribe su dirección numérica en vez del nombre. Las demás computadoras andan bien y no hay ningún filtro. ¿Qué dato de su configuración revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servidor de nombres: sin él, la notebook no puede ubicar a ningún equipo de afuera",
+        "La dirección que recibió: puede ser de las que sirven adentro del local y no para salir",
+        "El equipo al que le dijeron que le entregue lo que va para otras redes"
+      ],
+      "correcta": 2,
+      "explicacion": "El router que le indicaron. Con la impresora habla directo, sin pasar por él. Para cualquier otra red lo necesita, y justo eso es lo que falla. La primera opción es la más común, porque «no abre nada» suele leerse como un problema de nombres. Pero escribir el número evita la consulta, y falla igual. La segunda imagina direcciones «para adentro» y «para afuera»: las demás computadoras tienen direcciones de la misma red, salen, y no hay un filtro que las separe."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "En la distribuidora, `reparto` recibió `10.60.4.73/16`, con el router y el DNS correctos. La red verdadera es `/23`. ¿Qué nota quien lo usa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Llega a la impresora y al sitio de afuera, pero no a las facturas, en `10.60.20.8`",
+        "Llega a la impresora y a nada más, porque con la máscara mal no puede usar el router",
+        "No nota nada: `/16` incluye a `/23`, así que tiene los mismos vecinos y algunos más"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo pierde las facturas. Con `/16`, `reparto` cree que todo `10.60.x.x` está en su red. Entonces busca a `10.60.20.8` por ARP, en su cable, y ahí no está. El sitio de afuera no empieza con `10.60`: para ese usa el router, y anda. La segunda opción es el error más probable: una máscara mala no anula al router, cambia **para qué destinos** se lo usa. La tercera acierta en que incluye a los vecinos verdaderos y olvida a los falsos, que son los que se pierden."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "En las opciones de un ACK se lee `03 08 0a 3c 04 01 0a 3c 04 02 06 04 0a 3c 04 09 ff`. ¿Qué recibió el equipo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ocho routers, y el resto de los bytes son sus direcciones",
+        "Dos routers, `10.60.4.1` y `10.60.4.2`, y un servidor DNS, `10.60.4.9`",
+        "Un router, `10.60.4.1`, y dos servidores DNS, `10.60.4.2` y `10.60.4.9`"
+      ],
+      "correcta": 1,
+      "explicacion": "Dos routers y un DNS. `03` es el código del router y `08`, el largo de su valor: ocho bytes, dos direcciones de cuatro. Recién después empieza otra opción: `06`, DNS, con cuatro bytes. La primera opción lee el largo como una cantidad de elementos. La tercera corta el valor a los cuatro bytes, como si toda opción trajera una sola dirección. El segundo byte es el que dice dónde termina."
+    }
+  ]
+}
