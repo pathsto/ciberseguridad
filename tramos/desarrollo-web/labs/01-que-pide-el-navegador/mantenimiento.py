@@ -203,8 +203,11 @@ class Chrome:
                 lista[quien]["codigo"] = datos["response"]["status"]
                 if datos["response"].get("fromDiskCache"):
                     lista[quien]["guardado"] = "disco"
+            elif evento["method"] == "Network.responseReceivedExtraInfo" and quien in lista:
+                # El código que llegó por la red: cuando es 304, el otro evento puede decir 200.
+                lista[quien]["llegó"] = datos["statusCode"]
             elif evento["method"] == "Network.loadingFailed" and quien in lista:
-                lista[quien]["codigo"] = datos["errorText"]
+                lista[quien]["error"] = datos["errorText"]
             elif evento["method"] == "Network.loadingFinished" and quien in lista:
                 lista[quien]["bytes"] = datos["encodedDataLength"]
         return [lista[quien] for quien in orden]
@@ -220,7 +223,8 @@ class Chrome:
 SE_VE = """JSON.stringify({
   aviso: document.querySelector('#aviso')?.textContent,
   fondoDelTitulo: getComputedStyle(document.querySelector('h1')).backgroundColor,
-  anchoDelPlano: document.querySelector('img')?.naturalWidth })"""
+  anchoDelPlano: document.querySelector('img')?.naturalWidth,
+  mensaje: document.body.innerText.slice(0, 60) })"""
 
 
 def version(programa):
