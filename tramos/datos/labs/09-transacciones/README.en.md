@@ -1,5 +1,5 @@
 ---
-original: a970b42f5914
+original: 385cd727e400
 ---
 # A move that can be cut off
 
@@ -47,6 +47,7 @@ bash check.sh
 - **`no such table: sedes`**: the shell or the program opened an empty database. Check that you’re in this folder and run `python3 taller.py nueva`.
 - **`database is locked`**: another window has a transaction open. Find it and close it with `ROLLBACK;` or `.quit`.
 - **`nueva` can’t delete the database**: close the shell that has it open.
+- **`attempt to write a readonly database`**: you ran `nueva` with the shell open, and it stayed attached to the previous database. Exit with `.quit` and open it again.
 - **The shell shows `...>` or `...` and waits**: the statement is missing its semicolon. Type it and press Enter.
 - **`IndexError: list index out of range`**: `mover.py` is missing some data. It takes three: from, to and how many.
 - **A `gubias.db-journal` file**: it belongs to SQLite, for going back. Don’t delete it.

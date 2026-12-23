@@ -12,7 +12,7 @@ galpon|20
 plaza|10
 ```
 
-Hay que mandar 4 gubias del galpón a la plaza. Son dos `UPDATE`, la instrucción que cambia filas que ya existen. `WHERE` dice cuáles:
+Hay que mandar 4 gubias del galpón a la plaza. Son dos `UPDATE`, la instrucción que cambia filas que ya existen. `SET` dice qué columna cambia y con qué valor, y `WHERE`, en qué filas:
 
 ```sql
 UPDATE sedes SET gubias = gubias - 4 WHERE sede = 'galpon';

@@ -44,6 +44,7 @@ bash check.sh
 - **`no such table: sedes`**: la consola o el programa abrieron una base vacía. Revisá que estés en esta carpeta y corré `python3 taller.py nueva`.
 - **`database is locked`**: otra ventana tiene una transacción abierta. Buscala y cerrala con `ROLLBACK;` o `.quit`.
 - **`nueva` no puede borrar la base**: cerrá la consola que la tiene abierta.
+- **`attempt to write a readonly database`**: corriste `nueva` con la consola abierta, y quedó unida a la base anterior. Salí con `.quit` y volvé a abrirla.
 - **La consola muestra `...>` o `...` y espera**: a la instrucción le falta el punto y coma. Escribilo y apretá Enter.
 - **`IndexError: list index out of range`**: a `mover.py` le faltan datos. Van tres: desde, hacia y cuántas.
 - **Un archivo `gubias.db-journal`**: es de SQLite, para volver atrás. No lo borres.

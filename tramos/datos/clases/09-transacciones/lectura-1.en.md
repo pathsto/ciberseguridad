@@ -1,5 +1,5 @@
 ---
-original: 4dd51acd0d77
+original: 4c4ff8d73411
 ---
 # Half a move
 
@@ -15,7 +15,7 @@ galpon|20
 plaza|10
 ```
 
-4 gouges have to be sent from the shed to the square. That’s two `UPDATE`s, the statement that changes rows that already exist. `WHERE` says which ones:
+4 gouges have to be sent from the shed to the square. That’s two `UPDATE`s, the statement that changes rows that already exist. `SET` says which column changes and to what value, and `WHERE`, in which rows:
 
 ```sql
 UPDATE sedes SET gubias = gubias - 4 WHERE sede = 'galpon';

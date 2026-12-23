@@ -69,7 +69,7 @@ else:
     sys.exit(1)
 ```
 
-`sys.exit(1)` es un agregado útil: el código de salida le dice a otro programa que esto no salió. Hay otras maneras correctas, como no intentar el segundo cambio si falló el primero. Si `check.sh` dice «Todo o nada en todas las pruebas», la tuya sirve.
+`sys.exit(1)` es un agregado útil: el código de salida le dice a otro programa que esto no salió. Hay otras maneras correctas, como no intentar el segundo cambio si falló el primero. Si `check.sh` dice «Todo o nada en todas las pruebas», la tuya sirve. Si no escribiste `ROLLBACK`, `check.sh` también pasa, porque al cerrarse la base se deshace todo. Agregalo igual: deja claro qué quiso hacer el programa.
 
 Dos errores comunes: poner `COMMIT` después del `if`, donde se corre siempre, y mirar solo el segundo cambio, que deja pasar el pedido de 12.
 
@@ -87,7 +87,7 @@ Si aparece un error que `cambiar` no atiende, el programa se detiene antes del `
 
 **Cómo se arregla:** agregar solo lo que falta, con `INSERT INTO traslados VALUES (8, 'galpon', 'plaza', 3);`, si las 3 gubias se movieron de verdad. Es una sola instrucción, así que no necesita `BEGIN`. Si no se movieron, hay que devolver las cantidades a 20 y 10, los dos cambios en una transacción. Se comprueba mirando las dos tablas: 17 y 13, y una fila 8 con 3 gubias.
 
-**Un control que habría avisado:** contar los traslados antes y después, o comparar cuánto cambió cada sede con lo que dicen los traslados anotados. También alcanzaba con leer la primera línea de la salida, o el código de salida de la consola, que es 1.
+**Un control que habría avisado:** contar los traslados antes y después, o comparar cuánto cambió cada sede con lo que dicen los traslados anotados. También alcanzaba con leer la primera línea de la salida, o el código de salida de `sqlite3`, que es 1; la consola de Python sale con 0.
 
 **Lo que no se puede saber:** si las gubias están en la plaza, y si entre las 20 y 10 del comienzo y las tablas de ahora alguien más cambió algo.
 

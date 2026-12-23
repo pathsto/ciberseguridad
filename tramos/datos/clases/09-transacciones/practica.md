@@ -63,8 +63,8 @@ Esta parte va en la consola, sin Python en el medio. Los ganchos de la plaza son
 2. Sin cerrar la consola, abrí otra terminal en la misma carpeta y corré `python3 taller.py ver`. ¿Por qué no coinciden? ¿Cuál de los dos está guardado?
 3. Volvé a la consola. Escribí `BEGIN;` otra vez. ¿Qué te dice el mensaje sobre la transacción?
 4. Predecí qué queda si ahora escribís `COMMIT;`. Hacelo, salí con `.quit` y comprobá con `ver`.
-5. Volvé la base al comienzo y repetí los pasos 1 y 3, pero terminá con `ROLLBACK;`. Después escribí `COMMIT;` y leé el mensaje. Comprobá con `ver`.
-6. Una vez más, con la base nueva: las tres primeras instrucciones, y `.quit` sin cerrar la transacción. ¿Qué queda?
+5. Volvé la base al comienzo y repetí los pasos 1 y 3, pero terminá con `ROLLBACK;`. Después escribí `COMMIT;` y leé el mensaje. Salí con `.quit` y comprobá con `ver`.
+6. Una vez más, con la base nueva y la consola abierta de nuevo: las tres primeras instrucciones, y `.quit` sin cerrar la transacción. ¿Qué queda?
 
 **Para retomar:** guardá las salidas de los tres finales, con lo que habías predicho.
 
@@ -89,7 +89,7 @@ Esta parte va en la consola, sin Python en el medio. Los ganchos de la plaza son
 
 ## 5. El informe de Ramiro (30 min)
 
-Caso ficticio. El taller empezó a anotar cada traslado en otra tabla, `traslados`, con un número que no se puede repetir. Antes de empezar, el galpón tenía 20 gubias; la plaza, 10, y el último traslado anotado era el 7. Ramiro tenía que mandar 3 más y corrió este archivo en la consola:
+Caso ficticio. El taller empezó a anotar cada traslado en otra tabla, `traslados`, con un número que no se puede repetir. Antes de empezar, el galpón tenía 20 gubias; la plaza, 10, y el último traslado anotado era el 7. La tabla `sedes` es la misma de antes: en la plaza sigue habiendo 15 ganchos. Ramiro tenía que mandar 3 más y corrió este archivo en la consola:
 
 ```sql
 BEGIN;
@@ -101,7 +101,7 @@ SELECT sede, gubias FROM sedes;
 SELECT * FROM traslados;
 ```
 
-`INSERT` agrega una fila: número, desde, hacia y cantidad. La salida:
+`INSERT` agrega una fila: número, desde, hacia y cantidad. `SELECT *` muestra todas las columnas. La salida:
 
 ```text
 Runtime error near line 4: UNIQUE constraint failed: traslados.numero (19)
@@ -133,7 +133,9 @@ Entregá:
 sqlite3 trabajo/caso.db < registro.sql
 ```
 
-Con la consola de Python es `python3 -m sqlite3 trabajo/caso.db < registro.sql`; no tiene `-bail`, así que ese punto anotalo como «leído», no como «ejecutado». En PowerShell, `<` no funciona: escribí las instrucciones de a una.
+Con la consola de Python es `python3 -m sqlite3 trabajo/caso.db < registro.sql`; no tiene `-bail`, así que el punto 5 anotalo como «leído», no como «ejecutado». En PowerShell, `<` no funciona: escribí las instrucciones de a una.
+
+Para el punto 4, cambiá el 7 por un 8 en `registro.sql` y correlo otra vez, sin volver a armar la base. Para el 5, volvé a poner el 7, armá la base de nuevo con `python3 taller.py caso` y corré `sqlite3 -bail trabajo/caso.db < registro.sql`.
 
 **Para retomar:** guardá tu dictamen antes de abrir la solución.
 

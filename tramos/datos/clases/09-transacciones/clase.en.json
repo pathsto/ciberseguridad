@@ -1,5 +1,5 @@
 {
-  "original": "0b585734d6b8",
+  "original": "104cd553320b",
   "titulo": "Transactions: all or nothing",
   "objetivos": [
     "Predict what is saved if a program is cut off at each point, with and without `BEGIN` and `COMMIT`, and check it.",
@@ -22,7 +22,7 @@
   },
   "bibliografia": {
     "pg-transacciones": {
-      "para_que": "In English. It’s read in part 1: what “all or nothing” means, with a transfer between accounts, and the aborted state after an error."
+      "para_que": "In English. Part 1 reads what “all or nothing” means, with a transfer between accounts. The last sentence of the page, which that part doesn’t ask for, covers the aborted state after an error."
     },
     "sqlite-transacciones": {
       "para_que": "In English. §2 is read in part 1: which transactions SQLite opens on its own, what closes one and why another can’t be opened inside it."

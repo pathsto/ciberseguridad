@@ -1,5 +1,5 @@
 ---
-original: 52844ed7b10d
+original: 2036decd9dd8
 ---
 # Cutting a move in half
 
@@ -90,8 +90,8 @@ This part goes in the shell, without your Python program in between. The square 
 2. Without closing the shell, open another terminal in the same folder and run `python3 taller.py ver`. Why don’t they match? Which of the two is saved?
 3. Go back to the shell. Type `BEGIN;` again. What does the message tell you about the transaction?
 4. Predict what’s left if you now type `COMMIT;`. Do it, exit with `.quit` and check with `ver`.
-5. Take the database back to the start and repeat steps 1 and 3, but finish with `ROLLBACK;`. Then type `COMMIT;` and read the message. Check with `ver`.
-6. Once more, with the new database: the first three statements, and `.quit` without closing the transaction. What’s left?
+5. Take the database back to the start and repeat steps 1 and 3, but finish with `ROLLBACK;`. Then type `COMMIT;` and read the message. Exit with `.quit` and check with `ver`.
+6. Once more, with the new database and the shell opened again: the first three statements, and `.quit` without closing the transaction. What’s left?
 
 **To pick up later:** keep the output of the three endings, with what you had predicted.
 
@@ -116,7 +116,7 @@ This part goes in the shell, without your Python program in between. The square 
 
 ## 5. Ramiro’s report (30 min)
 
-Fictional case. The workshop started writing down each move in another table, `traslados`, with a number that can’t be repeated. Before starting, the shed had 20 gouges; the square, 10, and the last move recorded was number 7. Ramiro had to send 3 more and ran this file in the shell:
+Fictional case. The workshop started writing down each move in another table, `traslados`, with a number that can’t be repeated. Before starting, the shed had 20 gouges; the square, 10, and the last move recorded was number 7. The `sedes` table is the same as before: the square still has 15 hooks. Ramiro had to send 3 more and ran this file in the shell:
 
 ```sql
 BEGIN;
@@ -128,7 +128,7 @@ SELECT sede, gubias FROM sedes;
 SELECT * FROM traslados;
 ```
 
-`INSERT` adds a row: number, from, to and amount. The output:
+`INSERT` adds a row: number, from, to and amount. `SELECT *` shows every column. The output:
 
 ```text
 Runtime error near line 4: UNIQUE constraint failed: traslados.numero (19)
@@ -160,7 +160,9 @@ Hand in:
 sqlite3 trabajo/caso.db < registro.sql
 ```
 
-With Python’s shell it’s `python3 -m sqlite3 trabajo/caso.db < registro.sql`; it has no `-bail`, so write that point down as “read,” not as “run.” In PowerShell, `<` doesn’t work: type the statements one at a time.
+With Python’s shell it’s `python3 -m sqlite3 trabajo/caso.db < registro.sql`; it has no `-bail`, so write point 5 down as “read,” not as “run.” In PowerShell, `<` doesn’t work: type the statements one at a time.
+
+For point 4, change the 7 to an 8 in `registro.sql` and run it again, without rebuilding the database. For point 5, put the 7 back, rebuild the database with `python3 taller.py caso` and run `sqlite3 -bail trabajo/caso.db < registro.sql`.
 
 **To pick up later:** keep your verdict before opening the solution.
 

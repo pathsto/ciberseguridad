@@ -118,6 +118,9 @@ mover 9 galpon plaza 4 --cortar; quedan 20 10
 mover 0 galpon plaza 4; quedan 16 14
 for _ in 1 2 3; do bash check.sh > "$tmp/salida" || { cat "$tmp/salida"; falla 'check.sh rechazó la solución'; }; done
 cat "$tmp/salida"
+echo '-- sin ROLLBACK también queda como antes, porque la base se cierra'
+python3 solucion.py entero | grep -v 'ROLLBACK' > "$tmp/mover.py"
+bash check.sh > "$tmp/salida" || { cat "$tmp/salida"; falla 'check.sh rechazó un programa sin ROLLBACK'; }
 echo '-- otra manera válida: una excepción y el módulo que abre la transacción'
 cat > "$tmp/mover.py" <<'PY'
 import os, sqlite3, sys
@@ -147,6 +150,13 @@ echo '-- correrlo de nuevo con el número 8'
 sed 's/(7,/(8,/' registro.sql > "$tmp/ocho.sql"
 sqlite3 -list "$tmp/caso.db" < "$tmp/ocho.sql" 2>&1 || true
 [[ $(ver_caso) == 'galpon|14 plaza|13 6|plaza|galpon|2 7|galpon|plaza|5 8|galpon|plaza|3 ' ]] || falla "quedó $(ver_caso)"
+if python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))'; then
+    echo '-- la consola de Python guarda lo mismo y sale con 0'
+    python3 taller.py caso
+    python3 -m sqlite3 "$tmp/caso.db" < registro.sql > "$tmp/salida" 2>&1 || falla 'la consola de Python tenía que salir con 0'
+    tiene "$tmp/salida" 'UNIQUE constraint failed: traslados.numero'
+    [[ $(ver_caso) == 'galpon|17 plaza|13 6|plaza|galpon|2 7|galpon|plaza|5 ' ]] || falla "quedó $(ver_caso)"
+fi
 echo '-- con -bail'
 python3 taller.py caso
 codigo=0; sqlite3 -list -bail "$tmp/caso.db" < registro.sql 2>&1 || codigo=$?

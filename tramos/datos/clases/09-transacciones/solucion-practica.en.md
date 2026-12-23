@@ -1,5 +1,5 @@
 ---
-original: db388ae6a237
+original: e1a5fd382d80
 ---
 # A reference solution
 
@@ -72,7 +72,7 @@ else:
     sys.exit(1)
 ```
 
-`salieron` and `llegaron` mean “they left” and “they arrived”; the last message says “Move cancelled: no change was saved.” `sys.exit(1)` is a useful addition: the exit code tells another program that this didn’t work. There are other correct ways, such as not trying the second change if the first failed. If `check.sh` says “Todo o nada en todas las pruebas,” yours works.
+`salieron` and `llegaron` mean “they left” and “they arrived”; the last message says “Move cancelled: no change was saved.” `sys.exit(1)` is a useful addition: the exit code tells another program that this didn’t work. There are other correct ways, such as not trying the second change if the first failed. If `check.sh` says “Todo o nada en todas las pruebas,” yours works. If you didn’t write `ROLLBACK`, `check.sh` passes too, because closing the database undoes everything. Add it anyway: it makes clear what the program meant to do.
 
 Two common mistakes: putting `COMMIT` after the `if`, where it always runs, and looking only at the second change, which lets the request for 12 through.
 
@@ -90,7 +90,7 @@ If an error appears that `cambiar` doesn’t handle, the program stops before `C
 
 **How it’s fixed:** by adding only what’s missing, with `INSERT INTO traslados VALUES (8, 'galpon', 'plaza', 3);`, if the 3 gouges were really moved. It’s a single statement, so it doesn’t need `BEGIN`. If they weren’t moved, the amounts have to go back to 20 and 10, both changes in one transaction. It’s checked by looking at both tables: 17 and 13, and a row 8 with 3 gouges.
 
-**A check that would have warned:** counting the moves before and after, or comparing how much each site changed with what the recorded moves say. Reading the first line of the output, or the shell’s exit code, which is 1, was also enough.
+**A check that would have warned:** counting the moves before and after, or comparing how much each site changed with what the recorded moves say. Reading the first line of the output, or the exit code of `sqlite3`, which is 1, was also enough; Python’s shell exits with 0.
 
 **What can’t be known:** whether the gouges are at the square, and whether between the 20 and 10 at the start and the tables now someone else changed something.
 
