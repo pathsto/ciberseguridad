@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. La tabla `alquileres` de una casa de disfraces tiene 200 filas, una por alquiler. Hay 35 disfraces, y 5 no se alquilaron nunca. ¿Cuántas filas devuelve `SELECT disfraz, COUNT(*) FROM alquileres GROUP BY disfraz;`?",
+      "tipo": "opcion",
+      "opciones": [
+        "200",
+        "35",
+        "30"
+      ],
+      "correcta": 2,
+      "explicacion": "30: una por cada disfraz que figura en `alquileres`. El error más probable es 35, que supone que los cinco sin alquilar salen con un 0. No salen, porque en esta tabla no hay ninguna fila suya con la que armar un grupo. 200 es la cantidad de alquileres: las filas que entran, no las que salen. La cuenta de control es otra: los 30 números tienen que sumar 200."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En la misma tabla, alguien corre en SQLite `SELECT disfraz, cliente, COUNT(*) FROM alquileres GROUP BY disfraz;`. Una fila dice `pirata`, `Olga`, `12`. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el disfraz de pirata se alquiló 12 veces, y que Olga lo alquiló al menos una",
+        "Que Olga alquiló 12 veces el disfraz de pirata, contando todos sus alquileres",
+        "Que Olga fue la última de las 12 personas que alquilaron el disfraz de pirata"
+      ],
+      "correcta": 0,
+      "explicacion": "El grupo es el disfraz: el 12 es de pirata, no de Olga. `cliente` no está en el `GROUP BY`, así que SQLite muestra el valor de alguna de las 12 filas. Eso alcanza para saber que Olga está en una. La segunda opción es la lectura más natural y la más peligrosa. La tercera supone un orden que nadie pidió; además, 12 alquileres pueden ser de menos de 12 personas. La mayoría de los otros motores no dejaría correr esta consulta."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un molino anota en `paradas` cada vez que se detiene una máquina, con fecha y hora. Son 60 filas de tres semanas. Se agrupa por `strftime('%H', momento)` y los números suman 60. ¿Qué contesta ese resumen?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuántas paradas hubo en cada hora de cada día: como la suma da 60, los grupos están bien",
+        "A qué hora del día hay más paradas, juntando las tres semanas",
+        "Nada: una suma de 60 no alcanza, porque a cada grupo le puede faltar una fila"
+      ],
+      "correcta": 1,
+      "explicacion": "`%H` deja solo la hora, sin el día: las 9 de los 21 días caen en el mismo grupo. Es una pregunta válida, pero no dice cuándo pasó cada cosa. El error más probable es la primera opción: la suma prueba que ninguna fila se perdió ni se repitió, no que los grupos separen lo que hace falta. Para separar por día hay que incluir la fecha. La tercera pide de más: en este resumen cada fila cae en un solo grupo, y si faltara alguna, la suma no daría 60."
+    }
+  ]
+}
