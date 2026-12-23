@@ -1,3 +1,6 @@
+---
+original: 04edd1324b1c
+---
 # Searching for your own token
 
 Short Python programs that make a token in three ways and look for the seed it came from. They open no connections, use no accounts and need no administrator permissions. You make every token yourself, and none of them opens anything.

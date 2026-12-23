@@ -1,5 +1,5 @@
 {
-  "original": "481820e578a9",
+  "original": "e76a1170db83",
   "recursos": {
     "nist-criptografia": {
       "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
@@ -79,7 +79,7 @@
     },
     "md5-rfc": {
       "titulo": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
-      "por_que": "Classes 3 and 14. Read: the start of §2 and §2.1. It separates two uses of the same algorithm: MD5 is unacceptable where collisions matter, while for HMAC-MD5 the change was not urgent. It dates from 2011. Link only."
+      "por_que": "Classes 3 and 14. Read: the start of §2, §2.1 and §2.2. It separates two uses of the same algorithm: MD5 is unacceptable where collisions matter, while for HMAC-MD5 the change was not urgent. It dates from 2011. Link only."
     },
     "cumpleanos-wiki-es": {
       "titulo": "Ataque de cumpleaños",
@@ -124,14 +124,6 @@
     "cryptography-simetrico": {
       "titulo": "cryptography: Symmetric encryption",
       "por_que": "Class 5. Read: the introduction, the Cipher example and CTR mode. It says that encrypting this way gives secrecy and not authenticity, and that the CTR nonce is not secret and must not repeat. Link only."
-    },
-    "python-venv-es": {
-      "titulo": "venv: Creación de entornos virtuales",
-      "por_que": "Class 5. Read: the introduction and the start of the section on creating virtual environments. Most of the Spanish edition is in English. It says what a virtual environment is and that it can be deleted and created again. Link only."
-    },
-    "python-venv-en": {
-      "titulo": "venv: Creation of virtual environments",
-      "por_que": "Class 5. The same page, complete and in English. Read: the introduction and the start of “Creating virtual environments”. Link only."
     },
     "contrasenas-owasp": {
       "titulo": "Password Storage Cheat Sheet",
@@ -207,11 +199,11 @@
     },
     "entorno-virtual-python-es": {
       "titulo": "venv: Creation of virtual environments (in Spanish)",
-      "por_que": "Class 11. Partly read: the introduction and how to create and activate an environment on each system. The Spanish edition has parts in English. Link only."
+      "por_que": "Classes 5 and 11. Partly read: the introduction and how to create and activate an environment on each system. Most of the Spanish edition is in English. It says what a virtual environment is and that it can be deleted and created again. Link only."
     },
     "entorno-virtual-python-en": {
       "titulo": "venv: Creation of virtual environments",
-      "por_que": "Class 11. The same page in English, complete. Partly read: the introduction and how to create and activate an environment. Link only."
+      "por_que": "Classes 5 and 11. The same page in English, complete. Partly read: the introduction and how to create and activate an environment. Link only."
     },
     "evidencia-agentes-owasp": {
       "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",

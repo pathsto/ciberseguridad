@@ -96,7 +96,7 @@ Con el paso 2 quedan tres marcas; con el 3, una; con el 4, ninguna. Los pasos 2,
 2. **Equivocado.** La aprobación no cambió ni un byte, y la firma pasó bien (B). Lo que cambió estaba afuera de lo firmado: la aprobación dice `"archivo": "obertura.pdf"`, un nombre (A).
 3. **Correcto.** El archivo se reemplazó después de la revisión y antes de imprimir (C, D, E), y las copias tienen compases que no están en lo que ella revisó (F).
 4. **Equivocado.** Que siguiera vigente dice que el permiso de imprimir «obertura.pdf» no había vencido. Renata firmó el martes, y los compases aparecieron el miércoles.
-5. **Equivocado.** Habría frenado esta impresión, hecha dos días después. No resuelve el problema: un cambio dentro de esa hora pasaría igual.
+5. **Equivocado.** Habría frenado esta impresión, hecha dos días después. No resuelve el problema: en esa carpeta pueden escribir cuatro personas en cualquier momento (D), y un cambio dentro de esa hora pasaría igual.
 
 **La causa:** Renata aprobó un nombre, y el contenido de ese nombre lo podían cambiar otros cuatro.
 
