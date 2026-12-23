@@ -17,9 +17,9 @@
       "enunciado": "Caso ficticio. Una prueba recorre la tabla de permisos y dice, para cada fila: `assertEqual(puede(persona, accion, dato), puede(persona, accion, dato))`. Pasa. ¿Qué demuestra?",
       "tipo": "opcion",
       "opciones": [
-        "Que la función cumple la tabla",
+        "Que la función contesta lo mismo que dice la tabla",
         "Que la función contesta dos veces lo mismo",
-        "Que la aplicación usa la función"
+        "Que la aplicación le pregunta a la función"
       ],
       "correcta": 1,
       "explicacion": "Que contesta dos veces lo mismo. La tabla no participa: lo esperado sale de la misma función que se prueba. Si `puede` dejara entrar a cualquiera, los dos lados dirían que sí y la prueba pasaría. Lo esperado tiene que venir de otro lado, de la columna escrita a mano. Tampoco dice nada de la aplicación, porque no hizo ningún pedido."

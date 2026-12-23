@@ -1,12 +1,12 @@
 {
-  "original": "3ed865196cca",
+  "original": "dc836ee1bb14",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A gym’s app, made with Flask, checks permissions at sign-in: it builds the list of what that account can do and stores it in the session, which lasts 30 days. Pía loses the instructor role on a Monday. On Tuesday, with the same session, Pía cancels a class and the server cancels it. What explains it best?",
       "opciones": [
         "The cancel button was still on their page",
         "It was decided once, at sign-in, and not on every request",
-        "The server didn’t recognise that it was Pía"
+        "The server didn’t recognise that it was Pía and took them for another account"
       ],
       "explicacion": "It was decided at sign-in. The stored list said Pía could, and nobody asked again with today’s role. The button may or may not have been there: the server accepted anyway, and that’s what has to be explained. And it recognised Pía perfectly well; knowing who they are doesn’t say what they can do now. What fixes it is looking at the role in the database on every request, or ending the session when it changes."
     },

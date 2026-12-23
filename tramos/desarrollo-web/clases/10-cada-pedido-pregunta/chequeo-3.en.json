@@ -1,5 +1,5 @@
 {
-  "original": "a3692b186d9f",
+  "original": "06dfcb302b22",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. An application has a check before every request, with a list of routes, and denies the ones that aren’t listed. `/socios/<int:numero>/carnet`, a member’s card, is added; it’s put on the list with the action `ver` (view), and its function fetches the member and shows the card. Each member should see only their own. What happens if one asks for another’s?",
@@ -13,9 +13,9 @@
     "c3-2": {
       "enunciado": "Fictional case. A test goes through the permissions table and says, for each row: `assertEqual(puede(persona, accion, dato), puede(persona, accion, dato))`, where `puede` is the permission function. It passes. What does it show?",
       "opciones": [
-        "That the function follows the table",
+        "That the function answers the same as the table says",
         "That the function gives the same answer twice",
-        "That the application uses the function"
+        "That the application asks the function"
       ],
       "explicacion": "That it gives the same answer twice. The table takes no part: what’s expected comes from the same function that’s being tested. If `puede` let anyone in, both sides would say yes and the test would pass. What’s expected has to come from somewhere else, from the column written by hand. It says nothing about the application either, because it made no request."
     },
