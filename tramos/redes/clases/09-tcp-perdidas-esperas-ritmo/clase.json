@@ -1,8 +1,8 @@
 {
   "id": "redes/09",
   "titulo": "TCP: pérdidas, esperas y ritmo",
-  "version": "0.1.0",
-  "estado": "borrador",
+  "version": "0.1.1",
+  "estado": "publicada",
   "saber_antes": [
     "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura de computadoras y sistemas operativos.",
     "Leer un script de Bash y un programa corto de Python antes de correrlos.",
@@ -24,6 +24,7 @@
     "Señalar en un listado o en una captura qué demoró una transferencia, sin afirmar más de lo que muestra."
   ],
   "requiere": [
+    "redes/05",
     "redes/08"
   ],
   "minutos": 330,

@@ -1,5 +1,5 @@
 {
-  "original": "7bed054eb726",
+  "original": "95b559c28eca",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -203,7 +203,7 @@
     },
     "nombres-de-prueba-rfc": {
       "titulo": "RFC 6761: Special-Use Domain Names",
-      "por_que": "Classes 11, 12 and 15. Read: §6.2. Reserves names ending in .test, which the labs use so they never query other people’s domains. It recommends that a caching DNS server answer that they do not exist unless configured otherwise. Link only."
+      "por_que": "Classes 11, 12, 13 and 15. Read: §6.2. Reserves names ending in .test, which the labs use so they never query other people’s domains. It recommends that a caching DNS server answer that they do not exist unless configured otherwise. Link only."
     },
     "debian-red-es": {
       "titulo": "Debian Reference, chapter 5: Network setup (in Spanish)",
@@ -311,7 +311,7 @@
     },
     "man-veth": {
       "titulo": "veth(4): Virtual Ethernet Device",
-      "por_que": "Classes 3, 4, 5 and 14. Read: the full description. Explains the virtual cable that joins two simulated hosts."
+      "por_que": "Classes 3, 4, 5, 8, 9 and 14. Read: the full description. Explains the virtual cable that joins two simulated hosts."
     },
     "man-tcpdump": {
       "titulo": "tcpdump(1)",
@@ -347,7 +347,7 @@
     },
     "man-dnsmasq": {
       "titulo": "dnsmasq(8)",
-      "por_que": "Classes 10, 11 and 15. Read: the --no-daemon, --address, --log-dhcp, --dhcp-leasefile and --enable-ra options, and the IPv6 modes of --dhcp-range. It serves DHCP and advertises the IPv6 prefix on the isolated network; for the host to build its address you have to ask for the slaac mode. It does not delegate zones: use it for forwarding and caching, not as a root."
+      "por_que": "Classes 10, 11 and 15. Read: the --no-daemon, --address, --log-dhcp, --dhcp-leasefile, --dhcp-option, --no-ping, --server, --min-cache-ttl and --enable-ra options, and the IPv6 modes of --dhcp-range. It serves DHCP and advertises the IPv6 prefix on the isolated network; for the host to build its address you have to ask for the slaac mode. If nobody writes a router with --dhcp-option, it hands out its own address. Before handing out an address it checks with a ping whether anyone is using it, unless --no-ping is set. --server chooses who it forwards queries to, and --min-cache-ttl lengthens the short TTLs of cached copies. It does not delegate zones: use it for forwarding and caching, not as a root."
     },
     "man-dig": {
       "titulo": "dig(1): DNS lookup utility",
@@ -391,7 +391,7 @@
     },
     "kernel-tcp": {
       "titulo": "The Linux Kernel documentation: IP Sysctl",
-      "por_que": "Classes 3, 4, 5, 8 and 9. Read: arp_evict_nocarrier, ip_forward, IPv6 conf/all/forwarding and forwarding, rp_filter, ip_default_ttl, icmp_ratelimit, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled, that in IPv6 it is a different setting and makes the machine ignore announcements from other routers unless accept_ra is 2, whether neighbours are forgotten when an interface loses its link, which TTL packets leave with, what limit ICMP notices have and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
+      "por_que": "Classes 3, 4, 5, 8 and 9. Read: arp_evict_nocarrier, ip_forward, IPv6 conf/all/forwarding and forwarding, rp_filter, ip_default_ttl, icmp_ratelimit, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts, tcp_fin_timeout, tcp_early_retrans, tcp_recovery and tcp_rmem. States how forwarding is enabled, that in IPv6 it is a different setting and makes the machine ignore announcements from other routers unless accept_ra is 2, whether neighbours are forgotten when an interface loses its link, which TTL packets leave with, what limit ICMP notices have and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It also states how long a connection no program uses any more stays in FIN-WAIT-2, how the probe that goes out before the timeout is turned on, and between which sizes the receive buffer moves. It describes the newest kernel: check the values on your own machine with sysctl."
     },
     "man-bridge": {
       "titulo": "bridge(8)",
@@ -399,7 +399,7 @@
     },
     "man-dhcpcd": {
       "titulo": "dhcpcd(8): a DHCP client",
-      "por_que": "Class 10. Read: the description and the --nohook, --oneshot, --ipv4only and --timeout options. It is the DHCP client. By default it writes to resolv.conf: with --nohook resolv.conf it leaves it alone."
+      "por_que": "Class 10. Read: the description and the --nohook, --script, --option, --oneshot, --ipv4only, --noipv4ll and --timeout options. It is the DHCP client. By default it writes to resolv.conf: with --nohook resolv.conf it leaves it alone, and --script changes the program that makes those changes. --option asks the server for an item, and --noipv4ll stops the machine from giving itself a 169.254.x.x address."
     },
     "bind-zonas": {
       "titulo": "BIND 9 Administrator Reference Manual, chapter 3: Configurations and Zone Files",

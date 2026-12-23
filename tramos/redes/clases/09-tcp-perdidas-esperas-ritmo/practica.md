@@ -49,6 +49,7 @@ La última orden muestra la ayuda. `ritmo.py` simula una transferencia con las r
    ```
 
    Si no coincide, fijate primero si usaste el SRTT anterior para RTTVAR.
+
 **Para retomar:** guardá las cuentas, con lo que corregiste.
 
 ## 3. Ocho segmentos, una pérdida (50 min)

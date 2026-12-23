@@ -843,7 +843,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc6761.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 11, 12 y 15. Leído: §6.2. Reserva los nombres terminados en .test, que son los que usan los laboratorios para no consultar dominios ajenos. Recomienda que un servidor DNS con caché conteste que no existen salvo que se lo configure. Solo enlace.",
+      "por_que": "Clases 11, 12, 13 y 15. Leído: §6.2. Reserva los nombres terminados en .test, que son los que usan los laboratorios para no consultar dominios ajenos. Recomienda que un servidor DNS con caché conteste que no existen salvo que se lo configure. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1162,7 +1162,7 @@
       "url": "https://man7.org/linux/man-pages/man4/veth.4.html",
       "licencia": "GPL-2.0-or-later (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 3, 4, 5 y 14. Leído: la descripción completa. Explica el cable virtual que une dos equipos simulados.",
+      "por_que": "Clases 3, 4, 5, 8, 9 y 14. Leído: la descripción completa. Explica el cable virtual que une dos equipos simulados.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1294,7 +1294,7 @@
       "url": "https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html",
       "licencia": "GPL-2.0 o GPL-3.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 10, 11 y 15. Leído: las opciones --no-daemon, --address, --log-dhcp, --dhcp-leasefile y --enable-ra, y los modos de IPv6 de --dhcp-range. Entrega DHCP y anuncia el prefijo de IPv6 en la red aislada; para que el equipo arme su dirección hay que pedir el modo slaac. No delega zonas: sirve para reenviar y guardar en caché, no para hacer de raíz.",
+      "por_que": "Clases 10, 11 y 15. Leído: las opciones --no-daemon, --address, --log-dhcp, --dhcp-leasefile, --dhcp-option, --no-ping, --server, --min-cache-ttl y --enable-ra, y los modos de IPv6 de --dhcp-range. Entrega DHCP y anuncia el prefijo de IPv6 en la red aislada; para que el equipo arme su dirección hay que pedir el modo slaac. Si nadie escribe un router con --dhcp-option, entrega su propia dirección. Antes de entregar una dirección prueba con un ping si alguien la usa, salvo con --no-ping. Con --server se elige a quién le reenvía las consultas, y --min-cache-ttl alarga los TTL cortos de las copias. No delega zonas: sirve para reenviar y guardar en caché, no para hacer de raíz.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1602,7 +1602,7 @@
       "url": "https://docs.kernel.org/networking/ip-sysctl.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 3, 4, 5, 8 y 9. Leído: arp_evict_nocarrier, ip_forward, conf/all/forwarding y forwarding de IPv6, rp_filter, ip_default_ttl, icmp_ratelimit, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts y tcp_recovery. Dice cómo se habilita el reenvío, que en IPv6 es otro ajuste y hace que el equipo ignore los anuncios de otros routers salvo que accept_ra sea 2, si se olvidan los vecinos cuando una interfaz pierde el enlace, con qué TTL salen los paquetes, qué límite tienen los avisos de ICMP y con qué esperas repite TCP en Linux: los primeros SYN salen a intervalos iguales y recién después la espera se duplica. Describe el kernel más nuevo: los valores de la máquina propia se miran con sysctl.",
+      "por_que": "Clases 3, 4, 5, 8 y 9. Leído: arp_evict_nocarrier, ip_forward, conf/all/forwarding y forwarding de IPv6, rp_filter, ip_default_ttl, icmp_ratelimit, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts, tcp_fin_timeout, tcp_early_retrans, tcp_recovery y tcp_rmem. Dice cómo se habilita el reenvío, que en IPv6 es otro ajuste y hace que el equipo ignore los anuncios de otros routers salvo que accept_ra sea 2, si se olvidan los vecinos cuando una interfaz pierde el enlace, con qué TTL salen los paquetes, qué límite tienen los avisos de ICMP y con qué esperas repite TCP en Linux: los primeros SYN salen a intervalos iguales y recién después la espera se duplica. También dice cuánto queda en FIN-WAIT-2 una conexión que ya no usa ningún programa, cómo se enciende la sonda que sale antes del timeout y entre qué tamaños se mueve el buffer del receptor. Describe el kernel más nuevo: los valores de la máquina propia se miran con sysctl.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1624,7 +1624,7 @@
       "url": "https://manpages.debian.org/trixie/dhcpcd-base/dhcpcd.8.en.html",
       "licencia": "BSD-2-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: la descripción y las opciones --nohook, --oneshot, --ipv4only y --timeout. Es el cliente DHCP. Por defecto escribe en resolv.conf: con --nohook resolv.conf no lo toca.",
+      "por_que": "Clase 10. Leído: la descripción y las opciones --nohook, --script, --option, --oneshot, --ipv4only, --noipv4ll y --timeout. Es el cliente DHCP. Por defecto escribe en resolv.conf: con --nohook resolv.conf no lo toca, y con --script se cambia el programa que hace esos cambios. --option pide un dato al servidor, y --noipv4ll evita que el equipo se ponga solo una dirección 169.254.x.x.",
       "tipo": "documento",
       "revisado": null
     },

@@ -1,5 +1,5 @@
 ---
-original: bdeb03c6cd41
+original: e82267a975c6
 ---
 # What slowed this transfer down
 
@@ -72,6 +72,7 @@ The last command shows the help. `ritmo.py` simulates a transfer with the classi
    ```
 
    If it doesn’t match, first check whether you used the previous SRTT for RTTVAR.
+
 **To pick up later:** save the calculations, with what you corrected.
 
 ## 3. Eight segments, one loss (50 min)
