@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una oficina anota qué persona está a cargo de cada servidor: (web, Ale), (db, Ale), (vpn, Bruno). ¿La relación de servidor en persona es una función sobre esos tres servidores?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: a Ale le tocan dos servidores, y en una función no se puede repetir una salida",
+        "Sí: a cada servidor le toca una sola persona, aunque una persona tenga varios",
+        "No se puede decidir: falta saber si cada persona tiene un solo servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. Como en la clase 6 de Lógica y matemática discreta, una función pide que cada entrada tenga una sola salida. Las entradas son web, db y vpn, y cada una aparece una vez. La primera opción mira las salidas: que Ale se repita no molesta. La tercera pregunta por la relación al revés, de persona en servidor, que es otra: esa no es función, porque Ale tiene dos. Hoy vas a hacer la misma pregunta con columnas: si conozco el servidor, ¿queda fijada la persona?"
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un script agrega una línea a un archivo de configuración. Lo corrés dos veces y las dos termina con código 0. Querés saber si la segunda corrida dejó la línea repetida. ¿Qué lo muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "El código de salida de la segunda corrida: con 0, el script encontró todo como lo quería",
+        "El mensaje final del script, si dice que el archivo ya estaba listo",
+        "Comparar el archivo después de la primera corrida con el archivo después de la segunda"
+      ],
+      "correcta": 2,
+      "explicacion": "La comparación de los dos archivos. Como en la clase 14 de Arquitectura, un código 0 dice que el script terminó sin avisar una falla, no cómo quedó la máquina. El mensaje lo escribe el mismo script: si cree que está listo y se equivoca, el mensaje también. Hoy vas a comprobar igual un cambio de diseño: no alcanza con que la instrucción termine bien, hay que comparar las filas de antes con las de después."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. A es el conjunto de equipos del inventario de una oficina y B, el de los equipos que se vieron hoy en la red. La diferencia A \\ B, los elementos de A que no están en B, quedó vacía. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que todos los del inventario se vieron en la red; puede haberse visto alguno más",
+        "Que los dos conjuntos son iguales: si al restar no queda nada, tienen los mismos elementos",
+        "Que ninguno del inventario se vio en la red: por eso la diferencia no tiene elementos"
+      ],
+      "correcta": 0,
+      "explicacion": "Todos los de A están en B, y nada más. Como en la clase 4 de Lógica y matemática discreta, la diferencia tiene un sentido: A \\ B no dice nada de los elementos que están solo en B. Un equipo desconocido en la red no aparecería ahí. Para decir que son iguales hace falta que B \\ A también quede vacía. La tercera opción lo lee al revés: si ninguno se hubiera visto, la diferencia sería A completo. Hoy vas a hacer esas dos restas con filas."
+    }
+  ]
+}

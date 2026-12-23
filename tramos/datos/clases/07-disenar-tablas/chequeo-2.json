@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En la planilla de una escuela de música, la casilla `instrumentos` de cada alumno tiene una lista: algunos tocan uno y otros, cinco. ¿Qué arreglo permite preguntar quién toca el arpa mirando una sola columna y con un solo valor por casilla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una tabla con una fila por alumno y por instrumento que toca",
+        "Cinco columnas, de `instrumento1` a `instrumento5`, con un valor en cada una",
+        "La misma casilla, con los nombres separados siempre por coma y en orden alfabético"
+      ],
+      "correcta": 0,
+      "explicacion": "Una fila por alumno y por instrumento. La clave pasa a ser las dos columnas juntas. Las cinco columnas tienen un valor por casilla, y por eso tientan, pero la lista sigue ahí, acostada: el arpa puede estar en cualquiera de las cinco y un sexto instrumento no entra. Ordenar los nombres hace más prolija la lista y no la saca: hay que seguir buscando adentro del texto."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. La tabla `cursadas(alumno, curso, nota, aula)` tiene clave `alumno, curso`. Cada curso se da siempre en la misma aula, y cada alumno tiene una nota por curso. ¿Qué problema tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "No cumple la tercera forma normal: `aula` depende de `nota`, que no es parte de la clave",
+        "Ninguno: con el alumno y el curso se conocen la nota y el aula, así que todo depende de la clave",
+        "No cumple la segunda forma normal: `aula` depende solo de `curso`, una parte de la clave"
+      ],
+      "correcta": 2,
+      "explicacion": "No cumple la segunda. Para saber el aula alcanza con el curso; el alumno no agrega nada. Se va a `cursos(curso, aula)` y `curso` se queda en `cursadas`. La segunda opción dice algo cierto y no alcanza: con toda la clave se conoce el aula, pero también con una parte, y por eso queda escrita en la fila de cada alumno. En la primera, dos alumnos con un 8 pueden estar en aulas distintas: la nota no dice el aula."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. La tabla `cursos(curso, aula, piso)` tiene clave `curso`. En un aula se dan varios cursos, y cada aula está en un solo piso. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: la clave es una sola columna, así que ninguna otra puede depender de una parte",
+        "Partir en `cursos(curso, aula)` y `aulas(aula, piso)`",
+        "Partir en `cursos(curso, aula)` y `pisos(curso, piso)`"
+      ],
+      "correcta": 1,
+      "explicacion": "Partir y guardar el piso por aula. El camino es `curso → aula → piso`: el piso depende de otra columna que no es la clave. La primera opción contesta bien la segunda pregunta y se olvida de la tercera. La última parte en dos, pero el piso queda anotado por curso: si en un aula se dan tres cursos, está escrito tres veces, igual que antes. La tabla nueva lleva como clave la columna que determina, no la clave de siempre."
+    }
+  ]
+}
