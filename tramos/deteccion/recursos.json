@@ -7,7 +7,7 @@
       "url": "https://www.ncsc.gov.uk/guidance/introduction-logging-security-purposes",
       "licencia": "OGL-UK-3.0",
       "idioma": "en",
-      "por_que": "Clase 1. Leído: pasos A, B y D. Parte de las preguntas que hay que contestar, da cuatro preguntas para evaluar cada fuente y pide avisar cuando un registro deja de llegar.",
+      "por_que": "Clases 1, 5 y 8. Leído: pasos A, B y D. Parte de las preguntas que hay que contestar, da cuatro preguntas para evaluar cada fuente y pide avisar cuando un registro deja de llegar.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -63,6 +63,39 @@
       "licencia": "Apache-2.0",
       "idioma": "en",
       "por_que": "Clase 2. Leído: event.created, event.ingested, event.original y event.outcome. Distingue la hora del hecho de la hora en que llegó y guarda la línea original. La licencia es la del repositorio elastic/ecs. No hace falta instalar nada de Elastic.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ecs-base",
+      "titulo": "Elastic Common Schema: «Base fields»",
+      "autor": "Elastic",
+      "url": "https://www.elastic.co/docs/reference/ecs/ecs-base",
+      "licencia": "Apache-2.0",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: @timestamp. Dice que es la hora en que se originó el evento y qué se pone cuando la fuente no la trae. La licencia es la del repositorio elastic/ecs.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ecs-resultado",
+      "titulo": "Elastic Common Schema: «ECS categorization field: event.outcome»",
+      "autor": "Elastic",
+      "url": "https://www.elastic.co/docs/reference/ecs/ecs-allowed-values-event-outcome",
+      "licencia": "Apache-2.0",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: la página completa. Define failure, success y unknown, y pide no completar el campo cuando un resultado no tiene sentido. La licencia es la del repositorio elastic/ecs.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-csv-es",
+      "titulo": "csv: lectura y escritura de archivos CSV",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/csv.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 2. Leído: reader(), Dialect.quotechar y Dialect.strict. Explica cómo se lee un campo que tiene una coma adentro y cómo descubrir una línea mal formada. Una parte de la página sigue en inglés. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -144,6 +177,39 @@
       "revisado": null
     },
     {
+      "id": "nist-controles",
+      "titulo": "SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations",
+      "autor": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: los controles IA-4, AC-2(9) e IA-2(5). Pide no volver a usar el nombre de una cuenta durante un plazo, y explica el riesgo de las cuentas compartidas y cómo bajarlo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-select",
+      "titulo": "SQLite: SELECT",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_select.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §2.1. Dice que un LEFT JOIN agrega, con NULL, las filas de la izquierda que no encontraron pareja.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-expresiones",
+      "titulo": "SQLite: «SQL Language Expressions»",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_expr.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clases 3 y 6. Leído: §§2, 6 y 10. Dice que IS e IS NOT nunca dan NULL, que BETWEEN incluye los dos bordes y que EXISTS pregunta si hay alguna fila.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "sqlite-ventanas",
       "titulo": "SQLite: «Window Functions»",
       "autor": "Proyecto SQLite",
@@ -161,7 +227,7 @@
       "url": "https://www.sqlite.org/lang_datefunc.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 4. Leído: §§2 y 4. Cómo pasar una hora a segundos para restar y comparar.",
+      "por_que": "Clases 4 y 6. Leído: §§1, 2 y 4. Cómo pasar una hora a segundos para restar y comparar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -183,7 +249,7 @@
       "url": "https://attack.mitre.org/techniques/T1078/",
       "licencia": "Términos de uso de ATT&CK (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 5. Leído: la descripción y «Detection Strategy». Sirve para describir el uso indebido de una cuenta que existe, sin practicarlo. Solo enlace.",
+      "por_que": "Clases 5 y 8. Leído: la descripción y «Detection Strategy». Sirve para describir el uso indebido de una cuenta que existe, sin practicarlo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -249,7 +315,7 @@
       "url": "https://docs.python.org/es/3/library/unittest.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 6. Leído: el ejemplo básico y setUp(). Alcanza para cargar eventos de prueba en una base vacía y comprobar qué avisa la regla. Solo enlace.",
+      "por_que": "Clase 6. Leído: el ejemplo básico, setUp() y subTest(). Alcanza para cargar eventos de prueba en una base vacía y comprobar qué avisa la regla. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -309,13 +375,35 @@
       "revisado": null
     },
     {
+      "id": "wiki-intervalo-proporcion",
+      "titulo": "Binomial proportion confidence interval",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: la introducción y «Clopper–Pearson interval». Da el rango de una proporción descartando los valores que harían raro el resultado.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "wiki-hipergeometrica",
+      "titulo": "Hypergeometric distribution",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Hypergeometric_distribution",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: la introducción y las definiciones. Es la cuenta de sortear sin repetir de un total conocido, como 40 alertas de 400.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
       "id": "nist-medicion",
       "titulo": "SP 800-55v1: Measurement Guide for Information Security, volumen 1",
       "autor": "Katherine Schroeder, Hung Trinh y Victoria Yan Pillitteri, NIST",
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-55v1.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: §3.1.5. Una medida tiene incertidumbre y hay que decirla.",
+      "por_que": "Clase 7. Leído: §3.1.5. Una medida hecha con cuidado igual puede tener errores, y un intervalo de confianza ayuda a verlos.",
       "tipo": "documento",
       "revisado": null
     },

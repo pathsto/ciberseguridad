@@ -1,5 +1,5 @@
 ---
-original: 341417ae6ee9
+original: 1d87221d0d2c
 ---
 # What the rows don’t show
 
@@ -41,10 +41,10 @@ In the practice you’ll use an OWASP list to review permissions. A list like th
 
 You have two things left, and you validate them yourself, without waiting for anybody:
 
-- **The project:** the database of a fictional organization where two people and an agent work, with its roles, its change log and its restored copy. The assignment includes a prompt to review it with your own agent and a list for doing it without one.
+- **The project:** the database of a fictional organization where two people and an agent work, with its roles, its change log and its restored copy. [Validate your project](https://github.com/pathsto/ciberseguridad/blob/main/tramos/datos/evaluacion/validar-proyecto.en.md) has a prompt to review it with your own agent and a list for doing it without one.
 - **The assessment without help:** several days later, three random tasks on a restored copy of your database.
 
-Both are on the stage page. Every task asks for the same as today: write what you expect to see, do it, and say what the result doesn’t show.
+Both are on the stage page. The [stage assessment](https://github.com/pathsto/ciberseguridad/blob/main/tramos/datos/evaluacion/README.en.md) also has paper cases to help you prepare. Every task asks for the same as today: write what you expect to see, do it, and say what the result doesn’t show.
 
 ## Decide without help
 

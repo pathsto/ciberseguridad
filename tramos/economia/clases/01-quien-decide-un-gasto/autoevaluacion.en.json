@@ -1,0 +1,51 @@
+{
+  "original": "86927345401f",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a botanical garden, the head of each area approves up to 500 and the rest goes to the management. Whatever is requested from the same supplier, for the same need and within 30 days is added up. On June 3, Trails asks for lamps for a path for 350. On June 10 it asks the same supplier for chairs for its office for 300. How are they approved?",
+      "opciones": [
+        "The management approves both, because they add up to 650",
+        "The head of Trails approves both, separately",
+        "Both go back, to be written as a single request"
+      ],
+      "explicacion": "The head of Trails, each one separately. The supplier and the time frame match, but the need is different: lighting a path and furnishing an office. The rule adds up when all three conditions are met. Adding up everything bought from a supplier is the opposite mistake to never adding up."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A request says: “The smoke detector costs 300. We have that money in the cash box. We'll buy it from the same shop as always, with a one-year warranty”. Which points of view of the Five Case Model does it touch on and which are missing? Write one question for each missing one.",
+      "respuesta_modelo": "It touches on the financial one, because the money is there, and the commercial one, because it says who from and with what warranty. Three are missing. Strategic: what is it needed for, what happens if we carry on as now? Economic: what other options are there and which gives the most for what it costs? Management: who installs it and who changes the battery?",
+      "explicacion": "The request sounds complete because it has a price, money and a supplier. It doesn't say what it is for, what it was compared with or who will take care of it. The most likely mistake is to take the economic one as answered because there is a price: that point of view asks you to compare."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a printing shop, each request is approved by whoever is in charge of the area that pays, up to 700. The area that will use it pays. Nobody approves what they signed: in that case, the management decides. The head of Design signs a request for 300 for a cutting table for the Workshop. Only the Workshop will use it. Who approves it?",
+      "opciones": [
+        "The head of Design, who asked for it",
+        "The management, because a head signed it",
+        "The head of the Workshop, who is the one paying"
+      ],
+      "explicacion": "The head of the Workshop. The Workshop uses the table, so it comes out of its budget, and 300 is not above 700. The exception is about whoever signed **and** would have to approve. The head of Design signed, but it wasn't her turn to approve: the condition isn't met."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a foundation, the management approves only on the 1st and the 15th, and deals with what arrived up to the day before. A request received its last opinion on June 16 and was approved on July 1. If the opinion had arrived on June 12, and nothing else changed, how many days earlier would it have been approved?",
+      "opciones": [
+        "16 days earlier",
+        "4 days earlier",
+        "None: the day is fixed"
+      ],
+      "explicacion": "16 days earlier: it would have made the June 15 meeting, and from June 15 to July 1 there are 16 days. With a fixed day, bringing a step forward sometimes changes nothing and sometimes changes a lot. It depends on whether it makes an earlier meeting. Whoever says 4 moves everything after it by the same amount; whoever says “none” didn't see that there was another date."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A community kitchen buys by these rules: the amount is what is paid in the first twelve months; up to 400 the area that pays approves and above that, the committee; the area that will use it pays. Purchasing asks for an agent that answers its suppliers' messages. It is free for three months and then costs 50 a month. Rosa, from Cooking, will have to review every day what the agent promised. Purchasing writes: “It starts out free, I'll approve it myself”. Who approves, and what is the request missing?",
+      "respuesta_modelo": "The committee: nine months at 50 is 450, and that is above 400. It needs to say how many hours the reviewing will take Rosa, and to ask her.",
+      "explicacion": "The three free months don't change the fact that the amount looks at twelve. If you calculated 600, you counted the first three; if you put 0, you looked only at the start. Either way, it helps to write out the calculation: 12 − 3 = 9, and 9 × 50 = 450. Rosa didn't ask for the agent and doesn't approve it, and she is the one who will have a new task every day."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a company this rule applies and is always followed: “If a request is above 900, Legal gives its opinion”. On a request for chairs, Legal gave no opinion. What follows from that?",
+      "opciones": [
+        "That Legal forgot to give its opinion on the chairs",
+        "That the request for chairs is not above 900",
+        "Nothing: with those facts the amount isn't known"
+      ],
+      "explicacion": "That it is not above 900. If it were, Legal would have given its opinion, because the rule is always followed. It is the implication from class 2 of Logic: with the second part false, the first can't be true. On the other hand, if Legal **had** given its opinion, the amount wouldn't be known: it can also give its opinion on smaller requests."
+    }
+  }
+}

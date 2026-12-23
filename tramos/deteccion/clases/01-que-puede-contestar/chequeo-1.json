@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un estudio jurídico tiene un registro de su impresora: hora, cuenta y cantidad de páginas. Preguntan qué documento imprimió `sofia` el jueves. El registro está completo ese día. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se puede: hay líneas de `sofia` ese día",
+        "No se puede: ningún campo guarda el documento",
+        "Se puede en parte: falta saber si llegó todo"
+      ],
+      "correcta": 1,
+      "explicacion": "No se puede. El registro está completo y tiene la cuenta, pero ningún campo dice qué documento fue. El error más común es ver líneas de `sofia` y dar la pregunta por contestada: esas líneas contestan otra, cuántas páginas imprimió. Más horas o más equipos no lo arreglan. Hay que cambiar qué se anota."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un hotel tiene 20 cerraduras que anotan aperturas. Agrupás el registro de la semana por cerradura y salen 19 filas, todas con aperturas. ¿Qué hacés con la que falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "La anotás con cero aperturas en la semana",
+        "La sacás de la lista, porque ya no está en uso",
+        "La anotás sin datos y averiguás si manda registros"
+      ],
+      "correcta": 2,
+      "explicacion": "Sin datos, hasta averiguar. Puede no haberse abierto, estar rota o no haber mandado nunca nada, y con esa cuenta no se distingue. Ponerle cero afirma lo primero sin prueba. Sacarla de la lista es peor: después nadie la vuelve a echar de menos."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El registro de una cámara frigorífica se activó el jueves. Te preguntan si la puerta quedó abierta alguna vez entre el lunes y el viernes. Hay una alarma de puerta abierta el viernes. Escribí la respuesta en una o dos frases.",
+      "respuesta_modelo": "Se puede en parte. Desde el jueves hay registro, y muestra una alarma el viernes. Del lunes al miércoles no hay datos, así que no se sabe si quedó abierta esos días.",
+      "explicacion": "Está bien si dijiste cuál es la parte contestada y cuál no. «Una sola vez en la semana» es el error típico: suma tres días que nadie anotó. Decir solo «no se puede» también pierde algo, porque del viernes sí hay evidencia."
+    }
+  ]
+}

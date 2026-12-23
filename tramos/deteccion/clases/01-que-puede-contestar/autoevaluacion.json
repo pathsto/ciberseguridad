@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un invernadero anota una línea solo cuando la temperatura pasa de 35 °C, y manda una señal por hora. De una noche de 12 horas hay 10 señales y ninguna línea de temperatura. ¿Qué informás?",
+      "tipo": "opcion",
+      "opciones": [
+        "En las 12 horas no pasó de 35 °C: no hay ninguna línea",
+        "No se puede decir nada de la noche: faltan señales",
+        "En 10 horas no se registró un exceso; de las otras 2 no hay datos"
+      ],
+      "correcta": 2,
+      "explicacion": "La respuesta va por partes. En las 10 horas con señal no se registró ningún exceso, y de las 2 sin señal no se sabe. La primera opción les pone cero también a esas dos. La segunda tira a la basura diez horas buenas porque faltan dos. Conviene decir además cuáles son las dos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Para ver los huecos, una consulta hace `horas LEFT JOIN registro`. Alguien le agrega `WHERE registro.accion = 'señal'` y ahora no aparece ningún hueco. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El `WHERE` sacó las horas sin señal, que tenían `NULL`",
+        "Los huecos se llenaron con un lote que llegó tarde",
+        "La señal estaba, y antes la consulta la contaba mal"
+      ],
+      "correcta": 0,
+      "explicacion": "El `WHERE` se aplica después de unir. En las horas sin nada, `registro.accion` es `NULL`, la condición no se cumple y la fila se va: justo las que buscabas. La condición tiene que ir en el `ON` o adentro del `CASE`. La segunda opción puede pasar en la vida real, pero acá cambió la consulta y no los datos."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un registro de descargas anota hora, archivo y cuenta. Está completo toda la semana, con sus señales, y todas las personas de la recepción usan la cuenta `recepcion`. ¿Cuál de estas preguntas se puede contestar entera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué persona descargó `tarifas.pdf` el lunes",
+        "Con qué cuentas se descargó `tarifas.pdf` el lunes",
+        "Quiénes abrieron `tarifas.pdf` después de descargarlo"
+      ],
+      "correcta": 1,
+      "explicacion": "Con qué cuentas: el campo existe y el período está completo. Para saber qué persona fue, la cuenta compartida no alcanza, aunque el registro no tenga ni un hueco. Lo que pasó después de la descarga no lo anota nadie. Un registro puede estar entero y no servir para tu pregunta."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. A las 08:00 informás: «Con lo que llegó hasta ahora, de la tablet del reparto no hay datos desde las 22:00». A las 11:00 entra un lote con 10 señales y 2 ingresos de esas horas. ¿Qué hacés con el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo dejás igual: a las 08:00 era correcto",
+        "Descartás el lote: llegó después del informe",
+        "Repetís la búsqueda y agregás el resultado nuevo"
+      ],
+      "correcta": 2,
+      "explicacion": "Repetir la búsqueda y agregar lo nuevo, con su hora. El informe de las 08:00 era correcto y por eso no se borra, pero ya no es la mejor respuesta: ahora hay dos ingresos. Descartar el lote por tardío pierde justo la evidencia que faltaba. La demora se anota, porque quizá mañana vuelve a pasar."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un sensor puesto en el router anota flujos: quién le habló a quién y cuánto. Está completo, con todas sus señales. Dos computadoras están conectadas al mismo switch, en la misma red. ¿Alcanza ese registro para saber si se hablaron?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: ese tráfico normalmente no pasa por el router",
+        "Sí: si no hay flujos entre las dos, no se hablaron",
+        "Sí: con todas las señales, el registro no tiene huecos"
+      ],
+      "correcta": 0,
+      "explicacion": "No alcanza. Como en la clase 7 de Seguridad de redes, un sensor muestra lo que pasa por su lugar, y dos equipos de la misma red suelen hablarse sin pasar por el router. Las señales dicen que el sensor estaba mandando, no que viera todo. Es el primer control, el del campo y el lugar, antes que el de los huecos."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente de IA revisa los registros de una clínica dental y escribe: «Anoche nadie abrió fichas de pacientes. Busqué en los tres consultorios y encontré 0 aperturas». Mirás la cuenta: `consultorio-1`, 12 señales de 12; `consultorio-2`, 12 de 12, que llegaron esta mañana, media hora después de esa búsqueda; `consultorio-3` no aparece. El registro anota cada apertura con su cuenta. ¿Qué parte de la frase se sostiene, cómo la escribirías y qué harías antes de mandarla?",
+      "respuesta_modelo": "Se sostiene solo que en `consultorio-1` no hubo aperturas registradas, con 12 señales de 12. De `consultorio-2`, cuando el agente buscó, no había llegado nada: su cero no servía. Ahora hay datos, así que repetiría la búsqueda antes de mandar nada. De `consultorio-3` no hay datos. Lo escribiría así: «Anoche no hubo aperturas registradas en `consultorio-1`. En `consultorio-2`, después de repetir la búsqueda a tal hora, hubo tantas. De `consultorio-3` no hay registros». Y averiguaría por qué `consultorio-3` no manda.",
+      "explicacion": "El caso junta dos ceros que no valen lo mismo y un equipo que no está. El agente no mintió: buscó y encontró cero. Lo que faltó fue mirar si había dónde buscar. Fijate que tu frase no diga «nadie», que separe los tres consultorios y que diga cuándo se buscó. Si diste por bueno el cero de `consultorio-2` porque hoy tiene 12 señales, revisalo: esas señales llegaron después de la búsqueda."
+    }
+  ]
+}

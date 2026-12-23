@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El folleto de un proveedor dice: «Nuestro agente es seguro porque una persona aprueba todo». ¿Qué pregunta pone mejor a prueba esa frase?",
+      "opciones": [
+        "¿Cuántas propuestas aprobó esa persona hasta hoy?",
+        "¿Frena los errores que le ponen a propósito?",
+        "¿Cuántos años de experiencia tiene en el puesto?"
+      ],
+      "correcta": 1,
+      "explicacion": "¿Frena los errores que le ponen a propósito? Es la única que muestra si la revisión hace lo que el folleto promete. Una cantidad grande de aprobaciones puede ser una cantidad grande de firmas. La experiencia ayuda, pero no dice si la persona ve el dato, tiene tiempo o puede frenar."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "abierta",
+      "enunciado": "Alguien dice: «El artículo 14 del Reglamento de IA europeo pide supervisión humana. Por lo tanto, los sistemas supervisados son seguros». ¿Qué le contestás?",
+      "respuesta_modelo": "Que no se sigue. El artículo dice qué hay que permitirle a quien supervisa, no que lo vaya a lograr. Green reúne estudios en los que muchas veces no se logra. Además, rige para ciertos sistemas en la Unión Europea, y esa parte todavía no se aplica.",
+      "explicacion": "No se sigue. Que una norma pida algo no muestra que se cumpla ni que funcione. Para decir que un sistema es seguro hace falta otra prueba: qué errores frenó esa supervisión. El error contrario también es común: que falten pruebas no muestra que pedirla no sirva para nada."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Se rompió una prensa. El informe dice: «Error humano: la operadora vio la alarma y no la detuvo». La ficha agrega que solo el fabricante podía detenerla, a distancia. ¿Qué conclusión se sostiene?",
+      "opciones": [
+        "La operadora vio la falla, así que podía evitarla",
+        "El fabricante quiso que la prensa se rompiera",
+        "La operadora no podía frenarla, aunque la vio"
+      ],
+      "correcta": 2,
+      "explicacion": "La operadora no podía frenarla, aunque la vio. Tenía la información y le faltaba el poder. La primera opción confunde las dos cosas. La segunda inventa una intención: la ficha dice quién podía detenerla, no por qué no lo hizo. Esto tampoco reparte toda la responsabilidad: solo saca una explicación que no cierra."
+    }
+  ]
+}

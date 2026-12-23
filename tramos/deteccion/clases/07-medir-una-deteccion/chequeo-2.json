@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una regla dio 500 avisos en un mes y hay tiempo para revisar 50. ¿Cuál de estas muestras permite hablar de los 500?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los 50 más graves, porque son los que más importan",
+        "Los 50 más nuevos, porque muestran cómo anda hoy",
+        "50 sorteados entre los 500, con los difíciles adentro"
+      ],
+      "correcta": 2,
+      "explicacion": "Los sorteados. Revisar los más graves puede ser lo correcto para atenderlos, pero no dice qué parte de los 500 sirve: justamente se eligieron por ser distintos. Los más nuevos hablan de los últimos días. El tercer punto a cuidar es no cambiar después los difíciles por otros más fáciles: eso también es elegir."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. De 400 avisos se sortearon 40 y 10 fueron útiles. El rango del 95 % va de 53 a 161 útiles en los 400. La jefatura dice: «Yo calculo que sirven unos 140». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la muestra no lo descarta: 140 está adentro del rango",
+        "Que se equivoca: la muestra dio 25 %, o sea 100",
+        "Que tiene razón: la muestra demuestra que son 140"
+      ],
+      "correcta": 0,
+      "explicacion": "La muestra no lo descarta, y tampoco lo demuestra. El 100 es la mejor estimación de un solo número, no el valor real. Todo lo que está adentro del rango es compatible con haber sacado 10 en 40. Si dijera 250, ahí sí la muestra lo contradiría. El error más común es tratar el 25 % de la muestra como si fuera el de los 400."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Vas por la alerta 25 de 40 y aparece un caso que tu criterio no preveía: el permiso existe, pero lo firmó alguien que ya no trabaja ahí. ¿Qué hacés con el criterio y con las 24 que ya decidiste?",
+      "respuesta_modelo": "Escribo qué se hace con ese caso, por ejemplo «si quien firmó ya no trabaja, el permiso no vale». Después vuelvo a decidir las 24 con el criterio nuevo, porque alguna pudo tener lo mismo y no lo miré. Anoto que el criterio cambió, cuándo y por qué.",
+      "explicacion": "Lo importante es que las 40 queden decididas con el mismo criterio. Seguir con el nuevo solo desde la 25 mezcla dos medidas. Dejar el criterio viejo para no rehacer trabajo tampoco sirve: ya sabés que le falta algo. Tu regla para el permiso puede ser la contraria, si está escrita y se aplica a todas."
+    }
+  ]
+}

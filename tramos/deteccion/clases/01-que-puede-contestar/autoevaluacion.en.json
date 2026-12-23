@@ -1,0 +1,55 @@
+{
+  "original": "43e056dc7447",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A greenhouse records a line only when the temperature goes above 35 °C, and sends one signal per hour. From a 12-hour night there are 10 signals and no temperature line. What do you report?",
+      "opciones": [
+        "In the 12 hours it didn’t go above 35 °C: there isn’t a single line",
+        "Nothing can be said about the night: there are signals missing",
+        "In 10 hours no excess was recorded; for the other 2 there is no data"
+      ],
+      "explicacion": "The answer goes in parts. In the 10 hours with a signal no excess was recorded, and about the 2 without a signal we don’t know. The first option gives those two a zero as well. The second throws away ten good hours because two are missing. It’s also worth saying which two they are."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. To see the gaps, a query does `horas LEFT JOIN registro`. Someone adds `WHERE registro.accion = 'señal'` and now no gap shows up. What happened?",
+      "opciones": [
+        "The `WHERE` removed the hours with no signal, which had `NULL`",
+        "The gaps were filled by a batch that arrived late",
+        "The signal was there, and the query was counting it wrong before"
+      ],
+      "explicacion": "The `WHERE` is applied after joining. In the hours with nothing, `registro.accion` is `NULL`, the condition isn’t met and the row goes away: exactly the ones you were looking for. The condition has to go in the `ON` or inside the `CASE`. The second option can happen in real life, but here the query changed and not the data."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A download log records time, file and account. It’s complete for the whole week, with its signals, and everyone at reception uses the account `recepcion`. Which of these questions can be answered in full?",
+      "opciones": [
+        "Which person downloaded `tarifas.pdf` on Monday",
+        "Which accounts were used to download `tarifas.pdf` on Monday",
+        "Who opened `tarifas.pdf` after downloading it"
+      ],
+      "explicacion": "Which accounts: the field exists and the period is complete. To know which person it was, the shared account isn’t enough, even if the log doesn’t have a single gap. What happened after the download isn’t recorded by anyone. A log can be whole and still be no use for your question."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At 08:00 you report: “With what has arrived so far, there is no data from the delivery tablet since 22:00”. At 11:00 a batch comes in with 10 signals and 2 sign-ins from those hours. What do you do with the report?",
+      "opciones": [
+        "You leave it as it is: at 08:00 it was right",
+        "You discard the batch: it arrived after the report",
+        "You repeat the search and add the new result"
+      ],
+      "explicacion": "Repeat the search and add what’s new, with its time. The 08:00 report was right and that’s why it isn’t deleted, but it’s no longer the best answer: now there are two sign-ins. Discarding the batch for being late loses exactly the evidence that was missing. The delay is noted, because it may happen again tomorrow."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A sensor placed on the router records flows: who talked to whom and how much. It’s complete, with all its signals. Two computers are connected to the same switch, on the same network. Is that log enough to know whether they talked to each other?",
+      "opciones": [
+        "No: that traffic normally doesn’t go through the router",
+        "Yes: if there are no flows between them, they didn’t talk",
+        "Yes: with all the signals, the log has no gaps"
+      ],
+      "explicacion": "It isn’t enough. As in class 7 of Network security, a sensor shows what goes past its place, and two machines on the same network usually talk without going through the router. The signals say that the sensor was sending, not that it saw everything. It’s the first check, that of the field and the place, before that of the gaps."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An AI agent reviews the logs of a dental clinic and writes: “Last night nobody opened patient records. I searched all three surgeries and found 0 openings”. You look at the count: `consultorio-1`, 12 signals out of 12; `consultorio-2`, 12 out of 12, which arrived this morning, half an hour after that search; `consultorio-3` doesn’t appear. The log records each opening with its account. Which part of the sentence holds, how would you write it and what would you do before sending it?",
+      "respuesta_modelo": "The only part that holds is that no openings were recorded in `consultorio-1`, with 12 signals out of 12. From `consultorio-2`, when the agent searched, nothing had arrived: its zero was no use. Now there is data, so I’d repeat the search before sending anything. From `consultorio-3` there is no data. I’d write it like this: “Last night no openings were recorded in `consultorio-1`. In `consultorio-2`, after repeating the search at such a time, there were so many. From `consultorio-3` there are no logs”. And I’d find out why `consultorio-3` isn’t sending.",
+      "explicacion": "The case joins two zeros that aren’t worth the same and a machine that isn’t there. The agent didn’t lie: it searched and found zero. What was missing was looking at whether there was anywhere to search. Check that your sentence doesn’t say “nobody”, that it separates the three surgeries and that it says when the search was made. If you accepted the zero for `consultorio-2` because today it has 12 signals, review it: those signals arrived after the search."
+    }
+  }
+}

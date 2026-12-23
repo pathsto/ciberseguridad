@@ -1,0 +1,55 @@
+{
+  "original": "cb0b966702f3",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a theatre, the account `luces` (lighting) logged in to the console on Saturday at 2:10. The lighting team’s hours end at 1:00. The ordinary explanation is that the rehearsal ran late. Which piece of data helps rule it out or keep it?",
+      "opciones": [
+        "How many times `luces` logged in to the console in the whole month",
+        "Which people on the team know the password for `luces`",
+        "What time Friday night’s rehearsal ended"
+      ],
+      "explicacion": "The time the rehearsal ended: if it was 2:30, the login has an explanation; if it was 0:40, it doesn’t. How many times it logged in during the month describes the habit and says nothing about that night. Who knows the password is useful later, to know whom to ask, and doesn’t separate a long rehearsal from something else. A piece of data rules out an explanation only if it would have to be different when that explanation is false."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An agent with the account `agente-turnos` had the task “move Tuesday’s appointments, from 9:00 to 10:00”. In this log, the start is included and the end is not. It has four rows: 9:12, moved a Tuesday appointment; 9:40, moved a Thursday one; 9:58, moved a Tuesday one; 10:00:00, moved a Tuesday one. Which ones support that it was used outside the task?",
+      "opciones": [
+        "The 9:40 one",
+        "The 9:40 and 10:00:00 ones",
+        "The 9:58 and 10:00:00 ones"
+      ],
+      "explicacion": "Two, for different reasons. The 9:40 one is within the hours and touches Thursday, which the task doesn’t name. The 10:00:00 one touches Tuesday and there is no longer a task: the end isn’t included. The 9:58 one meets both conditions. Whoever looks only at what was touched finds one, and whoever looks only at the time finds the other. That the second is off by one second is said beside it: it supports the hypothesis, and weighs less."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. You’re searching for whether the account `caja2` cancelled sales from 1 to 10 October. The source records cancellations. All the signals for the 4th are missing and the rest are there. The query, which passed the control test, gives zero rows. What do you write?",
+      "opciones": [
+        "It does not appear from the 1st to the 3rd or from the 5th to the 10th; for the 4th it can’t be known",
+        "It does not appear from the 1st to the 10th; one day without a log doesn’t change the result",
+        "It cannot be seen on any day, because the source was left incomplete"
+      ],
+      "explicacion": "The answer splits where the log splits. Nine days answer and one doesn’t, and both things go with their dates. The second option turns a day without data into a day without cancellations. The third discards nine good days because of one bad one. If someone needs an answer for all ten, this is the one there is: one day is missing, and it’s worth finding out why that one in particular."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An architecture firm suspects that someone **looked on screen** at a client’s plans. The server records each download and each change. In the month there are no downloads of those plans, and no signal is missing. What’s the best thing to do?",
+      "opciones": [
+        "Answer that nobody looked at them, because the month is complete",
+        "Answer that this source doesn’t record it and propose which one would",
+        "Search another month, to confirm that there are no downloads there either"
+      ],
+      "explicacion": "The log answers about downloads and the question is about openings. You have to say that it cannot be seen and what would be needed: recording each opening, with account, plan and time. That works from now on; last month can’t be recovered. The first option looks at whether the source was complete and skips whether it keeps that action. The third repeats the same blind search somewhere else."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. You’re searching for logins by `feria` from an address that isn’t the office’s, `10.4.1.21`. For logins made sitting in front of the machine, the column `origen` (origin) is left as `NULL`. The query has `WHERE actor = 'feria' AND origen <> '10.4.1.21'` and gives zero rows. What happens with the logins made in front of the machine?",
+      "opciones": [
+        "They’re left out without warning: the comparison with `NULL` isn’t true",
+        "They would have come out: an `origen` of `NULL` is different from `10.4.1.21`",
+        "They make the query fail: text can’t be compared with `NULL`"
+      ],
+      "explicacion": "They’re left out. As in class 3 of Data and databases, `NULL <> '10.4.1.21'` is neither true nor false: it’s `NULL`, and `WHERE` only lets through what’s true. There’s no error, and that’s why it’s dangerous: the “it does not appear” would come from the query and not from the data. You have to decide whether those logins are part of the suspicion and, if they are, add `OR origen IS NULL` inside parentheses. A control test with a login like that would have shown it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A fish farm is three hours behind UTC. Lidia works from 12:00 to 20:00, local time. An agent went through the logs for 7 October, which are in UTC, and wrote: “Hypothesis: someone is using the account `lidia` outside its hours. **Confirmed**: it logged in to `estanques` at 22:40, well after 20:00, so the password was stolen. Nothing happened on `oficina`: zero rows”. From `oficina` there are 18 signals out of 24. Correct the text: what is wrong, what isn’t known and how you would write it.",
+      "respuesta_modelo": "The time is wrong: 22:40 UTC is 19:40 local, within her hours. That row doesn’t support the hypothesis. “The password was stolen” doesn’t come from any log: even if the time were odd, the row says which account logged in and not who. From `oficina` 6 signals are missing, so in those hours it can’t be known. Text: “On 7 October, the account `lidia` logged in to `estanques` at 19:40, local time, within its hours. On `oficina` no login of its own appears in the 18 hours with a log; for the other 6 it can’t be known. We still have to say which ones they are and whether any falls outside its hours”.",
+      "explicacion": "There are three different kinds of failure. The time was compared without converting it to the same zone, as in class 9 of Network security and monitoring. The conclusion jumped from an account to a cause. And zero rows was read as “nothing happened” with the log incomplete. Check that your version gives the local time, accuses nobody and separates the 18 hours from the 6. “Confirmed” didn’t belong either: the most a row gives you is “it appears”."
+    }
+  }
+}

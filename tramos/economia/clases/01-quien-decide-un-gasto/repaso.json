@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una regla dice: «Informática opina si lo que se compra guarda datos de personas o se conecta a internet». Llega un programa que hace las dos cosas. ¿Opina Informática?",
+      "opciones": [
+        "No: la regla dice «o», y acá pasan las dos",
+        "Sí: con una alcanzaba, y acá pasan las dos",
+        "Sí, y tiene que escribir dos opiniones"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. En una regla, «o» se cumple con una condición, con la otra o con las dos, como la disyunción de la clase 1 de Lógica. Si quisiera excluir el caso doble, tendría que decirlo. Que se cumplan las dos no pide dos opiniones: la regla pide que opine."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. «Si un pedido pasa de 500, lo aprueba la dirección. A este lo aprobó la dirección. Por lo tanto, pasa de 500.» Imaginá un caso posible en el que las dos primeras frases sean ciertas y la última, falsa.",
+      "respuesta_modelo": "Por ejemplo: el pedido es de 200, pero lo firmó la jefa del sector, y otra regla manda esos pedidos a la dirección.",
+      "explicacion": "La regla dice qué pasa con los pedidos de más de 500. No dice que la dirección apruebe solo esos. Leerla al revés es confundir una implicación con su recíproca, como en la clase 2 de Lógica. Tu caso puede ser otro: sirve si el monto no pasa de 500 y lo aprobó la dirección."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El registro completo de una oficina muestra que una carta entró el lunes, que nadie la tocó y que salió el viernes de esa semana. ¿Qué podés afirmar solo con eso?",
+      "opciones": [
+        "Que la carta estuvo quieta tres días",
+        "Que la oficina trabajó con desgano",
+        "Que esa semana faltó gente en la oficina"
+      ],
+      "correcta": 0,
+      "explicacion": "Que estuvo quieta martes, miércoles y jueves. El registro dice qué pasó y cuándo; el motivo no figura. Las otras dos son explicaciones posibles, y harían falta otros datos para sostenerlas. Hoy vas a contar días con esa misma prudencia."
+    }
+  ]
+}

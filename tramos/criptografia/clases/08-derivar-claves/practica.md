@@ -99,7 +99,7 @@ Sin instalar: leé las normas y abrí los programas en la [página del laborator
    ```
 
    Tiene que decir `coincide:  True`. Si dice `False`, compará lo que copiaste, dato por dato. Si aparece `ValueError`, quedó un carácter que no es hexadecimal.
-4. **La predicción.** Cambiá el último dígito de `INFO`: `f9` por `f8`. ¿Cuántos caracteres de la salida van a quedar iguales, en el mismo lugar? Corrélo y mirá los primeros diez. Después volvé a poner `f9`.
+4. **La predicción.** Cambiá el último dígito de `INFO`: `f9` por `f8`. ¿Cuántos caracteres de la salida van a quedar iguales, en el mismo lugar? Correlo y mirá los primeros diez. Después volvé a poner `f9`.
 5. ¿Qué demuestra que el caso coincida? ¿Qué error de tu próximo programa no detectaría?
 
 Sin instalar: **salidas A**.
@@ -172,7 +172,7 @@ Sin instalar: **salidas D**.
 
 **El PIN (15 min).** `pin.py` sortea un PIN de cuatro cifras, cifra una nota con una clave que saca de él con HKDF y después lo busca. Para buscar usa solo lo que está a la vista.
 
-1. **La predicción.** ¿Cuántos intentos hacen falta, como mucho? ¿Cuánto va a tardar? Corrélo tres veces:
+1. **La predicción.** ¿Cuántos intentos hacen falta, como mucho? ¿Cuánto va a tardar? Correlo tres veces:
 
    ```sh
    .venv/bin/python pin.py

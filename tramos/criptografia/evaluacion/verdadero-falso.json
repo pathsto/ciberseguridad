@@ -1,0 +1,772 @@
+{
+  "preguntas": [
+    {
+      "id": "vf-ele-01",
+      "tipo": "opcion",
+      "enunciado": "Una óptica pone el SHA-256 de cada receta al lado del archivo, en la misma carpeta. Si alguien que escribe ahí cambia una receta, el control lo va a mostrar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Quien puede cambiar la receta también puede recalcular el hash y reemplazarlo: no lleva ninguna clave. El control da bien. Clase 1."
+    },
+    {
+      "id": "vf-ele-02",
+      "tipo": "opcion",
+      "enunciado": "Un lavadero quiere que cualquiera compruebe su lista de precios y que nadie más la pueda fabricar. Un MAC no alcanza, porque quien puede comprobarlo también puede calcularlo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Con un MAC se comprueba y se calcula con la misma clave. Para que muchos comprueben y uno solo fabrique hace falta una firma. Clase 1."
+    },
+    {
+      "id": "vf-ele-03",
+      "tipo": "opcion",
+      "enunciado": "Una titiritera manda su guion en Base64 para que no lo lean en el camino. Quien lo intercepte necesita la clave de Base64 para volver al texto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Base64 no tiene clave: es otra forma de escribir los mismos datos, con una regla pública. Cualquiera la aplica al revés. Clase 1."
+    },
+    {
+      "id": "vf-ele-04",
+      "tipo": "opcion",
+      "enunciado": "Unas termas publican qué biblioteca y qué algoritmo usan para cifrar sus copias. Con la clave bien guardada, que eso se sepa no es una falla del diseño.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El secreto va en la clave, no en el método. Un sistema tiene que seguir siendo seguro aunque se conozca todo lo demás. Clase 1."
+    },
+    {
+      "id": "vf-ele-05",
+      "tipo": "opcion",
+      "enunciado": "Un programa arma un token con el SHA-256 del número de cliente, que va del 1 al 5.000. Mide 64 dígitos, y quien conoce el programa prueba como mucho 5.000 valores.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Lo que cuenta es cuántas entradas puede haber, no el largo del resultado. Con 5.000 números hay, como mucho, 5.000 tokens. Clase 2."
+    },
+    {
+      "id": "vf-ele-06",
+      "tipo": "opcion",
+      "enunciado": "`secrets.token_hex(8)` da 16 dígitos hexadecimales elegidos al azar. Cada dígito son 8 bits, así que ese token tiene 128 bits.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Un dígito hexadecimal tiene 16 valores posibles: son 4 bits. 16 × 4 = 64 bits, los mismos que 8 bytes. Clase 2."
+    },
+    {
+      "id": "vf-ele-07",
+      "tipo": "opcion",
+      "enunciado": "Probaste como semilla cada segundo de ayer y ninguno dio el token. Si tu búsqueda anda bien, eso descarta esas semillas, y no prueba que el token no se pueda adivinar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Una búsqueda descarta los candidatos que probó. Para confiar en el token hay que mirar cómo se fabrica. Clase 2."
+    },
+    {
+      "id": "vf-ele-08",
+      "tipo": "opcion",
+      "enunciado": "Un enlace para recuperar una cuenta trae 128 bits al azar. Como nadie puede adivinarlo, no hace falta que venza: quien encuentre el correo viejo no gana nada.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El tamaño frena a quien adivina, no a quien copia. Por eso tiene que vencer y servir una sola vez. Clase 2."
+    },
+    {
+      "id": "vf-huy-01",
+      "tipo": "opcion",
+      "enunciado": "Bajaste un programa y su lista de huellas de la misma página, y el control dice `OK`. Eso muestra que el archivo es el que publicó su autora.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Muestra que el archivo coincide con esa lista. Quien haya cambiado el archivo en la página también pudo cambiar la lista. Clase 3."
+    },
+    {
+      "id": "vf-huy-02",
+      "tipo": "opcion",
+      "enunciado": "Dos copias de una partitura tienen distinto SHA-256. Eso prueba que no son el mismo archivo, y no dice cuál de las dos es la correcta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Con los mismos datos, el hash da lo mismo. Si da distinto, algo cambió; qué copia vale lo tiene que decir una referencia. Clase 3."
+    },
+    {
+      "id": "vf-huy-03",
+      "tipo": "opcion",
+      "enunciado": "Una huella se recorta a 20 bits: hay 1.048.576 posibles. Encontrar dos textos cualesquiera que coincidan pide, en promedio, unos 1.280 intentos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La raíz cuadrada de 1.048.576 es 1.024, y 1,25 × 1.024 = 1.280. Se comparan todos con todos, no cada uno con una huella dada. Clase 3."
+    },
+    {
+      "id": "vf-huy-04",
+      "tipo": "opcion",
+      "enunciado": "Se sabe fabricar dos archivos distintos con la misma huella MD5. Entonces, a partir de la huella MD5 de un archivo ajeno, también es rápido encontrar otro que la dé.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Son dos tareas distintas. Fabricar una pareja propia es rápido; igualar una huella dada sigue pidiendo muchísimos intentos. Igual no se elige MD5 para algo nuevo. Clase 3."
+    },
+    {
+      "id": "vf-huy-05",
+      "tipo": "opcion",
+      "enunciado": "Tres puestos de helados comparten una clave de HMAC. Llega un aviso que dice «puesto 2» y el MAC pasa. Eso prueba que lo mandó el puesto 2.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Prueba que lo hizo alguien que tiene la clave, y la tienen los tres y quien recibe. Cualquiera de ellos pudo escribir «puesto 2». Clase 4."
+    },
+    {
+      "id": "vf-huy-06",
+      "tipo": "opcion",
+      "enunciado": "Un aviso con HMAC se aceptó a las 10:00. A las 10:05 llega otra vez, byte por byte igual, y el MAC pasa de nuevo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La cuenta da lo mismo para los mismos bytes. Para notar la repetición hacen falta un número o una hora adentro, y alguien que los mire. Clase 4."
+    },
+    {
+      "id": "vf-huy-07",
+      "tipo": "opcion",
+      "enunciado": "Un programa recibe un JSON con su MAC, lo lee, lo escribe de nuevo con los campos ordenados y ahí comprueba. El MAC pasa, porque los datos son los mismos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El MAC se calcula sobre bytes. Con otro orden son otros bytes y no pasa, aunque digan lo mismo. Se comprueba lo que llegó, antes de leerlo. Clase 4."
+    },
+    {
+      "id": "vf-huy-08",
+      "tipo": "opcion",
+      "enunciado": "En un programa cambian `==` por `hmac.compare_digest` y todas las pruebas dan igual que antes. Es lo esperable: las dos contestan lo mismo y difieren en cómo tardan.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `==` puede terminar en la primera diferencia y dar una pista con el tiempo. `compare_digest` está hecha para evitarlo. El resultado es el mismo. Clase 4."
+    },
+    {
+      "id": "vf-cif-01",
+      "tipo": "opcion",
+      "enunciado": "Al abrir un archivo con AES-GCM aparece `InvalidTag`. Alcanza para rechazarlo, y no dice si cambió el texto, el nonce, la clave o el dato asociado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El rechazo dice que algo no coincide. No dice qué, ni si fue un ataque o un error. Clase 5."
+    },
+    {
+      "id": "vf-cif-02",
+      "tipo": "opcion",
+      "enunciado": "Una heladería cifra cada receta con AES-GCM y pone el nombre del sabor como dato asociado. Así el nombre también queda cifrado y no se lee en la carpeta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Los datos asociados no se cifran. Quedan cubiertos por el tag: se nota si cambian, y se leen si se guardan al lado. Clase 5."
+    },
+    {
+      "id": "vf-cif-03",
+      "tipo": "opcion",
+      "enunciado": "Un archivo cifrado solo con AES-CTR se descifra sin errores y muestra un texto prolijo. Eso prueba que nadie lo cambió desde que se cifró.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. CTR no comprueba nada: si alguien da vuelta un bit del cifrado, cambia ese bit del texto y no hay error. Para notarlo hace falta cifrado autenticado. Clase 5."
+    },
+    {
+      "id": "vf-cif-04",
+      "tipo": "opcion",
+      "enunciado": "Un taller de tapices abre un registro de AES-GCM usando como dato asociado la etiqueta que vino con él. Si abre, la etiqueta es la que puso quien cifró, aunque no sea la que se buscaba.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Que abra dice que la etiqueta es auténtica. Si se buscaba un registro en particular, falta compararla con ese. Clase 5."
+    },
+    {
+      "id": "vf-cif-05",
+      "tipo": "opcion",
+      "enunciado": "El nonce de AES-GCM viaja a la vista, junto al texto cifrado. Quien lo ve puede armar la secuencia y leer el texto, así que conviene mandarlo por otro lado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Para armar la secuencia hace falta la clave. El nonce puede verse; lo que no puede es repetirse con la misma clave. Clase 6."
+    },
+    {
+      "id": "vf-cif-06",
+      "tipo": "opcion",
+      "enunciado": "Dos equipos cifran con la misma clave de AES-GCM. Cada uno lleva bien su propio contador, que empieza en 1 y va solo en el nonce. Repiten desde el primer mensaje.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El límite es de la clave, no del equipo. Hace falta una parte del nonce distinta para cada equipo, o una clave para cada uno. Clase 6."
+    },
+    {
+      "id": "vf-cif-07",
+      "tipo": "opcion",
+      "enunciado": "Un programa guarda el próximo número antes de cifrar, y se corta la luz justo después. Queda un número sin usar, y eso no repite ningún nonce.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Un hueco no hace daño. El problema sería el orden contrario: cifrar, cortarse la luz y volver a usar el mismo número. Clase 6."
+    },
+    {
+      "id": "vf-cif-08",
+      "tipo": "opcion",
+      "enunciado": "Se restauró un respaldo de la semana pasada y el contador de nonces volvió atrás. Si el programa guarda el número antes de cifrar, puede seguir con la misma clave.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Guardar antes protege de un corte, no de un archivo viejo: los números que siguen ya se usaron. Hay que poner una clave nueva antes de cifrar. Clase 6."
+    },
+    {
+      "id": "vf-con-01",
+      "tipo": "opcion",
+      "enunciado": "Una zapatería guarda las contraseñas con SHA-256 y un salt al azar por cuenta. El salt hace más lento cada cálculo, y eso frena a quien copió la tabla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El salt no hace más lento ningún cálculo: obliga a probar cuenta por cuenta. Lo lento sale de una función hecha para contraseñas, como Argon2id. Clase 7."
+    },
+    {
+      "id": "vf-con-02",
+      "tipo": "opcion",
+      "enunciado": "Quien copió la tabla de contraseñas de una bolera prueba en su propia computadora. El límite de intentos de la página de ingreso no frena esas pruebas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Es un ataque fuera de línea: la página no participa y no ve ningún intento. Lo que encarece cada prueba es una función lenta. Clase 7."
+    },
+    {
+      "id": "vf-con-03",
+      "tipo": "opcion",
+      "enunciado": "En una tabla de contraseñas bien hecha, el salt queda guardado al lado de cada resultado, sin cifrar. Que alguien lo lea no arruina lo que el salt aporta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El salt no es secreto. Hace que dos contraseñas iguales no se vean iguales y que cada prueba valga para una sola cuenta. Clase 7."
+    },
+    {
+      "id": "vf-con-04",
+      "tipo": "opcion",
+      "enunciado": "Un karaoke sube el costo de Argon2id y desde hoy calcula cada ingreso con el nuevo. Quien se registró antes entra igual, porque su contraseña y su salt no cambiaron.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Con otro costo, la misma contraseña y el mismo salt dan otro resultado. Hay que calcular con el costo que dice cada registro y actualizarlo después de comprobar. Clase 7."
+    },
+    {
+      "id": "vf-con-05",
+      "tipo": "opcion",
+      "enunciado": "De un secreto fuerte salen dos claves con HKDF, una por cada `info`. Quien copia una de las dos claves y conoce los dos `info` calcula la otra.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. De una clave derivada no se vuelve al secreto, y sin el secreto no se calcula la otra. El `info` no es secreto y no alcanza. Clase 8."
+    },
+    {
+      "id": "vf-con-06",
+      "tipo": "opcion",
+      "enunciado": "Una hemeroteca publica el programa que deriva sus claves con HKDF, con el salt y los `info` a la vista. Si el secreto son 32 bytes al azar y no está ahí, sus claves no quedan expuestas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La fuerza sale del secreto. El salt y el `info` pueden ir escritos en el programa. Clase 8."
+    },
+    {
+      "id": "vf-con-07",
+      "tipo": "opcion",
+      "enunciado": "Un PIN de seis cifras pasa por HKDF y sale una clave de 32 bytes. Quien quiera dar con ella tiene que recorrer 2²⁵⁶ valores, porque ese es su largo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Alcanza con probar un millón de PIN y hacer la misma cuenta con cada uno. HKDF no agrega valores posibles. Clase 8."
+    },
+    {
+      "id": "vf-con-08",
+      "tipo": "opcion",
+      "enunciado": "Dos programas le pasan a HKDF el mismo secreto, el mismo salt y el mismo `info`, y piden el mismo largo. Les sale la misma clave, y ningún error lo avisa.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. HKDF no agrega nada al azar: con los mismos datos da lo mismo. Todo cifra y todo abre, así que hay que mirar el `info` de cada uso. Clase 8."
+    },
+    {
+      "id": "vf-acu-01",
+      "tipo": "opcion",
+      "enunciado": "En el camino cambia un byte de un encapsulado de ML-KEM. `decapsulate` no da error: entrega otro secreto, y se nota cuando el primer mensaje no abre.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Es el rechazo implícito que pide la norma. Las dos partes quedan con secretos distintos, y el cifrado autenticado rechaza el mensaje. Clase 9."
+    },
+    {
+      "id": "vf-acu-02",
+      "tipo": "opcion",
+      "enunciado": "Dos afinadores de pianos acuerdan una clave con Diffie-Hellman, y sus mensajes abren bien. Eso muestra que no hay nadie en el medio leyéndolos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Quien está en el medio puede acordar una clave con cada uno y volver a cifrar todo. Hay que comprobar con quién se acordó. Clase 9."
+    },
+    {
+      "id": "vf-acu-03",
+      "tipo": "opcion",
+      "enunciado": "Una escuela de parapente manda su clave pública por radio y después, por la misma radio, la huella de esa clave. Si coinciden, la clave es de la escuela.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Quien puede cambiar la clave en ese canal también puede cambiar la huella. Hay que compararla por otro camino. Clase 9."
+    },
+    {
+      "id": "vf-acu-04",
+      "tipo": "opcion",
+      "enunciado": "Quien escucha un intercambio de Diffie-Hellman ve las dos claves públicas. Con números del tamaño adecuado y las computadoras de hoy, no le alcanza para calcular el secreto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Falta uno de los dos números guardados, y no se conoce una forma práctica de sacarlo. Una computadora cuántica grande podría; por eso se agrega ML-KEM. Clase 9."
+    },
+    {
+      "id": "vf-acu-05",
+      "tipo": "opcion",
+      "enunciado": "Un archivo cifrado para una productora de podcasts abre sin error con la clave privada de la productora. Eso prueba que lo mandó alguien de su equipo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Se cifró con la clave pública, que puede tener cualquiera. Para saber quién lo mandó hace falta otra cosa, como una firma. Clase 10."
+    },
+    {
+      "id": "vf-acu-06",
+      "tipo": "opcion",
+      "enunciado": "Un grabador cifra cada audio con la clave pública de la oficina y borra el original. Si lo roban, con lo que tiene guardado no se abren los audios ya cifrados.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La pública cifra y no abre. La privada está en la oficina. Lo que todavía no se cifró, en cambio, sí se puede escuchar. Clase 10."
+    },
+    {
+      "id": "vf-acu-07",
+      "tipo": "opcion",
+      "enunciado": "Una sidrería perdió la única copia de su clave privada. Con la clave pública, que sigue en todos los equipos, puede volver a abrir las copias que ya tenía cifradas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. De la pública no se saca la privada. Esas copias no se abren más. Por eso se guarda una segunda copia de la privada y se prueba. Clase 10."
+    },
+    {
+      "id": "vf-acu-08",
+      "tipo": "opcion",
+      "enunciado": "Alguien pone una copia de HPKE del mes pasado en el lugar de la de hoy. Se hizo con la misma clave y el mismo `info`, así que abre sin ningún aviso.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Es auténtica, y HPKE no dice de cuándo es. Para notarlo hay que comparar un número o una fecha con lo que se esperaba. Clase 10."
+    },
+    {
+      "id": "vf-fir-01",
+      "tipo": "opcion",
+      "enunciado": "Un pedido firmado trae la clave pública para comprobarlo, y la firma pasa con ella. Eso muestra que quien lo armó tiene la privada de esa pareja, y no dice quién es.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Cualquiera crea una pareja de claves y firma. Para saber de quién es, la clave se busca en una lista propia. Clase 11."
+    },
+    {
+      "id": "vf-fir-02",
+      "tipo": "opcion",
+      "enunciado": "Un taller de barriletes cumple el lunes un pedido firmado. El martes le llega el mismo, sin ningún cambio, y la firma ya no pasa porque se usó una vez.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La firma no se gasta: pasa igual. Para notar el repetido, el pedido lleva un número adentro y el taller recuerda los que cumplió. Clase 11."
+    },
+    {
+      "id": "vf-fir-03",
+      "tipo": "opcion",
+      "enunciado": "Para comprobar las firmas de una peluquería, su proveedor necesita tener la clave privada de la peluquería. Por eso conviene que la guarde cifrada.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Se comprueba con la pública. La privada la tiene solo quien firma: si la tuviera el proveedor, también podría firmar. Clase 11."
+    },
+    {
+      "id": "vf-fir-04",
+      "tipo": "opcion",
+      "enunciado": "Alguien firma dos veces el mismo texto con ML-DSA, usado como viene. Salen dos firmas distintas y pasan las dos, así que comparar firmas no alcanza para notar un repetido.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. ML-DSA mezcla un dato al azar en cada firma. Lo que identifica al mensaje es un número que vaya dentro de lo firmado. Clase 11."
+    },
+    {
+      "id": "vf-fir-05",
+      "tipo": "opcion",
+      "enunciado": "El certificado de una calesita está revocado y todavía no venció. `openssl verify`, sin ninguna opción sobre listas, lo rechaza porque la autoridad ya lo anuló.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Sin `-crl_check`, OpenSSL no mira ninguna lista y contesta `OK`. El certificado no cambia cuando se lo revoca. Clase 12."
+    },
+    {
+      "id": "vf-fir-06",
+      "tipo": "opcion",
+      "enunciado": "Un certificado dice `CA:FALSE`, y con su clave se firmó otro. Todas las firmas están bien y la cadena llega a la raíz. Igual hay que rechazarla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Firmar no es tener permiso. Quien verifica mira que cada certificado que firmó a otro diga `CA:TRUE`. Clase 12."
+    },
+    {
+      "id": "vf-fir-07",
+      "tipo": "opcion",
+      "enunciado": "Una lista de revocación nombra cada clave privada que se expuso. Por eso la autoridad tiene que mandarla cifrada y solo a quienes verifican.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Nombra el número de serie de cada certificado, no una clave. No es secreta: va firmada por la autoridad, y cualquiera puede leerla. Clase 12."
+    },
+    {
+      "id": "vf-fir-08",
+      "tipo": "opcion",
+      "enunciado": "Con `-crl_check`, falta el archivo de la lista y OpenSSL rechaza un certificado. Ese rechazo no prueba que el certificado esté revocado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Dice que no encontró una lista para mirar. Uno en regla daría el mismo error. Se consigue la lista y se comprueba otra vez. Clase 12."
+    },
+    {
+      "id": "vf-cla-01",
+      "tipo": "opcion",
+      "enunciado": "Un mural se guarda en archivos con sus claves de datos envueltas por una maestra. Al pasar a otra maestra cambian las claves de datos, y hay que cifrar los archivos de nuevo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Se rehace lo envuelto: es la misma clave de datos con otra maestra. Los archivos cifrados quedan igual. Clase 13."
+    },
+    {
+      "id": "vf-cla-02",
+      "tipo": "opcion",
+      "enunciado": "Alguien copió una maestra y la carpeta con las claves envueltas. Envolver esas mismas claves con otra maestra no alcanza: ya pudo sacarlas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Hay que cambiar toda clave que se podía sacar y volver a cifrar. Y lo que esa persona copió se da por leído. Clase 13."
+    },
+    {
+      "id": "vf-cla-03",
+      "tipo": "opcion",
+      "enunciado": "Un agente le pide a una ventanilla que abra un archivo, y no recibe la clave. Así, lo que el agente lee queda protegido y no puede salir a otro lado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La ventanilla protege la clave. El texto que entregó ya lo leyó el agente, y puede repetirlo. Por eso se limita qué se le entrega. Clase 13."
+    },
+    {
+      "id": "vf-cla-04",
+      "tipo": "opcion",
+      "enunciado": "Se cambió la maestra, se rehicieron las fichas y se borró la anterior. Un respaldo de antes del cambio puede quedar sin nadie que lo abra.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Ese respaldo tiene las fichas viejas, que piden la maestra anterior. Antes de borrarla se decide qué pasa con las copias. Clase 13."
+    },
+    {
+      "id": "vf-cla-05",
+      "tipo": "opcion",
+      "enunciado": "Una grabación tiene que ser secreta hasta 2042. Va cifrada con AES-256, y su clave viaja cifrada con RSA-2048. Lo que hay que reemplazar ya es RSA.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. RSA es clave pública anterior a la poscuántica y protege un secreto que pasa de 2030. AES-256 no está en ese grupo. Clase 14."
+    },
+    {
+      "id": "vf-cla-06",
+      "tipo": "opcion",
+      "enunciado": "Un receptor suma la versión nueva de firma y sigue aceptando la vieja. Como quienes mandan ya usan la nueva, una falla de la vieja no lo afecta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Quien arma el mensaje elige la versión. Mientras la vieja se acepte, alcanza con romper esa. El cambio termina al sacarla de la lista. Clase 14."
+    },
+    {
+      "id": "vf-cla-07",
+      "tipo": "opcion",
+      "enunciado": "El calendario del NIST prohíbe RSA después de 2035. Desde 2036, los programas de cualquier país van a dejar de poder comprobar una firma RSA.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El algoritmo sigue funcionando. Lo que termina es el permiso en las normas del NIST, que obligan a organismos federales de Estados Unidos. Clase 14."
+    },
+    {
+      "id": "vf-cla-08",
+      "tipo": "opcion",
+      "enunciado": "Hay que pasar un archivo viejo a otra firma. Antes de firmar de nuevo cada ficha se comprueba la anterior, y la que no pasa no se convierte.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Si se convirtiera, llevaría una firma nueva y válida algo que no se sabe quién escribió. Clase 14."
+    },
+    {
+      "id": "vf-pru-01",
+      "tipo": "opcion",
+      "enunciado": "Un programa cifra un texto, lo abre y sale igual. Esa prueba muestra que quien no tiene la clave no puede leer lo que se guardó.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Muestra que quien tiene la clave recupera el texto. Un programa que no cifra nada también la pasa. Clase 15."
+    },
+    {
+      "id": "vf-pru-02",
+      "tipo": "opcion",
+      "enunciado": "Escribís una prueba para mostrar una falla y pasa antes de que corrijas nada. Eso prueba que no la muestra: revisá la prueba o la idea que tenías de la falla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Verla fallar primero es la prueba de la prueba. Si ya pasa, no separa el programa malo del bueno. Clase 15."
+    },
+    {
+      "id": "vf-pru-03",
+      "tipo": "opcion",
+      "enunciado": "Una prueba le da al programa otra clave, otro nonce y otra fecha, todo junto, y el programa rechaza. Queda probado que comprueba las tres cosas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Alcanza con que mire una para que rechace. Se cambia una sola cosa por vez, con un control que pase. Clase 15."
+    },
+    {
+      "id": "vf-pru-04",
+      "tipo": "opcion",
+      "enunciado": "Una prueba da por bueno cualquier error como si fuera un rechazo. Puede pasar porque la propia prueba está mal escrita, así que no alcanza para confiar en el control.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Hay que esperar el error exacto, como `InvalidTag`, y tener al lado un caso que se acepte. Clase 15."
+    },
+    {
+      "id": "vf-pru-05",
+      "tipo": "opcion",
+      "enunciado": "Un mensaje lleva «para» dentro de lo firmado, y quien lo recibe no lo compara con su propio nombre. Aunque la firma pase, puede aceptar uno dirigido a otro.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Firmar un dato evita que lo cambien. Para que frene algo, alguien tiene que mirarlo contra lo que espera. Clase 16."
+    },
+    {
+      "id": "vf-pru-06",
+      "tipo": "opcion",
+      "enunciado": "Un intercambio usa una firma, cifrado autenticado y un hash, los tres con buenos algoritmos. Con eso queda comprobado cada dato que cambia una decisión.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Depende de dónde va cada dato y contra qué se lo mira. Un dato suelto, o que nadie compara, queda afuera aunque los algoritmos sean buenos. Clase 16."
+    },
+    {
+      "id": "vf-pru-07",
+      "tipo": "opcion",
+      "enunciado": "Un muro de escalada recibe órdenes firmadas, cada una con su número adentro. Para notar las repetidas no alcanza con lo que tiene: hay que sumar otra clave.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Alcanza con usar lo que ya está: anotar los números que se aceptaron y mirar si el que llega está. Otra clave no lo resuelve. Clase 16."
+    },
+    {
+      "id": "vf-pru-08",
+      "tipo": "opcion",
+      "enunciado": "Al lado de un archivo que ya está firmado entero alguien agrega su SHA-256. Contra quien quiera cambiarlo no suma nada: el cambio ya lo muestra la firma.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Quien cambia el archivo también recalcula el hash, y no puede rehacer la firma. Una pieza que no agrega nada se puede sacar. Clase 16."
+    }
+  ]
+}

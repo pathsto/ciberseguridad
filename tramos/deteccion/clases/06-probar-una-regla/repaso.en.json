@@ -1,0 +1,32 @@
+{
+  "original": "b12cd9bec0e0",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A boat storage yard has 12 boats in a table. In 4, `dueno` (owner) is `'club'`; in 6, it’s a person; in 2 it wasn’t recorded and is `NULL`. How many rows does `SELECT * FROM botes WHERE dueno <> 'club';` give?",
+      "opciones": [
+        "8",
+        "6",
+        "2"
+      ],
+      "explicacion": "Six: only the boats that have a person recorded. In the two with no owner, comparing with `NULL` gives unknown, and `WHERE` discards the row, as in class 3 of Data and databases. The most common mistake is counting 8, because in plain English a missing owner “isn’t the club”. Today that gap is going to show up inside a rule."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a chess club, four people use the account `salon`. The log says that at 18:20 `salon` ran `sudo -i` successfully, which opens an administrator session. What is proven?",
+      "opciones": [
+        "That administrator permissions were obtained with the account `salon`",
+        "That one of the four people changed the host’s configuration",
+        "That someone from outside the club used the account"
+      ],
+      "explicacion": "That those permissions were obtained with that account. As in classes 1 and 5 of Systems security, `sudo` records the account, and a shared account doesn’t say which person it was. Nor does it say what was done afterwards: opening the session isn’t changing something. The third option is possible, and nothing on that line shows it."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. One table has an order, number 40, and another has its two payments. Someone wants the list of orders that have any payment and joins the two tables with `JOIN`. How many times does order 40 come out?",
+      "opciones": [
+        "Once",
+        "Twice",
+        "Never"
+      ],
+      "explicacion": "Twice: one row for each payment it finds, as in class 4 of Data and databases. It isn’t a mistake in `JOIN`; it’s what it does. Whoever answers “once” is thinking about the question, not the query. Today it will matter, because a repeated alert wastes the time of whoever responds to it."
+    }
+  }
+}

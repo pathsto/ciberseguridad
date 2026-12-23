@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una escuela de circo tiene una tabla con sus 8 salas y otra con las inspecciones de cada una. Necesitás una lista de las 8 salas que diga cuáles tuvieron alguna inspección. La sala Trapecio tuvo tres; la sala Red, ninguna. Unís las dos tablas con `JOIN`, sin nada más. ¿Qué problema tiene la lista?",
+      "tipo": "opcion",
+      "opciones": [
+        "Trapecio sale una vez y Red sale con NULL",
+        "Trapecio sale tres veces y Red no sale",
+        "Trapecio sale tres veces y Red sale con cero"
+      ],
+      "correcta": 1,
+      "explicacion": "Trapecio sale tres veces, una por inspección, y Red se pierde porque no tiene pareja. Como en las clases 4 y 5 de Datos y bases de datos, `JOIN` da una fila por cada coincidencia. NULL aparecería con `LEFT JOIN`, que conserva a Red, pero Trapecio seguiría triple. Un cero sale solo si contás después de un `LEFT JOIN`. Hoy la sala que se pierde va a ser un equipo que no manda registros."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Buscás en los registros de red de ayer si la computadora `boleteria` se conectó con un sitio. No aparece ninguna conexión. ¿Qué necesitás saber para poder escribir «ayer no se registró ninguna»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si a esa hora había alguien trabajando en `boleteria`",
+        "Si el sitio estuvo funcionando durante todo el día",
+        "Si ayer llegaron los registros de `boleteria`, sin huecos"
+      ],
+      "correcta": 2,
+      "explicacion": "Si los registros llegaron completos. Un registro vacío y uno que no llegó se ven igual en una búsqueda. Las otras dos ayudan a imaginar qué pudo pasar, pero no dicen si lo habrías visto. Es la misma idea que con el lugar de un sensor en Seguridad de redes: lo que no se vio solo cuenta si se podía ver. Hoy esa pregunta va primera."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En una tabla hay siete ingresos del martes: `ana` a las 9, `ana` a las 9, `ana` a las 10, `beto` a las 9, `beto` a las 11, `beto` a las 11 y `beto` a las 12. ¿Qué te da `COUNT(DISTINCT hora)` si agrupás por cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "`ana` 2 y `beto` 3",
+        "`ana` 3 y `beto` 4",
+        "4 en una sola fila"
+      ],
+      "correcta": 0,
+      "explicacion": "`ana` 2 y `beto` 3: en cuántas horas distintas entró cada cuenta. 3 y 4 es lo que daría `COUNT(*)`, que cuenta filas. 4 es la cantidad de horas distintas de toda la tabla, sin agrupar. Como en la clase 5 de Datos y bases de datos, antes de contar hay que decir qué se cuenta. Hoy la diferencia entre filas y horas decide si un equipo está completo."
+    }
+  ]
+}

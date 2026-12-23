@@ -189,7 +189,7 @@ Con salidas guardadas: **salidas B**.
        -attime $(( $(date +%s) + 8 * 86400 )) trabajo/reloj-08.crt
    ```
 
-7. **La palabra OK.** Este comando tiene las opciones **después** del certificado. Corrélo, y enseguida `echo $?`, que muestra el **código de salida** del último comando: 0 si salió bien, otro número si no.
+7. **La palabra OK.** Este comando tiene las opciones **después** del certificado. Correlo, y enseguida `echo $?`, que muestra el **código de salida** del último comando: 0 si salió bien, otro número si no.
 
    ```sh
    openssl verify -trusted trabajo/raiz.crt -untrusted trabajo/norte.crt \
