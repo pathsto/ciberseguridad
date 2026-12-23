@@ -1,0 +1,32 @@
+{
+  "original": "7e048a9aa5c1",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a museum, the visits program and its database run on the same computer, which the museum manages. Guides enter the groups from their own phones. Between which pieces is there a trust boundary?",
+      "opciones": [
+        "Between the program and the database, because they are two different pieces",
+        "Between the guide and the program, because who controls them changes",
+        "Between none: guides work for the museum"
+      ],
+      "explicacion": "Between the guide and the program. The museum controls the program and the database; it doesn’t control what someone types on their phone. The most likely mistake is the third: a person being trusted doesn’t mean that what arrives from their phone needs no checking. Two different pieces aren’t enough to draw a boundary: who controls them or who can use them has to change. You saw this in class 10 of Introduction to security, and today you’ll look for it in every route."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. On a vet’s page, a client opens their cat’s record and also sees another client’s home address. Nothing changed. Which STRIDE category describes that fact?",
+      "opciones": [
+        "Tampering",
+        "Spoofing",
+        "Information disclosure"
+      ],
+      "explicacion": "Information disclosure: someone learned a piece of data that isn’t theirs to know. It isn’t Tampering, because the data stayed the same. It isn’t Spoofing, because they signed in with their own account. The most likely mistake is to think there has to be an attack: a page that shows too much counts too. You saw this in class 11 of Introduction to security."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program requests a page and receives a 403. What do we know about the server?",
+      "opciones": [
+        "That it received the request and answered that it doesn’t allow it",
+        "That it is switched off or can’t be reached",
+        "That the page doesn’t exist"
+      ],
+      "explicacion": "It received the request and rejected it. A code is always written by some server, so the connection worked. The most likely mistake is the second, reading any error number as “it’s down”. To say the page doesn’t exist there is the 404. You saw this in class 12 of Data networks, and today those numbers will be the evidence that a rule is in place."
+    }
+  }
+}

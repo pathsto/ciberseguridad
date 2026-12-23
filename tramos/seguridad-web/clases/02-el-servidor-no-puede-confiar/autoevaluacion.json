@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un vivero, una prueba manda una cantidad de `0`, comprueba que la respuesta sea 400 y pasa. Un día aparecen en la base pedidos con cantidad 0. En el código, el `INSERT` y su `commit` están antes del `if` que contesta 400. ¿Qué le falta a la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mandar también una cantidad negativa y una muy grande",
+        "Mirar qué quedó guardado, además de la respuesta",
+        "Comparar el mensaje de error completo y no solo el código"
+      ],
+      "correcta": 1,
+      "explicacion": "Mirar la base. El servidor contestó 400 después de guardar, y la prueba le creyó a la respuesta. Otros valores repetirían el error: también se guardarían y también contestarían 400. El mensaje completo es otra parte de la misma respuesta. Cuando una regla dice «no se guarda», lo que hay que mirar es lo guardado. El arreglo es comprobar antes de escribir."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una tienda manda el precio en un campo oculto y, en otro, su hash SHA-256. El servidor calcula el hash del precio que llega y lo compara. ¿Impide que alguien pague de menos?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: quien cambia el precio puede calcular el hash del precio nuevo",
+        "Sí: de un hash no se puede volver al precio, así que no hay cómo cambiarlo",
+        "Sí, siempre que los dos campos estén ocultos y la página use HTTPS"
+      ],
+      "correcta": 0,
+      "explicacion": "No lo impide. Calcular un SHA-256 no necesita ningún secreto: se cambia el precio, se calcula su hash y los dos coinciden. Que no se pueda volver atrás no importa, porque nadie necesita hacerlo. Que estén ocultos tampoco, porque quien arma el pedido ve los dos campos, y HTTPS protege el viaje, no lo que decide mandar quien está en la otra punta. Un MAC, que usa una clave que solo tiene el servidor, sí notaría el cambio. Pero acá hay algo más simple: buscar el precio en los datos de la tienda."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un club valida apellidos: solo letras de la A a la Z y por lo menos 3. Todas sus pruebas de rechazo pasan. ¿Qué prueba mostraría un problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mandar un apellido con números y comprobar que se rechaza",
+        "Mandar un apellido vacío y comprobar que no se guarda",
+        "Mandar `Ng` y `Muñoz` y comprobar que se guardan"
+      ],
+      "correcta": 2,
+      "explicacion": "La de `Ng` y `Muñoz`. Son apellidos que existen, y la regla deja afuera a los dos: uno por corto y el otro por la ñ. Las otras dos opciones son más pruebas de rechazo, y esta regla rechaza de sobra: las va a pasar. Una validación se equivoca de dos maneras, por dejar entrar y por dejar afuera, y cada una necesita sus pruebas."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un programa con Python 3.12 comprueba una fecha con `date.fromisoformat(texto)`, que ahí acepta `2027-03-15` y también `20270315`. Si no hay error, guarda `texto`. La lista se ordena por esa columna, que es de texto. Alguien manda `20270315`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se rechaza, porque le faltan los guiones",
+        "Se guarda, y en la lista queda después de `2027-12-30`",
+        "Se guarda, y en la lista queda entre el 14 y el 16 de marzo"
+      ],
+      "correcta": 1,
+      "explicacion": "Queda después de diciembre. Al ordenar textos se compara carácter por carácter. En el quinto lugar, una fecha tiene un guion y la otra un `0`, y el guion va antes. La validación estuvo bien, pero se guardó otra cosa: el texto que llegó y no la fecha que se comprobó. Se arregla guardando `fecha.isoformat()`, que siempre escribe los guiones. La tercera opción supone que la base sabe que ese texto es una fecha."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un centro cultural reserva salas por hora. El formulario tiene: `sala`, un menú con tres salas; `inicio` y `fin`, horas en punto entre las 9 y las 21; `personas`, entre 1 y 40; y `senia`, oculto, con la seña de la sala elegida. La sala chica admite 10 personas; las otras dos, 40. Escribí las reglas que comprueba el servidor, también las que miran más de un campo. Decí qué dato no tomarías del envío. Después describí tres pruebas: un control, un rechazo que cada campo por separado no detecte y un caso poco común que tenga que entrar. ¿Qué no probarían esas tres?",
+      "respuesta_modelo": "Reglas de un campo: `sala` es una de las tres; `inicio` y `fin` se pueden leer como horas en punto y están entre 9 y 21; `personas` es un entero entre 1 y 40. Reglas de varios campos: `fin` es posterior a `inicio`, y `personas` no pasa de lo que admite esa sala. La seña no se toma del envío: el servidor la busca por la sala. Control: sala grande, de 10 a 12, 20 personas; se guarda una reserva, con la seña que tiene el servidor. Rechazo: sala chica, de 10 a 12, 20 personas; cada dato vale por separado, y la combinación no. Se mira que la base no cambie y que el código sea el de rechazo. Caso que tiene que entrar: sala chica, de 20 a 21, 10 personas, que está justo en dos bordes. No prueban las demás reglas, por ejemplo una sala inventada o un fin anterior al inicio. Tampoco que dos reservas no se pisen, ni quién puede reservar.",
+      "explicacion": "La regla que más se olvida es la que une la sala con la cantidad de personas: 20 es un número correcto y la sala chica existe. Para encontrarla sirve preguntarse, por cada par de campos, si uno cambia lo que vale para el otro. En la prueba de rechazo hay que romper una sola cosa. Si además el fin fuera anterior al inicio, no se sabría qué la frenó. Que dos reservas no se pisen es otra clase de regla: depende de lo que ya está guardado y no solo del envío. Si la anotaste, está muy bien."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un agente carga gastos en un sistema a nombre de una empleada. Usa la misma ruta que el formulario y su dueña confía en él. Alguien propone: «a los pedidos del agente no los validemos, porque no los escribe una persona». ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sí: un programa manda siempre los campos con el formato correcto",
+        "Que sí, si el agente entra con la cuenta de la empleada y con su permiso",
+        "Que se validan igual: el servidor comprueba lo que llega, venga de donde venga"
+      ],
+      "correcta": 2,
+      "explicacion": "Se validan igual. Un agente puede equivocarse de categoría, inventar un campo o copiar mal una fecha, y muchas veces no lo va a notar. Que un programa arme el pedido no asegura el formato ni el sentido de los datos. La segunda opción resuelve otra pregunta: la cuenta y el permiso dicen quién puede cargar un gasto, no si ese gasto está bien cargado. Tener permiso y mandar datos correctos se comprueban por separado."
+    }
+  ]
+}

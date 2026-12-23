@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block titulo %}Recuperar la cuenta{% endblock %}
+{% block cuerpo %}
+  <form method="post">
+    <p><label>Nombre <input name="nombre" maxlength="40" required autocomplete="username"></label></p>
+    <p><button>Pedir un enlace</button></p>
+  </form>
+{% endblock %}
