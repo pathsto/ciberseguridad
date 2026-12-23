@@ -49,7 +49,7 @@ def firma():
     if not os.access(LLAVERO, os.R_OK):
         return decir("NO PUDE", f"firma: no puedo leer las claves de {LLAVERO}")
     if not original.is_file():
-        return decir("NO PUDE", f"firma: falta {original}. Mirá el README")
+        return decir("NO PUDE", f"firma: falta {original}. Se copia al empezar la parte 2")
     if not verifica(original):
         return decir("REVISAR", "firma: el índice sin tocar no verifica. Volvé a copiarlo")
     if not alterado.is_file():

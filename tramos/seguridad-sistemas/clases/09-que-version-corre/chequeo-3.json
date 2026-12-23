@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un servicio está andando desde hace dos meses. Hoy actualizás su paquete, y la versión nueva, que corrige un fallo, queda instalada sin errores. Nadie reinició nada, ni a mano ni de forma automática. ¿Qué pasa con el fallo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ya no está: el servicio usa el programa nuevo desde que quedó instalado",
+        "Sigue en el servicio: está corriendo el programa que cargó hace dos meses",
+        "Sigue en el equipo entero: la instalación no vale hasta reiniciar la máquina"
+      ],
+      "correcta": 1,
+      "explicacion": "Sigue en el servicio. Un proceso se queda con el archivo que abrió al arrancar, y cambiar el archivo del disco no lo cambia a él. El error más probable es el primero, porque el instalador dice la verdad: la versión nueva está instalada. Es otra pregunta. La tercera se pasa: los programas que arranquen desde ahora ya usan lo nuevo, y para este servicio alcanza con reiniciarlo a él. Muchos paquetes reinician su propio servicio al actualizarse; acá el caso dice que no pasó, y en tu equipo se comprueba."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El viernes se actualizó una biblioteca de cifrado. El lunes, el servidor web lleva dos meses sin reiniciarse y su `/proc/PID/exe` muestra `/usr/sbin/nginx`, sin nada más. ¿Qué mirás para saber si usa la biblioteca nueva?",
+      "tipo": "opcion",
+      "opciones": [
+        "`/proc/PID/maps`: si nombra la biblioteca con `(deleted)`, usa la vieja",
+        "La versión del paquete de nginx: si es la última, usa la biblioteca nueva",
+        "Nada más: sin `(deleted)` en `exe`, todo lo que usa es lo de ahora"
+      ],
+      "correcta": 0,
+      "explicacion": "`/proc/PID/maps`. `exe` habla del programa, y el programa no cambió. La biblioteca es otro archivo, de otro paquete, y se ve en `maps`. La segunda opción mira el paquete equivocado: nginx puede estar al día y tener en su memoria la biblioteca de hace dos meses. La tercera es la conclusión de Tadeo en la lectura: acierta con el programa y la extiende a todo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un proceso no muestra `(deleted)` ni en `exe` ni en `maps`. El equipo no se actualiza desde hace un año. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está al día: si no, algún archivo aparecería como borrado",
+        "Que `/proc` falla: un equipo así tiene que mostrar archivos borrados",
+        "Que usa los archivos que hay ahora en el disco, sean de la versión que sean"
+      ],
+      "correcta": 2,
+      "explicacion": "Que usa lo que hay en el disco. `(deleted)` aparece cuando el archivo fue reemplazado o borrado, y acá nadie reemplazó nada. La respuesta a la tercera pregunta está bien, y la de la segunda puede estar mal: falta ver si esa versión trae el arreglo. La primera opción es el error más peligroso, porque termina en «todo en orden» con un programa de hace un año."
+    }
+  ]
+}

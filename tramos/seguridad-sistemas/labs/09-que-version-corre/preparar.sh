@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Crea trabajo/ con una copia del índice firmado, ocho casos y tu hoja de respuestas.
+# Crea trabajo/ con ocho casos, tu hoja de respuestas y dos carpetas vacías.
 # Uso: bash preparar.sh [NUMERO]. El mismo número arma siempre los mismos casos.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -14,19 +14,4 @@ command -v python3 > /dev/null || { echo 'Falta python3: sudo apt install python
 mkdir -p "$destino/indice" "$destino/programa"
 python3 -B casos.py preparar "$numero" "$destino"
 
-# El índice que apt ya descargó en esta máquina. Se copia: el original no se toca.
-indice=${INDICE:-}
-if [[ -z $indice ]]; then
-    for archivo in /var/lib/apt/lists/*_dists_trixie_InRelease; do
-        if [[ -r $archivo ]]; then indice=$archivo; break; fi
-    done
-fi
-if [[ -n $indice ]]; then
-    cp "$indice" "$destino/indice/InRelease"
-    chmod u+w "$destino/indice/InRelease"
-    echo "Copié $indice en $destino/indice/InRelease"
-else
-    echo 'No encontré el índice firmado de Debian 13 en /var/lib/apt/lists.'
-    echo 'Si esta máquina es Debian 13, corré «sudo apt update» y copialo a mano, como dice el README.'
-fi
 echo "Los casos están en $destino/casos.txt y tus respuestas van en $destino/respuestas.txt"

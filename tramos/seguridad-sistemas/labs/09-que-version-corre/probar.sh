@@ -34,19 +34,30 @@ if [[ $debian13 == no ]]; then
     printf 'Origin: Prueba\nLabel: Debian\nSuite: stable\nSHA256:\n 00 1 main/Packages\n' > "$base/Release"
     gpg --batch --quiet --clearsign --output "$base/InRelease" "$base/Release"
     gpgconf --kill gpg-agent || true
-    export LLAVERO="$base/llavero.gpg" INDICE="$base/InRelease"
+    export LLAVERO="$base/llavero.gpg"
 fi
 
 export TRABAJO="$base/trabajo"
 echo "== preparar.sh"
-bash preparar.sh 7
+bash preparar.sh 8
 mismo=$(cat "$TRABAJO/casos.txt")
-bash preparar.sh 8 > /dev/null 2>&1 && falla 'preparar.sh pisó una ronda'
-TRABAJO="$base/otra" bash preparar.sh 7 > /dev/null
-[[ $mismo == "$(cat "$base/otra/casos.txt")" ]] || falla 'la ronda 7 no es siempre igual'
+echo "$mismo"
+bash preparar.sh 9 > /dev/null 2>&1 && falla 'preparar.sh pisó una ronda'
+TRABAJO="$base/otra" bash preparar.sh 8 > /dev/null
+[[ $mismo == "$(cat "$base/otra/casos.txt")" ]] || falla 'la ronda 8 no es siempre igual'
 
 # --- Parte 2
 indice="$TRABAJO/indice"
+espera 2 'Se copia al empezar' firma
+rama=trixie
+if [[ $debian13 == si ]]; then
+    # La rama que ofrece la versión instalada de sudo, como la busca quien estudia.
+    rama=$(apt-cache policy sudo | grep -A1 '^ \*\*\*' | grep -o 'trixie[a-z-]*/' | tr -d /)
+    cp /var/lib/apt/lists/*_dists_"$rama"_InRelease "$indice/InRelease"
+else
+    cp "$base/InRelease" "$indice/InRelease"
+fi
+chmod u+w "$indice/InRelease"
 espera 1 'todavía no está' firma
 if [[ $debian13 == si ]]; then
     llavero=/usr/share/keyrings/debian-archive-keyring.gpg
@@ -55,23 +66,26 @@ if [[ $debian13 == si ]]; then
     cd "$base"
     echo "== SALIDAS A: la firma"
     mostrar 'apt-cache policy sudo'
+    mostrar 'ls /var/lib/apt/lists/'
     mostrar 'head -n 12 trabajo/indice/InRelease'
     firmar() { mostrar "sqv --keyring $llavero --output trabajo/indice/$2 --cleartext trabajo/indice/$1; echo \"salida: \$?\""; }
     firmar InRelease firmado | tee "$base/r1"
-    mostrar "sed 's/^Label: Debian\$/Label: Debiam/' trabajo/indice/InRelease > trabajo/indice/alterado"
+    mostrar "sed 's/^Label: Debian/Label: Debiam/' trabajo/indice/InRelease > trabajo/indice/alterado"
     mostrar 'diff trabajo/indice/InRelease trabajo/indice/alterado'
     firmar alterado firmado-2 | tee "$base/r2"
     mostrar "{ echo 'Label: Otra cosa'; cat trabajo/indice/InRelease; } > trabajo/indice/agregado"
     firmar agregado firmado-3 | tee "$base/r3"
     mostrar 'ls -l trabajo/indice'
     mostrar 'head -n 3 trabajo/indice/firmado-3' || true
+    mostrar 'grep "^Label" trabajo/indice/firmado-2'
+    grep -q 'salida: 0' "$base/r3" || falla 'un texto agregado afuera hace fallar la firma'
+    [[ -s trabajo/indice/firmado-2 ]] || falla 'sqv ya no deja un archivo cuando la firma falla'
     grep -q 'salida: 0' "$base/r1" || falla 'el índice de Debian no verifica'
     grep -q 'salida: 0' "$base/r2" && falla 'la copia alterada verifica'
     echo "== SALIDAS B: la cadena de hashes"
     arq=$(dpkg --print-architecture)
     mostrar 'dpkg --print-architecture'
-    mostrar 'ls /var/lib/apt/lists/'
-    lista=$(echo /var/lib/apt/lists/*_dists_trixie_main_binary-"$arq"_Packages)
+    lista=$(echo /var/lib/apt/lists/*_dists_"$rama"_main_binary-"$arq"_Packages)
     mostrar "sha256sum $lista"
     mostrar "grep ' main/binary-$arq/Packages\$' trabajo/indice/firmado"
     grep -q "$(sha256sum "$lista" | cut -d' ' -f1)" trabajo/indice/firmado || falla 'el hash de Packages no está en el índice'
@@ -83,7 +97,6 @@ if [[ $debian13 == si ]]; then
     echo "== SALIDAS C: la versión"
     mostrar "dpkg-query -W -f '\${Package} \${Version} | \${source:Package} \${source:Version}\\n' sudo login sqv"
     mostrar "dpkg --compare-versions \"\$(dpkg-query -W -f '\${source:Version}' sudo)\" ge 1.9.16p2-3+deb13u8; echo \"salida: \$?\""
-    mostrar 'sudo -V | head -n 1'
     echo "== SALIDAS E: apt reemplaza coreutils y libc6 con sleep andando"
     mostrar 'cat /evidencia/antes.txt'
     mostrar 'cat /evidencia/despues.txt'
@@ -92,7 +105,7 @@ if [[ $debian13 == si ]]; then
     grep -q 'libc.*(deleted)' /evidencia/despues.txt || falla 'apt no dejó en uso la biblioteca anterior'
     cd "$raiz"
 else
-    sed 's/^Label: Debian$/Label: Debiam/' "$indice/InRelease" > "$indice/alterado"
+    sed 's/^Label: Debian/Label: Debiam/' "$indice/InRelease" > "$indice/alterado"
 fi
 espera 0 'tu copia alterada no' firma
 
@@ -106,7 +119,7 @@ sed '/^Suite: /d' "$indice/InRelease" | probar_copia 0 'tu copia alterada no'
 sed 's/$/\r/; s/^Label: Debian/Label: Debiam/' "$indice/InRelease" | probar_copia 0 'tu copia alterada no'
 probar_copia 1 'todavía verifica' < "$indice/InRelease"
 { echo 'Label: Otra cosa'; cat "$indice/InRelease"; } > "$base/afuera"
-if [[ $debian13 == no ]]; then probar_copia 1 'todavía verifica' < "$base/afuera"; fi
+probar_copia 1 'todavía verifica' < "$base/afuera"
 probar_copia 1 'faltan las marcas' <<< 'Label: Debiam'
 probar_copia 1 'faltan las marcas' < /dev/null
 awk '/BEGIN PGP SIGNATURE/ {firma = 1} firma && /^[A-Za-z0-9+\/]{60}/ && !hecho {hecho = 1; next} {print}' \
@@ -138,15 +151,18 @@ with open(archivo, "w", encoding="utf-8") as hoja:
 P
 }
 for estilo in comun tilde ingles motivo; do
-    contestar 7 "$estilo"
+    contestar 8 "$estilo"
     espera 0 'los ocho casos' versiones
 done
-contestar 7 alreves
+echo "== Respuestas de la ronda 8"
+contestar 8 comun
+cat "$TRABAJO/respuestas.txt"
+contestar 8 alreves
 espera 1 'volvé a mirar 1, 2, 3, 4, 5, 6, 7, 8' versiones
-contestar 7 comun
+contestar 8 comun
 sed -i '3s/:.*/: quizás/' "$TRABAJO/respuestas.txt"
 espera 1 'falta escribir si o no en 3' versiones
-contestar 7 comun
+contestar 8 comun
 
 # --- Parte 5
 echo "== SALIDAS D: el proceso"
@@ -211,7 +227,7 @@ revisar 1 'una biblioteca' proceso
 reiniciar "$PWD/trabajo/programa"
 revisar 0 'usa los archivos que están ahora' proceso
 cd "$laboratorio"
-sed 's/^Label: Debian$/Label: Debiam/' "$indice/InRelease" > "$indice/alterado"
+sed 's/^Label: Debian/Label: Debiam/' "$indice/InRelease" > "$indice/alterado"
 echo "== check.sh, las tres partes"
 bash check.sh
 kill "$pid"; wait "$pid" 2> /dev/null || true; pid=''
