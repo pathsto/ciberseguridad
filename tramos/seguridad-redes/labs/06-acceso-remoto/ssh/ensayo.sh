@@ -45,7 +45,8 @@ for _ in $(seq 100); do
     [[ -s $tmp/servicios ]] && (: < /dev/tcp/127.0.30.20/2222) 2> /dev/null && break
     sleep 0.1
 done
-con() { local clave=$1; shift; ssh -F none -o BatchMode=yes -o UserKnownHostsFile="$tmp/known_hosts" -o IdentitiesOnly=yes -b 127.0.50.7 -p 2222 -i "$tmp/$clave" "$@"; }
+# Con «fondo=exec con … &», el proceso que queda en $! es ssh, y no una copia de este script.
+con() { local clave=$1; shift; ${fondo:-} ssh -F none -o BatchMode=yes -o UserKnownHostsFile="$tmp/known_hosts" -o IdentitiesOnly=yes -b 127.0.50.7 -p 2222 -i "$tmp/$clave" "$@"; }
 yo=$(id -un)@127.0.30.20
 
 if [[ "${1:-}" == comparar ]]; then
@@ -87,7 +88,7 @@ fi
 pedir() {
     echo
     echo "\$ ssh -N -L 127.0.0.1:18080:$2:$3 -p 2222 -i $1 visitas@127.0.30.20 &"
-    con "$1" -N -o ExitOnForwardFailure=yes -L "127.0.0.1:18080:$2:$3" "$yo" 2> "$tmp/errores" & local tunel=$!
+    fondo=exec con "$1" -N -o ExitOnForwardFailure=yes -L "127.0.0.1:18080:$2:$3" "$yo" 2> "$tmp/errores" & local tunel=$!
     for _ in $(seq 50); do ss -Hltn 'sport = :18080' | grep -q . && break; sleep 0.1; done
     echo '$ python3 servicios.py pedir 127.0.0.1 18080'
     mkfifo "$tmp/soltar"
@@ -98,14 +99,15 @@ pedir() {
     if [[ "${4:-}" == mirar ]]; then
         echo
         echo '$ ss -Htn state established     # mientras sigue abierta; una punta de cada conexión'
-        ss -Htn state established | awk '$4 ~ /^127\.0\.30\./ { print "de " $3 " a " $4 }'
+        ss -Htn state established | awk '$4 ~ /^127\.0\.30\./ { print "de " $3 " a " $4 }' | sort -r
         echo '(La que sale de 127.0.0.1 la abrió sshd, en puente. Como acá todo es una sola máquina, el sistema le pone esa dirección;'
         echo 'en el taller saldría de la de puente, 10.61.30.20.)'
     fi
     exec 9>&-
     wait "$cliente" || true
     rm "$tmp/soltar"
-    kill "$tunel"; wait "$tunel" 2> /dev/null || true
+    kill "$tunel" 2> /dev/null || falla "ssh se cortó antes de tiempo: $(cat "$tmp/errores")"
+    wait "$tunel" 2> /dev/null || true
 }
 ssh -V
 echo
@@ -125,11 +127,14 @@ sed -n '/Accepted publickey/p; /refused/p; /request was denied/p; /port forward/
 echo
 echo '== lo que permitopen no mira: pedirle a puente que escuche (-R), con la clave de rodillos'
 escucha() {
-    con rodillos -N -o ExitOnForwardFailure=yes -R 127.0.0.1:19090:127.0.0.1:18080 "$yo" 2> "$tmp/errores" & local tunel=$!
+    fondo=exec con rodillos -N -o ExitOnForwardFailure=yes -R 127.0.0.1:19090:127.0.0.1:18080 "$yo" 2> "$tmp/errores" & local tunel=$!
     for _ in $(seq 30); do ss -Hltn 'sport = :19090' | grep -q . && break; kill -0 "$tunel" 2> /dev/null || break; sleep 0.1; done
     ss -Hltn 'sport = :19090' | awk '{ print "puente escucha en " $4 }'
     cat "$tmp/errores"
     kill "$tunel" 2> /dev/null || true; wait "$tunel" 2> /dev/null || true
+    # El servidor tarda un momento en soltar el puerto.
+    for _ in $(seq 50); do ss -Hltn 'sport = :19090' | grep -q . || return 0; sleep 0.1; done
+    falla 'puente siguió escuchando en 19090 después de cortar'
 }
 echo '$ ssh -N -R 127.0.0.1:19090:127.0.0.1:18080 -p 2222 -i rodillos visitas@127.0.30.20 &'
 escucha
