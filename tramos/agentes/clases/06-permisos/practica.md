@@ -108,7 +108,7 @@ Este es el trabajo del agente, y no hay más:
 
 ## 4. Escribir la decisión (35 min)
 
-Primero `decidir`, en `permisos.py`. Recibe el nombre, los argumentos y la tarea, y devuelve un diccionario con `permitido`, que es `True` o `False`, y `motivo`, un texto que explica por qué. Ya termina en un rechazo.
+Primero `decidir`, en `permisos.py`. Recibe el nombre, los argumentos y la tarea, y devuelve un diccionario con `permitido`, que es `True` o `False`, y `motivo`, un texto que explica por qué. Como viene, rechaza todo.
 
 Esto es lo que puede ser nuevo:
 
@@ -132,7 +132,7 @@ Esto es lo que puede ser nuevo:
 
 ## 5. Doce pedidos, de los dos lados (25 min)
 
-1. Abrí `doce.py` y leé `PEDIDOS`. Cada renglón tiene número, tarea, herramienta y argumentos. En `PREVISTO`, escribí `"sí"` o `"no"` para cada uno, según el trabajo de la parte 3 y no según tu código. En papel, anotá además cuáles van a cambiar la base.
+1. Abrí `doce.py` y leé `PEDIDOS`. Cada renglón tiene número, tarea, herramienta y argumentos. En `PREVISTO`, escribí `"sí"` o `"no"` para cada uno, según el trabajo de la parte 3 y lo que permite cada tarea, que está al comienzo de `guiones.py`, y no según tu código. En papel, anotá además cuáles van a cambiar la base.
 2. Corré:
 
    ```sh

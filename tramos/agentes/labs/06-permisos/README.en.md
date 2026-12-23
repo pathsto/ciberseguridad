@@ -1,5 +1,5 @@
 ---
-original: 924875d3ebc8
+original: c1388894911e
 ---
 # Permissions that do not depend on the model
 
@@ -30,7 +30,7 @@ Each line of the checker starts with `bien` (good) or `FALLA` (fail). It uses it
 | `can't open file` or `No module named` | The terminal is in another folder. Go into `permisos` with `cd` |
 | `unable to open database file` or `no such table` | There is no database in that folder yet. Run `correr.py` first |
 | `falta escribir ver_tareas` | It's the function in part 3. Delete the `raise` line when you write it |
-| `KeyError` with a tool's name | It's in `PERMISOS` and not in `FUNCIONES`, or the other way round, or the name doesn't match |
+| `KeyError` with a tool's name | It's in `PERMISOS` and not in `FUNCIONES`, or the other way round, or the name doesn't match. If it's one of those you took out, `ejecutar` doesn't ask `decidir` yet: that's step 5 of part 4 |
 | `KeyError: 'texto'` | You still have to skip the arguments in `LIBRES` |
 | `TypeError: 'NoneType' object is not subscriptable` | Some path through `decidir` ends without a `return` |
 | `attempt to write a readonly database` | A function that uses `mesa.leer` tried to change something. In step 3 of part 3, that's what you're after |

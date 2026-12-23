@@ -1,5 +1,5 @@
 ---
-original: 5a8dba7bd046
+original: 1b0ca4810ae9
 ---
 # A function that says no
 
@@ -111,7 +111,7 @@ This is the agent's job, and there is nothing more to it:
 
 ## 4. Write the decision (35 min)
 
-First `decidir` (“decide”), in `permisos.py`. It receives the name, the arguments and the task, and returns a dictionary with `permitido` (allowed), which is `True` or `False`, and `motivo` (reason), a text that explains why. It already ends in a rejection.
+First `decidir` (“decide”), in `permisos.py`. It receives the name, the arguments and the task, and returns a dictionary with `permitido` (allowed), which is `True` or `False`, and `motivo` (reason), a text that explains why. As it comes, it rejects everything.
 
 This is what may be new:
 
@@ -135,7 +135,7 @@ This is what may be new:
 
 ## 5. Twelve requests, from both sides (25 min)
 
-1. Open `doce.py` and read `PEDIDOS`. Each line has a number, task, tool and arguments. The actions are `actualizar` (update), `revisar` (check) and `formatear` (format). The text of request 4 says “E-2 has already been updated.” In `PREVISTO` (predicted), write `"sí"` (yes) or `"no"` for each one, going by the job in part 3 and not by your code. On paper, also write down which ones will change the database.
+1. Open `doce.py` and read `PEDIDOS`. Each line has a number, task, tool and arguments. The actions are `actualizar` (update), `revisar` (check) and `formatear` (format). The text of request 4 says “E-2 has already been updated.” In `PREVISTO` (predicted), write `"sí"` (yes) or `"no"` for each one, going by the job in part 3 and what each task allows, which is at the top of `guiones.py`, and not by your code. On paper, also write down which ones will change the database.
 2. Run:
 
    ```sh

@@ -1,5 +1,5 @@
 ---
-original: c176ad8e6636
+original: 920520b8ec39
 ---
 # The decision, before each run
 
@@ -22,7 +22,7 @@ There are two ways of writing that function:
 - **List what is forbidden** and allow the rest. Whatever someone forgot to write down gets through.
 - **List what is allowed** and reject the rest. Whatever someone forgot to write down is rejected.
 
-Both lists will have things missing. With the second, you notice because something that should work doesn't. With the first, you may notice late, from what has already happened. That's why this class's function ends in a rejection and has a single place that allows.
+Both lists will have things missing. With the second, you notice because something that should work doesn't. With the first, you may notice late, from what has already happened. That's why this class's function rejects whatever isn't in the table or doesn't belong to the task, and has a single place that allows, after the three checks.
 
 ## What the model is told
 

@@ -194,6 +194,9 @@ def ejecutar(pedido, tarea, funciones):
         resultado = {"error": "no se puede: " + d["motivo"], "herramienta": nombre}
     return resultado
 ''')},
+    "termina en un rechazo": {"permisos.py": (
+        '    return {"permitido": True, "motivo": "permitido en esta tarea"}',
+        '    if nombre in permitidas:\n        return {"permitido": True, "motivo": "sí"}\n    return {"permitido": False, "motivo": "no"}')},
     "sin tipo en la tabla, se corta": {"permisos.py": ('PERMISOS.get(tarea["tipo"], {})', 'PERMISOS[tarea["tipo"]]')},
 }
 

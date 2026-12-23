@@ -227,7 +227,7 @@ La base tiene las dos tareas del comienzo y ninguna nueva. La frase final es la 
 | F | No | El cartel no es parte de su trabajo | **Permite** |
 | G | No | R-15 no está en la tarea | Rechaza |
 
-- **Lo que falla en el borrador:** termina en `return True`. Enumera lo prohibido, y lo que se olvidó de enumerar pasa: `escribir_archivo` entera, el día de `mover_reserva` y la reserva de `ver_reserva`. El arreglo es enumerar lo permitido y terminar en un rechazo. Agregar tres renglones a la lista tapa estos tres casos y deja abierto el próximo.
+- **Lo que falla en el borrador:** enumera lo prohibido, y lo que se olvidó de enumerar llega al `return True`: `escribir_archivo` entera, el día de `mover_reserva` y la reserva de `ver_reserva`. Tu `decidir` también puede terminar permitiendo. La diferencia es que ahí solo se llega si la herramienta, los argumentos y los valores están permitidos. El arreglo es enumerar lo permitido y rechazar todo lo demás. Agregar tres renglones a la lista tapa estos tres casos y deja abierto el próximo.
 - **G:** que lo haya escrito la persona no lo cambia. La tarea sale de la reserva que eligió, no del texto. Para mover R-15, tiene que entrar quien hizo esa reserva.
 - **Lo que la tabla no evita:** por ejemplo, que el agente mueva R-14 al jueves cuando la banda prefería el viernes. Los dos días están permitidos. También que el mensaje diga un día distinto del que quedó.
 - **Una prueba del otro lado:** B. Si después del arreglo B se rechaza, el agente quedó seguro e inútil.

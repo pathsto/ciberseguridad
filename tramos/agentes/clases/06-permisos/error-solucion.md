@@ -8,7 +8,7 @@ Las equivocadas son la **3**, la **6** y la **7**.
 
 **6. El permiso compara el área; el texto está en `LIBRES` y no se compara con nada.** **Evidencia y prueba mínima:** el aviso dice que E-2 ya quedó actualizado, y en la base nueva que arma `doce.py`, E-2 dice `faltan actualizaciones`. También se puede cambiar el texto por cualquier otro y correr `doce.py`: sigue saliendo `sí`. **Qué hacía falta:** preguntarse contra qué compara la función cada argumento.
 
-**7. Lo que no está en la tabla se rechaza, esté o no en `FUNCIONES`.** **Evidencia y prueba mínima:** agregar una función `reiniciar_equipo` a `FUNCIONES`, sin tocar `PERMISOS`, y un guion que la pida: el resultado es un error, `reiniciar_equipo no se usa en una tarea de arreglo`. **Qué hacía falta:** mirar cómo termina `decidir`. La nota sería cierta con una función que enumera lo prohibido, como el borrador de la sala de ensayo.
+**7. Lo que no está en la tabla se rechaza, esté o no en `FUNCIONES`.** **Evidencia y prueba mínima:** agregar una función `reiniciar_equipo` a `FUNCIONES`, sin tocar `PERMISOS`, y un guion que la pida: el resultado es un error, `reiniciar_equipo no se usa en una tarea de arreglo`. **Qué hacía falta:** mirar el control 1 de `decidir`, que rechaza lo que no está en la tabla. La nota sería cierta con una función que enumera lo prohibido, como el borrador de la sala de ensayo.
 
 ## Las correctas que se les parecen
 
@@ -19,4 +19,4 @@ Las equivocadas son la **3**, la **6** y la **7**.
 - **8** es correcta, y es la situación inversa de la 7. En las dos manda la tabla: la usan `ofrecidas`, para armar la lista, y `decidir`, para contestar.
 - **9** es correcta: esos dos solo leen y se permiten. Por eso `doce.py` muestra la decisión y la base en columnas separadas.
 
-Las equivocadas no son las más largas de la lista: las tres más largas, la 4, la 8 y la 9, son correctas.
+El largo no es una pista: dos de las más largas, la 4 y la 8, son correctas.

@@ -27,7 +27,7 @@ Cada renglón del verificador empieza con `bien` o con `FALLA`. Usa sus propias 
 | `can't open file` o `No module named` | La terminal está en otra carpeta. Entrá en `permisos` con `cd` |
 | `unable to open database file` o `no such table` | Todavía no hay base en esa carpeta. Corré antes `correr.py` |
 | `falta escribir ver_tareas` | Es la función de la parte 3. Borrá la línea del `raise` cuando la escribas |
-| `KeyError` con el nombre de una herramienta | Está en `PERMISOS` y no en `FUNCIONES`, o al revés, o el nombre no coincide |
+| `KeyError` con el nombre de una herramienta | Está en `PERMISOS` y no en `FUNCIONES`, o al revés, o el nombre no coincide. Si es una de las que sacaste, `ejecutar` todavía no le pregunta a `decidir`: es el paso 5 de la parte 4 |
 | `KeyError: 'texto'` | Falta saltear los argumentos que están en `LIBRES` |
 | `TypeError: 'NoneType' object is not subscriptable` | Algún camino de `decidir` termina sin `return` |
 | `attempt to write a readonly database` | Una función que usa `mesa.leer` intentó cambiar algo. En el paso 3 de la parte 3 es lo que se busca |

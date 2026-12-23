@@ -19,7 +19,7 @@ Hay dos maneras de escribir esa función:
 - **Enumerar lo prohibido** y permitir el resto. Lo que alguien se olvidó de anotar, pasa.
 - **Enumerar lo permitido** y rechazar el resto. Lo que alguien se olvidó de anotar, se rechaza.
 
-Las dos listas van a tener olvidos. Con la segunda, un olvido se nota porque algo que tenía que andar no anda. Con la primera se puede notar tarde, por lo que ya pasó. Por eso la función de esta clase termina en un rechazo y tiene un solo lugar que permite.
+Las dos listas van a tener olvidos. Con la segunda, un olvido se nota porque algo que tenía que andar no anda. Con la primera se puede notar tarde, por lo que ya pasó. Por eso la función de esta clase rechaza todo lo que no está en la tabla o no es de la tarea, y tiene un solo lugar que permite, después de los tres controles.
 
 ## Qué se le contesta al modelo
 

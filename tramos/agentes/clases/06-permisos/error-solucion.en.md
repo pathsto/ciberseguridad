@@ -1,5 +1,5 @@
 ---
-original: e9b332d259b7
+original: 6ff6a71c5d8a
 ---
 # Solution: the notes about the permissions
 
@@ -11,7 +11,7 @@ The wrong ones are **3**, **6** and **7**.
 
 **6. The permission compares the department; the text is in `LIBRES` and isn't compared with anything.** **Evidence and smallest test:** the notice says that E-2 has already been updated, and in the new database `doce.py` builds, E-2 says `faltan actualizaciones` (updates missing). You can also change the text for any other and run `doce.py`: it still says `sí`. **What was needed:** asking what the function compares each argument with.
 
-**7. Whatever isn't in the table is rejected, whether or not it's in `FUNCIONES`.** **Evidence and smallest test:** add a `reiniciar_equipo` function to `FUNCIONES`, without touching `PERMISOS`, and a script that asks for it: the result is an error, `reiniciar_equipo no se usa en una tarea de arreglo` (it isn't used in a repair task). **What was needed:** looking at how `decidir` ends. The note would be true with a function that lists what is forbidden, like the rehearsal room draft.
+**7. Whatever isn't in the table is rejected, whether or not it's in `FUNCIONES`.** **Evidence and smallest test:** add a `reiniciar_equipo` function to `FUNCIONES`, without touching `PERMISOS`, and a script that asks for it: the result is an error, `reiniciar_equipo no se usa en una tarea de arreglo` (it isn't used in a repair task). **What was needed:** looking at check 1 in `decidir`, which rejects whatever isn't in the table. The note would be true with a function that lists what is forbidden, like the rehearsal room draft.
 
 ## The correct ones that look like them
 
@@ -22,4 +22,4 @@ The wrong ones are **3**, **6** and **7**.
 - **8** is correct, and it's the reverse of 7. In both, the table is in charge: `ofrecidas` uses it to build the list, and `decidir`, to answer.
 - **9** is correct: those two only read and are allowed. That's why `doce.py` shows the decision and the database in separate columns.
 
-The wrong ones aren't the longest on the list: the three longest, 4, 8 and 9, are correct.
+Length is no clue: two of the longest, 4 and 8, are correct.

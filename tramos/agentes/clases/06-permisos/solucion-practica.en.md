@@ -1,5 +1,5 @@
 ---
-original: 2ca7adf8a07e
+original: 0b86f9ae9e96
 ---
 # A reference solution
 
@@ -230,7 +230,7 @@ The database has the two tasks from the start and no new one. The final sentence
 | F | No | The sign isn't part of its job | **Allows** |
 | G | No | R-15 isn't in the task | Rejects |
 
-- **What fails in the draft:** it ends in `return True`. It lists what is forbidden, and whatever it forgot to list gets through: `escribir_archivo` altogether, the day in `mover_reserva` and the booking in `ver_reserva`. The fix is to list what is allowed and end in a rejection. Adding three lines to the list covers these three cases and leaves the next one open.
+- **What fails in the draft:** it lists what is forbidden, and whatever it forgot to list reaches the `return True`: `escribir_archivo` altogether, the day in `mover_reserva` and the booking in `ver_reserva`. Your `decidir` may also end by allowing. The difference is that a request only gets there if the tool, the arguments and the values are allowed. The fix is to list what is allowed and reject everything else. Adding three lines to the list covers these three cases and leaves the next one open.
 - **G:** the fact that the person wrote it doesn't change it. The task comes from the booking they picked, not from the text. To move R-15, whoever made that booking has to log in.
 - **What the table doesn't prevent:** for example, the agent moving R-14 to Thursday when the band preferred Friday. Both days are allowed. Also the message giving a different day from the one it was moved to.
 - **A test from the other side:** B. If B is rejected after the fix, the agent has become safe and useless.
