@@ -1,0 +1,66 @@
+{
+  "original": "89da627c2535",
+  "titulo": "MAC: who could have sent this message",
+  "saber_antes": [
+    "Read and complete a short Python function with `if`, lists and dictionaries, as in Problem solving and programming. The rest is explained: the terminal, `import`, bytes and JSON.",
+    "Say what a matching hash shows and what it doesn’t, as in class 2 of Introduction to security.",
+    "You don’t need to have done any other class in this stage or know any cryptography."
+  ],
+  "entender": [
+    "Why a valid MAC says that the message was made by someone with the key, and not which of those who have it.",
+    "Why an authentic message can be an old copy, and what has to be authenticated for that to be noticed."
+  ],
+  "construir": {
+    "que": "A notice receiver in Python that verifies the MAC over the bytes that arrived, looks at the time and rejects numbers it has already accepted.",
+    "comprobar": "First write down what has to happen with each notice. Then run `python3 check.py`: it has to accept the good ones, including the delayed and out-of-order ones, and reject each of the others for its own reason. If you only test that a correct notice passes, a receiver that accepts everything passes too."
+  },
+  "objetivos": [
+    "Calculate an HMAC-SHA-256 and check it against two published cases.",
+    "Predict and check what happens with four notices: intact, altered, rewritten and repeated.",
+    "Say who could have made a message depending on who has the key, and choose how to hand out the keys.",
+    "Complete a program that rejects repeated or out-of-time notices even if their MAC passes."
+  ],
+  "bibliografia": {
+    "webhooks-owasp": {
+      "para_que": "In English. “Signature Verification” and “Replay Attack Protection” are the reading in part 2. It calls a “signature” what this class calls a MAC."
+    },
+    "hmac-casos-rfc": {
+      "para_que": "In English. §§4.2 and 4.3 give the key, the message and the result of the two cases you reproduce in part 1."
+    },
+    "hmac-rfc": {
+      "para_que": "In English. §3 says what the key has to be like: random, and why it shouldn’t be shorter than the hash result."
+    },
+    "python-hmac-es": {
+      "para_que": "In Spanish. `hmac.digest` and `compare_digest`, the two functions the lab uses, and why you don’t compare with `==`."
+    },
+    "python-hmac-en": {
+      "para_que": "The same page, in English."
+    },
+    "python-secrets-es": {
+      "para_que": "In Spanish, with parts in English. `token_bytes`, to create a key that can’t be guessed."
+    },
+    "python-secrets-en": {
+      "para_que": "The same page, in English and complete."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Four trays, twice (8 min)",
+      "texto": "Fictional case. A bakery has two shops, one downtown and one at the port, and a bakehouse, the place where the baking is done. A program in each shop tells the bakehouse how many trays are needed. So that nobody from outside sends fake notices, the two shops and the bakehouse have the same secret key. It’s used to calculate a code that travels next to each notice, and whoever doesn’t have the key can’t calculate it. At 9:00 “port, figaza, 4 trays” arrives, with the correct code. At 9:10 the same thing arrives, letter for letter, with the same code. What does the bakehouse know about who sent the first notice? Does it have to bake eight trays? What would you add to the notice to be able to decide? Answer without looking anything up and explain why. Also write down what test would change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": { "titulo": "What you already bring (6 min)" },
+    "lectura": { "titulo": "A code that needs a key (9 min)" },
+    "chequeo-1": { "titulo": "What the code covers (6 min)" },
+    "lectura-2": { "titulo": "Who has the key (8 min)" },
+    "chequeo-2": { "titulo": "Who could it have been? (6 min)" },
+    "lectura-3": { "titulo": "Authentic doesn’t mean new (8 min)" },
+    "chequeo-3": { "titulo": "Accept it or not? (6 min)" },
+    "practica": { "titulo": "Notices for the bakehouse (170 min)" },
+    "error": {
+      "titulo": "The guide for the new shop (18 min)",
+      "pista": "For each statement, ask yourself which bytes the MAC covers, who has the key at that moment and what the bakehouse remembers."
+    },
+    "final": { "titulo": "New cases (25 min)" },
+    "entrega": { "titulo": "Your revised decision (18 min)" }
+  }
+}

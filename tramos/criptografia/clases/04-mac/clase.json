@@ -1,0 +1,152 @@
+{
+  "id": "criptografia/04",
+  "titulo": "MAC: quién pudo mandar este mensaje",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, listas y diccionarios, como en Resolución de problemas y programación. Lo demás está explicado: la terminal, `import`, los bytes y el JSON.",
+    "Decir qué muestra y qué no muestra que coincida un hash, como en la clase 2 de Introducción a la seguridad.",
+    "No hace falta haber hecho otra clase de este tramo ni saber criptografía."
+  ],
+  "entender": [
+    "Por qué un MAC válido dice que el mensaje lo hizo alguien con la clave, y no cuál de los que la tienen.",
+    "Por qué un mensaje auténtico puede ser una copia vieja, y qué hay que autenticar para notarlo."
+  ],
+  "construir": {
+    "que": "Un receptor de avisos en Python que comprueba el MAC sobre los bytes que llegaron, mira la hora y rechaza los números que ya aceptó.",
+    "comprobar": "Escribí antes qué tiene que pasar con cada aviso. Después corré `python3 check.py`: tiene que aceptar los buenos, incluso los demorados y los desordenados, y rechazar cada uno de los otros por su motivo. Si solo probás que pasa un aviso correcto, un receptor que acepte todo también pasa."
+  },
+  "objetivos": [
+    "Calcular un HMAC-SHA-256 y comprobarlo contra dos casos publicados.",
+    "Predecir y comprobar qué pasa con cuatro avisos: intacto, alterado, reescrito y repetido.",
+    "Decir quiénes pudieron hacer un mensaje según quién tiene la clave, y elegir cómo repartir las claves.",
+    "Completar un programa que rechace avisos repetidos o fuera de hora aunque su MAC pase."
+  ],
+  "requiere": ["intro-seguridad/02"],
+  "minutos": 288,
+  "bibliografia": [
+    {
+      "ref": "webhooks-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Signature Verification» y «Replay Attack Protection» son la lectura de la parte 2. Llama «firma» a lo que en esta clase es un MAC."
+    },
+    {
+      "ref": "hmac-casos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§4.2 y 4.3 traen la clave, el mensaje y el resultado de los dos casos que reproducís en la parte 1."
+    },
+    {
+      "ref": "hmac-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3 dice cómo tiene que ser la clave: al azar, y por qué no conviene que sea más corta que el resultado del hash."
+    },
+    {
+      "ref": "python-hmac-es",
+      "grupo": "base",
+      "para_que": "En español. `hmac.digest` y `compare_digest`, las dos funciones que usa el laboratorio, y por qué no se compara con `==`."
+    },
+    {
+      "ref": "python-hmac-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "python-secrets-es",
+      "grupo": "profundizar",
+      "para_que": "En español, con partes en inglés. `token_bytes`, para crear una clave que no se adivine."
+    },
+    {
+      "ref": "python-secrets-en",
+      "grupo": "profundizar",
+      "para_que": "La misma página, en inglés y completa."
+    }
+  ],
+  "decision": { "paso": "chequeo-2", "pregunta": "c2-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Cuatro bandejas, dos veces (8 min)",
+      "texto": "Caso ficticio. Una panadería tiene dos sucursales, la del centro y la del puerto, y una cuadra, que es el lugar donde se hornea. Un programa de cada sucursal le avisa a la cuadra cuántas bandejas faltan. Para que nadie de afuera mande avisos falsos, las dos sucursales y la cuadra tienen la misma clave secreta. Con ella se calcula un código que viaja al lado de cada aviso, y quien no tiene la clave no puede calcularlo. A las 9:00 llega «puerto, figaza, 4 bandejas», con el código correcto. A las 9:10 llega lo mismo, letra por letra, con el mismo código. ¿Qué sabe la cuadra sobre quién mandó el primer aviso? ¿Tiene que hornear ocho bandejas? ¿Qué le agregarías al aviso para poder decidirlo? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un código que pide una clave (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué cubre el código (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Quién tiene la clave (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Quién pudo ser? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Auténtico no quiere decir nuevo (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Se acepta o no? (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/04-mac",
+      "verifica": "labs/04-mac/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Avisos para la cuadra (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué bytes cubre el MAC, quién tiene la clave en ese momento y qué recuerda la cuadra.",
+      "titulo": "La guía para la sucursal nueva (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

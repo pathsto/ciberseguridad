@@ -55,7 +55,8 @@
     {
       "numero": 4,
       "titulo": "MAC: quién pudo mandar este mensaje",
-      "practica": "Idea: un MAC válido dice que lo calculó alguien que tiene la clave; no dice cuál de ellos ni que el mensaje sea nuevo. Leer «Signature Verification» y «Replay Attack Protection» en la guía de webhooks de OWASP, en inglés. Con el módulo hmac de Python, reproducir los dos primeros casos del RFC 4231 y verificar avisos de una panadería ficticia: uno intacto, uno alterado, uno con el mismo JSON reescrito con otros espacios y uno auténtico repetido. Predecir cuáles pasan, agregar un número de aviso y una hora dentro de lo autenticado y rechazar el repetido. Comparar con compare_digest. Se apoya en la clase 3: un hash sin clave lo recalcula cualquiera."
+      "practica": "Idea: un MAC válido dice que lo calculó alguien que tiene la clave; no dice cuál de ellos ni que el mensaje sea nuevo. Leer «Signature Verification» y «Replay Attack Protection» en la guía de webhooks de OWASP, en inglés. Con el módulo hmac de Python, reproducir los dos primeros casos del RFC 4231 y verificar avisos de una panadería ficticia: uno intacto, uno alterado, uno con el mismo JSON reescrito con otros espacios y uno auténtico repetido. Predecir cuáles pasan, agregar un número de aviso y una hora dentro de lo autenticado y rechazar el repetido. Comparar con compare_digest. Se apoya en la clase 3: un hash sin clave lo recalcula cualquiera.",
+      "carpeta": "04-mac"
     },
     {
       "numero": 5,

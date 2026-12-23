@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una boletería recibe avisos con su MAC. Su programa convierte el texto en un diccionario, lo vuelve a pasar a texto para guardarlo prolijo y comprueba el MAC sobre ese texto prolijo. Desde el primer día rechaza todos los avisos, también los buenos. ¿Qué cambiarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Comprobar el MAC sobre los bytes que llegaron, antes de convertirlos",
+        "Comparar solo los datos del diccionario, porque dicen lo mismo",
+        "Pedir una clave nueva: si todos fallan, la clave está mal"
+      ],
+      "correcta": 0,
+      "explicacion": "Comprobar los bytes que llegaron. Al pasar el texto a diccionario y de vuelta cambian los espacios, y el MAC es de los bytes originales. El orden correcto es comprobar primero y leer después. Comparar los datos del diccionario deja de usar el MAC: no queda nada que diga quién los escribió. Una clave equivocada también haría fallar todo, y por eso es una sospecha razonable, pero acá se sabe que el programa comprueba otro texto: con la clave buena fallaría igual."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Alguien escucha la red de un club y copia cien avisos con sus MAC. No tiene la clave. ¿Qué puede hacer con lo que copió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Calcular el MAC de un aviso nuevo, comparando los cien que tiene",
+        "Nada: sin la clave no puede leerlos ni mandarlos",
+        "Leer lo que dicen y mandar otra vez cualquiera de los cien"
+      ],
+      "correcta": 2,
+      "explicacion": "Leerlos y repetirlos. El MAC no cifra: el aviso viaja a la vista. Y una copia exacta lleva un MAC correcto, así que pasa. Lo que no puede es hacer uno distinto: tener muchos pares de aviso y código no da una manera práctica de calcular otro sin la clave. La segunda opción es el error más común, porque suma dos cosas que un MAC no promete: que no se lea y que no se repita."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un comedor manda el menú a sus cocinas por una red ajena, con el hash al lado. Decide reemplazar el hash por un MAC, con una clave que tienen solo la oficina y las cocinas. ¿Qué problema va a notar ahora que antes podía pasar sin aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un menú que llegó cortado porque falló la conexión",
+        "Un menú cambiado a propósito por alguien sin la clave",
+        "Un menú que la oficina escribió con un error"
+      ],
+      "correcta": 1,
+      "explicacion": "El cambio a propósito. Con el hash, quien cambiaba el menú calculaba uno nuevo y reemplazaba los dos; para rehacer el MAC le falta la clave. Un menú cortado ya se notaba antes, porque una falla de la conexión no rehace el hash. Y el error de la oficina no se nota ni antes ni ahora: el MAC se calcula sobre lo que escribieron, esté bien o mal."
+    }
+  ]
+}
