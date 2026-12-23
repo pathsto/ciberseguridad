@@ -56,6 +56,105 @@
       "revisado": null
     },
     {
+      "id": "mdn-cache-es",
+      "titulo": "HTTP caching (edición en español)",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Caching",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 1. Leído: «Caché heurística» y «Validación». Explica cuándo el navegador usa una copia sin preguntar y qué es un 304.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "mdn-cache-en",
+      "titulo": "HTTP caching",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Heuristic caching», «Validation» y «Reload and force reload». Explica cuándo el navegador usa una copia sin preguntar y qué es un 304.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "mdn-img-es",
+      "titulo": "<img> elemento HTML de imagen incrustada",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTML/Reference/Elements/img",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 1. Leído: «Notas de uso». Dice para qué sirve el texto de alt y que se muestra si la imagen no se puede cargar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-form-en",
+      "titulo": "<form> HTML form element",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: el atributo «method». Dice a dónde van los datos de un formulario con GET y con POST; la edición en español es más vieja.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "html-icono",
+      "titulo": "HTML Standard: Link type \"icon\"",
+      "autor": "WHATWG",
+      "url": "https://html.spec.whatwg.org/multipage/links.html#rel-icon",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Link type \"icon\"». Dice que, si la página no declara un ícono, el navegador puede pedir /favicon.ico.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "chrome-carpetas",
+      "titulo": "Set up workspaces to save changes to source files",
+      "autor": "Google",
+      "url": "https://developer.chrome.com/docs/devtools/workspaces",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Generate metadata for a connection». Explica qué es com.chrome.devtools.json, una dirección que puede aparecer en el registro con las herramientas de Chrome abiertas.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "chrome-red",
+      "titulo": "Network features reference",
+      "autor": "Google",
+      "url": "https://developer.chrome.com/docs/devtools/network/reference",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Emulate a first-time visitor by disabling the browser cache». Muestra la casilla para no usar copias guardadas en Chrome.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "firefox-ajustes",
+      "titulo": "Settings (Firefox DevTools)",
+      "autor": "Mozilla",
+      "url": "https://firefox-source-docs.mozilla.org/devtools-user/settings/index.html",
+      "licencia": "Sin licencia indicada en la página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Disable HTTP Cache». Muestra cómo dejar de usar copias guardadas en Firefox.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "safari-red",
+      "titulo": "Network Tab (Web Inspector)",
+      "autor": "WebKit",
+      "url": "https://webkit.org/web-inspector/network-tab/",
+      "licencia": "Sin licencia indicada en la página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Ignore Cache». Muestra cómo dejar de usar copias guardadas en Safari.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "mdn-estructura-es",
       "titulo": "Estructurar documentos",
       "autor": "Colaboradores de MDN",
@@ -403,7 +502,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 1, 7, 10, 11 y 12. Leído: §§9.2.1, 9.2.2, 15.4.4, 15.5.2, 15.5.4 y 15.5.21. Es la norma: qué métodos se pueden repetir y qué significan 303, 401, 403 y 422.",
+      "por_que": "Clases 1, 7, 10, 11 y 12. Leído: §§9.2.1, 9.2.2, 15.4.4, 15.4.5, 15.5.2, 15.5.4, 15.5.6, 15.5.21 y 15.6.2. Es la norma: qué métodos se pueden repetir y qué significan 303, 304, 401, 403, 405, 422 y 501.",
       "tipo": "documento",
       "revisado": null
     },

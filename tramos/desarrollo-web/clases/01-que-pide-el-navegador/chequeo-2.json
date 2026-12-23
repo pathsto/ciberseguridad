@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una heladería cambia los colores en su hoja de estilos y la guarda en el servidor. Una clienta que entró ayer vuelve hoy y ve los colores viejos. El registro, que está completo, muestra el pedido de la página y ninguno de la hoja de estilos. ¿De dónde salieron los colores viejos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Del servidor, que sigue entregando la hoja que leyó al arrancar",
+        "De la copia que el navegador de la clienta guardó ayer",
+        "Del HTML, que trae los colores para cuando falta la hoja"
+      ],
+      "correcta": 1,
+      "explicacion": "De la copia del navegador. Si el servidor hubiera entregado algo, viejo o nuevo, habría un pedido en el registro, y no lo hay. La primera opción es posible en otros casos y es la que más confunde: ahí se vería el pedido con un 200. La tercera no explica por qué son justo los colores de ayer. Para confirmarlo, alcanza con abrir la página sin usar copias y ver si cambian."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En el registro aparece `\"GET /logo.png HTTP/1.1\" 304`, y el logo se ve. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servidor no encontró el logo y el navegador mostró otro",
+        "El servidor mandó al navegador a buscar el logo a otra dirección",
+        "El servidor avisó que no cambió, y el navegador usó su copia"
+      ],
+      "correcta": 2,
+      "explicacion": "Avisó que no cambió. El navegador preguntó con la fecha de su copia y el servidor contestó 304, sin volver a mandar la imagen. Si no lo hubiera encontrado, el código sería 404. Los números que empiezan con 3 suelen mandar a otra dirección, como el 301, y por eso la segunda opción tienta: el 304 es distinto, manda a usar lo que el navegador ya tiene."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En la página de un vivero, el HTML nombra `vivero.css`, y esa hoja nombra `hojas.png` como fondo. Alguien borra `vivero.css` del servidor. ¿Qué muestra el registro de una primera visita?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un 404 de `vivero.css` y ningún pedido de `hojas.png`",
+        "Un 404 de `vivero.css` y otro 404 de `hojas.png`",
+        "Un 404 de la página, porque le falta una de sus partes"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo el 404 de la hoja. `hojas.png` sigue en el servidor, pero el navegador se enteraba de su existencia al leer `vivero.css`, que no llegó: nunca la pide. La segunda opción supone que lo que depende de un archivo perdido también falta. La tercera, que la página es una sola cosa: el pedido del HTML tiene su propia respuesta, y es un 200. Qué había que mirar: en qué archivo está escrita cada dirección."
+    }
+  ]
+}

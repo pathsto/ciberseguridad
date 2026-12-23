@@ -41,6 +41,7 @@
     {
       "numero": 1,
       "titulo": "Qué pide el navegador para mostrar una página",
+      "carpeta": "01-que-pide-el-navegador",
       "practica": "Qué se aprende: ver una página como una serie de pedidos HTTP y decir, por el método, cuáles se pueden repetir sin cambiar nada. Leer «Arquitectura de los sistemas basados en HTTP» en las generalidades de HTTP de MDN y «Safe, idempotent, and cacheable request methods» en su página de métodos, esta parte en inglés. Servir una carpeta con una página, una hoja de estilos, un script y una imagen con python -m http.server, atado a 127.0.0.1. Antes de abrirla, leer el HTML y anotar qué pedidos se esperan; después compararlos con el panel Red del navegador y con el registro del servidor, y explicar las diferencias entre las dos listas, como un pedido de /favicon.ico que nadie escribió o un archivo que el navegador ya tenía guardado. Cambiar el nombre de un archivo y predecir qué se ve, qué código llega y qué sigue andando. Terminar con doce acciones escritas, como «ver el arreglo 7» o «cargar un arreglo nuevo»: decidir si a cada una le toca GET o POST y qué pasa si se repite. Resultado: la tabla de pedidos previstos y observados, y la de métodos. No necesita otra clase del tramo; recuerda en dos frases la forma de un pedido, de Redes de datos 12."
     },
     {

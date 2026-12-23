@@ -1,5 +1,5 @@
 {
-  "original": "924203dc1563",
+  "original": "1b85b48d1fa6",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -20,6 +20,42 @@
     "python-http-server": {
       "titulo": "http.server — HTTP servers",
       "por_que": "Class 1. Read: “Command-line interface” and “Security considerations”. It is the server for the first practice. It warns that it is not for production and that, without --bind, it listens on every interface."
+    },
+    "mdn-cache-es": {
+      "titulo": "HTTP caching (in Spanish)",
+      "por_que": "Class 1. Read: “Caché heurística” (heuristic caching) and “Validación” (validation). It explains when the browser uses a copy without asking and what a 304 is."
+    },
+    "mdn-cache-en": {
+      "titulo": "HTTP caching",
+      "por_que": "Class 1. Read: “Heuristic caching”, “Validation” and “Reload and force reload”. It explains when the browser uses a copy without asking and what a 304 is."
+    },
+    "mdn-img-es": {
+      "titulo": "<img> HTML image embed element (in Spanish)",
+      "por_que": "Class 1. Read: “Notas de uso” (usage notes). It says what the alt text is for and that it is shown if the image cannot be loaded."
+    },
+    "mdn-form-en": {
+      "titulo": "<form> HTML form element",
+      "por_que": "Class 1. Read: the “method” attribute. It says where a form’s data goes with GET and with POST; the Spanish edition is older."
+    },
+    "html-icono": {
+      "titulo": "HTML Standard: Link type \"icon\"",
+      "por_que": "Class 1. Read: “Link type \"icon\"”. It says that, if the page declares no icon, the browser may request /favicon.ico."
+    },
+    "chrome-carpetas": {
+      "titulo": "Set up workspaces to save changes to source files",
+      "por_que": "Class 1. Read: “Generate metadata for a connection”. It explains what com.chrome.devtools.json is, an address that may appear in the log with Chrome’s tools open."
+    },
+    "chrome-red": {
+      "titulo": "Network features reference",
+      "por_que": "Class 1. Read: “Emulate a first-time visitor by disabling the browser cache”. It shows the checkbox for not using stored copies in Chrome."
+    },
+    "firefox-ajustes": {
+      "titulo": "Settings (Firefox DevTools)",
+      "por_que": "Class 1. Read: “Disable HTTP Cache”. It shows how to stop using stored copies in Firefox."
+    },
+    "safari-red": {
+      "titulo": "Network Tab (Web Inspector)",
+      "por_que": "Class 1. Read: “Ignore Cache”. It shows how to stop using stored copies in Safari."
     },
     "mdn-estructura-es": {
       "titulo": "Structuring documents (in Spanish)",
@@ -147,7 +183,7 @@
     },
     "rfc9110": {
       "titulo": "RFC 9110: HTTP Semantics",
-      "por_que": "Classes 1, 7, 10, 11 and 12. Read: §§9.2.1, 9.2.2, 15.4.4, 15.5.2, 15.5.4 and 15.5.21. It is the standard: which methods can be repeated and what 303, 401, 403 and 422 mean."
+      "por_que": "Classes 1, 7, 10, 11 and 12. Read: §§9.2.1, 9.2.2, 15.4.4, 15.4.5, 15.5.2, 15.5.4, 15.5.6, 15.5.21 and 15.6.2. It is the standard: which methods can be repeated and what 303, 304, 401, 403, 405, 422 and 501 mean."
     },
     "python-unittest-es": {
       "titulo": "unittest — Unit testing framework (in Spanish)",

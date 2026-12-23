@@ -1,0 +1,32 @@
+{
+  "original": "a7e70c59cfb3",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. `curl` asks a hairdresser’s server for `/turnos`, exits with 0 and shows `404 Not Found`. What do you know about the server?",
+      "opciones": [
+        "That it’s off or restarting: that’s why it found nothing",
+        "That it received the request and answered: at that path it has nothing to give",
+        "That it sent the page, but part of it got lost on the way"
+      ],
+      "explicacion": "It received the request and answered. As in class 12 of Computer networks, a code is a response: for it to arrive the connection had to work, and on the other side there was a program that read the path. A server that’s off doesn’t send a 404: `curl` would exit with a connection error. If the content had been cut off, `curl` would warn that bytes are missing. Today you’ll see a 404 in the middle of a page that otherwise works."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. On her laptop, Nina starts a server that listens only on `127.0.0.1`, port 8021. On her phone, connected to the same wifi, she types `http://127.0.0.1:8021/` and nothing opens. Why?",
+      "opciones": [
+        "Because the phone needs the laptop’s name, not its address",
+        "Because the wifi takes a while to find out there’s a new server",
+        "Because there `127.0.0.1` is the phone itself, and nobody is listening on it"
+      ],
+      "explicacion": "Because `127.0.0.1` is always the machine making the request. On the laptop it leads to Nina’s server; on the phone, to the phone itself. The laptop’s address wouldn’t work either, nor its name: the server listens only on `127.0.0.1` and accepts no connections from outside. The wifi doesn’t announce servers, so waiting changes nothing. Today you’ll use that address on purpose, so that the practice server stays on your machine only."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a medical practice’s database, `turnos` numbers each new row by itself and has no other constraints. Someone runs `UPDATE turnos SET estado = 'cancelado' WHERE id = 7` twice in a row, and `INSERT INTO turnos (paciente) VALUES ('Lía')` twice. What’s left?",
+      "opciones": [
+        "Appointment 7 cancelled and two new appointments for Lía",
+        "Appointment 7 cancelled and one new appointment for Lía",
+        "Appointment 7 as it was at the start and two new appointments for Lía"
+      ],
+      "explicacion": "7 cancelled and two appointments for Lía. The `UPDATE` says how the data has to end up: the second time it finds “cancelado” and leaves it the same. It doesn’t switch between one state and another. The `INSERT` adds a row each time, and without a constraint to prevent it the database doesn’t know that the second one was a repetition. It’s what was covered in Data and databases. Today the same difference shows up in the requests a server receives."
+    }
+  }
+}
