@@ -1,0 +1,32 @@
+{
+  "original": "c021e7841879",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A list of books is requested with `SELECT titulo FROM libros ORDER BY ?`, and the program passes `(\"anio\",)`. The table has a column `anio` (year). What does the person looking at the list get?",
+      "opciones": [
+        "The titles in an order that does not depend on the year, with no warning",
+        "The titles by year, because the text matches the column",
+        "A syntax error, because a parameter cannot go there"
+      ],
+      "explicacion": "The titles not ordered by year, and no warning. The parameter is the text `anio`, the same for all the rows: ordering by something that does not change puts none of them first. The second option supposes that the database compares the value with the names of the columns; it had already interpreted the query when it received it. The third is what happens with `FROM ?`. Here it is worse, because it seems to work."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. To test that a connection is read-only, someone runs `INSERT INTO prestamo VALUES (1)` on it and sees `no such table: prestamo`. What does that prove?",
+      "opciones": [
+        "That it cannot write: the attempt failed and changed nothing",
+        "That it can write: otherwise, the error would mention read-only",
+        "Nothing about writing: it fails the same on an ordinary connection"
+      ],
+      "explicacion": "Nothing about that limit. The table does not exist, and with that name the attempt fails on any connection. The first option takes any failure for the proof that was wanted. The second goes the other way with the same fault: SQLite did not find the table and never got to try the write. What is needed is a statement that works on an ordinary connection, and that on this one gives `attempt to write a readonly database`."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. An agent has to say whether a member, whose number it receives, has any loans. Which function should it be given?",
+      "opciones": [
+        "One that receives a query in SQL and runs it on a read-only connection",
+        "One that receives the number and returns how many loans they have, with the query fixed",
+        "One that receives the number and returns the member’s row and all their loans"
+      ],
+      "explicacion": "The second: it receives a value, runs a query written by the program and returns what is needed. The first allows any table to be read, and with free SQL the read-only mode is not enough as the only limit. The third also has the query fixed, and it is better than the first, but it hands over data the task does not ask for, such as the email address. It is best if it also uses a read-only connection: if someone changes the query by mistake, there is another brake left."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un club tiene dos talleres. En la lista de cerámica hay 9 personas y en la de telar, 7. Tres personas están en las dos listas. El club quiere mandar una invitación a cada persona. ¿Cuántas imprime?",
+      "tipo": "opcion",
+      "opciones": [
+        "16: son 9 de una lista más 7 de la otra",
+        "13: son 16 anotaciones, y 3 son de personas que ya se contaron",
+        "10: son 16 menos las 3 de cerámica y las 3 de telar"
+      ],
+      "correcta": 1,
+      "explicacion": "13. Como en la clase 4 de Lógica y matemática discreta, |A ∪ B| = |A| + |B| − |A ∩ B|: 9 + 7 − 3. El error más probable es 16, que es una cuenta correcta de otra cosa: cuenta anotaciones, no personas. La tercera opción saca a esas tres personas de las dos listas y las deja sin invitación. Hoy te va a pasar lo mismo con filas: antes de sumar, hay que saber si se cuentan personas o anotaciones."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un vivero, la relación «puede abrir» une personas con depósitos: Ada con el norte y con el sur, Beto con el sur, y Ciro con ninguno. ¿Es una función de personas en depósitos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: cada par está escrito una sola vez y ninguno se contradice",
+        "No, y hay una sola causa: el sur aparece con dos personas",
+        "No, y hay dos causas: Ada tiene dos depósitos y Ciro, ninguno"
+      ],
+      "correcta": 2,
+      "explicacion": "No, por dos causas. Como en la clase 6 de Lógica y matemática discreta, en una función cada elemento del primer conjunto tiene exactamente una imagen. Ada tiene dos y Ciro no tiene; cualquiera de las dos cosas alcanza. El error más probable es la segunda opción: que dos personas compartan el sur no impide que sea una función, solo hace que no sea inyectiva. Hoy vas a ver qué les pasa a las filas de Ada y a las de Ciro cuando se une una tabla de personas con una de depósitos."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Este programa recorre una lista con las notas de un curso:\n\n```python\nnotas = [4, 9, 7, 2]\naprobados = 0\nfor nota in notas:\n    aprobados = 0\n    if nota >= 6:\n        aprobados = aprobados + 1\nprint(aprobados)\n```\n\n¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "0: la última nota, 2, no llega a 6, y el contador se acababa de poner en 0",
+        "2: hay dos notas de 6 o más, el 9 y el 7",
+        "1: el contador vuelve a 0 en cada vuelta y se queda con el último aprobado"
+      ],
+      "correcta": 0,
+      "explicacion": "0. Como en la clase 12 de Resolución de problemas y programación, un contador empieza en 0 una sola vez, antes del bucle. Acá vuelve a 0 en cada vuelta y la última nota, 2, no suma. El error más probable es contestar 2, que es lo que el programa quería contar. La tercera opción ve el problema pero se olvida de que el 0 también se pone en la vuelta del 2. Hoy vas a pedirle a la base que lleve un contador por grupo, y conviene saber cuándo empieza cada uno."
+    }
+  ]
+}

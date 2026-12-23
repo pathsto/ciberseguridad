@@ -1,0 +1,32 @@
+{
+  "original": "9d86905c47d1",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A club has a list of court bookings, with the hours of each one, and another list with the people signed up for each booking. There are bookings with several people and bookings with nobody signed up. Someone copies, next to each person, the hours of their booking, and adds up that whole column. What do we know about the result, compared with the total number of hours booked?",
+      "opciones": [
+        "It’s the same: the hours were copied from the list of bookings without changing them",
+        "It’s higher: a booking’s hours are added once per person",
+        "It can be higher, lower or equal: some hours are repeated and others aren’t there"
+      ],
+      "explicacion": "Bookings with several people are added several times and the ones with nobody, never. What’s extra and what’s missing pull in opposite directions, so without the data you can’t know which wins. The second option is the most tempting because it sees half the problem: it forgets the bookings with nobody. The first looks at whether each number was copied correctly, and the problem is how many times it appears. Copying the hours next to each person is what a join does: the row stops being a booking and becomes a person on a booking."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A library joins `libros` (books) with `temas` (subjects), with one row for each subject of each book. A book can have several and they all have at least one. The summary says: history 40, travel 25, cooking 10. The `libros` table has 60 rows. What’s right to conclude?",
+      "opciones": [
+        "The three numbers are inflated and have to be corrected until they add up to 60",
+        "There are 40 history books, but the sum of the three doesn’t say how many books there are",
+        "There are 75 books in the library, and 15 still have to be entered in the `libros` table"
+      ],
+      "explicacion": "Each number answers its own question correctly: how many books have that subject. They add up to 75 because a book with two subjects is in two groups. The most likely mistake is the first option: seeing that they don’t add up to 60 and “fixing” something that isn’t wrong. The third takes each row of the join as a book. Before comparing with the source total, you have to know whether the groups can overlap."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A street market wants to know, by stall, how many complaints there were, and wants the stalls with no complaints to come out with 0. It does `puestos LEFT JOIN quejas` and groups by stall (`puestos` are the stalls and `quejas`, the complaints). `quejas.id` is never `NULL` in its table. What should be counted?",
+      "opciones": [
+        "`COUNT(*)`",
+        "`COUNT(quejas.id)`",
+        "`COUNT(puestos.id)`"
+      ],
+      "explicacion": "`LEFT JOIN` keeps the stall with no complaints in one row, with `NULL` in the `quejas` columns. `COUNT(quejas.id)` doesn’t count that `NULL` and gives 0. `COUNT(*)` is the most likely mistake: it counts that row and gives a 1 to a stall that had no complaints. `COUNT(puestos.id)` has the same flaw, because the stall is always there. To avoid getting it wrong, ask which column is left empty when there’s nothing to count."
+    }
+  }
+}

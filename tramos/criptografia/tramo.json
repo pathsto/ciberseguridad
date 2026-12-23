@@ -47,7 +47,8 @@
     {
       "numero": 3,
       "titulo": "Hash: qué prueba una huella y qué no",
-      "practica": "Idea: un hash detecta un cambio solo si la referencia está fuera del alcance de quien pudo hacerlo. Leer en inglés el §3.1 y el §4.2.1 de la SP 800-175B del NIST y el §2 del RFC 6151, sobre MD5. Con SHA-256 recortado a 24 bits, predecir cuántos intentos piden dos tareas distintas, encontrar dos archivos cualesquiera que coincidan y encontrar uno que coincida con otro ya dado, y contarlos con un script. Después, cambiar un archivo ficticio junto con su lista de hashes, ver que el control pasa y decidir dónde tendría que estar la lista. El recorte es una demostración: no se usa para proteger nada. Retoma los manifiestos de Introducción a la seguridad 2 sin repetirlos. No depende de otra clase del tramo."
+      "practica": "Idea: un hash detecta un cambio solo si la referencia está fuera del alcance de quien pudo hacerlo. Leer en inglés el §3.1 y el §4.2.1 de la SP 800-175B del NIST y el §2 del RFC 6151, sobre MD5. Con SHA-256 recortado a 24 bits, predecir cuántos intentos piden dos tareas distintas, encontrar dos archivos cualesquiera que coincidan y encontrar uno que coincida con otro ya dado, y contarlos con un script. Después, cambiar un archivo ficticio junto con su lista de hashes, ver que el control pasa y decidir dónde tendría que estar la lista. El recorte es una demostración: no se usa para proteger nada. Retoma los manifiestos de Introducción a la seguridad 2 sin repetirlos. No depende de otra clase del tramo.",
+      "carpeta": "03-hash"
     },
     {
       "numero": 4,
@@ -87,7 +88,8 @@
     {
       "numero": 11,
       "titulo": "Firmas: qué se aprobó y con qué clave",
-      "practica": "Idea: una firma válida une unos bytes con una clave; no dice que el contenido sea correcto ni que la orden siga vigente. Leer en inglés el §4.2.3 de la SP 800-175B del NIST y la primera pregunta de la guía de OWASP sobre evidencia de agentes de terceros. Con ML-DSA de la biblioteca cryptography, firmar órdenes ficticias que una persona le da a un agente y verificarlas contra una lista de claves permitidas guardada aparte. Predecir el resultado de seis casos: intacta, alterada, firmada con otra clave, con la clave pública adjunta al mensaje, firmada para otro uso (el parámetro context) y una orden válida repetida. Explicar por qué quien verifica una firma no puede fabricarla y con un MAC sí. Se apoya en las clases 3 y 4."
+      "practica": "Idea: una firma válida une unos bytes con una clave; no dice que el contenido sea correcto ni que la orden siga vigente. Leer en inglés el §4.2.3 de la SP 800-175B del NIST y la primera pregunta de la guía de OWASP sobre evidencia de agentes de terceros. Con ML-DSA de la biblioteca cryptography, firmar órdenes ficticias que una persona le da a un agente y verificarlas contra una lista de claves permitidas guardada aparte. Predecir el resultado de seis casos: intacta, alterada, firmada con otra clave, con la clave pública adjunta al mensaje, firmada para otro uso (el parámetro context) y una orden válida repetida. Explicar por qué quien verifica una firma no puede fabricarla y con un MAC sí. Se apoya en las clases 3 y 4.",
+      "carpeta": "11-firmas"
     },
     {
       "numero": 12,

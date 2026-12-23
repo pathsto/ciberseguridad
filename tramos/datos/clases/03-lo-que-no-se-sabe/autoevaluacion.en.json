@@ -1,0 +1,55 @@
+{
+  "original": "e70791e62d10",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A building stores the date of each elevator’s last inspection, `revision`, in the `ascensores` table. `SELECT id FROM ascensores WHERE revision < '2026-01-01';` brings nothing. The report says: “All of them were inspected this year.” Which query brings the elevators that could disprove it?",
+      "opciones": [
+        "`SELECT id FROM ascensores WHERE revision = NULL;`",
+        "`SELECT id FROM ascensores WHERE revision IS NULL;`",
+        "`SELECT id FROM ascensores WHERE NOT (revision < '2026-01-01');`"
+      ],
+      "explicacion": "The second. An elevator with no date doesn’t come out in the report’s query, and it is exactly the one nobody can assure was inspected. The first asks the same thing in a way that never brings anything. The third brings the ones that do have a date from this year: they are the ones that support the report. Besides, an elevator with no date doesn’t come out there either, because negating something unknown gives unknown."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A museum reviews its display cases with `WHERE cerrada = 'no' OR sala = 'archivo'` (closed is “no,” or the room is the archive). There are four:\n\n| Case | `cerrada` | `sala` |\n| --- | --- | --- |\n| P | NULL | archivo |\n| Q | NULL | patio |\n| R | sí | patio |\n| S | no | patio |\n\nWhich ones come out?",
+      "opciones": [
+        "Only S",
+        "P, Q and S",
+        "P and S"
+      ],
+      "explicacion": "P and S. S has the first part true. In P the first is unknown, but the second is true, and a true decides the `OR`. In Q what is left is unknown `OR` false: it depends on the missing data and it doesn’t come out. In R both are false. Whoever chooses only S discards every row that has a NULL. Whoever adds Q treats “it is not known whether it is closed” as “it is open.” If the museum also wants to review Q, it has to ask for it: `OR cerrada IS NULL`."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A company looks for the accounts that are still current with `SELECT usuario FROM cuentas WHERE usuario NOT IN (SELECT usuario FROM bajas);` (`usuario` is the user, `cuentas` the accounts and `bajas` the people who left). It worked for months. Today it brings nothing. You know that `ana` works there, has an account and is not in `bajas`. What may have happened?",
+      "opciones": [
+        "Someone entered a row in `bajas` without filling in the user",
+        "All the accounts are in `bajas`, so there is no current one left",
+        "Someone emptied `bajas`, and there is nothing to compare each account with"
+      ],
+      "explicacion": "One row of `bajas` with the user as NULL is enough: from that moment, for `ana` the condition gives unknown and the account stops coming out. The second option would explain an empty result, but what you know about `ana` contradicts it. The third would give the opposite: `ana` is not in an empty list, so it would come out, and so would the others. Nobody touched the query: a piece of data changed. You check it with `SELECT * FROM bajas WHERE usuario IS NULL;` and correct it by taking the NULLs out of the inner list."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a loans table, `autorizo <> 'Marta'` (authorized by) used to bring 8 rows, and in another 5 the column was NULL. So that nothing is left unfilled, someone writes the text “desconocido” (unknown) in those 5. What does the same query bring now?",
+      "opciones": [
+        "8 rows: “desconocido” is not a person and the database doesn’t count it",
+        "13 rows: “desconocido” is a text different from “Marta”",
+        "None: there is now an unknown value in the comparison"
+      ],
+      "explicacion": "It brings 13. For the database, “desconocido” is a text like any other, and it is different from “Marta.” Whoever reads “someone else authorized 13” is wrong about 5. The first option assumes the database understands the word. The third confuses the text with the unknown value of the logic, which is NULL. Writing a text instead of NULL is not forbidden, and sometimes the data already comes that way, but each query has to remember to exclude it. And the sum of the groups would still give the total: that control doesn’t see it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A script goes through a server with an ordinary account and stores each file in a table. The `abierto` (open) column says “sí” if anyone can write the file, “no” if not, and is left as NULL if the script couldn’t look at it. `WHERE abierto = 'sí'` brings nothing. There are 40 rows as NULL: they are in a folder where that account doesn’t have the `x` permission. What do you put in the report about those 40?",
+      "opciones": [
+        "That they are protected: if that account can’t enter the folder, the others can’t either",
+        "That they are open: if the script couldn’t look at them, it’s best to count them as a problem",
+        "That it is not known: the script didn’t read their permissions, and another account has to look"
+      ],
+      "explicacion": "It is not known. As in class 9 of Architecture, without the `x` on the folder you can’t reach the files inside it, and the script read nothing about them. NULL is the right way to store it. The first option goes from one account to all of them: the owner or someone in the group may have that `x`. The second is prudent as a priority, but it writes down a finding nobody saw. It is run again with an account that can enter, and until then the report says how many were left unlooked at."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A community plant nursery has a table with its 30 volunteers and a `capacitacion` (training) column, which says “hecha” (done), “pendiente” (pending) or NULL. To use the wood chipper you need to have the training done. You are asked for two lists: who can use it and who has to be called. Write the condition for each one, what you do with the NULLs and why, which control count you do and which error that count wouldn’t detect.",
+      "respuesta_modelo": "They can use it: `capacitacion = 'hecha'`. The NULLs stay out, because it is not on record that they did it and the machine is dangerous. To call: `capacitacion <> 'hecha' OR capacitacion IS NULL`. The NULLs go in, because it has to be found out. Control: the two lists have to add up to 30. It doesn’t detect a misclassified row, for example “Hecha” with a capital letter, which would fall among the ones to call, or that someone wrote down “hecha” without it being true.",
+      "explicacion": "What is assessed is that the same NULL is treated differently in each list, because of what is going to be done with it. In the first, the harm of being wrong is that someone uses the machine without knowing how. In the second, that nobody calls them. Whoever uses only `capacitacion <> 'hecha'` for the second loses the ones with no data, and the sum shows it: it gives less than 30. Splitting into three lists, with the NULLs apart, is valid too: there the sum is of three. If you wrote `NOT (capacitacion = 'hecha')`, you have the same problem: negating doesn’t bring what is unknown."
+    }
+  }
+}

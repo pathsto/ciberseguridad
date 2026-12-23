@@ -1,0 +1,32 @@
+{
+  "original": "3ec7046c64d8",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A site has a table `turnos` (shifts) with three columns: person, post and night. Each row is read as “___ was assigned to post ___ on the night of ___”. One row says: Lía, gate, May 3. What does it state?",
+      "opciones": [
+        "That Lía was due at the gate that night",
+        "That Lía was at the gate that night",
+        "That Lía is always due at the gate"
+      ],
+      "explicacion": "That she was due there. The table’s sentence talks about an assignment. The second option is the most likely mistake: it changes “was assigned to” into “was at”, and Lía may not have turned up. To know that you’d need another table, with who showed up. The third gets a rule out of a single row. Before using a piece of data, go back to the sentence with blanks."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A building has floors 1 to 9. In its database, the column was declared as `piso INTEGER NOT NULL` (floor), in a `STRICT` table and with no other condition. Someone loads a row with floor 40. What happens?",
+      "opciones": [
+        "It’s rejected: 40 is outside the column’s domain",
+        "It gets in: 40 is an integer, and that’s all that was asked for",
+        "It gets in, but the database changes it to 9, the highest floor"
+      ],
+      "explicacion": "It gets in. `INTEGER` and `STRICT` ask for an integer, and 40 is one. That floors go from 1 to 9 is the domain, and nobody told the database. The first option confuses what you know with what the database knows: it’s the mistake worth getting rid of today. The third makes up a correction: none was asked for."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A program loads a file with 50 different rows into a table with no key. By mistake, it’s run twice. What’s left in the table?",
+      "opciones": [
+        "50 rows: identical ones are stored only once",
+        "50 rows and 50 messages: the database rejects the second load",
+        "100 rows: each one is there twice"
+      ],
+      "explicacion": "100 rows. Without a key, the database has no way to decide that a row was already there, and it accepts the second load without a word. The other two options give the database a rule that nobody wrote. The problem appears later, when someone counts or adds up. For it to reject the second load you have to tell it what distinguishes one row from another."
+    }
+  }
+}

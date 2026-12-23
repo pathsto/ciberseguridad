@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una tabla `turnos` se carga por orden de llegada. Tiene 50 000 filas, `id` es su clave primaria y no hay ningún índice. Alguien pide `WHERE paciente = 'R-118'`. Hay tres turnos de ese paciente, y los tres están entre las primeras cien filas. ¿Cuánto lee SQLite?",
+      "tipo": "opcion",
+      "opciones": [
+        "Unas cien filas: cuando encontró los tres turnos ya no necesita seguir",
+        "Las 50 000: nada le dice que después de la tercera no haya otra",
+        "Tres filas: la clave primaria le permite ir directo a cada turno"
+      ],
+      "correcta": 1,
+      "explicacion": "Las 50 000. Que los tres turnos estén al principio lo sabés vos, no la base. Sin una lista ordenada por paciente, la única forma de asegurar que no hay un cuarto es llegar al final. La primera opción es el error más común: supone que SQLite sabe cuántos hay. La clave primaria ordena por `id`, y la condición es sobre otra columna: ese orden no ayuda."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Sobre esa tabla `turnos`, que sigue sin índices, pedís el plan de `SELECT paciente FROM turnos WHERE id = 31200`. ¿Qué esperás?",
+      "tipo": "opcion",
+      "opciones": [
+        "SEARCH, porque la tabla ya está ordenada por esa columna",
+        "SCAN, porque todavía nadie creó un índice en esa tabla",
+        "SCAN, porque la columna que se pide es `paciente` y no `id`"
+      ],
+      "correcta": 0,
+      "explicacion": "SEARCH. Una tabla con `INTEGER PRIMARY KEY` se guarda en orden de ese número, y en algo ordenado se puede ir al lugar. No todo SEARCH necesita un índice creado aparte. La tercera opción mira la columna equivocada: lo que decide cómo se llega es la condición, el `WHERE`, no lo que se muestra."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Creás un índice sobre `turnos (paciente)`, y el plan de la búsqueda por paciente pasa de SCAN a SEARCH. ¿Qué te dice ese cambio, por sí solo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la consulta devuelve ahora menos filas que antes",
+        "Que la consulta tarda ahora la mitad, o menos, que antes",
+        "Que SQLite va a ir a una parte en lugar de recorrer todo"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El plan dice **cómo** se busca. No dice cuántas filas salen, que tienen que ser las mismas, ni cuánto tarda. El tiempo hay que medirlo, y depende de qué tan grande sea esa parte: en la tercera lectura vas a ver un SEARCH que no ahorra nada."
+    }
+  ]
+}

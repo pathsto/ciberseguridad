@@ -1,0 +1,32 @@
+{
+  "original": "e2e931426c9c",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A contest receives drawings by email and records a short hash of each one. Ana wants to make a drawing that gives the same hash as Beto’s, which is already recorded. Carla wants to prepare two drawings of her own that give the same hash as each other. Who needs fewer attempts?",
+      "opciones": [
+        "Ana: she already knows the hash she has to reach",
+        "Both the same: each one is looking for a single match",
+        "Carla: any pair that matches will do for her"
+      ],
+      "explicacion": "Carla. Each new drawing she tries is compared with all the ones she already tried, and any match will do. Ana compares each attempt with a single hash. The first option is attractive because having a known target looks like an advantage, and here it’s a restriction. The second counts what is being looked for and not how many comparisons each attempt makes."
+    },
+    "c2-2": {
+      "enunciado": "With a hash truncated to 4 hexadecimal digits, 16 bits, how many attempts does it take on average to find any pair and to match a given hash?",
+      "opciones": [
+        "About 320 for the pair and about 65,536 for the given one",
+        "About 32,768 for the pair and about 65,536 for the given one",
+        "About 5,100 for the pair and about 65,536 for the given one"
+      ],
+      "explicacion": "The pair: 1.25 x 256, about 320. The given one: 65,536, one for each possible hash. 32,768 is half of the possible hashes, and comes from thinking that the first task costs half as much: you don’t divide by two, you take the square root. 5,100 is the result for 24 bits. In the reading, when a digit is added the first task is multiplied by 16 and the second by 4, because 4 is the square root of 16."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A supplier sends a design, the workshop approves it and records its MD5 in a notebook nobody else touches. A month later the supplier delivers a different file, and the MD5 matches the one in the notebook. What is the most likely explanation?",
+      "opciones": [
+        "They prepared two files with the same MD5 from the start",
+        "They later looked for another file that gave the approved MD5",
+        "It’s a coincidence: with use, two files end up matching"
+      ],
+      "explicacion": "They prepared the pair before sending the first one. That’s looking for a collision, and with MD5 it takes seconds. Matching an already recorded hash is the other task: according to RFC 6151, in 2011 it still took an enormous number of attempts. That doesn’t prove it’s impossible, but it makes the first explanation much more likely. Coincidence, with 128 bits, is negligible. Here the list was well kept: what failed was the algorithm."
+    }
+  }
+}

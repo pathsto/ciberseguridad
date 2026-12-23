@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un museo de trenes busca «cuentas con 5 fallos o más» y corre:\n\n```sql\nSELECT cuenta, COUNT(*) AS fallos\nFROM ingresos\nGROUP BY cuenta\nHAVING COUNT(*) >= 5;\n```\n\n`ingresos` guarda todos los intentos, y `resultado` dice `bien` o `falla`. ¿Qué devuelve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las cuentas con 5 intentos o más, hayan fallado o no",
+        "Las cuentas con 5 fallos o más, porque así se llama la columna",
+        "Un error, porque `resultado` no está en el `GROUP BY`"
+      ],
+      "correcta": 0,
+      "explicacion": "Ninguna línea habla de `resultado`: se cuentan todos los intentos. Una persona que entra bien cinco veces por semana sale en la lista. Falta `WHERE resultado = 'falla'`, antes de agrupar. El error más probable es creerle al nombre: `AS fallos` pone un título, no filtra. La tercera opción aplica una regla que no viene al caso: una columna que no se usa en la consulta no tiene que estar en el `GROUP BY`."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una cooperativa eléctrica tiene la tabla `cortes`, una fila por corte, con `fecha`. Son 90 filas, de enero de 2025 a diciembre de 2026. Para saber qué mes fue el peor, alguien agrupa por `strftime('%m', fecha)`. Los doce números suman 90 y marzo tiene 14. ¿Qué le decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien: suman 90, así que marzo fue el mes con esa cantidad de cortes",
+        "Que falta una fila por cada mes sin cortes, y por eso el 14 puede estar mal",
+        "Que el 14 junta dos marzos: para saber qué mes fue, hay que agrupar también por año"
+      ],
+      "correcta": 2,
+      "explicacion": "`%m` es solo el mes. Los dos marzos caen en el mismo grupo y quizá ninguno de los dos fue el peor. El error más probable es la primera opción: que la suma coincida prueba que ninguna fila se perdió ni se repitió, no que los grupos sean los correctos. La segunda describe algo que puede pasar en otros resúmenes; acá salieron los doce meses, y un grupo que faltara no cambiaría el 14."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una panadería une `pedidos`, que tiene 40 filas, con `entregas`, usando `JOIN`. El resultado tiene 40 filas, y `COUNT(DISTINCT pedidos.id)` da 37. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tres pedidos no tienen entrega, y hay tres filas de más de pedidos con más de una",
+        "Nada: entraron 40 filas y salieron 40, así que cada pedido tiene su entrega",
+        "Tres pedidos se repitieron, y como el total es 40 no falta ninguno"
+      ],
+      "correcta": 0,
+      "explicacion": "Quedaron 37 pedidos distintos de 40: faltan tres. Y si 37 pedidos ocupan 40 filas, hay tres filas repetidas. Se compensan justo. El error más probable es la segunda opción, que compara solo la cantidad de filas. La tercera ve la repetición y se olvida de que, si no faltara ninguno, los `id` distintos serían 40. No se sabe cuántos pedidos se repiten: puede ser uno con cuatro entregas o tres con dos cada uno."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un programa corre con la cuenta `registro` y anota cada intento de entrar, bueno o malo, en `accesos.db`. El miércoles, el informe dice 0 fallos desde el lunes. Todos los intentos desde el lunes, buenos y malos, también suman 0, aunque la gente entró a trabajar. `ls -l` muestra `-r--r--r-- 1 registro registro` en `accesos.db`. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que desde el lunes nadie se equivocó: el 0 sale de una consulta bien escrita",
+        "Que probablemente el programa no puede escribir en el archivo: el 0 es de anotaciones, no de fallos",
+        "Que la consulta pierde filas al agrupar: con `COUNT(*)` en lugar de `COUNT(cuenta)` aparecerían"
+      ],
+      "correcta": 1,
+      "explicacion": "Si la gente entró, tendría que haber intentos buenos anotados, y no hay ninguno. Dejó de funcionar el registro, no los fallos. Los permisos dan una causa probable: como en la clase 9 de Arquitectura de computadoras y sistemas operativos, `r--` en el dueño quiere decir que `registro` puede leer el archivo y no escribirlo. Falta comprobarlo, por ejemplo mirando qué errores dejó el programa. El error más probable es la primera opción: leer un 0 como una buena noticia. La tercera busca la causa en el tema de la clase, pero contar todos los intentos ya dio 0. Un resumen solo habla de lo que quedó anotado."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un hospital de muñecas guarda en `arreglos` una fila por muñeca, con `terminado`, que es la fecha en que se terminó o `NULL` si sigue pendiente. ¿Qué cuenta da los pendientes?",
+      "tipo": "opcion",
+      "opciones": [
+        "`COUNT(terminado)`",
+        "`COUNT(DISTINCT terminado)`",
+        "`COUNT(*) - COUNT(terminado)`"
+      ],
+      "correcta": 2,
+      "explicacion": "`COUNT(*)` cuenta todas las muñecas y `COUNT(terminado)`, las que tienen fecha: la resta son las que no la tienen. El error más probable es la primera opción, que da justo lo contrario: las terminadas. La segunda cuenta en cuántos días distintos se terminó algún arreglo. Los pendientes también se pueden contar con `WHERE terminado IS NULL`: conviene hacerlo de las dos maneras y ver que coincidan."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un cuartel de bomberos voluntarios tiene dos tablas. `salidas` tiene una fila por salida del camión: la 1 fue de 12 km; la 2, de 8; la 3, de 30; la 4, de 8. `dotacion` tiene una fila por persona que fue en cada salida: tres en la 1, cuatro en la 2 y dos en la 4. En la 3 nadie anotó quién fue. Para calcular el combustible, alguien suma los kilómetros así:\n\n```sql\nSELECT SUM(km)\nFROM salidas\nJOIN dotacion ON dotacion.salida = salidas.id;\n```\n\nSin computadora: decí qué representa una fila después de unir, cuántas quedan, qué total da y cuál es el correcto. Separá lo que sobra de lo que falta. Después, alguien propone cambiar a `LEFT JOIN` y `SUM(DISTINCT km)`: ¿lo arregla? Terminá con la consulta que usarías y cómo la comprobarías.",
+      "respuesta_modelo": "Después de unir, una fila es una persona en una salida. Quedan 3 + 4 + 0 + 2 = 9. El total da 12 × 3 + 8 × 4 + 8 × 2 = 36 + 32 + 16 = 84 km. El correcto es 12 + 8 + 30 + 8 = 58. Sobran 24 km de la salida 1, 24 de la 2 y 8 de la 4: 56 de más. Faltan los 30 de la salida 3. 58 + 56 − 30 = 84. La propuesta no lo arregla: con `LEFT JOIN` vuelve la salida 3, pero `SUM(DISTINCT km)` suma los valores distintos, 12, 8 y 30, y da 50. Las salidas 2 y 4 fueron de 8 km cada una y quedan como una sola. Usaría `SELECT COUNT(*), SUM(km) FROM salidas;`, sin unir, porque los kilómetros son de la salida y `dotacion` no hace falta. Comprobaría que cuente 4 salidas y sume 58, y lo compararía con lo que marca el cuentakilómetros del camión. Si el cuentakilómetros marca más, puede haber salidas sin anotar, y eso no lo ve ninguna consulta.",
+      "explicacion": "La pregunta que ordena todo es qué es una fila. Los kilómetros son un dato de la salida; al unir, se copian una vez por persona y ninguna si no hay nadie. El error más común es explicar solo lo que sobra: 84 es más que 58, y eso tapa que faltan 30 km. El segundo es confiar en `DISTINCT`, que compara valores y no salidas. No hace falta que tu consulta sea igual: sirve cualquiera que sume los kilómetros una vez por salida y que compares con un total que no salga de la unión."
+    }
+  ]
+}

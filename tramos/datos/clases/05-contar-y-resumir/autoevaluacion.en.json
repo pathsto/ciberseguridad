@@ -1,0 +1,55 @@
+{
+  "original": "14516859d88b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A train museum is looking for “accounts with 5 failures or more” and runs:\n\n```sql\nSELECT cuenta, COUNT(*) AS fallos\nFROM ingresos\nGROUP BY cuenta\nHAVING COUNT(*) >= 5;\n```\n\n`ingresos` keeps all the attempts to get in, `cuenta` is the account and `resultado` says `bien` (fine) or `falla` (failure). `fallos` means failures. What does it return?",
+      "opciones": [
+        "The accounts with 5 attempts or more, whether or not they failed",
+        "The accounts with 5 failures or more, because that’s what the column is called",
+        "An error, because `resultado` isn’t in the `GROUP BY`"
+      ],
+      "explicacion": "No line mentions `resultado`: all the attempts are counted. A person who gets in fine five times a week is on the list. It’s missing `WHERE resultado = 'falla'`, before grouping. The most likely mistake is believing the name: `AS fallos` adds a title, it doesn’t filter. The third option applies a rule that doesn’t come into it: a column that isn’t used in the query doesn’t have to be in the `GROUP BY`."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An electricity cooperative has the `cortes` (outages) table, one row per outage, with `fecha` (date). There are 90 rows, from January 2025 to December 2026. To find out which month was the worst, someone groups by `strftime('%m', fecha)`. The twelve numbers add up to 90 and March has 14. What do you tell them?",
+      "opciones": [
+        "That it’s right: they add up to 90, so March was the month with that number of outages",
+        "That a row is missing for each month with no outages, and that’s why the 14 may be wrong",
+        "That the 14 puts two Marches together: to know which month it was, you also have to group by year"
+      ],
+      "explicacion": "`%m` is only the month. Both Marches land in the same group, and perhaps neither of them was the worst. The most likely mistake is the first option: a matching sum proves that no row was lost or repeated, not that the groups are the right ones. The second describes something that can happen in other summaries; here all twelve months came out, and a missing group wouldn’t change the 14."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A bakery joins `pedidos` (orders), which has 40 rows, with `entregas` (deliveries), using `JOIN`. The result has 40 rows, and `COUNT(DISTINCT pedidos.id)` gives 37. What happened?",
+      "opciones": [
+        "Three orders have no delivery, and there are three extra rows from orders with more than one",
+        "Nothing: 40 rows went in and 40 came out, so each order has its delivery",
+        "Three orders were repeated, and since the total is 40 none is missing"
+      ],
+      "explicacion": "There are 37 distinct orders left out of 40: three are missing. And if 37 orders take up 40 rows, there are three repeated rows. They cancel out exactly. The most likely mistake is the second option, which compares only the number of rows. The third sees the repetition and forgets that, if none were missing, there would be 40 distinct `id`s. We don’t know how many orders are repeated: it may be one with four deliveries or three with two each."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A program runs under the `registro` account and writes down each attempt to get in, good or bad, in `accesos.db`. On Wednesday, the report says 0 failures since Monday. All the attempts since Monday, good and bad, also add up to 0, although people came in to work. `ls -l` shows `-r--r--r-- 1 registro registro` for `accesos.db`. What do you conclude?",
+      "opciones": [
+        "That since Monday nobody has made a mistake: the 0 comes from a well-written query",
+        "That the program probably can’t write to the file: the 0 is the number of entries, not of failures",
+        "That the query loses rows when grouping: with `COUNT(*)` instead of `COUNT(cuenta)` they’d appear"
+      ],
+      "explicacion": "If people got in, there should be good attempts written down, and there are none. What stopped is the logging, not the failures. The permissions give a probable cause: as in class 9 of Computer architecture and operating systems, `r--` for the owner means that `registro` can read the file and not write to it. It still has to be checked, for example by looking at what errors the program left. The most likely mistake is the first option: reading a 0 as good news. The third looks for the cause in the topic of the class, but counting all the attempts already gave 0. A summary only talks about what was written down."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A dolls’ hospital keeps one row per doll in `arreglos` (repairs), with `terminado` (finished), which is the date it was finished or `NULL` if it’s still pending. Which count gives the pending ones?",
+      "opciones": [
+        "`COUNT(terminado)`",
+        "`COUNT(DISTINCT terminado)`",
+        "`COUNT(*) - COUNT(terminado)`"
+      ],
+      "explicacion": "`COUNT(*)` counts all the dolls and `COUNT(terminado)`, the ones that have a date: the subtraction is the ones that don’t. The most likely mistake is the first option, which gives exactly the opposite: the finished ones. The second counts on how many different days a repair was finished. The pending ones can also be counted with `WHERE terminado IS NULL`: it’s worth doing it both ways and seeing that they match."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A volunteer fire station has two tables. `salidas` (trips) has one row per trip of the fire engine: trip 1 was 12 km; trip 2, 8; trip 3, 30; trip 4, 8. `dotacion` (crew) has one row per person who went on each trip: three on trip 1, four on trip 2 and two on trip 4. On trip 3 nobody wrote down who went. To work out the fuel, someone adds up the kilometers like this:\n\n```sql\nSELECT SUM(km)\nFROM salidas\nJOIN dotacion ON dotacion.salida = salidas.id;\n```\n\nWithout a computer: say what one row stands for after joining, how many are left, what total it gives and which is the right one. Separate what’s extra from what’s missing. Then someone proposes changing to `LEFT JOIN` and `SUM(DISTINCT km)`: does that fix it? Finish with the query you’d use and how you’d check it.",
+      "respuesta_modelo": "After joining, one row is one person on one trip. 3 + 4 + 0 + 2 = 9 are left. The total is 12 × 3 + 8 × 4 + 8 × 2 = 36 + 32 + 16 = 84 km. The right one is 12 + 8 + 30 + 8 = 58. There are 24 extra km from trip 1, 24 from trip 2 and 8 from trip 4: 56 too many. The 30 from trip 3 are missing. 58 + 56 − 30 = 84. The proposal doesn’t fix it: with `LEFT JOIN` trip 3 comes back, but `SUM(DISTINCT km)` adds up the distinct values, 12, 8 and 30, and gives 50. Trips 2 and 4 were 8 km each and end up as a single one. I’d use `SELECT COUNT(*), SUM(km) FROM salidas;`, without joining, because the kilometers belong to the trip and `dotacion` isn’t needed. I’d check that it counts 4 trips and adds up to 58, and I’d compare it with what the engine’s odometer shows. If the odometer shows more, there may be trips nobody logged, and no query can see that.",
+      "explicacion": "The question that puts everything in order is what one row is. The kilometers are a fact about the trip; when you join, they’re copied once per person and not at all if there’s nobody. The most common mistake is to explain only what’s extra: 84 is more than 58, and that hides the fact that 30 km are missing. The second is to trust `DISTINCT`, which compares values and not trips. Your query doesn’t have to be the same: any one works if it adds the kilometers once per trip and you compare it with a total that doesn’t come from the join."
+    }
+  }
+}

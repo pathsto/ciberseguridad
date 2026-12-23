@@ -1,0 +1,55 @@
+{
+  "original": "fe2763793064",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A company keeps its accesses in a spreadsheet with one row per person and per system: person, system, level and who is responsible for the system. The person responsible for the file system changes, and it has nine rows. Eight are corrected. Weeks later, an access request reaches the person who used to be responsible. What change keeps it from happening again?",
+      "opciones": [
+        "Storing the person responsible only once per person, because they’re a person too",
+        "Finding the ninth row and correcting it, and checking that all nine say the same",
+        "Storing the person responsible only once per system, and taking them out of the access rows"
+      ],
+      "explicacion": "Once per system: `system → person responsible`. That way the change touches one row and can’t be left half done. Correcting the ninth fixes this case and leaves the same trap for the next change. Storing it per person confuses the value with what determines it: if I know which person is asking for access, I don’t know who is responsible, because that depends on the system they want to get into."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A systems team writes down each incident with the affected system and who was on call. In another table it has the current on-call person for each system. Today, in every incident, the two names match. Someone proposes deleting the column from the incident: “it’s the same fact in two places.” What do you answer?",
+      "opciones": [
+        "That it’s better to keep it: who handled that incident doesn’t change when the on-call person changes",
+        "That they’re right: the system determines who is on call, and joining the two tables gets it back",
+        "That it’s better to keep it and update it each time the on-call person changes, so they stay the same"
+      ],
+      "explicacion": "They’re two different facts that have the same value today. The one in the systems table changes with the next handover; the one in the incident can’t change, because it already happened. If it’s deleted, after a handover the join says that someone who wasn’t there handled it. The second option applies the rule well to the wrong fact: the system determines who is on call now, not who was that day. The third keeps the column and destroys what it stored."
+    },
+    "final-3": {
+      "enunciado": "A spreadsheet has 40 rows, none repeated. It’s split, joined again, and the join also gives 40. The query planilla `EXCEPT` unida returns 2 rows. What can you say?",
+      "opciones": [
+        "That they’re the same rows: the count matches, and those 2 are a difference in order",
+        "That 2 rows of the spreadsheet are missing, and in their place there are 2 others that are false or repeated",
+        "That the queries contradict each other: if 2 are missing, the join should give 38"
+      ],
+      "explicacion": "2 are missing and there are 2 others in their place. The join contains 38 rows of the spreadsheet and gets to 40 with something else: rows that weren’t there or copies of ones that were. To tell them apart, look at unida `EXCEPT` planilla: if it returns rows, there are false ones; if it returns nothing, there are repeated ones. The third option assumes that a join can only lose rows. The first asks the count for something it can’t give, and the order doesn’t change what `EXCEPT` returns."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A cultural center split its booking spreadsheet into `salas(sala, piso)`, the rooms with their floor, and `reservas(sala, dia, persona)`, the bookings with room, day and person. It compared, and got the same rows. That same day it adds a new room, with no bookings. Now the join with `JOIN` doesn’t show it. What happened?",
+      "opciones": [
+        "A fact was lost: the previous design wouldn’t have shown it either, so it has to be split again",
+        "A test booking is missing for that room, so that the join finds it and the count matches",
+        "Nothing was lost: it’s in `salas`, and that join shows bookings, not rooms"
+      ],
+      "explicacion": "The room is stored in `salas`. The join has one row per booking, and there isn’t any. In the wide spreadsheet it couldn’t even be entered: now it can, and that’s an advantage of the design. A made-up booking would make the room appear and would add a false fact. The comparison with the spreadsheet is done before entering new data: afterwards, the two sides are no longer about the same thing. To list the free rooms too, you start from `salas` and use `LEFT JOIN`."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A company that maintains elevators keeps this spreadsheet, with one row per visit: (`ascensor`, `fecha`, `edificio`, `direccion`, `tecnico`, `matricula`, `resultado`), that is, elevator, date, building, address, technician, license number and result. The rules: an elevator gets at most one visit per day; each elevator is in one building and doesn’t move; each building has one address; a single technician goes to each visit; each technician has one license number. In the six months loaded, the same technician always went to each elevator. Without help: write the key and what determines each column, the tables with their keys, how you would join them and how you would check that nothing was lost. Someone proposes storing the technician in the elevators table: answer what evidence they have and what they’re missing.",
+      "respuesta_modelo": "The key is `ascensor, fecha`. `ascensor → edificio`, `edificio → direccion`, `ascensor, fecha → tecnico`, `tecnico → matricula` and `ascensor, fecha → resultado`. The tables: `edificios(edificio, direccion)`, with key `edificio`; `ascensores(ascensor, edificio)`, with key `ascensor`; `tecnicos(tecnico, matricula)`, with key `tecnico`; and `visitas(ascensor, fecha, tecnico, resultado)`, with key `ascensor, fecha`. I start from `visitas` and join `ascensores` by `ascensor`, `edificios` by `edificio` and `tecnicos` by `tecnico`: at each step, what is shared is the key of the table I add. I check that the two counts are equal and that the two queries with `EXCEPT` return nothing. Whoever proposes storing the technician in `ascensores` has six months of coincidences, and today’s comparison would turn out fine. They’re missing a rule: the one there is says one technician per visit, not per elevator. With the first substitute, they couldn’t write down who went without also changing the old visits. I would change my mind if the company assigned a fixed technician to each elevator by rule.",
+      "explicacion": "There are two paths and it’s best not to mix them. The building depends on a part of the key, and the address, on the building. The technician depends on the whole key, and the license number, on the technician: that’s why the license number goes, but the technician stays in `visitas`. The most common mistake is sending the license number to `ascensores` or leaving it in `visitas` because “it depends on the visit”: it does, but through the technician. The other is believing the six-month coincidence. If you put the technician in `ascensores`, go back to the question: does a rule say so, or do the rows up to today say so?"
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A club split its spreadsheet: each site’s contact is now in a single row of `sitios`. Someone without authorization gets in and changes it to another name. Every walk at that site shows the false contact. Which conclusion is correct?",
+      "opciones": [
+        "Integrity was affected: the design keeps the fact from contradicting itself, not someone from changing it",
+        "Availability was affected: the true contact is no longer there for whoever needs it",
+        "The new design is worse: before there were several copies, and the others were still reliable"
+      ],
+      "explicacion": "Integrity. As in class 1 of Introduction to security, it means preventing changes without authorization, and here there was one. Splitting the spreadsheet removes one source of errors, the copies that contradict each other, and doesn’t decide who can write: that is controlled separately. The second option confuses a false fact with a system that doesn’t respond: the table answers, and answers wrong. The third takes repetition for a defense, but two different copies don’t say which one is good, and nobody had put them there to compare them."
+    }
+  }
+}

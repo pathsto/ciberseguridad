@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un taller de bicicletas anotó 300 reparaciones, cada una con el cliente y el día. En ninguna se repite la combinación de cliente y día. ¿Alcanza con eso para que esa combinación identifique cada reparación, también las que vengan?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: en 300 reparaciones habría aparecido alguna repetida",
+        "No: falta saber si alguien puede dejar dos bicicletas el mismo día",
+        "No: para identificar hace falta un número, y no un nombre con una fecha"
+      ],
+      "correcta": 1,
+      "explicacion": "No alcanza. Las 300 filas dicen que hasta ahora no pasó. Para las que vengan hace falta una regla del taller: si un cliente puede dejar dos bicicletas el mismo día, la segunda se rechazaría y sería verdadera. La primera opción toma muchos casos a favor como una prueba, y es la más tentadora: 300 parecen muchos, pero una sola familia con dos bicicletas la desmiente. La tercera acierta el «no» por otra razón: una clave puede ser de texto y de varias columnas."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un gimnasio, cada casillero se asigna a una sola persona a la vez, y una persona puede tener dos. La tabla guarda las asignaciones vigentes, con dos columnas: casillero y persona. ¿Qué clave hace que la base frene una segunda persona en el mismo casillero?",
+      "tipo": "opcion",
+      "opciones": [
+        "`casillero`",
+        "`persona`",
+        "(casillero, persona)"
+      ],
+      "correcta": 0,
+      "explicacion": "`casillero`. La regla dice «no puede haber dos filas con el mismo casillero», y esa es la clave. Con (casillero, persona), «12, Ada» y «12, Leo» son combinaciones distintas y entran las dos: es la opción que parece más completa y es la que deja pasar justo lo prohibido. Con `persona` se rechazaría el segundo casillero de alguien, que está permitido."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un agente registra un pedido con el número 87. No le llega la confirmación, así que lo registra otra vez, y el programa le da el número 88. La clave de la tabla es `número`. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un pedido: la base ve que el contenido es igual y rechaza el segundo",
+        "Un pedido: el 88 reemplaza al 87, porque es el intento más nuevo",
+        "Dos pedidos: los números son distintos, y es lo único que compara la clave"
+      ],
+      "correcta": 2,
+      "explicacion": "Dos. La clave mira solo sus columnas, y 87 no es 88. La primera opción espera que la base compare el contenido: no lo hace si nadie se lo pide. La segunda supone un reemplazo que nadie pidió. Para que el reintento se note, los dos intentos tendrían que llevar el mismo identificador, decidido antes del primero. No es un problema de los agentes: pasa igual con una persona que aprieta dos veces un botón."
+    }
+  ]
+}

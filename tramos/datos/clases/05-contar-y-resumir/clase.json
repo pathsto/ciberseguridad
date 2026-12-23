@@ -1,0 +1,154 @@
+{
+  "id": "datos/05",
+  "titulo": "Contar y resumir por grupos",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Seguir un contador adentro de un bucle, como en la clase 12 de Resolución de problemas y programación.",
+    "Contar los elementos de una unión de conjuntos sin repetir los que están en los dos, como en la clase 4 de Lógica y matemática discreta. Lo que hace falta de SQL se recuerda en las lecturas.",
+    "Abrir una terminal, moverte a una carpeta y correr un programa corto en Python, como en la clase 11 de Arquitectura de computadoras y sistemas operativos."
+  ],
+  "entender": [
+    "Por qué un total puede cambiar al unir dos tablas, y por qué que no cambie tampoco prueba que esté bien.",
+    "Qué pregunta contesta cada forma de contar, y qué filas deja afuera sin avisar."
+  ],
+  "construir": {
+    "que": "Seis consultas que resumen un registro ficticio de intentos de acceso y el de una puerta con tarjeta, contrastadas con una cuenta a mano, y un dictamen sobre un informe ajeno cuyos totales coinciden.",
+    "comprobar": "Contá los fallos en papel antes de escribir SQL y compará cada resumen con el total de filas de origen. El programa del laboratorio repite la comparación con otros datos. Si sumás después de unir las dos tablas, `tobias` te da 10 fallos y tuvo 5."
+  },
+  "objetivos": [
+    "Decir qué representa una fila antes y después de un `GROUP BY` o de una unión.",
+    "Resumir un registro por cuenta y por hora, y comprobar el resumen contra el total de filas de origen.",
+    "Decidir si una condición va en `WHERE` o en `HAVING`, y si hay que contar filas, datos presentes o valores distintos.",
+    "Explicar, fila por fila, por qué un total cambió o quedó igual después de unir dos tablas."
+  ],
+  "minutos": 267,
+  "bibliografia": [
+    {
+      "ref": "swc-resumen",
+      "grupo": "base",
+      "para_que": "En inglés. Se lee en la parte 1 de la práctica, hasta el desafío «Averaging with NULL». De ahí sale el orden de la primera lectura. No explica `HAVING`."
+    },
+    {
+      "ref": "sqlite-agregados",
+      "grupo": "base",
+      "para_que": "En inglés. §3, entradas `count` y `sum`: qué cuenta cada forma. El final del §1 dice qué hace `DISTINCT` antes de sumar."
+    },
+    {
+      "ref": "pg-resumen",
+      "grupo": "base",
+      "para_que": "En inglés. El párrafo que compara `WHERE` con `HAVING`. Es de otro motor, y la explicación vale también para SQLite."
+    },
+    {
+      "ref": "sqlite-rarezas",
+      "grupo": "base",
+      "para_que": "En inglés. §6: por qué SQLite acepta una columna sin agrupar que la mayoría de los otros motores rechaza."
+    },
+    {
+      "ref": "sqlite-select",
+      "grupo": "base",
+      "para_que": "En inglés. §2.1 para `JOIN` y `LEFT JOIN`, y §2.4 para el orden en que se filtra, se agrupa y se descartan grupos."
+    },
+    {
+      "ref": "sqlite-fechas",
+      "grupo": "base",
+      "para_que": "En inglés. La tabla de letras de `strftime`, para agrupar por hora."
+    },
+    {
+      "ref": "sqlite-consola",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cómo cambiar la forma en que la consola muestra los resultados y guardarlos en un archivo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Catorce o veinte (8 min)",
+      "texto": "Caso ficticio. Un taller que restaura relojes de torre guarda un registro de los intentos de entrar a su sistema. Cada cuenta puede abrir una o más áreas: planos, clientes, repuestos. El encargado pide un informe de los intentos fallidos de esta semana. Irene le lleva uno que dice «14 fallos». Tobías le lleva otro, separado por área, que dice «planos 7, clientes 2, repuestos 11: 20 fallos». Los dos usaron el mismo registro y los mismos días, y ninguno inventó nada. ¿Alguno de los dos números tiene que estar mal? ¿Cómo pudieron salir 20 de los mismos datos? ¿Qué le preguntarías a cada persona antes de elegir un número? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "De filas sueltas a grupos (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué es cada fila del resumen (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué filas entran en la cuenta (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Antes, después o ninguna (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El total que creció (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué se repite y qué se pierde (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/05-contar-y-resumir",
+      "verifica": "labs/05-contar-y-resumir/check.sh",
+      "titulo": "Los fallos de acceso, contados (150 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, completá primero «acá, una fila es…». Si habla de contar, preguntate qué filas quedan afuera. Si habla de valores distintos, buscá dos visitas que se parezcan.",
+      "titulo": "Las notas de Delfina (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

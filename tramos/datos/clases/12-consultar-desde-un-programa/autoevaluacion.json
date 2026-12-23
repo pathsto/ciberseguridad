@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un programa quiere traer los pedidos 4, 7 y 9. Usa `SELECT id FROM pedidos WHERE id IN (?)` y pasa `(\"4,7,9\",)`. Los tres pedidos existen. ¿Qué devuelve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los tres pedidos: la base separa los números por las comas",
+        "Una lista vacía: compara cada `id` con un solo texto, `4,7,9`",
+        "Un error: se pasaron tres valores y hay un solo marcador"
+      ],
+      "correcta": 1,
+      "explicacion": "Una lista vacía. Un `?` es un valor, y acá ese valor es el texto `4,7,9` completo. Ningún `id` es igual a eso. La primera opción espera que la base lea la coma como parte de la consulta, que es justo lo que un parámetro evita. La tercera cuenta mal: la tupla tiene un solo elemento. Para tres números hacen falta tres marcadores, `IN (?, ?, ?)`, y una tupla con los tres."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Dentro de un `with con`, un programa guarda una inscripción y descuenta un cupo; las dos escrituras salen bien. En la última línea del bloque arma el comprobante y ahí falla con `KeyError`, un error de Python que no tiene que ver con la base. Nadie lo atrapa. ¿Qué queda guardado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: la excepción salió del bloque, y da igual qué la causó",
+        "La inscripción y el cupo: la base ya había aceptado los dos",
+        "La inscripción y el cupo: `with con` solo mira errores de la base"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. `with con` deshace si del bloque sale **cualquier** excepción. Que la base haya aceptado las dos escrituras no las guarda: eso lo hace el `COMMIT`, que llega al final del bloque. Las otras dos opciones buscan la causa en la base. La pregunta que decide es si la excepción cruzó el borde. Si el comprobante no tiene que anular la inscripción, se arma después del bloque."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un programa registra una donación con `con.execute(...)`. Enseguida la busca con la misma conexión y la encuentra. Termina con `con.close()`. Al rato, otro programa no la encuentra. No hubo ningún error. ¿Qué es lo más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el otro programa tenga la conexión en modo de solo lectura",
+        "Que la búsqueda del primero se haya hecho sin un parámetro",
+        "Que el primero nunca haya guardado: falta el `COMMIT`"
+      ],
+      "correcta": 2,
+      "explicacion": "Que falte guardar. El módulo abre la transacción antes del `INSERT`, y la conexión que escribió ve sus propios cambios aunque estén pendientes. Al cerrar sin `COMMIT`, se pierden. Una conexión de solo lectura ve lo mismo que otra: solo no puede cambiar. Usar o no un parámetro no afecta qué se guarda. Por eso, para comprobar una escritura, se mira desde **otra** conexión."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un servidor Linux, el archivo `museo.db` es de `encargada` y tiene permisos `-rw-rw-rw-`. Un agente corre con el usuario `agente` y usa una función que abre la base con `mode=ro`. También puede escribir y correr sus propios scripts en ese servidor. ¿Qué le impide a uno de esos scripts cambiar la base?",
+      "tipo": "opcion",
+      "opciones": [
+        "El modo de solo lectura, que queda puesto en el archivo",
+        "Nada de lo que se describe: los permisos dejan escribir a cualquiera",
+        "Que el archivo es de otra persona, y solo ella puede escribirlo"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. `mode=ro` vale para la conexión que lo pidió, no para el archivo: un script propio puede abrirlo en modo común. Y los permisos lo dejan. Como en la clase 9 de Arquitectura, el tercer grupo de `rw-` es el de todos los demás usuarios, así que ser de otra persona no alcanza. Haría falta sacarle a `agente` el permiso de escritura sobre el archivo y la carpeta, o que no pueda correr scripts ahí."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club de ajedrez inscribe gente en torneos. `torneos` tiene `id` y `cupos`; `inscripciones` tiene `torneo_id` y `nombre`, sin claves foráneas ni otras restricciones. La función hace esto, dentro de un `with con`: `INSERT INTO inscripciones (torneo_id, nombre) VALUES (?, ?)` y `UPDATE torneos SET cupos = cupos - 1 WHERE id = ?`. Alguien inscribe a Noa en el torneo 12, que no existe. No sale ningún error. ¿Qué queda guardado, y por qué `with con` no lo evitó? Proponé un cambio en el programa y uno en la base. Para cada uno, decí qué prueba mostraría que funciona. ¿Qué otro problema tiene esta base, que ninguno de los dos cambios resuelve por sí solo?",
+      "respuesta_modelo": "Queda guardada la inscripción de Noa en un torneo que no existe, y ningún cupo cambia. El `UPDATE` encontró cero filas, y para SQL eso no es un error. Sin excepción, `with con` hizo `COMMIT`. En el programa: guardar el cursor del `UPDATE` y, si `cursor.rowcount` no es 1, lanzar una excepción con `raise` dentro del bloque, para que se deshaga todo. En la base: hacer que `inscripciones.torneo_id` sea clave foránea de `torneos`, y activar las claves foráneas en cada conexión. La prueba es la misma para los dos: contar las inscripciones, inscribir en el torneo 12, ver el error y contar de nuevo desde otra conexión; tiene que dar igual. Además, una inscripción en un torneo que existe tiene que seguir funcionando y restar un cupo. Queda otro problema: nada impide que los cupos bajen de cero. Se arregla con `CHECK (cupos >= 0)`.",
+      "explicacion": "El error más común es confiar en `with con` como si revisara el resultado. Solo mira si salió una excepción: alguien la tiene que lanzar, la base con una restricción o el programa con `raise`. Los dos cambios no son iguales. La clave foránea vale para todo programa que la active; `rowcount` vale para esta función. Pueden ir juntos. También es fácil olvidar la segunda mitad de la prueba: una función que rechaza todo pasaría la primera."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una página muestra un menú con tres columnas para ordenar. El programa recibe el nombre elegido y arma `\"... ORDER BY \" + columna`. Quien lo escribió dice: «es seguro, porque el menú solo ofrece esas tres». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que compare lo recibido con su propia lista antes de armar la consulta",
+        "Que tiene razón: el menú ya cumple la función de lista permitida",
+        "Que reemplace la columna por un `?` y la pase como parámetro"
+      ],
+      "correcta": 0,
+      "explicacion": "Que compare en el programa. El menú decide qué se ofrece, no qué se recibe: a quien atiende el pedido le llega un texto, y puede no haber salido del menú. La segunda opción confunde los dos lugares. La tercera suena bien porque es lo correcto para un valor, pero una columna no lo es: la lista saldría sin ordenar y sin aviso. La lista permitida va donde se arma la consulta."
+    }
+  ]
+}

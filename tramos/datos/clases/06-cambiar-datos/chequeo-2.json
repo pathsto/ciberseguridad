@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un club hay que dar de baja las credenciales de tres personas que se fueron. Alguien hace el cambio y el sistema contesta: «3 credenciales dadas de baja». ¿Qué se sabe con ese mensaje solo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el pedido se cumplió: eran tres personas y se dieron de baja tres credenciales",
+        "Que se dieron de baja tres credenciales, pero falta ver si son las de esas personas",
+        "Que no se puede confiar en nada: un sistema puede contestar tres sin haber hecho nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se tocaron tres, y nada sobre cuáles. Si se fue Ana y se dio de baja a otra Ana, el número es el mismo. La primera opción compara cantidades, y el pedido hablaba de personas. La tercera exagera: el número sirve. Un 2 o un 40 habrían avisado de un problema. Para saber si son las correctas hay que ver las filas, con su `id`, y ponerlas al lado del pedido."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "En una tabla donde cada fila tiene un `id` distinto, un `UPDATE` que pone `sala = 2` devolvió cinco filas con `RETURNING`. Al comparar con la copia hecha justo antes, solo tres quedaron distintas. Nadie más usa la base. ¿Qué lo explica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dos de las cinco ya tenían `sala` en 2, y el cambio les escribió lo mismo",
+        "Dos de las cinco no se pudieron cambiar, y hay que correrlo otra vez",
+        "La comparación está incompleta: `EXCEPT` muestra solo una parte de los cambios"
+      ],
+      "correcta": 0,
+      "explicacion": "Dos ya estaban en la sala 2. `RETURNING` cuenta las filas que tocó y la comparación, las que quedaron distintas. Es lo que pasaba en «Para completar»: dos filas en el `SELECT`, dos en `RETURNING` y una distinta, el aro, porque el balde de Circo ya estaba en la caja 4. La segunda opción inventa una falla: si una fila no se hubiera podido cambiar, habría un error. La tercera tampoco: como cada fila tiene su `id`, `EXCEPT` muestra todas las que no estén iguales en la copia."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Después de `UPDATE turnos SET estado = 'cerrado' WHERE estado = 'abierto' RETURNING *;`, que devolvió ocho filas, repetís `SELECT * FROM turnos WHERE estado = 'abierto';` y no muestra ninguna. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "El cambio se perdió: tendrían que aparecer las ocho filas",
+        "El cambio borró las ocho filas en vez de cerrarlas",
+        "Es lo que tenía que pasar: ya no queda ninguna en «abierto»"
+      ],
+      "correcta": 2,
+      "explicacion": "Es lo esperable. La condición busca `abierto`, y las ocho pasaron a `cerrado`. Cuando el `SET` cambia la columna que mira el `WHERE`, el `SELECT` de antes deja de encontrarlas. Para verlas, buscalas por su `id` o compará con la copia. La segunda opción confunde no aparecer en una consulta con no estar en la tabla: un `UPDATE` no saca filas."
+    }
+  ]
+}

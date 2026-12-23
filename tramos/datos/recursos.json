@@ -12,6 +12,17 @@
       "revisado": null
     },
     {
+      "id": "watt-claves",
+      "titulo": "Database Design, 2.ª edición, cap. 8: The Entity Relationship Data Model",
+      "autor": "Adrienne Watt",
+      "url": "https://eng.libretexts.org/Bookshelves/Computer_Science/Databases_and_Data_Structures/Database_Design_2e_(Watt)/01%3A_Chapters/1.08%3A_The_Entity_Relationship_Data_Model",
+      "licencia": "CC-BY",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Types of Keys», hasta «Primary key». Define clave candidata, compuesta y primaria, y dice qué hay que suponer sobre la empresa para que cada una valga. La página dice CC BY sin número de versión: se puede adaptar con atribución.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "watt-integridad",
       "titulo": "Database Design, 2.ª edición, cap. 9: Integrity Rules and Constraints",
       "autor": "Adrienne Watt y Nelson Eng",
@@ -52,6 +63,17 @@
       "licencia": "CC-BY-SA-4.0",
       "idioma": "es",
       "por_que": "Clase 7, en español. Leído: desde «Objetivo» hasta «Tercera Forma Normal (3FN)». Sirve para los nombres en español de claves y formas normales. Tiene frases confusas y ejemplos flojos: las definiciones se contrastan con el capítulo 12 de Watt.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "union-sin-perdida",
+      "titulo": "Lossless join decomposition",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Lossless_join_decomposition",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: desde el comienzo hasta «Criteria». Dice qué tienen que compartir dos tablas para que, al unirlas, salga la original. Usa notación de conjuntos: la clase la reduce al caso de dos tablas.",
       "tipo": "documento",
       "revisado": null
     },
@@ -194,7 +216,7 @@
       "url": "https://www.sqlite.org/lang_expr.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: §8, «The IN and NOT IN operators». Trae la tabla que explica qué da NOT IN cuando la lista contiene NULL.",
+      "por_que": "Clase 3. Leído: §2, desde la tabla de precedencia hasta IS e IS NOT, el párrafo de TRUE y FALSE del §14 y el §8, «The IN and NOT IN operators». Dice qué dan AND y OR cuando una parte es NULL y trae la tabla que explica qué da NOT IN cuando la lista contiene NULL.",
       "tipo": "documento",
       "revisado": null
     },
@@ -206,6 +228,17 @@
       "licencia": "dominio-publico",
       "idioma": "en",
       "por_que": "Clases 3 y 8. Leído: el texto y la primera tabla. Muestra que NULL no se comporta igual en UNIQUE y en DISTINCT. Las pruebas son de 2002, con cambios de 2003: sirven para SQLite, no para afirmar qué hace hoy otro motor.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-logica",
+      "titulo": "PostgreSQL 17, §9.1: Logical Operators",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/functions-logical.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: completo. Trae la tabla de verdad de AND, OR y NOT con tres valores y llama «unknown» al tercero. Es la misma que se obtiene en SQLite.",
       "tipo": "documento",
       "revisado": null
     },
@@ -227,7 +260,29 @@
       "url": "https://www.sqlite.org/lang_datefunc.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 5. Leído: §4, los ejemplos. Sirve para agrupar eventos por hora y para pasar de segundos Unix a fecha.",
+      "por_que": "Clase 5. Leído: la tabla de letras de strftime() del §1 y los ejemplos del §4. Sirve para agrupar eventos por hora y para pasar de segundos Unix a fecha.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-agregados",
+      "titulo": "SQLite: Built-in Aggregate Functions",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_aggfunc.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: el final del §1 y las entradas count(), avg() y sum() del §3. Distingue count(*), que cuenta filas, de count(X), que saltea los NULL, y dice que DISTINCT descarta los valores repetidos antes de agregar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-resumen",
+      "titulo": "PostgreSQL 17, §2.7: Aggregate Functions",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/tutorial-agg.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: completo. Explica GROUP BY y HAVING con una tabla chica y dice cuál es la diferencia con WHERE: uno elige filas antes de agrupar y el otro, grupos después.",
       "tipo": "documento",
       "revisado": null
     },
@@ -254,13 +309,35 @@
       "revisado": null
     },
     {
+      "id": "sqlite-insert",
+      "titulo": "SQLite: INSERT",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_insert.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la primera forma del §1, con VALUES. Dice que una columna que no se nombra recibe su valor por defecto, o NULL si no tiene.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-attach",
+      "titulo": "SQLite: ATTACH DATABASE",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_attach.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: el §1 y el comienzo del §2. Permite abrir dos bases a la vez y nombrar la tabla de cada una: así se compara una copia con la original.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "sqlite-returning",
       "titulo": "SQLite: RETURNING",
       "autor": "Proyecto SQLite",
       "url": "https://www.sqlite.org/lang_returning.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: el comienzo del §2. En INSERT y UPDATE devuelve los valores nuevos y en DELETE los anteriores. No informa lo que cambian un trigger o una clave foránea.",
+      "por_que": "Clase 6. Leído: los §§1, 2 y 2.1 y las limitaciones del §3. En INSERT y UPDATE devuelve los valores nuevos y en DELETE los anteriores. No informa lo que cambian un trigger o una clave foránea, y no promete un orden.",
       "tipo": "documento",
       "revisado": null
     },
@@ -271,7 +348,7 @@
       "url": "https://www.sqlite.org/lang_createtable.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: §§3.7 y 3.8 y el párrafo sobre NULL en claves primarias. Dice cuándo se revisa un CHECK y que no puede contener una subconsulta.",
+      "por_que": "Clases 1 y 8. Leído: §§3.5 a 3.8. Dice cuándo una clave primaria admite NULL, cuándo se revisa un CHECK y que no puede contener una subconsulta.",
       "tipo": "documento",
       "revisado": null
     },
@@ -282,7 +359,7 @@
       "url": "https://www.sqlite.org/foreignkeys.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: §2. Las claves foráneas vienen desactivadas y hay que activarlas en cada conexión: declararlas no alcanza.",
+      "por_que": "Clase 8. Leído: §§1 y 2. Las claves foráneas vienen desactivadas y hay que activarlas en cada conexión: declararlas no alcanza.",
       "tipo": "documento",
       "revisado": null
     },
@@ -293,7 +370,40 @@
       "url": "https://www.sqlite.org/stricttables.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: §§1 y 2. Explica por qué una columna INTEGER común acepta un texto y qué cambia con STRICT. Necesita SQLite 3.37 o más nuevo.",
+      "por_que": "Clases 1 y 8. Leído: §§1 y 2. Explica por qué una columna INTEGER común acepta un texto y qué cambia con STRICT. Necesita SQLite 3.37 o más nuevo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-pragma",
+      "titulo": "SQLite: PRAGMA Statements",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/pragma.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: las entradas foreign_keys y foreign_key_check. Dice qué contesta cada una y cómo buscar filas que apuntan a algo que no existe.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-codigos",
+      "titulo": "SQLite: Result and Error Codes",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/rescode.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: la entrada 19, SQLITE_CONSTRAINT. Explica el número que acompaña a los mensajes de una restricción.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-restricciones",
+      "titulo": "PostgreSQL 17, §5.5: Constraints",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/ddl-constraints.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 8, para profundizar. Leído: §§5.5.1, 5.5.3 y 5.5.6, y el comienzo del §5.5.5. Muestra las mismas restricciones en otro motor y EXCLUDE, que compara filas de otra manera que UNIQUE.",
       "tipo": "documento",
       "revisado": null
     },
@@ -320,6 +430,17 @@
       "revisado": null
     },
     {
+      "id": "sqlite-commit-atomico",
+      "titulo": "Atomic Commit In SQLite",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/atomiccommit.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: §§1, 3.5, 3.6 y 4. Explica qué guarda el archivo -journal, por qué otra conexión no ve los cambios sin confirmar y cómo vuelve atrás SQLite al abrir la base después de un corte. Vale para el modo que trae por defecto, no para WAL.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "sqlite-aislamiento",
       "titulo": "Isolation In SQLite",
       "autor": "Proyecto SQLite",
@@ -337,7 +458,7 @@
       "url": "https://www.sqlite.org/queryplanner.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 11. Leído: §§1.1 a 1.6. Sigue con dibujos una búsqueda sin índice, con uno y con uno de dos columnas, y dice que un índice nunca cambia la respuesta.",
+      "por_que": "Clase 11. Leído: §§1.1 a 1.7. Sigue con dibujos una búsqueda sin índice, con uno y con uno de dos columnas, y dice que un índice nunca cambia la respuesta.",
       "tipo": "documento",
       "revisado": null
     },
@@ -349,6 +470,39 @@
       "licencia": "dominio-publico",
       "idioma": "en",
       "por_que": "Clase 11. Leído: §§1 y 1.1. Distingue SCAN de SEARCH. Avisa que el formato de la salida cambia entre versiones: la práctica compara esas dos palabras, no el texto exacto.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-optimizador",
+      "titulo": "The SQLite Query Optimizer Overview",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/optoverview.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: §2.1 y §6. Muestra con ejemplos qué columnas de un índice se aprovechan según la condición, y explica la excepción que solo aparece después de ANALYZE.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "luke-dos-columnas-es",
+      "titulo": "Use The Index, Luke: el orden correcto dentro de los índices multi-columna",
+      "autor": "Markus Winand; traducción de Martin Le Tarnec",
+      "url": "https://use-the-index-luke.com/es/sql/where/operadores-de-igualdad/llaves-concatenadas",
+      "licencia": "Derechos reservados (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 11. Leído: hasta la figura 2.1 y su explicación. Muestra con otra base qué pasa al buscar solo por la segunda columna de un índice.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "luke-dos-columnas-en",
+      "titulo": "Use The Index, Luke: The right column order in multi-column indexes",
+      "autor": "Markus Winand",
+      "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys",
+      "licencia": "Derechos reservados (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. La edición en inglés de la misma página.",
       "tipo": "documento",
       "revisado": null
     },
@@ -392,7 +546,7 @@
       "url": "https://docs.python.org/es/3/library/sqlite3.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 12, en español. Leído: «Interfaz de línea de comandos», «Cómo usar marcadores de posición», «Como usar la conexión con un administrador de contexto», «Como trabajar con URIs SQLite» y «Control transaccional». También da una consola de SQLite desde Python 3.12, para quien no pueda instalar otra. Algunos párrafos siguen en inglés.",
+      "por_que": "Clases 9 y 12, en español. Leído: «Interfaz de línea de comandos», «Cómo usar marcadores de posición», «Como usar la conexión con un administrador de contexto», «Como trabajar con URIs SQLite» y «Control transaccional». También da una consola de SQLite desde Python 3.12, para quien no pueda instalar otra. Algunos párrafos siguen en inglés. Clase 9: por defecto, el módulo abre una transacción antes de un UPDATE aunque no se escriba BEGIN; con `isolation_level=None`, no.",
       "tipo": "documento",
       "revisado": null
     },
@@ -404,6 +558,39 @@
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
       "por_que": "Clases 9, 12 y 14. Leído: los parámetros de connect(), el atributo isolation_level y los métodos iterdump() y backup(). Es la edición en inglés de la misma guía. backup() sirve para copiar una base en uso si la versión de SQLite no tiene VACUUM INTO. Clase 9: por defecto, el módulo abre una transacción antes de un UPDATE aunque no se escriba BEGIN. Para ver qué pasa sin ella hace falta `isolation_level=None`.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-errores-es",
+      "titulo": "Tutorial de Python: Errores y excepciones",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/tutorial/errors.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 12, en español. Leído: §§8.3 y 8.4. Explica qué hacen try y except, qué pasa con una excepción que nadie atrapa y cómo lanzar una con raise. Algunos párrafos siguen en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-errores-en",
+      "titulo": "The Python Tutorial: Errors and Exceptions",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/tutorial/errors.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: §§8.3 y 8.4. Es la edición en inglés del mismo capítulo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-uri",
+      "titulo": "Uniform Resource Identifiers In SQLite",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/uri.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: §§1 y 2 y el parámetro mode. Explica cómo abrir una base en modo de solo lectura, que ese modo no pasa a las bases sumadas con ATTACH y que las direcciones vienen desactivadas si no se piden.",
       "tipo": "documento",
       "revisado": null
     },

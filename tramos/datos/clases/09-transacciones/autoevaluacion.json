@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. A una persona que dejó la empresa hay que sacarle el acceso en dos tablas de una base SQLite: desactivar su tarjeta y borrar sus permisos de las salas. El script hace los dos cambios sin `BEGIN`. Se cortó después del primero. Al día siguiente, el control de tarjetas dice «inactiva». ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que quedó sin acceso: si la tarjeta figura inactiva, el script llegó al final",
+        "Que no cambió nada: la tarjeta tiene que haber estado inactiva desde antes",
+        "Que puede conservar los permisos de las salas: hay que mirar la otra tabla"
+      ],
+      "correcta": 2,
+      "explicacion": "Que hay que mirar la otra tabla. Sin `BEGIN`, el primer cambio quedó guardado y el segundo no se hizo. La tarjeta «inactiva» es verdad y no dice nada de los permisos: si algo los usa sin pasar por la tarjeta, el acceso sigue. La primera opción toma un paso como prueba de los dos. La segunda supone que el corte deshizo el primero, y para eso hacía falta una transacción. Con los dos cambios juntos, el corte habría dejado todo como antes, que es más fácil de notar y de repetir."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un archivo tiene `BEGIN;`, 500 `INSERT` y `COMMIT;`, una instrucción por línea. Cada `INSERT` agrega una fila. Alguien lo corre en la consola de SQLite, sin `-bail`. El 212 choca con una restricción y los demás están bien. ¿Cuántas filas quedan?",
+      "tipo": "opcion",
+      "opciones": [
+        "499: la consola siguió, y `COMMIT` guardó todos los que no fallaron",
+        "211: la consola se detuvo en el error y quedaron guardados los anteriores",
+        "Ninguna: van dentro de un `BEGIN`, así que un error se lleva a todos"
+      ],
+      "correcta": 0,
+      "explicacion": "499. Sin `-bail`, la consola muestra el error y sigue con la línea que viene. El error deshizo solo el `INSERT` 212, y el `COMMIT` del final guardó el resto. Con `-bail` no quedaría ninguna: se detiene antes del `COMMIT` y, al cerrarse, deshace. La segunda opción sería cierta con `-bail` y sin `BEGIN`. La tercera es lo que quien escribió el archivo quería. 499 de 500 es peor que cero en un sentido: parece completo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un agente registra pagos con una herramienta que hace todo en una transacción y anota cada pago con su número. Pide el pago 90, y a los 30 segundos recibe un timeout: no llegó ninguna respuesta. ¿Qué tiene que hacer primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetir el pedido: si no hubo respuesta, la transacción se deshizo sola",
+        "Buscar en la base si el pago 90 está anotado, y según eso decidir",
+        "Avisar que está hecho: una transacción que empezó termina siempre"
+      ],
+      "correcta": 1,
+      "explicacion": "Buscar el pago 90. El timeout dice que la respuesta no llegó, no qué pasó del otro lado, como en Redes. La transacción promete todo o nada; no dice cuál de los dos fue. Pudo hacerse el `COMMIT` y perderse la respuesta. Si repite sin mirar, puede pagar dos veces; si avisa que está hecho, puede no haberse pagado. Si no aparece, conviene fijarse también si la herramienta sigue trabajando antes de repetir. Por eso sirve que cada pago tenga un número que no se puede repetir."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un vivero vende con tarjetas de regalo. Un programa en Python, sobre SQLite y con `isolation_level=None`, hace cada venta así: `BEGIN`; resta 1 al stock de la planta; agrega una fila en `ventas`; resta el precio al saldo de la tarjeta; `COMMIT`; muestra «Venta hecha». Una restricción no deja que el saldo sea negativo. Si la base rechaza algo, el programa escribe el error en un archivo y sigue con la línea de abajo. Hoy alguien compró una planta de 900 con una tarjeta que tenía 500. Decí qué quedó en las tres tablas y qué mostró el programa. Decí qué cambiarías. Y elegí un control para encontrar otras ventas como esta en lo que ya está guardado, y decí qué no vería.",
+      "respuesta_modelo": "Quedó una planta menos en el stock, una fila más en `ventas` y la tarjeta con 500. El programa mostró «Venta hecha». La restricción rechazó solo el tercer cambio, y como el programa siguió, el `COMMIT` guardó los otros dos: el vivero entregó una planta que nadie pagó. Cambiaría el final: si cada uno de los tres pasos cambió exactamente una fila, `COMMIT` y «Venta hecha»; si no, `ROLLBACK` y un mensaje que diga que no se vendió. Un control: para cada tarjeta, comparar el saldo con el que tenía al empezar menos la suma de sus ventas. Donde no coincida, falta un descuento. No vería una venta que no se anotó en `ventas`, ni dice si la planta salió del vivero.",
+      "explicacion": "La clave es que hay `BEGIN` y `COMMIT`, y aun así quedó a medias: el programa se enteró del error y no decidió nada. Quedó una planta menos, una fila más en `ventas`, el saldo en 500 y el mensaje «Venta hecha». Un error común es decir que no quedó nada, porque «hubo un error en la transacción». Otro es cambiar solo el mensaje y dejar el `COMMIT`. También sirve descontar primero la tarjeta, que es lo que más falla, pero no reemplaza la decisión: otro paso puede fallar después. Como control vale cualquiera que compare dos tablas que tendrían que coincidir, como las ventas y los saldos. Comparar el stock con las ventas no alcanza: esas dos quedaron bien. Buscar en el archivo de errores ayuda, pero no muestra qué quedó guardado."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un script de Bash corre `sqlite3 datos.db < cambios.sql` y mira `$?`. El archivo tiene `BEGIN;`, tres `UPDATE` y `COMMIT;`, uno por línea. Hoy `$?` dio 1, y el script escribió: «Falló, así que la base quedó como estaba. Se puede volver a correr». ¿Qué le corregís?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 1: el archivo llegó al `COMMIT`, así que la consola tendría que haber salido con 0",
+        "Nada: si la consola salió con un error, la transacción no llegó a guardarse",
+        "La conclusión: 1 dice que algo falló, no que se haya deshecho lo demás"
+      ],
+      "correcta": 2,
+      "explicacion": "La conclusión. El código de salida cuenta que hubo al menos un error. No cuenta qué quedó guardado. Sin `-bail`, la consola siguió hasta el `COMMIT` y pudo guardar dos `UPDATE` de tres. Volver a correrlo los haría otra vez. La primera opción supone que llegar al final borra el error, y la consola lo recuerda. La segunda es la que escribió el script. Con `-bail`, si falla uno de los `UPDATE`, un 1 sí quiere decir que nada quedó: se detuvo antes del `COMMIT`. Es la misma idea que en Bash: un código dice lo que su programa quiso decir, y nada más."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un `UPDATE` sube 10 % los precios de una lista de 80 productos, sin `BEGIN`. Una restricción no permite precios de más de 1000, y tres productos la pasarían. SQLite muestra un error. ¿Cuántos precios cambiaron?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno: es una sola instrucción, y si falla se deshace entera",
+        "77: la restricción frena solo las tres filas que no la cumplen",
+        "Depende del orden: quedan cambiados los que iban antes del primero que falla"
+      ],
+      "correcta": 0,
+      "explicacion": "Ninguno. Aunque nadie escribió `BEGIN`, cada instrucción es una transacción propia, y por defecto una restricción que falla deshace todo lo que esa instrucción había hecho. Vale para una fila o para ochenta. La tercera opción describe lo que pasaría con 80 instrucciones sueltas en un programa que se detiene en la primera que falla. La segunda, lo que pasaría si el programa siguiera. Para subir los que se puedan hay que pedirlo, con un `WHERE` que deje afuera a los otros tres."
+    }
+  ]
+}

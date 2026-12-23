@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una orden firmada pasa por un programa que la acomoda: saca los espacios de más y no toca ninguna palabra. El que la recibe comprueba la firma sobre el texto acomodado. ¿Qué va a pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "No pasa: los bytes ya no son los que se firmaron",
+        "Pasa: la orden sigue queriendo decir lo mismo",
+        "Pasa, si el programa intermedio también está autorizado"
+      ],
+      "correcta": 0,
+      "explicacion": "No pasa. Se firman bytes, y sacar un espacio los cambia. El error más probable es la segunda opción: para una persona las dos órdenes son iguales, pero la cuenta no lee el sentido. Que el programa intermedio esté autorizado tampoco cambia los bytes. La solución es comprobar el texto tal como llegó, antes de acomodarlo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Alguien copia de un agente la clave pública con la que comprueba las órdenes de su jefa. ¿Qué puede hacer con ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "Firmar órdenes nuevas, como si fuera la jefa",
+        "Leer las órdenes, que sin esa clave están ocultas",
+        "Comprobar firmas de la jefa, igual que el agente"
+      ],
+      "correcta": 2,
+      "explicacion": "Comprobar firmas, y nada más. Para firmar hace falta la privada, y de la pública no se la puede sacar con ningún método práctico conocido. La segunda opción confunde firmar con cifrar: una orden firmada se lee sin ninguna clave. Con un MAC la respuesta sería otra: ahí la clave que comprueba es la misma que fabrica."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. A un agente que prepara pinturas le llega una orden de 400 litros. El pedido de siempre es de 40. La firma pasa con la clave de la encargada. ¿Qué conclusión es la más firme?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alguien cambió la cantidad en el camino",
+        "Con esa clave se firmó una orden de 400 litros",
+        "La encargada quiso pedir 400 litros"
+      ],
+      "correcta": 1,
+      "explicacion": "Que con esa clave se firmó esa orden. Si alguien hubiera cambiado 40 por 400 después de firmar, no pasaría. La tercera opción va más lejos que la prueba: la encargada pudo escribir un cero de más, u otra persona pudo usar su clave. La firma pasa igual con una orden equivocada: para un número raro hace falta otro control, como un máximo o una consulta."
+    }
+  ]
+}

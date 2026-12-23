@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un club guarda tres archivos en una carpeta compartida y, al lado, una lista con la huella de cada uno: un código que sale del contenido y cambia si el contenido cambia. Bajás todo, calculás las huellas y las tres coinciden con la lista. ¿Qué quedó probado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie cambió los archivos desde que el club los publicó",
+        "Que los archivos que bajaste se corresponden con la lista que bajaste",
+        "Que los archivos los publicó alguien autorizado por el club"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se corresponden entre sí. La lista está en la misma carpeta que los archivos: quien pudo cambiar uno pudo rehacer la otra, y el control daría igual. La primera opción es la más tentadora, porque es lo que uno quería averiguar. Sería razonable si la lista hubiera estado fuera del alcance de quien pudo hacer el cambio. La tercera pide saber quién fue, y una huella no lleva nombre ni clave: la calcula cualquiera que tenga el archivo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un coro baja partituras con una conexión que se corta seguido. La lista de huellas está en la misma carpeta que las partituras. ¿Sirve para notar una partitura que bajó incompleta?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: si está en la misma carpeta, no detecta ningún cambio",
+        "Sí, y de paso descarta que alguien la haya cambiado a propósito",
+        "Sí: un corte daña la partitura, pero no rehace la lista"
+      ],
+      "correcta": 2,
+      "explicacion": "Sirve, porque el corte cambia una sola de las dos cosas y la huella deja de coincidir. La primera opción exagera la regla: el lugar de la lista importa frente a alguien que puede escribir en la carpeta, y una conexión cortada no escribe listas. La segunda va para el otro lado: que no haya habido un corte no dice nada de una persona que cambió la partitura y también la lista."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Te llega un mensaje: «Este archivo lo hicimos nosotros. Para que lo compruebes, su SHA-256 empieza con 9f2c y termina con 07ab». Calculás la huella del archivo adjunto y coincide. ¿Qué quedó probado y qué no?",
+      "respuesta_modelo": "Quedó probado que el archivo adjunto es el que describe el mensaje, al menos en lo que se comparó. No quedó probado quién lo hizo: cualquiera que tenga el archivo puede calcular su SHA-256 y escribir ese mensaje.",
+      "explicacion": "SHA-256 no lleva clave, así que conocer la huella no distingue al autor de cualquier otra persona que tenga el archivo. Además, el archivo y la huella llegaron juntos: quien armó uno pudo armar la otra. El error más común es tomar un dato difícil de inventar por una prueba de identidad. Para eso hacen falta otras herramientas, que sí usan una clave."
+    }
+  ]
+}

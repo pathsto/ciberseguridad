@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En la base de una biblioteca, te piden: «Paula ya no viene, sacala de la lista de lectores». `SELECT * FROM lectores WHERE nombre = 'Paula';` muestra dos filas, con apellidos distintos. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Borro con esa condición: el pedido dice Paula, y las dos se llaman así",
+        "No borro todavía: averiguo cuál de las dos es la que dejó de venir",
+        "Borro la de `id` más bajo, porque es la que se anotó primero"
+      ],
+      "correcta": 1,
+      "explicacion": "No borrás todavía. El pedido hablaba de una persona y tu condición encuentra dos: con esa diferencia alcanza para parar. La primera opción obedece la palabra y saca a alguien que sigue viniendo. La tercera elige con un dato que el pedido no nombra: un `id` más bajo no dice quién dejó de venir. Cuando sepas cuál es, la condición puede usar su `id`, que no se repite."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Corrés `UPDATE lectores SET sede = 'Norte' WHERE id = 31 RETURNING *;` y devuelve la fila 31 con `sede` en `Norte`. ¿Qué te dice ese `Norte`?",
+      "tipo": "opcion",
+      "opciones": [
+        "En qué sede quedó anotada la persona después del cambio",
+        "En qué sede estaba anotada la persona antes del cambio",
+        "Que la persona estaba en otra sede y ahora pasó a Norte"
+      ],
+      "correcta": 0,
+      "explicacion": "En qué sede quedó. En un `UPDATE`, `RETURNING` muestra los valores de después. La segunda opción describe lo que hace en un `DELETE`, donde la fila ya no está y muestra cómo era. La tercera agrega algo que la salida no dice: si la persona ya estaba en Norte, verías exactamente lo mismo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Corrés `DELETE FROM lectores WHERE id = 310 RETURNING *;`. No aparece ninguna fila ni ningún error. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se borró la fila 310, y por eso ya no hay nada para mostrar",
+        "Hubo un error en la condición, pero la consola no lo mostró",
+        "Ninguna fila tenía ese `id`, así que no se borró nada"
+      ],
+      "correcta": 2,
+      "explicacion": "No se borró nada. Si hubiera borrado una fila, `RETURNING` la habría mostrado como era. Que nadie cumpla la condición no es un error para SQLite. La primera opción es la confusión más fácil: parece lógico que lo borrado no se vea, pero `RETURNING` está justo para mostrarlo. Lo que sigue es volver al pedido y ver si el número era 31 o 310."
+    }
+  ]
+}

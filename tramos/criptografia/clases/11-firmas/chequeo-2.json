@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Para firmar se usa una clave privada, y cualquiera puede comprobar la firma con la clave pública que forma pareja con ella. Te llega un pedido de pago que dice ser de tu proveedora. Trae la firma y, adentro del mismo mensaje, la clave pública para comprobarla. La comprobación da bien. ¿Qué sabés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo firmó tu proveedora: con otra persona la comprobación habría dado mal",
+        "Que quien armó el mensaje tenía la clave privada de esa pareja, sea quien sea",
+        "Que el pedido es falso: una clave pública nunca viaja junto con lo que comprueba"
+      ],
+      "correcta": 1,
+      "explicacion": "Que quien lo armó tenía la privada de esa pareja. Cualquiera puede crear un par de claves, firmar lo que quiera y adjuntar la pública: la comprobación da bien siempre. El error más probable es la primera opción, porque «la firma da bien» suena a «es de ella». Falta saber de quién es la clave, y eso se averigua por otro camino: una lista que ya tenías. La tercera opción exagera: adjuntar la clave no prueba un engaño, solo no prueba nada a favor."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un museo firma con una misma clave los préstamos de cuadros y los ensayos de esos préstamos. El texto de un ensayo es idéntico al de un préstamo. ¿Qué evita que un ensayo firmado sirva para sacar un cuadro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el nombre de la persona que firma esté escrito en el texto",
+        "Que la lista de claves permitidas esté guardada en otro equipo",
+        "Que se firme y se compruebe con una etiqueta distinta para cada uso"
+      ],
+      "correcta": 2,
+      "explicacion": "Una etiqueta por uso: es el contexto. Quien entrega cuadros comprueba siempre con la etiqueta de los préstamos, y un ensayo no pasa. El nombre no ayuda, porque es la misma persona en los dos. Guardar aparte la lista hace falta, pero acá la clave es la permitida: el problema es para qué se usó. También serviría tener una clave para los préstamos y otra para los ensayos."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En el registro de un agente aparece: «orden 212, clave `marta`, la firma no pasa». ¿Qué se puede escribir en el parte sin decir de más?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la orden se rechazó, y que falta averiguar por qué no pasó",
+        "Que alguien alteró la orden 212 después de que Marta la firmara",
+        "Que alguien que no es Marta quiso hacerse pasar por ella"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se rechazó y que la causa no se sabe. El resultado es el mismo si cambió un espacio, si se usó otra clave o si estaba firmada para otro uso. Las otras dos opciones son posibles, y ninguna está probada: hasta el nombre `marta` lo escribió quien armó el mensaje. Para seguir, se compara el texto recibido con el que Marta dice haber mandado."
+    }
+  ]
+}
