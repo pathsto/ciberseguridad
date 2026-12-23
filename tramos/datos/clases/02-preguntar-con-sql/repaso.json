@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa en Python decide si suena la sirena de un vivero con `helada or viento and noche`. Una mañana hay helada, no hay viento y no es de noche. ¿Suena?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: no es de noche, y esa condición tiene que cumplirse en todos los casos",
+        "Sí: primero se resuelve `viento and noche`, da `False`, y `helada` sola alcanza",
+        "No: de las tres condiciones se cumple una sola, y hacen falta al menos dos"
+      ],
+      "correcta": 1,
+      "explicacion": "Suena. Como en la clase 11 de Programación, `and` se agrupa antes que `or`: la línea se lee `helada or (viento and noche)`. El paréntesis da `False`, pero `helada` es `True` y con eso alcanza. La primera opción es el error más probable: lee de izquierda a derecha y aplica «noche» a todo. Eso sería `(helada or viento) and noche`. La tercera cuenta cuántas se cumplen, y ninguna de las dos lecturas cuenta. Hoy vas a encontrar la misma regla en otro lenguaje."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una biblioteca, no se le presta a quien cumple «debe un libro o está suspendido». ¿A quién sí se le presta?",
+      "tipo": "opcion",
+      "opciones": [
+        "A quien no debe un libro o no está suspendido: alcanza con una de las dos",
+        "A quien no debe un libro, sin mirar si está suspendido",
+        "A quien no debe ningún libro y además no está suspendido"
+      ],
+      "correcta": 2,
+      "explicacion": "A quien no cumple ninguna de las dos. Negar «A o B» da «no A y no B»: al negar, la «o» pasa a «y». Probalo con alguien que debe un libro y no está suspendido. La regla lo frena, pero la primera opción lo dejaría pasar, porque una de las dos partes se cumple. Es el error más común: negar cada parte y dejar la «o» como estaba. La segunda se olvida de una condición. Es la equivalencia de la clase 11 de Programación, y se comprueba con la tabla de verdad de la clase 1 de Lógica."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. De 20 herramientas, 9 son eléctricas y 7 están rotas. Hay 3 que son eléctricas y están rotas. ¿Cuántas son eléctricas o están rotas?",
+      "tipo": "opcion",
+      "opciones": [
+        "13",
+        "16",
+        "10"
+      ],
+      "correcta": 0,
+      "explicacion": "13. Como en la clase 4 de Lógica, la unión junta los dos conjuntos y cuenta una vez cada elemento: 9 + 7 − 3 = 13. Si sumás 9 y 7 te da 16 y contaste dos veces las 3 que están en los dos. El 10 sale de sacar esas 3 del todo: sería «una cosa o la otra, pero no las dos». En lógica, «o» incluye a las que cumplen ambas. Hoy la vas a usar para saber cuántas filas esperar."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "original": "7dae76736d7e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A bookbinding workshop keeps its system’s accounts in the `cuentas` table, with `id`, `persona` (person), `rol` (role: `admin`, `operador`, operator, or `lectura`, read-only) and `activa` (active, `si` or `no`):\n\n- 1, `nadia`, `admin`, `si`\n- 2, `ciro`, `operador`, `no`\n- 3, `elsa`, `admin`, `no`\n- 4, `hugo`, `lectura`, `no`\n\nThe request was “the deactivated accounts that were admin or operator”. 1, 2 and 3 came out. Which condition was written?",
+      "opciones": [
+        "`activa = 'no' AND (rol = 'admin' OR rol = 'operador')`",
+        "`rol = 'admin' AND activa = 'si' OR activa = 'no'`",
+        "`rol = 'admin' OR rol = 'operador' AND activa = 'no'`"
+      ],
+      "explicacion": "The third. It’s grouped as `rol = 'admin' OR (rol = 'operador' AND activa = 'no')`: all the admin ones get through, active or not, and the deactivated operator ones. That’s why Nadia appears, who is still active. The first is the right one for the request and would have returned 2 and 3. The second returns all four: Nadia through the first part and the other three through the second, Hugo included. When the output doesn’t match the request, the extra row says where to look: Nadia meets the role and isn’t deactivated, so the condition isn’t requiring the deactivation."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An alarm centre stores priority as text: `alta` (high), `media` (medium) or `baja` (low). There are several alarms of each in the table. Someone wants to deal with the urgent ones first and uses `ORDER BY prioridad DESC LIMIT 5`. What ends up at the top?",
+      "opciones": [
+        "The ones with priority `alta`, because DESC goes from highest to lowest",
+        "The ones with priority `media`, because texts are sorted by their letters",
+        "The last five that were loaded, whatever their priority"
+      ],
+      "explicacion": "The ones with priority `media`. They’re texts and are sorted letter by letter: from lowest to highest, alta, baja, media; with DESC, media, baja, alta. The urgent ones end up last, and with LIMIT they may not appear. The first option is the most likely mistake: “highest” here is about letters, not urgency, and the database doesn’t know the meaning. Taking out DESC would put `alta` at the top by chance, and then `baja` before `media`. The third confuses priority with loading order, which wasn’t asked for. Storing the priority as a number, like the criticality in the practice, avoids the problem."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A distributor has suppliers in five cities, and each row holds one, in the `ciudad` (city) column. The request is “the suppliers that aren’t from La Plata or from Berisso”. Someone writes `NOT ciudad = 'La Plata' OR NOT ciudad = 'Berisso'`. What comes out?",
+      "opciones": [
+        "All the suppliers, including the ones from La Plata and from Berisso",
+        "The ones from the other three cities, which is what was asked for",
+        "None, because a city can’t meet both conditions"
+      ],
+      "explicacion": "All of them. A supplier from La Plata isn’t from Berisso, and that part is enough to get through; the same happens with one from Berisso. The condition filters nothing, and since it gives no error it’s easy to miss. The second option is what was meant: for that you use `AND`, or `NOT (ciudad = 'La Plata' OR ciudad = 'Berisso')`. The “or” after “aren’t” asks for both negations to be met. The third would be the result of `ciudad = 'La Plata' AND ciudad = 'Berisso'`. Always try a row that should be left out."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A veterinary clinic has a report that says “Last 5 logins to the system”. It comes from `SELECT persona, hora FROM ingresos LIMIT 5;`: person and time, from the logins table. Logins are loaded all day long. What does that query support?",
+      "opciones": [
+        "The last five: new rows are added above the earlier ones",
+        "The first five that were loaded: the table keeps the order of arrival",
+        "Any five logins: no order was asked for"
+      ],
+      "explicacion": "Any five logins. Without ORDER BY the order is undefined, so the report’s title promises something the query doesn’t ask for. The second option is the most tempting because it often looks that way, but seeing it doesn’t make it a rule; and if it were true, the title would be exactly backwards. The first assumes something about how rows are stored that nobody promised. You need `ORDER BY hora DESC`, with the date included in the time, and to decide what happens if two logins have the same one. Whoever investigates a strange login with that report may not see it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A photo archive records downloads in the `descargas` table, with `id`, `persona` (person) and `fecha` (date):\n\n- 1, `olga`, 2026-04-02\n- 2, `pia`, 2026-04-08\n- 3, `ramon`, 2026-04-13\n- 4, `olga`, 2026-04-09\n- 5, `pia`, 2026-04-10\n- 6, `pia`, 2026-04-18\n\nThe request is “Olga’s or Pía’s downloads after April 10, 2026, the newest first, three at most”. Someone runs:\n\n`SELECT id FROM descargas WHERE persona = 'olga' OR persona = 'pia' AND fecha > '2026-04-10' ORDER BY fecha LIMIT 3;`\n\nSay which rows come out and which ones should. Find everything that’s wrong and correct it. Then describe a new row that shows that adding the parentheses isn’t enough.",
+      "respuesta_modelo": "1, 4 and 6 come out, in that order. AND is grouped first: all of Olga’s get through (1 and 4) and Pía’s from after the 10th (only 6; 5 is from exactly the 10th). Only 6 should come out. There are two mistakes: the parentheses are missing and DESC is missing. Corrected: `WHERE (persona = 'olga' OR persona = 'pia') AND fecha > '2026-04-10' ORDER BY fecha DESC LIMIT 3`. If I add only the parentheses, 6 comes out and it looks solved: with a single row, the order doesn’t show. A new download by Olga from April 20 shows it. It should come out before 6, and without DESC it comes out after.",
+      "explicacion": "There are two mistakes, and one hides the other. The parentheses fix which rows get through and leave only one, so the wrong order can’t be seen. The most common mistake is to correct one, see that the output matches what you expected and stop looking. The row that uncovers it has to meet the condition and have another date: Olga’s or Pía’s, after the 10th, and other than the 18th. One of Ramón’s won’t do, because it doesn’t get through the filter. If there were more than three valid downloads, the missing DESC would be worse: LIMIT would leave out the newest ones. Check the boundary too: “after April 10” leaves out the one from the 10th. And if two could have the same date, you’d need a rule for the tie."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A summer camp keeps its SQLite database in the file `colonia.db`. `ls -l` shows `-rw-r-----`, and Leo’s account is in the file’s group. So that Leo doesn’t see the phone numbers, they’re given a query that shows only `nombre` (name) and `turno` (shift). Can Leo see the phone numbers?",
+      "opciones": [
+        "No: SELECT shows only the columns asked for, and the phone isn’t among them",
+        "Yes: Leo can read the file, and so can open the database and ask for any column",
+        "No: with `r` Leo can run the query they were given, but not write another one"
+      ],
+      "explicacion": "Yes. As in class 9 of Architecture, the second group of three is the group’s, and `r--` lets Leo read the file. The whole database is in there: Leo can open it and write `SELECT telefono`, the phone column. The first option confuses choosing what’s shown with deciding who can see it: SELECT answers a question, it doesn’t set a limit. The third makes up a permission: `r` is about the file, not about which queries are written. With `r`, it’s true that Leo can’t change that file. For Leo not to see the phone numbers, they mustn’t be able to read a database that has them."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un taller de encuadernación guarda las cuentas de su sistema en la tabla `cuentas`, con `id`, `persona`, `rol` y `activa`:\n\n- 1, `nadia`, `admin`, `si`\n- 2, `ciro`, `operador`, `no`\n- 3, `elsa`, `admin`, `no`\n- 4, `hugo`, `lectura`, `no`\n\nPidieron «las cuentas dadas de baja que eran de administración o de operación». Salieron 1, 2 y 3. ¿Qué condición se escribió?",
+      "tipo": "opcion",
+      "opciones": [
+        "`activa = 'no' AND (rol = 'admin' OR rol = 'operador')`",
+        "`rol = 'admin' AND activa = 'si' OR activa = 'no'`",
+        "`rol = 'admin' OR rol = 'operador' AND activa = 'no'`"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Se agrupa como `rol = 'admin' OR (rol = 'operador' AND activa = 'no')`: pasan todas las de administración, activas o no, y las de operación dadas de baja. Por eso aparece Nadia, que sigue activa. La primera es la correcta para el pedido y habría traído 2 y 3. La segunda trae las cuatro: Nadia por la primera parte y las otras tres por la segunda, también Hugo. Cuando la salida no coincide con el pedido, la fila que sobra dice dónde buscar: Nadia cumple el rol y no cumple la baja, así que la baja no se le está pidiendo."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una central de alarmas guarda la prioridad como texto: `alta`, `media` o `baja`. En la tabla hay varias alarmas de cada una. Alguien quiere atender primero lo urgente y usa `ORDER BY prioridad DESC LIMIT 5`. ¿Qué queda arriba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las de prioridad `alta`, porque DESC va de la mayor a la menor",
+        "Las de prioridad `media`, porque los textos se ordenan por sus letras",
+        "Las cinco últimas que se cargaron, sin importar su prioridad"
+      ],
+      "correcta": 1,
+      "explicacion": "Las de prioridad `media`. Son textos y se ordenan letra por letra: de menor a mayor, alta, baja, media; con DESC, media, baja, alta. Lo urgente queda al final, y con LIMIT puede no aparecer. La primera opción es el error más probable: «mayor» acá es de letras, no de urgencia, y la base no conoce el significado. Sacar DESC pondría `alta` arriba por casualidad, y después `baja` antes que `media`. La tercera confunde la prioridad con el orden de carga, que no se pidió. Guardar la prioridad como número, como en la criticidad de la práctica, evita el problema."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una distribuidora tiene proveedores en cinco ciudades, y cada fila guarda una. Piden «los proveedores que no son de La Plata ni de Berisso». Alguien escribe `NOT ciudad = 'La Plata' OR NOT ciudad = 'Berisso'`. ¿Qué sale?",
+      "tipo": "opcion",
+      "opciones": [
+        "Todos los proveedores, también los de La Plata y los de Berisso",
+        "Los de las otras tres ciudades, que es lo que se pidió",
+        "Ninguno, porque una ciudad no puede cumplir las dos condiciones"
+      ],
+      "correcta": 0,
+      "explicacion": "Todos. Un proveedor de La Plata no es de Berisso, y con esa parte alcanza para pasar; con uno de Berisso ocurre lo mismo. La condición no filtra nada, y como no da error es fácil no verlo. La segunda opción es lo que uno quiso decir: para eso va `AND`, o `NOT (ciudad = 'La Plata' OR ciudad = 'Berisso')`. El «ni» del castellano pide que se cumplan las dos negaciones. La tercera sería el resultado de `ciudad = 'La Plata' AND ciudad = 'Berisso'`. Probá siempre con una fila que debería quedar afuera."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una clínica veterinaria tiene un informe que dice «Últimos 5 ingresos al sistema». Sale de `SELECT persona, hora FROM ingresos LIMIT 5;`. Se cargan ingresos todo el día. ¿Qué respalda esa consulta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los cinco últimos: las filas nuevas se agregan arriba de las anteriores",
+        "Los cinco primeros que se cargaron: la tabla guarda el orden de llegada",
+        "Cinco ingresos cualesquiera: no se pidió ningún orden"
+      ],
+      "correcta": 2,
+      "explicacion": "Cinco ingresos cualesquiera. Sin ORDER BY el orden no está definido, así que el título del informe promete algo que la consulta no pide. La segunda opción es la más tentadora porque a menudo se ve así, pero verlo no lo convierte en regla; y si fuera cierta, el título estaría justo al revés. La primera supone algo de cómo se guardan las filas que nadie prometió. Hace falta `ORDER BY hora DESC`, con la fecha incluida en la hora, y decidir qué pasa si dos ingresos tienen la misma. Quien investigue un acceso raro con ese informe puede no verlo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un archivo fotográfico registra las descargas en la tabla `descargas`, con `id`, `persona` y `fecha`:\n\n- 1, `olga`, 2026-04-02\n- 2, `pia`, 2026-04-08\n- 3, `ramon`, 2026-04-13\n- 4, `olga`, 2026-04-09\n- 5, `pia`, 2026-04-10\n- 6, `pia`, 2026-04-18\n\nPiden «las descargas de Olga o de Pía posteriores al 10 de abril de 2026, la más nueva primero, tres como mucho». Alguien corre:\n\n`SELECT id FROM descargas WHERE persona = 'olga' OR persona = 'pia' AND fecha > '2026-04-10' ORDER BY fecha LIMIT 3;`\n\nDecí qué filas salen y cuáles tendrían que salir. Encontrá todo lo que está mal y corregilo. Después describí una fila nueva que muestre que con agregar los paréntesis no alcanza.",
+      "respuesta_modelo": "Salen 1, 4 y 6, en ese orden. AND se agrupa primero: pasan todas las de Olga (1 y 4) y las de Pía posteriores al 10 (solo la 6; la 5 es del 10 justo). Tendría que salir solo la 6. Hay dos errores: faltan los paréntesis y falta DESC. Corregida: `WHERE (persona = 'olga' OR persona = 'pia') AND fecha > '2026-04-10' ORDER BY fecha DESC LIMIT 3`. Si agrego solo los paréntesis, sale la 6 y parece resuelto: con una sola fila no se nota el orden. Lo muestra una descarga nueva de Olga del 20 de abril. Tendría que salir antes que la 6, y sin DESC sale después.",
+      "explicacion": "Son dos errores, y uno tapa al otro. Los paréntesis arreglan qué filas pasan y dejan una sola, así que el orden equivocado no se ve. El error más común es corregir uno, ver que la salida coincide con lo esperado y dejar de buscar. La fila que lo descubre tiene que cumplir la condición y tener otra fecha: de Olga o de Pía, posterior al 10, y distinta del 18. Una de Ramón no sirve, porque no pasa el filtro. Si hubiera más de tres descargas válidas, la falta de DESC sería peor: LIMIT dejaría afuera las más nuevas. Revisá también el borde: «posteriores al 10» deja afuera la del 10. Y si dos pudieran tener la misma fecha, haría falta una regla para el empate."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una colonia de vacaciones guarda su base de SQLite en el archivo `colonia.db`. `ls -l` muestra `-rw-r-----`, y la cuenta de Leo está en el grupo del archivo. Para que no vea los teléfonos, le pasan una consulta que muestra solo `nombre` y `turno`. ¿Leo puede ver los teléfonos?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: SELECT muestra solo las columnas pedidas, y el teléfono no está entre ellas",
+        "Sí: puede leer el archivo, así que puede abrir la base y pedir la columna que quiera",
+        "No: con `r` puede correr la consulta que le dieron, pero no escribir otra"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. Como en la clase 9 de Arquitectura, la segunda terna es la del grupo, y `r--` lo deja leer el archivo. La base entera está ahí adentro: Leo puede abrirla y escribir `SELECT telefono`. La primera opción confunde elegir qué se muestra con decidir quién puede verlo: SELECT contesta una pregunta, no pone un límite. La tercera inventa un permiso: `r` habla del archivo, no de qué consultas se escriben. Con `r` sí es cierto que no puede cambiar ese archivo. Para que no vea los teléfonos, no tiene que poder leer una base que los tenga."
+    }
+  ]
+}

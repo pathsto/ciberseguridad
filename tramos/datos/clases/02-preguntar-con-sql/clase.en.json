@@ -1,0 +1,60 @@
+{
+  "original": "24a927d412be",
+  "titulo": "Asking with SQL: choosing rows and columns",
+  "objetivos": [
+    "Predict by hand which rows and which columns a query with WHERE, AND, OR, NOT, ORDER BY and LIMIT returns.",
+    "Find which extra rows a query with missing parentheses returns, and correct it.",
+    "Write a query from a request in everyday language and check it with rows that could make it fail.",
+    "Explain why LIMIT without ORDER BY doesn’t promise which rows it returns, and decide how to order ties."
+  ],
+  "saber_antes": [
+    "Fill in a truth table with “and”, “or” and “not”, as in class 1 of the Logic and discrete mathematics stage.",
+    "Combine comparisons with `and`, `or` and `not` in a short program, as in class 11 of the Problem solving and programming stage.",
+    "Move between folders and run a command in a terminal, as in the Computer architecture and operating systems stage. You don’t need to have used a database."
+  ],
+  "entender": [
+    "Why a query that gives no error can answer a different question, and how to find out row by row.",
+    "Why a query that’s right with today’s rows can fail with tomorrow’s."
+  ],
+  "construir": {
+    "que": "Six predictions made by hand on a twelve-row table and compared with SQLite, someone else’s query corrected, and four queries of your own written from requests in everyday language.",
+    "comprobar": "Before running each query, write down which rows you expect. Your own four are tested with the twelve devices and with a 96-row table that has every combination. If parentheses are missing in the last request, it may still come out right with the twelve devices: the large table shows it."
+  },
+  "bibliografia": {
+    "swc-select": {
+      "para_que": "In English. How to open a database in SQLite, and the expedition’s tables used in the first part of the practice."
+    },
+    "swc-filtros": {
+      "para_que": "In English. The WHERE, AND and OR examples you follow in the practice, with the case of the missing parentheses."
+    },
+    "sqlite-select": {
+      "para_que": "In English. §2.3 for which rows get through WHERE; §4 and §5 for what ORDER BY and LIMIT promise and what they leave undefined."
+    },
+    "sqlite-expresiones": {
+      "para_que": "In English. §2, the table that says which operator is grouped first, and §14, what counts as true in a condition."
+    },
+    "sqlite-planes": {
+      "para_que": "In English. §1.7: how SQLite can answer by reading only an index. It helps you understand why the three rows in part 5 changed."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It gave no error, so it’s fine” (8 min)",
+      "texto": "Fictional case. A hillside funicular has twelve devices written down in a table. For each one it says whether it’s exposed, that is, whether it can be reached from the internet, and its criticality, from 1 to 3. Irene asks: “Send me the exposed ones with criticality 1 or 2, so we can review those first”. Bruno writes the database this condition: `expuesto = 'si' AND criticidad = 1 OR criticidad = 2`. `expuesto = 'si'` means it’s exposed, and `criticidad` is the criticality; AND and OR mean what they say. Six devices come out and no error. Bruno answers: “It gave no error and six came out: it’s fine”. Is that enough? What would you look at in the list to decide? Second situation: Bruno asks the database for “three devices”, without saying which, and writes down the ones that come out. A month later he makes the same request and others come out. Does that prove that someone changed the table? Answer both without looking anything up and explain why. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": { "titulo": "What you already bring (6 min)" },
+    "lectura": { "titulo": "One condition for each row (9 min)" },
+    "chequeo-1": { "titulo": "What comes out and what doesn’t (6 min)" },
+    "lectura-2": { "titulo": "And, or, not and parentheses (9 min)" },
+    "chequeo-2": { "titulo": "From the request to the condition (7 min)" },
+    "lectura-3": { "titulo": "You have to ask for the order (8 min)" },
+    "chequeo-3": { "titulo": "Which ones are “the first” (6 min)" },
+    "practica": { "titulo": "Twelve devices in view (155 min)" },
+    "error": {
+      "titulo": "Bruno’s notes (18 min)",
+      "pista": "Where a note says that two conditions give the same result, look for a row where they don’t match, whether or not it’s among the twelve. Where it says which ones come out, ask yourself what’s left undecided."
+    },
+    "final": { "titulo": "New cases (24 min)" },
+    "entrega": { "titulo": "Your revised decision (18 min)" }
+  }
+}
