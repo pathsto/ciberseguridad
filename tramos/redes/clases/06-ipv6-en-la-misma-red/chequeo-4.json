@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c4-1",
+      "enunciado": "Una computadora de tu casa recibe una dirección propia, que vale en todo internet, y el router no se la cambia por otra al salir. ¿Qué se sigue de eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está abierta: sin ese cambio en el medio, lo que manden desde afuera llega hasta ella",
+        "Que desde afuera se la puede nombrar; si la dejan entrar o no lo decide otra cosa: un filtro",
+        "Que está a salvo: hay tantas direcciones posibles que nadie de afuera va a dar con la suya"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que se la puede nombrar. Entrar depende de un filtro, que puede estar en el router, en la computadora o en ninguno de los dos: la dirección no lo dice. La primera opción es la idea más repetida, y confunde el cambio de dirección con una regla de paso. Traducir puede frenar conexiones como efecto secundario, pero un filtro lo hace sin traducir. La tercera confía en que no la encuentren: cada servidor que visita ve su dirección. Para saber si está abierta hay que mirar las reglas y probar desde afuera."
+    },
+    {
+      "id": "c4-2",
+      "enunciado": "Sin IPv4, la `caja` no abre `trabajos.imprenta.test`. El servidor de nombres se le daba por su dirección de IPv4. Le ponés también la de IPv6, y ahora el nombre se consulta y la respuesta trae solo `192.168.20.30`. Sigue sin abrir. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el cambio no sirvió: el síntoma es el mismo, así que conviene deshacerlo y buscar en otro lado",
+        "Que falta volver a pedirle al router su anuncio, para que la caja arme la dirección del plotter",
+        "Que el cambio sirvió y mostró la falla siguiente: el nombre no tiene un registro AAAA"
+      ],
+      "correcta": 2,
+      "explicacion": "Hubo un avance: antes el servidor de nombres no contestaba y ahora contesta. Lo que trae es solo una dirección de IPv4, y sin IPv4 no hay adónde ir: al nombre le falta el AAAA. La primera opción mira nada más si abre, y desharía un arreglo necesario. La segunda mezcla papeles: el anuncio sirve para que la caja arme **su** dirección, no para averiguar la de otro. Y todavía puede quedar una falla más: que el programa del plotter escuche solo en IPv4."
+    },
+    {
+      "id": "c4-3",
+      "enunciado": "Volvé a la escuela que apagó IPv4: la página no abre por su nombre y sí abre con la dirección IPv6 escrita en el navegador, desde la misma computadora. ¿Dónde seguís?",
+      "tipo": "opcion",
+      "opciones": [
+        "En cómo esa computadora averigua la dirección: a quién le pregunta y qué registros tiene el nombre",
+        "En el servidor web: puede estar escuchando solo en `0.0.0.0`, que son direcciones de IPv4",
+        "En el router: puede faltar la ruta de IPv6 entre la computadora y la red del servidor"
+      ],
+      "correcta": 0,
+      "explicacion": "En el nombre. El intento con la dirección prueba que el pedido llega, que la respuesta vuelve y que el servidor atiende por IPv6: eso descarta la segunda y la tercera. Lo que ese intento saltea es justo la consulta del nombre, así que quedan dos lugares: el servidor de nombres, si la computadora lo tiene anotado por IPv4, y el registro AAAA. La conclusión de volver a prender IPv4 haría andar la página y taparía la causa. Un detalle: algunos servidores eligen la página según el nombre pedido, así que conviene comprobar que sea la misma."
+    }
+  ]
+}

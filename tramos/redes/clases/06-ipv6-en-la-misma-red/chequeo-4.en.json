@@ -1,0 +1,32 @@
+{
+  "original": "95c485521057",
+  "preguntas": {
+    "c4-1": {
+      "enunciado": "A computer in your home gets an address of its own, valid across the whole internet, and the router doesn’t swap it for another on the way out. What follows from that?",
+      "opciones": [
+        "That it’s open: without that swap in the middle, whatever is sent from outside reaches it",
+        "That it can be named from outside; whether anyone is let in is decided by something else: a filter",
+        "That it’s safe: there are so many possible addresses that nobody outside will hit on its own"
+      ],
+      "explicacion": "Only that it can be named. Getting in depends on a filter, which may be on the router, on the computer or on neither: the address doesn’t say. The first option is the most repeated idea, and it confuses changing the address with a rule about what gets through. Translating can stop connections as a side effect, but a filter does it without translating. The third trusts that nobody will find it: every server it visits sees its address. To know whether it’s open you have to look at the rules and test from outside."
+    },
+    "c4-2": {
+      "enunciado": "Without IPv4, `caja` doesn’t open `trabajos.imprenta.test`. It was given the name server by its IPv4 address. You add the IPv6 one too, and now the name is looked up and the answer brings only `192.168.20.30`. It still doesn’t open. What do you conclude?",
+      "opciones": [
+        "That the change didn’t help: the symptom is the same, so it’s better to undo it and look elsewhere",
+        "That the router has to be asked for its advertisement again, so that `caja` builds the plotter’s address",
+        "That the change helped and showed the next fault: the name has no AAAA record"
+      ],
+      "explicacion": "There was progress: before, the name server didn’t answer and now it does. What it brings is only an IPv4 address, and without IPv4 there’s nowhere to go: the name is missing its AAAA. The first option looks only at whether it opens, and would undo a repair that is needed. The second mixes up roles: the advertisement is for `caja` to build **its own** address, not to find out someone else’s. And there may still be one more fault: that the plotter’s program listens only on IPv4."
+    },
+    "c4-3": {
+      "enunciado": "Go back to the school that turned IPv4 off: the page doesn’t open by its name and does open with the IPv6 address typed in the browser, from the same computer. Where do you go on looking?",
+      "opciones": [
+        "At how that computer finds out the address: whom it asks and which records the name has",
+        "At the web server: it may be listening only on `0.0.0.0`, which means IPv4 addresses",
+        "At the router: the IPv6 route between the computer and the server’s network may be missing"
+      ],
+      "explicacion": "At the name. The attempt with the address proves that the request arrives, that the reply comes back and that the server answers over IPv6: that rules out the second and the third. What that attempt skips is precisely looking up the name, so two places are left: the name server, if the computer has it listed by IPv4, and the AAAA record. Concluding that IPv4 has to be turned back on would make the page work and cover up the cause. One detail: some servers choose the page by the name requested, so check that it’s the same one."
+    }
+  }
+}

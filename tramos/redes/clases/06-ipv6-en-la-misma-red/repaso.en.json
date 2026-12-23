@@ -1,0 +1,32 @@
+{
+  "original": "286870845c6b",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a virtual machine with Linux there is a container that has its own network and publishes no port. Inside it, a web server listens on `0.0.0.0:7000`. On the virtual machine, outside the container, someone runs `curl http://127.0.0.1:7000/`. Nobody else listens on 7000. What happens?",
+      "opciones": [
+        "The server answers: `0.0.0.0` means every address, and `127.0.0.1` is one of them",
+        "It’s rejected: `0.0.0.0` is every address in the container’s network, and that `127.0.0.1` is another one",
+        "It keeps waiting: the request enters the container, and the reply can’t find a way out"
+      ],
+      "explicacion": "It’s rejected. As you saw in classes 10 and 13 of Architecture, a container with its own network has its own interfaces, ports and `127.0.0.1`. `0.0.0.0` covers every address in that network and none of the one outside. The `curl` asks in the machine’s network, where nobody listens on 7000, and the rejection is immediate. The first option reads `0.0.0.0` correctly and forgets to ask “every address of whose?” The third assumes that the request got in: without a published port, `127.0.0.1` doesn’t lead to the container."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. To count the requests from the computer `10.0.0.5`, someone runs `grep -c '10.0.0.5' registro.txt` and writes down the number. The network also has a `10.0.0.51` and a `10.0.0.58`. What does that command count?",
+      "opciones": [
+        "The requests from `10.0.0.5` and also those from the other two: their addresses contain that same text",
+        "Those from `10.0.0.5`: the text searched for is in quotes, so it has to match in full",
+        "None: `grep` compares the full line, and each line in the log also has the time and the request"
+      ],
+      "explicacion": "It counts the lines that **contain** that text, and `10.0.0.51` and `10.0.0.58` contain it. The quotes tell Bash not to touch the text; they don’t ask `grep` for a full match, as the second option believes. The third describes `grep -x`, which does compare the full line. The thing to keep in mind is that a text tool doesn’t know what an address is. Today the same thing happens the other way round: an address that is in the log and doesn’t show up, because it’s written another way."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. On a server, `systemctl is-enabled agenda` says `enabled`. To test whether anyone uses that service, you run `systemctl stop agenda` and announce that it’s off. That night there’s a power cut and the machine restarts by itself. What state is the service in the next morning?",
+      "opciones": [
+        "Off: `stop` changes the service’s state, and that state is kept until someone runs `start`",
+        "Off: after a power cut, systemd starts only the services that were running",
+        "Running: `stop` turned it off at that moment, and it’s still enabled to start with the machine"
+      ],
+      "explicacion": "Running. As in class 13 of Architecture, `stop` acts on what is running now and `disable`, on what starts with the machine. They’re two things and you look at them with two commands. The first option is the most common mistake: taking a change of the moment for a lasting one. The second invents a memory that systemd doesn’t have: at startup it looks at what is enabled, not at what was running before. It matters today because removing IPv4 for a test can also be a change of the moment, and it’s good to know what undoes it."
+    }
+  }
+}

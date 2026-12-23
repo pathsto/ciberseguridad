@@ -1,0 +1,38 @@
+# Caso ficticio: la veterinaria, parte 5.
+router r1
+  interfaz eth0 frente 00:00:5e:00:53:a1
+    ip 192.168.50.1/24
+    ip 2001:db8:50::1/64
+    anuncia 2001:db8:50::/64
+    anuncia-dns 2001:db8:50::53
+  interfaz eth1 fondo 00:00:5e:00:53:a2
+    ip 192.168.60.1/24
+    ip 2001:db8:60::1/64
+  reenvia ipv4 ipv6
+
+equipo recepcion
+  interfaz eth0 frente 00:00:5e:00:53:b0
+    ip 192.168.50.20/24
+  final estable clave-de-recepcion
+  ruta 0.0.0.0/0 via 192.168.50.1
+  dns 192.168.50.53
+
+equipo nombres
+  interfaz eth0 frente 00:00:5e:00:53:b5
+    ip 192.168.50.53/24
+    ip 2001:db8:50::53/64
+  final mac
+  ruta 0.0.0.0/0 via 192.168.50.1
+  escucha 0.0.0.0 53
+  escucha :: 53
+
+equipo rayos
+  interfaz eth0 fondo 00:00:5e:00:53:c0
+    ip 192.168.60.30/24
+    ip 2001:db8:60::30/64
+  final mac
+  ruta 0.0.0.0/0 via 192.168.60.1
+  escucha 0.0.0.0 8080
+
+nombre rayos.vete.test 192.168.60.30
+nombre rayos.vete.test 2001:db8:60::30

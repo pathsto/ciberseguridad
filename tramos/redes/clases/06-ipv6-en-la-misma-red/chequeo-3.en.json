@@ -1,0 +1,32 @@
+{
+  "original": "82bab593112a",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "`caja` has the MAC `00:00:5e:00:53:10` and shows three addresses: `fe80::53d9:1518:987:32cc`, `2001:db8:10:0:9b07:ed38:c357:f48f` and `2001:db8:10:0:6c1e:93d7:a5b:e248`. What can you claim from that alone?",
+      "opciones": [
+        "That none of them comes from that MAC; which is the stable one and which the temporary one can’t be seen in the number",
+        "That the first comes from the MAC, because the link-local address is built with it, and the other two don’t",
+        "That the second is the stable one and the third the temporary one, because they’re listed in that order"
+      ],
+      "explicacion": "With that MAC, the final part would be `200:5eff:fe00:5310`, and none of them ends like that. Between a hash and a random number there’s no difference at a glance: you have to see whether it changes over time or look at how the system marks it. The second option applies the old rule without looking at the number. The third relies on an order that nothing guarantees. By the way: the link-local address and the stable global one have different endings because the prefix goes into the hash."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In a workshop, a computer that worked fine over IPv6 until yesterday shows today a global address with a prefix nobody recognizes and a default route towards an `fe80:` that isn’t the router’s. Nobody touched that computer. What do you investigate first?",
+      "opciones": [
+        "Whether the computer’s MAC was changed, because the prefix and the route come from it",
+        "Which other machine on the same cable is sending advertisements, and with which physical address",
+        "Whether the temporary address expired, because on renewal it brings another prefix and another route"
+      ],
+      "explicacion": "The prefix and the default route arrive together in an advertisement, and any machine on the cable can send one. You have to find the one that did: its link-local address is in the route, and the neighbor table gives its physical address. It may be a home router plugged in by mistake: the evidence doesn’t tell the intention. The first and the third confuse the two halves of the address: the MAC and the renewal change the **final** part, never the prefix."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In a log, on Monday there are requests from `2001:db8:4:0:a1b2:77c0:15e:9d03` and on Tuesday from `2001:db8:4:0:3f08:c21d:e6a4:510b`. “They’re two different computers on the same network,” says the report. What do you correct?",
+      "opciones": [
+        "The part about the same network: if the final part is different, each one’s prefix is too",
+        "Nothing: in a network, two different addresses at once or on different days are two machines",
+        "The part about two computers: it may be a single one that renewed its temporary address"
+      ],
+      "explicacion": "It isn’t proved that there are two: the same computer can go out on Monday with one temporary address and on Tuesday with another. There could also be two; the log isn’t enough to decide. You’d need another piece of data, such as the user who signed in or the machine’s name. The first option misreads: the first four groups are the same, so with `/64` it’s the same network. The second is the IPv4 habit, where one address per interface is common."
+    }
+  }
+}

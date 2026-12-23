@@ -1,5 +1,5 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "133784cd9596",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -75,15 +75,79 @@
     },
     "ipv6-direcciones-rfc": {
       "titulo": "RFC 4291: IP Version 6 Addressing Architecture",
-      "por_que": "Class 6. Read: §§2.2 to 2.4. Gives the rules for shortening an address and the prefixes that show its type. Link only."
+      "por_que": "Class 6. Read: §§2.1 to 2.4, 2.5.6, 2.7.1 and appendix A. Gives the rules for shortening an address, the prefixes that show its type, the link-local address of each interface and the calculation with the MAC. Link only."
     },
     "ipv6-vecinos-rfc": {
       "titulo": "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)",
-      "por_que": "Class 6. Read: §3, the messages and how they work. Use it to compare how a host finds its neighbour in IPv6 and with ARP. Link only."
+      "por_que": "Class 6. Read: §§3, 4.2, 6.3.4 and 11.1: the messages, what a router’s advertisement carries and what can’t be checked about whoever sends it. Use it to compare how a host finds its neighbour in IPv6 and with ARP. Link only."
     },
     "ipv6-autoconfig-rfc": {
       "titulo": "RFC 4862: IPv6 Stateless Address Autoconfiguration",
-      "por_que": "Class 6. Read: all of §4 except §4.1. Orders the steps a host follows to build its address and check that nobody else is using it. Link only."
+      "por_que": "Class 6. Read: all of §4 except §4.1, and §5.5.3. Orders the steps a host follows to build its address and check that nobody else is using it. Link only."
+    },
+    "ipv6-texto-rfc": {
+      "titulo": "RFC 5952: A Recommendation for IPv6 Address Text Representation",
+      "por_que": "Class 6. Read: §4. Sets a single form for writing an address and asks programs to accept the others too. Link only."
+    },
+    "ipv6-documentacion-rfc": {
+      "titulo": "RFC 3849: IPv6 Address Prefix Reserved for Documentation",
+      "por_que": "Class 6. Read: all of it. Reserves 2001:db8::/32 for examples. Link only."
+    },
+    "ipv6-alcance-rfc": {
+      "titulo": "RFC 4007: IPv6 Scoped Address Architecture",
+      "por_que": "Class 6. Read: §6. Explains why a link-local address isn’t enough to say which machine is meant and the interface is needed. Link only."
+    },
+    "ipv6-zona-rfc": {
+      "titulo": "RFC 9844: Entering IPv6 Zone Identifiers in User Interfaces",
+      "por_que": "Class 6. Read: §§1 to 3. Gives examples of the % on Linux and Windows and says that value is only good on the machine that uses it. Link only."
+    },
+    "ipv6-final-estable-rfc": {
+      "titulo": "RFC 8064: Recommendation on Stable IPv6 Interface Identifiers",
+      "por_que": "Class 6. Read: §§1 to 3. It is the current recommendation: by default, don’t put a stable physical address in the IPv6 address. Link only."
+    },
+    "ipv6-final-opaca-rfc": {
+      "titulo": "RFC 7217: A Method for Generating Semantically Opaque Interface Identifiers with IPv6 Stateless Address Autoconfiguration (SLAAC)",
+      "por_que": "Class 6. Read: the abstract and §5. Defines the final part that comes from a hash: stable in each network and different between networks. Link only."
+    },
+    "ipv6-temporales-rfc": {
+      "titulo": "RFC 8981: Temporary Address Extensions for Stateless Address Autoconfiguration in IPv6",
+      "por_que": "Class 6. Read: §§1 and 2. Says why a temporary address is added to the stable one and what it doesn’t prevent. Replaces RFC 4941. Link only."
+    },
+    "ipv6-anuncio-dns-rfc": {
+      "titulo": "RFC 8106: IPv6 Router Advertisement Options for DNS Configuration",
+      "por_que": "Class 6. Read: §1. An advertisement can also say which server to ask for names. Link only."
+    },
+    "ipv6-sin-nat-rfc": {
+      "titulo": "RFC 4864: Local Network Protection for IPv6",
+      "por_que": "Class 6. Read: §§2.2 and 4.2. Separates translating addresses from filtering connections and shows that a filter gives the same protection without translating. It is from 2007 and informational: it doesn’t set a standard. Link only."
+    },
+    "dns-aaaa-rfc": {
+      "titulo": "RFC 3596: DNS Extensions to Support IP Version 6",
+      "por_que": "Class 6. Read: §§1 and 2. Defines the AAAA record and makes clear that it can be queried over IPv4 or IPv6. Link only."
+    },
+    "ipv6-kernel": {
+      "titulo": "The Linux Kernel documentation: IP Sysctl (IPv6 variables)",
+      "por_que": "Class 6. Read: accept_ra, addr_gen_mode, use_tempaddr and conf/all/forwarding. Says what Linux builds the final part from if nobody changes the setting, and that a machine that forwards ignores advertisements. It is the same page as kernel-tcp, for a different part."
+    },
+    "kernel-red": {
+      "titulo": "The Linux Kernel documentation: /proc/sys/net",
+      "por_que": "Class 6. Read: devconf_inherit_init_net. Explains why a new network namespace may build its IPv6 addresses differently from the machine."
+    },
+    "man-nm": {
+      "titulo": "nm-settings-nmcli(5)",
+      "por_que": "Class 6. Read: addr-gen-mode and ip6-privacy, in the ipv6 settings. Says what it builds the final part from if nobody chooses otherwise."
+    },
+    "man-ip-link": {
+      "titulo": "ip-link(8)",
+      "por_que": "Class 6. Read: address, netns, the veth type and addrgenmode. These are the commands the lab uses to build the cables and choose the final part."
+    },
+    "man-radvd": {
+      "titulo": "radvd.conf(5)",
+      "por_que": "Class 6. Read: the interface and prefix options, and the examples. It is the configuration of the program that sends the advertisements in the lab. Link only."
+    },
+    "man-resolv": {
+      "titulo": "resolv.conf(5)",
+      "por_que": "Class 6. Read: nameserver. The list of name servers holds addresses, and they can be IPv4 or IPv6. Link only."
     },
     "sockets-es": {
       "titulo": "Socket Programming HOWTO (in Spanish)",

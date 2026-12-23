@@ -1,0 +1,32 @@
+{
+  "original": "98e67f6c4b29",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "At the print shop, someone writes down the link-local address of the plotter, which is in the workshop, and from `caja`, at the counter, runs `ping` to that address with `%eth0`. Nobody replies. The plotter is working fine. Why?",
+      "opciones": [
+        "Because the link-local address doesn’t cross `r1`: the request stays on the counter cable",
+        "Because `%eth0` names `caja`’s interface, and it should have been the plotter’s",
+        "Because a link-local address is for building the global one, and after that the machine no longer answers on it"
+      ],
+      "explicacion": "The link-local address is good on its own cable and a router doesn’t forward it. `caja` asks at the counter, and nobody there has that address. The second option is the most common confusion about the `%`: it names the machine’s **own** interface to send through, so `%eth0` was right. Changing it doesn’t bring the plotter any closer. The third is false: the link-local address stays in use all the time, and even the default route points to one."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a bakery, every computer shows an address that starts with `fe80:` and no other IPv6 one. “Done, we have IPv6 now,” someone says. What can be claimed from that?",
+      "opciones": [
+        "That the router advertised a prefix: without one, a machine can’t build any address",
+        "That IPv6 is off in the network: when it works, `fe80:` is replaced by the global address",
+        "That each machine has IPv6 turned on; there’s no evidence of a path to other networks"
+      ],
+      "explicacion": "Only that. Each machine builds its link-local address on its own, router or no router. The first option confuses the two: the advertised prefix is needed for the global address, and that is just what none of them has. The second assumes a replacement that doesn’t exist: when there’s a global address, the link-local one stays next to it. What you’d still need to see is a global address and an IPv6 default route."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. “So that the network can’t be seen,” a person sets up a filter that discards all ICMPv6 on every computer in an office. IPv4 stays the same. The next day a new computer is connected, with the same filter. What happens to it over IPv6 with its neighbors on the cable?",
+      "opciones": [
+        "It loses `ping`, and the rest works: the other programs use TCP or UDP",
+        "It can’t deliver anything to them: neither it nor the others can find out each other’s physical address",
+        "Everything works, more slowly: if ICMPv6 gets no answer, the machine asks with ARP"
+      ],
+      "explicacion": "It can’t talk to any of them. In IPv6, the question “what is your physical address?” and its answer are ICMPv6 messages: without them there’s nobody to address the frame to, and TCP or UDP requests don’t go out either. The first option carries over what happened in IPv4, where the search goes over ARP, separately. The third invents a fallback: ARP finds out physical addresses for IPv4, not for IPv6."
+    }
+  }
+}

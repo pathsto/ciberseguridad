@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "En la imprenta, alguien anota la link-local del plotter, que está en el taller, y desde la `caja`, en el mostrador, hace `ping` a esa dirección con `%eth0`. No contesta nadie. El plotter anda bien. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque la link-local no cruza `r1`: el pedido se queda en el cable del mostrador",
+        "Porque `%eth0` nombra la interfaz de la caja, y había que poner la del plotter",
+        "Porque una link-local sirve para armar la global, y después el equipo ya no la contesta"
+      ],
+      "correcta": 0,
+      "explicacion": "La link-local vale en su propio cable y un router no la reenvía. La caja pregunta en el mostrador, y ahí nadie tiene esa dirección. La segunda opción es la confusión más común con el `%`: nombra la interfaz **propia** por la que se sale, así que `%eth0` estaba bien escrito. Cambiarlo no acerca al plotter. La tercera es falsa: la link-local sigue en uso siempre, y hasta la ruta por defecto apunta a una."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una panadería, todas las computadoras muestran una dirección que empieza con `fe80:` y ninguna otra de IPv6. «Listo, ya tenemos IPv6», dice alguien. ¿Qué se puede afirmar con ese dato?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el router anunció un prefijo: sin él, un equipo no puede armar ninguna dirección",
+        "Que IPv6 está apagado en la red: cuando funciona, `fe80:` se reemplaza por la global",
+        "Que cada equipo tiene IPv6 activado; de un camino hacia otras redes no hay prueba"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo eso. La link-local la arma cada equipo por su cuenta, haya router o no. La primera opción confunde las dos: el prefijo anunciado hace falta para la global, y justamente ninguna tiene una. La segunda supone un reemplazo que no existe: cuando hay global, la link-local sigue al lado. El dato que faltaría ver es una global y una ruta por defecto de IPv6."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Para «que no se vea la red», una persona configura en todas las computadoras de una oficina un filtro que descarta todo ICMPv6. IPv4 sigue igual. Al otro día se conecta una computadora nueva, con el mismo filtro. ¿Qué le pasa por IPv6 con sus vecinas de cable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pierde el `ping`, y lo demás anda: los otros programas usan TCP o UDP",
+        "No puede entregarles nada: ni ella ni las otras averiguan la dirección física ajena",
+        "Anda todo, más lento: si no hay respuesta por ICMPv6, el equipo pregunta por ARP"
+      ],
+      "correcta": 1,
+      "explicacion": "No puede hablar con ninguna. En IPv6, la pregunta «¿qué dirección física tenés?» y su respuesta son mensajes ICMPv6: sin ellos no hay a quién dirigir la trama, y tampoco salen los pedidos TCP o UDP. La primera opción traslada lo que pasaba en IPv4, donde la búsqueda va por ARP, aparte. La tercera inventa un respaldo: ARP averigua direcciones físicas para IPv4, no para IPv6."
+    }
+  ]
+}
