@@ -14,7 +14,7 @@ Los scripts corren con tu usuario, sin `sudo`. El servidor escucha solo en `127.
 | `servidor.sh` | Arranca, recarga o detiene ese servidor. Antes de recargar revisa la configuración. |
 | `vuelta.sh` | Prepara la vuelta atrás: repone la configuración sola si no la cancelás a tiempo. |
 | `nivel.sh` | Muestra el nivel del canal. Es lo único que tiene que poder correr el cartel. |
-| `check.sh` | Prueba nueve puntos de tu servidor y dice cuáles revisar. No cambia nada. |
+| `check.sh` | Prueba ocho puntos de tu servidor y dice cuáles revisar. No cambia nada. |
 | `comun.sh` | Lo que comparten los demás. No hace falta cambiarlo. |
 
 `probar.sh` es para quien mantiene la clase y resuelve la práctica: no lo abras antes de terminar.

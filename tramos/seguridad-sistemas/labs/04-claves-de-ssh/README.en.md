@@ -17,7 +17,7 @@ The scripts run as your user, without `sudo`. The server listens only on `127.0.
 | `servidor.sh` | Starts, reloads or stops that server. Before reloading it checks the configuration. |
 | `vuelta.sh` | Prepares the way back: it puts the configuration back by itself if you don't cancel it in time. |
 | `nivel.sh` | Shows the canal's level. It's the only thing the sign should be able to run. |
-| `check.sh` | Tests nine points of your server and says which to look at again. It changes nothing. |
+| `check.sh` | Tests eight points of your server and says which to look at again. It changes nothing. |
 | `comun.sh` | What the others share. There's no need to change it. |
 
 `probar.sh` is for whoever maintains the class and solves the practice: don't open it before you finish.

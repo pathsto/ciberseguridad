@@ -216,7 +216,7 @@ Con salidas guardadas: **salidas C**. En el punto 5, los archivos están en las 
 
 6. Buscá la huella perdida en el registro con `grep -F 'SHA256:…' trabajo/servidor/registro.txt`. ¿Qué podés decir de lo que hizo quien la tenía? ¿Qué no?
 7. **La tabla.** Escribí quién entra a la cabina, con qué y a hacer qué. Una fila por cada clave que quedó, otra para la que retiraste y otra para la contraseña, con la prueba que lo muestra en cada una.
-8. Predecí qué va a decir el verificador, que prueba nueve puntos, y corrélo. Si alguno dice `REVISAR`, buscá la causa antes de abrir la solución:
+8. Predecí qué va a decir el verificador, que prueba ocho puntos, y corrélo. Si alguno dice `REVISAR`, buscá la causa antes de abrir la solución:
 
    ```sh
    bash check.sh

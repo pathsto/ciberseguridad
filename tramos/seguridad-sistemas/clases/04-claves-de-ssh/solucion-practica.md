@@ -89,7 +89,7 @@ El registro muestra cuándo entró esa huella, desde qué dirección, y que desp
 
 La tercera fila muestra algo para mejorar: la tablet puede mucho más de lo que necesita, y si se pierde vuelve el problema. Lo mismo que hiciste con el cartel sirve para ella.
 
-**El verificador** dice `Todo coincide: 9 puntos`. Si te quedó alguno:
+**El verificador** dice `Todo coincide: 8 puntos`. Si te quedó alguno:
 
 - **«solo se entra con clave»**: el mensaje dice qué método sobra. Mirá los dos archivos y si recargaste.
 - **«la clave de renata»**: el mensaje dice si falta la frase, el tipo o el renglón.

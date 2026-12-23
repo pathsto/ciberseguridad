@@ -25,7 +25,7 @@ autorizada() { [[ -n $1 ]] && ssh-keygen -lf "$claves" 2> /dev/null | grep -qF "
 
 # 1. ¿Qué métodos ofrece el servidor a quien todavía no mostró nada?
 entrar /dev/null -o PreferredAuthentications=none 127.0.0.1 true > /dev/null || true
-metodos=$(sed -n 's/.*Permission denied (\(.*\))\.$/\1/p' "$tmp/error")
+metodos=$(tr -d '\r' < "$tmp/error" | sed -n 's/.*Permission denied (\(.*\))\.$/\1/p')
 if [[ $metodos == publickey ]]; then bien 'solo se entra con clave'
 else revisar 'solo se entra con clave' "El servidor ofrece: ${metodos:-nada que se entienda}"; fi
 

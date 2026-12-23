@@ -92,7 +92,7 @@ The log shows when that fingerprint got in, from which address, and that it was 
 
 The third row shows something to improve: the tablet can do much more than it needs, and if it's lost the problem comes back. The same thing you did with the sign works for it.
 
-**The checker** says `Todo coincide: 9 puntos`. If any is left:
+**The checker** says `Todo coincide: 8 puntos`. If any is left:
 
 - **“solo se entra con clave”** (only keys get in): the message says which method is left over. Look at both files and whether you reloaded.
 - **“la clave de renata”** (Renata's key): the message says whether the passphrase, the type or the line is missing.

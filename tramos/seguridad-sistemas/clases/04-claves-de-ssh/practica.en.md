@@ -235,7 +235,7 @@ With saved output: **output C**. In point 5, the files are in the output.
 
 6. Look for the lost fingerprint in the log with `grep -F 'SHA256:…' trabajo/servidor/registro.txt`. What can you say about what whoever had it did? What can't you?
 7. **The table.** Write who gets into the cabin, with what and to do what. One row for each key that's left, another for the one you withdrew and another for the password, with the proof that shows it in each one.
-8. Predict what the checker will say, which tests nine points, and run it. If any says `REVISAR`, look for the cause before opening the solution:
+8. Predict what the checker will say, which tests eight points, and run it. If any says `REVISAR`, look for the cause before opening the solution:
 
    ```sh
    bash check.sh

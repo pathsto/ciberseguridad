@@ -140,13 +140,16 @@ renglon "restrict,$mandato,expiry-time=\"$dentro\""
 echo '== parte 4'
 sola=("${con[@]}" -o PreferredAuthentications=password -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 esclusa)
 valen() { "$sshd" -T -f "$aca/$S/sshd_config" | grep -E '^(pubkey|password|kbdinteractive)authentication '; }
+# Anota y sigue, para ver todas las fallas del verificador en una sola corrida.
+malas=0
+mal() { echo "FALLA: $*" >&2; malas=$((malas + 1)); }
 revisar() {
     local dio=0
     echo "-- check.sh: $2"
     bash check.sh > "$tmp/salida" 2>&1 || dio=$?
     cat "$tmp/salida"
-    if [[ $1 == 0 ]]; then [[ $dio == 0 ]] && grep -q '^Todo coincide: 9 puntos$' "$tmp/salida" || falla "$2: tenía que pasar"
-    else [[ $dio == 1 && $(grep -c '^REVISAR' "$tmp/salida") == "$1" ]] || falla "$2: se esperaban $1 puntos"; fi
+    if [[ $1 == 0 ]]; then [[ $dio == 0 ]] && grep -q '^Todo coincide: 8 puntos$' "$tmp/salida" || mal "$2: tenía que pasar"
+    else [[ $dio == 1 && $(grep -c '^REVISAR' "$tmp/salida") == "$1" ]] || mal "$2: se esperaban $1 puntos"; fi
 }
 : > "$PREGUNTAS"
 mostrar 255 'Permission denied \(publickey,password,keyboard-interactive\)' "${sola[@]}"
@@ -240,7 +243,7 @@ cambiar "expiry-time=\"${dentro}2359Z\",$mandato,RESTRICT"
 revisar 0 'otro orden, mayúsculas y hora'
 cambiar "no-pty,no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-user-rc,from=\"127.0.0.1\",$mandato,expiry-time=\"$dentro\""
 revisar 0 'los límites de a uno'
-cambiar "restrict,command=\"echo 'Nivel del canal: 2,14 m. La esclusa funciona.' \&\& : \\\\\\\\\"a,pty,b\\\\\\\\\"\",expiry-time=\"$dentro\""
+cambiar "restrict,command=\"echo 'Nivel del canal: 2,14 m. La esclusa funciona.' \&\& : \\\\\"a,pty,b\\\\\"\",expiry-time=\"$dentro\""
 tail -n 1 $S/authorized_keys
 revisar 0 'comillas adentro del comando'
 cp "$tmp/bueno" $S/authorized_keys
@@ -293,4 +296,5 @@ ssh-keygen -q -N "$FRASE" -C renata -f trabajo/renata
 mostrar 0 ED25519 ssh-keygen -lf trabajo/renata.pub
 cat trabajo/renata.pub >> $S/authorized_keys
 revisar 1 'renata con el tipo que ssh-keygen elige solo'
+[[ $malas == 0 ]] || falla "el verificador respondió mal $malas veces"
 echo '== todo bien'
