@@ -6,7 +6,7 @@ Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de l
 
 ## Cómo se usan
 
-1. **Respondé.** Elegí un caso (A o B) y respondelo **sin apuntes, sin buscar y sin ayuda**, por escrito o en voz alta grabándote. Guardá lo que respondiste, también las cuentas. Calculá entre 40 y 50 minutos para responder y unos 20 para cotejar; es una estimación, no un límite.
+1. **Respondé.** Elegí un caso (A o B) y respondelo **sin apuntes, sin buscar y sin ayuda**, por escrito o en voz alta grabándote. Guardá lo que respondiste, también las cuentas. Calculá entre 45 y 70 minutos para responder y unos 20 para cotejar; es una estimación, no un límite. Podés hacer una pausa después de la pregunta 3.
 2. **Anotá tu confianza.** Antes de comparar, poné de 1 (muy poca) a 5 (mucha) en cada pregunta.
 3. **Compará y marcá.** En «Para comparar», leé primero solo el dato nuevo de la pregunta 5. Frená ahí y escribí si acertaste, por qué y qué no demuestra ese dato. Después leé el resto y marcá la [lista](lista.md) con tu frase o tu cuenta al lado de cada casilla.
 4. **Otro día, la variante.** Sin mirar lo anterior, resolvé la variante del mismo caso (A2 o B2) y repetí los pasos 2 y 3. Cambia cómo se relacionan las partes: no esperes la misma respuesta.
@@ -37,7 +37,7 @@ Las reglas de `r1`, con política `drop`:
 2  iifname "sala" ip saddr 172.30.8.0/24 ip daddr 172.30.10.90 tcp dport 8600 accept
 ```
 
-`r1` está configurado para olvidar una conexión cuando pasan **600 segundos sin ningún paquete**. Un paquete que no es un SYN, de una conexión que ya olvidó, lo trata como nuevo.
+`r1` está configurado para olvidar una conexión cuando pasan 600 segundos sin ningún paquete. Un paquete que no es un SYN, de una conexión que ya olvidó, lo trata como nuevo.
 
 Hoy las dos pantallas se encendieron a las 05:30. El registro de `sonda` dice que mandó tres avisos: a las 05:33, a las 05:40 y a las 06:12. `tablero` mostró los dos primeros. `visor` no mostró ninguno. Durante el tercero alguien estaba capturando el TCP 8600 en las dos interfaces de `r1`. Esto es **todo** lo que se vio entre las 06:12:00 y las 06:12:10. Los números de secuencia son relativos al comienzo de cada conexión.
 
@@ -81,7 +81,7 @@ En la quesería proponen:
 3. **Dónde se corta.** Las dos pantallas dicen lo mismo. ¿Hasta dónde llega lo que le falta a cada una? ¿Qué tramo o equipo queda descartado, y con qué observación?
 4. **Dos causas y una prueba.** El aviso de las 06:12 no apareció en `tablero`. Compará por lo menos dos causas y decí qué observación las separa, con el resultado que daría cada una. ¿Por qué llegaron los de las 05:33 y las 05:40? ¿Qué dato falta para dejarlo probado?
 5. **Un cambio y una predicción.** A las 08:00 cambian solo la regla 2, que ahora dice `172.30.8.0/23`, y reinician los programas de las dos pantallas. Van a mandar un aviso de prueba a las 08:05 y otro a las 08:40, y ninguno más. Antes de leer «Para comparar», escribí qué pantalla va a mostrar cada uno, y por qué. Después decí qué otro cambio hace falta.
-6. **Solo lo previsto.** Decí qué consigue y qué no cada propuesta, y qué deja pasar de más. Escribí el permiso mínimo que necesita `visor`. ¿Qué prueba tiene que seguir fallando después del arreglo, y con qué control sabés que falla por el filtro?
+6. **Solo lo previsto.** Decí qué consigue y qué no cada propuesta, y qué deja pasar de más. Escribí el permiso mínimo para que se cumpla la fila de lo previsto entera: desde dónde, hacia dónde y qué puerto. ¿Qué prueba tiene que seguir fallando después del arreglo, y con qué control sabés que falla por el filtro?
 
 ### Para comparar (A)
 
@@ -163,7 +163,7 @@ En la vinoteca proponen:
 2. **Qué muestra la evidencia.** ¿Qué dice cada captura? El RST dice venir de `10.66.40.14`: ¿quién lo mandó, y con qué dato lo sabés? Decí algo que una de las salidas no prueba. Separá lo que se ve de lo que deducís.
 3. **Dónde se corta.** Las dos pantallas dicen lo mismo. ¿Hasta dónde llega el intento de cada una? ¿Qué tramo o equipo queda descartado, y con qué observación?
 4. **Dos causas y una prueba.** `pizarra` no recibe nada. Compará por lo menos dos causas y decí qué observación las separa, con el resultado que daría cada una. ¿Por qué ayer andaba con el mismo `r2`? ¿Qué dato falta para dejarlo probado?
-5. **Un cambio y una predicción.** A las 11:00 borran solo la regla 2 de `r1`. A las 11:10, además, cambian la ruta por defecto de `pedidos` a `10.66.40.1`. Antes de leer «Para comparar», escribí qué va a pasar con cada pantalla después de cada cambio, y qué va a mostrar una captura en `caja` a las 11:05.
+5. **Un cambio y una predicción.** A las 11:00 borran solo la regla 2 de `r1`. A las 11:10, además, cambian la ruta por defecto de `pedidos` a `10.66.40.1`. Antes de leer «Para comparar», escribí qué va a pasar con cada pantalla después de cada cambio, y qué va a mostrar una captura en `caja` a las 11:05, y de dónde sale tu predicción.
 6. **Solo lo previsto.** Decí qué consigue y qué no cada propuesta, y qué deja pasar de más. ¿Qué cambia si se borra la regla 2 de `r1`: se permite algo que no estaba previsto? Escribí qué queda permitido: desde dónde, hacia dónde y qué puerto. ¿Qué prueba tiene que seguir fallando al final, y con qué control?
 
 ### Para comparar (A2)
@@ -215,7 +215,7 @@ Nada más cruza. Las reglas de `r1`, en una tabla `inet`, con política `drop`:
 
 Hay además reglas de ICMPv6 que no influyen en el caso. El DHCP de `aula` entrega dos servidores de nombres, en este orden: `192.168.93.5` y `192.168.93.6`.
 
-Cómo se comporta `puesto`: pregunta al primer servidor de nombres y, si en **5 segundos** no contesta, le pregunta al segundo. El programa que abre la página prueba primero por IPv6 y, si en **3 segundos** no se conecta, sigue por IPv4. Su registro, de recién:
+Cómo se comporta `puesto`: pregunta al primer servidor de nombres y, si en 5 segundos no contesta, le pregunta al segundo. El programa que abre la página prueba primero por IPv6 y, si en 3 segundos no se conecta, sigue por IPv4. Su registro, de recién:
 
 ```text
 nombre resuelto        5,006 s
@@ -346,8 +346,8 @@ El certificado de `web` vale para `encargos.tapas.test` y para ningún otro nomb
 2. **Qué muestra la evidencia.** ¿Qué dice cada captura? ¿Quién manda el RST y por qué? ¿Qué falta en la captura 3, y qué te dice eso? Decí algo que una de las capturas no prueba. Separá lo que se ve de lo que deducís.
 3. **Dónde se corta.** Los dos navegadores dicen lo mismo. ¿Hasta dónde llega el intento de cada uno? ¿Qué tramo o equipo queda descartado, y con qué observación?
 4. **Dos causas y una prueba.** Compará por lo menos dos causas para el mensaje de `ventas` y decí qué observación las separa, con el resultado que daría cada una. ¿Qué dato falta para prometer que, arreglado eso, `ventas` va a abrir?
-5. **Un cambio y una predicción.** El DNS de adentro pasa a decir que `encargos.tapas.test` es `192.168.150.80`, solo para `taller` y `mostrador`. Nadie toca `r1`. Antes de leer «Para comparar», escribí qué va a pasar en `banco` y en `ventas`, y qué va a mostrar una captura en la interfaz `mostrador`. Después decí qué otro cambio hace falta.
-6. **Solo lo previsto.** Decí qué consigue y qué no cada propuesta, y qué deja pasar de más. Escribí cómo queda la regla 2, sin permisos que no se usen. ¿Qué prueba tiene que seguir fallando al final, y con qué control?
+5. **Un cambio y una predicción.** El DNS de adentro pasa a decir que `encargos.tapas.test` es `192.168.150.80`, solo para `taller` y `mostrador`. Nadie toca `r1`. Antes de leer «Para comparar», escribí qué va a pasar en `banco` y en `ventas`, y qué va a mostrar una captura en la interfaz `mostrador`, y de dónde sale tu predicción. Después decí qué otro cambio hace falta.
+6. **Solo lo previsto.** Decí qué consigue y qué no cada propuesta, y qué deja pasar de más. Escribí cómo queda la regla 2 con el DNS de adentro ya cambiado, sin permisos que no se usen. ¿Qué prueba tiene que seguir fallando al final, y con qué control?
 
 ### Para comparar (B2)
 

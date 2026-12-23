@@ -1,5 +1,5 @@
 ---
-original: b06b38c24262
+original: 6f30f4518e7c
 ---
 
 # Cases to validate yourself in Data networks
@@ -10,7 +10,7 @@ Two cases, each with its variant. All of them are **fictional** and none comes f
 
 ## How to use them
 
-1. **Answer.** Choose a case (A or B) and answer it **without notes, without searching and without help**, in writing or out loud while recording yourself. Keep what you answered, including the calculations. Allow between 40 and 50 minutes to answer and about 20 to compare; this is an estimate, not a limit.
+1. **Answer.** Choose a case (A or B) and answer it **without notes, without searching and without help**, in writing or out loud while recording yourself. Keep what you answered, including the calculations. Allow between 45 and 70 minutes to answer and about 20 to compare; this is an estimate, not a limit. You can take a break after question 3.
 2. **Write down your confidence.** Before comparing, put from 1 (very little) to 5 (a lot) on each question.
 3. **Compare and tick.** In “To compare”, first read only the new fact for question 5. Stop there and write whether you were right, why, and what that fact does not show. Then read the rest and tick the [checklist](lista.md) with your sentence or calculation next to each box.
 4. **Another day, the variant.** Without looking at the earlier work, solve the variant of the same case (A2 or B2) and repeat steps 2 and 3. The way the parts relate to each other changes: do not expect the same answer.
@@ -41,7 +41,7 @@ The rules on `r1`, with a `drop` policy:
 2  iifname "sala" ip saddr 172.30.8.0/24 ip daddr 172.30.10.90 tcp dport 8600 accept
 ```
 
-`r1` is configured to forget a connection after **600 seconds without a single packet**. If a packet that is not a SYN belongs to a connection it has already forgotten, it treats the packet as new.
+`r1` is configured to forget a connection after 600 seconds without a single packet. If a packet that is not a SYN belongs to a connection it has already forgotten, it treats the packet as new.
 
 Today both screens were switched on at 05:30. The log on `sonda` says it sent three warnings: at 05:33, at 05:40 and at 06:12. `tablero` showed the first two. `visor` showed none. During the third, someone was capturing TCP 8600 on both interfaces of `r1`. This is **everything** seen between 06:12:00 and 06:12:10. The sequence numbers are relative to the start of each connection.
 
@@ -85,7 +85,7 @@ At the dairy they propose:
 3. **Where it breaks.** Both screens say the same. How far does the thing each one is missing get? Which stretch or machine is ruled out, and with which observation?
 4. **Two causes and one test.** The 06:12 warning did not appear on `tablero`. Compare at least two causes and say which observation separates them, with the result each would give. Why did the 05:33 and 05:40 ones arrive? What fact is missing to prove it?
 5. **A change and a prediction.** At 08:00 they change only rule 2, which now says `172.30.8.0/23`, and restart the programs on both screens. They will send one test warning at 08:05 and another at 08:40, and no others. Before reading “To compare”, write down which screen will show each one, and why. Then say what other change is needed.
-6. **Only what was planned.** Say what each proposal achieves and what it does not, and what it lets through that it should not. Write the minimum permission `visor` needs. Which test has to keep failing after the fix, and with which control do you know it fails because of the filter?
+6. **Only what was planned.** Say what each proposal achieves and what it does not, and what it lets through that it should not. Write the minimum permission that meets the whole planned row: where from, where to and which port. Which test has to keep failing after the fix, and with which control do you know it fails because of the filter?
 
 ### To compare (A)
 
@@ -167,7 +167,7 @@ At the wine shop they propose:
 2. **What the evidence shows.** What does each capture say? The RST claims to come from `10.66.40.14`: who sent it, and which fact tells you? Say something that one of the outputs does not prove. Separate what can be seen from what you deduce.
 3. **Where it breaks.** Both screens say the same. How far does each one's attempt get? Which stretch or machine is ruled out, and with which observation?
 4. **Two causes and one test.** `pizarra` receives nothing. Compare at least two causes and say which observation separates them, with the result each would give. Why did it work yesterday with the same `r2`? What fact is missing to prove it?
-5. **A change and a prediction.** At 11:00 they delete only rule 2 on `r1`. At 11:10, in addition, they change the default route on `pedidos` to `10.66.40.1`. Before reading “To compare”, write down what will happen to each screen after each change, and what a capture on `caja` will show at 11:05.
+5. **A change and a prediction.** At 11:00 they delete only rule 2 on `r1`. At 11:10, in addition, they change the default route on `pedidos` to `10.66.40.1`. Before reading “To compare”, write down what will happen to each screen after each change, and what a capture on `caja` will show at 11:05, and where your prediction comes from.
 6. **Only what was planned.** Say what each proposal achieves and what it does not, and what it lets through that it should not. What changes if rule 2 on `r1` is deleted: does it allow anything that was not planned? Write down what stays allowed: where from, where to and which port. Which test has to keep failing at the end, and with which control?
 
 ### To compare (A2)
@@ -219,7 +219,7 @@ Nothing else crosses. The rules on `r1`, in an `inet` table, with a `drop` polic
 
 There are also ICMPv6 rules that play no part in the case. The DHCP for `aula` hands out two name servers, in this order: `192.168.93.5` and `192.168.93.6`.
 
-How `puesto` behaves: it asks the first name server and, if it gets no answer within **5 seconds**, it asks the second. The program that opens the page tries IPv6 first and, if it has not connected within **3 seconds**, goes on with IPv4. Its log, from just now:
+How `puesto` behaves: it asks the first name server and, if it gets no answer within 5 seconds, it asks the second. The program that opens the page tries IPv6 first and, if it has not connected within 3 seconds, goes on with IPv4. Its log, from just now:
 
 ```text
 name resolved          5.006 s
@@ -350,8 +350,8 @@ The certificate on `web` is valid for `encargos.tapas.test` and for no other nam
 2. **What the evidence shows.** What does each capture say? Who sends the RST and why? What is absent from capture 3, and what does that tell you? Say something that one of the captures does not prove. Separate what can be seen from what you deduce.
 3. **Where it breaks.** Both browsers say the same. How far does each one's attempt get? Which stretch or machine is ruled out, and with which observation?
 4. **Two causes and one test.** Compare at least two causes for the message on `ventas` and say which observation separates them, with the result each would give. What fact is missing to promise that, once that is fixed, `ventas` will open the page?
-5. **A change and a prediction.** The internal DNS now says that `encargos.tapas.test` is `192.168.150.80`, only for `taller` and `mostrador`. Nobody touches `r1`. Before reading “To compare”, write down what will happen on `banco` and on `ventas`, and what a capture on the `mostrador` interface will show. Then say what other change is needed.
-6. **Only what was planned.** Say what each proposal achieves and what it does not, and what it lets through that it should not. Write what rule 2 should become, without permissions that are not used. Which test has to keep failing at the end, and with which control?
+5. **A change and a prediction.** The internal DNS now says that `encargos.tapas.test` is `192.168.150.80`, only for `taller` and `mostrador`. Nobody touches `r1`. Before reading “To compare”, write down what will happen on `banco` and on `ventas`, and what a capture on the `mostrador` interface will show, and where your prediction comes from. Then say what other change is needed.
+6. **Only what was planned.** Say what each proposal achieves and what it does not, and what it lets through that it should not. Write what rule 2 should become with the internal DNS already changed, without permissions that are not used. Which test has to keep failing at the end, and with which control?
 
 ### To compare (B2)
 
