@@ -10,7 +10,7 @@
         "En `paquetes.txt`: el archivo es de un paquete, que figura como modificado"
       ],
       "correcta": 1,
-      "explicacion": "En `permisos.txt`. `chmod` cambia los permisos, que se guardan en el inodo y no en el contenido, como viste en la clase 8. El hash se calcula con el contenido, así que da igual que antes. El error más probable es la primera opción: el archivo sí está en `/etc`, pero esa foto mira otra cosa. La lista de paquetes guarda versión y estado, no lo que se hizo a mano con sus archivos. Lo que había que mirar es qué guarda cada foto, no dónde está el archivo."
+      "explicacion": "En `permisos.txt`. `chmod` cambia los permisos, que se guardan en el inode (inodo) y no en el contenido, como viste en la clase 8. El hash se calcula con el contenido, así que da igual que antes. El error más probable es la primera opción: el archivo sí está en `/etc`, pero esa foto mira otra cosa. La lista de paquetes guarda versión y estado, no lo que se hizo a mano con sus archivos. Lo que había que mirar es qué guarda cada foto, no dónde está el archivo."
     },
     {
       "id": "c1-2",

@@ -5,7 +5,7 @@
 Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 
 - Mi primera respuesta fue… Ahora respondería…
-- La prueba que cambió mi respuesta, o la que la sostuvo, fue… Indicá la traducción exacta: por ejemplo, dos direcciones virtuales iguales de dos programas y las físicas a las que van, o el marco que aparece en las dos tablas del tramo 3.
+- La prueba que cambió mi respuesta, o la que la sostuvo, fue… Indicá la traducción exacta: por ejemplo, dos direcciones virtuales iguales de dos programas y las físicas a las que van, o el frame que aparece en las dos tablas del tramo 3.
 - La revisaría si…
 
 Escribí un caso ficticio y chico, con dos tablas de páginas en el modelo de la clase, donde un programa sí pueda leer lo que guardó otro. Escribí también la corrección que lo evita y la traducción que muestra la diferencia.

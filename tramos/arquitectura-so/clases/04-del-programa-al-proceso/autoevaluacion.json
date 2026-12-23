@@ -2,15 +2,15 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio, con el modelo de páginas de 10. En Norte, la máquina virtual de la clase 3, corren dos copias de un programa: los procesos 3105 y 3106. Las tablas de los dos, que arma el Linux de Norte, ponen su página 0, la de las instrucciones, en el marco del invitado 3. La tabla del hipervisor para Norte pone el marco del invitado 3 en el marco real 21. ¿A qué dirección real va la dirección virtual 04 del proceso 3106?",
+      "enunciado": "Caso ficticio, con el modelo de páginas de 10. En Norte, la máquina virtual de la clase 3, corren dos copias de un programa: los procesos 3105 y 3106. Las tablas de los dos, que arma el Linux de Norte, ponen su página 0, la de las instrucciones, en el frame del guest 3. La tabla del hipervisor para Norte pone el frame del guest 3 en el frame real 21. ¿A qué dirección real va la dirección virtual 04 del proceso 3106?",
       "tipo": "opcion",
       "opciones": [
-        "A la 34: es la física del invitado, y para un proceso de Norte esa es la dirección real",
-        "A una distinta de la del 3105: cada proceso tiene sus marcos reales, aunque compartan instrucciones",
-        "A la 214, igual que la 04 del 3105: los dos van al marco del invitado 3, y ese al real 21"
+        "A la 34: es la física del guest, y para un proceso de Norte esa es la dirección real",
+        "A una distinta de la del 3105: cada proceso tiene sus frames reales, aunque compartan instrucciones",
+        "A la 214, igual que la 04 del 3105: los dos van al frame del guest 3, y ese al real 21"
       ],
       "correcta": 2,
-      "explicacion": "Va a la 214. Página 0, desplazamiento 4; la tabla del 3106 pone la página 0 en el marco del invitado 3: física del invitado 34; la tabla del hipervisor pone ese marco en el real 21: real $21 \\times 10 + 4 = 214$. Como la tabla del 3105 también lleva la página 0 al marco del invitado 3, los dos procesos leen sus instrucciones en el mismo lugar real. Quien elige 34 se quedó en la tabla del invitado, como en la clase 3. Quien dice que siempre son distintas confunde las instrucciones con los datos: los datos de cada proceso van a marcos distintos, pero las instrucciones se pueden compartir porque nadie las escribe."
+      "explicacion": "Va a la 214. Página 0, offset 4; la tabla del 3106 pone la página 0 en el frame del guest 3: física del guest 34; la tabla del hipervisor pone ese frame en el real 21: real $21 \\times 10 + 4 = 214$. Como la tabla del 3105 también lleva la página 0 al frame del guest 3, los dos procesos leen sus instrucciones en el mismo lugar real. Quien elige 34 se quedó en la tabla del guest, como en la clase 3. Quien dice que siempre son distintas confunde las instrucciones con los datos: los datos de cada proceso van a frames distintos, pero las instrucciones se pueden compartir porque nadie las escribe."
     },
     {
       "id": "final-2",
@@ -28,8 +28,8 @@
       "id": "final-3",
       "enunciado": "Caso ficticio. En una máquina virtual con 2 CPU virtuales medís con `time` un programa que solo calcula. Una copia sola da unos 10 s de `real` y 10 s de `user`. Después lanzás cuatro copias a la vez, y cada una da unos 20 s de `real` y 10 s de `user`. Un compañero concluye: «Con cuatro copias, cada una tiene el doble de trabajo: se estorban entre ellas». ¿Qué explica los números? ¿Cuántas copias estaban en ejecución en cada momento, y en qué estado pasaban las demás el resto del tiempo? ¿Qué esperarías con dos copias?",
       "tipo": "abierta",
-      "respuesta_modelo": "El trabajo de cada copia no cambió: `user`, el tiempo de CPU que usó, sigue en 10 s. Lo que se duplicó es `real`, el tiempo de reloj. Con 2 CPU, en cada momento como mucho dos copias están en ejecución; las otras dos están listas, esperando su turno, y el sistema operativo las turna con cambios de contexto. Cada copia pasa más o menos la mitad del tiempo en ejecución y la otra mitad lista: por eso 10 s de CPU tardan 20 s de reloj. Con dos copias, una por CPU, esperaría unos 10 s de `real` para cada una. Si diera bastante más, sospecharía del anfitrión: las CPU virtuales son tiempo de sus CPU reales.",
-      "explicacion": "Hay que separar dos tiempos. `user` es la CPU que usó el proceso, y no cambia: cada copia hace el mismo cálculo. `real` es lo que pasó en el reloj, y crece porque cuatro procesos que solo calculan se reparten 2 CPU: en cada momento hay dos en ejecución y dos listos. Si las copias tuvieran más trabajo, crecería `user`, no solo `real`. Con dos copias no hay que turnar a nadie y cada una debería volver a unos 10 s. Y hay un nivel más, el de la clase 3: el hipervisor reparte las CPU reales entre máquinas virtuales, así que si el anfitrión está ocupado `real` puede crecer más todavía. Una respuesta que solo mira `real` confunde esperar la CPU con trabajar más."
+      "respuesta_modelo": "El trabajo de cada copia no cambió: `user`, el tiempo de CPU que usó, sigue en 10 s. Lo que se duplicó es `real`, el tiempo de reloj. Con 2 CPU, en cada momento como mucho dos copias están en ejecución; las otras dos están listas, esperando su turno, y el sistema operativo las turna con cambios de contexto. Cada copia pasa más o menos la mitad del tiempo en ejecución y la otra mitad lista: por eso 10 s de CPU tardan 20 s de reloj. Con dos copias, una por CPU, esperaría unos 10 s de `real` para cada una. Si diera bastante más, sospecharía del host: las CPU virtuales son tiempo de sus CPU reales.",
+      "explicacion": "Hay que separar dos tiempos. `user` es la CPU que usó el proceso, y no cambia: cada copia hace el mismo cálculo. `real` es lo que pasó en el reloj, y crece porque cuatro procesos que solo calculan se reparten 2 CPU: en cada momento hay dos en ejecución y dos listos. Si las copias tuvieran más trabajo, crecería `user`, no solo `real`. Con dos copias no hay que turnar a nadie y cada una debería volver a unos 10 s. Y hay un nivel más, el de la clase 3: el hipervisor reparte las CPU reales entre máquinas virtuales, así que si el host está ocupado `real` puede crecer más todavía. Una respuesta que solo mira `real` confunde esperar la CPU con trabajar más."
     },
     {
       "id": "final-4",

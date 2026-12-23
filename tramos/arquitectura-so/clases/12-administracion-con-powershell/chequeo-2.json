@@ -7,7 +7,7 @@
       "opciones": [
         "Que la consulta falló: una consulta que sale bien siempre devuelve por lo menos un resultado",
         "Que en ese momento ningún proceso tenía un nombre así; de antes o de otros nombres, no dice nada",
-        "Que el programa de respaldo no está instalado: si lo estuviera, aparecería aunque estuviera cerrado"
+        "Que el programa `respaldo` no está instalado: si lo estuviera, aparecería aunque estuviera cerrado"
       ],
       "correcta": 1,
       "explicacion": "Que en ese momento no había ninguno con ese comienzo. Una lista vacía es una respuesta válida a «¿cuáles empiezan así?». En PowerShell, `Get-Process -Name respal*` hace justo eso: nada, y ningún error. La primera opción espera un error donde no lo hay; el error aparece con un nombre exacto, sin `*`. La tercera confunde instalado con corriendo: un listado de procesos muestra solo lo que se está ejecutando. Tampoco dice si corrió anoche ni si el programa se llama de otra manera, y un buen informe lo aclara."

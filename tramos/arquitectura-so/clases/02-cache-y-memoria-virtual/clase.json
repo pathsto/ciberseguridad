@@ -8,17 +8,17 @@
     "Calcular cuántos lugares se nombran con una dirección de n bits, como en la clase 1 de este tramo."
   ],
   "entender": [
-    "Por qué una memoria chica y rápida cerca de la CPU acierta casi siempre, y cuándo falla aunque tenga lugar libre.",
+    "Por qué en una memoria chica y rápida cerca de la CPU casi siempre hay un hit (acierto), y cuándo hay un miss (fallo) aunque tenga lugar libre.",
     "Cómo se traduce una dirección virtual a una física, qué pasa cuando la página no está en memoria y por qué un programa no puede nombrar la memoria de otro."
   ],
   "construir": {
     "que": "Trazas de caché de la cuenta regresiva con el dato en dos lugares distintos, un cuadro que compara caché y memoria virtual en MIT 6.004, la traducción de los accesos de dos programas y el recorrido completo de tres accesos, de la dirección virtual a la caché.",
-    "comprobar": "Antes de cada traza, anotá cuántos aciertos esperás y qué dirección física sale. Contá los accesos con la fórmula de la clase anterior y compará. Si tu traza busca en la caché con la dirección virtual, o le cambia el desplazamiento a una dirección al traducirla, los totales y las direcciones no van a coincidir con la solución."
+    "comprobar": "Antes de cada traza, anotá cuántos hits esperás y qué dirección física sale. Contá los accesos con la fórmula de la clase anterior y compará. Si tu traza busca en la caché con la dirección virtual, o le cambia el offset a una dirección al traducirla, los totales y las direcciones no van a coincidir con la solución."
   },
   "objetivos": [
-    "Decidir si cada acceso de una traza es un acierto o un fallo en una caché de correspondencia directa y calcular el tiempo medio de acceso.",
-    "Explicar por qué un programa con repeticiones acierta mucho más en la caché, y por qué dos direcciones que comparten línea fallan aunque haya lugar libre.",
-    "Traducir una dirección virtual a una física con una tabla de páginas y detectar un fallo de página o un acceso sin permiso.",
+    "Decidir si cada acceso de una traza es un hit o un miss en una caché direct-mapped (de correspondencia directa) y calcular el tiempo medio de acceso.",
+    "Explicar por qué un programa con repeticiones tiene muchos más hits en la caché, y por qué hay misses entre dos direcciones que comparten línea aunque haya lugar libre.",
+    "Traducir una dirección virtual a una física con una tabla de páginas y detectar un page fault (fallo de página) o un acceso sin permiso.",
     "Justificar con las tablas de páginas por qué la misma dirección virtual en dos programas no nombra el mismo lugar de la memoria física."
   ],
   "requiere": [
@@ -29,17 +29,17 @@
     {
       "ref": "cache-wiki",
       "grupo": "base",
-      "para_que": "En castellano. De acá salen la definición de acierto y fallo, la ubicación directa («posición i módulo n») y los tres tipos de fallo que usa el primer bloque."
+      "para_que": "En castellano. De acá salen la definición de hit y miss, la caché direct-mapped («posición i módulo n») y los tres tipos de miss que usa el primer bloque."
     },
     {
       "ref": "memoria-virtual-wiki",
       "grupo": "base",
-      "para_que": "En castellano. Fuente de la traducción por la MMU, la excepción cuando la página no está, la protección por tipo de acceso y la hiperpaginación."
+      "para_que": "En castellano. Fuente de la traducción por la MMU, la excepción cuando la página no está, la protección por tipo de acceso y el thrashing."
     },
     {
       "ref": "paginacion-wiki",
       "grupo": "base",
-      "para_que": "En castellano. Páginas, marcos, número de página y desplazamiento, y el ejemplo de páginas de 4096 bytes con 12 bits de desplazamiento."
+      "para_que": "En castellano. Páginas, frames (marcos), número de página y offset (desplazamiento), y el ejemplo de páginas de 4096 bytes con 12 bits de offset."
     },
     {
       "ref": "bit-nx",
@@ -54,7 +54,7 @@
     {
       "ref": "ostep",
       "grupo": "profundizar",
-      "para_que": "En inglés, capítulos 18 («Introduction to Paging») y 19 («Translation Lookaside Buffers»). Hacé a mano un ejemplo de traducción del capítulo 18 y compará cuántas cifras ocupa el desplazamiento con el modelo de la clase."
+      "para_que": "En inglés, capítulos 18 («Introduction to Paging») y 19 («Translation Lookaside Buffers»). Hacé a mano un ejemplo de traducción del capítulo 18 y compará cuántas cifras ocupa el offset con el modelo de la clase."
     }
   ],
   "decision": { "paso": "chequeo-3", "pregunta": "c3-1" },
@@ -93,7 +93,7 @@
       "tipo": "autoevaluacion",
       "archivo": "chequeo-1.json",
       "sin_ia": true,
-      "titulo": "Acierto o fallo (8 min)"
+      "titulo": "Hit o miss (8 min)"
     },
     {
       "id": "lectura-2",

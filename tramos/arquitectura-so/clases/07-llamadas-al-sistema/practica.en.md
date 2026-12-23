@@ -1,7 +1,7 @@
 ---
-original: 9a6f26aade37
+original: dc7bbe4543b7
 ---
-# Your file in Linux’s log
+# Your file in the `strace` trace
 
 **Help allowed: documentation** in parts 1 to 3: the book and the Linux man pages (`man 2 read`, `man strace` or man7.org). In part 4, **no help**: what you gathered in the earlier parts and what you saw in the class. Everything is free and needs no account: the book is open on the web and everything else runs in your virtual machine.
 

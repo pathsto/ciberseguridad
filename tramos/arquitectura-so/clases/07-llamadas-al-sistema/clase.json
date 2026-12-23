@@ -1,6 +1,6 @@
 {
   "id": "arquitectura-so/07",
-  "titulo": "Llamadas al sistema: cómo un programa le pide algo al núcleo",
+  "titulo": "Llamadas al sistema: cómo un programa le pide algo al kernel",
   "version": "0.1.0",
   "estado": "borrador",
   "saber_antes": [
@@ -8,16 +8,16 @@
     "Escribir y compilar un programa chico en C en la máquina virtual, como `hilos` en la clase 5, y reconocer cómo nace un proceso con `fork` y `exec`, como en la clase 6."
   ],
   "entender": [
-    "Qué es una llamada al sistema, por qué un programa no puede hacer entrada y salida por su cuenta y cómo pasa la CPU de modo usuario a modo núcleo y vuelve.",
-    "Cómo se lee un registro de `strace`: qué llamada se hizo, con qué argumentos, qué devolvió y qué línea explica una falla."
+    "Qué es una llamada al sistema, por qué un programa no puede hacer entrada y salida por su cuenta y cómo pasa la CPU de modo usuario a modo kernel y vuelve.",
+    "Cómo se lee una traza de `strace`: qué llamada se hizo, con qué argumentos, qué devolvió y qué línea explica una falla."
   ],
   "construir": {
-    "que": "El registro de `strace` de un programa propio que abre, lee y cierra un archivo propio, con cada línea relacionada con lo que hace el programa, la cuenta de lecturas que esperabas y lo que pasa cuando el archivo falta o no se puede leer.",
+    "que": "La traza de `strace` de un programa propio que abre, lee y cierra un archivo propio, con cada línea relacionada con lo que hace el programa, la cuenta de lecturas que esperabas y lo que pasa cuando el archivo falta o no se puede leer.",
     "comprobar": "Antes de cada traza, anotá qué llamadas esperás, en qué orden y qué número va a devolver cada una. Si tu predicción dice que el primer archivo que abrís recibe el descriptor 0, o que la última lectura devuelve -1 al llegar al final, hay un error: buscá qué página de manual lo contradice antes de seguir."
   },
   "objetivos": [
     "Explicar por qué un programa en modo usuario necesita una llamada al sistema para leer un archivo y qué hace la CPU cuando la ejecuta.",
-    "Identificar en un registro de `strace` la llamada, sus argumentos y lo que devolvió, y relacionar cada línea con una instrucción del programa.",
+    "Identificar en una traza de `strace` la llamada, sus argumentos y lo que devolvió, y relacionar cada línea con una instrucción del programa.",
     "Predecir qué descriptor recibe un archivo que se abre y cuántas lecturas hacen falta para leerlo entero con un tamaño dado.",
     "Distinguir en una traza un error que explica una falla de los errores esperables, y decir qué no prueba la traza.",
     "Comprobar en la máquina virtual qué llamadas hace un programa propio al abrir, leer y cerrar un archivo propio, también cuando el archivo falta o no tiene permiso."
@@ -30,7 +30,7 @@
     {
       "ref": "ostep",
       "grupo": "base",
-      "para_que": "En inglés. Capítulo 6, «Mechanism: Limited Direct Execution», §6.2: los modos usuario y núcleo, la instrucción de trampa y la tabla de trampas. Capítulo 39, «Interlude: Files and Directories», §39.3 a §39.7: el descriptor de archivo, `strace` sobre `cat`, el desplazamiento y `fsync`. Capítulo 4, §4.4: el estado bloqueado. Capítulo 26, §26.1: un hilo que espera no frena a los demás."
+      "para_que": "En inglés. Capítulo 6, «Mechanism: Limited Direct Execution», §6.2: los modos usuario y kernel, la instrucción trap y la tabla de traps. Capítulo 39, «Interlude: Files and Directories», §39.3 a §39.7: el descriptor de archivo, `strace` sobre `cat`, el offset y `fsync`. Capítulo 4, §4.4: el estado bloqueado. Capítulo 26, §26.1: un hilo que espera no frena a los demás."
     },
     {
       "ref": "paginas-man-llamadas",
@@ -50,17 +50,17 @@
     {
       "ref": "modos-windows",
       "grupo": "base",
-      "para_que": "En inglés. Los modos usuario y núcleo en Windows: qué recibe un proceso en modo usuario y por qué no puede tocar las direcciones del sistema operativo."
+      "para_que": "En inglés. Los modos usuario y kernel en Windows: qué recibe un proceso en modo usuario y por qué no puede tocar las direcciones del sistema operativo."
     },
     {
       "ref": "apertura-liveoverflow",
       "grupo": "base",
-      "para_que": "En inglés, con subtítulos en inglés. El video de la apertura: el tramo de 00:46 a 05:20 va de `printf` a `write` en `strace` y a la instrucción `syscall`, y explica por qué el programa no elige adónde salta. Después del tramo, el video recorre código del núcleo; sirve para volver a verlo entero después de la primera lectura."
+      "para_que": "En inglés, con subtítulos en inglés. El video de la apertura: el tramo de 00:46 a 05:20 va de `printf` a `write` en `strace` y a la instrucción `syscall`, y explica por qué el programa no elige adónde salta. Después del tramo, el video recorre código del kernel; sirve para volver a verlo entero después de la primera lectura."
     },
     {
       "ref": "ldd3",
       "grupo": "profundizar",
-      "para_que": "En inglés. El otro lado de `read` y `write`: en el capítulo 3, la sección «read and write» explica cómo el código del núcleo copia los datos desde y hacia el espacio de direcciones del proceso. Es el libro que cita el video de la apertura."
+      "para_que": "En inglés. El otro lado de `read` y `write`: en el capítulo 3, la sección «read and write» explica cómo el código del kernel copia los datos desde y hacia el espacio de direcciones del proceso. Es el libro que cita el video de la apertura."
     },
     {
       "ref": "procmon",
@@ -93,7 +93,7 @@
       "ref": "apertura-liveoverflow",
       "desde": "00:46",
       "hasta": "05:20",
-      "para_que": "Mirá el tramo con subtítulos en inglés. Anotá tres cosas: qué muestra `strace` en lugar de `printf`, qué hace la instrucción `syscall` y por qué un programa en modo usuario no puede elegir adónde salta. La parte del depurador (02:29 a 03:20) muestra el camino de la biblioteca hasta esa instrucción: no hace falta seguir cada paso.\nAlternativa en texto, si no podés ver el video: un programa en C llama a `printf` para escribir en la pantalla, pero la herramienta `strace`, que muestra las llamadas al sistema de un programa, no muestra `printf`: muestra `write`. Siguiendo el código de la biblioteca de C, al final aparece una instrucción de la CPU llamada `syscall`, que salta a una dirección que el núcleo eligió al arrancar la máquina. Anotá por qué creés que el programa no puede elegir esa dirección por su cuenta. Lo vas a confirmar o corregir en la primera lectura.",
+      "para_que": "Mirá el tramo con subtítulos en inglés. Anotá tres cosas: qué muestra `strace` en lugar de `printf`, qué hace la instrucción `syscall` y por qué un programa en modo usuario no puede elegir adónde salta. La parte del depurador (02:29 a 03:20) muestra el camino de la biblioteca hasta esa instrucción: no hace falta seguir cada paso.\nAlternativa en texto, si no podés ver el video: un programa en C llama a `printf` para escribir en la pantalla, pero la herramienta `strace`, que muestra las llamadas al sistema de un programa, no muestra `printf`: muestra `write`. Siguiendo el código de la biblioteca de C, al final aparece una instrucción de la CPU llamada `syscall`, que salta a una dirección que el kernel (el núcleo del sistema operativo) eligió al arrancar la máquina. Anotá por qué creés que el programa no puede elegir esa dirección por su cuenta. Lo vas a confirmar o corregir en la primera lectura.",
       "titulo": "Del printf a la instrucción syscall (5 min)"
     },
     {
@@ -141,14 +141,14 @@
       "archivo": "practica.md",
       "entrega": true,
       "solucion": "solucion-practica.md",
-      "titulo": "Tu archivo en el registro de Linux (155 min)"
+      "titulo": "Tu archivo en la traza de `strace` (155 min)"
     },
     {
       "id": "error",
       "tipo": "error_plantado",
       "archivo": "error.md",
       "solucion": "error-solucion.md",
-      "pista": "Para cada afirmación, buscá qué línea de la traza o qué página de manual la decide: qué devuelve `read` al final, qué descriptor recibe un archivo, qué significa cada error y qué hace la instrucción de trampa.",
+      "pista": "Para cada afirmación, buscá qué línea de la traza o qué página de manual la decide: qué devuelve `read` al final, qué descriptor recibe un archivo, qué significa cada error y qué hace la instrucción trap.",
       "titulo": "La explicación de la traza de `leer` (20 min)"
     },
     {

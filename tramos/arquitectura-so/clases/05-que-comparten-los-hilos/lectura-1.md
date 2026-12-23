@@ -15,15 +15,15 @@ Un **hilo** (*thread*) es una línea de ejecución dentro de un proceso. Un proc
 Qué es de cada hilo y qué es del proceso:
 
 - **De cada hilo:** su contador de programa, sus registros y su **pila** (*stack*), con sus variables locales y las direcciones de retorno de sus funciones. También un identificador propio.
-- **Del proceso, compartido por todos sus hilos:** el espacio de direcciones, es decir las instrucciones, los datos globales y el montón (*heap*); los archivos abiertos; el identificador de proceso (PID) y el de su padre.
+- **Del proceso, compartido por todos sus hilos:** el espacio de direcciones, es decir las instrucciones, los datos globales y el heap (montón, la memoria que el programa pide mientras corre); los archivos abiertos; el identificador de proceso (PID) y el de su padre.
 
 Cuando el sistema operativo pasa de un hilo a otro hace un cambio de contexto, como entre procesos: guarda los registros del que sale y carga los del que entra. Los guarda en un **bloque de control del hilo** (*thread control block*, TCB), uno por hilo, así como los de un proceso iban a su bloque de control. Pero hay una diferencia: si los dos hilos son del mismo proceso, el espacio de direcciones es el mismo, y **no hace falta cambiar de tabla de páginas**.
 
 ```mermaid
 flowchart TB
   accTitle: Lo que comparte un proceso con sus hilos y lo que tiene cada hilo
-  accDescr: El proceso tiene un solo espacio de direcciones, con instrucciones, datos globales y montón, y sus archivos abiertos. Lo usan los dos hilos. El hilo 1 tiene su contador de programa, sus registros y su pila; el hilo 2 tiene los suyos.
-  P[Proceso: instrucciones, datos globales, montón y archivos abiertos]
+  accDescr: El proceso tiene un solo espacio de direcciones, con instrucciones, datos globales y heap, y sus archivos abiertos. Lo usan los dos hilos. El hilo 1 tiene su contador de programa, sus registros y su pila; el hilo 2 tiene los suyos.
+  P[Proceso: instrucciones, datos globales, heap y archivos abiertos]
   H1[Hilo 1: contador de programa, registros y pila 1] --> P
   H2[Hilo 2: contador de programa, registros y pila 2] --> P
 ```
@@ -36,11 +36,11 @@ Las dos cosas se podrían hacer con varios procesos. Los hilos convienen cuando 
 
 ## Un caso resuelto
 
-Caso ficticio, con el modelo decimal de las clases 2 y 4: páginas de 10, la primera cifra de una dirección virtual es la página, la memoria física tiene 30 marcos, del 00 al 29, y la física es marco × 10 + desplazamiento.
+Caso ficticio, con el modelo decimal de las clases 2 y 4: páginas de 10, la primera cifra de una dirección virtual es la página, la memoria física tiene 30 frames, del 00 al 29, y la física es frame × 10 + offset.
 
 El programa `sumador` corre como un solo proceso, el 3120, con dos hilos. Como los hilos comparten el espacio de direcciones, hay **una sola tabla de páginas**, la del proceso. Cada hilo necesita su pila, así que la tabla tiene una página de pila para cada uno:
 
-| Página | Qué guarda | Marco | Permisos |
+| Página | Qué guarda | Frame | Permisos |
 | --- | --- | --- | --- |
 | 0 | instrucciones | 12 | leer y ejecutar |
 | 1 | datos globales | 05 | leer y escribir |
@@ -49,9 +49,9 @@ El programa `sumador` corre como un solo proceso, el 3120, con dos hilos. Como l
 
 Los dos hilos ejecutan la misma función, que suma en la variable global `total`, guardada en la dirección virtual 15, y lleva su propia cuenta en una variable local, `propias`, a 4 posiciones del comienzo de su pila. Seguimos las dos variables:
 
-1. `total`: la 15 está en la página 1, desplazamiento 5. Los dos hilos traducen con la misma tabla, y la página 1 está en el marco 05: la física es $5 \times 10 + 5 = 55$, la 055, para los dos.
-2. `propias` del hilo 1: su pila es la página 2, así que la variable está en la virtual 24. La página 2 está en el marco 17: $17 \times 10 + 4 = 174$.
-3. `propias` del hilo 2: su pila es la página 3, así que la variable está en la virtual 34. La página 3 está en el marco 23: $23 \times 10 + 4 = 234$.
+1. `total`: la 15 está en la página 1, offset 5. Los dos hilos traducen con la misma tabla, y la página 1 está en el frame 05: la física es $5 \times 10 + 5 = 55$, la 055, para los dos.
+2. `propias` del hilo 1: su pila es la página 2, así que la variable está en la virtual 24. La página 2 está en el frame 17: $17 \times 10 + 4 = 174$.
+3. `propias` del hilo 2: su pila es la página 3, así que la variable está en la virtual 34. La página 3 está en el frame 23: $23 \times 10 + 4 = 234$.
 
 Cuando el hilo 1 suma 1 a `total`, escribe en la 055, y el hilo 2 lee la 055: ve el cambio. Cuando el hilo 1 suma 1 a su `propias`, escribe en la 174; el hilo 2 usa la 234, que no cambió. La misma línea del programa, `propias = propias + 1`, llega a lugares distintos porque cada hilo tiene su propio puntero de pila.
 
@@ -61,7 +61,7 @@ Compará con la clase 4, donde el programa `contador` corría como dos procesos,
 | --- | --- | --- |
 | Tablas de páginas | Una por proceso | Una sola, la del proceso |
 | La variable global en la 15 | 055 en uno, 085 en el otro: cada uno tiene la suya | 055 en los dos: es la misma |
-| Las instrucciones | El mismo marco, sin permiso de escribir | El mismo marco, sin permiso de escribir |
+| Las instrucciones | El mismo frame, sin permiso de escribir | El mismo frame, sin permiso de escribir |
 | La pila | Una por proceso, en su tabla | Una por hilo, en páginas distintas de la misma tabla |
 | Identificador | Un PID para cada uno | El mismo PID; cada hilo tiene su identificador |
 

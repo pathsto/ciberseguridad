@@ -22,7 +22,7 @@
         "No: las dos ejecutan el mismo programa, `bash`, y la memoria de sus instrucciones puede ser la misma"
       ],
       "correcta": 2,
-      "explicacion": "No se puede. Las dos copias ejecutan el mismo programa, `/usr/bin/bash`, y como con `contador`, el sistema puede guardar sus instrucciones una sola vez y llevar a las dos tablas al mismo marco. Ese marco cuenta en el RSS de cada una: la suma lo cuenta dos veces. Lo que la salida no dice es cuánto comparten, así que 7292 KiB es un tope, no la memoria ocupada. Lo propio de cada proceso son los datos y la pila, no todo lo residente. Y según el manual, RSS es memoria física, la que no está en el disco: no es la virtual."
+      "explicacion": "No se puede. Las dos copias ejecutan el mismo programa, `/usr/bin/bash`, y como con `contador`, el sistema puede guardar sus instrucciones una sola vez y llevar a las dos tablas al mismo frame. Ese frame cuenta en el RSS de cada una: la suma lo cuenta dos veces. Lo que la salida no dice es cuánto comparten, así que 7292 KiB es un tope, no la memoria ocupada. Lo propio de cada proceso son los datos y la pila, no todo lo residente. Y según el manual, RSS es memoria física, la que no está en el disco: no es la virtual."
     },
     {
       "id": "c3-3",
@@ -34,7 +34,7 @@
         "Ninguno: si los programas estuvieran ejecutando, `ps` no podría correr"
       ],
       "correcta": 0,
-      "explicacion": "Uno: el propio `ps`, que es el que está corriendo cuando saca la foto. Según el manual, R marca a un proceso que corre o que está en la cola para correr: junta los dos estados de la segunda lectura, en ejecución y listo. Con una CPU, en cada momento corre un proceso; las dos copias que calculan están listas, esperando que el planificador las elija. El error más común es leer R como «corriendo». Y que los programas estén listos no impide que corra `ps`: el sistema los turna."
+      "explicacion": "Uno: el propio `ps`, que es el que está corriendo cuando saca la foto. Según el manual, R marca a un proceso que corre o que está en la cola para correr: junta los dos estados de la segunda lectura, en ejecución y listo. Con una CPU, en cada momento corre un proceso; las dos copias que calculan están listas, esperando que el scheduler las elija. El error más común es leer R como «corriendo». Y que los programas estén listos no impide que corra `ps`: el sistema los turna."
     }
   ]
 }

@@ -1,5 +1,5 @@
 ---
-original: 7d161873407c
+original: 4d4902b896c4
 ---
 # Solution: the report on the counter
 

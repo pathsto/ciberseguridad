@@ -24,7 +24,7 @@ drwxr-xr-x 2 marta ferreteria 4096 Dec 19 06:04 precios
 -rw------- 1 marta ferreteria   26 Dec 19 06:04 sueldos.txt
 ```
 
-¿Quién puede leer `sueldos.txt`? ¿Y agregar una línea a `stock.txt`? La respuesta está en los diez caracteres del principio y en dos columnas: la tercera, `marta`, es la cuenta **dueña** (*owner*) del archivo; la cuarta, `ferreteria`, es su **grupo** (*group*). Los dos datos se guardan en el inodo, junto con los permisos.
+¿Quién puede leer `sueldos.txt`? ¿Y agregar una línea a `stock.txt`? La respuesta está en los diez caracteres del principio y en dos columnas: la tercera, `marta`, es la cuenta **dueña** (*owner*) del archivo; la cuarta, `ferreteria`, es su **grupo** (*group*). Los dos datos se guardan en el inode (inodo), junto con los permisos.
 
 ## Los diez caracteres
 
@@ -46,13 +46,13 @@ $$
 
 Los permisos de `stock.txt` son 664, y los de `sueldos.txt`, `rw-------`, son 600. Es la **notación octal** (*octal*) que usa `chmod`: `chmod 600 sueldos.txt` los deja así. `chmod` también acepta letras: `u` es la dueña, `g` el grupo, `o` las demás, y `+`, `-` o `=` agregan, sacan o fijan permisos. `chmod g+w,o-r informe.txt` le agrega la escritura al grupo y le saca la lectura a las demás, sin tocar lo otro.
 
-## La regla del núcleo
+## La regla del kernel
 
-Cuando un proceso pide abrir un archivo, el núcleo mira con qué cuenta corre el proceso, la que heredó de la shell que lo lanzó, y elige **una sola** de las tres clases:
+Cuando un proceso pide abrir un archivo, el kernel mira con qué cuenta corre el proceso, la que heredó de la shell que lo lanzó, y elige **una sola** de las tres clases:
 
 ```mermaid
 flowchart TD
-  accTitle: Qué clase de permisos usa el núcleo
+  accTitle: Qué clase de permisos usa el kernel
   accDescr: Primero pregunta si la cuenta del proceso es la dueña del archivo; si es así, usa los permisos del dueño. Si no, pregunta si alguno de los grupos del proceso es el grupo del archivo; si es así, usa los permisos del grupo. Si no, usa los de las demás cuentas. En los tres casos, después mira si la letra pedida está.
   A{"¿La cuenta del proceso es la dueña?"} -->|sí| D["Usa los permisos del dueño"]
   A -->|no| B{"¿Alguno de sus grupos es el grupo del archivo?"}
@@ -103,8 +103,8 @@ tuercas 25
 arandelas 90
 ```
 
-Marta también está en el grupo `ferreteria`, que tiene `rw-`. No importa: es la dueña, así que el núcleo mira solo los permisos del dueño, `r--`, y no sigue buscando. Tomás, en cambio, agregó la línea con los permisos del grupo. Las clases no se suman ni se elige la mejor: se elige la primera que corresponde.
+Marta también está en el grupo `ferreteria`, que tiene `rw-`. No importa: es la dueña, así que el kernel mira solo los permisos del dueño, `r--`, y no sigue buscando. Tomás, en cambio, agregó la línea con los permisos del grupo. Las clases no se suman ni se elige la mejor: se elige la primera que corresponde.
 
 Lo que sí conserva la dueña es el derecho a cambiar los permisos: Marta lo deja como estaba con `sudo -u marta chmod u+w /srv/ferreteria/stock.txt`, y funciona aunque no pueda escribir el archivo, porque `chmod` solo pide ser la dueña (o root). Cambiar de dueño, en cambio, solo lo puede hacer root: la prueba propia dio `chown: changing ownership of '/srv/ferreteria/stock.txt': Operation not permitted` cuando Marta intentó pasárselo a Tomás.
 
-> **Fuente:** los diez caracteres, las tres clases, `chmod 600` como suma de los bits de lectura (4) y escritura (2) y que la dueña puede cambiar los permisos se resumieron de §39.16, «Permission Bits And Access Control Lists», del capítulo 39 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), de Remzi y Andrea Arpaci-Dusseau, que solo se enlaza (sin licencia abierta). Las letras `u`, `g`, `o` y los signos `+`, `-` y `=` de `chmod`, adaptado de §9.3.1, «Propietarios y permisos», de [El manual del Administrador de Debian](https://debian-handbook.info/browse/es-ES/stable/sect.rights-management.html), de Raphaël Hertzog y Roland Mas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.es); cambios: resumen con palabras propias y ejemplo propio. Que se usa un solo grupo de tres bits según la cuenta y los grupos del proceso, de [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html), sección «Permissions»; que un proceso hereda la cuenta y los grupos de su padre, de [credentials(7)](https://man7.org/linux/man-pages/man7/credentials.7.html), sección «User and group identifiers»; que el inodo guarda la dueña, el grupo y los permisos, de [inode(7)](https://man7.org/linux/man-pages/man7/inode.7.html), entradas «User ID», «Group ID» y «File type and mode» de la sección «Description»; quién puede cambiar permisos y dueño, de [chmod(2)](https://man7.org/linux/man-pages/man2/chmod.2.html), sección «Errors», y de [chown(2)](https://man7.org/linux/man-pages/man2/chown.2.html), sección «Description». Las páginas de manual solo se enlazan y se resumen con palabras propias. El caso, el diagrama y las salidas (de pruebas propias) son propios.
+> **Fuente:** los diez caracteres, las tres clases, `chmod 600` como suma de los bits de lectura (4) y escritura (2) y que la dueña puede cambiar los permisos se resumieron de §39.16, «Permission Bits And Access Control Lists», del capítulo 39 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), de Remzi y Andrea Arpaci-Dusseau, que solo se enlaza (sin licencia abierta). Las letras `u`, `g`, `o` y los signos `+`, `-` y `=` de `chmod`, adaptado de §9.3.1, «Propietarios y permisos», de [El manual del Administrador de Debian](https://debian-handbook.info/browse/es-ES/stable/sect.rights-management.html), de Raphaël Hertzog y Roland Mas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.es); cambios: resumen con palabras propias y ejemplo propio. Que se usa un solo grupo de tres bits según la cuenta y los grupos del proceso, de [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html), sección «Permissions»; que un proceso hereda la cuenta y los grupos de su padre, de [credentials(7)](https://man7.org/linux/man-pages/man7/credentials.7.html), sección «User and group identifiers»; que el inode guarda la dueña, el grupo y los permisos, de [inode(7)](https://man7.org/linux/man-pages/man7/inode.7.html), entradas «User ID», «Group ID» y «File type and mode» de la sección «Description»; quién puede cambiar permisos y dueño, de [chmod(2)](https://man7.org/linux/man-pages/man2/chmod.2.html), sección «Errors», y de [chown(2)](https://man7.org/linux/man-pages/man2/chown.2.html), sección «Description». Las páginas de manual solo se enlazan y se resumen con palabras propias. El caso, el diagrama y las salidas (de pruebas propias) son propios.

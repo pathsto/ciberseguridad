@@ -6,11 +6,11 @@
       "tipo": "opcion",
       "opciones": [
         "La versión nueva: `respaldo` y `lista.txt` son el mismo archivo, así que todo cambio se ve por los dos nombres",
-        "Nada: al reemplazar `lista.txt`, el núcleo borra todos los nombres del archivo viejo y `cat` da `ENOENT`",
-        "La versión vieja: el `rename` dejó el nombre `lista.txt` apuntando a otro inodo, y `respaldo` sigue apuntando al viejo"
+        "Nada: al reemplazar `lista.txt`, el kernel borra todos los nombres del archivo viejo y `cat` da `ENOENT`",
+        "La versión vieja: el `rename` dejó el nombre `lista.txt` apuntando a otro inode, y `respaldo` sigue apuntando al viejo"
       ],
       "correcta": 2,
-      "explicacion": "La versión vieja. El editor no escribió sobre el inodo de `lista.txt`: creó otro inodo, `lista.txt.tmp`, y `rename` cambió la entrada `lista.txt` para que apunte a ese inodo nuevo. Eso le quita un nombre al inodo viejo, pero le queda `respaldo`, así que no se libera. En la prueba propia, después del `rename`, `lista.txt` mostraba `v2` con un inodo nuevo y `respaldo` seguía mostrando `v1`, con su inodo de siempre y 1 enlace. Quien elige «la versión nueva» aplica bien la regla de los enlaces duros pero no mira cómo guarda el editor: con `echo ... >> lista.txt` se escribe sobre el mismo inodo y el cambio sí se vería por los dos nombres. Esta forma de guardar, con un archivo temporal y `rename`, es la que describe §39.8 del libro para que un corte de luz no deje el archivo a medias."
+      "explicacion": "La versión vieja. El editor no escribió sobre el inode de `lista.txt`: creó otro inode, `lista.txt.tmp`, y `rename` cambió la entrada `lista.txt` para que apunte a ese inode nuevo. Eso le quita un nombre al inode viejo, pero le queda `respaldo`, así que no se libera. En la prueba propia, después del `rename`, `lista.txt` mostraba `v2` con un inode nuevo y `respaldo` seguía mostrando `v1`, con su inode de siempre y 1 enlace. Quien elige «la versión nueva» aplica bien la regla de los enlaces duros pero no mira cómo guarda el editor: con `echo ... >> lista.txt` se escribe sobre el mismo inode y el cambio sí se vería por los dos nombres. Esta forma de guardar, con un archivo temporal y `rename`, es la que describe §39.8 del libro para que un corte de luz no deje el archivo a medias."
     },
     {
       "id": "final-2",
@@ -22,7 +22,7 @@
         "0, 0 y 0: al perder su nombre, el archivo queda vacío para quien lo tenía abierto"
       ],
       "correcta": 0,
-      "explicacion": "100, 100 y 0. `rm` quitó el único nombre y el número de enlaces llegó a 0, pero el programa tiene un descriptor abierto: según unlink(2), el archivo sigue existiendo hasta que se cierre el último descriptor. El programa no usa el nombre para leer, usa el descriptor, que lleva al inodo. Así que la lectura sigue desde el desplazamiento 100, trae 100 y 100, y la última devuelve 0, el final, como en la clase 7. Una prueba propia con estos mismos números dio exactamente eso. `ENOENT` es un error de una ruta que no se encuentra: aparece al abrir por nombre, no al leer por un descriptor. Y nada vacía el archivo: sus bytes siguen ahí hasta que se libere."
+      "explicacion": "100, 100 y 0. `rm` quitó el único nombre y el número de enlaces llegó a 0, pero el programa tiene un descriptor abierto: según unlink(2), el archivo sigue existiendo hasta que se cierre el último descriptor. El programa no usa el nombre para leer, usa el descriptor, que lleva al inode. Así que la lectura sigue desde el offset 100, trae 100 y 100, y la última devuelve 0, el final, como en la clase 7. Una prueba propia con estos mismos números dio exactamente eso. `ENOENT` es un error de una ruta que no se encuentra: aparece al abrir por nombre, no al leer por un descriptor. Y nada vacía el archivo: sus bytes siguen ahí hasta que se libere."
     },
     {
       "id": "final-3",
@@ -34,14 +34,14 @@
         "Lo que haya en `/srv/app/config.ini` si alguien vuelve a crear esa carpeta, y si no, el de `/srv/app-viejo`"
       ],
       "correcta": 1,
-      "explicacion": "Abre `/srv/app-viejo/config.ini`. Una ruta relativa se resuelve desde el directorio actual del proceso, y ese directorio actual es una referencia al directorio, no la cadena `/srv/app`. `mv` dentro del mismo sistema de archivos cambia una entrada de `/srv`; el directorio, con su inodo y su lista de nombres, es el mismo. En una prueba propia, un proceso que estaba en la carpeta renombrada abrió su `config.ini` sin errores y `pwd -P` mostró la ruta nueva. Es el mismo principio que con los descriptores de la clase 7: lo que el proceso tiene es un acceso al inodo. Y por la misma razón, aunque alguien cree otro `/srv/app`, el proceso no lo ve: no vuelve a buscar ese nombre."
+      "explicacion": "Abre `/srv/app-viejo/config.ini`. Una ruta relativa se resuelve desde el directorio actual del proceso, y ese directorio actual es una referencia al directorio, no el string (cadena de texto) `/srv/app`. `mv` dentro del mismo sistema de archivos cambia una entrada de `/srv`; el directorio, con su inode y su lista de nombres, es el mismo. En una prueba propia, un proceso que estaba en la carpeta renombrada abrió su `config.ini` sin errores y `pwd -P` mostró la ruta nueva. Es el mismo principio que con los descriptores de la clase 7: lo que el proceso tiene es un acceso al inode. Y por la misma razón, aunque alguien cree otro `/srv/app`, el proceso no lo ve: no vuelve a buscar ese nombre."
     },
     {
       "id": "final-4",
       "enunciado": "Caso ficticio, en el consultorio de Sofía de la clase 7. `strace` muestra `openat(AT_FDCWD, \"/etc/agenda.conf\", O_RDONLY) = -1 ENOENT (No such file or directory)`, pero `ls -l /etc` muestra la línea `lrwxrwxrwx 1 root root 28 ... agenda.conf -> /srv/consultorio/agenda.conf`, y la semana pasada alguien renombró `/srv/consultorio` a `/srv/consultorio-2026`. ¿Por qué `ls` lo muestra y `openat` no lo encuentra? ¿Qué arreglarías, cómo comprobarías el arreglo y qué te haría cambiar de idea?",
       "tipo": "abierta",
       "respuesta_modelo": "`/etc/agenda.conf` es un enlace simbólico: un archivo cuyo contenido es la ruta `/srv/consultorio/agenda.conf`. `ls -l` lista el enlace mismo, que existe, y muestra adónde apunta. `openat`, en cambio, lo sigue: resuelve esa ruta, y como `/srv/consultorio` ya no existe, el recorrido se corta en ese componente con `ENOENT`. El enlace quedó colgado al renombrar la carpeta. Antes de tocar nada, comprobaría que el archivo está en el lugar nuevo, con `ls -l /srv/consultorio-2026/agenda.conf`, y que es el que corresponde. El arreglo es que el enlace apunte a la ruta nueva: `ln -sfn /srv/consultorio-2026/agenda.conf /etc/agenda.conf` (o volver a llamar a la carpeta como antes, si otras cosas dependen de ese nombre). Lo comprobaría con `stat -L /etc/agenda.conf`, que ahora tiene que mostrar un archivo común, y repitiendo la traza: `openat` tiene que devolver un descriptor y el `read`, los valores de Sofía. Cambiaría de idea si `/srv/consultorio-2026/agenda.conf` tampoco existiera, o si con el enlace arreglado `openat` siguiera fallando: entonces miraría el error nuevo, por ejemplo un `EACCES` en alguna carpeta del camino, que es tema de la clase 9.",
-      "explicacion": "Lo que decide es separar el enlace de su destino. Un enlace simbólico es un archivo más, con su propio inodo, y `ls -l` lo muestra aunque lo que nombra no exista; quien abre el enlace recorre la ruta que guarda. Una respuesta que copia `agenda.conf` a `/etc` arregla el síntoma pero deja dos configuraciones que se van a separar con el tiempo. Una que no repite la traza no comprueba el arreglo. Y un enlace duro no habría servido para empezar si `/srv` está en otro sistema de archivos que `/etc`."
+      "explicacion": "Lo que decide es separar el enlace de su destino. Un enlace simbólico es un archivo más, con su propio inode, y `ls -l` lo muestra aunque lo que nombra no exista; quien abre el enlace recorre la ruta que guarda. Una respuesta que copia `agenda.conf` a `/etc` arregla el síntoma pero deja dos configuraciones que se van a separar con el tiempo. Una que no repite la traza no comprueba el arreglo. Y un enlace duro no habría servido para empezar si `/srv` está en otro sistema de archivos que `/etc`."
     },
     {
       "id": "final-5",
@@ -53,7 +53,7 @@
         "Un descriptor que `rm` abrió sobre la carpeta `pedidos`: `enero` se busca desde ese directorio y no desde el actual"
       ],
       "correcta": 2,
-      "explicacion": "Es un descriptor. El primer argumento de `unlinkat` dice desde qué directorio se busca la ruta relativa: `AT_FDCWD` es «desde el directorio actual», como en `openat` en la clase 7, y un número es un descriptor de un directorio abierto. `rm -r` abrió `pedidos`, recibió el 4 y borró `enero` buscándola ahí; `AT_REMOVEDIR` pide que la llamada haga lo de `rmdir`, que solo borra un directorio vacío. Después borró `pedidos` desde el directorio actual. Es la salida de una prueba propia. Un número de enlaces no viaja en la llamada: lo guarda el inodo. Y `rm` no tuvo que vaciar `enero`: estaba vacía, y si no lo hubiera estado, la traza mostraría antes un `unlinkat` por cada entrada."
+      "explicacion": "Es un descriptor. El primer argumento de `unlinkat` dice desde qué directorio se busca la ruta relativa: `AT_FDCWD` es «desde el directorio actual», como en `openat` en la clase 7, y un número es un descriptor de un directorio abierto. `rm -r` abrió `pedidos`, recibió el 4 y borró `enero` buscándola ahí; `AT_REMOVEDIR` pide que la llamada haga lo de `rmdir`, que solo borra un directorio vacío. Después borró `pedidos` desde el directorio actual. Es la salida de una prueba propia. Un número de enlaces no viaja en la llamada: lo guarda el inode. Y `rm` no tuvo que vaciar `enero`: estaba vacía, y si no lo hubiera estado, la traza mostraría antes un `unlinkat` por cada entrada."
     }
   ]
 }

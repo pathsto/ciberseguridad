@@ -13,7 +13,7 @@ En la práctica vas a usar `strace` para entender qué hace un programa. Este bl
 
 ## Lo que `strace` no ve
 
-`strace` mira un solo borde: el de las llamadas al sistema. Lo que pasa adentro del programa, como sus funciones, sus variables o sus decisiones, no aparece en la traza. Tampoco aparecen algunas llamadas que Linux deja hacer sin entrar al núcleo, a través de un pedazo de código que el núcleo pone en cada proceso, el **vDSO**: por ejemplo, las que consultan la hora. Una traza dice qué le pidió el programa al núcleo y qué le contestó; para saber qué hizo el programa con esa respuesta hay que mirar lo que hizo después.
+`strace` mira un solo borde: el de las llamadas al sistema. Lo que pasa adentro del programa, como sus funciones, sus variables o sus decisiones, no aparece en la traza. Tampoco aparecen algunas llamadas que Linux deja hacer sin entrar al kernel, a través de un pedazo de código que el kernel pone en cada proceso, el **vDSO**: por ejemplo, las que consultan la hora. Una traza dice qué le pidió el programa al kernel y qué le contestó; para saber qué hizo el programa con esa respuesta hay que mirar lo que hizo después.
 
 ## Un caso para decidir
 
@@ -49,9 +49,9 @@ Decidilo solo, sin ayuda: el chequeo pregunta por estos puntos.
 
 ## Para llevarte
 
-- Un programa en modo usuario no puede hacer entrada y salida por su cuenta: se la pide al núcleo con una llamada al sistema, que pasa la CPU a modo núcleo y salta a un lugar que el núcleo fijó al arrancar. Windows separa los mismos dos modos.
+- Un programa en modo usuario no puede hacer entrada y salida por su cuenta: se la pide al kernel con una llamada al sistema, que pasa la CPU a modo kernel y salta a un lugar que el kernel fijó al arrancar. Windows separa los mismos dos modos.
 - Casi siempre la llamada pasa por una función de la biblioteca de C, que puede tener otro nombre (`open` termina en `openat`) o hacer mucho trabajo antes (`printf` termina en `write`).
-- En una traza, cada línea dice qué se pidió y qué devolvió el núcleo: un descriptor (el libre más bajo), una cantidad de bytes (0 al final del archivo) o -1 con el nombre del error.
-- `strace` muestra el borde entre el programa y el núcleo, no lo que el programa hace adentro ni las llamadas que resuelve el vDSO.
+- En una traza, cada línea dice qué se pidió y qué devolvió el kernel: un descriptor (el libre más bajo), una cantidad de bytes (0 al final del archivo) o -1 con el nombre del error.
+- `strace` muestra el borde entre el programa y el kernel, no lo que el programa hace adentro ni las llamadas que resuelve el vDSO.
 
 > **Fuente:** las opciones `-e trace`, `-o`, `-f` y `-T` se resumieron de [strace(1)](https://man7.org/linux/man-pages/man1/strace.1.html), sección «Options», y que las llamadas del vDSO no aparecen en una traza, de [vdso(7)](https://man7.org/linux/man-pages/man7/vdso.7.html), secciones «Description» y «strace(1), seccomp(2), and the vDSO»; las dos solo se enlazan y se resumen con palabras propias. El caso de Sofía y su traza son propios.

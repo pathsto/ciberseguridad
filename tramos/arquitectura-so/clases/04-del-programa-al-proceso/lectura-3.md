@@ -75,7 +75,7 @@ Decidilo solo, sin ayuda: el chequeo pregunta por estos puntos.
 ## Para llevarte
 
 - Un programa es un archivo; un proceso es ese programa en ejecución, con su PID, sus registros, su espacio de direcciones y sus archivos abiertos. Dos procesos del mismo programa no comparten sus datos, aunque usen las mismas direcciones virtuales.
-- Con una CPU corre un proceso por vez. El sistema operativo los turna: listo y en ejecución los mueve el planificador, y un proceso que espera una entrada y salida queda bloqueado hasta que termina.
+- Con una CPU corre un proceso por vez. El sistema operativo los turna: listo y en ejecución los mueve el scheduler, y un proceso que espera una entrada y salida queda bloqueado hasta que termina.
 - Para sacar un proceso de la CPU y retomarlo, el sistema guarda sus registros en el bloque de control del proceso y los vuelve a cargar cuando le toca.
 - En Linux, `ps` y `/proc/<PID>` muestran el PID, el padre, el estado, la memoria y los archivos abiertos de cada proceso.
 

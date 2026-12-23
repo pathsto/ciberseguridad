@@ -5,12 +5,12 @@
       "enunciado": "En un sistema de archivos de Linux como ext4, ¿dónde se guarda el nombre de un archivo?",
       "tipo": "opcion",
       "opciones": [
-        "En el inodo del archivo, junto con su tamaño, su dueño y sus fechas",
+        "En el inode del archivo, junto con su tamaño, su dueño y sus fechas",
         "En los primeros bytes del archivo, antes de los datos, como un encabezado",
-        "En el directorio que lo contiene, como una entrada que une el nombre con el número de inodo"
+        "En el directorio que lo contiene, como una entrada que une el nombre con el número de inode"
       ],
       "correcta": 2,
-      "explicacion": "En el directorio. Un directorio es una lista de pares (nombre, número de inodo); el inodo guarda el tamaño, el dueño, las fechas, dónde están los bytes y cuántos nombres apuntan a él, pero no el nombre. El error más probable es pensar que el nombre es una propiedad más del archivo, como el tamaño: si fuera así, un archivo no podría tener dos nombres, y en el bloque siguiente vas a ver que puede. Tampoco está en los bytes del archivo: `stock.txt` tiene 24 bytes, y son los 24 de `tornillos 40` y `tuercas 25`. Por eso renombrar un archivo no toca sus datos: cambia una entrada de un directorio."
+      "explicacion": "En el directorio. Un directorio es una lista de pares (nombre, número de inode); el inode guarda el tamaño, el dueño, las fechas, dónde están los bytes y cuántos nombres apuntan a él, pero no el nombre. El error más probable es pensar que el nombre es una propiedad más del archivo, como el tamaño: si fuera así, un archivo no podría tener dos nombres, y en el bloque siguiente vas a ver que puede. Tampoco está en los bytes del archivo: `stock.txt` tiene 24 bytes, y son los 24 de `tornillos 40` y `tuercas 25`. Por eso renombrar un archivo no toca sus datos: cambia una entrada de un directorio."
     },
     {
       "id": "c1-2",
@@ -31,10 +31,10 @@
       "opciones": [
         "-1 con `ENOENT`, porque en `pedidos` no hay ningún archivo llamado `enero`",
         "-1 con `ENOTDIR`, porque `stock.txt` existe pero no es un directorio y la ruta sigue después",
-        "Un descriptor, el 3: el núcleo ignora lo que sigue a un archivo común y abre `stock.txt`"
+        "Un descriptor, el 3: el kernel ignora lo que sigue a un archivo común y abre `stock.txt`"
       ],
       "correcta": 1,
-      "explicacion": "`ENOTDIR`. Recorré la ruta de a un componente: `pedidos` está en `ferreteria` y es un directorio; `..` dentro de `pedidos` vuelve a `ferreteria`; `stock.txt` está en `ferreteria`, pero es un archivo común y todavía queda un componente, `enero`, que habría que buscar adentro. Un archivo no tiene lista de nombres: el recorrido se corta con «Not a directory». Quien elige `ENOENT` busca `enero` en `pedidos`, pero `..` ya había vuelto a `ferreteria`; además, `ENOENT` sería el error si un componente no existiera. Y el núcleo no ignora componentes: si sobra algo, falla."
+      "explicacion": "`ENOTDIR`. Recorré la ruta de a un componente: `pedidos` está en `ferreteria` y es un directorio; `..` dentro de `pedidos` vuelve a `ferreteria`; `stock.txt` está en `ferreteria`, pero es un archivo común y todavía queda un componente, `enero`, que habría que buscar adentro. Un archivo no tiene lista de nombres: el recorrido se corta con «Not a directory». Quien elige `ENOENT` busca `enero` en `pedidos`, pero `..` ya había vuelto a `ferreteria`; además, `ENOENT` sería el error si un componente no existiera. Y el kernel no ignora componentes: si sobra algo, falla."
     }
   ]
 }

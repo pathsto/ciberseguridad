@@ -4,32 +4,32 @@
       "id": "c2-1",
       "enunciado": "Completá lo que quedó pendiente en la lectura, con las dos tablas de Norte: ¿a qué dirección real va la dirección 06 de J? ¿Y qué pasa cuando J lee su dirección 25? ¿Quién lo resuelve?",
       "tipo": "abierta",
-      "respuesta_modelo": "La 06: página 0, marco del invitado 3, física del invitado 36, marco real 21, real 216. La 25: la página 2 está en el disco de Norte, así que hay un fallo de página del invitado. Lo resuelve el Linux de Norte: trae la página de su disco a un marco del invitado libre, actualiza la tabla de J y se repite la instrucción.",
-      "explicacion": "La 06 va a la 216: página 0, marco del invitado 3, física del invitado 36, marco real 21. El error más común es quedarse en la 36, la dirección que cree el Linux de Norte: falta la segunda tabla. Otro es sumar la 36 entera al comienzo del marco real: solo pasa el desplazamiento. La 25 está en la página 2, «en el disco de Norte»: el que no tiene la página es el invitado, así que el fallo es suyo y lo atiende él. Su disco es un archivo del anfitrión: esa lectura salta al hipervisor, como en la fila 5 del caso de Norte."
+      "respuesta_modelo": "La 06: página 0, frame del guest 3, física del guest 36, frame real 21, real 216. La 25: la página 2 está en el disco de Norte, así que hay un page fault del guest. Lo resuelve el Linux de Norte: trae la página de su disco a un frame del guest libre, actualiza la tabla de J y se repite la instrucción.",
+      "explicacion": "La 06 va a la 216: página 0, frame del guest 3, física del guest 36, frame real 21. El error más común es quedarse en la 36, la dirección que cree el Linux de Norte: falta la segunda tabla. Otro es sumar la 36 entera al comienzo del frame real: solo pasa el offset. La 25 está en la página 2, «en el disco de Norte»: el que no tiene la página es el guest, así que el page fault es suyo y lo atiende él. Su disco es un archivo del host: esa lectura salta al hipervisor, como en la fila 5 del caso de Norte."
     },
     {
       "id": "c2-2",
-      "enunciado": "Caso ficticio. Un programa de Norte lee una página que el Linux de Norte puso en su marco del invitado 5. La tabla del hipervisor para Norte dice que ese marco está en el disco del anfitrión. ¿Qué pasa?",
+      "enunciado": "Caso ficticio. Un programa de Norte lee una página que el Linux de Norte puso en su frame del guest 5. La tabla del hipervisor para Norte dice que ese frame está en el disco del host. ¿Qué pasa?",
       "tipo": "opcion",
       "opciones": [
-        "El Linux de Norte atiende un fallo de página y trae la página de su propio disco a otro marco",
-        "El hipervisor trae ese marco del disco del anfitrión a un marco real, y el Linux de Norte no lo ve",
-        "El acceso falla con un error, porque todo marco del invitado tiene que estar en la memoria real"
+        "El Linux de Norte atiende un page fault y trae la página de su propio disco a otro frame",
+        "El hipervisor trae ese frame del disco del host a un frame real, y el Linux de Norte no lo ve",
+        "El acceso falla con un error, porque todo frame del guest tiene que estar en la memoria real"
       ],
       "correcta": 1,
-      "explicacion": "Lo resuelve el hipervisor. La tabla del Linux de Norte está bien: dice marco del invitado 5. Lo que falta está un nivel más abajo, así que el hipervisor trae el marco a uno real, actualiza su tabla y se repite la instrucción; el invitado solo nota que tardó. La primera opción busca en la tabla equivocada, y un marco del invitado no tiene que estar siempre en la memoria real, igual que una página no tiene que estar siempre en un marco."
+      "explicacion": "Lo resuelve el hipervisor. La tabla del Linux de Norte está bien: dice frame del guest 5. Lo que falta está un nivel más abajo, así que el hipervisor trae el frame a uno real, actualiza su tabla y se repite la instrucción; el guest solo nota que tardó. La primera opción busca en la tabla equivocada, y un frame del guest no tiene que estar siempre en la memoria real, igual que una página no tiene que estar siempre en un frame."
     },
     {
       "id": "c2-3",
-      "enunciado": "Caso ficticio. En el mismo anfitrión corre otra máquina virtual, Sur. El marco real 25 es de Sur: no figura en la tabla del hipervisor para Norte. El Linux de Norte, que arma las tablas de sus programas, quiere que J lea lo que hay en el marco real 25. ¿Puede?",
+      "enunciado": "Caso ficticio. En el mismo host corre otra máquina virtual, Sur. El frame real 25 es de Sur: no figura en la tabla del hipervisor para Norte. El Linux de Norte, que arma las tablas de sus programas, quiere que J lea lo que hay en el frame real 25. ¿Puede?",
       "tipo": "opcion",
       "opciones": [
-        "No: puede poner las páginas de J en sus marcos del invitado, del 0 al 9, y ninguno lleva al 25",
-        "Sí: le alcanza con poner en la tabla de J una página en el marco 25, porque esa tabla la arma él",
+        "No: puede poner las páginas de J en sus frames del guest, del 0 al 9, y ninguno lleva al 25",
+        "Sí: le alcanza con poner en la tabla de J una página en el frame 25, porque esa tabla la arma él",
         "Sí, siempre que J corra dentro de Norte con el privilegio más alto que da el Linux de Norte"
       ],
       "correcta": 0,
-      "explicacion": "No puede. En la tabla de J el Linux de Norte escribe marcos del invitado, del 0 al 9: un 25 ahí no existe. Cada uno pasa después por la tabla del hipervisor, y ninguno lleva al 25. Esa tabla no la escribe el invitado, y el privilegio más alto dentro de Norte sigue por debajo del hipervisor. Es el argumento de la clase anterior sobre dos programas, un nivel más abajo."
+      "explicacion": "No puede. En la tabla de J el Linux de Norte escribe frames del guest, del 0 al 9: un 25 ahí no existe. Cada uno pasa después por la tabla del hipervisor, y ninguno lleva al 25. Esa tabla no la escribe el guest, y el privilegio más alto dentro de Norte sigue por debajo del hipervisor. Es el argumento de la clase anterior sobre dos programas, un nivel más abajo."
     }
   ]
 }

@@ -2,15 +2,15 @@
   "preguntas": [
     {
       "id": "c3-1",
-      "enunciado": "En el caso de `agenda`, ¿por qué el núcleo contestó `EACCES` y no `ENOENT`, si `agenda.log` no existe?",
+      "enunciado": "En el caso de `agenda`, ¿por qué el kernel contestó `EACCES` y no `ENOENT`, si `agenda.log` no existe?",
       "tipo": "opcion",
       "opciones": [
         "Porque `agenda.log` sí existe, pero es de root, y Sofía no tiene `w` sobre él; `namei` no lo ve por falta de permiso",
         "Porque `agenda` pidió crearlo (`O_CREAT`) y crear un archivo cambia `/var/log`, donde a Sofía le toca `r-x`, sin `w`",
-        "Porque a Sofía le falta la `x` de alguna carpeta del camino: sin ella el núcleo no puede ni buscar el nombre del archivo"
+        "Porque a Sofía le falta la `x` de alguna carpeta del camino: sin ella el kernel no puede ni buscar el nombre del archivo"
       ],
       "correcta": 1,
-      "explicacion": "`O_CREAT` pide «si no existe, crealo». Crear un archivo es agregar una entrada a la lista de `/var/log`, y eso pide `w` en `/var/log`. Sofía no es root ni está en el grupo `root`, así que le toca la clase de las demás: `r-x`. Tiene `x` en `/`, `var` y `log`, así que llega hasta el final de la ruta y no hay `ENOENT` de por medio: el núcleo encuentra que el nombre no está y que no puede agregarlo. La página de `open` lo lista entre las causas de `EACCES`: el archivo no existía y no hay permiso de escritura en el directorio padre. `namei` dice «No such file or directory» porque el nombre no está en la lista, no por permisos: con `r-x` en `log`, Sofía puede buscar y listar. Y no falta ninguna `x`: las tres carpetas tienen `r-x` para las demás cuentas."
+      "explicacion": "`O_CREAT` pide «si no existe, crealo». Crear un archivo es agregar una entrada a la lista de `/var/log`, y eso pide `w` en `/var/log`. Sofía no es root ni está en el grupo `root`, así que le toca la clase de las demás: `r-x`. Tiene `x` en `/`, `var` y `log`, así que llega hasta el final de la ruta y no hay `ENOENT` de por medio: el kernel encuentra que el nombre no está y que no puede agregarlo. La página de `open` lo lista entre las causas de `EACCES`: el archivo no existía y no hay permiso de escritura en el directorio padre. `namei` dice «No such file or directory» porque el nombre no está en la lista, no por permisos: con `r-x` en `log`, Sofía puede buscar y listar. Y no falta ninguna `x`: las tres carpetas tienen `r-x` para las demás cuentas."
     },
     {
       "id": "c3-2",
@@ -18,18 +18,18 @@
       "tipo": "opcion",
       "opciones": [
         "Crear el archivo con Sofía como dueña y 640: escribir en un archivo que ya existe pide su `w`, y `/var/log` no cambia",
-        "`chmod 777 /var/log`: es lo único que deja crear el archivo, y una carpeta de registros no tiene nada que haya que proteger",
-        "Correr `agenda` con `sudo`: así abre el registro como root, que no pasa por los permisos, y no hay que tocar ningún archivo"
+        "`chmod 777 /var/log`: es lo único que deja crear el archivo, y una carpeta de logs no tiene nada que haya que proteger",
+        "Correr `agenda` con `sudo`: así abre el log como root, que no pasa por los permisos, y no hay que tocar ningún archivo"
       ],
       "correcta": 0,
-      "explicacion": "El arreglo 3 de la lista, crear el archivo antes. Una vez que `agenda.log` existe y es de Sofía con `rw-r-----`, `agenda` lo abre para agregar líneas con la `w` del archivo; no tiene que crear nada en `/var/log`. En la prueba propia, después del `install`, la misma llamada con `O_CREAT` devolvió el descriptor 3. Con `chmod 777`, cualquier cuenta y cualquier programa podría crear, borrar o reemplazar los registros de todos, incluidos los que sirven para saber qué pasó en la máquina: es el arreglo más grande posible. Con `sudo`, todo `agenda` corre como root: cualquier error del programa, o cualquier archivo que abra por equivocación, se hace sin ningún control de permisos, y el registro quedaría de root. Se comprueba repitiendo la traza: `openat` tiene que devolver un descriptor, y el tamaño que muestra `ls -l /var/log/agenda.log` tiene que crecer con cada turno."
+      "explicacion": "El arreglo 3 de la lista, crear el archivo antes. Una vez que `agenda.log` existe y es de Sofía con `rw-r-----`, `agenda` lo abre para agregar líneas con la `w` del archivo; no tiene que crear nada en `/var/log`. En la prueba propia, después del `install`, la misma llamada con `O_CREAT` devolvió el descriptor 3. Con `chmod 777`, cualquier cuenta y cualquier programa podría crear, borrar o reemplazar los logs de todos, incluidos los que sirven para saber qué pasó en la máquina: es el arreglo más grande posible. Con `sudo`, todo `agenda` corre como root: cualquier error del programa, o cualquier archivo que abra por equivocación, se hace sin ningún control de permisos, y el log quedaría de root. Se comprueba repitiendo la traza: `openat` tiene que devolver un descriptor, y el tamaño que muestra `ls -l /var/log/agenda.log` tiene que crecer con cada turno."
     },
     {
       "id": "c3-3",
       "enunciado": "Con el arreglo que elegiste, ¿qué no prueban las salidas del caso, qué mirarías después y qué resultado te haría cambiar de idea?",
       "tipo": "abierta",
       "respuesta_modelo": "Las salidas prueban con qué cuenta y grupos corre la shell de Sofía (y por herencia `agenda`, si la lanza ella), que las tres carpetas de la ruta le dan `r-x` y que `agenda.log` no existe. No prueban que `agenda` corra siempre con la cuenta de Sofía: si otra cuenta lo lanza, por ejemplo al arrancar la máquina, el archivo de Sofía no le serviría. Tampoco prueban que nada más cree o rote ese archivo: si un programa de rotación lo renombra cada noche y crea uno nuevo, el nuevo puede quedar de root y el error vuelve. Después de crear el archivo, repetiría la traza (tiene que devolver un descriptor), miraría que el tamaño crezca y revisaría con `namei -l` que quede `-rw-r----- sofia sofia agenda.log`. Al otro día volvería a mirar dueño y permisos. Cambiaría de idea si, con el archivo creado, `openat` siguiera dando `EACCES`: buscaría otra causa, por ejemplo que `agenda` no corre como Sofía (lo vería con `ps -o user,pid,cmd`) o un sistema de archivos montado de solo lectura, que daría `EROFS`.",
-      "explicacion": "Lo que decide es separar lo que la evidencia muestra de lo que se supone. `id` muestra la identidad de la shell donde se corrió, no la de cualquier proceso que alguna vez lance `agenda`. Y un arreglo que funciona hoy puede deshacerse mañana si otro programa toca el archivo: en la clase 8 viste que un registro se puede renombrar de noche. Una respuesta que no repite la traza no comprueba el arreglo; una que no mira quién lanza `agenda` puede arreglar el caso de Sofía y dejar roto el del arranque."
+      "explicacion": "Lo que decide es separar lo que la evidencia muestra de lo que se supone. `id` muestra la identidad de la shell donde se corrió, no la de cualquier proceso que alguna vez lance `agenda`. Y un arreglo que funciona hoy puede deshacerse mañana si otro programa toca el archivo: en la clase 8 viste que un log se puede renombrar de noche. Una respuesta que no repite la traza no comprueba el arreglo; una que no mira quién lanza `agenda` puede arreglar el caso de Sofía y dejar roto el del arranque."
     }
   ]
 }

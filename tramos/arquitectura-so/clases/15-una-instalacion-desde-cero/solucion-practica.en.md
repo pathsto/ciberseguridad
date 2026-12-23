@@ -1,5 +1,5 @@
 ---
-original: 2a180f987555
+original: 46d0a73cedee
 ---
 # A reference solution
 
@@ -178,7 +178,8 @@ To rehearse, without sudo and without touching the server
 7. OTRA=/tmp/otra PATH="/tmp/imita:$PATH" curl -fsS http://127.0.0.1:8080/lista.txt | cmp - lista.txt
    It writes nothing: it's the same list.
 
-Order on the server, from the scripts' folder, one at a time and looking at the code
+Order on the server, from your own folder and not from ~/ensayo,
+one at a time and looking at the code
 First time only, before anything else: sudo ss -ltnp doesn't show 8080.
 On later runs, nginx is the one that has it.
 0. sudo ./0-requisitos.sh / 8080

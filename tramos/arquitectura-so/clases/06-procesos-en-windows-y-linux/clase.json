@@ -19,7 +19,7 @@
     "Identificar en un listado de Windows y en uno de Linux qué número es el proceso, cuáles son sus hilos y cuál es su padre.",
     "Relacionar lo que la documentación de Windows dice que tiene un proceso y un hilo con lo que tienen en Linux.",
     "Predecir qué pasa con los hilos y con los procesos hijos cuando termina un hilo, un proceso o el proceso padre, en Windows y en Linux.",
-    "Explicar por qué el conjunto de trabajo de Windows y el RSS de Linux no se pueden sumar entre hilos ni entre procesos que comparten páginas.",
+    "Explicar por qué el working set de Windows y el RSS de Linux no se pueden sumar entre hilos ni entre procesos que comparten páginas.",
     "Comprobar en la máquina virtual qué padre recibe un proceso huérfano y qué PID conserva un proceso que cambia de programa con exec."
   ],
   "requiere": [
@@ -30,12 +30,12 @@
     {
       "ref": "windows",
       "grupo": "base",
-      "para_que": "En inglés, solo el índice, que Microsoft Press muestra gratis: dónde trata el libro la creación y el fin de un proceso (capítulo 3), lo que tiene un hilo (capítulo 4) y la pila y el conjunto de trabajo (capítulo 5). En la práctica, para ubicar cada tema."
+      "para_que": "En inglés, solo el índice, que Microsoft Press muestra gratis: dónde trata el libro la creación y el fin de un proceso (capítulo 3), lo que tiene un hilo (capítulo 4) y la pila y el working set (capítulo 5). En la práctica, para ubicar cada tema."
     },
     {
       "ref": "procesos-windows",
       "grupo": "base",
-      "para_que": "En inglés. Qué tiene un proceso y qué tiene un hilo en Windows, sus identificadores, cómo se crea un proceso, qué lo termina, qué pasa con sus hijos y qué es el conjunto de trabajo. Es de donde salen las tres lecturas."
+      "para_que": "En inglés. Qué tiene un proceso y qué tiene un hilo en Windows, sus identificadores, cómo se crea un proceso, qué lo termina, qué pasa con sus hijos y qué es el working set. Es de donde salen las tres lecturas."
     },
     {
       "ref": "listados-windows",
@@ -78,7 +78,7 @@
       "tipo": "pregunta_previa",
       "sin_ia": true,
       "titulo": "El mismo programa en dos computadoras (10 min)",
-      "texto": "Caso ficticio. Una ferretería de barrio usa un programa de copias de seguridad que hace tres tareas a la vez. Corre en la computadora del mostrador, con Windows, y en una máquina virtual con Linux. En las dos, un script lo lanza cada noche y termina enseguida, mientras el programa sigue copiando. ¿Esperás que el listado de procesos de cada sistema muestre lo mismo: cuántos procesos, cuántos hilos, qué número identifica a cada uno y quién figura como padre? ¿Qué le pasa al programa cuando termina el script que lo lanzó, en cada sistema? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+      "texto": "Caso ficticio. Una ferretería de barrio usa un programa de backups (copias de seguridad) que hace tres tareas a la vez. Corre en la computadora del mostrador, con Windows, y en una máquina virtual con Linux. En las dos, un script lo lanza cada noche y termina enseguida, mientras el programa sigue copiando. ¿Esperás que el listado de procesos de cada sistema muestre lo mismo: cuántos procesos, cuántos hilos, qué número identifica a cada uno y quién figura como padre? ¿Qué le pasa al programa cuando termina el script que lo lanzó, en cada sistema? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
     },
     {
       "id": "repaso",

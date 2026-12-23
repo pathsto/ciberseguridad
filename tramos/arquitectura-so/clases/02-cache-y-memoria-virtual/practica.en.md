@@ -1,5 +1,5 @@
 ---
-original: a8623abf73a8
+original: 97d8e719b8cb
 ---
 # The path of a piece of data
 

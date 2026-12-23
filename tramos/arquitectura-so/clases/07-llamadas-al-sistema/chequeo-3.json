@@ -10,7 +10,7 @@
         "No encontró `/home/sofia/.agenda.conf` (`ENOENT`) y leyó `/etc/agenda.conf`, que dice `inicio=08:00` y `turno=30`"
       ],
       "correcta": 2,
-      "explicacion": "Lo explican dos líneas seguidas. `agenda` buscó `/home/sofia/.agenda.conf` y el núcleo contestó `ENOENT`: con ese nombre y en esa carpeta no hay nada. Entonces abrió `/etc/agenda.conf` y el `read` muestra su contenido: `inicio=08:00\\nturno=30\\n`. Los valores salen de ahí, no del programa. El error más probable es ir directo a la línea que dice «Permission denied»: suena a la falla, pero es de otro archivo, el registro de `/var/log`, que `agenda` quería abrir para escribir, y no para leer la configuración. Las líneas del principio son las del cargador, las mismas que en cualquier programa. Lo que hay que averiguar ahora es dónde guardó Sofía su archivo y con qué nombre."
+      "explicacion": "Lo explican dos líneas seguidas. `agenda` buscó `/home/sofia/.agenda.conf` y el kernel contestó `ENOENT`: con ese nombre y en esa carpeta no hay nada. Entonces abrió `/etc/agenda.conf` y el `read` muestra su contenido: `inicio=08:00\\nturno=30\\n`. Los valores salen de ahí, no del programa. El error más probable es ir directo a la línea que dice «Permission denied»: suena a la falla, pero es de otro archivo, el log (archivo de registro) de `/var/log`, que `agenda` quería abrir para escribir, y no para leer la configuración. Las líneas del principio son las del cargador, las mismas que en cualquier programa. Lo que hay que averiguar ahora es dónde guardó Sofía su archivo y con qué nombre."
     },
     {
       "id": "c3-2",
@@ -18,18 +18,18 @@
       "tipo": "opcion",
       "opciones": [
         "Que `agenda` no tiene permiso para leer su configuración, y por eso usa los valores del sistema",
-        "Que `agenda` pidió abrir su registro para agregarle líneas y el núcleo lo negó por permisos: es otra falla",
-        "Que el archivo `/var/log/agenda.log` no existe y el núcleo no lo puede crear porque falta la carpeta"
+        "Que `agenda` pidió abrir su log para agregarle líneas y el kernel lo negó por permisos: es otra falla",
+        "Que el archivo `/var/log/agenda.log` no existe y el kernel no lo puede crear porque falta la carpeta"
       ],
       "correcta": 1,
-      "explicacion": "`O_WRONLY|O_CREAT|O_APPEND` es «abrir solo para escribir, crearlo si no existe y escribir siempre al final»: así se abre un registro. `EACCES` es falta de permiso para ese acceso. Es una falla real, pero distinta: `agenda` no va a dejar su registro, y eso no cambia los horarios. Quien la toma como la causa de la queja mezcla dos archivos. Y no dice que falte el archivo o la carpeta: ese sería `ENOENT`. Qué permisos faltan y cómo se arreglan es el tema de la clase 9."
+      "explicacion": "`O_WRONLY|O_CREAT|O_APPEND` es «abrir solo para escribir, crearlo si no existe y escribir siempre al final»: así se abre un log. `EACCES` es falta de permiso para ese acceso. Es una falla real, pero distinta: `agenda` no va a dejar su log, y eso no cambia los horarios. Quien la toma como la causa de la queja mezcla dos archivos. Y no dice que falte el archivo o la carpeta: ese sería `ENOENT`. Qué permisos faltan y cómo se arreglan es el tema de la clase 9."
     },
     {
       "id": "c3-3",
       "enunciado": "Antes de tocar nada, ¿qué no puede probar la traza de `agenda`, y qué mirarías después para decidir el arreglo? Decí también qué resultado te haría cambiar de idea.",
       "tipo": "abierta",
-      "respuesta_modelo": "La traza prueba qué rutas pidió `agenda` y qué contestó el núcleo: no existe `/home/sofia/.agenda.conf` y sí existe `/etc/agenda.conf`, con inicio a las 8 y turnos de 30. No prueba dónde guardó Sofía su configuración ni si el contenido de su archivo está bien escrito, ni por qué el programa busca esas dos rutas y no otras: eso pasa adentro del programa. Miraría primero con `ls -a /home/sofia` qué archivo dejó y con qué nombre (por ejemplo, `agenda.conf` sin el punto, o en otra carpeta), y el manual de `agenda` para saber qué nombre espera. Si el archivo está, con otro nombre, lo renombraría a `.agenda.conf` y correría otra vez la traza para ver que `openat` devuelve un descriptor y el `read` muestra sus valores. Cambiaría de idea si `/home/sofia/.agenda.conf` existiera y aun así diera `ENOENT`, por ejemplo porque `agenda` corre con otra cuenta y otra carpeta personal. El registro sin permiso es un arreglo aparte.",
-      "explicacion": "Lo que decide es separar lo que la traza muestra de lo que no puede mostrar. Muestra pedidos y respuestas del núcleo; no muestra lo que el programa decide adentro, ni archivos que nunca pidió. Por eso el paso siguiente es mirar el disco (`ls -a`) y el manual, y después repetir la traza para comprobar el arreglo. Una respuesta que cambia permisos de `/etc/agenda.conf` o de `/var/log` arregla algo que no explica la queja; una que edita `/etc/agenda.conf` cambia los horarios de todas las cuentas, no solo los de Sofía."
+      "respuesta_modelo": "La traza prueba qué rutas pidió `agenda` y qué contestó el kernel: no existe `/home/sofia/.agenda.conf` y sí existe `/etc/agenda.conf`, con inicio a las 8 y turnos de 30. No prueba dónde guardó Sofía su configuración ni si el contenido de su archivo está bien escrito, ni por qué el programa busca esas dos rutas y no otras: eso pasa adentro del programa. Miraría primero con `ls -a /home/sofia` qué archivo dejó y con qué nombre (por ejemplo, `agenda.conf` sin el punto, o en otra carpeta), y el manual de `agenda` para saber qué nombre espera. Si el archivo está, con otro nombre, lo renombraría a `.agenda.conf` y correría otra vez la traza para ver que `openat` devuelve un descriptor y el `read` muestra sus valores. Cambiaría de idea si `/home/sofia/.agenda.conf` existiera y aun así diera `ENOENT`, por ejemplo porque `agenda` corre con otra cuenta y otra carpeta personal. El log sin permiso es un arreglo aparte.",
+      "explicacion": "Lo que decide es separar lo que la traza muestra de lo que no puede mostrar. Muestra pedidos y respuestas del kernel; no muestra lo que el programa decide adentro, ni archivos que nunca pidió. Por eso el paso siguiente es mirar el disco (`ls -a`) y el manual, y después repetir la traza para comprobar el arreglo. Una respuesta que cambia permisos de `/etc/agenda.conf` o de `/var/log` arregla algo que no explica la queja; una que edita `/etc/agenda.conf` cambia los horarios de todas las cuentas, no solo los de Sofía."
     }
   ]
 }

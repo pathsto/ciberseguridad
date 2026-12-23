@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "c2-1",
-      "enunciado": "Caso ficticio. Un script de respaldo termina con estas dos líneas: `cp /srv/turnos/agenda.txt /srv/respaldo/` y `echo \"Copia hecha\"`. Un día, `cp` falla porque `/srv/respaldo` no existe. ¿Con qué código sale el script?",
+      "enunciado": "Caso ficticio. Un script de backup (copia de respaldo) termina con estas dos líneas: `cp /srv/turnos/agenda.txt /srv/respaldo/` y `echo \"Copia hecha\"`. Un día, `cp` falla porque `/srv/respaldo` no existe. ¿Con qué código sale el script?",
       "tipo": "opcion",
       "opciones": [
         "Con el de `cp`, distinto de 0: Bash recuerda la primera falla y la devuelve al terminar el script",
@@ -19,10 +19,10 @@
       "opciones": [
         "Que `fichas` no existe: si existiera, `-d` habría dado verdadero, y el `stat` solo confirma que no está",
         "Que `fichas` existe pero es un archivo, no una carpeta, y por eso `stat` no deja consultar sus permisos",
-        "Que no se sabe si existe: falta la `x` en alguna carpeta del camino y el núcleo no la dejó buscar"
+        "Que no se sabe si existe: falta la `x` en alguna carpeta del camino y el kernel no la dejó buscar"
       ],
       "correcta": 2,
-      "explicacion": "Que no se sabe todavía si existe. `-d` da falso si la ruta no existe, si existe y no es una carpeta, y también si el núcleo no dejó llegar a ella. `Permission denied` es `EACCES`, de la clase 9: a la cuenta le falta la `x` en alguna carpeta del camino. No dice en cuál: puede ser `/srv/turnos` o `/srv`, y para saberlo hace falta mirar cada componente con `namei -l /srv/turnos/fichas`. Tampoco dice que `fichas` exista: el núcleo se frenó antes de buscarla, así que puede existir o no. Con `ENOENT`, `No such file or directory`, sí sabrías que no está. Por eso el mensaje de `estado.sh` dice «no es una carpeta o no la puedo ver». La primera opción es el error de leer un falso como «no existe». La segunda confunde dos preguntas: `stat` consulta los permisos de un archivo igual que los de una carpeta."
+      "explicacion": "Que no se sabe todavía si existe. `-d` da falso si la ruta no existe, si existe y no es una carpeta, y también si el kernel no dejó llegar a ella. `Permission denied` es `EACCES`, de la clase 9: a la cuenta le falta la `x` en alguna carpeta del camino. No dice en cuál: puede ser `/srv/turnos` o `/srv`, y para saberlo hace falta mirar cada componente con `namei -l /srv/turnos/fichas`. Tampoco dice que `fichas` exista: el kernel se frenó antes de buscarla, así que puede existir o no. Con `ENOENT`, `No such file or directory`, sí sabrías que no está. Por eso el mensaje de `estado.sh` dice «no es una carpeta o no la puedo ver». La primera opción es el error de leer un falso como «no existe». La segunda confunde dos preguntas: `stat` consulta los permisos de un archivo igual que los de una carpeta."
     },
     {
       "id": "c2-3",

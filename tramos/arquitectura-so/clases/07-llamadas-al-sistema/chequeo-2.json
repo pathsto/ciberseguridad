@@ -6,18 +6,18 @@
       "tipo": "opcion",
       "opciones": [
         "Tres veces: 16, 16 y 13; como la tercera trae menos de lo que pidió, el programa ya sabe que llegó al final",
-        "Cuatro veces: 16, 16, 13 y 0, con el desplazamiento en 16, 32, 45 y 45; el descriptor es el 3",
-        "Cuatro veces: 16, 16, 16 y -1, porque la última pide más bytes de los que quedan y el núcleo da un error"
+        "Cuatro veces: 16, 16, 13 y 0, con el offset en 16, 32, 45 y 45; el descriptor es el 3",
+        "Cuatro veces: 16, 16, 16 y -1, porque la última pide más bytes de los que quedan y el kernel da un error"
       ],
       "correcta": 1,
-      "explicacion": "Cuatro veces. $\\lceil 45/16 \\rceil + 1 = 3 + 1 = 4$: la primera y la segunda traen 16 bytes cada una (desplazamiento 16 y 32), la tercera trae los 13 que quedan (45) y la cuarta devuelve 0, que es como `read` dice «final del archivo». La prueba propia dio exactamente eso: `read(3, \"martillo 9800\\npi\", 16) = 16`, `read(3, \"nza 4500\\ndestorn\", 16) = 16`, `read(3, \"illador 3200\\n\", 16) = 13` y `read(3, \"\", 16) = 0`. El descriptor es el 3, el libre más bajo. El error más probable es cortar en la tercera: una lectura más corta no es un aviso de final, porque `read` puede devolver menos también en una terminal o una tubería, y el `while` de `leer` solo termina cuando recibe 0. Y pedir más de lo que queda no es un error: el núcleo devuelve lo que hay."
+      "explicacion": "Cuatro veces. $\\lceil 45/16 \\rceil + 1 = 3 + 1 = 4$: la primera y la segunda traen 16 bytes cada una (offset 16 y 32), la tercera trae los 13 que quedan (45) y la cuarta devuelve 0, que es como `read` dice «final del archivo». La prueba propia dio exactamente eso: `read(3, \"martillo 9800\\npi\", 16) = 16`, `read(3, \"nza 4500\\ndestorn\", 16) = 16`, `read(3, \"illador 3200\\n\", 16) = 13` y `read(3, \"\", 16) = 0`. El descriptor es el 3, el libre más bajo. El error más probable es cortar en la tercera: una lectura más corta no es un aviso de final, porque `read` puede devolver menos también en una terminal o un pipe, y el `while` de `leer` solo termina cuando recibe 0. Y pedir más de lo que queda no es un error: el kernel devuelve lo que hay."
     },
     {
       "id": "c2-2",
       "enunciado": "Caso ficticio. Un proceso tiene abiertos solo los descriptores 0, 1 y 2. Abre `informe.txt` y después `notas.txt`. Cierra `informe.txt` y abre `clientes.txt`. ¿Qué descriptor recibe `clientes.txt`?",
       "tipo": "opcion",
       "opciones": [
-        "No se puede saber de antemano: el núcleo elige cualquier número que no esté abierto en ese momento",
+        "No se puede saber de antemano: el kernel elige cualquier número que no esté abierto en ese momento",
         "El 5, porque los descriptores se dan en orden y un número que ya se usó no se vuelve a dar",
         "El 3, porque al cerrar `informe.txt` quedó libre y es el número libre más bajo"
       ],

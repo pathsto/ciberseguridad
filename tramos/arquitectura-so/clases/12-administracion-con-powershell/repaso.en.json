@@ -1,5 +1,5 @@
 {
-  "original": "9118c10008c8",
+  "original": "e6b50232fcc0",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. Every night a server runs `./estado.sh /srv/caja > informe.txt`, a Bash script that writes its error messages with `>&2`. Today `informe.txt` is empty and the exit code was 1. What can be said about `/srv/caja`?",
@@ -11,7 +11,7 @@
       "explicacion": "Nothing yet. As in class 11, a code other than 0 warns that something went wrong, and messages written with `>&2` go to stderr, which `>` doesn’t redirect: the reason went by on the screen and nobody saved it. The first option is the most tempting: it reads an empty file as “there’s nothing,” when it can also mean “I couldn’t look.” The second makes up a rule the script doesn’t have. The next step is to repeat it saving the errors, with `2> errores.txt`. Today you’ll find the same problem on Windows: several blanks that look the same and mean different things."
     },
     "rep-2": {
-      "enunciado": "Fictional case. In `/srv/caja`, `drwxr-x---`, owned by marta and the group `caja`, Lucía and Beto look for a file. `stat /srv/caja/julio.txt` gives Lucía `Permission denied`, and Beto, who is in the group `caja`, `No such file or directory`. Who has evidence that `julio.txt` doesn’t exist?",
+      "enunciado": "Fictional case. In `/srv/caja`, `drwxr-x---`, owned by marta and the group `caja`, Lucía and Beto look for a file. The kernel controls the permissions. `stat /srv/caja/julio.txt` gives Lucía `Permission denied`, and Beto, who is in the group `caja`, `No such file or directory`. Who has evidence that `julio.txt` doesn’t exist?",
       "opciones": [
         "Beto: he could pass through the folder and the kernel looked up the name; it stopped Lucía before looking",
         "Both: they’re two ways of saying the file isn’t there, depending on which account is asking about it",

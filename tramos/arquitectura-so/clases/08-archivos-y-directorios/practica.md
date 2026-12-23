@@ -2,19 +2,19 @@
 
 **Ayuda permitida: documentación** en los tramos 1 a 3: el libro y las páginas de manual (`man ln`, `man 2 unlink`, `man 7 path_resolution` o man7.org). En el tramo 4, **sin ayuda**: lo que juntaste en los tramos anteriores y lo que viste en la clase. Todo es gratis y sin cuenta: el libro está abierto en la web y todo lo demás corre en tu máquina virtual.
 
-**Antes de comprobar** escribí qué esperás: qué número de inodo, cuántos enlaces, qué error o qué cambio en `df`. **Después** compará y explicá la diferencia. Cerrá cada tramo con algo que tu evidencia demuestra y algo que no. Lo de los tramos 2 y 3 suma al registro del servidor del tramo: guardalo.
+**Antes de comprobar** escribí qué esperás: qué número de inode, cuántos enlaces, qué error o qué cambio en `df`. **Después** compará y explicá la diferencia. Cerrá cada tramo con algo que tu evidencia demuestra y algo que no. Lo de los tramos 2 y 3 suma al registro del servidor del tramo: guardalo.
 
 ## 1. El libro (25 min)
 
 1. **Antes de abrir nada**, escribí con tus palabras dónde creés que guarda Linux el nombre de un archivo, qué hace `rm` y qué diferencia hay entre `ln` y `ln -s`.
 2. Abrí el capítulo 39 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), «Interlude: Files and Directories». En §39.1, anotá con la página cómo se representa una ruta: qué es el nombre de bajo nivel de un archivo, qué pares guarda un directorio, dónde empieza el árbol y qué es una ruta absoluta. En la figura 39.1, escribí la ruta absoluta de los dos archivos que se llaman igual.
 3. En §39.10 y §39.14, anotá por qué la llamada que usa `rm` se llama `unlink` y cuándo se libera de verdad un archivo. En §39.11, qué dos entradas tiene un directorio vacío. En §39.15, por qué el enlace simbólico `file2` del ejemplo ocupa 4 bytes y qué es una referencia colgada.
-4. Abrí el [capítulo 40](https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf), §40.6, y leé solo la subsección «Reading A File From Disk». Anotá por qué el número de inodo de la raíz tiene que ser conocido de antemano y cuál suele ser.
+4. Abrí el [capítulo 40](https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf), §40.6, y leé solo la subsección «Reading A File From Disk». Anotá por qué el número de inode de la raíz tiene que ser conocido de antemano y cuál suele ser.
 5. Compará con tu respuesta del punto 1: marcá qué se sostuvo, qué cambió y con qué frase del libro.
 
 **Para retomar:** dejá juntas tu respuesta de antes y las notas con su sección y página.
 
-## 2. Nombres e inodos en tu máquina (45 min)
+## 2. Nombres e inodes en tu máquina (45 min)
 
 Arrancá la máquina virtual con Debian de la clase 3 y entrá con **tu usuario, no con root**.
 
@@ -37,13 +37,13 @@ Arrancá la máquina virtual con Debian de la clase 3 y entrá con **tu usuario,
    ```
 
    Marcá con flechas, en papel, cada número que aparece dos veces y decí qué entrada de qué directorio lo nombra.
-4. **Antes de correrlo**, escribí qué número de inodo esperás para `/` y cuántos enlaces para `.`, `precios`, `pedidos` y `stock.txt`. Después:
+4. **Antes de correrlo**, escribí qué número de inode esperás para `/` y cuántos enlaces para `.`, `precios`, `pedidos` y `stock.txt`. Después:
 
    ```sh
    stat -c '%i %h %F %n' / . precios pedidos stock.txt
    ```
 
-5. **Una ruta a mano.** Elegí una ruta relativa rebuscada que termine en `stock.txt`, con al menos un `..`, por ejemplo `precios/../pedidos/../stock.txt`. Escribí, paso por paso, en qué inodo está parado el núcleo después de cada componente, con los números de tu máquina. Comprobá que se abre con `strace -e trace=openat cat <tu ruta>`.
+5. **Una ruta a mano.** Elegí una ruta relativa rebuscada que termine en `stock.txt`, con al menos un `..`, por ejemplo `precios/../pedidos/../stock.txt`. Escribí, paso por paso, en qué inode está parado el kernel después de cada componente, con los números de tu máquina. Comprobá que se abre con `strace -e trace=openat cat <tu ruta>`.
 6. **Dos errores.** Antes de cada comando, escribí qué error esperás que devuelva `openat` y en qué componente se corta la ruta:
 
    ```sh
@@ -69,7 +69,7 @@ Arrancá la máquina virtual con Debian de la clase 3 y entrá con **tu usuario,
    stat -c '%i %h %s %n' respaldo.txt
    ```
 
-   Después, para dejar el árbol como estaba, corré `mv respaldo.txt stock.txt`. ¿Cambió el número de inodo? Mirá con `strace -e trace=renameat2 mv stock.txt stock2.txt` qué llamada usa `mv` y volvé a dejarlo con `mv stock2.txt stock.txt`.
+   Después, para dejar el árbol como estaba, corré `mv respaldo.txt stock.txt`. ¿Cambió el número de inode? Mirá con `strace -e trace=renameat2 mv stock.txt stock2.txt` qué llamada usa `mv` y volvé a dejarlo con `mv stock2.txt stock.txt`.
 2. **Un enlace colgado.** Antes de cada paso, escribí qué esperás:
 
    ```sh
@@ -104,11 +104,11 @@ Arrancá la máquina virtual con Debian de la clase 3 y entrá con **tu usuario,
 
 ## 4. El informe de Tomás (41 min)
 
-Caso ficticio. En la ferretería, el programa `caja` escribe cada venta al final de `/var/log/caja.log`. Lo abre una sola vez, al arrancar, y no lo cierra. Para que el registro no crezca sin fin, Tomás programó un script que cada noche corre `mv /var/log/caja.log /var/log/caja.log.1`. A la mañana siguiente, no hay ningún `/var/log/caja.log` y `caja.log.1` tiene, además de las ventas de ayer, las de hoy. Tomás escribió este informe:
+Caso ficticio. En la ferretería, el programa `caja` escribe cada venta al final de `/var/log/caja.log`. Lo abre una sola vez, al arrancar, y no lo cierra. Para que el log no crezca sin fin, Tomás programó un script que cada noche corre `mv /var/log/caja.log /var/log/caja.log.1`. A la mañana siguiente, no hay ningún `/var/log/caja.log` y `caja.log.1` tiene, además de las ventas de ayer, las de hoy. Tomás escribió este informe:
 
 «1. `caja` no tiene permiso para crear archivos en `/var/log`: por eso no apareció un `caja.log` nuevo. Hay que darle permiso de escritura a la carpeta.
 2. Las ventas de hoy están en `caja.log.1` porque `mv` copió el archivo y siguió copiando lo que llegaba mientras corría.
-3. El inodo de `caja.log.1` es el mismo que tenía ayer `caja.log`.
+3. El inode de `caja.log.1` es el mismo que tenía ayer `caja.log`.
 4. Se arregla cambiando el script: en lugar de `mv`, `cp /var/log/caja.log /var/log/caja.log.1` y después `rm /var/log/caja.log`. Así `caja` va a crear un `caja.log` nuevo.»
 
 Decidí qué firmarías del informe. **Antes de buscar evidencia**, escribí tu predicción para cada una de las cuatro afirmaciones. Después juntá lo que la sostiene o la contradice con lo que hiciste en los tramos 2 y 3 y con una prueba mínima en tu máquina virtual. Podés reemplazar `caja` por un programa que escriba una línea por segundo y no cierre su salida, por ejemplo:
