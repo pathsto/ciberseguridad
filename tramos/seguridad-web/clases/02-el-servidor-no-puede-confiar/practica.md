@@ -80,7 +80,7 @@ Si las páginas no abren, contestá con las lecturas y anotá que no lo cotejast
    | Envío | ¿Qué código contesta? | ¿Se guarda? ¿Qué queda en ese campo? |
    | --- | --- | --- |
 
-4. Agregalos al diccionario `ENVIOS` de `explorar.py` y corrélo.
+4. Agregalos al diccionario `ENVIOS` de `explorar.py` y correlo.
 5. ¿Cuál te sorprendió? Explicá qué quedó en `titulo`, y por qué no hubo un error.
 6. ¿Qué diría la pantalla del taller sobre estas cuatro reparaciones? ¿Quién se daría cuenta, y cuándo?
 
@@ -148,7 +148,7 @@ El verificador trabaja sobre una copia. Le manda envíos propios a tu aplicació
 ## 5. Un dato correcto, mal usado (12 min)
 
 1. Leé `validar_no_alcanza.py`. El apellido y el título cumplen todas tus reglas.
-2. **Predicción.** Escribí qué va a mostrar cada uno de los cuatro puntos. Después corrélo.
+2. **Predicción.** Escribí qué va a mostrar cada uno de los cuatro puntos. Después correlo.
 3. Tu `crear` guarda `D'Ávila` sin problema. ¿Qué parte de `crear` lo hace posible: tu validación u otra cosa?
 4. Alguien propone rechazar el apóstrofo y el signo `<`, «y así cerramos la inyección». Contestale en tres frases: a quién deja afuera, qué no cubre y dónde va cada arreglo.
 
