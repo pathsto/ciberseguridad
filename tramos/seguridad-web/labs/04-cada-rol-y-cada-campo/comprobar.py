@@ -211,6 +211,7 @@ def correr(cambio=None):
         for modulo in ("pruebas", "matriz"):
             sys.modules.pop(modulo, None)
         resultado = unittest.TestResult()
+        resultado.failfast = cambio is not None  # alcanza con que avise una
         unittest.defaultTestLoader.loadTestsFromModule(importlib.import_module("pruebas")).run(resultado)
         return resultado
     finally:

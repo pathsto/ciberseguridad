@@ -29,7 +29,7 @@ espera() {
     revisar_caso "$tmp/caso-$total" "$@" > "$tmp/informe-$total" 2>&1 &
 }
 revisar_caso() {
-    local carpeta=$1 cuantos=$2 nombre=$3 dio=0 texto marcas
+    local carpeta=$1 cuantos=$2 nombre=$3 dio=0 desde=$SECONDS texto marcas
     shift 3
     sh "$lab/check.sh" "$carpeta" > "$carpeta/salida" 2>&1 || dio=$?
     marcas=$(grep -c '^REVISAR' "$carpeta/salida" || true)
@@ -38,6 +38,7 @@ revisar_caso() {
         cat "$carpeta/salida"; falla "$nombre: se esperaban $cuantos"
     fi
     for texto; do grep -qF -- "$texto" "$carpeta/salida" || { cat "$carpeta/salida"; falla "$nombre: falta «$texto»"; }; done
+    echo "   $((SECONDS - desde)) s"
     touch "$carpeta/bien"
 }
 
@@ -395,7 +396,7 @@ F -> 200
 G -> 200
 H -> 200 {'multa': 900} -> {'multa': 900}
 TXT
-echo '== check.sh en cada caso'
+echo "== check.sh en cada caso, $juntos a la vez (van $SECONDS s)"
 wait
 mal=0
 for ((i = 1; i <= total; i++)); do
@@ -403,4 +404,4 @@ for ((i = 1; i <= total; i++)); do
     [[ -f $tmp/caso-$i/bien ]] || mal=$((mal + 1))
 done
 [[ $mal == 0 ]] || falla "$mal de $total casos no dieron lo esperado"
-echo '== todo bien'
+echo "== todo bien, en $SECONDS s"
