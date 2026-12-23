@@ -1,0 +1,151 @@
+{
+  "id": "riesgo-derecho/09",
+  "titulo": "Proveedores y contratos: qué prometen y qué autorizan",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer en un permiso escrito qué cubre, hasta cuándo y quién lo firma, como en la clase 4 de Introducción a la seguridad.",
+    "Contar días en un calendario y completar una tabla en papel. No hace falta programar ni saber derecho."
+  ],
+  "entender": [
+    "Por qué «el contrato no lo prohíbe» no quiere decir que la otra parte haya aceptado.",
+    "Por qué lo que dice un contrato y lo que agrega una ley se contestan por separado.",
+    "Por qué un permiso para probar una página no alcanza para probar lo que otra empresa puso en ella."
+  ],
+  "construir": {
+    "que": "La lectura de dos contratos ficticios: diez situaciones resueltas con su cláusula, cinco cláusulas nuevas y la segunda vuelta con los contratos corregidos.",
+    "comprobar": "Tapá tus respuestas y buscá en el contrato cada frase que citaste: si no está, o es del otro contrato, esa respuesta se corrige. Después resolvé otra vez las diez situaciones con tus cláusulas. Las cinco que no tenían respuesta ahora tienen que dar permitido o prohibido. Si una sigue en «no lo dice», a la cláusula le falta algo."
+  },
+  "objetivos": [
+    "Decidir si un contrato permite algo, lo prohíbe o no lo dice, y citar la cláusula.",
+    "Separar lo que dice un contrato de lo que agrega un artículo de una ley.",
+    "Señalar qué parte de una prueba de seguridad autoriza un contrato y cuál falta pedir.",
+    "Escribir una cláusula con quién, qué, cuándo, cómo consta y qué pasa si no.",
+    "Comprobar una cláusula nueva resolviendo otra vez los casos que no tenían respuesta."
+  ],
+  "requiere": [
+    "intro-seguridad/04"
+  ],
+  "minutos": 266,
+  "bibliografia": [
+    {
+      "ref": "ley-25326",
+      "grupo": "base",
+      "para_que": "En español. El artículo 25: qué puede hacer con los datos quien los trata por cuenta de otro, y qué hace al terminar."
+    },
+    {
+      "ref": "decreto-1558",
+      "grupo": "base",
+      "para_que": "En español. El artículo 25 del anexo I: qué tiene que decir ese contrato en Argentina."
+    },
+    {
+      "ref": "cccn-ar",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 263, sobre el silencio; 959, sobre cómo se cambia un contrato, y 961, sobre la buena fe."
+    },
+    {
+      "ref": "rgpd-es",
+      "grupo": "base",
+      "para_que": "En español. El artículo 28: qué tiene que decir el contrato con quien trata datos por encargo. El 33, apartado 2: el aviso del encargado."
+    },
+    {
+      "ref": "rgpd-en",
+      "grupo": "base",
+      "para_que": "El mismo reglamento en inglés, con los mismos números de artículo."
+    },
+    {
+      "ref": "ncsc-proveedores",
+      "grupo": "base",
+      "para_que": "En inglés. Los principios 4 y 5: decidir sobre los subcontratos y fijar requisitos mínimos proporcionados."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«El contrato no lo prohíbe» (8 min)",
+      "texto": "Caso ficticio. Una guardería de perros le paga a una empresa que instaló cámaras y guarda las grabaciones. Un día, un video del patio aparece en una publicidad de la empresa, con la cara de dos clientas. La guardería se queja y le contestan: «El contrato no lo prohíbe». Es cierto: no dice nada sobre publicidad. Tampoco dice en cuánto tiempo avisan si alguien entra a las grabaciones: dice «cuando corresponda». Contestá sin buscar: ¿te alcanza esa respuesta sobre el video, y por qué? ¿Qué le escribirías hoy a la empresa? ¿Por qué cosa cambiarías «cuando corresponda»? Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Tres respuestas y una cláusula (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Lo dice o no lo dice? (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Lo que la ley agrega cuando hay datos (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Contrato y ley, por separado (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Autorizar una prueba y escribir lo que falta (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué nombra el permiso (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Dos contratos y diez situaciones (155 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá primero qué cláusula habla de eso y después leé qué acción y qué cosa nombra. Una cláusula puede contestar sin usar la misma palabra.",
+      "titulo": "Las notas de la escuela de manejo (15 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (20 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tus dos contratos, corregidos (20 min)"
+    }
+  ]
+}

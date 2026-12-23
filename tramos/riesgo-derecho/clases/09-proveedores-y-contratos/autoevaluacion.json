@@ -1,0 +1,78 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una librería tiene un contrato con la empresa de envíos y otro con la que mantiene su página. El de envíos dice: «Toda demora se avisa dentro de las dos horas». El de la página no habla de avisos. La página estuvo caída un día y nadie avisó. ¿Qué le contesta el contrato de la página?",
+      "opciones": [
+        "Que tenía que avisar en dos horas",
+        "Que podía no avisar",
+        "Que no lo dice"
+      ],
+      "correcta": 2,
+      "explicacion": "No lo dice. La frase de las dos horas está en el otro contrato y obliga a la otra empresa. «Podía no avisar» convierte un silencio en un permiso. Lo que sigue es preguntar por escrito y proponer la cláusula. La de los envíos sirve como modelo, no como cita."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El contrato de un museo dice: «La empresa de limpieza hace las tareas de la lista. Cualquier otra tarea se hace solo con un pedido escrito del museo». La lista no nombra las vitrinas. Sin ningún pedido, la empresa quiere correr una vitrina para limpiar mejor. ¿Qué dice el contrato?",
+      "opciones": [
+        "Prohibido, mientras no haya un pedido escrito",
+        "No lo dice: las vitrinas no están nombradas",
+        "Permitido: correrla es parte de limpiar"
+      ],
+      "correcta": 0,
+      "explicacion": "Prohibido sin pedido escrito. La palabra «vitrina» no está, y la frase «cualquier otra tarea» la abarca. No todo lo que falta es un silencio: primero hay que mirar si una regla general lo contesta. La tercera opción sería cierta si correr muebles estuviera en la lista."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El contrato entre una escuela de fotografía y el servicio que guarda sus fotos dice: «Para mostrar una foto en público hace falta la aprobación escrita de la escuela». El servicio escribe: «Si no contestan en cinco días, entendemos que aprueban». Pasan seis días sin respuesta. ¿Puede mostrarla?",
+      "opciones": [
+        "No: esa aprobación escrita no existe",
+        "Sí: tuvieron cinco días para oponerse",
+        "No lo dice: el contrato no habla de plazos"
+      ],
+      "correcta": 0,
+      "explicacion": "No puede. El contrato pide una aprobación escrita y no hay ninguna. Una parte sola no puede cambiar esa regla con un correo que dice qué va a significar el silencio de la otra. La tercera opción nota algo cierto, que no hay plazo, y no lo necesita: sin aprobación, la respuesta ya está. Igual conviene contestar el correo, para que conste."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un teatro tiene permiso escrito para probar su propia página en el servicio que la aloja, y ese permiso deja afuera lo de otros clientes. Durante la prueba aparece una carpeta con el nombre de otro teatro. ¿Qué hace quien está probando?",
+      "opciones": [
+        "La abre, para confirmar que la falla es real",
+        "Frena ahí, anota qué vio y le avisa al servicio",
+        "Sigue con la página y lo cuenta en el informe final"
+      ],
+      "correcta": 1,
+      "explicacion": "Frena, anota lo que ya vio y avisa. La carpeta es de otro cliente y el permiso la deja afuera. Abrirla «para confirmar» ya es pasarse. Dejarlo para el informe final demora algo que otro teatro necesita saber pronto. Es el mismo criterio de la clase 4 de Introducción a la seguridad: encontrar una puerta no agranda el permiso."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El contrato de un festival con la empresa que aloja su página pide 60 días de aviso para terminar. La empresa avisa que se va en 10. ¿Qué le da esa cláusula al festival hoy?",
+      "opciones": [
+        "Una razón para reclamar, no una página",
+        "La página prendida por 60 días más",
+        "Nada: si se van, ya no hay contrato"
+      ],
+      "correcta": 0,
+      "explicacion": "Una razón para reclamar. La empresa está obligada a seguir 60 días y aun así puede apagar todo en 10. El festival necesita las dos cosas: el reclamo con la cláusula citada y, hoy mismo, una copia de su página en otro lugar. La segunda opción toma una promesa por un hecho. La tercera se equivoca: irse antes no borra lo que se firmó."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una inmobiliaria usa un agente que contesta consultas y agenda visitas. El contrato dice: «El Proveedor conservará registros adecuados y los facilitará cuando sea pertinente». Una persona se queja de que el agente le confirmó una visita que nadie agendó. Escribí la cláusula de nuevo para que ese reclamo se pueda revisar.",
+      "respuesta_modelo": "«Por cada consulta, el Proveedor guarda durante 90 días corridos la fecha y la hora, el mensaje recibido, qué contestó el agente y qué visita anotó o cambió. Lo entrega dentro de los tres días hábiles de que la inmobiliaria lo pida por escrito. Si falta una parte, dice cuál y por qué en ese plazo».",
+      "explicacion": "«Adecuados» y «pertinente» dejan que decida el Proveedor. Tu versión tiene que decir qué se guarda, por cuánto tiempo, en cuántos días se entrega desde el pedido y qué pasa si algo falta. Probala con el caso: ¿permitiría ver si el agente confirmó y no anotó? Si solo guarda los mensajes, no. Otros plazos valen."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El contrato de un club de remo con su alojamiento no dice en cuánto tiempo avisa si alguien lee los datos de los socios. Se lo preguntan, y la empresa contesta: «Es un riesgo que ya aceptamos nosotros». En el club, solo la presidenta puede aceptar riesgos que dañen a los socios. ¿Quedó aceptado? ¿Qué hacés?",
+      "respuesta_modelo": "No. La empresa puede decidir sobre lo suyo, no aceptar en nombre del club un daño a sus socios. Le pido por escrito un plazo contado desde que se entera y le propongo la cláusula. Mientras tanto, le cuento a la presidenta qué puede pasar y qué no está resuelto, para que decida ella, con una fecha para volver a mirarlo.",
+      "explicacion": "Junta dos cosas. El contrato no lo dice, así que hay que preguntar y proponer. Y quien acepta un riesgo tiene que tener autoridad para hacerlo, saber qué queda y hasta cuándo: un proveedor no la tiene sobre los socios del club. Si contestaste solo «falta el plazo», completá quién decide mientras el plazo no llega."
+    }
+  ]
+}
