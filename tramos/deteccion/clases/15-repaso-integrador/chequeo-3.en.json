@@ -1,0 +1,32 @@
+{
+  "original": "b80a81cac18f",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A rowing club keeps the schedules for its boats. The account `proa` changed Saturday’s from `muelle`, at 9:30. There’s a permission for `proa`, from `muelle`, from 9 to 11, to change Sunday’s schedules. What goes in the note?",
+      "opciones": [
+        "Authorized change: the account, the machine and the time match the permission",
+        "A change with no permission that covers it, and a question about Sunday’s",
+        "A change made by mistake: whoever used `proa` meant to change Sunday"
+      ],
+      "explicacion": "The second one. The permission is for another day of the schedule: it doesn’t cover what happened. That it matches on almost everything is a good question to ask. The first counts matches instead of requiring all of them. The third may be true and nothing shows it: it’s an intention, and logs don’t keep those."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. With the times already corrected: `norte` records a shutdown at 08:00:10, with a margin of 3 seconds, and `sur` a network cut at 08:00:15, with a margin of 2. Can you write “first the shutdown, then the cut”?",
+      "opciones": [
+        "No: the distance is equal to the sum of the margins",
+        "Yes: with the time already corrected, 10 is before 15",
+        "Yes: 5 seconds is more than either of the two margins"
+      ],
+      "explicacion": "No. The shutdown could have been at 08:00:13 and so could the cut: the margins touch. Correcting removes the known error, and the margin is what remains unknown. Comparing with each margin separately forgets that both clocks can be off at once, one in each direction. You write down both events and say that the order is doubtful."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a plant nursery, the account `acelga` downloads the customer list at 11:02 from `mostrador`. At 11:03, `mostrador` opens a connection to `hojas.example` and 40,000 bytes go out. Both logs are complete. Which sentence goes in the note as a fact?",
+      "opciones": [
+        "The customer list went out to `hojas.example` at 11:03",
+        "Whoever works with the account `acelga` connected to `hojas.example`",
+        "`mostrador` sent 40,000 bytes to `hojas.example` at 11:03"
+      ],
+      "explicacion": "The third: the network log says from where, to where, when and how much. The first adds the content, and that log doesn’t keep it. The second adds who: the connection carries a machine, with no account, and besides, an account isn’t a person. Both can go in the note as deductions, with their reason."
+    }
+  }
+}

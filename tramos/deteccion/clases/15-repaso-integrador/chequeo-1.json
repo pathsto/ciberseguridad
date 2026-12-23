@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un observatorio de aves tiene una computadora que manda una señal por hora. De los últimos tres días hay 72 filas de señal. ¿Podés pasar a buscar eventos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: tres días son 72 horas, y están las 72",
+        "Sí, si además hubo eventos los tres días",
+        "Todavía no: falta ver que sean de 72 horas distintas"
+      ],
+      "correcta": 2,
+      "explicacion": "Todavía no. Una señal puede estar repetida y tapar una hora que falta: 72 filas pueden ser 70 horas. La primera cuenta filas. La segunda tampoco alcanza: que haya eventos el martes no dice nada de las cinco de la tarde del martes. El error se paga al final, cuando una búsqueda vacía se lee como «no pasó»."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Criterio escrito: van juntas las alertas con la misma cuenta o la misma dirección, a menos de 30 minutos. Hay tres. A las 10:05, la cuenta `faro` desde 10.9.0.4. A las 10:09, una conexión desde 10.9.0.4, sin cuenta. A las 16:20, la cuenta `faro` desde 10.9.0.8. ¿Cuántos casos son?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno: las tres llevan a `faro`",
+        "Dos: las dos primeras juntas y la tercera aparte",
+        "Tres: a la segunda le falta la cuenta, y sin ese dato no se une"
+      ],
+      "correcta": 1,
+      "explicacion": "Dos. La primera y la segunda comparten la dirección y están a cuatro minutos. La tercera comparte la cuenta con la primera y está a seis horas. «Uno» usa la cuenta y se olvida del tiempo. «Tres» trata un dato que falta como si fuera distinto: a la conexión le falta la cuenta, y trae la dirección. Al investigar, la tercera se puede mirar como antecedente sin mezclarla."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una imprenta desapareció una carpeta entre las 13 y las 14. Una explicación es que la borró la limpieza automática. Buscás esa limpieza en su registro, de 13 a 14, y no sale nada. A ese registro le faltan las señales de 13 a 14. ¿Qué pasa con la explicación?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sigue en pie: en esa hora el registro no puede contestar",
+        "Cae: la búsqueda cubrió la hora exacta y volvió vacía",
+        "Queda como la más probable: el hueco muestra que algo falló"
+      ],
+      "correcta": 0,
+      "explicacion": "Sigue en pie. Una búsqueda sin resultados descarta algo solo si la fuente estaba completa en esas horas, y acá falta justo la que importa. La segunda lee el hueco como un «no». La tercera lo lee como una prueba a favor: que falten señales no dice qué borró la carpeta. Se anota el hueco y se busca en otra fuente."
+    }
+  ]
+}
