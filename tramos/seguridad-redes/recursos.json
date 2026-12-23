@@ -139,7 +139,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc6104.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: §§2, 3 y 5.3 a 5.6. Distingue los anuncios de router que aparecen por un error de los que manda un atacante y compara formas de frenarlos. Solo enlace.",
+      "por_que": "Clase 3. Leído: §§2, 3 y 5.1 a 5.6. Distingue los anuncios de router que aparecen por un error de los que manda un atacante y compara formas de frenarlos. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -150,7 +150,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc5227.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: §2.4. Describe qué hace un equipo cuando otro anuncia su misma dirección IP; sirve para reconocer un conflicto que no es un ataque. Solo enlace.",
+      "por_que": "Clase 3. Leído: §§2.3 y 2.4. Describe qué hace un equipo cuando otro anuncia su misma dirección IP; sirve para reconocer un conflicto que no es un ataque. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -161,7 +161,51 @@
       "url": "https://www.rfc-editor.org/rfc/rfc2131.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: §7. Reconoce que DHCP no autentica y que un servidor no autorizado puede entregar una configuración falsa. Solo enlace.",
+      "por_que": "Clases 3 y 9. Leído: §§3.1 y 7. Reconoce que DHCP no autentica, que un servidor no autorizado puede entregar una configuración falsa y que un cliente puede hacerse pasar por otro. La 9 usa el §7. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "arp-rfc",
+      "titulo": "RFC 826: An Ethernet Address Resolution Protocol",
+      "autor": "David C. Plummer",
+      "url": "https://www.rfc-editor.org/rfc/rfc826.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: «Packet Reception». Muestra que quien recibe un ARP actualiza la pareja que ya tenía sin comprobar quién lo manda. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "vecinos-rfc",
+      "titulo": "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)",
+      "autor": "T. Narten, E. Nordmark, W. Simpson y H. Soliman",
+      "url": "https://www.rfc-editor.org/rfc/rfc4861.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §11.1. Reconoce que un equipo cualquiera de la red local puede anunciarse como router. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ra-guard-rfc",
+      "titulo": "RFC 6105: IPv6 Router Advertisement Guard",
+      "autor": "E. Levy-Abegnoli, G. Van de Velde, C. Popoviciu y J. Mohacsi",
+      "url": "https://www.rfc-editor.org/rfc/rfc6105.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §§2 y 3. Describe cómo un switch acepta anuncios de router solo desde los puertos previstos, y en qué redes no se aplica. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ra-guard-limites-rfc",
+      "titulo": "RFC 7113: Implementation Advice for IPv6 Router Advertisement Guard (RA-Guard)",
+      "autor": "F. Gont",
+      "url": "https://www.rfc-editor.org/rfc/rfc7113.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §§1 y 3. Advierte que algunas versiones de RA-Guard no reconocían todos los anuncios y dice a los fabricantes cómo corregirlo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -194,7 +238,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clases 4 y 5. Leído: §§2.1.4 y 2.1.5, sobre proxies, y §§5.2.2, 5.2.3 y 5.5, sobre reglas, registros y revisión. Da criterios para que cada regla sea específica, tenga un comentario y se revise.",
+      "por_que": "Clases 4 y 5. Leído: §§2.1.4 y 2.1.5, sobre proxies, §4.1.1, sobre orígenes inválidos, y §§5.2.2, 5.2.3 y 5.5, sobre reglas, registros y revisión. Da criterios para que cada regla sea específica, tenga un comentario y se revise.",
       "tipo": "documento",
       "revisado": null
     },
@@ -205,7 +249,7 @@
       "url": "https://manpages.debian.org/trixie/nftables/nft.8.en.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 4. Leído: la opción --check, «LOG STATEMENT» y «COUNTER STATEMENT». Dice cómo revisar un juego de reglas sin aplicarlo, contar paquetes y registrar los que decide una regla.",
+      "por_que": "Clase 4. Leído: las opciones --check y --stateless, «RULESET», «RULES», «FIB EXPRESSIONS», «LOG STATEMENT», «COUNTER STATEMENT» y «XT STATEMENT». Dice cómo revisar un juego de reglas sin aplicarlo, guardarlo y volver a cargarlo, comentar cada regla, contar paquetes y registrar los que decide una regla.",
       "tipo": "documento",
       "revisado": null
     },
@@ -217,6 +261,50 @@
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 4. Leído: §3. Explica por qué conviene rechazar un paquete cuya dirección de origen no puede venir de esa interfaz, y registrarlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nft-comentario",
+      "titulo": "libnftnl 1.2.9: include/libnftnl/udata.h",
+      "autor": "Proyecto netfilter",
+      "url": "https://sources.debian.org/src/libnftnl/1.2.9-1/include/libnftnl/udata.h/",
+      "licencia": "GPL-2.0-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: la definición NFTNL_UDATA_COMMENT_MAXLEN. Dice cuántos bytes entran en el comentario de una regla en Debian 13. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "systemd-run-vuelta",
+      "titulo": "systemd-run(1)",
+      "autor": "Proyecto systemd",
+      "url": "https://manpages.debian.org/trixie/systemd/systemd-run.1.en.html",
+      "licencia": "LGPL-2.1-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: la descripción, --on-active y el ejemplo con un temporizador. Dice cómo pedir que una orden corra dentro de unos minutos, para volver atrás aunque te quedes afuera. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-netns-filtro",
+      "titulo": "ip-netns(8): network namespace management",
+      "autor": "Proyecto iproute2, manual de Debian",
+      "url": "https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: la descripción y los comandos add, delete, exec y pids. Es la base de la parte optativa, que arma la red simulada. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-veth-filtro",
+      "titulo": "veth(4): Virtual Ethernet Device",
+      "autor": "Proyecto man-pages de Linux",
+      "url": "https://man7.org/linux/man-pages/man4/veth.4.html",
+      "licencia": "GPL-2.0-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: la descripción completa. Explica el cable virtual que une los equipos simulados. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -238,7 +326,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 5. Leído: §9.3.6. Define CONNECT y pide limitarlo a puertos conocidos o a una lista de destinos. Solo enlace.",
+      "por_que": "Clases 5 y 9. Leído: para la 5, §9.3.6, que define CONNECT y pide limitarlo a puertos conocidos o a una lista de destinos; para la 9, §7.2, que explica cómo un servidor distingue entre varios nombres que comparten su dirección. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -480,7 +568,7 @@
       "url": "https://www.tcpdump.org/manpages/tcpdump.1.html",
       "licencia": "BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: los contadores que se muestran al terminar. Dice qué significa «dropped by kernel», un aviso de que la captura está incompleta. Solo enlace.",
+      "por_que": "Clases 3 y 7. Leído: las opciones `-r`, `-e`, `-n` y `-#`, y los contadores que se muestran al terminar. Dice qué significa «dropped by kernel», un aviso de que la captura está incompleta. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -559,6 +647,50 @@
       "idioma": "en",
       "por_que": "Clase 9. Leído: §§4.2 y 6.1.4. Explica qué revela una consulta sobre quien la hace y qué sigue viendo el servidor de DNS aunque viaje cifrada. Solo enlace.",
       "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-dns-prefetch",
+      "titulo": "Using dns-prefetch",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/dns-prefetch",
+      "licencia": "CC-BY-SA-2.5 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la introducción. Muestra que un navegador puede preguntar por un nombre antes de que alguien toque el enlace. No hay versión en español. Solo enlace.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "chromium-nombres-al-azar",
+      "titulo": "Chromium: intranet_redirect_detector.cc",
+      "autor": "The Chromium Authors",
+      "url": "https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/intranet_redirect_detector.cc",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la descripción del pedido y el bucle que arma los nombres. Muestra que el navegador pide tres nombres al azar, de 7 a 15 letras, para saber si la red redirige los que no existen. Viene apagado: lo decide `GetInterceptionChecksBehavior`, en `intranet_redirector_state.cc`. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cymru-huellas-dns",
+      "titulo": "Malware Hash Registry: DNS API",
+      "autor": "Team Cymru",
+      "url": "https://hash.cymru.com/docs_dns",
+      "licencia": "sin licencia abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído completo. Muestra un servicio que recibe la huella de un archivo dentro del nombre consultado y contesta 127.0.0.2 o NXDOMAIN. Solo enlace: ninguna práctica lo consulta.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mitre-dga",
+      "titulo": "MITRE ATT&CK T1568.002: Domain Generation Algorithms",
+      "autor": "The MITRE Corporation",
+      "url": "https://attack.mitre.org/techniques/T1568/002/",
+      "licencia": "Términos de uso de ATT&CK (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la descripción y la detección. Explica por qué un programa malicioso pide muchos nombres generados y que conviene cruzar los NXDOMAIN con el programa que pregunta. Solo enlace.",
+      "tipo": "articulo",
       "revisado": null
     },
     {

@@ -1,0 +1,158 @@
+{
+  "id": "seguridad-redes/05",
+  "titulo": "Limitar también lo que sale de un equipo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer reglas de un filtro con estado, donde la primera que coincide decide y las respuestas vuelven solas, como en la clase 14 de Redes de datos.",
+    "Decir qué contesta un servidor de DNS y por qué esa respuesta vence, como en la clase 11 de Redes de datos, y qué se ve y qué no de una conexión con TLS, como en la 13.",
+    "Explicar por qué un agente puede obedecer un texto ajeno y qué es el privilegio mínimo, como en las clases 13 y 14 de Introducción a la seguridad.",
+    "Correr un programa de Python desde la terminal. No hace falta escribir código ni haber usado un proxy: la clase lo explica."
+  ],
+  "entender": [
+    "Por qué un filtro que solo mira lo que entra no frena un dato que sale, y por qué hacen falta un proxy que decide por nombre y un router que obligue a usarlo.",
+    "Por qué por un destino permitido todavía puede salir un dato, y qué lo limita."
+  ],
+  "construir": {
+    "que": "La lista de salida del equipo de un agente: nombres, puertos y servidor de DNS, cada uno con la tarea que lo necesita, y una respuesta escrita sobre lo que la lista no resuelve.",
+    "comprobar": "Escribí la lista a partir de las tareas y del registro de una semana. Después corré `check.sh lista`: tiene que pasar todo lo que las tareas necesitan y no abrirse nada más. Una lista vacía también rechaza lo peligroso, y una copiada del registro deja andar todo: por eso se miran las dos cosas. Con pedidos nuevos, decí antes quién frena cada uno."
+  },
+  "objetivos": [
+    "Decir qué sabe un proxy de un pedido `CONNECT` y qué no puede ver.",
+    "Escribir una lista de destinos, puertos y servidor de DNS a partir de las tareas de un equipo, con el motivo de cada línea.",
+    "Mostrar con un registro por qué filtrar por dirección corta lo necesario y deja pasar lo ajeno.",
+    "Predecir si un pedido nuevo pasa, lo frena el router o lo frena el proxy.",
+    "Explicar cómo podría salir un dato por un destino permitido y elegir límites que no dependan de la lista."
+  ],
+  "requiere": [
+    "intro-seguridad/13",
+    "intro-seguridad/14",
+    "redes/11",
+    "redes/13",
+    "redes/14"
+  ],
+  "minutos": 280,
+  "bibliografia": [
+    {
+      "ref": "connect-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §9.3.6: qué lleva un pedido `CONNECT`, qué hace el proxy y por qué conviene limitarlo. Es la lectura de la parte 1. El §7.2, sobre un servidor que atiende varios nombres."
+    },
+    {
+      "ref": "nist-firewall-politica",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.1.5, sobre los proxies de salida; el principio del §4, descartar por defecto en los dos sentidos; y el §5.2.2, reglas específicas y comentadas."
+    },
+    {
+      "ref": "nist-dns-81r3",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§4.2.1, 4.2.2 y 4.2.4: por qué puertos va el DNS cifrado, cómo limitar a qué servidores se pregunta y el paso de datos adentro de consultas."
+    },
+    {
+      "ref": "owasp-inyeccion-2026",
+      "grupo": "base",
+      "para_que": "En inglés. La introducción a las medidas y las medidas 4, 7 y 8: por qué conviene limitar lo que el agente alcanza en lugar de confiar en que no lo engañen."
+    },
+    {
+      "ref": "tinyproxy-filtro",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `Filter`, `FilterDefaultDeny` y `ConnectPort`, para la parte optativa."
+    },
+    {
+      "ref": "mud-rfc",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Los §§1 y 1.1: la misma idea para aparatos de uso limitado, donde quien los fabrica describe con qué necesitan hablar. Fijate para qué equipos dice que no sirve."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«De afuera no entra nadie» (8 min)",
+      "texto": "Caso ficticio. Un taller restaura tranvías viejos. En una de sus computadoras trabaja un agente de IA que lee los mensajes de los clientes, muchos de desconocidos, y manda presupuestos. El router descarta toda conexión que empieza afuera. «De afuera no entra nadie, así que lo nuestro no sale», dice quien lo configuró. Otra persona no está tan segura y propone: «Miremos una semana a qué direcciones se conecta esa computadora y dejemos solo esas». ¿Alcanza con lo que ya tiene el router? ¿Qué puede salir mal con la propuesta? ¿Qué harías vos, y cómo comprobarías que quedó bien? Contestá sin buscar y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo que empieza adentro (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Quién lo frena? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "De dónde sale la lista (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Va en la lista? (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que la lista deja sin resolver (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Y por lo permitido? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/05-salida-limitada",
+      "verifica": "labs/05-salida-limitada/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "La lista de salida del equipo del agente (165 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá un pedido concreto: por dónde va, quién lo mira y qué puede ver quien lo mira.",
+      "titulo": "La nota para el taller de tranvías (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

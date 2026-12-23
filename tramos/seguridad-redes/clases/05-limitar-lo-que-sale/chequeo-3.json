@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Volvé al taller de cestos de mimbre. El proxy permite `planillas.example`, donde cualquiera puede abrir una cuenta y compartir planillas, y el taller guarda ahí sus pedidos. ¿Qué conviene mirar primero para que un pedido no termine en manos ajenas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si el nombre está escrito exacto en la lista, sin comodines",
+        "Si el servicio cambió de dirección en estos días",
+        "Qué puede hacer ahí la cuenta del agente, y qué planillas ve"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo que puede hacer la cuenta. El nombre es el mismo si el agente anota un pedido, si comparte la planilla con un desconocido o si entra con otra cuenta: para el proxy son iguales. Una cuenta que solo agrega renglones, sin leer los otros ni compartir, corta los dos primeros caminos. Entrar con otra cuenta sigue siendo posible, y se achica si hay poco para leer en ese equipo. Que el nombre esté exacto conviene, y no cambia nada de esto."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El router deja que el equipo `agente` le pregunte solo al servidor de DNS del taller. Ese servidor busca afuera los nombres que no sabe. Todo lo demás sale por un proxy con lista. ¿Qué agrega que ese servidor le conteste a `agente` solo nombres internos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que un dato ya no pueda salir escrito en el nombre que se pregunta",
+        "Que el proxy deje de necesitar una lista de nombres",
+        "Que los programas ya no puedan encontrar al proxy"
+      ],
+      "correcta": 0,
+      "explicacion": "Cierra ese camino: si el servidor no pregunta afuera por `agente`, el nombre no llega a nadie. El trabajo sigue, porque quien busca la dirección de los destinos es el proxy. El error más probable es pensar que elegir el servidor ya alcanzaba: eso limita a quién se le pregunta, no qué. El nombre del proxy es interno, así que se sigue encontrando, y la lista del proxy hace falta igual."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un taller terminó de cargar su lista de salida. ¿Qué prueba muestra mejor que quedó bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Diez destinos raros, y que los diez fallen",
+        "Cada tarea, y que ande; y destinos y puertos ajenos, y que fallen",
+        "Una semana de trabajo sin que nadie se queje"
+      ],
+      "correcta": 1,
+      "explicacion": "La que tiene las dos partes. Con diez destinos raros que fallan también pasa una lista vacía, que corta todo el trabajo. Con una semana sin quejas también pasa una lista que deja salir a cualquier lado, y además puede faltar una tarea mensual. El error más probable es la primera opción, porque parece la prueba más exigente. Tampoco la buena lo prueba todo: es una muestra."
+    }
+  ]
+}

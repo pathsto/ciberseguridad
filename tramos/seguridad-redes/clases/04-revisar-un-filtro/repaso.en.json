@@ -1,0 +1,32 @@
+{
+  "original": "1c3f974f38f4",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a club’s router, the `forward` chain has policy `drop` and three rules, in this order: 1, accept `established,related`; 2, accept what comes in through `socios` towards the booking server, TCP 443; 3, drop everything that comes in through `socios`. What happens to a new connection from `socios` to the booking server, TCP 443?",
+      "opciones": [
+        "Rule 3 drops it, because an order to drop weighs more than one to accept",
+        "Rule 2 accepts it, and rule 3 is never examined",
+        "The policy drops it, because rule 1 only accepts connections already open"
+      ],
+      "explicacion": "Rule 2 accepts it. The rules in a chain are read from top to bottom and the first one that matches decides. The first option is the most common mistake: within a chain, dropping doesn’t weigh more than accepting; what matters is which comes first. The third describes rule 1 well, but the policy decides only if no rule matched, and here rule 2 did."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. From a hotel’s guest network, a connection to the reservations server, TCP 9000, gets no response. Someone concludes that the filter stops it. What test would you need in order to say so?",
+      "opciones": [
+        "Repeat the same connection several times, from other machines on the guest network",
+        "Open that port from a machine on the same network as the server",
+        "See that the same connection works if the filter is removed, on a test network of your own"
+      ],
+      "explicacion": "Making the same connection without the filter: it’s the control test. If it works there and not with the filter, what changed is the filter. Repeating it gives the same result whatever the cause: a server that’s off, a missing route or a port where nobody listens. Testing from the same network shows that the server answers, which helps, but that path doesn’t cross the router: it doesn’t say whether the guests’ path works."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An assistant that summarizes email at an estate agency has permission to read the mailbox, delete messages and enter the contracts folder. It never deleted anything or entered that folder. What does least privilege say?",
+      "opciones": [
+        "That it’s left only with reading the mailbox, which is what it needs to summarize",
+        "That it’s left with everything, because in practice it used only what was necessary",
+        "That everything is taken away, because it reads texts written by other people"
+      ],
+      "explicacion": "Only what the task needs: reading. What it didn’t use is still a permission, and an email with a hidden order could make it use it. The second option confuses what it did with what it can do. The third points to a real risk, but without reading it can’t summarize: least privilege isn’t zero permissions, it’s none too many."
+    }
+  }
+}

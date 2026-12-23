@@ -1,0 +1,32 @@
+{
+  "original": "c9af5e0ba3e7",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A flower shop’s switch accepts DHCP offers and router advertisements only from port 1. A host on port 6 announces over ARP that it has the router’s address. There are no isolated ports. What happens with that announcement?",
+      "opciones": [
+        "It’s dropped: 6 isn’t an allowed port",
+        "It reaches the others: that filter doesn’t look at ARP",
+        "It only reaches the router, which is on port 1"
+      ],
+      "explicacion": "It reaches the others. The filter looks at two kinds of messages, and an ARP announcement is neither. The first option reads “allowed port” as if it applied to everything that comes in. An announcement to everyone goes out on every port, so it doesn’t reach only the router either. For ARP, what’s left is isolating the ports of the hosts that don’t need each other or monitoring the changes."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In an academy, the ports of the four computers and the printer’s are isolated. The router’s isn’t. They all reach the Internet and none of them prints. Printing has to work without the computers talking to each other again. Which change is enough?",
+      "opciones": [
+        "Leaving only the printer’s port not isolated",
+        "Isolating the router’s port too",
+        "Leaving the computers’ ports not isolated"
+      ],
+      "explicacion": "The printer’s. An isolated port communicates with the ones that aren’t, so each computer reaches the printer and still doesn’t see the others. The last option also gets printing to work, and it joins the computers again, which is what was to be avoided. Isolating the router would also leave them without Internet. The cost of the change: whatever the printer sends reaches all of them."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A program monitors which MAC each IP uses and sends the notices to a mailbox no one has opened since March. Today the server’s address changed MAC. What did the program do for that network?",
+      "opciones": [
+        "It put back the previous pair, because it had it recorded",
+        "It stopped the change on the hosts that hadn’t seen it yet",
+        "It left a record: until someone reads it, nothing else changed"
+      ],
+      "explicacion": "It left a record, which may help later to know when it started. Monitoring warns, and doesn’t correct or stop: the first two give it a power it doesn’t have. That’s why, when choosing this measure, the question is who reads the notice and what they do. If there’s no answer, another measure is better, or combining it."
+    }
+  }
+}

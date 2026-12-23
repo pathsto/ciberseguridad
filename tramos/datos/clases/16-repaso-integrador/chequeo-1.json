@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una velería, cada pedido es de una sola vela. Las velas que se arreglan en el momento no llevan número de pedido. La consulta `SELECT pedido, COUNT(*) FROM velas GROUP BY pedido HAVING COUNT(*) > 1` devuelve una sola fila: `NULL|7`. ¿Qué dice?",
+      "opciones": [
+        "Que el pedido `NULL` se cargó siete veces y sobran seis filas",
+        "Que hay siete velas sin pedido, y ningún pedido en más de una fila",
+        "Que la consulta está mal: `GROUP BY` descarta las filas con `NULL`"
+      ],
+      "correcta": 1,
+      "explicacion": "Siete velas sin número, algo que la regla permite. `GROUP BY` junta todos los `NULL` en un grupo, aunque no digan que sean lo mismo. Quien borre seis pierde seis arreglos verdaderos. La tercera opción es falsa: el grupo sale, y por eso hay que saber leerlo. Si solo te interesan los pedidos, agregá `WHERE pedido IS NOT NULL`."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un torneo de trompos, una consulta busca inscripciones sin pago y no devuelve nada. ¿Qué muestra que la consulta sirve?",
+      "opciones": [
+        "Correrla otra vez y que siga sin devolver nada",
+        "Contar inscripciones y pagos, y que haya la misma cantidad",
+        "Borrar un pago en una copia y que aparezca esa inscripción"
+      ],
+      "correcta": 2,
+      "explicacion": "Mostrarle una falla que conocés. Repetirla da lo mismo si la consulta está mal escrita. La cantidad igual tampoco alcanza: una inscripción puede tener dos pagos y otra ninguno. La prueba va en una copia, para no romper la base que estás revisando."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una empresa de globos aerostáticos guarda garrafas de gas en tres galpones. Sumando los tres, las que se compraron menos las que se usaron dan justo las que quedan. ¿Qué se puede afirmar?",
+      "opciones": [
+        "Que cierra el total; por galpón puede sobrar en uno y faltar en otro",
+        "Que cada galpón está bien, porque la suma de los tres coincide",
+        "Que no se perdió ninguna garrafa en ninguno de los tres"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que cierra el total. Si en un galpón sobran tres y en otro faltan tres, la suma no lo muestra. Para verlo hay que agrupar por galpón y comparar de a uno. Las otras dos opciones le piden a una suma algo que la suma ya borró."
+    }
+  ]
+}

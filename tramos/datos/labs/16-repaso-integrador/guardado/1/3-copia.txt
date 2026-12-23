@@ -1,0 +1,50 @@
+$ createdb -T template0 ensayo
+
+$ psql -X -q -v ON_ERROR_STOP=1 -1 -d ensayo < trabajo/copia.sql > /dev/null; echo "código: $?"
+código: 0
+
+$ psql -X -d sombrereria -c "\dtv"
+                List of relations
+ Schema |         Name          | Type  | Owner  
+--------+-----------------------+-------+--------
+ public | clientes              | table | duenio
+ public | clientes_sin_telefono | view  | duenio
+ public | encargos              | table | duenio
+ public | fieltros              | table | duenio
+ public | salidas               | table | duenio
+(5 rows)
+
+
+$ psql -X -d ensayo -c "\dtv"
+         List of relations
+ Schema |   Name   | Type  | Owner  
+--------+----------+-------+--------
+ public | clientes | table | duenio
+ public | encargos | table | duenio
+ public | fieltros | table | duenio
+(3 rows)
+
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM fieltros ORDER BY 1' 2>&1) <(psql -X -At -d ensayo -c 'SELECT * FROM fieltros ORDER BY 1' 2>&1) && echo iguales
+iguales
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM clientes ORDER BY 1' 2>&1) <(psql -X -At -d ensayo -c 'SELECT * FROM clientes ORDER BY 1' 2>&1) && echo iguales
+iguales
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM encargos ORDER BY 1' 2>&1) <(psql -X -At -d ensayo -c 'SELECT * FROM encargos ORDER BY 1' 2>&1) && echo iguales
+iguales
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM salidas ORDER BY 1' 2>&1) <(psql -X -At -d ensayo -c 'SELECT * FROM salidas ORDER BY 1' 2>&1) && echo iguales
+1,7c1,3
+< 1|1
+< 2|4
+< 3|4
+< 8|1
+< 10|3
+< 11|3
+< 12|3
+---
+> ERROR:  relation "salidas" does not exist
+> LINE 1: SELECT * FROM salidas ORDER BY 1
+>                       ^
+[salió con 1]

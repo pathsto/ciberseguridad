@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un equipo se conecta con `203.0.113.77`, puerto 443. En las consultas de ese día no hay ninguna suya que haya dado esa dirección. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Todavía nada sobre la causa: la caché, por ejemplo, daría lo mismo",
+        "Que usó DNS cifrado: si no, la pregunta tendría que estar anotada",
+        "Que el registro está incompleto: toda conexión empieza preguntando"
+      ],
+      "correcta": 0,
+      "explicacion": "Varias causas dejan el mismo hueco: una respuesta guardada desde ayer, una dirección que el programa ya trae, DNS cifrado con otro servidor o un registro con faltantes. Las otras dos opciones eligen una causa posible y la dan por segura. La segunda se olvida de la caché. La tercera, además, dice algo falso: un programa que ya tiene la dirección no necesita preguntar. Lo que sigue es buscar un dato que las separe, por ejemplo un flujo hacia otro servidor de nombres."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una computadora hizo 300 consultas en una hora, todas `NXDOMAIN` y todas por el mismo nombre: `impresora-vieja.oficina.test`. ¿Qué explicación encaja mejor con esa forma?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un programa que inventa nombres hasta dar con uno registrado",
+        "Un programa que saca datos escribiéndolos en los nombres",
+        "Un programa configurado con un nombre que ya no existe"
+      ],
+      "correcta": 2,
+      "explicacion": "El nombre es siempre el mismo y es de la propia red, así que lo más probable es una configuración vieja que insiste. Quien inventa nombres pide muchos distintos, y quien saca datos también, porque cada pedazo cambia el nombre. La cantidad es lo que más se nota y lo que menos dice: antes conviene mirar cuántos nombres **distintos** hay."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El registro de consultas de una oficina muestra que un equipo preguntó 4 veces por `noticias.example` y otro, 40. El TTL es de 60 segundos. Alguien dice que el segundo leyó diez veces más noticias. ¿Qué le contestás?",
+      "respuesta_modelo": "Que contar preguntas no es contar lecturas. Con un TTL de un minuto, una página abierta que se actualiza sola pregunta de nuevo a cada rato, y el primero pudo leer mucho con pocas preguntas si no hizo falta repetirlas. Para comparar cuánto se usó miraría los flujos hacia esa dirección, y ni siquiera eso diría qué se leyó.",
+      "explicacion": "La cantidad de consultas depende del TTL, de la caché y de cómo trabaja cada programa. También está bien si dijiste que varios programas del mismo equipo pueden preguntar por el mismo nombre. Lo que no se sostiene es pasar de una cuenta de renglones a lo que hizo una persona."
+    }
+  ]
+}

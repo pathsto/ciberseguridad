@@ -1,0 +1,154 @@
+{
+  "id": "datos/16",
+  "titulo": "Repaso integrador: encontrar, reparar y comprobar",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Unir y contar con SQL, y cambiar filas dentro de una transacción, como en las clases 4, 5, 6 y 9.",
+    "Agregar una regla a una tabla y decir qué frena y qué deja pasar, como en la clase 8.",
+    "Leer los permisos de un rol y restaurar una copia en una base nueva, como en las clases 13 y 14. Sin la máquina virtual, esas dos partes se hacen con salidas guardadas."
+  ],
+  "entender": [
+    "Cómo se convierte una regla de quienes usan la base en una consulta que muestra si se rompe.",
+    "Por qué dos reparaciones pueden apagar la misma alarma y una sola contar lo que pasó.",
+    "Qué fallas no se ven mirando las filas."
+  ],
+  "construir": {
+    "que": "La revisión de una base ficticia que trae varias fallas: las consultas que las muestran, un archivo que repara los datos y otro que corrige los permisos, una copia que se restaura completa y un informe para la dueña. Otro día, lo mismo con una segunda base.",
+    "comprobar": "Corré `check.sh`: revisa tu dictamen, tu base y que se pueda hacer lo de todos los días. Con la máquina virtual, `check.sh postgres` prueba además cada rol y compara la copia restaurada. No revisa tus explicaciones: esas se comparan con la solución."
+  },
+  "objetivos": [
+    "Escribir, a partir de una regla dicha en palabras, una consulta que devuelva lo que la rompe, y mostrar que puede encontrarlo.",
+    "Reparar un dato repetido y una operación a medias con evidencia de afuera, y anotar antes qué se espera ver.",
+    "Encontrar un permiso de más y una copia incompleta, y separar lo que prueban de lo que no.",
+    "Comprobar que después de reparar sigue andando lo que andaba."
+  ],
+  "requiere": [
+    "datos/04",
+    "datos/05",
+    "datos/06",
+    "datos/08",
+    "datos/09",
+    "datos/13",
+    "datos/14"
+  ],
+  "minutos": 334,
+  "bibliografia": [
+    {
+      "ref": "owasp-base-datos",
+      "grupo": "base",
+      "para_que": "En inglés. «Creating Secure Permissions»: la lista de la parte 1 de la práctica, que se completa en la 4."
+    },
+    {
+      "ref": "pg-permisos",
+      "grupo": "base",
+      "para_que": "En inglés. La tabla de letras para leer `\\dp` y la forma de `REVOKE`, para la parte 4."
+    },
+    {
+      "ref": "pg-dump",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Qué guarda `pg_dump` y cómo se restaura, si en la parte 5 no recordás un paso."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El rollo que sigue en el estante (7 min)",
+      "texto": "Caso ficticio. Un taller vende rollos de música para pianolas. En la base, el rollo 40 figura vendido. En el estante, el rollo 40 está. Alguien abre la base, cambia «vendido» por «en venta» y dice: «Listo, ahora coincide». ¿Quedó arreglado? Escribí dos maneras distintas de haber llegado a esa situación y qué mirarías para saber cuál fue. Después decí qué otra cosa comprobarías antes de darlo por terminado. Contestá sin buscar y explicá tu razonamiento. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (8 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "De una regla a una consulta (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué dice una respuesta (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Reparar sin romper otra cosa (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué hacer y en qué orden (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que las filas no muestran (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué se puede afirmar (8 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/16-repaso-integrador",
+      "verifica": "labs/16-repaso-integrador/check.sh",
+      "titulo": "El taller de sombreros (150 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá en los datos qué la sostiene. Una conclusión puede ser cierta con una prueba mala, y una prueba buena puede no alcanzar para lo que dice.",
+      "titulo": "El informe de los barriletes (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (30 min)"
+    },
+    {
+      "id": "otra",
+      "tipo": "practica",
+      "archivo": "otra.md",
+      "entrega": true,
+      "solucion": "otra-solucion.md",
+      "lab": "labs/16-repaso-integrador",
+      "verifica": "labs/16-repaso-integrador/check.sh",
+      "titulo": "Otra base, otro día (60 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

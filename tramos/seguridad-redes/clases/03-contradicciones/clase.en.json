@@ -1,0 +1,97 @@
+{
+  "original": "452774e63d89",
+  "titulo": "Spotting contradictions about who is who on the local network",
+  "saber_antes": [
+    "Read a neighbor table and follow an ARP question, and say why a capture taken on a third host doesn’t show the reply, as in class 3 of Data networks.",
+    "Recognize the four DHCP messages and what each one hands out, as in class 10 of Data networks.",
+    "Say what an IPv6 router advertisement carries and what a host does with it, as in class 6 of Data networks.",
+    "Explain why an agent can obey someone else’s text and what least privilege is, as in classes 13 and 14 of Introduction to security.",
+    "Run a Python program from the terminal. You don’t need to write code or have a host list: the lab comes with one."
+  ],
+  "entender": [
+    "Why ARP, DHCP and IPv6 router advertisements accept an answer without checking who sends it.",
+    "Why a contradiction with the host list can be a mistake or an attack, and why the fact that separates them is almost never in another packet."
+  ],
+  "construir": {
+    "que": "A report on three contradictions in an invented network, with the packet number that supports each one, two explanations, the fact that separates them and a chosen measure.",
+    "comprobar": "Look for each contradiction by hand, comparing the capture with the host list. Then run `check.sh casos`: it rejects a packet that matches the list, such as the one from the host that changed its card with prior notice. If your report says “attack,” mark which packet shows it; if there isn’t one, take it out."
+  },
+  "objetivos": [
+    "Find in a capture an address that changes MAC, a DHCP offer and a router advertisement that don’t belong, and cite the packet number.",
+    "Separate what a packet proves from the explanations that remain open.",
+    "Choose the fact that separates two explanations, and recognize the ones that don’t separate them.",
+    "Choose between isolating ports, accepting messages only from the expected port and monitoring, and say what each measure doesn’t cover."
+  ],
+  "bibliografia": {
+    "ra-ajenos-rfc": {
+      "para_que": "In English. §§2 and 3, which are read in part 1 of the practice: where an advertisement that doesn’t belong comes from and what can be done. §5 compares it with DHCP."
+    },
+    "arp-rfc": {
+      "para_que": "In English. “Packet Reception”: the steps of whoever receives an ARP message, where you can see that nothing checks who sends it."
+    },
+    "arp-conflicto-rfc": {
+      "para_que": "In English. §2.3, the announcement when taking an address, and §2.4, what a host does when another uses its own."
+    },
+    "dhcp-seguridad-rfc": {
+      "para_que": "In English. §3.1, how the client chooses among several offers, and §7, what a server that doesn’t belong can hand out."
+    },
+    "vecinos-rfc": {
+      "para_que": "In English. §11.1: any host on the local network can announce itself as a router."
+    },
+    "ra-guard-rfc": {
+      "para_que": "In English. §§2 and 3: the advertisement filter at the switch, in its simplest form, and when it’s no use."
+    },
+    "ra-guard-limites-rfc": {
+      "para_que": "In English. §1: why having the filter doesn’t prove that it recognizes every advertisement."
+    },
+    "bridge-aislado": {
+      "para_que": "In English. The `isolated` option: isolating ports on a switch built with Linux."
+    },
+    "arpwatch-avisos": {
+      "para_que": "In English. What a program that monitors IP and MAC pairs writes when one changes."
+    },
+    "tcpdump-perdidos": {
+      "para_que": "In English. The options `-r`, `-e`, `-n` and `-#`, to read the same captures with another tool and compare."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The server changed cards (8 min)",
+      "texto": "Fictional case. In a kite workshop, a program sends this notice: “the address of `planos` changed: it’s now on another network card.” `planos` (plans) is the server where the designs are kept. One person says: “it’s an attack, someone is pretending to be the server: disconnect it right now.” Another says: “it’s nothing, they must have changed its card.” What does that notice prove? What would you do first? Which fact would tell you which of the two is right, and where would you look for it? Answer without looking anything up and explain why. Also note down what would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "No one checks who answers (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who does it believe? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Two explanations and the fact that separates them (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which fact helps (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Isolating, accepting from one port only, or monitoring (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What each measure covers (5 min)"
+    },
+    "practica": {
+      "titulo": "Three captures from the kite workshop (160 min)"
+    },
+    "error": {
+      "titulo": "The following week’s report (18 min)",
+      "pista": "For each statement, look for the packet or the line of the list that supports it. Notice who each frame is addressed to, and whether the sentence says what happened or why it happened."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

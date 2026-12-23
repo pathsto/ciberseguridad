@@ -50,17 +50,20 @@
     {
       "numero": 3,
       "titulo": "Reconocer contradicciones sobre quién es quién en la red local",
-      "practica": "Se aprende que ARP, DHCP y los anuncios de IPv6 aceptan una respuesta sin comprobar quién la manda, y que una contradicción puede ser un ataque o un equipo mal configurado. Leer en inglés los §§2 y 3 del RFC 6104, sobre las causas de los anuncios de router no autorizados y las formas de frenarlos. Con tres capturas ya hechas y la lista de equipos esperados, encontrar una dirección IP que cambia de dirección MAC, una segunda oferta de DHCP y un anuncio de router que no corresponde. Escribir para cada una qué está probado, qué dos explicaciones quedan y qué dato las separa. Después elegir una medida: aislar puertos, aceptar DHCP y anuncios solo desde el puerto previsto o vigilar los cambios. Se comprueba contra la lista de equipos y con el número de paquete que sostiene cada respuesta. El laboratorio no incluye cómo provocar la suplantación. Depende de las clases 1 y 2."
+      "practica": "Se aprende que ARP, DHCP y los anuncios de IPv6 aceptan una respuesta sin comprobar quién la manda, y que una contradicción puede ser un ataque o un equipo mal configurado. Leer en inglés los §§2 y 3 del RFC 6104, sobre las causas de los anuncios de router no autorizados y las formas de frenarlos. Con tres capturas ya hechas y la lista de equipos esperados, encontrar una dirección IP que cambia de dirección MAC, una segunda oferta de DHCP y un anuncio de router que no corresponde. Escribir para cada una qué está probado, qué dos explicaciones quedan y qué dato las separa. Después elegir una medida: aislar puertos, aceptar DHCP y anuncios solo desde el puerto previsto o vigilar los cambios. Se comprueba contra la lista de equipos y con el número de paquete que sostiene cada respuesta. El laboratorio no incluye cómo provocar la suplantación. Depende de las clases 1 y 2.",
+      "carpeta": "03-contradicciones"
     },
     {
       "numero": 4,
       "titulo": "Revisar las reglas de un filtro: motivo, dueño y vencimiento",
+      "carpeta": "04-revisar-un-filtro",
       "practica": "Se aprende a revisar un filtro que ya existe y a darle el menor permiso posible sin cortar lo necesario. Leer en inglés los §§5.2.2 y 5.5 de la guía SP 800-41 del NIST. En un juego de reglas inventado, con contadores y una tabla de permisos, encontrar una regla que nunca decide porque otra anterior la tapa, una repetida, una demasiado amplia y una con el contador en cero que usa una tarea mensual: cero no prueba que sobre. Reescribirlo con motivo, dueño y fecha de revisión, agregar el rechazo de orígenes que no pueden venir de esa interfaz y anotar cómo volver atrás. Se comprueba con un script que decide cada conexión de prueba, por IPv4 y por IPv6, antes y después: las necesarias pasan y las demás no. Quien tenga la máquina virtual lo repite con nftables. Depende de las clases 1 y 2."
     },
     {
       "numero": 5,
       "titulo": "Limitar también lo que sale de un equipo",
-      "practica": "Se aprende a limitar los destinos de un equipo y a decir qué queda sin resolver. El caso es el equipo de un agente que lee textos ajenos. Leer en inglés el §9.3.6 del RFC 9110: con CONNECT, un proxy (un intermediario que hace la conexión por el cliente) conoce el destino y el puerto, pero no el contenido cifrado. Con una semana de registros inventados y la lista de tareas del agente, escribir los destinos permitidos, el puerto y el servidor de DNS que puede usar. Explicar por qué filtrar por IP falla si el servicio cambia de dirección o la comparte. Se comprueba con un script que aplica la lista a pedidos nuevos, incluidos uno a un puerto no previsto y uno por DNS directo, y con una respuesta escrita: ¿podría salir un dato por un destino permitido y qué lo limitaría? La versión con tinyproxy en la máquina virtual es optativa. Depende de la clase 4."
+      "practica": "Se aprende a limitar los destinos de un equipo y a decir qué queda sin resolver. El caso es el equipo de un agente que lee textos ajenos. Leer en inglés el §9.3.6 del RFC 9110: con CONNECT, un proxy (un intermediario que hace la conexión por el cliente) conoce el destino y el puerto, pero no el contenido cifrado. Con una semana de registros inventados y la lista de tareas del agente, escribir los destinos permitidos, el puerto y el servidor de DNS que puede usar. Explicar por qué filtrar por IP falla si el servicio cambia de dirección o la comparte. Se comprueba con un script que aplica la lista a pedidos nuevos, incluidos uno a un puerto no previsto y uno por DNS directo, y con una respuesta escrita: ¿podría salir un dato por un destino permitido y qué lo limitaría? La versión con tinyproxy en la máquina virtual es optativa. Depende de la clase 4.",
+      "carpeta": "05-limitar-lo-que-sale"
     },
     {
       "numero": 6,
@@ -71,7 +74,8 @@
     {
       "numero": 7,
       "titulo": "Elegir dónde poner un sensor y qué registros guardar",
-      "practica": "Se aprende que un sensor solo muestra lo que pasa por su lugar, y que guardar más también tiene un costo. Leer en inglés el §4.2.2 de la guía SP 800-94 del NIST. Seguir una misma conexión inventada en cuatro capturas: en el equipo, antes del NAT, después del NAT y dentro de un túnel. Con una lista de seis preguntas, elegir los dos lugares que contestan más y anotar qué tráfico no ve ninguno, como el de dos equipos de la misma subred. Corregir un sensor con el reloj corrido y leer su contador de paquetes perdidos. Escribir qué se guarda, cuánto tiempo, para qué y quién lo lee, sin guardar contenido que ninguna pregunta necesita. Se comprueba con un script que cruza lugares y preguntas, y al ordenar los eventos en UTC. Depende de la clase 2; explica en una frase lo que necesita de la 6."
+      "practica": "Se aprende que un sensor solo muestra lo que pasa por su lugar, y que guardar más también tiene un costo. Leer en inglés el §4.2.2 de la guía SP 800-94 del NIST. Seguir una misma conexión inventada en cuatro capturas: en el equipo, antes del NAT, después del NAT y dentro de un túnel. Con una lista de seis preguntas, elegir los dos lugares que contestan más y anotar qué tráfico no ve ninguno, como el de dos equipos de la misma subred. Corregir un sensor con el reloj corrido y leer su contador de paquetes perdidos. Escribir qué se guarda, cuánto tiempo, para qué y quién lo lee, sin guardar contenido que ninguna pregunta necesita. Se comprueba con un script que cruza lugares y preguntas, y al ordenar los eventos en UTC. Depende de la clase 2; explica en una frase lo que necesita de la 6.",
+      "carpeta": "07-donde-poner-un-sensor"
     },
     {
       "numero": 8,
@@ -82,7 +86,8 @@
     {
       "numero": 9,
       "titulo": "Qué prueban y qué no las consultas de nombres (DNS)",
-      "practica": "Se aprende a usar una consulta de DNS sin hacerle decir de más: preguntar por un nombre no prueba que hubo una conexión. Leer en inglés el §2.1.3 de la guía SP 800-81r3 del NIST. Con un registro de consultas, los préstamos de DHCP y los flujos de un día inventado, averiguar qué equipo preguntó, qué dirección recibió y si después se conectó. Cuidar la hora: esa dirección IP pudo ser de otro equipo a la mañana. Revisar una ráfaga de nombres que no existen y una serie de nombres largos, y proponer para cada una una causa común y una preocupante. Se comprueba con una línea de tiempo que cita el registro de cada paso y con un script que revisa los cruces. Anotar qué no se ve si la respuesta estaba en caché o si el equipo usó DNS cifrado con otro servidor. Depende de la clase 8."
+      "practica": "Se aprende a usar una consulta de DNS sin hacerle decir de más: preguntar por un nombre no prueba que hubo una conexión. Leer en inglés el §2.1.3 de la guía SP 800-81r3 del NIST. Con un registro de consultas, los préstamos de DHCP y los flujos de un día inventado, averiguar qué equipo preguntó, qué dirección recibió y si después se conectó. Cuidar la hora: esa dirección IP pudo ser de otro equipo a la mañana. Revisar una ráfaga de nombres que no existen y una serie de nombres largos, y proponer para cada una una causa común y una preocupante. Se comprueba con una línea de tiempo que cita el registro de cada paso y con un script que revisa los cruces. Anotar qué no se ve si la respuesta estaba en caché o si el equipo usó DNS cifrado con otro servidor. Depende de la clase 8.",
+      "carpeta": "09-consultas-de-nombres"
     },
     {
       "numero": 10,
