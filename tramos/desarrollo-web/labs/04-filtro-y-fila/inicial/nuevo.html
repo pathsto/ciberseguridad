@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Cargar un arreglo</title>
+    <link rel="stylesheet" href="estilos.css">
+  </head>
+  <body>
+    <header>
+      <p>Cooperativa de vivienda</p>
+      <nav>
+        <a href="arreglos.html">Arreglos</a>
+        <a href="nuevo.html">Cargar un arreglo</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Cargar un arreglo</h1>
+      <form method="post" action="/arreglos">
+        <label for="titulo">Qué hay que arreglar (obligatorio)</label>
+        <input id="titulo" name="titulo" type="text" required>
+
+        <label for="sector">Sector</label>
+        <select id="sector" name="sector">
+          <option>Patio</option>
+          <option>Escalera</option>
+          <option>Lavadero</option>
+          <option>Entrada</option>
+        </select>
+
+        <label for="detalle">Detalle</label>
+        <textarea id="detalle" name="detalle" rows="4"></textarea>
+
+        <button type="submit">Guardar</button>
+      </form>
+    </main>
+  </body>
+</html>

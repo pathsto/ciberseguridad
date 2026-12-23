@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un foro de plantas hecho con Flask, alguien escribió `Regar si la humedad es <40`. En la página se lee exactamente eso. La plantilla `foro.html` usa `{{ mensaje.texto }}`. ¿Qué caracteres llegaron en el HTML, en el lugar del signo?",
+      "tipo": "opcion",
+      "opciones": [
+        "`<`, porque es lo que se ve en la pantalla",
+        "`&lt;`, que el navegador muestra como `<`",
+        "Ninguno: el signo lo agrega el navegador"
+      ],
+      "correcta": 1,
+      "explicacion": "`&lt;`. La plantilla escapó el dato, y el navegador, al leer `&lt;`, muestra `<`. La pantalla no muestra los caracteres que viajaron, sino su resultado. Para verlos hay que mirar el HTML que llegó. Qué había que mirar: por dónde entró el dato. Entró por las llaves de una plantilla de Flask."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En la aplicación de una feria, el nombre de un puesto se ve como `Miel & <b>Cía</b>`, con los signos a la vista. Así lo cargó la persona, que copió el texto de otra página. Alguien propone poner `|safe` en la plantilla «para que se vea bien». ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Corregir el nombre cargado y dejar la plantilla como está",
+        "Poner `|safe` solo en el nombre, que es un texto corto",
+        "Armar esa parte de la página en Python, sumando textos"
+      ],
+      "correcta": 0,
+      "explicacion": "Corregir el dato. La plantilla hizo lo que tenía que hacer: mostró lo que se cargó. Con `|safe`, cualquier nombre que tenga etiquetas pasa a ser parte de la página, también el próximo, que nadie revisó; que sea corto no lo impide. Sumar textos en Python hace lo mismo por otro camino. El error más común es leer los signos en la pantalla como una falla de la plantilla."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Querés saber si una página que hizo otra persona escapa los títulos. Cargaste el título `Taza <i>azul</i>` y pediste la página. ¿Qué observación alcanza para decir que ese título llegó escapado?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la pantalla, «azul» no está en cursiva",
+        "El servidor contestó 200, sin errores en el registro",
+        "En el HTML que llegó dice `Taza &lt;i&gt;azul&lt;/i&gt;`"
+      ],
+      "correcta": 2,
+      "explicacion": "El HTML que llegó, con `&lt;i&gt;`. Es lo que se pregunta, visto directamente. Que «azul» no esté en cursiva puede tener otra causa: que el programa haya borrado las etiquetas, o que la hoja de estilos le quite la cursiva a `<i>`. El 200 dice que hubo una página, y con el título pegado también lo habría. Y la observación vale para ese título en esa página, no para todas."
+    }
+  ]
+}
