@@ -344,7 +344,7 @@ Caso ficticio. Servidor del taller de bicicletas, tal como quedó el $(dia $(( c
 Las cuentas, los archivos, los importes y los códigos son inventados.
 
 servidor/datos/                 archivos del taller
-servidor/aprobados.sha256       huellas de las versiones aprobadas en el cierre del $(dia "$cierre")
+servidor/aprobados.sha256       hashes de las versiones aprobadas en el cierre del $(dia "$cierre")
 servidor/registro-de-cambios.csv  cambios pedidos después del cierre y quién los autorizó
 servidor/copias/                copias de seguridad y su índice
 servidor/cuentas.csv            cuentas y grupo de cada una

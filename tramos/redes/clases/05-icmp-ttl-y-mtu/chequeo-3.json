@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Entre dos oficinas, los mensajes cortos llegan siempre. Los archivos grandes empiezan a mandarse y se quedan quietos, sin ningún mensaje de error. ¿Qué podés sostener con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el camino está bien: si lo corto llega, lo largo va por el mismo lugar, y la falla es del programa",
+        "Que ningún equipo del camino descarta nada: si uno lo hiciera, habría aparecido un mensaje de error",
+        "Que el camino sirve para lo corto; lo grande puede perderse en un equipo cuyo aviso no llegó"
+      ],
+      "correcta": 2,
+      "explicacion": "Que sirve para lo corto, y nada más. Un enlace del medio puede admitir paquetes más chicos que los que se mandan. El equipo que los descarta tendría que avisar, pero ese aviso puede no salir o perderse. La primera opción es el razonamiento más común: el mismo camino trata distinto a dos tamaños. La segunda confía en que toda falla avisa. No está probado que sea eso: el programa también puede fallar. Se separa mandando paquetes de tamaño conocido, sin el programa."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Una traza de cuatro saltos muestra una dirección en el 1, `* * *` en el 2, una dirección en el 3 y el destino en el 4. ¿Qué se puede decir del equipo del salto 2?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no volvió ningún aviso suyo; los sondeos que siguieron más allá sí pasaron",
+        "Que está caído, y los sondeos de los saltos 3 y 4 tuvieron que rodearlo por otro lado",
+        "Que pierde todos los paquetes que recibe, y por eso conviene sacarlo del camino"
+      ],
+      "correcta": 0,
+      "explicacion": "Que faltan sus avisos. Los sondeos con TTL 3 y 4 llegaron más lejos, así que hubo camino. El del salto 2 puede no mandar avisos, o un filtro puede descartarlos. La segunda opción es posible en teoría, porque dos sondeos pueden ir por caminos distintos, pero nada en la traza lo muestra: afirma dos cosas que no se vieron. La tercera choca con los saltos 3 y 4. El asterisco habla de una respuesta que no se recibió, no de un equipo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Volvé al caso del final. Por IPv4 y con DF, el `ping` con 1372 bytes de datos contesta y con 1373 no, sin ningún aviso. Alguien propone un cambio en los filtros del camino. ¿Cuál ataca la causa del silencio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejar pasar los pedidos y las respuestas de `ping`, porque con ellos se mide el camino",
+        "Dejar salir y pasar los avisos de «no entra», tipo 3 y código 4, hacia quien mandó",
+        "Dejar pasar los avisos de TTL agotado, tipo 11, para ver en qué salto se pierde"
+      ],
+      "correcta": 1,
+      "explicacion": "Los avisos de «no entra». 1372 + 28 = 1400: en algún enlace el MTU es 1400, y el router que está antes tendría que avisar con ese número. Es el aviso que falta. La primera opción no cambia nada: el `ping` ya pasa, y contesta con 1372. La tercera ayuda a ver los saltos con `traceroute`, pero un paquete demasiado grande no se descarta por TTL. Si se abre ese aviso, el envío de 1373 **sigue sin llegar**: lo que cambia es que ahora quien manda sabe a cuánto achicar."
+    }
+  ]
+}

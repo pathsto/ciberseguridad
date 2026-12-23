@@ -1,0 +1,32 @@
+{
+  "original": "433a862e575f",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Two machines have `192.168.10.100/26` and `192.168.10.130/26`. Are they on the same network?",
+      "opciones": [
+        "Yes: the first three numbers are equal, and the last one is what tells the machines apart",
+        "Yes: there are 30 addresses between them, and a /26 network has 64",
+        "No: the first is on the network that starts at `.64` and the second, on the one that starts at `.128`"
+      ],
+      "explicacion": "No. With /26, the 24 bits of the first three numbers count, plus two more. 100 is `01100100` and 130 is `10000010`: `01` against `10`. By the shortcut: networks start at `.0`, `.64`, `.128` and `.192`, and 100 and 130 fall on either side of 128. The first option is the most common mistake: it applies the /24 rule to a /26. The second looks at the distance, but a network isn’t built around the machines: it starts at fixed places."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Two machines have `172.16.30.9/20` and `172.16.17.200/20`. Are they on the same network?",
+      "opciones": [
+        "Yes: with /20, networks start every 16 in the third number, and 30 and 17 are both between 16 and 31",
+        "Yes: the first two numbers are equal, and with any prefix less than /24 that’s enough",
+        "No: the third number is different, so the network part is different too"
+      ],
+      "explicacion": "Yes. Of the 20 bits, 16 are the first two numbers and 4 come from the third. 30 is `00011110` and 17 is `00010001`: the first four bits, `0001`, are equal. The network is `172.16.16.0/20`. The second option gets the yes right and the reason wrong: that holds for /16. By that rule, `172.16.30.9` and `172.16.40.9` would be on the same /20 network, and they aren’t. The third treats the third number as a single piece, and the cut falls in the middle of it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A machine has `10.50.100.7/18`. What’s its network?",
+      "opciones": [
+        "`10.50.100.0/18`: the last number belongs to the machine and is set to 0",
+        "`10.50.64.0/18`: two bits of the third number count, and networks start every 64",
+        "`10.50.0.0/18`: no bit of the third number counts, so it’s set to 0"
+      ],
+      "explicacion": "`10.50.64.0/18`. Of the 18 bits, 16 are the first two numbers and 2 are left for the third. In that number 6 are left for the machine: networks start every 64, at 0, 64, 128 and 192. 100 is between 64 and 127. In binary, 100 is `01100100`: the first two bits, `01`, stay, and the rest are set to 0. The first option is what /24 would give, and it’s the most likely mistake: `10.50.100.0/18` is the address of a machine, not a network. The third is what /16 would give."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "original": "a8ac03f6b96e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a library there are two machines, `mostrador` and `deposito`. You aren’t given the addresses. You know that `mostrador` has prefix /22 and that, according to its calculation, `deposito` is **not** on its network. `deposito` has prefix /25. What does `deposito` conclude about `mostrador`?",
+      "opciones": [
+        "You can’t tell: each machine decides with its own prefix, so you need both addresses",
+        "That it isn’t on its network either: if they differ in the first 22 bits, they also differ in the first 25",
+        "That it is on its network: with a longer prefix it compares more bits and finds more matches"
+      ],
+      "explicacion": "That it isn’t either. If `mostrador`’s calculation came out as no, there’s a difference in the first 22 bits. `deposito` compares those same 22 and three more: the difference is still there. The first option applies a true rule well, but leaves out what the case already says. In the other direction you would need them: if `mostrador` said yes, `deposito` could say either thing, depending on the three extra bits. The third turns it around: comparing more bits is asking for more, not less."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. The network of a pasta factory is `10.9.6.0/23`. A scale needs an address, and all those on this list are free. Which one can **not** be given to it?",
+      "opciones": [
+        "`10.9.6.255`",
+        "`10.9.7.0`",
+        "`10.9.7.255`"
+      ],
+      "explicacion": "`10.9.7.255`. With /23 the network has 512 addresses: it goes from `10.9.6.0` to `10.9.7.255`. The first is the network address and the last, the broadcast address. `10.9.6.255` and `10.9.7.0` look special because they end in 255 and in 0, but they’re in the middle: in binary, the machine part isn’t all ones or all zeros. The most likely mistake is recognizing them by how they end, which only works with /24. Even though they can be used, it’s worth noting it in the plan: to someone else they’ll look like a mistake."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a community radio station, `archivo` has `192.168.5.40/24` and `estudio` has `192.168.5.71/24`. There’s a web server on `archivo`, and `ss` shows it listening on `127.0.0.1:8080`. From `estudio`, `curl http://192.168.5.40:8080/` fails. Someone proposes changing both prefixes to /25. What do you answer?",
+      "opciones": [
+        "That the prefixes are fine: the server only accepts connections made from `archivo` itself",
+        "That it’s a good idea: with /25 the network is smaller, and two nearby machines find each other faster",
+        "That only the one on `estudio` has to be changed, since it’s the machine the request fails from"
+      ],
+      "explicacion": "The prefixes are fine: with /24, both see each other on `192.168.5.0/24`. What explains the failure is the output of `ss`. As in class 13 of Architecture, `127.0.0.1:8080` only accepts connections made from the same machine. The second option is a change that fixes nothing: with /25 both would still be on the same network, from `.0` to `.127`, and the server would be the same. The third adds a possible problem, two machines with different prefixes, without touching the one there is. The topic of the class isn’t always the cause: before changing a prefix, do the calculation from both sides."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A hostel has the block `192.168.90.0/24` divided like this: `huespedes` (guests) at `.0/26`, `personal` (staff) at `.64/26` and `camaras` (cameras) at `.128/27`. The rest is free. `huespedes` now needs 100 addresses, counting the router. Which change solves it by moving the fewest networks?",
+      "opciones": [
+        "Change `huespedes` to `.0/25`. The other two stay where they are",
+        "Change `huespedes` to `.0/25` and `personal` to `.192/26`. `camaras` stays where it is",
+        "Change `huespedes` to `.160/25`, which is where the free space starts. The other two stay where they are"
+      ],
+      "explicacion": "The second. For 100 addresses you need a /25, and /25 networks start at `.0` or at `.128`. At `.0/25` it overlaps `personal`, which is at `.64`: that one has to be moved, and `.192/26` is free and aligned. `camaras`, from `.128` to `.159`, isn’t in the way. The first option is the most tempting because the network seems to grow in place, but it overlaps `personal`. The third finds free space and forgets the alignment: 160 isn’t a multiple of 128, and besides, 128 addresses starting there don’t fit in the block."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In an architecture studio, the plan says that all the machines are on `172.18.4.0/22`. `archivo` has `172.18.4.20/22`. `escaner` (the scanner) has `172.18.6.77/24` and no router configured. From `archivo`, a request to the scanner never gets a reply. The scanner’s log shows the request, with the address of `archivo`, and someone concludes: “The prefixes have nothing to do with it: if it arrives, they’re on the same network.” Answer: what each machine concludes about the other, where it breaks, what smallest change corrects it and how you’d check it. Also say what evidence would make you change your mind.",
+      "respuesta_modelo": "`archivo`, with /22, sees a network that goes from `172.18.4.0` to `172.18.7.255`: the scanner is inside and it delivers directly. `escaner`, with /24, sees from `172.18.6.0` to `172.18.6.255`: `archivo` is outside. It would have to give the reply to a router and it has none. It breaks on the way back. The log proves that the request arrived, and nothing more: it doesn’t say what the scanner concludes about `archivo`. The smallest change is to set the scanner’s prefix to /22, which is what the plan says, without touching its address. To check it I’d read the address and prefix on both machines and repeat the same request. What would make me change my mind is that, with /22 on both, the request still got no reply: then there’s another failure besides that one. Also that the prefix read on the scanner itself wasn’t /24, and someone had copied it wrongly.",
+      "explicacion": "You have to do two calculations, not one. Way there: 4 and 6 are between 4 and 7, so with /22 it’s direct. Way back: with /24 the third number has to be equal, and 6 isn’t 4. The most common mistake is the one in the case’s sentence: using the fact that the request arrives as proof that the two machines agree. Another is changing `archivo` to /24 so that “they’re the same”: it contradicts the plan, and then neither would see the other on its network. Giving the scanner a router might make it work, but it would leave the prefix wrong and the problem hidden."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A plant nursery changes its addresses. A program like the one in the practice reads the new plan and answers that it meets the four conditions. The person in charge writes down: “Network checked: all the machines in each area see each other.” What’s proven?",
+      "opciones": [
+        "What they wrote down: if the networks are big enough, aligned and don’t overlap, the machines on each one must see each other",
+        "Nothing: a program can have mistakes, so a plan can only be checked once the network is set up",
+        "That the plan is valid. You still have to read which address and which prefix each machine ended up with"
+      ],
+      "explicacion": "That the plan is valid, and that’s useful: it avoids setting up an impossible network. But the program read a file, not the machines. One of them may have been left with the old prefix, and it decides with what it has, not with what the plan says. The first option goes from the plan to the network without looking in between. The second goes to the other extreme: it’s true that a program can fail, but these calculations can be redone by hand without having the network. They’re two checks: the plan against the conditions, and each machine against the plan."
+    }
+  }
+}

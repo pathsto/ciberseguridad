@@ -1,0 +1,32 @@
+{
+  "original": "98970c0d9bbb",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Two tills in a kiosk send UDP messages to the same server, from the same computer and at the same time. How does the server know which one to answer?",
+      "opciones": [
+        "By the order: it first answers the one that wrote first, and each till takes the one it’s due",
+        "By the source port of each message: each till uses its own socket, with its own number",
+        "By the source IP address: each program that sends a message has a different one"
+      ],
+      "explicacion": "By the source port, which travels in each message along with the address. The address is the same, because both tills are on the same computer: it belongs to the host, not to the program. The order doesn’t work: the kernel delivers each reply to the socket it’s addressed to, not to the one that was waiting first. You had to look at which piece of data differs between the two."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An inventory says: “there’s a DNS server at 192.0.2.10, because something answers on UDP port 53.” What would you correct?",
+      "opciones": [
+        "Nothing: 53 is reserved, so the system only gives it to a DNS program",
+        "That 53 belongs to TCP: in UDP the numbers aren’t assigned to any service",
+        "That the port doesn’t prove which program it is: see whether it answers a DNS query"
+      ],
+      "explicacion": "That it still has to be checked. 53 is the usual port for DNS, and it works as a first hypothesis, but any program with permission can ask for it. The kernel doesn’t check which protocol it speaks. The first option takes a published custom for a rule of the system. The second is false: DNS uses 53 in UDP and also in TCP. An answer to a DNS query does show that that protocol is spoken there."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A UDP datagram carries the text `mesa 4`, which takes 6 bytes. What’s the value of the Length field, and how many bytes do the header and the data take together?",
+      "opciones": [
+        "Length is 14 and they take 14: the field counts the header’s 8 bytes and the 6 of data",
+        "Length is 6 and they take 14: the field counts the data, and the header is added separately",
+        "Length is 8 and they take 14: the field says how long the header is, just as in IPv4"
+      ],
+      "explicacion": "14 and 14. The field counts the header and the data. That’s four fields of two bytes, 8, plus the 6 of the text. The most common mistake is the second option: “length” makes you think of the message. The third mixes up two headers: IPv4 has a field for the length of its header, because it can vary; UDP’s is always 8 bytes and doesn’t need one."
+    }
+  }
+}

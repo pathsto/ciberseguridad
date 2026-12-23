@@ -1,0 +1,32 @@
+{
+  "original": "96447fd2221a",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Your computer wants to send a packet to a server in another network, behind a router. To put it on the cable it needs a physical address, of the kind that works only within the local network. Whose physical address does it have to find out?",
+      "opciones": [
+        "The server’s, because it’s the one that has to receive the packet",
+        "The router’s, because it’s the one it hands it to on this stretch",
+        "The server’s and the router’s: one for the end and the other for the way"
+      ],
+      "explicacion": "The router’s. The physical address, which in Ethernet is the MAC address, says who it gets handed to **now**, on this cable. The final destination travels somewhere else: in the packet’s IP address, which is still the server’s. The first option is the most common mistake, and mixes up the two questions. Besides, it wouldn’t be possible: the ARP question is a broadcast and doesn’t leave the local network. The third asks for more than is needed: the server’s physical address will be needed by the last router on the way, if that’s Ethernet, and not by your computer."
+    },
+    "c2-2": {
+      "enunciado": "Go back to the case at the end: `notebook` has `192.168.30.40/16`, its router is `192.168.30.1` and it wants to send something to `192.168.77.5`, which is behind that router. No machine replies on behalf of another. What happens?",
+      "opciones": [
+        "It asks about `192.168.77.5` in its own network, no one replies and the packet doesn’t go out",
+        "It asks about `192.168.77.5`, no one replies and then it hands it to the router",
+        "It asks about `192.168.30.1`: the prefix changes which network it sees, not who it hands it to"
+      ],
+      "explicacion": "It asks about `192.168.77.5` and the packet doesn’t go out. With `/16`, the first two numbers, 192 and 168, are the same: as far as `notebook` is concerned, that server is in its network and it wants to hand it over directly. The broadcast reaches only the machines on its switch, and the server isn’t there. The second option imagines a plan B: the machine has already decided who to hand it to, and no one replying doesn’t change that decision. The third forgets that this decision comes precisely from the prefix. What gives it away in a capture is the question: it asks about an address that can’t exist on that switch."
+    },
+    "c2-3": {
+      "enunciado": "All the neighbor tables are empty. `edicion` asks about the printer, the printer replies and it stops there: `edicion` doesn’t send anything else. A while later, the printer wants to tell `edicion` that it’s out of paper. Does it have to ask with ARP?",
+      "opciones": [
+        "Yes: the only one that asked was `edicion`, so it’s the only one that stored a pair",
+        "Yes: each new notice starts with a question, to confirm that the other one is still there",
+        "No, if it hasn’t expired: it stored the pair for `edicion` when it received its question"
+      ],
+      "explicacion": "No, as long as the entry hasn’t expired. The ARP question carries the IP address and the Ethernet address of whoever is asking. The printer was the one being asked, so it stored that pair. The first option believes that you learn only from replies. The second would defeat the point of the table, which exists so as not to ask every time. `notebook` heard the same question and didn’t store anything: it wasn’t for it and it had no entry to update."
+    }
+  }
+}

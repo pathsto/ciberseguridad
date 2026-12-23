@@ -1,0 +1,32 @@
+{
+  "original": "264ec13f87a1",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A `ping` from an office to a warehouse comes back with a *Host unreachable* notice. It’s sent by the router `sur`, which is directly connected to the warehouse network. What do you check first?",
+      "opciones": [
+        "`sur`’s table: the notice says that it found no row for the warehouse network",
+        "The machine in the warehouse: whether it’s on, connected and using that same address",
+        "The office’s table: the packet was lost before reaching the warehouse network"
+      ],
+      "explicacion": "The machine in the warehouse. `sur` is connected to that network, asked for the address and nobody answered: that is *host unreachable*. If the row were missing, the notice would be *net unreachable*, which is what the first option describes. The third doesn’t fit who sends the notice: for `sur` to say anything, the packet had to get as far as `sur`. What you have to read before the text is the sender. Nor is it enough to say “it’s off”: it may have another address, for example."
+    },
+    "c1-2": {
+      "enunciado": "Between two machines there are four routers. The first machine sends a packet with TTL 3. Who reports that it ran out?",
+      "opciones": [
+        "The third router: it receives it with TTL 1, takes one off and it’s left at 0",
+        "The fourth router: the first three use up one each, and it reaches the fourth at 0",
+        "The second router: the machine that creates it already takes one off before sending it"
+      ],
+      "explicacion": "The third. The first passes it on with 2, the second with 1, and the third takes one off, is left with 0 and doesn’t forward it. The second option imagines a router sending a packet with TTL 0: it doesn’t, it discards it first. The third makes the source take one off too, but it’s whoever forwards that does. The short sum: the TTL it leaves with is the number of the router that sends the notice, if there are at least that many."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The computer `192.168.7.20/24` runs `ping` to `192.168.7.90`. *Destination Host Unreachable* appears, and the sender shown is `192.168.7.20`. What happened?",
+      "opciones": [
+        "The network’s router reported that it has no row for `192.168.7.90`",
+        "The machine `192.168.7.90` received the request and answered that it doesn’t accept it",
+        "The computer itself asked on its network for that address and nobody answered"
+      ],
+      "explicacion": "The computer itself said so. `192.168.7.90` is in its `/24`, so delivery is direct and no router is needed. It asked for that address on its network, got no answer and its system gave the error to `ping`. The first option puts a router where none takes part. The second gives an answer to the very machine that didn’t give one. The clue is in the sender: it’s the same address that ran the `ping`."
+    }
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "id": "redes/07",
+  "titulo": "Puertos, sockets y UDP",
+  "version": "0.3.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Leer y escribir un programa corto en Python, con un ciclo, un `try` y argumentos de la línea de comandos.",
+    "Decir qué significa que un servicio escuche en `127.0.0.1:8080` y verlo con `ss`, como en la clase 13 de Arquitectura.",
+    "Distinguir un programa de un proceso, y leer un código de salida desde la terminal."
+  ],
+  "entender": [
+    "Qué identifica un puerto, quién elige cada número y por qué no prueba qué programa contesta.",
+    "Por qué el mismo problema puede verse como un rechazo o como silencio, según el sistema y el socket.",
+    "Por qué un cliente no puede distinguir un pedido perdido de una respuesta perdida, y qué hace falta para reintentar sin ejecutar dos veces."
+  ],
+  "construir": {
+    "que": "Un cliente y un servidor UDP en Python que se hablan dentro de tu máquina. El cliente reintenta, y el servidor simula pérdidas con una regla fija y reconoce los reintentos.",
+    "comprobar": "Contá los pedidos en la terminal del servidor, no en la del cliente, y comparalos con los que pediste. Corré el verificador, que usa su propio cliente y su propio servidor. El caso que descubre una versión mal hecha es `pierde-respuesta`: si un solo pedido queda anotado dos veces, o si el reintento no recibe respuesta, falta algo."
+  },
+  "objetivos": [
+    "Explicar qué identifica un puerto UDP y de dónde saca cada parte el del otro.",
+    "Predecir qué ve un cliente UDP si nadie escucha, según el sistema y si el socket está conectado, y comprobarlo.",
+    "Decir qué sostiene y qué no una respuesta, un rechazo y un timeout (se cumplió el plazo de espera y no llegó nada).",
+    "Mostrar con dos registros que un pedido perdido y una respuesta perdida se ven igual desde el cliente.",
+    "Cambiar un servidor para que un reintento no se ejecute dos veces, y nombrar una falla que ese cambio no resuelve."
+  ],
+  "requiere": [
+    "redes/01"
+  ],
+  "minutos": 320,
+  "bibliografia": [
+    {
+      "ref": "sa-udp",
+      "grupo": "base",
+      "para_que": "En inglés. §5.1, para qué identifica un puerto, cómo se conocen cliente y servidor, y la cola de mensajes. Es la lectura de la parte 1."
+    },
+    {
+      "ref": "sa-rpc",
+      "grupo": "base",
+      "para_que": "En inglés. §5.3.1, para los identificadores de mensaje, «a lo sumo una vez» y las operaciones idempotentes."
+    },
+    {
+      "ref": "udp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Son tres páginas: los campos de la cabecera y la frase que dice qué no se garantiza."
+    },
+    {
+      "ref": "udp-uso-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §3.3, qué tiene que resolver el programa: pérdidas, copias y desorden. §5.2, por qué no conviene depender de los avisos de ICMP."
+    },
+    {
+      "ref": "icmp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. «Destination Unreachable», para el aviso de puerto inalcanzable."
+    },
+    {
+      "ref": "equipos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §4.1.3, para cuándo debería mandarse ese aviso y qué se hace con un checksum incorrecto."
+    },
+    {
+      "ref": "man-udp",
+      "grupo": "base",
+      "para_que": "En inglés. La parte de errores. Compará lo que dice de un socket sin conectar con lo que viste en la parte 3."
+    },
+    {
+      "ref": "man-connect",
+      "grupo": "base",
+      "para_que": "En inglés. El párrafo sobre `SOCK_DGRAM`: qué hace `connect` en un socket UDP."
+    },
+    {
+      "ref": "kernel-udp",
+      "grupo": "base",
+      "para_que": "En inglés. Código en C, para quien quiera ver la condición que decide si el error llega al programa."
+    },
+    {
+      "ref": "winsock-recvfrom",
+      "grupo": "base",
+      "para_que": "En inglés. El error `WSAECONNRESET`, para lo que puede pasar en Windows."
+    },
+    {
+      "ref": "man-iptables",
+      "grupo": "base",
+      "para_que": "En inglés. La acción `REJECT`: por defecto contesta con un aviso de puerto inalcanzable. Solo para saber que un filtrado también puede rechazar."
+    },
+    {
+      "ref": "man-ss",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `-u`, `-l`, `-n` y `-p`, para ver quién escucha."
+    },
+    {
+      "ref": "socket-python-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes en inglés. `bind`, `connect`, `sendto`, `recvfrom` y `settimeout`. La edición en inglés es la ficha siguiente."
+    },
+    {
+      "ref": "socket-python-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma referencia."
+    },
+    {
+      "ref": "udp-python-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano. Un servidor y un cliente UDP escritos con otro módulo, para comparar con los tuyos."
+    },
+    {
+      "ref": "udp-python-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El mismo ejemplo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. En una rotisería, el programa del mostrador le manda cada pedido al de la cocina en un mensaje por la red, y la cocina contesta «anotado». Un viernes, el mostrador manda «2 pizzas», espera dos segundos y no llega nada. Quien atiende toca «enviar» otra vez y ahora sí aparece «anotado». ¿Qué pudo haber pasado con el primer mensaje? Escribí todas las posibilidades que se te ocurran. ¿Cuántas pizzas puede terminar haciendo la cocina? ¿Cambiaría algo si, en lugar de silencio, la primera vez hubiera aparecido «conexión rechazada»? Contestá sin buscar y explicá por qué. Anotá también qué mirarías para saber qué pasó de verdad. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "«Mandé el pedido y no contestan» (10 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "A quién le toca cada mensaje (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué dice un puerto (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Silencio o rechazo (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "De qué habla un aviso (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Se perdió, pero ¿qué se perdió? (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Mandar de nuevo (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/07-puertos-udp",
+      "verifica": "labs/07-puertos-udp/check.sh",
+      "titulo": "Dos programas, un puerto y mensajes que se pierden (200 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate si quien la dice pudo verlo desde donde está. Después buscá un caso en que se cumpla lo primero y no lo segundo.",
+      "titulo": "La guía para el próximo turno (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

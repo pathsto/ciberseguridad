@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "La `caja` tiene la MAC `00:00:5e:00:53:10` y muestra tres direcciones: `fe80::53d9:1518:987:32cc`, `2001:db8:10:0:9b07:ed38:c357:f48f` y `2001:db8:10:0:6c1e:93d7:a5b:e248`. ¿Qué podés afirmar solo con esos datos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ninguna sale de esa MAC; cuál es la estable y cuál la temporal no se ve en el número",
+        "Que la primera sale de la MAC, porque la link-local se arma con ella, y las otras dos no",
+        "Que la segunda es la estable y la tercera la temporal, porque se listan en ese orden"
+      ],
+      "correcta": 0,
+      "explicacion": "Con esa MAC, la parte final sería `200:5eff:fe00:5310`, y ninguna termina así. Entre un hash y un número al azar no hay diferencia a simple vista: hay que ver si cambia con el tiempo o mirar cómo la marca el sistema. La segunda opción aplica la regla vieja sin mirar el número. La tercera se apoya en un orden que nada asegura. De paso: la link-local y la global estable tienen finales distintos porque el prefijo entra en el hash."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un taller, una computadora que hasta ayer andaba bien por IPv6 muestra hoy una global con un prefijo que nadie reconoce y una ruta por defecto hacia una `fe80:` que no es la del router. Nadie tocó esa computadora. ¿Qué investigás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si a la computadora le cambiaron la MAC, porque de ella salen el prefijo y la ruta",
+        "Qué otro equipo del mismo cable está mandando anuncios, y con qué dirección física",
+        "Si se venció la dirección temporal, porque al renovarse trae otro prefijo y otra ruta"
+      ],
+      "correcta": 1,
+      "explicacion": "El prefijo y la ruta por defecto llegan juntos en un anuncio, y cualquier equipo del cable puede mandar uno. Hay que encontrar al que lo hizo: su link-local está en la ruta, y la tabla de vecinos da su dirección física. Puede ser un router hogareño enchufado sin querer: el dato no dice la intención. La primera y la tercera confunden las dos mitades de la dirección: la MAC y la renovación cambian la parte **final**, nunca el prefijo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un registro, el lunes hay pedidos desde `2001:db8:4:0:a1b2:77c0:15e:9d03` y el martes desde `2001:db8:4:0:3f08:c21d:e6a4:510b`. «Son dos computadoras distintas de la misma red», dice el informe. ¿Qué corregís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo de la misma red: si la parte final es distinta, el prefijo de cada una también lo es",
+        "Nada: en una red, dos direcciones distintas a la vez o en días distintos son dos equipos",
+        "Lo de dos computadoras: puede ser una sola, que renovó su dirección temporal"
+      ],
+      "correcta": 2,
+      "explicacion": "Que sean dos no está probado: una misma computadora puede salir el lunes con una dirección temporal y el martes con otra. También podrían ser dos; el registro no alcanza para decidir. Haría falta otro dato, como el usuario que entró o el nombre del equipo. La primera opción se equivoca al leer: los cuatro primeros grupos son iguales, así que con `/64` es la misma red. La segunda es la costumbre de IPv4, donde lo común es una dirección por interfaz."
+    }
+  ]
+}

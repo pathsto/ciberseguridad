@@ -1,0 +1,18 @@
+# La misma clínica, con IPv6.
+equipo recepcion
+  interfaz 2001:db8:50::20/64
+  ruta ::/0 via 2001:db8:50::1
+
+router r1
+  interfaz 2001:db8:50::1/64
+  interfaz 2001:db8:5::1/64 mtu 1400
+  ruta 2001:db8:60::/64 via 2001:db8:5::2
+
+router r2
+  interfaz 2001:db8:5::2/64 mtu 1400
+  interfaz 2001:db8:60::1/64
+  ruta 2001:db8:50::/64 via 2001:db8:5::1
+
+equipo placas
+  interfaz 2001:db8:60::30/64
+  ruta ::/0 via 2001:db8:60::1

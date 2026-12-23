@@ -1,0 +1,32 @@
+{
+  "original": "670065d047dd",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "What is the fixed form of `2001:0DB8:0000:0000:0300:0000:0000:0004`?",
+      "opciones": [
+        "`2001:db8:0:0:300::4`",
+        "`2001:db8::3:0:0:4`",
+        "`2001:db8::300:0:0:4`"
+      ],
+      "explicacion": "`2001:db8::300:0:0:4`. There are two runs of two zero groups: they tie, and the first is replaced. The first option replaced the second run. It’s the same address and a program accepts it, but it isn’t the fixed form. The second option is worse: it turned `0300` into `3`, and that is now another address. The zeros you remove are the leading ones in each group; the trailing ones are part of the number."
+    },
+    "c1-2": {
+      "enunciado": "How many zero groups does the `::` in `2001:db8:5::9:1` hide?",
+      "opciones": [
+        "Three: five groups can be seen and the full address has eight",
+        "Two: that’s the least that gets replaced, and there’s no other information here",
+        "Four: the network’s half has to be completed, and it runs up to the fourth group"
+      ],
+      "explicacion": "Three: `2001:0db8:0005:0000:0000:0000:0009:0001`. You count the groups you can see, `2001`, `db8`, `5`, `9` and `1`, and subtract from eight. The second option remembers correctly that a lone zero isn’t replaced, but the information is there: the number of groups is always eight. The third mixes two things: where the prefix ends doesn’t change how many zeros are missing."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A club has a list of addresses it denies access to. A program compares the **text** of each request with the text in the list. The list says `2001:DB8:7:0:0:0:0:9`. A request arrives that the server records as `2001:db8:7::9`. What happens and what do you correct?",
+      "opciones": [
+        "It’s stopped: it’s the same address, and there’s nothing to correct",
+        "It gets through: the texts are different; addresses have to be compared, not texts",
+        "It gets through: the texts are different; the form it arrived in has to be added to the list"
+      ],
+      "explicacion": "It gets through, because for that program they’re two different texts. The correction is to read both sides as addresses, or bring them to the fixed form, and only then compare. The first option is right that it’s the same address and forgets that the program doesn’t know it. The third covers up this case and leaves the others open: the address has many other valid forms, and tomorrow it may arrive written in another one."
+    }
+  }
+}

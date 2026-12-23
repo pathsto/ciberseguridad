@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Dos equipos tienen `192.168.10.100/26` y `192.168.10.130/26`. ¿Están en la misma red?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: los tres primeros números son iguales, y el último es el que distingue a los equipos",
+        "Sí: entre una y otra hay 30 direcciones, y una red /26 tiene 64",
+        "No: la primera está en la red que empieza en `.64` y la segunda, en la que empieza en `.128`"
+      ],
+      "correcta": 2,
+      "explicacion": "No. Con /26 cuentan los 24 bits de los tres primeros números y dos bits más. 100 es `01100100` y 130 es `10000010`: `01` contra `10`. Por el atajo: las redes empiezan en `.0`, `.64`, `.128` y `.192`, y 100 y 130 quedan a los dos lados de 128. La primera opción es el error más común: aplica la regla de /24 a un /26. La segunda mira la distancia, pero una red no se arma alrededor de los equipos: empieza en lugares fijos."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Dos equipos tienen `172.16.30.9/20` y `172.16.17.200/20`. ¿Están en la misma red?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: con /20 las redes empiezan cada 16 en el tercer número, y 30 y 17 están los dos entre 16 y 31",
+        "Sí: los dos primeros números son iguales, y con cualquier prefijo menor que /24 alcanza con eso",
+        "No: el tercer número es distinto, así que la parte de red también es distinta"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. De los 20 bits, 16 son los dos primeros números y 4 salen del tercero. 30 es `00011110` y 17 es `00010001`: los primeros cuatro bits, `0001`, son iguales. La red es `172.16.16.0/20`. La segunda opción acierta con el sí y falla con el motivo: eso vale para /16. Con esa regla, `172.16.30.9` y `172.16.40.9` estarían en la misma red /20, y no lo están. La tercera trata el tercer número como un bloque entero, y el corte cae por la mitad."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un equipo tiene `10.50.100.7/18`. ¿Cuál es su red?",
+      "tipo": "opcion",
+      "opciones": [
+        "`10.50.100.0/18`: el último número es el del equipo y se pone en 0",
+        "`10.50.64.0/18`: del tercer número cuentan dos bits, y las redes empiezan cada 64",
+        "`10.50.0.0/18`: del tercer número no cuenta ningún bit, así que se pone en 0"
+      ],
+      "correcta": 1,
+      "explicacion": "`10.50.64.0/18`. De los 18 bits, 16 son los dos primeros números y quedan 2 para el tercero. En ese número quedan 6 para el equipo: las redes empiezan cada 64, en 0, 64, 128 y 192. El 100 está entre 64 y 127. En binario, 100 es `01100100`: los dos primeros bits, `01`, se quedan y el resto va en 0. La primera opción es lo que daría /24, y es el error más probable: `10.50.100.0/18` es la dirección de un equipo, no una red. La tercera es lo que daría /16."
+    }
+  ]
+}

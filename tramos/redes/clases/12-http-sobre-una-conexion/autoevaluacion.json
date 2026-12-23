@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El reloj de una estación pide, por una misma conexión HTTP/1.1, primero `/hora` y enseguida `/clima`, sin esperar la primera respuesta. Llegan un `404`, completo, y después un `200` con un texto. ¿Qué dato le falta al reloj?",
+      "tipo": "opcion",
+      "opciones": [
+        "No se puede saber: ninguna de las dos respuestas dice a qué pedido corresponde",
+        "El clima: el servidor contesta primero lo que ya tiene listo, y la hora está lista siempre",
+        "La hora: por una misma conexión, las respuestas llegan en el orden de los pedidos"
+      ],
+      "correcta": 2,
+      "explicacion": "La hora. En HTTP/1.1 los mensajes no llevan un número que una cada respuesta con su pedido: se usa el orden, y el servidor está obligado a respetarlo. La primera opción parte de algo cierto, que la respuesta no lo dice, y se olvida de la regla que lo resuelve. La segunda describe algo que el servidor no puede hacer en una misma conexión: aunque el clima esté listo antes, tiene que esperar su turno."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El cartel de una casa de pastas pide los precios por HTTP, cada uno en una conexión nueva. Los demás salen bien, pero «Ñoquis: 3000» se ve siempre como «Ñoquis: 300», sin ningún error. El servidor es un programa propio que escribe `Content-Length: 12`. ¿Cuál es la explicación más firme?",
+      "tipo": "opcion",
+      "opciones": [
+        "La red pierde el último byte: hay que mirar los cables o el wifi del local",
+        "El servidor cuenta letras: la `Ñ` ocupa dos bytes, y el texto mide 13",
+        "El cartel corta los textos largos: hay que darle más lugar a cada renglón"
+      ],
+      "correcta": 1,
+      "explicacion": "El servidor cuenta letras. «Ñoquis: 3000» tiene 12 letras, contando signos y espacio, y 13 bytes en UTF-8. El cartel hace lo correcto: lee los 12 que le anuncian y le falta el último cero, que queda sin leer. Como cada precio va por su conexión, ese byte no se mezcla con la respuesta siguiente. TCP no pierde un byte en silencio, y una red mala no elegiría siempre el mismo renglón. El ancho del cartel es posible en general, pero no explica por qué el anuncio dice 12. La prueba es corta: contar los bytes del texto y compararlos con la cabecera. No hubo error porque, para quien lee, el mensaje está completo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Alguien instala un servidor de turnos en la máquina `sala`. Desde `sala`, `curl http://127.0.0.1:8080/` da 200. Desde otra máquina de la misma red, `curl -v http://sala.test:8080/` sale con 7 enseguida y dice `Connection refused`, y `sala.test` se resuelve a la dirección correcta. No hay filtros. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con `ss -ltn` en `sala`, en qué dirección acepta conexiones el programa",
+        "El registro del servidor en `sala`, para ver qué error dio con ese pedido",
+        "La tabla de rutas de la otra máquina, para ver si sabe llegar hasta `sala`"
+      ],
+      "correcta": 0,
+      "explicacion": "En qué dirección escucha. `Connection refused` es un rechazo: el intento llegó a una máquina y ahí no había nadie en ese puerto. Con el programa andando, lo más probable es que acepte conexiones solo en `127.0.0.1`, que sirve para `sala` y para nadie más. En el registro del servidor no va a haber nada, porque la conexión nunca se abrió. Y si faltara una ruta, no habría rechazo desde `sala`: habría otro error o un silencio. El caso junta dos criterios: qué significa un rechazo y qué quiere decir cada dirección de escucha."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un programa baja cada noche el inventario de un depósito, con un `GET` que no cambia nada en el servidor. Hoy recibió `200 OK`, chunked, con miles de renglones bien formados. La conexión se cerró antes de que llegara el chunk de tamaño 0. ¿Qué hace con lo que tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardarlo como el inventario de hoy: el código fue 200 y todos los renglones están bien",
+        "Marcarlo como incompleto y volver a pedirlo: sin el chunk 0 no sabe si faltan renglones",
+        "Guardarlo y restarle el último renglón: si algo se cortó, fue lo que venía al final"
+      ],
+      "correcta": 1,
+      "explicacion": "Está incompleto y hay que pedirlo de nuevo. El chunk de tamaño 0 es lo único que dice «no hay más». Sin él pueden faltar cero renglones o diez mil, y mirar los que llegaron no lo resuelve. Repetir el pedido no tiene riesgo, porque solo trae datos. El 200 se escribió al empezar, antes de saber que se iba a cortar. Sacar el último renglón arregla uno roto, pero esconde los que nunca llegaron, que son el problema."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El teatro de un barrio vende entradas en `entradas.test`. Ese nombre lleva a un intermediario, que le pide los datos a un servidor de la oficina. El intermediario espera como máximo 30 segundos. Hoy, `curl` desde un celular sale con 0 y muestra `504 Gateway Timeout` a los 30 segundos. Desde la máquina del intermediario, el mismo pedido hecho directo al servidor de la oficina se conecta a los 0,003 segundos y da 200 a los 48. Decí hasta qué momento se llegó en cada una de las dos conexiones, quién escribió el 504 y qué parte de la red queda descartada como causa. Predecí qué vería el celular si mañana el servidor contestara en 10 segundos. Decí qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "Entre el celular y el intermediario se llegó hasta la respuesta: hubo nombre, conexión y un código. Entre el intermediario y la oficina se llegó a abrir la conexión, porque al repetir el pedido conectó en 0,003 segundos, y lo que no llegó a tiempo fue la respuesta. El 504 lo escribió el intermediario, a los 30 segundos que tiene como máximo. Quedan descartados el nombre y la red entre el celular y el intermediario, y no hay señales de un problema para llegar a la oficina: el servidor contesta, pero tarda 48 segundos. Si mañana tardara 10, el celular vería un 200, porque 10 es menos que 30. Me haría cambiar de idea que el registro del servidor de la oficina no mostrara el pedido del celular, o que el intermediario le preguntara a otra dirección o a otro puerto que el de mi prueba: entonces el 504 tendría otra causa.",
+      "explicacion": "La clave es que son dos conexiones. `curl` sale con 0 porque a él le contestaron: el tiempo que se agotó es el del intermediario. El error más común es leer «timeout» y revisar la red del celular. El otro es decir que el servidor está caído, cuando la prueba directa da 200 a los 48 segundos. Esa prueba tiene un límite: es otro pedido, hecho en otro momento, y muestra cómo contesta el servidor, no qué pasó exactamente con el del celular. Por eso la evidencia que falta está en los registros."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un script revisa cada hora la página de un museo: corre `curl -sS http://museo.test/ > pagina.txt`, guarda el código de salida y avisa si no es 0. La página muestra `500 Internal Server Error` desde hace una semana y nadie recibió un aviso. ¿Qué le falta al script?",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardar `$?` antes: al redirigir la salida, el código que queda es el del archivo",
+        "Esperar más: con un tiempo máximo más largo, `curl` habría alcanzado a ver el error",
+        "Mirar el código de estado: `curl` sale con 0 si le contestaron, aunque sea un 500"
+      ],
+      "correcta": 2,
+      "explicacion": "Mirar el código de estado. Son dos códigos distintos: el de salida lo pone `curl` y dice si la transferencia anduvo; el de estado lo pone el servidor y dice cómo le fue con el pedido. Un 500 bien recibido es una transferencia que anduvo. Se puede agregar `-w '%{http_code}'` y comparar, o usar `--fail`, que hace salir a `curl` con error si el código es 400 o más. Redirigir con `>` no cambia `$?`, que sigue siendo el de `curl`. Y no faltó tiempo: la respuesta llegó, y era un error."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Tu computadora quiere mandarle un paquete a un servidor que está en otra red, detrás de un router. Para ponerlo en el cable necesita una dirección física, de las que sirven solo dentro de la red local. ¿La dirección física de quién tiene que averiguar?",
+      "tipo": "opcion",
+      "opciones": [
+        "La del servidor, porque es quien tiene que recibir el paquete",
+        "La del router, porque es a quien se lo entrega en este tramo",
+        "La del servidor y la del router: una para el final y otra para el camino"
+      ],
+      "correcta": 1,
+      "explicacion": "La del router. La dirección física, que en Ethernet es la MAC, dice a quién se le entrega **ahora**, en este cable. El destino final viaja en otro lado: en la dirección IP del paquete, que sigue siendo la del servidor. La primera opción es el error más común, y mezcla las dos preguntas. Además no se podría: la pregunta de ARP es un broadcast y no sale de la red local. La tercera pide un dato de más: a la dirección física del servidor la va a necesitar el último router del camino, si es Ethernet, y no tu computadora."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Volvé al caso del final: `notebook` tiene `192.168.30.40/16`, su router es `192.168.30.1` y quiere mandarle algo a `192.168.77.5`, que está detrás de ese router. Ningún equipo contesta por otro. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pregunta por `192.168.77.5` en su propia red, nadie contesta y el paquete no sale",
+        "Pregunta por `192.168.77.5`, nadie contesta y entonces se lo entrega al router",
+        "Pregunta por `192.168.30.1`: el prefijo cambia qué red ve, no a quién le entrega"
+      ],
+      "correcta": 0,
+      "explicacion": "Pregunta por `192.168.77.5` y el paquete no sale. Con `/16`, los dos primeros números, 192 y 168, son iguales: para `notebook`, ese servidor está en su red y se lo quiere entregar directo. El broadcast llega solo a los equipos de su switch, y el servidor no está ahí. La segunda opción imagina un plan B: el equipo ya decidió a quién entregarle, y que nadie conteste no cambia esa decisión. La tercera olvida que esa decisión sale justo del prefijo. Lo que lo delata en una captura es la pregunta: pide una dirección que en ese switch no puede existir."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Todas las tablas de vecinos están vacías. `edicion` pregunta por la impresora, la impresora contesta y ahí se corta: `edicion` no manda nada más. Al rato, la impresora quiere avisarle a `edicion` que se quedó sin papel. ¿Tiene que preguntar por ARP?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: la única que preguntó fue `edicion`, así que es la única que guardó una pareja",
+        "Sí: cada aviso nuevo empieza con una pregunta, para confirmar que el otro sigue ahí",
+        "No, si no venció: guardó la pareja de `edicion` cuando recibió su pregunta"
+      ],
+      "correcta": 2,
+      "explicacion": "No, mientras la entrada no haya vencido. La pregunta de ARP trae la IP y la dirección Ethernet de quien pregunta. A la impresora le estaban hablando, así que guardó esa pareja. La primera opción cree que se aprende solo de las respuestas. La segunda anularía el sentido de la tabla, que existe para no preguntar cada vez. `notebook` escuchó la misma pregunta y no guardó nada: no era para ella y no tenía una entrada que actualizar."
+    }
+  ]
+}

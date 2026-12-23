@@ -1,0 +1,32 @@
+{
+  "original": "d418900a53db",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a server, `ultimo` is a symbolic link to `/srv/fotos/marzo`. Someone renames that folder: it’s now `/srv/fotos/marzo-2026`. No one touches the link. What happens with `ls ultimo/`?",
+      "opciones": [
+        "It shows the photos: the link points to the folder, and it’s still the same one even if its name changes",
+        "It shows an empty list: the link finds the place, but the photos went away with the new name",
+        "It fails: the link stores a written path, and there’s no longer any folder at that path"
+      ],
+      "explicacion": "It fails, because it can’t find the folder. As in class 8 of Architecture, a symbolic link stores text: the path `/srv/fotos/marzo`. No one tells it when what was there moves. The first option describes a hard link, which points to the file and not to its name. The second imagines that something was left at the old path. Today you’re going to see two tables with the same problem: they store where something was, and that something can move."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Before and after a change, someone saves a hash of the content of every file in `/etc`. They compare the two lists with `diff` and there are no differences. They conclude: “nothing changed in `/etc`.” What’s missing?",
+      "opciones": [
+        "Nothing: the hash changes with a single letter, so two equal lists prove that everything stayed the same",
+        "Looking at what that list doesn’t store, such as permissions: the content is the same, and the rest is unknown",
+        "Repeating the comparison with another hash, because two different files could give the same value"
+      ],
+      "explicacion": "Looking at what the list doesn’t store. As in class 13 of Architecture, each listing sees one part: the hash is about the content, and a `chmod` doesn’t change it. The first option is right about the content and goes too far when it says “everything.” The third worries about something very unlikely and leaves what no one looked at unchecked. Today you’re going to read captures with the same question: what can’t be seen from that place."
+    },
+    "rep-3": {
+      "enunciado": "The number after the slash says how many bits at the start of an IP address indicate the network: with `/24` it’s the first three numbers and with `/16`, the first two. A computer has `10.4.8.20/16`. Which of these addresses are in its network, as it sees it: `10.4.9.7` and `10.5.8.20`?",
+      "opciones": [
+        "Only `10.4.9.7`: the first two numbers are the same, and the third isn’t looked at",
+        "Neither: both have some different number among the first three",
+        "Only `10.5.8.20`: it matches in more numbers than the other address"
+      ],
+      "explicacion": "Only `10.4.9.7`. With `/16` the first two numbers are compared: 10 and 4. The third, 9 against 8, doesn’t count. In `10.5.8.20` the second one is 5, so it’s outside, even though the other three numbers match. The second option answers as if the prefix were `/24`. The third counts matches anywhere, and what counts is that they are the first ones. It’s the idea from class 2 of this stage. Today you use it to know who a machine hands each packet to."
+    }
+  }
+}

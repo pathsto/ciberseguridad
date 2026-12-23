@@ -1,0 +1,32 @@
+{
+  "original": "2bb6a910497b",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the workshop’s proposal, with the block `192.168.70.0/25`: shop floor at `.0/26`, office at `.64/27` and cameras at `.80/28`. Do you accept it?",
+      "opciones": [
+        "Yes: 45, 20 and 8 machines fit with the router, and the three networks start at a multiple of their size",
+        "No: the office goes from `.64` to `.95` and the cameras, from `.80` to `.95`: they share addresses",
+        "No: 80 isn’t a multiple of 32, so the cameras aren’t aligned"
+      ],
+      "explicacion": "No. The office has 32 addresses, from `.64` to `.95`, and the cameras fall inside. What the proposal says is true, but it’s two conditions out of four: it still has to check that they don’t overlap. The first option stops at those two. The third reaches the “no” for a false reason: the cameras’ network is a /28, with 16 addresses, and 80 is a multiple of 16. It’s fixed by moving the cameras to `.96/28` or `.112/28`. So as not to miss it, always write down the last address of each network."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A network is going to have 62 machines, besides the router that joins it to the others. What’s the longest prefix that’s big enough?",
+      "opciones": [
+        "/26: it has 64 addresses and 62 can be assigned, exactly the ones the machines need",
+        "/26: it has 64 addresses, so the 62 machines and the router fit, and there’s still one to spare",
+        "/25: 63 addresses have to be assigned, and in a /26 only 62 can be"
+      ],
+      "explicacion": "/25. The 62 machines and the router need 63 addresses, and a /26 lets you assign 62: its other two are the network address and the broadcast address. The first option forgets the router, which also has an address on that network. The second remembers the router and forgets the network and broadcast addresses. The case is chosen right at the limit, where each slip changes the answer. In practice, it’s also worth asking whether the network is going to grow."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In a block, only the addresses from `192.168.70.160` to `192.168.70.223` are free: that’s 64 in a row. A network is needed for 40 machines and the router. What can be done there?",
+      "opciones": [
+        "Put a /26 network starting at `.160`: it has 64 addresses, exactly the size of the free space",
+        "Nothing with a single network: a /26 starts at `.128` or at `.192`, and neither is entirely free",
+        "Put a /27 network starting at `.160`: it has 32 addresses and there it is aligned"
+      ],
+      "explicacion": "Nothing with a single network. 41 addresses are needed, that is, /26, and /26 networks start at multiples of 64. The one that starts at `.128` collides with what comes before `.160`, and the one at `.192` goes up to `.255`, which isn’t free either. The first option counts addresses and forgets the alignment. The third proposes a network that can be set up, but it isn’t big enough: a /27 lets you assign 30. One of the neighboring networks has to be moved."
+    }
+  }
+}

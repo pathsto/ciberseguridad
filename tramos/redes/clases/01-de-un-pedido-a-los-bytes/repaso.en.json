@@ -1,0 +1,32 @@
+{
+  "original": "445c98267c24",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a server, `ss -ltn` shows that a program listens on `127.0.0.1:8080`. From that same machine, `curl http://127.0.0.1:8080/` answers. Another computer on the local network tries the server’s address and port 8080. What do you expect?",
+      "opciones": [
+        "That it won’t connect to that program: that address only accepts what comes from the server itself",
+        "That it answers the same: port 8080 belongs to the whole server, whatever address you come through",
+        "That it answers if both are on the same network, because `127.0.0.1` names the local network"
+      ],
+      "explicacion": "That it won’t connect. As in class 13 of Architecture, a port goes with an address, and `127.0.0.1` is the machine’s own: it only accepts connections made from it. The second option forgets the address and looks only at the port. The third confuses the machine itself with the network it’s connected to. To accept connections from others, the program would have to listen on an address those machines can reach, or on `0.0.0.0`."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A program sets aside a 4096-byte space in memory and asks to read a file into it. In `strace` you see `read(3, ..., 4096) = 120`. How many bytes of that space can it treat as contents of the file read in that call?",
+      "opciones": [
+        "All 4096: it asked for that amount, and the kernel fills the whole space it was given with the file",
+        "The first 120: that’s what the call returned, and it says nothing about the rest of the space",
+        "Those up to the first zero: a zero in memory marks where what was read ends"
+      ],
+      "explicacion": "The first 120. As in class 7 of Architecture, 4096 is the maximum that was requested and 120 is what was read. Whatever is in the other 3976 bytes didn’t come from that read. The first option confuses what was requested with what was received. The third invents a marker: a file can have zeros in it, and what’s left over may not be zero. What decides is the amount reported by whoever did the read, not what the bytes look like."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a program’s memory, the number 35 is stored at address 20, and the number 7 is stored at address 35. An instruction says “add what’s at address 20.” How much does it add?",
+      "opciones": [
+        "20: it’s the number written in the instruction",
+        "7: it goes to 20, finds 35 and goes on to that address",
+        "35: it’s the value stored at the address that’s named"
+      ],
+      "explicacion": "35. As in class 1 of Architecture, the address says where to look and the value is what’s there. The first option adds the address. The second takes one step too many: nothing in the instruction says that 35 is another address. Today you’re going to read bytes by their position, and the confusion is the same: a 69 at position 14 has nothing to do with position 69."
+    }
+  }
+}

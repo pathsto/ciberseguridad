@@ -1,0 +1,32 @@
+{
+  "original": "c7f9d1db9a19",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "In a frame, a header starts at position 14 and is 20 bytes long. Positions are counted from 0. At which position is the first byte of what follows?",
+      "opciones": [
+        "At 33",
+        "At 34",
+        "At 35"
+      ],
+      "explicacion": "At 34. What starts at 14 and is 20 long runs from 14 to 33, and 14 + 20 gives the next position directly. 33 is the header’s last byte: that’s the mistake of subtracting 1 when there’s no need. 35 comes from counting as if the first position were 1. Being off by a single byte is enough to misread every field that follows."
+    },
+    "c1-2": {
+      "enunciado": "A two-byte field says `0204`. What number is it, in decimal?",
+      "opciones": [
+        "516",
+        "204",
+        "6"
+      ],
+      "explicacion": "516. The first byte counts 256s: 2 × 256 + 4. The second option reads the digits as if they were already decimal, the most common mistake, because `0204` has no letter to give it away. The third adds the two bytes without giving the first its weight. In a length, either mistake cuts the frame somewhere else."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In a frame, the bytes at positions 12 and 13 are `86dd`. You have a table with the positions of the IPv4 fields. What do you do?",
+      "opciones": [
+        "I use it from 14 on: the Ethernet header is the same length, so what follows is the same too",
+        "I use it, but shifted: I look for a `0800` further on, and the IPv4 header starts there",
+        "I don’t use it: the type says that from 14 on there’s another protocol, with another header"
+      ],
+      "explicacion": "I don’t use it. `86dd` announces IPv6: the Ethernet header ends in the same place, but what comes next has another format. The first option gets the boundary right and the contents wrong: they’re two different questions. The second looks for a value blindly: a `0800` that shows up further on may be part of anything else, because the type is only read at its position."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa lee sus direcciones de memoria 1234 y 1278. Un diagrama, hecho con páginas de 100 lugares, las muestra en la misma página. Otro, con páginas de 50, las muestra en páginas distintas. Los dos numeran las páginas desde la dirección 0. ¿Quién se equivocó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El segundo: hay solo 44 lugares entre una dirección y la otra, y eso entra en una página de 50",
+        "Ninguno: en qué página cae una dirección depende del tamaño de página que se use",
+        "El primero: dos direcciones distintas van siempre a páginas distintas"
+      ],
+      "correcta": 1,
+      "explicacion": "Ninguno. Como en la clase 2 de Arquitectura, una dirección se separa en número de página y offset, y el corte depende del tamaño. Con páginas de 100, las dos caen entre 1200 y 1299. Con páginas de 50, hay una que va de 1200 a 1249 y otra de 1250 a 1299: quedan separadas. El error más probable es la primera opción: la distancia entre las dos no alcanza para decidir, porque las páginas empiezan en múltiplos de su tamaño y no donde le conviene al programa. La tercera confunde página con dirección. Hoy vas a cortar direcciones de red con la misma idea."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. `ls -l` muestra `-rw-r-----` en `turnos.txt`. Alguien corre `chmod 460 turnos.txt`. ¿Qué cambió?",
+      "tipo": "opcion",
+      "opciones": [
+        "El dueño dejó de poder escribirlo y el grupo ahora puede: 4 es solo lectura y 6 es lectura y escritura",
+        "El dueño ahora puede ejecutarlo y el grupo dejó de leerlo: 4 es ejecución y 6 es escritura y ejecución",
+        "Las demás cuentas ahora pueden leerlo: el número entero, 460, es más grande que el que había antes"
+      ],
+      "correcta": 0,
+      "explicacion": "El dueño pasó de `rw-` a `r--` y el grupo, de `r--` a `rw-`. Como en la clase 9 de Arquitectura, cada cifra es una suma de 4 (lectura), 2 (escritura) y 1 (ejecución). 6 solo se puede armar como 4 + 2, y 4 es la lectura sola. La segunda opción asigna mal los valores. La tercera mira el número entero, y cada cifra es de una clase distinta: además, antes era 640, que es más grande. Separar un número en 4, 2 y 1 es pasarlo a binario con tres lugares. Hoy vas a hacer lo mismo con ocho, de 128 a 1."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una captura, la dirección IPv4 de origen de un paquete ocupa cuatro bytes: `0a 14 04 82`. Una dirección se escribe con un número decimal por byte, separados con puntos. ¿Cuál es?",
+      "tipo": "opcion",
+      "opciones": [
+        "`2580.1154`: cada grupo de cuatro cifras es un número de dos bytes",
+        "`10.14.4.82`: solo hay que convertir las cifras que son letras",
+        "`10.20.4.130`: cada par de cifras es un byte y se convierte por separado"
+      ],
+      "correcta": 2,
+      "explicacion": "`10.20.4.130`. Como en la clase 1 de este tramo, dos cifras hexadecimales son un byte y la primera vale por 16: `0a` es 10, `14` es 16 + 4 = 20, `04` es 4 y `82` es 8 × 16 + 2 = 130. La primera opción junta los bytes de a dos, como en la longitud total; una dirección se escribe byte por byte. La segunda toma `14` y `82` como si ya fueran decimales: que no tengan letras no cambia en qué base están. Hoy vas a escribir esos mismos cuatro bytes en binario, para ver en qué bit se corta la dirección."
+    }
+  ]
+}

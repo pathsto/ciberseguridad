@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Volvé al caso del final: `edicion` no puede imprimir, tiene a la impresora en `ip neigh` como `STALE`, y el switch no la tiene en su tabla. ¿Es cierto que sin esa entrada las tramas no le llegan?",
+      "tipo": "opcion",
+      "opciones": [
+        "Es cierto: el switch no tiene a dónde mandarlas. Hay que cargar la entrada o reiniciarlo",
+        "No: `ip neigh` la muestra, así que la impresora está contestando y falla el programa que imprime",
+        "No: sin la entrada, salen por todos los puertos. Falta capturar en la impresora mientras `edicion` imprime"
+      ],
+      "correcta": 2,
+      "explicacion": "No es cierto. Lo que el switch no conoce sale por todos los puertos, también por el de la impresora. Que falte es lo esperable si hace rato que la impresora no manda nada. La primera opción arregla algo que no está roto. La segunda lee de más: `STALE` dice que la pareja se conoció antes y que hace rato que no se confirma, no que la impresora esté contestando ahora. La captura en la impresora separa los dos casos que quedan: si la trama entra, el problema está ahí o en la respuesta; si no entra, está en el camino."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Se sabe que la computadora `recepcion` y el equipo `caldera` se hablan una vez por hora. En un tercer equipo del mismo switch, una captura muestra cada hora una sola trama, de `recepcion` a `caldera`, y ninguna pregunta de ARP. ¿Qué explica mejor lo que se ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "El switch ya olvidó a `caldera`, y `recepcion` la sigue teniendo en su tabla de vecinos",
+        "`recepcion` ya olvidó a `caldera`, y por eso manda la primera trama a todos",
+        "`caldera` no contesta: si lo hiciera, la respuesta también aparecería en la captura"
+      ],
+      "correcta": 0,
+      "explicacion": "Venció la del switch y no la de `recepcion`. Sin la entrada, el switch manda la trama por todos los puertos y el tercero la ve. Cuando `caldera` contesta, el switch la aprende y el resto va solo por su puerto. Si `recepcion` la hubiera olvidado, lo que se vería es una pregunta de ARP, en broadcast. La tercera opción es la trampa de siempre: la respuesta va a `recepcion`, que el switch acaba de aprender, y no sale por el puerto del tercero, exista o no."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. A `proyector` lo mudan de una sala a otra. En cada sala hay un switch chico, siempre encendido, enchufado al principal. `portatil` todavía lo tiene en su tabla de vecinos, y sus tramas se pierden en la sala vieja. Alguien borra esa entrada en `portatil`, y todo anda. ¿Por qué, si lo que estaba viejo era la tabla del switch?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque al borrar la entrada en el equipo, el switch borra también la suya: las dos tablas se copian",
+        "Porque `portatil` vuelve a preguntar con un broadcast, `proyector` contesta y el switch lo aprende en el puerto nuevo",
+        "Porque al mudarse cambió la dirección Ethernet de `proyector`, y la que tenía `portatil` ya no servía"
+      ],
+      "correcta": 1,
+      "explicacion": "Por el broadcast. La pregunta sale por todos los puertos, así que llega a la sala nueva. `proyector` contesta, y esa respuesta es una trama con su dirección de origen: el switch lo cambia de puerto. La primera opción inventa un aviso entre dos tablas que no se conocen. La tercera confunde lugar con identidad: la dirección Ethernet es de la placa y viaja con ella. Cualquier otra trama de `proyector` habría servido igual, y también esperar a que venciera la entrada del switch."
+    }
+  ]
+}

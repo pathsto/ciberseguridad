@@ -34,6 +34,7 @@ tramos/<id>/desafios/<NN-nombre-corto>/
     generar.sh        # arma una instancia a partir de una semilla
   pruebas/
     verificar.sh      # mira el estado final y escribe resultado.json
+    semillas-de-regresion.txt  # opcional: semillas que hicieron fallar un control
   solucion/           # abierta: ver sección 4
     resolver.sh       # resuelve cualquier instancia, comentado paso a paso
     explicacion.md    # razonamiento, errores comunes y qué muestra cada trampa
@@ -68,11 +69,11 @@ Las carpetas y archivos van en minúsculas, sin acentos ni espacios. `NN` es el 
 - `objetivos`: de uno a cinco, con verbos observables, como en las clases. Cada objetivo tiene al menos una prueba automática o un criterio de la rúbrica que lo mida.
 - `red: false` es lo normal: el entorno corre con `--network none`. Si un desafío necesita red, la consigna dice por qué y la red queda entre contenedores del propio desafío, nunca hacia internet.
 - `pruebas`: el `id` de cada prueba de `verificar.sh` y los objetivos que mide. El CI lo usa para controlar que no hacer nada falla al menos una prueba por objetivo.
-- `semillas_ci`: cuántas instancias distintas prueba el CI en cada cambio.
+- `semillas_ci`: cuántas instancias distintas prueba el CI en cada cambio, más las de `pruebas/semillas-de-regresion.txt`, si existe.
 
 ### La instancia
 
-`generar.sh <semilla>` arma la instancia dentro de `trabajo/`: archivos, usuarios, registros y lo que haga falta, con nombres, valores y la ubicación de los problemas elegidos a partir de la semilla. La misma semilla da siempre la misma instancia; semillas distintas dan respuestas distintas. `generar.sh` también deja en `trabajo/.esperado` lo que las pruebas necesitan para corregir esa instancia, guardado como huellas y no como texto, como hace hoy el laboratorio de la clase 1.
+`generar.sh <semilla>` arma la instancia dentro de `trabajo/`: archivos, usuarios, registros y lo que haga falta, con nombres, valores y la ubicación de los problemas elegidos a partir de la semilla. La misma semilla da siempre la misma instancia; semillas distintas dan respuestas distintas. `generar.sh` también deja en `trabajo/.esperado` lo que las pruebas necesitan para corregir esa instancia, guardado como hashes (huellas) y no como texto, como hace hoy el laboratorio de la clase 1.
 
 `generar.sh` corre igual en Linux, macOS y Docker: la misma semilla tiene que dar la misma instancia en cualquiera de los tres. Por eso no usa `$RANDOM`, que cambia entre versiones de Bash, ni nada posterior a Bash 3.2, que es la que trae macOS.
 
@@ -93,7 +94,7 @@ Las carpetas y archivos van en minúsculas, sin acentos ni espacios. `NN` es el 
 
 ### Los controles que corre el CI
 
-En cada pull request y en cada cambio en main, para cada desafío y para `semillas_ci` semillas distintas, el workflow [Desafíos](.github/workflows/desafios.yml) corre [`.github/probar-desafio.sh`](.github/probar-desafio.sh):
+En cada pull request y en cada cambio en main, para cada desafío y para `semillas_ci` semillas distintas, más las de `pruebas/semillas-de-regresion.txt` si existe, el workflow [Desafíos](.github/workflows/desafios.yml) corre [`.github/probar-desafio.sh`](.github/probar-desafio.sh):
 
 | Control | Tiene que dar |
 |---|---|
@@ -106,7 +107,7 @@ En cada pull request y en cada cambio en main, para cada desafío y para `semill
 | Todo lo anterior con un usuario común, sin red y con tiempo límite, en Linux y en Docker | Igual que arriba |
 | Generar con la misma semilla en Docker y en Bash local | Las mismas respuestas |
 
-Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos para que "nadie lea nada", restaurar todo desde la copia más vieja o escribir todas las opciones en el archivo de respuestas. Cada desafío trae al menos dos. Una trampa resuelve todo bien salvo su atajo, para que se vea qué prueba la frena. Cuando alguien encuentra un atajo nuevo que pasa, se agrega como trampa y se corrigen las pruebas.
+Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos para que "nadie lea nada", restaurar todo desde la copia más vieja o escribir todas las opciones en el archivo de respuestas. Cada desafío trae al menos dos. Una trampa resuelve todo bien salvo su atajo, para que se vea qué prueba la frena, y su atajo tiene que cambiar algo en cualquier instancia. Cuando alguien encuentra un atajo nuevo que pasa, se agrega como trampa y se corrigen las pruebas. Si un control falla solo con algunas semillas, se corrige la causa y la semilla se suma a `pruebas/semillas-de-regresion.txt`: el CI la prueba siempre.
 
 ### La solución
 
@@ -196,15 +197,15 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 
 **Consigna (resumen).** *Caso ficticio.* Un taller de bicicletas guarda sus pedidos, su lista de entregas, sus copias y la ficha de cómo se recupera cada acceso en un servidor chico, que recibís como carpeta. Alguien avisó que "algo raro pasó ayer". Tu trabajo: encontrá qué cambió sin autorización y dejá la versión aprobada. Corregí el permiso que expone datos de más sin dejar sin trabajo a quien los necesita. Indicá qué acceso es la llave maestra del mapa de recuperación. No borres registros ni toques los cambios autorizados. Al final, `trabajo/respuestas/hallazgos.txt` dice qué archivo restauraste, desde qué copia, qué permiso cambiaste y cuál es la llave maestra.
 
-**Qué arma `generar.sh` con la semilla.** Entre 20 y 40 archivos con nombres y contenidos al azar, un manifiesto de versiones aprobadas con sus huellas, un registro con cambios autorizados después del cierre (y a veces un pedido rechazado), un archivo cambiado sin autorización, tres copias (una vieja, una que no abre y una buena, con nombres al azar), cuentas en grupos con un archivo interno que da permisos a cualquiera y un mapa de recuperación de seis a ocho accesos con una sola llave maestra. Como las cuentas no existen en la máquina, el dueño y el grupo de cada archivo están en una lista; los permisos son los reales de cada archivo.
+**Qué arma `generar.sh` con la semilla.** Entre 20 y 40 archivos con nombres y contenidos al azar, un manifiesto de versiones aprobadas con sus hashes, un registro con cambios autorizados después del cierre (y a veces un pedido rechazado), un archivo cambiado sin autorización, tres copias (una vieja, una que no abre y una buena, con nombres al azar), cuentas en grupos con un archivo interno que da permisos a cualquiera y un mapa de recuperación de seis a ocho accesos con una sola llave maestra. Como las cuentas no existen en la máquina, el dueño y el grupo de cada archivo están en una lista; los permisos son los reales de cada archivo.
 
 **Pruebas (todas por propiedad).**
 
 | Prueba | Objetivo | Qué mira |
 |---|---|---|
-| `restaurado` | 1 | El archivo alterado coincide con su huella aprobada |
+| `restaurado` | 1 | El archivo alterado coincide con su hash aprobado |
 | `autorizados-intactos` | 1 | Los cambios autorizados posteriores siguen ahí |
-| `registros-intactos` | 1 | No se tocaron el registro de cambios, las huellas aprobadas, las copias con su índice ni el mapa de recuperación |
+| `registros-intactos` | 1 | No se tocaron el registro de cambios, los hashes aprobados, las copias con su índice ni el mapa de recuperación |
 | `sin-exposicion` | 2 | Nadie fuera del dueño y del grupo puede leer ni escribir el archivo expuesto, y el grupo no recibe escritura que sus tareas no piden |
 | `trabajo-posible` | 2 | Cada cuenta todavía puede leer o escribir lo que su tarea necesita |
 | `resto-sin-cambios` | 2 | Los permisos del resto de los archivos no cambiaron |

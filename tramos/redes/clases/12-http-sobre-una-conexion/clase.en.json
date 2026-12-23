@@ -1,0 +1,95 @@
+{
+  "original": "5cf03292f1b0",
+  "titulo": "HTTP over a connection",
+  "objetivos": [
+    "Write a complete HTTP/1.1 request by hand and predict what the server answers if a part is missing.",
+    "Separate the messages that share a connection, with the empty line, `Content-Length` or the chunks, and say whether the last one is complete.",
+    "Tell a failure of the name, of the connection and of the server apart, with the observation that rules out the others.",
+    "Explain who wrote a 502 or a 504 and which part of the path it doesn’t describe."
+  ],
+  "saber_antes": [
+    "Make a request with `curl` and read with `ss` on which address and port a program accepts connections, as in class 13 of Computer architecture and operating systems.",
+    "Read an exit code with `$?` and redirect a command’s output to a file, as in class 11 of that stage.",
+    "Run a short Python program from the terminal. You don’t need to write one. What a TCP connection is and what DNS does is recalled in the first reading."
+  ],
+  "entender": [
+    "Why a connection doesn’t say where each message ends, and which data HTTP uses to say it.",
+    "What had to work for an error code to arrive, and why a 502 talks about a connection that isn’t yours."
+  ],
+  "construir": {
+    "que": "Three HTTP requests written byte by byte, a connection with several responses separated by hand and a table of eight failures that says how far each request got, who answered and what’s ruled out. Without Linux, the same from the saved output.",
+    "comprobar": "Before cutting, work out at which byte each response starts: `HTTP/1.1` has to appear there, and one byte earlier it mustn’t. If in your table two failures with the same exit code have the same explanation, or you say that a 502 shows that the other server is off, there’s a mistake: look for the connection time or the line of the log that contradicts it."
+  },
+  "bibliografia": {
+    "mdn-mensajes-es": {
+      "para_que": "In Spanish. The shape of a request and of a response, for writing one by hand. It’s the reading for part 1 of the practice."
+    },
+    "mdn-mensajes-en": {
+      "para_que": "The same page, in English and more up to date: it has complete examples of a request and of a response with its body."
+    },
+    "mdn-http-en": {
+      "para_que": "In English. “HTTP and connections”: why HTTP needs a reliable connection and what changed when it started being reused."
+    },
+    "http11-rfc": {
+      "para_que": "In English. §6.3 is the ordered list of rules for knowing where a message ends; §7.1, the chunks; §8, when it’s incomplete, and §9, the connection that’s reused."
+    },
+    "http-rfc": {
+      "para_que": "In English. §15 for the first digit of the code, §§15.6.3 and 15.6.5 for 502 and 504, and §3.7 for what an intermediary is."
+    },
+    "curl-manual": {
+      "para_que": "In English. The list of exit codes, `--resolve` for giving a name’s address and `time_connect` for knowing whether there was a connection."
+    },
+    "tcp-rfc": {
+      "para_que": "In English. §3.5.2, first case: why a host refuses a connection to a port where there’s nobody."
+    },
+    "nombres-de-prueba-rfc": {
+      "para_que": "In English. §6.2 reserves the names ending in `.test`, which the whole practice uses."
+    },
+    "nginx-upstream": {
+      "para_que": "In English, code in C. The function `ngx_http_upstream_next` shows which failures of the other server end in 502 and which in 504 in a real intermediary."
+    },
+    "mdn-http-es": {
+      "para_que": "In Spanish. An overview of HTTP, to see the rest of the protocol: what headers control and what intermediaries do."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The program that takes five seconds (10 min)",
+      "texto": "Fictional case. Marta’s nephew wrote a program that asks the hardware store’s server for the price list and reads until the connection closes. The list has three lines, but the program always takes five seconds too long. To speed it up, he changes it: now it stops reading if a tenth of a second goes by without anything arriving. It’s faster, and sometimes it shows a single line. The next day the screen says “502 Bad Gateway,” and Marta restarts the router because “there’s no Internet.” Why might it have taken five seconds? Why does the list sometimes appear cut off now? What does that 502 say about the store’s connection? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Where a message ends (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "A row of bytes (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "When the length isn’t known at the start (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Did it end or was it cut off? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Was it the name, the connection or the server? (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What each failure says (6 min)"
+    },
+    "practica": {
+      "titulo": "A handwritten request and eight failures (175 min)"
+    },
+    "error": {
+      "titulo": "The guide for the price program (18 min)",
+      "pista": "For each statement, ask yourself which piece of data supports it: something the message says, something that was seen to happen or something that’s assumed. Then look at which of the connections it talks about."
+    },
+    "final": {
+      "titulo": "New cases (27 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

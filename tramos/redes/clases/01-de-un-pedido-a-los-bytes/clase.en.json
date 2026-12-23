@@ -1,0 +1,110 @@
+{
+  "original": "f2d3adbb9719",
+  "titulo": "From a request to the bytes that travel",
+  "objetivos": [
+    "Separate the Ethernet, IPv4 and TCP or UDP headers of a frame written in hexadecimal, counting positions from 0.",
+    "Justify each boundary with a fixed size or with a length field, also when the IPv4 header carries options.",
+    "Tell data from Ethernet padding with IPv4’s total length, and not by the value of the bytes.",
+    "Decide what can be stated about a program from a frame, and what can’t."
+  ],
+  "saber_antes": [
+    "Write and read commands in a Bash terminal, and move between folders, as in the Computer architecture and operating systems stage.",
+    "Explain what a port is and request a page with `curl`, as in class 13 of that stage.",
+    "Tell the address of a piece of data from the value that’s there, as in class 1 of that stage. The hexadecimal you need is explained here."
+  ],
+  "entender": [
+    "Why what travels over the network is longer than what the program wrote, and who adds each part.",
+    "Why the value of a byte doesn’t say which part of the frame it belongs to, and which field decides it."
+  ],
+  "construir": {
+    "que": "A map of each frame in a round of your own: where each header, the data and the padding start and how long they are, with the reason for each boundary. Without Python, the same map with a printed round.",
+    "comprobar": "Add up the parts and compare with the length of the frame before running `check.sh`. If the sum adds up but the checker flags the data and the padding, you took bytes that Ethernet added as if they belonged to the message: find IPv4’s total length and cut again from there."
+  },
+  "bibliografia": {
+    "sa-capas": {
+      "para_que": "In English. §1.3.2, for the idea of encapsulating, and the start of §1.3.3, for the value in each header that says who gets what’s inside."
+    },
+    "sa-ethernet": {
+      "para_que": "In English. “Frame Format,” in §2.6.2: the 14 bytes of the Ethernet header and the minimum that makes padding necessary."
+    },
+    "sa-ip": {
+      "para_que": "In English. “Packet Format,” in §3.3.2: what HLen counts, what Length counts and what the protocol says."
+    },
+    "sa-tcp": {
+      "para_que": "In English. §5.2.2, only for the field that says how long the TCP header is."
+    },
+    "tcp-rfc": {
+      "para_que": "In English. §3.1, for the position and the unit of that same field, which is called Data Offset there."
+    },
+    "udp-cabecera-rfc": {
+      "para_que": "In English. Three pages: the 8 bytes of the UDP header and what its length counts."
+    },
+    "ip-sobre-ethernet-rfc": {
+      "para_que": "In English. Two paragraphs of “Frame Format”: padding is zeros and isn’t part of IP’s total length."
+    },
+    "tipos-ethernet": {
+      "para_que": "In English. The table of type field values: 0800, 0806, 86DD and 8100."
+    },
+    "direcciones-especiales": {
+      "para_que": "In English. The row for 192.0.2.0/24, the block reserved for examples that the class frames use."
+    },
+    "mac-ejemplos-rfc": {
+      "para_que": "In English. §2.1.4: the Ethernet addresses reserved for examples."
+    },
+    "man-tcpdump": {
+      "para_que": "In English. The -xx, -e and -v options to read the output in the practice, and -s to know why a capture can be cut short."
+    },
+    "wireshark-ethernet": {
+      "para_que": "In English. Why the 4 control bytes at the end don’t usually show up in a capture."
+    },
+    "wireshark-trama-corta": {
+      "para_que": "In English. A community answer that explains why a frame of your own can appear without padding."
+    },
+    "etherleak-nvd": {
+      "para_que": "In English. The entry for the 2003 flaw in which padding carried leftovers from other packets."
+    },
+    "sa-udp": {
+      "para_que": "In English. §5.1, for after the class: what a port identifies and what the checksum is for."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "66 bytes nobody wrote (8 min)",
+      "texto": "Fictional case. In Marta’s hardware store, the counter computer asks the server for the price list. The request the program writes is 50 bytes long, one for each letter or sign. But what goes out to the network is 116 bytes long. What can the other 66 be, who put them there and what for? The server gets the 116 bytes in a row, with no mark between one and the next: how does it find where the request starts? Then the server sends a 3-byte message, and what arrives is 60 bytes long. Does your explanation work for that case too, or is another one needed? Answer without looking anything up and explain why. Write down what piece of data would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from Architecture (6 min)"
+    },
+    "lectura": {
+      "titulo": "Each layer adds its header (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Counting from 0 (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The header that says how long it is (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Where what follows starts (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Where the data ends (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Message or padding (6 min)"
+    },
+    "practica": {
+      "titulo": "Mark the boundaries of a frame (115 min)"
+    },
+    "error": {
+      "titulo": "The notes on frame 9 (18 min)",
+      "pista": "Redo the cuts on your own before reading the notes. Then, for each one, separate three things: whether the bytes are read correctly, whether the position is that of the field it names and whether that field counts what the note says it counts."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

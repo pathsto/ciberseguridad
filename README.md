@@ -4,7 +4,7 @@
 
 Este repo guarda todo el material del camino: el plan, los tramos, las clases, los laboratorios y los desafíos. El sitio lo lee de acá y lo muestra en [pathsto.org/ciberseguridad](https://pathsto.org/ciberseguridad/). Para sumarte, mirá [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Está en construcción. Ya están el plan del camino, los planes de [Arquitectura](tramos/arquitectura-so/) e [Introducción a la seguridad](tramos/intro-seguridad/) y las [primeras cinco clases publicadas](tramos/intro-seguridad/clases/).
+Está en construcción. Ya están el plan del camino, los planes de [Arquitectura](tramos/arquitectura-so/) e [Introducción a la seguridad](tramos/intro-seguridad/) y las [primeras cinco clases publicadas](tramos/intro-seguridad/clases/). [Redes de datos](tramos/redes/) ya tiene su plan y [clases en borrador](tramos/redes/clases/).
 
 ## Qué hay
 
