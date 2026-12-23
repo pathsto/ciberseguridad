@@ -86,9 +86,11 @@ Que en seis meses no se haya rechazado ninguno de los 75 tampoco prueba que nadi
 
 Los minutos por pedido, hoy, tienen el límite más cercano a la estimación. No es el dato elegido porque está bien medido: su rango no llega.
 
-**5.** Son pocos pedidos y los eligieron porque eran claros. Los difíciles quedaron afuera, así que el porcentaje real puede ser más alto. Una prueba mejor: sortear pedidos viejos entre todos los de los últimos meses, aplicar las mismas reglas en papel sin mirar qué se decidió, y después comparar. No se da ningún acceso. Escribir antes: por debajo de 3,2 %, conviene automatizar, si la construcción no se alarga; entre 3,2 y 7,4 %, automatizar le gana a seguir igual pero no a pedir menos; por encima de 7,4 %, no se recupera en el año.
+**5.** Son pocos pedidos y los eligieron porque eran claros. Los difíciles quedaron afuera, así que el porcentaje real puede ser más alto. Una prueba mejor: sortear pedidos viejos entre todos los de los últimos meses, aplicar las mismas reglas en papel sin mirar qué se decidió, y después comparar. No se da ningún acceso. Escribir antes: por debajo de 3,95 %, sacar los 75 pedidos y automatizar los 225 que quedan, si la construcción no se alarga; entre 3,95 y 7,4 %, solo pedir menos, aunque automatizar todavía le gane a seguir igual; por encima de 7,4 %, también solo pedir menos: automatizar no se recupera en el año.
 
-**6.** Con 2 %, automatizar ahorra 25,5 por mes y deja 146: 32 más que pedir menos. Averiguarlo no puede costar más que eso, y conviene que cueste bastante menos, porque 2 % es el mejor caso. Además, con 2 % y 208 horas de construcción el saldo es 98, menor que 114.
+El 3,95 % sale de volver a la cuenta de las dos cosas juntas. Con 6 % no convenía. Para que automatizar los 225 se recupere en 12 meses hay que ahorrar 13,33 por mes: 45 menos 15 de revisión, 10 de mantenimiento y 13,33 deja 6,67 horas para corregir, 400 minutos, 8,89 pedidos de 225. Si tu regla usa 3,2 %, está bien para comparar automatizar sola con pedir menos sola. Entre 2 y 3,95 %, hacer las dos deja más que cualquiera de ellas por separado.
+
+**6.** Con 2 %, automatizar ahorra 25,5 por mes y deja 146: 32 más que pedir menos. Hacer las dos cosas deja 153,5: 39,5 más. Averiguarlo no puede costar más que eso, y conviene que cueste bastante menos, porque 2 % es el mejor caso. Además, si se corrigen las horas de preparación un 30 %, con 2 % automatizar deja 98 y las dos cosas juntas, 96,5: menos que los 105 de pedir menos.
 
 Por eso hay dos cierres válidos: pedir menos aprobaciones ya, sin averiguar nada, o hacer antes una prueba corta con una regla escrita. Lo que no vale es elegir automatizar porque ahorra más por mes, ni averiguar otro dato antes que las fallas.
 

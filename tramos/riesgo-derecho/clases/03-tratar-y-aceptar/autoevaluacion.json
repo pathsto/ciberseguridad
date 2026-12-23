@@ -1,0 +1,78 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un archivo guarda cajas en un sótano. Porque el sótano se inunda cuando llueve fuerte, las cajas se mojan y hay que secar los papeles uno por uno. Ponen las cajas en estantes altos, a los que el agua no llega. ¿Qué parte del escenario cambia?",
+      "opciones": [
+        "La causa: la lluvia ya no es un problema",
+        "El hecho: entra agua y las cajas no se mojan",
+        "La consecuencia: hay menos papeles para secar"
+      ],
+      "correcta": 1,
+      "explicacion": "El hecho. El sótano se sigue inundando y las cajas ya no se mojan. Cambiaría la causa un desagüe que evite la inundación. Cambiaría la consecuencia algo que ahorre trabajo con las cajas ya mojadas, como tener copias. La tercera opción se confunde porque también hay menos para secar, pero eso pasa porque el hecho no llegó a ocurrir."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un hostel, quien coordina un área acepta hasta 30 horas de su área y la gerenta, hasta 150 de cualquiera. Mora coordina Cocina. Firma: «Porque la caldera es vieja, la lavandería puede parar un día. Quedan 10 horas, una vez por año. Hasta el 31 de marzo». La lavandería es de Mantenimiento. ¿Vale?",
+      "opciones": [
+        "No: la tiene que firmar Mantenimiento o la gerenta",
+        "Sí: 10 horas es bastante menos que 30",
+        "No: con una caldera vieja no se acepta nada"
+      ],
+      "correcta": 0,
+      "explicacion": "No vale por el área, no por el monto. Pueden firmarla quien coordina Mantenimiento, porque 10 es menos que 30, o la gerenta. La segunda opción revisa un solo renglón del cuadro. La tercera pone una regla que el cuadro no tiene: vieja no quiere decir inaceptable."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Hoy un corte de internet le cuesta 80 horas a una librería. El encargado puede aceptar hasta 40. En marzo se instala una segunda línea y van a quedar 15. En enero firma: «Acepto 15 horas, hasta julio». ¿Qué falla?",
+      "opciones": [
+        "Que en enero quedan 80 y no las puede aceptar",
+        "Que 15 horas es poco y no hacía falta firmar",
+        "Que con dos líneas ya no queda nada por aceptar"
+      ],
+      "correcta": 0,
+      "explicacion": "Hasta marzo quedan 80 horas, el doble de lo que puede aceptar. Una medida prometida no baja nada. Mientras tanto la fila está en tratamiento, y si hay que convivir con las 80 lo tiene que decidir alguien que pueda. Lo que queda después de la segunda línea también se firma, aunque sea poco, porque las dos pueden fallar."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una escuela de cocina tiene dos filas. «Porque el gas se corta, se suspende la clase: 20 horas». «Porque el profesor se enferma, se suspende la clase: 25 horas». La coordinadora acepta hasta 30 horas por un solo hecho y firmó las dos. Las dos son de su área y tienen razón, fecha y un hecho que obliga a mirarlas antes. ¿Valen?",
+      "opciones": [
+        "No: las dos suspenden la clase y juntas suman 45",
+        "Solo la del gas, porque una enfermedad no se puede aceptar",
+        "Sí: cada una está por debajo de 30 y sus causas son distintas"
+      ],
+      "correcta": 2,
+      "explicacion": "Valen las dos. Terminan en lo mismo, y eso no alcanza para sumarlas: que se corte el gas no enferma al profesor. Se suma cuando un mismo suceso puede traer las dos. Si la causa fuera un corte de luz que apaga la cocina y también la heladera, habría que sumar."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una clínica dental, la directora es la única que puede aceptar riesgos que dañen a personas. Firmó: «Porque la lista de turnos con el motivo de la consulta se imprime y queda en el mostrador, otra persona la puede leer. Quedan 3 horas, dos veces por año. El seguro cubre los reclamos. Hasta el 30 de junio». Nombrá dos cosas que le faltan y escribilas.",
+      "respuesta_modelo": "Falta qué se hace para que no pase: imprimir la lista sin el motivo y guardarla en un cajón. Falta qué se hace por la persona si pasa: avisarle ese día qué se pudo leer y pedirle disculpas. También falta la razón y qué obliga a mirarla antes, por ejemplo que cambie el lugar del mostrador.",
+      "explicacion": "Con dos de las cuatro alcanza, si están escritas de modo que alguien pueda comprobarlas. La firma y la fecha están bien. El seguro no cuenta como ninguna de ellas: paga reclamos y no devuelve la privacidad. Si pusiste «son muy pocas horas», ese no es el problema: las horas no miden este daño."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un camping aceptó dos riesgos hasta diciembre. A: «Porque el candado del depósito se abre con un código que conocen todos, puede faltar una herramienta. Medida: una cámara, que se revisa todos los lunes». B: «Porque el arroyo crece, se moja la leña». En mayo se rompe la cámara y no hay plata para otra. ¿Qué reabrís? ¿Qué parte de la fila cambió? Escribí qué harías esa semana.",
+      "respuesta_modelo": "Reabro A: la causa es la misma y cambió la medida con la que se contaba. B sigue igual: la cámara no tiene relación con el arroyo. Esa semana cambiaría el código, se lo daría solo a quien usa el depósito y volvería a estimar lo que queda antes de firmar otra vez.",
+      "explicacion": "No hace falta que haya faltado nada para reabrir A. La aceptación contaba con una cámara que ya no está. Otra acción también vale, como contar las herramientas cada noche, si decís quién la hace. Lo que no vale es esperar a diciembre."
+    },
+    {
+      "id": "final-7",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La dirección de un club firmó: «Aceptamos hasta marzo que la página de reservas use una versión vieja». Un proveedor lee el papel y te escribe: «Como el riesgo está aceptado, podés probar si se puede entrar por ahí». ¿Qué contestás?",
+      "opciones": [
+        "Que sí, mientras lo hagas antes de marzo",
+        "Que sí, si después le contás a la dirección lo que encontraste",
+        "Que no: falta un permiso para probar, dado por quien puede darlo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no. La aceptación dice que el club decide convivir con un problema. No autoriza a nadie a probarlo. Como en la clase 4 de Introducción a la seguridad, una prueba necesita su propio permiso escrito, con qué se prueba, cuándo y quién lo firma. Las dos primeras opciones usan una firma verdadera para algo que esa firma no dice."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "99e06f059157",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. On a vegetable garden’s page, the “Add” button of a form adds a line to the list. The person testing it sees the line appear for an instant, and right away the browser shows another page, with an error. What is the program missing?",
+      "opciones": [
+        "Calling `reset()` after adding",
+        "Calling `preventDefault()` on the event",
+        "Writing `defer` in the `<script>`"
+      ],
+      "explicacion": "`preventDefault()` is missing. The program did its part, and then the browser did its own: send the form and go on to the response. `reset()` empties the fields and stops nothing. Without `defer`, the program might not find the form, and then the line would not appear even for an instant. The fact that the line gets to be seen says that the function did run."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. On a book fair’s page, someone types `Atlas <tomo 2>` (“volume 2”). The list reads “Atlas”. The console shows no errors. What is most likely?",
+      "opciones": [
+        "That the title is inserted with `innerHTML`",
+        "That the title is inserted with `textContent`",
+        "That the field does not accept the signs `<` and `>`"
+      ],
+      "explicacion": "That it is inserted with `innerHTML`. The browser read `<tomo 2>` as a tag, did not know it and drew nothing. With `textContent` you would see it whole. The third option blames the field, which accepts any character: you check it by looking at `campo.value` in the console, where the text is complete. Nobody warns you that something was lost, and that is why you have to test with signs."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A cultural centre wants the name of whoever wrote each comment to come out in bold. The person types the name. What is the best way to do it?",
+      "opciones": [
+        "With `innerHTML`, joining `<strong>`, the name and `</strong>`",
+        "With `textContent`, joining `<strong>`, the name and `</strong>`",
+        "Creating a `<strong>` and giving it the name with `textContent`"
+      ],
+      "explicacion": "Creating the element. That way your program decides that there is something in bold, and the name is only text. The first one looks fine with “Ana” and lets whoever types the name put in elements of their own. The second shows the signs: it reads `<strong>Ana</strong>`, because `textContent` does not build elements. The question that separates the three is who wrote each part."
+    }
+  }
+}

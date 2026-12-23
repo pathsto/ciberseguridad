@@ -21,7 +21,7 @@ Alguien escribió esta nota. **Tres de las nueve afirmaciones están equivocadas
 > 4. Si en lugar del 5 % saliera mal el 6,5 % de los pedidos, automatizar se recuperaría justo a los 12 meses.
 > 5. Si saliera mal el 14 %, automatizar tardaría más de un año y medio en recuperarse, pero se recuperaría.
 > 6. Si prepararlo llevara un 20 % más de lo calculado, automatizar también se recuperaría justo a los 12 meses.
-> 7. A doce meses, pedir menos aprobaciones deja un saldo de 76 horas y automatizar, uno de 18: gana la opción que menos ahorra por mes.
+> 7. A doce meses, pedir menos aprobaciones deja un saldo de 76 horas y automatizar, uno de 18: de las dos, gana la que menos ahorra por mes.
 > 8. Si el mantenimiento subiera de 6 a 7,5 horas por mes, el saldo de automatizar a doce meses quedaría en cero.
 > 9. A 36 meses conviene más automatizar, que ahorra una hora más por mes que pedir menos aprobaciones.
 

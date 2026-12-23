@@ -1,5 +1,5 @@
 ---
-original: d72a60d4028d
+original: a0f6b075a35b
 ---
 # The archive’s note
 
@@ -24,7 +24,7 @@ Someone wrote this note. **Three of the nine statements are wrong:** the numbers
 > 4. If 6.5% of the requests went wrong instead of 5%, automating would be recovered in exactly 12 months.
 > 5. If 14% went wrong, automating would take more than a year and a half to be recovered, but it would be recovered.
 > 6. If preparing it took 20% more than estimated, automating would also be recovered in exactly 12 months.
-> 7. At twelve months, asking for fewer approvals leaves a balance of 76 hours and automating, one of 18: the option that saves less per month is ahead.
+> 7. At twelve months, asking for fewer approvals leaves a balance of 76 hours and automating, one of 18: of the two, the one that saves less per month is ahead.
 > 8. If maintenance went up from 6 to 7.5 hours per month, the balance of automating at twelve months would be zero.
 > 9. At 36 months automating is better, as it saves one hour more per month than asking for fewer approvals.
 

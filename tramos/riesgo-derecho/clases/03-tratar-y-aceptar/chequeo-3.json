@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La directora de un museo puede aceptar que un solo hecho cueste hasta 100 horas de trabajo. Le llegan tres riesgos de 40, 45 y 35 horas. Los tres salen de lo mismo: una sola persona sabe hacer tres tareas, y puede faltar. La directora firma los tres, porque cada uno está por debajo de 100. ¿Está bien?",
+      "opciones": [
+        "Sí: ninguno pasa de lo que ella puede aceptar",
+        "No: si esa persona falta, el golpe es de 120 horas",
+        "No: un riesgo con esa causa no se puede aceptar"
+      ],
+      "correcta": 1,
+      "explicacion": "No: una sola ausencia trae los tres, y 40 + 45 + 35 = 120. Ella acepta hasta 100 por un solo hecho, y ese hecho es que la persona falte. La primera opción mira cada papel por separado, que es justo lo que esconde el total. La tercera exagera: si otra persona aprende una de las tareas y el total baja de 100, lo puede aceptar."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller aceptó convivir con un programa viejo hasta diciembre. La razón escrita es: «Es el único que lee los archivos de los clientes». En agosto aparece otro programa que también los lee. Nada falló. ¿Qué hacés con la aceptación?",
+      "opciones": [
+        "La dejo: tiene fecha y todavía no venció",
+        "La reabro: cambió la razón por la que se aceptó",
+        "La anulo y cambio el programa ese mismo día"
+      ],
+      "correcta": 1,
+      "explicacion": "La reabro. La razón escrita dejó de ser cierta, aunque el programa viejo ande igual que siempre. Reabrir es volver a decidir con lo que se sabe ahora: quizás convenga cambiar, quizás el programa nuevo traiga otros problemas. Por eso anularla y cambiar en el día se saltea la decisión."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé al cine, que cambia de proveedor de internet. ¿Qué filas reabrís y cuál no? ¿Por qué?",
+      "respuesta_modelo": "Reabro la 1 y la 2, porque su causa es que se corta internet y con otro proveedor no se sabe si se va a cortar más o menos. No reabro la 3: el proyector se recalienta igual con cualquier proveedor.",
+      "explicacion": "La 3 suspende la función, igual que la 2, y eso invita a reabrirla. Pero la novedad tiene que tocar algo de la fila: la causa, la medida, lo que queda, la razón o el hecho que obliga a mirarla. Reabrir no quiere decir que el proveedor nuevo sea peor."
+    }
+  ]
+}

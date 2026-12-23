@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un vivero, el cuadro dice que quien coordina un área acepta hasta 20 horas de su área y que la dueña acepta hasta 100. Iván coordina Riego y es quien mejor conoce el sistema. Encuentra una falla del riego que puede costar 35 horas cada vez. ¿Qué hace Iván?",
+      "opciones": [
+        "La acepta: es de su área y la entiende mejor que nadie",
+        "La explica por escrito y le pide la decisión a la dueña",
+        "La acepta por 20 horas y deja anotadas las otras 15"
+      ],
+      "correcta": 1,
+      "explicacion": "La explica y decide la dueña. El área es la suya, y 35 pasa de 20. Saber mucho sirve para que la decisión sea buena, no para tener la autoridad. La tercera opción parece prudente, pero el riesgo no se puede partir: si pasa, cuesta 35."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una aceptación bien firmada dice: «Vale hasta que cambiemos el sistema de turnos». ¿Qué problema tiene?",
+      "opciones": [
+        "Ninguno: dice con qué hecho termina",
+        "Dura demasiado: tendría que terminar antes",
+        "No dice qué día hay que volver a mirarla"
+      ],
+      "correcta": 2,
+      "explicacion": "Nadie tiene un día para volver a mirarla. Cambiar el sistema es un buen hecho para mirarla antes, y no reemplaza a la fecha: puede no ocurrir nunca. Si dura demasiado no se puede saber, porque así escrita no tiene una duración."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé a la aceptación de Ramiro sobre el teléfono viejo: dos veces por año, 14 horas cada vez, hasta el 28 de febrero de 2027. ¿Por qué no vale y quién la tendría que firmar? ¿Cambia algo si te dicen que el teléfono falla una sola vez por año?",
+      "respuesta_modelo": "No vale porque quedan 14 horas y Ramiro acepta hasta 10. La tiene que firmar Olivia, que acepta hasta 80. Que falle una vez por año no cambia quién firma: esa vez sigue costando 14 horas.",
+      "explicacion": "El área y la fecha están bien, y eso puede distraer. El cuadro mira las horas de una sola vez. Cada cuánto pasa ayuda a decidir si conviene comprar otro teléfono, no a decidir quién firma."
+    }
+  ]
+}

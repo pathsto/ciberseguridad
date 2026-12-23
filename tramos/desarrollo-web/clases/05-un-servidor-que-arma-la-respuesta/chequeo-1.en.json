@@ -1,0 +1,32 @@
+{
+  "original": "f942b6a9a8f5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club has 400 members, and each one has a page: `/socios/31`, `/socios/32` and so on. The data are in a list and change every day. To answer the 400 addresses, what’s the least you have to write on the server?",
+      "opciones": [
+        "One file per member, which the server looks up by number",
+        "One function per member, linked to their address",
+        "One function that receives the number and builds the page"
+      ],
+      "explicacion": "A single function. The address has a fixed part and a part that changes, and that part reaches the function as data. One file per member can answer too, but that’s 400 of them and they’d have to be redone every time something changes. With one function per member, all 400 would do the same thing. The most common mistake is imagining that behind each address there’s something saved under that name: there may not be."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A program’s only route is `@app.get(\"/recetas/<int:numero>\")`. The function searches for the recipe and, if it isn’t there, calls `abort(404, description=\"We don’t have that recipe.\")`. `GET /recetas/flan` arrives. What does whoever requested it receive?",
+      "opciones": [
+        "A 404 with “We don’t have that recipe.”",
+        "A 404 with Flask’s own text",
+        "A 500, because “flan” can’t be converted to a number"
+      ],
+      "explicacion": "A 404 with Flask’s text. `int` doesn’t accept “flan”, so the route doesn’t match and the function doesn’t run: nobody gets to the `abort`. There’s no error in the program, because Flask rules out the route before calling anyone. The first 404 would be the one for `GET /recetas/900`, if that recipe isn’t there. What to look at: whether the address has the form of some route."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In the same recipe program, with no other routes, `POST /recetas/900` arrives. Recipe 900 doesn’t exist. Which code comes back?",
+      "opciones": [
+        "405, because the address has a route and none accepts `POST`",
+        "404, because recipe 900 isn’t in the list",
+        "200, because the address has the right form"
+      ],
+      "explicacion": "405. The address matches the route, but `@app.get` doesn’t accept `POST`. Flask answers before calling the function, so nobody got to search for the recipe: its not existing changes nothing. 404 is the tempting answer, because the data really is missing. Look at the order: first the form and the method are compared; only then does the function run."
+    }
+  }
+}

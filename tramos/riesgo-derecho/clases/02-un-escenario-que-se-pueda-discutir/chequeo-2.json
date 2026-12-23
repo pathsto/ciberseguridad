@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una imprenta abrió hace dos años y anota todo lo que le pasa. Nunca se le inundó el depósito. ¿Qué conviene escribir sobre cuántas veces por año puede pasar?",
+      "opciones": [
+        "Cero: el registro está completo y no hay ningún caso",
+        "Que en dos años no pasó, y que falta un dato para poner un máximo",
+        "Una vez cada dos años, para no quedarse corta"
+      ],
+      "correcta": 1,
+      "explicacion": "Que en dos años no pasó, y qué dato falta: por ejemplo, cuántas veces se inundó esa cuadra o cuántas imprentas parecidas tuvieron una inundación. El error más probable es el cero. El registro prueba lo que pasó en dos años, y lo que pasa cada veinte puede no aparecer. «Una vez cada dos años» parece prudente, pero es un número inventado: nadie podría decir de dónde sale."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "El programa del vivero lleva dos meses. Hubo que corregirle 1 respuesta el primer mes y 4 el segundo. Alguien escribió «se equivoca 30 veces por año». ¿Qué rango escribirías vos y por qué?",
+      "respuesta_modelo": "De 12 a 48 por año: 1 × 12 y 4 × 12. Sale de dos meses, así que hay que decirlo y volver a mirarlo pronto.",
+      "explicacion": "Con el mes de menos y el de más da de 12 a 48. El 30 sale del promedio, 2,5 por mes. La cuenta está bien; lo que falla es escribirlo solo, porque parece firme y sale de dos meses. El rango ancho muestra cuánto falta saber. Si anotaste 30 con su rango y su fuente, también está bien. Además, son respuestas corregidas: si alguna equivocada pasó sin que nadie la viera, no está contada."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Diez clubes de remo comparten sus registros completos de 3 años. Entre todos, les robaron la cuenta de una red social 15 veces. ¿Cuántas veces por año le pasó, en promedio, a cada club?",
+      "opciones": [
+        "0,5",
+        "1,5",
+        "5"
+      ],
+      "correcta": 0,
+      "explicacion": "15 ÷ (10 × 3) = 0,5, o sea, una vez cada dos años. Si te dio 5, dividiste solo por los años: eso es lo que pasa en los diez clubes juntos. Si te dio 1,5, dividiste solo por los clubes: son los casos de cada uno en los tres años. Antes de usar un número ajeno, preguntá entre cuántos y durante cuánto."
+    }
+  ]
+}

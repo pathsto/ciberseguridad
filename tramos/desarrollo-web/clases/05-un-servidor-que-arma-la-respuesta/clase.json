@@ -1,0 +1,199 @@
+{
+  "id": "desarrollo-web/05",
+  "titulo": "Un servidor que arma la respuesta",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir una función en Python con un bucle y una condición, y usar listas y diccionarios, como en Programación.",
+    "Reconocer el método, la ruta y el código de un pedido HTTP, como en la clase 12 de Redes de datos. La primera lectura lo recuerda en dos frases.",
+    "Entrar en una carpeta desde la terminal, correr un programa y cerrarlo con Ctrl-C, como en Arquitectura de computadoras y sistemas operativos.",
+    "No hace falta saber HTML ni Flask: la clase explica lo que usa y la práctica trae las páginas hechas."
+  ],
+  "entender": [
+    "Qué pasa entre una dirección y la página que vuelve, y en qué punto puede cortarse.",
+    "Por qué lo que escribió una persona no puede llegar a la página como una etiqueta, y cómo se comprueba."
+  ],
+  "construir": {
+    "que": "Una aplicación chica en Flask, que corre en tu computadora, con dos páginas armadas a partir de una lista: todos los arreglos y el detalle de uno. Y una tabla de seis pedidos, con lo que preveías, lo que llegó y quién contestó.",
+    "comprobar": "Escribí el código que esperás en cada pedido antes de hacerlo. Después pedilos con un programa que muestre el HTML sin interpretarlo. `python ../laboratorio.py revisar` prueba tus páginas con otros datos y compara tu tabla con lo que hizo tu aplicación. Para probar que la entendiste, distinguí los tres 404 sin mirar el código: si solo decís «no existe», falta saber quién contestó cada uno."
+  },
+  "objetivos": [
+    "Predecir qué función atiende un pedido, o qué contesta Flask si no llama a ninguna.",
+    "Escribir dos rutas y sus plantillas para mostrar una lista y el detalle de un elemento.",
+    "Distinguir un 404 que decide la función de uno que decide Flask, y los dos de un 405.",
+    "Comprobar, en el HTML que llegó, si un dato entró como texto o como etiqueta."
+  ],
+  "requiere": [
+    "redes/12",
+    "datos/12"
+  ],
+  "minutos": 281,
+  "bibliografia": [
+    {
+      "ref": "flask-inicio",
+      "grupo": "base",
+      "para_que": "En inglés: no hay edición en español. «Routing», «Rendering Templates» y «HTML Escaping» son la lectura de la práctica."
+    },
+    {
+      "ref": "python-venv-es",
+      "grupo": "base",
+      "para_que": "En español, con algunos párrafos sin traducir. §12.2: crear y activar un entorno virtual en cada sistema."
+    },
+    {
+      "ref": "python-venv-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "flask-instalar",
+      "grupo": "base",
+      "para_que": "En inglés. «Dependencies»: para qué está cada paquete que llega con Flask."
+    },
+    {
+      "ref": "flask-depurar",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué el modo debug no se usa fuera de tu máquina, y por qué el PIN no alcanza."
+    },
+    {
+      "ref": "flask-errores",
+      "grupo": "base",
+      "para_que": "En inglés. `abort` con un `description` propio."
+    },
+    {
+      "ref": "jinja-plantillas",
+      "grupo": "base",
+      "para_que": "En inglés. «Variables», «For» y «HTML Escaping»: lo que se escribe entre llaves y qué pasa con un nombre que no existe."
+    },
+    {
+      "ref": "mdn-405-es",
+      "grupo": "base",
+      "para_que": "En español. Qué dice un 405 y qué trae `Allow`."
+    },
+    {
+      "ref": "mdn-405-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "mdn-entidad-es",
+      "grupo": "base",
+      "para_que": "En español. Qué son `&lt;` y `&gt;`, y qué caracteres reserva HTML."
+    },
+    {
+      "ref": "mdn-entidad-en",
+      "grupo": "base",
+      "para_que": "En inglés, la página equivalente, más completa."
+    },
+    {
+      "ref": "mdn-b-en",
+      "grupo": "base",
+      "para_que": "En inglés: la edición en español es mucho más vieja. Qué hace `<b>` y por qué casi siempre se ve en negrita."
+    },
+    {
+      "ref": "firefox-fuente",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo abrir el código fuente de una página en Firefox."
+    },
+    {
+      "ref": "mdn-servidor-es",
+      "grupo": "profundizar",
+      "para_que": "En español. «Sitios dinámicos» muestra el mismo recorrido, con una base de datos en el medio."
+    },
+    {
+      "ref": "mdn-servidor-en",
+      "grupo": "profundizar",
+      "para_que": "La misma página, en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La receta que nadie encuentra (8 min)",
+      "texto": "Caso ficticio. Un grupo de cocina tiene una aplicación con 300 recetas, cada una en una dirección como `/recetas/41`. Clara busca en la carpeta del servidor el archivo de la receta 41, para corregirla, y no hay ninguno con ese número. Después prueba `/recetas/900`, que no existe, y `/receta/41`, sin la ese: en los dos casos lee «Not Found». Por último, alguien cargó una receta con el título `Pan <b>sin</b> gluten`. En la lista se leen esos signos; en la página para imprimir no se leen, y «sin» aparece en negrita. ¿De dónde sale la página de la receta 41, si no hay un archivo? ¿Los dos «Not Found» los decide lo mismo? ¿Cuál de las dos páginas muestra bien el título, y por qué salen distintas? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "De la dirección a la función (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Quién contesta? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "De la función a la página (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que sale de la plantilla (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un dato no es una etiqueta (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Texto o etiqueta? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/05-un-servidor-que-arma-la-respuesta",
+      "verifica": "labs/05-un-servidor-que-arma-la-respuesta/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Las dos páginas de los arreglos (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate quién decide eso: Flask al buscar la ruta, la función, la plantilla o el navegador. Después buscá un pedido de la práctica que la ponga a prueba.",
+      "titulo": "La guía de la aplicación (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

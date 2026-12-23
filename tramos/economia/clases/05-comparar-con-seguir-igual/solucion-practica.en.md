@@ -1,5 +1,5 @@
 ---
-original: 84f03c6bc863
+original: d83287147746
 ---
 # A reference solution
 
@@ -89,9 +89,11 @@ That none of the 75 was turned down in six months doesn’t prove that nobody se
 
 The minutes per request, today, have the threshold closest to the estimate. That isn’t the figure to choose because it’s well measured: its range doesn’t get there.
 
-**5.** They’re few requests, and they were chosen because they were clear. The difficult ones were left out, so the real percentage may be higher. A better test: draw old requests at random from all those of the last few months, apply the same rules on paper without looking at what was decided, and then compare. No access is given. Write down first: below 3.2%, automating is better, if building doesn’t take longer; between 3.2 and 7.4%, automating beats carrying on as now but not asking for fewer; above 7.4%, it isn’t recovered within the year.
+**5.** They’re few requests, and they were chosen because they were clear. The difficult ones were left out, so the real percentage may be higher. A better test: draw old requests at random from all those of the last few months, apply the same rules on paper without looking at what was decided, and then compare. No access is given. Write down first: below 3.95%, remove the 75 requests and automate the 225 that are left, if building doesn’t take longer; between 3.95 and 7.4%, only ask for fewer, even though automating still beats carrying on as now; above 7.4%, also only ask for fewer: automating isn’t recovered within the year.
 
-**6.** With 2%, automating saves 25.5 per month and leaves 146: 32 more than asking for fewer. Finding it out can’t cost more than that, and it should cost a good deal less, because 2% is the best case. Besides, with 2% and 208 hours to build the balance is 98, less than 114.
+The 3.95% comes from going back to the calculation for the two things together. With 6% it wasn’t worth it. For automating the 225 to be recovered in 12 months you have to save 13.33 per month: 45 minus 15 for reviewing, 10 for maintenance and 13.33 leaves 6.67 hours for correcting, 400 minutes, 8.89 requests out of 225. If your rule uses 3.2%, it’s right for comparing automating alone with asking for fewer alone. Between 2 and 3.95%, doing both leaves more than either of them separately.
+
+**6.** With 2%, automating saves 25.5 per month and leaves 146: 32 more than asking for fewer. Doing both leaves 153.5: 39.5 more. Finding it out can’t cost more than that, and it should cost a good deal less, because 2% is the best case. Besides, if the preparation hours are corrected by 30%, with 2% automating leaves 98 and the two things together, 96.5: less than the 105 from asking for fewer.
 
 That’s why there are two valid endings: ask for fewer approvals now, without finding out anything, or first run a short test with a written rule. What isn’t valid is choosing to automate because it saves more per month, or finding out another figure before the requests that go wrong.
 
@@ -118,7 +120,7 @@ What decides here isn’t a figure about the tool: it’s the date on which the 
 
 ## Checking it with a program
 
-This is optional. This Python program does the sheet’s calculation with the fact sheet and with each threshold. The names are in Spanish: `ahorro` is the saving, `saldo` the balance, `fallas` the percentage that goes wrong, `ficha` the fact sheet and `empate con pedir menos` the tie with asking for fewer.
+This is optional. This Python program does the sheet’s calculation with the fact sheet and with each threshold. The names are in Spanish: `ahorro` is the saving, `saldo` the balance, `fallas` the percentage that goes wrong, `ficha` the fact sheet, `construir` building, `mantener` maintaining, `revisar` reviewing, `hoy` today, `nunca` never and `empate con pedir menos` the tie with asking for fewer.
 
 ```python
 def automatizar(pedidos=300, hoy=12, construir=160, mantener=10,

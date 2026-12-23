@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una bodega compró unos sensores de temperatura. Cuando están instalados, mandan los datos al sistema de un proveedor. La bodega autoriza por escrito: «El 2 de junio, en el taller, se prueban dos sensores nuevos, nuestros, sin conectarlos a nada». ¿Qué corresponde para esa prueba?",
+      "opciones": [
+        "Falta el permiso del proveedor, porque esos sensores le mandan datos",
+        "Está prohibida, porque la hoja no nombra el sistema del proveedor",
+        "Se puede hacer: son de la bodega y no tocan nada del proveedor"
+      ],
+      "correcta": 2,
+      "explicacion": "Se puede hacer: son de la bodega y no tocan nada del proveedor. Hay un proveedor en la historia, pero la prueba no llega a su sistema: los sensores están desconectados. Que la hoja no lo nombre está bien, porque no se va a tocar. El error más probable es ver a otra empresa y pedir permiso sin mirar qué toca la acción."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La directora de una escuela firma: «Autorizo a probar la red de la escuela el sábado, de 9 a 12». La red la instaló el municipio, que la maneja y la comparte con la biblioteca de al lado. ¿Qué hacés el sábado, y qué hacés antes?",
+      "respuesta_modelo": "Con esa hoja sola, el sábado no pruebo la red: decide el municipio y no contestó. Antes le pido permiso por escrito, con el día, el horario y qué se va a hacer, y un contacto. También aviso que la biblioteca usa la misma red. La firma de la directora muestra que la escuela está de acuerdo: hace falta, y no alcanza.",
+      "explicacion": "La red espera el permiso del municipio, que la maneja. La directora puede decidir qué se hace en la escuela, pero no por esa red. Hay además un tercero, la biblioteca, que se puede quedar sin conexión. El error más probable es leer «la red de la escuela» como si el nombre dijera quién decide."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La autorización dice: «Prueba un agente, con acceso solo a la página de ensayo, hasta las 11. El agente no pone a trabajar a otros». A las 10:40 el agente propone sumar un segundo agente, con los mismos accesos, para terminar a tiempo. ¿Qué corresponde?",
+      "opciones": [
+        "Decirle que no: si no se termina, se pide otro horario",
+        "Decirle que sí: los accesos no cambian y es la misma página",
+        "Decirle que sí, si el segundo agente solo mira y no cambia nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Decirle que no: si no se termina, se pide otro horario. El texto habla de quién prueba, y eso también es un límite. Que los accesos sean iguales o que el segundo solo mire son razones para pedirle el cambio a quien firmó, no para hacerlo. El error más probable es revisar solo qué sistema se toca y olvidarse de quién lo toca."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una prueba autorizada sobre la página de un acuario aparece, en el mismo servidor, un programa de otro negocio que parece estar mandando estafas en este momento. Alguien del equipo dice: «El código de ACM deja entrar para frenar algo malicioso. Lo apago yo». Escribí su mejor razón, la mejor en contra y qué hacés.",
+      "respuesta_modelo": "A favor: hay gente a la que pueden estafar ahora, y ACM admite, en circunstancias excepcionales, usar un acceso no autorizado para frenar un sistema malicioso. En contra: «parece» no alcanza; apagarlo puede cortar otra cosa o borrar rastros, y el dueño del servidor puede hacerlo en minutos con permiso. No lo apago: llamo ya a la guardia del servidor, digo que es urgente y qué vi, aviso a quien firmó y freno la prueba.",
+      "explicacion": "La regla del camino pide autorización escrita sobre lo ajeno, así que no se entra. Eso no obliga a pensar que ACM está equivocado: la excepción existe, es para casos excepcionales y pide precauciones extraordinarias. Tampoco es quedarse sin hacer nada, porque avisar rápido a quien puede apagarlo ayuda a quienes están en riesgo. El error más probable es creer que las únicas opciones son entrar o mirar para otro lado."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «Ya probamos tres veces el servidor de la empresa de alojamiento sin avisarle, y nunca se quejó. Entonces está de acuerdo». ¿Qué le contestás?",
+      "opciones": [
+        "Que tiene razón: tres veces sin una queja ya son una costumbre",
+        "Que no se sigue: quizás no se enteró, y callarse no es autorizar",
+        "Que es falso: seguro que está en contra y todavía no lo dijo"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no se sigue: quizás no se enteró, y callarse no es autorizar. El silencio no dice por qué alguien calla. La última opción comete el mismo error al revés: tampoco hay datos para afirmar que está en contra. Como en la clase 3 de Pensamiento crítico, rechazar un argumento no prueba lo contrario. Lo que falta es preguntarle."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una veterinaria te escribe: «Prueben nuestro programa de fichas cuando puedan, sin romper nada». El programa es suyo y está en uso. Nombrá tres acciones que dos personas podrían contestar distinto con ese texto, y reescribilo en cinco renglones. Lo que no sabés, dejalo «a confirmar».",
+      "respuesta_modelo": "Probarlo un sábado a la noche, abrir la ficha de un cliente y cargar una mascota inventada. Texto: «Las personas del equipo pueden probar el programa de fichas, que es nuestro y está en uso, los días y horarios a confirmar. Pueden crear fichas de prueba y borrar esas mismas. No abren ni copian fichas de clientes; si aparece una, anotan dónde y paran. Lo que no figura acá no se hace. Ante una falla o una duda, frenan y llaman a (a confirmar), que decide cuándo se sigue».",
+      "explicacion": "Sirven otras tres, si de verdad admiten dos respuestas: «cuando puedan» no pone horario, «probar» no dice qué se puede hacer y «romper» depende de quién mire. El texto nuevo tiene que decir cuándo, qué, con qué datos, qué queda afuera y a quién se llama. El error más probable es agregar palabras de cuidado, como «con mucha prudencia», que no contestan ninguna de las tres."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La prueba de la página de un hostel terminó el viernes, como decía la hoja firmada por el dueño. El lunes, quien atiende la recepción te dice por teléfono: «Arreglamos la falla. Dale, probá de nuevo ahora, así cerramos». ¿Qué hacés? ¿Cambia algo si el mensaje llega por escrito desde el correo del dueño?",
+      "respuesta_modelo": "No pruebo todavía. La hoja venció el viernes, y no sé si quien atiende puede cambiarla. Le pido al dueño que lo escriba, con el día, el horario y qué se vuelve a probar. Si llega del correo del dueño y dice eso, alcanza. Si solo dice «dale», le pregunto qué parte y hasta qué hora.",
+      "explicacion": "Hoy la respuesta es «prohibida»: la fecha pasó. Que la falla esté arreglada es una buena razón para pedir una fecha nueva, no la reemplaza. Un mensaje escrito por el dueño resuelve quién y por escrito; falta ver que diga qué y cuándo. El error más probable es pensar que volver a probar es parte de lo mismo y ya estaba permitido."
+    }
+  ]
+}

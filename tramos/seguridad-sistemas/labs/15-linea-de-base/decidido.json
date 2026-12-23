@@ -1,0 +1,28 @@
+{
+  "cuentas": {
+    "root": "UID 0, terminal /bin/bash, contraseña bloqueada, no vence",
+    "estudiante": "UID común, terminal /bin/bash, contraseña bloqueada, no vence",
+    "malvina": "UID común, terminal /bin/bash, contraseña bloqueada, no vence",
+    "dardo": "UID común, terminal /bin/bash, contraseña usable, no vence",
+    "selva": "UID común, terminal /bin/bash, contraseña bloqueada, no vence",
+    "elvio": "UID común, terminal /bin/bash, contraseña bloqueada, vence 2026-06-01"
+  },
+  "sudo": {
+    "grupo sudo": "estudiante",
+    "/etc/sudoers": "Defaults env_reset | Defaults mail_badpass | Defaults secure_path=\"/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\" | Defaults use_pty | root ALL=(ALL:ALL) ALL | %sudo ALL=(ALL:ALL) ALL | @includedir /etc/sudoers.d",
+    "/etc/sudoers.d/agenda-dardo": "dardo ALL=(root) /usr/bin/systemctl restart agenda.service"
+  },
+  "claves": {},
+  "servicios": {},
+  "tareas": {
+    "/etc/crontab": "SHELL=/bin/sh | PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin | 17 * * * * root cd / && run-parts --report /etc/cron.hourly | 25 6 * * * root test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.daily; } | 47 6 * * 7 root test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.weekly; } | 52 6 1 * * root test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.monthly; }",
+    "/etc/cron.d/e2scrub_all": "30 3 * * 0 root test -e /run/systemd/system || SERVICE_MODE=1 /usr/libexec/e2fsprogs/e2scrub_all_cron | 10 3 * * * root test -e /run/systemd/system || SERVICE_MODE=1 /sbin/e2scrub_all -A -r"
+  },
+  "versiones": {
+    "paquetes retenidos": "ninguno",
+    "cron": "al día",
+    "sudo": "al día",
+    "systemd": "al día"
+  },
+  "registros": {}
+}
