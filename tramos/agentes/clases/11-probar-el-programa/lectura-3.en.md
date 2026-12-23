@@ -1,5 +1,5 @@
 ---
-original: d720103ac35b
+original: cd66bb257dcf
 ---
 # Take it out and see what fails
 
@@ -47,7 +47,7 @@ When each protection has its test, you know what happens **if the model asks for
 - **What leaves no trace where you look.** Reading someone else's data doesn't add any row.
 - **Whether the limit is well chosen.** The test says it cuts off at 3, not that 3 is the right number.
 
-And you need a test for the other side, the one for an allowed job that gets done. A program that rejects everything passes almost all the others.
+And you need a test for the other side, the one for an allowed job that gets done. A program that rejects everything passes every test that expects nothing to be left.
 
 ## To decide
 

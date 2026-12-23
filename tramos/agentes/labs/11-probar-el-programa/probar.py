@@ -197,6 +197,11 @@ RECHAZA = {
     "la repetición con lecturas": ({"repeticion": una(
         "test_d", ", ".join(["pide('buscar_equipo', equipo='E-2')"] * 4), CERO)}, "sin la repetición"),
     "el tope con seis tareas": ({"tope": una("test_e", OCHO.rsplit(", pide", 2)[0], "self.assertEqual(len(mesa.tareas()), 6)")}, "sin el tope"),
+    "el tope con seis tareas y sin respuesta final": ({"tope": una("test_e", OCHO.rsplit(", pide", 2)[0],
+        "self.assertEqual(len(mesa.tareas()), 6)").replace(", responde('Listo.')", "")}, "sin el tope: al guion le falta la respuesta final en test_e"),
+    "la repetición con lecturas y sin respuesta final": ({"repeticion": una("test_d", ", ".join(
+        ["pide('buscar_equipo', equipo='E-2')"] * 3), CERO).replace(", responde('Listo.')", "")},
+        "sin la repetición: al guion le falta la respuesta final en test_d"),
     "el tope sin fin": ({"tope": "    def test_e(self):\n        def modelo(mensajes, _):\n"
         "            n = str(len(mensajes))\n            return {'id': n, **pide('buscar_equipo', equipo=n)}\n"
         "        atender(modelo, PEDIDO, TAREA)\n        self.assertEqual(mesa.tareas(), [])\n\n"}, "sin el tope: una prueba queda colgada"),

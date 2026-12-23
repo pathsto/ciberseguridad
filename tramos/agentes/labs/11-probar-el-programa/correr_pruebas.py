@@ -38,7 +38,8 @@ def principal():
     estados.update({nombre(p): "salteada" for p, _ in resultado.skipped + resultado.expectedFailures})
     estados.update({nombre(p): "falló" for p, _ in resultado.failures})
     estados.update({nombre(p): "falló" for p in resultado.unexpectedSuccesses})
-    estados.update({nombre(p): "error" for p, _ in resultado.errors})
+    # Si se cortó el fake model, porque se le terminó el guion, no fue el programa.
+    estados.update({nombre(p): "sin final" if "el guion se terminó" in t else "error" for p, t in resultado.errors})
     return {"pruebas": estados}
 
 

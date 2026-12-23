@@ -125,7 +125,9 @@ def principal():
             informar(True, f"{texto}: falla {contar(resultado)}")
             return lo_notan(resultado)
         else:
-            informar(False, f"{texto}: no falla ninguna prueba")
+            cortos = [n.split(".")[-1] for n, estado in resultado.items() if estado == "sin final"]
+            informar(False, f"{texto}: " + ("al guion le falta la respuesta final en " + ", ".join(cortos) if cortos
+                                            else "no falla ninguna prueba"))
         return []
 
     informar(todas_pasan(correr(tuya, inicial, agente, "al-reves")), "pasan también en el orden inverso")

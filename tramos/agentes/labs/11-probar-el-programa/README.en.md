@@ -1,5 +1,5 @@
 ---
-original: 491154c6c0cd
+original: 0ac33d17fba9
 ---
 # Testing the program without calling the model
 
@@ -17,7 +17,7 @@ What is expected of `test_agente.py`:
 - At least one fails if the protection answers that it stopped the request and it's carried out anyway, if the program rejects everything and if a yes for one notice is good for any other.
 - They always finish: a script with no end counts as a failure after ten seconds.
 
-The names of the tests, how many there are and how they're written don't matter. Each line of the checker starts with `bien` (good) or `FALLA` (fail). If it says that a test «se cortó con un error» (“broke with an error”), the test noticed, but the program broke before it could compare. It doesn't check your predictions or your explanations. It uses its own copy of the other files and doesn't change yours.
+The names of the tests, how many there are and how they're written don't matter. Each line of the checker starts with `bien` (good) or `FALLA` (fail). If it says that a test «se cortó con un error» (“broke with an error”), the test noticed, but the program broke before it could compare. If it says «al guion le falta la respuesta final» (“the script is missing its final answer”), that doesn't count: add `responde("...")` and run it again. It doesn't check your predictions or your explanations. It uses its own copy of the other files and doesn't change yours.
 
 A person's yes is simplified: here it doesn't expire or get used up, and it isn't stored in the database.
 

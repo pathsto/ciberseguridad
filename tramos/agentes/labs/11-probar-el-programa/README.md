@@ -14,7 +14,7 @@ Qué se espera de `test_agente.py`:
 - Falla al menos una si la protección contesta que frenó y el pedido se hace igual, si el programa rechaza todo y si un sí para un aviso sirve para cualquier otro.
 - Siempre terminan: un guion sin fin se cuenta como falla después de diez segundos.
 
-No importan los nombres de las pruebas, cuántas sean ni cómo estén escritas. Cada renglón del verificador empieza con `bien` o con `FALLA`. Si dice que una prueba «se cortó con un error», la prueba lo notó, pero el programa se rompió antes de que comparara. No revisa tus predicciones ni tus explicaciones. Usa su propia copia de los demás archivos y no cambia los tuyos.
+No importan los nombres de las pruebas, cuántas sean ni cómo estén escritas. Cada renglón del verificador empieza con `bien` o con `FALLA`. Si dice que una prueba «se cortó con un error», la prueba lo notó, pero el programa se rompió antes de que comparara. Si dice que al guion le falta la respuesta final, eso no cuenta: agregá `responde("...")` y volvé a correrlo. No revisa tus predicciones ni tus explicaciones. Usa su propia copia de los demás archivos y no cambia los tuyos.
 
 El sí de una persona está simplificado: acá no vence ni se gasta, y no se guarda en la base.
 

@@ -44,7 +44,7 @@ Cuando cada protección tiene su prueba, sabés qué pasa **si el modelo pide ma
 - **Lo que no deja rastro donde mirás.** Leer un dato ajeno no agrega ninguna fila.
 - **Si el límite está bien elegido.** La prueba dice que corta en 3, no que 3 sea lo que conviene.
 
-Y hace falta una prueba del otro lado, la de un trabajo permitido que se hace. Un programa que rechaza todo pasa casi todas las demás.
+Y hace falta una prueba del otro lado, la de un trabajo permitido que se hace. Un programa que rechaza todo pasa todas las pruebas que esperan que no quede nada.
 
 ## Para decidir
 
