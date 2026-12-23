@@ -58,6 +58,7 @@ PY
 pruebas() {
     "$PYTHON" pruebas.py > "$tmp/pruebas" 2>&1 || true
     grep -E '^(FAIL|ERROR|AssertionError|Ran|OK|FAILED)' "$tmp/pruebas" | sed -E 's/ in [0-9.]+s$//'
+    grep -E '^(FAIL|AssertionError|Ran|OK|FAILED)' "$tmp/pruebas" | sed -E 's/ in [0-9.]+s$//' >> "$tmp/publicable"
     if [[ $1 == 0 ]]; then grep -qx 'OK' "$tmp/pruebas" || falla 'tenían que pasar todas'
     else grep -qx "FAILED (failures=$1)" "$tmp/pruebas" || falla "tenían que fallar $1"; fi
 }
@@ -65,6 +66,7 @@ pruebas() {
 echo '== Como se entrega'
 pruebas 0
 "$PYTHON" explorar.py | tee "$tmp/explorar"
+cat "$tmp/explorar" >> "$tmp/publicable"
 diff "$tmp/explorar" - <<'TXT' || falla 'cambió la salida de explorar.py'
 1. La página de la reparación 1 contesta 200. ¿Muestra el botón «Asignar»? no
 2. POST /reparaciones/1/asignar con {'tecnico': '3'} contesta 200. En la base, tecnico_id: None -> 3
@@ -171,7 +173,7 @@ def cambios_permitidos(tabla):
 'guardar("reparaciones", numero, request.form.to_dict())' 'guardar("reparaciones", numero, cambios_permitidos("reparaciones"))' \
 'guardar("cuentas", cuenta_actual()["numero"], request.form.to_dict())' 'guardar("cuentas", cuenta_actual()["numero"], cambios_permitidos("cuentas"))'
 pruebas 0
-"$PYTHON" explorar.py
+"$PYTHON" explorar.py | tee -a "$tmp/publicable"
 
 cp taller.py arreglado.py
 echo '-- con el costo entre los campos del cliente'
@@ -233,6 +235,7 @@ with Taller() as t:
     print("Cora pasa a reparar. ¿Ve el botón?", boton, "- Si lo usa:", cora.post("/reparaciones/1/asignar", data={"tecnico": TERE}).status_code)
 PY
 sh "$lab/check.sh" . | tee "$tmp/salida"
+cat "$tmp/salida" >> "$tmp/publicable"
 grep -qx 'Todo coincide.' "$tmp/salida" || falla 'lo resuelto tenía que pasar'
 
 echo '== Otras respuestas válidas: se aceptan'
@@ -423,6 +426,23 @@ F -> 200
 G -> 200
 H -> 200 {'multa': 900} -> {'multa': 900}
 TXT
+echo '== Lo que publica la solución es lo que se corrió acá'
+"$PYTHON" - "$lab/../../clases/04-cada-rol-y-cada-campo" "$tmp/publicable" "$tmp/salida" resuelto.py pruebas_resuelto.py matriz_resuelta.py "$lab/probar.sh" <<'PY'
+import pathlib, re, sys
+clase, *archivos = map(pathlib.Path, sys.argv[1:])
+renglones = {r.strip(" '") for a in archivos for r in a.read_text(encoding="utf-8").splitlines()}
+renglones |= {" ".join(r.split()) for r in renglones}
+mal = 0
+for nombre in ("solucion-practica.md", "solucion-practica.en.md"):
+    texto = (clase / nombre).read_text(encoding="utf-8")
+    for bloque in re.findall(r"^```(?:text|python)\n(.*?)^```$", texto, flags=re.S | re.M):
+        for r in bloque.splitlines():
+            if r.strip() and r.strip() not in renglones and " ".join(r.split()) not in renglones:
+                mal += 1
+                print(f"{nombre}: no salió de acá: {r}")
+sys.exit(1 if mal else 0)
+PY
+
 echo "== check.sh en cada caso, $juntos a la vez (van $SECONDS s)"
 wait
 mal=0

@@ -1,0 +1,32 @@
+{
+  "original": "1dc5ad2ffc57",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In a hardware shop’s application, the “Void sale” button is shown only to managers. A cashier’s account voided a sale with a request to the same address the button uses. What should be changed?",
+      "opciones": [
+        "Change the address to a long random one that a cashier does not know",
+        "Have the server look at the account’s role every time that request arrives",
+        "Take the form out of the HTML as well, so that nothing is left in sight"
+      ],
+      "explicacion": "Have the server look at it. The request arrived with a cashier’s account and nobody asked whether a cashier can void. An address that is hard to guess delays whoever does not have it, but anyone who was once a manager knows it, and it stays in histories and messages. The form was already not shown to them, and the sale was voided anyway. The most common mistake is to improve the hiding place instead of putting the question where the request arrives."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a medical practice, a doctor can write in their patients’ records. To test the cell “reception cannot write in a record”, someone uses a reception account to request record 9999, which does not exist, and gets `404`. What has been tested?",
+      "opciones": [
+        "That reception cannot write: the server rejected the request",
+        "Nothing about that permission: a doctor would also get `404` with 9999",
+        "That they need to sign in, because the server did not recognize the account"
+      ],
+      "explicacion": "Nothing about that permission. The record does not exist, and that reason is enough to reject anyone. The request has to be repeated with a record that exists and that a doctor can write in: there the only difference is the role. The first option sees that there was a rejection and not why. If signing in were missing, the code would be `401`."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A plant nursery’s rules say: “orders are put together by whoever sells; the owner can also delete them”. Nobody wrote down who can export the customer list. What goes in that row of the matrix?",
+      "opciones": [
+        "“No” for everyone, and the nursery is asked who needs it",
+        "“Yes” for the owner, because the owner can already delete orders",
+        "Whatever the application does today, because nobody complained"
+      ],
+      "explicacion": "“No” for everyone until someone decides. The second option seems reasonable, and it may be what the nursery answers. But it is an assumption of yours about another function: deleting orders says nothing about the customers’ data. Copying what the application does turns a possible flaw into a rule. Writing “no” leaves the question in sight; guessing a “yes” covers it up."
+    }
+  }
+}

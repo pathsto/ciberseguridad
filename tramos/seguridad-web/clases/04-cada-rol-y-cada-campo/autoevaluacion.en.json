@@ -1,0 +1,55 @@
+{
+  "original": "39db40d14601",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a health centre, the permissions function looks up the rule by address. The rule for `/turnos` (appointments) says: reception and patients. With `GET`, that address shows the appointments of whoever asks. With `POST`, it blocks a whole day of the schedule, something only reception does. What happens if a patient sends the `POST`?",
+      "opciones": [
+        "It is rejected, because the rule was meant for seeing appointments",
+        "It gets through, because the rule covers the address and does not look at the method",
+        "It gets through only if the page shows them the button for blocking"
+      ],
+      "explicacion": "It gets through. The rule answers what it is asked, and nobody asks it about the method. What someone had in mind when writing it is not in the table. The button plays no part: the request arrives all the same. They are two different functions with the same address, and they need two rules, for example one per method and address or one per function. When putting the matrix together, `GET` and `POST` go in separate rows."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A team tests only the “no” cells of its matrix. One Monday they all come out right, and nobody can use the application: a change broke the reading of the session and every request answers `401`. Which test would have given a warning?",
+      "opciones": [
+        "The “yes” cells: each role doing what it has to be able to do",
+        "More “no” cells, with accounts and addresses that were missing",
+        "The same “no” cells, but accepting `403` and not `401`"
+      ],
+      "explicacion": "The “yes” cells. An application that rejects everything meets every refusal, however many are added. The third option would have failed that Monday, and it also fails every other day with whoever has not signed in, who has to get `401`. It does not say what broke, either. The “yes” cells are the ones that show the application can be used for work."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An accounting firm adds an agent that answers its clients’ questions. The agent queries the application with an account of its own, with the role `contador` (accountant), which sees everything. A client asks it how much another client invoiced, and the agent tells them. Which change goes to the cause?",
+      "opciones": [
+        "Writing in its instructions that it must not talk about other clients",
+        "Moving it to a role `agente` that can read invoices and cannot change them",
+        "Having each query decided with the permission of the client who is asking"
+      ],
+      "explicacion": "Deciding with the permission of whoever is asking. The application did its job: an accountant can see that invoice. The problem is that a client asked the question and it was answered with another account’s permission. The instructions are a request to the agent, not a check, and it may not follow them. A role that only reads prevents changes, which is good, and still reads everyone’s invoices. The question about the item is the same as with a page: whose it is, and who is asking for it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In PostgreSQL, a plant nursery created the roles `ventas` (sales) and `deposito` (warehouse), and only `ventas` has permission to change prices. The web application always connects with the role `web`, which can change every table. Someone from the warehouse signs in to the application and finds an unprotected route that changes prices. Does the database stop them?",
+      "opciones": [
+        "Yes: the role `deposito` has no permission to change prices",
+        "No: what reaches the database is a change requested by `web`, which can",
+        "Yes, unless that person knows the password for `ventas`"
+      ],
+      "explicacion": "It does not stop them. The database decides with the role of the connection, and the connection belongs to `web`. It does not know which person clicked. The roles `ventas` and `deposito` count for whoever connects with them, and nobody does that here. That is why the application has to decide person by person. Giving `web` only what it needs is still useful, because it limits the damage, but it does not tell one person from another."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A school has three roles: family, teacher and management. The route `/alumnos/7` answers with all of a pupil’s data: `nombre` (name), `telefono` (phone), `nota_interna` (internal note) and `beca` (grant). The rules say: a family sees the name and phone of their own children, and changes the phone; each teacher sees their pupils, except for the grant, and writes the internal note; management sees everything about everyone and decides the grant. The name is not changed from the application. The family’s page shows only the name and the phone, and whoever made it says that is enough. Answer them. Then write the matrix by field, separating seeing from changing, and describe four tests: one that has to pass, one about a field, one about someone else’s item and one about something that does not exist yet. What would those four not test?",
+      "respuesta_modelo": "It is not enough: the response brings all four fields, and the page chooses which ones to draw. Anyone who looks at the response sees the internal note and the grant. The server has to build the response with the fields that role can see. Seeing: `nombre` and `telefono`, all three roles; `nota_interna`, teacher and management, because management sees everything; `beca`, management only. Changing: `nombre`, nobody; `telefono`, family; `nota_interna`, teacher; `beca`, management. What no rule gives, such as management changing the phone, stays at “no” and gets asked about. Has to pass: a family changes their child’s phone and the database shows the new one. Field: that family requests `/alumnos/7`, and neither the note nor the grant appears in the response. Someone else’s item: the same family requests another pupil who exists, and gets nothing about them. What does not exist: a column is added, for example `informe_medico` (medical report), and no role sees it or changes it until someone writes it down. They do not test the other cells, nor that a teacher stops seeing a pupil who changed class, nor other routes that show the same data, such as a list or an export.",
+      "explicacion": "What is new is that permission by field also applies to reading. It is easy to miss, because the family’s page looks right: you have to look at the response and not at the screen. The cells that cause the most discussion are the ones no sentence mentions. Management seeing everything does not say that it can change it; writing “no” and asking is different from assuming. In the test about someone else’s item, the other pupil has to exist: otherwise the rejection says nothing about the permission. For what does not exist, a route without a rule works too."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An application denies any route without a rule. Thursday’s log shows that `/cierre` (closing), a route added that day, answered `403` to accounts with all three roles, including management. What can be stated from that?",
+      "opciones": [
+        "That someone tried to get into a sensitive function without permission",
+        "That the route has a mistake in its function and it has to be corrected",
+        "That those accounts were denied; whether it has a rule, and what it says, remains to be seen"
+      ],
+      "explicacion": "Only that they were denied. The most likely thing is that someone forgot to write the rule, and looking at the table answers that in a minute. But there may also be a rule, for example for a role that has no accounts yet. The first option takes a `403` as proof of bad intent: whoever tries out a new function they were told was ready gets it too. The second blames a function that, if the check stops the request first, did not even run."
+    }
+  }
+}
