@@ -1,0 +1,32 @@
+{
+  "original": "78994ee81dd2",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A sewing workshop has 40 orders. Someone builds a new spreadsheet that puts each order together with its customer’s details, and the spreadsheet also has 40 rows. What’s missing to know whether all 40 orders are there?",
+      "opciones": [
+        "Nothing else: there were 40 and 40 came out, so none was lost",
+        "Seeing if any order is repeated: an extra one can cover for a missing one",
+        "Counting the customers: if there are 40 too, each order got its own"
+      ],
+      "explicacion": "You have to see whether any is repeated. An order that found two customers contributes two rows and one that found none contributes nothing: the total stays the same. The first option is the mistake in this reading. The third counts something else: a customer can have several orders, so there don’t need to be 40, and there being 40 doesn’t say what happened to each order. The numbers that help are how many found a customer and how many didn’t."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A doctor’s office has 12 appointments loaded. The INNER JOIN of appointments with patients gives 14 rows, and the LEFT JOIN from appointments, looking for the ones that found no patient, gives zero. What happened?",
+      "opciones": [
+        "Two patients have no appointment, and the join added them at the end",
+        "Two new appointments were loaded between one query and the other",
+        "At least one appointment found more than one patient"
+      ],
+      "explicacion": "Some appointment has more than one arrow. None was left without a patient, so all 12 are there, and the two extra rows are extra pairs. It may be one appointment with three patients or two appointments with two each: the count doesn’t say which. Patients without an appointment don’t appear in an INNER JOIN, so the first explains nothing. The second invents a change nobody mentioned. You start by looking at which appointment `id` is repeated and whether the column used for the join is unique among the patients."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A company joins its vehicles with the garages where they’re kept overnight, by garage code. It wants each vehicle to come out at most once. In which table must the code not repeat?",
+      "opciones": [
+        "In the garages table: there each code has to point to a single row",
+        "In the vehicles table: if a code repeats, the vehicle comes out twice",
+        "In both: if it repeats in either of them, the result is wrong"
+      ],
+      "explicacion": "In the garages table. A vehicle repeats if its code finds two garages. In the vehicles table the code can repeat with no problem: it means several are kept in one garage, and each comes out once. The second option confuses the code with the vehicle. The third forbids something normal. The question that sorts this out is: from the row that must not repeat, how many can it find on the other side?"
+    }
+  }
+}

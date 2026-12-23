@@ -1,0 +1,32 @@
+{
+  "original": "d019d1df7ff4",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A storeroom’s rule says: “alert if it’s night and the door is open, or if the alarm sounds”. It’s three in the afternoon, the door is closed and the alarm is sounding. Is there an alert?",
+      "opciones": [
+        "No: for an alert it has to be night, and it’s three in the afternoon",
+        "Yes: the alarm is enough, because the time is only joined to the door",
+        "It depends on the door: with the alarm sounding, it also has to be open"
+      ],
+      "explicacion": "Yes. As in class 1 of Logic and discrete mathematics, you have to see what each connective joins. The comma separates two reasons: “night and door open” on one side, “alarm” on the other. One is enough. The other two read “night and (door open or alarm)”, which is another rule: under that one, there would never be an alert at three in the afternoon. Today you’ll write conditions to choose rows, and that parenthesis decides which ones are touched."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A function takes a list of people and a name, and returns the phone number of the first one with that name. It was tested with five names from a list where none is repeated, and it always worked. Which list would you try in order to find a fault in it?",
+      "opciones": [
+        "A much longer one, with a hundred people, also with no repeated names",
+        "One with the same five people, but entered in a different order",
+        "One where two different people have the same name and you search for it"
+      ],
+      "explicacion": "The one with two people who share a name. As in class 14 of Problem solving and programming, a useful test looks for a case where the underlying idea is false. Here the hidden idea is that a name points to a single person. The other two lists change the size and the order, but they respect that idea: the function will keep working and you won’t learn anything new."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A cooperative’s script adds the line `cupo=20` at the end of a file. Another one replaces the whole file with one that has only the line `cupo=20`. The power went out and nobody knows whether they got to run. Which one can be run now without looking at the file first?",
+      "opciones": [
+        "The one that replaces: run once or twice, the file ends up the same",
+        "The one that adds: it deletes nothing, and that is always safer",
+        "Either: both write the same line, so they come to the same thing"
+      ],
+      "explicacion": "The one that replaces. As in class 14 of Computer architecture and operating systems, what matters is whether the second run reaches the same state. The one that adds leaves two lines if it had already run. “It deletes nothing” is true, and it can still leave the file wrong. Today you’ll see the same thing with changes to a table."
+    }
+  }
+}

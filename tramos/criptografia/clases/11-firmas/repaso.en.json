@@ -1,0 +1,32 @@
+{
+  "original": "352b328816b7",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A print shop keeps its files and the list with each one’s hash in the same shared folder. Today all the hashes match. What can be stated?",
+      "opciones": [
+        "That nobody has changed a file since the list was made",
+        "That each file matches the list that’s in the folder now",
+        "That the files were saved by someone from the print shop"
+      ],
+      "explicacion": "That they match the list that’s there now, and nothing more. As in class 2 of Introduction to security, a hash compares content. Whoever can change a file in that folder can also recalculate its hash and change the list: no key is needed. That’s why the reference has to be out of their reach. The last option asks for something else: a hash doesn’t say who. Today you’ll see something that anyone can verify and that not just anyone can calculate."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An agent reads a plant nursery’s orders from a spreadsheet of the nursery’s own. Customers fill in the spreadsheet through an open form. How should what each row says be treated?",
+      "opciones": [
+        "As someone else’s text: it was written by someone who can’t give the agent tasks",
+        "As its own text: it’s saved in a file that belongs to the nursery",
+        "As its own text, unless the agent notices a suspicious sentence"
+      ],
+      "explicacion": "As someone else’s text. What counts is who wrote it, not where it ended up being saved: it’s what you saw in class 13 of Introduction to security. The most likely mistake is the second one, because the spreadsheet is the nursery’s. And waiting for the agent to notice the bad sentence isn’t a check: it may not notice it. Today’s question is the next one: if an order can come from someone with permission, how does the agent know that it came from that person."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Every day, a program has to email a sales summary. Today it uses an account that can read, change and delete any of the business’s data. Which change most reduces the damage if someone takes control of the program?",
+      "opciones": [
+        "Asking it in writing to use only the sales data",
+        "Reviewing the summaries it sent every month",
+        "Giving it an account that can only read the sales"
+      ],
+      "explicacion": "Giving it an account that only reads the sales. It’s the least privilege of class 14 of Introduction to security: whoever takes over the program receives the program’s permissions. A written instruction takes none of them away. Reviewing every month is good for finding out afterwards. Today the same idea comes back with keys: what someone can do depends on which key they have at hand."
+    }
+  }
+}
