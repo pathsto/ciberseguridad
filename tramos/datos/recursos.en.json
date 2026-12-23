@@ -1,5 +1,5 @@
 {
-  "original": "ac01ce5251a7",
+  "original": "abbd74a9c1d7",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -204,6 +204,14 @@
     "pg-sesion": {
       "titulo": "PostgreSQL 17, §9.27: System Information Functions",
       "por_que": "Class 15. Read: current_user and session_user, with their note. Inside a SECURITY DEFINER function, current_user is the function’s owner: to know which role connected, store session_user."
+    },
+    "pg-alter-table": {
+      "titulo": "PostgreSQL 17: ALTER TABLE",
+      "por_que": "Class 15. Read: “DISABLE/ENABLE TRIGGER”. A disabled trigger still exists and isn’t executed: the table’s owner can change data without it being recorded."
+    },
+    "pg-secuencias": {
+      "titulo": "PostgreSQL 17, §9.17: Sequence Manipulation Functions",
+      "por_que": "Class 15. Read: nextval and its caution. The number used by a transaction that was undone isn’t used again: a gap in the numbering doesn’t prove a deletion."
     },
     "pg-logs": {
       "titulo": "PostgreSQL 17, §19.8: Error Reporting and Logging",

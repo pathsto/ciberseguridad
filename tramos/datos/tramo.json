@@ -107,7 +107,8 @@
     {
       "numero": 15,
       "titulo": "Registros de auditoría: quién cambió qué",
-      "practica": "Leer el ejemplo 41.4 de la documentación de PostgreSQL y «Event attributes» en la Logging Cheat Sheet de OWASP, los dos en inglés. En la máquina virtual propia, leer y crear el trigger y la función que da la clase, que registran cada cambio de una tabla: cuándo, qué rol, qué fila, el valor anterior y el nuevo, sin copiar datos sensibles. Comprobar que los roles de la aplicación y del agente no pueden modificar ese registro. Reconstruir el valor anterior de una fila y compararlo con una copia previa. Anotar qué no queda registrado: las lecturas, los intentos que terminan en ROLLBACK, lo que el dueño de la tabla le haga al propio registro y qué persona estaba detrás de un rol compartido. Sin la máquina virtual, la reconstrucción se hace con un registro guardado."
+      "practica": "Leer el ejemplo 41.4 de la documentación de PostgreSQL y «Event attributes» en la Logging Cheat Sheet de OWASP, los dos en inglés. En la máquina virtual propia, leer y crear el trigger y la función que da la clase, que registran cada cambio de una tabla: cuándo, qué rol, qué fila, el valor anterior y el nuevo, sin copiar datos sensibles. Comprobar que los roles de la aplicación y del agente no pueden modificar ese registro. Reconstruir el valor anterior de una fila y compararlo con una copia previa. Anotar qué no queda registrado: las lecturas, los intentos que terminan en ROLLBACK, lo que el dueño de la tabla le haga al propio registro y qué persona estaba detrás de un rol compartido. Sin la máquina virtual, la reconstrucción se hace con un registro guardado.",
+      "carpeta": "15-registros-de-auditoria"
     },
     {
       "numero": 16,

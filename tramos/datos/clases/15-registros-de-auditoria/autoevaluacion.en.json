@@ -1,0 +1,56 @@
+{
+  "original": "ba40c801f03f",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An aquarium records the temperature changes of its tanks with a trigger. An employee opens a transaction with `BEGIN`, raises tank 2 from 24 to 29, sees that it was a mistake and ends with `ROLLBACK`. Then they lower tank 5 from 26 to 25, and that one stays. What is in the log?",
+      "opciones": [
+        "Two entries: the one for tank 2, marked as undone, and the one for tank 5",
+        "A single entry, the one for tank 5, perhaps with a skipped number before it",
+        "Three entries: tank 2 from 24 to 29, tank 2 from 29 to 24 and tank 5 from 26 to 25"
+      ],
+      "explicacion": "A single one. `ROLLBACK` undoes the whole transaction, and the entry was part of it. If the numbers come from a counter, as in the practice, the one for the undone entry isn’t used again and you see a gap. The first option imagines a mark that nobody writes. The third treats the `ROLLBACK` as one more change, back again. If it matters to know what was attempted, it has to be recorded somewhere else."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A reception desk wants to prove that the role `turnos` can’t delete the log. Whoever administers the database has four ways of doing it at hand. Which one proves what they want to know?",
+      "opciones": [
+        "Coming in as superuser and trying to delete a test row",
+        "Coming in as `turnos` and trying to delete from the appointments table",
+        "Coming in as `turnos`, trying to delete from the log and reading the error",
+        "Coming in as `turnos`, counting the rows in the log and seeing that they’re all there"
+      ],
+      "explicacion": "The role that matters, on the table that matters, and reading why it fails: it has to say there is no permission. An error over a misspelled name would prove nothing. The superuser isn’t subject to permissions: its being able to delete says nothing about `turnos`. Deleting from the appointments table tests another permission. All the rows being there today says that nobody deleted them, not that it can’t be done."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a climbing gym, a trigger stores the whole new row in the log, with all its columns, as a single text. They are going to add the column `grupo_sanguineo` (blood type) to the members table. In the log, which six people read, what is the best choice?",
+      "opciones": [
+        "Record column by column and, for that one, only whether it changed or not",
+        "Leave it like that: an audit log has to store everything",
+        "Remove the trigger: with health data you can’t keep a log"
+      ],
+      "explicacion": "Choose what gets copied. It’s health data, and OWASP recommends not storing it like that in a log. With a yes or a no you know who touched it and when, and the value stays in a single place. The second option duplicates the data in a table that more people read. The third throws away the whole control over one column. Copying the whole row has another risk too: the next sensitive column gets in on its own, without anyone deciding it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a print shop, a copy from Monday says that job 30 was on matte paper. Today the table says matte. The log, which only the owner can touch, has two entries from Tuesday: from matte to glossy, with the role `ventas`, and from glossy to matte, with the role `taller`. Someone says the log contradicts the copy. What do you answer?",
+      "opciones": [
+        "That they’re right: if the copy and the table match, those two entries shouldn’t be there",
+        "That it doesn’t: the copy and the table are two moments, and the log tells what was in between",
+        "That you can’t know which of the three is right until you have another copy, from Tuesday"
+      ],
+      "explicacion": "There is no contradiction. The chain goes from matte to glossy and back to matte: it starts like the copy and ends like the table. Comparing two snapshots only shows differences between the ends. What someone changed and another person corrected can be seen in the log. Another copy from Tuesday might help, but it isn’t needed to see that the three pieces fit. The job may have been printed in glossy in the meantime: that has to be found out."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A planetarium stores the times of its shows. A trigger records the changes with a `SECURITY DEFINER` function that stores `session_user`. The box office and the web page come in as the same role, `ventas`, which has no permissions on the log. The director sometimes comes in as `propietario`, owner of all the tables. For show 12, Friday’s copy says 18:00 and today’s table, 21:00. The log has two entries for that show: entry 40, `ventas`, from 18:00 to 19:00, and entry 47, `ventas`, from 20:00 to 21:00. The director asks: “Who moved it to 21:00?”. Answer what you can state, what you can’t, what explains the part that doesn’t fit and what you would change for next time.",
+      "respuesta_modelo": "I can state that the copy and the first entry agree on 18:00, that `ventas` moved it to 19:00 and that `ventas` moved it from 20:00 to 21:00, which is today’s value. I can’t say which person it was, or even whether it was the box office or the web page, because both come in as `ventas`. Something is missing between 40 and 47: one left it at 19:00 and the other found it at 20:00. `ventas` can’t switch the trigger off or touch the log, so what is missing was done by someone with `propietario` or the superuser: they changed the time without it being recorded, or touched the log. I don’t know who, or at exactly what time, or why; it may have been a fix in good faith. Numbers 41 to 46 being missing adds nothing, because they may belong to other shows. For next time: one role for the box office and another for the page, the page recording which person logged in, the director working with an ordinary role and not with `propietario`, and a copy of the log where `propietario` can’t reach. I would change my mind if I saw that `ventas` has some permission on the log: then the two entries would be in doubt too.",
+      "explicacion": "There are two questions mixed together. Who left 21:00 has an answer down to the role, and no further. What doesn’t fit is something else, and `ventas` didn’t do it. A common mistake is to answer “ventas” and move on, because the last value matches today. Another is to accuse the director: that only `propietario` and the superuser can do it shortens the list, it doesn’t close it. To find out who used that account you have to look outside the table."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A candle factory wants to see each change in the log with the name of the person responsible for the account. The table `responsables` has two rows for `turno_noche` and none for `robot`. They do an INNER JOIN of `cambios` with `responsables` by account. What happens to the result?",
+      "opciones": [
+        "The changes by `turno_noche` come out twice and those by `robot` don’t come out",
+        "The changes by `robot` come out with no name and the rest, once each",
+        "They all come out once, and `turno_noche` gets the first person responsible"
+      ],
+      "explicacion": "Some repeat and others are lost, as in class 4 of this stage: each pair is a row. In an audit it’s serious, because the changes made by the account you know least about disappear without warning. The second option describes a LEFT JOIN as far as `robot` goes, and forgets the repetition. The third believes that the database picks one. The log may be flawless and the query that shows it may hide changes. And seeing two names doesn’t say which of the two it was."
+    }
+  }
+}

@@ -115,19 +115,6 @@ debe_ver 'MAL   anota un alta'
 duena 'ALTER TABLE arboles ENABLE TRIGGER anotar_cambio'
 bash check.sh > /dev/null || fallar 'no volvió a aprobar'
 
-# Parte 1 de la práctica: el ejemplo 41.4, tal como está, falla si a la tabla le agregan una columna.
-if bash base.sh consulta postgres postgres "BEGIN;
-    CREATE TABLE emp (empname text NOT NULL, salary integer);
-    CREATE TABLE emp_audit (operation char(1) NOT NULL, stamp timestamp NOT NULL, userid text NOT NULL, empname text NOT NULL, salary integer);
-    CREATE FUNCTION process_emp_audit() RETURNS trigger AS \$\$ BEGIN
-        INSERT INTO emp_audit SELECT 'U', now(), current_user, NEW.*; RETURN NULL; END; \$\$ LANGUAGE plpgsql;
-    INSERT INTO emp VALUES ('Prueba', 5000);
-    CREATE TRIGGER emp_audit AFTER UPDATE ON emp FOR EACH ROW EXECUTE FUNCTION process_emp_audit();
-    UPDATE emp SET salary = 6000;
-    ALTER TABLE emp ADD COLUMN documento text;
-    UPDATE emp SET salary = 7000" > salida.txt 2>&1; then fallar 'el ejemplo 41.4 aceptó una columna más'; fi
-tiene salida.txt 'INSERT has more expressions than target columns'
-
 # Varias rondas al azar, resueltas por otro camino: con consultas.
 respuesta() { sed -i "s/^$1=.*/$1=$2/" trabajo/ronda/respuestas.txt; }
 for vuelta in 1 2 3 4 5 6; do
@@ -153,6 +140,21 @@ done
 echo '----- una ronda'
 for f in copia.csv arboles.csv cambios.csv reclamo.txt; do echo "## $f"; cat "trabajo/ronda/$f"; done
 echo '----- fin'
+
+# Parte 1 de la práctica: el ejemplo 41.4, tal como está, cuando a la tabla le agregan una columna.
+# Cada orden va en su conexión: en una que ya usó la función, PostgreSQL puede seguir con el plan viejo.
+emp() { bash base.sh consulta postgres postgres "$1" 2>&1; }
+emp "CREATE TABLE emp (empname text NOT NULL, salary integer);
+    CREATE TABLE emp_audit (operation char(1) NOT NULL, stamp timestamp NOT NULL, userid text NOT NULL, empname text NOT NULL, salary integer);
+    CREATE FUNCTION process_emp_audit() RETURNS trigger AS \$\$ BEGIN
+        INSERT INTO emp_audit SELECT 'U', now(), current_user, NEW.*; RETURN NULL; END; \$\$ LANGUAGE plpgsql;
+    INSERT INTO emp VALUES ('Prueba', 5000);
+    CREATE TRIGGER emp_audit AFTER UPDATE ON emp FOR EACH ROW EXECUTE FUNCTION process_emp_audit()"
+emp 'UPDATE emp SET salary = 6000'
+[[ $(emp 'SELECT operation, salary FROM emp_audit') == 'U|6000' ]] || fallar 'el ejemplo 41.4 tenía que guardar solo el valor nuevo'
+emp 'ALTER TABLE emp ADD COLUMN documento text'
+if emp 'UPDATE emp SET salary = 7000' > salida.txt; then emp 'SELECT * FROM emp_audit'; fallar 'el ejemplo 41.4 aceptó una columna más'; fi
+tiene salida.txt 'INSERT has more expressions than target columns'
 
 if [[ ! -d guardado/ronda ]]; then echo 'SIN GUARDADO'; exit 0; fi
 # La ronda guardada, con la solución de la clase.
