@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una escuela de manejo registra dónde está cada auto justo antes de una clase, para avisarle a quien espera si se demora. Lo guarda un año. ¿Qué pasa con ese plazo?",
+      "opciones": [
+        "Queda en un año, por si alguien se queja más adelante",
+        "Baja a un mes, que es un plazo más razonable",
+        "Se borra ese día: después de la clase no sirve para avisar"
+      ],
+      "correcta": 2,
+      "explicacion": "Se borra cuando empieza la clase, o ese mismo día: el aviso ya se dio y el dato no hace nada más. «Por las dudas» no es un propósito. Una estadística de demoras podría ser útil, pero es otro propósito: se escribe aparte, y tampoco necesita el lugar de cada auto. El error más probable es achicar el año a un mes sin preguntarse para qué."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una quesería copiaron una receta, que ocupa una hoja. Para que no vuelva a pasar, la impresora avisa cuando alguien imprime más de 100 hojas y guarda qué imprimió. ¿Sirve? ¿Qué cambiarías?",
+      "respuesta_modelo": "No sirve. La receta es una sola hoja, así que nunca llega a 100, y en cambio guarda trabajos largos que no importan. Dejaría la receta abierta solo para quienes la usan y pondría un aviso cuando se imprime ese documento, con la fecha y la cuenta, sin copia de nada más.",
+      "explicacion": "No sirve: la receta ocupa una hoja y el aviso salta a las 100. Además guarda documentos que no tienen nada que ver. Conviene mirar la receta y no a la gente: quién puede abrirla, y un aviso cuando se imprime ese documento. El error más probable es bajar el número a una hoja: ahí avisaría por todo y guardaría todo."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una inmobiliaria, varias personas pierden tiempo porque se les llena la pantalla de avisos de un sitio de apuestas. Nadie quiere entrar ahí. ¿Qué medida logra que no aparezca más y mira menos?",
+      "opciones": [
+        "Contar cuántas visitas hay por día, sin nombres",
+        "Bloquear ese sitio para todos, sin anotar nada",
+        "Anotar qué personas entran, y borrarlo cada semana"
+      ],
+      "correcta": 1,
+      "explicacion": "Bloquear ese sitio para todos, sin anotar nada. Impide el problema y no registra a nadie. Contar visitas sin nombres mira poco, pero el sitio sigue apareciendo. Anotar quién entra invade más y tampoco lo frena. Pedir menos no alcanza: la medida también tiene que servir."
+    }
+  ]
+}

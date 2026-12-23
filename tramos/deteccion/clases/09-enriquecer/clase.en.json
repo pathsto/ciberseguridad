@@ -1,0 +1,84 @@
+{
+  "original": "6c6e2c14f50a",
+  "titulo": "Enriching: adding context without adding mistakes",
+  "objetivos": [
+    "Choose, for an alert, the row in each paper that held at the time of the event.",
+    "Correct a query that enriches alerts, without losing or repeating any, and with the source and date of each value.",
+    "Tell an indicator in force from an expired or shared one, and say what can be written in each case.",
+    "Decide whether a planned change explains an alert by comparing machine, time, account and action.",
+    "Decide what is not looked up on an external site and name what the question would reveal."
+  ],
+  "saber_antes": [
+    "Join two tables with `LEFT JOIN` and say how many rows are expected, as in class 4 of Data and databases.",
+    "Predict what an SQL condition does with a `NULL`, as in class 3 of Data and databases.",
+    "Use address leases (DHCP) to say which machine had an address at a certain time, as in class 9 of Network security and monitoring.",
+    "Open a terminal, move between folders and edit a text file. You don’t need to have done another class in this stage: the idea of joining by dates is recalled here, and the lab comes with everything loaded."
+  ],
+  "entender": [
+    "Why today’s value can make an alert look normal when it wasn’t.",
+    "Why a flagged address and a planned change are leads, and not an answer.",
+    "Why “no data” isn’t the same as “unimportant”.",
+    "What an organization’s question reveals about it when it’s asked outside."
+  ],
+  "construir": {
+    "que": "An SQL query that adds to each of twelve alerts the machine’s owner and importance, the account’s role, the planned change and whether the address is flagged, with the source and date of each value.",
+    "comprobar": "`check.sh` compares your query with the class’s alerts and with another 40 made-up databases: twelve go in and twelve come out, each value has a source and a date, and no trap changes an answer. Then replace the inventory’s dates with `i.hasta IS NULL`: twelve still come out, and AL-06 ends up with the wrong owner."
+  },
+  "bibliografia": {
+    "indicadores-rfc": {
+      "para_que": "In English. §§3.2.7 and 5.2 are the reading for part 1 of the practice: why an indicator expires and why it can point to something legitimate."
+    },
+    "nist-incidentes": {
+      "para_que": "In English, DE.AE-07. It recommends adding contextual information, such as the inventory of machines, to the analysis of events."
+    },
+    "nist-amenazas": {
+      "para_que": "In English, table 3-2. What can be inferred about an organization by looking at a set of network indicators."
+    },
+    "vt-funciona": {
+      "para_que": "In English. What a public service that analyses files and links shares, and with whom."
+    },
+    "dns-privacidad": {
+      "para_que": "In English, §4.1. Why a piece of data can be public and the lookup that asks for it, not."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three quick closes (8 min)",
+      "texto": "Fictional case. The Biblioteca Rodante Amancay lends books from a bus. Irene Paz, Tomás Luna and Rocío Vera work there. On Friday, Irene closes three of the week’s alerts. The first: on Tuesday, Tomás’s account signed in to `puesto-2`, which is unusual. Irene writes: “According to the inventory, `puesto-2` is Tomás’s. Normal.” The second: on Tuesday at 21:30, her own account deleted many files on `archivos`. She writes: “I had a job planned on `catalogo` from 21:00 to 22:00. That’s it.” The third: `tablet-1` connected to a new address. She writes: “It’s not in the inventory, so it isn’t important.” Which of the three do you agree with closing? For each one, what piece of data would you ask her for, and what would it have to say for you to change your mind? Answer without looking anything up. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (6 min)"
+    },
+    "lectura": {
+      "titulo": "Context has a source and a date too"
+    },
+    "chequeo-1": {
+      "titulo": "Which value do you add? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "A match is not an explanation yet"
+    },
+    "chequeo-2": {
+      "titulo": "Expired, shared or about another machine (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Asking outside tells something too"
+    },
+    "chequeo-3": {
+      "titulo": "Who finds out? (5 min)"
+    },
+    "practica": {
+      "titulo": "Twelve alerts from Amancay"
+    },
+    "error": {
+      "titulo": "The report on the twelve alerts (18 min)",
+      "pista": "In each statement, separate what the paper says from what was added. Look also at the columns the query doesn’t compare."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your context and your answer, revised (20 min)"
+    }
+  }
+}

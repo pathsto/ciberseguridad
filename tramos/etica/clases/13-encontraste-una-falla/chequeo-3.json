@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una regla publica todo a los 90 días del aviso, o a los 7 de la primera señal de uso, lo que llegue antes. El aviso fue el día 0 y la primera señal, el día 86. ¿Qué día publica?",
+      "opciones": [
+        "El día 86",
+        "El día 90",
+        "El día 93"
+      ],
+      "correcta": 1,
+      "explicacion": "El día 90. La señal daría 86 + 7 = 93, pero los 90 días llegan antes. El 93 es el error más común: aplicar los 7 días porque hubo una señal, sin comparar las dos fechas. El 86 publica en el momento, y la regla no dice eso."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "abierta",
+      "enunciado": "El fabricante de un programa pide 30 días más. Nombrá dos datos que te inclinarían a aceptar y dos que te inclinarían a no hacerlo.",
+      "respuesta_modelo": "A aceptar: explica qué falta y muestra avances; nadie está usando la falla. A no aceptar: es el tercer pedido sin explicación; alguien ya la usa y quienes la sufren podrían protegerse hoy.",
+      "explicacion": "Sirven otros si son hechos que se pueden mirar: cuánto contestó hasta ahora, qué daño puede causar, si hay una medida. «Me cayó bien» o «es una empresa grande» no dicen si avanza. Si aceptás, falta algo más: hasta qué día y qué cambiaría tu decisión antes."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Julián entra a la página del gimnasio para ver su cuota y aparece la ficha de otra persona. No estaba buscando nada. ¿Qué hace?",
+      "opciones": [
+        "Vuelve a entrar para saber si fue una casualidad",
+        "Guarda la ficha, así el gimnasio puede creerle",
+        "Cierra, anota hora y página, y avisa al gimnasio"
+      ],
+      "correcta": 2,
+      "explicacion": "Cierra, anota hora y página, y avisa al gimnasio. Repetirlo sería probar un sistema ajeno sin permiso, y puede mostrarle a otra persona más. Guardar la ficha copia datos que no son suyos. La primera es la más tentadora, porque en una copia propia repetir es lo correcto. Acá lo puede comprobar el gimnasio en su registro."
+    }
+  ]
+}

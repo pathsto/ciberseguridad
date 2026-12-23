@@ -1,0 +1,82 @@
+{
+  "original": "4ae88aee6f9d",
+  "titulo": "Limits: when it stops and how it ends",
+  "objetivos": [
+    "Tell from a script whether a run doesn't end or is long and legitimate.",
+    "Write caps on turns, identical calls, time and cost, and a stop notice that is checked before each action.",
+    "Choose the number of each cap from what legitimate work needs, and write down the reason.",
+    "Give each run a state that comes from the database, with what was done and what is missing.",
+    "Write the message for a person when a run is cut or stopped."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with `while`, `if` and dictionaries, as in Problem solving and programming. Anything that may be new is explained here.",
+    "Open a terminal, move between folders and run a program. Of SQL, it's enough to know that a table has rows.",
+    "It helps, but isn't needed: having done class 2 of this stage, “The loop: the model asks, the program acts”. It's recalled here in one sentence."
+  ],
+  "entender": [
+    "Why the program can't know whether a run will end, and what it can count so as not to let it go on forever.",
+    "Where the number of a cap comes from and what happens if it's too low or too high.",
+    "Why cutting undoes nothing, and what the person has to be told when a run didn't finish."
+  ],
+  "construir": {
+    "que": "A Python program around a fake model that cuts on turns, identical calls, time or cost, stops if someone asks it to, and says what was done and what is missing. It runs on your computer, with no key and no internet.",
+    "comprobar": "Run the five scripts: three have to end up cut and two, completed. Then run the one that says “Done” without having done anything: it can't be listed as completed. If you only test the ones that don't end, a cap of one turn looks perfect."
+  },
+  "bibliografia": {
+    "anthropic-agentes": {
+      "para_que": "In English. “Agents” is the first reading of the practice: stopping conditions, and which risks autonomy brings. It's from 2024."
+    },
+    "owasp-exceso": {
+      "para_que": "In English. “Rate limiting”, measure 9, is the second reading of the practice: thresholds, and what to do when they're exceeded."
+    },
+    "python-monotonic-es": {
+      "para_que": "In Spanish. The same entry as the next one."
+    },
+    "python-monotonic-en": {
+      "para_que": "In English. A clock that doesn't go backwards, to measure how long a run has been going."
+    },
+    "doce-factores-9": {
+      "para_que": "In English. Another counter: errors in a row, which goes back to zero when something works. Useful for comparing which runs it stops and which it doesn't."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Nora's tickets (8 min)",
+      "texto": "Fictional case. At night, Nora asks an assistant: “Find me a ticket to Mendoza for less than 40,000 and book it. Then book the hotel”. In the morning, the assistant is still going. It has made 900 lookups on the same page and hasn't answered anything yet. Is it stuck, or is it doing what it was asked to do? What would you look at to find out? What limits would you have set before going to sleep, and with what number? Then change the ending: the assistant stopped on its own at 3 in the morning and left the message “Error: limit reached”. What doesn't Nora know from that message? What should it say? Answer without looking anything up. Also write down which fact would change your mind. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A loop that doesn't stop on its own (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Stuck or working (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Which number, and where to look (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Choosing, and looking in time (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "How it ends and what you say (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What was left and what is missing (6 min)"
+    },
+    "practica": {
+      "titulo": "Cutting without lying (165 min)"
+    },
+    "error": {
+      "titulo": "The notes for whoever adjusts the caps (18 min)",
+      "pista": "For each note, ask yourself at which moment the program checks and which other cap could act first. Then look for the `correr.py` option that puts it to the test."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (17 min)"
+    }
+  }
+}

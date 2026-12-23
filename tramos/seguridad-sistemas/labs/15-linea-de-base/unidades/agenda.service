@@ -1,0 +1,11 @@
+[Unit]
+Description=Agenda de Calesitas Tornavira
+
+[Service]
+User=agenda
+NoNewPrivileges=yes
+ProtectSystem=strict
+ExecStart=/usr/bin/python3 /opt/tornavira/agenda.py
+
+[Install]
+WantedBy=multi-user.target

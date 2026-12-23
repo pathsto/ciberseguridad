@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un asistente automático le contestó a Ciro: «Cancelé tu clase del martes». Una semana después, Ciro y la escuela discuten si la canceló o no. ¿Qué sirve más para saberlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedirle al asistente que cuente otra vez qué hizo ese día",
+        "Lo que el programa anotó al hacer cada cosa, comparado con la agenda",
+        "La frase guardada tal cual, con la fecha y la hora en que se envió"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo que anotó el programa, comparado con la agenda. El programa es el que cancela o no cancela, y la agenda muestra cómo quedó. El error más probable es el tercero: una frase con fecha y hora prueba que se dijo, y cuándo; no que la clase se haya cancelado. Preguntarle otra vez da una frase más."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El agente de un taller de cerámica puede pagar pedidos de arcilla. Su programa escribe una sola línea por acción, cuando la herramienta ya contestó. Un día la computadora se apaga justo después de que sale un pago. ¿Qué dice el registro al volver a prenderla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el pago se intentó y falló",
+        "Nada sobre ese pago, y el pago pudo haber salido",
+        "Nada sobre ese pago, así que no salió"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada, y el pago pudo salir. La línea se escribe después de que contesta la herramienta, y el programa no llegó a ese punto. El error más probable es el tercero, que toma un silencio por un «no». Con una línea antes de ejecutar habría quedado una decisión sin resultado, y alguien sabría que tiene que mirar la cuenta."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Hasta el domingo, el agente de una feria rechazaba los descuentos. Desde el lunes los ofrece. El registro tiene corrida, paso, hora, herramienta, argumentos y resultado. Alguien sospecha que cambiaron las instrucciones del modelo. ¿Qué campo haría falta para ver en el registro si fueron otras?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuánto tardó cada herramienta",
+        "El motivo de cada resultado",
+        "Una huella de las instrucciones"
+      ],
+      "correcta": 2,
+      "explicacion": "Una huella de las instrucciones, o su versión. Si la del domingo y la del lunes son distintas, las instrucciones cambiaron. Si son iguales, hay que buscar en otro lado, por ejemplo en la versión del modelo. El motivo de un resultado explica qué pasó con una herramienta, no qué leyó el modelo antes de pedirla."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Cargar una reparación{% endblock %}
+{% block cuerpo %}
+  <form method="post">
+    <p><label>Título <input name="titulo" maxlength="80" required></label></p>
+    <p><label>Qué le pasa <textarea name="detalle" maxlength="1000" required></textarea></label></p>
+    <p><button>Cargar</button></p>
+  </form>
+{% endblock %}

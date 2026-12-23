@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Para entrar a su sistema de turnos, una peluquería quiere pedir algo más que la contraseña, de modo que quien la descubra no pueda entrar. Le ofrecen tres maneras. ¿Cuál agrega un factor de otra clase?",
+      "opciones": [
+        "Contestar cuál fue la primera mascota, además de la contraseña",
+        "Enchufar una llave física registrada, además de la contraseña",
+        "Escribir un número secreto de seis cifras, además de la contraseña"
+      ],
+      "correcta": 1,
+      "explicacion": "La llave física: es algo que se tiene. La contraseña, la mascota y el número secreto son cosas que se saben, así que quien consigue una puede conseguir las otras del mismo modo. Como en la clase 5 de Introducción a la seguridad, no se cuentan pasos: se mira de qué clase es cada prueba."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Dos notas vigentes, firmadas por la misma persona, hablan del mismo archivo de fotos. Una dice «se puede copiar para la muestra». La otra, «no se copia nada». Ninguna dice cuál manda. Quien tiene que preparar la muestra necesita las fotos mañana. ¿Qué hace con las fotos?",
+      "opciones": [
+        "Las copia, porque una de las notas lo permite y la muestra es mañana",
+        "Copia la mitad, para respetar en parte lo que dice cada una de las notas",
+        "No las copia todavía y le pide hoy a quien firmó que aclare cuál vale"
+      ],
+      "correcta": 2,
+      "explicacion": "Espera y pregunta. Con dos permisos que se contradicen no hay criterio para elegir uno, y el apuro no lo crea. Copiar la mitad inventa un tercer acuerdo que nadie firmó. En esta clase pasa lo mismo adentro de una política: si dos reglas piden lo contrario, la persona que está trabajando queda sin respuesta."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente de una inmobiliaria contesta consultas y tiene conectada una herramienta que borra avisos. Nadie quiere que borre. En el prompt le escribieron: «No borres avisos». En dos meses no borró ninguno. ¿Alcanza con eso para decir que no puede borrar? ¿Qué cambiarías?",
+      "respuesta_modelo": "No alcanza: muestra que en esos dos meses no borró, no que no pueda. La herramienta sigue conectada y la frase es un pedido. Desconectaría la herramienta de borrar, y lo comprobaría intentándolo en una copia con avisos inventados.",
+      "explicacion": "Lo que limita a un agente está en el programa, como se vio en la clase 13 de Introducción a la seguridad. También sirve decir que borrar tenga que aprobarlo una persona que vea el aviso, aunque sacar lo que no se usa es más firme. En una política vale lo mismo: una regla sobre un agente la cumple alguien que configura, no la frase."
+    }
+  ]
+}
