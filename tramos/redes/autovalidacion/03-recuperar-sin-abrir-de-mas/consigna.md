@@ -127,7 +127,7 @@ notAfter=Jan 10 23:59:59 2027 GMT
 
 ## Qué tenés que hacer
 
-Hay **más de una falla**, y cada una tapa a la siguiente. Además, las reglas de hoy **permiten algo que no está previsto**.
+Hay **más de una falla**, y algunas tapan a otras. Además, las reglas de hoy **permiten algo que no está previsto**.
 
 1. **Las fallas.** De cada una: en qué equipo está, qué dato la muestra y hasta dónde llega el pedido de la `tablet` por su culpa. Decí también qué permiten de más las reglas, con un ejemplo de tráfico que hoy pasa y no debería.
 2. **Las reglas.** Escribí la cadena `forward` entera como tiene que quedar.

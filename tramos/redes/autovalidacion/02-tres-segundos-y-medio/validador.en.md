@@ -1,5 +1,5 @@
 ---
-original: 16690592e6eb
+original: 3cd90976bd53
 ---
 
 Act as the **validator** of a networking exercise. I am going to paste my work, in four parts, and you will tell me, objective by objective, whether it is achieved and which fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
@@ -111,7 +111,7 @@ Do it before validating. Do not show it to me.
 - **Objective 1.** The four gaps have to be exact. For (c), either the range or the first byte and the length is fine. For the segment that was missing, the lines that show it have to be there.
 - **Objective 2.** Compare the five numbers with yours, within 0.01. It is fine if I split them another way, as long as the five can be seen and they add up. The reason for the long wait has to rest on a fact that separates `pases` from the network: a single subtraction from the capture is not enough, because on `boleteria` a lost reply would look the same.
 - **Objective 3.** The classification and the reason have to be right in all six. A correct verdict with a reason that the data does not show is not enough. A “cannot be known” needs another explanation that gives the same capture and what to look at to decide. If a statement holds up and I add a true nuance, that is fine.
-- **Objective 4.** Each fix has to go on the machine that causes the problem and keep it from coming back. Restarting a program that will do the same thing again is not enough. Changing the router, the cables or the network fixes none of this. For IPv6, it is fine for `pases` to serve over IPv6 as well, or for this load to stop trying it, if I say what is lost. The observation has to be different from what is seen today.
+- **Objective 4.** Each fix has to go on the machine that causes the problem and keep it from coming back. Restarting a program that will do the same thing again is not enough. For the notice, the case does not say why nobody is listening: it is enough for a program to end up listening where the notice arrives. Do not ask how it will be kept running. Changing the router, the cables or the network fixes none of this. For IPv6, it is fine for `pases` to serve over IPv6 as well, or for this load to stop trying it, if I say what is lost. The observation has to be different from what is seen today.
 
 **Accept other ways of saying it:** in other words, in another order, in a table or in prose, and with fixes you had not thought of if they do the job. Do not lower an objective because of style, length or rounding.
 

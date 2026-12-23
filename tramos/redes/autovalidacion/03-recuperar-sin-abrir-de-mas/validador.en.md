@@ -1,5 +1,5 @@
 ---
-original: 6055ac5425b3
+original: edaa7b9f49c1
 ---
 
 Act as the **validator** of a networking exercise. I am going to paste my work, in four parts, and you will tell me, objective by objective, whether it is achieved and which fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
@@ -122,7 +122,7 @@ notAfter=Jan 10 23:59:59 2027 GMT
 
 ## What I was asked for
 
-There is **more than one fault**, and each one hides the next. Also, today's rules **allow something that is not intended**.
+There is **more than one fault**, and some hide others. Also, today's rules **allow something that is not intended**.
 
 1. **The faults.** For each one: which machine it is on, which fact shows it, and how far the `tablet`'s request gets because of it. Say too what the rules allow in excess, with an example of traffic that gets through today and should not.
 2. **The rules.** Write the whole `forward` chain as it should end up.

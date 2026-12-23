@@ -1,5 +1,5 @@
 ---
-original: e42cf0cbaa42
+original: cd7969d604b3
 ---
 
 # Challenge 3 · Restore a network service without allowing extra traffic
@@ -131,7 +131,7 @@ notAfter=Jan 10 23:59:59 2027 GMT
 
 ## What you have to do
 
-There is **more than one fault**, and each one hides the next. Also, today's rules **allow something that is not intended**.
+There is **more than one fault**, and some hide others. Also, today's rules **allow something that is not intended**.
 
 1. **The faults.** For each one: which machine it is on, which fact shows it, and how far the `tablet`'s request gets because of it. Say too what the rules allow in excess, with an example of traffic that gets through today and should not.
 2. **The rules.** Write the whole `forward` chain as it should end up.
