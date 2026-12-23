@@ -1,0 +1,89 @@
+{
+  "original": "de45bc92a68a",
+  "titulo": "A table states facts: rows, columns and keys",
+  "objetivos": [
+    "Write which fact each row of a table states, and what it doesn’t say.",
+    "Rule out a proposed key by showing two rows that match in all its columns.",
+    "Predict which rows SQLite rejects with a given key, and check it by counting the ones that got in.",
+    "Justify a key with a rule from the people who use the data, and show a permitted case that would break another one."
+  ],
+  "saber_antes": [
+    "Find a counterexample to an “every” statement, as in class 3 of the Logic and discrete mathematics stage.",
+    "Move between folders and run a command in a terminal, as in the Computer architecture and operating systems stage.",
+    "Open a text file in an editor, change a line and save it. You don’t need to know SQL: the class gives you everything written."
+  ],
+  "entender": [
+    "Why data can rule out a key and never prove it, and who decides then.",
+    "Why a row rejected by the database can be a true fact, and what goes wrong if nobody counts the ones that got in."
+  ],
+  "construir": {
+    "que": "A table with six proposed keys for a loan sheet: which two rows rule out each one, how many rows the database lets in and which rule supports the one you choose.",
+    "comprobar": "Before loading the data, write how many rows will get in with each key. Then add a loan that the rules permit and see whether your key accepts it. If you only check that the load finished with no messages, you may end up with a key that rejects a true loan next week."
+  },
+  "bibliografia": {
+    "watt-relacional": {
+      "para_que": "In English. “Column”, “Domain” and “Records”: the words used in the class. You can skip the formula in “Relation”."
+    },
+    "watt-claves": {
+      "para_que": "In English. “Types of Keys”: candidate, composite and primary keys. Notice how many times it says “assuming”: each key depends on a rule."
+    },
+    "watt-integridad": {
+      "para_que": "In English. “Entity integrity” and “Business Rules”: why a primary key can’t have gaps and where the rules come from."
+    },
+    "sqlite-create": {
+      "para_que": "In English. §3.5: what `PRIMARY KEY` requires and when it rejects a row."
+    },
+    "sqlite-strict": {
+      "para_que": "In English. §§1 and 2: what `STRICT` checks. It looks at each value’s type, not at whether it makes sense."
+    },
+    "sqlite-consola": {
+      "para_que": "In English. The `.bail` option, which is off by default: that’s why the shell carries on after an error."
+    },
+    "sqlite-rarezas": {
+      "para_que": "In English. §5: why a primary key can be left empty in an ordinary SQLite table, and what prevents it."
+    },
+    "swc-select": {
+      "para_que": "In English. A ready-made example database, to look at which tables it has and what each row states."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The same score twice (8 min)",
+      "texto": "Fictional case. In a jam contest, each judge tastes the jars and gives them a score. The sheet has one row per score, with three columns: jar, judge and score. At the end of the afternoon the power went out and someone loaded the last rows again. Now there are two identical rows: jar 14, Inés, 8. And there are two others that say: jar 30, Omar, 8, and jar 30, Omar, 5. How many times did Inés score jar 14? And Omar jar 30? What do you keep in each case, and what would you need to know to decide? If you could ask the sheet for just one thing, so that it rejects the next extra row by itself, what rule would you write for it? Test your rule: would it reject any true score? Answer without looking anything up and explain why. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Each row states a fact (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What it says and what it doesn’t (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Two rows are enough to rule out a key (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Find the pair (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the data can’t prove (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Which rule supports it (5 min)"
+    },
+    "practica": {
+      "titulo": "What distinguishes one loan from another (115 min)"
+    },
+    "error": {
+      "titulo": "The notes on the harvests (18 min)",
+      "pista": "For each note, separate what it observes in the six rows from what it concludes. If it talks about a key, ask yourself two things: which new row the rules permit and that key would reject, and which row they forbid and that key would let in."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

@@ -5,6 +5,10 @@
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
       "por_que": "Class 1. Read: “Fundamental Concepts in the Relational Data Model” up to “Records”. Defines relation, row, column and domain with a small example. The page says CC BY with no version number: it can be adapted with attribution. It gets Codd’s initials wrong; they are E. F."
     },
+    "watt-claves": {
+      "titulo": "Database Design, 2nd edition, ch. 8: The Entity Relationship Data Model",
+      "por_que": "Class 1. Read: “Types of Keys”, up to “Primary key”. Defines candidate, composite and primary keys, and says what you have to assume about the company for each one to hold. The page says CC BY with no version number: it can be adapted with attribution."
+    },
     "watt-integridad": {
       "titulo": "Database Design, 2nd edition, ch. 9: Integrity Rules and Constraints",
       "por_que": "Classes 1 and 8. Read: from “Domain Integrity” to “Business Rules”. Explains why a primary key cannot be NULL, what an orphan row is and how a rule of the organization becomes a constraint. The Microsoft Access part is not needed."
@@ -111,7 +115,7 @@
     },
     "sqlite-create": {
       "titulo": "SQLite: CREATE TABLE",
-      "por_que": "Class 8. Read: §§3.5 to 3.8. Says when a primary key allows NULL, when a CHECK is verified and that it cannot contain a subquery."
+      "por_que": "Classes 1 and 8. Read: §§3.5 to 3.8. Says when a primary key allows NULL, when a CHECK is verified and that it cannot contain a subquery."
     },
     "sqlite-foraneas": {
       "titulo": "SQLite Foreign Key Support",
@@ -119,7 +123,7 @@
     },
     "sqlite-strict": {
       "titulo": "SQLite: STRICT Tables",
-      "por_que": "Class 8. Read: §§1 and 2. Explains why an ordinary INTEGER column accepts text and what STRICT changes. Needs SQLite 3.37 or newer."
+      "por_que": "Classes 1 and 8. Read: §§1 and 2. Explains why an ordinary INTEGER column accepts text and what STRICT changes. Needs SQLite 3.37 or newer."
     },
     "sqlite-pragma": {
       "titulo": "SQLite: PRAGMA Statements",
