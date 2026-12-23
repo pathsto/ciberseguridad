@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "c2-1",
-      "enunciado": "Caso ficticio. Una persona entra a un servidor Linux con una clave de SSH guardada en su computadora. Deja el trabajo y alguien corre `sudo passwd -l` con su cuenta, sin tocar nada más. ¿Puede seguir entrando?",
+      "enunciado": "Caso ficticio. Una persona entra a un servidor con Debian 13, con la configuración de SSH que trae, usando una clave guardada en su computadora. Deja el trabajo y alguien corre `sudo passwd -l` con su cuenta, sin tocar nada más. ¿Puede seguir entrando?",
       "tipo": "opcion",
       "opciones": [
         "No: la clave pide la contraseña de la cuenta para abrir",

@@ -52,6 +52,11 @@ buenas = {
     "bruno con su responsable": BUENA.replace("bruno;-;-", "bruno;Bruno Ledesma;Ayudante hasta mayo"),
     "teo con celdas vacías": BUENA.replace("falta;-;-", "falta;;"),
     "filas propias": BUENA + "sistema;Yo;Vienen con Debian;bien;-;-;antes.txt\nmarcos;Yo;Mi cuenta;bien;usable;no vence;-\n",
+    "la de la solución": BUENA.replace("passwd -S: P\n", "`passwd -S`: `P`; `chage -l`: `never`\n")
+        .replace("turnos;Irupé Sosa;Corre el servicio;bien;bloqueada;no vence;passwd -S: L",
+                 "turnos;Irupé Sosa;Corre el servicio;bien;bloqueada;no vence;`passwd -S`: `L`; shell `nologin`, sin clave")
+        .replace("passwd -S: L, con clave", "`passwd -S`: `L`; tiene `authorized_keys`"),
+    "punto y coma al final": BUENA.replace("passwd -S: P\n", "passwd -S: P;\n"),
     "de Windows": "\ufeff" + BUENA.replace("\n", "\r\n"),
 }
 for nombre, tabla in buenas.items():
@@ -69,6 +74,7 @@ malas = {
     "turnos sin motivo": (BUENA.replace("Corre el servicio", "-"), "turnos, motivo"),
     "irupe sin responsable escrito": (BUENA.replace("irupe;Irupé Sosa", "irupe;-"), "irupe, responsable"),
     "sin prueba": (BUENA.replace("passwd -S: P", ""), "irupe, prueba"),
+    "prueba con solo separadores": (BUENA.replace("passwd -S: P", ";"), "irupe, prueba"),
     "valor desconocido": (BUENA.replace("sobra;usable", "sobra;abierta"), "no es uno de los valores"),
     "repetida": (BUENA + lineas[1], "más de una vez"),
     "falta turnos": (BUENA.replace(lineas[4], ""), "turnos: está en la lista"),

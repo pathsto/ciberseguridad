@@ -20,6 +20,7 @@ Compará criterios, no palabras. Las salidas son de una corrida en Debian 13; en
 
 El responsable de `bruno` puede quedar como figura en la lista: su motivo venció, y por eso sobra igual. También va un renglón para las cuentas del sistema y otro para la tuya; el verificador no los compara.
 
+- **`turnos` va `bien` aunque no esté vencida:** R34 pediría además vencerla. La tabla describe lo que hay: tiene responsable y motivo.
 - **Los dos sentidos:** `teo` está solo en la lista y `nahuel`, solo en el equipo. Con un filtro desde 1000 se perdían `turnos` y `etiquetas`.
 - **Por cuál puede entrar quien no debe:** `nahuel`. Alguien le bloqueó la contraseña y dio la baja por hecha, pero la cuenta no venció y tiene una clave. Quien tenga la parte privada puede entrar.
 - **Cuál se ve abierta y está cerrada:** `bruno`. `passwd -S` muestra `P`, y la cuenta venció el 1 de junio, el día siguiente al último que trabajó.

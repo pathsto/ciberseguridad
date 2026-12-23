@@ -17,7 +17,7 @@ No abras las salidas guardadas antes de escribir tu predicción.
 
 ## 1. Leer y preparar (30 min)
 
-1. Leé [§8.4.4 de El manual del Administrador de Debian](https://debian-handbook.info/browse/es-ES/stable/sect.user-group-databases.html), «Desactivación de una cuenta». Anotá qué frase dice que `passwd -l` no alcanza y qué hay que agregar. En el texto falta un espacio: donde dice `chage -E 1usuario` va `chage -E 1 usuario`.
+1. Leé [§8.4.4 de El manual del Administrador de Debian](https://debian-handbook.info/browse/es-ES/stable/sect.user-group-databases.html), «Desactivación de una cuenta». Anotá qué frase dice que `passwd -l` no alcanza y qué hay que agregar. En el texto falta un espacio: donde dice `chage -E 1usuario` va `chage -E 1 usuario`. El manual cuenta también el cambio de shell como una forma de desactivar la cuenta. Compará esa frase con lo que viste en la lectura 2.
 2. Leé [§6.2 de la guía de ANSSI](https://messervices.cyber.gouv.fr/documents-guides/linux_configuration-en-v2.pdf), «Accounts», páginas 34 a 36, en inglés. Copiá con tus palabras las recomendaciones R30, R34 y R35. ¿Qué comando propone la guía para bloquear una cuenta, y qué hace cada una de sus dos opciones?
 3. Si tenés máquina virtual, sacale una snapshot (una copia de su estado, para volver atrás). Después instalá lo que falta:
 
@@ -187,7 +187,7 @@ Con salidas guardadas: **salida D**.
 
 ## Salidas guardadas
 
-Son de una corrida de este laboratorio en un Debian 13 descartable. No las abras antes de escribir tus predicciones. Las contraseñas se escribieron con un script, así que no aparecen los pedidos. Los comandos están como los escribe la práctica y los espacios de `chage`, acortados.
+Son de una corrida de este laboratorio en un contenedor descartable de Debian 13. Ahí no se probaron `systemctl`, la segunda consola con Alt+F2 ni la descarga con `wget`. No las abras antes de escribir tus predicciones. Las contraseñas se escribieron con un script, así que no aparecen los pedidos. Los comandos están como los escribe la práctica y los espacios de `chage`, acortados.
 
 **Salida A.** Las cuatro filas.
 

@@ -6,7 +6,7 @@ Las equivocadas son la **3**, la **4** y la **7**.
 
 **3. El vencimiento se mira al entrar.** Quien ya entró sigue adentro. **Evidencia y prueba mínima:** abrir una sesión, vencer la cuenta desde otra terminal y escribir `id -un` en la primera: contesta. Es lo que pasó en la parte 3 de la práctica. **Qué hacía falta:** además de vencer, terminar los procesos con `sudo pkill -KILL -u nombre`.
 
-**4. Esa fecha es el primer día cerrado, no el último abierto.** Con la del viernes 12, la persona no puede entrar el viernes. **Evidencia:** `chage(1)` la define como la fecha en que la cuenta ya no se puede usar. **Prueba mínima:** ponerle a la cuenta de prueba la fecha de hoy e intentar entrar: no deja. Con la de mañana, deja. **Qué hacía falta:** poner la del sábado 13.
+**4. Esa fecha es el primer día cerrado, no el último abierto.** Con la del viernes 12, la persona no puede entrar el viernes. **Evidencia:** `chage(1)` la define como la fecha en que la cuenta ya no se puede usar. **Prueba mínima:** ponerle a la cuenta de prueba la fecha de hoy e intentar entrar: no deja. Con la de mañana, deja. Hacelo antes de las 21 si estás en la Argentina: la fecha se cuenta en UTC. **Qué hacía falta:** poner la del sábado 13.
 
 **7. El número se puede volver a usar.** Los archivos guardan el UID. Si la cuenta nueva recibe el que quedó libre, es la dueña. **Evidencia y prueba mínima:** la parte 4 de la práctica: después de borrar `prueba` y crear `teo`, `ls -l` muestra a `teo` como dueño de `notas.txt`. **Qué hacía falta:** decidir qué pasa con cada archivo antes de borrar.
 

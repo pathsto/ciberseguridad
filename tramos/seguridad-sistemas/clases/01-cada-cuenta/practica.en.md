@@ -1,5 +1,5 @@
 ---
-original: 8c9b09d50c5f
+original: b651efc7c230
 ---
 # The nursery, account by account
 
@@ -20,7 +20,7 @@ Don't open the saved output before writing your prediction.
 
 ## 1. Read and prepare (30 min)
 
-1. Read [§8.4.4 of The Debian Administrator's Handbook](https://debian-handbook.info/browse/en-US/stable/sect.user-group-databases.html), “Disabling an Account”. Note which sentence says `passwd -l` isn't enough and what has to be added. The text is missing a space: where it says `chage -E 1user`, it should be `chage -E 1 user`.
+1. Read [§8.4.4 of The Debian Administrator's Handbook](https://debian-handbook.info/browse/en-US/stable/sect.user-group-databases.html), “Disabling an Account”. Note which sentence says `passwd -l` isn't enough and what has to be added. The text is missing a space: where it says `chage -E 1user`, it should be `chage -E 1 user`. The handbook also counts changing the shell as a way of disabling the account. Compare that sentence with what you saw in reading 2.
 2. Read [§6.2 of the ANSSI guide](https://messervices.cyber.gouv.fr/documents-guides/linux_configuration-en-v2.pdf), “Accounts”, pages 34 to 36. Write recommendations R30, R34 and R35 in your own words. Which command does the guide suggest for locking an account, and what does each of its two options do?
 3. If you have a virtual machine, take a snapshot (a copy of its state, to go back to). Then install what's missing:
 
@@ -194,7 +194,7 @@ With saved output: **output D**.
 
 ## Saved output
 
-It's from a run of this lab on a throwaway Debian 13. Don't open it before writing your predictions. The passwords were typed by a script, so the prompts don't show. The commands are as the practice writes them, and the spaces in `chage` are shortened.
+It's from a run of this lab in a throwaway Debian 13 container. `systemctl`, the second console with Alt+F2 and the `wget` download weren't tested there. Don't open it before writing your predictions. The passwords were typed by a script, so the prompts don't show. The commands are as the practice writes them, and the spaces in `chage` are shortened.
 
 **Output A.** The four rows.
 

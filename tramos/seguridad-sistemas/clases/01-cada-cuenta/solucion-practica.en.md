@@ -1,5 +1,5 @@
 ---
-original: 7316096244ae
+original: 778c0e5554a2
 ---
 # Reference solution: the nursery, account by account
 
@@ -23,6 +23,7 @@ Compare criteria, not words. The output is from a run on Debian 13; on your mach
 
 The person responsible for `bruno` can stay as it appears on the list: the reason has run out, and that's why it's extra all the same. There's also a line for the system accounts and another for your own; the checker doesn't compare them.
 
+- **`turnos` is `ok` even though it isn't expired:** R34 would also ask for it to be expired. The table describes what's there: it has a person responsible and a reason.
 - **The two directions:** `teo` is only on the list and `nahuel`, only on the machine. A filter from 1000 up would have missed `turnos` and `etiquetas`.
 - **Which one someone who shouldn't can get in with:** `nahuel`. Someone locked the password and took the removal as done, but the account didn't expire and has a key. Whoever holds the private part can get in.
 - **Which looks open and is closed:** `bruno`. `passwd -S` shows `P`, and the account expired on 1 June, the day after the last one worked.

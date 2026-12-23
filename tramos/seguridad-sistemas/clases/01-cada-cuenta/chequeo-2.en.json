@@ -1,8 +1,8 @@
 {
-  "original": "fc58e08f67e0",
+  "original": "b6cae3e89a06",
   "preguntas": {
     "c2-1": {
-      "enunciado": "Fictional case. Someone gets into a Linux server with an SSH key stored on their computer. They leave the job and someone runs `sudo passwd -l` on their account, touching nothing else. Can they still get in?",
+      "enunciado": "Fictional case. Someone gets into a server running Debian 13, with the SSH configuration it comes with, using a key stored on their computer. They leave the job and someone runs `sudo passwd -l` on their account, touching nothing else. Can they still get in?",
       "opciones": [
         "No: the key asks for the account's password to open",
         "No: that command closes the whole account",

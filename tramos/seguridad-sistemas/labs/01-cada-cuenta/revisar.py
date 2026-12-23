@@ -50,7 +50,9 @@ def leer(ruta):
 def filas_csv(ruta, columnas):
     filas = []
     for numero, linea in enumerate(leer(ruta), 1):
-        partes = [p.strip() for p in linea.split(";")]
+        # La última columna es texto libre: puede llevar punto y coma adentro.
+        partes = [p.strip() for p in linea.split(";", len(columnas) - 1)]
+        partes[-1] = partes[-1].strip("; ")
         if simple(partes[0]) == "cuenta":
             continue
         if len(partes) != len(columnas):

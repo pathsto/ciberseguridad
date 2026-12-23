@@ -1,5 +1,5 @@
 ---
-original: 98199e8d5105
+original: b432e2a4ce1a
 ---
 # Two states, two commands
 
@@ -47,6 +47,6 @@ Setting the date on the day the account is created works for someone with a know
 
 ## What looks closed and isn't
 
-Service accounts usually have `/usr/sbin/nologin` as their shell, which shows a message and ends. Using it is right: a service doesn't need a terminal. But the shell is what opens **after** getting in. In this class's test, the SSH server accepted the sign-in of an account with `nologin` and a key, and kept its connection open. The only thing it didn't give it was a terminal. And SSH can do other things without a terminal, such as passing connections on to other machines.
+Service accounts usually have `/usr/sbin/nologin` as their shell, which shows a message and ends. Using it is right: a service doesn't need a terminal. But the shell is what opens **after** getting in. In this class's test, the SSH server accepted the sign-in of an account with `nologin` and a key, and kept its connection open. It didn't give it a terminal or run a command for it, because both go through the shell. But SSH can do other things that don't use it, such as passing connections on to other machines.
 
 > **Source:** what `passwd -l` locks and what expiring the account adds, adapted from §8.4.4 of [The Debian Administrator's Handbook](https://debian-handbook.info/browse/en-US/stable/sect.user-group-databases.html), by Raphaël Hertzog and Roland Mas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/); changes: summary and a table of our own. The letters of `passwd -S`, from [passwd(1)](https://manpages.debian.org/trixie/passwd/passwd.1.en.html); the `!` and the date, from [shadow(5)](https://manpages.debian.org/trixie/passwd/shadow.5.en.html) and [chage(1)](https://manpages.debian.org/trixie/passwd/chage.1.en.html); that PAM looks at the account for every way of signing in, from `UsePAM` in [sshd_config(5)](https://manpages.debian.org/trixie/openssh-server/sshd_config.5.en.html), and that it looks at the expiry, from [pam_unix(8)](https://manpages.debian.org/trixie/libpam-runtime/pam_unix.8.en.html). The manual pages are only linked. The output is from our own tests.
