@@ -1,0 +1,32 @@
+{
+  "original": "2fb86121c4a7",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "In Python, `pedidas = [\"sal\", \"arroz\", \"té\"]` (asked for: salt, rice, tea) and `compradas = [\"té\", \"sal\"]` (bought). A program starts with `faltan = []` (missing) and does: `for cosa in pedidas:`, `if cosa not in compradas:`, `faltan.append(cosa)`. What is left in `faltan`?",
+      "opciones": [
+        "`[\"arroz\"]`",
+        "`[\"sal\", \"té\"]`",
+        "`[]`"
+      ],
+      "explicacion": "`[\"arroz\"]` is left. The loop goes through what was asked for and keeps only what is not in the other list. The second option is what `in` would give without the `not`. The third would come out if you went through `compradas`: everything bought had been asked for. It matters which of the two lists you go through and which one you search. Today you are going to write a program with this same shape."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A plant nursery’s database has a rule: the price of a plant has to be greater than zero. Someone enters a 9000-peso lemon tree with a price of 900. What does the database do?",
+      "opciones": [
+        "It rejects it, because the price is wrong",
+        "It accepts it, because 900 meets the rule",
+        "It accepts it and warns that it is lower than the others"
+      ],
+      "explicacion": "It accepts it. The database compares 900 with zero and does not know what a lemon tree costs. This is class 8 of Data and databases: a constraint stops what does not meet its condition, not what is mistaken. The third option asks for a rule nobody wrote. Today the same happens with a program that checks pages."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program requests a cinema’s page over HTTP and receives a 200 response. The page says that the film starts at 8 pm, and it starts at 9 pm. What does the 200 claim?",
+      "opciones": [
+        "That the published time of the film is right",
+        "That the program understood the page",
+        "That the server was able to answer the request"
+      ],
+      "explicacion": "That the server was able to answer. The code talks about the request, as you saw in class 12 of Computer networks, and not about whether what the page says is true. The first option makes it say more than it says. The second attributes to it something that happens later and elsewhere: what the program does with what it received. Today you are going to read another result, “0 sin etiqueta” (0 without a label), and ask yourself the same: what it claims and what it does not."
+    }
+  }
+}

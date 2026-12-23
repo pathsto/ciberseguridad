@@ -1,0 +1,32 @@
+{
+  "original": "9546a2f531ee",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a plant nursery’s database, someone ran an `UPDATE` that changed the price of eight plants. `RETURNING *` showed the eight rows. A week later they’re asked how much the plants cost before. What do you need to answer?",
+      "opciones": [
+        "The output of `RETURNING *`: the eight complete rows are there",
+        "A `SELECT` of those eight plants, with the same `WHERE` as the change",
+        "A copy of the database made before the change, to compare"
+      ],
+      "explicacion": "The copy from before. As in class 6 of Data and databases, in an `UPDATE` `RETURNING` shows the new values, and so does a `SELECT` run today. The earlier price is no longer in the table. To know what was different you need to have saved how it was. Today you’ll save each state of a folder, with a reason next to it."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. `lista.txt` has four lines. In the terminal you run `echo 'velas' > lista.txt`. What’s left in the file?",
+      "opciones": [
+        "Five lines: the four from before and “velas” at the end",
+        "One line, “velas”: what was there got replaced",
+        "Four lines: “velas” takes the place of the last one"
+      ],
+      "explicacion": "One line. `>` empties the file and writes. The one that adds at the end is `>>`, as in class 8 of Computer architecture and operating systems. The first option describes `>>`: it’s the most common confusion, and here it costs four lines. In the practice you’ll use both on the same file."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A sheet with the alarm code was pinned to a club’s notice board for two weeks. Today they took it down. What changed?",
+      "opciones": [
+        "Nobody new can read it there, but whoever already read it still knows it",
+        "The code is confidential again, because the sheet is no longer there",
+        "Nothing: if it was up for two weeks, taking it down is no use"
+      ],
+      "explicacion": "Whoever read it still knows it. Confidentiality, from class 1 of Introduction to security, is about who got to know a piece of information, and that isn’t undone by taking down the paper. Taking it down isn’t useless either: it keeps someone else from reading it. What’s missing is changing the code. Keep the idea: today you’ll see a sheet that can’t be unpinned."
+    }
+  }
+}

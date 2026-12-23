@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En la base de un vivero, alguien corrió un `UPDATE` que cambió el precio de ocho plantas. `RETURNING *` mostró las ocho filas. Una semana después preguntan cuánto costaban antes. ¿Qué hace falta para contestar?",
+      "tipo": "opcion",
+      "opciones": [
+        "La salida de `RETURNING *`: ahí están las ocho filas completas",
+        "Un `SELECT` de esas ocho plantas, con el mismo `WHERE` del cambio",
+        "Una copia de la base hecha antes del cambio, para comparar"
+      ],
+      "correcta": 2,
+      "explicacion": "La copia de antes. Como en la clase 6 de Datos y bases de datos, en un `UPDATE` `RETURNING` muestra los valores nuevos, y un `SELECT` hecho hoy también. El precio anterior ya no está en la tabla. Para saber qué era distinto hay que haber guardado cómo estaba. Hoy vas a guardar cada estado de una carpeta, con un motivo al lado."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. `lista.txt` tiene cuatro líneas. En la terminal corrés `echo 'velas' > lista.txt`. ¿Qué queda en el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cinco líneas: las cuatro de antes y «velas» al final",
+        "Una línea, «velas»: lo que había se reemplazó",
+        "Cuatro líneas: «velas» ocupa el lugar de la última"
+      ],
+      "correcta": 1,
+      "explicacion": "Una línea. `>` vacía el archivo y escribe. El que agrega al final es `>>`, como en la clase 8 de Arquitectura de computadoras y sistemas operativos. La primera opción describe `>>`: es la confusión más común, y acá cuesta cuatro líneas. En la práctica vas a usar los dos sobre el mismo archivo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En la cartelera de un club estuvo pegada, dos semanas, una hoja con la clave de la alarma. Hoy la sacaron. ¿Qué cambió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nadie nuevo la lee ahí, pero quien ya la leyó la sigue sabiendo",
+        "La clave volvió a ser confidencial, porque la hoja ya no está",
+        "Nada: si estuvo dos semanas, sacarla no sirve para nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Quien la leyó la sigue sabiendo. La confidencialidad, de la clase 1 de Introducción a la seguridad, trata de quién llegó a conocer un dato, y eso no se deshace sacando el papel. Tampoco es inútil sacarlo: evita que la lea alguien más. Lo que falta es cambiar la clave. Guardá la idea: hoy vas a ver una hoja que no se puede despegar."
+    }
+  ]
+}

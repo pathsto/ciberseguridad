@@ -1,0 +1,32 @@
+{
+  "original": "e29341481eb4",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A club’s page has a “Book the court” button. When it’s pressed, the server stores the booking and answers with a page that shows it. Which method fits?",
+      "opciones": [
+        "GET, because what comes back is a page to look at",
+        "GET or POST, depending on how much data has to be sent",
+        "POST, because it asks the server to store something"
+      ],
+      "explicacion": "`POST`. The question is whether the request seeks a change, and booking does. The response being a page decides nothing: almost every response brings something to look at. The amount of data can be a reason not to use `GET`, but not the other way round: a booking with a single piece of data is still a change. If it were a `GET`, a program that goes through links could book courts."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A program sends `POST /compras` (purchases) to a shop. Ten seconds go by, its timeout is reached and no response has arrived. It doesn’t know how the shop treats a repeated purchase. What’s its best move?",
+      "opciones": [
+        "To find out whether the purchase was stored before sending it again",
+        "To send it again: if there was no response, the request didn’t arrive",
+        "To send it again as GET, which can be repeated with no problems"
+      ],
+      "explicacion": "Find out first. Without a response you don’t know whether the request got lost or what the server answered did: in the second case the purchase is already made. `POST` doesn’t promise that repeating is harmless, so sending it again may add another one. Swapping the word for `GET` doesn’t change what you want to do: either the server buys nothing, or it buys with a method that claimed to change nothing, which is worse."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. On a medical laboratory’s page, each patient’s results are viewed with `GET /resultados/85`. Someone says: “it’s a safe method, so there’s no need to check who’s asking”. What do you answer?",
+      "opciones": [
+        "That they’re right: if it changes nothing, there’s no need for control",
+        "That “safe” is about not asking for changes, not about who can look",
+        "That it has to be moved to POST so that the results are protected"
+      ],
+      "explicacion": "In HTTP, “safe” means that the request is read-only. Reading someone else’s results changes nothing on the server and is a problem all the same. Who can view them is for the server to check on every request. Moving it to `POST` doesn’t protect it either: anyone can send a `POST`. It’s the same `GET` as before, with a check missing. The club’s three actions: looking up the timetable, `GET` and same; signing up, `POST`, and if the server doesn’t check, two members are left; changing the phone number, `POST` and same."
+    }
+  }
+}

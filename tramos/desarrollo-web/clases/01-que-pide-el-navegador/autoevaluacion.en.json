@@ -1,0 +1,46 @@
+{
+  "original": "ae1d1bc6c7f8",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. On a museum’s page, the HTML names `museo.css`, `mapa.js` and `entrada.jpg`. Inside `museo.css` is the background, `piedra.png`. When it runs, `mapa.js` requests `salas.json`. Someone removes the `mapa.js` line from the HTML and touches nothing else. On a first visit, which requests disappear?",
+      "opciones": [
+        "Only the one for `mapa.js`: it’s the only line that was removed",
+        "The ones for `mapa.js` and `salas.json`",
+        "The ones for `mapa.js`, `salas.json` and `piedra.png`"
+      ],
+      "explicacion": "Two disappear. `salas.json` was requested by the script when it ran; if the script doesn’t arrive, nobody requests it. `piedra.png` depends on the style sheet, which is still in the HTML, so it’s requested all the same. The first option looks only at the HTML and forgets what the other files request. The third assumes that everything that isn’t in the HTML hangs from the same place. Drawing who names whom solves it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A bus station changes `horarios.js` on its server. Mid-morning, some phones show the new timetable and others, yesterday’s. The log is complete and shows 200 for `/horarios.js` for the ones that see the new one. From the other phones there’s only the request for the page. What would you try first?",
+      "opciones": [
+        "Restarting the server, so that it delivers the same version to everyone",
+        "Measuring the connection of the phones with the old timetable, which receive it late",
+        "Opening the page without using copies on one of the phones that see the old timetable"
+      ],
+      "explicacion": "Opening it without copies on one of those phones. If the new one appears, the old one was coming from its cache. The log already gives the clue: no request for `/horarios.js` arrived from those phones, so the server didn’t deliver an old version to them. It isn’t delay either: a slow connection would make people wait, it wouldn’t show yesterday’s data. The underlying fix is for the server to say how long each copy is good for; the test shows that this is the problem."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A rehearsal studio is free all afternoon, and its application has two buttons: “Move my slot to 18:00” and “Push my slot back half an hour”. Both send a `POST`. With each one, the connection dropped before the response. Which one can be pressed again without finding anything out?",
+      "opciones": [
+        "The one that moves it to 18:00: whether or not the first arrived, it ends up at 18:00",
+        "Both: if the connection dropped, the change wasn’t made",
+        "Neither: a POST can’t be repeated under any circumstances"
+      ],
+      "explicacion": "The one that moves it to 18:00. It says how things have to end up, so once or twice makes no difference. “Push back half an hour” depends on how it was: if the first request had arrived, the second moves it a whole hour in total. The connection dropping doesn’t say whether the change was made. And the last option exaggerates: `POST` doesn’t promise that repeating is harmless, but whoever knows the action may know it is."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. On a gallery’s page, a painting shows cut in half. The server’s log says `\"GET /cuadro.jpg HTTP/1.1\" 200`. With `curl` you can see that the response announces `Content-Length: 80000`, 41,000 bytes arrive and the connection closes. What happened?",
+      "opciones": [
+        "The browser used an old, small copy it had stored",
+        "The response started well and was cut off: the 200 doesn’t guarantee that it arrives whole",
+        "The name is misspelt in the HTML and another file arrived"
+      ],
+      "explicacion": "It was cut off. The code travels at the beginning, before the content, and the server notes it even if bytes are missing afterwards. As in class 12 of Computer networks, what tells you whether it’s whole is comparing what was announced with what arrived. A stored copy doesn’t explain what `curl` shows, since it made its own request. With the name misspelt there would be a 404. What to look at: the log says how the request went, not how much arrived."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A party venue sends each guest a link to confirm: `https://fiesta.example/confirmar?invitado=31`. When it’s opened, the server notes “coming” and shows “Thank you”. Rosa received hers and pasted it into a message group to ask what it was. She didn’t open it, and neither did anyone in the group. A minute later she was listed as confirmed. The server’s log shows a single `GET /confirmar?invitado=31`, with 200, made by a program of the messaging application that builds a preview of each link. Explain what happened and why the program did nothing strange. Say what you’d change and what would happen if the same guest confirms twice. Predict what would be seen in the log, after your change, when another link is pasted into the group. Say what evidence would make you change your mind.",
+      "respuesta_modelo": "The program requested the page to build the preview, and that GET made the server note “coming”. A GET says that no change is being asked for, so the program could do it with a clear conscience: the mistake is the application’s, which stores something on receiving it. The change: have the link show a page with an “I’m coming” button, and have the button send a POST; the server stores only with that POST. Confirming twice leaves the same thing, because “coming” was already noted: it’s a POST that can be repeated, even though the method doesn’t promise it. After the change, pasting a link would show the same GET, with 200, and no confirmation; the POST would appear only if someone presses the button. What would change my mind is seeing another request in the log made from a browser, or the confirmation having a time earlier than the GET’s.",
+      "explicacion": "You have to join three things: who made the request, what the method promises and what the server did. The most tempting answer is to blame the messaging application or someone in the group. The log says there was a single request and who made it, and requesting a page with `GET` is what any program may do. Another incomplete answer is “make the link expire” or “ask for an account”: it may be useful for something else, but as long as a `GET` stores something, the next program that visits it will confirm again. Check whether your prediction separates the two requests: the `GET` still appears and no longer changes anything. If you said that the `GET` has to disappear, revise it: the preview will still be built."
+    }
+  }
+}
