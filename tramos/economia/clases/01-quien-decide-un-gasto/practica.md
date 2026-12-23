@@ -35,7 +35,7 @@ Una cooperativa reparte cajas de verdura. Tiene cinco áreas: **Reparto**, **Dep
 
 **R3. El monto.** Es el pago único más las cuotas de los primeros doce meses. Si es gratis, el monto es 0.
 
-**R4. Quién paga.** El área que va a usar lo que se compra, aunque el monto sea 0. Si lo van a usar dos áreas o más, paga Administración, del fondo común. Usar es trabajar con lo comprado; beneficiarse no alcanza.
+**R4. Quién paga.** El área que va a usar lo que se compra, aunque el monto sea 0. Si lo van a usar dos áreas o más, paga Administración, del fondo común. Usar es hacer con lo comprado la tarea para la que se pidió; beneficiarse o solo mantenerlo no alcanza.
 
 **R5. Quién aprueba.** La coordinación del área que paga, hasta su tope inclusive. Si el monto lo pasa, la coordinación de Administración, hasta 4000 inclusive. Más de 4000, el Consejo.
 
@@ -82,7 +82,7 @@ Antes de usar las reglas, escribí a ojo quién aprobaría cada uno. Después ar
 
 Al terminar, contestá: en el pedido 3, ¿qué área va a tener más trabajo nuevo, cuántas horas por semana, y qué le preguntarías antes de aprobar? Mirá tu lista a ojo: ¿en qué pedido te equivocaste más y qué te confundió?
 
-**Para retomar:** guardá la tabla. No la corrijas más.
+**Para retomar:** guardá la tabla. No la corrijas hasta la parte 5.
 
 ## 3. Cambia un dato (15 min)
 

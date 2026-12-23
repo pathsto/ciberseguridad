@@ -1,5 +1,5 @@
 ---
-original: 054c8d914294
+original: 2cf925dcb376
 ---
 # Five questions about the same expense
 
@@ -21,7 +21,7 @@ Before answering, the library asks five questions:
 
 Julia named one person, herself. The expense touches several more, and the one who will have the most new work is Omar, who asked for nothing.
 
-**Maintaining** is the work that is repeated so that something keeps being useful: setting up, updating, reviewing alerts, cleaning, repairing. It is what requests forget most often, because it isn't in the price.
+**Maintaining** is the work that is repeated so that something keeps being useful: setting up, updating, fixing what fails, cleaning, repairing. It is what requests forget most often, because it isn't in the price.
 
 The five roles can also fall to the same person. If Omar buys a screwdriver with his desk's petty cash, he may be the one who asks for it, uses it, pays for it, looks after it and approves it. You ask the five questions just the same. What changes is the answer. And what counts as “using”, or who pays, is set by each organization in its rules: the next reading starts there.
 

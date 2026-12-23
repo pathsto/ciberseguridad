@@ -18,7 +18,7 @@ Antes de contestar, la biblioteca hace cinco preguntas:
 
 Julia nombró a una persona, ella. El gasto toca a varias más, y la que va a tener más trabajo nuevo es Omar, que no pidió nada.
 
-**Mantener** es el trabajo que se repite para que algo siga sirviendo: configurar, actualizar, revisar avisos, limpiar, reparar. Es lo que más se olvida en un pedido, porque no figura en el precio.
+**Mantener** es el trabajo que se repite para que algo siga sirviendo: configurar, actualizar, corregir lo que falla, limpiar, reparar. Es lo que más se olvida en un pedido, porque no figura en el precio.
 
 Los cinco roles también pueden caer en la misma persona. Si Omar compra un destornillador con la caja chica de su sector, quizás lo pide, lo usa, lo paga, lo cuida y lo aprueba él. Las cinco preguntas se hacen igual. Lo que cambia es la respuesta. Y qué cuenta como «usar» o quién paga lo fija cada organización en sus reglas: la próxima lectura empieza por ahí.
 

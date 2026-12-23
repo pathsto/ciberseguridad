@@ -1,5 +1,5 @@
 ---
-original: 490bda8fc50a
+original: 8c1681537f36
 ---
 # The enrollment program
 
@@ -31,7 +31,7 @@ Someone at the school wrote this summary. **Three of the nine statements are wro
 > 3. For that reason, the coordinator of the Registry could approve both.
 > 4. IT gave its opinion before the approval, as the rule asks.
 > 5. As that opinion was against, the principal's office could not approve the purchase.
-> 6. The work of every month will fall to IT, which neither asked for the program nor pays for it.
+> 6. The maintenance will fall to IT, which neither asked for the program nor pays for it.
 > 7. From May 4 to May 28 there are 25 days, counting the first and the last.
 > 8. Of those days, 6 were work and 18 were waiting.
 > 9. The sheet is not enough to know whether Communications made two requests on purpose to stay under the limit.

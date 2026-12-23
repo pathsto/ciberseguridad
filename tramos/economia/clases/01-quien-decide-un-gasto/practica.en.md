@@ -1,5 +1,5 @@
 ---
-original: 10ec24b76e33
+original: 9c7ccd25feda
 ---
 # Six requests and one route
 
@@ -38,7 +38,7 @@ A cooperative delivers boxes of vegetables. It has five areas: **Delivery**, **W
 
 **R3. The amount.** It is the one-off payment plus the installments for the first twelve months. If it is free, the amount is 0.
 
-**R4. Who pays.** The area that will use what is bought, even if the amount is 0. If two or more areas will use it, Administration pays, from the common fund. Using means working with what was bought; benefiting from it is not enough.
+**R4. Who pays.** The area that will use what is bought, even if the amount is 0. If two or more areas will use it, Administration pays, from the common fund. Using means doing, with what was bought, the task it was requested for; benefiting from it or only maintaining it is not enough.
 
 **R5. Who approves.** The coordinator of the area that pays, up to and including their limit. If the amount is above it, the coordinator of Administration, up to and including 4,000. Above 4,000, the Council.
 
@@ -85,7 +85,7 @@ Before using the rules, write down at a glance who would approve each one. Then 
 
 When you finish, answer: in request 3, which area will have the most new work, how many hours a week, and what would you ask it before approving? Look at your at-a-glance list: which request were you furthest off on, and what confused you?
 
-**To pick it up again:** save the table. Don't correct it any more.
+**To pick it up again:** save the table. Don't correct it until part 5.
 
 ## 3. One fact changes (15 min)
 

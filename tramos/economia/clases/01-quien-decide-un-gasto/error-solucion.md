@@ -15,6 +15,6 @@ Las equivocadas son la **3**, la **5** y la **8**.
 - **1** sale de las líneas 1, 5 y 6: paga quien usa, no quien firma.
 - **2** sale de las líneas 5 y 6: 420 y 380 no pasan de 600. Describe cada pedido y no saca ninguna conclusión.
 - **4** sale de las líneas 7 y 8: la opinión es del 18 y la aprobación, del 27. Habla del orden, no de si la opinión obliga.
-- **6** sale de las líneas 1, 4, 5 y 7.
+- **6** sale de las líneas 1, 4, 5 y 6.
 - **7** se comprueba así: 28 − 4 = 24, más 1.
 - **9** está bien porque la ficha muestra dos pedidos y no cuenta el motivo. Para aplicar la línea 3 no hace falta saberlo.

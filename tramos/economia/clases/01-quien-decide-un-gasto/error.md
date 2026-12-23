@@ -28,7 +28,7 @@ Alguien de la escuela escribió este resumen. **Tres de las nueve afirmaciones e
 > 3. Por eso, a los dos los podía aprobar la coordinación de Secretaría.
 > 4. Informática opinó antes de la aprobación, como pide la regla.
 > 5. Como esa opinión fue en contra, la dirección no podía aprobar la compra.
-> 6. El trabajo de todos los meses va a ser de Informática, que no pidió el programa ni lo paga.
+> 6. El mantenimiento va a ser de Informática, que no pidió el programa ni lo paga.
 > 7. Del 4 al 28 de mayo hay 25 días, contando el primero y el último.
 > 8. De esos días, 6 fueron de trabajo y 18 de espera.
 > 9. La ficha no alcanza para saber si Comunicación hizo dos pedidos a propósito para no pasar el tope.

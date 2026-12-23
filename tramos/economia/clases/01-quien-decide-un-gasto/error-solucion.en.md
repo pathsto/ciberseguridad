@@ -1,5 +1,5 @@
 ---
-original: a1389d10fe7e
+original: 13f289b8299f
 ---
 # Solution: the enrollment program
 
@@ -18,6 +18,6 @@ The wrong ones are **3**, **5** and **8**.
 - **1** comes from lines 1, 5 and 6: whoever uses it pays, not whoever signs.
 - **2** comes from lines 5 and 6: 420 and 380 are not above 600. It describes each request and draws no conclusion.
 - **4** comes from lines 7 and 8: the opinion is from the 18th and the approval, from the 27th. It is about the order, not about whether the opinion is binding.
-- **6** comes from lines 1, 4, 5 and 7.
+- **6** comes from lines 1, 4, 5 and 6.
 - **7** is checked like this: 28 − 4 = 24, plus 1.
 - **9** is right because the sheet shows two requests and doesn't give the reason. You don't need to know it to apply line 3.
