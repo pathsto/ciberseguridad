@@ -69,6 +69,7 @@
     {
       "numero": 7,
       "titulo": "Confirmar una acción concreta",
+      "carpeta": "07-confirmar-una-accion",
       "practica": "Qué se aprende: elegir qué acciones esperan a una persona y hacer que su sí valga solo para lo que se mostró. Leer en inglés «Human-in-the-Loop Controls» y «High-Impact Action Integrity Controls» en la guía de seguridad de agentes de OWASP, y el factor 8 de 12-Factor Agents. Clasificar diez acciones según si se pueden deshacer y a quién afectan. Escribir la pausa: el programa guarda la acción exacta, muestra herramienta y argumentos, y se detiene; al retomar, ejecuta solo si la confirmación coincide, no venció y no se usó. Hacés los dos roles, el del agente y el de quien confirma. Probar cinco casos: sin confirmar, confirmada, con la hora del aviso cambiada después del sí, usada dos veces y vencida. Por último, contar cuántas preguntas haría el agente en veinte tareas guardadas y sacar las que no evitan ningún daño. Resultado: el programa, los cinco casos y la cuenta antes y después. Que alguien diga que sí no demuestra que lo haya leído. Recuerda en dos frases la decisión de permisos de la clase 6."
     },
     {
