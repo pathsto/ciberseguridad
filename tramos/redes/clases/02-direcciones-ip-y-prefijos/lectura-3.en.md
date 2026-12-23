@@ -1,5 +1,5 @@
 ---
-original: 1c863a2c4c77
+original: 9fb61bccd3d9
 ---
 # Dividing a block without overlaps
 
@@ -22,7 +22,7 @@ A network with prefix /n has $2^{32-n}$ addresses. Two aren’t given to any mac
 - the first one, with all the machine bits set to 0, is the **network address**: it names the network;
 - the last one, with all of them set to 1, is the **broadcast** address: what’s sent there is for every machine on that network.
 
-The exception is /31, which on a link between two machines uses its two addresses for them.
+The exception is /31: on a point-to-point link, which joins only two machines, both addresses are for them.
 
 | Prefix | Addresses | Can be assigned |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ Fictional case. A club has the block `192.168.60.0/24` and three groups: hall, 5
 
 **Finally, the four conditions.** Each network is big enough; 0, 64 and 96 are multiples of 64, 32 and 16; all of them end before `.255`; and each one starts after the previous one ends.
 
-It isn’t the only answer. The cameras at `192.168.60.240/28` also meet everything, and leave room next to the storeroom for it to grow. Two different plans can both be valid. To choose, you have to think about what’s going to change, and write down the reason.
+It isn’t the only answer. The cameras at `192.168.60.240/28` also meet everything, and leave room next to the storeroom for it to become a /26 if it grows. When that happens, the prefix will have to be changed on all its machines and on the router. Two different plans can both be valid. To choose, you have to think about what’s going to change, and write down the reason.
 
 ## To decide without help
 

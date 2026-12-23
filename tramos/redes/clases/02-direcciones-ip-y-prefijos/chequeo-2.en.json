@@ -1,5 +1,5 @@
 {
-  "original": "bbddd4c91125",
+  "original": "4b5e836b9921",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. In an office, a computer and a printer are plugged into the same network device. According to the computer’s configuration, the printer is on its same network. Can it be that, according to the printer’s configuration, the computer is on another one?",
@@ -23,10 +23,10 @@
       "enunciado": "With the storeroom camera from the reading, one thing is changed: it’s given a router that reaches both networks. Now reception sees the image without problems. Someone writes down: “The prefixes match, because it works.” What do you answer?",
       "opciones": [
         "That they’re right: if the prefixes didn’t match, one of the two couldn’t send anything to the other",
-        "That they’re wrong: the image arrives, but reception still needs to know that the camera has another prefix",
+        "That they’re wrong: for the image to arrive, reception had to find out that the camera has another prefix",
         "That it doesn’t follow: the camera may be answering through the router. You have to read both prefixes"
       ],
-      "explicacion": "It doesn’t follow. With /24, the camera has the network `10.20.8.0/24` and `10.20.9.30` falls outside: it delivers the reply to the router, and the router gets it there. It works and the prefixes don’t match. The first option confuses “they aren’t on the same network” with “they can’t communicate”: that’s what routers are for. The second is right that there’s a mistake, but asks the machine for something IP doesn’t do: neither needs to know the other’s prefix. What decides is a reading of the configuration, not a test that it works."
+      "explicacion": "It doesn’t follow. With /24, the camera has the network `10.20.8.0/24` and `10.20.9.30` falls outside: it delivers the reply to the router, and the router gets it there. It works and the prefixes don’t match. The first option confuses “they aren’t on the same network” with “they can’t communicate”: that’s what routers are for. The second is right that there’s a mistake, but invents a notice that IP doesn’t send: neither needs to know the other’s prefix. What decides is a reading of the configuration, not a test that it works."
     }
   }
 }

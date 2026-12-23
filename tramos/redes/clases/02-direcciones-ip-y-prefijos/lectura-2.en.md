@@ -1,5 +1,5 @@
 ---
-original: 9f17e5bd8fa5
+original: e61b5237acb1
 ---
 # Each machine decides with its own prefix
 
@@ -27,10 +27,12 @@ Fictional case. Tomás looks at the configuration of both machines. The computer
 
 Both did the calculation correctly. They disagree because they started from different prefixes.
 
-What does it look like from outside? The computer sends the request directly and the printer receives it. The difference shows up in the reply:
+What does it look like from outside? The computer sends the request directly. In this case, the printer’s log shows that it received it. The difference shows up in the reply:
 
 - **If the printer has no router configured**, it has nobody to give the reply to, and the reply doesn’t leave. The computer waits. It looks as if the way there failed, and it was the way back.
 - **If it has a router, and the router can deliver it**, the reply arrives by a detour. Everything works, and the configuration mistake stays hidden.
+
+The calculation says who each one delivers to, not that the other one accepts what it receives. Some systems discard a request if they have no way to answer it: there’s no reply then either, but it breaks earlier. To know which of the two it is, you have to look at the receiving machine.
 
 Two rules for diagnosis follow. One: look at the prefix **on both machines**, not on one. The other: the fact that they communicate doesn’t prove that the prefixes match.
 
@@ -57,4 +59,4 @@ Fictional case. In a storeroom, the reception computer has `10.20.9.30/23` and a
 
 Hint: with /23, 7 bits of the third number count and one is left for the machine. Networks start every 2.
 
-> **Source:** the rule a machine follows to decide whether to deliver directly or to a router, from §3.3.1.1, “Local/Remote Decision”, of [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122.html#page-47), and from §3.3.5 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), which also says that the machines on a network are configured with the same mask. Both are link only. The cases, the tables and what you see when the prefixes don’t match are our own deductions from that rule, not a test on a network.
+> **Source:** the rule a machine follows to decide whether to deliver directly or to a router, from §3.3.1.1, “Local/Remote Decision”, of [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122.html#page-47), and from §3.3.5 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), which also says that the machines on a network are configured with the same mask. That a system can discard what it receives if it has no route to the sender, from `rp_filter`, in [IP Sysctl](https://docs.kernel.org/networking/ip-sysctl.html), in the Linux kernel documentation: it depends on how it’s configured. All three are link only. The cases, the tables and what you see when the prefixes don’t match are our own deductions from that rule, not a test on a network.

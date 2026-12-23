@@ -30,11 +30,11 @@
       "tipo": "opcion",
       "opciones": [
         "Que tiene razón: si los prefijos no coincidieran, alguno de los dos no podría mandarle nada al otro",
-        "Que se equivoca: la imagen llega, pero a recepción le falta saber que la cámara tiene otro prefijo",
+        "Que se equivoca: para que la imagen llegue, recepción tuvo que enterarse de que la cámara tiene otro prefijo",
         "Que no se sigue: la cámara puede estar contestando por el router. Hay que leer el prefijo de los dos"
       ],
       "correcta": 2,
-      "explicacion": "No se sigue. Con /24, la cámara tiene la red `10.20.8.0/24` y `10.20.9.30` queda afuera: le entrega la respuesta al router, y el router la hace llegar. Anda y los prefijos no coinciden. La primera opción confunde «no están en la misma red» con «no se pueden comunicar»: para eso existen los routers. La segunda acierta en que hay un error, pero le pide al equipo algo que IP no hace: ninguno necesita saber el prefijo del otro. Lo que decide es una lectura de la configuración, no una prueba de que anda."
+      "explicacion": "No se sigue. Con /24, la cámara tiene la red `10.20.8.0/24` y `10.20.9.30` queda afuera: le entrega la respuesta al router, y el router la hace llegar. Anda y los prefijos no coinciden. La primera opción confunde «no están en la misma red» con «no se pueden comunicar»: para eso existen los routers. La segunda acierta en que hay un error, pero inventa un aviso que IP no hace: ninguno necesita saber el prefijo del otro. Lo que decide es una lectura de la configuración, no una prueba de que anda."
     }
   ]
 }

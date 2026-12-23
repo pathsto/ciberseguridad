@@ -24,10 +24,12 @@ Caso ficticio. Tomás mira la configuración de los dos equipos. La computadora 
 
 Las dos hicieron bien la cuenta. No están de acuerdo porque partieron de prefijos distintos.
 
-¿Qué se ve desde afuera? La computadora manda el pedido directo y la impresora lo recibe. La diferencia aparece en la respuesta:
+¿Qué se ve desde afuera? La computadora manda el pedido directo. En este caso, el registro de la impresora muestra que lo recibió. La diferencia aparece en la respuesta:
 
 - **Si la impresora no tiene un router configurado**, no tiene a quién darle la respuesta, y no sale. La computadora espera. Parece que falló la ida, y falló la vuelta.
 - **Si tiene un router y él puede entregarla**, la respuesta llega dando un rodeo. Todo funciona, y el error de configuración queda escondido.
+
+La cuenta dice a quién le entrega cada uno, no que el otro acepte lo que recibe. Algunos sistemas descartan un pedido si no tienen por dónde contestarlo: ahí tampoco hay respuesta, pero el corte está antes. Para saber cuál de los dos casos es, hay que mirar en el equipo que recibe.
 
 De ahí salen dos reglas para diagnosticar. Una: mirá el prefijo **en los dos equipos**, no en uno. Otra: que se comuniquen no prueba que los prefijos coincidan.
 
@@ -54,4 +56,4 @@ Caso ficticio. En un depósito, la computadora de recepción tiene `10.20.9.30/2
 
 Pista: con /23, del tercer número cuentan 7 bits y queda uno para el equipo. Las redes empiezan cada 2.
 
-> **Fuente:** la regla que sigue un equipo para decidir si entrega directo o a un router, de §3.3.1.1, «Local/Remote Decision», del [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122.html#page-47), y de §3.3.5 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), que también dice que los equipos de una red se configuran con la misma máscara. Las dos solo se enlazan. Los casos, las tablas y qué se ve cuando los prefijos no coinciden son deducciones propias a partir de esa regla, no una prueba en una red.
+> **Fuente:** la regla que sigue un equipo para decidir si entrega directo o a un router, de §3.3.1.1, «Local/Remote Decision», del [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122.html#page-47), y de §3.3.5 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), que también dice que los equipos de una red se configuran con la misma máscara. Que un sistema puede descartar lo que recibe si no tiene una ruta hacia quien lo mandó, de `rp_filter`, en [IP Sysctl](https://docs.kernel.org/networking/ip-sysctl.html), de la documentación del kernel de Linux: depende de cómo esté configurado. Las tres solo se enlazan. Los casos, las tablas y qué se ve cuando los prefijos no coinciden son deducciones propias a partir de esa regla, no una prueba en una red.

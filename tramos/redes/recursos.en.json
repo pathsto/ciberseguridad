@@ -1,5 +1,5 @@
 {
-  "original": "393fc48a844b",
+  "original": "f8358ef530a5",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -64,6 +64,10 @@
     "equipos-rfc": {
       "titulo": "RFC 1122: Requirements for Internet Hosts - Communication Layers",
       "por_que": "Class 2. Read: §§3.2.1.3 and 3.3.1.1. States how a machine decides, with its own mask, whether to deliver a packet directly or to a router, and which addresses aren’t given to any machine. Link only."
+    },
+    "filtro-origen-kernel": {
+      "titulo": "The Linux Kernel documentation: IP Sysctl, rp_filter",
+      "por_que": "Class 2. Read: the rp_filter entry. States when Linux discards a packet because it has no route to its source. It’s off by default in the kernel, and some distributions turn it on."
     },
     "enlace-31-rfc": {
       "titulo": "RFC 3021: Using 31-Bit Prefixes on IPv4 Point-to-Point Links",

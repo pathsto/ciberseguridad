@@ -16,7 +16,7 @@ Las equivocadas son la **2**, la **5** y la **7**. Las líneas de Python se corr
 - **3** es correcta: 32 menos la de red y la de broadcast son 30, y una es del router.
 - **4** es correcta: la red es `10.4.8.0/22` y su broadcast, `10.4.11.255`. Que un número termine en 255 no dice nada si no se mira el prefijo.
 - **6** se parece a la 5, pero no promete una regla: dice que puede pasar y da un caso. `10.4.1.9` está entre las 256 direcciones que ve el primero, y `10.4.1.5`, entre las 16 que ve el segundo.
-- **8** es correcta: ninguna de las cuatro condiciones prohíbe los huecos. A diferencia de la 7, no dice que en cualquier hueco entre cualquier red.
+- **8** es correcta: 192 es `11000000`. 24 bits de los tres primeros números más 2 son 26.
 - **9** es correcta: decide la cuenta de cada equipo, no el cable. No tiene el defecto de la 5, porque no supone qué concluye el otro.
 
 Buscar «una equivocada por par» no alcanza: la 3 y la 4 son las dos correctas, y la 7 no tiene pareja.

@@ -1,5 +1,5 @@
 ---
-original: 2b6b576cb2a0
+original: 65978a464d01
 ---
 # Your revised decision
 
@@ -20,7 +20,7 @@ Write a clean copy of:
 
 - the table of six pairs, with the cells you got wrong and why;
 - the school’s two plans and the cooperative’s, with the first and last address of each network;
-- which of the school’s two plans you’d choose and what future change made you choose it;
+- whether you choose /26 or /27 for `visitas`, what future change made you choose it and what you lose;
 - the three failures you caused on purpose, with what you predicted and what the program answered;
 - your verdict on the plan in part 5, with the evidence for each machine.
 

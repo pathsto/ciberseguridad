@@ -1,5 +1,5 @@
 ---
-original: 2f7fc90dc073
+original: 3849b597459b
 ---
 # Solution: Tomás’s notes
 
@@ -19,7 +19,7 @@ The wrong ones are **2**, **5** and **7**. The lines of Python were run with Pyt
 - **3** is correct: 32 minus the network address and the broadcast address is 30, and one belongs to the router.
 - **4** is correct: the network is `10.4.8.0/22` and its broadcast address is `10.4.11.255`. A number ending in 255 says nothing unless you look at the prefix.
 - **6** looks like 5, but it doesn’t promise a rule: it says it can happen and gives a case. `10.4.1.9` is among the 256 addresses the first one sees, and `10.4.1.5` is among the 16 the second one sees.
-- **8** is correct: none of the four conditions forbids gaps. Unlike 7, it doesn’t say that any network fits in any gap.
+- **8** is correct: 192 is `11000000`. 24 bits from the first three numbers plus 2 is 26.
 - **9** is correct: each machine’s calculation decides, not the cable. It doesn’t have the flaw in 5, because it assumes nothing about what the other one concludes.
 
 Looking for “one wrong per pair” isn’t enough: 3 and 4 are both correct, and 7 has no partner.

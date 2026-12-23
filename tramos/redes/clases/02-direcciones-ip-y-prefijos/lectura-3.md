@@ -19,7 +19,7 @@ Una red con prefijo /n tiene $2^{32-n}$ direcciones. Dos no se le dan a ningún 
 - la primera, con todos los bits del equipo en 0, es la **dirección de red**: la nombra;
 - la última, con todos en 1, es la de **broadcast**: lo que se manda ahí es para todos los equipos de esa red.
 
-La excepción es /31, que en un enlace entre dos equipos usa sus dos direcciones para ellos.
+La excepción es /31: en un enlace punto a punto, que une solo a dos equipos, las dos direcciones son para ellos.
 
 | Prefijo | Direcciones | Se pueden asignar |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Caso ficticio. Un club tiene el bloque `192.168.60.0/24` y tres grupos: salón, 
 
 **Al final, las cuatro condiciones.** Cada red alcanza; 0, 64 y 96 son múltiplos de 64, 32 y 16; todas terminan antes de `.255`; y cada una empieza después de que termina la anterior.
 
-No es la única respuesta. Las cámaras en `192.168.60.240/28` también cumplen todo, y dejan lugar al lado del depósito para que crezca. Dos repartos distintos pueden ser válidos. Para elegir hay que pensar qué va a cambiar, y anotar el motivo.
+No es la única respuesta. Las cámaras en `192.168.60.240/28` también cumplen todo, y dejan lugar al lado del depósito para que pase a /26 si crece. Ese día habrá que cambiar el prefijo en todos sus equipos y en el router. Dos repartos distintos pueden ser válidos. Para elegir hay que pensar qué va a cambiar, y anotar el motivo.
 
 ## Para decidir sin ayuda
 

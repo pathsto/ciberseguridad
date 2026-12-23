@@ -17,7 +17,7 @@ Dejá en limpio:
 
 - la tabla de los seis pares, con las casillas en las que te equivocaste y por qué;
 - los dos repartos de la escuela y el de la cooperativa, con la primera y la última dirección de cada red;
-- cuál de los dos repartos de la escuela elegirías y qué cambio futuro te hizo elegirlo;
+- si elegís /26 o /27 para `visitas`, qué cambio futuro te hizo elegirlo y qué perdés;
 - las tres fallas que provocaste a propósito, con lo que predijiste y lo que contestó el programa;
 - tu dictamen del plano de la parte 5, con la evidencia de cada máquina.
 

@@ -1,5 +1,5 @@
 ---
-original: d205286c295e
+original: 42c939d0ac1e
 ---
 # A reference solution
 
@@ -54,7 +54,7 @@ El reparto cumple las cuatro condiciones.
 **Broken on purpose.** Starting from the first plan, one possible change of each kind and what it answers:
 
 ```text
-oficina 192.168.40.160/26, con visitas en 192.168.40.224/27
+oficina 192.168.40.160/26
 MAL  oficina: no está alineada. 192.168.40.160 no es el comienzo de una red /26: queda adentro de 192.168.40.128/26.
 
 visitas 192.168.40.160/27
@@ -66,9 +66,9 @@ MAL  oficina: 192.168.40.128/27 no alcanza. Se pueden asignar 30 direcciones y h
 
 In order: `oficina` isn’t aligned, because `.160` isn’t the start of a /26 network; `oficina` and `visitas` overlap; and `oficina` isn’t big enough, because 30 addresses can be assigned and 41 are needed, counting the router’s.
 
-When a network isn’t aligned, the program doesn’t compare it with the others: there’s no telling which network was meant. That’s why a new message may appear once you correct it.
+When a network isn’t aligned, the program doesn’t compare it with the others: there’s no telling which network was meant. That’s why only one message appears in the first case, even though the 64 addresses starting at `.160` would touch `visitas`. Once you correct the network, a new message may appear.
 
-**Which one to choose.** If `visitas` may grow to 45 machines, it needs 46 addresses: /26. In the first plan it grows without moving anything, from `.192/27` to `.192/26`, because the rest of that quarter is free. If the one that may grow is `aulas`, neither is enough for more than 125 machines: another block will be needed. Both are good answers if they say which change they expect.
+**Which one to choose.** With `visitas` as a /26, the 45 machines fit without touching any configuration, but the block is full. As a /27, 32 aligned addresses are left free: a fourth /27 network fits. If `visitas` grows later, it can become a /26 as long as that space is still free, but the prefix has to be changed on all its machines and on the router. Both choices are good if they say which change they expect and what they lose. Moving `aulas` to the other half changes none of this. And no plan lets `aulas` grow beyond 125 machines: another block will be needed.
 
 ## 4. A cooperative, a tight fit
 
@@ -93,7 +93,7 @@ El reparto cumple las cuatro condiciones.
 
 ## 5. The club’s plan
 
-**1. Where it breaks.** The turnstile has /24: its network goes from `172.20.0.0` to `172.20.0.255`. `control` is `172.20.0.30` and falls inside, so the turnstile answers it directly. `turnos` is `172.20.1.250` and falls outside: the turnstile would have to deliver the reply to a router, and it has none. The way there works, because `turnos` has /23 and sees the turnstile on its network. **It breaks on the way back.**
+**1. Where it breaks.** The turnstile has /24: its network goes from `172.20.0.0` to `172.20.0.255`. `control` is `172.20.0.30` and falls inside, so the turnstile answers it directly. `turnos` is `172.20.1.250` and falls outside: the turnstile would have to deliver the reply to a router, and it has none. `turnos` has /23, sees the turnstile on its network and delivers directly. What shows that the request arrives is the turnstile’s log, not that calculation. **It breaks on the way back.**
 
 **2. The manager’s proposal.** With `172.20.0.250/23`, if that address is free, they would communicate: it would fall inside what the turnstile sees. But it doesn’t fix the cause. `turnos` was right: `172.20.1.250` is a Courts address, and Courts goes from `172.20.0.0` to `172.20.1.255`. Any machine between `172.20.1.0` and `172.20.1.254` would still have the problem, for example `172.20.1.20/23`. The failure disappears from sight and comes back with the next machine. The number that stands out isn’t the wrong one.
 

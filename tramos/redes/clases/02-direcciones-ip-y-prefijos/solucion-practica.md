@@ -51,7 +51,7 @@ El reparto cumple las cuatro condiciones.
 **Roto a propósito.** Partiendo del primer reparto, un cambio posible de cada tipo y lo que contesta:
 
 ```text
-oficina 192.168.40.160/26, con visitas en 192.168.40.224/27
+oficina 192.168.40.160/26
 MAL  oficina: no está alineada. 192.168.40.160 no es el comienzo de una red /26: queda adentro de 192.168.40.128/26.
 
 visitas 192.168.40.160/27
@@ -61,9 +61,9 @@ oficina 192.168.40.128/27
 MAL  oficina: 192.168.40.128/27 no alcanza. Se pueden asignar 30 direcciones y hacen falta 41, contando la del router.
 ```
 
-Cuando una red no está alineada, el programa no la compara con las otras: no se sabe qué red se quiso escribir. Por eso, al corregirla, puede aparecer un aviso nuevo.
+Cuando una red no está alineada, el programa no la compara con las otras: no se sabe qué red se quiso escribir. Por eso en el primer caso sale un solo aviso, aunque las 64 direcciones que empiezan en `.160` tocarían a `visitas`. Al corregir la red puede aparecer un aviso nuevo.
 
-**Cuál elegir.** Si `visitas` puede pasar a 45 equipos, necesita 46 direcciones: /26. En el primer reparto se agranda sin mover nada, de `.192/27` a `.192/26`, porque el resto de ese cuarto está libre. Si la que puede crecer es `aulas`, ninguno alcanza para más de 125 equipos: hará falta otro bloque. Las dos son buenas respuestas si dicen qué cambio esperan.
+**Cuál elegir.** Con `visitas` en /26 entran los 45 equipos sin tocar ninguna configuración, pero el bloque queda lleno. En /27 quedan 32 direcciones libres y alineadas: entra una cuarta red /27. Si después crece `visitas`, puede pasar a /26 mientras ese lugar siga libre, pero hay que cambiar el prefijo en todos sus equipos y en el router. Las dos elecciones son buenas si dicen qué cambio esperan y qué pierden. Mover `aulas` a la otra mitad no cambia nada de esto. Y ningún reparto deja crecer a `aulas` más allá de 125 equipos: hará falta otro bloque.
 
 ## 4. Una cooperativa, justo
 
@@ -88,7 +88,7 @@ El reparto cumple las cuatro condiciones.
 
 ## 5. El plano del club
 
-**1. Dónde se corta.** El molinete tiene /24: su red va de `172.20.0.0` a `172.20.0.255`. `control` es `172.20.0.30` y queda adentro, así que le contesta directo. `turnos` es `172.20.1.250` y queda afuera: el molinete tendría que entregarle la respuesta a un router y no tiene ninguno. La ida funciona, porque `turnos` tiene /23 y ve al molinete en su red. **Se corta la vuelta.**
+**1. Dónde se corta.** El molinete tiene /24: su red va de `172.20.0.0` a `172.20.0.255`. `control` es `172.20.0.30` y queda adentro, así que le contesta directo. `turnos` es `172.20.1.250` y queda afuera: el molinete tendría que entregarle la respuesta a un router y no tiene ninguno. `turnos` tiene /23, ve al molinete en su red y le entrega directo. Que el pedido llega lo muestra el registro del molinete, no esa cuenta. **Se corta la vuelta.**
 
 **2. La propuesta del encargado.** Con `172.20.0.250/23`, si esa dirección está libre, se comunicarían: quedaría adentro de lo que ve el molinete. Pero no arregla la causa. `turnos` estaba bien: `172.20.1.250` es una dirección de Canchas, que va de `172.20.0.0` a `172.20.1.255`. Cualquier equipo entre `172.20.1.0` y `172.20.1.254` seguiría con el problema, por ejemplo `172.20.1.20/23`. La falla desaparece de la vista y vuelve con el próximo equipo. El número que llama la atención no es el equivocado.
 

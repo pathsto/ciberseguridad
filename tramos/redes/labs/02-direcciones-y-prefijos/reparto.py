@@ -39,7 +39,7 @@ def leer_red(nombre, texto):
     """Devuelve la red que contiene esa dirección y la dirección escrita."""
     direccion, barra, prefijo = texto.partition("/")
     if not barra or not prefijo.isdecimal():
-        raise NoSeLee(f"{nombre}: a «{texto}» le falta el prefijo, por ejemplo /26.")
+        raise NoSeLee(f"{nombre}: en «{texto}», después de la barra va el largo del prefijo, por ejemplo /26.")
     try:
         return IPv4Network(texto, strict=False), direccion
     except ValueError as error:
@@ -66,9 +66,14 @@ def comprobar(bloque, equipos, reparto):
         redes[nombre] = red
         if not red.subnet_of(bloque):
             problemas.append(f"{nombre}: {red} no entra en el bloque {bloque}.")
-        libres = max(red.num_addresses - 2, 0)
+        libres = red.num_addresses - 2
         hacen_falta = equipos[nombre] + 1
-        if libres < hacen_falta:
+        if red.prefixlen > 30:
+            problemas.append(
+                f"{nombre}: {red} no alcanza. Una /31 sirve para un enlace entre dos "
+                "equipos y una /32 nombra una sola dirección."
+            )
+        elif libres < hacen_falta:
             problemas.append(
                 f"{nombre}: {red} no alcanza. Se pueden asignar {libres} direcciones "
                 f"y hacen falta {hacen_falta}, contando la del router."

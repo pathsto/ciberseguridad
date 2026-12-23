@@ -1,9 +1,11 @@
 ---
-original: eef5cec3b4b0
+original: 244da3e0e739
 ---
 # Who’s on my network?
 
 **Help allowed: documentation** in parts 1 to 4: the class texts, the book chapter and the `ipaddress` guide. It’s for looking up how something is written, not for getting the result. In part 5, **no help**. Everything is free and needs no account.
+
+It’s 180 minutes in five parts: you can stop at the end of any of them and go on another day with what you kept in “To pick up later”.
 
 The calculations are done **by hand**, on paper. Python comes in afterwards, to compare. **Before checking**, write down what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t.
 
@@ -31,6 +33,8 @@ The lab keeps its Spanish names and messages: `escuela` (school), `aulas` (class
    - What two pieces of information does machine H1 have configured? Write them in slash notation.
    - The book does the calculation from H1 to H2. Do the one from H2 to H1 yourself, with the same mask.
    - The book says that all the machines on a network are configured with the same mask. Does any step of the calculation check that this is so?
+
+   If the book page doesn’t open, go on to part 2, which uses only the readings, and note that item 4 was left undone.
 
 **To pick up later:** keep the three networks and your answers about the book.
 
@@ -96,8 +100,8 @@ The music school has the block `192.168.40.0/24` and needs three networks, joine
    - put `visitas` inside `oficina`;
    - give `oficina` a prefix one bit longer.
 
-   Before each test, write down which message or messages you expect. If one appears that you didn’t expect, explain where it comes from.
-6. Choose one of your two plans for the school. Write down which future change, for example `visitas` growing to 45 machines, makes you choose it.
+   Before each test, write down which message or messages you expect. If one appears that you didn’t expect, or one you expected is missing, explain why.
+6. Compare two options for `visitas`: /26 and /27. Which one is better if `visitas` may grow to 45 machines? And if a fourth network, for 20, may be needed? Choose one and write down what you lose with it.
 
 **To pick up later:** keep the three files in `trabajo/` and your predictions.
 
@@ -141,11 +145,11 @@ This is what each machine has configured. `turnos` handles the bookings, `contro
 | `camara-1` | Cameras | `172.20.2.190/26` | `172.20.2.129` |
 | `camara-2` | Cameras | `172.20.2.200/26` | `172.20.2.129` |
 
-The manager says: “`control` talks to the turnstile just fine. `turnos` sends it a request and never gets the reply. I think the problem is `turnos`, which has an odd number: 1.250, when the other two start with 0. I’ll give it `172.20.0.250` and that’s that.”
+The manager says: “`control` talks to the turnstile just fine. `turnos` sends it a request and never gets the reply. I think the problem is `turnos`, which has an odd number: 1.250, when the other two start with 0. I’ll give it `172.20.0.250` and that’s that.” The turnstile’s log shows the requests from `turnos`, with its address.
 
 1. Explain why `control` communicates with the turnstile and `turnos` doesn’t. Say in which direction it breaks.
 2. Would the manager’s proposal make `turnos` and the turnstile communicate? Does it fix the cause? Find a valid Courts address that would still have the problem.
-3. Check the seven machines against the plan. For each one that’s wrong, write the evidence and the smallest change that corrects it.
+3. Check the seven machines against the plan. For each one that’s wrong, write the evidence and the smallest change that corrects it. Separate what the plan proves is wrong from what you’d have to ask about.
 4. What would you look at after correcting, and on which machines, to be able to say that it’s right?
 
 **To pick up later:** keep your verdict with the evidence for each machine.

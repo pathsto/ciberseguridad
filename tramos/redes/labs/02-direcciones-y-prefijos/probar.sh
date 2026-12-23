@@ -44,6 +44,13 @@ rechazar 1 'no entra en el bloque' escuela 'aulas 192.168.40.0/25' 'oficina 192.
 uno_solo
 rechazar 1 'no alcanza' escuela 'aulas 192.168.40.0/25' 'oficina 192.168.40.128/27' 'visitas 192.168.40.192/27'
 uno_solo
+# Con la oficina mal alineada no se la compara con visitas: un solo aviso.
+rechazar 1 'no está alineada' escuela 'aulas 192.168.40.0/25' 'oficina 192.168.40.160/26' 'visitas 192.168.40.192/27'
+uno_solo
+for largo in 31 32; do
+    rechazar 1 'Una /31 sirve para un enlace' escuela 'aulas 192.168.40.0/25' 'oficina 192.168.40.128/26' "visitas 192.168.40.192/$largo"
+    uno_solo
+done
 # 126 equipos y el router no entran en un /25; 62 y el router, tampoco en un /26.
 rechazar 1 'hacen falta 127' cooperativa 'planta 10.20.8.0/25' 'oficina 10.20.9.0/25' 'camaras 10.20.9.128/26'
 uno_solo
@@ -53,7 +60,8 @@ rechazar 1 'visitas: falta en el reparto' escuela 'aulas 192.168.40.0/25' 'ofici
 rechazar 1 'patio: no es una red de este caso' escuela 'aulas 192.168.40.0/25' 'oficina 192.168.40.128/26' 'visitas 192.168.40.192/27' 'patio 192.168.40.224/27'
 
 # Lo que no se puede leer sale con 2 y dice dónde.
-rechazar 2 'le falta el prefijo' escuela 'aulas 192.168.40.0'
+rechazar 2 'va el largo del prefijo' escuela 'aulas 192.168.40.0'
+rechazar 2 'va el largo del prefijo' escuela 'aulas 192.168.40.0/255.255.255.128'
 rechazar 2 'no es una red IPv4' escuela 'aulas 192.168.40.0/33'
 rechazar 2 'no es una red IPv4' escuela 'aulas 192.168.400.0/25'
 rechazar 2 'está repetido' escuela 'aulas 192.168.40.0/25' 'aulas 192.168.40.128/25'

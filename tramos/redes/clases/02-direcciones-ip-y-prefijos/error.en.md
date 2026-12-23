@@ -1,5 +1,5 @@
 ---
-original: 9d022144f5d3
+original: 770e9b77d1cf
 ---
 # Tomás’s notes
 
@@ -16,7 +16,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 5. If the computer concludes that the printer is on its network, the printer concludes the same about the computer.
 > 6. Two machines with different prefixes can deliver packets to each other directly in both directions: that’s the case of `10.4.1.5/24` and `10.4.1.9/28`.
 > 7. If the addresses from `.96` to `.159` are free in a block, and no others, a /26 network fits there.
-> 8. A plan that leaves gaps between networks can be just as valid as one that puts them side by side.
+> 8. The mask `255.255.255.192` and the prefix /26 say the same thing.
 > 9. Being plugged into the same switch isn’t enough for two machines to deliver packets to each other directly.
 
 Whoever receives these notes is going to add machines by following them to the letter.

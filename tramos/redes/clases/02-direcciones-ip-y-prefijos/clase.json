@@ -38,6 +38,11 @@
       "para_que": "En inglés. §3.3.1.1 para la regla que sigue un equipo antes de mandar y §3.2.1.3 para las direcciones que no se le dan a ninguno."
     },
     {
+      "ref": "filtro-origen-kernel",
+      "grupo": "base",
+      "para_que": "En inglés. La entrada `rp_filter`: cuándo Linux descarta un paquete porque no tiene una ruta hacia quien lo mandó."
+    },
+    {
       "ref": "privadas-rfc",
       "grupo": "base",
       "para_que": "En inglés. §3: los tres bloques privados y por qué sus direcciones no son únicas fuera de cada organización."
@@ -73,7 +78,7 @@
       "tipo": "pregunta_previa",
       "sin_ia": true,
       "titulo": "«Empiezan igual, están en la misma red» (10 min)",
-      "texto": "Caso ficticio. En una escuela de música, la computadora de secretaría tiene la dirección `192.168.10.20` y la impresora, `192.168.10.200`. Están enchufadas al mismo aparato de red. La computadora manda a imprimir, la impresora se despierta y la computadora se queda esperando una respuesta que no llega. Tomás, que armó la red, mira las dos direcciones y dice: «Empiezan igual, están en la misma red. El problema es otro». ¿Alcanza con lo que miró para afirmar que están en la misma red? ¿Qué otro dato pedirías, y a quién: a la computadora, a la impresora o a las dos? ¿Cómo puede ser que el pedido llegue y la respuesta no? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+      "texto": "Caso ficticio. En una escuela de música, la computadora de secretaría tiene la dirección `192.168.10.20` y la impresora, `192.168.10.200`. Están enchufadas al mismo aparato de red. La computadora manda a imprimir. En el registro de la impresora figura el pedido, pero la computadora se queda esperando una respuesta que no llega. Tomás, que armó la red, mira las dos direcciones y dice: «Empiezan igual, están en la misma red. El problema es otro». ¿Alcanza con lo que miró para afirmar que están en la misma red? ¿Qué otro dato pedirías, y a quién: a la computadora, a la impresora o a las dos? ¿Cómo puede ser que el pedido llegue y la respuesta no? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
     },
     {
       "id": "repaso",

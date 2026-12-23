@@ -13,7 +13,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 5. Si la computadora concluye que la impresora está en su red, la impresora concluye lo mismo de la computadora.
 > 6. Dos equipos con prefijos distintos pueden entregarse los paquetes directo en los dos sentidos: es el caso de `10.4.1.5/24` y `10.4.1.9/28`.
 > 7. Si en un bloque quedan libres las direcciones de `.96` a `.159` y ninguna otra, ahí entra una red /26.
-> 8. Un reparto que deja huecos entre las redes puede ser tan válido como uno que las pone una al lado de la otra.
+> 8. La máscara `255.255.255.192` y el prefijo /26 dicen lo mismo.
 > 9. Que dos equipos estén enchufados al mismo switch no alcanza para que se entreguen los paquetes directo.
 
 Quien reciba estas notas va a sumar equipos siguiéndolas al pie de la letra.

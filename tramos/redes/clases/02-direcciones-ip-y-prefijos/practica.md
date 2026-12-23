@@ -2,6 +2,8 @@
 
 **Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, el capítulo del libro y la guía de `ipaddress`. Sirve para buscar cómo se escribe algo, no para que te den el resultado. En la parte 5, **sin ayuda**. Todo es gratis y sin cuenta.
 
+Son 180 minutos en cinco partes: podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
+
 Las cuentas se hacen **a mano**, en papel. Python entra después, para contrastar. **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
 Nada de esto toca una red: ningún programa abre una conexión ni cambia la configuración de tu máquina. Todos los casos son ficticios.
@@ -26,6 +28,8 @@ Nada de esto toca una red: ningún programa abre una conexión ni cambia la conf
    - ¿Qué dos datos tiene configurados el equipo H1? Escribilos con la notación de la barra.
    - El libro hace la cuenta de H1 hacia H2. Hacé vos la de H2 hacia H1, con la misma máscara.
    - El libro dice que todos los equipos de una red se configuran con la misma máscara. ¿Algún paso de la cuenta comprueba que sea así?
+
+   Si la página del libro no abre, seguí con la parte 2, que usa solo las lecturas, y anotá que el punto 4 quedó sin hacer.
 
 **Para retomar:** guardá las tres redes y las respuestas sobre el libro.
 
@@ -91,8 +95,8 @@ La escuela de música tiene el bloque `192.168.40.0/24` y necesita tres redes, u
    - que `visitas` quede adentro de `oficina`;
    - que `oficina` tenga un prefijo un bit más largo.
 
-   Antes de cada prueba, escribí qué aviso o avisos esperás. Si aparece uno que no esperabas, explicá de dónde sale.
-6. Elegí uno de tus dos repartos para la escuela. Escribí qué cambio futuro, por ejemplo que `visitas` pase a 45 equipos, te hace elegirlo.
+   Antes de cada prueba, escribí qué aviso o avisos esperás. Si aparece uno que no esperabas, o falta uno que sí, explicá por qué.
+6. Compará dos opciones para `visitas`: /26 y /27. ¿Cuál conviene si `visitas` puede pasar a 45 equipos? ¿Y si puede hacer falta una cuarta red, de 20? Elegí una y escribí qué perdés con ella.
 
 **Para retomar:** guardá los tres archivos de `trabajo/` y tus predicciones.
 
@@ -136,11 +140,11 @@ Esto es lo que tiene configurado cada equipo:
 | `camara-1` | Cámaras | `172.20.2.190/26` | `172.20.2.129` |
 | `camara-2` | Cámaras | `172.20.2.200/26` | `172.20.2.129` |
 
-El encargado cuenta: «`control` habla bien con el molinete. `turnos` le manda un pedido y nunca recibe la respuesta. Para mí el problema es `turnos`, que tiene un número raro: 1.250, cuando los otros dos empiezan con 0. Le pongo `172.20.0.250` y listo».
+El encargado cuenta: «`control` habla bien con el molinete. `turnos` le manda un pedido y nunca recibe la respuesta. Para mí el problema es `turnos`, que tiene un número raro: 1.250, cuando los otros dos empiezan con 0. Le pongo `172.20.0.250` y listo». En el registro del molinete figuran los pedidos de `turnos`, con su dirección.
 
 1. Explicá por qué `control` se comunica con el molinete y `turnos` no. Decí en qué sentido se corta.
 2. ¿Lo que propone el encargado haría que `turnos` y el molinete se comuniquen? ¿Arregla la causa? Buscá una dirección válida de Canchas que seguiría con el problema.
-3. Revisá los siete equipos contra el plano. Para cada uno que esté mal, escribí la evidencia y el cambio más chico que lo corrige.
+3. Revisá los siete equipos contra el plano. Para cada uno que esté mal, escribí la evidencia y el cambio más chico que lo corrige. Separá lo que el plano prueba que está mal de lo que habría que preguntar.
 4. ¿Qué mirarías después de corregir, y en qué equipos, para afirmar que quedó bien?
 
 **Para retomar:** guardá tu dictamen con la evidencia de cada equipo.
