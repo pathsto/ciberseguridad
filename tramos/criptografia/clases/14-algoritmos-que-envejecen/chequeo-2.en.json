@@ -1,0 +1,32 @@
+{
+  "original": "1efcc62cf890",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. It’s 2032 and the timeline you saw is still the same. A United States federal agency uses RSA to sign an internal newsletter, on a system with no priority. According to NIST’s definitions, what situation is it in?",
+      "opciones": [
+        "It can continue, if whoever answers for the data examined the risk and accepts it",
+        "It’s failing to comply: after 2030 signing with RSA is no longer allowed",
+        "It can continue without deciding anything: the risk only starts after 2035"
+      ],
+      "explicacion": "It can continue, with a decision someone has made. In 2032 RSA would be deprecated: it may be used, there’s a risk and whoever owns the data decides. The most likely mistake is the second option, which confuses deprecated with disallowed; that comes after 2035. The third is wrong in the other direction: the risk doesn’t start on a date in the timeline. The question makes clear that the system has no priority, because the most important ones have earlier deadlines."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A pottery school in Tandil signs its attendance certificates with P-256. OWASP asks for P-256 to be retired now; NIST’s timeline deprecates it after 2030. No law or contract requires the school to follow either of them. Which note is correct?",
+      "opciones": [
+        "“It has to be changed this week: a serious source requires it”",
+        "“Plan. OWASP asks for it now; it doesn’t bind us. Date: March, Nahir does it”",
+        "“No action until 2030: NIST is an official agency and OWASP isn’t”"
+      ],
+      "explicacion": "The second one. It applies the rule, notes who asks for a shorter deadline and whom it binds, and sets a date and an owner. The first turns a recommendation into a requirement. Changing it this week may be a good decision, but the reason written down is false. The third compares who is more official, when neither of them binds the school, and leaves the change without a date or an owner."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A maker of electronic locks publishes: “We recommend replacing the K2 model before June”, without giving the reason. A specialist writes: “If they’re asking for that, most likely they already know how to open it”. A news site runs the headline: “Maker confirmed the K2 can be opened”. What can be written in a report?",
+      "opciones": [
+        "That the maker confirmed the flaw, because the news site quotes it",
+        "That there’s nothing to do, because nobody has shown any proof",
+        "That the maker recommends the change and a specialist infers a flaw"
+      ],
+      "explicacion": "The third: it says what each one did. The maker recommended and didn’t explain; the specialist inferred, and made that clear with “most likely”; the news site credited the maker with something it didn’t say. The most likely mistake is the first, because the headline is the clearest version and the easiest to repeat. The second option goes to the other extreme: the lack of public proof doesn’t take away the fact that there’s a recommendation, and it may be enough to change the lock."
+    }
+  }
+}

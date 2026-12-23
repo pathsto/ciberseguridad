@@ -1,0 +1,32 @@
+{
+  "original": "403db8bfd0b1",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A file has to stay secret until 2045. Every week it travels over the internet, encrypted with a method nobody knows how to open today and that may perhaps be opened in ten or fifteen years. When is it best to change the method?",
+      "opciones": [
+        "When someone shows they’ve opened it: until that day the file is safe",
+        "Now: whoever keeps a copy from this week may be able to open it later on",
+        "In about nine years: before that date nobody will be able to open it"
+      ],
+      "explicacion": "Now. Whoever watches the traffic can keep this week’s copy and open it when they can, and in 2041 the file still has to be secret. The most likely mistake is the first option: it works for what’s sent after the change, but it doesn’t get back what was already sent. The third has the same problem, and it also trusts a date nobody knows."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A dance company keeps its choreographies encrypted with AES-256-GCM. Each file’s key goes next to it, encrypted with an elliptic-curve public key. They have to stay secret until 2034. What has to be replaced now?",
+      "opciones": [
+        "AES-256-GCM and the curve, because both encrypt something secret",
+        "AES-256-GCM, which is what encrypts the choreographies",
+        "The elliptic curve, which protects each file’s key"
+      ],
+      "explicacion": "The curve. It’s pre-quantum public key, and through the file’s key it protects something that has to last until 2034. AES-256 isn’t public key and it stays. The most likely mistake is the second option: AES is what touches the data, and that’s why it looks like the important part. To read the data, an attacker only needs the weakest part, which is the one that keeps the key."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. This line appears in an inventory: “Messages between the two sites. Key agreed with X25519. Owner: Eluney”. To use the rule to decide between replacing now and planning, what information is missing?",
+      "opciones": [
+        "Until when what the messages say has to stay secret",
+        "How many messages are sent per day between the two sites",
+        "In which year the program that sends them was installed"
+      ],
+      "explicacion": "Until when the secret has to last. That X25519 is pre-quantum is already known from its name, so the only question is whether what it protects has to stay hidden after 2030. The number of messages helps to estimate the work, and the year of installation, to know whether it can be updated. Neither changes what the rule decides."
+    }
+  }
+}
