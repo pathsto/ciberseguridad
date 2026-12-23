@@ -1,0 +1,114 @@
+{
+  "original": "bc367dd00e08",
+  "saber_antes": [
+    "Write and test a short function in Python, as in Problem solving and programming. Nothing more is needed: class 1 shows how to run a program on your computer, and each practice comes with a program already started and explains whatever it uses of bytes, files or exceptions.",
+    "Compute remainders and powers with modular arithmetic, as in classes 9 and 10 of Logic and discrete mathematics.",
+    "Say who attacks, what they want and which asset is at stake, and tell authentication factors apart, as in Introduction to security and threat modeling.",
+    "Helpful but not required: class 13 of Data networks, on why a client accepts a certificate. The plan for class 12 includes recalling the minimum."
+  ],
+  "entender": [
+    "What each tool promises, what it needs to keep that promise and what it leaves out: a genuine message is not necessarily new, or true.",
+    "Why almost everything fails in use: a repeated nonce, an exposed key or a verification error nobody looks at.",
+    "How to decide when to change a key or an algorithm, according to what it protects and for how long."
+  ],
+  "construir": {
+    "que": "A backup channel between an agent and a fictional organization, built with a maintained library: the agent encrypts and signs each backup without being able to open it. To restore, the organization opens the backup on its own machine and passes the agent the data with a signed order. The agent accepts them only if the order is addressed to it, current, unused and carries the hash of that data.",
+    "comprobar": "First write a table of what must be accepted and what must be rejected: a changed byte, another recipient, an order signed with a retired key, a repeated order, an expired one and one signed for another use. Run each row and compare. If you only test that what was encrypted can be decrypted, a program that ignores signatures passes too."
+  },
+  "titulo": "Applied cryptography",
+  "objetivo": "Choose the cryptographic tool that fits each need, use it through maintained libraries and show with tests what it rejects, without inventing algorithms.",
+  "contenidos": [
+    "Properties: confidentiality, integrity and authenticity",
+    "Randomness",
+    "Hashes and MACs",
+    "Authenticated encryption and nonces",
+    "Passwords and key derivation",
+    "Public keys, key exchange and encrypting for a recipient",
+    "Signatures and certificates",
+    "Managing, changing and exposing keys",
+    "Replacing algorithms and post-quantum cryptography",
+    "Misuse, and tests that have to fail"
+  ],
+  "proyecto": "A backup channel for a fictional organization, with made-up data and on your own computer. An agent (a script playing its part is enough) runs on a server that could fall into someone else's hands. It has to encrypt each backup for the organization without being able to open it, and sign a record with the hash of the encrypted backup, its number, the date and the recipient. Since it cannot open them, to restore one the organization opens it on its own machine and passes the agent the data together with an order. The agent writes them only if the order is signed by a person, addressed to it, current, unused and carries the hash of that data. Use a maintained library and do not write algorithms of your own. Include the key inventory: who holds each one, what for, how it is replaced and what to do if it is exposed. Show a change of the key that signs orders: the new one works, and an order signed with the retired one is rejected. Also write how the records of old backups would be checked if the agent's key changed. Publish in a repository the design, the code, the test table with its results and what your channel does not protect, with no private keys or real data. If you received help, state what you asked for, what you discarded and why, and how you checked what you accepted. You validate it yourself: run the whole table in a clean folder and check that each rejection happens for the reason you wrote down. If you like, ask your assistant: “Read this design and this table. Name one case that should be rejected and is not in the table, and tell me which detail of the design supports it. If you find none, say so. Do not ask me for keys.” Check whatever it proposes yourself.",
+  "evaluacion_sin_ia": "Without help, on your own computer, with the tools already installed and the library's documentation: read a short program that encrypts, signs or stores passwords and has more than one fault, say which promise each one breaks and write, before fixing anything, which test should fail. Then, aloud or in writing, choose tools for a new case, explain what is left unprotected, predict the effect of repeating a nonce or exposing a key, and answer questions from two earlier stages. You mark yourself: you run each test before and after the fix and compare the result with what you wrote.",
+  "clases": {
+    "1": {
+      "titulo": "Choose by what needs protecting",
+      "practica": "Idea: first say what needs protecting, from whom, and who may hold a key; only then choose the tool. Read §§4.1 and 4.2 of NIST SP 800-175B. Classify by hand ten requests from a fictional cooperative (for example, “nobody should read the backup” or “we should notice if it changed”) by property, by who it protects against and by who holds the key, and choose among encoding, hash, MAC, authenticated encryption and signature. One of the requests proposes a secret home-made algorithm: decide how to answer it. Learn to run a program of your own from the terminal and to use import. Check three answers with Python's standard library: Base64 can be reversed without a key, anyone can recompute a hash, and a MAC does not come out the same without the key. Does not depend on another class in this stage."
+    },
+    "2": {
+      "titulo": "Randomness: keys and tokens nobody can guess",
+      "practica": "Idea: a token is worth the number of values someone would have to try, not how odd it looks. Read §§3.4 and 6.1.1 of RFC 4086. A script of your own generates a token with the random module and the time as its seed; predict how many attempts it takes to reproduce it if the approximate time is known, and check it. Generate another one with secrets, repeat the same search and explain what its absence shows and what it does not. Work out how many bits four token formats have and decide which ones are fit for recovering an account. Everything uses your own tokens. Does not depend on another class in this stage."
+    },
+    "3": {
+      "titulo": "Hashes: what a fingerprint proves and what it does not",
+      "practica": "Idea: a hash detects a change only if the reference is out of reach of whoever could have made it. Read §3.1 and §4.2.1 of NIST SP 800-175B and §2 of RFC 6151, on MD5. With SHA-256 truncated to 24 bits, predict how many attempts two different tasks take, finding any two files that match and finding one that matches a given file, and count them with a script. Then change a fictional file together with its list of hashes, see the check pass, and decide where the list should have been. The truncation is a demonstration: it is not used to protect anything. Builds on the manifests of Introduction to security 2 without repeating them. Does not depend on another class in this stage."
+    },
+    "4": {
+      "titulo": "MACs: who could have sent this message",
+      "practica": "Idea: a valid MAC says that someone holding the key computed it; it does not say which of them, or that the message is new. Read “Signature Verification” and “Replay Attack Protection” in the OWASP webhook guide. With Python's hmac module, reproduce the first two cases of RFC 4231 and verify notices from a fictional bakery: one intact, one altered, one with the same JSON rewritten with different spacing and a genuine one that is repeated. Predict which ones pass, add a notice number and a time inside what is authenticated, and reject the repeated one. Compare with compare_digest. Builds on class 3: anyone can recompute a hash that has no key."
+    },
+    "5": {
+      "titulo": "Authenticated encryption: neither read nor changed without notice",
+      "practica": "Idea: encrypting is not enough to detect changes; authenticated encryption does both, and returns nothing if something does not match. Read §§2.1 and 2.2 of RFC 5116. With the cryptography library, version 48.0.1 or later, installed in a virtual environment with the commands the class gives and explains, encrypt a fictional payment with AES-CTR, change one byte of the ciphertext and predict which amount appears when it is decrypted. Repeat with AES-GCM and see it rejected. Then swap the encrypted records of two fictional people: find out why both open, and fix it by putting who each one belongs to in the associated data. AES-CTR appears only as a demonstration. Builds on class 4: what a MAC checks."
+    },
+    "6": {
+      "titulo": "Nonces: only once with each key",
+      "practica": "Idea: a nonce may be public, but it must not repeat with the same key. Read §3.1 and §5.1.1 of RFC 5116 and §8.3 of NIST SP 800-38D. Encrypt two messages of your own with AES-CTR using the same key and the same nonce, and recover one from the other and the two ciphertexts. Then, with random 16-bit nonces, predict and count how many messages go by before the first repeat. Finally, review three designs on paper (random, a counter kept in a file, and a counter on two machines sharing a key) and say in which ones a restored backup or a restart repeats a nonce. Both experiments are demonstrations with made-up data. Builds on class 5 and uses the count of matches from class 3."
+    },
+    "7": {
+      "titulo": "Passwords: storing what cannot be read back",
+      "practica": "Idea: a password is stored with a slow function and a different salt per account, because whoever takes the table can try guesses with nobody to stop them. Read “Salting”, “Using Work Factors” and “Argon2id” in the OWASP password guide. Measure on your own machine how many computations per second SHA-256 and Argon2id allow with the guide's values, and work out how long it would take to try a list of ten million with each, without trying anyone else's password. Write the sign-up and sign-in of three fictional accounts, check that two equal passwords leave different records, and raise the cost without asking anyone to change theirs. Without installing anything, it can be done with hashlib.scrypt. Introduction to security 5 covered what to require of a password; this class covers how to store it. Uses ideas from classes 2 and 3."
+    },
+    "8": {
+      "titulo": "Deriving keys: one for each use",
+      "practica": "Idea: one strong secret yields several separate keys, one per use; a password is not a strong secret. Read §§3.2 and 4 of RFC 5869 and §5.2 of NIST SP 800-57. With HKDF from the cryptography library, reproduce the first case in appendix A and derive two keys that differ only in the info field. Predict what can be opened if one of the two leaks, and check it; repeat with the same salt and the same info and see what was lost. Then decide for five fictional secrets whether to use HKDF or a slow function, and justify why HKDF does not fix a weak password. Builds on classes 4, 5 and 7."
+    },
+    "9": {
+      "titulo": "Agreeing on a secret in plain sight",
+      "practica": "Idea: with public keys, two parties agree on a secret that someone who only watches does not get, but the exchange does not say who you agreed it with. Read the general overview, the cryptographic explanation and the start of “Security and practical considerations” in Wikipedia's “Diffie–Hellman key exchange”. Do an exchange with small numbers, by hand and in Python, and recover the secret by trying every value: it demonstrates why size matters. Then agree on a secret with ML-KEM-768 from the cryptography library. It does the same job, but it is not Diffie–Hellman: one party publishes a key and the other uses it to create the secret and send it encapsulated. Alter what travels and compare which secret each party gets. Finally, go back to the small numbers and, in a single program with three functions that the class provides partly written, replace both public keys along the way, see each party agree with someone they did not expect, and detect it by comparing fingerprints over another channel. You can stop before going back to the small numbers. Builds on class 8 and on modular arithmetic from Logic."
+    },
+    "10": {
+      "titulo": "Encrypting for whoever holds the private key",
+      "practica": "Idea: with the recipient's public key, a machine can encrypt backups that it cannot open itself; that does not say who sent them. Read §§9.1 and 9.7.3 of RFC 9180. With HPKE from the cryptography library and a hybrid key (ML-KEM-768 with X25519), a fictional backup program encrypts three files holding only the public key. Predict and check what happens if it tries to open them, if another private key is used, if the info field changes, and if a third party encrypts a fake file for the same recipient, and explain that last result with §9.1. Close with the recovery test: what is left if the private key is lost. To separate the programs, the class shows how to store the two parts of the hybrid key and put it back together. Builds on classes 5 and 9."
+    },
+    "11": {
+      "titulo": "Signatures: what was approved and with which key",
+      "practica": "Idea: a valid signature ties some bytes to a key; it does not say that the content is right or that the order still stands. Read §4.2.3 of NIST SP 800-175B and the first question in the OWASP guide on third-party agent evidence. With ML-DSA from the cryptography library, sign fictional orders that a person gives an agent and verify them against a list of allowed keys kept separately. Predict the outcome of six cases: intact, altered, signed with another key, with the public key attached to the message, signed for another use (the context parameter) and a valid order repeated. Explain why whoever verifies a signature cannot forge it, while with a MAC they can. Builds on classes 3 and 4."
+    },
+    "12": {
+      "titulo": "Certificates: who may sign, and how trust is withdrawn",
+      "practica": "Idea: a certificate is worth what its signer is worth, within the limits the signer set, and revoking it only helps if whoever verifies looks it up. Read §§3.3 and 4.2.1.9 of RFC 5280. Recall the minimum: a certificate ties a name to a public key. With OpenSSL 3.0 or later (check it with openssl version, because macOS ships another program under the same name) and only files, no servers, create a root, an intermediate and a final certificate with P-384 keys. Say why P-384: in this stage we use what the library installed with pip already includes, ML-KEM to agree keys and ML-DSA to sign; where a tool does not have ML-DSA yet, such as OpenSSL 3.0, we use P-384 for now. P-384 is not post-quantum: it will have to be replaced. NIST asked for that change to be sped up and has not published the new dates yet. Predict what openssl verify answers if the final certificate signs another one, if the intermediate is missing and if the certificate was revoked: before and after asking it to look at the revocation list, and also when that list is missing. Data networks 13 teaches why a client accepts or rejects; this class shows the issuer's side. Without OpenSSL 3.0 or later, work from saved output. Builds on class 11."
+    },
+    "13": {
+      "titulo": "Keys: where they live, who uses them and how they are changed",
+      "practica": "Idea: encryption moves the problem to the key, so you have to decide in advance who uses it, how it is replaced and what to do if it is exposed. Read §5.5 of NIST SP 800-57 and “Cryptoperiods and Rotation” in the OWASP key management guide. With AES-GCM, build a fictional store where each file has its own data key, encrypted with a master key and carrying an identifier (envelope encryption). Change the master key without touching the files and check it with their hashes. Then suppose that a data key was copied: predict whether changing the master key is enough, and what happens with the copy someone already took. Close with two ways of giving an agent work, handing it the key or letting it ask another program for the operation, and what is exposed in each. Builds on classes 5 and 8."
+    },
+    "14": {
+      "titulo": "Algorithms that age: inventory and replacement",
+      "practica": "Idea: an algorithm is chosen with a date on it; you need to know where each one is, what it protects and how long that has to last. Read tables 2 and 4 of NIST IR 8547, its statement of December 3, 2026 and §3.2.3 of CSWP 39. With the inventory of a fictional organization, apply a given rule: replace now whatever encrypts data that must stay secret after 2030; plan, with a date and an owner, the rest of the pre-quantum public-key cryptography; note and leave what is not urgent, such as HMAC-MD5 in an old system. If another source asks for a shorter deadline, as OWASP does for P-256, note who asks and whom it binds: NIST standards bind United States federal agencies, and for everyone else they are a reference. Tell “deprecated” (it may be used, accepting the risk) apart from “disallowed”, and what an agency states apart from what someone infers, for example about 256-bit elliptic curves. That completes a first part. Then, in a program the class provides partly written, move a file format of your own from version 1 to version 2 and check that the receiver rejects a message labelled version 1 once it no longer allows it. Check first whether the dates have changed: NIST announced that it will publish a more aggressive timeline. Uses ideas from classes 9, 11 and 13."
+    },
+    "15": {
+      "titulo": "Mistakes that pass the tests",
+      "practica": "Idea: a program that encrypts and decrypts correctly has not been shown to protect anything; you need tests that have to fail. Read “Description” in OWASP A04:2025 and the start of the Wycheproof README. You receive a fictional backup program, written the way an assistant would hand it over, whose only test passes and which has five misuse faults: a fixed nonce, a verification error that is ignored, a key in the code, random used for a token and a password used as a key. For each one, first write a test that fails or, if no test shows it, say which line gives it away; then fix it and repeat. Add Wycheproof's ModifiedTag cases for AES-GCM to the tests: every one has to be rejected. Brings together classes 2, 4, 5, 6, 7, 8 and 13."
+    },
+    "16": {
+      "titulo": "Integrative review",
+      "practica": "Idea: in a real system you have to choose the tool and say what is left uncovered. Reread §4.5 of NIST SP 800-175B. Without help, solve interleaved questions from the whole stage with new cases, review a fictional file exchange between an organization and an agent that has more than one fault, and fix it without adding pieces that are not needed. Rehearse the project with the test table: write what each row has to accept and reject before running it. Closes the stage: it builds on every class."
+    }
+  },
+  "desafios": {
+    "1": {
+      "titulo": "Choose the tool and check what it detects in an organization's notices"
+    },
+    "2": {
+      "titulo": "Find out why some stored data is not protected, and fix it"
+    },
+    "3": {
+      "titulo": "Decide which backups and orders to accept, and with which keys"
+    },
+    "4": {
+      "titulo": "Change an exposed key and an old algorithm without losing the data"
+    }
+  }
+}
