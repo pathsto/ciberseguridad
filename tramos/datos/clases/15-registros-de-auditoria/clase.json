@@ -1,0 +1,169 @@
+{
+  "id": "datos/15",
+  "titulo": "Registros de auditoría: quién cambió qué",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decir quién puede cambiar un archivo y quién puede cambiar sus permisos, como en la clase 9 de Arquitectura.",
+    "Entrar a una máquina virtual con Debian y correr comandos en una terminal, como en la clase 3 de Arquitectura. Sin la máquina, la práctica se hace con salidas guardadas.",
+    "Lo que hace falta de tablas, `SELECT`, `UPDATE`, roles y `ROLLBACK` se explica en las lecturas, con un ejemplo."
+  ],
+  "entender": [
+    "Qué hace que un registro sirva como prueba, y quién lo puede cambiar igual.",
+    "Qué cosas pasan en una base sin dejar ninguna anotación."
+  ],
+  "construir": {
+    "que": "Un registro que anota cada cambio de una tabla de PostgreSQL, con una tabla de veinte intentos de alterarlo y su respuesta. Además, la reconstrucción de un valor anterior y un informe de qué se puede afirmar con ella.",
+    "comprobar": "Compará el valor que reconstruiste con la copia hecha antes de los cambios: tienen que coincidir. Corré `check.sh`: repite los intentos con cada rol y revisa tu reconstrucción. Si controlás solo que el último valor coincida con el de hoy, se te escapa un cambio sin anotar en el medio."
+  },
+  "objetivos": [
+    "Reconstruir el valor anterior de una fila a partir de un registro y compararlo con una copia.",
+    "Explicar por qué quien cambia los datos no tiene que poder escribir el registro, y cómo se logra con un trigger.",
+    "Comprobar, entrando con cada rol, quién puede alterar un registro y quién no.",
+    "Señalar qué no queda anotado y qué no se puede concluir de un silencio, de un número que falta o de un rol compartido."
+  ],
+  "minutos": 241,
+  "bibliografia": [
+    {
+      "ref": "pg-trigger",
+      "grupo": "base",
+      "para_que": "En inglés. El ejemplo 41.4, del que sale el registro de la clase. En un cambio guarda solo el valor nuevo: la clase agrega el anterior."
+    },
+    {
+      "ref": "owasp-registro",
+      "grupo": "base",
+      "para_que": "En inglés. «Event attributes» y «Data to exclude», para la parte 1 de la práctica; «Protection», para cuidar lo que ya se anotó."
+    },
+    {
+      "ref": "pg-definer",
+      "grupo": "base",
+      "para_que": "En inglés. «Writing SECURITY DEFINER Functions Safely»: de ahí salen el `search_path` fijo y el `REVOKE` de la lectura 2."
+    },
+    {
+      "ref": "pg-sesion",
+      "grupo": "base",
+      "para_que": "En inglés. La nota del §9.27 que separa `session_user` de `current_user`."
+    },
+    {
+      "ref": "pg-create-trigger",
+      "grupo": "base",
+      "para_que": "En inglés. Con qué operaciones salta un trigger, por fila o por instrucción, y qué permisos hacen falta para crearlo."
+    },
+    {
+      "ref": "pg-permisos",
+      "grupo": "base",
+      "para_que": "En inglés. Qué puede hacer siempre el dueño de una tabla y qué hay que dar con `GRANT`."
+    },
+    {
+      "ref": "pg-alter-table",
+      "grupo": "base",
+      "para_que": "En inglés. «DISABLE/ENABLE TRIGGER»: cómo se apaga un trigger sin borrarlo. Es lo que hace la dueña en la lectura 3."
+    },
+    {
+      "ref": "pg-secuencias",
+      "grupo": "base",
+      "para_que": "En inglés. El aviso sobre los números que quedan salteados cuando una transacción se deshace."
+    },
+    {
+      "ref": "pg-logs",
+      "grupo": "base",
+      "para_que": "En inglés. `log_statement`: lo que puede anotar el servidor y un trigger no ve, con su aviso sobre datos sensibles."
+    },
+    {
+      "ref": "owasp-registro-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano. Una lista corta para revisar cualquier registro: quién lo lee, quién lo puede cambiar y qué no se guarda."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El cuaderno del portón (8 min)",
+      "texto": "Caso ficticio. En un depósito, quien abre el portón anota en un cuaderno la hora, su nombre y qué se llevó. El cuaderno está colgado al lado del portón, con una birome. El viernes falta una carretilla y la última anotación dice: «jueves, 19:40, Celso, carretilla». Celso dice que él no fue. ¿Qué prueba el cuaderno y qué no? Nombrá al menos dos cosas que podrían haber pasado sin que el cuaderno lo muestre. Después decí qué cambiarías para que la próxima vez sirva más, y quién podría engañarlo igual. Contestá sin buscar y explicá tu razonamiento. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué dice una anotación (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Leer hacia atrás (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Quién escribe el registro (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Quién lo puede cambiar (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que el registro no cuenta (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué se puede concluir (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/15-registros-de-auditoria",
+      "verifica": "labs/15-registros-de-auditoria/check.sh",
+      "titulo": "Un registro que se puede creer (130 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá qué orden la pondría a prueba y con qué rol. Si nombra una causa, fijate si hay otra que deje el mismo rastro.",
+      "titulo": "Las notas del registro (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (20 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}
