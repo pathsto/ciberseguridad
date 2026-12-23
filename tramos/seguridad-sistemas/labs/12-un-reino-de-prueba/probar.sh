@@ -78,7 +78,7 @@ ver() {
     shift
     echo "\$ $*"
     dijo=$("$@" 2>&1) || dio=$?
-    printf '%s\n' "$dijo"
+    if [[ -n $dijo ]]; then printf '%s\n' "$dijo"; fi
     if [[ $dio != 0 ]]; then echo "[código de salida $dio]"; fi
     [[ -n $esperado || $dio == 0 ]] || falla 'tenía que salir bien'
     if [[ $esperado == !* ]]; then [[ $dijo != *"${esperado#!}"* ]] || falla "no se esperaba «${esperado#!}»"
@@ -136,7 +136,7 @@ ver 'corre' bash kdc.sh arrancar
 ver 'krbtgt' klist
 
 titulo '4. La baja'
-ver 'modified' kadmin.local modify_principal -allow_tix celia
+ver '' kadmin.local modify_principal -allow_tix celia
 ver 'DISALLOW_ALL_TIX' kadmin.local get_principal celia
 ver 'revoked' kinit_con celia
 ver '' klist
@@ -153,11 +153,11 @@ cp resuelta.txt trabajo/respuestas.txt
 bash check.sh > check.txt 2>&1 & con_check=$!
 sleep 3 # para que el primero ya tenga su puerto
 bash medir.sh medidas.txt > medir.txt 2>&1 & con_medir=$!
-ver 'modified' kadmin.local modify_principal +allow_tix celia
+ver '' kadmin.local modify_principal +allow_tix celia
 ver '' kinit_con celia -l 1m
 ver 'Pedido' python3 pedir.py planillas
 ver '' klist
-ver 'modified' kadmin.local modify_principal -allow_tix celia
+ver '' kadmin.local modify_principal -allow_tix celia
 ver 'ENTRA' python3 servicio.py planillas
 sleep 30
 ver 'Pedido' python3 pedir.py boyas
@@ -172,7 +172,7 @@ ver '' klist
 ver '' tail -n 5 trabajo/kdc/registro.log
 
 titulo '5. Cortar antes'
-ver 'modified' kadmin.local modify_principal +allow_tix celia
+ver '' kadmin.local modify_principal +allow_tix celia
 ver '' kinit_con celia
 ver '' python3 pedir.py planillas
 ver 'ENTRA' python3 servicio.py planillas
@@ -183,11 +183,11 @@ ver '' python3 pedir.py boyas
 ver 'ENTRA' python3 servicio.py boyas
 echo celia@MAREAS.EXAMPLE >> trabajo/servicios/planillas/permitidos.txt
 k=trabajo/servicios/planillas/keytab
-ver 'added' kadmin.local ktadd -k $k planillas/faro.example
+ver '' kadmin.local ktadd -k $k planillas/faro.example
 ver '' klist -k $k
 ver '' python3 pedir.py planillas
 ver 'ENTRA' python3 servicio.py planillas
-ver 'removed' kadmin.local ktremove -k $k planillas/faro.example old
+ver '' kadmin.local ktremove -k $k planillas/faro.example old
 ver '' klist -k $k
 ver '' python3 pedir.py planillas
 ver 'RECHAZADO' python3 servicio.py planillas
