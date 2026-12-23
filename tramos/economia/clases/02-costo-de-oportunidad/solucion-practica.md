@@ -81,9 +81,9 @@ La herramienta tiene dos números porque su costo no está en ella. Está en lo 
 
 ## 8. Dos programas gratis
 
-**El de Ona, no.** Sin él, lo mejor son las copias y las cuentas: 60 horas y 670. Con él quedan 30 horas, y lo mejor es el inventario, 240. Da 380 más 240, 620. Se pierden 50 por año. Tendría que ahorrar más de 430. Es cierto que rinde más por hora, 12,7 contra 11,5 de las cuentas, 11 de las copias y 8 del inventario. Pero saca de lugar a las copias y obliga a completar con lo que menos rinde. El costo de oportunidad de instalarlo es 430: lo que ahorran las copias y las cuentas menos lo que todavía se podría hacer con las 30 horas que quedan. También vale comparar las dos combinaciones enteras: 620 contra 670.
+**El de Ona, no.** Sin él, lo mejor son las copias y las cuentas: 60 horas y 670. Con él quedan 30 horas, y lo mejor es el inventario, 240. Da 380 más 240, 620. Se pierden 50 por año. Tendría que ahorrar más de 430. Es cierto que rinde más por hora, 12,7 contra 11,5 de las cuentas, 11 de las copias y 8 del inventario. Pero saca de lugar a las copias y obliga a completar con lo que menos rinde. El costo de oportunidad de instalarlo es 430: lo que ahorran las copias y las cuentas menos lo que todavía se podría hacer con las 30 horas que quedan. También vale decirlo con las combinaciones enteras: instalarlo da 620 y su mejor alternativa daba 670. Si escribiste el costo de no instalarlo, es 620. Son formas de contar la misma diferencia, 50.
 
-**El de Teo, sí.** Sus 25 horas no tienen otro uso: se buscó y no hay. El costo de oportunidad es cero, así que 90 por año alcanzan.
+**El de Teo, sí.** Sus 25 horas no tienen otro uso: se revisaron los pendientes y también qué hace en ese rato. El costo de oportunidad es cero, así que 90 por año alcanzan.
 
 **Qué me haría cambiar.** El de Ona: que ahorrara más de 430, o que los trabajos que no hace pudieran esperar al trimestre siguiente. El de Teo: un pendiente que se pudiera hacer desde el mostrador en esas horas y ahorrara más de 90.
 

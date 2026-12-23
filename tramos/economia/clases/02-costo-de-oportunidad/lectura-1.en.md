@@ -1,5 +1,5 @@
 ---
-original: e925791cd424
+original: bcd0325ea6d0
 ---
 # What something free costs (8 min)
 
@@ -24,6 +24,8 @@ Lidia thinks it through in three steps:
 3. **Which of the two is better?** The backups, which save 40.
 
 So installing the program costs Lidia the 40 hours per year that the backups would have saved. The program saves 30. Even though nothing is paid, it comes out 10 hours per year behind.
+
+The calculation assumes that what isn’t done now won’t be done later. If Lidia could do the backups next month, only what they save in that month of delay would be lost. So before counting, ask whether what you give up can wait. In this class’s cases, it can’t.
 
 That cost has a name: **opportunity cost**. It is **what the best alternative you give up would have given**.
 

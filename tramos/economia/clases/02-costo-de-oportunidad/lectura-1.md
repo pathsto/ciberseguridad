@@ -22,6 +22,8 @@ Lidia lo piensa en tres pasos:
 
 Entonces, instalar el programa le cuesta las 40 horas por año que habrían ahorrado las copias. El programa ahorra 30. Aunque no pague nada, sale perdiendo 10 horas por año.
 
+La cuenta supone que lo que no se hace ahora no se hace después. Si Lidia pudiera hacer las copias el mes que viene, solo perdería lo que ahorran en ese mes de demora. Por eso, antes de contar, preguntá si lo que dejás puede esperar. En los casos de esta clase, no puede.
+
 Ese costo tiene nombre: **costo de oportunidad** (*opportunity cost*). Es **lo que daba la mejor alternativa que se deja**.
 
 ## La mejor, no la suma

@@ -1,5 +1,5 @@
 ---
-original: ae43f5985938
+original: 036d1aa5aa6c
 ---
 # A reference solution
 
@@ -84,9 +84,9 @@ The tool has two numbers because its cost isn’t in the tool. It’s in what th
 
 ## 8. Two free programs
 
-**Ona’s, no.** Without it, the best is the backups and the accounts: 60 hours and 670. With it 30 hours are left, and the best is the inventory, 240. That’s 380 plus 240, 620. 50 per year are lost. It would have to save more than 430. It’s true that it yields more per hour, 12.7 against 11.5 for the accounts, 11 for the backups and 8 for the inventory. But it pushes out the backups and forces you to fill up with what yields the least. The opportunity cost of installing it is 430: what the backups and the accounts save minus what could still be done with the 30 hours that are left. Comparing the two whole combinations also works: 620 against 670.
+**Ona’s, no.** Without it, the best is the backups and the accounts: 60 hours and 670. With it 30 hours are left, and the best is the inventory, 240. That’s 380 plus 240, 620. 50 per year are lost. It would have to save more than 430. It’s true that it yields more per hour, 12.7 against 11.5 for the accounts, 11 for the backups and 8 for the inventory. But it pushes out the backups and forces you to fill up with what yields the least. The opportunity cost of installing it is 430: what the backups and the accounts save minus what could still be done with the 30 hours that are left. You can also say it with the whole combinations: installing it gives 620 and its best alternative gave 670. If you wrote down the cost of not installing it, that’s 620. They’re ways of counting the same difference, 50.
 
-**Teo’s, yes.** Those 25 hours have no other use: someone looked and there isn’t one. The opportunity cost is zero, so 90 per year is enough.
+**Teo’s, yes.** Those 25 hours have no other use: the pending jobs were checked, and so was what Teo does in that time. The opportunity cost is zero, so 90 per year is enough.
 
 **What would make me change.** Ona’s: if it saved more than 430, or if the jobs that don’t get done could wait until the next quarter. Teo’s: a pending job that could be done from the counter in those hours and saved more than 90.
 

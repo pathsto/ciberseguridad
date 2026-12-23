@@ -24,7 +24,7 @@ Podés cortar al final de la parte 4 y seguir otro día. Guardá la ficha, tus d
 
 ## 1. El contador y el economista (20 min)
 
-Abrí la sección 3.3 de [La Economía 1.0, «Costos de oportunidad»](https://books.core-econ.org/the-economy-v1/book/es/text/03.html#33-costos-de-oportunidad) y leela hasta el ejercicio 3.5 incluido. En la figura 3.8, las dos columnas hablan de ir al concierto A: cambia cuánto lo disfruta la persona.
+Abrí la sección 3.3 de [La Economía 1.0, «Costos de oportunidad»](https://books.core-econ.org/the-economy-v1/book/es/text/03.html#33-costos-de-oportunidad) y leela hasta el ejercicio 3.5 incluido. El comienzo habla de Alexei, un caso de secciones anteriores: podés empezar donde aparecen el contador y el economista. La renta económica no hace falta para esta práctica. En la figura 3.8, las dos columnas hablan de ir al concierto A: cambia cuánto lo disfruta la persona.
 
 Contestá con tus palabras:
 
@@ -75,7 +75,7 @@ Marcá la que más ahorra y la que le sigue. Compará con tus tres elecciones an
 2. Alguien del equipo dice: «El costo de oportunidad es la suma de los tres trabajos que no hacemos». Contestale con un número y una línea de la ficha.
 3. ¿En qué se diferencian la combinación elegida y la que le sigue? Escribí qué trabajo cambia por cuál y cuántas horas de ahorro por año separa a las dos.
 
-**Comprobá tu frase con la lista:** ninguna otra fila que entre ahorra más que tu elección, y la única que ahorra más que tu alternativa es tu elección.
+**Comprobá tu frase con la lista:** ninguna otra fila que entre ahorra más que tu elección, y la única que ahorra más que tu alternativa es tu elección. Si nombraste solo lo que cambia, sumá antes, de los dos lados, el trabajo que se repite.
 
 ## 6. Veinte horas menos (18 min)
 
@@ -107,7 +107,7 @@ Cerrá con una frase: ¿por qué la misma herramienta tiene dos números distint
 **Caso ficticio.** En una imprenta, Ona y Teo llevan los sistemas. Este trimestre:
 
 - Ona tiene 60 horas libres. En su lista hay tres trabajos, que se hacen enteros y que solo Ona puede hacer: renovar las copias de seguridad, 40 horas y 440 de ahorro por año; sacar cuentas viejas, 20 y 230; ordenar el inventario, 30 y 240. Lo que no haga este trimestre no se va a hacer.
-- Teo pasa 25 horas en el mostrador, con una computadora, por si alguien viene. Tiene que estar ahí igual. Se revisaron todos los pendientes de los dos y ninguno se puede hacer desde el mostrador.
+- Teo pasa 25 horas en el mostrador, con una computadora, por si alguien viene. Tiene que estar ahí igual. Se revisaron todos los pendientes de los dos y ninguno se puede hacer desde el mostrador. También se miró qué hace Teo en ese rato: atiende a quien llega y nada más.
 
 Hay dos programas sin licencia paga:
 
@@ -118,6 +118,6 @@ Los números son exactos, los ahorros se suman y ninguno de los dos programas pi
 
 > «Los dos son gratis. El de Ona ahorra 380 en 30 horas: rinde más por hora que cualquiera de sus trabajos. El de Teo ahorra apenas 90 en 25 horas. Instalemos el de Ona y dejemos el de Teo».
 
-Decidí qué hacer con cada programa y contestale con tus cuentas. Para cada decisión, escribí el costo de oportunidad y un dato que te haría cambiarla.
+Decidí qué hacer con cada programa y contestale con tus cuentas. Para cada programa, escribí el costo de oportunidad de instalarlo y un dato que te haría cambiar tu decisión.
 
 Antes de abrir la solución, anotá cuál de tus dos decisiones te deja más dudas.

@@ -1,5 +1,5 @@
 ---
-original: 20565f9541b6
+original: 52f8e7b590da
 ---
 **Help allowed:** no help. Use paper or a spreadsheet, a calculator and this class’s readings. In part 1 you open a page. Write each answer before checking it.
 
@@ -27,7 +27,7 @@ You can stop at the end of part 4 and carry on another day. Save the fact sheet,
 
 ## 1. The accountant and the economist (20 min)
 
-Open section 3.3 of [The Economy 1.0, “Opportunity costs”](https://books.core-econ.org/the-economy-v1/book/text/03.html#33-opportunity-costs) and read it up to and including exercise 3.5. In figure 3.8, both columns are about going to concert A: what changes is how much the person enjoys it.
+Open section 3.3 of [The Economy 1.0, “Opportunity costs”](https://books.core-econ.org/the-economy-v1/book/text/03.html#33-opportunity-costs) and read it up to and including exercise 3.5. The start is about Alexei, a case from earlier sections: you can begin where the accountant and the economist appear. You don’t need economic rent for this practice. In figure 3.8, both columns are about going to concert A: what changes is how much the person enjoys it.
 
 Answer in your own words:
 
@@ -78,7 +78,7 @@ Mark the one that saves the most and the one that comes next. Compare them with 
 2. Someone on the team says: “The opportunity cost is the sum of the three jobs we’re not doing”. Answer them with a number and a line from the fact sheet.
 3. How do the chosen combination and the one that comes next differ? Write down which job changes for which and how many hours of saving per year separate the two.
 
-**Check your sentence against the list:** no other row that fits saves more than your choice, and the only one that saves more than your alternative is your choice.
+**Check your sentence against the list:** no other row that fits saves more than your choice, and the only one that saves more than your alternative is your choice. If you named only what changes, first add the job that’s in both to each side.
 
 ## 6. Twenty hours fewer (18 min)
 
@@ -110,7 +110,7 @@ Close with one sentence: why does the same tool have two different numbers?
 **Fictional case.** At a printing house, Ona and Teo run the systems. This quarter:
 
 - Ona has 60 free hours. There are three jobs on Ona’s list, which are done in full and which only Ona can do: renewing the backups, 40 hours and a saving of 440 per year; removing old accounts, 20 and 230; sorting out the inventory, 30 and 240. Whatever isn’t done this quarter won’t be done.
-- Teo spends 25 hours at the counter, with a computer, in case someone comes in. Teo has to be there anyway. All the pending jobs of both were checked and none can be done from the counter.
+- Teo spends 25 hours at the counter, with a computer, in case someone comes in. Teo has to be there anyway. All the pending jobs of both were checked and none can be done from the counter. Someone also looked at what Teo does in that time: serving whoever comes in and nothing else.
 
 There are two programs with no licence fee:
 
@@ -121,6 +121,6 @@ The numbers are exact, the savings add up and neither program asks for anything 
 
 > “Both are free. Ona’s saves 380 in 30 hours: it yields more per hour than any of Ona’s jobs. Teo’s saves barely 90 in 25 hours. Let’s install Ona’s and leave Teo’s”.
 
-Decide what to do with each program and answer them with your calculations. For each decision, write down the opportunity cost and one fact that would make you change it.
+Decide what to do with each program and answer them with your calculations. For each program, write down the opportunity cost of installing it and one fact that would make you change your decision.
 
 Before opening the solution, write down which of your two decisions leaves you with more doubts.
