@@ -1,5 +1,5 @@
 {
-  "original": "656690d0e341",
+  "original": "7b685e9134ed",
   "recursos": {
     "ss-inventario": {
       "titulo": "ss(8)",
@@ -215,11 +215,23 @@
     },
     "suricata-opciones": {
       "titulo": "Suricata 7.0.10: Command Line Options",
-      "por_que": "Class 12. Read: -r, -S, -l, -k and -T. Makes it possible to test a rule on a file, without listening to a network. Link only."
+      "por_que": "Class 12. Read: -r, -S, -l, -k, -T and --simulate-ips. Makes it possible to test a rule on a file, without listening to a network. Link only."
     },
     "suricata-eve": {
       "titulo": "Suricata 7.0.10: Eve JSON Format",
       "por_que": "Classes 12 and 14. Read: the common fields, flow_id and the alert event. Makes it possible to go from an alert to the other records of the same connection. Link only."
+    },
+    "suricata-http": {
+      "titulo": "Suricata 7.0.10: HTTP Keywords",
+      "por_que": "Class 12. Read: §8.12.3. Explains how to search only in what is requested, with http.uri, and not in the whole packet. Link only."
+    },
+    "suricata-contenido": {
+      "titulo": "Suricata 7.0.10: Payload Keywords",
+      "por_que": "Class 12. Read: §§8.7.1, 8.7.4 and 8.7.5. Explains how to write the text to search for and how to require it at the start or at the end. Link only."
+    },
+    "suricata-config": {
+      "titulo": "Suricata 7.0.10: Suricata.yaml",
+      "por_que": "Class 12. Read: §12.1.13.3. Says what Suricata does, by default, with connections that were already open when it started. Link only."
     },
     "indicadores-rfc": {
       "titulo": "RFC 9424: Indicators of Compromise (IoCs) and Their Role in Attack Defence",

@@ -1,0 +1,28 @@
+{
+  "original": "fe488dbca418",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A sensor receives a copy of the traffic. One of its rules is changed from `alert` to `drop` and a while later an alert from that rule arrives, with `action` set to `allowed`. What happened to the request?",
+      "opciones": [
+        "It went on its way: the sensor only has a copy",
+        "It was discarded: the rule says `drop` and it matched",
+        "It went on its way: someone had authorized it"
+      ],
+      "explicacion": "The original doesn’t go through the sensor, so nothing could stop it, and `allowed` says so. The second one reads the rule and not the place: `drop` only works inline. The third one is right about the request and wrong about the reason. `allowed` talks about Suricata, not about a permission."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. The sensor is turned off at 8:55 to update it and starts again at 9:00. A computer had an HTTP connection open since 8:57 and at 9:05 it uses it to request a path that a rule watches, with `flow:established`. There was no alert. The configuration is the default one. What’s most likely?",
+      "opciones": [
+        "The sensor didn’t see the opening and didn’t follow that connection",
+        "The rule was deleted in the restart and has to be written again",
+        "The request wasn’t made: with the rule active, there’d be an alert"
+      ],
+      "explicacion": "The opening was at 8:57, with the sensor off. By default Suricata doesn’t pick up those connections. The second one makes up a failure that nothing shows. The third one is the most dangerous: it uses silence as proof, just when the sensor sees less."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A rule that raises alerts gave 12 in a month: 11 were one of the shop’s own programs and 1 was what they were looking for. Someone proposes making it block. What would change for the shop and what would you do first?",
+      "respuesta_modelo": "The shop’s program would stop working every time it makes those requests: 11 out of 12 blocks would be a mistake. First I’d make the rule more precise or make an exception for that program, test it again with what has to raise an alert and what must not, and leave it raising alerts for a while to see what it would have blocked. I’d also confirm that the sensor is inline.",
+      "explicacion": "While it raises alerts, each mistake costs reading a message. When it blocks, it costs someone’s work. Any answer that first reduces the mistakes, tests again and only then decides is fine. Be careful with exceptions: what you exclude is no longer seen when someone else does it either."
+    }
+  }
+}

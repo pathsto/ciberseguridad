@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un programa avisa cuando ve en la red un pedido que nadie debería hacer. Para probarlo, le pasaron dos pedidos de esos y avisó por los dos. Mañana se empieza a usar. ¿Qué prueba le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguna: avisó por todo lo que tenía que avisar",
+        "Más pedidos de esos, hasta juntar unos veinte",
+        "Pedidos parecidos, por los que no tenga que avisar"
+      ],
+      "correcta": 2,
+      "explicacion": "Faltan los parecidos que no. Un programa que avisa por **cualquier** cosa también hubiera acertado con esos dos, así que la prueba no lo distingue de uno bueno. Repetir el mismo tipo de caso veinte veces tiene el mismo problema: confirma lo que ya se vio. La primera opción mide solo la mitad de los errores posibles."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una regla usa `http.uri; content:\"/caja\"; startswith;`. ¿Cuál de estos pedidos la hace avisar, si todo lo demás se cumple?",
+      "tipo": "opcion",
+      "opciones": [
+        "`GET /ver?pagina=/caja`",
+        "`GET /cajas-de-regalo`",
+        "`GET /local/caja`"
+      ],
+      "correcta": 1,
+      "explicacion": "`/cajas-de-regalo` empieza con `/caja`. Como nadie le dijo a la regla dónde termina la ruta, coincide, aunque sea otra página. Las otras dos tienen el texto, pero más adelante, y `startswith` las deja afuera. Es fácil descartar la correcta porque «no es la página de la caja»: eso lo sabés vos, no la regla."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "¿Qué pusiste en la fila de `startswith` de la segunda tabla? Decí el caso y qué cambia respecto del pedido que sí tiene que avisar.",
+      "respuesta_modelo": "Un pedido del mostrador al mismo servidor, por HTTP, a una ruta que tenga el texto más adelante, por ejemplo `/fotos/prueba` o `/buscar?texto=/prueba`. Cambia una sola cosa: el lugar del texto dentro de lo que se pide. Todo lo demás es igual.",
+      "explicacion": "Si además hubieras cambiado el servidor, la regla callaría por la dirección y no sabrías si `startswith` funciona. Un pedido a `/ayuda` tampoco sirve: ahí no está el texto, y calla cualquier regla que lo busque. El caso útil es el que haría avisar a la misma regla **sin** esa parte."
+    }
+  ]
+}

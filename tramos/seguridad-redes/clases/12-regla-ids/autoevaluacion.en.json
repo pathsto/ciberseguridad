@@ -1,0 +1,55 @@
+{
+  "original": "8f650c4a4296",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a trout farm, a rule looks for the text `/apagar` in all HTTP traffic. An alert arrives: source `10.15.2.6:80`, destination `10.15.1.12:51820`. The pump server is `10.15.2.6`. What does that alert show?",
+      "opciones": [
+        "That `10.15.1.12` requested the page `/apagar` from the server",
+        "That the server sent a response with that text",
+        "That `10.15.2.6` tried to turn off the host `10.15.1.12`"
+      ],
+      "explicacion": "The packet goes from the server’s port 80 to a high port: it’s a response, and the text was there. It may be a help page that mentions it. The first one is tempting because `10.15.1.12` requested some page, but it isn’t known which one. The third one turns a text into an action. You fix it by telling the rule to look at what is requested, with `to_server` and `http.uri`."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A rule gave two or three alerts a week about an HTTP request to a test path. On Monday the server moved to serving only over HTTPS, and there have been none since. What can be said?",
+      "opciones": [
+        "That the rule can no longer tell whether someone requests it",
+        "That whoever requested the path stopped doing it on Monday",
+        "That the change to HTTPS blocks requests to that path"
+      ],
+      "explicacion": "The rule reads unencrypted requests, and there are none now. The silence is the same if nobody requests it or if everybody does. The second one reads that silence as proof. The third one mixes up encrypting and forbidding: HTTPS protects the request on the way, and the server serves it all the same. For the question, the server’s log is what helps now."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A rule raises an alert if someone in `10.17.1.0/24` sends `POST /fichas` to the server `10.17.2.5`. You want to check that **the source address** does its job. Which capture do you use?",
+      "opciones": [
+        "`GET /ayuda`, from `10.17.3.8` to `10.17.2.5`",
+        "`POST /fichas`, from `10.17.1.8` to `10.17.2.9`",
+        "`POST /fichas`, from `10.17.3.8` to `10.17.2.5`"
+      ],
+      "explicacion": "It’s the request that raises an alert, with the source changed and nothing else. If the rule stays silent, it was because of the source. The first one also comes from another network, but it changes the method and the path: it would stay silent even if the source said `any`. The second one tests the server. To choose, ask yourself whether the rule **without** that part would raise an alert: if not, the capture doesn’t test it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A new rule got its eight test captures right. The sensor is inline and the manager wants it to block from today, because “it’s already been tested”. What do you propose?",
+      "opciones": [
+        "Blocking from today: eight out of eight is a perfect result",
+        "Alerts only for a while, to see what it would have blocked",
+        "Not using it: no number of tests gives total certainty"
+      ],
+      "explicacion": "Eight captures chosen by whoever wrote the rule don’t bring the surprises of normal work. Raising alerts first shows them without cutting anyone off. The first one takes the test for a guarantee. The third one starts from something true and ends up with no rule: you reduce the doubt by watching, not by discarding."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At 15:02 a rule raises an alert because `10.18.1.7` requested `/copia` from a server, over HTTP. There’s also a flow log, which summarizes each direction of a connection with its times, packets and bytes. You want to know whether the copy, of about 40 MB, left the server. What do you look at first?",
+      "opciones": [
+        "The flow from `10.18.1.7` to the server, at 15:02, and its bytes",
+        "The flow from the server to `10.18.1.7`, at 15:02, and its bytes",
+        "The number of alerts from the rule between 15:02 and 15:10"
+      ],
+      "explicacion": "The copy travels in the response, from the server to the host, and in flows that direction is another line, as in class 8. If it has about 40 MB, it’s compatible with the copy having left; if it has 500 bytes, the whole copy didn’t leave that way. The first one looks at the request, which is always small. The third one counts matches of the rule, which don’t measure how much went by. To know what was sent you need the capture or the server’s log."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A bocce club uploads the scores to the server `10.16.2.7`, with `POST /puntos`, over unencrypted HTTP. Only the office network, `10.16.1.0/24`, should do it. You want an alert when the upload comes from **anywhere else**. Write the rule, two captures that have to raise an alert and three that must not, and which part each of those three tests.",
+      "respuesta_modelo": "alert http !10.16.1.0/24 any -> 10.16.2.7 any (msg:\"Puntos cargados desde otra red\"; flow:established,to_server; http.method; content:\"POST\"; http.uri; content:\"/puntos\"; startswith; sid:1000051; rev:1;)\n\nThey have to raise an alert: POST /puntos from 10.16.3.4 to port 80, and POST /puntos?cancha=2 from 10.16.3.4 to 8080, even if it gets a 403. They must not: POST /puntos from 10.16.1.4, which tests the source; GET /puntos from 10.16.3.4, which tests the method; and POST /fotos/puntos from 10.16.3.4, which tests startswith.",
+      "explicacion": "What’s new is the `!`: the source is everything **except** that network. With plain `10.16.1.0/24`, the rule would raise alerts for exactly what is permitted. Your rule may be different, with other ports or without `startswith`, if your tests show that it answers the question. Check that each capture that must not raise an alert changes a single thing. And write down what is left out: whatever travels encrypted, and someone in the office who uploads the wrong scores."
+    }
+  }
+}
