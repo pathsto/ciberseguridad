@@ -184,7 +184,7 @@ El asistente ve tu canal corregido y propone seis agregados. Para cada uno decid
 3. «Emitamos un certificado para la clave de Nélida.»
 4. «Cifremos dos veces, por si falla uno de los algoritmos.»
 5. «Hagamos una segunda copia de la clave privada de la sierra, y guardémosla en la oficina.»
-6. «Pongamos la firma también adentro del archivo cifrado.»
+6. «Cifremos también la orden, así nadie la lee en la carpeta.»
 
 Para la 2, predecí y corré:
 

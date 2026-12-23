@@ -59,6 +59,8 @@ Contra el canal sin corregir hay cinco `DISTINTO`: `ajena`, `retirada`, `cambiad
 
 `byte` y `cambiado` se parecen y dan distinto. Un byte cambiado rompe el control. Un archivo entero, bien cifrado por otra persona, no: abre.
 
+Las cinco fallas tienen su fila. La que no aparece es la memoria: si la sierra se reinicia, olvida los números usados. La fila sería «repetida después de reiniciar», con el primer envío como control.
+
 ## 4. Corregir
 
 | Falla | Qué se hace |
@@ -109,16 +111,16 @@ El envío pasó de **ocho campos a cuatro**, con las mismas piezas: HPKE, una fi
 
 Hay otras maneras buenas. Podés firmar juntos el texto y el archivo cifrado, y entonces la huella sobra. O dejar un campo de más, si el programa no lo usa para decidir. El verificador acepta las dos.
 
-Firmar el archivo **por separado** no alcanza: quedan dos firmas buenas, y alguien puede juntar la orden de un envío con el archivo de otro. El verificador lo prueba.
+Firmar el archivo **por separado** no alcanza: quedan dos firmas buenas, y alguien puede juntar la orden de un envío con el archivo de otro. El verificador lo prueba. Copiar la firma adentro de lo cifrado tampoco alcanza: la firma está a la vista, y alguien de afuera puede copiarla en un archivo propio. Lo que ata es que la firma cubra el archivo, no que el archivo lleve la firma.
 
 ## 5. Lo que sobra y lo que falta
 
 1. **HMAC: no hace falta.** La firma ya dice que la orden no cambió y con qué clave se hizo. El HMAC suma una clave secreta que la sierra tendría que guardar, y con la que podría fabricar órdenes. Ninguna fila mejora.
 2. **Guardar los números: hace falta.** Con `--reiniciar`, el mismo envío se acepta dos veces. La fila `repetida` está bien y no miraba esto: le falta una compañera, «repetida después de reiniciar». Un número se puede olvidar cuando su orden ya venció. No es una pieza criptográfica: es memoria.
-3. **Certificado: no hace falta acá.** Firma una persona y la sierra tiene una lista corta, que llega por un camino cuidado. Si fueran cientos de claves y muchas máquinas, sí ayudaría.
+3. **Certificado: no hace falta acá.** Firma una persona y la sierra tiene una lista corta, que llega por un camino cuidado. Si fueran cientos de claves y muchas máquinas, sí ayudaría. Si escribiste «depende» con esa condición, dijiste lo mismo.
 4. **Cifrar dos veces: no hace falta.** Ningún requisito lo pide, y suma una clave. La de la sierra ya es híbrida: junta dos métodos para acordar el secreto, por si uno falla.
 5. **Segunda copia de la privada de la sierra: no hace falta.** Los diseños originales están en la oficina. Si se pierde, se crea otro par, se comprueba la pública nueva por otro camino y se mandan de nuevo los pendientes. Cada copia es otro lugar de donde robarla.
-6. **La firma adentro de lo cifrado: depende.** La orden a la vista muestra el número, la fecha, para quién es y con qué clave se firmó. El requisito A habla del molde y del título, y para eso no hace falta. Si también fuera secreto cuántos trabajos hay, habría que cifrar la orden.
+6. **Cifrar también la orden: depende.** La orden a la vista muestra el número, la fecha, para quién es y con qué clave se firmó. El requisito A habla del molde y del título, y para eso no hace falta. Si también fuera secreto cuántos trabajos hay, habría que cifrar la orden.
 
 **Lo que no protege**, entre otras cosas:
 

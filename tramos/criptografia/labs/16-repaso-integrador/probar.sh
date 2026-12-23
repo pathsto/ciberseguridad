@@ -90,6 +90,7 @@ practica() {
     marca huella-suelta 'REVISAR  el archivo es otro, de alguien de afuera'
     marca sin-huella 'REVISAR  el archivo es otro, de un envío verdadero'
     marca dos-firmas-sueltas 'REVISAR  el archivo es otro, de un envío verdadero'
+    marca firma-adentro 'REVISAR  el archivo es otro, y copia adentro la firma verdadera'
     marca vence-afuera 'REVISAR  una orden vencida, con la fecha cambiada'
     marca sin-vence 'REVISAR  una orden vencida.'
     marca vence-hoy 'REVISAR  una orden que vence hoy'

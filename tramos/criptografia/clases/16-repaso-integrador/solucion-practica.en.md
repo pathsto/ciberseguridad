@@ -1,5 +1,5 @@
 ---
-original: 8f03d2b67b06
+original: 1291a25241f4
 ---
 # A reference solution
 
@@ -62,6 +62,8 @@ Against the unfixed channel there are five `DISTINTO`: `ajena`, `retirada`, `cam
 
 `byte` and `cambiado` look alike and give different results. A changed byte breaks the check. A whole file, properly encrypted by someone else, doesn't: it opens.
 
+All five flaws have a row. The one that doesn't show is the memory: if the saw restarts, it forgets the numbers already used. The row would be “repeated after a restart,” with the first delivery as the control.
+
 ## 4. Fix
 
 | Flaw | What is done |
@@ -112,16 +114,16 @@ The delivery went from **eight fields to four**, with the same pieces: HPKE, a s
 
 There are other good ways. You can sign the text and the encrypted file together, and then the fingerprint is redundant. Or leave an extra field, if the program doesn't use it to decide. The checker accepts both.
 
-Signing the file **separately** isn't enough: you get two good signatures, and someone can put the order from one delivery with the file from another. The checker tests it.
+Signing the file **separately** isn't enough: you get two good signatures, and someone can put the order from one delivery with the file from another. The checker tests it. Copying the signature inside the encrypted file isn't enough either: the signature is in plain view, and an outsider can copy it into a file of their own. What ties them is the signature covering the file, not the file carrying the signature.
 
 ## 5. What's redundant and what's missing
 
 1. **HMAC: not needed.** The signature already says the order didn't change and which key made it. The HMAC adds a secret key the saw would have to keep, and with which it could forge orders. No row improves.
 2. **Saving the numbers: needed.** With `--reiniciar`, the same delivery is accepted twice. The `repetida` row is fine and wasn't looking at this: it's missing a companion, “repeated after a restart.” A number can be forgotten once its order has expired. It isn't a cryptographic piece: it's memory.
-3. **Certificate: not needed here.** One person signs and the saw has a short list, which arrives by a protected route. With hundreds of keys and many machines, it would help.
+3. **Certificate: not needed here.** One person signs and the saw has a short list, which arrives by a protected route. With hundreds of keys and many machines, it would help. If you wrote “it depends” with that condition, you said the same thing.
 4. **Encrypting twice: not needed.** No requirement asks for it, and it adds a key. The saw's is already hybrid: it combines two methods for agreeing on the secret, in case one fails.
 5. **A second copy of the saw's private key: not needed.** The original designs are at the office. If it's lost, another pair is created, the new public key is checked over another route and the pending jobs are sent again. Each copy is another place to steal it from.
-6. **The signature inside the encrypted data: it depends.** The visible order shows the number, the date, who it's for and which key signed it. Requirement A talks about the pattern and the title, and that doesn't need it. If how many jobs there are were secret too, the order would have to be encrypted.
+6. **Encrypting the order too: it depends.** The visible order shows the number, the date, who it's for and which key signed it. Requirement A talks about the pattern and the title, and that doesn't need it. If how many jobs there are were secret too, the order would have to be encrypted.
 
 **What it doesn't protect**, among other things:
 

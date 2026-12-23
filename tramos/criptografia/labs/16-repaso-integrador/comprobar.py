@@ -68,6 +68,18 @@ def despues_de(e, antes, despues):
     return e.dar(despues)[0] if primero in valen else f"el primero dio {primero}"
 
 
+def con_la_firma_copiada(e):
+    """Alguien de afuera arma otro archivo y pone la firma verdadera donde el canal ponga una."""
+    verdadero = e.enviar(**datos)
+    propia = getattr(canal, "firmar", None)
+    canal.firmar = lambda *_, **__: verdadero["firma"]
+    try:
+        falso = e.enviar(**otro, privada=e.ajena)
+    finally:
+        canal.firmar = propia
+    return e.dar(pegar(verdadero, falso))[0]
+
+
 print("== tu canal")
 mirar("un envío bueno llega entero", ("bien",), entrega_bien)
 mirar("dos envíos buenos seguidos", ("bien",), seguidos)
@@ -83,6 +95,7 @@ mirar("el archivo es otro, de alguien de afuera", ARCHIVO,
       lambda e: e.dar(pegar(e.enviar(**datos), e.enviar(**otro, privada=e.ajena)))[0])
 mirar("el archivo es otro, de un envío verdadero", ARCHIVO,
       lambda e: e.dar(pegar(e.enviar(**datos), e.enviar(**{**otro, "numero": numero + 1})))[0])
+mirar("el archivo es otro, y copia adentro la firma verdadera", ARCHIVO, con_la_firma_copiada)
 mirar("una orden vencida", ("vencida",), lambda e: e.dar(e.enviar(**datos, vence="2027-02-28"))[0])
 mirar("una orden vencida, con la fecha cambiada en todos lados", ("firma", "vencida"),
       lambda e: e.dar(cambiar_fecha(e.enviar(**datos, vence="2027-02-28"), "2027-02-28", "2027-04-01"))[0])

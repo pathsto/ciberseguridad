@@ -1,5 +1,5 @@
 ---
-original: e9f2d7e63084
+original: 8710be1af9c4
 ---
 # The jigsaw workshop
 
@@ -193,7 +193,7 @@ The assistant sees your fixed channel and proposes six additions. For each one d
 3. “Let's issue a certificate for Nélida's key.”
 4. “Let's encrypt twice, in case one of the algorithms fails.”
 5. “Let's make a second copy of the saw's private key, and keep it at the office.”
-6. “Let's put the signature inside the encrypted file as well.”
+6. “Let's encrypt the order too, so nobody can read it in the folder.”
 
 For number 2, predict and run:
 

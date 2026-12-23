@@ -74,6 +74,12 @@ CANALES = {
     "sin-huella": [(HUELLA, "if False:")],
     "dos-firmas-sueltas": [(VUELTA, con('"otra": firmar(cifrado, privada)')),
                            (HUELLA, 'if not firma_pasa(envio["cifrado"], envio["otra"], ficha["publica"]):')],
+    "firma-adentro": [('    cifrado = cifrar(json.dumps({"titulo": pedido["titulo"], "molde": molde}), publica_agente)\n', ""),
+                      ('        "archivo": huella(cifrado),\n    })\n',
+                       '    })\n    firma = firmar(texto, privada)\n    cifrado = cifrar(json.dumps('
+                       '{"titulo": pedido["titulo"], "molde": molde, "firma": firma}), publica_agente)\n'),
+                      (VUELTA, VUELTA.replace("firmar(texto, privada)", "firma")),
+                      (HUELLA, 'if json.loads(descifrar(envio["cifrado"], privada_agente))["firma"] != envio["firma"]:')],
     "vence-afuera": [(VUELTA, con('"vence": pedido["vence"]')), ('orden["vence"]', 'envio["vence"]')],
     "sin-vence": [('if hoy > orden["vence"]:', "if False:")],
     "vence-hoy": [("hoy > orden", "hoy >= orden")],
