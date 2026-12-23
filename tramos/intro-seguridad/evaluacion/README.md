@@ -31,7 +31,7 @@ El verdadero o falso tiene **un criterio por clase**, para que el resultado diga
 | Capas y privilegio mínimo | `vf-cap` | 14 |
 | Roles, revisión y cierre de un modelo | `vf-rev` | 15 y 16 |
 
-La lista y los casos usan **ocho criterios**, todos **esenciales**. Los cuatro primeros siguen a las clases 1 a 4. El quinto junta las clases 5 a 8, porque en un caso nuevo lo difícil es elegir cuál de sus controles aplica. Los tres últimos son lo que pide el oral del tramo, y juntan las clases 9 a 14:
+La lista y los casos usan **ocho criterios**, todos **esenciales**. Los cuatro primeros siguen a las clases 1 a 4. El quinto junta las clases 5 a 8 y la 13, porque en un caso nuevo lo difícil es elegir cuál de sus controles aplica. Los tres últimos entrenan lo que pide el oral del tramo, y juntan las clases 9 a 14:
 
 1. Qué se protege.
 2. Quién pudo y qué consta.
@@ -46,9 +46,11 @@ La lista y los casos usan **ocho criterios**, todos **esenciales**. Los cuatro p
 
 1. **Recuperar.** Hacé el examen de verdadero o falso hasta aprobarlo, con al menos un día entre un intento y el siguiente. Si un criterio sale marcado para repasar, repasá esas clases antes de seguir.
 2. **Caso nuevo.** Resolvé un caso de [`casos.md`](casos.md) sin apuntes y guardá lo que escribiste. Anotá cuánta confianza tenés en cada respuesta (de 1 a 5) antes de comparar.
-3. **Cotejar con evidencia.** Leé «Para comparar» y marcá la [lista](lista.md). Una casilla cuenta solo con la frase tuya copiada al lado. Después compará lo que marcaste con la confianza que habías anotado.
+3. **Cotejar con evidencia.** Leé «Para comparar», parando a escribir donde lo pide, y marcá la [lista](lista.md). Una casilla cuenta solo con la frase tuya copiada al lado. Después compará lo que marcaste con la confianza que habías anotado.
 4. **Variante, otro día.** Al menos un día después, resolvé la variante del mismo caso y volvé a cotejar con una lista nueva.
 5. **Si algo quedó en «todavía no».** Repasá las clases que nombra la lista y probá con otro caso, con el examinador o con un caso que te escriba otra persona.
+
+**Cuánto lleva (estimado, todavía sin medir).** El examen, entre 30 y 40 minutos sin apuro, y unos 10 más para leer las explicaciones. Un caso por escrito, entre dos horas y dos horas y media con la lista. Podés partirlo después de la pregunta 5.
 
 El examinador sirve para practicar más y para que alguien te repregunte, pero no reemplaza a la lista ni decide nada.
 
@@ -66,7 +68,7 @@ No se promedia: un criterio en «todavía no» no se compensa con otro en «dest
 
 El umbral de 49 puntos sobre 60 (casi el 82 % de los puntos, cerca del piloto de 16 sobre 20) y el mínimo de 2 por criterio son decisiones de diseño de Paths To, no umbrales que la investigación haya fijado. Se van a ajustar cuando haya datos de quienes cursen.
 
-**Si ya habías hecho la evaluación cuando cubría las clases 1 a 7.** Tus intentos guardados siguen ahí. El sitio puede seguir mostrando como aprobado el examen de 28 afirmaciones que hiciste antes, pero ese intento no tuvo ninguna de las clases 8 a 16: hacé uno nuevo. Los casos A y B y sus variantes son los mismos, con tres preguntas más al final. Para esos tres criterios hace falta un intento nuevo.
+**Si ya habías hecho la evaluación cuando cubría las clases 1 a 7.** Tus intentos guardados siguen ahí. Si el examen que aprobaste no tenía afirmaciones de las clases 8 a 16, hacé uno nuevo: ese no alcanza para esta regla. Los casos A y B y sus variantes son los mismos, con tres preguntas más al final. Para esos tres criterios hace falta un intento nuevo.
 
 ## Qué no reemplaza
 
@@ -90,36 +92,38 @@ Para aprobar el tramo en el camino se pide además, como dicen [`tramo.json`](..
 - Cada afirmación tiene tres respuestas: **Verdadero**, **Falso** y **No sé**.
 - Puntaje: **+1** por acierto, **−1** por error, **0** por «No sé».
 - Se aprueba con **49 puntos o más de 60** y **al menos 2 puntos en cada criterio**. Un criterio con menos de 2 puntos se marca para repasar y el intento no aprueba, aunque el total alcance.
-- Los 49 son puntos, no aciertos: cada error resta uno. Algunos ejemplos que llegan al total: 49 aciertos y 11 «No sé»; 51 aciertos, 2 errores y 7 «No sé». Si contestás las 60, hacen falta 55 aciertos: con 54 aciertos y 6 errores sumás 48 y no aprobás. En cada criterio, los 2 puntos se cumplen con 3 aciertos y 1 error, o con 2 aciertos y 2 «No sé». Son 15 mínimos a la vez: dos errores en el mismo criterio ya lo dejan para repasar. Por eso conviene decir «No sé» antes que arriesgar.
+- Los 49 son puntos, no aciertos: cada error resta uno. Algunos ejemplos que llegan al total: 49 aciertos y 11 «No sé»; 51 aciertos, 2 errores y 7 «No sé». Si contestás las 60, hacen falta 55 aciertos: con 54 aciertos y 6 errores sumás 48 y no aprobás. En cada criterio, los 2 puntos se cumplen con 3 aciertos y 1 error, o con 2 aciertos y 2 «No sé». Son 15 mínimos a la vez: dos errores en el mismo criterio ya lo dejan para repasar.
 - Al cerrar el intento se muestran el puntaje por criterio y cada afirmación con su respuesta y su explicación. Las explicaciones nombran la clase para repasar.
 - Si no se aprueba, se repasa y se vuelve a intentar con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene 8 afirmaciones (7 en `vf-ley`) y se sortean 4, así que en el segundo intento ya viste resueltas, en promedio, la mitad de las que te tocan, y en el tercero, unas tres de cada cuatro. Si intentás enseguida, aprobás recordando lo que viste y no sabiendo. Esperar un día, además, es espaciar la práctica.
 
-**Por qué no se aprueba adivinando.** Con +1 y −1, adivinar en una afirmación de verdadero o falso suma 0 en promedio, y «No sé» suma 0 siempre. Contestar al azar no ayuda, y decir «No sé» no castiga. Probabilidad de alcanzar el puntaje total (49 o más) según cuántas afirmaciones de las 60 sabés de verdad, si adivinás el resto o si decís «No sé»:
+**Por qué no se aprueba adivinando.** Con +1 y −1, adivinar en una afirmación de verdadero o falso suma 0 en promedio, y «No sé» suma 0 siempre. Probabilidad de aprobar, con los 49 puntos y los quince mínimos, según cuántas afirmaciones de las 60 sabés de verdad:
 
 | Sabés | Adivinando el resto | Con «No sé» en el resto |
 |---|---|---|
 | 0 | menos de 1 en mil millones | 0 |
-| 40 | 2,1 % | 0 |
-| 44 | 10,5 % | 0 |
-| 46 | 21,2 % | 0 |
-| 48 | 38,7 % | 0 |
-| 49 | 50 % | 100 % |
-| 52 | 85,5 % | 100 % |
-| 55 | 100 % | 100 % |
+| 40 | 1,3 % | 0 |
+| 44 | 6,7 % | 0 |
+| 46 | 13,8 % | 0 |
+| 48 | 26,0 % | 0 |
+| 49 | 34,2 % | 75,4 % |
+| 52 | 64,4 % | 90,9 % |
+| 55 | 88,0 % | 98,3 % |
 
-Los números salen de la distribución binomial con probabilidad 1/2 por afirmación adivinada, y miran solo el total: el mínimo por criterio lo hace más difícil todavía. A quien sabe 49 o más le conviene decir «No sé» en lo que no sabe. A quien sabe menos, adivinar le alcanza pocas veces, y menos cuanto menos sabe: quien sabe 46 llega al total adivinando una vez de cada cinco (21,2 %); quien sabe 40, una de cada cincuenta (2,1 %).
+La cuenta es exacta y supone dos cosas: que lo que no sabés está repartido al azar entre los criterios, y que cada adivinanza acierta la mitad de las veces. Si lo que no sabés se junta en un criterio, aprobar es más difícil.
+
+**Cuándo decir «No sé».** Si contestarías al azar, decí «No sé»: si sabés 49 o más, tenés más chance de aprobar que adivinando. Si sabés menos, así no vas a aprobar, y adivinar te salva pocas veces: una de cada siete si sabés 46. Es mejor repasar lo que marque el resultado. Si tenés una razón para elegir una respuesta, aunque tengas dudas, contestá: mientras aciertes más de la mitad de esas veces, en promedio suma.
 
 **Cómo está escrito el banco.**
 
 - 60 afirmaciones verdaderas y 59 falsas; 8 por criterio (7 en `vf-ley`), con verdaderas y falsas en cada uno.
-- Cada una se apoya en un caso corto o en una frase de las clases. Ninguna depende de una palabra como «siempre» o «nunca» para ser falsa. Para que no se respondan por la forma, hay verdaderas que dicen «alcanza» o «demuestra» y falsas que niegan o matizan, y algunas de las que repiten una definición de la clase cambian un término y son falsas.
-- El banco no usa las situaciones de [`casos.md`](casos.md), para que los casos no se respondan de memoria.
-- Las explicaciones dicen por qué y qué clase repasar, sin dar la respuesta de otra afirmación.
+- Cada una se apoya en un caso corto o en una frase de las clases. Ninguna depende de una palabra como «siempre» o «nunca» para ser falsa. Para que no se respondan por la forma, hay verdaderas que dicen «alcanza» o «demuestra» y falsas que niegan o matizan, y algunas de las que repiten una definición de la clase cambian un término y son falsas. También hay falsas por exceso de prudencia y verdaderas que afirman algo sin vueltas.
+- El banco no usa las situaciones de [`casos.md`](casos.md), para que los casos no se respondan de memoria. Las ideas sí se repiten, porque son las de las clases.
+- Las explicaciones dicen por qué y qué clase repasar. Algunas ayudan con otra afirmación del mismo criterio: es otra razón para esperar un día.
 - Todo sale de las clases del tramo y de sus fuentes. Los casos son ficticios, como los de las clases.
 
 ## Fuentes
 
-- Puntaje con descuento por error y la opción de no responder en exámenes de verdadero o falso: Burton (2004), [Multiple choice and true/false tests: reliability measures and some implications of negative marking](https://doi.org/10.1080/02602930410001689153); Burton (2005), [Multiple-choice and true/false tests: myths and misapprehensions](https://doi.org/10.1080/0260293042003243904); Lesage, Valcke y Sabbe (2013), [Scoring methods for multiple choice assessment in higher education](https://doi.org/10.1016/j.stueduc.2013.07.001); Frary (1988), [Formula Scoring of Multiple-Choice Tests (Correction for Guessing)](https://doi.org/10.1111/j.1745-3992.1988.tb00434.x).
+- Puntaje con descuento por error y la opción de no responder en exámenes de verdadero o falso: Burton (2004), [Multiple choice and true/false tests: reliability measures and some implications of negative marking](https://doi.org/10.1080/02602930410001689153); Burton (2005), [Multiple-choice and true/false tests: myths and misapprehensions](https://doi.org/10.1080/0260293042003243904); Lesage, Valcke y Sabbe (2013), [Scoring methods for multiple choice assessment in higher education](https://doi.org/10.1016/j.stueduc.2013.07.001); Frary (1988), [Formula Scoring of Multiple-Choice Tests (Correction for Guessing)](https://doi.org/10.1111/j.1745-3992.1988.tb00434.x). Frary advierte que con conocimiento parcial suele convenir contestar, y dice que este puntaje se considera poco adecuado para la mayoría de los exámenes de clase. Acá se usa igual, por decisión de diseño, porque importa separar «no sé» de «creo que sí» y porque se puede repetir.
 - Rúbrica analítica, niveles y devolución por criterio: ver «De dónde sale» en la [lista](lista.md). Las rúbricas ayudan a evaluar con más consistencia si tienen ejemplos y criterios claros: Jonsson y Svingby (2007), [The use of scoring rubrics](https://doi.org/10.1016/j.edurev.2007.05.002).
 - Recuperar de memoria y espaciar los intentos (por eso la variante va otro día): Carpenter, Pan y Butler (2022), [The science of effective learning with spacing and retrieval practice](https://www.nature.com/articles/s44159-022-00089-1). Es buena base para practicar, no prueba de que se transfiera a casos lejanos.
 - Cotejar con otra persona y con una lista: Double, McGrane y Hopfenbeck (2020), [The impact of peer assessment on academic performance](https://doi.org/10.1007/s10648-019-09510-3), con efectos positivos en promedio y mucha variación entre estudios. Una lista propia puede dar falsa seguridad; por eso se pide evidencia y se compara con la confianza anotada.

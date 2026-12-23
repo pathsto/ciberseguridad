@@ -1,5 +1,5 @@
 ---
-original: 1e8daa3e886c
+original: 7cde1dfb6a67
 ---
 
 # Introduction to Security assessment
@@ -35,7 +35,7 @@ The true or false test has **one criterion per class**, so the result tells you 
 | Layers and least privilege | `vf-cap` | 14 |
 | Roles, reviewing and finishing a model | `vf-rev` | 15 and 16 |
 
-The checklist and the cases use **eight criteria**, all of them **essential**. The first four follow classes 1 to 4. The fifth brings classes 5 to 8 together, because in a new case the hard part is choosing which of their controls applies. The last three are what the stage's oral exam asks for, and bring classes 9 to 14 together:
+The checklist and the cases use **eight criteria**, all of them **essential**. The first four follow classes 1 to 4. The fifth brings classes 5 to 8 and class 13 together, because in a new case the hard part is choosing which of their controls applies. The last three train what the stage's oral exam asks for, and bring classes 9 to 14 together:
 
 1. What is protected.
 2. Who could and what is on record.
@@ -50,9 +50,11 @@ The checklist and the cases use **eight criteria**, all of them **essential**. T
 
 1. **Retrieve.** Take the true or false test until you pass it, with at least a day between one attempt and the next. If a criterion is flagged for review, review those classes before going on.
 2. **New case.** Solve a case from [`casos.md`](casos.md) without notes and keep what you wrote. Write down how confident you are in each answer (from 1 to 5) before comparing.
-3. **Check against evidence.** Read “To compare” and tick the [checklist](lista.md). A box counts only with your own sentence copied next to it. Then compare what you ticked with the confidence you had written down.
+3. **Check against evidence.** Read “To compare”, stopping to write where it asks you to, and tick the [checklist](lista.md). A box counts only with your own sentence copied next to it. Then compare what you ticked with the confidence you had written down.
 4. **Variant, another day.** At least one day later, solve the variant of the same case and check again with a fresh checklist.
 5. **If something stayed at “not yet”.** Review the classes the checklist names and try another case, the examiner, or a case someone else writes for you.
+
+**How long it takes (an estimate, not measured yet).** The test, between 30 and 40 unhurried minutes, plus about 10 to read the explanations. A case in writing, between two and two and a half hours including the checklist. You can split it after question 5.
 
 The examiner is there to practise more and to have someone ask you follow-up questions, but it does not replace the checklist or decide anything.
 
@@ -70,7 +72,7 @@ There is no averaging: a criterion at “not yet” is not offset by another at 
 
 The threshold of 49 points out of 60 (almost 82 % of the points, close to the pilot's 16 out of 20) and the minimum of 2 per criterion are Paths To design decisions, not thresholds set by research. They will be adjusted when there is data from the people taking the stage.
 
-**If you had already done the assessment when it covered classes 1 to 7.** Your saved attempts are still there. The site may keep showing the 28-statement test you took before as passed, but that attempt had nothing from classes 8 to 16: take a new one. Cases A and B and their variants are the same, with three more questions at the end. Those three criteria need a new attempt.
+**If you had already done the assessment when it covered classes 1 to 7.** Your saved attempts are still there. If the test you passed had no statements from classes 8 to 16, take a new one: that one is not enough for this rule. Cases A and B and their variants are the same, with three more questions at the end. Those three criteria need a new attempt.
 
 ## What it does not replace
 
@@ -94,36 +96,38 @@ Passing the stage in the path also requires, as [`tramo.json`](../tramo.json) an
 - Each statement has three answers: **True**, **False** and **I don't know**.
 - Score: **+1** for a correct answer, **−1** for a wrong one, **0** for “I don't know”.
 - You pass with **49 points or more out of 60** and **at least 2 points in each criterion**. A criterion with fewer than 2 points is flagged for review and the attempt does not pass, even if the total is enough.
-- The 49 are points, not correct answers: each wrong answer takes one away. Some examples that reach the total: 49 correct and 11 “I don't know”; 51 correct, 2 wrong and 7 “I don't know”. If you answer all 60, you need 55 correct: with 54 correct and 6 wrong you score 48 and do not pass. In each criterion, the 2 points are met with 3 correct and 1 wrong, or with 2 correct and 2 “I don't know”. That is 15 minimums at once: two wrong answers in the same criterion already flag it for review. That is why it pays to say “I don't know” rather than take a chance.
+- The 49 are points, not correct answers: each wrong answer takes one away. Some examples that reach the total: 49 correct and 11 “I don't know”; 51 correct, 2 wrong and 7 “I don't know”. If you answer all 60, you need 55 correct: with 54 correct and 6 wrong you score 48 and do not pass. In each criterion, the 2 points are met with 3 correct and 1 wrong, or with 2 correct and 2 “I don't know”. That is 15 minimums at once: two wrong answers in the same criterion already flag it for review.
 - When the attempt closes, the score per criterion is shown, along with each statement, its answer and its explanation. The explanations name the class to review.
 - If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has 8 statements (7 in `vf-ley`) and 4 are drawn, so on the second attempt you have already seen, on average, half of the ones you get with their answers, and on the third, about three out of four. If you try again straight away, you pass by remembering what you saw, not by knowing it. Waiting a day also spaces out your practice.
 
-**Why you cannot pass by guessing.** With +1 and −1, guessing on a true or false statement adds 0 on average, and “I don't know” always adds 0. Answering at random does not help, and saying “I don't know” is not punished. Probability of reaching the total score (49 or more) depending on how many of the 60 statements you really know, if you guess the rest or say “I don't know”:
+**Why you cannot pass by guessing.** With +1 and −1, guessing on a true or false statement adds 0 on average, and “I don't know” always adds 0. Probability of passing, counting the 49 points and all fifteen minimums, depending on how many of the 60 statements you really know:
 
 | You know | Guessing the rest | “I don't know” for the rest |
 |---|---|---|
 | 0 | less than 1 in a billion | 0 |
-| 40 | 2.1 % | 0 |
-| 44 | 10.5 % | 0 |
-| 46 | 21.2 % | 0 |
-| 48 | 38.7 % | 0 |
-| 49 | 50 % | 100 % |
-| 52 | 85.5 % | 100 % |
-| 55 | 100 % | 100 % |
+| 40 | 1.3 % | 0 |
+| 44 | 6.7 % | 0 |
+| 46 | 13.8 % | 0 |
+| 48 | 26.0 % | 0 |
+| 49 | 34.2 % | 75.4 % |
+| 52 | 64.4 % | 90.9 % |
+| 55 | 88.0 % | 98.3 % |
 
-The numbers come from the binomial distribution with probability 1/2 per guessed statement, and they look only at the total: the minimum per criterion makes it harder still. If you know 49 or more, it pays to say “I don't know” for what you do not know. If you know fewer, guessing gets you there only now and then, and less often the less you know: someone who knows 46 reaches the total by guessing one time in five (21.2 %); someone who knows 40, one time in fifty (2.1 %).
+The calculation is exact and assumes two things: that what you do not know is spread at random across the criteria, and that each guess is right half the time. If what you do not know gathers in one criterion, passing is harder.
+
+**When to say “I don't know”.** If you would be answering at random, say “I don't know”: if you know 49 or more, you have a better chance of passing than by guessing. If you know fewer, you will not pass that way, and guessing saves you only now and then: one time in seven if you know 46. It is better to review what the result flags. If you have a reason to choose an answer, even if you are not sure, answer: as long as you are right more than half of those times, on average it adds points.
 
 **How the bank is written.**
 
 - 60 true statements and 59 false ones; 8 per criterion (7 in `vf-ley`), with true and false ones in each.
-- Each one rests on a short case or on a sentence from the classes. None depends on a word like “always” or “never” to be false. So that they cannot be answered by their form, some true ones say “enough” or “shows” and some false ones deny or qualify, and some of the ones that repeat a definition from the class change a term and are false.
-- The bank does not use the situations in [`casos.md`](casos.md), so that the cases cannot be answered from memory.
-- The explanations say why and which class to review, without giving away the answer to another statement.
+- Each one rests on a short case or on a sentence from the classes. None depends on a word like “always” or “never” to be false. So that they cannot be answered by their form, some true ones say “enough” or “shows” and some false ones deny or qualify, and some of the ones that repeat a definition from the class change a term and are false. There are also some that are false because they are too cautious, and true ones that state something outright.
+- The bank does not use the situations in [`casos.md`](casos.md), so that the cases cannot be answered from memory. The ideas do come back, because they are the ones in the classes.
+- The explanations say why and which class to review. Some help with another statement in the same criterion: one more reason to wait a day.
 - Everything comes from the stage's classes and their sources. The cases are fictional, like those in the classes.
 
 ## Sources
 
-- Scoring with a penalty for wrong answers and the option not to answer in true or false tests: Burton (2004), [Multiple choice and true/false tests: reliability measures and some implications of negative marking](https://doi.org/10.1080/02602930410001689153); Burton (2005), [Multiple-choice and true/false tests: myths and misapprehensions](https://doi.org/10.1080/0260293042003243904); Lesage, Valcke and Sabbe (2013), [Scoring methods for multiple choice assessment in higher education](https://doi.org/10.1016/j.stueduc.2013.07.001); Frary (1988), [Formula Scoring of Multiple-Choice Tests (Correction for Guessing)](https://doi.org/10.1111/j.1745-3992.1988.tb00434.x).
+- Scoring with a penalty for wrong answers and the option not to answer in true or false tests: Burton (2004), [Multiple choice and true/false tests: reliability measures and some implications of negative marking](https://doi.org/10.1080/02602930410001689153); Burton (2005), [Multiple-choice and true/false tests: myths and misapprehensions](https://doi.org/10.1080/0260293042003243904); Lesage, Valcke and Sabbe (2013), [Scoring methods for multiple choice assessment in higher education](https://doi.org/10.1016/j.stueduc.2013.07.001); Frary (1988), [Formula Scoring of Multiple-Choice Tests (Correction for Guessing)](https://doi.org/10.1111/j.1745-3992.1988.tb00434.x). Frary warns that with partial knowledge it usually pays to answer, and says this scoring is viewed as inappropriate for most classroom testing. It is used here anyway, as a design decision, because telling “I don't know” apart from “I think so” matters and because the test can be retaken.
 - Analytic rubric, levels and feedback by criterion: see “Where it comes from” in the [checklist](lista.md). Rubrics help assess more consistently when they have clear examples and criteria: Jonsson and Svingby (2007), [The use of scoring rubrics](https://doi.org/10.1016/j.edurev.2007.05.002).
 - Retrieving from memory and spacing attempts (that is why the variant is on another day): Carpenter, Pan and Butler (2022), [The science of effective learning with spacing and retrieval practice](https://www.nature.com/articles/s44159-022-00089-1). It is a good basis for practice, not proof of transfer to distant cases.
 - Checking with another person and with a checklist: Double, McGrane and Hopfenbeck (2020), [The impact of peer assessment on academic performance](https://doi.org/10.1007/s10648-019-09510-3), with positive effects on average and a lot of variation between studies. A self-checklist can give false confidence; that is why evidence is required and compared with the confidence you wrote down.

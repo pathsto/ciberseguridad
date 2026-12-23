@@ -711,38 +711,38 @@
     {
       "id": "vf-ing-05",
       "tipo": "opcion",
-      "enunciado": "En un correo, el texto de un enlace muestra una dirección y el destino es otra. Para saber adónde lleva hay que mirar el destino.",
+      "enunciado": "Un correo firmado por la administración del edificio pide cargar datos en un enlace. La administración avisa en su cartelera de siempre que no lo mandó. Con eso ya se puede decir a los vecinos que es falso.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "El texto visible es solo lo que se lee. El destino es la dirección que se abre. Clase 8."
+      "explicacion": "Quien figura como remitente lo desmintió por un canal que ya existía y que no depende del correo. No hace falta más para avisar. Clase 8."
     },
     {
       "id": "vf-ing-06",
       "tipo": "opcion",
-      "enunciado": "Tres compañeros reenvían la misma captura de un aviso de corte. El aviso tiene tres fuentes que lo confirman.",
+      "enunciado": "Un correo pide un pago con apuro a una cuenta nueva. No consta que sea un engaño, así que demorar el pago para comprobarlo está de más.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Las tres copias vienen del mismo lugar: cuentan como una fuente. Hace falta otra que no dependa de esa captura. Clase 8."
+      "explicacion": "Para frenar y comprobar alcanza con la duda. Si se espera a la prueba del engaño, el pago ya salió. Clase 8."
     },
     {
       "id": "vf-ing-07",
       "tipo": "opcion",
-      "enunciado": "Un correo pide la contraseña de la caja para hacer un arreglo. Si el dominio del remitente es el de la empresa de sistemas, se la puede contestar por ahí.",
+      "enunciado": "Un correo pide la contraseña de la caja para hacer un arreglo. Con ver que el dominio del remitente es el de la empresa de sistemas ya alcanza para contestarla por ahí.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "La contraseña no se entrega aunque el dominio coincida: un arreglo no la necesita, y esa cuenta de correo también puede estar en otras manos. Clase 8."
+      "explicacion": "La contraseña no se entrega aunque el dominio coincida: un arreglo no la necesita. Clase 8."
     },
     {
       "id": "vf-ing-08",
@@ -771,14 +771,14 @@
     {
       "id": "vf-mal-02",
       "tipo": "opcion",
-      "enunciado": "Un programa cifró los archivos de un coro el sábado y se notó el lunes. En la línea de tiempo, el cifrado se anota el lunes.",
+      "enunciado": "Una agenda se cifró el jueves y se recuperó del backup del domingo. Entre esos días se dieron turnos. Con esa copia, la agenda queda como estaba el jueves.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "El lunes es cuando se supo. El cifrado va el sábado, y el descubrimiento, en otra línea con su fecha. Clase 9."
+      "explicacion": "La copia trae lo que había el domingo. Lo que se anotó después hay que buscarlo en otro lado. Clase 9."
     },
     {
       "id": "vf-mal-03",
@@ -790,19 +790,19 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "El backup devuelve los archivos. No borra la copia que tiene otra persona. Clase 9."
+      "explicacion": "Un backup sirve para volver a tener los datos. Lo que pueda publicar otra persona no depende de eso. Clase 9."
     },
     {
       "id": "vf-mal-04",
       "tipo": "opcion",
-      "enunciado": "Una página volvió después de un ataque, y el informe dice «se comprobó que abre». Falta saber si por ahí se puede hacer un pedido.",
+      "enunciado": "Después de un ataque, alguien hizo un pedido de prueba en la página de una tienda. El pedido llegó completo al depósito, así que se puede informar que ese día la página volvió a tomar pedidos.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Abrir la página y hacer un pedido son tareas distintas. Se informa la que se comprobó. Clase 9."
+      "explicacion": "Se probó la tarea entera, de una punta a la otra, y hay una fecha. El informe dice eso y no más. Clase 9."
     },
     {
       "id": "vf-mal-05",
@@ -819,14 +819,14 @@
     {
       "id": "vf-mal-06",
       "tipo": "opcion",
-      "enunciado": "Un programa dañino anota contraseñas en silencio y las manda afuera. No cifra ni bloquea nada, y nadie pide un pago. Es un caso de ransomware.",
+      "enunciado": "Un programa cifró los archivos y dejó un pedido de pago. No consta por dónde entró, y para decir que fue ransomware hace falta saberlo.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Es malware. El ransomware quita el acceso o amenaza con publicar para exigir algo a cambio, y acá no pasa ninguna de las dos cosas. Clase 9."
+      "explicacion": "Lo define lo que hace: quita el acceso y exige algo a cambio. Por dónde entró es otra pregunta. Clase 9."
     },
     {
       "id": "vf-mal-07",
@@ -843,26 +843,26 @@
     {
       "id": "vf-mal-08",
       "tipo": "opcion",
-      "enunciado": "Los pedidos de una tintorería y su backup están en dos discos. La misma cuenta puede escribir en los dos, que están siempre conectados. Un programa que cifre con esa cuenta no puede llegar a los dos.",
+      "enunciado": "El programa de pedidos de una tintorería guarda cada noche su backup en un segundo disco, siempre conectado. Por ser otro aparato, ese backup queda a salvo si un programa cifra con la misma cuenta.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Con esa cuenta se llega a los dos discos. Que sean dos aparatos ayuda si uno se rompe, no frente a esta causa. Clase 9."
+      "explicacion": "La cuenta que guarda el backup puede escribir en ese disco, así que también puede cifrarlo. Otro aparato ayuda si el primero se rompe. Clase 9."
     },
     {
       "id": "vf-dia-01",
       "tipo": "opcion",
-      "enunciado": "En un diagrama de flujo de datos, «nombre y teléfono» es mejor rótulo para una flecha que «aprieta Enviar».",
+      "enunciado": "En un diagrama de flujo de datos, una flecha dice «usa el sistema». Hay que cambiar ese rótulo.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "La flecha dice qué datos viajan. Apretar un botón es una acción: no muestra qué hay que cuidar. Clase 10."
+      "explicacion": "La flecha dice qué datos viajan. «Usa el sistema» es una acción y no muestra qué hay que cuidar. Clase 10."
     },
     {
       "id": "vf-dia-02",
@@ -891,7 +891,7 @@
     {
       "id": "vf-dia-04",
       "tipo": "opcion",
-      "enunciado": "Dos programas corren en la misma computadora con cuentas que tienen permisos distintos. Entre ellos puede haber un límite de confianza.",
+      "enunciado": "Dos programas corren en la misma computadora. Como sus cuentas tienen permisos distintos, entre ellos puede haber un límite de confianza.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -903,14 +903,14 @@
     {
       "id": "vf-dia-05",
       "tipo": "opcion",
-      "enunciado": "Un programa lee nombre, teléfono y deuda, y muestra en pantalla solo el nombre. En el diagrama, la flecha que le entra y la que sale llevan datos distintos.",
+      "enunciado": "Una clienta le manda su pedido a un programa, y el programa le devuelve el precio. En el diagrama van dos flechas, una para cada sentido.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Leer no es mostrar. Cada flecha lleva lo que viaja en ese sentido, y así se ve qué dato tiene el programa sin que la pantalla lo muestre. Clase 10."
+      "explicacion": "Cada flecha lleva lo que viaja en ese sentido: el pedido va y el precio vuelve. Clase 10."
     },
     {
       "id": "vf-dia-06",
@@ -939,26 +939,26 @@
     {
       "id": "vf-dia-08",
       "tipo": "opcion",
-      "enunciado": "Una empresa de mensajes recibe los teléfonos de los clientes para mandarles avisos. Como no es parte del comercio, el diagrama no la nombra.",
+      "enunciado": "Consta que el programa manda teléfonos a una empresa de mensajes. Qué hace esa empresa con ellos no se sabe. Hasta averiguarlo, la flecha queda afuera del diagrama.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Es una entidad externa y recibe datos. Si no se dibuja, nadie se pregunta quién ve esos teléfonos ahí. Clase 10."
+      "explicacion": "El envío consta, así que se dibuja. Qué hace la empresa con los teléfonos va al lado, como pregunta. Clase 10."
     },
     {
       "id": "vf-str-01",
       "tipo": "opcion",
-      "enunciado": "Alguien sin permiso cambia el saldo de un socio en la lista guardada. En STRIDE, esa fila es de Information disclosure.",
+      "enunciado": "Alguien cambió un saldo sin permiso y no se sabe quién fue. Para poner esa fila en Tampering hay que averiguarlo primero.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Se cambió un dato: se pierde la integridad y la categoría es Tampering. Information disclosure es que alguien vea lo que no le corresponde. Clase 11."
+      "explicacion": "La categoría sale de lo que se pierde, y acá se perdió la integridad del saldo. Quién fue es otra pregunta. Clase 11."
     },
     {
       "id": "vf-str-02",
@@ -1023,14 +1023,14 @@
     {
       "id": "vf-str-07",
       "tipo": "opcion",
-      "enunciado": "Alguien entra a la agenda con la contraseña de otra persona. En STRIDE, la fila «usa la identidad de otro» es de Spoofing.",
+      "enunciado": "Alguien entra a la agenda con la contraseña de otra persona, no cambia nada y sale. Con eso ya hay una fila de Spoofing.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Se hace pasar por quien no es: lo que se pierde es saber con quién trata el sistema. Clase 11."
+      "explicacion": "Se hizo pasar por quien no es, y el sistema trató con otra persona sin saberlo. No hace falta que además cambie algo. Clase 11."
     },
     {
       "id": "vf-str-08",
@@ -1059,14 +1059,14 @@
     {
       "id": "vf-arb-02",
       "tipo": "opcion",
-      "enunciado": "La raíz de un árbol es un OR con dos ramas. Una está cortada y de la otra no consta nada. La raíz está cortada.",
+      "enunciado": "En un OR, consta que una rama está entera y de la otra no consta nada. Mientras no se averigüe la segunda, no se puede anotar que la raíz es posible.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "En un OR alcanza con una rama. Mientras no se sepa de la segunda, la raíz queda en «no consta». Clase 12."
+      "explicacion": "En un OR alcanza con una rama entera. La otra se averigua, y no cambia ese resultado. Clase 12."
     },
     {
       "id": "vf-arb-03",
@@ -1095,19 +1095,19 @@
     {
       "id": "vf-arb-05",
       "tipo": "opcion",
-      "enunciado": "Entrar a una cuenta pide dos factores, pero soporte la entrega a quien diga una fecha de nacimiento. En el árbol, soporte va como otra rama hacia la misma raíz.",
+      "enunciado": "Para entrar a un taller por la calle hacen falta una llave y un código. Por el garaje alcanza con empujar el portón. En el árbol, el garaje va como otra rama hacia la misma raíz.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Por ahí se consigue lo mismo sin pasar por los dos factores. Recuperar una cuenta es otra entrada. Clase 12."
+      "explicacion": "Por ahí se consigue lo mismo sin la llave ni el código. Es otro camino, no un paso del primero. Clase 12."
     },
     {
       "id": "vf-arb-06",
       "tipo": "opcion",
-      "enunciado": "La comisión votó poner una llave física y todavía no la compró. En el árbol, la hoja que esa llave corta se anota como cortada.",
+      "enunciado": "La comisión votó usar una llave física de seguridad (security key) para entrar a la cuenta y todavía no la compró. En el árbol, la hoja que corta esa llave se anota como cortada.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -1119,14 +1119,14 @@
     {
       "id": "vf-arb-07",
       "tipo": "opcion",
-      "enunciado": "Dos daños tienen hoy un camino entero, y los dos los puede intentar la misma gente. Para elegir cuál se atiende primero se compara el daño.",
+      "enunciado": "Dos daños tienen hoy un camino entero, los puede intentar la misma gente y cortar cualquiera de los dos lleva lo mismo. Para elegir cuál va primero se compara el daño.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Si los caminos están igual de abiertos, lo que los separa es cuánto se pierde y a quién le pasa. Clase 12."
+      "explicacion": "Si lo demás es igual, lo que los separa es cuánto se pierde y a quién le pasa. Clase 12."
     },
     {
       "id": "vf-arb-08",
@@ -1179,7 +1179,7 @@
     {
       "id": "vf-age-04",
       "tipo": "opcion",
-      "enunciado": "El programa rechaza todo destinatario que no sea el fijo, y se probó pidiendo otro. Con esa prueba ya cuenta como control, aunque el modelo se deje engañar.",
+      "enunciado": "El programa rechaza todo destinatario que no sea el fijo, y se probó pidiendo otro. Mientras esa regla siga puesta, cuenta como control aunque el modelo se deje engañar.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -1198,7 +1198,7 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "La frase es un pedido al modelo, y las tres semanas cuentan qué hizo. Falta algo que rechace la acción aunque la intente. Clase 13."
+      "explicacion": "La frase es un pedido al modelo, y las tres semanas cuentan qué hizo, no qué puede hacer. Clase 13."
     },
     {
       "id": "vf-age-06",
@@ -1215,26 +1215,26 @@
     {
       "id": "vf-age-07",
       "tipo": "opcion",
-      "enunciado": "Una persona aprueba cada correo de un agente leyendo el resumen que el mismo agente le escribe. Así controla lo que va a salir.",
+      "enunciado": "Un agente lee correos de cualquiera y puede borrar turnos. Esa amenaza se anota recién cuando un correo lo haya engañado.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "El resumen lo escribe quien pudo ser engañado, y puede callar justo lo que importa. Hay que ver el texto exacto y a quién le llega. Clase 13."
+      "explicacion": "Una amenaza se anota por lo que podría pasar. Esperar a que pase es llegar tarde. Clase 13."
     },
     {
       "id": "vf-age-08",
       "tipo": "opcion",
-      "enunciado": "Una reseña con trampa llevó a un agente a guardar una nota que relee cada día. Si se borra solo la reseña, el agente puede seguir haciendo caso a esa nota.",
+      "enunciado": "Una reseña con trampa llevó a un agente a guardar una nota que relee cada día. Hay que borrar también la nota, además de la reseña.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "El texto ajeno cambió de lugar: ahora está en la nota. Hay que borrarla también y revisar qué hizo el agente desde entonces. Clase 13."
+      "explicacion": "El texto ajeno cambió de lugar: ahora está en la nota, y el agente la vuelve a leer. También se revisa qué hizo desde entonces. Clase 13."
     },
     {
       "id": "vf-cap-01",
@@ -1251,14 +1251,14 @@
     {
       "id": "vf-cap-02",
       "tipo": "opcion",
-      "enunciado": "«Ya compramos la alarma y la instalan el mes que viene.» Con esa frase, la alarma cuenta hoy como detección.",
+      "enunciado": "Una alarma está puesta y se probó que el aviso le llega a la encargada. Para que cuente como detección tiene que haber un robo en el que avise.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Es una decisión. Va a contar cuando esté puesta y se compruebe que alguien recibe el aviso. Clase 14."
+      "explicacion": "La prueba es la constancia: el aviso sale y alguien lo recibe. No hace falta un robo. Clase 14."
     },
     {
       "id": "vf-cap-03",
@@ -1299,14 +1299,14 @@
     {
       "id": "vf-cap-06",
       "tipo": "opcion",
-      "enunciado": "Dos alertas distintas llegan al mismo teléfono y a ningún otro lado. Frente a la pérdida de ese teléfono, las dos cuentan como una.",
+      "enunciado": "Dos alarmas distintas se alimentan del mismo enchufe y no tienen batería. Frente a un corte de luz, cuentan como una sola capa.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Caen por la misma causa. Para sumar una capa, una de las dos tendría que llegar a otro lugar o a otra persona. Clase 14."
+      "explicacion": "Caen por la misma causa. Para sumar una capa, una de las dos tendría que seguir andando sin ese enchufe. Clase 14."
     },
     {
       "id": "vf-cap-07",
@@ -1318,12 +1318,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Que falte un dato no refuta nada: queda abierta, con una pregunta. Se saca si una constancia muestra que lo que nombra no está ahí. Clase 14."
+      "explicacion": "Que falte un dato no refuta nada: queda abierta, con una pregunta. Clase 14."
     },
     {
       "id": "vf-cap-08",
       "tipo": "opcion",
-      "enunciado": "Una lista ajena dice «alguien copia los números de tarjeta», y consta que el sistema no recibe ni guarda tarjetas. Con ese dato ya se puede sacar la fila, y se anota la constancia.",
+      "enunciado": "Una lista ajena dice «alguien copia los números de tarjeta». Como consta que el sistema no recibe ni guarda tarjetas, ya se puede sacar la fila, y se anota la constancia.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -1359,14 +1359,14 @@
     {
       "id": "vf-rev-03",
       "tipo": "opcion",
-      "enunciado": "Dos personas que revisan un modelo piden sacar una fila, y una tercera muestra una constancia para dejarla. La fila se saca por mayoría.",
+      "enunciado": "Una de tres personas que revisan encuentra un error y muestra la constancia. Las otras dos no lo vieron, así que hace falta otra opinión antes de corregirlo.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Contar votos no cambia lo que consta. Decide la constancia, la traiga quien la traiga. Clase 15."
+      "explicacion": "Decide la constancia, no cuántas personas lo vieron. Clase 15."
     },
     {
       "id": "vf-rev-04",
