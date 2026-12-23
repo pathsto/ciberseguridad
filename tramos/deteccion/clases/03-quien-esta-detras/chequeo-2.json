@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un refugio de animales, tres personas conocen la contraseña de la cuenta `recepcion`. A las 10:20 alguien borró una ficha con esa cuenta. Según la planilla de turnos, a esa hora le tocaba a Marta. En el informe, ¿a quién le atribuís el borrado?",
+      "tipo": "opcion",
+      "opciones": [
+        "A Marta, porque el turno era suyo",
+        "A la cuenta `recepcion`, sin elegir a una persona",
+        "A las tres personas, porque las tres tienen la contraseña"
+      ],
+      "correcta": 1,
+      "explicacion": "A la cuenta, y el evento queda como dudoso. El turno dice quién tenía que estar; no dice quién usó la contraseña, y otra persona pudo hacerlo desde otro equipo. Atribuirlo a las tres convierte un borrado en tres. La planilla sirve para saber a quién preguntarle primero. Preguntar no es atribuir: si después aparece otro registro que nombra a la persona, se completa."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un archivo de fotos, un registro dice: actor `ordenador`, que es un agente de IA; en nombre de, un permiso que pidió Bruno y que estaba vigente; borró 40 fotos. ¿Qué se puede escribir?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Bruno borró 40 fotos por medio del agente»",
+        "«El agente borró 40 fotos que Bruno le pidió borrar»",
+        "«El agente borró 40 fotos con un permiso pedido por Bruno»"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera usa las dos columnas y no agrega nada. La primera borra a quien actuó. La segunda se parece mucho y agrega algo que el registro no trae: que Bruno pidió **ese** borrado. Pudo pedir que acomodara las fotos, y el agente entendió otra cosa o siguió una instrucción que leyó por ahí. Para saberlo hay que ver qué tarea le dieron."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una ferretería, la cuenta `jose` se dio de baja el 4 de marzo. Hay un evento de `jose` del 6 de marzo. ¿Qué hacés con él?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo dejo sin identidad y averiguo por qué aparece después de la baja",
+        "Lo uno con José, que fue la única persona que tuvo esa cuenta",
+        "Lo saco de la lista, porque una cuenta dada de baja no puede actuar"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda sin identidad, y es de los que más conviene mirar. O la fecha de la baja está mal, o la cuenta siguió funcionando y alguien la usó. Unirlo con José tapa las dos posibilidades. Sacarlo es peor: la cuenta de control ya no cierra y desaparece la única señal de que la baja no se cumplió. «Sin identidad» no quiere decir «sin importancia»."
+    }
+  ]
+}

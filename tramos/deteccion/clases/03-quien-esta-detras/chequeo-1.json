@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En los ingresos de una imprenta, la cuenta `taller` fue de Nora hasta `2026-08-10T15:00:00Z` y es de Pablo desde `2026-08-10T15:00:00Z`. Hay un ingreso con `taller` a las `2026-08-10T15:00:00Z`. En esta tabla, ¿con quién se une?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con Nora",
+        "Con Pablo",
+        "Con los dos"
+      ],
+      "correcta": 1,
+      "explicacion": "Con Pablo: «desde» entra y «hasta» no. Podría haberse elegido la regla contraria; lo que importa es que sea una sola y para toda la tabla. Si entraran las dos puntas, el ingreso saldría dos veces y parecería que hubo dos. Fijate que esto dice de quién era la cuenta en ese segundo, no quién escribió la contraseña."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una cooperativa, la cuenta `lucia` de los ingresos es de Lucía Ramos. En la base de datos aparece un cambio hecho por `lucia`, y la tabla de identidades no tiene ninguna fila para ese nombre en la base. ¿Con quién unís el cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con Lucía Ramos, porque el nombre es el mismo",
+        "Con Lucía Ramos, si ese día había entrado a un equipo",
+        "Con nadie, hasta saber a quién se le dio esa cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "Con nadie, por ahora. Un nombre vale dentro de su fuente, y quien creó la cuenta de la base pudo pensar en otra Lucía o en un programa. Que haya entrado ese día la vuelve más probable, y sigue sin ser un dato sobre la cuenta. Lo que falta es un papel: el alta de `lucia` en la base. Cuando aparezca, se agrega una fila a la tabla y el evento se une solo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. A las 11:05, `10.2.0.9` se conectó con un servidor. Según los préstamos, esa dirección era de `pc-caja` desde las 9:00 hasta las 18:00. ¿Qué frase se sostiene con esos datos?",
+      "tipo": "opcion",
+      "opciones": [
+        "«La dirección que tenía `pc-caja` se conectó con el servidor»",
+        "«Quien atendía la caja a las 11:05 se conectó con el servidor»",
+        "«No se sabe nada: una dirección se puede falsificar»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera, que llega hasta donde llegan los datos. La segunda salta de un equipo a una persona, y ningún registro la nombra; la conexión pudo ser de un programa. La tercera toma en serio un límite real, el que señala la guía del NIST, y lo estira de más: que se pueda falsificar pide cuidado, no tirar el dato. Si hay motivos para dudar, se busca otro registro del mismo equipo."
+    }
+  ]
+}
