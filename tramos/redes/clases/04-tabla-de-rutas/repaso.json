@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una máquina virtual con Linux, alguien crea un network namespace nuevo y corre ahí adentro `curl http://127.0.0.1:8080/`. En la máquina, afuera del namespace, hay un servidor que contesta en `127.0.0.1:8080`. ¿Qué pasa con ese pedido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contesta el servidor: `127.0.0.1` nombra siempre a la máquina entera, y el kernel es uno solo para todos",
+        "No llega al servidor: el namespace tiene su propia red, y su `127.0.0.1` no es el de afuera",
+        "Contesta el servidor si se corre con `sudo`: un namespace limita permisos, y root los tiene todos"
+      ],
+      "correcta": 1,
+      "explicacion": "No llega. Como en la clase 10 de Arquitectura, un network namespace es una copia aparte de la red: tiene sus interfaces, sus puertos y sus rutas. Su `127.0.0.1` es otro, y ahí no hay ningún servidor. La primera opción parte de algo cierto, el kernel compartido, pero la red es justo lo que el namespace separa. La tercera confunde permisos con vista: root adentro del namespace ve la misma red vacía. Hoy eso sirve para simular varios equipos en una sola máquina: cada uno con su propia tabla de rutas."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un script crea una carpeta con `mkdir datos` y copia adentro un archivo. Tiene `set -e`, que lo corta en el primer comando que falla. La primera vez anduvo. La segunda vez termina enseguida, sin copiar nada. ¿Qué cambio hace que se pueda correr las veces que haga falta y siga avisando si la copia falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacar el `set -e`, para que el script siga de largo cuando algún comando falle",
+        "Poner `|| true` al final de cada línea, así ningún comando corta el script",
+        "Usar `mkdir -p datos`, que deja la carpeta creada y no falla si ya existía"
+      ],
+      "correcta": 2,
+      "explicacion": "`mkdir -p datos`. La segunda vez la carpeta ya estaba, `mkdir` salió con error y `set -e` cortó el script. Con `-p`, el resultado es el mismo haya carpeta o no. Las otras dos también evitan el corte, pero esconden todos los errores, también el de la copia, que el enunciado pide no perder. Lo que había que mirar es cuál de los comandos no se puede repetir. El laboratorio de hoy cumple lo mismo de otra manera: antes de armar la red, borra la que haya dejado la vez anterior."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un servidor web escucha en `127.0.0.1:8080` y contesta bien si se le pide desde la misma máquina. Desde otra computadora de la misma red, el pedido a la dirección de la máquina, puerto 8080, se rechaza enseguida. No hay ningún filtro. ¿Qué explica el rechazo?",
+      "tipo": "opcion",
+      "opciones": [
+        "El programa acepta solo conexiones dirigidas a `127.0.0.1`, y el pedido llegó a otra dirección",
+        "La otra computadora no sabe cómo llegar a la máquina, así que el pedido se perdió en el camino",
+        "El puerto 8080 está reservado para uso local, y desde afuera hay que pedir por el puerto 80"
+      ],
+      "correcta": 0,
+      "explicacion": "El programa escucha solo en `127.0.0.1`. Como en la clase 13 de Arquitectura, un puerto va junto a una dirección: para aceptar pedidos de otras computadoras tendría que escuchar en la dirección de la red o en todas. La segunda opción no cuadra con el dato del enunciado: si el pedido se hubiera perdido, no habría un rechazo inmediato, habría una espera. La tercera inventa una regla: el 8080 es un número como otro. Hoy vas a separar justo eso: cuándo el paquete no llegó y cuándo llegó y la respuesta es otra."
+    }
+  ]
+}

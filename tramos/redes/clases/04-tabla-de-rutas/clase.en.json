@@ -1,0 +1,89 @@
+{
+  "original": "7df500094a9f",
+  "titulo": "From one network to another: the routing table",
+  "objetivos": [
+    "Choose, among several rows that cover a destination, the one a machine uses, and explain why.",
+    "Predict a packet’s way there and way back machine by machine, and point out where it breaks.",
+    "Tell with an observation at the destination whether the way there or the way back is missing.",
+    "Repair a route with the smallest change and check each trip separately."
+  ],
+  "saber_antes": [
+    "Explain what a network namespace separates, as in class 10 of Computer architecture and operating systems.",
+    "Say what a program that listens on an address and a port accepts, as in class 13 of Architecture.",
+    "Read a Bash script and a short Python function before running them. What you need about prefixes and frames is recalled in the first reading."
+  ],
+  "entender": [
+    "Why the route a packet uses isn’t decided in a single place, and what can go wrong on each machine on the path.",
+    "Why a `ping` with no reply doesn’t say whether the request or the reply was lost, and which observation tells them apart."
+  ],
+  "construir": {
+    "que": "The complete prediction, machine by machine, of the way there and the way back in five small networks, with the smallest repair for each fault. One of them is set up with network namespaces on your own virtual machine or traced with a program that reads tables.",
+    "comprobar": "Write each trace before checking it. If to explain a silence you looked only at the way there, or you chose the first row that worked, there’s a mistake: do the way back with the destination changed and look for another, longer row that also covers that address."
+  },
+  "bibliografia": {
+    "sa-ip": {
+      "para_que": "In English. §3.3.4 for hop-by-hop forwarding and §3.3.5 for prefixes and the longest-match rule, which you look up in part 1 of the practice."
+    },
+    "cidr-rfc": {
+      "para_que": "In English. §5.1, where the longest-prefix rule and the `0.0.0.0/0` route are written as a standard."
+    },
+    "man-rutas": {
+      "para_que": "In English. `ip route get`, the metric and which error a program gets when there is no route."
+    },
+    "kernel-tcp": {
+      "para_que": "In English. `ip_forward` for IPv4, `conf/all/forwarding` for IPv6 and `rp_filter`: the settings that decide whether a machine forwards or discards."
+    },
+    "icmp-rfc": {
+      "para_que": "In English. “Destination Unreachable Message”: what a router without a route may report, and to whom."
+    },
+    "man-netns": {
+      "para_que": "In English. What a network namespace separates and how one with a name is created and deleted, for the lab."
+    },
+    "man-veth": {
+      "para_que": "In English. The virtual cable the lab uses to join two namespaces."
+    },
+    "debian-red-es": {
+      "para_que": "In Spanish. Chapter 5 of the Debian Reference, to see which command looks at each part of the network without changing it."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“The plotter is off” (10 min)",
+      "texto": "Fictional case. A print shop has the till in one network and the plotter, the printer for posters, in another. Two routers join the networks. Since yesterday the till can’t send it any jobs. Someone runs `ping` from the till, gets no reply and concludes: “the plotter is off.” The plotter is ten blocks away. What does that silence prove and what doesn’t it? What else could have happened for it to look the same from the till? Before sending someone, what would you look at, on which machine and why? Answer without looking anything up and explain your reasoning. Also write down which observation would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from Architecture (5 min)"
+    },
+    "lectura": {
+      "titulo": "One table and one rule (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which row is used (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Each machine decides a single stretch (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "One hop at a time (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "The way back is decided separately (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What silence says (6 min)"
+    },
+    "practica": {
+      "titulo": "Predict the way there and the way back (175 min)"
+    },
+    "error": {
+      "titulo": "The print shop’s notes (20 min)",
+      "pista": "For each statement, ask yourself which machine decides and which destination it’s looking up at that moment. Then check whether the conclusion is about that decision or about another one that no one tested."
+    },
+    "final": {
+      "titulo": "New cases (27 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

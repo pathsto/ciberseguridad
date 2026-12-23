@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El router de una biblioteca tiene `10.8.0.0/16` por el router Norte y nada más hacia esas direcciones. Alguien agrega `10.8.4.0/24` por el router Sur, que está desenchufado. Las dos filas quedan en la tabla. ¿A qué destinos deja de llegar la biblioteca?",
+      "tipo": "opcion",
+      "opciones": [
+        "A ninguno: como Sur no contesta, los paquetes para `10.8.4.x` siguen usando la fila de Norte",
+        "A los de `10.8.4.x`: esa fila es la más larga para ellos, sirva o no el router al que lleva",
+        "A todos los de `10.8.x.x`: la fila nueva es más larga, así que reemplaza a la de Norte"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo a los de `10.8.4.x`. Para esas direcciones entran las dos filas y gana la `/24`. La elección mira el largo, no si el router está encendido, así que los paquetes van hacia un equipo que no está. La primera opción imagina un segundo intento que no existe mientras la fila siga en la tabla. La tercera acierta en que la fila nueva es más larga, pero se compara destino por destino: `10.8.9.1` no entra en la `/24` y sigue por Norte."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un sensor de humedad manda una medición por minuto a un servidor de otra red y no espera respuesta. En el servidor, las mediciones aparecen todas. El `ping` del sensor al servidor no tiene respuesta. ¿Qué conclusión sostienen los dos datos juntos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se contradicen: si las mediciones llegan, hay camino, así que el `ping` se hizo mal",
+        "Que la falla está en la ida: el `ping` va primero hacia el servidor, y es ahí donde se pierde",
+        "Que la ida anda; falta ver si el servidor contesta y con qué ruta le contestaría al sensor"
+      ],
+      "correcta": 2,
+      "explicacion": "La ida anda, y la prueba son las mediciones: para llegar solo necesitan ese viaje. El `ping` necesita los dos, así que su silencio apunta a la respuesta: el servidor no tiene ruta hacia el sensor, alguien del camino no la tiene, o el servidor no contesta esos pedidos. La primera opción trata «hay camino» como si valiera para los dos sentidos. La segunda ignora el primer dato. Para seguir, conviene una captura en el servidor durante el `ping`."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una escuela, el `ping` de la secretaría al servidor del archivo, en otra red, contesta. Al abrir `http://` con esa dirección y el puerto 8080, la conexión se rechaza enseguida. En el servidor, `curl http://127.0.0.1:8080/` da 200. No hay filtros. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "En qué dirección escucha el programa, con `ss -ltn` en el servidor",
+        "Si el servidor tiene una ruta de vuelta hacia la red de la secretaría",
+        "Si algún router del camino tiene una fila más larga hacia el servidor"
+      ],
+      "correcta": 0,
+      "explicacion": "En qué dirección escucha. El `ping` contestado prueba la ida y la vuelta entre esas dos direcciones, y las rutas se eligen por la dirección, no por el puerto. Las otras dos opciones buscan una falla que esa evidencia descarta. Además, un rechazo inmediato es una respuesta: el pedido llegó y algo contestó que no. Si `ss` muestra `127.0.0.1:8080`, el programa solo acepta conexiones de la misma máquina, como en la clase 13 de Arquitectura."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un router Linux une dos redes y el `ping` por IPv4 entre ellas anda. Se le suma IPv6: `2001:db8:1::/64` de un lado y `2001:db8:2::/64` del otro. Cada equipo tiene su dirección y su ruta por omisión hacia el router, y todos contestan el `ping` del router por IPv6. Entre las dos redes, por IPv6, no hay respuesta. No hay filtros. ¿Qué falta más probablemente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una fila `0.0.0.0/0` en cada equipo: la ruta por omisión de IPv4 cubre también a IPv6",
+        "`net.ipv6.conf.all.forwarding` en 1: el ajuste de IPv4 no habilita a reenviar IPv6",
+        "Una fila en el router para cada una de las dos redes, porque IPv6 no agrega las conectadas"
+      ],
+      "correcta": 1,
+      "explicacion": "El reenvío de IPv6. Es un ajuste distinto de `net.ipv4.ip_forward`, y que IPv4 ande no dice nada del otro. Que todos contesten el `ping` del router tampoco lo descarta, porque ahí el router es quien pregunta: no reenvía nada. La primera opción mezcla dos tablas: `0.0.0.0/0` incluye direcciones IPv4, y la de IPv6 es `::/0`. La tercera no cuadra con el enunciado: si el router no tuviera las filas conectadas, no llegaría a los equipos de cada lado."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo tiene la sala, `192.168.30.0/24`, y el depósito, `192.168.40.0/24`, unidos por un router que tiene conectadas las dos redes y reenvía: es `192.168.30.1` y `192.168.40.1`. La computadora de la sala, `192.168.30.10`, tiene la ruta por omisión hacia `192.168.30.1`. La del depósito, `192.168.40.10`, tiene su red conectada, `0.0.0.0/0` por `192.168.40.1` y `192.168.0.0/16` por `192.168.40.9`. En `192.168.40.9` hay una computadora encendida que no reenvía paquetes. El `ping` de la sala al depósito no tiene respuesta. Alguien muestra la ruta por omisión del depósito y dice: «la vuelta está bien, acá está la fila». Predecí la ida y la vuelta, y explicá cada fila que se usa. Decí cuál es la reparación más chica, qué verías en una captura en la computadora del depósito antes de reparar y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "La ida llega. La sala usa su ruta por omisión hacia el router y el router usa la fila conectada `192.168.40.0/24`. La vuelta no. El depósito busca `192.168.30.10`: entra en `0.0.0.0/0` y en `192.168.0.0/16`, y gana la `/16`. Le entrega la respuesta a `192.168.40.9`, que la recibe, ve que no es para ella y la descarta. La fila que mostraron existe, pero no es la que se usa. La reparación más chica es borrar la `/16`, si nadie más la necesita. Si hace falta para otras redes, se agrega `192.168.30.0/24` por `192.168.40.1`, que es más larga. En la captura del depósito vería entrar el pedido y salir la respuesta, porque el siguiente salto existe y recibe la trama. Si la captura muestra direcciones físicas, la de destino es la de `192.168.40.9`. Me haría cambiar de idea que `ip route get 192.168.30.10`, corrido en el depósito, mostrara `192.168.40.1`, o que la captura no mostrara entrar el pedido.",
+      "explicacion": "La fila que muestra el relato es verdadera y no decide nada: la ruta por omisión solo se usa si ninguna otra incluye al destino. La `/16` parece cosa de la red del depósito, pero `192.168.30.10` también empieza con `192.168`. El error más común es dar por buena la vuelta porque «tiene ruta por omisión». El otro es esperar que la respuesta no salga del depósito: sale, porque hay un vecino que la recibe, y se pierde un paso después. Por eso ver la respuesta salir no prueba que vaya por el lado correcto. Agregar otra ruta por omisión no arregla nada: sigue siendo la más corta."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una cooperativa manda todo lo que va a `10.2.0.0/16` por el enlace A. Contrata un enlace B y quiere usarlo solo para llegar a `10.2.3.0/24`, sin tocar el resto. ¿Qué cambio es el más chico en su router?",
+      "tipo": "opcion",
+      "opciones": [
+        "Agregar `10.2.3.0/24` por B y dejar la `/16` por A como está",
+        "Cambiar la `/16` para que vaya por B, y agregar `10.2.3.0/24` por A",
+        "Poner la ruta por omisión por B, y dejar la `/16` por A como está"
+      ],
+      "correcta": 0,
+      "explicacion": "Agregar la `/24`. Para `10.2.3.x` entran las dos filas y gana la más larga; el resto de `10.2.x.x` sigue por A. La segunda opción hace justo lo contrario. La tercera no cambia nada para `10.2.3.x`, porque la `/16` es más larga que la ruta por omisión, y además desvía todo lo que no tenía otra fila. Este cambio decide solo la ida. Las respuestas van a volver por donde digan las tablas del otro lado: puede ser por A, y eso no es una falla."
+    }
+  ]
+}

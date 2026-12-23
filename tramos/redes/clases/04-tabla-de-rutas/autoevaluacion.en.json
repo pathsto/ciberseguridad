@@ -1,0 +1,55 @@
+{
+  "original": "943ab220e127",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A library’s router has `10.8.0.0/16` via the North router and nothing else towards those addresses. Someone adds `10.8.4.0/24` via the South router, which is unplugged. Both rows stay in the table. Which destinations does the library stop reaching?",
+      "opciones": [
+        "None: since South doesn’t answer, packets for `10.8.4.x` keep using the North row",
+        "Those in `10.8.4.x`: that row is the longest for them, whether or not the router it leads to works",
+        "All those in `10.8.x.x`: the new row is longer, so it replaces the North one"
+      ],
+      "explicacion": "Only those in `10.8.4.x`. Both rows cover those addresses and the `/24` wins. The choice looks at the length, not at whether the router is on, so the packets go towards a machine that isn’t there. The first option imagines a second attempt that doesn’t exist as long as the row stays in the table. The third is right that the new row is longer, but the comparison is made destination by destination: `10.8.9.1` isn’t in the `/24` and still goes via North."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A humidity sensor sends one reading per minute to a server in another network and doesn’t wait for a reply. On the server, all the readings show up. The `ping` from the sensor to the server gets no reply. Which conclusion do the two facts together support?",
+      "opciones": [
+        "That they contradict each other: if the readings arrive, there is a path, so the `ping` was done wrong",
+        "That the fault is on the way there: the `ping` goes to the server first, and that’s where it gets lost",
+        "That the way there works; it remains to see whether the server replies and which route it would use to the sensor"
+      ],
+      "explicacion": "The way there works, and the proof is the readings: they only need that trip to arrive. The `ping` needs both, so its silence points to the reply: the server has no route to the sensor, someone on the path doesn’t, or the server doesn’t answer those requests. The first option treats “there is a path” as if it held in both directions. The second ignores the first fact. To go on, a capture on the server during the `ping` is a good idea."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a school, the `ping` from the office to the archive server, in another network, gets a reply. On opening `http://` with that address and port 8080, the connection is refused at once. On the server, `curl http://127.0.0.1:8080/` gives 200. There are no filters. What do you check first?",
+      "opciones": [
+        "Which address the program listens on, with `ss -ltn` on the server",
+        "Whether the server has a route back to the office network",
+        "Whether some router on the path has a longer row towards the server"
+      ],
+      "explicacion": "Which address it listens on. The `ping` that got a reply proves the way there and the way back between those two addresses, and routes are chosen by address, not by port. The other two options look for a fault that this evidence rules out. Besides, an immediate refusal is an answer: the request arrived and something said no. If `ss` shows `127.0.0.1:8080`, the program only accepts connections from the same machine, as in class 13 of Architecture."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A Linux router joins two networks and the IPv4 `ping` between them works. IPv6 is added: `2001:db8:1::/64` on one side and `2001:db8:2::/64` on the other. Each machine has its address and its default route towards the router, and they all answer the router’s IPv6 `ping`. Between the two networks, over IPv6, there is no reply. There are no filters. What is most likely missing?",
+      "opciones": [
+        "A `0.0.0.0/0` row on each machine: the IPv4 default route covers IPv6 as well",
+        "`net.ipv6.conf.all.forwarding` at 1: the IPv4 setting doesn’t enable forwarding IPv6",
+        "A row on the router for each of the two networks, because IPv6 doesn’t add the connected ones"
+      ],
+      "explicacion": "IPv6 forwarding. It’s a different setting from `net.ipv4.ip_forward`, and IPv4 working says nothing about the other. That they all answer the router’s `ping` doesn’t rule it out either, because there the router is the one asking: it forwards nothing. The first option mixes two tables: `0.0.0.0/0` covers IPv4 addresses, and the IPv6 one is `::/0`. The third doesn’t fit the question: if the router didn’t have the connected rows, it wouldn’t reach the machines on each side."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A museum has the gallery, `192.168.30.0/24`, and the storeroom, `192.168.40.0/24`, joined by a router that has both networks connected and forwards: it’s `192.168.30.1` and `192.168.40.1`. The gallery computer, `192.168.30.10`, has its default route towards `192.168.30.1`. The storeroom one, `192.168.40.10`, has its connected network, `0.0.0.0/0` via `192.168.40.1` and `192.168.0.0/16` via `192.168.40.9`. At `192.168.40.9` there is a computer that is on and doesn’t forward packets. The `ping` from the gallery to the storeroom gets no reply. Someone shows the storeroom’s default route and says: “the way back is fine, here’s the row.” Predict the way there and the way back, and explain each row that is used. Say what the smallest repair is, what you would see in a capture on the storeroom computer before repairing and what evidence would change your mind.",
+      "respuesta_modelo": "The way there arrives. The gallery uses its default route towards the router and the router uses the connected row `192.168.40.0/24`. The way back doesn’t. The storeroom looks up `192.168.30.10`: it falls within `0.0.0.0/0` and `192.168.0.0/16`, and the `/16` wins. It hands the reply to `192.168.40.9`, which receives it, sees that it isn’t for it and discards it. The row they showed exists, but it isn’t the one used. The smallest repair is to delete the `/16`, if nothing else needs it. If it’s needed for other networks, `192.168.30.0/24` via `192.168.40.1` is added, which is longer. In the storeroom’s capture I would see the request come in and the reply go out, because the next hop exists and receives the frame. If the capture shows physical addresses, the destination one is that of `192.168.40.9`. I would change my mind if `ip route get 192.168.30.10`, run on the storeroom computer, showed `192.168.40.1`, or if the capture didn’t show the request coming in.",
+      "explicacion": "The row the story shows is real and decides nothing: the default route is only used if no other covers the destination. The `/16` looks like something to do with the storeroom’s network, but `192.168.30.10` also starts with `192.168`. The most common mistake is to accept the way back because “it has a default route.” The other is to expect the reply not to leave the storeroom: it does, because there is a neighbor that receives it, and it gets lost one step later. That’s why seeing the reply go out doesn’t prove it’s going the right way. Adding another default route fixes nothing: it’s still the shortest."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A cooperative sends everything going to `10.2.0.0/16` over link A. It hires a link B and wants to use it only to reach `10.2.3.0/24`, without touching the rest. What is the smallest change on its router?",
+      "opciones": [
+        "Add `10.2.3.0/24` via B and leave the `/16` via A as it is",
+        "Change the `/16` so that it goes via B, and add `10.2.3.0/24` via A",
+        "Set the default route via B, and leave the `/16` via A as it is"
+      ],
+      "explicacion": "Add the `/24`. Both rows cover `10.2.3.x` and the longest wins; the rest of `10.2.x.x` still goes via A. The second option does exactly the opposite. The third changes nothing for `10.2.3.x`, because the `/16` is longer than the default route, and it also diverts everything that had no other row. This change decides only the way there. The replies will come back whichever way the tables on the other side say: it may be via A, and that isn’t a fault."
+    }
+  }
+}

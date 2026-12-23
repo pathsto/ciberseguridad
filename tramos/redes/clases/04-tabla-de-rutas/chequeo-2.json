@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "La caja (`192.168.10.20`) le manda un paquete al plotter (`192.168.20.30`) a través de `r1` (`192.168.10.1`). Mirás la trama que sale de la caja. ¿A quién van dirigidos la trama y el paquete que lleva adentro?",
+      "tipo": "opcion",
+      "opciones": [
+        "La trama y el paquete van a `r1`: él los abre y vuelve a escribir la dirección del plotter",
+        "La trama va a `r1` y el paquete va al plotter: cambia de portador, no de destino",
+        "La trama y el paquete van al plotter: `r1` los ve pasar y los deja seguir hasta el taller"
+      ],
+      "correcta": 1,
+      "explicacion": "La trama va a `r1` y el paquete, al plotter. La trama solo sirve dentro de una red: lleva la dirección física del vecino que la tiene que recibir. El paquete lleva la dirección IP del destino final, y es lo que cada router busca en su tabla. Si dijera `r1`, como en la primera opción, `r1` creería que es para él y nadie sabría que iba al plotter. La tercera supone que una trama cruza de una red a otra: no cruza, `r1` arma una nueva del otro lado."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un equipo une dos redes, con una interfaz en cada una. Las tablas de los tres equipos están completas para la ida y para la vuelta. Desde la red A, el `ping` a la interfaz de ese equipo contesta; el `ping` a un equipo de la red B, no. Una captura muestra que los pedidos entran al equipo del medio y no salen por la otra interfaz. No hay filtros. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La ruta por omisión del equipo de la red A: si los pedidos no salen a la otra red, es que falta",
+        "La tabla del equipo de la red B: si no puede contestar, el `ping` desde la red A queda en silencio",
+        "El ajuste `net.ipv4.ip_forward` del equipo del medio: puede tener la fila y no reenviar lo ajeno"
+      ],
+      "correcta": 2,
+      "explicacion": "El reenvío. Los pedidos entran al equipo del medio, así que la red A hizo su parte. No salen por la otra interfaz, así que la red B todavía no intervino. Queda el del medio, y su tabla está completa: lo que falta es permiso para pasar paquetes que no son para él. Que conteste el `ping` a su propia dirección no lo desmiente, porque ahí no reenvía nada. La segunda opción sería buena si los pedidos salieran hacia B: explica un silencio, pero no el que muestra esta captura."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "En la caja, `ip route get 192.168.20.150` muestra que el paquete saldría por `192.168.10.1`, como habías predicho. ¿Qué queda comprobado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la caja le daría el paquete a `r1`; no dice nada de lo que haría `r1` con él",
+        "Que hay un camino hasta `192.168.20.150`, aunque falte probar si vuelve la respuesta",
+        "Que `r1` está encendido y contestó la consulta, aunque falte probar el resto del camino"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo la decisión de la caja. El comando consulta la tabla del propio equipo: no manda ningún paquete y no le pregunta a nadie. En el caso del enlace viejo, este mismo resultado aparece aunque `r1` mande después el paquete a un router desenchufado. La segunda opción es la más tentadora, porque «get» suena a haber llegado. La tercera supone una consulta a `r1` que no existe: con `r1` apagado, la respuesta sería la misma. Para saber qué hace `r1` hay que preguntarle a `r1`."
+    }
+  ]
+}

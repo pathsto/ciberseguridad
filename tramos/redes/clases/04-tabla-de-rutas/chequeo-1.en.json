@@ -1,0 +1,32 @@
+{
+  "original": "7ffb92c1e856",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A table has three rows, written in this order: `10.0.0.0/8` via A, `0.0.0.0/0` via C and `10.5.0.0/16` via B. Which way does a packet for `10.5.9.9` go out?",
+      "opciones": [
+        "Via A: it’s the first row in the list that covers the destination, and the search ends there",
+        "Via C: the default route covers every destination, so it can always be used",
+        "Via B: all three rows cover the destination, and the `/16` is the one with the most fixed bits"
+      ],
+      "explicacion": "Via B. All three rows cover `10.5.9.9`: the `/0` covers everything, the `/8` whatever starts with 10 and the `/16` whatever starts with 10.5. The longest wins, 16. The most likely mistake is stopping at the first one that works, as when reading a list from top to bottom: in a routing table the order doesn’t decide. The default route is a prefix like the others, of length zero, and that’s why it loses to any other that also covers the destination."
+    },
+    "c1-2": {
+      "enunciado": "With the same table (`10.0.0.0/8` via A, `0.0.0.0/0` via C, `10.5.0.0/16` via B), which way does a packet for `10.50.1.1` go out?",
+      "opciones": [
+        "Via A: the second number is 50 and not 5, so the `/16` doesn’t cover it and the `/8` is left",
+        "Via B: the address starts with `10.5`, just like the row, and that’s the longest of the three",
+        "Via C: the longest row doesn’t cover it, and when that one fails the default route is used"
+      ],
+      "explicacion": "Via A. The `/16` fixes the first two whole numbers, 10 and 5. In `10.50.1.1` the second is 50. The second option compares the text instead of the numbers: `10.50` starts with the same characters as `10.5`, but they’re addresses from another group. The third skips a step: you don’t go from the longest to the default route, but to the longest **of those that cover the destination**. First mark, then choose."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A computer is in `192.168.7.0/24`. Its table has only that row, connected: no one gave it a default route. A program tries to send a packet to `203.0.113.10`. What does the machine do?",
+      "opciones": [
+        "It sends it by the only row there is: it’s the longest in the table, and no other competes with it",
+        "It doesn’t send it: no row covers the destination, and the program gets a network unreachable error",
+        "It sends it to all the machines in `192.168.7.0/24`, so that one that knows the way takes it"
+      ],
+      "explicacion": "It doesn’t send it. `203.0.113.10` isn’t in `192.168.7.0/24` and there is no other row, so there is no route. On Linux the program gets the error at once, without waiting. The first option applies half the rule: length is compared only among the rows that cover the destination, and here there are none. The third describes something a machine doesn’t do with a packet it doesn’t know where to send. What’s needed is a row that covers the destination: almost always, the default route towards the router."
+    }
+  }
+}

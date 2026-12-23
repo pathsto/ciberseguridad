@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Una tabla tiene tres filas, escritas en este orden: `10.0.0.0/8` por A, `0.0.0.0/0` por C y `10.5.0.0/16` por B. ¿Por dónde sale un paquete para `10.5.9.9`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por A: es la primera fila de la lista que incluye al destino, y ahí termina la búsqueda",
+        "Por C: la ruta por omisión incluye a todos los destinos, así que siempre se puede usar",
+        "Por B: las tres filas incluyen al destino, y la `/16` es la que tiene más bits fijos"
+      ],
+      "correcta": 2,
+      "explicacion": "Por B. Las tres filas incluyen a `10.5.9.9`: la `/0` a todo, la `/8` a lo que empieza con 10 y la `/16` a lo que empieza con 10.5. Gana la más larga, 16. El error más probable es cortar en la primera que sirve, como cuando se lee una lista de arriba abajo: en una tabla de rutas el orden no decide. La ruta por omisión es un prefijo como los otros, de largo cero, y por eso pierde contra cualquiera que también incluya al destino."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Con la misma tabla (`10.0.0.0/8` por A, `0.0.0.0/0` por C, `10.5.0.0/16` por B), ¿por dónde sale un paquete para `10.50.1.1`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por A: el segundo número es 50 y no 5, así que la `/16` no lo incluye y queda la `/8`",
+        "Por B: la dirección empieza con `10.5`, igual que la fila, y esa es la más larga de las tres",
+        "Por C: la fila más larga no lo incluye, y cuando esa falla se usa la ruta por omisión"
+      ],
+      "correcta": 0,
+      "explicacion": "Por A. La `/16` fija los dos primeros números enteros, 10 y 5. En `10.50.1.1` el segundo es 50. La segunda opción compara el texto en vez de los números: `10.50` empieza con los mismos caracteres que `10.5`, pero son direcciones de otro grupo. La tercera saltea un paso: no se pasa de la más larga a la ruta por omisión, sino a la más larga **de las que incluyen al destino**. Primero marcar, después elegir."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una computadora está en `192.168.7.0/24`. Su tabla tiene solo esa fila, conectada: nadie le puso ruta por omisión. Un programa intenta mandar un paquete a `203.0.113.10`. ¿Qué hace el equipo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo manda por la única fila que hay: es la más larga de la tabla, y no hay otra que le compita",
+        "No lo manda: ninguna fila incluye al destino, y el programa recibe un error de red inalcanzable",
+        "Lo manda a todos los equipos de `192.168.7.0/24`, para que lo tome alguno que sepa llegar"
+      ],
+      "correcta": 1,
+      "explicacion": "No lo manda. `203.0.113.10` no entra en `192.168.7.0/24` y no hay otra fila, así que no hay ruta. En Linux el programa recibe el error enseguida, sin esperar. La primera opción aplica la mitad de la regla: el largo se compara solo entre las filas que incluyen al destino, y acá no hay ninguna. La tercera describe algo que un equipo no hace con un paquete que no sabe a dónde mandar. Lo que hace falta es una fila que incluya al destino: casi siempre, la ruta por omisión hacia el router."
+    }
+  ]
+}

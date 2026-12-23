@@ -1,0 +1,10 @@
+# Tabla de la parte 2. Un solo router, con sus tres interfaces.
+router central
+  interfaz 172.16.0.1/24
+  interfaz 10.20.0.1/30
+  interfaz 10.20.0.5/30
+  ruta 0.0.0.0/0 via 172.16.0.254
+  ruta 172.16.0.0/16 via 10.20.0.2
+  ruta 172.16.40.0/22 via 10.20.0.6
+  ruta 172.16.42.0/24 via 10.20.0.2
+  ruta 172.16.42.64/26 via 172.16.0.9

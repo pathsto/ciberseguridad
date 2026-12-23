@@ -194,7 +194,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc792.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 5. Leído: «Destination Unreachable Message» y «Time Exceeded Message». Dice qué códigos manda un router y cuáles manda el equipo de destino. Solo enlace.",
+      "por_que": "Clases 4 y 5. Leído: «Destination Unreachable Message» y «Time Exceeded Message». Dice qué códigos manda un router y cuáles manda el equipo de destino. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -667,7 +667,7 @@
       "url": "https://docs.kernel.org/networking/ip-sysctl.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 4, 8 y 9. Leído: ip_forward, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts y tcp_recovery. Dice cómo se habilita el reenvío y con qué esperas repite TCP en Linux: los primeros SYN salen a intervalos iguales y recién después la espera se duplica. Describe el kernel más nuevo: los valores de la máquina propia se miran con sysctl.",
+      "por_que": "Clases 4, 6, 8 y 9. Leído: ip_forward, conf/all/forwarding y forwarding de IPv6, rp_filter, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts y tcp_recovery. Dice cómo se habilita el reenvío, que en IPv6 es otro ajuste y hace que el equipo ignore los anuncios de otros routers salvo que accept_ra sea 2, y con qué esperas repite TCP en Linux: los primeros SYN salen a intervalos iguales y recién después la espera se duplica. Describe el kernel más nuevo: los valores de la máquina propia se miran con sysctl.",
       "tipo": "documento",
       "revisado": null
     },

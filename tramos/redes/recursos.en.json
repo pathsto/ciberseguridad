@@ -1,5 +1,5 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "1bdc7ac6dcd0",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -71,7 +71,7 @@
     },
     "icmp-rfc": {
       "titulo": "RFC 792: Internet Control Message Protocol",
-      "por_que": "Class 5. Read: “Destination Unreachable Message” and “Time Exceeded Message”. States which codes a router sends and which ones the destination host sends. Link only."
+      "por_que": "Classes 4 and 5. Read: “Destination Unreachable Message” and “Time Exceeded Message”. States which codes a router sends and which ones the destination host sends. Link only."
     },
     "ipv6-direcciones-rfc": {
       "titulo": "RFC 4291: IP Version 6 Addressing Architecture",
@@ -243,7 +243,7 @@
     },
     "kernel-tcp": {
       "titulo": "The Linux Kernel documentation: IP Sysctl",
-      "por_que": "Classes 4, 8 and 9. Read: ip_forward, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
+      "por_que": "Classes 4, 6, 8 and 9. Read: ip_forward, IPv6 conf/all/forwarding and forwarding, rp_filter, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled, that in IPv6 it is a different setting and makes the machine ignore announcements from other routers unless accept_ra is 2, and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
     },
     "man-bridge": {
       "titulo": "bridge(8)",
