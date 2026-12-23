@@ -1,0 +1,32 @@
+{
+  "original": "d488336a4063",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case, on Linux. `ls -l` shows `-rw-r--r-- 1 elvira taller 612 Dec 10 09:15 llave.txt`. The file holds something only Elvira should see, and its folder can be traversed. Who can read it?",
+      "opciones": [
+        "Elvira and the accounts in the `taller` group",
+        "Any account on that computer",
+        "Only Elvira, because she's the owner"
+      ],
+      "explicacion": "Any account on that computer. As in class 9 of Computer architecture, permissions come in three groups of three letters: owner, group and others. The last one is `r--`: everyone else can read it too. The most likely mistake is stopping at the group. For only her to read it, it takes `chmod 600`. Today you'll create a file that has to end up like that."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. To get into a quarry's system you have to type a password and then a secret word. The management says that's two factors. Are they right?",
+      "opciones": [
+        "Yes: they're two different pieces of data and both are needed",
+        "Yes, if the secret word is longer than the password",
+        "No: both are something you know"
+      ],
+      "explicacion": "No. As in class 5 of Introduction to security, a factor is a kind of proof: something you know, something you have or something you are. Two secrets are two steps of the same factor, and whoever tricks a person out of one can trick them out of the other. Today you'll use a file that you have, protected with a passphrase that you know."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program only has to read a bookshop's prices. It was given the owner's account, which can change everything, “because it already existed”. It has worked fine for two years. What's the best thing to do?",
+      "opciones": [
+        "Give it its own access that only reads the prices",
+        "Leave it: in two years it hasn't touched anything it shouldn't",
+        "Record everything it does with the owner's account"
+      ],
+      "explicacion": "Its own access that only reads the prices: that's the least privilege of class 14 of Introduction to security. That nothing has happened doesn't say what could happen if someone took over the program. Recording helps you find out afterwards, and doesn't shrink what can be done. Today you'll give a device a key that's good for one thing only."
+    }
+  }
+}

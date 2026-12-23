@@ -1,0 +1,99 @@
+{
+  "original": "bc70a41b8a5c",
+  "titulo": "What the machine checks when someone signs in: PAM",
+  "saber_antes": [
+    "Use a Debian virtual machine of your own, or a container, as in classes 3 and 10 of Computer architecture and operating systems. You can also do it without installing anything.",
+    "Copy and edit a file in `/etc` with `sudo`, and note down how to go back, as in class 13 of that stage.",
+    "Predict who can read a file from its permissions, as in class 9 of that stage, and say what a hash shows, as in class 2 of Introduction to security."
+  ],
+  "entender": [
+    "Why a right password isn’t enough to get in, and which rule decides each case.",
+    "Why the same set of rules, in another order, can let in someone who had to stay out."
+  ],
+  "construir": {
+    "que": "A practice PAM service that looks at the password and the account’s date, and locks after three failures, with its table of cases.",
+    "comprobar": "Before each test, write down whether they get in and which line decides. Then use `pamtester` with the right password, with a wrong one, with the account expired and with the account locked, and run `bash check.sh`. If you only test that the right person gets in, a file that accepts any password passes too."
+  },
+  "objetivos": [
+    "Follow a list of PAM rules and say whether it accepts or rejects and which line decided it.",
+    "Recognise the method, the parameters and the salt in a Linux hash.",
+    "Check with pamtester what happens with a right password, a wrong one and an expired account.",
+    "Predict on which attempt an account locks, and release it.",
+    "Find in a rules file what lets too much through, and correct it."
+  ],
+  "bibliografia": {
+    "pam-man": {
+      "para_que": "In English. The controls required, requisite, sufficient and optional, and the form with square brackets. It’s the first reading in the practice."
+    },
+    "crypt-man": {
+      "para_que": "In English. The parts of a stored hash and the yescrypt format. It’s the second reading in the practice."
+    },
+    "faillock-man": {
+      "para_que": "In English. What preauth and authfail do and where the lines go."
+    },
+    "faillock-conf-man": {
+      "para_que": "In English. The default values: how many failures, in how long, and until when the lock lasts."
+    },
+    "pam-unix-man7": {
+      "para_que": "In English. What pam_unix.so looks at in auth and what it looks at in account."
+    },
+    "linux-pam-codigo": {
+      "para_que": "In English. The code that goes through the rules and the code that notes the failures, for what the manual pages don’t say."
+    },
+    "pamtester-man": {
+      "para_que": "In English. The operations of the program used to test the service."
+    },
+    "shadow-man": {
+      "para_que": "In English. The fields of /etc/shadow and the difference between the account expiring and the password expiring."
+    },
+    "usermod-man": {
+      "para_que": "In English. The options for expiring an account and for locking a password."
+    },
+    "owasp-contrasenas": {
+      "para_que": "In English. Why a slow, salted hash is stored."
+    },
+    "anssi-linux": {
+      "para_que": "In English. §7.2.1, on PAM, from the French cybersecurity agency. Its example of locking is a single line, cut short: work out what’s missing for it to count failures."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The furnace computer (8 min)",
+      "texto": "Fictional case. At a bell foundry, the computer that records the furnace temperature asks for an account and a password. Úrsula administers it. Bruno finished their internship on Friday: their account is still on the system, their password is the same, and Úrsula gave the account an expiration date that has already passed. Today Bruno types their right password. Do they get in? What would the computer have to look at to decide? Also, Úrsula wants an account to be locked after three wrong passwords. The computer can check the password first and then the lock, or the other way round. Does it make any difference? What tests would convince you that it works? Answer without looking anything up and explain why. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "A list of rules (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which line decides? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What’s stored and what’s looked at (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Password, account and hash (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Counting failures (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Does it lock? (5 min)"
+    },
+    "practica": {
+      "titulo": "A service of your own and its table of cases (158 min)"
+    },
+    "error": {
+      "titulo": "The guide for the furnace service (18 min)",
+      "pista": "For each statement, ask yourself which line does that and what you’d see if that line weren’t there."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

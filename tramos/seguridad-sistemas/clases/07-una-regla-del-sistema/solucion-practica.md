@@ -67,7 +67,7 @@ Hay otras formas válidas. Por ejemplo, `/srv/anillado/informes/resumen.txt* rw,
 
 - **La copia:** el perfil está atado a `/opt/anillado/resumen.py`, y se ejecutó `/opt/anillado/copia.py`. El contenido es igual, pero el kernel compara la ruta. El enlace, en cambio, lleva al archivo original, y esa es la ruta que cuenta.
 - **Lo que tienen en común:** en las dos se ejecutó un archivo que ningún perfil nombra. En la última, `python3`.
-- **`/opt/anillado/*.py`** alcanza a las copias de esa carpeta. Habría que cambiar también la regla que deja leer el programa. Una copia en `/tmp` queda afuera igual. Pero quien puede hacerla y correrla como root ya es root sin perfil: no necesita la copia. El programa confinado no puede, porque no tiene permiso para escribirla ni para ejecutarla.
+- **`/opt/anillado/*.py`** alcanza a las copias de esa carpeta. Habría que cambiar también la regla que deja leer el programa. Una copia en `/tmp` queda afuera igual. Pero quien puede hacerla y correrla como root ya es root sin perfil: no necesita la copia. El programa confinado no puede, porque no tiene permiso para ejecutarla.
 - **En `cron`** tiene que ir la ruta: `/opt/anillado/resumen.py`, no `python3 /opt/anillado/resumen.py`.
 
 ## Parte 6

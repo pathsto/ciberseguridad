@@ -1,0 +1,9 @@
+[Unit]
+Description=Turnos de riego de Vivero Quintral (caso ficticio)
+
+[Service]
+User=turnos
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/turnos/turnos.py
+
+[Install]
+WantedBy=multi-user.target

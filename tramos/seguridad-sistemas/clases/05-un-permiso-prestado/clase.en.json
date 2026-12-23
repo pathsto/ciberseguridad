@@ -1,0 +1,96 @@
+{
+  "original": "330746cab90e",
+  "titulo": "A borrowed permission: sudo and setuid",
+  "saber_antes": [
+    "Work in the terminal of a virtual machine with Debian and handle a service with `systemctl`, as in classes 3 and 13 of Computer architecture and operating systems. Without a virtual machine, the class comes with saved output.",
+    "Say what an account can do with a file and with the folder that contains it, as in class 9 of that stage.",
+    "Test both sides of a permission, as in class 14 of Introduction to security.",
+    "You don't need to have written a sudo rule: the class starts with the first one."
+  ],
+  "entender": [
+    "Why a short rule can hand over much more than the task it was written for, and how to notice it when reading it.",
+    "How a permission that's in a rule differs from one that's on a program's file."
+  ],
+  "construir": {
+    "que": "A sudo rule for a two-step task, with the tests of what it allows and what it doesn't, and a list of a machine's setuid programs with the origin and the reason for each one.",
+    "comprobar": "Before installing the rule, write what sudo will answer to each of the ten requests. Then make them with the person's account. If you only tested the two that have to go through, you don't know whether the rule is small: one that allows everything passes them too. `bash check.sh` and `sudo bash check.sh instalada` compare your rule with the task."
+  },
+  "objetivos": [
+    "Write a sudo rule with the target account, the command and the arguments a task calls for, and review it before installing it.",
+    "Predict and check, with the person's account, which requests a rule lets through and which it refuses.",
+    "Spot what a rule that's already written hands over in excess, and correct it.",
+    "List a machine's setuid programs and justify each one by its origin and by its use."
+  ],
+  "bibliografia": {
+    "anssi-linux": {
+      "para_que": "In English. Recommendations R39 to R44, on sudo, and R56, on setuid, are the first reading in the practice."
+    },
+    "debian-sudo-es": {
+      "para_que": "The Spanish edition. §8.9.4 introduces sudo and where its rules go in Debian."
+    },
+    "debian-sudo-en": {
+      "para_que": "The same section, in English."
+    },
+    "sudoers-man": {
+      "para_que": "In English. The reference for the rules: arguments, wildcards, order and the limits of negation."
+    },
+    "sudo-man": {
+      "para_que": "In English. What `sudoedit` does step by step, and `sudo -l`."
+    },
+    "visudo-man": {
+      "para_que": "In English. The `-c` and `-f` options, to review a rule before installing it."
+    },
+    "execve-man": {
+      "para_que": "In English. What the setuid bit changes when a program is run."
+    },
+    "dpkg-query-man": {
+      "para_que": "In English. The `-S` option, which says which package brings a file."
+    },
+    "dpkg-man": {
+      "para_que": "In English. The `-V` option, and why it isn't enough as a security check."
+    },
+    "capabilities-man": {
+      "para_que": "In English. The other way of lending a program a part of what root can do. The beginning is enough."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "What Teo needs (8 min)",
+      "texto": "Fictional case. At Vivero Quintral, a plant nursery, Teo enters the watering notices. For that he has to correct a file and then restart the service that shows it. His account can't do either of the two, and today he asks Irupé, who runs the place, to do them. There are three proposals: giving him root's password, putting him in the group that administers the machine, or authorising him to run as administrator a script he wrote himself and keeps in his folder. What would you give him, and why? What else could Teo do with each proposal, besides his task? How would you check that you gave him only what he needs? Answer without looking anything up. Also note down what fact would make you change your mind. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Who, where, as whom and what (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Reading the rule (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What a rule hands over in excess (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What else can they do? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "When the permission is in the file (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who put it there and what for? (5 min)"
+    },
+    "practica": {
+      "titulo": "A rule for Teo (165 min)"
+    },
+    "error": {
+      "titulo": "The nursery's guide to permissions (17 min)",
+      "pista": "For each statement, ask yourself where the permission is, in a rule or on a file, and what happens with what the rule doesn't say."
+    },
+    "final": {
+      "titulo": "New cases (23 min)"
+    },
+    "entrega": {
+      "titulo": "Your reviewed decision (20 min)"
+    }
+  }
+}

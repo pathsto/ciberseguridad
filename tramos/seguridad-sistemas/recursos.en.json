@@ -1,5 +1,5 @@
 {
-  "original": "9744371f3f91",
+  "original": "beb8d4046016",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -21,6 +21,30 @@
       "titulo": "shadow(5)",
       "por_que": "Classes 1 and 2. Read: the password and expiry fields. Explains what an exclamation mark at the start of the password means and which date closes the account. Link only."
     },
+    "passwd-man": {
+      "titulo": "passwd(1)",
+      "por_que": "Class 1. Read: the -l, -u, -S and -e options. Makes clear that locking the password does not disable the account. Link only."
+    },
+    "chage-man": {
+      "titulo": "chage(1)",
+      "por_que": "Class 1. Read: the -E and -l options. Defines the expiry date as the day the account can no longer be used. Link only."
+    },
+    "pam-unix-man": {
+      "titulo": "pam_unix(8)",
+      "por_que": "Class 1. Read: what it checks about the account. It is the module that looks at the expiry. Link only."
+    },
+    "userdel-man": {
+      "titulo": "userdel(8)",
+      "por_que": "Class 1. Read: the description and the -r option. Says which files have to be searched for by hand. Link only."
+    },
+    "find-man": {
+      "titulo": "find(1)",
+      "por_que": "Class 1. Read: -user, -nouser, -prune and -printf. Useful for finding an account’s files and the ones left without an owner. Link only."
+    },
+    "debian-politica-uid": {
+      "titulo": "Debian Policy Manual, §9.2.2, UID and GID classes",
+      "por_que": "Class 1. Read: §9.2.2. Says which range of numbers each kind of account uses. Link only."
+    },
     "pam-man": {
       "titulo": "pam.d(5)",
       "por_que": "Class 2. Read: the control values required, requisite, sufficient and optional. Lets you follow a list of rules line by line. Link only."
@@ -32,6 +56,18 @@
     "faillock-man": {
       "titulo": "pam_faillock(8)",
       "por_que": "Class 2. Read: the options and the examples. Shows where the lines that count failed attempts go and how an account is released. Link only."
+    },
+    "faillock-conf-man": {
+      "titulo": "faillock.conf(5)",
+      "por_que": "Class 2. Read: the options. Gives the default values of `deny`, `fail_interval` and `unlock_time`, and warns about the cost of locking for good. Link only."
+    },
+    "pam-unix-man7": {
+      "titulo": "pam_unix(8)",
+      "por_que": "Class 2. Read: the description and the options. Says what the module checks in `auth` and which dates it looks at in `account`. Link only."
+    },
+    "linux-pam-codigo": {
+      "titulo": "Linux-PAM 1.7.0, source code",
+      "por_que": "Class 2. Partly read: `libpam/pam_dispatch.c`, `modules/pam_faillock/pam_faillock.c` and `modules/pam_unix/pam_unix_acct.c`. Shows how the list of rules is followed and on which failure an account locks. It’s the version in Debian 13. Link only."
     },
     "crypt-man": {
       "titulo": "crypt(5)",
@@ -95,15 +131,31 @@
     },
     "sshd-config-man": {
       "titulo": "sshd_config(5)",
-      "por_que": "Class 4. Read: PasswordAuthentication, KbdInteractiveAuthentication, UsePAM, AuthenticationMethods and ForceCommand. Shows why turning off a single option can leave passwords open. Link only."
+      "por_que": "Classes 1 and 4. Read: PasswordAuthentication, KbdInteractiveAuthentication, UsePAM, AuthenticationMethods and ForceCommand. Shows why turning off a single option can leave passwords open. Link only."
     },
     "openssh-poscuantica": {
       "titulo": "OpenSSH: Post-Quantum Cryptography",
       "por_que": "Class 4. Read: “Background” and the questions about signatures. Separates the encryption of the connection, which someone can store today and open later, from the signature, which has to be changed in time. It predates NIST’s December 2026 statement. Link only."
     },
+    "ssh-man": {
+      "titulo": "ssh(1)",
+      "por_que": "Class 4. Partly read: “Verifying host keys” and the options the practice uses. Explains how a server’s fingerprint is compared before accepting it. Link only."
+    },
+    "ssh-keygen-man": {
+      "titulo": "ssh-keygen(1)",
+      "por_que": "Class 4. Partly read: the description, the passphrase and the options -t, -b, -C, -f, -l and -N. Says which type of key it creates if you do not choose one. Link only."
+    },
+    "openssh-notas": {
+      "titulo": "OpenSSH Release Notes",
+      "por_que": "Class 4. Partly read: versions 10.0, 10.4 and 10.6. Shows since when OpenSSH signs with a method that combines ML-DSA and Ed25519; the 10.0 in Debian 13 is older. Link only."
+    },
+    "nist-ir-8547": {
+      "titulo": "IR 8547: Transition to Post-Quantum Cryptography Standards",
+      "por_que": "Class 4. Partly read: §4.1.1 and table 2. It is from October 2026: it deprecates after 2030 and disallows after 2035, in its standards, the signatures that are not post-quantum. The December statement announces stricter dates: it has to be looked at again."
+    },
     "debian-sudo-es": {
       "titulo": "The Debian Administrator’s Handbook, §8.9, “Other Configurations: Time Synchronization, Logs, Sharing Access…” (Debian 11 edition, in Spanish)",
-      "por_que": "Class 5. Read: §8.9.4. Introduces sudo and a rule for a single task. This card opens the Spanish edition."
+      "por_que": "Class 5. Read: §8.9.4. Introduces sudo, the sudo group and where rules go. Its example grants everything; for a single task it points to sudoers(5). This card opens the Spanish edition."
     },
     "debian-sudo-en": {
       "titulo": "The Debian Administrator’s Handbook, §8.9, “Other Configurations: Time Synchronization, Logs, Sharing Access…” (Debian 11 edition)",
@@ -113,13 +165,29 @@
       "titulo": "sudoers(5)",
       "por_que": "Class 5. Read: the order of the rules, wildcards and “Preventing shell escapes”. Says that the last matching rule wins and why a wildcard in the arguments covers more than it seems. Link only."
     },
+    "sudo-man": {
+      "titulo": "sudo(8)",
+      "por_que": "Class 5. Read: the description and the -e and -l options. Explains the steps of sudoedit and how to ask whether a request is allowed without running it. Link only."
+    },
+    "execve-man": {
+      "titulo": "execve(2)",
+      "por_que": "Class 5. Read: what the setuid and setgid bits do when a program is executed, and when they are ignored. Link only."
+    },
+    "dpkg-query-man": {
+      "titulo": "dpkg-query(1)",
+      "por_que": "Class 5. Read: the -S option. Says which package a file comes from. Link only."
+    },
+    "dpkg-man": {
+      "titulo": "dpkg(1)",
+      "por_que": "Class 5. Read: the -V option. Compares files with what the package recorded, and makes clear that it is not a security check. Link only."
+    },
     "visudo-man": {
       "titulo": "visudo(8)",
       "por_que": "Class 5. Read: the -c and -f options. Checks a rule before it is installed. Link only."
     },
     "systemd-exec-man": {
       "titulo": "systemd.exec(5)",
-      "por_que": "Classes 6 and 10. Read: DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter and “Credentials”. It is the reference for each restriction and tells read-only from inaccessible. Link only."
+      "por_que": "Classes 6, 7 and 10. Read: AppArmorProfile, DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter and “Credentials”. It is the reference for each restriction and tells read-only from inaccessible. Link only."
     },
     "systemd-analyze-man": {
       "titulo": "systemd-analyze(1)",
@@ -127,7 +195,7 @@
     },
     "capabilities-man": {
       "titulo": "capabilities(7)",
-      "por_que": "Class 6. Read: the description and CAP_NET_BIND_SERVICE. Shows the parts root’s power is divided into. Link only."
+      "por_que": "Classes 5, 6 and 7. Read: the description, CAP_NET_BIND_SERVICE, CAP_DAC_OVERRIDE and CAP_DAC_READ_SEARCH. Shows the parts root’s power is divided into. Class 5 only uses the beginning: a program can be lent one of those parts, without setuid. Link only."
     },
     "debian-apparmor-es": {
       "titulo": "The Debian Administrator’s Handbook, §14.4, “Introduction to AppArmor” (Debian 11 edition, in Spanish)",

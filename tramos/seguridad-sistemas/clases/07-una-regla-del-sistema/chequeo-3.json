@@ -34,7 +34,7 @@
         "Los permisos del archivo y de las carpetas, para la cuenta que corre el programa"
       ],
       "correcta": 2,
-      "explicacion": "Los permisos del dueño. El perfil ya permite esa lectura, no hay `deny` y el registro no está lleno: las razones para sospechar de AppArmor se acabaron. El kernel mira primero los permisos comunes, y si ahí se niega no hay renglón. La primera opción invierte la señal: cuando falta una regla, lo esperable es que el renglón aparezca."
+      "explicacion": "Los permisos del dueño. El perfil ya permite esa lectura, no hay `deny` y el registro no está lleno: las razones para sospechar de AppArmor se acabaron. Al leer, el kernel mira primero los permisos comunes, y si ahí se niega no hay renglón. La primera opción invierte la señal: cuando falta una regla, lo esperable es que el renglón aparezca."
     }
   ]
 }

@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una bibliotecaria entra todos los días al servidor del catálogo. Hoy `ssh` avisa que la clave del servidor cambió y corta. En el pasillo se comenta que ayer cambiaron un disco. ¿Qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Borra el dato guardado y acepta la clave nueva: el disco lo explica",
+        "Pide la huella nueva a quien administra, por teléfono, y la compara",
+        "Entra con contraseña, que no depende de la clave del servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Pide la huella por otro camino y la compara. Un disco nuevo puede explicar el cambio, porque quizá se instaló todo otra vez y se creó otra clave. También lo explicaría alguien en el medio, y el aviso es el mismo. El error más probable es la primera opción: una explicación creíble no es una comprobación. La tercera es la peor: si hay un impostor, recibe la contraseña."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un agente que ordena las fotos de un club de montaña entra por SSH con este renglón: `restrict,command=\"/srv/tarea.sh\"`. El script `tarea.sh` ejecuta lo que venga en `SSH_ORIGINAL_COMMAND`, «para que sea flexible». ¿Qué puede hacer el agente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo lo que `tarea.sh` traía escrito por su autora",
+        "Nada: `restrict` hace que se ignore lo que pide",
+        "Cualquier comando que pueda correr esa cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "Cualquier comando de esa cuenta. `sshd` cumple: corre `tarea.sh` y nada más. El que abre la puerta es el script, que toma el pedido del cliente y lo ejecuta. El error más probable es la primera opción, porque el renglón está bien escrito. Un límite vale lo que vale el programa que queda adentro. `restrict` niega la terminal y los reenvíos, y no mira esa variable."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En el servidor de una cooperativa de teatro, `sshd -T` muestra `passwordauthentication no` y `kbdinteractiveauthentication no`. La configuración no tiene reglas aparte para ningún usuario ni dirección. Un cliente que solo ofrece contraseña todavía recibe el pedido de escribirla. ¿Cuál es la explicación más firme?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los archivos cambiaron y el servidor no se recargó",
+        "Otro archivo de la configuración dice `yes` y gana",
+        "La clave de ese cliente está vencida, y usa la contraseña"
+      ],
+      "correcta": 0,
+      "explicacion": "No se recargó. `sshd -T` lee los archivos de ahora; el servidor que atiende usa los que leyó antes. Sin reglas aparte, si otro archivo ganara, `sshd -T` mostraría ese `yes`: por eso la segunda opción, que es la más tentadora, no va con lo que se ve. Con una clave vencida el cliente podría intentar con contraseña, pero el servidor la pide solo si la acepta. Se recarga y se prueba otra vez."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En el servidor de un vivarium, una clave tiene `restrict,command=\"/srv/luz.sh\"` y entra con la cuenta `luces`. Todas las cuentas del equipo pueden recorrer `/srv`. `ls -l` muestra `-rwxr-xrwx 1 luces luces 210 Nov 30 08:00 /srv/luz.sh`. En el grupo `luces` no hay ninguna otra cuenta. ¿Quién puede cambiar lo que hace esa clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cualquier cuenta de ese equipo",
+        "Solo quien administra `authorized_keys`",
+        "La cuenta `luces` y su grupo"
+      ],
+      "correcta": 0,
+      "explicacion": "Cualquier cuenta de ese equipo. El último grupo de letras es `rwx`: los demás pueden escribir en `luz.sh`, como en la clase 9 de Arquitectura. Lo que escriban ahí va a correr con la cuenta `luces` la próxima vez que se use la clave. El error más probable es la segunda opción, porque el límite está en `authorized_keys`. El renglón dice qué archivo se corre; quién decide su contenido lo dicen los permisos. El grupo, además, no puede escribir."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una radio comunitaria tiene su servidor en una sierra, a tres horas de camino. Se entra por SSH con la cuenta `radio`. Hoy entran cuatro: **(a)** Iris, la técnica, con contraseña; **(b)** un sensor en la antena, que tiene que mandar la temperatura con `/srv/temperatura.sh`, con una clave sin opciones; **(c)** un agente que publica los programas con `/srv/publicar.sh` y que se va a usar solo en enero de 2027, con `command` y nada más; **(d)** un voluntario que dejó la radio ayer y tiene en este momento una sesión abierta con su clave. Escribí cómo queda cada uno, en qué orden harías los cambios desde lejos, con qué pruebas los darías por hechos y qué observación te haría frenar.",
+      "respuesta_modelo": "(a) Iris crea un par P-384 con frase, se agrega su pública y recién después se apaga la contraseña. (b) `restrict,command=\"/srv/temperatura.sh\"` antes de la clave del sensor. (c) `restrict`, que falta, y `expiry-time=\"20270201\"`: vence al empezar el 1 de febrero. (d) Se borra su renglón, buscándolo por la huella, y se cierra su sesión. Después se mira qué hizo y si apareció alguna clave que nadie reconoce. Orden: primero (d), que está adentro ahora. Después, Iris entra con su clave en una conexión nueva y deja esa sesión abierta; prepara una vuelta atrás; pone en no `PasswordAuthentication` y `KbdInteractiveAuthentication`; mira `sshd -T`; recarga; prueba. Pruebas: Iris entra con la clave en otra conexión; un cliente que solo ofrece contraseña queda afuera sin que se la pidan; el sensor y el agente hacen lo suyo y se les rechaza otro comando y un reenvío; la clave del voluntario no entra. Recién ahí se cancela la vuelta atrás. Me haría frenar que la clave de Iris no entre en una conexión nueva, o que `sshd -T` muestre un valor distinto del que escribí.",
+      "explicacion": "La clave es no mezclar tres cosas: quién entra, qué puede hacer y qué ya está abierto. El error más probable es borrar la clave del voluntario y darlo por cerrado: su sesión sigue. El segundo es apagar la contraseña antes de probar la clave de Iris, con el servidor a tres horas. El tercero es ponerle al agente `expiry-time=\"20270131\"`: vence a las 00:00 del 31, y pierde el último día. También vale escribir la hora, por ejemplo `202701312359`. Si dejaste (d) para el final, pensá qué puede hacer mientras tanto alguien con una terminal completa."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un observatorio cambió todas sus claves de SSH por ECDSA P-384 y usa Debian 13. En el informe quiere escribir una frase sobre computación cuántica. ¿Cuál es correcta?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Con las claves nuevas, las conexiones y las firmas ya resisten a una computadora cuántica»",
+        "«Las conexiones ya acuerdan el cifrado con un método híbrido, y las claves habrá que cambiarlas»",
+        "«Mientras las claves sean P-384, lo que se guarde hoy de la red se va a poder leer»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. En Debian 13, el cifrado de cada conexión se acuerda con `mlkem768x25519-sha256`, si los dos lados lo tienen. Las firmas son P-384, que no es poscuántica: se usa por ahora. El error más probable es la primera opción, porque el cambio de claves se siente como un paso de seguridad completo. La tercera mezcla los dos trabajos: la clave P-384 firma, no cifra lo que pasa por la red."
+    }
+  ]
+}

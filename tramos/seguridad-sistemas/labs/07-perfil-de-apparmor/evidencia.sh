@@ -137,6 +137,12 @@ echo '-- con la regla que falta'; mapoteca '/srv/mapoteca/miniaturas/siglo-xix/*
 exigir 'siglo-xix anda' 'siglo-xix: ' "$(sed -n 2p /tmp/m.txt)"; grep -q '^prestado:.*Permission denied' /tmp/m.txt || falla 'prestado tenía que seguir fallando'
 echo '-- con la cuenta de Delia'; CUENTA=delia probar_mapoteca | tee /tmp/m.txt
 grep -q 'donantes.*Permission denied' /tmp/m.txt || falla 'con Delia el perfil no valió'
+echo '-- al crear, AppArmor opina antes que el dueño: con la cuenta de Delia faltan los dos permisos y hay renglón igual'
+rm /srv/mapoteca/miniaturas/siglo-xix/muelle.png; mapoteca; CUENTA=delia probar_mapoteca | tee /tmp/m.txt
+grep -q 'operation="mknod".*siglo-xix/muelle.png' /tmp/m.txt || falla 'crear: sin el permiso del dueño no quedó renglón'
+mapoteca '/srv/mapoteca/miniaturas/siglo-xix/*.png w,'; CUENTA=delia probar_mapoteca | tee /tmp/m.txt
+grep -q '^siglo-xix:.*Permission denied' /tmp/m.txt || falla 'crear: con la regla tenía que frenar el dueño'
+grep -q 'operation="mknod".*siglo-xix/muelle.png' /tmp/m.txt && falla 'crear: con la regla quedó renglón'
 apparmor_parser -R /tmp/miniaturas
 
 titulo '7. Mensajes de error'

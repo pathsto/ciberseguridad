@@ -14,7 +14,7 @@ En la práctica vas a predecir cuatro formas de arrancar el mismo programa y a c
 
 ## Entonces, ¿de qué protege?
 
-De lo que haga **ese programa**, por un error o porque alguien lo controla. Desde adentro no puede salir del perfil copiándose: para eso tendría que poder escribir la copia y ejecutarla, y el perfil no nombra ninguna de las dos cosas.
+De lo que haga **ese programa**, por un error o porque alguien lo controla. Desde adentro no puede salir del perfil copiándose: aunque lograra escribir una copia, tendría que poder ejecutarla, y ninguna regla del perfil lo deja.
 
 No protege de quien ya es root **afuera**. Esa persona puede correr una copia, sacar el perfil o cambiarlo. Tampoco reemplaza la cuenta propia: un programa que no necesita ser root no tiene que correr como root, con perfil o sin él.
 
@@ -36,7 +36,7 @@ Es otro ejemplo escrito para la clase. Acá no hay ruta: lo que faltó no es una
 El programa muestra el mismo `Permission denied` en los dos casos. Para distinguirlos:
 
 1. Buscá el renglón `DENIED` de ese momento. Si está, fue el perfil, y dice qué faltó.
-2. Si no está, mirá los permisos del dueño con la cuenta que corre el programa. El kernel los revisa primero: si el dueño ya negó, AppArmor no llega a opinar.
+2. Si no está, mirá los permisos del dueño con la cuenta que corre el programa. Al abrir un archivo que ya existe, el kernel los revisa primero: si el dueño negó, AppArmor no llega a opinar. Al crear, borrar o renombrar es al revés: puede haber un `DENIED` y que además falte el permiso del dueño en la carpeta. Por eso, después de corregir el perfil, se prueba otra vez.
 3. Antes de cerrar el caso, descartá las otras razones del silencio: una regla `deny` o un registro cortado.
 
 ## Para decidir sin ayuda
@@ -50,4 +50,4 @@ Caso ficticio. En un teatro, `/opt/teatro/reservas.py` tiene un perfil en enforc
 - Complain muestra lo que el programa hizo. Decidir qué necesita es tarea tuya.
 - El perfil se aplica por la ruta que se ejecuta. Cargado no quiere decir aplicado: se prueba.
 
-> **Fuente:** que el perfil se aplica al ejecutar, que no alcanza a lo que ya corría y que limita a root, de [apparmor(7)](https://manpages.debian.org/trixie/apparmor/apparmor.7.en.html); las capabilities de un perfil, de [apparmor.d(5)](https://manpages.debian.org/trixie/apparmor/apparmor.d.5.en.html) y [capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html); `AppArmorProfile=`, de [systemd.exec(5)](https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html). Solo se enlazan. El resto sale de pruebas propias con las herramientas de Debian 13. Los casos son propios.
+> **Fuente:** que el perfil se aplica al ejecutar, que no alcanza a lo que ya corría y que limita a root, de [apparmor(7)](https://manpages.debian.org/trixie/apparmor/apparmor.7.en.html); las capabilities de un perfil, de [apparmor.d(5)](https://manpages.debian.org/trixie/apparmor/apparmor.d.5.en.html) y [capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html); `AppArmorProfile=`, de [systemd.exec(5)](https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html). Solo se enlazan. Qué se revisa primero, de [`fs/namei.c`](https://github.com/torvalds/linux/blob/v6.12/fs/namei.c), en el código de Linux 6.12; también solo enlace. El resto sale de pruebas propias con las herramientas de Debian 13. Los casos son propios.

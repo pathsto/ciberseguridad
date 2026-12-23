@@ -1,5 +1,5 @@
 {
-  "original": "58f1c78dbb2b",
+  "original": "97aca875145f",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. In a theatre, `cron` runs `python3 /opt/teatro/reservas.py` as root. There is a profile in enforce for `/opt/teatro/reservas.py`, loaded a month ago. The program read a file the profile does not name and there is no line. What explains all of that?",
@@ -26,7 +26,7 @@
         "The AppArmor version",
         "The permissions of the file and its folders, for the account that runs the program"
       ],
-      "explicacion": "The owner’s permissions. The profile already allows that read, there is no `deny` and the log is not full: there are no reasons left to suspect AppArmor. The kernel looks at ordinary permissions first, and if it is denied there, there is no line. The first option turns the signal around: when a rule is missing, what you should expect is for the line to appear."
+      "explicacion": "The owner’s permissions. The profile already allows that read, there is no `deny` and the log is not full: there are no reasons left to suspect AppArmor. When reading, the kernel looks at ordinary permissions first, and if it is denied there, there is no line. The first option turns the signal around: when a rule is missing, what you should expect is for the line to appear."
     }
   }
 }

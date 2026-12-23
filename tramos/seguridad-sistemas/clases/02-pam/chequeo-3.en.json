@@ -1,0 +1,32 @@
+{
+  "original": "c35d425fa7cd",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "With the six-line file from the reading, the account has three failures noted a minute ago and the right password arrives. Which line decides?",
+      "opciones": [
+        "Line 2: the password is right and it stops",
+        "Line 4: `pam_deny.so` always says no",
+        "Line 1: it notes a rejection that nobody clears afterwards"
+      ],
+      "explicacion": "Line 1. It says no and, as it’s `required`, that’s noted. Line 2 says yes, but it can’t stop because there’s already a rejection. Line 3 stops. The most likely mistake is the first option, which forgets the condition on `sufficient`. Line 4 is never consulted."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An observatory locks each account after three failures and only releases it by hand. One morning, all eight accounts are locked, each with three failures from the early hours. What best explains what they see?",
+      "opciones": [
+        "Someone who knows the accounts’ names failed, on purpose or while trying",
+        "Someone guessed all eight passwords",
+        "The counter broke: nobody fails on eight accounts at once"
+      ],
+      "explicacion": "Someone who knows the names. You don’t have to get it right to lock an account: failing is enough. Whether they wanted to cause trouble or to guess, this data doesn’t say. The most likely mistake is the second: a locked account shows failures, not a success. That’s the cost of locking, and that’s why it’s better for it to be released on its own."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In a rehearsal studio, the file for the service `consola` has the `pam_faillock.so` lines, and the one for the service `panel`, only the two `pam_unix.so` ones. Someone fails twenty times in a row on `panel`. What happens to that account?",
+      "opciones": [
+        "It’s locked on both: the failures belong to the account",
+        "It’s locked only on `panel`, where they failed",
+        "It isn’t locked on either: `panel` doesn’t note failures"
+      ],
+      "explicacion": "On neither. The one that takes notes is `pam_faillock.so`, and `panel` doesn’t call it. The most likely mistake is the first: the record is per account, but it’s only written from a service that has the line. Testing the lock on `consola` says nothing about `panel`."
+    }
+  }
+}

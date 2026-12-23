@@ -1,5 +1,5 @@
 ---
-original: ff83d8ab9744
+original: acdda9500407
 ---
 # A profile for the report program
 
@@ -59,6 +59,8 @@ Don’t open the saved outputs before writing your prediction.
    ```
 
    Why do the last two fail or work? With saved outputs: `ejemplo/sin-perfil.txt`; `nidos` is `drwx------ root root`.
+
+   The program answers in Spanish: `nidos: 3 ubicaciones leídas` means it read 3 nest locations, and `nidos: no se pudo leer` means it could not read them. In `check.sh`, `BIEN` is right and `REVISAR` is something to look at.
 
 **To pick up again:** save your notes and the program’s output without a profile.
 
@@ -151,7 +153,7 @@ This is all that whoever installed the program left in writing:
    ```
 
    With saved outputs: `ejemplo/chmod.txt`.
-6. Write down what you expect and run `sudo bash check.sh`. With saved outputs, `bash check.sh archivo`, if you have Python 3: it reads your file, without loading it.
+6. Write down what you expect and run `sudo bash check.sh`. With saved outputs, `bash check.sh archivo`, if you have Python 3: it reads your file, without loading it. Without `bash`: `python3 revisar.py archivo trabajo/anillado-resumen`.
 
 **To pick up again:** save your final profile and the two probes.
 

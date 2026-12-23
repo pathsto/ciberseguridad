@@ -1,0 +1,55 @@
+{
+  "original": "72452c1e5e1b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. On a radio station's server, `passwd -S locutor` shows an `L`. Yesterday's SSH log says `Accepted publickey for locutor`. Someone concludes: “The log is wrong, because the account is closed”. What do you answer?",
+      "opciones": [
+        "That they're right: with the password locked, SSH can't accept anyone on that account",
+        "That both things may be true: the `L` is about the password, and a key was used to get in",
+        "That someone unlocked the password yesterday and locked it again after getting in"
+      ],
+      "explicacion": "Both may be true. `L` says the password is locked, and `publickey` says the password wasn't used. The first option takes one state for the other and throws out the evidence because it doesn't fit. The third is possible, but it invents two steps that nothing shows and that weren't needed. What's left to look at is `chage -l locutor`, and which keys are in its `authorized_keys`."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A mountain guide works by the season. In April their account was closed with `sudo usermod -L -e 1 guia`. In November they come back, `sudo passwd -u guia` is run and `passwd -S` shows a `P`. They type their password correctly and don't get in. What's missing?",
+      "opciones": [
+        "Removing the account's expiry, which is still in 1970",
+        "Setting a new password, because the previous one was lost when it was locked",
+        "Creating the account again: an account that has expired can't be reopened"
+      ],
+      "explicacion": "The expiry is missing: `sudo chage -E -1 guia`. In April two things were changed and in November one was undone. The `P` says the password is fine, and that's why it's confusing. The second option doesn't apply: locking adds a `!` in front and unlocking removes it, so the password is the same. The third leaves the earlier files under the old account's number, and isn't needed."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In `/srv/coro`, `ls -l` shows `-rw-r--r-- 1 1007 1007 partitura.txt`. Today Elías's account is created, and `id elias` answers `uid=1007(elias) gid=1007(elias)`. Elías can enter the folder. What can he do with the file's contents?",
+      "opciones": [
+        "Read them, like anyone: the owner is another account, which no longer exists",
+        "Nothing: only root opens a file without an owner",
+        "Read and change them: the owner is his account"
+      ],
+      "explicacion": "Read and change them. The file stores 1007, and as of today 1007 is `elias`: he gets the owner's class, `rw-`. The first option would have been right yesterday, for any account. The second takes “no name” for “no permissions”. Nobody gave Elías that file: he inherited it because an account was deleted without looking at what it left behind."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a museum, three people run the ticket office with the same account, `boleteria`. The list gives “the team” as the person responsible. Yesterday someone deleted Saturday's bookings. Which change solves the underlying problem?",
+      "opciones": [
+        "Changing the password every month and telling all three",
+        "An account for each person, and closing the shared one",
+        "Making the boss responsible for the shared account"
+      ],
+      "explicacion": "One account per person. With a single one for three, the log says `boleteria` and can't say who. Besides, when one of them leaves, the password will have to change for the others. The first option limits how long a leaked password lasts, and all three still share it. The third improves the list, because a name is better than “the team”, but the boss won't know which of the three it was either."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. Julia, who still works at a honey cooperative, has her laptop stolen. On it was the SSH key she uses to get into the server, with no passphrase protecting it. Tomorrow she has to keep working, from another computer. Someone suggests locking her password with `passwd -l`. Someone else, expiring her account. Decide what you do today and in what order, say what each suggestion achieves and doesn't, and which two tests check your decision. What fact would make you change it?",
+      "respuesta_modelo": "I remove that key from `~julia/.ssh/authorized_keys` and end any sessions open with the account. Then Julia creates a new key on the other computer and it's added. Locking the password doesn't help: the laptop gets in with the key, and the only one harmed would be Julia. Expiring the account does stop the laptop, but also Julia: it works as an emergency brake for a while if I can't touch the key right now, and then it has to be undone. The two tests: with the new key Julia gets in, and the stolen one no longer opens. Since I don't have the stolen one to try, I check that it's no longer listed in `authorized_keys` and that no session is left open. I'd change the decision if the log showed a sign-in after the theft: then I close the whole account and review what was done before opening it again.",
+      "explicacion": "The account has an owner and a reason: what's extra is one of its ways in. Both suggestions come from the practice and both aim badly. Locking the password acts on a route nobody stole. Expiring the account closes them all, including the one Julia needs. The most common mistake is to repeat the recipe for removing someone without asking whether the person left. The other is to remove the key and forget the sessions: whoever already got in stays in. And one test isn't enough: you have to see that what was stolen doesn't open and that Julia can work."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Yesterday someone deleted the account `ines` without looking at which files it had. No other has been created yet today. What it left across the whole machine has to be found. What do you start with?",
+      "opciones": [
+        "With `sudo find / -user ines`, which searches by the account's name",
+        "With `ls -lR /home/ines`, which is where she kept her things",
+        "With `sudo find / -nouser`, which searches for what has no account"
+      ],
+      "explicacion": "With `-nouser`. It shows every file whose number doesn't match any account. If another was deleted earlier, its files show up too, and you tell them apart by the number. The first option was the right one yesterday: today `find` answers that `ines` isn't a known user. The second looks in a single place, and what gets lost from sight is usually outside the home folder. It's best done before creating another account, which could get that number."
+    }
+  }
+}

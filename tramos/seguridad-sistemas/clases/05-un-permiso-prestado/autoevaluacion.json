@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una imprenta le da a Gael esta regla para que pueda reiniciar la cola de impresión: `gael ALL=(root) /usr/bin/systemctl * cups.service`. El servicio es el correcto y está escrito entero. ¿Qué cambiás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el servicio está fijo, así que solo puede tocar ese",
+        "El `*` por `restart`",
+        "Agrego otra línea que prohíba `stop`"
+      ],
+      "correcta": 1,
+      "explicacion": "El `*` por `restart`. Con el comodín, Gael también puede parar la cola o dejarla sin arrancar en el próximo encendido. Además, `*` coincide con espacios: entre `systemctl` y `cups.service` pueden entrar otros servicios. La primera opción mira la parte fija y se olvida de la abierta. La tercera arregla un caso de muchos: siempre va a faltar alguno en la lista de prohibidos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un acuario, Pilar escribe `sudo systemctl restart bombas` y sudo contesta que no está autorizada. Su regla dice `/usr/bin/systemctl restart bombas.service`. Es domingo y las bombas tienen que reiniciarse. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Le digo que escriba `bombas.service`, como en la regla",
+        "Cambio la regla para que termine en `/usr/bin/systemctl`",
+        "La sumo al grupo `sudo` hasta el lunes"
+      ],
+      "correcta": 0,
+      "explicacion": "Que lo escriba como en la regla. sudo compara el pedido con el texto de la regla, y `bombas` no es `bombas.service`, aunque para `systemctl` sean lo mismo. No hay nada que ampliar. Las otras dos también resuelven el domingo, y las dos dejan a Pilar con mucho más que un reinicio. El lunes alguien tendría que acordarse de deshacerlo. Si la confusión se repite, se puede agregar la otra forma exacta a la regla."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un depósito, Bruna puede correr `sudo /opt/copias/copiar.sh`, y nada más. `ls -l` muestra `-rwxr-xr-x root root copiar.sh`, y `ls -ld /opt/copias`, `drwxrwxr-x root deposito`. Bruna está en el grupo `deposito`. ¿La regla está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: la ruta es exacta y el script es de root, así que Bruna no puede escribirlo",
+        "Sí, siempre que el script no acepte argumentos",
+        "No: Bruna puede poner otro archivo en ese lugar, y se ejecutaría como root"
+      ],
+      "correcta": 2,
+      "explicacion": "No. Bruna no puede escribir adentro del script, pero en la carpeta su grupo tiene `w` y `x`: puede sacarlo y dejar otro con el mismo nombre. La regla autoriza una ruta, no un contenido. La primera opción mira el archivo y se olvida de la carpeta. La segunda señala algo real, porque la regla no fija los argumentos, pero corregirlo no alcanza. Se arregla con una carpeta donde solo root pueda escribir, y la regla con `\"\"` al final."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Tres personas de un taller mecánico necesitan reiniciar el programa de turnos del elevador. Alguien escribió un programita que lo reinicia y le puso setuid de root, «así no hay que tocar sudo». En el equipo hay otras diez cuentas. ¿Qué proponés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una regla de sudo con el reinicio exacto para esas tres, y sacarle la `s` al programita",
+        "Dejarlo: hace una sola cosa, y eso es menos que una regla de sudo",
+        "Cambiarle el nombre, para que las otras diez cuentas no lo encuentren"
+      ],
+      "correcta": 0,
+      "explicacion": "La regla de sudo. Con setuid lo puede ejecutar cualquiera de las trece cuentas, y un programa casero que no se pensó para eso puede tener errores que corren como root. La regla nombra a tres personas y un comando, y deja anotado quién lo pidió. La segunda opción tiene una parte razonable, porque el programa parece hacer una sola cosa. Pero nadie la comprobó, y cualquiera puede llamarlo. Un nombre raro no es un permiso: el archivo se encuentra con `find`."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Abril cierra un cine de barrio a la noche. Tiene que apagar el equipo de la cabina (con `/usr/bin/systemctl poweroff`) y corregir `/etc/cartelera/horarios.txt`, un archivo de la cuenta `cartelera`, que lo puede escribir. La carpeta es de root y solo root escribe en ella. Hoy Abril usa la contraseña de root. Escribí las reglas. Decí qué probarías de cada lado, sin apagar el equipo en medio de una función, y qué dato te haría cambiar tu respuesta.",
+      "respuesta_modelo": "Dos líneas en un archivo de /etc/sudoers.d: «abril ALL=(root) /usr/bin/systemctl poweroff» y «abril ALL=(cartelera) sudoedit /etc/cartelera/horarios.txt». Las reviso con visudo -cf antes de instalarlas. Con la cuenta de Abril, corrijo el archivo con sudoedit -u cartelera, y para el apagado uso «sudo -l /usr/bin/systemctl poweroff», que contesta si está permitido sin ejecutarlo; el apagado de verdad lo pruebo al cerrar. Del otro lado: reiniciar un servicio, abrir una shell, editar otro archivo de la carpeta y editar ese mismo como root tienen que rechazarse. Después cambio la contraseña de root, porque Abril la conoce. Cambiaría la respuesta si Abril estuviera en el grupo sudo, porque ya tendría todo; si pudiera escribir en la carpeta; o si con darle permiso de escritura sobre el archivo alcanzara, y entonces la segunda regla sobra.",
+      "explicacion": "Son dos permisos distintos, y cada uno lleva la cuenta que alcanza: root para apagar, `cartelera` para el archivo. Los errores más comunes son poner `(root)` en las dos, permitir `nano` en lugar de `sudoedit`, y dejar `systemctl` sin argumentos. También es fácil olvidarse de la contraseña de root: mientras Abril la conozca, las reglas nuevas no le sacan nada. Si probaste solo lo que tiene que poder, no sabés si la regla es chica. Otras formas de escribirla valen si contestan lo mismo a esos pedidos."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En un estudio de grabación, `ls -l` muestra `-rwsr-x--- root consola /usr/local/bin/mezcla`. Dante no es root ni está en el grupo `consola`. ¿Qué consigue si intenta ejecutarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que corra como root, porque tiene la `s`",
+        "Nada: no lo puede ejecutar",
+        "Que corra con su propia cuenta, porque no está en el grupo"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. Antes de que la `s` importe, Dante tiene que poder ejecutar el archivo, y a él le tocan los últimos tres signos: `---`. La primera opción ve la `s` y se salta la pregunta de quién puede ejecutar. La tercera inventa un término medio: o el programa arranca, y entonces corre como root, o no arranca. Limitar quién puede ejecutar un programa setuid es una forma de achicarlo cuando no se le puede sacar el permiso."
+    }
+  ]
+}

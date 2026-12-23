@@ -1,5 +1,5 @@
 ---
-original: 1cb6b82ebd90
+original: 84e4616bbddf
 ---
 # Watch first, then stop (9 min)
 
@@ -66,5 +66,7 @@ That is why you work in rounds: run, add what is needed, load and run again, unt
 | `/etc/velas/marcas.csv` | `r` | Yes: `/etc/velas/marcas.csv r,` | Without it the labels come out without a brand |
 | `/srv/velas/etiquetas/ayer.txt` | `d` | ______ | It deletes the previous day’s label, and nobody else cleans that folder |
 | `/srv/velas/sueldos.csv` | `r` | ______ | ______ |
+
+**To compare, once you have filled it in:** `ayer.txt` yes, with `/srv/velas/etiquetas/ayer.txt w,`: deleting is requested with `w` and is part of the task. `sueldos.csv` no: no label uses it. In enforce you have to test that `hoy.txt` still comes out.
 
 > **Source:** the modes, what `deny` does and the message limit, from [apparmor(7)](https://manpages.debian.org/trixie/apparmor/apparmor.7.en.html); loading, from [apparmor_parser(8)](https://manpages.debian.org/trixie/apparmor/apparmor_parser.8.en.html). Only linked. R45, from §6.3.2 of [Configuration Recommendations of a GNU/Linux System](https://messervices.cyber.gouv.fr/documents-guides/linux_configuration-en-v2.pdf), by ANSSI, [Open Licence 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/); changes: summary. `aa-logprof`, from [The Debian Administrator’s Handbook, §14.4.3](https://debian-handbook.info/browse/en-US/stable/sect.apparmor.html), CC BY-SA 3.0, summarised. The ten messages every five seconds, the three lines per file and `c` being covered by `w` come from our own tests with the Debian 13 tools. The case is our own.

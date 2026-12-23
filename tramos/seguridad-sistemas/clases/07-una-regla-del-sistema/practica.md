@@ -148,7 +148,7 @@ Esto es todo lo que dejó escrito quien instaló el programa:
    ```
 
    Con salidas guardadas: `ejemplo/chmod.txt`.
-6. Anotá qué esperás y corré `sudo bash check.sh`. Con salidas guardadas, `bash check.sh archivo`, si tenés Python 3: lee tu archivo, sin cargarlo.
+6. Anotá qué esperás y corré `sudo bash check.sh`. Con salidas guardadas, `bash check.sh archivo`, si tenés Python 3: lee tu archivo, sin cargarlo. Sin `bash`: `python3 revisar.py archivo trabajo/anillado-resumen`.
 
 **Para retomar:** guardá tu perfil final y las dos sondas.
 

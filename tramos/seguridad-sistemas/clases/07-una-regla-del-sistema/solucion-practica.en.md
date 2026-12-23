@@ -1,5 +1,5 @@
 ---
-original: f298dbac15d6
+original: 0926f2aec3fc
 ---
 # Solution: a profile for the report program
 
@@ -70,7 +70,7 @@ There are other valid forms. For example, `/srv/anillado/informes/resumen.txt* r
 
 - **The copy:** the profile is tied to `/opt/anillado/resumen.py`, and `/opt/anillado/copia.py` was executed. The content is the same, but the kernel compares the path. The link, in contrast, leads to the original file, and that is the path that counts.
 - **What they have in common:** in both, a file that no profile names was executed. In the last one, `python3`.
-- **`/opt/anillado/*.py`** reaches the copies in that folder. The rule that lets the program be read would have to change too. A copy in `/tmp` is left outside all the same. But whoever can make it and run it as root is already root without a profile: they don’t need the copy. The confined program cannot, because it has no permission to write it or to execute it.
+- **`/opt/anillado/*.py`** reaches the copies in that folder. The rule that lets the program be read would have to change too. A copy in `/tmp` is left outside all the same. But whoever can make it and run it as root is already root without a profile: they don’t need the copy. The confined program cannot, because it has no permission to execute it.
 - **In `cron`** the path has to go: `/opt/anillado/resumen.py`, not `python3 /opt/anillado/resumen.py`.
 
 ## Part 6
