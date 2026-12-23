@@ -1,0 +1,66 @@
+{
+  "original": "16d9aedb33e7",
+  "titulo": "Indexes: finding without reading everything",
+  "objetivos": [
+    "Predict whether a query scans the whole table or searches, and check it with EXPLAIN QUERY PLAN.",
+    "Explain why the order of an index’s columns leaves one query out.",
+    "Check that an index didn’t change the rows a query returns, even if they come out in another order.",
+    "Measure what an index costs in space and on insertion, and decide whether it’s worth creating."
+  ],
+  "saber_antes": [
+    "Follow a loop that goes through a list and count its comparisons, as in Problem solving and programming.",
+    "Complete a condition with “and”, as in Logic and discrete mathematics.",
+    "Run a command in a terminal, inside a folder. The SQL you need is recalled in the first reading."
+  ],
+  "entender": [
+    "Why a list sorted by two columns works for searching by the first one and not by the second one alone.",
+    "What a plan that says SEARCH proves, and what it leaves unknown about how much will be read."
+  ],
+  "construir": {
+    "que": "A table with what you predicted and what SQLite said for five queries, before and after an index; the proof that the rows didn’t change; what the index cost on your machine, and a decision about which index suits another database.",
+    "comprobar": "Compare each prediction with EXPLAIN QUERY PLAN by looking at whether it says SCAN or SEARCH. Then compare the rows from before and after without depending on the order: if you compare the two listings just as they come out, you’ll see differences that aren’t missing rows."
+  },
+  "bibliografia": {
+    "sqlite-planes": {
+      "para_que": "With drawings. §1, which is read in part 1 of the practice: searching with no index, with one, and with a two-column one."
+    },
+    "sqlite-explain": {
+      "para_que": "What SCAN and SEARCH mean, and the warning that the rest of the text changes between versions."
+    },
+    "sqlite-optimizador": {
+      "para_que": "§2.1 has more examples of which columns of an index are put to use. §6 explains the exception that appears with ANALYZE."
+    },
+    "sqlite-select": {
+      "para_que": "The start of §4: without ORDER BY, the order of the rows is undefined."
+    },
+    "pg-indices": {
+      "para_que": "The same thing in PostgreSQL: the index of a book as a comparison, and what it costs to maintain."
+    },
+    "luke-dos-columnas-es": {
+      "para_que": "In Spanish. The same column-order problem, with another database and another case: two companies that merge. The English edition is the next entry."
+    },
+    "luke-dos-columnas-en": {
+      "para_que": "The English edition of the same page."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Put indexes on everything” (8 min)",
+      "texto": "Fictional case. A mountain cable car stores every pass through its turnstiles in a table: the moment, the turnstile, the ski pass number and whether it went through or was rejected. There are millions of rows, loaded as they arrive. At closing time someone is missing, and somebody asks where that person’s pass went through. The query is slow. The next day someone proposes: “Let’s put an index on every column, so this doesn’t happen again.” What does the database have to do to find those rows in a table loaded in order of arrival? What would you add so it finds them sooner? What do you think of the proposal: what can go wrong? Answer without looking anything up and explain your reasoning. Also write down which observation would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": { "titulo": "What you already bring (6 min)" },
+    "lectura": { "titulo": "Reading everything or going to the place (9 min)" },
+    "chequeo-1": { "titulo": "Does it scan or search? (5 min)" },
+    "lectura-2": { "titulo": "Two columns, a single order (9 min)" },
+    "chequeo-2": { "titulo": "Which query is left out (6 min)" },
+    "lectura-3": { "titulo": "What doesn’t change and what it costs (9 min)" },
+    "chequeo-3": { "titulo": "Is it worth what it costs? (6 min)" },
+    "practica": { "titulo": "Three hundred thousand rows (130 min)" },
+    "error": {
+      "titulo": "The index report (20 min)",
+      "pista": "For each statement, ask whether it’s about how SQLite searches, how much it reads or which rows it returns. They’re three different things, and an observation about one doesn’t prove the others."
+    },
+    "final": { "titulo": "New cases (25 min)" },
+    "entrega": { "titulo": "Your revised decision (17 min)" }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "id": "datos/11",
+  "titulo": "Índices: encontrar sin leer todo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Seguir un bucle que recorre una lista y contar sus comparaciones, como en Resolución de problemas y programación.",
+    "Completar una condición con «y», como en Lógica y matemática discreta.",
+    "Correr un comando en una terminal, dentro de una carpeta. Lo que hace falta de SQL se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Por qué una lista ordenada por dos columnas sirve para buscar por la primera y no por la segunda sola.",
+    "Qué demuestra un plan que dice SEARCH, y qué deja sin saber sobre cuánto se va a leer."
+  ],
+  "construir": {
+    "que": "Una tabla con lo que predijiste y lo que dijo SQLite para cinco consultas, antes y después de un índice; la prueba de que las filas no cambiaron; lo que costó el índice en tu máquina, y una decisión sobre qué índice le conviene a otra base.",
+    "comprobar": "Compará cada predicción con EXPLAIN QUERY PLAN mirando si dice SCAN o SEARCH. Después compará las filas de antes y de después sin depender del orden: si comparás los dos listados tal como salen, vas a ver diferencias que no son filas perdidas."
+  },
+  "objetivos": [
+    "Predecir si una consulta recorre toda la tabla o busca, y comprobarlo con EXPLAIN QUERY PLAN.",
+    "Explicar por qué el orden de las columnas de un índice deja una consulta afuera.",
+    "Comprobar que un índice no cambió las filas que devuelve una consulta, aunque salgan en otro orden.",
+    "Medir qué cuesta un índice en espacio y al insertar, y decidir si conviene crearlo."
+  ],
+  "requiere": [
+    "programacion/07",
+    "arquitectura-so/14"
+  ],
+  "minutos": 250,
+  "bibliografia": [
+    {
+      "ref": "sqlite-planes",
+      "grupo": "base",
+      "para_que": "En inglés, con dibujos. El §1, que se lee en la parte 1 de la práctica: buscar sin índice, con uno y con uno de dos columnas."
+    },
+    {
+      "ref": "sqlite-explain",
+      "grupo": "base",
+      "para_que": "En inglés. Qué quieren decir SCAN y SEARCH, y el aviso de que el resto del texto cambia entre versiones."
+    },
+    {
+      "ref": "sqlite-optimizador",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.1 trae más ejemplos de qué columnas de un índice se aprovechan. El §6 explica la excepción que aparece con ANALYZE."
+    },
+    {
+      "ref": "sqlite-select",
+      "grupo": "base",
+      "para_que": "En inglés. El comienzo del §4: sin ORDER BY, el orden de las filas no está definido."
+    },
+    {
+      "ref": "pg-indices",
+      "grupo": "base",
+      "para_que": "En inglés. Lo mismo en PostgreSQL: el índice de un libro como comparación y qué cuesta mantenerlo."
+    },
+    {
+      "ref": "luke-dos-columnas-es",
+      "grupo": "profundizar",
+      "para_que": "En español. El mismo problema del orden de las columnas, con otra base y otro caso: dos empresas que se juntan. La edición en inglés es la ficha que sigue."
+    },
+    {
+      "ref": "luke-dos-columnas-en",
+      "grupo": "profundizar",
+      "para_que": "La edición en inglés de la misma página."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Poné índices en todo» (8 min)",
+      "texto": "Caso ficticio. Un teleférico de montaña guarda en una tabla cada pasada por sus molinetes: el momento, el molinete, el número de pase y si pasó o fue rechazado. Son millones de filas, cargadas a medida que llegan. Al cierre falta una persona, y alguien pregunta por dónde pasó su pase. La consulta tarda. Al día siguiente proponen: «Pongamos un índice en cada columna, así no vuelve a pasar». ¿Qué tiene que hacer la base para encontrar esas pasadas en una tabla cargada por orden de llegada? ¿Qué le agregarías para que las encuentre antes? ¿Qué te parece la propuesta: qué puede salir mal? Contestá sin buscar y explicá tu razonamiento. Anotá también qué observación te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Leer todo o ir al lugar (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Recorre o busca? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dos columnas, un solo orden (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué consulta queda afuera (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué no cambia y qué cuesta (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Vale lo que cuesta? (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/11-indices",
+      "verifica": "labs/11-indices/check.sh",
+      "titulo": "Trescientas mil pasadas (130 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación preguntá si habla de cómo busca SQLite, de cuánto lee o de qué filas devuelve. Son tres cosas distintas, y una observación sobre una no prueba las otras.",
+      "titulo": "El informe de los índices (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (17 min)"
+    }
+  ]
+}

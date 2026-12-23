@@ -359,7 +359,7 @@
       "url": "https://www.sqlite.org/queryplanner.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 11. Leído: §§1.1 a 1.6. Sigue con dibujos una búsqueda sin índice, con uno y con uno de dos columnas, y dice que un índice nunca cambia la respuesta.",
+      "por_que": "Clase 11. Leído: §§1.1 a 1.7. Sigue con dibujos una búsqueda sin índice, con uno y con uno de dos columnas, y dice que un índice nunca cambia la respuesta.",
       "tipo": "documento",
       "revisado": null
     },
@@ -371,6 +371,39 @@
       "licencia": "dominio-publico",
       "idioma": "en",
       "por_que": "Clase 11. Leído: §§1 y 1.1. Distingue SCAN de SEARCH. Avisa que el formato de la salida cambia entre versiones: la práctica compara esas dos palabras, no el texto exacto.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-optimizador",
+      "titulo": "The SQLite Query Optimizer Overview",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/optoverview.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: §2.1 y §6. Muestra con ejemplos qué columnas de un índice se aprovechan según la condición, y explica la excepción que solo aparece después de ANALYZE.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "luke-dos-columnas-es",
+      "titulo": "Use The Index, Luke: el orden correcto dentro de los índices multi-columna",
+      "autor": "Markus Winand; traducción de Martin Le Tarnec",
+      "url": "https://use-the-index-luke.com/es/sql/where/operadores-de-igualdad/llaves-concatenadas",
+      "licencia": "Derechos reservados (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 11. Leído: hasta la figura 2.1 y su explicación. Muestra con otra base qué pasa al buscar solo por la segunda columna de un índice.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "luke-dos-columnas-en",
+      "titulo": "Use The Index, Luke: The right column order in multi-column indexes",
+      "autor": "Markus Winand",
+      "url": "https://use-the-index-luke.com/sql/where-clause/the-equals-operator/concatenated-keys",
+      "licencia": "Derechos reservados (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. La edición en inglés de la misma página.",
       "tipo": "documento",
       "revisado": null
     },

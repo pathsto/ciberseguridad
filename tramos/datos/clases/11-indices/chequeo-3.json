@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un refugio de animales crea un índice en su tabla de visitas y compara el listado de una consulta con el que tenía impreso. Hay las mismas 40 líneas, pero en otro orden. La consulta no tiene `ORDER BY`. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el índice quedó mal armado: hay que borrarlo y crearlo otra vez",
+        "Que alguien cambió datos entre una consulta y la otra",
+        "Que la respuesta es la misma: el orden nunca estuvo pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "Es la misma respuesta. Sin `ORDER BY`, el orden depende del camino que tomó la base, y el índice cambió el camino. Un cambio de datos se notaría en las líneas, no en su orden. Si el refugio necesita la lista por fecha, tiene que pedirla por fecha: que ahora salga así tampoco es una promesa."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En una tabla de 200 000 envíos, 188 000 tienen estado `entregado` y 150 tienen `perdido`. Se busca seguido por cada uno de los dos. ¿Para cuál ayuda un índice sobre `estado`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Para `perdido`: deja sin leer casi toda la tabla",
+        "Para `entregado`: es el que más filas devuelve",
+        "Para los dos por igual: el plan dice SEARCH en ambos"
+      ],
+      "correcta": 0,
+      "explicacion": "Para `perdido`: 150 filas en lugar de 200 000. Con `entregado`, la parte que se busca es casi toda la tabla y no hay nada que ahorrar. La segunda opción piensa que donde hay más trabajo se gana más, pero un índice ahorra lo que **no** se lee. La tercera se queda con la palabra del plan, que dice cómo se llega y no cuánto se lee."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una planta de reciclado carga 400 pesadas por minuto en una tabla que tiene seis índices. Cuatro de ellos no los usa ninguna consulta. ¿Qué cambia si se sacan esos cuatro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se pierden los datos de las columnas que esos índices guardaban",
+        "Cada pesada nueva se escribe en menos lugares y se libera espacio",
+        "Las consultas que usan los otros dos índices pasan a ir más lento"
+      ],
+      "correcta": 1,
+      "explicacion": "Se escribe menos y se libera espacio. Cada fila nueva obligaba a ubicar un renglón en los seis. Los datos están en la tabla: el índice tiene una copia de algunas columnas. Las consultas que usan los otros dos siguen igual, porque esos no se tocan. Antes de sacarlos hay que comprobar que de verdad no los use nadie, tampoco el informe que se pide una vez por año."
+    }
+  ]
+}

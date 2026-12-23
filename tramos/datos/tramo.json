@@ -89,6 +89,7 @@
     {
       "numero": 11,
       "titulo": "Índices: encontrar sin leer todo",
+      "carpeta": "11-indices",
       "practica": "Leer el §1 de «Query Planning» en la documentación de SQLite en inglés. Generar con un script de semilla fija una tabla de eventos de cientos de miles de filas y predecir, para cinco consultas, si van a recorrer toda la tabla o a buscar en un índice. Comprobarlo con EXPLAIN QUERY PLAN antes y después de crear un índice de dos columnas, y explicar por qué el orden de las columnas deja una consulta afuera. Confirmar que los resultados son los mismos y medir qué cuesta el índice en espacio y al insertar."
     },
     {
