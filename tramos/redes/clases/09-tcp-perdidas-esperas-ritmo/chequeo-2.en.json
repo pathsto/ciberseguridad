@@ -1,0 +1,32 @@
+{
+  "original": "c7b58cd9e2d6",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "A connection has SRTT = 200 ms and RTTVAR = 50 ms. What is the RTO with the floor of RFC 6298 and with that of Linux?",
+      "opciones": [
+        "1000 ms with the RFC’s and 400 ms with Linux’s",
+        "1400 ms with the RFC’s and 600 ms with Linux’s",
+        "1000 ms with the RFC’s and 200 ms with Linux’s"
+      ],
+      "explicacion": "1000 and 400. The calculation gives 200 + 4 × 50 = 400. The RFC raises it to one second. In Linux the margin is 4 × 50 = 200, which just reaches the floor, so it stays at 400. The second option adds the floors on top of the finished calculation. The third takes the 200 ms as if they were the whole timeout: in Linux they’re the minimum of the margin, and the average is added to that."
+    },
+    "c2-2": {
+      "enunciado": "A segment is sent at instant 0 and the network is cut off. The timeout is 1000 ms and no acknowledgment arrives. At what instant is it resent for the **third** time?",
+      "opciones": [
+        "At 3000 ms, because that’s three timeouts of one second",
+        "At 4000 ms, because the third timeout is four seconds",
+        "At 7000 ms, because the timeouts are 1, 2 and 4 seconds"
+      ],
+      "explicacion": "At 7000 ms. Each time it expires, the timeout doubles: 1, 2 and 4 seconds. The resends go out at 1000, at 3000 and at 7000. The first option leaves the timeout fixed. The second gets the length of the third timeout right, but doesn’t add the previous ones. In a capture you recognize this by the distances: each silence lasts twice as long as the one before."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In a Linux capture, about 60 ms go by between a segment and its resend. The round trip is 25 ms and no duplicate ACK arrived. Someone says: “it’s impossible, the RTO doesn’t go below 200 ms.” What do you answer?",
+      "opciones": [
+        "That this connection’s RTO must be about 60 ms, because it’s calculated from 25",
+        "That the resend may not come from the RTO: Linux sends a probe before reaching it",
+        "That the capture is wrong: with no duplicates, all that’s left is the full RTO"
+      ],
+      "explicacion": "That there’s another way. Linux sends a probe after about two round trips if something is left unacknowledged: 60 ms is a little more than 2 × 25. The first option fixes the number by changing the RTO, but the margin never goes below 200 ms if nobody changed the configuration. The third applies the classic rule as if it were the only one. You check it by looking at `tcp_early_retrans`, and with `ss -ti`, which shows the RTO of each connection."
+    }
+  }
+}

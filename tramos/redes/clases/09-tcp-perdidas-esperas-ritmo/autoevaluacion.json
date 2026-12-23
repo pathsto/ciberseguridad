@@ -1,0 +1,83 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. La terminal de ómnibus manda el horario del día en 3 segmentos. La ida y vuelta es de 50 ms, siempre igual, y se pierde el 3. El plazo es de 1000 ms, con las reglas del RFC 6298. Contando desde el SYN, ¿cuándo llega la última confirmación?",
+      "tipo": "opcion",
+      "opciones": [
+        "A los 1050 ms: 50 para abrir y 1000 de espera, y ahí se repite el segmento 3",
+        "A los 1100 ms: el plazo corre desde que salió el 3, y falta la vuelta de la repetición",
+        "A los 1150 ms: el plazo corre desde la última confirmación, y falta otra ida y vuelta"
+      ],
+      "correcta": 2,
+      "explicacion": "1150. A los 50 se abre la conexión y salen los tres. A los 100 llegan `ack 2` y `ack 3`, y con cada confirmación de datos nuevos el reloj empieza otra vez. Se cumple a los 1100. Ahí sale la repetición, y su confirmación tarda 50 más. La segunda opción hace casi todo bien, pero cuenta el plazo desde que salió el segmento. La primera se olvida además del último viaje."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un observatorio en la montaña habla con la ciudad por satélite. La primera medición de la ida y vuelta da 600 ms. Alguien propone cambiar el piso de la espera, de un segundo a 200 ms, para que esa conexión repita antes. ¿Qué efecto tiene en este momento?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno: la cuenta da 1800 ms, y ningún piso de los dos la modifica",
+        "El plazo baja de 1000 a 800 ms: el promedio más los 200 del nuevo piso",
+        "El plazo baja de 1800 a 600 ms: sin el piso, queda en una ida y vuelta"
+      ],
+      "correcta": 0,
+      "explicacion": "Ninguno. Con la primera medición, SRTT = 600 y RTTVAR = 300, así que el RTO es 600 + 4 × 300 = 1800 ms. Supera el segundo, y su margen, 1200, supera los 200 ms. Un piso solo actúa sobre lo que queda por debajo. La segunda opción supone que el margen ya está en el mínimo: podría acercarse a eso después de muchas mediciones parejas. La tercera deja un plazo sin margen, y cualquier atraso provocaría una repetición de más."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un estudio de fotos sube 1000 segmentos por noche. La ida y vuelta es de 100 ms, no se repite nada y siempre hay 20 en viaje, que es lo que anuncia el receptor. Tarda unos 5 segundos. ¿Con qué cambio esperás que baje a cerca de la mitad?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que quien manda empiece con 20 segmentos en lugar de 10, para saltear el arranque",
+        "Que quien recibe anuncie 40, porque así entra el doble en cada ida y vuelta",
+        "Que el plazo de repetición sea la mitad, porque se espera menos en cada vuelta"
+      ],
+      "correcta": 1,
+      "explicacion": "Anunciar 40. Con 20 por vuelta hacen falta unas 50 vueltas de 100 ms; con 40, unas 25. El simulador da 5200 y 2800 ms. La primera opción ahorra una sola vuelta de cincuenta. La tercera cambia cuándo se repite, y no se repitió nada. Si la mejora no apareciera, buscaría el límite que sigue: la ventana de congestión, el disco o la velocidad del enlace."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una captura en la computadora de una imprenta muestra que el segmento que empieza en el byte 5841 salió dos veces. Otra captura, hecha al mismo tiempo en el servidor, también lo muestra **dos veces**. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el primer envío llegó al servidor, y que la imprenta repitió sin que hiciera falta",
+        "Que el primer envío se perdió entre las dos capturas, y que la repetición lo reparó",
+        "Que el servidor va a entregar esos datos dos veces al programa que los recibe"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el primero había llegado. Si se hubiera perdido en el camino, el servidor vería uno solo. La imprenta repitió porque no le llegó a tiempo la confirmación: pudo perderse, demorarse, o llegar los segmentos desordenados. La segunda opción es la lectura habitual de «salió dos veces», y para sostenerla hace falta la otra captura. La tercera olvida los números de secuencia: TCP reconoce la copia y la descarta."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una mutual sube legajos escaneados a un servidor de otra ciudad. Los legajos de una página, que entran en un segmento chico, llegan siempre. Los de muchas páginas no llegan nunca. En una captura de la computadora que sube: la conexión se abre en 30 ms, salen varios segmentos de 1460 bytes de datos y no vuelve ninguna confirmación de datos. El primero se repite a los 0,3, a los 0,9, a los 2,1 y a los 4,5 segundos. Alguien escribe: «El enlace pierde muchos paquetes. Hay que contratar uno mejor y bajar el plazo de repetición, así insiste más seguido». Decí qué muestran los tiempos de las repeticiones, si la evidencia sostiene una pérdida al azar, qué otra causa explica mejor lo que se ve y cómo la comprobarías. Decí también qué pasaría si se baja el plazo, qué evidencia te haría cambiar de idea y qué no se sabe con estos datos.",
+      "respuesta_modelo": "Las repeticiones están separadas por 0,6, 1,2 y 2,4 segundos: cada espera dura el doble que la anterior. Es el plazo que se cumple una y otra vez, sin ninguna confirmación en el medio. Una pérdida al azar no encaja: caería a veces, en legajos de cualquier tamaño, y alguna de las cinco copias pasaría. Acá lo chico pasa siempre y lo grande, nunca. Lo explica mejor un enlace del camino donde no entran paquetes de 1500 bytes, con el aviso de ICMP perdido o filtrado. Lo comprobaría con un `ping` con DF de tamaños crecientes: con 1472 bytes de datos no tendría respuesta y con uno más chico, sí. También con una captura en el servidor, donde no tendrían que aparecer los segmentos grandes. Bajar el plazo solo repite antes algo que no va a entrar, y manda más copias. La reparación es que el aviso llegue o que se manden paquetes más chicos. Me haría cambiar de idea que el `ping` de 1472 con DF contestara siempre, o que algún segmento de 1460 fuera confirmado. No se sabe en qué enlace se descartan, por qué no llega el aviso, ni si además hay pérdidas al azar.",
+      "explicacion": "El error de quien escribió la nota es ver repeticiones y concluir «pérdida al azar». Repetir es lo que hace TCP cuando no le confirman, sea cual sea la causa. Lo que separa las causas es el patrón: qué segmentos fallan, con qué tamaño y si alguna copia pasa. También vale mencionar que un filtro que deja abrir la conexión y corta después daría un listado parecido: la prueba de los tamaños separa los dos casos. Una respuesta que solo dice «es el MTU» sin una prueba que pueda desmentirla queda incompleta."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. La aplicación de un lavadero manda por TCP «reservar turno 15». Si en 5 segundos no hay respuesta, **abre otra conexión** y lo manda de nuevo. Un compañero dice: «No puede haber dos reservas: TCP numera los bytes y descarta las copias». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: el segundo pedido lleva los mismos bytes, y el servidor los reconoce",
+        "Que eso vale para UDP: con TCP, un pedido que salió completo llega una sola vez",
+        "Que eso vale dentro de una conexión: en otra, el pedido repetido es nuevo para TCP"
+      ],
+      "correcta": 2,
+      "explicacion": "Que la protección termina con la conexión. Los números de secuencia sirven para reconocer copias dentro de ella. En la segunda empiezan otros, y el servidor ve un pedido válido más. Si el primero se había hecho y se perdió la respuesta, quedan dos reservas. Hace falta lo mismo que en la clase 7 de este tramo: un identificador elegido una sola vez, y un servidor que recuerde cuáles atendió. La primera opción supone que TCP compara contenidos. La segunda cambia los papeles: quien no numera nada es UDP."
+    },
+    {
+      "id": "final-7",
+      "enunciado": "Caso ficticio. Una productora sube todas las noches un video de miles de segmentos. La ventana del receptor es enorme y nunca frena. Se pierde el 1 % de los segmentos, y casi todos se reparan por confirmaciones repetidas. Le ofrecen un enlace con las mismas pérdidas y la **mitad de ida y vuelta**. ¿Qué esperás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que casi no cambie: el límite es la pérdida, y en eso los dos enlaces son iguales",
+        "Que tarde cerca de la mitad: la pérdida limita cuánto entra por vuelta, no cuánto dura",
+        "Que tarde más: con vueltas más cortas, la ventana crece antes y se pierden más segmentos"
+      ],
+      "correcta": 1,
+      "explicacion": "Cerca de la mitad. La pérdida mantiene chica la ventana de congestión, y por eso hacen falta muchas idas y vueltas. El número de vueltas casi no cambia, pero cada una cuesta la mitad. La primera opción trata a la demora y a la pérdida como si actuaran por separado, y en un envío largo se multiplican. La tercera confunde perder más por segundo con perder más en total: el porcentaje es el mismo y los segmentos también. No esperaría la mitad exacta: el plazo de repetición, cuando se cumple, no se achica en la misma proporción."
+    }
+  ]
+}

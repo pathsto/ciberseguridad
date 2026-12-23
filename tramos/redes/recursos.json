@@ -271,7 +271,40 @@
       "url": "https://www.rfc-editor.org/rfc/rfc6298.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: §§2 y 5. Da la cuenta para saber cuánto espera TCP antes de repetir un envío y por qué la espera se duplica. Recomienda un mínimo de un segundo; el de Linux es de 200 ms: la cuenta explica la forma de la espera, no el número de la captura. Solo enlace.",
+      "por_que": "Clase 9. Leído: §§2, 3 y 5. Da la cuenta para saber cuánto espera TCP antes de repetir un envío y por qué la espera se duplica. Recomienda un mínimo de un segundo; el de Linux es de 200 ms: la cuenta explica la forma de la espera, no el número de la captura. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "congestion-rfc",
+      "titulo": "RFC 5681: TCP Congestion Control",
+      "autor": "M. Allman, V. Paxson y E. Blanton",
+      "url": "https://www.rfc-editor.org/rfc/rfc5681.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: §§3.1 y 3.2. Define la ventana de congestión y la del receptor, cómo crece una transferencia y por qué hacen falta tres confirmaciones repetidas para reenviar sin esperar. Es la versión clásica: Linux usa CUBIC por defecto y detecta pérdidas también por tiempo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "newreno-rfc",
+      "titulo": "RFC 6582: The NewReno Modification to TCP's Fast Recovery Algorithm",
+      "autor": "T. Henderson y otros",
+      "url": "https://www.rfc-editor.org/rfc/rfc6582.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: §3.2. Dice qué hace quien manda si, al tapar un hueco, la confirmación muestra otro de la misma tanda: lo reenvía enseguida. Es la regla que usa el simulador de la clase. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "kernel-tcp-entrada",
+      "titulo": "Linux 6.12: net/ipv4/tcp_input.c",
+      "autor": "Comunidad del kernel de Linux",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_input.c",
+      "licencia": "GPL-2.0-only (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: tcp_rtt_estimator. Es código en C: muestra que en Linux el mínimo de 200 ms se aplica al margen de la espera y no al total. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -525,6 +558,17 @@
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 9. Leído: la descripción y las opciones de demora, pérdida, velocidad y semilla. Permite provocar demora y pérdida por separado, y con la semilla repetir las mismas pérdidas.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-ethtool",
+      "titulo": "ethtool(8)",
+      "autor": "Proyecto ethtool",
+      "url": "https://man7.org/linux/man-pages/man8/ethtool.8.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la opción -K. Permite apagar tso, gso y gro, que juntan varios segmentos en uno grande y cambian lo que se ve en una captura.",
       "tipo": "documento",
       "revisado": null
     },

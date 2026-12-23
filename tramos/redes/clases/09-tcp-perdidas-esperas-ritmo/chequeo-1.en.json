@@ -1,0 +1,32 @@
+{
+  "original": "a357ae1c4b71",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A pharmacy sends 8 segments. Of all the acknowledgments, only one reaches it: `ack 6`. What can it state?",
+      "opciones": [
+        "That segment 6 arrived, and that nothing is known yet about the other seven",
+        "That segments 1 to 5 arrived, even though the other acknowledgments are missing",
+        "That 6 segments arrived, but not which ones: the acknowledgment gives an amount"
+      ],
+      "explicacion": "That 1 to 5 arrived. `ack 6` names the next one that is missing, and that speaks for everything before it. The acknowledgments that didn’t arrive are no longer needed. The first option is the most common mistake: reading the number as “I received this one.” The third falls short: it isn’t a loose amount, it’s how far the data is complete. From 6 onwards nothing is known yet."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A veterinary clinic sends 5 segments together and 4 is lost. How does it find out that it has to resend it?",
+      "opciones": [
+        "By the timeout: only 5 arrives after 4, and it provokes a single duplicate ACK",
+        "By duplicate ACKs: 1, 2, 3 and 5 arrived, and that’s more than three",
+        "By a notice: whoever receives 5 answers that 4 is missing and asks for it at once"
+      ],
+      "explicacion": "By the timeout. Duplicates are provoked by the segments that arrive **after** the gap, and here there’s only one. Three are needed. The second option counts the ones that arrived before: those provoke `ack 2`, `ack 3` and `ack 4`, which are all different. The third resembles what happens, because `ack 4` says that 4 is missing, but nothing is done on a single duplicate: it could be arriving out of order."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In a capture made at the sender, each segment is seen going out **only once**. Among the acknowledgments there are `ack 3`, `ack 3`, `ack 3` and right after, `ack 7`. What best explains what happened?",
+      "opciones": [
+        "3 was lost and repaired: without a resend, the count couldn’t have got past 3",
+        "Acknowledgments were lost: that’s why several are the same and then it jumps to 7",
+        "3 arrived late: others overtook it, and when it turned up the count was completed"
+      ],
+      "explicacion": "3 arrived, but after others. While it was missing, each segment that arrived provoked another `ack 3`. When it turned up, the count jumped. What settles it is that each segment went out only once: there was no resend, so the first option is ruled out. The second explains a jump, because a lost acknowledgment leaves a gap in the list, but it doesn’t explain why three are the same. This case is the reason for waiting for three duplicates: here two arrived, and resending would have been unnecessary."
+    }
+  }
+}

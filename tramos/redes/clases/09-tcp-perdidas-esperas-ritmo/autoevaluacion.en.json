@@ -1,0 +1,64 @@
+{
+  "original": "626ef1d85a7b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. The bus station sends the day’s timetable in 3 segments. The round trip is 50 ms, always the same, and 3 is lost. The timeout is 1000 ms, with the rules of RFC 6298. Counting from the SYN, when does the last acknowledgment arrive?",
+      "opciones": [
+        "At 1050 ms: 50 to open and 1000 of timeout, and segment 3 is resent there",
+        "At 1100 ms: the timeout runs from when 3 was sent, plus the resend’s return trip",
+        "At 1150 ms: the timeout runs from the last acknowledgment, plus one more round trip"
+      ],
+      "explicacion": "1150. At 50 the connection opens and all three are sent. At 100 `ack 2` and `ack 3` arrive, and with each acknowledgment of new data the clock starts again. It expires at 1100. The resend goes out then, and its acknowledgment takes 50 more. The second option does almost everything right, but counts the timeout from when the segment was sent. The first also forgets the last trip."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An observatory in the mountains talks to the city by satellite. The first measurement of the round trip gives 600 ms. Someone proposes changing the timeout’s floor, from one second to 200 ms, so that this connection resends sooner. What effect does it have at this moment?",
+      "opciones": [
+        "None: the calculation gives 1800 ms, and neither of the two floors changes it",
+        "The timeout drops from 1000 to 800 ms: the average plus the new floor’s 200",
+        "The timeout drops from 1800 to 600 ms: without the floor, one round trip is left"
+      ],
+      "explicacion": "None. With the first measurement, SRTT = 600 and RTTVAR = 300, so the RTO is 600 + 4 × 300 = 1800 ms. It’s over one second, and its margin, 1200, is over 200 ms. A floor only acts on what falls below it. The second option assumes that the margin is already at the minimum: it could get close to that after many steady measurements. The third leaves a timeout without a margin, and any delay would cause an unnecessary resend."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A photo studio uploads 1000 segments a night. The round trip is 100 ms, nothing is resent and there are always 20 in flight, which is what the receiver announces. It takes about 5 seconds. Which change do you expect to bring it down to about half?",
+      "opciones": [
+        "Having the sender start with 20 segments instead of 10, to skip the slow start",
+        "Having the receiver announce 40, because twice as much fits in each round trip",
+        "Making the retransmission timeout half as long, because each trip waits less"
+      ],
+      "explicacion": "Announcing 40. With 20 per round trip, about 50 round trips of 100 ms are needed; with 40, about 25. The simulator gives 5200 and 2800 ms. The first option saves a single round trip out of fifty. The third changes when something is resent, and nothing was. If the improvement didn’t show up, I’d look for the next limit: the congestion window, the disk or the speed of the link."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A capture on a print shop’s computer shows that the segment starting at byte 5841 was sent twice. Another capture, made at the same time on the server, also shows it **twice**. What can be stated?",
+      "opciones": [
+        "That the first send reached the server, and that the print shop’s resend wasn’t needed",
+        "That the first send was lost between the two captures, and that the resend repaired it",
+        "That the server will deliver that data twice to the program that receives it"
+      ],
+      "explicacion": "That the first one had arrived. If it had been lost on the way, the server would see only one. The print shop resent because the acknowledgment didn’t reach it in time: it may have been lost or delayed, or the segments may have arrived out of order. The second option is the usual reading of “it was sent twice,” and the other capture is needed to support it. The third forgets the sequence numbers: TCP recognizes the copy and discards it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A mutual aid association uploads scanned files to a server in another city. One-page files, which fit in one small segment, always arrive. Those with many pages never arrive. In a capture on the computer that uploads: the connection opens in 30 ms, several segments with 1460 bytes of data are sent and no acknowledgment of data comes back. The first one is resent at 0.3, at 0.9, at 2.1 and at 4.5 seconds. Someone writes: “The link loses many packets. We should pay for a better one and lower the retransmission timeout, so that it insists more often.” Say what the times of the resends show, whether the evidence supports a random loss, which other cause better explains what is seen and how you would check it. Say also what would happen if the timeout is lowered, which evidence would change your mind and what isn’t known from this data.",
+      "respuesta_modelo": "The resends are 0.6, 1.2 and 2.4 seconds apart: each wait lasts twice as long as the one before. It’s the timeout expiring again and again, without any acknowledgment in between. A random loss doesn’t fit: it would hit sometimes, in files of any size, and one of the five copies would get through. Here small things always get through and large ones never do. A better explanation is a link on the path where packets of 1500 bytes don’t fit, with the ICMP notice lost or filtered. I would check it with a `ping` with DF and growing sizes: with 1472 bytes of data there would be no reply, and with a smaller one there would. Also with a capture on the server, where the large segments shouldn’t appear. Lowering the timeout only resends sooner something that isn’t going to fit, and sends more copies. The repair is for the notice to arrive or for smaller packets to be sent. I would change my mind if the `ping` of 1472 with DF always got a reply, or if some segment of 1460 were acknowledged. It isn’t known at which link they’re discarded, why the notice doesn’t arrive, or whether there are random losses as well.",
+      "explicacion": "The mistake of whoever wrote the note is seeing resends and concluding “random loss.” Resending is what TCP does when it gets no acknowledgment, whatever the cause. What separates the causes is the pattern: which segments fail, what size they are and whether any copy gets through. It’s also valid to mention that a filter that lets the connection open and cuts it afterwards would give a similar listing: the test of sizes separates the two cases. An answer that only says “it’s the MTU,” without a test that could refute it, is incomplete."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A laundry’s app sends “book slot 15” over TCP. If there’s no reply within 5 seconds, it **opens another connection** and sends it again. A colleague says: “There can’t be two bookings: TCP numbers the bytes and discards the copies.” What do you answer?",
+      "opciones": [
+        "That they’re right: the second request has the same bytes, and the server recognizes them",
+        "That it holds for UDP: with TCP, a request sent in full arrives only once",
+        "That it holds within a connection: in another, the repeated request is new to TCP"
+      ],
+      "explicacion": "That the protection ends with the connection. Sequence numbers serve to recognize copies within it. In the second, others begin, and the server sees one more valid request. If the first had been carried out and the reply was lost, there are two bookings. What’s needed is the same as in class 7 of this stage: an identifier chosen only once, and a server that remembers which ones it has handled. The first option assumes that TCP compares contents. The second swaps the roles: the one that numbers nothing is UDP."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A production company uploads a video of thousands of segments every night. The receive window is huge and never holds it back. 1% of the segments are lost, and almost all are repaired through duplicate ACKs. It’s offered a link with the same losses and **half the round trip**. What do you expect?",
+      "opciones": [
+        "Hardly any change: the limit is the loss, and in that the two links are the same",
+        "About half the time: the loss limits how much fits per trip, not how long it lasts",
+        "More time: with shorter trips, the window grows sooner and more segments are lost"
+      ],
+      "explicacion": "About half. The loss keeps the congestion window small, and that’s why many round trips are needed. The number of round trips hardly changes, but each one costs half. The first option treats delay and loss as if they acted separately, and in a long transfer they multiply. The third mixes up losing more per second with losing more in total: the percentage is the same and so are the segments. I wouldn’t expect exactly half: the retransmission timeout, when it expires, doesn’t shrink in the same proportion."
+    }
+  }
+}

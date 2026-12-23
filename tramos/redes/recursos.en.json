@@ -1,5 +1,5 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "2debe790f883",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -99,7 +99,19 @@
     },
     "rto-rfc": {
       "titulo": "RFC 6298: Computing TCP's Retransmission Timer",
-      "por_que": "Class 9. Read: §§2 and 5. Gives the calculation for how long TCP waits before repeating a segment and why the wait doubles. It recommends a one-second minimum; the Linux one is 200 ms: the calculation explains the shape of the wait, not the number in the capture. Link only."
+      "por_que": "Class 9. Read: §§2, 3 and 5. Gives the calculation for how long TCP waits before repeating a segment and why the wait doubles. It recommends a one-second minimum; the Linux one is 200 ms: the calculation explains the shape of the wait, not the number in the capture. Link only."
+    },
+    "congestion-rfc": {
+      "titulo": "RFC 5681: TCP Congestion Control",
+      "por_que": "Class 9. Read: §§3.1 and 3.2. Defines the congestion window and the receive window, how a transfer grows and why three duplicate ACKs are needed to resend without waiting. It is the classic version: Linux uses CUBIC by default and also detects losses by time. Link only."
+    },
+    "newreno-rfc": {
+      "titulo": "RFC 6582: The NewReno Modification to TCP's Fast Recovery Algorithm",
+      "por_que": "Class 9. Read: §3.2. Says what the sender does if, when one gap is filled, the acknowledgment shows another from the same batch: it resends it at once. It is the rule the class simulator uses. Link only."
+    },
+    "kernel-tcp-entrada": {
+      "titulo": "Linux 6.12: net/ipv4/tcp_input.c",
+      "por_que": "Class 9. Read: tcp_rtt_estimator. It is C code: it shows that in Linux the 200 ms minimum applies to the margin of the timeout and not to the total. Link only."
     },
     "dhcp-rfc": {
       "titulo": "RFC 2131: Dynamic Host Configuration Protocol",
@@ -192,6 +204,10 @@
     "man-netem": {
       "titulo": "tc-netem(8): Network Emulator",
       "por_que": "Class 9. Read: the description and the delay, loss, rate and seed options. Lets you cause delay and loss separately, and repeat the same losses with the seed."
+    },
+    "man-ethtool": {
+      "titulo": "ethtool(8)",
+      "por_que": "Class 9. Read: the -K option. Lets you turn off tso, gso and gro, which join several segments into one large one and change what a capture shows."
     },
     "wireshark-tcp-analisis": {
       "titulo": "Wireshark User’s Guide, §7.5 TCP Analysis",

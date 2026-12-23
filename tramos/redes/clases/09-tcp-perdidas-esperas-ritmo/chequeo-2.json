@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Una conexión tiene SRTT = 200 ms y RTTVAR = 50 ms. ¿Cuánto vale el RTO con el piso del RFC 6298 y con el de Linux?",
+      "tipo": "opcion",
+      "opciones": [
+        "1000 ms con el del RFC y 400 ms con el de Linux",
+        "1400 ms con el del RFC y 600 ms con el de Linux",
+        "1000 ms con el del RFC y 200 ms con el de Linux"
+      ],
+      "correcta": 0,
+      "explicacion": "1000 y 400. La cuenta da 200 + 4 × 50 = 400. El RFC lo sube a un segundo. En Linux el margen es 4 × 50 = 200, que justo llega al piso, así que queda 400. La segunda opción suma los pisos encima de la cuenta terminada. La tercera toma los 200 ms como si fueran el plazo entero: en Linux son el mínimo del margen, y a eso se le suma el promedio."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Un segmento sale en el instante 0 y se corta la red. El plazo es de 1000 ms y no llega ninguna confirmación. ¿En qué instante sale la **tercera** repetición?",
+      "tipo": "opcion",
+      "opciones": [
+        "A los 3000 ms, porque son tres plazos de un segundo",
+        "A los 4000 ms, porque el tercer plazo es de cuatro segundos",
+        "A los 7000 ms, porque los plazos son de 1, 2 y 4 segundos"
+      ],
+      "correcta": 2,
+      "explicacion": "A los 7000 ms. Cada vez que se cumple, el plazo se duplica: 1, 2 y 4 segundos. Las repeticiones salen a los 1000, a los 3000 y a los 7000. La primera opción deja el plazo fijo. La segunda acierta cuánto dura el tercer plazo, pero no suma los anteriores. En una captura esto se reconoce por las distancias: cada silencio dura el doble que el de antes."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una captura de Linux, entre un segmento y su repetición pasan unos 60 ms. La ida y vuelta es de 25 ms y no llegó ninguna confirmación repetida. Alguien dice: «es imposible, el RTO no baja de 200 ms». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el RTO de esta conexión tiene que ser de unos 60 ms, porque se calcula con 25",
+        "Que la repetición pudo no salir por el RTO: Linux manda una sonda antes de llegar a él",
+        "Que la captura está mal: si no hubo repetidas, solo queda esperar el RTO completo"
+      ],
+      "correcta": 1,
+      "explicacion": "Que hay otro camino. Linux manda una sonda después de unas dos idas y vueltas si quedó algo sin confirmar: 60 ms es un poco más que 2 × 25. La primera opción arregla el número cambiando el RTO, pero el margen nunca baja de 200 ms si nadie cambió la configuración. La tercera aplica la regla clásica como si fuera la única. Se comprueba mirando `tcp_early_retrans`, y con `ss -ti`, que muestra el RTO de cada conexión."
+    }
+  ]
+}
