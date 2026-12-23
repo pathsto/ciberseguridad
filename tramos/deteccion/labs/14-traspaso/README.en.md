@@ -1,5 +1,5 @@
 ---
-original: 2071350a0471
+original: 5977134cedf5
 ---
 # Six cases and a note
 
@@ -76,7 +76,7 @@ It looks for words and numbers. It doesn’t read the rest of the text: you comp
 - **“SQLite couldn’t run the query”**: the end of the message says near which word. Texts go in single quotes, `'agente'`, and the whole query, in double quotes.
 - **“The note has a heading I don’t know”**: the seven headings go in square brackets, as in the template.
 - **“the line that shows it is missing”**: that item under “known” doesn’t cite any. Write it like `lecturas.log:25`.
-- **“If you wrote it from memory, it was missing”**: the answer is right and isn’t in the note, or it’s in another part. What isn’t known goes under “not known”; the action, who takes it and the time, under “next step”. Correct it, run `cerrar` and check again.
+- **“If you wrote it from memory, it was missing”**: the answer is right and isn’t in the note, or it’s in another part. What isn’t known goes under “not known”; what must not be done, and what time it would happen by itself, under “do not touch”; the action, who takes it and the time, under “next step”. Correct it, run `cerrar` and check again.
 - **“it doesn’t match the logs”** and you think it’s right: write the answer with the question’s words, numbers as figures and times like this: `14:21`.
 
 ## Maintenance

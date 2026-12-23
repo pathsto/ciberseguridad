@@ -25,6 +25,8 @@ Todos los datos son inventados. Ningún programa usa la red ni mira tu computado
 | `copias` | Un servicio que guarda copias de seguridad. Administra los archivos |
 | `asistente-catalogo` | El agente de IA que corrige fichas de libros |
 
+Las carpetas están en el equipo `archivos`.
+
 | Carpeta | Qué guarda |
 | --- | --- |
 | `/socios/` | 900 fichas: nombre, dirección, teléfono y qué leyó cada persona |

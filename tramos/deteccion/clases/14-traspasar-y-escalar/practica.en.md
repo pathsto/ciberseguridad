@@ -1,5 +1,5 @@
 ---
-original: 1bedb8e06ac3
+original: 11d5d2e2b787
 ---
 # From six alerts to one note
 
@@ -27,6 +27,8 @@ All the data is invented. No program uses the network or looks at your computer.
 | `mostrador` | “Front desk”: an account shared by those who work there. It administers nothing |
 | `copias` | “Backups”: a service that keeps backup copies. It administers the files |
 | `asistente-catalogo` | The AI agent that corrects book records |
+
+The folders are on the `archivos` (“files”) machine.
 
 | Folder | What it holds |
 | --- | --- |

@@ -52,15 +52,21 @@ RESPUESTAS = {
 OTRAS = {
     "es": [(1, "14:21:08 - 14:33:40"), (2, "216 fichas"), (3, "p74; catálogo"), (4, "pausar el permiso, 14.33, y se saca la pausa"),
            (5, "no se puede saber, faltan señales en flujos"), (6, "que no se reinicie, los jueves a las 15"),
-           (7, "avisarles a los socios, y hasta cuándo sigue la pausa"), (8, "a las 12 Tomás guarda una copia")],
+           (7, "avisarles a los socios, y hasta cuándo sigue la pausa"), (8, "a las 12 Tomás guarda una copia"),
+           (3, "permiso 74, /catalogo/"), (5, "no lo sabemos: flujos.log"), (5, "No hay datos de esas horas en flujos.log"),
+           (6, "reiniciarlo, 15hs"), (7, "si se reactiva el agente y decírselo a los socios"), (8, "Tomás copia la carpeta, 12h")],
     "en": [(1, "14:21:08 - 14:33:40"), (2, "216 records"), (3, "p74; the catalogue"), (4, "paused the permission, 14:33; lift the pause"),
            (5, "we can't tell, flujos has missing signals"), (6, "don't reboot it, 15:00"),
-           (7, "telling the members, and how long the pause lasts"), (8, "at noon Tomás saves a copy")],
+           (7, "telling the members, and how long the pause lasts"), (8, "at noon Tomás saves a copy"),
+           (3, "permission 74, /catalogo/"), (5, "It isn’t known: flujos.log"), (5, "There’s no data for those hours in flujos.log"),
+           (6, "restart it, 15h"), (8, "Tomás copies the folder, 12h")],
 }
 MALAS = {
     "es": [(1, "de 14:21 a 14:36"), (2, "222"), (3, "P-74, /socios/"), (4, "se pausó a las 14:33"), (5, "No, según flujos.log"),
+           (5, "No, no hay datos de salidas en flujos.log"), (3, "permiso 73, /catalogo/"),
            (6, "reiniciarlo, a las 12:00"), (7, "si se reanuda P-74"), (8, "Rocío copia la carpeta a las 12:00")],
     "en": [(1, "from 14:21 to 14:36"), (2, "222"), (3, "P-74, /socios/"), (4, "paused at 14:33"), (5, "No, by flujos.log"),
+           (5, "No, there’s no data going out in flujos.log"), (3, "permission 73, /catalogo/"),
            (6, "restart it, at 12:00"), (7, "whether P-74 is resumed"), (8, "Rocío copies the folder at 12:00")],
 }
 
@@ -107,6 +113,9 @@ for lengua, sufijo in (("es", ""), ("en", ".en")):
     correr("revisar.py", "casos")
     con_casos((",1,irene,P-74", ",1 4,irene,p-74"))
     correr("revisar.py", "casos")
+    for permiso in ("74", "P74", "p 74", "permiso P-74", "permission 74"):
+        con_casos((",irene,P-74", ",irene," + permiso))
+        correr("revisar.py", "casos")
     con_casos((",1,irene,P-74", ',"1,4",irene,P-74'))
     correr("revisar.py", "casos")
     poner("casos.csv", "\ufeff" + "\n".join(";".join(r.split(",", 5)) for r in casos.splitlines()).replace(";No;;;No;", ";NO;;-;;"))
@@ -117,7 +126,7 @@ for lengua, sufijo in (("es", ""), ("en", ".en")):
     for pares, donde in [
         ([(c, f"C,{no},,,{no},no leyó ningún archivo")], "C"), ([(b, f"B,{no},,,{no},son catorce fichas nada más")], "B"),
         ([(d, f"D,{si},2,tomas,{no},seis fallos seguidos")], "D"), ([(d, d.replace(",,,", ",,rocio,"))], "D"),
-        ([(e, e.replace("P-74", no))], "E"), ([(e, e.replace("irene", "tomas"))], "E"), ([(e, e.replace(",1,", ",3,"))], "E"),
+        ([(e, e.replace("P-74", no))], "E"), ([(e, e.replace("P-74", "61"))], "E"), ([(e, e.replace("irene", "tomas"))], "E"), ([(e, e.replace(",1,", ",3,"))], "E"),
         ([(e, e.replace(",1,irene", ",1 2,irene tomas"))], "E"), ([(b, b.replace(f"tomas,{no}", "tomas,P-74"))], "B"),
         ([(e, e.replace(",1,irene", ",1,4,irene"))], "E"), ([(c, ",".join(c.split(",")[:5]) + ",")], "C"), ([(b + "\n", "")], "B")]:
         con_casos(*pares)

@@ -65,7 +65,7 @@ Una nota posible:
 
 ```text
 [se sabe]
-- El agente leyó 216 archivos distintos de /socios/, entre las 14:21:08 y las 14:33:40. Van de lecturas.log:25 a lecturas.log:247; son 222 líneas porque seis llegaron dos veces.
+- El agente leyó 216 archivos distintos de /socios/, entre las 14:21:08 y las 14:33:40. Van de lecturas.log:25 a lecturas.log:247; son 222 líneas del agente, porque seis llegaron dos veces (la 107 es de rocio).
 - Trabajaba con el permiso P-74, que concedió Irene y nombra /catalogo/, no /socios/: permisos.log:8, agente.log:16.
 - 36 segundos antes había leído un texto que llegó de afuera, /recibidos/donacion-91.txt: agente.log:15.
 

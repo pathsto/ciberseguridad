@@ -1,5 +1,5 @@
 ---
-original: 30203086fbb8
+original: cb44c9aea80b
 ---
 # Solution: from six alerts to one note
 
@@ -68,7 +68,7 @@ One possible note:
 
 ```text
 [known]
-- The agent read 216 different files in /socios/, between 14:21:08 and 14:33:40. They go from lecturas.log:25 to lecturas.log:247; there are 222 lines because six arrived twice.
+- The agent read 216 different files in /socios/, between 14:21:08 and 14:33:40. They go from lecturas.log:25 to lecturas.log:247; there are 222 lines from the agent, because six arrived twice (line 107 is rocio's).
 - It was working under permission P-74, granted by Irene, which names /catalogo/, not /socios/: permisos.log:8, agente.log:16.
 - 36 seconds earlier it had read a text that came from outside, /recibidos/donacion-91.txt: agente.log:15.
 

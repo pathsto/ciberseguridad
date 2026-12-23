@@ -56,6 +56,7 @@ def casos():
             continue
         _, dijo, cuales, quien, frena, motivo = filas[caso]
         dijo, frena = sin_tildes(dijo), sin_tildes(frena).replace(" ", "")
+        frena = re.sub(r"^(?:permiso|permission)?p?-?(\d+)$", r"p-\1", frena)
         numeros = set(re.findall(r"[1-4]", cuales))
         personas = {p for p in t.PERSONAS if p in sin_tildes(quien)}
         if re.fullmatch(r"[1-4]", quien):
@@ -137,12 +138,14 @@ H = r"[:.h]"
 RESPUESTAS = {
     1: (rf"\b14{H}21", rf"\b14{H}33"),
     2: (r"\b216\b",),
-    3: (r"\bp ?-? ?74\b", r"catalog"),
+    3: (r"\b(p|permiso|permission) ?-? ?(p ?-? ?)?74\b", r"catalog"),
     4: (r"paus", rf"\b14{H}33", r"reanud|reactiv|activar|(sac|quit|levant)\w* la pausa|despaus|resum|unpaus|(lift|remov|end)\w* the pause"),
-    5: (r"no se (sabe|puede)|no hay (como|forma|manera)|not (be )?known|no one knows|unknown|(can'?t|cannot|can not|don'?t|do not) (say|tell|know|be known)", r"flujos"),
-    6: (r"reinici|restart|reboot", rf"\b15({H}00)?\b|\b3 ?p"),
-    7: (r"reanud|p-?74|paus|resum", r"avis|contar|cuent|decirle|inform|comunic|tell|told|notif|let .* know"),
-    8: (r"cop[iy]|guard|sav|rescat|respald|back", r"tomas", rf"\b12({H}00)?\b|mediodia|noon|midday"),
+    5: (r"no se (sabe|puede)|no hay (como|forma|manera)|isn'?t known|not (be )?known|no one knows|unknown|(can'?t|cannot|can not|don'?t|do not) (say|tell|know|be known)|no lo (se|sabemos)\b"
+        # «No, no hay datos de salidas» es la respuesta equivocada: solo vale si no empieza contestando sí o no.
+        r"|^(?!(?:no|si|yes)\s*[,.;:]).*(no hay datos|no data)", r"flujos"),
+    6: (r"reinici|restart|reboot", rf"\b15({H}00)?(hs?)?\b|\b3 ?p"),
+    7: (r"reanud|reactiv|p-?74|paus|resum", r"avis|contar|cuent|decir(le|se)|inform|comunic|tell|told|notif|let .* know"),
+    8: (r"cop[iy]|guard|sav|rescat|respald|back", r"tomas", rf"\b12({H}00)?(hs?)?\b|mediodia|noon|midday"),
 }
 
 

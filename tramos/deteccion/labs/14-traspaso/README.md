@@ -73,7 +73,7 @@ Busca palabras y números. No lee el resto del texto: eso lo comparás con la so
 - **«SQLite no pudo con la consulta»**: el final del mensaje dice cerca de qué palabra. Los textos van entre comillas simples, `'agente'`, y la consulta entera, entre comillas dobles.
 - **«La nota tiene un título que no conozco»**: los siete títulos van entre corchetes, como en la plantilla.
 - **«falta la línea que lo muestra»**: ese renglón de «se sabe» no cita ninguna. Se escribe como `lecturas.log:25`.
-- **«Si la pusiste de memoria, faltaba»**: la respuesta es correcta y no está en la nota, o está en otra parte. Lo que no se sabe va en «no se sabe»; la acción, quién la hace y la hora, en «próximo paso». Corregila, corré `cerrar` y volvé a comprobar.
+- **«Si la pusiste de memoria, faltaba»**: la respuesta es correcta y no está en la nota, o está en otra parte. Lo que no se sabe va en «no se sabe»; lo que no hay que hacer, y a qué hora pasaría solo, en «no tocar»; la acción, quién la hace y la hora, en «próximo paso». Corregila, corré `cerrar` y volvé a comprobar.
 - **«no coincide con los registros»** y creés que está bien: escribí la respuesta con las palabras de la pregunta, los números en cifras y las horas así: `14:21`.
 
 ## Mantenimiento
