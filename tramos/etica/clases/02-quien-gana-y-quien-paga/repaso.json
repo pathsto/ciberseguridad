@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Persona afectada es alguien a quien un sistema le cambia algo concreto, lo use o no. Caso ficticio. Una lavandería pone un programa que avisa cuándo está lista la ropa. Dora la retira para su vecina, que no sale de su casa. ¿A quién anotás como afectada?",
+      "opciones": [
+        "A Dora, que es quien recibe el aviso",
+        "A la vecina, que es la dueña de la ropa",
+        "A las dos, con lo que le cambia a cada una"
+      ],
+      "correcta": 2,
+      "explicacion": "A las dos. Dora ya no tiene que pasar a preguntar. La vecina no usa el programa y puede tener su ropa antes. Usar el sistema no decide quién está afectado. Hoy vas a usar esa idea para armar una fila por grupo."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «Con el horario nuevo, la mitad de los socios viaja menos tiempo. Por lo tanto, la otra mitad viaja más». ¿Qué le pasa a este argumento?",
+      "opciones": [
+        "La conclusión no se sigue: la otra mitad puede viajar igual que antes",
+        "Está completo: si a una mitad le baja, a la otra le tiene que subir",
+        "La premisa es falsa: un cambio de horario no cambia ningún viaje"
+      ],
+      "correcta": 0,
+      "explicacion": "La conclusión no se sigue. Entre viajar menos y viajar más hay un tercer caso: que no cambie nada. La segunda opción supone que lo que gana uno lo pierde otro, y a veces no es así. Es la prueba de Pensamiento crítico: imaginá un caso en el que la premisa sea cierta y la conclusión, falsa."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Tres cajas pesan 10 kilos cada una y otra pesa 30. ¿Cuánto pesan en promedio? Escribí la cuenta. ¿Por qué no da 20?",
+      "respuesta_modelo": "15 kilos: 10 + 10 + 10 + 30 son 60, y 60 dividido 4 cajas da 15. El 20 sale de promediar 10 y 30, como si hubiera una caja de cada peso.",
+      "explicacion": "Un promedio suma todo y divide por la cantidad de cajas, no por la cantidad de pesos distintos. Hoy vas a hacer lo mismo con grupos de personas: si un grupo es más grande, pesa más en la cuenta."
+    }
+  ]
+}

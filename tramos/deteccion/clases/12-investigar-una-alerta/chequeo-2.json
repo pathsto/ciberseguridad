@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una escuela borraron un acta. Hay tres explicaciones: lo hizo la limpieza automática, que solo toca la carpeta `viejas`; lo hizo una persona de secretaría, desde su computadora; o alguien entró desde afuera con la clave de secretaría. ¿Qué consulta corrés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "A qué hora se borró el acta y cuánto pesaba el archivo",
+        "Cuántas actas borró la cuenta de secretaría en el año",
+        "En qué carpeta estaba y desde qué dirección se borró"
+      ],
+      "correcta": 2,
+      "explicacion": "La carpeta y la dirección: se espera `viejas` y el servidor en el primer caso, la computadora de secretaría en el segundo y una dirección de afuera en el tercero. Tres respuestas distintas. La hora puede ayudar un poco, y el tamaño no cambia con ninguna. Contar lo del año describe la costumbre y no dice nada de esta acta. Antes de correr algo, anotá qué daría en cada caso: si da lo mismo, puede esperar."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una bitácora leés: «14:20, revisé los ingresos de la cuenta y no había nada raro». ¿Qué le falta para que otra persona pueda repetirlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "La consulta, el período y los equipos, y cuántas filas dio",
+        "El nombre de quien la escribió y la firma de otra persona",
+        "La explicación que apoya y cuánto la hace más probable"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta qué se buscó, dónde, entre qué horas y qué salió. «Nada raro» es una opinión: puede querer decir cero filas, o doce que a alguien le parecieron normales. Quién la escribió conviene saberlo, y no permite repetirla. Lo que apoya va en la tabla: la bitácora guarda lo que se hizo, también cuando no sirvió."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Tenés tres explicaciones para unos cambios en una base. Corrés la consulta que mejor las separa, y la respuesta no coincide con ninguna: los cambios salieron de un equipo que nadie había nombrado. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Elijo la que más se acerca, porque alguna de las tres tiene que ser",
+        "Agrego una explicación, anoto cuándo y por qué, y repaso las filas",
+        "Repito la consulta con otro período, hasta que coincida con alguna"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta una explicación. Las tres eran una lista tuya, y nada garantiza que la verdadera esté. Se suma, se anota qué la trajo y se le ponen letras también en las filas anteriores. La primera opción fuerza el resultado. La tercera sigue preguntando hasta oír lo que esperaba, y en la bitácora se vería."
+    }
+  ]
+}

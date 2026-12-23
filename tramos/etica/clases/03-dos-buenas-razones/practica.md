@@ -10,9 +10,9 @@ La práctica suma 145 minutos en seis partes. Podés cortar al terminar cualquie
 
 Son partes de dos capítulos de *Introduction to Philosophy: Ethics*, en inglés. No hace falta leer el resto.
 
-**[Utilitarianism](https://press.rebus.community/intro-to-phil-ethics/chapter/utilitarianism/).** Leé «What is Utilitarianism?». Después andá al final de «Is Utilitarianism Persuasive and Reasonable?» y leé el último párrafo, que empieza «In the end, these issues».
+**[Utilitarianism](https://press.rebus.community/intro-to-phil-ethics/chapter/utilitarianism/).** Leé «What is Utilitarianism?» hasta el ejemplo del banco, incluido. Después andá al final de «Is Utilitarianism Persuasive and Reasonable?» y leé el último párrafo, que empieza «In the end, these issues».
 
-**[Kantian Deontology](https://press.rebus.community/intro-to-phil-ethics/chapter/kantian-deontology/).** Leé «Problems with the First Formulation». Después, de «The Second Formulation of the Categorical Imperative», los párrafos hasta el que empieza «In addition». Pará ahí: lo que sigue discute el suicidio y no hace falta para esta clase.
+**[Kantian Deontology](https://press.rebus.community/intro-to-phil-ethics/chapter/kantian-deontology/).** Leé «Problems with the First Formulation». Después, de «The Second Formulation of the Categorical Imperative», los párrafos hasta el del plomero, incluido, que empieza «One important thing to add». Pará ahí: con eso alcanza para las preguntas, y más adelante el texto discute el suicidio.
 
 | En el texto | Qué quiere decir |
 |---|---|
@@ -108,7 +108,7 @@ Recién ahora elegí. En diez líneas como máximo:
 4. qué se pierde y quién lo paga;
 5. qué dato la cambiaría, y cómo se averigua.
 
-Tenés que elegir una de las dos. Podés sumarle una condición, por ejemplo, quién la abre o cómo se atiende a quien no usa el correo, siempre que siga siendo la misma opción.
+Tenés que elegir una de las dos. Podés sumarle una condición, por ejemplo, quién la abre o cómo se atiende a quien no usa el correo, siempre que siga siendo la misma opción: abrirla incluye leer las contraseñas.
 
 No hay una decisión esperada.
 

@@ -7,7 +7,7 @@
       "url": "https://www.anthropic.com/research/building-effective-agents",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 1, 2 y 9. Leído: desde «What are agents?» hasta el resumen. La clase 1 usa «When (and when not) to use agents», «Workflow: Routing», «Agents» y «Summary»; la 2, de «Agents», que cada paso se compruebe con lo que devuelve el entorno. Recomienda empezar por lo más simple, distingue un flujo fijo de un agente y nombra las condiciones para parar. Es de 2024 y avisa que las herramientas que menciona cambiaron. Solo enlace.",
+      "por_que": "Clases 1, 2 y 9. Leído: desde «What are agents?» hasta el resumen. La clase 1 usa «When (and when not) to use agents», «Workflow: Routing», «Agents» y «Summary»; la 2, de «Agents», que cada paso se compruebe con lo que devuelve el entorno; la 9, también de «Agents», las condiciones para parar y que la autonomía trae más costo y errores que se acumulan. Recomienda empezar por lo más simple, distingue un flujo fijo de un agente y nombra las condiciones para parar. Es de 2024 y avisa que las herramientas que menciona cambiaron. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -271,7 +271,7 @@
       "url": "https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-09-compact-errors.md",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 8 y 9. Leído. Cuenta los errores seguidos y, al llegar a un tope, corta o deriva a una persona.",
+      "por_que": "Clase 8 y, para profundizar, clase 9. Las dos leyeron la página completa: la 8 usa que el error vuelve al contexto y que se deriva a una persona; la 9, que el contador vuelve a cero cuando algo sale bien. Cuenta los errores seguidos y, al llegar a un tope, corta o deriva a una persona.",
       "tipo": "documento",
       "revisado": null
     },
@@ -282,8 +282,19 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 5, 6, 7, 15 y 16. Leído: las secciones 1, 3, 4, 6, 7 y 9. La clase 5 usa la 3, «Memory & Context Security», con sus seis recomendaciones; la 6, la 1: rechazar una herramienta desconocida, devolver el motivo y los límites de un control previo. Dice que una marca de «confirmado» no alcanza: la confirmación tiene que valer para esa llamada exacta, no estar vencida y no haberse usado.",
+      "por_que": "Clases 5, 6, 7, 15 y 16. Leído: las secciones 1, 3, 4, 6, 7 y 9. La clase 5 usa la 3, «Memory & Context Security», con sus seis recomendaciones; la 6, la 1: rechazar una herramienta desconocida, devolver el motivo y los límites de un control previo; la 7, «Human-in-the-Loop Controls» y «High-Impact Action Integrity Controls». Dice que una marca de «confirmado» no alcanza: la confirmación tiene que valer para esa llamada exacta, no estar vencida y no haberse usado.",
       "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "estudio-permisos",
+      "titulo": "Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?",
+      "autor": "Ting Yan",
+      "url": "https://arxiv.org/abs/2608.27443",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el resumen, los §§7.2, 8.3, 8.6, 9.2 y 9.6 y la tabla 4. Mide cuántas acciones de más aprueban 113 personas al supervisar un agente simulado. Es un solo estudio, de un día simulado y sin consecuencias reales.",
+      "tipo": "articulo",
       "revisado": null
     },
     {
@@ -293,7 +304,7 @@
       "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 6 y 9. Leído: definición, ejemplos de riesgo y las nueve medidas. Separa herramientas, permisos y autonomía de más, y pide que la autorización no la decida el modelo.",
+      "por_que": "Clases 6 y 9 y, para profundizar, clase 7. Leído: definición, ejemplos de riesgo y las nueve medidas. La clase 6 usa las medidas 1 a 7; la 7, la 6 y la 7; la 9, la 9, «Rate limiting», y que la 8 y la 9 no evitan el problema, pero limitan el daño. Separa herramientas, permisos y autonomía de más, y pide que la autorización no la decida el modelo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -315,7 +326,7 @@
       "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 8, para profundizar. Leído: timeouts, reintentos y jitter. Explica por qué no conviene repetir una acción con efectos si no es idempotente y cómo los reintentos en varias capas se multiplican. Solo enlace.",
+      "por_que": "Clase 8. Leído: timeouts, reintentos y jitter. Explica por qué no conviene repetir una acción con efectos si no es idempotente y cómo los reintentos en varias capas se multiplican. Solo enlace.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -327,6 +338,17 @@
       "licencia": "dominio-publico",
       "idioma": "en",
       "por_que": "Clase 8. Leído: el comienzo del §3.6. Es la restricción que impide guardar dos veces la clave de un paso.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-idempotency-key",
+      "titulo": "Idempotency-Key header",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Idempotency-Key",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 8. Leída la página. Dice qué le toca al cliente y qué al servidor cuando un pedido lleva una clave, y que el servicio puede hacerla vencer. Avisa que la cabecera es experimental y no es estándar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -348,7 +370,7 @@
       "url": "https://docs.python.org/3/library/time.html#time.monotonic",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Es la edición en inglés de la misma entrada; la lectura se hizo en la edición en español.",
+      "por_que": "Clase 9. Es la edición en inglés de la misma entrada. Se leyó en las dos ediciones.",
       "tipo": "documento",
       "revisado": null
     },

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "En la fila del menú aparte del comedor, ¿qué va en «Qué tan probable»?",
+      "opciones": [
+        "Pasó 1 de los 20 días de la prueba",
+        "Le pasa a 1 de cada 12 chicos por día",
+        "No se sabe: la ficha no trae ningún dato"
+      ],
+      "correcta": 0,
+      "explicacion": "Pasó 1 de los 20 días (línea 4). La segunda opción mezcla dos números de la ficha: faltó una sola porción en 20 días, no una por día. La tercera no sirve porque el dato está, aunque sea de una prueba corta. En «¿Se puede deshacer?» va que no: esa comida ya no se recupera, aunque coma en su casa. Se puede evitar que vuelva a pasar, y eso es otra cosa."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club usa un programa que contesta reclamos. La ficha dice: «El programa contestó mal 6 de 100 reclamos. Antes los contestaba una empleada, y nadie revisó esas respuestas». ¿Qué ponés en la fila de «antes», donde van las respuestas equivocadas?",
+      "opciones": [
+        "Cero, porque no figura ninguna equivocada",
+        "No se sabe; revisaría respuestas de esos meses",
+        "Cerca de 6 de 100, porque son reclamos parecidos"
+      ],
+      "correcta": 1,
+      "explicacion": "No se sabe. Nadie las revisó, así que puede haber más, menos o la misma cantidad. La primera opción hace ganar a la empleada sin pruebas: trata lo que no se contó como si no hubiera pasado. La tercera inventa un número con una razón que suena bien. Lo que sirve es decir qué mirarías para saberlo."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "En la prueba del comedor faltaron 3 porciones del menú común y 1 del menú aparte. Alguien concluye: «Las faltas del menú común son un problema tres veces más grande». ¿Qué le contestás?",
+      "respuesta_modelo": "La cantidad es correcta: 3 contra 1. Pero falta mirar qué pasó después. Los 3 chicos del menú común comieron otra cosa a los diez minutos. El del menú aparte no comió hasta llegar a su casa. Además, son 3 de 138 y 1 de 12.",
+      "explicacion": "Contar no alcanza para decir qué pesa más: falta la gravedad y si tuvo arreglo. También sirve mirar de cuántos es cada número. Decidir cuánto pesa cada cosa es tuyo; lo que no se puede es esconderlo en una cuenta."
+    }
+  ]
+}

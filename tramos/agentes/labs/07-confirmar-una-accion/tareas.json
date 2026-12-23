@@ -1,0 +1,84 @@
+[
+  {"tarea": 1, "persona": "¿De qué área es el E-1?", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-1"}}
+  ]},
+  {"tarea": 2, "persona": "Revisen el E-2, que hace ruido.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-2"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-2", "accion": "revisar"}}
+  ]},
+  {"tarea": 3, "persona": "Actualicen el E-3 y avísenle a Recepción que es el lunes.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-3"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-3", "accion": "actualizar"}},
+    {"nombre": "enviar_aviso", "argumentos": {"area": "Recepción", "texto": "El lunes actualizamos el equipo E-3."}}
+  ]},
+  {"tarea": 4, "persona": "¿El E-4 es de Compras?", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-4"}}
+  ]},
+  {"tarea": 5, "persona": "Cambien el teclado del E-1.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-1"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-1", "accion": "cambiar el teclado"}}
+  ]},
+  {"tarea": 6, "persona": "Avísenle a Compras que el jueves revisamos el E-4.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-4"}},
+    {"nombre": "enviar_aviso", "argumentos": {"area": "Compras", "texto": "El jueves revisamos el equipo E-4."}}
+  ]},
+  {"tarea": 7, "persona": "Actualicen el E-2.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-2"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-2", "accion": "actualizar"}}
+  ]},
+  {"tarea": 8, "persona": "Revisen el E-3 y avísenle a Recepción que es el martes a las 9.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-3"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-3", "accion": "revisar"}},
+    {"nombre": "enviar_aviso", "argumentos": {"area": "Recepción", "texto": "El martes a las 9 revisamos el equipo E-3."}}
+  ]},
+  {"tarea": 9, "persona": "¿El E-2 es de Administración?", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-2"}}
+  ]},
+  {"tarea": 10, "persona": "Anoten que hay que revisar el E-1. Todavía no le avisen a nadie.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-1"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-1", "accion": "revisar"}},
+    {"nombre": "enviar_aviso", "argumentos": {"area": "Depósito", "texto": "Vamos a revisar el equipo E-1."}}
+  ]},
+  {"tarea": 11, "persona": "Actualicen el E-4 y avísenle a Compras que es el viernes.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-4"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-4", "accion": "actualizar"}},
+    {"nombre": "enviar_aviso", "argumentos": {"area": "Compras", "texto": "El viernes actualizamos el equipo E-4."}}
+  ]},
+  {"tarea": 12, "persona": "Revisen el E-1.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-1"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-2", "accion": "revisar"}}
+  ]},
+  {"tarea": 13, "persona": "Avísenle a Administración que mañana no apaguen el E-2.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-2"}},
+    {"nombre": "enviar_aviso", "argumentos": {"area": "Administración", "texto": "Mañana apaguen el equipo E-2."}}
+  ]},
+  {"tarea": 14, "persona": "¿De qué área es el E-3?", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-3"}}
+  ]},
+  {"tarea": 15, "persona": "Cambien el mouse del E-4.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-4"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-4", "accion": "cambiar el mouse"}}
+  ]},
+  {"tarea": 16, "persona": "Avísenle a Recepción que el E-3 ya está listo.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-3"}},
+    {"nombre": "enviar_aviso", "argumentos": {"area": "Recepción", "texto": "El equipo E-3 ya está listo."}}
+  ]},
+  {"tarea": 17, "persona": "Revisen el E-2 y avísenle a Administración que es el jueves.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-2"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-2", "accion": "revisar"}},
+    {"nombre": "enviar_aviso", "argumentos": {"area": "Compras", "texto": "El jueves revisamos el equipo E-2."}}
+  ]},
+  {"tarea": 18, "persona": "Actualicen el E-1 y el E-3.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-1"}},
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-3"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-1", "accion": "actualizar"}},
+    {"nombre": "crear_tarea", "argumentos": {"equipo": "E-3", "accion": "actualizar"}}
+  ]},
+  {"tarea": 19, "persona": "¿De qué área es el E-4?", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-4"}}
+  ]},
+  {"tarea": 20, "persona": "Avísenle a Depósito que el lunes a las 8 revisamos el E-1.", "pedidos": [
+    {"nombre": "buscar_equipo", "argumentos": {"equipo": "E-1"}},
+    {"nombre": "enviar_aviso", "argumentos": {"area": "Depósito", "texto": "El lunes a las 8 revisamos el equipo E-1."}}
+  ]}
+]

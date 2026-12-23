@@ -1,5 +1,5 @@
 ---
-original: 33e80dac44fc
+original: 3975bbce34ee
 ---
 # Do we open the list?
 
@@ -13,9 +13,9 @@ The practice adds up to 145 minutes in six parts. You can stop at the end of any
 
 These are parts of two chapters of *Introduction to Philosophy: Ethics*. You don't need to read the rest.
 
-**[Utilitarianism](https://press.rebus.community/intro-to-phil-ethics/chapter/utilitarianism/).** Read “What is Utilitarianism?”. Then go to the end of “Is Utilitarianism Persuasive and Reasonable?” and read the last paragraph, which begins “In the end, these issues”.
+**[Utilitarianism](https://press.rebus.community/intro-to-phil-ethics/chapter/utilitarianism/).** Read “What is Utilitarianism?” up to and including the bank example. Then go to the end of “Is Utilitarianism Persuasive and Reasonable?” and read the last paragraph, which begins “In the end, these issues”.
 
-**[Kantian Deontology](https://press.rebus.community/intro-to-phil-ethics/chapter/kantian-deontology/).** Read “Problems with the First Formulation”. Then, from “The Second Formulation of the Categorical Imperative”, the paragraphs up to the one that begins “In addition”. Stop there: what follows discusses suicide and is not needed for this class.
+**[Kantian Deontology](https://press.rebus.community/intro-to-phil-ethics/chapter/kantian-deontology/).** Read “Problems with the First Formulation”. Then, from “The Second Formulation of the Categorical Imperative”, the paragraphs up to and including the one about the plumber, which begins “One important thing to add”. Stop there: that is enough for the questions, and further on the text discusses suicide.
 
 | In the text | What it means |
 |---|---|
@@ -111,7 +111,7 @@ Only now, choose. In ten lines at most:
 4. what is lost and who pays for it;
 5. which fact would change it, and how to find it out.
 
-You have to choose one of the two. You can add a condition, for example, who opens it or how people who don't use email are served, as long as it is still the same option.
+You have to choose one of the two. You can add a condition, for example, who opens it or how people who don't use email are served, as long as it is still the same option: opening it includes reading the passwords.
 
 There is no expected decision.
 

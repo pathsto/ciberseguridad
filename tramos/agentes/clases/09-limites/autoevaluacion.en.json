@@ -1,0 +1,55 @@
+{
+  "original": "2c2275ed03e6",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A gym's agent looks up class bookings and sends messages to members. It has a single cap on identical calls, 5, for all tools. A member got the same message five times. Looking up the same booking five times, on the other hand, is normal. Which change tackles the problem without breaking what works?",
+      "opciones": [
+        "Lower the cap to 1 for all tools",
+        "One cap per tool: 1 for sending messages and 5 for looking up",
+        "Lower the cap on turns to 5, so that the run doesn't get to repeat a message"
+      ],
+      "explicacion": "One cap per tool. Reading five times bothers nobody; sending five messages does, and it can't be undone. With 1 for all, normal lookups are cut. Lowering the turns also stops long jobs and doesn't prevent two messages in a row in a short run."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An agent has a cap of 120 seconds, and the program checks it before each call and each action. One run lasted 40 minutes: a single tool was left waiting for another system. What was missing?",
+      "opciones": [
+        "A timeout of its own on that call",
+        "A lower cap on time",
+        "Checking the cap on turns as well"
+      ],
+      "explicacion": "A timeout on that call. The cap is checked between one step and the next, and while the tool waits the program doesn't get to check anything. With 60 seconds instead of 120 the same thing would have happened. The cap on turns doesn't help either: the run was on a single turn. After that timeout, another question remains: whether the action was done or not."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Each run of an agent has a cap of 50 units of cost, and it works. Another program launches the request again each time it ends up cut. In the morning there are 300 cut runs of the same request and 15,000 units spent. Which protection was missing?",
+      "opciones": [
+        "A lower cap on cost in each run, for example 25",
+        "A different state for runs that spend a lot",
+        "A cap that adds up all the runs of the same request"
+      ],
+      "explicacion": "A cap that adds up across runs. Each one respected its own; nobody was counting the total. With 25 units per run, the other program spends half as much and goes on without stopping, and may cut good work. Changing the name of the state stops nothing if whoever relaunches it doesn't look at it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A dashboard says that 98% of an agent's runs ended “completed”. The program sets that state when the model gives a final answer. What does that 98% say?",
+      "opciones": [
+        "That in 98% of the runs the model closed",
+        "That in 98% of the runs what was asked for was done",
+        "That in the remaining 2% nothing was done"
+      ],
+      "explicacion": "That the model closed. The state doesn't look at the database, so a “done” with nothing done counts too. Many may have been fulfilled, but this number doesn't show it. Nor do we know about the 2%: a cut run may have done almost everything. It's what you saw in class 2, now on a dashboard: saying isn't doing."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. A cinema's agent enters the 8 showings for Saturday, all in the same room. For each showing it asks for `sala_libre(\"Sala 1\")` (is the room free?) until the answer is yes, and then `cargar_funcion(hora)` (enter the showing at that time). The room answers yes on the third lookup at the latest. At the end, the model closes. The caps are checked as in the class. Today it has 40 turns and 3 identical calls. On a day when the room always answers yes the first time, how does the run end, and what was done? Work out the lowest cap on turns and the lowest on identical calls that let the worst legitimate day finish. Write the message for whoever asked for today's showings to be entered. Propose a test showing that your change didn't let a stuck run through, and a way of counting that allows a smaller number.",
+      "respuesta_modelo": "Today it ends up cut, because of identical calls: `sala_libre` always has the same arguments. It's run for the first three showings, and the fourth request isn't run. 3 showings were entered and 5 are missing. On the worst day there are 3 lookups per showing: 24 lookups, 8 entries and the closing. The lowest cap on turns is 33, so 40 is enough. The lowest on identical calls is 24. Message: “I entered the showings at (the first three times). These five are missing: (the times). I stopped because I looked up the room 3 times, which is my cap on identical lookups. Ask me only for the missing ones”. Test: a fake model that asks for `sala_libre` without stopping has to end up cut, after 24 lookups; another that goes through the whole worst day has to end completed, with the 8 showings in the database. To use a smaller number: set the count back to zero each time a showing is entered. That way 3 is enough, and a stuck run is cut on the fourth lookup.",
+      "explicacion": "The most common mistake is choosing 3, because “the room answers on the third at the latest”. That's per showing, and the cap counts the whole run. The other is testing only that it now finishes: you also have to show that the stuck one is still cut. Going back to zero has a risk of its own: a run that always enters the same showing would set the count to zero each time. That one is stopped by the cap on identical calls for `cargar_funcion`, if that count isn't cleared, or by the one on turns."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A team gave its agent a cap of 15 turns. In ten runs of a new request, all ten ended up cut because of turns. Someone concludes: “With that request, the model never finishes”. What do you answer?",
+      "opciones": [
+        "That they're right: ten out of ten is clear proof",
+        "That it didn't finish within 15, and to look at what it did",
+        "That the cap is wrong and has to be removed for that request"
+      ],
+      "explicacion": "That all we know is that it didn't finish within 15. It may need 18 or be stuck, and the cap doesn't tell the difference. For that you look at what was done and at the requests: if each run moves on and little is missing, the cap is short; if it repeats the same thing, it isn't. Ten runs repeat the same fact, they don't extend it. Removing the cap answers the question in the worst way: if it was stuck, it goes on spending."
+    }
+  }
+}

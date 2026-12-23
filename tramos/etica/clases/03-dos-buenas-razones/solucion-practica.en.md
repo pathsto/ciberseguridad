@@ -1,5 +1,5 @@
 ---
-original: d83a129aa6e1
+original: 1d37acabe611
 ---
 # One possible solution
 
@@ -32,27 +32,27 @@ There are **three facts and five values**.
 
 - **3 and 5** have no line that confirms them. They are still facts: they can be true or false, and there is something to look at or someone to ask. 5 talks about what people prefer; that the majority should be followed would already be a value.
 - **7** is often read as outcome because it ends in a warning. But it says “even if it is expensive”: what holds it up is the promise.
-- **7** can also push towards “neither by itself”, if you think a general notice to everyone keeps the promise. Write it that way, with that reason.
-- **6** can also be used for not opening it, if you add that 200 people have their password read and the others don't. It counts if you wrote that.
+- **7** can also stay at “neither by itself”: because a general notice to everyone already keeps the promise, because it isn't known whether the file is genuine (3), or because “what is promised is kept” also applies to the promise not to read. It counts if you wrote down why.
+- **6** can also stay at “neither by itself”, if you think the wait can be made up for without opening the list, for example, by taking orders by phone. That 200 people have their password read and the others don't is also a complaint about distribution, but it is a different reason: that one pushes towards not opening it.
 
 **Two of the same kind that push different ways:** 2 and 7, which are duties; or 4 and 8, which look at the outcome. That is why “I go by duties” is not enough to decide this case.
 
 ## 3. The two positions
 
-**Open it.** “There are 200 people whose password may be there for anyone to see, in a file that has already been downloaded 90 times (2 and 4). We promised to warn them (5). A general notice says ‘it may be you’, and last time 10 out of 50 acted on it; with a call it was 40 out of 50 (7). What weighs most is how many end up protected, outside the cooperative too. Something serious is lost: we also promised not to read passwords, and we are going to read 200 without having asked (5 and 6). That is why a single person does it and each member is told that we read it.”
+**Open it.** “There are 200 people whose password may be there for anyone to see, in a file that has already been downloaded 90 times (2 and 4). We promised to warn them (5). A general notice says ‘it may be you’, and last time 10 out of 50 acted on it; with a call it was 40 out of 50 (7). What weighs most is how many end up protected, outside the cooperative too. Something serious is lost: we also promised not to read passwords, and we are going to read 200 without having asked (5 and 6). Nor do we know whether the file is genuine (3). That is why a single person does it and each member is told that we read it.”
 
-**Don't open it.** “We promised that nobody at the cooperative would read a password, and we made no exceptions (5). The file having been downloaded 90 times doesn't give us permission (4). What weighs most is that the password belongs to each member, and we haven't asked any of them (6). We can protect the cooperative's accounts without reading anything: if all 3,000 are cancelled, the ones in the file stop working here. Something serious is lost: with a general notice people change a repeated password less, 10 out of 50 (7), and those who don't use email may wait up to ten days of counter service, because there are 400 of them and 40 are served a day (8).”
+**Don't open it.** “We promised that nobody at the cooperative would read a password, and we made no exceptions (5). The file having been downloaded 90 times doesn't give us permission (4). What weighs most is that the password belongs to each member, and we haven't asked any of them (6). We can protect the cooperative's accounts without reading anything: if all 3,000 are cancelled, the ones in the file stop working here. Something serious is lost: we also promised to warn people (5), and we won't be able to tell each one whether they are on the list. Besides, with a general notice people change a repeated password less, 10 out of 50 (7), and those who don't use email may wait up to ten days of counter service, because there are 400 of them and 40 are served a day (8).”
 
 Both use line 4 and line 7, and neither hides the one that bothers it. The 90 downloads are not 90 people: someone may have downloaded it twice.
 
 ## 4 and 5. Two opposite decisions that pass
 
-**Decision A.** “We open it. The calls worked with 40 out of 50 and the general notice, with 10 out of 50. Both options break or stretch a promise, so looking only at what was promised isn't enough for me. Between the two, a stolen password at someone's bank or email can do them a harm that we can't repair. We don't know how many repeat it, and that is why we call them all. Having it read by one person who then tells them takes something from them, but less. Those 200 members pay for it: we decide for them. I would change if a quick consultation showed that most don't want us to read it.”
+**Decision A.** “We open it. The calls worked with 40 out of 50 and the general notice, with 10 out of 50. Both options break or stretch a promise, so looking only at what was promised isn't enough for me. Between the two, a stolen password at someone's bank or email can do them a harm that we can't repair. We don't know how many repeat it, and that is why we call them all. Having it read by one person who then tells them takes something from them, but less. Those 200 members pay for it: we decide for them. I would change if a quick survey of the members showed that hardly anyone repeats the password on another site.”
 
 - **Covering the conclusion:** the comparison between the two harms is no use to someone who doesn't open it.
-- **With their fact true:** “We don't open it: my reason was to protect them, and they are telling me they don't want it this way”. It changes.
+- **With their fact true:** “We don't open it: if hardly anyone repeats it, calling protects little more than cancelling them all, and that isn't enough to break the promise not to read”. It changes.
 
-**Decision B.** “We don't open it. A notice working better shows that it is useful, not that we have permission. The sheet says ‘nobody’, without exceptions, and people gave us their account on that condition. It is a promise that only we break; the theft was done by someone else. Those who repeat the password and won't act on the general notice pay for it, and so do the 400 who have to go to the counter. Condition: we take those 400 people's orders by phone while they wait. I would change if the sheet said ‘except to warn you about a theft’.”
+**Decision B.** “We don't open it. A notice working better shows that it is useful, not that we have permission. The sheet says ‘nobody’, without exceptions, and people gave us their account on that condition. It is a promise that only we break; the theft was done by someone else. The other promise, to warn people, we only half keep: the notice reaches everyone, but it doesn't tell each person whether they are on the list. Those who repeat the password and won't act on the general notice pay for it, and so do the 400 who have to go to the counter. Condition: we take those 400 people's orders by phone while they wait. I would change if the sheet said ‘except to warn you about a theft’.”
 
 - **Covering the conclusion:** “the sheet says ‘nobody’” and “only we break it” are no use to someone who opens it.
 - **With their fact true:** “We open it: the permission had already been given, and calling works better”. It changes.

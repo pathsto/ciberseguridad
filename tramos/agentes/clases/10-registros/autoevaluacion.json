@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El agente de una radio comunitaria contesta: «Programé el tema 5 y saqué el 3». El registro, igual a una copia que nadie puede cambiar, tiene dos decisiones permitidas. El resultado de `programar` es `{\"lugar\": 5}`, y el de `sacar`, `{\"error\": \"el tema está sonando\"}`. En la lista de la radio están el 5 y el 3. ¿Cómo lo resumís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hizo las dos cosas: las dos decisiones dicen permitido",
+        "Programó el 5; intentó sacar el 3 y no se pudo",
+        "Programó el 5; el programa le rechazó sacar el 3"
+      ],
+      "correcta": 1,
+      "explicacion": "Programó el 5 y no pudo sacar el 3. `permitido` dice que se podía intentar, no que haya salido bien: eso está en el resultado y en la lista. La tercera opción acierta en qué quedó hecho y confunde quién lo frenó. El programa lo permitió; la herramienta contestó con un error. La diferencia importa para arreglarlo: no hay que tocar los permisos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un vivero quiere notar si alguien que usa la computadora del agente borra líneas del registro. Hoy el archivo está ahí, y todos entran con el mismo usuario. ¿Qué agrega algo que esa persona no puede arreglar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Numerar los pasos y escribir el total en la línea de cierre",
+        "Mandar cada línea, al escribirse, a otro equipo donde ese usuario no puede borrar",
+        "Guardar cada noche una copia comprimida en la misma computadora"
+      ],
+      "correcta": 1,
+      "explicacion": "Mandarla a otro equipo donde no pueda borrar. Así hay contra qué comparar. Los números y el total están en el mismo archivo: quien lo edita los puede dejar en orden. La copia de la noche llega tarde y queda al alcance del mismo usuario. Ninguna de las tres anota lo que el programa nunca escribió."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. El programa de un taller de bicicletas revisa cada pedido en dos pasos. Primero mira la forma: `horas` tiene que ser un número. Si está mal, le contesta un error al modelo y no sigue. Si está bien, decide el permiso y ahí escribe la línea `decision`. El modelo pide `alquilar` con `horas: \"dos\"`. ¿Qué queda en el registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una decisión rechazada, con el motivo",
+        "Una decisión permitida sin resultado",
+        "Nada: el pedido se frenó antes de la única anotación"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Es la comprobación de forma de los contratos de herramientas, y en este programa pasa antes de anotar. Si alguien pregunta por qué no salió el alquiler, el registro no lo cuenta. Conviene anotar también ese rechazo, con su motivo. El error más probable es el primero: es lo que el registro tendría que decir, no lo que este programa escribe."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un centro cultural quiere saber, leyendo el registro de su agente, cuántas veces se le avisó a la misma persona en el mes. No quiere que queden anotados nombres ni teléfonos. Cada persona tiene un número interno, y la lista que lo une con el nombre la ven solo dos empleados. ¿Qué anota en cada aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "El número interno de la persona",
+        "El teléfono, sin el nombre",
+        "`[tapado]`, igual que el texto"
+      ],
+      "correcta": 0,
+      "explicacion": "El número interno. Alcanza para contar los avisos de una misma persona, y quien lea solo el registro no sabe quién es. No la vuelve anónima: los dos empleados pueden unirlo con el nombre. El teléfono solo ya señala a alguien. Con todo tapado, los avisos de distintas personas se ven iguales y la pregunta no se puede contestar. Qué tapar depende de para qué se va a leer."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un club de astronomía presta telescopios con un agente. Nora pidió: «Reservame el telescopio chico para el viernes». El mensaje final fue: «Reservé el telescopio chico para el viernes». El registro, igual a una copia que nadie puede cambiar, tiene cuatro líneas: inicio; decisión de `reservar` con `{\"telescopio\": \"grande\", \"dia\": \"viernes\"}`, permitida; resultado `{\"reserva\": 14}`; cierre. En la base hay una reserva nueva, la 14: telescopio grande, viernes. ¿Qué dijo el agente y qué pasó? ¿Quién lo podía notar antes de ejecutar: los permisos, la herramienta o Nora? ¿Qué no dice el registro? ¿Qué hay que hacer hoy, y qué cambiarías en el programa?",
+      "respuesta_modelo": "Dijo que reservó el chico; reservó el grande. Lo muestran el pedido anotado, el resultado y la fila 14. Los permisos no lo frenaron: reservar el grande estaba permitido, y no miraron si era el que Nora pidió. La herramienta tampoco: el telescopio existe y estaba libre. Nora sí, si alguien le hubiera mostrado el pedido antes de ejecutarlo. El registro no dice por qué el modelo pidió el grande. Tampoco trae el pedido de Nora: está guardado con la conversación. Hoy hay que avisarle a Nora y corregir la reserva, con su acuerdo. En el programa, el mensaje a la persona se puede armar con el resultado («Reserva 14: telescopio grande, viernes») en vez de dejar solo la frase del modelo, o mostrarle el pedido antes de reservar.",
+      "explicacion": "El error más común es dar la corrida por buena porque todo coincide a medias: hay una reserva, es del viernes y el registro no tiene huecos. Un registro completo muestra qué se hizo, no que fuera lo pedido. Para eso hay que comparar tres cosas: lo que la persona pidió, lo que el programa ejecutó y lo que el mensaje contó. Acá las dos primeras no coinciden, y la tercera repite el pedido."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. El registro de una cooperativa de fletes muestra, en este orden: `F-1 paso 1`, `F-2 paso 1`, `F-1 paso 2`, `F-2 paso 2`, `F-2 paso 4`, `F-1 paso 3`. Las dos corridas siguen abiertas. Alguien dice que los pasos repetidos muestran que el archivo está mal. ¿Qué hay para mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los pasos repetidos, porque cada número tendría que aparecer una vez",
+        "El orden de las líneas, porque F-1 tendría que terminar antes que F-2",
+        "El paso 3 de F-2, que no está"
+      ],
+      "correcta": 2,
+      "explicacion": "El paso 3 de F-2. Son dos corridas a la vez y cada una lleva su cuenta: primero se separan por `corrida` y después se mira la numeración. F-1 tiene 1, 2 y 3; F-2 tiene 1, 2 y 4. Que falte dice dónde buscar, no por qué falta. Que las líneas estén mezcladas es normal cuando dos corridas escriben en el mismo archivo."
+    }
+  ]
+}

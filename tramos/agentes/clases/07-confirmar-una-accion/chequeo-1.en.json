@@ -1,0 +1,32 @@
+{
+  "original": "77ff22d905b4",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An agent helps whoever manages a cycling club. Which of these actions should wait for a yes?",
+      "opciones": [
+        "Deleting a draft that the program rebuilds exactly and that only the management uses",
+        "Changing the starting time on the club’s web page, which can be corrected in a minute",
+        "Sorting the management’s private notes by date, which can be sorted again"
+      ],
+      "explicacion": "Changing the time. The text can be corrected, and whoever read it in the meantime has already made plans around that time: it reaches other people. The most likely mistake is choosing the first, because it says “deleting”. That draft is rebuilt exactly and nobody else uses it. The third doesn’t reach anyone either and can be undone. You have to look at what ends up different and for whom, not at how the verb sounds."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A photographer’s agent wants to delete 500 photos from a folder only the photographer uses. There’s no other copy. According to the rule in the reading, what does it do?",
+      "opciones": [
+        "Goes ahead: it doesn’t reach anyone else",
+        "Goes ahead: the folder belongs to whoever uses the agent",
+        "Waits: it can’t be undone"
+      ],
+      "explicacion": "It waits. The rule lets it go ahead only if both conditions are met: it can be fully undone **and** it reaches nobody else. Here the first one fails. The most likely mistake is to stop at the second question and think that, if it’s only the photographer’s, there’s no problem: the photographer is the one harmed. With a recycle bin that kept the photos, the answer could be different."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. `publicar_foto` (“publish photo”) was added to an agent. The permissions accept it, but nobody decided whether it has to ask. What should the program do when the model asks for it?",
+      "opciones": [
+        "Ask, until someone classifies it",
+        "Run it, because it already has permission",
+        "Ask the model to say whether it’s risky"
+      ],
+      "explicacion": "Ask. What isn’t listed among the things that go ahead alone waits. The most likely mistake is the second: permission says it can be done, not that it can be done without anyone looking. The third gives the decision back to the model, which is the one being controlled. The oversight costs one extra question, and it’s noticed straight away."
+    }
+  }
+}
