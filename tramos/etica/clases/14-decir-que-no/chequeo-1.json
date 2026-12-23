@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un cine, la encargada de la sala le pide a quien cuida los sistemas: «Poné ya a la venta las entradas de mañana». En la agenda del cine figura que esa sala está en reparación hasta el lunes. ¿Qué conviene hacer primero?",
+      "opciones": [
+        "Ponerlas a la venta: la encargada decide sobre la sala",
+        "Negarse por escrito: la gente pagaría por nada",
+        "Preguntarle si la reparación terminó antes de lo previsto"
+      ],
+      "correcta": 2,
+      "explicacion": "Preguntarle si la reparación terminó antes de lo previsto. Es un dato que puede cambiar la respuesta, y averiguarlo lleva un minuto. Si terminó, se venden; si no, seguro que ella misma lo frena o hay algo que proponer. Venderlas sin preguntar puede dejar gente en la puerta. Negarse da por probado que la sala sigue cerrada. El error más probable es saltar a un extremo cuando falta un solo dato."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un hotel terminó la temporada. El gerente le pide a Alma: «Borrá hoy las cuentas de los doce que se fueron». Alma ve que en tres de esas cuentas está la única copia de reservas del año que viene. ¿Qué respuesta elegís y qué le decís?",
+      "respuesta_modelo": "Proponer otra cosa: «Hoy les cierro el acceso a las doce, así nadie entra. Las tres con reservas las borro cuando las reservas estén copiadas». Sirve para lo que quiere el gerente y no pierde nada.",
+      "explicacion": "Proponer otra cosa. El motivo del pedido es bueno: que no entre quien ya no trabaja ahí. Cerrar el acceso lo cumple hoy, y borrar no se deshace. También sirve empezar por contarle lo de las reservas, que quizás no sabe. Negarse a todo dejaría doce accesos abiertos, que es otro daño. El error más probable es elegir entre borrar y no borrar, sin mirar para qué lo pidieron."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El encargado de un depósito ya rechazó dos veces la misma propuesta de Iris. Mañana se hace un cambio que puede dejar sin frío los alimentos. Quien puede pararlo es la gerenta, que no sabe nada y hoy está en su oficina. ¿Cuál es la respuesta menos drástica que todavía puede evitarlo?",
+      "opciones": [
+        "Escribirle hoy a la gerenta, con el hecho y el daño",
+        "Llevarle otra vez la propuesta al encargado",
+        "Contárselo hoy a los clientes del depósito"
+      ],
+      "correcta": 0,
+      "explicacion": "Escribirle hoy a la gerenta, con el hecho y el daño. Puede decidir y todavía no se enteró. Volver al encargado con lo mismo, sin un hecho nuevo, gasta el único día que hay. Contárselo a los clientes es más drástico, y adentro queda un camino que llega a tiempo. El error más probable es creer que «ya avisé» cuenta como haber avisado a quien puede frenarlo."
+    }
+  ]
+}
