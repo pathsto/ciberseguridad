@@ -1,0 +1,28 @@
+{
+  "original": "0200fe9a94fd",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a plant nursery, Ema was off from 3 to 9 August and suspects that her account, `ema`, was used on the till computer. There’s a log that records each login: account, machine and time. Which of these sentences can be tested with that log?",
+      "opciones": [
+        "Someone learned the password for `ema` and used it on `caja` with bad intentions during the days off",
+        "The account `ema` behaved in a suspicious way on `caja` during the days off",
+        "The account `ema` logged in on `caja` at least once during the days off"
+      ],
+      "explicacion": "The last one: a row with `ema`, `caja` and a time on those days confirms it, and no rows, with the log complete, contradicts it. The first talks about how the password was learned and about an intention, and the log keeps neither. The second sounds like a search, but “suspicious” doesn’t say which row to look at: any would do. The most common mistake is writing the conclusion instead of what you would see."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The hypothesis is: “the account `depósito` changed prices on `caja` between Monday and Friday, outside the hours from 8 to 12, which are its own”. What would you see if it were **not** true?",
+      "opciones": [
+        "No price change on `caja` from Monday to Friday",
+        "No change by `depósito` on `caja` outside 8 to 12",
+        "Some change by `depósito` on `caja` between 8 and 12"
+      ],
+      "explicacion": "No change of its own outside its hours. The first asks for too much: other accounts can change prices, and `depósito` can do so in the morning, without that confirming anything. The third is what happens any day: you can see it whether the hypothesis is true or false, so it doesn’t test it. To know whether an observation is useful, ask yourself whether it would change depending on the hypothesis being true or not."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a radio station, the backup program uses the account `resguardo` and runs every night at 2:00 on the machine `archivo`. Someone says: “I think they’re using `resguardo` for something else”. Write a hypothesis with an actor, an action, a place and a time limit, and the ordinary explanation that would have to be ruled out.",
+      "respuesta_modelo": "“The account `resguardo` logged in on a machine other than `archivo`, or on `archivo` at a time that isn’t the backup’s, between 1 and 14 September, according to the login log”. Ordinary explanation: a backup that failed and someone started again by hand. It’s ruled out by looking at whether there was a failure that night and asking who restarted it.",
+      "explicacion": "Check that your sentence names an account, an action the log can record, a machine and two dates. Choosing only one of the two forms of odd use is fine, if you say so. The ordinary explanation has to be something that really happens on a normal day and that can be ruled out with data. “That it’s nothing” isn’t an explanation: it doesn’t say what to look for."
+    }
+  }
+}
