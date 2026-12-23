@@ -1,0 +1,93 @@
+{
+  "original": "38211067529a",
+  "titulo": "You found a flaw: who to tell and when to publish",
+  "objetivos": [
+    "Write a first report that lets the flaw be repeated on a copy of one’s own and says what wasn’t tested.",
+    "Decide at each event whether to wait, insist, ask for a coordinator, publish a warning or publish everything.",
+    "Compare a fixed deadline with a case-by-case decision and say who each one protects.",
+    "Choose how much detail to publish according to who can do something with it.",
+    "Decide what to do when the flaw turns up, without looking for it, in someone else’s system."
+  ],
+  "saber_antes": [
+    "Separate what’s proved from what’s assumed and recognize when a conclusion doesn’t follow, as in Critical thinking and argumentation.",
+    "Add and subtract days. You don’t need to program.",
+    "Helpful but not required: having compared a request with a written permission, as in class 4 of Introduction to security and threat modeling."
+  ],
+  "entender": [
+    "Why publishing sooner or later protects different people.",
+    "Why two serious teams can publish the same flaw on different dates, and which facts change that decision."
+  ],
+  "construir": {
+    "que": "A timeline of eight events with a decision at each one, compared with a fixed deadline, and the first report of a fictional flaw.",
+    "comprobar": "Cover the notes and follow the steps in your report as if you didn’t know the case: if you have to guess what to enter, what to open or what should appear, something is missing. In the timeline, change the event on day 82 so that there are no signs of use: the fact that decides that row has to be a different one."
+  },
+  "bibliografia": {
+    "incibe-reporte": {
+      "para_que": "In Spanish. What information a report needs and what that organization doesn’t allow, among other things sharing the flaw with third parties. It’s read in the practice."
+    },
+    "incibe-reporte-en": {
+      "para_que": "In English. The same policy, in the organization’s own edition."
+    },
+    "owasp-divulgacion": {
+      "para_que": "In English. The three ways of disclosing, with the problem of each one, and advice for whoever reports."
+    },
+    "cert-decidir": {
+      "para_que": "In English. “Disclosure Decisions”: whether to publish, what, to whom and through which channel."
+    },
+    "cert-problemas": {
+      "para_que": "In English. Cards for when the vendor stops answering or someone is already using the flaw."
+    },
+    "cert-plazos": {
+      "para_que": "In English. Reasons for bringing a publication forward or holding it back, and why it’s best not to hint at a flaw."
+    },
+    "project-zero": {
+      "para_que": "In English. The example of a fixed deadline. The numbers change: read the page on the day you use it."
+    },
+    "first-etica-es": {
+      "para_que": "In Spanish. The duty of coordinated disclosure, in a code written for security teams."
+    },
+    "first-etica": {
+      "para_que": "In English. The same duty, in the original edition."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The door nobody saw (9 min)",
+      "texto": "Fictional case. Renata runs a club’s library. On her computer she installed a copy of the program about 300 libraries use, and she discovered that anyone can see someone else’s phone number and books. Nobody seems to have noticed. Without looking anything up, answer: who does she tell first and what does she say? If three months go by and it isn’t fixed, does she publish it? Who gains and who loses if she does? Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A report that leads to a fix (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What whoever fixes it needs (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "What gets published and in how much detail (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Who it’s useful to (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A fixed deadline or case by case (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Dates and facts (6 min)"
+    },
+    "practica": {
+      "titulo": "The flaw in the receipts (160 min)"
+    },
+    "error": {
+      "titulo": "The school canteens report (20 min)",
+      "pista": "In each statement, separate what someone did from what happened afterwards. And check whether what a source is said to say is what that source says."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your timeline, revised (15 min)"
+    }
+  }
+}

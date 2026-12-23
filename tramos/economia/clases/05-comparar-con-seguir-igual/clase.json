@@ -1,0 +1,139 @@
+{
+  "id": "economia/05",
+  "titulo": "Comparar con seguir igual y buscar qué daría vuelta la decisión",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Calcular un porcentaje y pasar minutos a horas.",
+    "Escribir una fórmula en una hoja de cálculo que use el valor de otra celda. También se puede hacer todo con calculadora.",
+    "Ayudan, pero no hacen falta, dos ideas de este tramo que la clase recuerda: las horas de trabajo cuestan si había otra cosa para hacer con ellas, y lo ya gastado no decide."
+  ],
+  "entender": [
+    "Por qué no hacer nada también tiene un costo, y por qué ese costo es el punto de comparación.",
+    "Por qué una estimación propia suele quedarse corta y con qué dato se corrige.",
+    "Por qué conviene averiguar el dato cuyo rango razonable cruza su valor límite, y no el que más pesa en la cuenta."
+  ],
+  "construir": {
+    "que": "Una hoja que compara seguir igual, automatizar y pedir menos aprobaciones, con el valor límite de cada dato y el que más conviene averiguar antes de decidir.",
+    "comprobar": "Poné cada valor límite en la hoja, sin redondear: tiene que dar doce meses justos o un ahorro de cero. Para saber si la hoja detecta un error, probala antes con 100 pedidos, 6 minutos hoy, 18 horas de construcción, 1 de mantenimiento, 3 minutos de revisión, 10 % de fallas y 12 minutos de corrección. Tiene que dar un ahorro de 2 horas por mes, 9 meses y un saldo de 6 horas."
+  },
+  "objetivos": [
+    "Calcular cuánto cuesta seguir igual y usarlo como punto de comparación.",
+    "Calcular el ahorro neto por mes de un cambio, en cuántos meses se recupera y qué saldo deja.",
+    "Corregir una estimación con lo que pasó en trabajos anteriores.",
+    "Encontrar el valor límite de un dato y comprobarlo en la hoja.",
+    "Elegir qué dato conviene averiguar antes de decidir y justificarlo con su rango."
+  ],
+  "minutos": 255,
+  "bibliografia": [
+    {
+      "ref": "green-book-2026",
+      "grupo": "base",
+      "para_que": "En inglés. «Business as usual», «Optimism bias» y «Sensitivity analysis and switching values»: las tres ideas de la clase. Está escrito para el gasto público británico."
+    },
+    {
+      "ref": "sensibilidad-es",
+      "grupo": "base",
+      "para_que": "En español, «Uno a la vez (OAT)»: por qué conviene mover un dato por vez y qué deja sin mirar."
+    },
+    {
+      "ref": "sensibilidad-en",
+      "grupo": "base",
+      "para_que": "En inglés, «One-at-a-time (OAT)»: la misma explicación."
+    },
+    {
+      "ref": "sre-toil",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cómo reconocer un trabajo repetido que conviene automatizar o dejar de necesitar."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Esperar es gratis (8 min)",
+      "texto": "Caso ficticio. En un centro cultural, reservar las salas a mano lleva 30 horas de trabajo por mes. Un programa las bajaría a 10, con su mantenimiento incluido, y armarlo lleva 100 horas. Una persona dice: «Esperemos. No hacer nada es gratis». Otra contesta: «Se recupera en cinco meses, hagámoslo ya». ¿Qué le dirías a cada una? ¿Qué dato tendría que ser distinto para que cambies de opinión, y cuánto? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Seguir igual también cuesta",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Comparado con qué (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Las cuentas optimistas",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Corregir una estimación (6 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "El dato que da vuelta la decisión",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Límites y rangos (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Trescientos pedidos por mes",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota del archivo (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Rehacé cada número desde la tabla. Fijate si la frase compara con seguir igual o con la otra opción, y durante cuántos meses."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu comparación y el dato que falta (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

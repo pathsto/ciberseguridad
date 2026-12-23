@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En el equipo de una salina nunca se anotó cómo tenía que quedar. Hoy alguien guarda la lista de cuentas que hay, para compararla todos los meses. En agosto se había creado una cuenta sin permiso, y nadie lo sabe. ¿Qué va a mostrar la comparación de enero, si nada más cambia?",
+      "tipo": "opcion",
+      "opciones": [
+        "La cuenta de agosto, porque nadie la autorizó cuando se creó",
+        "La cuenta de agosto, porque es la más nueva",
+        "Ninguna diferencia: esa cuenta ya está en la lista"
+      ],
+      "correcta": 2,
+      "explicacion": "Ninguna diferencia. La lista se copió con la cuenta adentro, y desde entonces es «lo esperado». La comparación no sabe quién autorizó qué: solo mira si dos listas coinciden. El error más probable es el primero, porque le pide al programa algo que nadie le dijo. Para que aparezca, la lista tiene que salir de lo que se decidió: quién trabaja ahí y para qué."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. La decisión de un taller de veletas dice: «El servicio `viento` corre con su propia cuenta y arranca con el equipo. El texto de su descripción es libre». La comparación muestra que cambió la descripción de la unidad. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a la descripción anterior: toda diferencia se repara",
+        "Anotar el cambio: no toca nada de lo decidido",
+        "Dejar de mirar esa unidad, para que no moleste"
+      ],
+      "correcta": 1,
+      "explicacion": "Anotarlo. La decisión dice que ese texto es libre, así que hay una diferencia y ninguna decisión rota. Volver atrás tampoco hace daño, pero «toda diferencia se repara» es falso, y si se aplica siempre nadie puede tocar nada. La tercera es la peor: por una diferencia sin importancia se deja de mirar con qué cuenta corre."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una fila de la línea de base de una fábrica de trineos dice: «Clave de Amparo: revisar que esté bien». ¿Qué le falta para que otra persona, o un programa, pueda comprobarla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cómo tiene que estar, por ejemplo qué huella y con qué límites",
+        "La fecha de la última vez que se revisó, y quién la revisó entonces",
+        "El nombre de quien la va a revisar"
+      ],
+      "correcta": 0,
+      "explicacion": "Cómo tiene que estar. «Bien» no se puede comparar con nada: dos personas pueden mirar la misma clave y contestar distinto. La fecha y el nombre sirven para saber si la revisión se hizo, no qué tenía que dar. Probá tus filas así: si alguien que no conoce el equipo no puede decir igual o distinto, falta el valor esperado."
+    }
+  ]
+}

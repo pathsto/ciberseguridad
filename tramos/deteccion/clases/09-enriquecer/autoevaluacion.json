@@ -1,0 +1,83 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un estudio de grabación estaba previsto: «actualizar el programa de copias en `mezcla`, a cargo de `soporte`, el martes de 10:00 a 11:00». El martes a las 10:25, `soporte` creó una cuenta nueva en `mezcla`. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está explicada: coinciden el equipo, la hora y la cuenta",
+        "Que había un cambio previsto ahí, y no nombra esa acción",
+        "Que no había nada previsto, porque la acción es otra"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda dice todo lo que se sabe. Tres datos coinciden y el cuarto, lo que se hizo, no. Puede que la actualización necesitara una cuenta y nadie lo anotara: se pregunta. La primera cierra con una duda adentro. La tercera borra algo útil para quien siga el caso: que `soporte` estaba trabajando en ese equipo a esa hora."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una editorial une 300 alertas del mes con el inventario, usando `i.equipo = a.equipo AND i.hasta IS NULL`. Salen 300 filas, con 300 id distintos. ¿Qué dueño quedó en cada alerta?",
+      "tipo": "opcion",
+      "opciones": [
+        "El que tenía el equipo a la hora de la alerta",
+        "El primero que figura en el inventario para ese equipo",
+        "El que tiene el equipo hoy, según el inventario"
+      ],
+      "correcta": 2,
+      "explicacion": "El de hoy. `hasta IS NULL` elige la fila vigente y nunca mira la hora de la alerta. Como hay una sola vigente por equipo, no se repite nada y la cuenta cierra. Es un error difícil de ver, porque en los equipos que no cambiaron de dueño el resultado es correcto. Se lo busca comparando el «desde» de la fila elegida con la hora: si es posterior, ese dato todavía no valía."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. De las 40 alertas de una cooperativa, 14 tienen la importancia «sin dato». Para poder ordenarlas, alguien propone reemplazar esos 14 por «media». ¿Qué decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que «media» es razonable, porque queda a mitad de camino",
+        "Que queden a la vista como «sin dato», y se decida así",
+        "Que se saquen de la lista hasta completar el inventario"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se vean. «Media» parece neutral y es otro dato inventado: después nadie va a distinguir las 14 de las que alguien evaluó. Sacarlas esconde más de un tercio de las alertas. Se puede decidir que las «sin dato» se miren antes, o completar primero los equipos que más se repiten. Lo que importa es que quien ordena sepa que ahí falta algo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una consulta arma la lista de lo que hay que mirar con `WHERE importancia <> 'baja'`. En tres alertas, `importancia` es `NULL`, porque el equipo no está en el inventario. ¿Qué pasa con ellas?",
+      "tipo": "opcion",
+      "opciones": [
+        "No aparecen en la lista",
+        "Aparecen, porque `NULL` no es «baja»",
+        "Aparecen al final, después de las otras"
+      ],
+      "correcta": 0,
+      "explicacion": "No aparecen. Comparar `NULL` con «baja» no da verdadero ni falso, y `WHERE` conserva solo lo verdadero, como en la clase 3 de Datos y bases de datos. En la cabeza, «no se sabe» es distinto de «baja», y por eso se espera verlas. Escribir «sin dato» al enriquecer evita justo esto: `'sin dato' <> 'baja'` sí es verdadero."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. A una administradora de edificios le llegó un correo con el enlace `https://pagos.example/ver?cliente=torre-sur-4b`. Quieren saber si es peligroso. ¿Qué conviene hacer primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscar en los registros propios quién más lo recibió y quién lo abrió",
+        "Pegar el enlace completo en un sitio que analiza enlaces y publica el informe",
+        "Abrirlo desde una computadora que no se use para trabajar"
+      ],
+      "correcta": 0,
+      "explicacion": "Empezar por lo que ya está adentro, que además dice si hay alguien a quien ayudar enseguida. El enlace completo trae `torre-sur-4b`, que parece ser un cliente, y el informe quedaría a la vista de otros. Abrirlo, desde cualquier computadora, le avisa a quien lo mandó que alguien lo recibió: ese código puede ser distinto para cada destinatario."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. El 12 de marzo, un museo recibe una lista nueva de direcciones sospechosas y la compara con las alertas de la semana. Coincide una del 9 de marzo. La fila dice: desde el 5 de marzo, vence el 5 de abril, anotada el 11, uso propio. ¿Qué escribís al lado de esa alerta?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Nada vigente», porque el 9 la dirección no estaba en ninguna lista",
+        "«Señalada», y que la fila se anotó el 11",
+        "«Señalada», y que el museo no la vio a tiempo"
+      ],
+      "correcta": 1,
+      "explicacion": "Señalada, con la fecha de anotación. Entre el 5 de marzo y el 5 de abril, según la lista, esa dirección se usaba para algo dañino, y el 9 cae ahí. La primera opción confunde cuándo pasó con cuándo se supo. La tercera reprocha algo que no era posible: el 9 nadie lo había anotado todavía. Por eso la fecha va siempre al lado."
+    },
+    {
+      "id": "final-7",
+      "enunciado": "Caso ficticio. En un laboratorio de fotografía, un asistente de IA enriqueció una alerta y escribió: «El 4 de mayo a las 13:10 UTC, la cuenta `berta` copió 200 fotos de `archivo-1`. El equipo es de Berta, así que copiaba lo suyo. Además, ese día había una copia prevista a esa hora. La dirección de destino, `198.51.100.61`, no está vigente en la lista, o sea que es segura. Prioridad baja». Los papeles dicen: `archivo-1` fue de Saúl hasta el 6 de mayo y es de Berta desde ese día, y su importancia está en blanco. La copia prevista era del 4 de mayo, de 13:00 a 14:00, en `archivo-2`, a cargo de `berta`. La fila de `198.51.100.61` venció el 1 de mayo. Corregí el texto: qué se sostiene, qué no, qué falta averiguar y cómo lo escribirías.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Se sostiene que la cuenta `berta` copió 200 fotos de `archivo-1` el 4 de mayo a las 13:10 UTC, y que en la lista no hay nada vigente para la dirección. No se sostiene que el equipo fuera de Berta: ese día era de Saúl. La copia prevista no la explica, porque era de `archivo-2`. Que la fila haya vencido no hace segura a la dirección. Y «prioridad baja» no sale de ningún papel: la importancia está sin dato. Falta saber si Berta se equivocó de equipo, si Saúl lo sabía y qué es esa dirección. Texto: «El 4 de mayo a las 13:10 UTC, la cuenta `berta` copió 200 fotos de `archivo-1`, que en ese momento era de Saúl, hacia `198.51.100.61`. No había un cambio previsto para ese equipo; sí uno parecido en `archivo-2`, a esa hora y con esa cuenta. La lista tuvo señalada esa dirección hasta el 1 de mayo y hoy no tiene nada vigente. Importancia del equipo: sin dato».",
+      "explicacion": "Son cuatro agregados y los cuatro tranquilizan, por eso el texto cierra tan bien. Cada uno falla de otra manera: el dueño de hoy, el cambio de otro equipo, el vencimiento leído como absolución y un dato que faltaba convertido en «baja». Tu versión puede ser otra. Fijate que no acuse a Berta: los papeles sacan las excusas del texto, no prueban que haya hecho algo malo. Para saberlo, ¿qué registro mirarías primero, y qué te haría cambiar de idea?"
+    }
+  ]
+}

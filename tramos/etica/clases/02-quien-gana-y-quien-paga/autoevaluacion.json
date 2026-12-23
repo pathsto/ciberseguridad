@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una bicicletería arreglaba todo en 3 días. Ahora un programa ordena los arreglos: 45 clientes esperan 2 días y 5 esperan 12. El dueño dice: «Con el cambio, a los clientes les da lo mismo». ¿Qué le contestás?",
+      "opciones": [
+        "Que está mal: ahora el promedio es de 7 días y antes era de 3",
+        "Que el promedio no cambió, pero 45 ganan un día y 5 pierden nueve",
+        "Que está bien: en total, los 50 esperan los mismos días que antes"
+      ],
+      "correcta": 1,
+      "explicacion": "El promedio es el mismo: 45 × 2 + 5 × 12 son 150, y 150 dividido 50 da 3. La primera opción promedia 2 y 12 sin contar clientes. La tercera hace bien la cuenta del total y de ahí salta a que a cada uno le da igual. Un promedio puede quedar quieto mientras todos los grupos cambian."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club compara tres maneras de dar turnos. Con P, los socios esperan 4 días y los vecinos, 10. Con Q, 7 y 6. Con R, 9 y 5. ¿Cuál deja mejor al grupo peor parado?",
+      "opciones": [
+        "P, porque los socios esperan 4",
+        "R, porque los vecinos bajan a 5",
+        "Q, porque los que más esperan, esperan 7"
+      ],
+      "correcta": 2,
+      "explicacion": "Q. El grupo que más espera es: con P, los vecinos, 10; con Q, los socios, 7; con R, los socios, 9. El número más bajo es 7. El error más común es quedarse con R: mira a los vecinos, que eran los peor parados con P, y no se fija en que con R los peor parados son otros."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La ficha de una biblioteca dice: «El programa perdió 2 de 60 pedidos hechos por correo. Los hechos en el mostrador también pasan por el programa, y nadie los revisó». ¿Qué escribís en «Qué tan probable» para el mostrador?",
+      "opciones": [
+        "No se sabe; revisaría una parte de esos pedidos",
+        "2 de 60, porque los ordena el mismo programa",
+        "0 de los revisados, y lo aclaro al lado"
+      ],
+      "correcta": 0,
+      "explicacion": "No se sabe, y se dice cómo averiguarlo. La segunda opción supone que el programa falla igual con los dos, y no hay ningún dato que lo muestre. La tercera parece prudente, pero no se revisó ninguno: 0 de 0 no dice nada, y quien lea rápido se queda con el cero."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un programa anota gente a un taller de cocina y da de baja por error a 3 de cada 200. Quien quedaba afuera perdía el lugar. Desde hoy, lo recupera con un llamado. En la pérdida «lo dan de baja por error», ¿qué celdas de la tabla cambian?",
+      "opciones": [
+        "Qué tan probable es y a cuántas personas les toca",
+        "Qué tan grave es y si se puede deshacer",
+        "Ninguna, hasta que alguien llame y lo recupere"
+      ],
+      "correcta": 1,
+      "explicacion": "La gravedad y si se puede deshacer. El programa se equivoca las mismas veces: 3 de cada 200. Lo que cambió es qué pasa después de cada error. En la práctica fue al revés, un error que dejó de tener arreglo, y se revisan las mismas celdas. Quedaría algo para averiguar: si a quien dan de baja le avisan a tiempo para llamar."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La ficha de un almacén dice: «1. Un programa ordena las entregas. 2. Los clientes del centro las reciben dos horas antes y los de las afueras, una hora después. 3. Nora reparte en bicicleta y ahora hace 12 kilómetros más por día. 4. Nora no usa el programa: recibe una lista impresa». La tabla tiene una fila para el centro y otra para las afueras. ¿Qué le falta?",
+      "opciones": [
+        "Nada: están los dos grupos que reciben entregas",
+        "Una fila para quien programó el orden de entregas",
+        "Una fila para Nora, aunque ella no use el programa"
+      ],
+      "correcta": 2,
+      "explicacion": "Nora. El sistema le cambia algo concreto, 12 kilómetros por día, y no hace falta usarlo para estar afectada. Es una carga que tampoco aparece si solo se mira la espera de los clientes. De quien programó, la ficha no muestra ningún cambio. Antes de comparar opciones, fijate si están todos los que pagan algo."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una cooperativa de luz arregla cortes en 250 casas del pueblo y 50 de la ruta. Horas de espera promedio: hoy, 6 en el pueblo y 10 en la ruta; con el programa R, 3 y 16; con el programa S, 6 y 8. En la prueba, R dio por arreglado un corte de la ruta que seguía, y la casa lo resolvió con un llamado. De hoy, nadie contó esos errores. Calculá los tres promedios, decí cuál es la opción de menor promedio y cuál deja mejor al grupo peor parado. Elegí una de las tres, decí a quién perjudica, nombrá algo que no se sabe y decí si tu elección cambia cuando el teléfono de la ruta deja de funcionar durante los cortes.",
+      "respuesta_modelo": "Hoy: (250 × 6 + 50 × 10) ÷ 300 = 6,7. R: (250 × 3 + 50 × 16) ÷ 300 = 5,2. S: (250 × 6 + 50 × 8) ÷ 300 = 6,3. El menor promedio es el de R y la que deja mejor al grupo peor parado es S: 8 horas, contra 10 y 16. Elijo S: nadie espera más que hoy. Perjudica a las 250 casas del pueblo, que con R esperarían 3 horas menos. No se sabe cuántos cortes se dan hoy por arreglados sin estarlo; revisaría los reclamos repetidos del último mes. Sin teléfono, ese error de R ya no se arregla con un llamado y la casa puede quedar sin luz sin que nadie lo sepa. Mi elección se sostiene, con más razón.",
+      "explicacion": "Las cuentas tienen una sola respuesta y la elección no. Por R: 250 casas esperan la mitad, y pasó 1 error en 50 casas de la ruta. Si la elegís, tenés que decir que la ruta espera 6 horas más que hoy y volver a mirar ese error, que sin teléfono es más grave y más difícil de deshacer. También podés sostener R diciendo por qué lo aceptás. Fijate si escribiste «no se sabe» para hoy, en lugar de cero, y si dijiste a quién perjudicás con cuántas casas y cuántas horas."
+    }
+  ]
+}
