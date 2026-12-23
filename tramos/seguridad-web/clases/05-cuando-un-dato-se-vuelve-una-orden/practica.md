@@ -93,7 +93,7 @@ Si las páginas no abren, contestá con las lecturas y anotá que no lo cotejast
 1. Leé `pruebas/test_modelo.py`. Las tres pruebas de `Buscar` ya están escritas: un apellido común, uno con apóstrofo y el texto que cambia la consulta. `query_string` son los datos que van en la dirección, después del `?`. `numeros` da los números de las reparaciones que muestra la página.
 2. En `pruebas/test_inyeccion.py` escribí cinco:
    - que la lista **se ordene** por `costo`: el orden esperado es 5, 3, 1;
-   - que un orden que no está en el menú se rechace;
+   - que un orden que no está en el menú se rechace, o salga en el orden fijo que elijas (mirá la regla en el punto 4);
    - que un filtro guardado con el texto de la parte 2 no traiga nada. Se guarda con `self.ana.post("/filtros", data={"texto": ...}, follow_redirects=True)`, que sigue hasta la página de resultados;
    - que un **valor** raro del agente no cambie la consulta;
    - que un **campo** que no está en la lista se rechace: `0 OR costo`.
@@ -130,7 +130,7 @@ Cuando Tomás imprime la etiqueta de una reparación, el taller llama a otro pro
 1. En `TITULOS`, dentro de `explorar.py`, agregá estos cuatro: `Pantalla de 6" partida`, `$(touch marca.txt)`, `--copias=99` y `-urgente`. `touch` crea un archivo vacío. El primero lleva comillas dobles: escribilo entre comillas simples.
 2. **Predicción.** Para cada uno: ¿cuántas etiquetas salen, con qué texto y qué archivos quedan en la carpeta? Corrélo.
 3. En `test_inyeccion.py` escribí dos pruebas más: una para `$(touch marca.txt)` y otra para `--copias=99`. En las dos, el título tiene que salir **tal cual** y una sola vez. `self.taller.agregar(titulo)` carga una reparación y devuelve su número; `self.tomas.post(f"/reparaciones/{numero}/etiqueta")` la imprime. `self.taller.etiquetas()` da los renglones impresos y `self.taller.archivos()`, los archivos de la carpeta. Cada renglón es `número | título`. Corré las pruebas y guardá la salida en `antes-programa.txt`.
-4. Arreglá `imprimir` en dos pasos. Primero, sacá el shell: una lista de argumentos y ningún `shell=True`. **Predicción:** ¿cuál de las dos pruebas pasa ahora, y cuál no? Corrélas.
+4. Arreglá `imprimir` en dos pasos. Primero, sacá el shell: una lista de argumentos y ningún `shell=True`. En la lista va `PROGRAMA`, que tiene la ruta completa, y no `"etiquetador.py"`. Dejá las demás opciones de `subprocess.run` como están. **Predicción:** ¿cuál de las dos pruebas pasa ahora, y cuál no? Corrélas.
 5. Agregá lo que falta para la otra. No cambies el título ni el programa de etiquetas.
 6. Corré todas las pruebas, guardá la salida en `despues.txt` y corré `explorar.py` otra vez.
 

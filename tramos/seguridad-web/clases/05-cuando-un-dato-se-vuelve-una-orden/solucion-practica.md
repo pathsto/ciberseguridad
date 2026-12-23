@@ -188,7 +188,7 @@ Tres cosas para mirar:
 
 - **Todavía hay `+` y `f"..."`.** No son la falla. Lo que se pega sale de un diccionario escrito en el programa, y lo que llega solo sirve para elegir.
 - **En el filtro, los `%` van en el valor.** `LIKE '%?%'` no funciona: entre comillas, el `?` es una letra más, y la base se queja porque sobra un valor. Un `%` que venga en el texto guardado sigue queriendo decir «cualquier cosa» dentro de `LIKE`. Puede traer de más entre las reparaciones de Ana y no cambia el resto de la consulta.
-- **El `int` no es el arreglo.** Con el `?` solo, `0' OR '1'='1` ya no trae filas ajenas. Pero la columna guarda números, y SQLite considera a cualquier número menor que un texto: volverían las tres de Ana, como si todas fueran baratas.
+- **El `int` no es el arreglo.** Con el `?` solo, `0' OR '1'='1` ya no trae filas ajenas. Pero la columna guarda números, y SQLite considera a cualquier número menor que un texto: volverían las tres de Ana, como si todas fueran baratas. Por eso la prueba del valor usa `apellido`: con `costo`, el `int` rechaza el texto antes de llegar a la consulta, y la prueba pasa aunque se deshaga el parámetro.
 
 Usar un orden propio, por ejemplo por fecha, cuando llega uno desconocido también está bien. En ese caso, la prueba espera las tres reparaciones de Ana en ese orden.
 

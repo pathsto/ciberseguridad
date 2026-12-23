@@ -26,7 +26,7 @@ Eso es una **inyección** (*injection*): **una parte del dato se lee como parte 
 
 ## Quién lee la orden
 
-Hay inyección cuando un programa le pasa un texto a otro que lo interpreta. Ese otro es el **intérprete**: lee el texto, separa las partes y hace lo que dice.
+Puede haber inyección cuando un programa le pasa un texto a otro que lo interpreta. Ese otro es el **intérprete**: lee el texto, separa las partes y hace lo que dice.
 
 | Intérprete | Qué lee como parte de la orden |
 | --- | --- |
@@ -78,5 +78,7 @@ Y esta es la prueba que cuida una función así, en la búsqueda del taller:
 ```
 
 `self.ana` es un **cliente de prueba**: un objeto que le entrega pedidos a la aplicación dentro del mismo programa, sin abrir un puerto. `numeros` da los números de las reparaciones que aparecen en la página. Con la consulta pegada vuelven cinco y la prueba falla. Con el parámetro no vuelve ninguna, porque nadie se apellida así.
+
+Una prueba es una función cuyo nombre empieza con `test_`. Va adentro de una `class`, que agrupa las pruebas y lo que comparten; `self` es la manera de llegar a eso compartido. `self.assertEqual(a, b)` compara dos valores: si son distintos, la prueba falla y los muestra. `respuesta.status_code` es el código con que contestó la página: 200 si salió bien, 400 si rechazó el pedido y 500 si falló la consulta o el programa de etiquetas.
 
 > **Fuente:** qué es una inyección, y el orden entre interfaz segura, validar y escapar, adaptados de «Introduction» e «Injection Prevention Rules» en [Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: resumen, traducción y ejemplos propios. Los marcadores, de la [guía de sqlite3](https://docs.python.org/es/3/library/sqlite3.html), de Python Software Foundation; solo se enlaza. El caso, las tres preguntas y los programas son propios.

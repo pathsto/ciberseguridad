@@ -1,5 +1,5 @@
 ---
-original: d500b77df86f
+original: 9fb1de23c64f
 ---
 # When data becomes a command
 
@@ -29,7 +29,7 @@ That is an **injection**: **part of the data is read as part of the command**.
 
 ## Who reads the command
 
-There is injection when one program passes a text to another that interprets it. That other one is the **interpreter**: it reads the text, separates the parts and does what it says.
+There can be injection when one program passes a text to another that interprets it. That other one is the **interpreter**: it reads the text, separates the parts and does what it says.
 
 | Interpreter | What it reads as part of the command |
 | --- | --- |
@@ -81,5 +81,7 @@ And this is the test that looks after a function like that one, in the workshop�
 ```
 
 `self.ana` is a **test client**: an object that hands requests to the application inside the same program, without opening a port. `numeros` gives the numbers of the repairs that appear on the page. With the pasted query five come back and the test fails. With the parameter none comes back, because nobody has that surname.
+
+A test is a function whose name starts with `test_`. It goes inside a `class`, which groups the tests and what they share; `self` is the way to reach what is shared. `self.assertEqual(a, b)` compares two values: if they differ, the test fails and shows them. `respuesta.status_code` is the code the page answered with: 200 if it went well, 400 if it rejected the request and 500 if the query or the label program failed.
 
 > **Source:** what an injection is, and the order between a safe interface, validating and escaping, adapted from “Introduction” and “Injection Prevention Rules” in the [Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en). Changes: summary, translation and our own examples. Placeholders, from the [sqlite3 guide](https://docs.python.org/3/library/sqlite3.html), by the Python Software Foundation; link only. The case, the three questions and the programs are our own.

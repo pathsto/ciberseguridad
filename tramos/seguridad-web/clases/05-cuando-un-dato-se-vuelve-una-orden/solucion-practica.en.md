@@ -1,5 +1,5 @@
 ---
-original: 3f5549b3b9fe
+original: 96049b7c9ce1
 ---
 # Solution: five pieces of data that become commands
 
@@ -191,7 +191,7 @@ Three things to look at:
 
 - **There are still `+` and `f"..."`.** They are not the flaw. What is pasted comes from a dictionary written in the program, and what arrives is used only for choosing.
 - **In the filter, the `%` signs go in the value.** `LIKE '%?%'` does not work: between quotes, the `?` is one more letter, and the database complains because there is a value too many. A `%` that comes in the saved text still means “anything” inside `LIKE`. It can bring too many of Ana’s own repairs, and it does not change the rest of the query.
-- **The `int` is not the fix.** With the `?` alone, `0' OR '1'='1` no longer brings anyone else’s rows. But the column holds numbers, and SQLite considers any number smaller than a text: all three of Ana’s would come back, as if they were all cheap.
+- **The `int` is not the fix.** With the `?` alone, `0' OR '1'='1` no longer brings anyone else’s rows. But the column holds numbers, and SQLite considers any number smaller than a text: all three of Ana’s would come back, as if they were all cheap. That is why the test for the value uses `apellido`: with `costo`, the `int` rejects the text before it reaches the query, and the test passes even if the parameter is undone.
 
 Using an order of your own, for example by date, when an unknown one arrives is fine too. In that case, the test expects Ana’s three repairs in that order.
 

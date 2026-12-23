@@ -1,5 +1,5 @@
 ---
-original: dc7945b85b17
+original: be93372dbb83
 ---
 # Five pieces of data that become commands
 
@@ -98,7 +98,7 @@ If the pages do not open, answer with the readings and write down that you did n
 1. Read `pruebas/test_modelo.py`. The three `Buscar` tests are already written: an ordinary surname, one with an apostrophe and the text that changes the query. `query_string` is the data that goes in the address, after the `?`. `numeros` gives the numbers of the repairs the page shows.
 2. In `pruebas/test_inyeccion.py` write five:
    - that the list **is sorted** by `costo`: the expected order is 5, 3, 1;
-   - that an order that is not on the menu is rejected;
+   - that an order that is not on the menu is rejected, or comes out in the fixed order you choose (see the rule in step 4);
    - that a filter saved with the text from part 2 brings nothing. It is saved with `self.ana.post("/filtros", data={"texto": ...}, follow_redirects=True)`, which carries on to the results page;
    - that an odd **value** from the agent does not change the query;
    - that a **field** that is not on the list is rejected: `0 OR costo`.
@@ -135,7 +135,7 @@ When Tomás prints a repair’s label, the workshop calls another program with t
 1. In `TITULOS`, inside `explorar.py`, add these four: `Pantalla de 6" partida`, `$(touch marca.txt)`, `--copias=99` and `-urgente`. `touch` creates an empty file. The first one has double quotes: write it between single quotes.
 2. **Prediction.** For each one: how many labels come out, with what text, and which files are left in the folder? Run it.
 3. In `test_inyeccion.py` write two more tests: one for `$(touch marca.txt)` and another for `--copias=99`. In both, the title has to come out **as it is** and only once. `self.taller.agregar(titulo)` logs a repair and returns its number; `self.tomas.post(f"/reparaciones/{numero}/etiqueta")` prints it. `self.taller.etiquetas()` gives the printed lines and `self.taller.archivos()`, the files in the folder. Each line is `number | title`. Run the tests and save the output in `antes-programa.txt`.
-4. Fix `imprimir` in two steps. First, take out the shell: a list of arguments and no `shell=True`. **Prediction:** which of the two tests passes now, and which does not? Run them.
+4. Fix `imprimir` in two steps. First, take out the shell: a list of arguments and no `shell=True`. The list takes `PROGRAMA`, which holds the full path, and not `"etiquetador.py"`. Leave the other `subprocess.run` options as they are. **Prediction:** which of the two tests passes now, and which does not? Run them.
 5. Add what is missing for the other one. Do not change the title or the label program.
 6. Run all the tests, save the output in `despues.txt` and run `explorar.py` again.
 
