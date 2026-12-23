@@ -7,6 +7,7 @@ import copy
 import importlib
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -171,6 +172,8 @@ def comprobar(tapar, anotar, atender, archivo):
     informar(len(ms) == 3 and numeros and DEMORA * 900 <= ms[0] < 60000 and 0 <= min(ms),
              "atender: ms es lo que tardó la herramienta", c.error)
     crudo = archivo.read_text("utf-8") if archivo.is_file() else ""
+    # Los decimales de ms pueden coincidir por azar con un dato reservado.
+    crudo = re.sub(r'"ms"\s*:\s*[\d.eE+-]+', "", crudo)
     informar(len(c.lineas) == 10 and not any(s in crudo for s in SECRETOS),
              "atender: ningún dato reservado quedó en el registro", c.error)
     informar(c.final == "Listo, Bruna." and len(c.recibido) == 6 and len(c.hecho) == 3

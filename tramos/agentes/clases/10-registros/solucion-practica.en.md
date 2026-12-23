@@ -1,5 +1,5 @@
 ---
-original: 217b047b924b
+original: da87a8ea3449
 ---
 # A reference solution
 
@@ -178,7 +178,7 @@ Estos tres controles no vieron nada raro.
 ```
 
 - **Copy b** looks the same as a run that went off before closing. The sign says that the end is missing, not why.
-- **Copy c** isn't noticed by any of them. A rejection disappeared, and rejections leave no trace in the database.
+- **Copy c** isn't noticed by any of them. A rejection disappeared, and rejections leave no trace in the database. If only the steps had been corrected, the requests would have jumped from 1 to 3: they are also numbers in the same file, and they can also be corrected.
 
 **What to add.** Send each line, as soon as it's written, to a place where neither the program nor whoever runs it can delete or change it. Then compare the two copies. Another valid option is to send there, after each line, how many there are and a fingerprint of the file up to that point: it takes less space and shows that something changed, not what it said. Adding the number of steps to the `cierre` isn't enough: whoever renumbers can also correct that number.
 

@@ -1,5 +1,5 @@
 ---
-original: 5a91da644315
+original: 1d82797103c8
 ---
 # The notes for reading the log
 
@@ -15,7 +15,7 @@ For each statement, decide whether it's correct. For each one you mark as wrong,
 > 4. If tomorrow `buscar_equipo` also returns a `clave` (password) field, its value will come out masked even if nobody touches the list.
 > 5. A missing closing line isn't enough to know whether the run was cut short or someone deleted the end.
 > 6. If the steps of a run go up one by one and the last is a closing line, no line is missing.
-> 7. The text of a notice comes out masked in the log, and the area that receives it reads it in full.
+> 7. The text of a notice comes out masked in the log, and in the notices table it is kept in full.
 > 8. If a new task appears in the database, the log has the line that created it.
 > 9. Two runs with different values in `prompt` used different instructions.
 

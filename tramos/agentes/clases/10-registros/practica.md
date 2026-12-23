@@ -137,8 +137,8 @@ Para este caso, tomá como ciertas tres cosas: las tablas se copiaron justo ante
 | --- | --- |
 | a | Se borró la línea del pedido rechazado |
 | b | Se borró la última línea |
-| c | Como la a, y además se numeraron de nuevo los pasos |
-| d | Se borraron las dos líneas del aviso y se numeraron de nuevo los pasos |
+| c | Como la a, y además se numeraron de nuevo los pasos y los pedidos |
+| d | Se borraron las dos líneas del aviso y se numeraron de nuevo los pasos y los pedidos |
 
 1. `revisar.py` mira tres cosas: la numeración, el cierre y que cada acción permitida tenga su resultado. Antes de correr nada, completá esta tabla con «lo nota» o «no lo nota»:
 

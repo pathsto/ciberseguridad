@@ -1,5 +1,5 @@
 ---
-original: 05c42f56905a
+original: 1784ef491c61
 ---
 # One line per fact
 
@@ -25,11 +25,13 @@ The program writes **one line for each fact** in a file. Each line is a JSON, a 
  "permitido": true, "motivo": "está en la tabla y es de la tarea"}
 ```
 
+The `motivo` says: “it's in the table and belongs to the task”.
+
 The guide by OWASP, an organization that publishes security recommendations, asks for each entry to say when, where, who and what. Here:
 
 | Question | Fields | What it's for |
 | --- | --- | --- |
-| When | `hora` (time), `corrida` (run), `paso` (step) | `corrida` brings together the lines of one task, even with others in between. `paso` puts them in order |
+| When | `hora` (time), `corrida` (run), `paso` (step) | `corrida` brings together the lines of one task, even with others in between. `paso` puts them in order. `hora` is in UTC, the world's reference time: it may not match your clock |
 | Who | `modelo`, `prompt` | Which version it was. The prompt is the text of instructions the model receives. Tomorrow both may change |
 | What | `hecho` (fact), `pedido` (request), `herramienta` (tool), `argumentos`, `permitido` (allowed), `motivo` (reason) | What was requested, what was decided and why |
 | Where | It's missing | There is a single program on a single computer. With several, you would have to record which one |

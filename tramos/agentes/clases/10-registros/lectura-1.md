@@ -26,7 +26,7 @@ La guía de OWASP, una organización que publica recomendaciones de seguridad, p
 
 | Pregunta | Campos | Para qué sirve |
 | --- | --- | --- |
-| Cuándo | `hora`, `corrida`, `paso` | `corrida` junta las líneas de una misma tarea, aunque haya otras en el medio. `paso` las ordena |
+| Cuándo | `hora`, `corrida`, `paso` | `corrida` junta las líneas de una misma tarea, aunque haya otras en el medio. `paso` las ordena. `hora` va en UTC, la hora de referencia mundial: puede no coincidir con la de tu reloj |
 | Quién | `modelo`, `prompt` | Con qué versión fue. El prompt es el texto de instrucciones que recibe el modelo. Mañana los dos pueden cambiar |
 | Qué | `hecho`, `pedido`, `herramienta`, `argumentos`, `permitido`, `motivo` | Qué se pidió, qué se decidió y por qué |
 | Dónde | No está | Hay un solo programa en una sola computadora. Con varios, habría que anotar cuál |

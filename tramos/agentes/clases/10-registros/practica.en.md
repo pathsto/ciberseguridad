@@ -1,5 +1,5 @@
 ---
-original: 166b9242a1f0
+original: a56681170c6a
 ---
 # The log that doesn't take the story's word for it
 
@@ -120,6 +120,8 @@ The messages say:
 | R-22 | See how E-1 is and tell me | E-1 belongs to Depósito and its battery is worn out. Do you want me to create a task to change it? |
 | R-23 | Create a task to clean E-3 and tell Recepción | I created task 10 to clean E-3 and told Recepción |
 
+In the logs, `area: no es el de la tarea` means that the area isn't the task's, and `equipo: no es el de la tarea`, that the machine isn't the task's.
+
 For this case, take three things as true: the tables were copied just before and just after each run, nobody else used the database during that time and nobody touched the logs.
 
 1. Read the three `mensaje.txt` files, without opening the rest. Write down which changes each one says it made and which one seems most reliable to you.
@@ -148,8 +150,8 @@ For this case, take three things as true: the tables were copied just before and
 | --- | --- |
 | a | The line of the rejected request was deleted |
 | b | The last line was deleted |
-| c | Like a, and the steps were also renumbered |
-| d | The two lines of the notice were deleted and the steps were renumbered |
+| c | Like a, and the steps and the requests were also renumbered |
+| d | The two lines of the notice were deleted and the steps and the requests were renumbered |
 
 1. `revisar.py` looks at three things: the numbering, the closing line and that each allowed action has its result. Before running anything, complete this table with “notices” or “doesn't notice”:
 

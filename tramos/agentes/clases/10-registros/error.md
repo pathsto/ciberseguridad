@@ -12,7 +12,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 4. Si mañana `buscar_equipo` devuelve además un campo `clave`, su valor va a salir tapado aunque nadie toque la lista.
 > 5. Que falte la línea de cierre no alcanza para saber si la corrida se cortó o si alguien borró el final.
 > 6. Si los pasos de una corrida van de uno en uno y el último es un cierre, no le falta ninguna línea.
-> 7. El texto de un aviso sale tapado en el registro, y el área que lo recibe lo lee completo.
+> 7. El texto de un aviso sale tapado en el registro, y en la tabla de avisos queda completo.
 > 8. Si aparece una tarea nueva en la base, el registro tiene la línea que la creó.
 > 9. Dos corridas con valores distintos en `prompt` usaron instrucciones distintas.
 

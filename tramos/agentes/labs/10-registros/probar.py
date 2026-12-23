@@ -150,6 +150,8 @@ def probar(sufijo, base):
                f"{sufijo} guardada {guardado.parent.name}/{guardado.name} {texto}")
     correr(carpeta, "tocar.py")
     exigir("".join(correr(carpeta, "revisar.py", f"copia-{c}.jsonl") for c in "abcd") == revisado, f"{sufijo} copias")
+    pedidos = re.findall(r'"pedido": "(\d)"', (carpeta / "copia-c.jsonl").read_text("utf-8"))
+    exigir(pedidos == ["1", "1", "2", "2", "3", "3"], f"{sufijo} la copia c no tiene saltos en los pedidos")
     return versiones[4]
 
 
@@ -183,6 +185,8 @@ def variantes(completo, base):
                                    '    return {n: (v if n in SE_ANOTAN else "[tapado]") for n, v in datos.items()}\n'), agente),
         "ms sin redondear": (registro, reemplazar(agente, "ms = round((time.monotonic() - antes) * 1000, 1)",
                                                   "ms = (time.monotonic() - antes) * 1000")),
+        "ms con las cifras de un dato reservado": (registro, reemplazar(agente, "ms = round((time.monotonic() - antes) * 1000, 1)",
+                                                   "ms = int((time.monotonic() - antes) * 1000) + 0.19082")),
         "ms entero": (registro, reemplazar(agente, "* 1000, 1)", "* 1000)")),
     }
     copia = 'copia[nombre] = "[tapado]"'

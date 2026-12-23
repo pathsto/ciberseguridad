@@ -175,7 +175,7 @@ Estos tres controles no vieron nada raro.
 ```
 
 - **La copia b** se ve igual que una corrida que se apagó antes de cerrar. La señal dice que falta el final, no por qué.
-- **La copia c** no la nota ninguno. Desapareció un rechazo, que no deja rastro en la base.
+- **La copia c** no la nota ninguno. Desapareció un rechazo, que no deja rastro en la base. Si solo se hubieran corregido los pasos, los pedidos habrían saltado del 1 al 3: también son números del mismo archivo, y también se pueden corregir.
 
 **Qué agregar.** Mandar cada línea, apenas se escribe, a un lugar donde ni el programa ni quien lo maneja puedan borrar ni cambiar. Después se comparan las dos copias. Otra opción válida es mandar ahí, después de cada línea, cuántas van y una huella del archivo hasta ese punto: ocupa menos y muestra que algo cambió, no qué decía. Sumar la cantidad de pasos en el `cierre` no alcanza: quien numera de nuevo también puede corregir ese número.
 
