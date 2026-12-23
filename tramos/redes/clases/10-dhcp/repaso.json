@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Dos computadoras de la misma red, `norte` y `sur`, quieren llegar a `203.0.113.9`. En `norte`, el error de red inalcanzable aparece en el acto. En `sur`, el error aparece varios segundos después, y una captura muestra que preguntó por ARP por `10.6.0.77` y nadie contestó. ¿Qué diferencia hay entre sus tablas de rutas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguna: el error depende de lo ocupada que esté la red en ese momento",
+        "`norte` no tiene una fila para ese destino; `sur` tiene una, hacia un vecino que no aparece",
+        "`sur` no tiene una fila para ese destino, y por eso pregunta en su red quién la tiene"
+      ],
+      "correcta": 1,
+      "explicacion": "A `norte` le falta la fila, y por eso el error es inmediato: no hay a quién darle el paquete. `sur` sí tiene una, que le dice que se lo dé a `10.6.0.77`. Para eso necesita su dirección física, pregunta por ARP y nadie contesta. Es la regla de la clase 4 de este tramo: tener una fila no prueba que sirva. La tercera opción cruza los dos casos: sin fila no se pregunta nada. Hoy vas a ver de dónde puede salir esa fila cuando nadie la escribió a mano."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un taller, cinco computadoras y un router están conectados a un switch. Del otro lado del router hay otra red con tres equipos. Una computadora manda una trama a `ff:ff:ff:ff:ff:ff`. ¿A cuántos equipos les llega?",
+      "tipo": "opcion",
+      "opciones": [
+        "A ocho: las otras cuatro computadoras, el router y los tres equipos de la otra red",
+        "A uno: el switch la guarda y se la entrega al router, que decide a quién va",
+        "A cinco: las otras cuatro computadoras y el router, que no la pasa a la otra red"
+      ],
+      "correcta": 2,
+      "explicacion": "A cinco. Como en la clase 3 de este tramo, el switch manda un broadcast por todos los puertos menos el de entrada. El router la recibe, porque es un equipo más de esa red, y ahí termina: una trama no cruza de una red a otra. La primera opción imagina que «todos» son todos los equipos que existen. La segunda le da al switch un criterio que no tiene. Hoy un equipo va a usar esto para pedir ayuda sin saber a quién."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa manda un pedido por UDP a un servidor de su red y, pasados unos segundos, no recibió nada. ¿Qué puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no le llegó una respuesta, sin saber en qué punto se cortó",
+        "Que el pedido no llegó: si hubiera llegado, UDP le habría confirmado la entrega",
+        "Que el servidor está apagado: un servidor encendido siempre contesta algo"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que no recibió nada en ese plazo. Como en la clase 7 de este tramo, UDP no confirma la entrega, así que el silencio es el mismo en todos los casos. La segunda opción le pide a UDP algo que no promete. La tercera olvida que un servidor puede recibir un pedido y decidir no contestarlo. Hoy vas a encontrar un caso así: un servidor encendido, que recibe el pedido y no tiene nada para ofrecer."
+    }
+  ]
+}

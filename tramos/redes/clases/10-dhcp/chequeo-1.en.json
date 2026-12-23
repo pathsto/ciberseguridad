@@ -1,0 +1,32 @@
+{
+  "original": "2d1fbe314a97",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. `caja` (the till) and `recepcion` are on the same switch. On `caja`, everything that arrives is captured while `recepcion` asks for its configuration. You see a DISCOVER and a REQUEST, and no reply. What can you state?",
+      "opciones": [
+        "That no server answered: if there had been an OFFER, the capture would show it",
+        "That some server made an offer, even though it wasn’t seen from `caja`",
+        "That `recepcion` already has its address, because it got as far as the third message"
+      ],
+      "explicacion": "There was an offer. The REQUEST that follows the DISCOVER shows it: the client is requesting an address someone offered it. The reply was for `recepcion`, and the switch delivered it only there. The most likely mistake is the first option: taking “I don’t see it from here” for “it didn’t happen.” The third gets ahead of itself: the ACK is missing, and you wouldn’t see it from `caja` either. To find out, you have to capture on `recepcion` or read the server’s log."
+    },
+    "c1-2": {
+      "enunciado": "A client receives an OFFER with the address `10.40.0.114`. Can it start using it now, without sending anything else?",
+      "opciones": [
+        "No: it’s an offer. It has to request it and wait for the server to confirm it",
+        "Yes: the server has already set it aside, and the other two messages are a notice",
+        "Yes, if it uses it only inside its network, because the ACK enables the way out"
+      ],
+      "explicacion": "No. The server isn’t obliged to hold an address it only offered: it may end up on another machine. The client requests it with the REQUEST and it’s the client’s with the ACK. The second option confuses offering with delivering. The third invents two permissions: the ACK confirms the address and the other settings, it doesn’t “enable” the way out. Two machines with the same address are already a problem inside the network."
+    },
+    "c1-3": {
+      "enunciado": "Two DHCP servers answer the same client, each with its own OFFER. The client chooses one. How does the other find out it wasn’t chosen?",
+      "opciones": [
+        "It doesn’t: its address stays taken until the time it offered runs out",
+        "The chosen server tells it, by sending it a copy of the ACK",
+        "From the REQUEST, which goes to everyone and says which server was chosen"
+      ],
+      "explicacion": "From the REQUEST. It goes to `255.255.255.255`, so both receive it, and it names the chosen one. If it went only to the chosen one, the other wouldn’t know whether the client accepted, changed its mind or was turned off. The first option describes what could happen without that notice, and exaggerates: an offer doesn’t take up the address for the whole lease. The second gives a server a job it doesn’t have: nothing forces them to know about each other."
+    }
+  }
+}

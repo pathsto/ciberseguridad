@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una cooperativa, la red es `10.9.1.0/24`, el router es `10.9.1.1` y los nombres los contesta `10.9.1.7`. Una computadora recibió `10.9.1.60/24`, router `10.9.1.1` y DNS `10.9.1.70`. ¿Qué va a notar quien la usa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no llega a nada fuera de la cooperativa, ni por nombre ni por número",
+        "Que fallan los nombres, y que por número llega adentro y afuera",
+        "Que no imprime en la red local, porque el servidor de nombres también está ahí"
+      ],
+      "correcta": 1,
+      "explicacion": "Fallan los nombres. La dirección, la máscara y el router coinciden con la red, así que por número llega a todos lados. El DNS dice `.70` donde va `.7`. La primera opción es lo que suele decir quien atiende, porque casi todo se abre por nombre, pero se descarta con una prueba por número. La tercera mezcla dos cosas: que el servidor sea un vecino no hace que los demás vecinos dependan de él. Si la impresora está configurada por nombre, sí puede fallar, y otra vez es por el nombre."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Se abre un piso nuevo en una escuela, con su propia red detrás de un router. El servidor DHCP está en la red de la planta baja y ya tiene cargado un rango para el piso nuevo. En la planta baja todo anda. En el piso nuevo, ninguna computadora recibe dirección, y en el registro del servidor no aparece ningún pedido de ahí. ¿Qué falta más probablemente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un equipo del piso nuevo que le reenvíe los pedidos al servidor",
+        "Un rango con más direcciones: si todas están prestadas, el servidor se queda callado",
+        "La ruta por defecto en las computadoras del piso nuevo, para que su pedido salga de esa red"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta el *relay agent*. El DISCOVER va a todos los de su red y no la cruza. Alguien de ese lado, casi siempre el mismo router, tiene que recibirlo y mandárselo al servidor. La segunda opción es una causa posible de silencio, pero ahí el pedido estaría en el registro, y no está. La tercera pide algo imposible: la ruta por defecto es parte de lo que las computadoras todavía no recibieron. Además, un pedido a `255.255.255.255` no se manda por ella."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. El servidor DHCP de un club presta por 12 horas. `cantina` recibió su dirección a las 07:00. El servidor se rompió a las 12:00 y volvió a andar a las 13:30, con los mismos datos. A las 13:15, ¿cómo está `cantina`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sin dirección, porque pidió renovar a las 13:00 y no le contestaron",
+        "Con su dirección, y sin haber intentado hablar todavía con el servidor",
+        "Con su dirección, después de un pedido sin respuesta, y va a insistir"
+      ],
+      "correcta": 2,
+      "explicacion": "T1 es a las 13:00, la mitad de 12 horas. Pidió, el servidor estaba roto y no hubo respuesta. La dirección vence a las 19:00, así que la sigue usando e insiste. Cuando el servidor vuelve, alguno de esos intentos renueva y nadie notó nada. La primera opción toma el primer silencio como vencimiento. La segunda acierta en el resultado y se equivoca en la cuenta: a las 13:15 ya pasó T1."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un museo, `sala` recibió por DHCP su dirección, `10.3.1.44/24`, con la máscara, el router y el DNS correctos. Llega a todos los equipos de otras redes, menos a uno: `deposito`, `10.3.2.15`, que tiene su configuración puesta a mano. Una captura en `deposito` muestra que los pedidos de `sala` entran y que no sale ninguna respuesta. `deposito` contesta a los equipos de su propia red. No hay filtros. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El router que tiene puesto `deposito`: puede no tener a quién darle la respuesta",
+        "El router que le entregó DHCP a `sala`: puede no saber llegar a `10.3.2.15`",
+        "El préstamo de `sala`: puede haber vencido, y `deposito` ya no le contesta"
+      ],
+      "correcta": 0,
+      "explicacion": "La vuelta. Los pedidos llegan a `deposito`, así que la ida anda entera, y con ella el router de `sala`. Lo que no sale es la respuesta. `deposito` contesta a sus vecinos sin router; para `10.3.1.44` lo necesita. Como en la clase 4 de este tramo, la vuelta se decide aparte, con la tabla del otro extremo. La segunda opción sigue el tema de esta clase y no la evidencia. La tercera no cuadra: con el préstamo vencido `sala` tendría que dejar de usar esa dirección, y no llegaría a los demás equipos."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una hostería, la red es `192.168.72.0/24`, el router es `192.168.72.1` y el servidor `192.168.72.3` reparte direcciones por 24 horas y contesta los nombres. No reenvía paquetes. El rango va de `192.168.72.20` a `192.168.72.49`. A las 10:00 alguien vio que el servidor entregaba como router `192.168.72.3` y lo corrigió. Son las 10:30. `recepcion`, conectada a las 06:00, tiene `192.168.72.20`, imprime y no llega a ningún sitio de afuera. `cocina`, que se encendió a las 10:20, tiene `169.254.9.31` y no llega a nada. Ayer se fueron veinticinco huéspedes, que habían conectado sus teléfonos a la tarde. En el registro del servidor aparecen los pedidos de `cocina`, sin respuesta. Quien atiende dice: «el cambio de las 10:00 rompió todo, volvamos atrás». Explicá qué le pasa a cada equipo, qué evidencia lo sostiene, qué harías y en qué orden, y qué observación te haría cambiar de idea.",
+      "respuesta_modelo": "Son dos fallas distintas. `recepcion` tiene una dirección de la red e imprime, así que recibió su configuración, a las 06:00, cuando el servidor todavía entregaba `192.168.72.3` como router. Ese equipo no reenvía, y por eso no sale. El cambio de las 10:00 está bien y todavía no le llegó. La hago volver a pedir su configuración y espero que muestre el router `192.168.72.1` y llegue afuera por número. Si nadie la toca, lo recibiría al renovar, a las 18:00. `cocina` no recibió nada: `169.254.9.31` se la puso sola. El servidor recibe su pedido y no contesta, así que no es el cable ni que esté apagado. El rango tiene 30 direcciones y los teléfonos de ayer pueden tener ocupadas 25 hasta que se cumplan sus 24 horas. Miro la lista de direcciones prestadas para confirmarlo. Si no queda ninguna libre, amplío el rango con direcciones que no use nadie. Acortar el préstamo ayuda para adelante, no libera las que ya se prestaron. Volver atrás haría que los próximos equipos reciban el router malo. Me haría cambiar de idea que `recepcion` siga sin salir con el router correcto, o que en la lista haya direcciones libres mientras el servidor sigue sin contestarle a `cocina`.",
+      "explicacion": "Lo que engaña es la hora: el cambio fue a las 10:00 y a las 10:30 hay dos equipos sin red. Pero `recepcion` ya venía mal, y lo de `cocina` no tiene que ver con el router. Que el rango esté lleno es una sospecha hasta mirar la lista: los datos dicen que hubo 25 teléfonos, no cuántas direcciones quedan. El error más común es buscar una sola causa. El otro es dar por fallido el arreglo porque `recepcion` sigue igual. Una respuesta que proponga reiniciar el servidor tiene que decir qué espera que cambie: si la lista está guardada, los préstamos siguen ahí."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En una captura hecha en `archivo`, que se acaba de encender, se ve esto, en orden: un DISCOVER, un OFFER con `192.168.40.33`, y después un REQUEST que se repite varias veces. No hay nada más. ¿Qué conclusión se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no hay ningún servidor DHCP en la red, porque el intercambio nunca terminó",
+        "Que `archivo` ya puede usar `192.168.40.33`, y lo que falta es solo un aviso",
+        "Que un servidor contestó el DISCOVER y a `archivo` no le llega el ACK"
+      ],
+      "correcta": 2,
+      "explicacion": "El OFFER prueba que un servidor oyó el pedido y que una respuesta suya llega a `archivo`. Lo que falta es el ACK. No se sabe si el servidor no recibió el REQUEST, si no quiso confirmar o si se cortó en el medio: sigue su registro. La primera opción pasa por alto el OFFER. La segunda usa una dirección que nadie confirmó, y que el servidor puede darle a otro. La captura se hizo en el propio cliente, así que acá no vale la excusa de que la respuesta fue para otro equipo."
+    }
+  ]
+}

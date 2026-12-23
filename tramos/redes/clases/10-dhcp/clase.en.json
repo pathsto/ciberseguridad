@@ -1,0 +1,98 @@
+{
+  "original": "421a858cd44a",
+  "titulo": "How a machine receives its configuration: DHCP",
+  "objetivos": [
+    "Follow the four DHCP messages and explain who sends them, to which address and when the delivered address can be used.",
+    "Read the address, the mask, the router, the DNS servers and the duration in the bytes of an ACK.",
+    "Tell a machine that received nothing from one that received a wrong setting, and point out which setting it is.",
+    "Predict when a server outage or a correction will show, depending on where each machine is in its lease."
+  ],
+  "saber_antes": [
+    "Explain what a network namespace separates, as in class 10 of Computer architecture and operating systems.",
+    "Read a log and write down a change with its check, as in class 13 of Architecture.",
+    "Read a number in hexadecimal and a Bash script before running it. What you need about prefixes, routes and broadcast is recalled in the readings."
+  ],
+  "entender": [
+    "Why a machine can have an address and no way out, and which setting causes it.",
+    "Why the fact that the other computers work doesn’t prove the DHCP server is fine, nor that a fix with no effect yet is wrong."
+  ],
+  "construir": {
+    "que": "The diagnosis of a small network with three machines that fail for different reasons, with each setting read from the message that delivered it, the changes in order and the server’s configuration repaired.",
+    "comprobar": "Write the verdict before running the program. If you found a single cause for all three, or you expect a change on the server to show right away on a machine that was already connected, there’s a mistake: compare what each one received and at what time."
+  },
+  "bibliografia": {
+    "dhcp-rfc": {
+      "para_que": "In English. §3.1 for the four messages, §4.3.1 for what each reply has to carry and §4.4.5 for the renewal. It’s the reading for part 1."
+    },
+    "dhcp-opciones-rfc": {
+      "para_que": "In English. The code and the format of each option: mask, router, DNS, duration and server."
+    },
+    "sa-ip": {
+      "para_que": "In English. §3.3.7, what DHCP is for and what a *relay agent* does when the server is on another network."
+    },
+    "link-local-ipv4-rfc": {
+      "para_que": "In English. What a `169.254.x.x` address is and why no router forwards it."
+    },
+    "dhcp-switch-rfc": {
+      "para_que": "In English. §4.2.2, for how a switch accepts DHCP replies only from authorized ports."
+    },
+    "man-rutas": {
+      "para_que": "In English. Which error a program gets when there is no route."
+    },
+    "man-dnsmasq": {
+      "para_que": "In English. `--dhcp-range` and `--dhcp-option`: what the lab’s server delivers, and which router it delivers if no one writes one."
+    },
+    "man-dhcpcd": {
+      "para_que": "In English. The lab’s client: what it configures, which files it touches and what it does if it can’t get an address."
+    },
+    "man-netns": {
+      "para_que": "In English. How a network namespace with a name is created and deleted, for the lab."
+    },
+    "debian-dhcp-es": {
+      "para_que": "In Spanish. The configuration of another server, `isc-dhcp-server`: find where the router, the DNS, the range and the duration are written."
+    },
+    "debian-dhcp-en": {
+      "para_que": "In English. The same section."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It prints, so the network works” (10 min)",
+      "texto": "Fictional case. A veterinary clinic has a brand-new laptop. Someone plugs it into the network and, without anyone configuring it, within a few seconds it prints on the clinic’s printer. But it can’t open the appointments system, which is in another network, or any outside site. The other computers work. Someone says: “it prints, so the laptop’s network works; the problem is the appointments system.” What does it prove that it prints, and what doesn’t it? If no one configured it, where did it get its settings and which ones may it have received wrong? What would you look at first and why? Answer without looking anything up and explain your reasoning. Also write down which observation would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Asking for an address without having one (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who hears each message (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "With an address, but no way out (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which setting failed (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A borrowed address (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "When it shows (6 min)"
+    },
+    "practica": {
+      "titulo": "Reading what a machine received (175 min)"
+    },
+    "error": {
+      "titulo": "The clinic’s notes (20 min)",
+      "pista": "For each statement, ask yourself which setting the machine is using at that moment and when it received it. Then check whether the conclusion holds for every destination it talks about."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "2ab7f89b10e1",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -103,7 +103,19 @@
     },
     "dhcp-rfc": {
       "titulo": "RFC 2131: Dynamic Host Configuration Protocol",
-      "por_que": "Class 10. Read: §3.1, the message table, the diagram and the steps up to the server’s confirmation. Link only."
+      "por_que": "Class 10. Read: §§2, 2.2, 3.1, 3.2, 4.1, 4.3.1 to 4.3.3, 4.4.1, 4.4.5 and 7. The four messages, who sends them and to which address, what is mandatory in each reply, the renewal and what happens on expiry. Link only."
+    },
+    "dhcp-opciones-rfc": {
+      "titulo": "RFC 2132: DHCP Options and BOOTP Vendor Extensions",
+      "por_que": "Class 10. Read: §§2, 3.1 to 3.3, 3.5, 3.8, 9.1, 9.2, 9.6 to 9.8, 9.11 and 9.12. The code, the length and the value of the options that are read byte by byte in the practice. Link only."
+    },
+    "link-local-ipv4-rfc": {
+      "titulo": "RFC 3927: Dynamic Configuration of IPv4 Link-Local Addresses",
+      "por_que": "Class 10. Read: §§1, 2.1 and 2.7. What a 169.254.x.x address means, which the machine gives itself, and why a router doesn’t forward it. Link only."
+    },
+    "dhcp-switch-rfc": {
+      "titulo": "RFC 7513: Source Address Validation Improvement (SAVI) Solution for DHCP",
+      "por_que": "Class 10. Read: §4.2.2. A switch accepts DHCP replies only from the ports marked as trusted: it’s the way to prevent a server that doesn’t belong. The rest of the document isn’t needed. Link only."
     },
     "dns-rfc": {
       "titulo": "RFC 1034: Domain Names - Concepts and Facilities",
