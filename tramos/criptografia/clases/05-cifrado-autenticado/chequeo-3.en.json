@@ -1,0 +1,32 @@
+{
+  "original": "cda4f51ece47",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A laboratory sends results with AES-GCM. The ciphertext is the result, and the associated data is `sala=4` (ward=4), which travels alongside. A messenger, without the key, carries the message. What can they do without it being noticed?",
+      "opciones": [
+        "Read the ward",
+        "Change the ward",
+        "Read the result"
+      ],
+      "explicacion": "Read the ward, and that's why it's unencrypted: the messenger has to know where to go. If they change it, the bytes the ward uses when opening won't be the ones that went into the tag, and it's rejected. The result is encrypted. The most common mistake is to think that associated data ends up hidden because it's passed to the encryption function: it's protected against changes, not against being looked at."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A record was encrypted with the associated data `lote=20` (batch=20). Nobody touched it, the key is right and so is the nonce. The program opens it passing `None` as associated data. What happens?",
+      "opciones": [
+        "It opens, and warns that there was unchecked associated data",
+        "It's rejected, even though the record is intact",
+        "It opens, because the ciphertext and the tag didn't change"
+      ],
+      "explicacion": "It's rejected. The tag was computed with `lote=20`, and the program recomputes it without that: it doesn't match. The library can't warn that it's missing, because that data isn't inside the ciphertext: all it sees is a tag that doesn't belong. It's a frequent mistake when associated data is added on only one side of the program, and the message is the same as for an alteration."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In the warehouse, the program looks for the record of box 8. In that place it finds one with the label `cofre=5` (box=5). It uses that label as associated data, and it opens. What has to be fixed?",
+      "opciones": [
+        "The label, which should be encrypted along with the text",
+        "Nothing: if it opens with its label, the record is the right one",
+        "The program, which should open with the number it was looking for"
+      ],
+      "explicacion": "The program. The label is genuine: that record really is the one for box 5. But it was looking for box 8. Opening with `cofre=8`, the library rejects it; comparing the label with the 8 before carrying on works too. Encrypting the label fixes nothing if nobody compares it. The second option is the trap: that something is genuine doesn't say it's what you asked for."
+    }
+  }
+}

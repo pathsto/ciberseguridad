@@ -1,0 +1,55 @@
+{
+  "original": "1b43032a2993",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A team encrypts the bookings of a skating rink. To test it, they encrypted and decrypted ten thousand bookings, and all of them came out the same. Which test adds something that one doesn't show?",
+      "opciones": [
+        "Repeating it with longer bookings and with unusual characters",
+        "Changing one byte of an encrypted booking and seeing what comes back",
+        "Looking at whether each booking's ciphertext is unreadable"
+      ],
+      "explicacion": "Changing a byte. The ten thousand tests show that what's encrypted is recovered, and a program with AES-CTR on its own passes them too. What's missing is seeing what gets rejected. The first option may find programming errors, but it tests recovery again. The last one doesn't tell them apart either: with CTR the text is also unreadable, and it can still be changed."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An observatory stores measurements with AES-GCM. On Monday they changed the configuration of the program that reads them. Since then, **all** the measurements give `InvalidTag`, including those that opened on Sunday. The ones in a copy kept on a disconnected disk give the same. What do you look at first?",
+      "opciones": [
+        "Which key and which associated data the program is using",
+        "Who could have altered the measurements over the weekend",
+        "Whether the disconnected disk was damaged too, because it fails the same way"
+      ],
+      "explicacion": "The key and the associated data the program uses. What changed on Monday was the configuration, and everything fails at once, even a copy nobody could touch. That points to what they have in common: whoever opens them. `InvalidTag` doesn't tell an altered record from a wrong key, so you have to look for what changed. An alteration of every measurement and of the disconnected disk as well is possible, but it explains what's seen less well."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A swimming pool stores each member's status with AES-GCM and the member number as associated data. Member 214 was suspended yesterday. Someone without the key puts last week's record in its place, which said “active.” Which change makes it get rejected?",
+      "opciones": [
+        "Using a different key for each member, kept elsewhere",
+        "Writing the date inside the encrypted text, next to the status",
+        "Adding to the associated data a version that the front desk knows"
+      ],
+      "explicacion": "Adding the version, if whoever checks knows from somewhere else which one is current. When opening with today's version, the old record doesn't match. With a key for each member, 214's old record was encrypted with 214's key and still opens. The date inside the text is protected, but it doesn't cause anything to be rejected: someone would have to compare it, and with what. The old record isn't altered; it's out of date, and the tag doesn't see that."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A historical archive encrypted its index cards with AES-GCM, each with its number as associated data. A person who could write to the disk, and didn't have the key, changed one byte in each card. What did the archive lose?",
+      "opciones": [
+        "Confidentiality: the altered cards can be read",
+        "Nothing: AES-GCM detects changes, and that's why it was chosen",
+        "Availability: until there's another copy, it can't read them"
+      ],
+      "explicacion": "Availability. AES-GCM did its part: nobody is going to take an altered card as good. But rejecting isn't recovering, and none of them opens. It's the difference between detecting a change and being able to keep working, from class 1 of Introduction to security. Something encryption doesn't give is missing: another copy that person can't touch, and fewer people with permission to write. Confidentiality still holds: changing a byte doesn't let anyone read anything."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A mountain courier carries parcels between huts. Each parcel has a card with the destination hut in plain view and a code encrypted with AES-GCM that says what's inside. The huts have the key. The associated data is the destination. On arrival, the hut's program reads the destination **from the card**, opens the code with that value and, if it opens, shows a green light for “deliver here.” Yesterday the Cóndor hut received a parcel with a green light that was meant for the Laguna hut. Nobody altered any card. Explain why the light went green, what the program checked correctly and what it didn't, how you'd fix it, which test you'd write before touching it and what would remain unprotected.",
+      "respuesta_modelo": "The light went green because the program opened the code with the destination on the card. The card said Laguna, the code had been encrypted with Laguna and the tag matched. It checked correctly that the card and the code belong together, and that someone with the key made them. It didn't check that the destination was this hut. I'd fix it by having the hut always open with its own name, which it knows without looking at the card, or compare the destination with its name before showing the light. The test, before touching anything: at Cóndor, an intact parcel for Laguna has to be rejected, and today it gives green; another one for Cóndor has to keep giving green. What would remain unprotected, for example: the same card with its code being copied onto another parcel for the same hut, a parcel going missing, and a hut encrypting something while posing as another, because they all share the key. I'd change my mind if I found that the card said Cóndor.",
+      "explicacion": "The key point is that nothing was altered: the parcel is genuine and in the wrong place. That's why it doesn't help to change the algorithm or to encrypt the destination too, which also has to be read on the way. An easy mistake is to say that the associated data didn't work. It did: it answered whether the card is the original one, and the missing question was whether the parcel is for here. Another is fixing it without testing that the hut's own parcels still get in: a program that rejects everything also passes the first test."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An agency uploads its bookings to a server over HTTPS, with the certificate properly checked. The server stores them in an **unencrypted** file. A month later, someone with access to the server changes a date in that file. Does TLS detect it?",
+      "opciones": [
+        "No: TLS looked after the booking on its journey, and the journey is over",
+        "Yes: TLS detects any change in the data it protected",
+        "Yes, if the agency downloads the file again over HTTPS"
+      ],
+      "explicacion": "It doesn't detect it. As in class 6 of Introduction to security, TLS protects what passes between two ends while the connection lasts. Once the server has received the booking, whatever it does with it is outside. The last option is confusing: when the file is downloaded, TLS guarantees that it arrives just as it is **now** on the server, with the changed date. To notice changes in what's stored you need something that's checked on reading, with a key that person doesn't have."
+    }
+  }
+}

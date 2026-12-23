@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un vivero, alguien sin permiso cambió la dosis de un fertilizante en una planilla. No copió nada ni se lo mostró a nadie, y la planilla sigue abriendo a tiempo. ¿Qué se perdió?",
+      "tipo": "opcion",
+      "opciones": [
+        "La disponibilidad",
+        "La confidencialidad",
+        "La integridad"
+      ],
+      "correcta": 2,
+      "explicacion": "La integridad: hubo un cambio sin autorización. Como en la clase 1 de Introducción a la seguridad, la confidencialidad tiene que ver con quién puede enterarse, y acá no se divulgó nada; la disponibilidad, con poder usar los datos a tiempo, y la planilla abre. Hoy importa separarlas porque una herramienta puede cuidar una de las tres y dejar otra sin cubrir."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una carpeta hay un listado de precios y, al lado, un archivo con su hash SHA-256. Mucha gente puede escribir en la carpeta. Hoy el hash coincide. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie cambió el listado desde que se publicó",
+        "Que el listado y el hash se corresponden ahora",
+        "Que el listado lo publicó quien tenía que hacerlo"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que hoy se corresponden. Quien cambia el listado puede calcular el hash nuevo y reemplazar los dos, porque para eso no hace falta ningún secreto. En la clase 2 de Introducción a la seguridad, el registro con el que se comparaba estaba guardado aparte y se lo daba por confiable: eso es lo que falta acá. Un hash tampoco dice quién hizo el archivo. Hoy vas a usar un código que sí necesita una clave."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, este programa cambia de lugar dos valores de un diccionario:\n\n```python\ncajas = {\"A\": 120, \"B\": 80}\naparte = cajas[\"A\"]\ncajas[\"A\"] = cajas[\"B\"]\ncajas[\"B\"] = aparte\nprint(cajas[\"A\"], cajas[\"B\"])\n```\n\n¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "`80 120`",
+        "`80 80`",
+        "`120 80`"
+      ],
+      "correcta": 0,
+      "explicacion": "Muestra `80 120`. `aparte` guarda el 120 antes de que `cajas[\"A\"]` pase a valer 80, y después ese 120 va a `B`. Sin esa variable, el 120 se perdería y las dos quedarían en 80. Las claves `A` y `B` no se movieron: cambió qué valor hay en cada lugar. En la práctica de hoy un programa hace lo mismo con dos registros cifrados."
+    }
+  ]
+}

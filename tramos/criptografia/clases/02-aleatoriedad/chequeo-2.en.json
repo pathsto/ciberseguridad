@@ -1,0 +1,32 @@
+{
+  "original": "826f29c3bc94",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. To review a hotel’s tokens, Bruno writes a program that tries the times of a whole day, second by second, with `random`. He runs it against a real token from the hotel, made today, and it doesn’t turn up. He hasn’t tried it with any other token yet. What can he state?",
+      "opciones": [
+        "That the token wasn’t made from the time: otherwise it would have turned up among the 86,400",
+        "That the token was made with `secrets`, because that’s what’s left if it wasn’t `random`",
+        "Nothing yet: he still has to see his program find a token that it should find"
+      ],
+      "explicacion": "Nothing yet. A program with a mistake doesn’t find anything either. First you have to make a token with a known time and see it found. Only then does “it didn’t turn up” say something, and it’s little: that it didn’t come from that calculation with a second in that day. The first option also forgets milliseconds, or another calculation done with the same time. The second assumes there are only two ways to make a token."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A forum makes its tokens like this: it takes the member number, from 1 to 30,000, applies SHA-256 to it and repeats the SHA-256 a thousand times. The attacker knows all this. How many tokens do they have to compute, at most, to have any member’s?",
+      "opciones": [
+        "30,000: one for each member number",
+        "30 million: one per member and per repetition",
+        "2²⁵⁶: all the possible results of SHA-256"
+      ],
+      "explicacion": "30,000. Repeating the calculation makes each token take longer to compute, and doesn’t add possible tokens: there’s still one per member. The second option confuses work with candidates: it’s 30 million calculations, which an ordinary computer does in under a minute, to get to 30,000 tokens. The third counts what SHA-256 could give if the input were anything at all. It’s what RFC 4086 calls the fallacy of complex manipulation."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In a program that makes tokens you find this: the seed comes from `secrets.randbelow(50000)`, which chooses at random a number between 0 and 49,999, and with it `random.Random(semilla)` produces 32 hexadecimal digits. What do you tell whoever wrote it?",
+      "opciones": [
+        "That it’s fine: the seed comes from `secrets`, and so nobody can find it out",
+        "That there are 50,000 possible tokens: the whole token has to be requested from `secrets`",
+        "That the time still has to be added to the seed, so each request gives a different token"
+      ],
+      "explicacion": "That there are 50,000 possible tokens. `secrets` is used correctly to choose the seed, but it was asked for very little: trying all 50,000 takes an instant. The first option looks at the module’s name and not at the amount. The third adds a piece of data that can be found out and keeps the problem. The fix is shorter than the original: `secrets.token_hex(16)`."
+    }
+  }
+}

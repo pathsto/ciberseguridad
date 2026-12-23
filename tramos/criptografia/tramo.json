@@ -37,12 +37,14 @@
     {
       "numero": 1,
       "titulo": "Elegir por lo que hay que proteger",
-      "practica": "Idea: primero se dice qué hay que proteger, de quién y quién puede tener una clave; recién después se elige la herramienta. Leer en inglés los §§4.1 y 4.2 de la SP 800-175B del NIST. Clasificar a mano diez pedidos de una cooperativa ficticia (por ejemplo, «que nadie lea la copia» o «que se note si cambió») según la propiedad, contra quién y quién tiene la clave, y elegir entre codificar, hash, MAC, cifrado autenticado y firma. Uno de los pedidos propone un algoritmo propio y secreto: decidir qué se le contesta. Aprender a correr un programa propio desde la terminal y a usar import. Comprobar tres respuestas con la biblioteca estándar de Python: Base64 se revierte sin clave, cualquiera puede recalcular un hash y un MAC no sale igual sin la clave. No depende de otra clase del tramo."
+      "practica": "Idea: primero se dice qué hay que proteger, de quién y quién puede tener una clave; recién después se elige la herramienta. Leer en inglés los §§4.1 y 4.2 de la SP 800-175B del NIST. Clasificar a mano diez pedidos de una cooperativa ficticia (por ejemplo, «que nadie lea la copia» o «que se note si cambió») según la propiedad, contra quién y quién tiene la clave, y elegir entre codificar, hash, MAC, cifrado autenticado y firma. Uno de los pedidos propone un algoritmo propio y secreto: decidir qué se le contesta. Aprender a correr un programa propio desde la terminal y a usar import. Comprobar tres respuestas con la biblioteca estándar de Python: Base64 se revierte sin clave, cualquiera puede recalcular un hash y un MAC no sale igual sin la clave. No depende de otra clase del tramo.",
+      "carpeta": "01-elegir-por-lo-que-hay-que-proteger"
     },
     {
       "numero": 2,
       "titulo": "Aleatoriedad: claves y tokens que no se adivinan",
-      "practica": "Idea: un token vale por la cantidad de valores que habría que probar, no por lo raro que se ve. Leer en inglés los §§3.4 y 6.1.1 del RFC 4086. Un script propio genera un token con el módulo random y la hora como semilla; predecir cuántos intentos hacen falta para reproducirlo si se conoce la hora aproximada, y comprobarlo. Generar otro con secrets, repetir la misma búsqueda y explicar qué demuestra que no aparezca y qué no. Calcular cuántos bits tienen cuatro formatos de token y decidir cuáles sirven para recuperar una cuenta. Todo con tokens propios. No depende de otra clase del tramo."
+      "practica": "Idea: un token vale por la cantidad de valores que habría que probar, no por lo raro que se ve. Leer en inglés los §§3.4 y 6.1.1 del RFC 4086. Un script propio genera un token con el módulo random y la hora como semilla; predecir cuántos intentos hacen falta para reproducirlo si se conoce la hora aproximada, y comprobarlo. Generar otro con secrets, repetir la misma búsqueda y explicar qué demuestra que no aparezca y qué no. Calcular cuántos bits tienen cuatro formatos de token y decidir cuáles sirven para recuperar una cuenta. Todo con tokens propios. No depende de otra clase del tramo.",
+      "carpeta": "02-aleatoriedad"
     },
     {
       "numero": 3,
@@ -58,7 +60,8 @@
     {
       "numero": 5,
       "titulo": "Cifrado autenticado: que no se lea ni se cambie sin que se note",
-      "practica": "Idea: cifrar no alcanza para detectar cambios; el cifrado autenticado hace las dos cosas y no entrega nada si algo no coincide. Leer en inglés los §§2.1 y 2.2 del RFC 5116. Con la biblioteca cryptography, versión 48.0.1 o posterior, instalada en un entorno virtual con los comandos que da y explica la clase, cifrar un pago ficticio con AES-CTR, cambiar un byte del texto cifrado y predecir qué monto aparece al descifrar. Repetirlo con AES-GCM y ver que se rechaza. Después, intercambiar los registros cifrados de dos personas ficticias: encontrar por qué los dos abren y corregirlo poniendo a quién pertenece cada uno en los datos asociados (associated data). AES-CTR solo aparece como demostración. Se apoya en la clase 4: qué comprueba un MAC."
+      "practica": "Idea: cifrar no alcanza para detectar cambios; el cifrado autenticado hace las dos cosas y no entrega nada si algo no coincide. Leer en inglés los §§2.1 y 2.2 del RFC 5116. Con la biblioteca cryptography, versión 48.0.1 o posterior, instalada en un entorno virtual con los comandos que da y explica la clase, cifrar un pago ficticio con AES-CTR, cambiar un byte del texto cifrado y predecir qué monto aparece al descifrar. Repetirlo con AES-GCM y ver que se rechaza. Después, intercambiar los registros cifrados de dos personas ficticias: encontrar por qué los dos abren y corregirlo poniendo a quién pertenece cada uno en los datos asociados (associated data). AES-CTR solo aparece como demostración. Se apoya en la clase 4: qué comprueba un MAC.",
+      "carpeta": "05-cifrado-autenticado"
     },
     {
       "numero": 6,
@@ -68,6 +71,7 @@
     {
       "numero": 7,
       "titulo": "Contraseñas: guardar lo que no se puede leer",
+      "carpeta": "07-contrasenas-guardadas",
       "practica": "Idea: una contraseña se guarda con una función lenta y un salt distinto por cuenta, porque quien se lleva la tabla puede probar sin que nadie lo frene. Leer «Salting», «Using Work Factors» y «Argon2id» en la guía de contraseñas de OWASP, en inglés. Medir en la propia máquina cuántos cálculos por segundo permiten SHA-256 y Argon2id con los valores de la guía, y calcular cuánto llevaría probar una lista de diez millones con cada uno, sin probar ninguna contraseña ajena. Escribir el alta y el ingreso de tres cuentas ficticias, comprobar que dos contraseñas iguales dejan registros distintos y subir el costo sin pedir a nadie que la cambie. Sin instalar nada, se hace con hashlib.scrypt. Introducción a la seguridad 5 trató qué exigirle a una contraseña; acá se ve cómo guardarla. Usa ideas de las clases 2 y 3."
     },
     {

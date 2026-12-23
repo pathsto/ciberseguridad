@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un observatorio de aves copia una guía pública en doscientos pendrives. Algunos salen fallados y copian mal, y eso es lo único que preocupa. En la tapa impresa de cada uno entra un renglón. ¿Qué necesita menos claves y alcanza para que quien lo recibe note una copia mala?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un MAC del archivo, con la clave impresa en la tapa",
+        "Un hash del archivo, impreso en la tapa",
+        "Una firma del archivo, con la clave pública impresa en la tapa"
+      ],
+      "correcta": 1,
+      "explicacion": "El hash. Lo que preocupa es una falla del pendrive, y la falla no puede cambiar la tapa. Las otras dos también harían notar una copia mala, y por eso la pregunta pide la que necesita menos claves. Además, una clave de MAC impresa en doscientas tapas no es secreta: no agregaría nada sobre el hash. La firma sería la elección si preocupara que alguien repartiera una guía falsa, siempre que la clave pública llegara por un medio que esa persona no pudiera cambiar."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un teatro emite las entradas en su oficina. Cada una lleva un MAC, y las doce puertas lo comprueban con la misma clave. Aparecieron entradas falsas con el MAC correcto. ¿Qué cambio evita que una puerta pueda fabricarlas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la oficina firme y las puertas tengan solo la clave pública",
+        "Que la clave del MAC sea más larga, y repartirla de nuevo a las doce",
+        "Que la entrada vaya además cifrada, con otra clave que tengan las doce"
+      ],
+      "correcta": 0,
+      "explicacion": "La firma. Las puertas necesitan comprobar y no fabricar, y solo la firma separa esas dos cosas. Una clave más larga es más difícil de adivinar, pero nadie la adivinó: las puertas la tienen. La tercera le da a las doce otra clave con la que también pueden fabricar. Queda algo sin cubrir: una entrada auténtica copiada dos veces lleva una firma correcta las dos veces, y eso se resuelve anotando cuáles ya entraron."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un informe sobre una clínica dental dice: «Falla grave: cifran las copias con un algoritmo que está publicado, y cualquiera puede leer cómo funciona». La clave la tiene solo la encargada. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: conviene uno menos conocido, aunque la clave quede igual",
+        "Que tiene razón a medias: alcanza con no contarle a nadie cuál se usa",
+        "Que eso no es una falla: importa quién tiene la clave y cómo la guarda"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no es una falla. Se da por hecho que quien ataca conoce el algoritmo; el secreto es la clave. La primera opción cambia un método que mucha gente pudo revisar por otro que se revisó menos. La segunda pone la seguridad en un dato que está en el programa y que sabe cualquiera que lo instaló. Lo que sí hay que revisar es dónde está la clave, si hay otra copia de ella y que el algoritmo publicado sea uno vigente: publicado no quiere decir bueno para siempre."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. La estación meteorológica de una escuela manda la temperatura con un MAC. Un mensaje dice 71 °C y el MAC es correcto. La clave está solo en la estación y en el servidor. ¿Qué explicación es compatible con ese MAC?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien sin la clave haya cambiado el número en el camino",
+        "Que el sensor esté fallado y la estación haya mandado lo que leyó",
+        "Que en la escuela haga 71 °C, porque el MAC confirma la medición"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el sensor esté fallado. El MAC protege el número desde que se calculó: si la estación leyó mal, el error quedó protegido. La primera opción es la que el MAC descarta: sin la clave, el número cambiado no llevaría un MAC correcto. La tercera falla en el «porque»: el MAC no confirma ninguna medición. Para saber si la temperatura es cierta hace falta otra fuente, como un segundo termómetro."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una asociación que observa ballenas manda dos cosas por día. Un **parte público**, con lo que se vio ayer, que leen miles de personas y copian varias páginas. Y la **posición de hoy**, solo para sus dos lanchas, para que no se junten otros barcos. Ya circuló un parte falso. Un voluntario propone: «Pasemos las dos cosas a Base64 y pongamos un hash al lado. Así nadie las entiende y, si alguien las cambia, se nota». Decí qué está mal en la propuesta y con qué prueba mínima lo mostrarías. Después elegí una herramienta para cada cosa: qué tiene que pasar, contra quién, quién tiene cada clave y qué queda sin cubrir.",
+      "respuesta_modelo": "Qué está mal: Base64 no esconde nada, porque se revierte sin clave, y el hash lo recalcula quien cambia el mensaje. Prueba mínima: pasar un texto a Base64 y volverlo a leer con `b64decode`; cambiar un dato, calcular su hash y ver que coinciden. Además, el parte público no necesita que nadie lo entienda menos: es para todos. Parte público: que cualquiera pueda comprobar que lo mandó la asociación, contra alguien que arma uno falso. Firma: la clave privada solo en la asociación, la pública para todos, y que se consiga en un lugar que quien falsifica no controle. Queda sin cubrir que lo observado esté mal, que se repita un parte viejo si no lleva fecha y que mucha gente no lo compruebe. Posición de hoy: que no la lean otros y que se note si cambió, contra quien escuche o reenvíe el mensaje. Cifrado autenticado: una clave compartida por la asociación y las dos lanchas, porque se confía en las tres. Queda sin cubrir que se pierda un equipo con la clave, que se repita una posición de ayer y que alguien siga a una lancha con la vista.",
+      "explicacion": "Las dos cosas viajan parecido y piden herramientas distintas. La señal está en quién comprueba: miles de desconocidos, que no tienen que poder fabricar, o tres equipos de confianza. Si elegiste un MAC para el parte público, fijate a quién le darías la clave. Si elegiste solo una firma para la posición, se notaría el cambio pero la leería cualquiera. Si sumaste una firma al cifrado de la posición, también sirve: agrega saber cuál de los tres la mandó, que acá no se pidió."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un gimnasio guarda su copia con cifrado autenticado en un disco alquilado. La única clave estaba en la computadora de recepción, que se quemó. El disco está intacto y nadie más entró. ¿Qué se perdió?",
+      "tipo": "opcion",
+      "opciones": [
+        "La disponibilidad: la copia está entera y no la puede abrir nadie",
+        "La confidencialidad: sin la clave, la copia queda sin proteger",
+        "La integridad: sin la clave, la copia ya no es la que se guardó"
+      ],
+      "correcta": 0,
+      "explicacion": "La disponibilidad. El dato existe y no se puede usar. La segunda opción es al revés: sin la clave no la lee nadie, tampoco el dueño. La tercera confunde no poder comprobarla con que haya cambiado: el contenido es el mismo. Es la propiedad de Introducción a la seguridad que ninguna de las cinco herramientas da, y acá el cifrado la empeoró. Hacía falta otra copia de la clave, guardada lejos de la copia y de esa computadora."
+    }
+  ]
+}

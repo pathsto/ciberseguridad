@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una tabla usa una función lenta, y quien la copió hace 40 cálculos por segundo. Tiene una lista de ocho millones de contraseñas, ordenada de más a menos usada. La de `rita` está en el puesto 1.200. ¿Cuánto tarda en encontrarla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Unas 56 horas, lo que lleva recorrer los ocho millones",
+        "Unos 30 segundos, lo que lleva llegar a ese puesto",
+        "No la encuentra: a esa velocidad la búsqueda no es práctica"
+      ],
+      "correcta": 1,
+      "explicacion": "Unos 30 segundos: 1.200 ÷ 40. La búsqueda se detiene cuando acierta, no al final de la lista. Las 56 horas son 8.000.000 ÷ 40, y valen para una contraseña que está última o que no está. La tercera opción confunde «lento» con «imposible». La función lenta multiplicó el tiempo, pero 1.200 pruebas son pocas a cualquier velocidad. El dato que decide es el puesto, no el largo de la lista."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En la misma notebook, un equipo mide 3.000.000 de SHA-256 por segundo y 30 de scrypt. ¿Cuál de estas frases puede escribir en su informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Quien copie nuestra tabla va a hacer 30 pruebas por segundo»",
+        "«Con scrypt, nuestras contraseñas ya no se pueden encontrar»",
+        "«En esta notebook, un cálculo de scrypt costó cien mil veces más»"
+      ],
+      "correcta": 2,
+      "explicacion": "La última: dice qué se midió, dónde y qué se comparó. 3.000.000 ÷ 30 son 100.000. La primera pasa la velocidad de esa notebook a otra persona, que puede tener más máquinas o un programa mejor. La segunda promete algo que ninguna medición de velocidad muestra: depende también de qué contraseñas haya. Que dos números salgan de la misma máquina permite compararlos entre sí, no predecir a un tercero."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una biblioteca de barrio elige el costo de Argon2id. Su servidor tiene 2 GiB libres y a la hora pico entran 40 personas juntas. La guía da varios mínimos equivalentes: por ejemplo, 19 MiB con 2 pasadas o 7 MiB con 5. ¿Cuál de estas mediciones propias elegirías?",
+      "tipo": "opcion",
+      "opciones": [
+        "1 GiB y 3 pasadas, que tarda 1,6 segundos",
+        "7 MiB y 1 pasada, que tarda 3 milisegundos",
+        "19 MiB y 2 pasadas, que tarda 20 milisegundos"
+      ],
+      "correcta": 2,
+      "explicacion": "La de 19 MiB. Cumple un mínimo de la guía, y 40 cálculos juntos ocupan 760 MiB, que entran en los 2 GiB. Con 1 GiB por cálculo, dos ingresos llenan la memoria, y además pasa del segundo: es más caro para quien ataca, y también deja afuera a la gente. Con 7 MiB la guía pide 5 pasadas, y esa medición tiene 1: que sea cómoda para el servidor no la hace suficiente. Hay que mirar las dos puntas, el mínimo de la guía y lo que aguanta tu equipo. Es la misma comparación que completaste en la lectura."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "fa821305e3cf",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Two programs make codes for picking up a parcel. The first chooses at random one number among all the six-digit ones, without using any data that could be found out. The second takes the time of the request, in seconds, and turns it into 40 letters and numbers, always in the same way. Someone knows how each program works and what time the request was made, give or take a minute. Which code takes them more attempts?",
+      "opciones": [
+        "The one with 40 letters and numbers: even knowing the time, there are vastly more combinations of 40 characters",
+        "The six-digit one: there are a million possible, and for the other it’s enough to try the seconds in that short while",
+        "Both the same: if they know how each program works, they can redo the calculation in either case"
+      ],
+      "explicacion": "The six-digit one. There are 1,000,000 possible numbers. On the other side, a minute before and a minute after are 121 seconds, and each second gives a single code: 121 attempts. The first option is the most common mistake: counting the combinations that could be written instead of the ones the program can produce. The third forgets that knowing how the first one works isn’t enough: the number was chosen at random, and there’s no calculation to repeat."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A token of 8 hexadecimal digits, chosen at random one by one, now has 10. How many times larger is the number of values to try?",
+      "opciones": [
+        "1.25 times: it goes from 8 to 10 characters",
+        "32 times: it’s two characters with 16 symbols",
+        "256 times: it’s 8 more bits"
+      ],
+      "explicacion": "256 times. Each hexadecimal digit chosen at random is 4 bits; two more are 8 bits, and each bit doubles: 2 × 2 × 2… eight times gives 256. It also comes out as 16 × 16. The first option measures the length, not the values. The second adds 16 + 16, and the new symbols combine: they multiply."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A club makes its recovery tokens from the time in seconds. In its report it writes: “Nobody knows the exact second at which each member requests the recovery, so you’d have to try a whole day: 86,400 values”. What is the calculation missing?",
+      "opciones": [
+        "That the attacker can make the request in the member’s name and know the time almost exactly",
+        "That the time can also be written in milliseconds, and so it’s a thousand times more values",
+        "That a 32-character token has 128 bits, far more than the report’s 86,400"
+      ],
+      "explicacion": "That the attacker can make the request. Anyone can use the “forgot my password” page: they type the member’s email address, look at their own clock and are left with a few seconds to try. The second option changes the program: this one uses seconds, and a different millisecond gives the same token. The third goes back to looking at how the token is written. When you count, always ask what the other person can find out or bring about."
+    }
+  }
+}

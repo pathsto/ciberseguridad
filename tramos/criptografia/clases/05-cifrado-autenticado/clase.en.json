@@ -1,0 +1,86 @@
+{
+  "original": "aa198355c6c6",
+  "titulo": "Authenticated encryption: neither read nor changed without notice",
+  "objetivos": [
+    "Predict which text appears on decryption when someone changes a byte encrypted with AES-CTR, and explain why there's no warning.",
+    "Check that AES-GCM rejects a change, and say what can be concluded from that rejection and what can't.",
+    "Fix a program so that it rejects a record belonging to another person, using associated data.",
+    "Decide where associated data has to come from when opening, and what remains unprotected."
+  ],
+  "saber_antes": [
+    "Read a short Python function and change one line of it, and use a dictionary, as in Problem solving and programming. The terminal, `import`, bytes and exceptions are explained here.",
+    "Tell confidentiality, integrity and availability apart, as in class 1 of Introduction to security.",
+    "Know that a hash lets you compare contents, as in class 2 of Introduction to security. What a MAC is gets recalled in the second reading."
+  ],
+  "entender": [
+    "Why a ciphertext can be changed without the key and without anyone noticing.",
+    "Why a genuine record can be in the wrong place, and who has to check it."
+  ],
+  "construir": {
+    "que": "A fictional payment ledger, encrypted with AES-GCM, that rejects an altered record and also one that belongs to someone else.",
+    "comprobar": "Run the test that swaps two records before fixing it: both open. After the fix, both have to be rejected and each person's own have to keep opening. If the swap still opens, look at where your program gets the name from: if it takes it from the record, it checked nothing."
+  },
+  "bibliografia": {
+    "aead-rfc": {
+      "para_que": "In English. §§2.1 and 2.2: what goes in when encrypting, what comes out when decrypting and what associated data is for. It's the reading for part 1 of the practice."
+    },
+    "gcm-nist": {
+      "para_que": "In English. Appendix A explains why bits can be changed on purpose in counter mode, and B, what each GCM result assures. It has some mathematics that isn't needed here."
+    },
+    "cryptography-aead": {
+      "para_que": "In English. The part on `AESGCM`: how to encrypt and open, and when `InvalidTag` appears."
+    },
+    "cryptography-simetrico": {
+      "para_que": "In English. The beginning and `CTR`: why encrypting on its own isn't enough for almost any use."
+    },
+    "entorno-virtual-python-es": {
+      "para_que": "In Spanish, with parts in English. What a virtual environment is and how it's created on each system."
+    },
+    "entorno-virtual-python-en": {
+      "para_que": "The same page, complete and in English."
+    },
+    "almacenamiento-owasp": {
+      "para_que": "In English. “Cipher Modes”: why an authenticated mode is preferred and what to do if none is available."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The crew's folder (10 min)",
+      "texto": "Fictional case. A sheep-shearing crew keeps what it pays each person in a shared folder. Each payment is encrypted, and only the office has the key. Many people can write to the folder. Someone says: “Don't worry: if they can't read it, they can't change it in their favor either.” Is that true? Think of two attempts by a person without the key: touching part of someone else's encrypted payment, and swapping the encrypted payments of two people, without touching what's inside. What would happen in each one when the office decrypts them? Answer without looking anything up and explain why. Also write down which test would change your mind. Keep your answer: you'll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Encrypting raises no alarm (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Changing without reading (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Encrypting and checking at once (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Opens or rejected? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What can be read and can't change (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "The label and the place (6 min)"
+    },
+    "practica": {
+      "titulo": "Change a payment without the key, and make it get noticed (175 min)"
+    },
+    "error": {
+      "titulo": "The guide for next season (18 min)",
+      "pista": "For each statement, ask yourself what a person who writes to the folder and doesn't have the key can do. Then, what went into the computation of the tag and what was left out."
+    },
+    "final": {
+      "titulo": "New cases (27 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "original": "9a83dc244c24",
+  "titulo": "Passwords: storing what cannot be read back",
+  "objetivos": [
+    "Explain why a site’s lock doesn’t stop someone who has a copy of the table.",
+    "Tell what a salt per account changes from what a slow function changes, and show it with two equal passwords.",
+    "Measure a fast function and a slow one on your machine, calculate how long a list would take and say what that number doesn’t show.",
+    "Write a sign-up and a sign-in that raise the cost without asking anyone to change their password.",
+    "Decide whom to ask to change it when a copy of the table turns up."
+  ],
+  "saber_antes": [
+    "Write and test a short Python function that uses a dictionary and an `if`, as in Problem solving and programming.",
+    "Recognize which accounts are exposed when a password is reused, as in class 5 of Introduction to security.",
+    "You don’t need to have used a terminal or a Python library: the practice gives each command and explains it."
+  ],
+  "entender": [
+    "Why a password can be found even if nobody can read it in the table.",
+    "What the salt contributes, what a slow function contributes and why neither replaces the other.",
+    "Why the cost is stored in each record and raised only after checking the password."
+  ],
+  "construir": {
+    "que": "The sign-up and sign-in of three fictional accounts in Python, with Argon2id or scrypt, which raise the cost of an old record without asking the person for anything. And a measurement of how many calculations per second your machine does with a fast function and a slow one.",
+    "comprobar": "The control value from `medir.py` has to match the one the class gives. Then run `subir.py` and the checker. The case that exposes a badly made version is a wrong password on an account with an old cost: it has to give `False` and not change the record."
+  },
+  "bibliografia": {
+    "contrasenas-owasp": {
+      "para_que": "In English. “Salting”, “Using Work Factors” and “Argon2id” are the reading for part 1. The minimum values come from here."
+    },
+    "contrasenas-nist": {
+      "para_que": "In English. §3.1.1.2, what’s stored for each password and rejecting the most common ones; and appendix A, why nobody limits the attempts against a copy."
+    },
+    "cryptography-kdf": {
+      "para_que": "In English. “Argon2 Family”: the parameters for route A and the format that puts the whole record in one text."
+    },
+    "python-hashlib-es": {
+      "para_que": "In Spanish, with parts in English. `hashlib.scrypt` and `maxmem`, for route B. The English edition is the next entry."
+    },
+    "python-hashlib-en": {
+      "para_que": "In English. The same reference."
+    },
+    "python-secrets-es": {
+      "para_que": "In Spanish, with parts in English. `token_bytes`, where each salt comes from. The English edition is the next entry."
+    },
+    "python-secrets-en": {
+      "para_que": "In English. The same reference."
+    },
+    "python-hmac-es": {
+      "para_que": "In Spanish, with parts in English. Only `compare_digest`, for comparing results. The English edition is the next entry."
+    },
+    "python-hmac-en": {
+      "para_que": "In English. The same reference."
+    },
+    "argon2-rfc": {
+      "para_que": "In English. §4 gives an order for choosing memory, passes and time. Compare its two recommended options with the OWASP minimums and with your machine’s memory."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Nobody can read any of them there” (8 min)",
+      "texto": "Fictional case. In a stained-glass workshop, students book the kiln with an application. Instead of each password, the application stores its SHA-256: a result of fixed length from which you can’t go back to the text. One day someone takes a copy of that table. The administrator says: “don’t worry, nobody can read any password there”. What could someone with the copy do anyway? Who’s most at risk? What would you change in what gets stored? Answer without looking anything up and explain why. Keep your answer: you’re going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Whoever takes the table tries at home (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What stops someone with a copy (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Make every try cost something (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What a measurement says (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Raise the cost without telling anyone (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "When a record gets changed (6 min)"
+    },
+    "practica": {
+      "titulo": "Three accounts to book the kiln (185 min)"
+    },
+    "error": {
+      "titulo": "Notes for whoever takes over (17 min)",
+      "pista": "For each statement, ask which data it uses and who has it. Then look for a person, a machine or a moment in which it doesn’t hold."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

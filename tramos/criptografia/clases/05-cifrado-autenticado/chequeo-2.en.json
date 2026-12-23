@@ -1,0 +1,32 @@
+{
+  "original": "18de28ee32ac",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A record encrypted with AES-GCM is copied badly and a single byte changes, in the tag. The ciphertext is intact. What does the library return when opening it?",
+      "opciones": [
+        "No text: it rejects it",
+        "The right text, with a warning",
+        "The right text, with no warning"
+      ],
+      "explicacion": "It rejects it and hands over no text. The library compares the tag it received with the one it computes. If they don't match, it can't know which of the two parts changed. It's tempting to think the intact ciphertext is enough, because you know it's intact; whoever opens it doesn't. In the reading's table, the answers are: rejected, because the tag doesn't match; rejected, because the nonce goes into the computation; and opens, because nothing that's checked has changed."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The program that controls the irrigation of a field receives orders encrypted with AES-GCM. One arrives and gives `InvalidTag`. What should it do with that order?",
+      "opciones": [
+        "Decrypt it with AES-CTR, to rescue whatever can be read",
+        "Not carry it out, record the rejection and warn someone",
+        "Not carry it out and delete it, because it proves there was an attack"
+      ],
+      "explicacion": "Not carry it out, record it and warn someone. Decrypting it without checking goes back to the original problem: a tidy order that nobody sent may appear. The last option is right not to carry it out, but concludes too much: `InvalidTag` also appears if a copy was cut short or if the program uses another key. And deleting it without a trace removes what would be needed to find out."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Three branches of a print shop share an AES-GCM key. The head office receives an order that opens correctly and says “from the North branch.” What can the head office state?",
+      "opciones": [
+        "That the North branch sent it",
+        "That nobody had sent it before",
+        "That someone who has the key encrypted it"
+      ],
+      "explicacion": "That someone with the key encrypted it, and that's three branches as well as the head office. Any of them could have written “North.” The tag doesn't tell apart those who share the key. Nor does it say it's new: an exact copy of an old order opens just the same. If they had to be told apart, one way out is a different key for each branch."
+    }
+  }
+}

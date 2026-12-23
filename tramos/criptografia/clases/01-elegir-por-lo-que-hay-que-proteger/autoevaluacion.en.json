@@ -1,0 +1,55 @@
+{
+  "original": "e6c7bec99e36",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A bird observatory copies a public guide onto two hundred USB sticks. Some are faulty and copy badly, and that's the only concern. One line fits on the printed cover of each. What needs the fewest keys and is enough for the recipient to notice a bad copy?",
+      "opciones": [
+        "A MAC of the file, with the key printed on the cover",
+        "A hash of the file, printed on the cover",
+        "A signature of the file, with the public key printed on the cover"
+      ],
+      "explicacion": "The hash. The concern is a fault in the USB stick, and the fault can't change the cover. The other two would also reveal a bad copy, which is why the question asks for the one that needs the fewest keys. Besides, a MAC key printed on two hundred covers isn't secret: it would add nothing over the hash. The signature would be the choice if the worry were someone handing out a false guide, as long as the public key arrived by a route that person couldn't change."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A theater issues tickets at its office. Each carries a MAC, and the twelve doors check it with the same key. Forged tickets turned up with a correct MAC. Which change stops a door from being able to forge them?",
+      "opciones": [
+        "The office signs, and the doors have only the public key",
+        "The MAC key is made longer, and handed out again to all twelve",
+        "The ticket is encrypted as well, with another key all twelve have"
+      ],
+      "explicacion": "The signature. The doors need to check and not to forge, and only the signature separates those two things. A longer key is harder to guess, but nobody guessed it: the doors have it. The third gives the twelve another key they can also forge with. Something stays uncovered: a genuine ticket copied twice carries a correct signature both times, and you solve that by noting which ones have already been used."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A report on a dental clinic says: “Serious flaw: they encrypt backups with an algorithm that is published, and anyone can read how it works.” Only the manager has the key. What do you answer?",
+      "opciones": [
+        "That it's right: a lesser-known one is better, even with the same key",
+        "That it's half right: it's enough not to tell anyone which one is used",
+        "That it isn't a flaw: what matters is who has the key and how it's kept"
+      ],
+      "explicacion": "That it isn't a flaw. You assume the attacker knows the algorithm; the secret is the key. The first option swaps a method many people could review for one that was reviewed less. The second puts security in a fact that is inside the program and known to anyone who installed it. What does need reviewing is where the key is, whether there's another copy of it and that the published algorithm is a current one: published doesn't mean good forever."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A school's weather station sends the temperature with a MAC. One message says 71 °C and the MAC is correct. The key is only in the station and the server. Which explanation is compatible with that MAC?",
+      "opciones": [
+        "That someone without the key changed the number along the way",
+        "That the sensor is faulty and the station sent what it read",
+        "That it's 71 °C at the school, because the MAC confirms the reading"
+      ],
+      "explicacion": "That the sensor is faulty. The MAC protects the number from the moment it was computed: if the station read it wrong, the error got protected. The first option is the one the MAC rules out: without the key, the changed number wouldn't carry a correct MAC. The third fails at the “because”: the MAC doesn't confirm any reading. To know whether the temperature is true you need another source, such as a second thermometer."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An association that watches whales sends two things a day. A **public report**, with what was seen yesterday, read by thousands of people and copied by several websites. And **today's position**, only for its two boats, so that other vessels don't gather. A false report has already circulated. A volunteer proposes: “Let's turn both into Base64 and put a hash next to them. That way nobody understands them and, if someone changes them, it shows.” Say what's wrong with the proposal and which minimal test would show it. Then choose a tool for each: what has to happen, against whom, who has each key and what's left uncovered.",
+      "respuesta_modelo": "What's wrong: Base64 hides nothing, because it's reversed without a key, and whoever changes the message recomputes the hash. Minimal test: turn a text into Base64 and read it back with `b64decode`; change a value, compute its hash and see that they match. Besides, the public report has no need to be harder to understand: it's for everyone. Public report: anyone can check that the association sent it, against someone who makes a false one. Signature: the private key only at the association, the public one for everyone, available somewhere the forger doesn't control. Left uncovered: that what was observed is wrong, that an old report gets repeated if it carries no date, and that many people won't check. Today's position: others don't read it and a change is noticed, against anyone who listens to or resends the message. Authenticated encryption: one key shared by the association and the two boats, because all three are trusted. Left uncovered: a device with the key gets lost, yesterday's position gets repeated, and someone follows a boat by sight.",
+      "explicacion": "The two things travel in a similar way and call for different tools. The clue is who checks: thousands of strangers, who mustn't be able to forge, or three trusted devices. If you chose a MAC for the public report, look at whom you'd give the key to. If you chose only a signature for the position, a change would be noticed but anyone could read it. If you added a signature to the encrypted position, that works too: it adds knowing which of the three sent it, which nobody asked for here."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A gym keeps its backup with authenticated encryption on a rented disk. The only key was on the front-desk computer, which burned out. The disk is intact and nobody else got in. What was lost?",
+      "opciones": [
+        "Availability: the backup is whole and nobody can open it",
+        "Confidentiality: without the key, the backup is left unprotected",
+        "Integrity: without the key, the backup is no longer what was saved"
+      ],
+      "explicacion": "Availability. The data exists and can't be used. The second option has it backwards: without the key nobody reads it, not even the owner. The third confuses not being able to check it with it having changed: the content is the same. It's the property from Introduction to security that none of the five tools gives, and here encryption made it worse. It needed another copy of the key, kept away from both the backup and that computer."
+    }
+  }
+}
