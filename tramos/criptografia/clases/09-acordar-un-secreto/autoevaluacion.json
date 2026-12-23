@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un laboratorio de fotografía descubrió que alguien sustituía las claves públicas de Diffie-Hellman en el camino y leía todo. Un proveedor propone pasar a ML-KEM-1024. ¿Eso frena la sustitución?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: es poscuántico, y quien está en el medio no lo puede romper",
+        "No: la clave pública se puede sustituir igual, y falta comprobarla",
+        "Sí: como publica una sola parte, ya no hay dos claves que cambiar"
+      ],
+      "correcta": 1,
+      "explicacion": "No la frena. Quien sustituía las claves no rompía nada: mandaba la suya. Con ML-KEM puede hacer lo mismo con la única clave que se publica. Cambiar de algoritmo puede ser una buena idea por otro motivo, el riesgo de una computadora cuántica. Para este problema hay que comprobar de quién es la clave: comparar la huella por otro canal o usar un certificado."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una cooperativa y un frigorífico usan p = 13 y g = 2. La cooperativa guarda 5 y el frigorífico manda 11. En el camino, alguien que guarda 4 reemplaza ese 11 por su propia clave pública. ¿Qué secreto calcula la cooperativa?",
+      "tipo": "opcion",
+      "opciones": [
+        "7",
+        "3",
+        "9"
+      ],
+      "correcta": 2,
+      "explicacion": "Calcula 9. A la cooperativa le llega 2⁴ mod 13 = 3, y hace 3⁵ = 243, que deja resto 9. El 3 es lo que le llegó, no el secreto. El 7 es el que habría tenido con el frigorífico: 11⁵ mod 13. La cooperativa no recibe ninguna señal. Hizo bien su cuenta con una clave que no era la que creía. Quien está en el medio llega al mismo 9 con 6⁴, porque la cooperativa mandó 6."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una red de globos meteorológicos usa ML-KEM-768. Esta tarde, los primeros mensajes de tres globos se rechazaron. `decapsulate` no dio error en ninguno. Hubo tormenta. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que algo no coincidió: un daño o un cambio a propósito",
+        "Que alguien sustituyó la clave pública de la central",
+        "Que fue la tormenta, porque no hubo ningún error"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que algo no coincidió. Un encapsulado con un bit dañado da otro secreto sin error, y uno alterado a propósito hace lo mismo. También pudo dañarse el mensaje. La segunda opción es una causa posible entre varias; además, quien sustituye claves para leer suele cuidar que los mensajes abran. La tercera usa mal la falta de error: con ML-KEM no distingue nada. Hay que repetir el intercambio y anotar los rechazos."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una distribuidora de libros usa la clave pública de una imprenta, comprobada por teléfono el año pasado. Hoy llega un correo de la imprenta: «Cambiamos la clave. Va la nueva, con su huella completa. Cualquier duda, llamen al número de abajo». ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Usar la clave nueva si la huella coincide entera con la del correo",
+        "Llamar al número que ya tenían agendado y comparar la huella",
+        "Llamar al número del correo y comparar la huella completa"
+      ],
+      "correcta": 1,
+      "explicacion": "Llamar al número que ya tenían. La clave, la huella y el teléfono del correo vienen del mismo lugar: si el correo es falso, los tres lo son. En la clase 8 de Introducción a la seguridad, un canal independiente partía de una referencia que no eligió el propio mensaje. Acá es lo mismo. La comprobación del año pasado no ayuda, porque era de otra clave."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una clínica manda historias que tienen que seguir en secreto treinta años. Acuerda las claves con Diffie-Hellman, con números de 2048 bits, y compara las huellas en persona. ¿Qué riesgo queda sin cubrir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien grabe hoy y lo abra dentro de unos años",
+        "Que alguien pruebe hoy todos los valores posibles",
+        "Que alguien sustituya las claves sin que se note"
+      ],
+      "correcta": 0,
+      "explicacion": "Que lo graben hoy y lo abran después. Diffie-Hellman no resiste a una computadora cuántica bastante potente, y treinta años es mucho tiempo para apostar a que no exista. Cambiar de algoritmo más adelante no protege lo que ya se grabó. La sustitución está cubierta por las huellas comparadas en persona. Probar todos los valores no es viable con ese tamaño."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una editorial tiene un agente, un programa que trabaja solo, que manda manuscritos a una imprenta. El agente baja la clave pública de ML-KEM-768 de la imprenta desde una carpeta compartida donde escribe mucha gente. En la misma carpeta hay un archivo con la huella. El agente compara las dos, encapsula, manda un mensaje de prueba y, si recibe una respuesta que abre, anota: «Imprenta verificada». Explicá qué comprobó de verdad el agente, cómo podría alguien de la carpeta leer los manuscritos sin que nadie lo note, qué cambiarías, qué prueba escribirías antes de tocar nada y qué quedaría sin resolver.",
+      "respuesta_modelo": "Comprobó dos cosas: que la clave y la huella de la carpeta se corresponden, y que del otro lado hay alguien con el mismo secreto. Ninguna dice que sea la imprenta. Alguien que escribe en la carpeta y puede meterse en el camino pone su propia clave pública y la huella de esa clave. El agente encapsula para esa persona, que abre todo, lo lee, acuerda otro secreto con la imprenta usando la clave verdadera y le pasa los manuscritos. La respuesta de prueba también abre. Lo cambio así: la huella completa de la imprenta se consigue una vez por otro canal, por ejemplo llamando a un número que la editorial ya tenía, y se guarda en la configuración del agente, donde la gente de la carpeta no puede escribir. Si la clave no coincide, el agente no encapsula y avisa. La prueba, antes de tocar nada: poner en la carpeta otra clave con su huella; hoy el agente anota «Imprenta verificada» y tiene que negarse. Y con la clave verdadera tiene que seguir funcionando. Queda sin resolver que la imprenta no sabe quién le manda, porque cualquiera puede encapsular con su clave pública; qué se hace cuando la imprenta cambie la clave; y los manuscritos ya enviados, que hay que dar por leídos si la clave de la carpeta no era la verdadera. Me haría cambiar de idea saber que en esa carpeta escribe solo la imprenta y que el agente lo comprueba.",
+      "explicacion": "La clave está en que el agente hizo dos controles que dan bien y ninguno mira de dónde viene la clave. El error más probable es arreglarlo con otra huella más larga o con otro algoritmo, y dejarla en la misma carpeta. Otro es conformarse con el mensaje de prueba: abrir muestra que comparten un secreto. También sirve que la clave venga con una firma que el agente compruebe con algo que no salga de la carpeta. Compará tu prueba con esta pregunta: ¿falla hoy? Si pasa antes del arreglo, no muestra nada."
+    }
+  ]
+}

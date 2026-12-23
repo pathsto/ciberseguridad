@@ -1,0 +1,32 @@
+{
+  "original": "4df7ecae7af4",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A shipyard and a customer who have never met agree on a key over the internet, with a current algorithm used properly. From then on they encrypt everything with it, and every message opens without errors. What could have happened anyway?",
+      "opciones": [
+        "Nothing odd: with another key, the messages wouldn't open",
+        "That each of them agreed on the key with a third party",
+        "That someone who only watched the messages calculated the key"
+      ],
+      "explicacion": "That each of them agreed on it with a third party in the middle. That third party has a key with each side: it opens what arrives, reads it, encrypts it again and passes it on. The messages open on both sides. The first option is the most tempting: that a message opens shows that the other side has your same key, not who has it. The last one is what the exchange does prevent with a current algorithm used properly. If you chose another one before reading, that's fine: that's what the question was for."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A candle factory sends its public key over a messaging service. In the next message, over the same service, it sends the fingerprint. Whoever receives it compares, and it matches in full. What does that check detect?",
+      "opciones": [
+        "A replacement made by whoever runs the service",
+        "Both things: a copying error and a replacement",
+        "An error in copying the key, but not a replacement"
+      ],
+      "explicacion": "Only a copying error. Whoever runs the service and changes the key can change the fingerprint too, and everything matches. Comparing it in full is good, and it isn't enough. The fingerprint has to arrive over a channel that person doesn't run: a call to a number you already had, or in person."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In the reading's aquarium, the tablet at tank 4 checked the main office's full fingerprint and encapsulated a secret. The first message arrives, says “tank 4” and opens properly. What does the main office know about who sent it?",
+      "opciones": [
+        "That they have the secret, and nothing about who they are",
+        "That it's the tablet, because it checked the fingerprint",
+        "That it's someone who has the private key"
+      ],
+      "explicacion": "That whoever sent it has the secret that was encapsulated, and nothing else. The main office's key is public: anyone can encapsulate with it and write “tank 4.” Checking the fingerprint was useful to the tablet, which knows whom it encapsulated for. It tells the main office nothing, and it doesn't even find out that the check was made. Only the main office has the private key. To know who is sending, the tablet would have to prove its identity, for example with a signature."
+    }
+  }
+}

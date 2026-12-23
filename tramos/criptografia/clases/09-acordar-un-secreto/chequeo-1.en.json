@@ -1,0 +1,32 @@
+{
+  "original": "c74aa766ba67",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Two plant nurseries use p = 29 and g = 2. One sends 3 and the other sends 24. Someone who was listening proposes: “I multiply the two public keys, take the remainder and I have the secret.” Does it work?",
+      "opciones": [
+        "Yes: each public key carries one of the two numbers inside it",
+        "No: that product gives another number, not the secret they calculated",
+        "No: to multiply them they'd have to know the secret beforehand"
+      ],
+      "explicacion": "It doesn't work. 3 · 24 = 72, which leaves remainder 14, and the secret of that exchange is 7. When you multiply 2⁵ by 2⁸ the exponents are added: you get 2¹³. The secret is 2⁴⁰, with the exponents multiplied, and that takes one of the kept numbers. The first option starts from something true and concludes too much. The last one doesn't hold: anyone can multiply them, but it's no use."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. With p = 11 and g = 2, your program keeps the number 6. The public key 8 arrives from the other side. What is the secret?",
+      "opciones": [
+        "4",
+        "9",
+        "3"
+      ],
+      "explicacion": "It's 3. You raise what arrived to your own number: 8⁶ mod 11. 8² = 64 leaves 9; 8⁴ leaves the same as 9² = 81, which is 4; and 8⁶ leaves the same as 4 · 9 = 36, which is 3. 9 is your public key, 2⁶ mod 11: it's what you send, not the secret. 4 comes from multiplying 8 by 6 instead of raising it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A team measured that trying every value with a 30-digit p would take them millions of years. They decide to use that size. What's wrong?",
+      "opciones": [
+        "The conclusion: there may be a faster method than trying everything",
+        "The calculation: with 30 digits there are only about four times more values than with 8",
+        "Nothing: if every value can't be tried, the secret is safe"
+      ],
+      "explicacion": "The conclusion is wrong. The measurement says how long one method takes, the slowest. There are others, and with one of them a 240-digit case was solved. The size is decided by the best known attack. The second option confuses the number of digits with the number of values: each digit multiplies by ten. The third is the most common mistake: taking “I can't do it this way” for “it can't be done.”"
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "original": "53a2a9b29b98",
+  "titulo": "Agreeing on a secret in plain sight",
+  "objetivos": [
+    "Calculate a Diffie–Hellman exchange with small numbers by hand and recover the secret from what's in plain view.",
+    "Explain what trying every value shows and doesn't show about the size that's needed.",
+    "Agree on a secret with ML-KEM-768 and predict what each party gets if what travels is altered.",
+    "Complete a program that replaces the public keys on the way and detect it by comparing the fingerprints.",
+    "Decide what each party in an exchange checked and what it still doesn't know about the other."
+  ],
+  "saber_antes": [
+    "Calculate remainders and powers modulo a number, as in classes 9 and 10 of Logic and discrete mathematics. The first reading recalls it with an example.",
+    "Read a short Python function and complete it, as in Problem solving and programming. The terminal, `import`, bytes and exceptions are explained here.",
+    "Know that encrypting a connection isn't enough if nobody checked who is on the other side, as in class 6 of Introduction to security. What HKDF and authenticated encryption are gets recalled in the second reading."
+  ],
+  "entender": [
+    "Why two parties can end up with the same secret even though everything they said was in plain view.",
+    "Why that secret doesn't say whom it was agreed with, and what has to be checked some other way."
+  ],
+  "construir": {
+    "que": "A fictional program in which a relay replaces both public keys on the way, and a check that finds it out by comparing fingerprints.",
+    "comprobar": "Run the program with the replacement: the relay has both secrets and the check has to say the keys aren't the same. Take the replacement out and run it again: now it has to say they are. If it answers the same in both cases, it isn't comparing anything."
+  },
+  "bibliografia": {
+    "dh-wiki-es": {
+      "para_que": "In Spanish. “Versión básica” and “Ataques”: it's the reading for part 1 of the practice in Spanish. The “200 or more digits” it asks for is out of date."
+    },
+    "dh-wiki-en": {
+      "para_que": "In English. “Cryptographic explanation” and the start of “Security and practical considerations”: the same calculation, a more current size and what someone who gets in the middle does."
+    },
+    "logaritmo-discreto-records": {
+      "para_que": "In English. The start of “Integers modulo p”: the largest case that has been solved, with 240 digits."
+    },
+    "mlkem-nist": {
+      "para_que": "In English. Table 3, with the sizes, and the explanation of implicit rejection in §6.3. The rest is for whoever programs it from the inside."
+    },
+    "cryptography-mlkem": {
+      "para_que": "In English. The example in “Encapsulation & Decapsulation”: the three calls `encapsular.py` uses."
+    },
+    "hkdf-rfc": {
+      "para_que": "In English. §3.2: what the text passed to HKDF is for."
+    },
+    "huellas-eff-es": {
+      "para_que": "In Spanish. Why the fingerprint is compared over another channel and every character is checked."
+    },
+    "huellas-eff-en": {
+      "para_que": "The same guide in English, which is the original."
+    },
+    "poscuantica-owasp": {
+      "para_que": "In English. The introduction and “Key Establishment”: why to leave Diffie–Hellman and why the other party has to be authenticated separately."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The boat's radio (10 min)",
+      "texto": "Fictional case. A whale-watching boat wants to tell its base where it has seen animals without the motorboats finding out. Anyone can listen to the only radio they have, and it goes through a relay owned by someone else that transmits each message again. They never agreed on a key. Someone says: “If everything we say can be heard, we can't agree on anything secret without meeting.” Is that true? Think of two different people: one who only listens and another who runs the relay and can change what it repeats. What could each one do? Answer without looking anything up and explain why. Also write down which test would change your mind. Keep your answer: you'll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Two numbers in view and two kept back (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What each one can calculate (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "The same job with another mechanism (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Is there an error or another secret? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A secret, but with whom? (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who is on the other side (6 min)"
+    },
+    "practica": {
+      "titulo": "Agree on a secret, recover it and catch the relay (175 min)"
+    },
+    "error": {
+      "titulo": "The radio guide (18 min)",
+      "pista": "For each statement, ask yourself what each party publishes and what the person running the relay can do. Then, what a check that comes out right really shows."
+    },
+    "final": {
+      "titulo": "New cases (27 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

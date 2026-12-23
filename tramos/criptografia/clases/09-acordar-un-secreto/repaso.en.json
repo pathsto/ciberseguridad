@@ -1,0 +1,32 @@
+{
+  "original": "2dd3ac375559",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "What remainder does 5⁴ leave when divided by 13? Do it without a calculator, taking the remainder at each step.",
+      "opciones": [
+        "7",
+        "1",
+        "12"
+      ],
+      "explicacion": "It's 1. 5² = 25 leaves remainder 12, and 5⁴ = 5² · 5² leaves the same remainder as 12 · 12 = 144, which is 13 · 11 + 1. 12 is stopping halfway, at 5². 7 comes from multiplying 5 by 4 instead of raising it: 20 leaves remainder 7. As in class 10 of Logic and discrete mathematics, in a product you can swap each number for its remainder at any step. Today you'll do that calculation several times."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a campsite, someone opens the booking page over `https://`. The browser warns that it can't verify the certificate, and that person chooses to go on anyway. The connection opens with TLS. What can't they claim?",
+      "opciones": [
+        "That what they send travels encrypted to the other end",
+        "That someone who only watches the wifi doesn't read the form",
+        "That the campsite's server is on the other side"
+      ],
+      "explicacion": "That the campsite is on the other side. The connection encrypts, so someone who only watches the wifi doesn't read the form. But encrypting doesn't say who is at the other end. In class 6 of Introduction to security, TLS protection rested on verifying the server's identity for the expected name, and that's exactly what failed. Today you'll see why those two things are separate."
+    },
+    "rep-3": {
+      "enunciado": "What does this program show?\n\n```python\ndef buscar(lista, valor):\n    for lugar in range(len(lista)):\n        if lista[lugar] == valor:\n            return lugar\n\nprint(buscar([7, 3, 9, 3], 3))\n```",
+      "opciones": [
+        "`1`",
+        "`3`",
+        "`2`"
+      ],
+      "explicacion": "It shows `1`. Places are counted from 0, and the first 3 is in place 1. `return` ends the function right there, so it never reaches the second 3, which is in place 3. The `2` comes from counting from one. In the practice, a program searches the same way: it tries values in order and stops at the first one that works."
+    }
+  }
+}
