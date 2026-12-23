@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una casa de repuestos revisa su programa de ventas. Alguien pregunta si una persona sin permiso podría cambiar los precios. El encargado contesta: «En dos años no pasó nunca». No se sabe nada más. ¿Qué hacés con esa posibilidad en la lista de lo que podría salir mal?",
+      "opciones": [
+        "La saco: dos años sin problemas muestran que no puede pasar.",
+        "La dejo, con la pregunta de quién puede cambiar los precios.",
+        "La dejo como una falla confirmada, hasta que se arregle."
+      ],
+      "correcta": 1,
+      "explicacion": "La dejo, con la pregunta de quién puede cambiar los precios. La lista habla de lo que podría pasar. Que nadie lo haya visto no dice qué lo impide; quizá pasó y nadie se enteró. Tampoco está confirmado que falte un control: todavía nadie contestó quién puede hacer el cambio."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Volvé a La Cuerda. ¿Qué filas del voluntario corregís, cómo quedan y cuál dejás?",
+      "respuesta_modelo": "La 1 pasa a «Sí»: la secretaria lo probó ayer con dos cuentas (C). La 2 pasa a «En parte»: hay copia, pero nadie probó recuperarla (D). La 3 se escribe de nuevo, con un hecho que podría pasar, por ejemplo «alguien sin permiso cambia los horarios que muestra la página». La 4 queda.",
+      "explicacion": "La 1 pasa a «Sí»: la secretaria lo probó ayer con dos cuentas (C). La 2 pasa a «En parte»: hay copia, pero nadie probó recuperarla (D). La 3 se escribe de nuevo, con un hecho que podría pasar, por ejemplo «alguien sin permiso cambia los horarios que muestra la página». La 4 queda. La 4 está bien: sin cuenta (A), nada de lo que consta comprueba quién pide. En la 1 había una prueba y nadie la buscó. En la 2, tener una copia no es lo mismo que poder usarla. La 3 cuenta un ataque que ninguna constancia menciona."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un teatro, la cuenta de boletería puede anular entradas y la del acomodador, no. El viernes se probó con la cuenta del acomodador y el programa lo rechazó. El lunes instalaron un programa nuevo. ¿Qué hacés hoy con la fila «el acomodador anula una entrada»?",
+      "opciones": [
+        "La cierro, porque el viernes se probó y lo rechazó.",
+        "La paso a hecho: con el cambio, el acomodador ya puede.",
+        "La reviso y pido repetir la prueba en el programa nuevo."
+      ],
+      "correcta": 2,
+      "explicacion": "La reviso y pido repetir la prueba en el programa nuevo. La prueba del viernes es buena, pero habla del programa anterior. Del nuevo no se sabe si conserva esa regla. Suponer que la perdió es tan apresurado como suponer que la mantiene. Por eso conviene anotar cuándo se probó y sobre qué."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El diagrama de una mercería tiene una entidad externa, un proceso, un data store y cuatro flujos. ¿Cuántas preguntas salen con la tabla de la clase? Un socio lee el número y dice: «Tenemos esa cantidad de problemas». ¿Qué le contestás?",
+      "respuesta_modelo": "Salen 23: 2 por la entidad, 6 por el proceso, 3 por el data store y 12 por los flujos. Son preguntas, no problemas. Algunas no van a tener sentido, otras se repiten y otras ya tienen un control.",
+      "explicacion": "Salen 23: 2 por la entidad, 6 por el proceso, 3 por el data store y 12 por los flujos. Son preguntas, no problemas. Algunas no van a tener sentido, otras se repiten y otras ya tienen un control. Si te dio 14, contaste los flujos una sola vez. El número dice cuánto hay para mirar. No mide qué tan segura es la mercería."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Alguien llama a un depósito, dice que es de la empresa de fletes y pide que le lean un remito. En el diagrama están la empresa (E1), el empleado (E2) y el programa de remitos (P1). Con la regla de la clase, ¿dónde anotás el Spoofing?",
+      "opciones": [
+        "En E1, porque es la pieza por la que se hacen pasar.",
+        "En E2, porque es la persona que atendió el teléfono.",
+        "En P1, porque es el programa que tiene los remitos."
+      ],
+      "correcta": 0,
+      "explicacion": "En E1, porque es la pieza por la que se hacen pasar. El Spoofing va en la pieza imitada. El empleado recibe el engaño y el programa guarda el dato, pero nadie se hizo pasar por ellos. Que se lea el remito es otra fila: Information disclosure."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un pedido viaja de la clienta al programa de una papelería por un canal con TLS. El programa lo guarda en una lista. Un compañero tacha las tres preguntas del flujo y las tres de la lista: «Va con TLS». ¿Qué aceptás y qué volvés a escribir?",
+      "respuesta_modelo": "Acepto que en el flujo hay un control para Tampering y para Information disclosure. Vuelvo a escribir Denial of service en el flujo, porque la conexión se puede cortar, y las tres de la lista, porque ahí TLS no llega.",
+      "explicacion": "Acepto que en el flujo hay un control para Tampering y para Information disclosure. Vuelvo a escribir Denial of service en el flujo, porque la conexión se puede cortar, y las tres de la lista, porque ahí TLS no llega. Un control vale para su lugar. TLS termina donde termina la flecha. Las dos filas del flujo que sí tienen respuesta tampoco se tachan: quedan con «Sí» y su constancia."
+    }
+  ]
+}

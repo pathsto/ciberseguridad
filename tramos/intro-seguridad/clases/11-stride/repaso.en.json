@@ -1,0 +1,20 @@
+{
+  "original": "7a48216da5ae",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A plant nursery keeps its sales in its own spreadsheet. A bank's program notifies the nursery's program that a transfer came in. In which flow does who controls the data change, and what would you ask there?",
+      "respuesta_modelo": "In the notice from the bank to the nursery's program. I would ask how it is checked that it comes from the bank and which sale it matches.",
+      "explicacion": "In the notice from the bank to the nursery's program. I would ask how it is checked that it comes from the bank and which sale it matches. Saving to the spreadsheet does not change who controls: the program and the spreadsheet belong to the nursery. The most common mistake is to mark the spreadsheet because that is where the money is written down. Data being important does not place it on a boundary."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a garage, the bookings program reads the name, the license plate and the phone number. On the mechanic's screen it shows the plate. Someone notes that the mechanic receives the phone number. What do you correct?",
+      "respuesta_modelo": "The flow to the mechanic carries only the plate. The phone number gets as far as the program.",
+      "explicacion": "The flow to the mechanic carries only the plate. The phone number gets as far as the program. What a program reads is not the same as what it shows. To know who learns a piece of data, look at the labels on the outgoing arrows."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A club receives an email that says it is from the electricity company. It announces that the account for payments has changed and gives a phone number to confirm it. How do you check the change, and why do you not use that number?",
+      "respuesta_modelo": "I call the number on an earlier bill or on the contract. The number in the email was chosen by whoever wrote it: if the email is false, the number can be too.",
+      "explicacion": "I call the number on an earlier bill or on the contract. The number in the email was chosen by whoever wrote it: if the email is false, the number can be too. Confirming through the same notice only shows that the notice agrees with itself. The company's name in the email does not prove who sent it either."
+    }
+  }
+}
