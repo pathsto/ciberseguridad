@@ -36,7 +36,7 @@ for regla, capturas in esperado.items():
     assert len(dio) == 8 and "".join(n[-1] for n, a in dio.items() if a) == capturas, regla
     assert all(e["alert"]["action"] == "allowed" for a in dio.values() for e in a)
 assert avisos("datos/eve/A")["captura-1"][0]["src_ip"] == "10.12.2.20"
-tipos = {n: {e["event_type"] for e in eventos(f"datos/eve/C/captura-{n}/eve.json")} for n in (3, 8)}
+tipos = {n: {e["event_type"] for e in eventos(f"datos/eve/C/captura-{n}/eve.jsonl")} for n in (3, 8)}
 assert "tls" in tipos[3] and "http" not in tipos[3] and tipos[8] == {"flow"}, tipos
 PY
 
@@ -71,7 +71,7 @@ cat > falso/suricata <<'SH'
 while [[ $# -gt 0 ]]; do case $1 in -T) prueba=1 ;; -S) regla=$2; shift ;; -l) salida=$2; shift ;; -r) captura=$2; shift ;; esac; shift; done
 if [[ -n ${prueba:-} ]]; then grep -q 'sid:' "$regla" || { echo 'E: detect-parse: Signature missing required value "sid".'; exit 1; }; exit 0; fi
 letra=$(grep -v '^#' "$regla" | grep -o 'msg:"[ABC]' | head -1)
-cp "datos/eve/${letra: -1}/$(basename "$captura" .pcap)/eve.json" "$salida/"
+cp "datos/eve/${letra: -1}/$(basename "$captura" .pcap)/eve.jsonl" "$salida/eve.json"
 SH
 chmod +x falso/suricata
 if ! command -v suricata > /dev/null; then

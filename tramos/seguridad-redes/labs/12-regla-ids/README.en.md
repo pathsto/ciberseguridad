@@ -1,5 +1,5 @@
 ---
-original: 7e72a3196a8a
+original: 3ca8a57fbfc1
 ---
 # Writing and testing a Suricata rule
 
@@ -15,7 +15,7 @@ You need Linux or macOS, Bash and Python 3.9 or later. On Windows, WSL or a virt
 | `datos/captura-1.pcap` to `captura-8.pcap` | The captures for the practice. |
 | `reglas/A.rules`, `B.rules` and `C.rules` | Three candidates. Open them in part 4. |
 | `reglas/ronda.rules` | The rule for part 6. |
-| `datos/eve/` | What Suricata wrote with each candidate and each capture. |
+| `datos/eve/` | What Suricata wrote with each candidate and each capture: its `eve.json` files, saved as `eve.jsonl` because they have one JSON object per line. |
 | `preparar.sh` | Creates `trabajo/`, with `mia.rules`, `respuestas.txt` and six new captures. |
 | `correr.sh` | Runs a rule over the captures with Suricata. |
 | `check.sh` | Reviews what you wrote and says which capture to look at. |

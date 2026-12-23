@@ -53,7 +53,7 @@ def eventos(archivo):
 def avisos(carpeta):
     """Nombre de la captura -> sus avisos, en orden."""
     encontrados = {}
-    for archivo in sorted(Path(carpeta).glob("*/eve.json")):
+    for archivo in sorted(Path(carpeta).glob("*/eve.json*")):
         encontrados[archivo.parent.name] = [e for e in eventos(archivo) if e["event_type"] == "alert"]
     if not encontrados:
         sys.exit(f"No encuentro ningún eve.json en {carpeta}.")

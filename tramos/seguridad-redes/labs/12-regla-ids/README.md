@@ -12,7 +12,7 @@ Necesitás Linux o macOS, Bash y Python 3.9 o posterior. En Windows sirve WSL o 
 | `datos/captura-1.pcap` a `captura-8.pcap` | Las capturas de la práctica. |
 | `reglas/A.rules`, `B.rules` y `C.rules` | Tres candidatas. Abrilas en la parte 4. |
 | `reglas/ronda.rules` | La regla de la parte 6. |
-| `datos/eve/` | Lo que escribió Suricata con cada candidata y cada captura. |
+| `datos/eve/` | Lo que escribió Suricata con cada candidata y cada captura: sus `eve.json`, guardados como `eve.jsonl` porque traen un objeto JSON por renglón. |
 | `preparar.sh` | Crea `trabajo/`, con `mia.rules`, `respuestas.txt` y seis capturas nuevas. |
 | `correr.sh` | Pasa una regla por las capturas con Suricata. |
 | `check.sh` | Revisa lo que escribiste y dice qué captura mirar. |
