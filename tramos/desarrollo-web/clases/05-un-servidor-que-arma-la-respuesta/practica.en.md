@@ -1,5 +1,5 @@
 ---
-original: e3f4ceabab86
+original: 89ba764ca9de
 ---
 # The two repair pages
 
@@ -115,7 +115,7 @@ Without debug mode, Flask doesn’t notice the changes. **After touching a file,
    ```
 
 3. Complete “answered”: `function` if one of your functions ran, `flask` if Flask answered without calling it. There are three 404s. Which one is your function’s, and how can you tell? In the 405, what does the `Allow` line say?
-4. **The same title, two pages.** Predict what will be seen in the browser at `/arreglos/12` and at `/pegado/12`. Open both. In which one can you read the `<b>` signs? In which one is something in bold?
+4. **The same title, two pages.** Predict what will be seen in the browser at `/arreglos/12` and at `/pegado/12`. Open both. In which one can you read the `<b>` signs? In which one does the word SALIDA look different from the rest of the sentence?
 5. Now look at the HTML that arrived: `python pedir.py GET /pegado/12`, and compare it with the last request’s. You can also use the browser’s “View page source” (in Firefox, Ctrl-U or, on a Mac, Cmd-U). Complete the last two lines of `pedidos.txt`.
 6. Whoever added repair 12 wrote the signs. Which of the two pages shows what they wrote? Which line of `app.py` makes the difference?
 7. **Before checking**, note which line you’re least sure of. Then run, without leaving `trabajo`:
@@ -178,7 +178,7 @@ Hand in:
 
 ## Saved output
 
-This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3 and the application from the solution. The address and the date of each line were removed from the log.
+This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3 and the application from the solution. The colours, and the address and the date of each line, were removed from the log.
 
 **A. The packages**, with `python -m pip list`:
 
@@ -215,7 +215,7 @@ Content-Type: text/html; charset=utf-8
 <p>Luz quemada en el pasillo</p>
 ```
 
-**D. The six requests**, with the application from the solution. Look at them only after predicting. Only a part of the list and of the detail is shown; `[…]` marks what’s missing:
+**D. The six requests**, with the application from the solution. Look at them only after predicting. Only a part of the list and of the detail is shown; `[…]` marks what’s missing. In `Allow`, the order of the methods may change from one time to another:
 
 ```text
 GET /arreglos -> 200 OK
@@ -282,7 +282,7 @@ Content-Type: text/html; charset=utf-8
 ```text
 POST /arreglos/7 -> 405 METHOD NOT ALLOWED
 Content-Type: text/html; charset=utf-8
-Allow: OPTIONS, GET, HEAD
+Allow: GET, HEAD, OPTIONS
 
 <!doctype html>
 <html lang=en>

@@ -165,7 +165,7 @@ class Servidor:
 
     def registro(self):
         self.archivo.seek(0)
-        return self.archivo.read()
+        return re.sub(r"\x1b\[[0-9;]*m", "", self.archivo.read())  # sin los colores
 
     def lineas(self):
         """Las líneas de los pedidos, sin la dirección ni la fecha."""
@@ -212,6 +212,8 @@ def salidas(puerto):
         cabeza = seis[lugar].split("\n\n")[0]
         parte = re.search(rf"^ *<{etiqueta}>.*</{etiqueta}>$", seis[lugar], re.S | re.M)[0]
         seis[lugar] = f"{cabeza}\n\n[…]\n{parte}\n[…]"
+    # Flask no fija el orden de Allow: cambia de una corrida a otra.
+    seis[4] = re.sub(r"(?<=Allow: ).*", lambda m: ", ".join(sorted(m[0].split(", "))), seis[4])
     if "Debug mode: off" not in portada or "0.0.0.0" in portada:
         falla(portada)
     contrastar(["practica.md", "practica.en.md"], {

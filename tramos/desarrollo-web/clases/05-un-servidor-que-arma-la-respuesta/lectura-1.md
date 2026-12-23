@@ -6,7 +6,7 @@ Caso ficticio. Un club de barrio presta herramientas. Cada una tiene su página,
 
 Dos frases para recordar cómo se habla con un servidor. Un **pedido** (*request*) empieza con un método y una ruta: `GET /herramientas/18` quiere decir «traeme esto». La **respuesta** (*response*) trae un código, como 200 si salió bien o 404 si ahí no hay nada, y casi siempre un contenido, que en una página es HTML.
 
-Un servidor de archivos busca uno con ese nombre y lo entrega. Este hace otra cosa: **corre un programa** y entrega lo que el programa arma. Lo que se escribe es una función, y la misma sirve para todas las herramientas.
+Un servidor de archivos busca el que tiene ese nombre y lo entrega. Este hace otra cosa: **corre un programa** y entrega lo que el programa arma. Lo que se escribe es una función, y la misma sirve para todas las herramientas.
 
 ## Un caso resuelto
 

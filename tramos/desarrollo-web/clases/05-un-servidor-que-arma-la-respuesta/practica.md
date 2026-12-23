@@ -112,7 +112,7 @@ Sin el modo debug, Flask no se entera de los cambios. **Después de tocar un arc
    ```
 
 3. Completá «contestó»: `funcion` si corrió una función tuya, `flask` si Flask contestó sin llamarla. Hay tres 404. ¿Cuál es de tu función, y en qué se nota? En el 405, ¿qué dice la línea `Allow`?
-4. **El mismo título, dos páginas.** Predecí qué se va a ver en el navegador en `/arreglos/12` y en `/pegado/12`. Abrí las dos. ¿En cuál se leen los signos `<b>`? ¿En cuál hay algo en negrita?
+4. **El mismo título, dos páginas.** Predecí qué se va a ver en el navegador en `/arreglos/12` y en `/pegado/12`. Abrí las dos. ¿En cuál se leen los signos `<b>`? ¿En cuál la palabra SALIDA se ve distinta del resto de la frase?
 5. Ahora mirá el HTML que llegó: `python pedir.py GET /pegado/12`, y compará con el del último pedido. También podés usar «Ver código fuente de la página» del navegador (en Firefox, Ctrl-U o, en Mac, Cmd-U). Completá las dos últimas líneas de `pedidos.txt`.
 6. Quien cargó el arreglo 12 escribió los signos. ¿Cuál de las dos páginas muestra lo que escribió? ¿Qué línea de `app.py` hace la diferencia?
 7. **Antes de revisar**, anotá qué línea te da más dudas. Después corré, sin salir de `trabajo`:
@@ -175,7 +175,7 @@ Entregá:
 
 ## Salidas guardadas
 
-Son salidas reales de este laboratorio, corrido por su `probar.sh` el 23 de diciembre de 2026 en Ubuntu 24.04, con Python 3.12.3 y la aplicación de la solución. Del registro se sacaron la dirección y la fecha de cada línea.
+Son salidas reales de este laboratorio, corrido por su `probar.sh` el 23 de diciembre de 2026 en Ubuntu 24.04, con Python 3.12.3 y la aplicación de la solución. Del registro se sacaron los colores, y la dirección y la fecha de cada línea.
 
 **A. Los paquetes**, con `python -m pip list`:
 
@@ -212,7 +212,7 @@ Content-Type: text/html; charset=utf-8
 <p>Luz quemada en el pasillo</p>
 ```
 
-**D. Los seis pedidos**, con la aplicación de la solución. Miralos recién después de predecir. De la lista y del detalle se muestra solo una parte; `[…]` marca lo que falta:
+**D. Los seis pedidos**, con la aplicación de la solución. Miralos recién después de predecir. De la lista y del detalle se muestra solo una parte; `[…]` marca lo que falta. En `Allow`, el orden de los métodos puede cambiar de una vez a otra:
 
 ```text
 GET /arreglos -> 200 OK
@@ -279,7 +279,7 @@ Content-Type: text/html; charset=utf-8
 ```text
 POST /arreglos/7 -> 405 METHOD NOT ALLOWED
 Content-Type: text/html; charset=utf-8
-Allow: OPTIONS, GET, HEAD
+Allow: GET, HEAD, OPTIONS
 
 <!doctype html>
 <html lang=en>

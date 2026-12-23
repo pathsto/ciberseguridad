@@ -1,5 +1,5 @@
 ---
-original: ed65e81a55cd
+original: 4662260a75ec
 ---
 # The application’s guide
 
@@ -13,7 +13,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 2. `/arreglos/siete` gives 404 without our function running.
 > 3. `POST /arreglos/7` gives 404, even though repair 7 exists, because we only wrote the route for `GET`.
 > 4. The pages of the three repairs come from a single template.
-> 5. If the function doesn’t find the repair and returns a page that says “That repair isn’t here”, Flask answers 404.
+> 5. If the function doesn’t find the repair and returns only a page that says “That repair isn’t here”, Flask answers 404.
 > 6. In the HTML of repair 12, `&lt;b&gt;` arrives, and in `datos.py` the title still says `<b>`.
 > 7. If you can read the `<b>` signs on the page of repair 12, it’s because the template didn’t escape the title.
 > 8. After changing `app.py` you have to close the server and start it again, because we use it without debug mode.

@@ -10,7 +10,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 2. `/arreglos/siete` da 404 sin que corra nuestra función.
 > 3. `POST /arreglos/7` da 404, aunque el arreglo 7 exista, porque la ruta la escribimos solo para `GET`.
 > 4. Las páginas de los tres arreglos salen de una sola plantilla.
-> 5. Si la función no encuentra el arreglo y devuelve una página que dice «Ese arreglo no está», Flask contesta 404.
+> 5. Si la función no encuentra el arreglo y devuelve solo una página que dice «Ese arreglo no está», Flask contesta 404.
 > 6. En el HTML del arreglo 12 llega `&lt;b&gt;`, y en `datos.py` el título sigue diciendo `<b>`.
 > 7. Si en la página del arreglo 12 se leen los signos `<b>`, es porque la plantilla no escapó el título.
 > 8. Después de cambiar `app.py` hay que cerrar el servidor y volver a levantarlo, porque lo usamos sin el modo debug.
