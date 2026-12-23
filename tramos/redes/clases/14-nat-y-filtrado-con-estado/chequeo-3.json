@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "En un router Linux con IPv4 e IPv6 hay una sola tabla de filtrado, `table ip`, con una cadena `forward` con política `drop` y dos reglas que permiten lo previsto. ¿Qué pasa con un paquete de IPv6 que empieza afuera y va a un equipo de adentro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo descarta la política: con `drop`, lo que no está permitido no pasa",
+        "Pasa: esa tabla ve solo IPv4, así que ni sus reglas ni su política lo miran",
+        "Lo descarta el router: sin una tabla para IPv6, no reenvía IPv6"
+      ],
+      "correcta": 1,
+      "explicacion": "Pasa. `table ip` es de IPv4, y la política es de esa cadena: vale para los paquetes que la cadena ve. Sin una tabla que mire IPv6, no hay nada que lo frene. La primera opción toma la política como si fuera del router entero. La tercera mezcla dos cosas: reenviar es un ajuste del kernel, y el enunciado dice que la red tiene IPv6; no tener reglas no lo apaga. Hace falta una `table ip6` o una `table inet`, con reglas que nombren direcciones de IPv6 cuando nombran direcciones."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "En `forward` de una `table inet` alguien pone primera la regla «descartar todo ICMPv6». La sigue `ct state established,related accept` y otras que permiten lo previsto. No tocó `input`. Por IPv6 los sitios abren, y algunas subidas grandes se quedan quietas. ¿Qué se está perdiendo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los mensajes de vecinos: sin ellos, el equipo no encuentra al router",
+        "Las respuestas de TCP: la regla que las acepta quedó segunda",
+        "El aviso de que un paquete no entra: es ICMPv6 y viene de un router lejano"
+      ],
+      "correcta": 2,
+      "explicacion": "El aviso *Packet Too Big*. Cruza el router para llegar al equipo que mandó el paquete, así que lo ve `forward`. Es `related` y la segunda regla lo aceptaría, pero la primera ya decidió. Los de vecinos van dirigidos al router, por `input`, que nadie tocó; y si faltaran, no andaría nada, tampoco lo chico. Las respuestas de TCP no son ICMPv6: la primera regla no coincide y la segunda las acepta. El arreglo es sacar esa regla o ponerla después."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una clínica veterinaria permite desde afuera TCP 443 a su servidor de turnos, por IPv6, y nada más. Querés comprobar que TCP 22 de ese servidor está cerrado para los de afuera. ¿Qué prueba lo muestra mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Desde una computadora de la misma red: probar el 22. Si no abre ahí, menos va a abrir desde afuera",
+        "Desde una red tuya de afuera, por IPv6: probar el 443 y el 22. El primero abre y el segundo no",
+        "Desde el propio router, por IPv6: probar el 22. Es el equipo que tiene las reglas"
+      ],
+      "correcta": 1,
+      "explicacion": "Desde afuera, por IPv6 y con los dos puertos. Que el 443 abra prueba que hay camino, y entonces que el 22 no abra dice algo del 22. Desde la misma red el paquete no cruza el router: si no abre, puede ser que nada escuche ahí, y si abre, no dice nada de los de afuera. Desde el router, los paquetes que él crea no pasan por `forward`. Aun la mejor prueba deja algo afuera: muestra que el 22 no abrió, no cuál de las reglas lo frenó. Y se hace sobre tus propios equipos."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+# Caso ficticio: el router de la librería. Lo que no está en estas redes sale por «fuera».
+interfaz dentro 192.168.30.1/24 2001:db8:30::1/64 fe80::1/64
+interfaz fuera  203.0.113.5/24  2001:db8:f::5/64  fe80::1/64

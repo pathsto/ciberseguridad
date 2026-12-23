@@ -1,0 +1,116 @@
+{
+  "original": "d0635f1ffbe9",
+  "titulo": "NAT and stateful filtering",
+  "objetivos": [
+    "Follow a connection through NAT in two captures and say what changed in each packet.",
+    "Predict a packet’s state, the chain that examines it and the rule that decides.",
+    "Write rules that allow only what is planned, over IPv4 and over IPv6, without cutting off the messages IPv6 needs.",
+    "Choose a test, and where to run it from, that shows whether something is closed."
+  ],
+  "saber_antes": [
+    "Explain what a network namespace separates, as in class 10 of Computer architecture and operating systems.",
+    "Say what a program that listens on an address and a port accepts, as in class 13 of Architecture.",
+    "Read an address with its prefix and a short routing table. What you need about ports and TCP is recalled in the first reading."
+  ],
+  "entender": [
+    "Why a packet not arriving because the router doesn’t know whom to give it to isn’t the same as having forbidden it.",
+    "Why order matters in a list of rules, and why closing something on IPv4 says nothing about IPv6."
+  ],
+  "construir": {
+    "que": "The translation table for one morning, rebuilt from two captures; the prediction of which rule decides each packet; and your own filter for IPv4 and IPv6 that allows only what is planned, with the reason for each rule.",
+    "comprobar": "Write each prediction before running the program. If a rule doesn’t meet any row of the plan, it isn’t needed. If you tested only from inside or only over IPv4, you don’t know yet what is open: run the test from the other side, over both, with an attempt that has to work next to the one that has to fail."
+  },
+  "bibliografia": {
+    "nat-rfc": {
+      "para_que": "In English. §2.2 follows a packet there and back, with its ports. You look it up in part 1 of the practice."
+    },
+    "privadas-rfc": {
+      "para_que": "In English. §3: which addresses are private and why there is no path to them on the internet."
+    },
+    "nat-udp-rfc": {
+      "para_que": "In English. §5: whom each router lets in through a port that is in use."
+    },
+    "nist-firewalls": {
+      "para_que": "In English. §§2.1.2, 2.4, 3.2 and 4.1.2: the state table, why NAT is not a firewall and why IPv6 is filtered the same way."
+    },
+    "sa-firewalls": {
+      "para_que": "In English. §8.5.6: why looking at each packet in isolation isn’t enough."
+    },
+    "man-nft": {
+      "para_que": "In English. Table families, chains, the policy and the translation statements. It’s the reference for writing the rules in part 4."
+    },
+    "man-estados": {
+      "para_que": "In English. The “conntrack” section: what each state means."
+    },
+    "kernel-conntrack": {
+      "para_que": "In English. How long a table entry lasts depending on the protocol."
+    },
+    "linux-nat": {
+      "para_que": "In English, C code. How Linux chooses the outside port."
+    },
+    "linux-conntrack-tcp": {
+      "para_que": "In English, C code. Why a `SYN-ACK` nobody asked for is invalid."
+    },
+    "linux-conntrack-icmpv6": {
+      "para_que": "In English, C code. Which neighbor messages aren’t tracked."
+    },
+    "icmpv6-filtrado-rfc": {
+      "para_que": "In English. §§4.3.1 and 4.4.1: which ICMPv6 messages must not be dropped, in what crosses and on the router itself."
+    },
+    "icmpv6-rfc": {
+      "para_que": "In English. §3.2, on the *Packet Too Big* message."
+    },
+    "man-netns": {
+      "para_que": "In English. How a named network namespace is created, used and deleted, for the optional part."
+    },
+    "man-veth": {
+      "para_que": "In English. The virtual cable the optional part uses to join the simulated machines."
+    },
+    "debian-filtrado-es": {
+      "para_que": "The same ideas of tables, chains and rules, told for whoever administers Debian. The link opens the Spanish edition."
+    },
+    "debian-filtrado-en": {
+      "para_que": "The English edition of the same section."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“There’s no need for a filter” (10 min)",
+      "texto": "Fictional case. A neighborhood bookshop has three computers and a router that shares a single public address among them. Someone says: “The computers have private addresses and the router hides them, so there’s no need for a filter. Also, this week we turned on IPv6.” What does that router stop, and why? What changes, if anything, when IPv6 is turned on? What test would you use to check it, on your own network, and where would you run it from? Answer without looking anything up and explain your reasoning. Also write down which observation would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Two addresses for the same connection (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Whose packet it is (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "The first rule that matches decides (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Order and state (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What you closed on IPv4 (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "On IPv6 too (6 min)"
+    },
+    "practica": {
+      "titulo": "Predict what gets in and what doesn’t (170 min)"
+    },
+    "error": {
+      "titulo": "The router’s notes (20 min)",
+      "pista": "For each note, follow a packet: which address it’s going to when it’s examined, which chain it goes through and which rule matches first. Then check whether the note is about that packet or a different one."
+    },
+    "final": {
+      "titulo": "New cases (28 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (21 min)"
+    }
+  }
+}

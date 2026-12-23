@@ -430,13 +430,79 @@
       "revisado": null
     },
     {
+      "id": "nat-udp-rfc",
+      "titulo": "RFC 4787: Network Address Translation (NAT) Behavioral Requirements for Unicast UDP",
+      "autor": "F. Audet y C. Jennings",
+      "url": "https://www.rfc-editor.org/rfc/rfc4787.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: §5. Con UDP, unos routers dejan que cualquiera escriba a un puerto que está en uso y otros solo a quien ya estaba en la conversación. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-estados",
+      "titulo": "iptables-extensions(8)",
+      "autor": "Proyecto netfilter",
+      "url": "https://man7.org/linux/man-pages/man8/iptables-extensions.8.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: los estados de «conntrack». Es el manual de otra herramienta, pero los estados son los mismos que nombra «ct state» en nftables, y acá están definidos.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "kernel-conntrack",
+      "titulo": "The Linux Kernel documentation: Netfilter Conntrack Sysfs variables",
+      "autor": "Comunidad del kernel de Linux",
+      "url": "https://docs.kernel.org/networking/nf_conntrack-sysctl.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: los tiempos de TCP y de UDP. Dice cuánto dura una entrada sin uso. Describe el kernel más nuevo: los valores de la máquina propia se miran con sysctl.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "linux-nat",
+      "titulo": "Linux 6.12: net/netfilter/nf_nat_core.c",
+      "autor": "Comunidad del kernel de Linux",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_nat_core.c",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: cómo se elige el puerto al traducir. Trata de conservar el que usó el equipo y, si está ocupado, busca otro desde un punto al azar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "linux-conntrack-tcp",
+      "titulo": "Linux 6.12: net/netfilter/nf_conntrack_proto_tcp.c",
+      "autor": "Comunidad del kernel de Linux",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_conntrack_proto_tcp.c",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: qué pasa con el primer paquete de TCP que no tiene entrada. Un SYN-ACK que nadie pidió es inválido.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "linux-conntrack-icmpv6",
+      "titulo": "Linux 6.12: net/netfilter/nf_conntrack_proto_icmpv6.c",
+      "autor": "Comunidad del kernel de Linux",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_conntrack_proto_icmpv6.c",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la lista de mensajes que no se siguen. Los de vecinos y los de anuncios del router quedan como «untracked».",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "nist-firewalls",
       "titulo": "SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
       "autor": "Karen Scarfone y Paul Hoffman, NIST",
       "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clases 14 y 15. Leído: §2.1.2 y del comienzo del §4.1 al §4.1.2. Trae un ejemplo de tabla de estado y explica por qué se permite solo lo necesario, también en IPv6. Es de 2009: sirve por el criterio, no por los productos.",
+      "por_que": "Clases 14 y 15. Leído: §§2.1.2, 2.4 y 3.2, y del comienzo del §4.1 al §4.1.2. Trae un ejemplo de tabla de estado, dice que NAT no es un tipo de firewall y explica por qué se permite solo lo necesario, también en IPv6. Es de 2009: sirve por el criterio, no por los productos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -458,7 +524,7 @@
       "url": "https://man7.org/linux/man-pages/man4/veth.4.html",
       "licencia": "GPL-2.0-or-later (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 3 y 4. Leído: la descripción completa. Explica el cable virtual que une dos equipos simulados.",
+      "por_que": "Clases 3, 4 y 14. Leído: la descripción completa. Explica el cable virtual que une dos equipos simulados.",
       "tipo": "documento",
       "revisado": null
     },
@@ -590,7 +656,7 @@
       "url": "https://manpages.debian.org/trixie/nftables/nft.8.en.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 14 y 15. Leído: la política de una cadena, «Conntrack expressions», «Reject statement» y «NAT statements». Es la referencia para escribir las reglas del router propio. El programa es GPL-2.0, pero su documentación es CC BY-SA 4.0: se puede adaptar.",
+      "por_que": "Clases 14 y 15. Leído: las familias de tablas, las cadenas y su política, «Conntrack expressions», «Reject statement» y «NAT statements». Es la referencia para escribir las reglas del router propio. El programa es GPL-2.0, pero su documentación es CC BY-SA 4.0: se puede adaptar.",
       "tipo": "documento",
       "revisado": null
     },

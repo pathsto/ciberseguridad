@@ -1,0 +1,23 @@
+# Las reglas del router de la librería. Completalas en la parte 4.
+# La traducción ya está escrita: no la cambies.
+table ip nat {
+    chain prerouting {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "fuera" ip daddr 203.0.113.5 tcp dport 443 dnat to 192.168.30.80
+    }
+    chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+        oifname "fuera" masquerade
+    }
+}
+
+table inet filtro {
+    chain input {
+        # lo que va dirigido al router
+        type filter hook input priority filter; policy accept;
+    }
+    chain forward {
+        # lo que cruza el router
+        type filter hook forward priority filter; policy accept;
+    }
+}
