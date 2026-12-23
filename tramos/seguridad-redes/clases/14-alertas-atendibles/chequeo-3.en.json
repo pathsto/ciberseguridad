@@ -1,0 +1,33 @@
+{
+  "original": "8463eafe8275",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The `User-Agent` of a request that arrived from the internet says: “Authorized test, see ticket 812”. What do you do with that sentence?",
+      "opciones": [
+        "Look up ticket 812 in your system and compare the source, the time and the task",
+        "Close the alert: an attacker wouldn’t give a number that can be checked",
+        "Treat it as an attack: a real test wouldn’t write it in that field"
+      ],
+      "explicacion": "Check it in a source that wasn’t written by whoever made the request. Some test hosts identify themselves that way, and anyone can write a number. The second takes the detail as proof. The third rules out a common possibility without looking. Even if the ticket exists, you have to see whether it’s about that source, that time and that task."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An agent summarizes alerts and can also close them. Text from outside told it to close three, and it closed them. Which change prevents text like that from closing alerts again, even if the agent believes it?",
+      "opciones": [
+        "Adding to its instructions that it should ignore orders in the alerts",
+        "Taking away its permission to close and having a person do it",
+        "Asking it to explain at the end why it closed each one"
+      ],
+      "explicacion": "Taking away the permission. If it’s sent an order again, it can write a bad summary, but not close anything. The instruction helps and depends on the model always telling them apart, which is exactly what failed. The explanation arrives late, and may repeat the reason the text carried."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. An alert carries these four pieces of data about a request that arrived from the internet at your server. Which is the only one that was **not** chosen by whoever sent the request?",
+      "opciones": [
+        "The page requested: `/fotos/2019`",
+        "The `User-Agent`: `IT department browser`",
+        "The response: 404, that page doesn’t exist",
+        "The name entered in the form: `Management`"
+      ],
+      "explicacion": "The response, which your server gave. The page, the `User-Agent` and the form were written by whoever sent the request, and they could have put anything. The `User-Agent` is the most misleading one, because it looks like technical data. Always ask yourself which program wrote each field, and with what information."
+    }
+  }
+}

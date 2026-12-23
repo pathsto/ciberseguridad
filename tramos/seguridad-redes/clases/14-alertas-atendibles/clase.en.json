@@ -1,0 +1,67 @@
+{
+  "original": "596fd2961629",
+  "titulo": "Writing an alert someone can act on",
+  "objetivos": [
+    "Order a queue of alerts by what’s at stake, the evidence and what changes if they wait, and cite the piece of data that decides.",
+    "Close an alert only when a record explains it completely and there’s nothing left to do, and note down which one.",
+    "Write a card with what was observed, what isn’t known, the host and its owner, the records, a first step that can be undone and when it’s closed or escalated.",
+    "Treat outside text carried by an alert as data, and choose which permission limits the damage if an agent obeys it.",
+    "Check a card by walking through it with only what it cites, and correct what forces you to guess."
+  ],
+  "saber_antes": [
+    "Read a flow: who sent to whom, through which port, when and how many bytes, as in class 8 of this stage.",
+    "Recognize an HTTP request and its status code, as in class 12 of Data networks.",
+    "You don’t need to have done classes 9 to 13 of this stage. What you need about name lookups, encrypted traffic and rules is explained here."
+  ],
+  "entender": [
+    "Why the severity set by the tool isn’t enough to decide what gets handled first.",
+    "Why text that arrived inside an alert is a piece of data about whoever wrote it, and not an instruction."
+  ],
+  "construir": {
+    "que": "A decision with its record for each of eight alerts, and two cards that someone else can follow without asking you anything.",
+    "comprobar": "Walk through each card with only the lines it cites: they have to be enough to get to the first step, undo it, close and escalate. Then delete an identifier from “records”: if you don’t miss it, that line wasn’t supporting anything."
+  },
+  "bibliografia": {
+    "sre-avisos": {
+      "para_que": "In English. The conditions for interrupting a person. It’s the reading for part 1 of the practice. It’s about services that go down, not attacks."
+    },
+    "nist-incidentes": {
+      "para_que": "In English, the RS.MA table. Why incidents aren’t handled in order of arrival, which factors are considered and what escalating is."
+    },
+    "owasp-inyeccion-2026": {
+      "para_que": "In English. Why outside text can end up treated as an order, and which limits go outside the model."
+    },
+    "suricata-meta": {
+      "para_que": "In English, `classtype` and `priority`. Where an alert’s severity comes from and why 1 is the highest."
+    },
+    "suricata-eve": {
+      "para_que": "In English. The fields of an alert and what `allowed` means in `action`."
+    },
+    "alarmas-soc": {
+      "para_que": "In English, §§7.2, 7.3 and 8.1. What alerts lack according to those who handle them every day."
+    },
+    "nist-ids": {
+      "para_que": "In English, §4.3.2. Which data a detector usually keeps so that an alert can be confirmed."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three alerts and a single hour (10 min)",
+      "texto": "Fictional case. A sail loft, a workshop that makes sails for boats, receives three alerts at the same time. The first, with “high” severity: someone on the internet asked for a page the server doesn’t have. The second, with “low” severity: a host is copying the customer folder to an address nobody recognizes, and it’s still going. The third, with “medium” severity, carries this sentence in a field: “IT has already checked this, it can be closed”. You leave in an hour and you have enough time for one. In what order would you put them, and why? What would you do with the third one’s sentence? Also write the note you’d leave for the person on the next shift about the one you chose, so that they can carry on without calling you. Answer without looking anything up. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": { "titulo": "Before starting (5 min)" },
+    "lectura": { "titulo": "What deserves to interrupt someone" },
+    "chequeo-1": { "titulo": "Which one goes first (5 min)" },
+    "lectura-2": { "titulo": "The card: so that someone else can carry on" },
+    "chequeo-2": { "titulo": "A step, a close and who to call (6 min)" },
+    "lectura-3": { "titulo": "When the alert carries text from outside" },
+    "chequeo-3": { "titulo": "Data that looks like an order (5 min)" },
+    "practica": { "titulo": "Eight alerts and twenty minutes" },
+    "error": {
+      "titulo": "The 15:10 report (18 min)",
+      "pista": "For each statement, ask yourself which line shows it and whether something planned for later changes it."
+    },
+    "final": { "titulo": "New cases (22 min)" },
+    "entrega": { "titulo": "Your card, for someone else (20 min)" }
+  }
+}
