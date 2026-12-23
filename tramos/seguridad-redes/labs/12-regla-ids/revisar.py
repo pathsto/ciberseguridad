@@ -109,6 +109,7 @@ def revisar_ronda(dadas, carpeta):
 def revisar_regla(dadas, carpeta):
     regla = carpeta / "mia.rules"
     texto = regla.read_text(encoding="utf-8-sig") if regla.exists() else ""
+    texto = re.sub(r"\\\r?\n", " ", texto)  # una regla puede seguir en otro renglón si termina en barra invertida
     renglones = [r.strip() for r in texto.splitlines() if r.strip() and not r.strip().startswith("#")]
     if not renglones:
         print(f"Regla: {regla} está vacío.")
@@ -132,7 +133,7 @@ def revisar_regla(dadas, carpeta):
     for c in mal:
         print(f"Captura {c}: " + ("avisó y no tenía que avisar. " if c in dio else "no avisó y tenía que avisar. ") + PISTAS[c])
     acciones = {r.split()[0] for r in renglones}
-    if not mal and acciones != {"alert"}:
+    if not mal and not acciones <= {"alert", "pass"}:
         print("Las capturas están bien, pero la práctica pide avisar: la acción es alert.")
         return False
     return not mal
