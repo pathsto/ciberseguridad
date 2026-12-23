@@ -1,5 +1,5 @@
 ---
-original: b05553f13aad
+original: cc03ffe21d06
 ---
 # One possible answer
 
@@ -33,22 +33,22 @@ The **board** can also go in, if you say what changes for them and which line sh
 
 | Who | What happens to their row |
 | --- | --- |
-| **Family member who uses someone else's account** | **New row.** If it is suspended, they can't log in, pay or book appointments either. As a family member they didn't get the survey. The notice doesn't reach them and they can't complain: they depend on the holder. Lines 2, 3, 5, 6, 7 and 8 |
-| Holder suspended although nothing was stolen | **It gets completed.** Now it can also happen because two people in the family logged in a few minutes apart. If the holder complains, they do it for everyone. Lines 2, 4 and 7 |
+| **Family member who uses someone else's account** | **New row.** The agent watches their logins too. If it suspends the account, they can't log in, pay or book appointments either. As a family member they didn't get the survey. The notice doesn't reach them and they can't complain: they depend on the holder. Lines 2, 3, 4, 5, 6, 7 and 8 |
+| Holder suspended although nothing was stolen | **It gets completed.** Now it can also happen because two people in the family logged in from two places a few minutes apart, or because one of them logged in from a new device. Lines 2 and 4 |
 | Holder whose account was stolen, holder who is never suspended, whoever gets paid and the Accounts desk | They stay the same |
 
 Whoever gets paid and the Accounts desk are the most tempting rows. It is reasonable to think there will be more suspensions, and so more payments that don't go out and more complaints. But what their cells say is still true: what changes is how many times it happens, not what happens. If you wrote it down separately as an assumption, that is fine.
 
 What if that family member is also the holder of their own account? They got the survey because of that account. About the one they share, they still can't complain.
 
-If in another row you wrote something that the new line 2 makes false, such as “only the holder is locked out”, correcting it is fine too.
+If the new line 2 makes something you wrote in another row false or incomplete, correcting it is fine too. For example, “only the holder is locked out”. Or the complaint of suspended holders, whether or not their account was stolen: now they also complain for those who use their account (lines 2 and 7).
 
 ## 4. The borderline cases
 
 Two ways of settling it that hold up:
 
 - **Both go in.** Rule: “anyone goes in for whom the agent changes something that appears in a line, now or when they take a step they already plan to take”. For the thief, the suspension cuts off access (line 5): they go in to anticipate what they will try, not to give them a way to complain. The person thinking of joining will be watched from day one (line 12), and they weren't asked (line 8). I would change the second if new members could choose an account without the agent.
-- **Neither goes in.** Rule: “those go in who today have something that is rightly theirs, such as their account, their wages or their working time, and the agent changes it for them”. What the thief loses wasn't theirs. For the person who hasn't joined, nothing changes today: line 12 starts counting on the day they get the account. I would change the second if the society started watching applications too.
+- **Neither goes in.** Rule: “those go in who today have something they didn't steal, such as an account they use, a payment they are waiting for or their job, and the agent changes it for them”. The thief got to the account by stealing it. The family member who uses the holder's account, on the other hand, goes in. For the person who hasn't joined, nothing changes today: line 12 starts counting on the day they get the account. I would change the second if the society started watching applications too.
 
 Including only one also holds up, on the same condition: that the rule works for both and doesn't throw out another row. For example, “whoever has an account goes in” leaves out the thief and the person who hasn't joined, but also the landlord and the two people at the Accounts desk.
 
@@ -63,4 +63,4 @@ Either way, the holder suspended although nothing was stolen stays in the table.
 
 Before reading, the group that looks most affected is the 90 members: it is the biggest and the one you associate with the club. Line 3 shows that they don't use the email, and the sheet doesn't say that anything changes for them. You can add them with an “I am assuming this”, for example, if another club's invitation to a tournament gets lost.
 
-The one who loses most is whoever writes: they are from outside, didn't choose the system and have no way of knowing that their message didn't arrive. If you chose Osvaldo and justified it with lines 1 and 4, that holds up too: “most affected” depends on what you look at, and that is why you have to say it.
+The one who loses most is whoever writes: they are from outside, didn't choose the system and the agent doesn't tell them it deleted their message. If you chose Osvaldo and justified it with lines 1 and 4, that holds up too: “most affected” depends on what you look at, and that is why you have to say it.

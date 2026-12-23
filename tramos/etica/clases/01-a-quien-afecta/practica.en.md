@@ -1,5 +1,5 @@
 ---
-original: ba8f4d1ac686
+original: 82d8e7e5a794
 ---
 # The agent that suspends accounts
 
@@ -18,7 +18,7 @@ The cases are fictional. Don't add names or data of real people. None of this is
 3. In *Human Subjects, Non-Subjects, and ICT Users*, what does it say about victims of computer crimes?
 4. In *Malicious Actors*, what does considering the attacker's interest consist of?
 
-**AI RMF.** Open the [PDF](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) and look for “Affected individuals/communities” in Appendix A, page 37 (42 of the file). This is version 1.0. In December 2026 NIST published a [draft of the next one](https://www.nist.gov/itl/ai-risk-management-framework), so that page may change.
+**AI RMF.** Open the [PDF](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) and look for “Affected individuals/communities” in Appendix A, page 37 (42 of the file). This is version 1.0. In December 2026 NIST published a [draft of the next one](https://www.nist.gov/itl/ai-risk-management-framework), listed there as “SI RMF 2.0”, so that page may change.
 
 5. Which two words make it also reach those who don't touch the system? What does the second sentence make clear?
 

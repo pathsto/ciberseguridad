@@ -31,7 +31,7 @@ Caso ficticio. Una escuela de música usa un programa que reparte las salas de e
 
 | Quién | Qué le cambia | ¿Pudo opinar? | ¿A quién puede reclamarle? | Líneas |
 | --- | --- | --- | --- | --- |
-| Los alumnos | El horario les llega hecho los domingos | Sí, votaron | A Irma | 1, 4 y 5 |
+| Los alumnos | Ahora pueden ensayar batería en la sala 4 después de las 20 | Sí, votaron | A Irma | 2, 3, 4 y 5 |
 | Irma | Ya no reparte las salas | No | La ficha no lo dice | 2 y 4 |
 | Quienes viven al lado | Pueden oír una batería después de las 20 | No | ___ | 2, 3 y 4 |
 

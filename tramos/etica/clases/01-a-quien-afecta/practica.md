@@ -15,7 +15,7 @@ Los casos son ficticios. No agregues nombres ni datos de personas reales. Nada d
 3. En *Human Subjects, Non-Subjects, and ICT Users*, ¿qué dice de las víctimas de delitos informáticos?
 4. En *Malicious Actors*, ¿en qué consiste tener en cuenta el interés de quien ataca?
 
-**AI RMF.** Abrí el [PDF](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) y buscá «Affected individuals/communities» en el apéndice A, página 37 (42 del archivo). Es la versión 1.0. En diciembre de 2026 el NIST publicó un [borrador de la próxima](https://www.nist.gov/itl/ai-risk-management-framework), así que esa página puede cambiar.
+**AI RMF.** Abrí el [PDF](https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-1.pdf) y buscá «Affected individuals/communities» en el apéndice A, página 37 (42 del archivo). Es la versión 1.0. En diciembre de 2026 el NIST publicó un [borrador de la próxima](https://www.nist.gov/itl/ai-risk-management-framework), que ahí figura como «SI RMF 2.0», así que esa página puede cambiar.
 
 5. ¿Qué dos palabras hacen que alcance también a quien no toca el sistema? ¿Qué aclara la segunda oración?
 
@@ -42,7 +42,7 @@ Los casos son ficticios. No agregues nombres ni datos de personas reales. Nada d
 
 Armá una tabla con estas columnas: **quién**, **qué le cambia**, **¿pudo opinar?**, **¿a quién puede reclamarle?** y **líneas**.
 
-- Escribí al menos **cinco filas**, y que al menos **dos** sean de gente que no entra a ninguna cuenta por la mutual.
+- Escribí al menos **cinco filas**, y que al menos **dos** sean de gente que no entra a ninguna cuenta de la mutual.
 - «Las titulares» es un grupo demasiado grande: no a todas les cambia lo mismo. Separalo en las filas que haga falta. En la fila de quien queda suspendida sin que le hayan robado, escribí también **por qué** pudo pasar.
 - Al menos una fila tiene que decir algo **bueno** que cambia.
 - Donde la ficha no contesta, escribí «la ficha no lo dice». Donde completás vos, «lo supongo», y cómo lo averiguarías.

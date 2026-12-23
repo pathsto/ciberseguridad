@@ -1,5 +1,5 @@
 ---
-original: 497a068de535
+original: ace03425272d
 ---
 # Four questions and a line
 
@@ -34,7 +34,7 @@ Fictional case. A music school uses a program that assigns the rehearsal rooms. 
 
 | Who | What changes for them | Did they have a say? | Who can they complain to? | Lines |
 | --- | --- | --- | --- | --- |
-| The students | The schedule reaches them ready-made on Sundays | Yes, they voted | Irma | 1, 4 and 5 |
+| The students | They can now rehearse drums in room 4 after 8 p.m. | Yes, they voted | Irma | 2, 3, 4 and 5 |
 | Irma | She no longer assigns the rooms | No | The sheet doesn't say | 2 and 4 |
 | Those who live next door | They may hear drums after 8 p.m. | No | ___ | 2, 3 and 4 |
 

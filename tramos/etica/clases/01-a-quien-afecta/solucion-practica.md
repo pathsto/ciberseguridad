@@ -30,22 +30,22 @@ La **comisión** también puede ir, si decís qué le cambia y qué línea lo mu
 
 | Quién | Qué pasa con su fila |
 | --- | --- |
-| **Familiar que usa la cuenta de otra persona** | **Fila nueva.** Si la suspenden, tampoco puede entrar, pagar ni sacar turnos. Como familiar no recibió la encuesta. El aviso no le llega y no puede reclamar: depende de la titular. Líneas 2, 3, 5, 6, 7 y 8 |
-| Titular suspendida sin que le robaran | **Se completa.** Ahora también puede pasar porque dos personas de la familia entraron con pocos minutos de diferencia. Si reclama, lo hace por todas. Líneas 2, 4 y 7 |
+| **Familiar que usa la cuenta de otra persona** | **Fila nueva.** El agente también mira sus ingresos. Si suspende la cuenta, tampoco puede entrar, pagar ni sacar turnos. Como familiar no recibió la encuesta. El aviso no le llega y no puede reclamar: depende de la titular. Líneas 2, 3, 4, 5, 6, 7 y 8 |
+| Titular suspendida sin que le robaran | **Se completa.** Ahora también puede pasar porque dos personas de la familia entraron desde dos lugares con pocos minutos de diferencia, o porque una entró desde un aparato nuevo. Líneas 2 y 4 |
 | Titular a la que le robaron, titular nunca suspendida, quien cobra y Cuentas | Quedan iguales |
 
 Quien cobra y Cuentas son las filas que más tientan. Es razonable pensar que va a haber más suspensiones, y entonces más pagos que no salen y más reclamos. Pero lo que dicen sus celdas sigue siendo cierto: cambia cuántas veces pasa, no qué pasa. Si lo anotaste aparte como supuesto, está bien.
 
 ¿Y si ese familiar es, además, titular de su propia cuenta? Recibió la encuesta por esa cuenta. Sobre la que comparte, sigue sin poder reclamar.
 
-Si en otra fila escribiste algo que la línea 2 nueva vuelve falso, como «solo ella se queda sin entrar», corregirla también está bien.
+Si en otra fila la línea 2 nueva vuelve falso o deja incompleto algo que escribiste, corregirla también está bien. Por ejemplo, «solo ella se queda sin entrar». O el reclamo de las titulares suspendidas, les hayan robado o no: ahora reclaman también por quienes usan su cuenta (líneas 2 y 7).
 
 ## 4. Los casos de borde
 
 Dos maneras de resolverlo que se sostienen:
 
 - **Las dos van.** Regla: «entra toda persona a la que el agente le cambie algo que figure en una línea, ahora o cuando dé un paso que ya piensa dar». A quien roba, la suspensión le corta el acceso (línea 5): va para prever qué va a intentar, no para darle un reclamo. A quien piensa asociarse lo van a mirar desde el primer día (línea 12), y a esa persona no se le preguntó (línea 8). Cambiaría lo segundo si los asociados nuevos pudieran elegir una cuenta sin agente.
-- **Ninguna va.** Regla: «entra quien hoy tiene algo que le corresponde, como su cuenta, su sueldo o su tiempo de trabajo, y el agente se lo cambia». Lo que pierde quien roba no era suyo. A quien no se asoció, hoy no le cambia nada: la línea 12 empieza a contar el día que recibe la cuenta. Cambiaría lo segundo si la mutual empezara a mirar también las solicitudes.
+- **Ninguna va.** Regla: «entra quien hoy cuenta con algo que no robó, como una cuenta que usa, un pago que espera o su trabajo, y el agente se lo cambia». Quien roba llegó a la cuenta robándola. El familiar que usa la de la titular, en cambio, entra. A quien no se asoció, hoy no le cambia nada: la línea 12 empieza a contar el día que recibe la cuenta. Cambiaría lo segundo si la mutual empezara a mirar también las solicitudes.
 
 Poner a una sola también se sostiene, con la misma condición: que la regla sirva para las dos y no expulse a otra fila. Por ejemplo, «entra quien tiene una cuenta» deja afuera a quien roba y a quien no se asoció, pero también a quien cobra el alquiler y a las dos personas de Cuentas.
 
@@ -60,4 +60,4 @@ En los dos caminos, la titular suspendida sin que le robaran sigue en la tabla. 
 
 Antes de leer, el grupo que parece más afectado son los 90 socios: es el más grande y el que uno asocia con el club. La línea 3 muestra que no usan el correo, y la ficha no dice que les cambie algo. Podés sumarlos con un «lo supongo», por ejemplo, si se pierde la invitación de otro club a un torneo.
 
-Quien más pierde es quien escribe: es de afuera, no eligió el sistema y no tiene cómo saber que su mensaje no llegó. Si elegiste a Osvaldo y lo justificaste con las líneas 1 y 4, también se sostiene: «más afectado» depende de qué mires, y por eso hay que decirlo.
+Quien más pierde es quien escribe: es de afuera, no eligió el sistema y el agente no le avisa que borró su mensaje. Si elegiste a Osvaldo y lo justificaste con las líneas 1 y 4, también se sostiene: «más afectado» depende de qué mires, y por eso hay que decirlo.
