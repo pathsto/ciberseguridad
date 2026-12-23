@@ -1,0 +1,142 @@
+{
+  "id": "seguridad-redes/13",
+  "titulo": "Bajar el ruido de una regla y medir qué se deja de ver",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Reconocer en un pedido HTTP el servidor y la ruta, como en la clase 12 de Redes de datos.",
+    "Calcular un porcentaje y contar renglones de una tabla que cumplen una condición.",
+    "Correr un comando en una terminal y escribir en un archivo de texto. No hace falta programar.",
+    "No hace falta haber escrito reglas de detección. Qué es una regla, qué es un aviso y qué quiere decir que algo sea habitual está explicado acá."
+  ],
+  "entender": [
+    "Por qué una regla que se equivoca poco puede llenar la cola de avisos que no sirven.",
+    "Por qué no haber perdido ningún caso en una semana no prueba que un ajuste no deje nada sin ver."
+  ],
+  "construir": {
+    "que": "La comparación de cuatro cambios sobre 44 avisos, con sus útiles, sus inútiles y sus casos perdidos, y la ficha de un cambio propio con motivo, alcance y fecha de revisión.",
+    "comprobar": "Tu cambio tiene que dejar 12 avisos o menos por semana sin que ningún problema que la regla ya veía se quede sin aviso. Medilo también con una semana que no miraste al elegirlo: si ahí aparece un caso perdido, el alcance era demasiado grande."
+  },
+  "objetivos": [
+    "Calcular qué parte de los avisos de una regla sirve, a partir de cuánto detecta, cuánto se equivoca y cuántos problemas hay.",
+    "Distinguir un aviso en que la regla se equivocó de uno en que acertó sobre algo permitido, y elegir el arreglo que le toca a cada uno.",
+    "Contar avisos útiles, avisos inútiles y casos perdidos antes y después de cuatro cambios.",
+    "Elegir un cambio con motivo, alcance y fecha de revisión, y medirlo con una semana distinta de la que se usó para elegirlo."
+  ],
+  "minutos": 298,
+  "bibliografia": [
+    {
+      "ref": "nist-ids",
+      "grupo": "base",
+      "para_que": "En inglés, §3.2.3: qué se puede ajustar y por qué se revisa cada tanto. Es la lectura de la parte 1 de la práctica. El final del §2.2 define falso positivo y falso negativo."
+    },
+    {
+      "ref": "suricata-umbrales",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hace `type limit` y en qué se distingue de `threshold` y de `both`."
+    },
+    {
+      "ref": "suricata-excepciones",
+      "grupo": "base",
+      "para_que": "En inglés, §12.2.1.3. Cómo callar una regla para una dirección o para todas con `suppress`."
+    },
+    {
+      "ref": "alarmas-soc",
+      "grupo": "base",
+      "para_que": "En inglés, §6. Analistas que separan una alarma equivocada de una verdadera sobre algo aceptado por la organización."
+    },
+    {
+      "ref": "indicadores-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §5.2.1. Por qué lo más específico se equivoca menos y deja de servir antes."
+    }
+  ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Cuarenta y cuatro avisos y siete que importan (10 min)",
+      "texto": "Caso ficticio. En una fábrica de caleidoscopios, una regla avisa cuando alguien pide la parte de administración de un servidor. En una semana dio 44 avisos y solo 7 hablaban de un problema. Quien los lee ya no quiere abrirlos. Hay tres propuestas: no avisar más de lo que haga el equipo que más avisos da, que es el de las copias de seguridad; avisar una sola vez por equipo y por hora; o apagar la regla. ¿Cuál elegirías y por qué? ¿Cómo te darías cuenta de qué dejaste de ver con ese cambio? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Una regla que acierta puede llenar la cola",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué dice un aviso (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Cuatro maneras de avisar menos",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué se calla con cada cambio (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Elegir un cambio que se pueda revisar",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Hasta dónde llega la cuenta (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Una regla ruidosa y cuatro maneras de callarla",
+      "archivo": "practica.md",
+      "lab": "labs/13-bajar-el-ruido",
+      "verifica": "labs/13-bajar-el-ruido/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de los avisos (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación separá la cuenta de la conclusión. Fijate de qué semana habla y si cuenta avisos o casos."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu cambio, con fecha (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

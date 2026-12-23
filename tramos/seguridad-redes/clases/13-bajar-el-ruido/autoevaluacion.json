@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Dos fábricas de mosaicos usan la misma regla y tienen 10.000 conexiones por día. En las dos, la regla detecta 9 de cada 10 problemas y avisa en el 1 % de lo demás. En la fábrica Norte, dos de cada tres avisos sirven. En la Sur, uno de cada veinte. ¿Qué lo explica mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la Sur, la regla está mal cargada y se equivoca más seguido",
+        "En la Sur, la regla detecta una parte menor de los problemas",
+        "En la Sur hay muchos menos problemas para encontrar"
+      ],
+      "correcta": 2,
+      "explicacion": "Hay menos problemas. Con 200, la regla da 180 avisos útiles y 98 inútiles: cerca de dos de cada tres. Con 6, da unos 5 útiles y 100 inútiles: uno de cada veinte. Las otras dos opciones contradicen el enunciado, que dice que la regla detecta y se equivoca igual en las dos. Son las primeras que uno piensa, porque la cola se siente como una medida de la regla."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. La regla «Entrada por SSH a `archivo`» dio 40 avisos en un mes. Los 40 son de Irma, que entra desde `soporte` los jueves de 9 a 10 para mantenerlo, con permiso. ¿Qué cambio elegís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Exceptuar a `soporte` hacia `archivo`, los jueves de 9 a 10, y revisarlo en una fecha",
+        "Corregir lo que busca la regla: avisó 40 veces de algo que no pasó",
+        "Exceptuar a `soporte` en todas las reglas, porque ya se sabe quién lo usa"
+      ],
+      "correcta": 0,
+      "explicacion": "La excepción chica. La regla acertó 40 veces: hubo 40 entradas, y estaban permitidas. No hay nada que corregir en lo que busca, así que la segunda opción parte de algo falso. La tercera quita el mismo ruido y deja sin mirar todo lo demás que salga de `soporte`, a cualquier hora, lo haga Irma u otra persona: la regla ve el equipo, no quién está sentado."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una regla dio estos avisos en una noche. `horno`: 01:00, ruido; 01:20, problema H1; 03:00, problema H2; 03:10, problema H2. `molino`: 01:30, problema H3. Se propone un aviso por equipo cada 60 minutos, contados desde el último que salió. ¿Qué casos se pierden?",
+      "tipo": "opcion",
+      "opciones": [
+        "H1 y H2",
+        "Solo H1",
+        "H1 y H3"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo H1. El ruido de la 01:00 calla a `horno` hasta las 02:00, y ahí cae el único aviso de H1. A las 03:00 ya puede avisar, así que sale el primero de H2 y se calla el segundo, que repetía. H3 es de `molino`, que lleva su propia cuenta. Quien contesta H1 y H2 cuenta avisos callados en lugar de casos. Quien contesta H1 y H3 usa un solo reloj para todos los equipos."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una regla avisa una vez por cada flujo hacia un destino. Ayer dio 240 avisos y hoy, 60. Nadie tocó la regla. Ayer los flujos se armaron con 30 segundos de silencio y hoy, con 10 minutos. Los paquetes y los bytes hacia ese destino son los mismos. ¿Bajó el ruido porque hubo menos actividad?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: 60 avisos son la cuarta parte de 240",
+        "No: es la misma actividad, repartida en menos renglones",
+        "No: con menos flujos, el sensor perdió paquetes"
+      ],
+      "correcta": 1,
+      "explicacion": "No. Como en la clase 8, el silencio cambia en cuántos flujos se reparten los paquetes, no cuántos son. Con un aviso por flujo, menos flujos dan menos avisos. La primera opción compara dos colas armadas con reglas distintas. La tercera inventa una pérdida que los totales desmienten: los paquetes son los mismos. Antes de decir que un ajuste funcionó, se mira si algo más cambió."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una excepción dice: «`10.9.1.60`, el equipo de prueba del proveedor; revisar el 1 de abril». El 1 de abril, el proveedor ya se fue, y esa dirección la usa ahora el equipo de un agente de IA. Desde enero no hubo ningún problema con esa dirección. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "La saco: hoy calla a otro equipo, por un motivo que terminó",
+        "La renuevo hasta octubre: en tres meses no perdió ningún caso",
+        "La dejo y cambio el texto: ahora es la excepción del agente"
+      ],
+      "correcta": 0,
+      "explicacion": "La saco. El motivo era el proveedor y terminó; la dirección quedó, y con ella el silencio. Si el agente necesita una excepción, se pide aparte, con su propio motivo y su alcance. La segunda opción toma «no se perdió nada que sepamos» por un permiso, y justamente lo que esa excepción calla no dejaría aviso. La tercera le busca un motivo a la excepción, cuando tiene que ser al revés."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un vivero, una regla dio 200 avisos en una semana: 6 útiles, de tres problemas. Un asistente propone un cambio y escribe: «Exceptué la red 10.9.1.0/24, que daba casi todos los avisos, y puse un límite de uno por equipo y por día. Bajó de 200 a 15 avisos y no se perdió ningún caso. La regla ya no se equivoca». Los avisos que se callaron eran, casi todos, de un equipo que mide la humedad, con permiso. En esa red hay 40 equipos. Decí qué parte se puede comprobar y cómo, qué frase no se sostiene, qué cambio harías vos y con qué lo probarías.",
+      "respuesta_modelo": "Se puede comprobar que quedan 15 avisos y que los tres problemas conservan al menos uno, aplicando el cambio a esa semana y buscando cada caso. También buscaría si hay problemas que se supieron por otro lado. «La regla ya no se equivoca» no se sostiene: el equipo de humedad estaba permitido, así que la regla acertaba, y además callar avisos no cambia si acierta. Tampoco alcanza «no se perdió ningún caso» para dejarla: habla de una semana y de casos conocidos, y quedan 40 equipos sin mirar por el ruido de uno. Haría esto: exceptuar solo al equipo de humedad, hacia el servidor al que manda sus mediciones, en esa regla, con motivo y fecha. Sin el límite por día, que puede tapar un problema con un aviso de la mañana, salvo que después de la excepción siga habiendo repeticiones. Lo probaría con la semana anterior o la siguiente, contando útiles, inútiles y casos perdidos.",
+      "explicacion": "El cambio parece bueno por su número más vistoso, y la cuenta de esa semana puede ser cierta. Lo que falla es el alcance: 40 equipos para callar a uno. Fijate si tu respuesta separa lo que se comprueba con los avisos guardados de lo que se promete para después, y si tu cambio ataca la causa, que era algo permitido. Tu alcance puede ser otro si explicás por qué hace falta."
+    }
+  ]
+}

@@ -104,7 +104,8 @@
     {
       "numero": 13,
       "titulo": "Bajar el ruido de una regla y medir qué se deja de ver",
-      "practica": "Se aprende a bajar el ruido y a medir qué se deja de ver. Leer en inglés el §3.2.3 de la guía SP 800-94 del NIST. Empezar con una cuenta: si 10 de 10.000 conexiones son un problema, y la regla detecta 9 de esas 10 pero también avisa en el 1 % de las otras, solo 9 de unas 109 alertas importan. Con alertas inventadas y ya etiquetadas, comparar cuatro cambios: hacer más precisa la regla, avisar una vez por equipo y por hora, exceptuar un equipo y apagarla. Separar una regla que se equivocó de una que acertó sobre algo permitido. Se comprueba con un script que cuenta, antes y después, las alertas útiles, las inútiles y los casos perdidos (problemas que quedaron sin ningún aviso); el cambio elegido lleva motivo, alcance y fecha de revisión. Depende de la clase 12 y usa la idea de lo habitual de la 11."
+      "practica": "Se aprende a bajar el ruido y a medir qué se deja de ver. Leer en inglés el §3.2.3 de la guía SP 800-94 del NIST. Empezar con una cuenta: si 10 de 10.000 conexiones son un problema, y la regla detecta 9 de esas 10 pero también avisa en el 1 % de las otras, solo 9 de unas 109 alertas importan. Con alertas inventadas y ya etiquetadas, comparar cuatro cambios: hacer más precisa la regla, avisar una vez por equipo y por hora, exceptuar un equipo y apagarla. Separar una regla que se equivocó de una que acertó sobre algo permitido. Se comprueba con un script que cuenta, antes y después, las alertas útiles, las inútiles y los casos perdidos (problemas que quedaron sin ningún aviso); el cambio elegido lleva motivo, alcance y fecha de revisión. Depende de la clase 12 y usa la idea de lo habitual de la 11.",
+      "carpeta": "13-bajar-el-ruido"
     },
     {
       "numero": 14,
