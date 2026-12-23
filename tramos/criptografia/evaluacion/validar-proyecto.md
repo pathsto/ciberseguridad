@@ -147,4 +147,4 @@ Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una 
 - [ ] **Claves.** El inventario dice quién tiene cada una, para qué, cómo se reemplaza y qué se hace si se expone. Con la clave nueva una orden funciona, y con la retirada se rechaza.
 - [ ] **Registros viejos.** Está escrito cómo se comprueban si cambia la clave del agente.
 - [ ] **Para mostrar.** El trabajo dice qué no protege el canal y no trae claves privadas ni datos reales. Si hubo ayuda, dice qué pedí, qué descarté y por qué, y cómo comprobé lo que acepté.
-- [ ] **Publicado.** El diseño, el código y la tabla con su resultado están en un repositorio que otra persona puede abrir.
+- [ ] **Publicado.** El diseño, el código y la tabla con su resultado están publicados en un repositorio.

@@ -1,5 +1,5 @@
 ---
-original: 1ef6fdeb8a8d
+original: 3e4cc89665ab
 ---
 
 # Validate your project
@@ -152,4 +152,4 @@ Let a day go by and read your work as if someone else had written it. Tick a box
 - [ ] **Keys.** The inventory says who holds each one, what for, how it is replaced and what to do if it is exposed. With the new key an order works, and with the retired one it is rejected.
 - [ ] **Old records.** It is written how they are checked if the agent's key changes.
 - [ ] **To show.** The work says what the channel does not protect and has no private keys or real data. If there was help, it says what I asked for, what I discarded and why, and how I checked what I accepted.
-- [ ] **Published.** The design, the code and the table with its results are in a repository that another person can open.
+- [ ] **Published.** The design, the code and the table with its results are published in a repository.
