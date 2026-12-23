@@ -3,7 +3,7 @@
 
 Calcula con reglas y un reloj inventado: no abre conexiones ni mira la red de la máquina.
 
-    ritmo.py espera 100 180 110            SRTT, RTTVAR y RTO después de cada medición, en ms
+    ritmo.py rto 100 180 110               SRTT, RTTVAR y RTO después de cada medición, en ms
     ritmo.py seguir SEGMENTOS [opciones]   una transferencia, línea por línea
     ritmo.py medir SEGMENTOS [opciones]    solo el resumen
     ritmo.py preparar                      arma una ronda en trabajo/
@@ -179,7 +179,7 @@ class Transferencia:
         plazo = self.espera.rto
         self.espera.rto = min(self.espera.rto * 2, TOPE)  # 5.5: se duplica
         self.vence, self.sigue = None, self.una + 1
-        self.mandar(self.una, f"se cumplió la espera de {plazo:.0f} ms")
+        self.mandar(self.una, f"venció el timeout de {plazo:.0f} ms")
 
     def correr(self):
         self.anotar(">", "SYN")
@@ -266,7 +266,7 @@ def texto_linea(linea, ventana, con_motivo):
 
 def resumen(t):
     return (f"{t.ahora:.0f} ms hasta la última confirmación. Envíos con datos: {t.envios}; perdidos: {len(t.perdidos)}; "
-            f"repetidos por espera: {t.por_espera}; por confirmaciones repetidas: {t.por_iguales}.")
+            f"repetidos por timeout: {t.por_espera}; por confirmaciones repetidas: {t.por_iguales}.")
 
 
 def orden_seguir(total, o):
@@ -286,7 +286,7 @@ def orden_medir(total, o):
     todas = [simular(total, o, semilla) for semilla in range(1, o["semillas"] + 1)]
     tiempos = sorted(t.ahora for t in todas)
     print(f"{len(todas)} semillas. Sin ninguna pérdida: {sum(not t.perdidos for t in todas)}. "
-          f"Con alguna espera cumplida: {sum(t.por_espera > 0 for t in todas)}.")
+          f"Con algún timeout vencido: {sum(t.por_espera > 0 for t in todas)}.")
     print(f"Tiempo en ms: el menor {tiempos[0]:.0f}; el del medio {statistics.median(tiempos):.0f}; el mayor {tiempos[-1]:.0f}.")
 
 
@@ -294,7 +294,7 @@ def orden_espera(medidas):
     try:
         numeros = [float(m.replace(",", ".")) for m in medidas]
     except ValueError:
-        raise Error("las mediciones son números en ms: ritmo.py espera 100 180 110") from None
+        raise Error("las mediciones son números en ms: ritmo.py rto 100 180 110") from None
     if not numeros or not all(0 < n <= 60_000 for n in numeros):
         raise Error("hace falta al menos una medición, mayor que 0 y hasta 60000 ms")
     cuenta = Espera()
@@ -322,10 +322,10 @@ def caso_al_azar(azar, clase):
 
 
 AYUDA = """\
-# Completá después del signo =. Para R1 y R2, los dos plazos en ms: el del RFC y el que
+# Completá después del signo =. Para R1 y R2, los dos RTO en ms: el del RFC y el que
 # da el mínimo de Linux, separados por un espacio y sin punto de miles: R1 = 1000 340
 # Para cada transferencia, una de estas cuatro:
-#   espera SEGMENTO MS    se perdió ese segmento y se repitió al cumplirse el plazo
+#   timeout SEGMENTO MS   se perdió ese segmento y se repitió al vencer el timeout
 #   iguales SEGMENTO MS   se perdió ese segmento y se repitió por confirmaciones repetidas
 #   receptor              no se repitió nada, y lo que estaba en viaje llegó a la ventana
 #                         anunciada cuando todavía quedaba algo por mandar
@@ -417,8 +417,9 @@ def normalizar(texto):
 
 
 def iguales(dada, buena):
+    # El segmento es un entero y va exacto; la tolerancia de 1 es solo para los milisegundos.
     return len(dada) == len(buena) and all(
-        a == b if isinstance(b, str) or isinstance(a, str) else abs(a - b) <= 1 for a, b in zip(dada, buena))
+        a == b if isinstance(b, (str, int)) or isinstance(a, str) else abs(a - b) <= 1 for a, b in zip(dada, buena))
 
 
 def orden_comprobar():
@@ -441,6 +442,8 @@ def orden_comprobar():
         elif iguales(dada, buena):
             bien += 1
             print(f"{nombre}: bien")
+        elif nombre[0] == "R" and (len(dada) != 2 or any(isinstance(d, str) for d in dada)):
+            print(f"{nombre}: escribí dos números separados por un espacio, sin punto de miles")
         elif nombre[0] == "R":
             print(f"{nombre}: revisala. ¿Actualizaste RTTVAR antes que SRTT? ¿Qué mínimo va en cada uno?")
         elif dada[0] != buena[0]:
@@ -455,7 +458,7 @@ def orden_comprobar():
 
 def main(partes):
     orden = partes[0] if partes else ""
-    if orden == "espera":
+    if orden == "rto":
         return orden_espera(partes[1:])
     if orden in ("seguir", "medir") and len(partes) > 1:
         try:

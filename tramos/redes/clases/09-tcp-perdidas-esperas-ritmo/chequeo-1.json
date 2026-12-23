@@ -14,15 +14,15 @@
     },
     {
       "id": "c1-2",
-      "enunciado": "Caso ficticio. Una veterinaria manda 5 segmentos juntos y se pierde el 4. ¿Cómo se entera de que tiene que repetirlo?",
+      "enunciado": "Caso ficticio. Una veterinaria manda 5 segmentos juntos y se pierde el 4. Con las reglas clásicas, ¿cómo se entera de que tiene que repetirlo?",
       "tipo": "opcion",
       "opciones": [
-        "Por el plazo: después del 4 llega solo el 5, y provoca una sola confirmación repetida",
+        "Por timeout: después del 4 llega solo el 5, y provoca una sola confirmación repetida",
         "Por confirmaciones repetidas: el 1, el 2, el 3 y el 5 llegaron, y son más de tres",
         "Por un aviso: quien recibe el 5 contesta que le falta el 4 y pide que lo repitan ya"
       ],
       "correcta": 0,
-      "explicacion": "Por el plazo. Las repetidas las provocan los segmentos que llegan **después** del hueco, y acá hay uno solo. Hacen falta tres. La segunda opción cuenta los que llegaron antes: esos provocan `ack 2`, `ack 3` y `ack 4`, que son todas distintas. La tercera se parece a lo que pasa, porque `ack 4` dice que falta el 4, pero con una repetida sola no se actúa: podría estar llegando desordenado."
+      "explicacion": "Por timeout. Las repetidas las provocan los segmentos que llegan **después** del hueco, y acá hay uno solo. La regla clásica pide tres. La segunda opción cuenta los que llegaron antes: esos provocan `ack 2`, `ack 3` y `ack 4`, que son todas distintas. La tercera se parece a lo que pasa, porque `ack 4` dice que falta el 4, pero con una repetida sola la regla clásica no actúa: podría estar llegando desordenado. Linux puede repetir antes; lo vas a ver en la lectura 2."
     },
     {
       "id": "c1-3",
@@ -34,7 +34,7 @@
         "El 3 llegó tarde: otros le ganaron de mano, y cuando apareció se completó la cuenta"
       ],
       "correcta": 2,
-      "explicacion": "El 3 llegó, pero después que otros. Mientras faltaba, cada segmento que llegaba provocaba otro `ack 3`. Cuando apareció, la cuenta saltó. Lo decisivo es que cada segmento salió una sola vez: no hubo repetición, así que la primera opción queda descartada. La segunda explica un salto, porque una confirmación perdida deja un hueco en la lista, pero no explica por qué hay tres iguales. Este caso es la razón para esperar tres repetidas: acá llegaron dos y repetir habría sido de más."
+      "explicacion": "El 3 llegó, pero después que otros. Mientras faltaba, cada segmento que llegaba provocaba otro `ack 3`. Cuando apareció, la cuenta saltó. Lo decisivo es que cada segmento salió una sola vez: no hubo repetición, así que la primera opción queda descartada. La segunda explica un salto, porque una confirmación perdida deja un hueco en la lista, pero no explica por qué hay tres iguales. Este caso muestra por qué la regla clásica espera tres repetidas: acá llegaron dos y repetir habría sido de más."
     }
   ]
 }

@@ -1,11 +1,11 @@
 ---
-original: 8dc88d6a1acb
+original: 65e670df490c
 ---
 # How long to wait
 
 ## Neither too little nor too much
 
-If the timeout is shorter than the round trip, the `estudio` resends segments that had already arrived. If it’s very long, a single lost segment leaves the transfer standing still. A fixed number is no use: 100 ms is an eternity inside a house and too little to reach another continent.
+If the timeout is shorter than the round trip, the `cabina` resends segments that had already arrived. If it’s very long, a single lost segment leaves the transfer standing still. A fixed number is no use: 100 ms is an eternity inside a house and too little to reach another continent.
 
 That’s why each connection calculates its own, from what it measures. It’s called the **RTO** (retransmission timeout), and the calculation is in RFC 6298.
 
@@ -16,7 +16,7 @@ It needs two values, updated with each measurement of the round trip:
 - **SRTT** (smoothed round-trip time): an average that moves little by little.
 - **RTTVAR** (round-trip time variation): how far the measurements stray from that average.
 
-The timeout is the average plus a margin: **RTO = SRTT + 4 × RTTVAR**. If the network is steady, the margin shrinks. If it jumps around, it grows.
+The timeout is the average plus a margin: **RTO = SRTT + 4 × RTTVAR**. If the network is steady, the margin shrinks. If it jumps around, it grows. The RFC adds a minimum for the margin, G, the precision of the clock. It changes nothing here.
 
 **First measurement, 100 ms.** With a single value, SRTT is the measurement and RTTVAR, half of it:
 
@@ -35,7 +35,7 @@ The timeout is the average plus a margin: **RTO = SRTT + 4 × RTTVAR**. If the n
 - SRTT = 7/8 × 110 + 1/8 × 110 = ____
 - RTO = ____
 
-You’ll check it in the practice, with `ritmo.py espera 100 180 110`.
+You’ll check it in the practice, with `ritmo.py rto 100 180 110`.
 
 ## The floor changes the result
 
@@ -68,13 +68,18 @@ Three details that explain odd numbers in a capture:
 - **What was sent twice isn’t measured.** If the acknowledgment arrives, there’s no knowing which of the two copies it answers. It can be known if the segments carry a timestamp.
 - **The timeout can have a ceiling.** The RFC accepts one, if it’s 60 seconds or more. In Linux it’s 120.
 
-## Linux doesn’t always wait for the RTO
+## Linux may resend earlier
 
-Two additions make you see a retransmission **earlier** in a Linux capture:
+Up to here, the classic rules. They’re good for reasoning and for doing the sums. If you’re still digesting them, take a break: what follows doesn’t change how the RTO is calculated, but how a capture is read.
 
-- If something is left unacknowledged, it sends a probe after about **two round trips**, to provoke an answer. The option is called `tcp_early_retrans` and it’s on by default. With a single segment in flight it adds 200 ms.
-- The receiver can add to each acknowledgment which separate segments it already has. This is called **SACK**. With it, Linux considers a segment lost if another one sent quite a bit later has already arrived. It looks at time, not only at the number of duplicates.
+**Linux doesn’t go only by the three duplicates.** Its documentation says that today it has a single method for detecting losses, RACK, and that method looks at **time**. It relies on **SACK**: the receiver adds to each acknowledgment which separate segments it already has. So, if a segment is missing:
 
-The rules in this class are the basis that those additions speed up. To know what happened in a capture, look at what had arrived just before the retransmission.
+| How many later ones have arrived | What Linux does |
+| --- | --- |
+| Three or more | It resends at once, almost always: it looks like the classic rule |
+| One or two | It waits a short margin, about a quarter of the minimum round trip, and resends. It doesn’t wait for the third duplicate or for the RTO |
+| None | It sends a probe after about **two round trips**, to provoke an answer. With a single segment in flight it adds 200 ms. The option is called `tcp_early_retrans` and it’s on by default |
 
-> **Source:** the calculation, the floor, the ceiling, the doubling and the clock, from §§2, 3 and 5 of [RFC 6298](https://www.rfc-editor.org/rfc/rfc6298.html). The 200 ms, the probe and the detection by time, from `tcp_rto_min_us`, `tcp_early_retrans` and `tcp_recovery` in the [kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html). That the floor goes on the margin, from `tcp_rtt_estimator` in [tcp_input.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_input.c); the ceiling, from `TCP_RTO_MAX` in [tcp.h](https://github.com/torvalds/linux/blob/v6.12/include/net/tcp.h), and the timing of the probe, from `tcp_schedule_loss_probe` in [tcp_output.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_output.c), version 6.12. SACK, from [§5.2 of Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/tcp.html). Link only. The examples are our own.
+That’s why, in a Linux capture, a resend after a single duplicate ACK isn’t a mistake. To know what happened, look at what had arrived just before, not only at how many duplicates there were.
+
+> **Source:** the calculation, the floor, the ceiling, the doubling and the clock, from §§2, 3 and 5 of [RFC 6298](https://www.rfc-editor.org/rfc/rfc6298.html). The 200 ms, the probe and the detection by time, from `tcp_rto_min_us`, `tcp_early_retrans` and `tcp_recovery` in the [kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html). That the floor goes on the margin, from `tcp_rtt_estimator` in [tcp_input.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_input.c); the ceiling, from `TCP_RTO_MAX` in [tcp.h](https://github.com/torvalds/linux/blob/v6.12/include/net/tcp.h), and the timing of the probe, from `tcp_schedule_loss_probe` in [tcp_output.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_output.c). The short margin after one or two duplicates, and that with three there’s no wait, from `tcp_rack_reo_wnd` in [tcp_recovery.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_recovery.c). All the code is from version 6.12. SACK, from [§5.2 of Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/tcp.html). Link only. The examples are our own.

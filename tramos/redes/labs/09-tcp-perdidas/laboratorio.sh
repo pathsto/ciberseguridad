@@ -3,15 +3,16 @@
 # Todavía no se corrió en ninguna máquina virtual: se escribió con las páginas
 # ip-netns(8), veth(4), tc(8), tc-netem(8) y ethtool(8).
 #
-#   estudio 192.168.90.10 --- r1 --- 192.168.91.20 archivo
+#   cabina 192.168.90.10 --- r1 --- 192.168.91.20 videoteca
 #
 # Uso, dentro de tu máquina virtual:
 #   sudo bash laboratorio.sh armar | normal | demora | perdida | ver | borrar
-# Todo queda dentro de rd9-estudio, rd9-r1 y rd9-archivo: no cambia la red de la
+# Todo queda dentro de rd9-cabina, rd9-r1 y rd9-videoteca: no cambia la red de la
 # máquina. «armar» borra primero esos tres nombres, así que se puede repetir.
-set -euo pipefail
+# -E: sin eso, la trampa ERR de «armar» no vería una falla de tc dentro de «red».
+set -Eeuo pipefail
 
-NOMBRES=(rd9-estudio rd9-r1 rd9-archivo)
+NOMBRES=(rd9-cabina rd9-r1 rd9-videoteca)
 
 existe() {
     local lista
@@ -26,9 +27,9 @@ borrar() {
     done
 }
 
-# La demora y la pérdida van en r1 y no en estudio: Linux limita cuánto deja en
+# La demora y la pérdida van en r1 y no en cabina: Linux limita cuánto deja en
 # cola TCP dentro del equipo que manda, y eso cambiaría la medición.
-red() { # red DEMORA [pérdida hacia archivo]
+red() { # red DEMORA [pérdida hacia videoteca]
     local demora=$1
     shift
     tc -n rd9-r1 qdisc replace dev eth0 root netem limit 10000 delay "$demora"
@@ -37,7 +38,7 @@ red() { # red DEMORA [pérdida hacia archivo]
 
 normal() { red 10ms; echo 'Ida y vuelta de unos 20 ms, sin pérdida.'; }
 demora() { red 110ms; echo 'Ida y vuelta de unos 220 ms, sin pérdida.'; }
-perdida() { red 10ms loss 2% seed 9; echo 'Ida y vuelta de unos 20 ms; r1 descarta al azar 2 de cada 100 hacia archivo.'; }
+perdida() { red 10ms loss 2% seed 9; echo 'Ida y vuelta de unos 20 ms; r1 descarta al azar 2 de cada 100 hacia videoteca.'; }
 
 armar() {
     borrar
@@ -47,27 +48,27 @@ armar() {
         ip netns add "$nombre"
         ip -n "$nombre" link set lo up
     done
-    ip -n rd9-r1 link add eth0 type veth peer name eth0 netns rd9-estudio
-    ip -n rd9-r1 link add eth1 type veth peer name eth0 netns rd9-archivo
+    ip -n rd9-r1 link add eth0 type veth peer name eth0 netns rd9-cabina
+    ip -n rd9-r1 link add eth1 type veth peer name eth0 netns rd9-videoteca
 
     # Sin esto, el kernel junta varios segmentos y los pasa como uno solo: la
     # captura no mostraría segmentos, y cada descarte se llevaría varios.
-    ip netns exec rd9-estudio ethtool -K eth0 tso off gso off gro off
+    ip netns exec rd9-cabina ethtool -K eth0 tso off gso off gro off
     ip netns exec rd9-r1 ethtool -K eth0 tso off gso off gro off
     ip netns exec rd9-r1 ethtool -K eth1 tso off gso off gro off
-    ip netns exec rd9-archivo ethtool -K eth0 tso off gso off gro off
+    ip netns exec rd9-videoteca ethtool -K eth0 tso off gso off gro off
 
-    ip -n rd9-estudio addr add 192.168.90.10/24 dev eth0
+    ip -n rd9-cabina addr add 192.168.90.10/24 dev eth0
     ip -n rd9-r1 addr add 192.168.90.1/24 dev eth0
     ip -n rd9-r1 addr add 192.168.91.1/24 dev eth1
-    ip -n rd9-archivo addr add 192.168.91.20/24 dev eth0
-    ip -n rd9-estudio link set eth0 up
+    ip -n rd9-videoteca addr add 192.168.91.20/24 dev eth0
+    ip -n rd9-cabina link set eth0 up
     ip -n rd9-r1 link set eth0 up
     ip -n rd9-r1 link set eth1 up
-    ip -n rd9-archivo link set eth0 up
+    ip -n rd9-videoteca link set eth0 up
     ip netns exec rd9-r1 sysctl -qw net.ipv4.ip_forward=1
-    ip -n rd9-estudio route add default via 192.168.90.1
-    ip -n rd9-archivo route add default via 192.168.91.1
+    ip -n rd9-cabina route add default via 192.168.90.1
+    ip -n rd9-videoteca route add default via 192.168.91.1
     red 10ms
     trap - ERR
     echo 'Armado, con ida y vuelta de unos 20 ms.'

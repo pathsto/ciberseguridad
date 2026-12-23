@@ -1,5 +1,5 @@
 {
-  "original": "fc83e51d4170",
+  "original": "b26a490c70e5",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. At a swimming pool, the program at the entrance sends “1 came in” over UDP to the one that counts people. It waits one second, doesn’t receive “noted” and sends it again. What does it know for certain at that moment?",
@@ -11,13 +11,13 @@
       "explicacion": "Only that it received nothing in that time. The message may have been lost, the reply may have been lost, or it may be late. From the entrance, the three cases look the same: that’s the idea of class 7 of this stage. The first option takes silence as proof of a cause. So does the third, and besides, a rejection may not arrive. Today you’ll see what TCP does with the same doubt: it also resends without knowing, but it numbers the bytes, and so the copy does no harm."
     },
     "rep-2": {
-      "enunciado": "Fictional case. At a notary’s office, uploading a text file always works. Uploading a large blueprint **never** works: the connection opens and the upload stands still. An ordinary `ping` gets its replies without losing any. What do you look at first?",
+      "enunciado": "Fictional case. A notary’s office sends packets to a server in another city. A router on the path discards one because it has no row for that network, and sends an ICMP notice. Who does it send it to? And what can be concluded if no notice shows up at the notary’s office?",
       "opciones": [
-        "Whether the path has a link where large packets don’t fit and the notice doesn’t arrive",
-        "Whether the link loses many packets: a large file has more chances of losing one",
-        "Whether the server listens on the right port and accepts connections from another network"
+        "To whoever sent the packet. With no notice, you can’t tell: one may have been discarded",
+        "To whoever sent the packet. With no notice, you know that no router discarded it",
+        "To the server, so that it asks for it again. With no notice, the server is at fault"
       ],
-      "explicacion": "The size. Small things always get through and large ones never do: that doesn’t look like a draw. It’s the black hole of class 5 of this stage, with a narrow link and the ICMP notices filtered. The second option would give scattered failures, and `ping` would lose some too. The third is ruled out because the connection opens. Today it’s worth separating the two problems: resending a segment helps if it was lost by chance, and doesn’t help if it’s never going to fit."
+      "explicacion": "To whoever sent the packet: that’s the source address the router reads in the header. And a missing notice proves nothing, because the notice can also be lost, be filtered or not have been sent. It’s the idea of class 5 of this stage. The second option gets the recipient right and takes silence as good news. The third notifies a machine that doesn’t even know the packet existed. Today you’ll see how TCP manages without counting on that notice."
     },
     "rep-3": {
       "enunciado": "In a TCP packet over IPv4, the IHL says 5, the total length is 1040 and the length of the TCP header says 8. How many bytes of data does it carry?",

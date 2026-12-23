@@ -10,19 +10,19 @@
         "1000 ms con el del RFC y 200 ms con el de Linux"
       ],
       "correcta": 0,
-      "explicacion": "1000 y 400. La cuenta da 200 + 4 × 50 = 400. El RFC lo sube a un segundo. En Linux el margen es 4 × 50 = 200, que justo llega al piso, así que queda 400. La segunda opción suma los pisos encima de la cuenta terminada. La tercera toma los 200 ms como si fueran el plazo entero: en Linux son el mínimo del margen, y a eso se le suma el promedio."
+      "explicacion": "1000 y 400. La cuenta da 200 + 4 × 50 = 400. El RFC lo sube a un segundo. En Linux el margen es 4 × 50 = 200, que justo llega al piso, así que queda 400. La segunda opción suma los pisos encima de la cuenta terminada. La tercera toma los 200 ms como si fueran el timeout entero: en Linux son el mínimo del margen, y a eso se le suma el promedio."
     },
     {
       "id": "c2-2",
-      "enunciado": "Un segmento sale en el instante 0 y se corta la red. El plazo es de 1000 ms y no llega ninguna confirmación. ¿En qué instante sale la **tercera** repetición?",
+      "enunciado": "Un segmento sale en el instante 0 y se corta la red. El timeout es de 1000 ms y no llega ninguna confirmación. ¿En qué instante sale la **tercera** repetición?",
       "tipo": "opcion",
       "opciones": [
-        "A los 3000 ms, porque son tres plazos de un segundo",
-        "A los 4000 ms, porque el tercer plazo es de cuatro segundos",
-        "A los 7000 ms, porque los plazos son de 1, 2 y 4 segundos"
+        "A los 3000 ms, porque son tres timeouts de un segundo",
+        "A los 4000 ms, porque el tercer timeout es de cuatro segundos",
+        "A los 7000 ms, porque los timeouts son de 1, 2 y 4 segundos"
       ],
       "correcta": 2,
-      "explicacion": "A los 7000 ms. Cada vez que se cumple, el plazo se duplica: 1, 2 y 4 segundos. Las repeticiones salen a los 1000, a los 3000 y a los 7000. La primera opción deja el plazo fijo. La segunda acierta cuánto dura el tercer plazo, pero no suma los anteriores. En una captura esto se reconoce por las distancias: cada silencio dura el doble que el de antes."
+      "explicacion": "A los 7000 ms. Cada vez que vence, el timeout se duplica: 1, 2 y 4 segundos. Las repeticiones salen a los 1000, a los 3000 y a los 7000. La primera opción deja el timeout fijo. La segunda acierta cuánto dura el tercer timeout, pero no suma los anteriores. En una captura esto se reconoce por las distancias: cada silencio dura el doble que el de antes."
     },
     {
       "id": "c2-3",

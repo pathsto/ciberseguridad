@@ -1,5 +1,5 @@
 ---
-original: 9f1a2d2d9b2b
+original: b46f35ff0bf6
 ---
 # A reference solution
 
@@ -9,7 +9,7 @@ The results from `ritmo.py` were run. **The lab in part 5 was not run on a virtu
 
 | Rule | What it says | Word |
 | --- | --- | --- |
-| 2.2 | With the first measurement, SRTT is that measurement and RTTVAR, half of it. RTO = SRTT + 4 × RTTVAR | *MUST* |
+| 2.2 | With the first measurement, SRTT is that measurement and RTTVAR, half of it. RTO = SRTT + the larger of G, the precision of the clock, and 4 × RTTVAR | *MUST* |
 | 2.3 | With each later measurement RTTVAR is updated and then SRTT | *MUST*; the weights 1/8 and 1/4, *SHOULD* |
 | 2.4 | If it gives less than one second, it’s raised to one second | *SHOULD* |
 | 5.3 | With each acknowledgment of new data, the clock starts again | Neither: it’s part of the recommended algorithm |
@@ -20,7 +20,7 @@ The results from `ritmo.py` were run. **The lab in part 5 was not run on a virtu
 
 **The kernel.** `tcp_rto_min_us` is 200000, in microseconds: 200 ms. `tcp_early_retrans` is 3: it turns on the probe that is sent before the RTO. The first one departs from rule 2.4, which says *SHOULD*: it’s a strong recommendation, not an obligation, and the RFC itself admits that a smaller floor might turn out to be acceptable.
 
-## 2. Three timeouts by hand
+## 2. The timeouts, by hand
 
 | Measurement | RTTVAR | SRTT | SRTT + 4 × RTTVAR | The RFC’s RTO | With Linux’s floor |
 | --- | --- | --- | --- | --- | --- |
@@ -34,8 +34,6 @@ In the third, the difference is |190 − 360| = 170. In all three the margin is 
 
 **The one in the reading:** RTTVAR = 43.125; SRTT = 110; SRTT + 4 × RTTVAR = 282.5. It goes down, because the measurement matches the average. With the RFC it’s 1000 ms. With Linux’s floor, 110 + 200 = 310.
 
-**The network cut off:** it’s resent at **1000**, **3000** and **7000** ms. The timeouts are 1, 2 and 4 seconds, and they add up.
-
 ## 3. Eight segments, one loss
 
 | | Lost | How the sender finds out | Time |
@@ -46,9 +44,9 @@ In the third, the difference is |190 − 360| = 170. In all three the margin is 
 | d | 6 | Two duplicates aren’t enough: the timeout expires | 40 + 40 + 1000 + 40 = 1120 ms |
 | e | 8 | No duplicates: the timeout expires | 1120 ms |
 
-**Between `c` and `d`:** three segments are sent after 5 and two after 6. Three have to arrive.
+**Between `c` and `d`:** three segments are sent after 5 and two after 6. With the classic rule, three have to arrive.
 
-**The changes.** `e` with `minimo=linux` gives 360 ms: the timeout is 40 + 200 = 240. `b` with `ventana=3` gives 1200 ms. The receiver allows 3 in flight: when 3 is missing, only 4 and 5 can be sent. Two duplicates arrive and there’s nothing to provoke the third. After the timeout, the congestion window starts from 1, and that’s why it takes longer than 1120.
+**The change.** `e` with `minimo=linux` gives 360 ms: the timeout is 40 + 200 = 240. On a real Linux, `d` wouldn’t wait for the RTO: two later segments have already arrived, so it resends after a short margin. This comes from its code, not from a run.
 
 The round changes every time: `check.sh` corrects it.
 
@@ -77,10 +75,12 @@ The round changes every time: `check.sh` corrects it.
 **With a virtual machine.** This is what the sources lead you to expect, not an output:
 
 - The RTO should be above the SRTT by 200 ms or more.
-- The order for the sheet should be like the one in part 4. The expired timeout can be shorter than in the simulator, because of the probe and Linux’s floor.
+- The order for the sheet should be like the one in part 4. The longest wait can be shorter than in the simulator, because of the detection by time, the probe and Linux’s floor.
+- If a sheet takes a little over a second, check whether the SYN was lost: `r1` also discards the opening messages. There’s no measurement yet, so the timeout starts at one second (rule 2.1 of RFC 6298).
 - In the recording, the window Linux announces grows by itself: you’d expect it to be more like the row for 1000 than the one for 44. If the order doesn’t match, that’s the first thing to look at.
-- A segment that `r1` discards is sent **twice** in the capture at the `estudio` and is there **once** in the one at the `archivo`. If it’s there twice in both, the original had arrived and the resend wasn’t needed.
-- The discards at `r1` and the resent segments don’t have to match exactly. A resend can be lost too, or one can be sent that wasn’t needed.
+- A segment that `r1` discards is sent **twice** in the capture at the `cabina` and is there **once** in the one at the `videoteca`. If it’s there twice in both, the original got that far, and most likely the resend wasn’t needed.
+- If the resend went out after one or two duplicates, that isn’t a mistake: it’s the detection by time from reading 2. With three or more, it looks like the classic rule. With silence, it’s the probe or the RTO.
+- You’ll see fewer acknowledgments than segments: the receiver usually answers every two.
 - `diff` shouldn’t show anything.
 
 **Without a virtual machine.**
@@ -90,13 +90,13 @@ The round changes every time: `check.sh` corrects it.
 3. It drops to 8 with the first repair and to 1 with the timeout. The listing shows 2, because the next line has already added one acknowledgment.
 4. The sheet goes from 440 to 660 ms: it no longer fits in one round trip. The recording, from 10560 to 11000. Both lose time, but the sheet feels it much more: half as much again, against 4%.
 5. Inside the machine there’s hardly any delay or loss, so there’s nothing to compare. On Linux, the RTO stays a little above 200 ms even though the SRTT is tiny: that’s the floor.
-6. The lost `seq` would be there twice in the capture at the `estudio` and once in the one at the `archivo`.
+6. The lost `seq` would be there twice in the capture at the `cabina` and once in the one at the `videoteca`.
 
 ## 6. The library’s report
 
 **Point by point.**
 
-1. **Supported.** Between 180 and 1180 nothing happens, and at 1180 segment 3 is sent again. Only one acknowledgment arrived after `ack 2`, and it isn’t a duplicate: there was nothing to do but wait.
+1. **Supported.** Between 180 and 1180 nothing happens, and at 1180 segment 3 is sent again. Only one acknowledgment arrived after `ack 2`, and it isn’t a duplicate: with the classic rules, there was nothing to do but wait.
 2. **It doesn’t follow.** The backup didn’t resend any segment. That a long transfer has more chances to lose is true in general, but here it was measured and it didn’t happen.
 3. **It’s the most likely, not certain.** The library resent because the acknowledgment didn’t reach it. The segment or the acknowledgment may have been lost. A capture at the storage building tells them apart.
 4. **Half right.** Fewer losses would fix the slow queries. It changes nothing for the backup.

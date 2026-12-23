@@ -1,5 +1,5 @@
 {
-  "original": "f056c927d4ae",
+  "original": "1d47750df7eb",
   "titulo": "TCP: losses, waits and pace",
   "objetivos": [
     "Say, from the acknowledgments, which segments arrived and why one was sent twice.",
@@ -10,7 +10,7 @@
   ],
   "saber_antes": [
     "Explain what a network namespace separates, as in class 10 of Computer architecture and operating systems.",
-    "Read a Bash script before running it, as in class 14 of Architecture, and a short Python program.",
+    "Read a Bash script and a short Python program before running them.",
     "Do sums with simple fractions, such as 3/4 of 50. What you need about TCP, opening a connection and sequence numbers is recalled in the first reading."
   ],
   "entender": [
@@ -19,14 +19,14 @@
   ],
   "construir": {
     "que": "A table that compares a slow link and one that loses, for a small and a large transfer, with the prediction, the result and the cause of each, and a rule with its condition. The times come from a simulator with a fixed seed or from a network of network namespaces on your own virtual machine.",
-    "comprobar": "Predict the order before measuring. With 8 segments and a 40 ms round trip, losing the fifth has to give 120 ms and losing the sixth, 1120: if you get similar numbers, you’re miscounting the duplicate ACKs. If your rule doesn’t change when the receive window goes from 44 to 1000 segments, it’s missing a condition."
+    "comprobar": "Predict the order before measuring. In the simulator, with 8 segments and a 40 ms round trip, losing the fifth has to give 120 ms and losing the sixth, 1120: if you get similar numbers, you’re miscounting the duplicate ACKs. If your rule doesn’t change when the receive window goes from 44 to 1000 segments, it’s missing a condition."
   },
   "bibliografia": {
     "rto-rfc": {
       "para_que": "In English. §§2 and 5: the calculation of the timeout, the one-second floor and how the clock is managed. You read them in part 1 of the practice."
     },
     "congestion-rfc": {
-      "para_que": "In English. §§3.1 and 3.2: the two windows, slow start, the three duplicate ACKs and how far to go down in each case."
+      "para_que": "In English. §§3.1 and 3.2: the two windows, slow start, the three duplicate ACKs and how far to go down in each case. §4.2: when the receiver answers."
     },
     "newreno-rfc": {
       "para_que": "In English. §3.2: what the sender does if filling one gap reveals another from the same batch. It’s the rule the simulator uses."
@@ -67,8 +67,8 @@
   },
   "pasos": {
     "previa": {
-      "titulo": "Two links for a radio station (10 min)",
-      "texto": "Fictional case. A neighborhood radio station sends two things for each program to its archive, which is in another building: a very short text sheet and the recording, which is huge. It’s offered two links. The first is slow to go and come back: each message and its reply take a fifth of a second, but nothing is lost. The second is ten times faster, and loses 2 out of every 100 messages; the lost ones are sent again. Which would you choose for the sheet? And for the recording? How does the sender find out that a message didn’t arrive, if nobody tells it? How long would you wait before sending it again, and what happens if you wait too little or too long? Answer without looking anything up and explain your reasoning. Also write down what you would measure to know whether you were wrong. Save your answer: you’ll review it at the end."
+      "titulo": "Two links for a film club (10 min)",
+      "texto": "Fictional case. A neighborhood film club sends two things for each talk to its video library, which is in another building: a very short text sheet and the recording, which is huge. It’s offered two links. The first is slow to go and come back: each message and its reply take a fifth of a second, but nothing is lost. The second is ten times faster, and loses 2 out of every 100 messages; the lost ones are sent again. Which would you choose for the sheet? And for the recording? How does the sender find out that a message didn’t arrive, if nobody tells it? How long would you wait before sending it again, and what happens if you wait too little or too long? Answer without looking anything up and explain your reasoning. Also write down what you would measure to know whether you were wrong. Save your answer: you’ll review it at the end."
     },
     "repaso": {
       "titulo": "What you bring from before (5 min)"
@@ -92,11 +92,11 @@
       "titulo": "What holds back and what it costs (6 min)"
     },
     "practica": {
-      "titulo": "What slowed this transfer down (200 min)"
+      "titulo": "What slowed this transfer down (205 min)"
     },
     "error": {
-      "titulo": "The report for the radio station (18 min)",
-      "pista": "For each statement, count: how many segments are left behind the lost one, which number a minimum is applied to and how many round trips are needed."
+      "titulo": "The report for the film club (18 min)",
+      "pista": "For each statement, make a drawing or a sum before deciding. A right number isn’t enough: look at the reason it gives too."
     },
     "final": {
       "titulo": "New cases (25 min)"

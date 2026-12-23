@@ -1,5 +1,5 @@
 {
-  "original": "2debe790f883",
+  "original": "eac7776dc5cf",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -27,7 +27,7 @@
     },
     "sa-tcp": {
       "titulo": "Computer Networks: A Systems Approach, §5.2 Reliable Byte Stream (TCP)",
-      "por_que": "Classes 1, 8 and 9. Read: §§5.2.2 and 5.2.3 and the start of §5.2.6. Gives the header format, with the field that states its length, and follows the three opening messages, the closing states and the idea of waiting according to the round-trip time."
+      "por_que": "Classes 1, 8 and 9. Read: §§5.2.2 to 5.2.6 and the extensions in §5.2.8. Gives the header format, with the field that states its length, and follows the three opening messages, the closing states and the idea of waiting according to the round-trip time. Explains the receive window, the factor that enlarges it and SACK."
     },
     "sa-congestion": {
       "titulo": "Computer Networks: A Systems Approach, §6.3 TCP Congestion Control",
@@ -103,7 +103,7 @@
     },
     "congestion-rfc": {
       "titulo": "RFC 5681: TCP Congestion Control",
-      "por_que": "Class 9. Read: §§3.1 and 3.2. Defines the congestion window and the receive window, how a transfer grows and why three duplicate ACKs are needed to resend without waiting. It is the classic version: Linux uses CUBIC by default and also detects losses by time. Link only."
+      "por_que": "Class 9. Read: §§3.1, 3.2 and 4.2. Defines the congestion window and the receive window, how a transfer grows and why three duplicate ACKs are needed to resend without waiting. It also says that the receiver usually acknowledges every two segments. It is the classic version: Linux uses CUBIC by default and also detects losses by time. Link only."
     },
     "newreno-rfc": {
       "titulo": "RFC 6582: The NewReno Modification to TCP's Fast Recovery Algorithm",

@@ -14,15 +14,15 @@
     },
     {
       "id": "rep-2",
-      "enunciado": "Caso ficticio. En una escribanía, subir un archivo de texto anda siempre. Subir un plano grande no anda **nunca**: la conexión se abre y la carga se queda quieta. El `ping` común contesta sin perder ninguno. ¿Qué mirás primero?",
+      "enunciado": "Caso ficticio. Desde una escribanía se mandan paquetes a un servidor de otra ciudad. Un router del camino descarta uno porque no tiene fila para esa red, y manda un aviso de ICMP. ¿A quién se lo manda? ¿Y qué se puede concluir si en la escribanía no aparece ningún aviso?",
       "tipo": "opcion",
       "opciones": [
-        "Si en el camino hay un enlace donde no entran los paquetes grandes y el aviso no llega",
-        "Si el enlace pierde muchos paquetes: un archivo grande tiene más ocasiones de perder uno",
-        "Si el servidor escucha en el puerto que corresponde y acepta conexiones de otra red"
+        "A quien mandó el paquete. Sin aviso no se sabe: pudo haber un descarte y no enterarse",
+        "A quien mandó el paquete. Sin aviso se sabe que ningún router descartó el paquete",
+        "Al servidor, para que lo pida otra vez. Sin aviso, el que tiene la falla es el servidor"
       ],
       "correcta": 0,
-      "explicacion": "El tamaño. Lo chico pasa siempre y lo grande, nunca: eso no se parece a un sorteo. Es el agujero negro de la clase 5 de este tramo, con un enlace angosto y los avisos de ICMP filtrados. La segunda opción daría fallas repartidas, y el `ping` también perdería alguno. La tercera queda descartada porque la conexión se abre. Hoy conviene separar los dos problemas: repetir un segmento sirve si se perdió por azar, y no sirve si nunca va a entrar."
+      "explicacion": "A quien mandó el paquete: es la dirección de origen que el router lee en la cabecera. Y la falta de aviso no prueba nada, porque el aviso también puede perderse, filtrarse o no haberse mandado. Es la idea de la clase 5 de este tramo. La segunda opción acierta el destinatario y toma el silencio como buena noticia. La tercera le avisa a un equipo que ni sabe que el paquete existía. Hoy vas a ver cómo se arregla TCP sin contar con ese aviso."
     },
     {
       "id": "rep-3",

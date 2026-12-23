@@ -73,7 +73,7 @@
       "url": "https://book.systemsapproach.org/e2e/tcp.html",
       "licencia": "CC-BY-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 1, 8 y 9. Leído: §§5.2.2 y 5.2.3 y el comienzo del §5.2.6. Trae el formato de la cabecera, con el campo que dice cuánto mide, y sigue los tres mensajes de apertura, los estados del cierre y la idea de esperar según lo que tarda la ida y vuelta.",
+      "por_que": "Clases 1, 8 y 9. Leído: §§5.2.2 a 5.2.6 y las extensiones del §5.2.8. Trae el formato de la cabecera, con el campo que dice cuánto mide, y sigue los tres mensajes de apertura, los estados del cierre y la idea de esperar según lo que tarda la ida y vuelta. Explica la ventana del receptor, el factor que la agranda y SACK.",
       "tipo": "documento",
       "revisado": null
     },
@@ -282,7 +282,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc5681.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: §§3.1 y 3.2. Define la ventana de congestión y la del receptor, cómo crece una transferencia y por qué hacen falta tres confirmaciones repetidas para reenviar sin esperar. Es la versión clásica: Linux usa CUBIC por defecto y detecta pérdidas también por tiempo. Solo enlace.",
+      "por_que": "Clase 9. Leído: §§3.1, 3.2 y 4.2. Define la ventana de congestión y la del receptor, cómo crece una transferencia y por qué hacen falta tres confirmaciones repetidas para reenviar sin esperar. Dice también que quien recibe suele confirmar cada dos segmentos. Es la versión clásica: Linux usa CUBIC por defecto y detecta pérdidas también por tiempo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -304,7 +304,7 @@
       "url": "https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_input.c",
       "licencia": "GPL-2.0-only (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: tcp_rtt_estimator. Es código en C: muestra que en Linux el mínimo de 200 ms se aplica al margen de la espera y no al total. Solo enlace.",
+      "por_que": "Clase 9. Leído: tcp_rtt_estimator. Es código en C: muestra que en Linux el mínimo de 200 ms se aplica al margen del RTO y no al total. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

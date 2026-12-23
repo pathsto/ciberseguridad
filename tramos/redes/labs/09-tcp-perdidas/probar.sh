@@ -20,9 +20,9 @@ da() { # da «texto que tiene que aparecer» orden...
 }
 
 echo '== las cuentas del RFC 6298'
-da '     180.0    110.00     57.50          340.00       1000.00         340.00' espera 100 180 110
-da '     110.0    110.00     43.12          282.50       1000.00         310.00' espera 100 180 110
-da '     760.0    620.00    265.00         1680.00       1680.00        1680.00' espera 600 760
+da '     180.0    110.00     57.50          340.00       1000.00         340.00' rto 100 180 110
+da '     110.0    110.00     43.12          282.50       1000.00         310.00' rto 100 180 110
+da '     760.0    620.00    265.00         1680.00       1680.00        1680.00' rto 600 760
 
 echo '== transferencias que se pueden seguir a mano'
 da '40 ms hasta' medir 4
@@ -48,21 +48,22 @@ da 'el menor 3480; el del medio 4810; el mayor 8780' medir 2000 perdida=2 semill
 da 'el menor 3480; el del medio 4440; el mayor 5740' medir 2000 perdida=2 semillas=100 minimo=linux
 da 'el menor 780; el del medio 4430; el mayor 8120' medir 2000 ventana=1000 perdida=2 semillas=100
 da 'el menor 38280; el del medio 48320; el mayor 60740' medir 2000 rtt=220 perdida=2 semillas=100
-da 'Sin ninguna pérdida: 486. Con alguna espera cumplida: 14.' medir 3 rtt=90 perdida=1 semillas=500
+da 'Sin ninguna pérdida: 486. Con algún timeout vencido: 14.' medir 3 rtt=90 perdida=1 semillas=500
 da '1270 ms hasta' medir 3 rtt=90 pierde=3
 da '9180 ms hasta' medir 3000 rtt=90 ventana=30
 da '1350 ms hasta' medir 3000 rtt=90 ventana=300
 da '1200 ms hasta' medir 8 rtt=40 pierde=3 ventana=3
+da 'venció el timeout de 2000 ms' seguir 8 pierde=8,9
 da '1120 ms hasta' medir 8 rtt=40 pierde=6
 da '120 ms hasta' medir 8 rtt=40 pierde=5
 da '1150 ms hasta' medir 3 rtt=50 pierde=3
 da '5200 ms hasta' medir 1000 rtt=100 ventana=20
 da '2800 ms hasta' medir 1000 rtt=100 ventana=40
-da '     150.0    150.00     31.64          276.56       1000.00         350.00' espera 150 150 150 150
+da '     150.0    150.00     31.64          276.56       1000.00         350.00' rto 150 150 150 150
 
 echo '== opciones mal escritas'
 for mala in 'medir' 'medir cero' 'medir 0' 'medir 4 rtt=x' 'medir 4 nada=1' 'medir 4 pierde=a' 'medir 4 pierde=1 perdida=2' \
-    'seguir 61' 'seguir 4 semillas=3' 'medir 4 minimo=otro' 'espera' 'espera -3' 'cualquiera'; do
+    'seguir 61' 'seguir 4 semillas=3' 'medir 4 minimo=otro' 'rto' 'rto -3' 'cualquiera'; do
     read -ra partes <<< "$mala"
     if ritmo "${partes[@]}" > /dev/null 2>&1; then falla "aceptó «${mala}»"; fi
 done
@@ -88,7 +89,7 @@ for caso in range(1500):
             confirmado = que
         else:
             assert confirmado <= que < confirmado + ventana, "se pasó de la ventana del receptor"
-            if "espera" in motivo:
+            if "timeout" in motivo:
                 assert cuando - ultimo_envio[que] >= (1000 if minimo == "rfc" else rtt + 200) - 1e-6, "repitió antes de tiempo"
             ultimo_envio[que] = cuando
             if not perdido:
@@ -159,6 +160,15 @@ P
             if cmp -s buenas trabajo/respuestas.txt; then continue; fi
             if bash check.sh > /dev/null; then falla "aceptó la ronda con $cambio: $(cat trabajo/respuestas.txt)"; fi
         done
+        # El segmento de al lado no pasa: la tolerancia es solo para los milisegundos.
+        for paso in -1 1; do
+            awk -v paso="$paso" '/= (espera|iguales) / {$4 += paso} {print}' buenas > trabajo/respuestas.txt
+            if bash check.sh > /dev/null; then falla "aceptó otro segmento: $(cat trabajo/respuestas.txt)"; fi
+        done
+        sed 's/^\(R1 = [0-9.]*\) /\1,/' buenas > trabajo/respuestas.txt
+        grep -q '^R1: escribí dos números' <<< "$(bash check.sh)" || falla 'no explica cómo se escribe R1'
+        awk '/= (espera|iguales) / {$5 += 1} {print}' buenas > trabajo/respuestas.txt
+        bash check.sh > /dev/null || falla 'rechazó 1 ms de diferencia'
     done
 }
 pids=()
@@ -207,7 +217,7 @@ if [[ "$1 $2" == 'netns add' ]]; then echo "$3" >> "$NETNS"; fi
 if [[ "$1 $2" == 'netns del' ]]; then grep -vxF "$3" "$NETNS" > "$NETNS.n"; mv "$NETNS.n" "$NETNS"; fi
 exit 0
 F
-printf '#!/bin/sh\necho "$*" >> "$REGISTRO"\n' > falso/tc
+printf '#!/bin/sh\necho "$*" >> "$REGISTRO"\n[ -z "${FALLAR_TC:-}" ]\n' > falso/tc
 printf '#!/bin/sh\necho 0\n' > falso/id
 printf '#!/bin/sh\necho Linux\n' > falso/uname
 chmod +x falso/*
@@ -219,8 +229,12 @@ con_falso armar; con_falso armar; con_falso ver; con_falso demora; con_falso per
 grep -qF 'dev eth1 root netem limit 10000 delay 10ms loss 2% seed 9' "$REGISTRO" || falla 'perdida no pone la pérdida'
 con_falso borrar; con_falso borrar
 [[ $(cat "$NETNS") == otra-red ]] || falla 'borrar tocó algo ajeno'
-ajenas=$(grep -vxF 'netns list' "$REGISTRO" | grep -vE '^(-n|netns (add|del|exec)) rd9-(estudio|r1|archivo)( |$)' || true)
+ajenas=$(grep -vxF 'netns list' "$REGISTRO" | grep -vE '^(-n|netns (add|del|exec)) rd9-(cabina|r1|videoteca)( |$)' || true)
 [[ -z "$ajenas" ]] || falla "hay una orden fuera de los tres namespaces: $ajenas"
 if FALLAR=1 con_falso armar 2> /dev/null; then falla 'armar no avisa si se corta'; fi
 [[ $(cat "$NETNS") == otra-red ]] || falla 'armar cortado a medias dejó restos'
+# tc se llama dentro de una función: la trampa tiene que verlo igual.
+if FALLAR_TC=1 con_falso armar 2> aviso; then falla 'armar no avisa si falla tc'; fi
+grep -q '^No se pudo armar' aviso || falla "falla tc: $(cat aviso)"
+[[ $(cat "$NETNS") == otra-red ]] || falla 'armar dejó restos al fallar tc'
 echo 'Todo bien.'

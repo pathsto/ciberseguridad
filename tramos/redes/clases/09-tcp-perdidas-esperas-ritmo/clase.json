@@ -5,16 +5,16 @@
   "estado": "borrador",
   "saber_antes": [
     "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura de computadoras y sistemas operativos.",
-    "Leer un script de Bash antes de correrlo, como en la clase 14 de Arquitectura, y un programa corto de Python.",
+    "Leer un script de Bash y un programa corto de Python antes de correrlos.",
     "Hacer cuentas con fracciones simples, como 3/4 de 50. Lo que hace falta de TCP, de la apertura de una conexión y de los números de secuencia se recuerda en la primera lectura."
   ],
   "entender": [
-    "Por qué la misma pérdida puede costar una ida y vuelta o una espera entera, según cuántos segmentos vengan detrás.",
+    "Por qué la misma pérdida puede costar una ida y vuelta o un timeout entero, según cuántos segmentos vengan detrás.",
     "Por qué no hay una respuesta única a si pesa más la demora o la pérdida, y qué hay que mirar para decidirlo en un caso."
   ],
   "construir": {
     "que": "Una tabla que compara un enlace lento y uno que pierde, para un envío chico y uno grande, con la predicción, el resultado y la causa de cada uno, y una regla con su condición. Los tiempos salen de un simulador con semilla fija o de una red de network namespaces en la máquina virtual propia.",
-    "comprobar": "Predecí el orden antes de medir. Con 8 segmentos y 40 ms de ida y vuelta, perder el quinto tiene que dar 120 ms y perder el sexto, 1120: si te dan parecido, estás contando mal las confirmaciones repetidas. Si tu regla no cambia al pasar la ventana del receptor de 44 a 1000 segmentos, le falta una condición."
+    "comprobar": "Predecí el orden antes de medir. En el simulador, con 8 segmentos y 40 ms de ida y vuelta, perder el quinto tiene que dar 120 ms y perder el sexto, 1120: si te dan parecido, estás contando mal las confirmaciones repetidas. Si tu regla no cambia al pasar la ventana del receptor de 44 a 1000 segmentos, le falta una condición."
   },
   "objetivos": [
     "Decir, a partir de las confirmaciones, qué segmentos llegaron y por qué se repitió uno.",
@@ -24,19 +24,19 @@
     "Señalar en un listado o en una captura qué demoró una transferencia, sin afirmar más de lo que muestra."
   ],
   "requiere": [
-    "arquitectura-so/13"
+    "redes/08"
   ],
-  "minutos": 325,
+  "minutos": 330,
   "bibliografia": [
     {
       "ref": "rto-rfc",
       "grupo": "base",
-      "para_que": "En inglés. Los §§2 y 5: la cuenta del plazo, el piso de un segundo y cómo se maneja el reloj. Se leen en la parte 1 de la práctica."
+      "para_que": "En inglés. Los §§2 y 5: la cuenta del timeout, el piso de un segundo y cómo se maneja el reloj. Se leen en la parte 1 de la práctica."
     },
     {
       "ref": "congestion-rfc",
       "grupo": "base",
-      "para_que": "En inglés. Los §§3.1 y 3.2: las dos ventanas, el arranque lento, las tres confirmaciones repetidas y cuánto se baja en cada caso."
+      "para_que": "En inglés. Los §§3.1 y 3.2: las dos ventanas, el arranque lento, las tres confirmaciones repetidas y cuánto se baja en cada caso. El §4.2: cuándo contesta quien recibe."
     },
     {
       "ref": "newreno-rfc",
@@ -46,7 +46,7 @@
     {
       "ref": "sa-tcp",
       "grupo": "base",
-      "para_que": "En inglés. El §5.2: la confirmación acumulativa, la ventana que anuncia el receptor, el plazo y SACK."
+      "para_que": "En inglés. El §5.2: la confirmación acumulativa, la ventana que anuncia el receptor, el timeout y SACK."
     },
     {
       "ref": "sa-congestion",
@@ -61,7 +61,7 @@
     {
       "ref": "kernel-tcp",
       "grupo": "base",
-      "para_que": "En inglés. `tcp_rto_min_us`, `tcp_early_retrans`, `tcp_recovery` y `tcp_rmem`: los valores de Linux para la espera, la sonda, la detección por tiempo y la ventana del receptor."
+      "para_que": "En inglés. `tcp_rto_min_us`, `tcp_early_retrans`, `tcp_recovery` y `tcp_rmem`: los valores de Linux para el timeout, la sonda, la detección por tiempo y la ventana del receptor."
     },
     {
       "ref": "kernel-tcp-entrada",
@@ -101,15 +101,15 @@
   ],
   "decision": {
     "paso": "chequeo-3",
-    "pregunta": "c3-1"
+    "pregunta": "c3-2"
   },
   "pasos": [
     {
       "id": "previa",
       "tipo": "pregunta_previa",
       "sin_ia": true,
-      "titulo": "Dos enlaces para una radio (10 min)",
-      "texto": "Caso ficticio. Una radio barrial manda a su archivo, que está en otro edificio, dos cosas por programa: una ficha de texto muy corta y la grabación, que es enorme. Le ofrecen dos enlaces. El primero es lento para ir y volver: cada mensaje y su respuesta tardan un quinto de segundo, pero no se pierde nada. El segundo es diez veces más rápido, y pierde 2 de cada 100 mensajes; los perdidos se mandan de nuevo. ¿Cuál elegirías para la ficha? ¿Y para la grabación? ¿Cómo se entera quien manda de que un mensaje no llegó, si nadie le avisa? ¿Cuánto esperarías antes de mandarlo otra vez, y qué pasa si esperás muy poco o demasiado? Contestá sin buscar y explicá tu razonamiento. Anotá también qué medirías para saber si te equivocaste. Guardá tu respuesta: la vas a revisar al final."
+      "titulo": "Dos enlaces para un cineclub (10 min)",
+      "texto": "Caso ficticio. Un cineclub barrial manda a su videoteca, que está en otro edificio, dos cosas por charla: una ficha de texto muy corta y la grabación, que es enorme. Le ofrecen dos enlaces. El primero es lento para ir y volver: cada mensaje y su respuesta tardan un quinto de segundo, pero no se pierde nada. El segundo es diez veces más rápido, y pierde 2 de cada 100 mensajes; los perdidos se mandan de nuevo. ¿Cuál elegirías para la ficha? ¿Y para la grabación? ¿Cómo se entera quien manda de que un mensaje no llegó, si nadie le avisa? ¿Cuánto esperarías antes de mandarlo otra vez, y qué pasa si esperás muy poco o demasiado? Contestá sin buscar y explicá tu razonamiento. Anotá también qué medirías para saber si te equivocaste. Guardá tu respuesta: la vas a revisar al final."
     },
     {
       "id": "repaso",
@@ -165,15 +165,15 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/09-tcp-perdidas",
       "verifica": "labs/09-tcp-perdidas/check.sh",
-      "titulo": "Qué demoró esta transferencia (200 min)"
+      "titulo": "Qué demoró esta transferencia (205 min)"
     },
     {
       "id": "error",
       "tipo": "error_plantado",
       "archivo": "error.md",
       "solucion": "error-solucion.md",
-      "pista": "Para cada afirmación, contá: cuántos segmentos quedan detrás del perdido, a qué número se le aplica un mínimo y cuántas idas y vueltas hacen falta.",
-      "titulo": "El informe para la radio (18 min)"
+      "pista": "Para cada afirmación, hacé un dibujo o una cuenta antes de decidir. Que un número esté bien no alcanza: mirá también la razón que da.",
+      "titulo": "El informe para el cineclub (18 min)"
     },
     {
       "id": "final",
