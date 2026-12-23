@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Dos redes unidas por un router, simuladas con tres network namespaces.
+# Todavía no se corrió en ninguna máquina virtual: se escribió con las páginas
+# ip-netns(8), veth(4) e ip-route(8).
 #
 #   caja 192.168.10.20 --- r1 --- 192.168.20.30 plotter
 #

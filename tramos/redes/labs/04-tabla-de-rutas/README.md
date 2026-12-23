@@ -18,7 +18,7 @@ bash check.sh        # revisa trabajo/respuestas.txt; sale con 0 si están bien 
 
 Escribí tu predicción antes de correr cada orden. Una red es un archivo de texto: `equipo` o `router` y un nombre, sus líneas `interfaz` y sus líneas `ruta <destino> via <router>`. La diferencia entre `equipo` y `router` es que el segundo reenvía. La fila de cada red conectada no se escribe: sale de la interfaz.
 
-El programa no abre conexiones ni mira la red de tu computadora. Tampoco es un simulador completo: no tiene filtros, avisos de error, tiempos ni equipos apagados. `check.sh` calcula las respuestas con la misma regla. Sirve para practicar, no para demostrar quién las escribió.
+El programa no abre conexiones ni mira la red de tu computadora. Tampoco es un simulador completo: no recorre la vuelta si el pedido no llega, y no tiene filtros, avisos de error, tiempos ni equipos apagados. `check.sh` calcula las respuestas con la misma regla. Sirve para practicar, no para demostrar quién las escribió.
 
 ## Con network namespaces
 

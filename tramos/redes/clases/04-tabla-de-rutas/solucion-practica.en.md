@@ -1,5 +1,5 @@
 ---
-original: 9117204d40c8
+original: 4da6ac67d0e5
 ---
 # A reference solution
 
@@ -30,7 +30,7 @@ The two most confusing ones: `172.16.42.130` isn’t in the `/26`, which goes fr
 
 **Without `172.16.42.0/24`:** `172.16.42.10` and `172.16.42.130` change; they move to the `/22` and go out via `10.20.0.6`. `172.16.42.100` stays the same, because its row is longer. **Without the default route:** only `172.17.0.1` changes, and it’s left without a route. The others already had a longer row.
 
-The round is different every time. If `check.sh` says “revisala” (check it again), it shows how many rows cover that address: if you marked fewer, the mistake is in the first step.
+The round is different every time. If `check.sh` says “revisala” (check it again), it shows how many rows cover that address: if you marked fewer, the mistake is in the first step. If it says “no se entiende” (can’t be understood), the full prefix is missing.
 
 ## 3. Three identical silences
 
@@ -48,7 +48,7 @@ The round is different every time. If `check.sh` says “revisala” (check it a
 - **B:** on r1, `ruta 192.168.20.0/24 via 10.0.0.2`.
 - **C:** on the plotter, change the next hop of the default route to `192.168.20.1`.
 
-A default route on the router that is missing the row also works. It’s broader than needed: `r2` would also send `r1` the packets for networks that don’t exist. What doesn’t work in A is touching the till or `r1`: both did their part correctly.
+A default route on the router that is missing the row also works. It’s broader than needed: `r2` would also send `r1` the packets for networks that don’t exist. In C, adding `192.168.10.0/24` via `192.168.20.1` on the plotter and leaving the default route as it is also works: it fixes the reply to the till, and the plotter still has no way out to other networks. What doesn’t work in A is touching the till or `r1`: both did their part correctly.
 
 **What this doesn’t prove:** that on a real network the `ping` works afterwards. The program looks at tables, not at filters, or cables, or whether the plotter is on.
 
@@ -94,7 +94,9 @@ The command that repairs it is `sudo ip -n rd4-plotter route add default via 192
 | 1. On `r1`, delete `172.20.2.128/25` | **Still silence** | Now the request comes in, if the camera is on; no reply goes out |
 | 2. On the camera, the default route towards `172.20.2.1` | It replies | The request comes in and the reply goes out |
 
-The order can be the reverse. Changing the next hop of the `/25` to `10.30.0.2` instead of deleting it is also valid: it works, though it leaves a row that adds nothing. Adding another `/24` row anywhere isn’t enough: it’s still shorter than the `/25`.
+The order can be the reverse. Then, after fixing the camera, the silence goes on and the request still doesn’t come in: that change is checked on the camera, with `ip route get 172.20.1.15`. A `172.20.1.0/24` row via `172.20.2.1` on the camera is also valid, and so is a longer row on `r1`, such as `172.20.2.200/32` via `10.30.0.2`, which fixes only that camera.
+
+Another option on `r1` is changing the next hop of the `/25` to `10.30.0.2` instead of deleting it. It works, though it leaves a row that adds nothing. Adding another `/24` row anywhere isn’t enough: it’s still shorter than the `/25`.
 
 Step 1 is the hard one. Whoever looks only at the counter sees that “nothing changed” and undoes it. Without looking at the camera there is no way to know there was progress.
 

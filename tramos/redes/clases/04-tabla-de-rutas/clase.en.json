@@ -1,5 +1,5 @@
 {
-  "original": "7df500094a9f",
+  "original": "96b2cbb603c9",
   "titulo": "From one network to another: the routing table",
   "objetivos": [
     "Choose, among several rows that cover a destination, the one a machine uses, and explain why.",
@@ -25,7 +25,7 @@
       "para_que": "In English. §3.3.4 for hop-by-hop forwarding and §3.3.5 for prefixes and the longest-match rule, which you look up in part 1 of the practice."
     },
     "cidr-rfc": {
-      "para_que": "In English. §5.1, where the longest-prefix rule and the `0.0.0.0/0` route are written as a standard."
+      "para_que": "In English. §5.1, where the longest-prefix rule and the `0.0.0.0/0` route are written as a best current practice."
     },
     "man-rutas": {
       "para_que": "In English. `ip route get`, the metric and which error a program gets when there is no route."
@@ -43,7 +43,7 @@
       "para_que": "In English. The virtual cable the lab uses to join two namespaces."
     },
     "debian-red-es": {
-      "para_que": "In Spanish. Chapter 5 of the Debian Reference, to see which command looks at each part of the network without changing it."
+      "para_que": "Chapter 5 of the Debian Reference, to see which command looks at each part of the network without changing it. The link opens the Spanish edition; it is also published in English."
     }
   },
   "pasos": {

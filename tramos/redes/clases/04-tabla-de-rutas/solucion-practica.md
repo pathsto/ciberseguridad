@@ -27,7 +27,7 @@ Los dos que más confunden: `172.16.42.130` no entra en la `/26`, que va de `.64
 
 **Sin `172.16.42.0/24`:** cambian `172.16.42.10` y `172.16.42.130`, que pasan a la `/22` y salen por `10.20.0.6`. `172.16.42.100` sigue igual, porque su fila es más larga. **Sin la ruta por omisión:** cambia solo `172.17.0.1`, que se queda sin ruta. Las demás ya tenían una fila más larga.
 
-La ronda es distinta cada vez. Si `check.sh` dice «revisala», muestra cuántas filas incluyen a esa dirección: si marcaste menos, el error está en el primer paso.
+La ronda es distinta cada vez. Si `check.sh` dice «revisala», muestra cuántas filas incluyen a esa dirección: si marcaste menos, el error está en el primer paso. Si dice «no se entiende», falta escribir el prefijo completo.
 
 ## 3. Tres silencios iguales
 
@@ -45,7 +45,7 @@ La ronda es distinta cada vez. Si `check.sh` dice «revisala», muestra cuántas
 - **B:** en r1, `ruta 192.168.20.0/24 via 10.0.0.2`.
 - **C:** en el plotter, cambiar el siguiente salto de la ruta por omisión a `192.168.20.1`.
 
-También sirve una ruta por omisión en el router que no tiene la fila. Es más amplia de lo que hace falta: `r2` le mandaría a `r1` también los paquetes para redes que no existen. Lo que no sirve en A es tocar la caja o `r1`: los dos hicieron bien su parte.
+También sirve una ruta por omisión en el router que no tiene la fila. Es más amplia de lo que hace falta: `r2` le mandaría a `r1` también los paquetes para redes que no existen. En C también anda agregar en el plotter `192.168.10.0/24` por `192.168.20.1` y dejar la ruta por omisión como está: arregla la respuesta a la caja, y el plotter sigue sin salida hacia las demás redes. Lo que no sirve en A es tocar la caja o `r1`: los dos hicieron bien su parte.
 
 **Lo que esto no demuestra:** que en una red real el `ping` ande después. El programa mira tablas, no filtros, ni cables, ni si el plotter está encendido.
 
@@ -91,7 +91,9 @@ La orden que repara es `sudo ip -n rd4-plotter route add default via 192.168.20.
 | 1. En `r1`, borrar `172.20.2.128/25` | **Sigue el silencio** | Ahora entra el pedido, si la cámara está encendida; no sale respuesta |
 | 2. En la cámara, la ruta por omisión hacia `172.20.2.1` | Contesta | Entra el pedido y sale la respuesta |
 
-El orden puede ser el inverso. También vale cambiar el siguiente salto de la `/25` a `10.30.0.2` en vez de borrarla: anda, aunque deja una fila que no aporta nada. No alcanza con agregar otra fila `/24` en ningún lado: sigue siendo más corta que la `/25`.
+El orden puede ser el inverso. Entonces, después de arreglar la cámara, sigue el silencio y tampoco entra el pedido: ese cambio se comprueba en la cámara, con `ip route get 172.20.1.15`. También vale en la cámara una fila `172.20.1.0/24` por `172.20.2.1`, y en `r1` una fila más larga, como `172.20.2.200/32` por `10.30.0.2`, que arregla solo esa cámara.
+
+Otra opción en `r1` es cambiar el siguiente salto de la `/25` a `10.30.0.2` en vez de borrarla. Anda, aunque deja una fila que no aporta nada. No alcanza con agregar otra fila `/24` en ningún lado: sigue siendo más corta que la `/25`.
 
 El paso 1 es el difícil. Quien mira solo el mostrador ve que «no cambió nada» y lo deshace. Sin mirar en la cámara no se puede saber que hubo un avance.
 

@@ -2,6 +2,8 @@
 
 **Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, las páginas de manual (`man ip-route`, `man tcpdump`) y la fuente de la parte 1. Sirve para buscar cómo se escribe algo, no para que te den la predicción hecha. En la parte 5, **sin ayuda**. Todo es gratis y sin cuenta.
 
+Son 175 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
+
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
 **Qué necesitás.** Papel, Python 3.9 o más nuevo y la carpeta del laboratorio. Si no tenés el camino, corré `git clone https://github.com/pathsto/ciberseguridad.git`. Después, desde donde lo clonaste:
@@ -23,11 +25,12 @@ La última orden muestra las cuatro que vas a usar. `rutas.py` lee tablas escrit
 - Si `python3` no aparece, instalá Python desde los paquetes de tu sistema o desde python.org.
 - Si `rutas.py` nombra una línea del archivo, esa línea está mal escrita. Corregila o volvé a copiar el original. `has host bits set` quiere decir que la dirección no es la primera de su red: va `10.0.0.0/30`, no `10.0.0.1/30`.
 - Si `laboratorio.sh` se corta, borra lo que había armado y termina. Corré `sudo bash laboratorio.sh borrar`, leé el mensaje y, si no lo podés resolver, seguí por la vía sin máquina virtual.
+- Si volvés a armar la red, cortá la captura y empezala de nuevo: la anterior quedó en el namespace que se borró y no va a mostrar nada.
 
 ## 1. La regla en la fuente (20 min)
 
 1. En [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), en inglés, buscá el final del §3.3.5, «IP Forwarding Revisited». Anotá con tus palabras la regla y qué fila usan los dos destinos del ejemplo del libro.
-2. Más arriba, en el mismo §3.3.5, debajo de la tabla 12, el libro describe el envío con un bucle: recorre las filas y entrega el paquete cuando una coincide. Escribí qué fila usaría ese bucle para `171.69.10.5` si la tabla tuviera primero la fila de 16 bits y después la de 24. ¿Coincide con la regla del final? ¿Qué le cambiarías al bucle?
+2. Más arriba, en el mismo §3.3.5, debajo de la tabla 12, el libro describe el envío con un bucle: recorre las filas y entrega el paquete cuando una coincide. Escribí qué fila usaría ese bucle para `171.69.10.5` si la tabla tuviera primero la fila de 16 bits y después la de 24. ¿Coincide con la regla del final? ¿Qué le cambiarías al bucle? Si la página del libro no abre, hacé el punto 3 con la lectura 1 y anotá que los puntos 1 y 2 quedaron sin cotejar.
 3. Abrí `rutas.py` y buscá la función `elegir`. ¿Qué parte marca y qué parte elige? ¿Qué devuelve si no marcó ninguna?
 
 **Para retomar:** guardá la regla con tus palabras y el bucle corregido.
@@ -58,7 +61,7 @@ Un `/22` deja libres los últimos 2 bits del tercer número: junta cuatro valore
 
    Si no coincide, buscá en qué paso estuvo la diferencia: al marcar o al elegir.
 3. Sin correr nada, contestá qué cambia para los ocho destinos si se borra la fila `172.16.42.0/24`, y qué cambia si se borra la ruta por omisión. Comprobalo con una copia del archivo, por ejemplo `redes/central-copia.txt`.
-4. **Una ronda nueva.** `bash preparar.sh` arma una tabla y seis destinos al azar en `trabajo/`. Leé `trabajo/ronda.txt` y completá `trabajo/respuestas.txt` a mano, con el prefijo de la fila o la palabra `ninguna`. Las filas de las redes conectadas no están escritas: salen de cada `interfaz`. Anotá cuántas esperás tener bien y corré `bash check.sh`. Si no tenés Bash, usá `python3 rutas.py preparar` y `python3 rutas.py comprobar`.
+4. **Una ronda nueva.** `bash preparar.sh` arma una tabla y seis destinos al azar en `trabajo/`. Leé `trabajo/ronda.txt` y completá `trabajo/respuestas.txt` a mano, con el prefijo completo de la fila, como `172.16.0.0/16`, o la palabra `ninguna`. Las filas de las redes conectadas no están escritas: salen de cada `interfaz`. Anotá cuántas esperás tener bien y corré `bash check.sh`. Si no tenés Bash, usá `python3 rutas.py preparar` y `python3 rutas.py comprobar`.
 
 **Para retomar:** guardá las dos tablas y tu ronda, con las respuestas que corregiste. Para otra ronda, cambiale el nombre a `trabajo`.
 
@@ -85,7 +88,7 @@ Las interfaces son siempre estas: caja `192.168.10.20/24`; `r1` `192.168.10.1/24
    python3 rutas.py recorrer redes/imprenta-a.txt caja plotter
    ```
 
-   y lo mismo con `imprenta-b.txt` e `imprenta-c.txt`.
+   y lo mismo con `imprenta-b.txt` e `imprenta-c.txt`. Si la ida no llega, el programa no recorre la vuelta: no hay respuesta que mandar. Para comprobar tu predicción de esa vuelta, recorré desde el otro extremo, de `plotter` a `caja`, y mirá solo la `IDA`.
 4. Escribí la reparación más chica de cada una: en qué equipo, qué fila y por qué. Hacela en una copia del archivo y volvé a recorrer. Una línea nueva se escribe como las que ya están: `ruta 192.168.10.0/24 via 10.0.0.1`.
 5. Si solo sabés que el pedido entra en el plotter, ¿qué variantes siguen siendo posibles? ¿Qué más hay que mirar en esa captura para separarlas?
 
@@ -130,6 +133,7 @@ La red es más chica: `caja` (`192.168.10.20`), un solo router `r1` (`192.168.10
 5. **Y ahora el reenvío.** Cambiá la palabra `router` por `equipo` delante de `r1`: así el programa lo trata como un equipo que no reenvía. Predecí el recorrido hacia el plotter y hacia `r1` (`recorrer redes/taller-copia.txt caja r1`). Devolvé la palabra.
 6. **El prefijo más largo.** Agregale a la caja `ruta 192.168.20.128/25 via 192.168.10.2`. Predecí la fila para `192.168.20.30` y para `192.168.20.200`, y comprobalo con `elegir`.
 7. Escribí tres cosas que una captura real podría mostrar y este programa no puede.
+8. Leé los puntos 4 a 7 de «Con máquina virtual», sin correrlos, y anotá qué orden de Linux corresponde a cada cambio que hiciste en la copia.
 
 **Para retomar:** guardá cada predicción con su resultado, y si fue observado o calculado.
 
@@ -170,7 +174,7 @@ Entregá:
 - qué haría que tires tu explicación a la basura;
 - qué no podés saber con estas tablas.
 
-Recién entonces compará con `python3 rutas.py recorrer redes/vivero.txt mostrador camara`. Hacé tus cambios en una copia, de a uno, y volvé a recorrer después de cada uno.
+Recién entonces compará con `python3 rutas.py recorrer redes/vivero.txt mostrador camara`. Hacé tus cambios en una copia, de a uno, y volvé a recorrer después de cada uno. Si después de un cambio sigue sin llegar, mirá en qué viaje se corta ahora antes de deshacerlo.
 
 **Para retomar:** guardá tu dictamen antes de abrir la solución.
 

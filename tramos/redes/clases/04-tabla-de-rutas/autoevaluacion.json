@@ -14,7 +14,7 @@
     },
     {
       "id": "final-2",
-      "enunciado": "Caso ficticio. Un sensor de humedad manda una medición por minuto a un servidor de otra red y no espera respuesta. En el servidor, las mediciones aparecen todas. El `ping` del sensor al servidor no tiene respuesta. ¿Qué conclusión sostienen los dos datos juntos?",
+      "enunciado": "Caso ficticio. Un sensor de humedad manda una medición por minuto a un servidor de otra red y no espera respuesta. En el servidor, las mediciones aparecen todas. El `ping` del sensor al servidor no tiene respuesta. No hay filtros en el camino. ¿Qué conclusión sostienen los dos datos juntos?",
       "tipo": "opcion",
       "opciones": [
         "Que se contradicen: si las mediciones llegan, hay camino, así que el `ping` se hizo mal",
@@ -26,15 +26,15 @@
     },
     {
       "id": "final-3",
-      "enunciado": "Caso ficticio. En una escuela, el `ping` de la secretaría al servidor del archivo, en otra red, contesta. Al abrir `http://` con esa dirección y el puerto 8080, la conexión se rechaza enseguida. En el servidor, `curl http://127.0.0.1:8080/` da 200. No hay filtros. ¿Qué revisás primero?",
+      "enunciado": "Caso ficticio. En una escuela, el servidor del archivo está en otra red que la secretaría. `ss -ltn` en el servidor muestra que el programa escucha en `0.0.0.0:8080`, y una computadora de la misma red del servidor abre la página. Desde la secretaría, la conexión queda esperando hasta que se corta. Una captura en el servidor muestra que los pedidos de la secretaría entran y que no sale ninguna respuesta. No hay filtros. ¿Qué revisás primero?",
       "tipo": "opcion",
       "opciones": [
-        "En qué dirección escucha el programa, con `ss -ltn` en el servidor",
-        "Si el servidor tiene una ruta de vuelta hacia la red de la secretaría",
-        "Si algún router del camino tiene una fila más larga hacia el servidor"
+        "En qué dirección escucha el programa: puede aceptar solo a los equipos de su red",
+        "Qué fila usaría el servidor para contestarle a la dirección de la secretaría",
+        "Todavía nada en el servidor: esa captura no permite separar la ida de la vuelta"
       ],
-      "correcta": 0,
-      "explicacion": "En qué dirección escucha. El `ping` contestado prueba la ida y la vuelta entre esas dos direcciones, y las rutas se eligen por la dirección, no por el puerto. Las otras dos opciones buscan una falla que esa evidencia descarta. Además, un rechazo inmediato es una respuesta: el pedido llegó y algo contestó que no. Si `ss` muestra `127.0.0.1:8080`, el programa solo acepta conexiones de la misma máquina, como en la clase 13 de Arquitectura."
+      "correcta": 1,
+      "explicacion": "La ruta hacia la secretaría. Los pedidos entran, así que la ida llegó, y no sale respuesta, así que el corte está en el servidor. El programa escucha en todas las direcciones y un vecino abre la página: anda. A ese vecino le contesta con la fila conectada; para la secretaría necesita otra. La primera opción sería buena si `ss` mostrara `127.0.0.1:8080`, como en la clase 13 de Arquitectura, pero ahí habría un rechazo inmediato y no una espera. La tercera parece prudente y desperdicia el dato: una captura en el destino es justo lo que separa los dos viajes."
     },
     {
       "id": "final-4",

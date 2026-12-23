@@ -1,9 +1,11 @@
 ---
-original: 0a784a85f02e
+original: 56f470d9bcbe
 ---
 # Predict the way there and the way back
 
 **Help allowed: documentation** in parts 1 to 4: the class texts, the manual pages (`man ip-route`, `man tcpdump`) and the source in part 1. It’s for looking up how something is written, not for being given the prediction ready-made. In part 5, **no help**. Everything is free and needs no account.
+
+It’s 175 minutes in five parts. You can stop after any of them and go on another day with what you saved under “To pick up later.”
 
 **Before checking**, write down what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t.
 
@@ -14,9 +16,9 @@ cd ciberseguridad/tramos/redes/labs/04-tabla-de-rutas
 python3 rutas.py
 ```
 
-The last command shows the four you’re going to use. `rutas.py` reads tables written in files and applies the rule to them. It doesn’t open connections or look at your computer’s network. Its output is in Spanish: `la incluye` is “covers it,” `usa` is “uses,” `conectada` is “connected,” `IDA` is “way there,” `VUELTA` is “way back,” `LLEGA` is “arrives,” `NO LLEGA` is “doesn’t arrive,” `ninguna fila incluye a` is “no row covers” and `si la ida se arreglara` is “if the way there were fixed.”
+The last command shows the four you’re going to use. `rutas.py` reads tables written in files and applies the rule to them. It doesn’t open connections or look at your computer’s network. Its output is in Spanish: `la incluye` is “covers it,” `usa` is “uses,” `conectada` is “connected,” `IDA` is “way there,” `VUELTA` is “way back,” `LLEGA` is “arrives,” `NO LLEGA` is “doesn’t arrive,” `ninguna fila incluye a` is “no row covers,” `no está en una red conectada a` is “isn’t in a network connected to” and `el pedido no llegó, así que … no contesta` is “the request didn’t arrive, so … doesn’t reply.”
 
-**Choose a route** for part 4 and write it down. The other parts are the same for both:
+**Choose an option** for part 4 and write it down. The other parts are the same for both:
 
 - **With a virtual machine:** your own, with Linux, `sudo`, `iproute2`, `ping` and `tcpdump`. You set up the real network, with network namespaces.
 - **Without a virtual machine:** the same network in a file, traced with `rutas.py`. Next to each result write “calculated by a program,” not “observed.”
@@ -25,12 +27,13 @@ The last command shows the four you’re going to use. `rutas.py` reads tables w
 
 - If `python3` isn’t found, install Python from your system’s packages or from python.org.
 - If `rutas.py` names a line of the file, that line is written wrong. Correct it or copy the original again. `has host bits set` means that the address isn’t the first one in its network: it’s `10.0.0.0/30`, not `10.0.0.1/30`.
-- If `laboratorio.sh` stops, it deletes what it had set up and ends. Run `sudo bash laboratorio.sh borrar`, read the message and, if you can’t solve it, go on with the route without a virtual machine.
+- If `laboratorio.sh` stops, it deletes what it had set up and ends. Run `sudo bash laboratorio.sh borrar`, read the message and, if you can’t solve it, go on with the option without a virtual machine.
+- If you set up the network again, stop the capture and start it over: the old one stayed in the namespace that was deleted and won’t show anything.
 
 ## 1. The rule in the source (20 min)
 
 1. In [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), find the end of §3.3.5, “IP Forwarding Revisited.” Write down the rule in your own words and which row each of the two destinations in the book’s example uses.
-2. Further up, in the same §3.3.5, below table 12, the book describes forwarding with a loop: it goes through the rows and delivers the packet when one matches. Write down which row that loop would use for `171.69.10.5` if the table had the 16-bit row first and then the 24-bit one. Does it match the rule at the end? What would you change in the loop?
+2. Further up, in the same §3.3.5, below table 12, the book describes forwarding with a loop: it goes through the rows and delivers the packet when one matches. Write down which row that loop would use for `171.69.10.5` if the table had the 16-bit row first and then the 24-bit one. Does it match the rule at the end? What would you change in the loop? If the book’s page doesn’t open, do step 3 with reading 1 and write down that steps 1 and 2 were left unchecked.
 3. Open `rutas.py` and find the function `elegir`. Which part marks and which part chooses? What does it return if it marked none?
 
 **To pick up later:** save the rule in your own words and the corrected loop.
@@ -61,7 +64,7 @@ A `/22` leaves the last 2 bits of the third number free: it brings together four
 
    If it doesn’t match, find at which step the difference was: marking or choosing.
 3. Without running anything, answer what changes for the eight destinations if the `172.16.42.0/24` row is deleted, and what changes if the default route is deleted. Check it with a copy of the file, for example `redes/central-copia.txt`.
-4. **A new round.** `bash preparar.sh` sets up a random table and six destinations in `trabajo/`. Read `trabajo/ronda.txt` and fill in `trabajo/respuestas.txt` by hand, with the prefix of the row or the word `ninguna` (none). The rows of the connected networks aren’t written: they come from each `interfaz` line. Write down how many you expect to get right and run `bash check.sh`. If you don’t have Bash, use `python3 rutas.py preparar` and `python3 rutas.py comprobar`.
+4. **A new round.** `bash preparar.sh` sets up a random table and six destinations in `trabajo/`. Read `trabajo/ronda.txt` and fill in `trabajo/respuestas.txt` by hand, with the full prefix of the row, such as `172.16.0.0/16`, or the word `ninguna` (none). The rows of the connected networks aren’t written: they come from each `interfaz` line. Write down how many you expect to get right and run `bash check.sh`. If you don’t have Bash, use `python3 rutas.py preparar` and `python3 rutas.py comprobar`.
 
 **To pick up later:** save the two tables and your round, with the answers you corrected. For another round, rename `trabajo`.
 
@@ -88,7 +91,7 @@ The interfaces are always these: till `192.168.10.20/24`; `r1` `192.168.10.1/24`
    python3 rutas.py recorrer redes/imprenta-a.txt caja plotter
    ```
 
-   and the same with `imprenta-b.txt` and `imprenta-c.txt`.
+   and the same with `imprenta-b.txt` and `imprenta-c.txt`. If the way there doesn’t arrive, the program doesn’t trace the way back: there is no reply to send. To check your prediction for that way back, trace from the other end, from `plotter` to `caja`, and look only at the `IDA`.
 4. Write the smallest repair for each one: on which machine, which row and why. Make it in a copy of the file and trace it again. A new line is written like the ones already there: `ruta 192.168.10.0/24 via 10.0.0.1`.
 5. If all you know is that the request comes in at the plotter, which variants are still possible? What else do you have to look at in that capture to tell them apart?
 
@@ -133,6 +136,7 @@ The network is smaller: `caja`, the till (`192.168.10.20`), a single router `r1`
 5. **And now forwarding.** Change the word `router` to `equipo` in front of `r1`: that way the program treats it as a machine that doesn’t forward. Predict the trace to the plotter and to `r1` (`recorrer redes/taller-copia.txt caja r1`). Put the word back.
 6. **The longest prefix.** Add `ruta 192.168.20.128/25 via 192.168.10.2` to the till. Predict the row for `192.168.20.30` and for `192.168.20.200`, and check it with `elegir`.
 7. Write down three things a real capture could show and this program can’t.
+8. Read steps 4 to 7 of “With a virtual machine,” without running them, and write down which Linux command matches each change you made in the copy.
 
 **To pick up later:** save each prediction with its result, and whether it was observed or calculated.
 
@@ -173,7 +177,7 @@ Hand in:
 - what would make you throw your explanation away;
 - what you can’t know from these tables.
 
-Only then compare with `python3 rutas.py recorrer redes/vivero.txt mostrador camara` (`mostrador` is the counter and `camara`, the camera). Make your changes in a copy, one at a time, and trace again after each one.
+Only then compare with `python3 rutas.py recorrer redes/vivero.txt mostrador camara` (`mostrador` is the counter and `camara`, the camera). Make your changes in a copy, one at a time, and trace again after each one. If it still doesn’t arrive after a change, look at which trip breaks now before undoing it.
 
 **To pick up later:** save your verdict before opening the solution.
 

@@ -19,7 +19,7 @@ Write, in your own words and without copying the reading, what each machine does
 
 Write up a clean copy of:
 
-- the route you used in part 4;
+- the option you used in part 4;
 - the table from part 2 and your round, with the rows you got wrong and at which step, marking or choosing;
 - the six traces from part 3 and the smallest repair for each variant;
 - the predictions from part 4 and their results;

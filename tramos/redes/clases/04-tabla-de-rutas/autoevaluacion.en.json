@@ -1,5 +1,5 @@
 {
-  "original": "943ab220e127",
+  "original": "091cc4e7883b",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A library’s router has `10.8.0.0/16` via the North router and nothing else towards those addresses. Someone adds `10.8.4.0/24` via the South router, which is unplugged. Both rows stay in the table. Which destinations does the library stop reaching?",
@@ -11,7 +11,7 @@
       "explicacion": "Only those in `10.8.4.x`. Both rows cover those addresses and the `/24` wins. The choice looks at the length, not at whether the router is on, so the packets go towards a machine that isn’t there. The first option imagines a second attempt that doesn’t exist as long as the row stays in the table. The third is right that the new row is longer, but the comparison is made destination by destination: `10.8.9.1` isn’t in the `/24` and still goes via North."
     },
     "final-2": {
-      "enunciado": "Fictional case. A humidity sensor sends one reading per minute to a server in another network and doesn’t wait for a reply. On the server, all the readings show up. The `ping` from the sensor to the server gets no reply. Which conclusion do the two facts together support?",
+      "enunciado": "Fictional case. A humidity sensor sends one reading per minute to a server in another network and doesn’t wait for a reply. On the server, all the readings show up. The `ping` from the sensor to the server gets no reply. There are no filters on the path. Which conclusion do the two facts together support?",
       "opciones": [
         "That they contradict each other: if the readings arrive, there is a path, so the `ping` was done wrong",
         "That the fault is on the way there: the `ping` goes to the server first, and that’s where it gets lost",
@@ -20,13 +20,13 @@
       "explicacion": "The way there works, and the proof is the readings: they only need that trip to arrive. The `ping` needs both, so its silence points to the reply: the server has no route to the sensor, someone on the path doesn’t, or the server doesn’t answer those requests. The first option treats “there is a path” as if it held in both directions. The second ignores the first fact. To go on, a capture on the server during the `ping` is a good idea."
     },
     "final-3": {
-      "enunciado": "Fictional case. In a school, the `ping` from the office to the archive server, in another network, gets a reply. On opening `http://` with that address and port 8080, the connection is refused at once. On the server, `curl http://127.0.0.1:8080/` gives 200. There are no filters. What do you check first?",
+      "enunciado": "Fictional case. In a school, the archive server is in a different network from the office. On the server, `ss -ltn` shows that the program listens on `0.0.0.0:8080`, and a computer in the server’s own network opens the page. From the office, the connection keeps waiting until it times out. A capture on the server shows that the office’s requests come in and that no reply goes out. There are no filters. What do you check first?",
       "opciones": [
-        "Which address the program listens on, with `ss -ltn` on the server",
-        "Whether the server has a route back to the office network",
-        "Whether some router on the path has a longer row towards the server"
+        "Which address the program listens on: it may accept only the machines in its own network",
+        "Which row the server would use to reply to the office’s address",
+        "Nothing on the server yet: that capture can’t tell the way there from the way back"
       ],
-      "explicacion": "Which address it listens on. The `ping` that got a reply proves the way there and the way back between those two addresses, and routes are chosen by address, not by port. The other two options look for a fault that this evidence rules out. Besides, an immediate refusal is an answer: the request arrived and something said no. If `ss` shows `127.0.0.1:8080`, the program only accepts connections from the same machine, as in class 13 of Architecture."
+      "explicacion": "The route to the office. The requests come in, so the way there worked, and no reply goes out, so the break is on the server. The program listens on all addresses and a neighbor opens the page: it works. The server replies to that neighbor with the connected row; for the office it needs another one. The first option would be a good one if `ss` showed `127.0.0.1:8080`, as in class 13 of Architecture, but then there would be an immediate refusal and not a wait. The third looks cautious and wastes the evidence: a capture at the destination is exactly what separates the two trips."
     },
     "final-4": {
       "enunciado": "Fictional case. A Linux router joins two networks and the IPv4 `ping` between them works. IPv6 is added: `2001:db8:1::/64` on one side and `2001:db8:2::/64` on the other. Each machine has its address and its default route towards the router, and they all answer the router’s IPv6 `ping`. Between the two networks, over IPv6, there is no reply. There are no filters. What is most likely missing?",

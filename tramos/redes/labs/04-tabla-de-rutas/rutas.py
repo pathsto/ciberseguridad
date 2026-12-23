@@ -55,6 +55,9 @@ def leer(ruta):
                 raise ValueError("no se entiende")
         except ValueError as error:
             raise Error(f"{ruta}, línea {numero}: {linea.strip()!r}: {error}") from None
+    for equipo in equipos.values():
+        if not equipo.interfaces:
+            raise Error(f"{ruta}: a {equipo.nombre!r} le falta una línea «interfaz»")
     return equipos
 
 
@@ -81,6 +84,18 @@ def quien_tiene(equipos, direccion):
     return None
 
 
+def interfaz_hacia(equipo, vecino):
+    """La interfaz cuya red incluye al vecino: por ahí se le entrega la trama."""
+    return next((i for i in equipo.interfaces if vecino in i.network), None)
+
+
+def direccion_de_salida(equipo, destino):
+    """La dirección con la que sale un paquete creado por ese equipo."""
+    fila = elegir(equipo, destino)
+    interfaz = interfaz_hacia(equipo, fila[1] or destino) if fila else None
+    return interfaz.ip if interfaz else equipo.direcciones()[0]
+
+
 def viaje(equipos, origen, destino):
     """Sigue un paquete. Devuelve si llegó y una línea por equipo."""
     actual, pasos = origen, []
@@ -94,6 +109,8 @@ def viaje(equipos, origen, destino):
             return False, pasos + [f"{actual.nombre}: ninguna fila incluye a {destino}"]
         pasos.append(f"{actual.nombre}: {describir(fila)}")
         vecino = fila[1] or destino
+        if interfaz_hacia(actual, vecino) is None:
+            return False, pasos + [f"{vecino} no está en una red conectada a {actual.nombre}: no puede darle la trama"]
         siguiente = quien_tiene(equipos, vecino)
         if siguiente is None:
             return False, pasos + [f"nadie tiene la dirección {vecino}"]
@@ -128,17 +145,16 @@ def orden_elegir(red, nombre, *destinos):
 def orden_recorrer(red, origen, destino):
     equipos = leer(red)
     a, b = equipo_de(equipos, origen), equipo_de(equipos, destino)
-    # La vuelta va a la primera dirección del origen y sale del destino.
-    for titulo, desde, hasta in (("IDA", a, b), ("VUELTA", b, a)):
-        llego, pasos = viaje(equipos, desde, hasta.direcciones()[0])
-        print(f"{titulo}: de {desde.nombre} a {hasta.direcciones()[0]}")
+    llegada = b.direcciones()[0]
+    # La respuesta va a la dirección con la que salió el pedido.
+    for titulo, desde, hasta in (("IDA", a, llegada), ("VUELTA", b, direccion_de_salida(a, llegada))):
+        llego, pasos = viaje(equipos, desde, hasta)
+        print(f"{titulo}: de {desde.nombre} a {hasta}")
         for paso in pasos:
             print("  ", paso)
         print("   LLEGA" if llego else "   NO LLEGA")
         if not llego and titulo == "IDA":
-            print("VUELTA, si la ida se arreglara:", end=" ")
-            llego, pasos = viaje(equipos, b, a.direcciones()[0])
-            print("LLEGA" if llego else "NO LLEGA")
+            print(f"VUELTA: el pedido no llegó, así que {b.nombre} no contesta.")
             return
 
 
@@ -164,7 +180,7 @@ def orden_preparar():
         f"{base}.{b + 2}.{(corte + 64) % 256 + azar.randint(1, 62)}",
         f"{base}.{b + 7}.{azar.randint(1, 254)}",
         f"{base}.{b + 8}.{azar.randint(1, 254)}",
-        f"10.9.0.{azar.choice((5, 6))}",
+        "10.9.0.6",
         f"203.0.113.{azar.randint(1, 254)}",
     ]
     azar.shuffle(destinos)
@@ -172,9 +188,20 @@ def orden_preparar():
     tabla = ["router ronda", "interfaz 10.9.0.1/30", "interfaz 10.9.0.5/30", "interfaz 10.9.0.9/30"]
     (TRABAJO / "ronda.txt").write_text("\n  ".join(tabla + filas) + "\n", "utf-8")
     (TRABAJO / "respuestas.txt").write_text(
-        "# Al lado de cada destino, el prefijo de la fila que usa «ronda», o la palabra ninguna.\n"
+        "# Al lado de cada destino, el prefijo completo de la fila que usa «ronda», como 172.16.0.0/16, o la palabra ninguna.\n"
         + "".join(f"{destino} = \n" for destino in destinos), "utf-8")
     print("Listo: leé trabajo/ronda.txt y completá trabajo/respuestas.txt a mano.")
+
+
+def leer_respuesta(texto):
+    """Un prefijo, None si dice «ninguna», o un ValueError si no es un prefijo completo."""
+    if texto.lower() == "ninguna":
+        return None
+    if texto.lower() == "default":
+        return ipaddress.ip_network("0.0.0.0/0")
+    if "/" not in texto:
+        raise ValueError("falta el largo")
+    return ipaddress.ip_network(texto)
 
 
 def orden_comprobar():
@@ -185,14 +212,20 @@ def orden_comprobar():
             continue
         destino, respuesta = (parte.strip() for parte in linea.split("=", 1))
         total += 1
+        if not respuesta:
+            print(f"{destino}: sin contestar")
+            continue
+        try:
+            contestada = leer_respuesta(respuesta)
+        except ValueError:
+            print(f"{destino}: no se entiende {respuesta!r}; escribí el prefijo completo, como 172.16.0.0/16")
+            continue
         elegida = elegir(ronda, direccion(destino))
-        if respuesta.lower() == (str(elegida[0]) if elegida else "ninguna"):
+        if contestada == (elegida[0] if elegida else None):
             bien += 1
             print(f"{destino}: bien")
-        elif not respuesta:
-            print(f"{destino}: sin contestar")
         else:
-            print(f"{destino}: revisala; {len(cubren(ronda, direccion(destino)))} filas incluyen esta dirección")
+            print(f"{destino}: revisala; filas que incluyen esta dirección: {len(cubren(ronda, direccion(destino)))}")
     print(f"{bien} de {total}")
     return 0 if total == 6 and bien == total else 1
 

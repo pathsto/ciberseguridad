@@ -1,5 +1,5 @@
 ---
-original: 8f2a3b90c138
+original: 560ba8a803f6
 ---
 # Routing tables · local practice
 
@@ -21,9 +21,9 @@ bash check.sh        # reviews trabajo/respuestas.txt; exits with 0 if all six a
 
 Write your prediction before running each command. A network is a text file: `equipo` (machine) or `router` and a name, its `interfaz` (interface) lines and its `ruta <destination> via <router>` (route) lines. The difference between `equipo` and `router` is that the second one forwards. The row of each connected network isn’t written: it comes from the interface.
 
-The program doesn’t open connections or look at your computer’s network. Nor is it a complete simulator: it has no filters, error notices, timings or machines that are off. `check.sh` calculates the answers with the same rule. It’s for practicing, not for proving who wrote them.
+The program doesn’t open connections or look at your computer’s network. Nor is it a complete simulator: it doesn’t trace the way back if the request doesn’t arrive, and it has no filters, error notices, timings or machines that are off. `check.sh` calculates the answers with the same rule. It’s for practicing, not for proving who wrote them.
 
-The program’s output is in Spanish: `la incluye` is “covers it,” `usa` is “uses,” `conectada` is “connected,” `IDA` is “way there,” `VUELTA` is “way back,” `LLEGA` is “arrives,” `NO LLEGA` is “doesn’t arrive,” `ninguna fila incluye a` is “no row covers” and `si la ida se arreglara` is “if the way there were fixed.”
+The program’s output is in Spanish: `la incluye` is “covers it,” `usa` is “uses,” `conectada` is “connected,” `IDA` is “way there,” `VUELTA` is “way back,” `LLEGA` is “arrives,” `NO LLEGA` is “doesn’t arrive,” `ninguna fila incluye a` is “no row covers,” `no está en una red conectada a` is “isn’t in a network connected to” and `el pedido no llegó, así que … no contesta` is “the request didn’t arrive, so … doesn’t reply.”
 
 ## With network namespaces
 

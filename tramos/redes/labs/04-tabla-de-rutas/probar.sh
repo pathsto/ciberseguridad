@@ -36,9 +36,25 @@ corta() {
 corta imprenta-a caja plotter 'r2: ninguna fila incluye a 192.168.10.20'
 corta imprenta-b caja plotter 'r1: ninguna fila incluye a 192.168.20.30'
 corta imprenta-c caja plotter 'nadie tiene la dirección 192.168.20.254'
+{ cat redes/imprenta-a.txt; echo; } | sed '/^equipo caja/a\
+  ruta 192.168.20.0/24 via 10.0.0.2
+' > redes/no-vecino.txt
+corta no-vecino caja plotter '10.0.0.2 no está en una red conectada a caja'
+corta no-vecino caja plotter 'VUELTA: el pedido no llegó, así que plotter no contesta.'
+llega() {
+    local salida
+    salida=$(rutas recorrer "redes/$1.txt" "$2" "$3")
+    [[ $(grep -cx '   LLEGA' <<< "$salida") == 2 ]] || falla "$1: de $2 a $3 no van y vuelven: $salida"
+}
+# El pedido de un router sale con la dirección de la interfaz que usa.
+llega imprenta-c r2 plotter
+llega taller r1 plotter
+llega vivero mostrador riego
 corta taller caja plotter 'plotter: ninguna fila incluye a 192.168.10.20'
 corta vivero mostrador camara 'nadie tiene la dirección 172.20.1.9'
-[[ $(rutas recorrer redes/vivero.txt mostrador riego | grep -cx '   LLEGA') == 2 ]] || falla 'vivero: riego'
+echo 'equipo solo' > redes/sin-interfaz.txt
+if rutas recorrer redes/sin-interfaz.txt solo solo 2> aviso; then falla 'aceptó un equipo sin interfaz'; fi
+grep -qF 'le falta una línea «interfaz»' aviso || falla "sin interfaz: $(cat aviso)"
 
 echo '== veinte rondas'
 for _ in $(seq 20); do
@@ -67,6 +83,13 @@ P
     sed '$s/=.*/= 192.0.2.0\/24/' trabajo/respuestas.txt > otra && mv otra trabajo/respuestas.txt
     if bash check.sh > /dev/null; then falla 'aceptó una respuesta mala'; fi
 done
+
+echo '== formatos de respuesta'
+rm -rf trabajo; mkdir trabajo
+printf 'router ronda\n interfaz 10.9.0.1/30\n ruta 0.0.0.0/0 via 10.9.0.2\n ruta 172.16.0.0/16 via 10.9.0.2\n' > trabajo/ronda.txt
+printf '203.0.113.1 = default\n203.0.113.2 = 0.0.0.0/0\n172.16.0.1 = /16\n172.16.0.2 = 172.16.0.0\n172.16.0.3 = ninguna\n172.16.0.4 = 172.16.0.0/16\n' > trabajo/respuestas.txt
+if bash check.sh > formatos; then falla 'dio por completa una ronda con errores'; fi
+[[ $(grep -c ': bien$' formatos) == 3 && $(grep -c 'prefijo completo' formatos) == 2 && $(grep -c 'revisala' formatos) == 1 ]] || falla "formatos: $(cat formatos)"
 
 echo '== laboratorio.sh, sin correrlo de verdad'
 bash -n laboratorio.sh
