@@ -1,0 +1,32 @@
+{
+  "original": "41ee50b4a344",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On a raffle’s page, the field “Numbers you already have” contains a 2. The program does `const total = campo.value + 1` (`campo` is the field) and shows the total. What do you see?",
+      "opciones": [
+        "21",
+        "3",
+        "An error in the console"
+      ],
+      "explicacion": "You see 21. What comes out of a field is a string, even if it looks like a number, and with a string `+` joins. The 3 is what was wanted, and for that you have to write `Number(campo.value) + 1`. The third option is what Python would do with `\"2\" + 1`. JavaScript gives no warning: you have to test with a case whose result you know."
+    },
+    "c1-2": {
+      "enunciado": "In JavaScript, `const turnos = [\"lunes\", \"jueves\"];` and then `for (const dia in turnos) { console.log(dia); }`. What comes out in the console?",
+      "opciones": [
+        "`lunes` and `jueves`",
+        "An error, because `of` is missing",
+        "`0` and `1`"
+      ],
+      "explicacion": "`0` and `1` come out, the positions. `for...in` goes over the positions of the array; for the values you use `for...of`. The first option is what Python would do, where `in` gives the values: it is the trap for anyone coming from there. There is no error, because both forms exist."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Someone translates a program from Python to JavaScript. They move the indentation of the `return` four spaces to the right, and the line is still after the brace that closes the `for`. What changes?",
+      "opciones": [
+        "The `return` is now inside the loop",
+        "Nothing: the brace already closed the loop",
+        "The program gives an indentation error"
+      ],
+      "explicacion": "Nothing changes. In JavaScript the braces say what is inside, and the `return` is still outside. The indentation only misleads the reader. The first and the third are what would happen in Python: there, that space moves the line inside the loop or gives an error. It is best for the indentation and the braces to say the same thing, so that nobody misreads it."
+    }
+  }
+}

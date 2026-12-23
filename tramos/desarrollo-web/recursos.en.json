@@ -1,5 +1,5 @@
 {
-  "original": "924203dc1563",
+  "original": "e691b5ed727b",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -92,6 +92,62 @@
     "mdn-textcontent-en": {
       "titulo": "Node: textContent property",
       "por_que": "Class 4. Read: “Differences from innerHTML”. It says why textContent is the better choice when what you add is text."
+    },
+    "mdn-innerhtml-es": {
+      "titulo": "element.innerHTML (in Spanish)",
+      "por_que": "Class 4. Read: the Spanish edition’s part on security. It says what the risk is in using innerHTML to insert something another person wrote. It is older than the English edition."
+    },
+    "mdn-innerhtml-en": {
+      "titulo": "Element: innerHTML property",
+      "por_que": "Class 4. Read: “Security considerations”. It says what the risk is in using innerHTML to insert something another person wrote."
+    },
+    "mdn-script-es": {
+      "titulo": "<script>: The Script element (in Spanish)",
+      "por_que": "Class 4. Read: defer. It says when a program runs relative to the page that brings it."
+    },
+    "mdn-script-en": {
+      "titulo": "<script> HTML script element",
+      "por_que": "Class 4. Read: defer. It says when a program runs relative to the page that brings it."
+    },
+    "mdn-dom-en": {
+      "titulo": "DOM scripting introduction",
+      "por_que": "Class 4. Read: “The document object model” and “Creating and placing new nodes”. It shows how to find, create and place elements. It has no Spanish edition."
+    },
+    "mdn-datos-es": {
+      "titulo": "Use data attributes (in Spanish)",
+      "por_que": "Class 4. Read: the Spanish edition’s parts on HTML syntax and access from JavaScript. It explains data-* and dataset, and that the value is always a string."
+    },
+    "mdn-datos-en": {
+      "titulo": "Use data attributes",
+      "por_que": "Class 4. Read: “HTML syntax” and “JavaScript access”. It explains data-* and dataset, and that the value is always a string."
+    },
+    "mdn-hidden-en": {
+      "titulo": "hidden HTML global attribute",
+      "por_que": "Class 4. Read: “The hidden state”. It says that the browser does not render that element."
+    },
+    "mdn-change-en": {
+      "titulo": "HTMLElement: change event",
+      "por_que": "Class 4. Read: the introduction and the <select> example. It says when change happens, depending on the field."
+    },
+    "mdn-submit-en": {
+      "titulo": "HTMLFormElement: submit event",
+      "por_que": "Class 4. Read: “Description”. It says that submit happens on the form, and that it does not happen if a field fails validation."
+    },
+    "mdn-consola-es": {
+      "titulo": "What are browser developer tools? (in Spanish)",
+      "por_que": "Class 4. Read: how to open them and the part on the JavaScript console. It is enough for reading an error."
+    },
+    "mdn-consola-en": {
+      "titulo": "What are browser developer tools?",
+      "por_que": "Class 4. Read: how to open them and “The JavaScript console”. It is enough for reading an error."
+    },
+    "mdn-bfcache-es": {
+      "titulo": "bfcache (in Spanish)",
+      "por_que": "Class 4. Read: the whole page. It explains why “Back” may show a page just as it was left."
+    },
+    "mdn-bfcache-en": {
+      "titulo": "bfcache",
+      "por_que": "Class 4. Read: the whole page. It explains why “Back” may show a page just as it was left."
     },
     "python-venv-es": {
       "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages” (in Spanish)",
