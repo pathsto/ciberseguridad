@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. El agente de una agencia de viajes cobra una seña y después manda el comprobante. El programa ejecuta y luego anota. Se cerró justo después de cobrar, antes de anotar. No tiene ninguna otra protección. Al volver a abrir, ¿qué puede pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cobre la seña otra vez",
+        "Que siga por el comprobante, porque el cobro ya está hecho",
+        "Que se detenga y avise que falta anotar un paso"
+      ],
+      "correcta": 0,
+      "explicacion": "Que cobre otra vez. Al volver, el programa solo tiene lo anotado, y ahí el cobro no está. El error más probable es el segundo: el cobro existe en el sistema de cobros, pero nadie lo mira al retomar. Para detenerse tendría que saber que falta algo, y es justo lo que no sabe. En la lista de la lectura, los roles que faltaban eran `herramienta` y `modelo`, y el mensaje 4 sale del pedido de la fila 2."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una agencia de fletes atiende varios encargos a la vez, y anota los pasos de todos en una misma tabla. Al retomar el encargo 8, el modelo recibe también pasos del 7 y se confunde de camión. ¿Dónde está la falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el modelo, que tendría que saltear lo que no le toca",
+        "En la tabla, que tendría que guardar un solo encargo",
+        "En la consulta que elige qué pasos entran en la lista"
+      ],
+      "correcta": 2,
+      "explicacion": "En la consulta. Una tabla puede tener los pasos de muchos encargos si cada fila dice de cuál es, y al leer se pide solo ese. El error más probable es el primero: el modelo trabaja con lo que recibe, y lo que recibe lo elige el programa. Una tabla por encargo también los separaría, pero no hace falta y complica todo lo demás."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Para ahorrar espacio, alguien propone que cada paso guarde solo el resultado, sin el pedido: «área: Cocina», «tarea: 14». ¿Qué se pierde al retomar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: con los resultados alcanza para saber qué se hizo",
+        "Que el modelo sepa qué se pidió y con qué datos",
+        "Que el programa sepa cuántos pasos se hicieron"
+      ],
+      "correcta": 1,
+      "explicacion": "Se pierde qué se había pedido. «Tarea 14» no dice para qué equipo ni qué había que hacer, y el modelo puede volver a pedirla o cerrar con algo que no pasó. Cuántos pasos hubo se sigue sabiendo: hay una fila por cada uno. El error más probable es el primero, porque quien lee los resultados recuerda los pedidos. El modelo no."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "271e24f980a4",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A travel agency's agent charges a deposit and then sends the receipt. The program runs and then records. It closed right after charging, before recording. It has no other protection. On reopening, what can happen?",
+      "opciones": [
+        "It charges the deposit again",
+        "It carries on with the receipt, because the charge is already made",
+        "It stops and warns that a step wasn't recorded"
+      ],
+      "explicacion": "It charges again. On returning, the program only has what was recorded, and the charge isn't there. The most likely mistake is the second: the charge exists in the payment system, but nobody looks at it when resuming. To stop, it would have to know that something is missing, and that is exactly what it doesn't know. In the list in the reading, the missing roles were `herramienta` and `modelo`, and message 4 comes from the request in row 2."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A haulage agency handles several jobs at once, and records everyone's steps in the same table. On resuming job 8, the model also receives steps from job 7 and gets the truck wrong. Where is the fault?",
+      "opciones": [
+        "In the model, which should skip what isn't meant for it",
+        "In the table, which should hold a single job",
+        "In the query that chooses which steps go into the list"
+      ],
+      "explicacion": "In the query. A table can hold the steps of many jobs if each row says which one it belongs to, and when reading you ask only for that one. The most likely mistake is the first: the model works with what it receives, and what it receives is chosen by the program. One table per job would also separate them, but it isn't needed and complicates everything else."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. To save space, someone proposes that each step store only the result, without the request: “area: Kitchen”, “task: 14”. What is lost on resuming?",
+      "opciones": [
+        "Nothing: the results are enough to know what was done",
+        "The model knowing what was requested and with what data",
+        "The program knowing how many steps were done"
+      ],
+      "explicacion": "What had been requested is lost. “Task 14” doesn't say for which machine or what had to be done, and the model may ask for it again or close with something that didn't happen. How many steps there were is still known: there's one row for each. The most likely mistake is the first, because whoever reads the results remembers the requests. The model doesn't."
+    }
+  }
+}

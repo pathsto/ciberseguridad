@@ -1,0 +1,151 @@
+{
+  "id": "agentes/05",
+  "titulo": "Memoria: qué se guarda y quién lo puede cambiar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con listas, diccionarios, `for` e `if`, como en Resolución de problemas y programación. JSON y las fechas de Python se explican acá.",
+    "Agregar una fila, leerla con una condición y dejarla guardada desde un programa con SQLite, como en la clase 12 de Datos y bases de datos.",
+    "Saber que un modelo de lenguaje contesta a partir del texto que recibe en cada llamada, como en Cómo funcionan los modelos de IA. El repaso lo recuerda."
+  ],
+  "entender": [
+    "Qué diferencia hay entre el estado de un encargo, que lleva el programa, y una nota que el modelo propone recordar.",
+    "Cómo retoma un agente después de un corte y por qué no depende de que el modelo se acuerde.",
+    "Con qué campos se decide si una nota se usa, y qué no asegura esa decisión."
+  ],
+  "construir": {
+    "que": "Un agente que guarda en SQLite cada paso que hace y, si se corta entre dos, sigue por el que faltaba. También una regla para usar o descartar lo que tiene anotado. Corre en tu computadora con un fake model, sin clave ni internet.",
+    "comprobar": "Cortalo después del segundo paso, volvé a abrirlo y mirá la base con otro programa: tiene que haber una sola tarea. Si solo lo corrés de principio a fin, una versión que no guarda nada parece terminada. Para la regla, probá con una nota vencida que salió de la base."
+  },
+  "objetivos": [
+    "Separar el estado de un encargo de las notas y señalar quién escribe cada uno.",
+    "Completar un programa que anota los pasos en SQLite y, después de un corte, sigue por el que faltaba.",
+    "Comprobar en la base que retomar no repitió un paso, y señalar en qué momento un corte todavía puede repetirlo.",
+    "Decidir si una nota se usa o se descarta y justificarlo con el campo que lo resuelve."
+  ],
+  "requiere": [],
+  "minutos": 286,
+  "bibliografia": [
+    {
+      "ref": "ms-memoria-es",
+      "grupo": "base",
+      "para_que": "En castellano, con traducción automática. Es la primera lectura de la práctica: qué es la memoria de un agente y qué tipos hay."
+    },
+    {
+      "ref": "ms-memoria-en",
+      "grupo": "base",
+      "para_que": "En inglés. El original de esa lección."
+    },
+    {
+      "ref": "doce-factores-5",
+      "grupo": "base",
+      "para_que": "En inglés. La segunda lectura: por qué conviene deducir por dónde seguir de lo que ya pasó."
+    },
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Memory & Context Security» es la tercera lectura: seis recomendaciones para comparar con el laboratorio."
+    },
+    {
+      "ref": "ms-contexto-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano, con traducción automática. «Fallos Comunes de Contexto» cuenta qué pasa cuando un dato equivocado entra en lo que recibe el modelo."
+    },
+    {
+      "ref": "ms-contexto-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El original de esa lección."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Rubén le encarga al asistente de una verdulería tres cosas: reservar diez kilos de papas, cobrarle y mandarle un comprobante. El asistente reserva y cobra, y en ese momento se apaga la computadora. Cuando la prenden, tiene que seguir. ¿Qué tendría que haber quedado guardado para que no le cobre dos veces? ¿Quién lo tendría que haber escrito, el modelo de lenguaje o el programa que lo rodea? Además, el asistente «recuerda» dos frases: «Rubén paga en efectivo», que Rubén dijo hace un año, y «Rubén compra para un comedor», que nadie dijo. ¿Usarías alguna para atenderlo hoy? ¿Qué te haría falta saber de cada una? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Se apagó en la mitad (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dos cosas distintas que se guardan (7 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Estado o nota (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Volver a abrir un encargo a medias (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué queda después de un corte (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Una nota no es un dato (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Usar o descartar (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/05-memoria",
+      "verifica": "labs/05-memoria/check.sh",
+      "titulo": "El agente que vuelve a abrir su encargo (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué tabla y qué campo mira el programa en ese momento. Después buscá el caso que daría otra cosa.",
+      "titulo": "Las notas para quien siga con el agente (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

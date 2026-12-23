@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El agente de una mudadora tiene este historial. 1: «Llevá el piano de Olmos 12 a Lago 40». 2: «¿Qué día?». 3: «El martes». 4: «¿Hay ascensor en Olmos 12?». 5: «En Olmos no hay ascensor: son dos pisos». 6: «Mejor el jueves, y que sea a Lago 44». Van a seguir muchos mensajes sobre el seguro. ¿Qué lista de fijos ocupa menos y conserva todo lo que todavía vale para organizar el traslado?",
+      "tipo": "opcion",
+      "opciones": [
+        "1, 3 y 5",
+        "1, 5 y 6",
+        "1, 3, 5 y 6"
+      ],
+      "correcta": 1,
+      "explicacion": "1, 5 y 6. El 1 trae la tarea y de dónde sale el piano; el 6 corrige el día y el destino. El 5 dice cómo es la casa de la que sale, y nada lo cambió. La primera lista deja un día y una dirección viejos. La tercera no pierde nada, y suma el 3, un martes que ya no vale: ocupa más y agrega una contradicción."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El agente de una radio anduvo bien toda la semana. Ayer alguien agregó a los fijos un instructivo de 900 palabras; el tope es de 1.000. Hoy el agente contesta como si no hubiera leído los últimos mensajes. La función pone lo fijo, después el último mensaje y sigue hacia atrás mientras haya lugar. ¿Qué explica mejor el cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "El instructivo contradice lo que dicen los últimos mensajes",
+        "El tope dejó de respetarse, porque lo fijo entra sin contarse",
+        "El instructivo casi llenó el tope, y lo nuevo quedó sin lugar"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo fijo le sacó el lugar a lo nuevo: quedan 100 palabras para el último mensaje y lo que entre atrás. La función hace lo que dice y el tope se respeta, porque lo fijo también cuenta. La primera puede pasar en otro caso, pero nada de este dice que haya una contradicción. Se comprueba rápido: mirar qué números de mensaje entraron ayer y hoy."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una imprenta va a reemplazar una charla larga por un resumen. El paso que sigue es pedir el papel. ¿Cuál conviene mandar?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Son 300 afiches en A3, papel de 150 gramos, para el viernes. Falta saber si van con brillo»",
+        "«Hablamos en detalle del tamaño, la cantidad, el tipo de papel y la fecha. El cliente quedó conforme»",
+        "«El cliente quiere afiches para su obra de teatro. Dudó bastante con el tamaño y al final se decidió»"
+      ],
+      "correcta": 0,
+      "explicacion": "El primero: trae los datos que usa el paso que sigue y dice cuál falta. El segundo es el error más común en un resumen: cuenta de qué se habló, no qué se dijo. El tercero relata la charla y no trae ni la cantidad ni el papel. Para elegir, no mires cuál está mejor escrito: hacé la lista de lo que necesita el próximo paso y buscala."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. El lunes, el agente de una biblioteca consultó la base y anotó en la charla: «Quedan 4 copias de ese libro». El jueves, en la misma charla, alguien pregunta cuántas hay ahora. El mensaje del lunes está entre los fijos y el control lo encuentra. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contestar 4, porque el dato salió de la base y no lo inventó el modelo",
+        "Consultar la base otra vez, porque el dato era del lunes",
+        "Contestar 4 y aclarar que el control confirmó el número"
+      ],
+      "correcta": 1,
+      "explicacion": "Consultar otra vez. El dato salió de un buen lugar, y era cierto el lunes. Como en Datos y bases de datos, la base dice cómo está ahora; una copia vieja dice cómo estaba. El control solo confirma que el «4» está escrito. Fijar sirve para lo que se dijo una vez y sigue valiendo, no para lo que cambia solo y se puede volver a mirar."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Una escuela de natación arma cada contexto así: van siempre **todos** los mensajes con rol `persona`, y el lugar que sobra es para lo más nuevo, mensaje por mensaje, parando en el primero que no entra. El tope es de 60. La conversación: 1, `reglas`, 12 palabras. 2, `persona`, 15: pide cambiar de grupo a su hija y dice la edad. 3, `modelo`, 11: pide `ver_grupos`. 4, `herramienta`, 14: los grupos con lugar. 5, `modelo`, 10: pregunta el horario. 6, `persona`, 9: a la tarde. ¿Qué mensajes entran y cuánto ocupan? ¿Qué dos problemas tiene ese contexto? Proponé un cambio en la forma de elegir y decí qué entra con él. ¿Qué dato te haría cambiar de propuesta?",
+      "respuesta_modelo": "Los de la persona son el 2 y el 6: 24 palabras. Hacia atrás entran el 5, que lleva la cuenta a 34, y el 4, que la lleva a 48. El 3 la llevaría a 59 y también entra. El 1 la llevaría a 71: no entra. Van 2, 3, 4, 5 y 6, con 59 palabras. Un problema se ve ahora: faltan las reglas. El otro todavía no se ve: nada une el 3 con el 4, y con un tope de 58 quedaría el resultado sin su pedido. Un cambio posible: fijar el 1 y el 2, y tratar el 3 y el 4 como un solo bloque. Lo fijo y el 6 suman 36; con el 5 son 46; el bloque, de 25, no entra. Van 1, 2, 5 y 6, con 46. Queda afuera la lista de grupos, así que habría que volver a pedirla o subir el tope a 71, que alcanza para todo. Cambiaría la propuesta si las reglas se pudieran escribir en menos palabras, o si el paso que sigue necesitara esa lista.",
+      "explicacion": "El error más probable es dar por bueno el contexto porque el pedido y su resultado entraron los dos. Entraron por una cuenta que dio justo. Por eso conviene probar también con un tope apenas menor. El otro error es buscar un arreglo que no pierda nada: con 60 palabras no entra todo. Tu propuesta puede ser otra si dice qué entra, cuánto ocupa y qué deja afuera."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. A un agente le dijeron que un cliente es alérgico al látex, y ofreció guantes de látex. Puede ser que el dato no le haya llegado al modelo o que le haya llegado y no lo haya usado. ¿Qué permite distinguirlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Preguntarle al agente si en ese momento sabía de la alergia",
+        "Ver si el dato está en la conversación que guarda el programa",
+        "Ver qué mensajes entraron en la llamada que dio esa respuesta"
+      ],
+      "correcta": 2,
+      "explicacion": "Los mensajes que entraron en esa llamada. Si el de la alergia no está, no le llegó; si está, le llegó y no lo usó. El error más probable es el segundo: la conversación guardada tiene todo, y no dice qué viajó. Preguntarle al agente da otro texto, escrito con el contexto de ahora. Por eso conviene que el programa anote, en cada llamada, qué números de mensaje mandó. Y en un caso así, además, que el programa revise la alergia antes de ofrecer algo."
+    }
+  ]
+}
