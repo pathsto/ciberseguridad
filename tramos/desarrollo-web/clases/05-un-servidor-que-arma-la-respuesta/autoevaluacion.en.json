@@ -1,0 +1,46 @@
+{
+  "original": "bf5ee5dde025",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A cinema’s only routes are `@app.get(\"/funciones\")` and `@app.get(\"/funciones/<int:numero>\")`; a `funcion` is a screening. The second one searches for the screening and, if it isn’t there, calls `abort(404, description=\"There’s no such screening.\")`. In the log there’s a `\"GET /funciones/12 HTTP/1.1\" 404`. What can be stated?",
+      "opciones": [
+        "That the route for that address still has to be written",
+        "That screening 12 wasn’t in the data when the request arrived",
+        "That someone misspelt the address"
+      ],
+      "explicacion": "That number 12 wasn’t in the data at that moment. The address has the form of the second route and the method is `GET`, so the program searched for it and the 404 came from the `abort`. The route exists. And the address may be well written and belong to a screening that has already taken place: the log doesn’t say how that person got there. If the line said `/funcion/12`, the 404 would be Flask’s."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A Flask application, for a writing workshop, shows each story. The template `cuento.html` says `<h1>{{ cuento.titulo }}</h1>`. The notification email is built in Python: `\"<p>Nuevo cuento: \" + cuento[\"titulo\"] + \"</p>\"`, and it’s sent as HTML. The title `Amar <tres> veces` is entered. Where can it go wrong?",
+      "opciones": [
+        "In both: the title has a sign that HTML uses for something else",
+        "In neither: `<tres>` isn’t a tag that exists",
+        "In the email: there the title goes in without being escaped"
+      ],
+      "explicacion": "In the email. The template writes `Amar &lt;tres&gt; veces`, and it reads in full. In the email, `<tres>` travels as it is. There being no tag with that name doesn’t save it: a browser takes it for a tag all the same, shows nothing in its place and you read “Amar veces”. And with another title, the same line lets a real one through. The criterion isn’t the page or the email, but where the data comes in."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Bautista shows an application at a fair. The command that starts it has `--debug` and `--host 0.0.0.0`, so that the public can open it on their phones. Bautista says there’s no risk, because the application only shows photos of a vegetable garden. What would you answer?",
+      "opciones": [
+        "That debug mode may let others run code on that computer, whatever the application shows",
+        "That it’s fine as long as the debugger’s PIN isn’t visible on the screen",
+        "That it’s enough for the photos not to have personal data"
+      ],
+      "explicacion": "The point about debug mode. When something fails, it opens in the browser a debugger that allows running Python code, and with `0.0.0.0` anyone on that network can reach it. What the application shows doesn’t matter: the risk is the computer. Flask’s documentation says that the PIN shouldn’t be relied on. To show it on one’s own machine, without debug and on `127.0.0.1`. Opening it to other people also calls for a server prepared for that: the development one isn’t."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A radio station keeps song requests in SQLite and shows them on a page. The song `Rock 'n' <roll>` arrives. The program saves it with `INSERT INTO temas (nombre) VALUES (?)`, with the name apart, and the page, a Flask `.html` template, shows it with `{{ tema.nombre }}`. Someone suggests also replacing `<` with `&lt;` before saving it, “for extra security”. What would happen on the page?",
+      "opciones": [
+        "Nothing: it’s the same protection, twice",
+        "You’d read `Rock 'n' &lt;roll>`, with the characters `&lt;` in view",
+        "The `INSERT` would fail, because `&` and `;` break the query"
+      ],
+      "explicacion": "You’d read `&lt;` on the screen. What’s saved would already say `&lt;`, and the template would escape the `&` a second time. The data would be changed in the database, and also in any other place that uses it. The `INSERT` doesn’t fail: with the `?`, the signs are part of the value, as in class 12 of Data and databases. Each protection goes in its place: the parameter, when talking to the database; escaping, when building the HTML. The data is saved as it was written."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A music school publishes its concerts. This is the complete program, with the data in `CONCIERTOS`, a list of dictionaries with `id`, `titulo` and `sala` (hall):\n\n```python\n@app.get(\"/conciertos/<numero>\")\ndef ver(numero):\n    concierto = CONCIERTOS[int(numero)]\n    return \"<h1>\" + concierto[\"titulo\"] + \"</h1>\"\n```\n\nThere are three concerts, with `id` 5, 8 and 2, in that order. The title of number 2 is `Noche de <i>jazz</i>`. Predict what it answers to `GET /conciertos/2`, `GET /conciertos/8`, `GET /conciertos/coro` and `GET /concierto/2`: the code, and what’s seen if a page arrives. Say what you’d change and what each one would answer afterwards. Say what you’d look at to check the change to the title, and what evidence would make you change your mind.",
+      "respuesta_modelo": "`/conciertos/2` gives 200 and seems to work, but by chance: `CONCIERTOS[2]` is the third position, and that’s where the one with `id` 2 is. You see “Noche de jazz”, with “jazz” in italics and without the signs. `/conciertos/8` gives 500: there’s no position 8. `/conciertos/coro` gives 500 too, because `int(\"coro\")` stops. `/concierto/2` gives 404, from Flask: no route has that form. I’d change three things. The route, with `<int:numero>`. The search, going through the list and comparing `id`, with `abort(404)` if it doesn’t appear. And the page, with a template and `{{ concierto.titulo }}`. Afterwards: `/conciertos/2` gives 200 and the `<i>` signs can be read; `/conciertos/8` gives 200 with concert 8; `/conciertos/coro` gives Flask’s 404, and `/concierto/2` stays at 404. For the title I’d look at the HTML that arrived: it has to say `&lt;i&gt;`. I’d change my mind if `/conciertos/0`, before the change, didn’t show concert 5: it would mean that the number isn’t used as a position.",
+      "explicacion": "What misleads most is the first request: it answers 200 and shows the right concert, but because its `id` matches its position. With 8 that doesn’t happen, and with `/conciertos/0` you see number 5, which nobody requested. That’s why testing a single case isn’t enough. The two 500s have different causes: in one the position is missing and in the other the conversion fails. Both say that the program stopped, when what has to be said is that that concert isn’t there. If you said that `/conciertos/coro` already gave 404, look at the route: without `int`, it accepts any text and the function runs. And if after your change you expect to see “jazz” in italics, review it: what’s entered is a text, and it has to be seen as it was written. If they want italics, the template puts them in."
+    }
+  }
+}

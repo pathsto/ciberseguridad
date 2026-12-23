@@ -1,0 +1,52 @@
+{
+  "original": "accf676f0485",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A winery bought some temperature sensors. Once installed, they send the data to a provider’s system. The winery authorizes in writing: “On 2 June, in the workshop, two new sensors, ours, are tested without connecting them to anything.” What applies to that test?",
+      "opciones": [
+        "The provider’s permission is missing, because those sensors send it data",
+        "It is forbidden, because the sheet does not name the provider’s system",
+        "It can be done: they are the winery’s and touch nothing of the provider’s"
+      ],
+      "explicacion": "It can be done: they are the winery’s and touch nothing of the provider’s. There is a provider in the story, but the test does not reach its system: the sensors are disconnected. The sheet not naming it is fine, because it is not going to be touched. The most likely mistake is to see another company and ask for permission without looking at what the action touches."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. The principal of a school signs: “I authorize testing the school’s network on Saturday, from 9 to 12.” The network was installed by the city, which runs it and shares it with the library next door. What do you do on Saturday, and what do you do before?",
+      "respuesta_modelo": "With that sheet alone, on Saturday I do not test the network: the city decides and has not answered. Before that I ask it for written permission, with the day, the hours and what is going to be done, and for a contact. I also point out that the library uses the same network. The principal’s signature shows that the school agrees: it is needed, and it is not enough.",
+      "explicacion": "The network waits for the permission of the city, which runs it. The principal can decide what is done in the school, but not on behalf of that network. There is also a third party, the library, which can be left without a connection. The most likely mistake is to read “the school’s network” as if the name said who decides."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. The authorization says: “One agent tests, with access only to the trial page, until 11. The agent does not set others to work.” At 10:40 the agent suggests adding a second agent, with the same access, to finish on time. What applies?",
+      "opciones": [
+        "Telling it no: if it does not finish, another time slot is requested",
+        "Telling it yes: the access does not change and it is the same page",
+        "Telling it yes, if the second agent only looks and changes nothing"
+      ],
+      "explicacion": "Telling it no: if it does not finish, another time slot is requested. The text says who tests, and that is a limit too. The access being the same or the second one only looking are reasons to ask whoever signed for the change, not to make it. The most likely mistake is to check only which system is touched and forget who touches it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In an authorized test of an aquarium’s website, a program belonging to another business turns up on the same server, and it seems to be sending out scams right now. Someone on the team says: “The ACM code lets you go in to stop something malicious. I’ll shut it down.” Write their best reason, the best one against and what you do.",
+      "respuesta_modelo": "For: there are people who may be scammed right now, and ACM admits, under exceptional circumstances, using unauthorized access to stop a malicious system. Against: “seems” is not enough; shutting it down can cut off something else or erase traces, and the owner of the server can do it in minutes with permission. I do not shut it down: I call the server’s on-call desk right away, say that it is urgent and what I saw, tell whoever signed and stop the test.",
+      "explicacion": "This path’s rule asks for written authorization on what belongs to others, so you do not go in. That does not force you to think ACM is wrong: the exception exists, it is for exceptional cases and it asks for extraordinary precautions. Nor is it doing nothing, because quickly telling whoever can shut it down helps those at risk. The most likely mistake is to believe that the only options are going in or looking the other way."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. “We’ve already tested the hosting company’s server three times without telling them, and they never complained. So they agree.” What do you answer?",
+      "opciones": [
+        "That they are right: three times without a complaint is already a custom",
+        "That it does not follow: maybe they did not notice, and silence is not authorization",
+        "That it is false: they are surely against it and have not said so yet"
+      ],
+      "explicacion": "That it does not follow: maybe they did not notice, and silence is not authorization. Silence does not say why someone is silent. The last option makes the same mistake in reverse: there are no facts to claim they are against it either. As in class 3 of Critical thinking, rejecting an argument does not prove the opposite. What is missing is asking them."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A vet’s practice writes to you: “Test our records program whenever you can, without breaking anything.” The program is theirs and is in use. Name three actions that two people could answer differently with that text, and rewrite it in five lines. What you do not know, leave as “to be confirmed”.",
+      "respuesta_modelo": "Testing it on a Saturday night, opening a customer’s record and adding a made-up pet. Text: “The people on the team may test the records program, which is ours and is in use, on days and at times to be confirmed. They may create test records and delete those same ones. They do not open or copy customers’ records; if one turns up, they write down where and stop. What is not listed here is not done. If there is a failure or a doubt, they stop and call (to be confirmed), who decides when to continue.”",
+      "explicacion": "Another three work, if they really allow two answers: “whenever you can” sets no hours, “test” does not say what can be done and “breaking” depends on who is looking. The new text has to say when, what, with which data, what is left out and who to call. The most likely mistake is to add words of care, such as “very cautiously”, which answer none of the three."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. The test of a hostel’s website ended on Friday, as the sheet signed by the owner said. On Monday, the person at the front desk tells you over the phone: “We fixed the flaw. Go ahead, test it again now, so we can wrap up.” What do you do? Does anything change if the message arrives in writing from the owner’s email?",
+      "respuesta_modelo": "I do not test yet. The sheet expired on Friday, and I do not know whether the person at the front desk can change it. I ask the owner to write it down, with the day, the hours and what is tested again. If it arrives from the owner’s email and says that, it is enough. If it only says “go ahead”, I ask which part and until what time.",
+      "explicacion": "Today the answer is “forbidden”: the date has passed. The flaw being fixed is a good reason to ask for a new date; it does not replace it. A message written by the owner settles who and in writing; you still have to see that it says what and when. The most likely mistake is to think that testing again is part of the same thing and was already allowed."
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "original": "ef0a24f0d7c1",
+  "titulo": "What you give up: opportunity cost",
+  "saber_antes": [
+    "Write down every possible case in order, without skipping or repeating any, as in class 2 of Probability and statistics.",
+    "Work out how much you expect to gain on average when something goes well 1 time in so many, as in class 7 of that stage. It comes up in the review and in one question at the end."
+  ],
+  "entender": [
+    "Why a free tool has a cost when it asks for hours that could be used for something else.",
+    "Why that cost is what the best alternative gave, and not the sum of everything left out.",
+    "Why choosing by the largest saving, or by saving per hour, can leave out the best combination."
+  ],
+  "construir": {
+    "que": "A choice among five jobs with a limit on hours, with the list of the combinations that fit, its opportunity cost stated in one sentence and the minimum saving you ask of a free tool before making room for it.",
+    "comprobar": "Go through the full list: no other combination that fits in 120 hours can save more than yours. To know whether your method catches a mistake, try it with three jobs and a limit of 10 hours: 6 hours and a saving of 66, 5 and 52, 5 and 50. It has to give 102. If you get 66, you followed a quick rule and didn’t look at the list."
+  },
+  "objetivos": [
+    "Say in one sentence what is chosen, which is the best alternative given up and how much it gave.",
+    "List every combination that fits in a limit of hours and find the one that saves the most.",
+    "Show with a case when a quick rule for choosing fails.",
+    "Work out how much a tool with no licence fee has to save to take hours that already had a use.",
+    "Recognise when the opportunity cost of some hours is zero."
+  ],
+  "bibliografia": {
+    "core-oportunidad-es": {
+      "para_que": "In Spanish. The same section as the next entry."
+    },
+    "core-oportunidad-en": {
+      "para_que": "In English. It’s the reading for part 1 of the practice: the cost an accountant writes down and the one an economist counts in the same choice."
+    },
+    "mochila-es": {
+      "para_que": "In Spanish. The definition and “Algoritmos voraces”, “Concepto de solución óptima”: when sorting by what each unit yields is enough."
+    },
+    "mochila-en": {
+      "para_que": "In English. “Greedy approximation algorithm”: why that rule can end up far from the best when there’s only one of each thing."
+    },
+    "mochila-continua-en": {
+      "para_que": "In English, the start of “Algorithm”. The case where things can be split, in which the rule does give the best."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "It’s free, let’s install it (8 min)",
+      "texto": "Fictional case. Two people run the systems at a publishing house and this month they have 40 free hours. They found a program with no licence fee that checks the backups by itself. Installing it and getting it running takes those 40 hours. Someone says: “It’s free, let’s install it”. How much does it cost to install? What would you ask before answering? Which answer would make you say no? Answer without looking anything up and keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (6 min)"
+    },
+    "lectura": {
+      "titulo": "What something free costs"
+    },
+    "chequeo-1": {
+      "titulo": "What you lose by choosing (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Jobs that are done in full"
+    },
+    "chequeo-2": {
+      "titulo": "The rule and the list (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "When something new turns up"
+    },
+    "chequeo-3": {
+      "titulo": "Making room for it or not (7 min)"
+    },
+    "practica": {
+      "titulo": "One hundred and twenty hours"
+    },
+    "error": {
+      "titulo": "The note for the quarter (20 min)",
+      "pista": "For each statement, put together the best combination with the hours it names. Then look at what it’s being compared with."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your choice in one sentence (18 min)"
+    }
+  }
+}

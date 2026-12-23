@@ -1,0 +1,581 @@
+{
+  "original": "d9653ef61e33",
+  "preguntas": {
+    "vf-ele-01": {
+      "enunciado": "An optician keeps the SHA-256 of each prescription next to the file, in the same folder. If someone who can write there changes a prescription, the check will show it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Whoever can change the prescription can also compute the hash again and replace it: it takes no key. The check comes out right. Class 1."
+    },
+    "vf-ele-02": {
+      "enunciado": "A laundry wants anyone to be able to check its price list and nobody else to be able to make one. A MAC is not enough, because whoever can check it can also compute it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. With a MAC, checking and computing use the same key. For many to check and only one to make, a signature is needed. Class 1."
+    },
+    "vf-ele-03": {
+      "enunciado": "A puppeteer sends a script in Base64 so that it is not read on the way. Whoever intercepts it needs the Base64 key to get back to the text.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Base64 has no key: it is another way of writing the same data, with a public rule. Anyone can apply it backwards. Class 1."
+    },
+    "vf-ele-04": {
+      "enunciado": "A hot spring resort publishes which library and which algorithm it uses to encrypt its copies. With the key well kept, that being known is not a fault in the design.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The secret goes in the key, not in the method. A system has to stay secure even if everything else is known. Class 1."
+    },
+    "vf-ele-05": {
+      "enunciado": "A program builds a token with the SHA-256 of the customer number, which goes from 1 to 5,000. It is 64 digits long, and whoever knows the program tries at most 5,000 values.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. What counts is how many inputs there can be, not the length of the result. With 5,000 numbers there are at most 5,000 tokens. Class 2."
+    },
+    "vf-ele-06": {
+      "enunciado": "`secrets.token_hex(8)` gives 16 hexadecimal digits chosen at random. Each digit is 8 bits, so that token has 128 bits.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. A hexadecimal digit has 16 possible values: that is 4 bits. 16 × 4 = 64 bits, the same as 8 bytes. Class 2."
+    },
+    "vf-ele-07": {
+      "enunciado": "You tried every second of yesterday as a seed and none gave the token. If your search works, that rules out those seeds, and does not prove that the token cannot be guessed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A search rules out the candidates it tried. To trust the token you have to look at how it is made. Class 2."
+    },
+    "vf-ele-08": {
+      "enunciado": "A link to recover an account carries 128 random bits. Since nobody can guess it, it does not need to expire: whoever finds the old email gains nothing.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The size stops whoever guesses, not whoever copies. That is why it has to expire and work only once. Class 2."
+    },
+    "vf-huy-01": {
+      "enunciado": "You downloaded a program and its list of fingerprints from the same page, and the check says `OK`. That shows the file is the one its author published.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It shows that the file matches that list. Whoever changed the file on the page could also have changed the list. Class 3."
+    },
+    "vf-huy-02": {
+      "enunciado": "Two copies of a score have different SHA-256 values. That proves they are not the same file, and does not say which of the two is the right one.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. With the same data, the hash gives the same. If it differs, something changed; a reference has to say which copy is the good one. Class 3."
+    },
+    "vf-huy-03": {
+      "enunciado": "A fingerprint is cut to 20 bits: there are 1,048,576 possible ones. Finding any two texts that match takes about 1,280 attempts on average.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The square root of 1,048,576 is 1,024, and 1.25 × 1,024 = 1,280. All of them are compared with each other, not each one with a given fingerprint. Class 3."
+    },
+    "vf-huy-04": {
+      "enunciado": "It is known how to make two different files with the same MD5 fingerprint. So, starting from the MD5 fingerprint of someone else's file, it is also quick to find another that gives it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. They are two different tasks. Making a pair of your own is quick; matching a given fingerprint still takes a huge number of attempts. Even so, MD5 is not chosen for anything new. Class 3."
+    },
+    "vf-huy-05": {
+      "enunciado": "Three ice cream stalls share an HMAC key. A message arrives that says “stall 2” and the MAC passes. That proves stall 2 sent it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It proves it was made by someone with the key, and all three and the receiver have it. Any of them could have written “stall 2”. Class 4."
+    },
+    "vf-huy-06": {
+      "enunciado": "A message with an HMAC was accepted at 10:00. At 10:05 it arrives again, the same byte for byte, and the MAC passes once more.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The calculation gives the same for the same bytes. To notice the repeat, a number or a time is needed inside, and someone who looks at it. Class 4."
+    },
+    "vf-huy-07": {
+      "enunciado": "A program receives a JSON text with its MAC, reads it, writes it again with the fields sorted and then checks. The MAC passes, because the data is the same.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The MAC is computed over bytes. In another order they are other bytes and it does not pass, even if they say the same. What arrived is checked, before reading it. Class 4."
+    },
+    "vf-huy-08": {
+      "enunciado": "In a program `==` is changed to `hmac.compare_digest` and every test gives the same as before. That is to be expected: both answer the same and differ in how they take their time.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `==` may stop at the first difference and give a hint through time. `compare_digest` is made to avoid that. The result is the same. Class 4."
+    },
+    "vf-cif-01": {
+      "enunciado": "On opening a file with AES-GCM, `InvalidTag` appears. It is enough to reject the file, and does not say whether the text, the nonce, the key or the associated data changed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The rejection says that something does not match. It does not say what, or whether it was an attack or a mistake. Class 5."
+    },
+    "vf-cif-02": {
+      "enunciado": "An ice cream parlour encrypts each recipe with AES-GCM and uses the name of the flavour as associated data. That way the name is encrypted too and cannot be read in the folder.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Associated data is not encrypted. It is covered by the tag: a change is noticed, and it can be read if it is stored alongside. Class 5."
+    },
+    "vf-cif-03": {
+      "enunciado": "A file encrypted with AES-CTR alone is decrypted without errors and shows a tidy text. That proves nobody changed it since it was encrypted.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. CTR checks nothing: if someone flips a bit of the encrypted text, that bit of the text changes and there is no error. Noticing it takes authenticated encryption. Class 5."
+    },
+    "vf-cif-04": {
+      "enunciado": "A tapestry workshop opens an AES-GCM record using as associated data the label that came with it. If it opens, the label is the one set by whoever encrypted it, even if it is not the one wanted.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Opening says the label is authentic. If a particular record was wanted, it still has to be compared with that one. Class 5."
+    },
+    "vf-cif-05": {
+      "enunciado": "The AES-GCM nonce travels in plain sight, next to the encrypted text. Whoever sees it can build the sequence and read the text, so it is better to send it another way.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Building the sequence takes the key. The nonce can be seen; what it cannot do is repeat with the same key. Class 6."
+    },
+    "vf-cif-06": {
+      "enunciado": "Two devices encrypt with the same AES-GCM key. Each keeps its own counter properly, starting at 1 and alone in the nonce. They repeat from the first message.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The limit belongs to the key, not to the device. Each device needs a different part in the nonce, or a key of its own. Class 6."
+    },
+    "vf-cif-07": {
+      "enunciado": "A program saves the next number before encrypting, and the power goes out right after. One number is left unused, and that does not repeat any nonce.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A gap does no harm. The problem would be the opposite order: encrypt, lose power and use the same number again. Class 6."
+    },
+    "vf-cif-08": {
+      "enunciado": "A backup from last week was restored and the nonce counter went back. If the program saves the number before encrypting, it can go on with the same key.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Saving first protects against a power cut, not against an old file: the next numbers have already been used. A new key has to be put in before encrypting. Class 6."
+    },
+    "vf-con-01": {
+      "enunciado": "A shoe shop stores passwords with SHA-256 and a random salt per account. The salt makes each calculation slower, and that holds back whoever copied the table.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The salt does not make any calculation slower: it forces them to try account by account. Slowness comes from a function made for passwords, such as Argon2id. Class 7."
+    },
+    "vf-con-02": {
+      "enunciado": "Whoever copied a bowling alley's password table tries guesses on their own computer. The limit on attempts on the login page does not hold back those guesses.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It is an offline attack: the page takes no part and sees no attempt. What makes each guess expensive is a slow function. Class 7."
+    },
+    "vf-con-03": {
+      "enunciado": "In a well-made password table, the salt is stored next to each result, unencrypted. Someone reading it does not spoil what the salt contributes.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The salt is not secret. It keeps two equal passwords from looking equal and makes each guess valid for a single account. Class 7."
+    },
+    "vf-con-04": {
+      "enunciado": "A karaoke bar raises the cost of Argon2id and from today computes every login with the new one. Whoever signed up before still gets in, because their password and salt did not change.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. With another cost, the same password and the same salt give another result. It has to be computed with the cost each record states and updated after checking. Class 7."
+    },
+    "vf-con-05": {
+      "enunciado": "Two keys come out of a strong secret with HKDF, one for each `info`. Whoever copies one of the two keys and knows both `info` values computes the other.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. There is no way back from a derived key to the secret, and without the secret the other one cannot be computed. The `info` is not secret and is not enough. Class 8."
+    },
+    "vf-con-06": {
+      "enunciado": "A newspaper library publishes the program that derives its keys with HKDF, with the salt and the `info` values in sight. If the secret is 32 random bytes and is not there, its keys are not exposed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The strength comes from the secret. The salt and the `info` can be written in the program. Class 8."
+    },
+    "vf-con-07": {
+      "enunciado": "A six-digit PIN goes through HKDF and out comes a 32-byte key. Whoever wants to find it has to go through 2²⁵⁶ values, because that is its length.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Trying a million PINs and doing the same calculation with each is enough. HKDF does not add possible values. Class 8."
+    },
+    "vf-con-08": {
+      "enunciado": "Two programs give HKDF the same secret, the same salt and the same `info`, and ask for the same length. They get the same key, and no error says so.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. HKDF adds nothing random: with the same data it gives the same. Everything encrypts and opens, so you have to look at the `info` for each use. Class 8."
+    },
+    "vf-acu-01": {
+      "enunciado": "A byte of an ML-KEM encapsulation changes on the way. `decapsulate` gives no error: it hands over another secret, and it is noticed when the first message does not open.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It is the implicit rejection the standard asks for. The two sides end up with different secrets, and authenticated encryption rejects the message. Class 9."
+    },
+    "vf-acu-02": {
+      "enunciado": "Two piano tuners agree on a key with Diffie-Hellman, and their messages open properly. That shows there is nobody in the middle reading them.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Whoever is in the middle can agree on a key with each one and encrypt everything again. You have to check who you agreed with. Class 9."
+    },
+    "vf-acu-03": {
+      "enunciado": "A paragliding school sends its public key by radio and then, over the same radio, the fingerprint of that key. If they match, the key belongs to the school.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Whoever can change the key on that channel can also change the fingerprint. It has to be compared by another route. Class 9."
+    },
+    "vf-acu-04": {
+      "enunciado": "Whoever listens to a Diffie-Hellman exchange sees both public keys. With numbers of the right size and today's computers, that is not enough to compute the secret.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. One of the two private numbers is missing, and no practical way to work it out is known. A large quantum computer could; that is why ML-KEM is added. Class 9."
+    },
+    "vf-acu-05": {
+      "enunciado": "A file encrypted for a podcast producer opens without error with the producer's private key. That proves someone on their team sent it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It was encrypted with the public key, which anyone may have. Knowing who sent it takes something else, such as a signature. Class 10."
+    },
+    "vf-acu-06": {
+      "enunciado": "A recorder encrypts each audio file with the office's public key and deletes the original. If it is stolen, what it holds does not open the files already encrypted.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The public key encrypts and does not open. The private one is in the office. What has not been encrypted yet can, on the other hand, be heard. Class 10."
+    },
+    "vf-acu-07": {
+      "enunciado": "A cider house lost the only copy of its private key. With the public key, still on every device, it can open again the backups it had already encrypted.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The private key cannot be worked out from the public one. Those backups will not open again. That is why a second copy of the private key is kept and tested. Class 10."
+    },
+    "vf-acu-08": {
+      "enunciado": "Someone puts an HPKE backup from last month in the place of today's. It was made with the same key and the same `info`, so it opens without any warning.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It is authentic, and HPKE does not say when it dates from. To notice it, a number or a date has to be compared with what was expected. Class 10."
+    },
+    "vf-fir-01": {
+      "enunciado": "A signed request carries the public key to check it, and the signature passes with it. That shows that whoever built it has the private key of that pair, and does not say who they are.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Anyone can create a key pair and sign. To know whose it is, the key is looked up in a list of one's own. Class 11."
+    },
+    "vf-fir-02": {
+      "enunciado": "A kite workshop carries out a signed order on Monday. On Tuesday the same one arrives, with no change, and the signature no longer passes because it was used once.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. A signature does not wear out: it passes just the same. To notice the repeat, the order carries a number inside and the workshop remembers the ones it carried out. Class 11."
+    },
+    "vf-fir-03": {
+      "enunciado": "To check a hairdresser's signatures, their supplier needs to have the hairdresser's private key. That is why it is best kept encrypted.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Checking is done with the public key. Only the signer has the private one: if the supplier had it, they could sign too. Class 11."
+    },
+    "vf-fir-04": {
+      "enunciado": "Someone signs the same text twice with ML-DSA, used as it comes. Two different signatures come out and both pass, so comparing signatures is not enough to notice a repeat.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. ML-DSA mixes a random value into each signature. What identifies the message is a number inside what is signed. Class 11."
+    },
+    "vf-fir-05": {
+      "enunciado": "A merry-go-round's certificate is revoked and has not expired yet. `openssl verify`, with no option about lists, rejects it because the authority has already cancelled it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Without `-crl_check`, OpenSSL looks at no list and answers `OK`. The certificate does not change when it is revoked. Class 12."
+    },
+    "vf-fir-06": {
+      "enunciado": "A certificate says `CA:FALSE`, and its key was used to sign another one. Every signature is right and the chain reaches the root. It still has to be rejected.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Signing is not the same as having permission. Whoever verifies looks at whether each certificate that signed another one says `CA:TRUE`. Class 12."
+    },
+    "vf-fir-07": {
+      "enunciado": "A revocation list names each private key that was exposed. That is why the authority has to send it encrypted and only to those who verify.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It names the serial number of each certificate, not a key. It is not secret: it is signed by the authority, and anyone can read it. Class 12."
+    },
+    "vf-fir-08": {
+      "enunciado": "With `-crl_check`, the list file is missing and OpenSSL rejects a certificate. That rejection does not prove that the certificate is revoked.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It says it found no list to look at. One in good order would give the same error. Get the list and check again. Class 12."
+    },
+    "vf-cla-01": {
+      "enunciado": "A mural is kept in files whose data keys are wrapped by a master key. Moving to another master changes the data keys, and the files have to be encrypted again.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. What was wrapped is done again: it is the same data key under another master. The encrypted files stay the same. Class 13."
+    },
+    "vf-cla-02": {
+      "enunciado": "Someone copied a master key and the folder with the wrapped keys. Wrapping those same keys with another master is not enough: they may already have taken them out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Every key that could be taken out has to be changed and the files encrypted again. And what that person copied is treated as read. Class 13."
+    },
+    "vf-cla-03": {
+      "enunciado": "An agent asks a key service to open a file, and does not receive the key. That way, what the agent reads is protected and cannot go anywhere else.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The service protects the key. The agent has already read the text it was given, and can repeat it. That is why what it is given is limited. Class 13."
+    },
+    "vf-cla-04": {
+      "enunciado": "The master was changed, the key records were redone and the previous one was deleted. A backup from before the change may be left with nobody able to open it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. That backup has the old records, which need the previous master. Before deleting it, decide what happens with the copies. Class 13."
+    },
+    "vf-cla-05": {
+      "enunciado": "A recording has to stay secret until 2042. It is encrypted with AES-256, and its key travels encrypted with RSA-2048. What has to be replaced now is RSA.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. RSA is public-key cryptography from before the post-quantum kind and protects a secret that goes past 2030. AES-256 is not in that group. Class 14."
+    },
+    "vf-cla-06": {
+      "enunciado": "A receiver adds the new signature version and goes on accepting the old one. Since the senders already use the new one, a flaw in the old one does not affect it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Whoever builds the message chooses the version. As long as the old one is accepted, breaking that one is enough. The change ends when it is taken off the list. Class 14."
+    },
+    "vf-cla-07": {
+      "enunciado": "The NIST timetable disallows RSA after 2035. From 2036, programs in any country will no longer be able to check an RSA signature.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The algorithm goes on working. What ends is the permission in NIST standards, which bind United States federal agencies. Class 14."
+    },
+    "vf-cla-08": {
+      "enunciado": "An old archive has to move to another signature. Before signing each record again the previous signature is checked, and one that does not pass is not converted.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. If it were converted, something nobody knows who wrote would carry a new and valid signature. Class 14."
+    },
+    "vf-pru-01": {
+      "enunciado": "A program encrypts a text, opens it and it comes out the same. That test shows that whoever does not have the key cannot read what was stored.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It shows that whoever has the key gets the text back. A program that encrypts nothing passes it too. Class 15."
+    },
+    "vf-pru-02": {
+      "enunciado": "You write a test to show a fault and it passes before you fix anything. That proves it does not show it: review the test or your idea of the fault.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Seeing it fail first is the test of the test. If it already passes, it does not separate the bad program from the good one. Class 15."
+    },
+    "vf-pru-03": {
+      "enunciado": "A test gives the program another key, another nonce and another date, all together, and the program rejects. It is proved that it checks all three.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Looking at one of them is enough for it to reject. Change a single thing at a time, with a control that passes. Class 15."
+    },
+    "vf-pru-04": {
+      "enunciado": "A test takes any error as if it were a rejection. It may pass because the test itself is badly written, so it is not enough to trust the check.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. You have to expect the exact error, such as `InvalidTag`, and have next to it a case that is accepted. Class 15."
+    },
+    "vf-pru-05": {
+      "enunciado": "A message carries “to” inside what is signed, and the receiver does not compare it with their own name. Even if the signature passes, they may accept one addressed to someone else.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Signing an item keeps it from being changed. For it to stop anything, someone has to check it against what they expect. Class 16."
+    },
+    "vf-pru-06": {
+      "enunciado": "An exchange uses a signature, authenticated encryption and a hash, all three with good algorithms. With that, every item that changes a decision is checked.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It depends on where each item goes and what it is checked against. An item left loose, or that nobody compares, is left out even with good algorithms. Class 16."
+    },
+    "vf-pru-07": {
+      "enunciado": "A climbing wall receives signed orders, each with its number inside. To notice repeated ones, what it has is not enough: another key has to be added.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Using what is already there is enough: write down the numbers that were accepted and see whether the one arriving is there. Another key does not solve it. Class 16."
+    },
+    "vf-pru-08": {
+      "enunciado": "Next to a file that is already signed in full, someone adds its SHA-256. Against anyone who wants to change it, it adds nothing: the signature already shows the change.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Whoever changes the file also computes the hash again, and cannot redo the signature. A piece that adds nothing can be removed. Class 16."
+    }
+  }
+}

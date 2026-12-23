@@ -1,0 +1,141 @@
+{
+  "id": "etica/10",
+  "titulo": "Explicar una decisión y permitir el reclamo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Encontrar la premisa que un argumento usa sin decirla, como en la clase 2 de Pensamiento crítico y argumentación.",
+    "Mostrar con un caso que una conclusión no se sigue de sus datos, como en la clase 3 de ese mismo tramo.",
+    "Sumar, multiplicar y dividir. No hace falta programar ni saber derecho."
+  ],
+  "entender": [
+    "Por qué un total cierto y una división bien hecha pueden terminar en una deuda que no existe.",
+    "Por qué un aviso amable y completo no sirve si no lleva a alguien que pueda cambiar la decisión."
+  ],
+  "construir": {
+    "que": "El aviso de una cuenta suspendida por un programa en una cooperativa ficticia, con la tabla que muestra hasta dónde llegan tres personas inventadas siguiendo solo lo que dice.",
+    "comprobar": "Tapá la ficha y recorré el aviso como Nélida, que no tiene internet ni teléfono. Señalá la frase que le permite dar cada paso hasta llegar a alguien que puede levantar la suspensión. Después borrá del aviso esa última frase y repetí el recorrido. Si se corta, esa frase era la que la llevaba. Si no se corta, señalá qué otra frase del aviso la lleva a alguien que puede cambiar la decisión. Si no encontrás ninguna, estabas usando algo que solo dice la ficha."
+  },
+  "objetivos": [
+    "Mostrar con una cuenta por qué un promedio no prueba qué pasó en cada período.",
+    "Señalar en un caso quién afirma algo, quién tuvo que probarlo y quién tenía el dato a mano.",
+    "Escribir un aviso que diga qué se decidió, con qué datos, cómo se corrige uno, quién revisa, en qué plazo y qué pasa mientras tanto.",
+    "Decidir qué no conviene contar y qué se dice en su lugar, con la mejor razón en contra.",
+    "Probar un aviso siguiendo solo lo que dice, con personas en situaciones distintas."
+  ],
+  "requiere": [
+    "pensamiento-critico/02"
+  ],
+  "minutos": 265,
+  "bibliografia": [
+    {
+      "ref": "ley-25326",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 14 a 16 y 20: pedir los datos propios, recibirlos en palabras claras, corregirlos y qué decisiones no pueden apoyarse solo en un perfil automático."
+    },
+    {
+      "ref": "rgpd-es",
+      "grupo": "base",
+      "para_que": "En español. El artículo 22: cuándo se aplica a una decisión solo automática y las tres cosas que como mínimo se pueden pedir. Rige en la Unión Europea."
+    },
+    {
+      "ref": "rgpd-en",
+      "grupo": "base",
+      "para_que": "El mismo artículo 22 en la edición oficial en inglés."
+    },
+    {
+      "ref": "robodebt-1",
+      "grupo": "base",
+      "para_que": "En inglés. De «Overview of Robodebt», partes de las páginas xxiv a xxvi y el final de la xxix; y la recomendación 17.1, en la página xvi. El informe trata temas difíciles, entre ellos el suicidio."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Actividad inusual» (8 min)",
+      "texto": "Caso ficticio. Vas a pagar en el almacén de tu cooperativa y la cuenta no funciona. En el correo encontrás esto: «Suspendimos tu cuenta por actividad inusual. Gracias por tu comprensión». Lo decidió un programa. Primero, anotá todas las preguntas que te quedan. Después reescribí el aviso en cinco frases como mucho, inventando lo que haga falta. Por último, nombrá algo que no le contarías a quien lo recibe y por qué. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un total cierto y una deuda falsa (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué prueba esa cuenta (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Seis preguntas para un aviso (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué le falta a este aviso (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué no contar y cómo probarlo (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Decirlo, guardárselo, recorrerlo (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "La cuenta suspendida (147 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El recargo por imprimir (18 min)",
+      "pista": "Rehacé las cuentas con lo que sí se sabe de marzo. Para lo demás, buscá la línea que sostiene cada afirmación."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una biblioteca guarda sus libros en una base SQLite. El programa arma la consulta sumando textos: `\"SELECT id FROM libros WHERE titulo = '\" + titulo + \"'\"`. Con «Rayuela» anda. Con «L'Atalante» se frena con un error de sintaxis. ¿Qué lo arregla para cualquier título?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacarle el apóstrofo al título antes de sumarlo a la consulta",
+        "Escribir un `?` en la consulta y entregar el título por separado",
+        "Poner el título entre comillas dobles, que no chocan con el apóstrofo"
+      ],
+      "correcta": 1,
+      "explicacion": "El `?`, con el valor aparte. Como en la clase 12 de Datos y bases de datos, la base recibe la consulta completa y el título llega después, como un dato: el apóstrofo es una letra más. Sacarlo hace que se busque otro título. Las comillas dobles corren el problema de lugar: un título que las tenga vuelve a romper la consulta. El error de fondo es sumar un dato a un texto que otro programa va a interpretar. Hoy ese otro programa es el navegador."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. `vecinos = [{\"depto\": 9, \"nombre\": \"Iris\"}, {\"depto\": 4, \"nombre\": \"Raúl\"}]`. ¿Qué hace `vecinos[4]`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Trae a Raúl, que es del departamento 4",
+        "Devuelve `None`, porque no encuentra a nadie",
+        "Se frena con un `IndexError`"
+      ],
+      "correcta": 2,
+      "explicacion": "Se frena con un `IndexError`. Entre corchetes va la posición, y en esta lista hay dos: la 0 y la 1. Que Raúl tenga `depto` 4 no tiene nada que ver con su lugar. Para encontrarlo hay que recorrer la lista y comparar `depto`. `None` es lo que devuelve el `get` de un diccionario cuando falta una clave, no una lista. Hoy el número va a venir en una dirección, y puede ser cualquiera."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa pide cada hora `/estado` al servidor de una pileta, mira solo el código y avisa si no es 200. Hoy el servidor contestó `200 OK` y, en el contenido, «La bomba está apagada». ¿Qué hizo el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No avisó: el código dice que el pedido salió bien",
+        "Avisó: el contenido habla de un problema",
+        "No pudo leer la respuesta: el código y el contenido se contradicen"
+      ],
+      "correcta": 0,
+      "explicacion": "No avisó. Mira el código, y 200 dice que el pedido se atendió bien. El contenido lo lee una persona, o un programa que sepa interpretarlo; este no lo hace. Tampoco hay una contradicción que rompa algo: HTTP no compara el código con el texto. Como en la clase 12 de Redes de datos, el código y el contenido son dos partes de la respuesta. Hoy vas a escribir el programa que elige las dos."
+    }
+  ]
+}

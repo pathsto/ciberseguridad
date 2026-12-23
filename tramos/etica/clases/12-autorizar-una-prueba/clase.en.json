@@ -1,0 +1,85 @@
+{
+  "original": "8502f6d277c3",
+  "titulo": "Authorizing a test: who can give permission and how far it goes",
+  "saber_antes": [
+    "Find what an argument takes for granted and separate what is proven from what is assumed, as in classes 2 and 3 of Critical thinking and argumentation.",
+    "Helpful but not needed: having compared a request with a written permission, as in class 4 of Introduction to security and threat modeling."
+  ],
+  "entender": [
+    "Why an honest, complete signature may authorize nothing.",
+    "What is left unsolved even when the permission is properly given."
+  ],
+  "construir": {
+    "que": "The written authorization for a fictional test of a store with providers and an agent: who decides about each system, what is allowed, what waits for another permission, what is left out, when to stop and who to tell.",
+    "comprobar": "Cover the case and classify the ten actions using only your text, copying the sentence that decides each one. The result has to match the one you got with the case in view. If an action cannot find its sentence, something is missing from the authorization. Then cover the line with the dates: the Saturday action has to lose the sentence that decides it."
+  },
+  "objetivos": [
+    "Identify who can authorize each part of a test and which permission still has to be requested.",
+    "Classify an action with the first answer that applies: forbidden, someone else’s permission is missing, allowed with a harm to avoid, or allowed.",
+    "Write an authorization that two separate readings understand the same way, with limits for an agent.",
+    "Decide what to do, what to keep and who to tell when a way into someone else’s system turns up."
+  ],
+  "bibliografia": {
+    "ptes-acuerdo": {
+      "para_que": "In English. “Dealing with Third Parties” and “Permission to Test”: the client’s permission does not cover its providers. You read it in the practice."
+    },
+    "first-etica-es": {
+      "para_que": "In Spanish. The duty of authorization: act only on authorized systems and do not cause additional harm."
+    },
+    "first-etica": {
+      "para_que": "In English. The same duty, in the original edition."
+    },
+    "acm-codigo-es": {
+      "para_que": "In Spanish. Principle 2.8: a system being in plain sight is not enough to go in, and which exception the code admits."
+    },
+    "acm-codigo": {
+      "para_que": "In English. The same principle, in the original edition."
+    },
+    "nist-reglas": {
+      "para_que": "In English. §6.5, on systems in another owner’s network, and Appendix B, the source of several parts of the authorization."
+    },
+    "aws-pruebas": {
+      "para_que": "In Spanish and English. An example of a permission a provider publishes in advance, with what it leaves out."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The owner’s signature (8 min)",
+      "texto": "Fictional case. Irene has a fabric store that sells online. The store runs on the computers of another company, which rents them to many businesses, and a payment service charges the cards. Irene writes to you: “I authorize you to check my whole store and everything it uses to sell, so I can rest easy. If an agent saves you time, use one.” Without looking anything up, answer: what can you test with that message? Who else would you ask? Which sentence would you change first? Save your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Who each part belongs to (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who can say yes (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "The first answer that applies (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Allowed, and then what (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A text that reads the same twice (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Where to stop (6 min)"
+    },
+    "practica": {
+      "titulo": "The fabric store’s permission (150 min)"
+    },
+    "error": {
+      "titulo": "The cultural center’s report (20 min)",
+      "pista": "For each statement look for two things: the sentence of the permission that decides it, and who owns what is being touched."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}
