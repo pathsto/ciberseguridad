@@ -1,0 +1,32 @@
+{
+  "original": "c8af66cd147c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a print shop, `diseño` (design) asks over ARP who has the server’s address, and the server answers. Both computers and `archivo` (archive) are on the same switch. A capture taken on `archivo` shows the question and no reply. Why?",
+      "opciones": [
+        "The reply was only for `diseño`, and the switch didn’t deliver it to `archivo`",
+        "The server didn’t answer, and `diseño` was left without its MAC address",
+        "The reply went through the router, which doesn’t forward it to the other hosts"
+      ],
+      "explicacion": "The reply is addressed to whoever asked. As in class 3 of Data networks, the question is for everyone and reaches `archivo`; the reply is for one, and the switch sends it out on the port of `diseño`. The most likely mistake is the second: taking what isn’t seen as something that didn’t happen. The router doesn’t step in between two hosts on the same network. Today you’ll read captures taken on a single computer, and this decides what you can claim."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a club there are two DHCP servers, both expected. A laptop receives an offer from each and chooses the second. How does the first one find out that it wasn’t chosen?",
+      "opciones": [
+        "The second server tells it that the address is already taken",
+        "It doesn’t find out: it waits for the time it had offered to run out",
+        "The laptop sends its request to everyone, and there it says who it chose"
+      ],
+      "explicacion": "The REQUEST goes to everyone and says which server was chosen. It’s from class 10 of Data networks: with a single message, the chosen one finds out and the other can use that address for someone else. The second option would be the behavior if the REQUEST went only to the chosen one. The servers don’t tell each other this way. Today it will help you the other way around: that request to everyone lets you see who another host chose."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A computer on a network that uses IPv6 shows two default routes. One goes out through the router’s `fe80::` address. The other, through an `fe80::` that no one recognizes. No one touched that computer. Where did the second one come from?",
+      "opciones": [
+        "From an ARP reply that changed the router’s MAC",
+        "From a router advertisement sent by another host there",
+        "From a DHCP offer with a second name server"
+      ],
+      "explicacion": "From a router advertisement. As in class 6 of Data networks, a host builds its IPv6 default route from the advertisements it receives, and the route points to the `fe80::` of whoever sent it. ARP is for IPv4, and it doesn’t create routes: it ties an IP to a MAC. A name server isn’t a route either. Today you’ll see who can send that advertisement."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una computadora, un agente de IA lee mensajes de desconocidos. El router descarta todas las conexiones que empiezan afuera y deja volver las respuestas de las que empiezan adentro. Un mensaje convence al agente de subir un archivo a un sitio de internet. ¿Qué frena ese router?",
+      "tipo": "opcion",
+      "opciones": [
+        "La subida: es a un sitio que el router no conoce",
+        "Nada: la conexión empieza adentro",
+        "La confirmación del sitio, así que la subida no termina"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. El filtro mira quién empieza, y acá empieza el agente. La confirmación también pasa, porque es la respuesta de una conversación que ya se dejó empezar. El error más probable es la primera opción: un filtro así no compara el destino con una lista, salvo que alguien la escriba. Para eso está el filtrado de salida."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El registro de un proxy dice que el equipo `agente` pidió `CONNECT fotos.example:443` y que subieron 12 MB. ¿Qué se puede afirmar con ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se subieron 12 MB de fotos al sitio `fotos.example`",
+        "Que alguien robó datos, porque un agente no sube tanto",
+        "Que ese equipo pidió ir ahí y que por el túnel subieron 12 MB"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo lo último. El proxy conoce el nombre, el puerto y la cantidad. Adentro del túnel no mira. El error más probable es la primera opción, porque el nombre del sitio sugiere el contenido: podrían ser fotos, planillas o cualquier otra cosa. Que sea un robo tampoco está en el renglón. Es una pregunta para seguir en el equipo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un taller de llaves pone un proxy con una lista corta de nombres y lo configura en todos los programas del equipo `agente`. El router deja salir a ese equipo a cualquier destino. Un programa nuevo no tiene esa configuración. ¿Qué pasa con sus pedidos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Salen directo, y la lista no se aplica",
+        "Los frena el proxy, porque no están en la lista",
+        "Los manda el router al proxy, que es el que decide"
+      ],
+      "correcta": 0,
+      "explicacion": "Salen directo. El proxy decide solo sobre lo que le piden, y ese programa no le pide nada. El router no los desvía: hace lo que dicen sus reglas, y ahí dice que todo puede salir. Se arregla dejando que `agente` llegue nada más que al proxy y al DNS. Con eso, el programa nuevo falla, alguien se da cuenta y lo configura."
+    }
+  ]
+}

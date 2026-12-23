@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En el router de un club, la cadena `forward` tiene política `drop` y tres reglas, en este orden: 1, aceptar `established,related`; 2, aceptar lo que entra por `socios` hacia el servidor de turnos, TCP 443; 3, descartar todo lo que entra por `socios`. ¿Qué le pasa a una conexión nueva de `socios` al servidor de turnos, TCP 443?",
+      "tipo": "opcion",
+      "opciones": [
+        "La descarta la 3, porque una orden de descartar pesa más que una de aceptar",
+        "La acepta la 2, y la 3 no se llega a mirar",
+        "La descarta la política, porque la 1 solo acepta conexiones ya abiertas"
+      ],
+      "correcta": 1,
+      "explicacion": "La acepta la 2. Las reglas de una cadena se leen de arriba abajo y la primera que coincide decide. La primera opción es el error más común: dentro de una cadena, descartar no pesa más que aceptar; importa cuál está antes. La tercera describe bien a la 1, pero la política decide solo si no coincidió ninguna regla, y acá coincidió la 2."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Desde la red de invitados de un hotel, una conexión al servidor de reservas, TCP 9000, queda sin respuesta. Alguien concluye que el filtro la frena. ¿Qué prueba haría falta para poder decirlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetir varias veces la misma conexión, desde otros equipos de la red de invitados",
+        "Abrir ese puerto desde un equipo que está en la misma red que el servidor",
+        "Ver que la misma conexión anda si se saca el filtro, en una red de prueba propia"
+      ],
+      "correcta": 2,
+      "explicacion": "Hacer la misma conexión sin el filtro: es la prueba de control. Si ahí anda y con el filtro no, lo que cambió es el filtro. Repetirla da el mismo resultado por cualquier causa: servidor apagado, ruta que falta o puerto donde nadie escucha. Probar desde la misma red muestra que el servidor contesta, y ayuda, pero ese camino no cruza el router: no dice si el de invitados funciona."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un asistente que resume correos en una inmobiliaria tiene permiso para leer la casilla, borrar mensajes y entrar a la carpeta de contratos. Nunca borró nada ni entró a esa carpeta. ¿Qué dice el privilegio mínimo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se le deja solo leer la casilla, que es lo que necesita para resumir",
+        "Que se le deja todo, porque en la práctica usó solo lo necesario",
+        "Que se le saca todo, porque lee textos escritos por otras personas"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo lo que la tarea necesita: leer. Lo que no usó sigue siendo un permiso, y un correo con una orden escondida podría hacer que lo use. La segunda opción confunde lo que hizo con lo que puede hacer. La tercera señala un riesgo real, pero sin leer no puede resumir: el privilegio mínimo no es cero permisos, es ninguno de más."
+    }
+  ]
+}
