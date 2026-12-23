@@ -1,5 +1,5 @@
 ---
-original: 98b85dba6c83
+original: 7cfc5e06854d
 ---
 # Which attempt and which type
 
@@ -20,7 +20,7 @@ The value is set by the one asking. If the provider set it, the application woul
 
 ## The type: what was it made for?
 
-Often the audience is enough to separate the two tokens: the ID token is for the application and the access token is for the API. But here the bookings API is also called `botes`. Both carry `aud` equal to `botes`, the same signature and the same issuer.
+Often the audience is enough to separate the two tokens: the ID token is for the application and the access token is for the API. But here the bookings API is also called `botes`. Both carry `aud` equal to `botes` and the same issuer, and they’re signed with the same key.
 
 The header tells them apart. An access token in JWT format, according to RFC 9068, has `typ` set to `at+jwt`. The ID token usually has `JWT`, or no `typ` at all: the field is optional.
 
@@ -46,7 +46,7 @@ With everything in order, the application knows who signed in. Three things are 
 
 - **Which record to open.** What identifies a person is the pair `iss` and `sub`. The standard promises that the pair is never given to someone else. It promises nothing about the email or the name: they can change or pass to another person.
 - **What they can do.** Nadia having signed in doesn’t say she can delete other people’s bookings. The application decides that.
-- **What happened afterwards.** This check asks the provider nothing. If Nadia’s account is closed at 15:05, a token that expires at 15:30 keeps passing until then.
+- **What happened afterwards.** This check asks the provider nothing. If Nadia’s account is closed at 15:05, a token issued at 15:04 is still accepted in that attempt, as long as it hasn’t expired.
 
 ## To decide without help
 

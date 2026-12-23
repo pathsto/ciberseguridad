@@ -93,7 +93,7 @@ De las 11 marcas del principio quedan 8 con el paso 2, 5 con el paso 3, 3 con el
 
 - El mismo token válido, usado dos veces. Se frena borrando el nonce de la sesión después de usarlo.
 - Uno con `aud` `["botes", "regatas"]`. PyJWT lo acepta porque `botes` está. Si `botes` no confía en `regatas`, OpenID Connect manda rechazarlo: hay que mirar la lista completa.
-- El de una persona a la que le cerraron la cuenta hace un minuto. Pasa hasta que vence. Un vencimiento corto achica ese rato.
+- El de una persona a la que le cerraron la cuenta hace un minuto. En ese mismo intento, pasa hasta que vence. Un vencimiento corto achica ese rato.
 
 **Lo que esto no demuestra:** que el ingreso completo sea seguro. Probaste la decisión sobre un token, no cómo llegó ni cómo se guarda la sesión.
 

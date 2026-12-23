@@ -26,7 +26,7 @@ Las reglas de esa conversación están en **OpenID Connect**, que se apoya en ot
 
 ## Qué vuelve del proveedor
 
-Un **token** es un texto que el proveedor entrega y que otro programa va a aceptar o rechazar. Al terminar la vuelta, `botes` recibe dos:
+Un **token** es un texto que el proveedor entrega y que otro programa va a aceptar o rechazar. Por el navegador vuelve solo un **código** de un solo uso, que no dice quién entró. `botes` se lo manda directo al proveedor, y ahí recibe dos tokens:
 
 | | Token de identidad (*ID token*) | Token de acceso (*access token*) |
 | --- | --- | --- |

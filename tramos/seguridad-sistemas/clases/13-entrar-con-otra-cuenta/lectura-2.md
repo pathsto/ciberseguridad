@@ -44,7 +44,7 @@ Que la firma pase dice qué clave lo firmó. Falta esto:
 
 El **emisor** hace falta aunque la firma pase. Un mismo proveedor puede atender a varias organizaciones y firmar para todas con la misma clave. Se compara completo: `https://entrada.example/remo` no es `https://entrada.example/remo-juvenil`.
 
-El **destinatario** puede venir como texto, `"botes"`, o como lista, `["botes"]`. Las dos formas valen. Si la lista nombra también a una aplicación que `botes` no conoce, OpenID Connect manda rechazarlo.
+El **destinatario** puede venir como texto, `"botes"`, o como lista, `["botes"]`. Las dos formas valen. Si la lista nombra también a una aplicación en la que `botes` no confía, OpenID Connect manda rechazarlo.
 
 ## Un caso resuelto
 

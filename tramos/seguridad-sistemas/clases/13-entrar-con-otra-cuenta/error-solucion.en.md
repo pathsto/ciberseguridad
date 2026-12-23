@@ -1,5 +1,5 @@
 ---
-original: 3f4a99d7b687
+original: c844de3336d1
 ---
 # Solution: the guide for adding another application
 
@@ -19,7 +19,7 @@ The wrong ones are **2**, **5** and **8**.
 - **3** is correct: in the lab, the `/vela` token is signed with the usual key, and the only thing that stops it is `iss`.
 - **4** is correct: the application can only compare with something it already had.
 - **6** is correct: it’s one of the lab’s two valid tokens. A list that names someone else is another matter.
-- **7** is correct: the function looks at the token and the clock. It asks the provider nothing.
+- **7** is correct: the nonce is the one from that attempt and the token hasn’t expired. The function asks the provider nothing.
 - **9** is correct and looks like 8: both talk about permissions. Knowing who signed in is one question; what they can do is another.
 
-The wrong ones aren’t the longest on the list. 2 and 5 are among the shortest.
+The wrong ones aren’t the longest on the list: the longest, 7, is correct.

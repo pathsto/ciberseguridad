@@ -1,5 +1,5 @@
 ---
-original: 3bf40d1262b9
+original: 69b21fb5bf3f
 ---
 # A reference solution
 
@@ -96,7 +96,7 @@ Of the 11 marks at the start, 8 are left with step 2, 5 with step 3, 3 with the 
 
 - The same valid token, used twice. It’s stopped by deleting the nonce from the session after using it.
 - One with `aud` `["botes", "regatas"]`. PyJWT accepts it because `botes` is there. If `botes` doesn’t trust `regatas`, OpenID Connect says to reject it: the whole list has to be looked at.
-- The token of a person whose account was closed a minute ago. It passes until it expires. A short expiry makes that time shorter.
+- The token of a person whose account was closed a minute ago. In that same attempt, it passes until it expires. A short expiry makes that time shorter.
 
 **What this doesn’t prove:** that the whole sign-in is secure. You tested the decision about a token, not how it arrived or how the session is kept.
 

@@ -1,5 +1,5 @@
 ---
-original: 1dc2b840ba94
+original: 83078a333de0
 ---
 # Eight tokens for one application
 
@@ -83,7 +83,7 @@ On paper. Nadia signs in to `botes`. These are the ten steps, out of order:
 | S | The browser opens the provider’s page, and takes it the name `botes` and the nonce |
 | T | The provider answers with a redirect back to `botes`, with a code that works only once |
 
-1. Put them in order and draw three columns: the person with her browser, `botes` and the provider. Draw one arrow per message.
+1. Put them in order and draw four columns: the person with her browser, `botes`, the provider and the API. Draw one arrow for each step that goes from one column to another.
 2. Mark the ones that go directly between servers. Why is it better for the tokens to travel that way and not in the browser’s address?
 3. In which step is it decided that it’s Nadia? In which one does `botes` find out?
 4. If `botes` forgot the nonce after the second step, which check couldn’t it do?
@@ -154,7 +154,7 @@ A sound archive keeps radio recordings. Its application, `fonoteca`, lets people
 
 | | Evidence |
 | --- | --- |
-| A | `fonoteca` checks signature, algorithm, issuer, audience, expiry, nonce and type. Last week it was tested with a bad token of each kind, and it rejected them all |
+| A | Since January, `fonoteca` has checked signature, algorithm, issuer, audience, expiry, nonce and type. On 9 October it was tested with a bad token of each kind, and it rejected them all |
 | B | When it accepts a token, it looks for the person’s record by the `email` field |
 | C | Record 12 was created in March, with Teo’s first sign-in: `sub` `u-31`, `email` `locucion@radio.example`. It has private recordings |
 | D | Teo left the radio station in August. In September, the provider gave the address `locucion@radio.example` to Abril, who has her own account, `u-88` |

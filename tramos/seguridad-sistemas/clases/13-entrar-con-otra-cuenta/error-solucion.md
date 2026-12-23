@@ -16,7 +16,7 @@ Las equivocadas son la **2**, la **5** y la **8**.
 - **3** es correcta: en el laboratorio, el token de `/vela` está firmado con la clave de siempre, y lo único que lo frena es `iss`.
 - **4** es correcta: la aplicación solo puede comparar con algo que ya tenía.
 - **6** es correcta: es uno de los dos tokens válidos del laboratorio. Otra cosa es una lista que nombre a alguien más.
-- **7** es correcta: la función mira el token y el reloj. No le pregunta nada al proveedor.
+- **7** es correcta: el nonce es el de ese intento y el token no venció. La función no le pregunta nada al proveedor.
 - **9** es correcta y se parece a la 8: las dos hablan de permisos. Saber quién entró es una pregunta; qué puede hacer, otra.
 
-Las equivocadas no son las más largas de la lista. La 2 y la 5 son de las más cortas.
+Las equivocadas no son las más largas de la lista: la más larga, la 7, es correcta.

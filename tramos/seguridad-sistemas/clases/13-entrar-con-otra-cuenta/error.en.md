@@ -1,5 +1,5 @@
 ---
-original: de466315da6d
+original: 0598435c8e93
 ---
 # The guide for adding another application
 
@@ -12,10 +12,10 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 1. Anyone can see the provider’s public key; what matters is that `remos` doesn’t take it from the token itself.
 > 2. If reading a token shows the right issuer and the right audience, the provider made it.
 > 3. A provider can sign with the same key for two organisations: that’s why the issuer is compared even if the signature passes.
-> 4. `remos` makes up the nonce for each sign-in attempt, and then looks for it in the token.
+> 4. `remos` makes up the nonce for each sign-in attempt, and then compares it with the one in the token.
 > 5. A token without an expiry doesn’t pass if PyJWT is given the algorithm, the issuer and the audience.
 > 6. An audience written as a list, with `remos` as the only name, is worth the same as one written as text.
-> 7. If someone’s account is closed at the provider, a token they already had keeps passing this check until it expires.
+> 7. If the provider closes someone’s account a minute after issuing their token, `remos` still accepts it in that same sign-in attempt, as long as it hasn’t expired.
 > 8. An access token signed by the provider and addressed to `remos` also works for opening the session.
 > 9. A token passing every check doesn’t say whether that person can delete other people’s bookings.
 

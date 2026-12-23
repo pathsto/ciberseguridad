@@ -1,5 +1,5 @@
 ---
-original: cb15ad5fa8b4
+original: fc10b3a8dbf8
 ---
 # Two tokens for two questions
 
@@ -29,7 +29,7 @@ The rules of that conversation are in **OpenID Connect**, which builds on anothe
 
 ## What comes back from the provider
 
-A **token** is a text that the provider hands over and that another program will accept or reject. At the end of the round trip, `botes` receives two:
+A **token** is a text that the provider hands over and that another program will accept or reject. Only a single-use **code** comes back through the browser, and it doesn’t say who signed in. `botes` sends it directly to the provider, and then receives two tokens:
 
 | | ID token | Access token |
 | --- | --- | --- |

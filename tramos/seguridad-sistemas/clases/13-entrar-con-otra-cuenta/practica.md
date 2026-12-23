@@ -78,7 +78,7 @@ En papel. Nadia entra en `botes`. Estos son los diez pasos, desordenados:
 | S | El navegador abre la página del proveedor, y le lleva el nombre `botes` y el nonce |
 | T | El proveedor contesta con una redirección de vuelta a `botes`, con un código que sirve una sola vez |
 
-1. Ordenalos y dibujá tres columnas: la persona con su navegador, `botes` y el proveedor. Poné una flecha por mensaje.
+1. Ordenalos y dibujá cuatro columnas: la persona con su navegador, `botes`, el proveedor y la API. Poné una flecha por cada paso que va de una columna a otra.
 2. Marcá los que van directo entre servidores. ¿Por qué conviene que los tokens viajen por ahí y no en la dirección del navegador?
 3. ¿En qué paso se decide que es Nadia? ¿En cuál se entera `botes`?
 4. Si `botes` se olvidara el nonce después del segundo paso, ¿qué comprobación no podría hacer?
@@ -149,7 +149,7 @@ Una fonoteca guarda grabaciones de radio. Su aplicación, `fonoteca`, deja entra
 
 | | Constancia |
 | --- | --- |
-| A | `fonoteca` comprueba firma, algoritmo, emisor, destinatario, vencimiento, nonce y tipo. La semana pasada se probó con un token malo de cada clase, y rechazó todos |
+| A | Desde enero, `fonoteca` comprueba firma, algoritmo, emisor, destinatario, vencimiento, nonce y tipo. El 9 de octubre se probó con un token malo de cada clase, y rechazó todos |
 | B | Cuando acepta un token, busca la ficha de la persona por el campo `email` |
 | C | La ficha 12 se creó en marzo, con el primer ingreso de Teo: `sub` `u-31`, `email` `locucion@radio.example`. Tiene grabaciones privadas |
 | D | Teo dejó la radio en agosto. En septiembre, el proveedor le dio la dirección `locucion@radio.example` a Abril, que tiene su propia cuenta, `u-88` |

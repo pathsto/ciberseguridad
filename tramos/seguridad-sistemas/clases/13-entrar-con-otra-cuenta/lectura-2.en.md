@@ -1,5 +1,5 @@
 ---
-original: b097b581e1e3
+original: d6be9cdd9f82
 ---
 # Who made it and who it’s for
 
@@ -47,7 +47,7 @@ A passing signature says which key signed it. This is still missing:
 
 The **issuer** is needed even if the signature passes. One provider can serve several organisations and sign for all of them with the same key. It’s compared in full: `https://entrada.example/remo` is not `https://entrada.example/remo-juvenil`.
 
-The **audience** can come as text, `"botes"`, or as a list, `["botes"]`. Both forms are fine. If the list also names an application that `botes` doesn’t know, OpenID Connect says to reject it.
+The **audience** can come as text, `"botes"`, or as a list, `["botes"]`. Both forms are fine. If the list also names an application that `botes` doesn’t trust, OpenID Connect says to reject it.
 
 ## A worked case
 

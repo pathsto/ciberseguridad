@@ -17,7 +17,7 @@ El valor lo pone quien pregunta. Si lo pusiera el proveedor, la aplicación no t
 
 ## El tipo: ¿para qué se hizo?
 
-Muchas veces el destinatario alcanza para separar los dos tokens: el de identidad es para la aplicación y el de acceso, para la API. Pero acá la API de reservas también se llama `botes`. Los dos traen `aud` igual a `botes`, la misma firma y el mismo emisor.
+Muchas veces el destinatario alcanza para separar los dos tokens: el de identidad es para la aplicación y el de acceso, para la API. Pero acá la API de reservas también se llama `botes`. Los dos traen `aud` igual a `botes` y el mismo emisor, y están firmados con la misma clave.
 
 Los distingue la cabecera. Un token de acceso en formato JWT, según el RFC 9068, lleva `typ` en `at+jwt`. El de identidad suele traer `JWT`, o no traer `typ`: el campo es opcional.
 
@@ -43,7 +43,7 @@ Con todo en orden, la aplicación sabe quién entró. Quedan tres cosas que el t
 
 - **Qué ficha abrir.** Lo que identifica a una persona es el par `iss` y `sub`. La norma promete que ese par no se le vuelve a dar a otra. Con el correo o el nombre no promete nada: pueden cambiar o pasar a otra persona.
 - **Qué puede hacer.** Que Nadia haya entrado no dice que pueda borrar reservas ajenas. Eso lo decide la aplicación.
-- **Qué pasó después.** Esta comprobación no le pregunta nada al proveedor. Si a Nadia le cierran la cuenta a las 15:05, un token que vence a las 15:30 sigue pasando hasta esa hora.
+- **Qué pasó después.** Esta comprobación no le pregunta nada al proveedor. Si a Nadia le cierran la cuenta a las 15:05, un token emitido a las 15:04 se acepta igual en ese intento, mientras no venza.
 
 ## Para decidir sin ayuda
 
