@@ -55,7 +55,7 @@ Sin Linux ni macOS: **salidas A**.
 
 Acá no uses todavía `flujos.py agrupar`.
 
-1. **Elegí el silencio.** Mirá la columna de horas: ¿qué pausas hay entre paquetes con los mismos cinco datos? Elegí cuántos segundos cierran un flujo y escribí **por qué**: qué pausa te parece normal y cuál querés que se note. Cualquier número mayor que cero sirve si lo explicás. Anotalo en `trabajo/respuestas.txt`, en el renglón `silencio`.
+1. **Elegí el silencio.** Mirá la columna de horas: ¿qué pausas hay entre paquetes con los mismos cinco datos? Elegí cuántos segundos cierran un flujo y escribí **por qué**: qué pausa te parece normal y cuál querés que se note. Cualquier número mayor que cero sirve si lo explicás. Anotá solo el número, en segundos, en el renglón `silencio` de `trabajo/respuestas.txt`. El motivo va en tus notas.
 2. **Predecí** cuántos flujos van a salir y cuánto suman todos los paquetes y todos los bytes.
 3. Agrupá los treinta paquetes. Un camino cómodo: en la tabla, poné una letra al lado de cada paquete, la misma si van juntos. Cuando termines, ningún paquete queda sin letra.
 4. Escribí un renglón por flujo en `trabajo/flujos.csv`, debajo de los nombres de los campos:

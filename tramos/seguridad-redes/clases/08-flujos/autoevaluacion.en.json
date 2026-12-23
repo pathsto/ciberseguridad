@@ -1,5 +1,5 @@
 {
-  "original": "274d46bb5a8f",
+  "original": "33c8bf85b08e",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. Two programs read the same capture from a heated swimming pool. One wrote one line: 5,400 bytes out and 800 back. The other wrote three: 5,000, 800 and 400 bytes. What’s most reasonable?",
@@ -49,7 +49,7 @@
     "final-6": {
       "enunciado": "Fictional case. An orchid nursery is three hours behind UTC. At 9 in the morning, local time, fifteen hosts stop reaching the irrigation server. An agent summarizes the flows and writes: “At 12:00 UTC the server went down. It was caused by 10.9.1.77, which at 11:58 UTC tried 200 ports. In the hour there were 900 flows, three times yesterday’s, when they were summarized with another silence.” Say which parts are supported by flows, what comparison mistake there is, what data you’d ask for to find the cause and how you’d write the summary.",
       "respuesta_modelo": "The time matches: 9 local is 12:00 UTC. What’s supported is that fifteen hosts tried to connect with no reply in the sensor’s sight, if there are no lines coming back, and that 10.9.1.77 tried 200 ports two minutes earlier. What isn’t supported is that the server went down, because a filter would give the same, or that that host caused it: it happened before, and nothing more. The 900 flows can’t be compared with yesterday’s because the silence is different; I’d compare packets and bytes, or summarize both days again with the same one. For the cause I’d ask for the server’s log from 11:55 to 12:05, and whose 10.9.1.77 is and which program opened those connections. Summary: “Since 12:00 UTC, fifteen hosts have been getting no reply from the irrigation server. At 11:58, 10.9.1.77 tried 200 ports. We don’t know whether they’re related.”",
-      "explicacion": "The case brings together three mistakes that sound good: giving a silence a cause, reading “before” as “because of that” and comparing lines built with different rules. The agent having got the time right doesn’t make the other sentences true: each one is checked separately. Your summary may be different. Check that each sentence says what was seen or admits it isn’t known, and that the data you ask for could change your conclusion."
+      "explicacion": "The case brings together three mistakes that sound good: giving a missing reply a cause, reading “before” as “because of that” and comparing lines built with different rules. The agent having got the time right doesn’t make the other sentences true: each one is checked separately. Your summary may be different. Check that each sentence says what was seen or admits it isn’t known, and that the data you ask for could change your conclusion."
     }
   }
 }

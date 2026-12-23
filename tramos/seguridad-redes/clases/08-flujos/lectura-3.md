@@ -21,7 +21,7 @@ Que un flujo no tenga contenido tampoco lo hace inofensivo: decir con quién hab
 
 En un intento de conexión sin respuesta hay un renglón de ida, con uno o pocos paquetes de 60 bytes, y **ninguno de vuelta**. Eso dice que por el lugar del sensor no pasó una respuesta. No dice por qué: el servidor puede estar apagado, un filtro puede descartar el paquete sin avisar o la respuesta puede volver por otro camino.
 
-Nuestro resumen, además, guarda solo TCP y UDP: si un router avisó por ICMP que no encontraba el equipo, ese aviso no está acá.
+Nuestro resumen, además, guarda solo TCP y UDP: si un router avisó por ICMP que no encontraba el equipo, o un filtro avisó por ICMP que rechazaba el pedido, ese aviso no está acá.
 
 Es distinto de un **rechazo**. Si el equipo está prendido, pero ningún programa atiende ese puerto, lo habitual es que conteste con un `RST`, y ese paquete deja su propio renglón de vuelta.
 

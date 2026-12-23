@@ -15,5 +15,5 @@ Las equivocadas son la **4**, la **5** y la **8**.
 - **1** usa los bytes de IP y lo dice. Sale de sumar los paquetes 4, 6, 10, 12, 13, 16 y 18 para la ida, y 5, 11, 14, 15 y 17 para la vuelta.
 - **2** y **3** hablan de cantidades de renglones distintas, y las dos están bien. Cambia cómo se reparten los paquetes, no cuántos son. Zeek también suma 30 y 6.820 bytes.
 - **6** es correcta: hay 24 puertos de origen en cada serie.
-- **7** se parece a la 8: las dos hablan de intentos sin respuesta. La 7 se queda en lo que vio el sensor. La 8 agrega una causa.
+- **7** se parece a la 8: las dos hablan de intentos sin respuesta. La 7 se queda en lo que muestran los renglones. La 8 agrega una causa.
 - **9** es correcta: de quién es el equipo y si alguien pidió esa tarea está en otro lado.

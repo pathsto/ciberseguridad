@@ -1,5 +1,5 @@
 ---
-original: a067e8169c22
+original: 4c5264437b4c
 ---
 # What is lost and what a flow doesn’t say (8 min)
 
@@ -24,7 +24,7 @@ A flow having no content doesn’t make it harmless either: saying who each host
 
 In a connection attempt with no reply there’s an outbound line, with one or a few 60-byte packets, and **none coming back**. That says that no reply passed by the sensor’s location. It doesn’t say why: the server may be off, a filter may be dropping the packet without notice or the reply may be coming back another way.
 
-Our summary, moreover, keeps only TCP and UDP: if a router reported over ICMP that it couldn’t find the host, that notice isn’t here.
+Our summary, moreover, keeps only TCP and UDP: if a router reported over ICMP that it couldn’t find the host, or a filter reported over ICMP that it was rejecting the request, that notice isn’t here.
 
 It’s different from a **rejection**. If the host is on but no program is serving that port, it usually answers with an `RST`, and that packet leaves its own line coming back.
 

@@ -80,6 +80,7 @@ No están en orden de inicio. En este archivo la oficina, que empezó antes que 
 - **Diez contra seis: la herramienta.** Hay cuatro conversaciones con ida y vuelta, que nosotros contamos dos veces y Zeek una. 10 − 4 = 6.
 - **La boletería termina un milisegundo antes: la herramienta.** `ts` más `duration` es 02.110 + 7,298 = 09.408, y tu ida termina en 09.409. Ese es el `ACK` final, que `duration` deja afuera en un cierre normal. Está contado en los 7 paquetes.
 - **`clima` en dos renglones: el silencio.** Zeek usa 1 minuto para UDP. Con 60 segundos coincide. Si elegiste más de 90 tenés un solo renglón, de 8 paquetes y 417 bytes: 204 + 213.
+- **`clima`, si elegiste menos de 20: el silencio.** Tenés ocho flujos, uno por medición, donde Zeek tiene dos renglones, porque sus pausas de unos 20 segundos superan tu silencio y no el de Zeek.
 - **La oficina, si elegiste menos de 46: el silencio.** Tenés cuatro flujos donde Zeek tiene un renglón, porque para TCP espera 5 minutos.
 
 **`OTH`** quiere decir que Zeek no vio el `SYN`. Falta la apertura: la conexión ya estaba abierta cuando empezó la captura. «Inicio» es la hora del primer paquete **visto**, no el comienzo de la conexión.

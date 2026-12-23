@@ -1,5 +1,5 @@
 ---
-original: bd1ee9b1759d
+original: f18bb73fa7b7
 ---
 # Thirty packets, a few lines and two series
 
@@ -58,7 +58,7 @@ Without Linux or macOS: **output A**.
 
 Don’t use `flujos.py agrupar` here yet.
 
-1. **Choose the silence.** Look at the column of times: what gaps are there between packets with the same five pieces of data? Choose how many seconds close a flow and write **why**: which gap seems normal to you and which one you want to notice. Any number greater than zero will do if you explain it. Write it in `trabajo/respuestas.txt`, on the `silencio` line.
+1. **Choose the silence.** Look at the column of times: what gaps are there between packets with the same five pieces of data? Choose how many seconds close a flow and write **why**: which gap seems normal to you and which one you want to notice. Any number greater than zero will do if you explain it. Write only the number, in seconds, on the `silencio` line of `trabajo/respuestas.txt`. The reason goes in your notes.
 2. **Predict** how many flows you’ll get and how much all the packets and all the bytes add up to.
 3. Group the thirty packets. A convenient way: in the table, put a letter next to each packet, the same one if they go together. When you finish, no packet is left without a letter.
 4. Write one line per flow in `trabajo/flujos.csv`, below the field names:

@@ -1,5 +1,5 @@
 {
-  "original": "ba0c8490b4c3",
+  "original": "88722d36ef9a",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. From `taller` you try to open a TCP connection to `archivo`, on port 8443. The seconds go by and nothing arrives: neither an acceptance nor a rejection. Which explanation is ruled out?",
@@ -8,7 +8,7 @@
         "A filter along the way drops the request",
         "`archivo` rejected the request and you received it"
       ],
-      "explicacion": "The only one that clashes with what you saw is the rejection having been received. As in class 8 of Data networks, if the host is on and nobody is serving that port, an RST usually comes back and `connect` fails straight away. Silence, on the other hand, is compatible with a host that’s off and with a filter that drops without notice. Today you’ll see how that difference shows in a log."
+      "explicacion": "The only one that clashes with what you saw is the rejection having been received. As in class 8 of Data networks, if the host is on and nobody is serving that port, an RST usually comes back and `connect` fails straight away. Getting nothing back, on the other hand, is compatible with a host that’s off and with a filter that drops without notice. Today you’ll see how that difference shows in a log."
     },
     "rep-2": {
       "enunciado": "Fictional case. An IPv4 packet carries 200 bytes of data in a TCP segment. The TCP header takes up 32 bytes and the IP one, 20. It travels in an Ethernet frame, which adds 14 bytes. How big is the IP packet?",

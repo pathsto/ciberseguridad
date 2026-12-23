@@ -1,5 +1,5 @@
 ---
-original: b9efd49e6cef
+original: 7c92885b4a27
 ---
 # The butterfly house report
 
@@ -9,13 +9,13 @@ For each statement, decide whether it holds. For each one you mark as wrong, wri
 
 > **What happened on the network on 4 November**
 >
-> 1. The ticket office sent the visitor log 3,668 bytes in IP packets and received 388.
+> 1. In the 13:20 capture, the ticket office sent the visitor log 3,668 bytes in IP packets and received 388.
 > 2. The capture gives ten flows with 60 seconds of silence and nine with 120, and in both cases adds up to 30 packets.
 > 3. Zeek wrote six lines for what our summary counts as ten, and neither of the two lost packets.
 > 4. The office opened its connection with the visitor log at 13:20:03.200.
 > 5. The readings from `clima` aren’t arriving, because nobody answers it.
 > 6. In both series, `puerto_origen` changes on every line, so it’s no use for telling them apart.
-> 7. `10.8.1.37` tried to reach 24 ports on the visitor log, and the sensor saw no reply.
+> 7. `10.8.1.37` tried to reach 24 ports on the visitor log, and the lines show no reply.
 > 8. The twelve hosts in series 1 got no reply because the visitor log was off.
 > 9. To know whether what `10.8.1.37` did was planned you need a piece of data that flows don’t carry.
 

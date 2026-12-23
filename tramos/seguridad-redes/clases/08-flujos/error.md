@@ -6,13 +6,13 @@ Para cada afirmación, decidí si se sostiene. Para cada una que marques como eq
 
 > **Qué pasó en la red el 4 de noviembre**
 >
-> 1. La boletería le mandó al registro 3.668 bytes en paquetes IP y recibió 388.
+> 1. En la captura de las 13:20, la boletería le mandó al registro 3.668 bytes en paquetes IP y recibió 388.
 > 2. La captura da diez flujos con 60 segundos de silencio y nueve con 120, y en los dos casos suma 30 paquetes.
 > 3. Zeek escribió seis renglones para lo que nuestro resumen cuenta en diez, y ninguno de los dos perdió paquetes.
 > 4. La oficina abrió su conexión con el registro a las 13:20:03.200.
 > 5. Las mediciones de `clima` no están llegando, porque nadie le contesta.
 > 6. En las dos series, `puerto_origen` cambia en todos los renglones, así que no sirve para distinguirlas.
-> 7. `10.8.1.37` intentó llegar a 24 puertos del registro, y el sensor no vio ninguna respuesta.
+> 7. `10.8.1.37` intentó llegar a 24 puertos del registro, y en los renglones no hay ninguna respuesta.
 > 8. Los doce equipos de la serie 1 no tuvieron respuesta porque el registro estaba apagado.
 > 9. Para saber si lo de `10.8.1.37` estaba previsto hace falta un dato que los flujos no traen.
 

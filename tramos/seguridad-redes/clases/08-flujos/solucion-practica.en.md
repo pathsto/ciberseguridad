@@ -1,5 +1,5 @@
 ---
-original: 96de70c464fe
+original: 1eee91d7e38e
 ---
 # A reference solution
 
@@ -83,6 +83,7 @@ They aren’t in order of start. In this file the office, which started before o
 - **Ten against six: the tool.** There are four conversations with traffic both ways, which we count twice and Zeek once. 10 − 4 = 6.
 - **The ticket office ends one millisecond earlier: the tool.** `ts` plus `duration` is 02.110 + 7.298 = 09.408, and your outbound flow ends at 09.409. That’s the final `ACK`, which `duration` leaves out in a normal close. It is counted in the 7 packets.
 - **`clima` in two lines: the silence.** Zeek uses 1 minute for UDP. With 60 seconds it matches. If you chose more than 90 you have a single line, of 8 packets and 417 bytes: 204 + 213.
+- **`clima`, if you chose less than 20: the silence.** You have eight flows, one per reading, where Zeek has two lines, because its gaps of about 20 seconds exceed your silence and not Zeek’s.
 - **The office, if you chose less than 46: the silence.** You have four flows where Zeek has one line, because for TCP it waits 5 minutes.
 
 **`OTH`** means that Zeek didn’t see the `SYN`. The opening is missing: the connection was already open when the capture started. “Start” is the time of the first packet **seen**, not the beginning of the connection.
