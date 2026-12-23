@@ -1,0 +1,32 @@
+{
+  "original": "ffd299d89009",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An agent answers “I cancelled your Thursday appointment”. In the list of messages there are only two: the person's request and that answer. The program adds to the list everything that is asked for and everything it runs. What happened in this run?",
+      "opciones": [
+        "The appointment was cancelled, and the request wasn't left in the list",
+        "No cancellation was run",
+        "There's no way to know without asking the agent"
+      ],
+      "explicacion": "None was run. If the program records everything it runs and there is no request, there was no cancellation in this run. The first option contradicts what the case says about the list. Asking the agent gives another sentence, not another proof. What the list doesn't say is how the appointment stands now: someone may have cancelled it some other way. You look that up in the schedule."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A nursery's agent answers “I ordered the 40 bags of soil”. The manager opens the purchasing system and finds an order for 40 bags, with no date or author. Someone else at the nursery also buys there. What does she still need to know whether the agent placed that order?",
+      "opciones": [
+        "To see whether the order was already there before the run, and what the program ran",
+        "Nothing: the sentence and the system agree",
+        "To ask the agent to confirm how many bags it ordered"
+      ],
+      "explicacion": "To know how things were before and what was run. Finding 40 bags shows how the system is, not who left it that way: the other person may have ordered them. The most likely mistake is the second, because two things that agree look like proof. If there was no order before and the list shows a result with its number, the explanation that it was the agent is well supported."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A team tests its harness with a fake model that closes saying “Done” without asking for anything. In all ten runs, the program doesn't change the database. What can they conclude?",
+      "opciones": [
+        "That a real model would say “Done” without doing anything in every run",
+        "That a real model would do what it's asked, because the program works well",
+        "That with that answer their program runs nothing, and nothing about a model"
+      ],
+      "explicacion": "Only something about the program. The team wrote the script: repeating it ten times adds no information, because it always answers the same. The first mistake takes the script for a measurement. The second goes from the program to the model: one working well doesn't say what the other will write."
+    }
+  }
+}
