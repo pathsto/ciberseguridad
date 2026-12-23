@@ -1,0 +1,4 @@
+alert http 10.16.0.0/16 any -> 10.16.4.0/24 any (msg:"Prueba del sensor"; flow:established,to_server; http.uri; content:"/prueba-del-sensor"; startswith; sid:1001600; rev:1;)
+alert http 10.16.3.0/24 any -> 10.16.4.10 any (msg:"El asistente pide la lista de clientes"; flow:established,to_server; http.uri; content:"/clientes"; startswith; sid:1001601; rev:1;)
+alert http 10.16.1.0/24 any -> 10.16.4.20 any (msg:"Borran un plano"; flow:established,to_server; http.method; content:"DELETE"; http.uri; content:"/planos/"; startswith; sid:1001612; rev:1;)
+alert http 10.16.2.0/24 any -> 10.16.4.10 any (msg:"Cambian un precio"; flow:established,to_server; http.method; content:"PUT"; http.uri; content:"/precios/"; startswith; sid:1001603; rev:1;)

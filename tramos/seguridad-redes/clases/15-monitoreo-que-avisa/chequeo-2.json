@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "En la fábrica de dedales, la prueba de `ventas` está en la captura y Suricata, corrido a mano, da una alerta con `ronda=42`. El `eve.json` que lee el script termina en `ronda=41`. ¿En qué paso se cortó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Registro: la alerta de hoy no está en el archivo que se lee",
+        "Regla: sin alerta en `eve.json`, no hubo coincidencia",
+        "Aviso: el script tendría que haber pasado la `ronda=41`"
+      ],
+      "correcta": 0,
+      "explicacion": "En el registro. A mano avisa, así que la regla coincide. El archivo que lee el script quedó en la ronda anterior: Suricata no corrió, o escribió en otra carpeta. La segunda opción es el error más probable, porque mira solo `eve.json`. Y el script hizo bien en no usar la 41: era la prueba de otra hora."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Al cortar una captura, `tcpdump` muestra `50000 packets captured` y `150 packets dropped by kernel`. Buscás un pedido y no está. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "«No hubo pedido: se perdió menos del 1 %»",
+        "«No está en la captura, y faltan al menos 150 paquetes»",
+        "«El pedido estaba entre los 150 que se perdieron»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda dice lo que se sabe. 150 de 50.150 es un 0,3 %, una pérdida baja para el sensor, pero nadie sabe qué había en esos paquetes. La primera usa un porcentaje bueno para negar un hecho, y es el error más probable. La tercera afirma lo contrario con la misma falta de evidencia. El registro del servidor podría resolverlo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "En la fábrica de dedales arreglan todo y, en la ronda 43, las dos pruebas dan `bien`. En esa misma ronda, `eve.json` tiene una alerta por un pedido a `/precios`, y la lista de avisos no. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La regla que busca `/precios`, por si está mal escrita",
+        "Los paquetes que perdió el kernel en esa ronda",
+        "Qué alertas tiene que pasar el script a la lista"
+      ],
+      "correcta": 2,
+      "explicacion": "Qué pasa el script. La alerta está en `eve.json`: la captura, la regla y el registro hicieron su parte. El corte está en el aviso. Como las pruebas llegaron, el script corre, y lo que puede faltar es el número de esa alerta en su configuración. La primera es el error más probable: si la regla estuviera mal, no habría alerta."
+    }
+  ]
+}

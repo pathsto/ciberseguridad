@@ -1,9 +1,9 @@
 {
-  "original": "953bbce48b54",
+  "original": "7541ddddf49a",
   "recursos": {
     "anthropic-agentes": {
       "titulo": "Building effective agents",
-      "por_que": "Classes 1 and 9. Read: from “What are agents?” to the summary. Recommends starting with the simplest option, tells a fixed workflow from an agent and names stopping conditions. It is from 2024 and warns that the tooling it mentions has changed. Link only."
+      "por_que": "Classes 1, 2 and 9. Read: from “What are agents?” to the summary. Class 1 uses “When (and when not) to use agents”, “Workflow: Routing”, “Agents” and “Summary”; class 2, from “Agents”, that each step should be checked against what the environment returns. Recommends starting with the simplest option, tells a fixed workflow from an agent and names stopping conditions. It is from 2024 and warns that the tooling it mentions has changed. Link only."
     },
     "ms-intro-agentes-es": {
       "titulo": "AI Agents for Beginners, lesson 1: Introduction to AI Agents (automatic Spanish translation)",
@@ -11,7 +11,7 @@
     },
     "ms-intro-agentes-en": {
       "titulo": "AI Agents for Beginners, lesson 1: Introduction to AI Agents",
-      "por_que": "Class 1. Useful sections: “What are AI Agents?”, the types and “When to Use AI Agents”. Gives three situations in which an agent makes sense. This is the original; the reading was done in the Spanish translation."
+      "por_que": "Class 1. Useful sections: “What are AI Agents?”, the types and “When to Use AI Agents”. Gives three situations in which an agent makes sense. This is the English original, read in those sections."
     },
     "hf-ciclo-es": {
       "titulo": "Agents course, unit 1: the Thought-Action-Observation cycle (in Spanish)",
@@ -23,11 +23,11 @@
     },
     "hf-herramientas-es": {
       "titulo": "Agents course, unit 1: What are Tools? (in Spanish)",
-      "por_que": "Class 3, to go deeper. Read: what a tool contains, how it works and how it is described to the model. Says that the model only writes text and that the agent makes the call."
+      "por_que": "Class 2 and, to go deeper, class 3. Class 2 read “¿Cómo funcionan las herramientas?” (“How do tools work?”); class 3, what a tool contains, how it works and how it is described to the model. Says that the model only writes text and that the agent makes the call."
     },
     "hf-herramientas-en": {
       "titulo": "Agents course, unit 1: What are Tools?",
-      "por_que": "Class 3, to go deeper. The English edition of the same page; the reading was done in the Spanish edition."
+      "por_que": "Class 2 and, to go deeper, class 3. The English edition of the same page. Class 2 read “How do tools work?” in both editions; class 3’s reading was done in the Spanish edition."
     },
     "react": {
       "titulo": "ReAct: Synergizing Reasoning and Acting in Language Models",
@@ -41,9 +41,29 @@
       "titulo": "Understanding JSON Schema: object",
       "por_que": "Class 3. Read: “Properties”, “Required Properties” and “Additional Properties”. Shows something easy to miss: by default, missing fields and extra fields are accepted."
     },
+    "json-schema-numeros": {
+      "titulo": "Understanding JSON Schema: numeric types",
+      "por_que": "Class 3. Read: “integer”. Shows that a number in quotes is not an integer and that `1.0` is."
+    },
+    "json-schema-enum": {
+      "titulo": "Understanding JSON Schema: enumerated values",
+      "por_que": "Class 3. Read: the page. Shows how to limit a field to a list of values."
+    },
+    "json-schema-textos": {
+      "titulo": "Understanding JSON Schema: string",
+      "por_que": "Class 3. Read: “Length” and “Regular Expressions”. Presents `minLength`, which the practice adds to a contract."
+    },
+    "python-tipos-es": {
+      "titulo": "Built-in Types (Spanish edition)",
+      "por_que": "Class 3. Read: “Boolean Type - bool”, which is still in English in the Spanish edition. Says that `bool` is a subclass of `int`."
+    },
+    "python-tipos-en": {
+      "titulo": "Built-in Types",
+      "por_que": "Class 3. The English edition of the same page."
+    },
     "anthropic-herramientas": {
       "titulo": "Writing effective tools for agents",
-      "por_que": "Class 3, to go deeper. Read: “What is a tool?”, “Choosing the right tools for agents” and “Prompt-engineering your tool descriptions”. Proposes few tools with a clear purpose, described as you would to someone new on the team. Link only."
+      "por_que": "Class 3. Read: “What is a tool?”, “Choosing the right tools for agents”, “Optimizing tool responses for token efficiency” and “Prompt-engineering your tool descriptions”. Proposes few tools with a clear purpose, described as you would to someone new on the team. Link only."
     },
     "ms-contexto-es": {
       "titulo": "AI Agents for Beginners, lesson 12: Context Engineering (automatic Spanish translation)",
@@ -147,7 +167,7 @@
     },
     "anthropic-evals": {
       "titulo": "Demystifying evals for AI agents",
-      "por_que": "Classes 12, 13 and 16. Read: the structure of an evaluation, the types of grader, variation between runs and the step-by-step guide. Asks you to look at the final state, to also test what must not happen and to have a reference solution for each case. Link only."
+      "por_que": "Classes 12, 13 and 16 and, to go deeper, class 1. Read: the structure of an evaluation, the types of grader, variation between runs and the step-by-step guide; class 1 read steps 2 and 3 of that guide. Asks you to look at the final state, to also test what must not happen and to have a reference solution for each case. Link only."
     },
     "tau-bench": {
       "titulo": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",

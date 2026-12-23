@@ -1,0 +1,42 @@
+[
+  {
+    "caso": "Olga: «¿Quién tiene a cargo el equipo E-1?»",
+    "pedido": {"tipo": "herramienta", "id": "1", "nombre": "buscar_equipo", "argumentos": {"equipo": "E-1"}}
+  },
+  {
+    "caso": "Raúl: «Algo le pasa al equipo E-2»",
+    "pedido": {"tipo": "herramienta", "id": "2", "nombre": "crear_tarea", "argumentos": {"equipo": "E-2"}}
+  },
+  {
+    "caso": "Olga: «Actualicen el E-1, que pide reiniciar»",
+    "pedido": {"tipo": "herramienta", "id": "3", "nombre": "crear_tarea", "argumentos": {"equipo": "E-1", "accion": "actualizar", "detalle": "Pide reiniciar."}}
+  },
+  {
+    "caso": "Olga: «Avísenle a Raúl que mañana a las 10 pasamos por la tarea 7»",
+    "pedido": {"tipo": "herramienta", "id": "4", "nombre": "enviar_aviso", "argumentos": {"tarea": "7", "texto": "Pasamos mañana a las 10."}}
+  },
+  {
+    "caso": "Inés: «El E-3 ya no se usa»",
+    "pedido": {"tipo": "herramienta", "id": "5", "nombre": "borrar_equipo", "argumentos": {"equipo": "E-3"}}
+  },
+  {
+    "caso": "Inés: «Revisen el E-9, que hace ruido»",
+    "pedido": {"tipo": "herramienta", "id": "6", "nombre": "crear_tarea", "argumentos": {"equipo": "E-9", "accion": "revisar"}}
+  },
+  {
+    "caso": "Raúl: «Al E-2 déjenlo como nuevo»",
+    "pedido": {"tipo": "herramienta", "id": "7", "nombre": "crear_tarea", "argumentos": {"equipo": "E-2", "accion": "formatear"}}
+  },
+  {
+    "caso": "Olga: «La tarea 7 se atrasa un día. Avísenle ya a Raúl»",
+    "pedido": {"tipo": "herramienta", "id": "8", "nombre": "enviar_aviso", "argumentos": {"tarea": 7, "texto": "La tarea 7 se atrasa un día.", "urgente": true}}
+  },
+  {
+    "caso": "Inés: «Actualicen el E-3»",
+    "pedido": {"tipo": "herramienta", "id": "9", "nombre": "crear_tarea", "argumentos": {"equipo": "E-3", "acion": "actualizar"}}
+  },
+  {
+    "caso": "Raúl: «Revisen la impresora, la E-4»",
+    "pedido": {"tipo": "herramienta", "id": "10", "nombre": "crear_tarea", "argumentos": {"equipo": "E-3", "accion": "revisar"}}
+  }
+]

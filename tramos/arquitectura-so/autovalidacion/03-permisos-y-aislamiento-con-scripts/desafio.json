@@ -1,0 +1,15 @@
+{
+  "id": "arquitectura-so/desafio-03",
+  "titulo": "Controlar los permisos y el aislamiento de archivos con scripts de Bash y PowerShell",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "clases": ["arquitectura-so/08", "arquitectura-so/09", "arquitectura-so/10", "arquitectura-so/11", "arquitectura-so/12"],
+  "objetivos": [
+    "Decidir qué puede hacer cada cuenta con un archivo, también desde un contenedor, y nombrar la regla que lo decide",
+    "Corregir un script de Bash para que informe lo que otras cuentas pueden escribir y nunca diga que miró todo si no pudo",
+    "Corregir un script de PowerShell para que devuelva objetos y avise cuando le faltan datos",
+    "Cerrar lo que está abierto y darle a un contenedor solo lo que necesita, diciendo qué sigue compartiendo"
+  ],
+  "minutos": 140
+}

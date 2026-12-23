@@ -1,0 +1,32 @@
+{
+  "original": "fb882f3fb8c3",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. `ls -l /etc/faro` shows `-rw-r----- 1 root faro codigo.txt`. The account `radio` isn't in the group `faro`. It can enter the folder. What happens if it tries to read the file?",
+      "opciones": [
+        "It reads it, because it can enter the folder",
+        "It doesn't read it: it gets the permissions for others",
+        "It reads it, but can't change it"
+      ],
+      "explicacion": "It doesn't read it. As you saw in File permissions, the kernel picks a single class: `radio` isn't root and isn't in `faro`, so it gets the last three characters, `---`. The first option confuses entering the folder with opening what's inside: you need both. The third would be true with `r--` at the end. Today you'll do this same reckoning with the file where a key lives."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. On a server, someone changes a line in a program's configuration file and saves it. The program keeps working as before, with no errors. `cat` shows the new line. What best explains both things?",
+      "opciones": [
+        "The change is written on disk and the program hasn't read it again",
+        "The program read the new line and discarded it as invalid",
+        "`cat` shows what the program has in memory"
+      ],
+      "explicacion": "It's written and not loaded, as in The base Linux server. Many programs read their configuration once, when they start. The second option is possible, but it assumes an error nobody saw when the simple explanation is already enough; you rule it out by restarting and looking at the log. The third gets `cat` wrong: it reads the disk. The same thing happens with a key, and there, forgetting it can take the service down."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Someone's email password is stolen. They change it, and email works with the new one. What test would show that the stolen one no longer works?",
+      "opciones": [
+        "Signing in again with the new one from another device",
+        "Checking that the new one is longer than the previous one",
+        "Trying to sign in with the previous one and seeing it rejected"
+      ],
+      "explicacion": "You have to test the old one. As you saw in Defense in depth, a permission is checked from both sides: that whoever should be able to can, and whoever shouldn't can't. Signing in with the new one repeats the first side, and would look the same if the site accepted both. The length says nothing about the previous one. Today you'll run both tests with a service's key."
+    }
+  }
+}

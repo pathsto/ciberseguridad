@@ -1,0 +1,55 @@
+{
+  "original": "750851d3acad",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a ski resort, a service receives its key with `EnvironmentFile=/etc/nieve/entorno`. Only root reads the file. To build an image, the service starts another program, made by a third party. Who receives the key, besides the service and root?",
+      "opciones": [
+        "Any account, because `systemctl show` shows the environment",
+        "The program that builds the image",
+        "Nobody else: the file is properly closed off"
+      ],
+      "explicacion": "The other program. The environment is inherited: everything the service starts receives it, unless the service takes it out. The first option would be true with `Environment=`, where the value is in the unit file; with `EnvironmentFile=`, systemd tells you the path. The third looks only at the file. With `LoadCredential=`, the other program would receive a path and not the key. It could open it if it runs with the same account, but it no longer receives it without asking, or dumps it by accident with the rest of its environment."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a museum they rotate a service's key. `probar` gives 200 with the new one. They replace the file, withdraw the old one, and a few minutes later the service starts getting 401. The unit file uses `LoadCredential=` and nobody touched it. What's the smallest fix?",
+      "opciones": [
+        "Restarting the service",
+        "Accepting the old key again",
+        "Issuing another key, because the new one was saved wrong"
+      ],
+      "explicacion": "Restarting it. The service is still on the copy it received at startup, which is the old one, and the old one is now rejected. The file has the new one, and `probar` showed that it works: the third option contradicts that fact. Accepting the old one again also gets it going, and undoes what they were trying to achieve. In a routine rotation, restarting before withdrawing would have avoided the outage."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A machine at a gaming arcade has its whole disk encrypted and asks for a password to start. A service's key is in `/etc/fichas/clave`, with the permissions `-rw-r--r--`, in a folder anyone can open. Someone says: “The disk is encrypted, so that file is protected.” What is it protected against?",
+      "opciones": [
+        "The machine's other accounts, as long as they aren't root",
+        "Nothing, because the machine decrypts the disk every time it starts",
+        "Whoever takes the disk while the machine is off"
+      ],
+      "explicacion": "Theft of the disk while it's off: without the startup password it can't be read. With the machine on, the system hands the files over already decrypted to whoever has permission, and here anyone does. The first option asks encryption to do what permissions do. The second overstates it: against theft it does help. They're two different precautions and you need both."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A diving school wants to check that the other accounts can't read a service's key. They run `sudo cat /etc/buceo/clave`, see the key and conclude that it's exposed. What went wrong?",
+      "opciones": [
+        "The file: it should keep root from reading it too",
+        "The account they ran the test with",
+        "Nothing: if it can be read, it's exposed"
+      ],
+      "explicacion": "The account. They tested with root, which reads anyone's files, and that teaches you nothing about the others. They needed `sudo -u` with an ordinary account. A file's permissions don't stop root, so the first option asks for something they don't do. The third takes “someone reads it” for “someone who shouldn't reads it”. It's the same criterion as with any permission: you test with whoever shouldn't be able to."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a mountain refuge, the service `partes` publishes the state of the trails. The key for publishing is in `ExecStart=`, and the unit file is in a repository that all the volunteers read. With that key someone can publish a false report, and there are people who decide whether to set out based on that report. If the service goes down, the reports can be given by phone. Write which places the key is in, whether you withdraw the key before or after getting the new one working, the steps in order, what the unit file looks like in the end and which tests you close it with. What won't you be able to know?",
+      "respuesta_modelo": "It's in the process's arguments, in the unit file, in what systemd answers, in the repository's history and in the copies of whoever cloned it. It may also be in the log, if the program writes it down: you have to look. I withdraw it now: with it someone can publish a false report, and that puts people at risk, while the outage has a replacement by phone. Steps: announce that reports are given by phone; withdraw the old one; issue another and save it, without showing it, in `/etc/partes/clave`, owned by root and with the permissions `-rw-------`; take the key out of `ExecStart=`, put `LoadCredential=clave:/etc/partes/clave` and make the program read it from `CREDENTIALS_DIRECTORY`; `daemon-reload` and `restart`. Tests: a request with the old one is rejected; the service publishes with the new one; with an ordinary account I don't find it in `ps`, in the unit file, in `systemctl show` or in the file; it doesn't appear in the log or in the repository. I also go over the reports already published. I won't be able to know who copied it. A log with no odd publications doesn't rule it out.",
+      "explicacion": "What decides is comparing two harms. Here, misuse of the key can hurt someone and the outage has a replacement, so it's withdrawn first. If the outage were the serious part and the key allowed little, it would be better to overlap for a while. The most common oversight is moving the unit file to `LoadCredential=` with the same key: what's left is a very well delivered key that everyone has already read. The other is not going over what was published while it was exposed. Another order is fine if you explain which harm it avoids."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A service at a watch repair shop runs with the account `relojes`, has `ProtectSystem=strict`, which makes the files read-only for it, and receives its key with `LoadCredential=`. A flaw lets someone else control the program remotely. What happens to the key?",
+      "opciones": [
+        "They can read it: the service itself has it",
+        "It's safe, because the file belongs to root",
+        "It's safe, because the service sees everything as read-only"
+      ],
+      "explicacion": "They can read it. The service needs the key to work, and whoever controls it has the same things it has. The second option looks at the original file and forgets the copy systemd leaves for the service. The third confuses not being able to change with not being able to look: read-only allows reading. The delivery separates the service from the other accounts, not from itself. What shrinks the harm is that the key allows little, that it isn't shared with others and that it can be withdrawn quickly."
+    }
+  }
+}
