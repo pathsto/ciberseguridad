@@ -16,7 +16,7 @@ Cuatro piezas para comprobar por tu cuenta lo aprendido en las dieciséis clases
 Cubre las clases 1 a 16. No reemplaza lo que el camino pide para aprobar el tramo:
 
 - **Los tres desafíos previstos.** Un desafío es un problema sin pasos ni pistas, que muestra si dominás una unidad. Todavía no hay ninguno publicado.
-- **El proyecto**, un servidor montado con scripts, que revisan dos pares.
+- **El proyecto**, un servidor montado con scripts, que revisan dos pares y quien mantiene el camino.
 - **La práctica en vivo y el oral sin ayuda**, con otra persona. En la práctica, diagnosticar y reparar un sistema que no funciona, en una máquina virtual sin conexión. En el oral, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo, y contestar preguntas de dos tramos anteriores.
 
 **«Aprobado para vos» y aprobar el tramo son dos cosas distintas.** La primera es la regla de esta página: la corregís vos, con evidencia, y hoy se puede cumplir. La segunda la decide el camino, con los desafíos, el proyecto, la práctica en vivo y el oral. Como los desafíos no están publicados, hoy nadie puede aprobar todavía el tramo.

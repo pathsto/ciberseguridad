@@ -135,14 +135,14 @@
     {
       "id": "vf-vir-04",
       "tipo": "opcion",
-      "enunciado": "En una computadora x86-64 con Linux, VirtualBox corre un Windows también x86-64. Un programa de ese Windows hace cuentas sin que nadie traduzca cada instrucción, porque son las de la misma CPU.",
+      "enunciado": "En una máquina virtual de VirtualBox, alguien guarda `foto.png` en el disco virtual. En las carpetas del host no aparece ningún archivo nuevo con ese nombre.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Las instrucciones comunes corren directo en la CPU real. Al hipervisor saltan las operaciones privilegiadas, como tocar un disco. Hace falta traducir cuando el guest es de otra arquitectura. Clase 3."
+      "explicacion": "El disco del guest es un archivo del host, y lo que se guarda en él queda ahí adentro. El host ve ese archivo grande, no los que el guest tiene en su disco. Clase 3."
     },
     {
       "id": "vf-vir-05",
@@ -231,7 +231,7 @@
     {
       "id": "vf-pro-04",
       "tipo": "opcion",
-      "enunciado": "Alguien abre dos veces el mismo programa. Una de las copias se cierra por un error de memoria. La otra se cierra también, porque las dos ejecutan las mismas instrucciones.",
+      "enunciado": "En una computadora hay dos copias abiertas del mismo lector de PDF. Una se cierra por un error de memoria. La otra se cierra también, porque las dos ejecutan las mismas instrucciones.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -699,14 +699,14 @@
     {
       "id": "vf-dia-03",
       "tipo": "opcion",
-      "enunciado": "En Bash, alguien escribe `./datos.sh && ./sitio.sh` para montar una máquina, y `datos.sh` sale con 1. Bash corre `sitio.sh` igual.",
+      "enunciado": "En Bash, alguien escribe `mkdir copia && cp notas.txt copia/` en una carpeta donde `copia` ya existe. `cp` copia el archivo igual.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "`&&` corre el segundo solo si el primero salió con 0. Con `;`, en cambio, correría igual, sobre algo que quedó sin hacer. Clase 15."
+      "explicacion": "`mkdir` sin `-p` falla si la carpeta ya existe y sale con 1. `&&` corre el segundo solo si el primero salió con 0. Con `;`, en cambio, la copia se haría. Clase 15."
     },
     {
       "id": "vf-dia-04",

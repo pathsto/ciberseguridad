@@ -1,5 +1,5 @@
 ---
-original: 0fcf9d239980
+original: 0f6abf0ae1ba
 ---
 
 # Computer Architecture and Operating Systems assessment
@@ -20,7 +20,7 @@ Four pieces to check on your own what you learned in the stage's sixteen classes
 It covers classes 1 to 16. It does not replace what the path requires to pass the stage:
 
 - **The three planned challenges.** A challenge is a problem without steps or hints, which shows whether you have mastered a unit. None have been published yet.
-- **The project**, a server set up with scripts, which two peers review.
+- **The project**, a server set up with scripts, reviewed by two peers and by whoever maintains the path.
 - **The live practice and the oral without help**, with another person. In the practice, diagnosing and repairing a system that does not work, on a virtual machine without a connection. In the oral, solving part of a challenge chosen at random with a new instance, explaining a decision, predicting the effect of a change and checking it, and answering questions from two previous stages.
 
 **“Passed for you” and passing the stage are two different things.** The first is the rule on this page: you mark it yourself, with evidence, and it can be met today. The second is decided by the path, with the challenges, the project, the live practice and the oral. Since the challenges have not been published, nobody can pass the stage yet.

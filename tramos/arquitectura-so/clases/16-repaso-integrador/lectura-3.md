@@ -2,7 +2,7 @@
 
 ## Qué se publica
 
-El proyecto del tramo es tu servidor: los scripts que lo montan, la hoja con el orden y un **informe de verificación** que dice qué evidencia hay de cada resultado. Va a un repositorio, una carpeta con historia que otras personas pueden leer, y lo revisan dos pares que ya aprobaron el tramo.
+El proyecto del tramo es tu servidor: los scripts que lo montan, la hoja con el orden y un **informe de verificación** que dice qué evidencia hay de cada resultado. Va a un repositorio, una carpeta con historia que otras personas pueden leer, y lo revisan dos pares que ya aprobaron el tramo y quien mantiene el camino.
 
 Un par no estuvo en tu máquina. Solo puede creer lo que puede comprobar. Por eso, cada fila del informe tiene cuatro datos:
 

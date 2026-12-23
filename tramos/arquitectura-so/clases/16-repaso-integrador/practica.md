@@ -349,7 +349,7 @@ Apenas termines, sin volver a mirar, escribí en cinco líneas lo que dijiste. S
 
 Ahora sí, abrí `rotura.txt` (en papel, la solución) y compará el número con la causa que diste. Si te quedaron dos casillas sin marcar o la causa era otra, borrá la carpeta y el número con `rm -r /tmp/oral` y `rm -f rotura.txt`, armá otra instancia **otro día** y repetí.
 
-**Esto es un ensayo.** No reemplaza la evaluación, donde otra persona repregunta sobre algo que no preparaste, ni a los dos pares que revisan el proyecto. Una lista propia puede marcar de más. Lo que te dice es si estás para pedir el oral.
+**Esto es un ensayo.** No reemplaza la evaluación, donde otra persona repregunta sobre algo que no preparaste, ni a quienes revisan el proyecto: dos pares y quien mantiene el camino. Una lista propia puede marcar de más. Lo que te dice es si estás para pedir el oral.
 
 **Para aprobar el tramo también cuentan los desafíos.** Un desafío es un problema sin pasos ni pistas, que muestra si dominás una unidad. El plan prevé tres, además del proyecto, de la práctica en vivo y del oral, que toma parte de uno de esos desafíos. No hay ninguno publicado: hoy nadie puede aprobar todavía el tramo. El ensayo y el proyecto los podés preparar igual.
 

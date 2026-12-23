@@ -1,5 +1,5 @@
 {
-  "original": "b3887cd7a9c2",
+  "original": "0158d4dcc531",
   "preguntas": {
     "vf-cpu-01": {
       "enunciado": "In the Little Man Computer, the accumulator holds 9 and mailbox 30 contains 004. ADD 30 runs, and the accumulator ends up at 13.",
@@ -101,13 +101,13 @@
       "explicacion": "There are two tables. The guest's leads to an address the guest believes is physical, and the hypervisor's leads from there to real memory. Class 3."
     },
     "vf-vir-04": {
-      "enunciado": "On an x86-64 computer with Linux, VirtualBox runs a Windows that is also x86-64. A program in that Windows does calculations without anyone translating each instruction, because they belong to the same CPU.",
+      "enunciado": "In a VirtualBox virtual machine, someone saves `foto.png` on the virtual disk. No new file with that name appears in the host's folders.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Ordinary instructions run directly on the real CPU. Privileged operations, such as touching a disk, are the ones that jump to the hypervisor. Translation is needed when the guest is for another architecture. Class 3."
+      "explicacion": "The guest's disk is a file on the host, and whatever is saved on it stays inside. The host sees that one large file, not the ones the guest has on its disk. Class 3."
     },
     "vf-vir-05": {
       "enunciado": "A machine with Ubuntu runs Docker Engine, with its factory settings, and a container with openSUSE files. Inside, `uname -r` shows the same kernel version as outside.",
@@ -173,7 +173,7 @@
       "explicacion": "`S` means sleeping while waiting for something: a key, a request, a timer. It is what most processes do most of the time. Class 4."
     },
     "vf-pro-04": {
-      "enunciado": "Someone opens the same program twice. One of the copies closes because of a memory error. The other closes too, because both run the same instructions.",
+      "enunciado": "A computer has two copies of the same PDF reader open. One closes because of a memory error. The other closes too, because both run the same instructions.",
       "opciones": [
         "True",
         "False",
@@ -524,13 +524,13 @@
       "explicacion": "The new machine has nothing that is not on the sheet or in the scripts. If something is missing, someone did it on the first one and did not write it down. Class 15."
     },
     "vf-dia-03": {
-      "enunciado": "In Bash, someone writes `./datos.sh && ./sitio.sh` to set up a machine, and `datos.sh` exits with 1. Bash runs `sitio.sh` anyway.",
+      "enunciado": "In Bash, someone writes `mkdir copia && cp notas.txt copia/` in a folder where `copia` already exists. `cp` copies the file anyway.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "`&&` runs the second one only if the first exited with 0. With `;`, by contrast, it would run anyway, on top of something left undone. Class 15."
+      "explicacion": "`mkdir` without `-p` fails if the folder already exists and exits with 1. `&&` runs the second one only if the first exited with 0. With `;`, by contrast, the copy would be made. Class 15."
     },
     "vf-dia-04": {
       "enunciado": "Two Debian servers, installed separately, have different `/etc/machine-id` values. When comparing the two machines, that difference is what you would expect even if the setup was done right.",
