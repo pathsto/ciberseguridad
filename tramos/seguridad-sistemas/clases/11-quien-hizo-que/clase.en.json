@@ -1,0 +1,97 @@
+{
+  "original": "1f08a7c4bfdd",
+  "titulo": "Who did what: the system logs",
+  "saber_antes": [
+    "Use a Linux virtual machine of your own with the terminal and with `sudo`, as in Computer architecture and operating systems. It can also be done with saved logs.",
+    "Read a system call, such as `openat`, and tell whether it worked or failed, as in class 7 of that stage.",
+    "Explain why each person needs their own account and only the permissions for their task, as in class 14 of Introduction to security."
+  ],
+  "entender": [
+    "How to know which account an action started from when what ran already belonged to root.",
+    "Which part of a log was put there by the system and which was written by whoever sent the message.",
+    "What a log doesn’t prove, even if nobody touched it."
+  ],
+  "construir": {
+    "que": "A timeline of six facts of your own, from the sign-in to the change in a file, with the source of each one and what it doesn’t prove.",
+    "comprobar": "Write down the source and the number of each fact and run `check.sh`, which looks for them in your logs. One of the six opened the file and didn’t change it: if you wrote it down as the change, you still have to cross the log with the last modification."
+  },
+  "objetivos": [
+    "Follow an action from the start of the session to the change in a file, with the auid and the session number.",
+    "Write an audit rule for a file and find what it records.",
+    "Tell apart, in a journal message, the fields the system adds from the ones the writer chooses.",
+    "Say what each record doesn’t prove and which other source would be needed.",
+    "Read a successful and a failed Windows logon with the same criterion."
+  ],
+  "bibliografia": {
+    "journal-campos-man": {
+      "para_que": "In English. “TRUSTED JOURNAL FIELDS” is the first reading of the practice: which fields the journal adds and how to recognise them."
+    },
+    "auditctl-man": {
+      "para_que": "In English. What the auid is, what `perm` looks at and the option that locks the auid. It’s the second reading of the practice."
+    },
+    "ausearch-man": {
+      "para_que": "In English. How to search by label, by type and by session, and what `-i` does."
+    },
+    "pam-loginuid-man": {
+      "para_que": "In English, one page. Where the auid is written and why that module doesn’t belong in `sudo` or `su`."
+    },
+    "journalctl-man": {
+      "para_que": "In English. The options `-b`, `-t` and `-o`, and how to search by a field."
+    },
+    "anssi-linux": {
+      "para_que": "In English, §7.2.3. That anyone can ask the log to record a message, and what auditd is added for."
+    },
+    "nist-registros": {
+      "para_que": "In English, §§2.3.1 and 2.3.2. Clocks that don’t agree and how a log is protected. It’s from 2006."
+    },
+    "owasp-registros": {
+      "para_que": "In English. “Data to exclude” and “Protection”: what must not end up in a log and who can read it."
+    },
+    "windows-4624": {
+      "para_que": "In English. The fields of a successful logon on Windows and the table of logon types."
+    },
+    "windows-4625": {
+      "para_que": "In English. The fields of a failed logon and, at the end, what each code means."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Root changed it (10 min)",
+      "texto": "Fictional case. A bell foundry writes down in a file what it cast and with which mould. The file belongs to root, the account that can do everything. One morning there’s a line nobody recognises, and the system says root wrote it. There are three people on the machine, each with their own account, and all three can ask for root permission with `sudo`. The log also has a message from `sudo` that names Bruno, who says they touched nothing. Answer without looking anything up: which fact would you need to know which account the change was made from? What would you look at before believing the message that names Bruno? If you found the account, what would you still not know? Also write down which test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (6 min)"
+    },
+    "lectura": {
+      "titulo": "The account that stays on record"
+    },
+    "chequeo-1": {
+      "titulo": "Whose session it was (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Anyone can write a line"
+    },
+    "chequeo-2": {
+      "titulo": "Who sent the message (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What a log doesn’t prove"
+    },
+    "chequeo-3": {
+      "titulo": "How far it reaches (5 min)"
+    },
+    "practica": {
+      "titulo": "Reconstructing a change"
+    },
+    "error": {
+      "titulo": "The sheet for reading the logs (20 min)",
+      "pista": "For each statement ask yourself what the system recorded and what the writer is adding."
+    },
+    "final": {
+      "titulo": "New cases (20 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "original": "e8aab463fc81",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a puppet theatre, a rule watches `funciones.txt` with `perm=wa`. This event appears: `syscall=fchmodat success=yes auid=iris uid=root ses=8 comm=chmod key=funciones`. What happened to the file?",
+      "opciones": [
+        "It was opened for writing, and it isn’t known whether anyone got to change its content",
+        "Its permissions were changed from a session of the account `iris`",
+        "Nothing: the rule is for writes and `chmod` doesn’t write"
+      ],
+      "explicacion": "Its permissions were changed. In `perm=wa`, the `a` stands for attributes: permissions, owner account and other data about the file. There was no `openat` here, so the first option’s doubt doesn’t apply: the call that succeeded is the one that changes permissions. This event didn’t touch the content. What is missing is which permissions it ended up with: look with `ls -l`, or at the event’s arguments."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. The gate’s log says Abril left at 18:02:10. The server’s log, on another machine, says that at 18:01:40 a session of their account was opened from the desk inside. Nobody compared the clocks. What can be concluded?",
+      "opciones": [
+        "That they opened the session and left half a minute later",
+        "That someone used their account when they were already gone",
+        "The two facts can’t be put in order yet"
+      ],
+      "explicacion": "They can’t be put in order. There are two clocks and it isn’t known how far apart they are: with one minute of difference the order flips. The first option reads the times as if they came from the same clock. The second may be true, and today nothing shows it. The next step is to look at the time on both machines at once, and whether anything adjusted the clocks since that day."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. `apuntes.txt` has permissions `-rw-r--r--` and belongs to root. An event says `syscall=openat success=no exit=EACCES auid=dario uid=dario`, with `O_WRONLY`. What does it show?",
+      "opciones": [
+        "That the account `dario` tried to open it for writing and couldn’t",
+        "That Darío changed the file before the permission was closed",
+        "That a `sudo` rule for Darío is missing"
+      ],
+      "explicacion": "A rejected attempt. `EACCES` is “permission denied” and matches `r--` for the other accounts. This event changed nothing: `success=no`. The second option invents a change that isn’t recorded. The third jumps to the solution: that someone can’t doesn’t mean they should be able to. It isn’t known whether it was on purpose either: a program may have opened it that way on its own."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. `journalctl -t sshd-session` shows `Accepted password for celina from 192.0.2.8 port 40112 ssh2`. The card says `_COMM=logger _UID=1003 _AUDIT_LOGINUID=1003`. Celina is account 1001. What should be done with that line in the timeline?",
+      "opciones": [
+        "Write it down as a message from account 1003, not as a sign-in",
+        "Delete it: it’s false and adds nothing",
+        "Write it down as a sign-in by Celina, with the address to be reviewed later"
+      ],
+      "explicacion": "Write it down as what it is: a message sent by a process of account 1003 with the text of someone else’s sign-in. `-t` searched by the name the message claims to have. Deleting it would lose a fact that matters: someone, from that account, wrote it. The third option trusts the text. To know whether Celina signed in, look for what the SSH server really sent, and audit’s `LOGIN` record."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An agent sorts the inventory of a stained-glass workshop. It signs in over SSH with Nadia’s account and uses `sudo` to change a watched file. The log shows `auid=nadia uid=root` on every change, including the ones Nadia made. What would you change so that the log tells them apart, which permission would you give it and how would you check it?",
+      "respuesta_modelo": "An account of its own for the agent, `agente`, with its own way of signing in and without Nadia’s key. A `sudo` rule for that command only, or better, a permission on that file without going through root. To check it: make a change with each account and see `auid=agente` on one and `auid=nadia` on the other; and a request the agent shouldn’t be able to make, which fails. It isn’t proven who asked the agent for each task.",
+      "explicacion": "The auid tells accounts apart. If the agent signs in with Nadia’s, no filter separates them afterwards. Searching by `comm` or by the time may give hints, but it depends on neither of them changing the way they work. An account of its own fixes the log and also allows least privilege, from Introduction to security: the agent gets only its task. Check that your answer has both tests, the one that separates the two and the one that fails."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. The sheet `reservas.txt` of a mountain hut is watched. It was last modified at 06:30:02. There are three events: 06:29:10, `auid=oscar`, `success=yes`; 06:30:02, `auid=unset`, `ppid=1`, `success=yes`; 06:41:00, `auid=lidia`, `success=yes`. All three opened it to add. Which session or service made the last modification?",
+      "opciones": [
+        "Lidia’s session: it’s the last event",
+        "The 06:30:02 service",
+        "Oscar’s session: it’s the first person who appears"
+      ],
+      "explicacion": "The service. Its time matches the last modification. Lidia’s event is later: it opened the file and didn’t change it. Oscar’s is earlier: it may have changed it, and the last modification no longer says so. Choosing a person because the service has no auid is looking for a name where there isn’t one. The question that follows is who configured that service."
+    }
+  }
+}

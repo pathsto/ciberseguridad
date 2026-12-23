@@ -39,7 +39,7 @@ set -x
 journalctl -b --no-pager -t sshd-session
 journalctl -b --no-pager -t sudo
 journalctl -b --no-pager _COMM=sudo
-journalctl -b --no-pager -t sudo -o json-pretty --output-fields=MESSAGE,SYSLOG_IDENTIFIER,_COMM,_EXE,_UID,_PID,_AUDIT_LOGINUID,_AUDIT_SESSION,_TRANSPORT
+journalctl -b --no-pager -t sudo _UID="$(id -u maia)" -n 3 -o json-pretty --output-fields=MESSAGE,SYSLOG_IDENTIFIER,_COMM,_EXE,_UID,_AUDIT_LOGINUID,_PID
 ausearch -i -k aleaciones
 ausearch -i --start boot -m USER_LOGIN,LOGIN,USER_CMD
 stat -c '%y  %s bytes' $P

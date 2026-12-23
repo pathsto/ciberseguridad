@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una sala de títeres, una regla vigila `funciones.txt` con `perm=wa`. Aparece este evento: `syscall=fchmodat success=yes auid=iris uid=root ses=8 comm=chmod key=funciones`. ¿Qué pasó con el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se abrió para escribir, y no se sabe si alguien llegó a cambiar su contenido",
+        "Se cambiaron sus permisos desde una sesión de la cuenta `iris`",
+        "Nada: la regla es para escrituras y `chmod` no escribe"
+      ],
+      "correcta": 1,
+      "explicacion": "Se cambiaron sus permisos. En `perm=wa`, la `a` es de atributos: permisos, cuenta dueña y otros datos del archivo. Acá no hubo `openat`, así que la duda de la primera opción no corresponde: la llamada que tuvo éxito es la que cambia permisos. El contenido no lo tocó este evento. Falta saber qué permisos quedaron: se miran con `ls -l`, o en los argumentos del evento."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El registro del portón dice que Abril salió a las 18:02:10. El del servidor, otro equipo, dice que a las 18:01:40 se abrió una sesión de su cuenta desde el escritorio de adentro. Nadie comparó los relojes. ¿Qué se puede concluir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que abrió la sesión y salió medio minuto después",
+        "Que alguien usó su cuenta cuando ya no estaba",
+        "Todavía no se puede ordenar los dos hechos"
+      ],
+      "correcta": 2,
+      "explicacion": "No se pueden ordenar. Son dos relojes y no se sabe cuánto difieren: con un minuto de diferencia el orden se da vuelta. La primera opción lee las horas como si salieran del mismo reloj. La segunda puede ser cierta, y hoy no hay nada que la muestre. El paso siguiente es mirar la hora de los dos equipos al mismo tiempo, y si algo ajustó los relojes desde ese día."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. `apuntes.txt` tiene permisos `-rw-r--r--` y es de root. Un evento dice `syscall=openat success=no exit=EACCES auid=dario uid=dario`, con `O_WRONLY`. ¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la cuenta `dario` quiso abrirlo para escribir y no pudo",
+        "Que Darío cambió el archivo antes de que se cerrara el permiso",
+        "Que falta una regla de `sudo` para Darío"
+      ],
+      "correcta": 0,
+      "explicacion": "Un intento rechazado. `EACCES` es «permiso denegado» y coincide con `r--` para las demás cuentas. Este evento no cambió nada: `success=no`. La segunda opción inventa un cambio que no está anotado. La tercera salta a la solución: que alguien no pueda no quiere decir que tenga que poder. Tampoco se sabe si fue a propósito: un programa pudo abrirlo así por su cuenta."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En `journalctl -t sshd-session` aparece `Accepted password for celina from 192.0.2.8 port 40112 ssh2`. La ficha dice `_COMM=logger _UID=1003 _AUDIT_LOGINUID=1003`. Celina es la cuenta 1001. ¿Qué conviene hacer con ese renglón en la línea de tiempo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anotarlo como un mensaje de la cuenta 1003, no como un ingreso",
+        "Borrarlo: es falso y no aporta nada",
+        "Anotarlo como ingreso de Celina, con la dirección para revisar después"
+      ],
+      "correcta": 0,
+      "explicacion": "Se anota como lo que es: un mensaje que mandó un proceso de la cuenta 1003 con el texto de un ingreso ajeno. `-t` buscó por el nombre que el mensaje dice tener. Borrarlo perdería un hecho que importa: alguien, desde esa cuenta, lo escribió. La tercera opción confía en el texto. Para saber si Celina entró hay que buscar lo que mandó de verdad el servidor SSH, y el registro `LOGIN` de audit."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente ordena el inventario de un taller de vitrales. Entra por SSH con la cuenta de Nadia y usa `sudo` para cambiar un archivo vigilado. El registro muestra `auid=nadia uid=root` en todos los cambios, también en los que hizo ella. ¿Qué cambiarías para que el registro los distinga, qué permiso le darías y cómo lo comprobarías?",
+      "respuesta_modelo": "Una cuenta propia para el agente, `agente`, con su propia forma de entrar y sin la clave de Nadia. Una regla de `sudo` solo para ese comando, o mejor un permiso sobre ese archivo sin pasar por root. Para comprobarlo: hacer un cambio con cada cuenta y ver `auid=agente` en uno y `auid=nadia` en el otro; y un pedido que el agente no tenga que poder hacer, que falle. No queda probado quién le pidió cada tarea al agente.",
+      "explicacion": "El auid distingue cuentas. Si el agente entra con la de Nadia, ningún filtro los separa después. Buscar por `comm` o por la hora puede dar pistas, pero depende de que ninguno de los dos cambie su manera de trabajar. La cuenta propia arregla el registro y también permite el privilegio mínimo de Introducción a la seguridad: el agente recibe solo su tarea. Fijate que tu respuesta tenga las dos pruebas, la que separa a los dos y la que falla."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. La planilla `reservas.txt` de un refugio de montaña está vigilada. Se modificó por última vez a las 06:30:02. Hay tres eventos: 06:29:10, `auid=oscar`, `success=yes`; 06:30:02, `auid=unset`, `ppid=1`, `success=yes`; 06:41:00, `auid=lidia`, `success=yes`. Los tres la abrieron para agregar. ¿Qué sesión o servicio hizo la última modificación?",
+      "tipo": "opcion",
+      "opciones": [
+        "La sesión de Lidia: es el último evento",
+        "El servicio de las 06:30:02",
+        "La sesión de Oscar: es la primera persona que aparece"
+      ],
+      "correcta": 1,
+      "explicacion": "El servicio. Su hora coincide con la última modificación. El evento de Lidia es posterior: abrió el archivo y no lo cambió. El de Oscar es anterior: pudo haberlo cambiado, y la última modificación ya no lo dice. Elegir a una persona porque el servicio no tiene auid es buscar un nombre donde no lo hay. La pregunta que sigue es quién configuró ese servicio."
+    }
+  ]
+}

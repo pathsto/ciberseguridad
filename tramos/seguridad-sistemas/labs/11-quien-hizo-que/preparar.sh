@@ -5,11 +5,11 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 case ${1:-} in '' | muestra) ;; *) echo 'Uso: bash preparar.sh, o bash preparar.sh muestra' >&2; exit 2 ;; esac
-if [[ -e trabajo ]]; then
+if [[ -n $(ls -A trabajo 2> /dev/null) ]]; then
     echo 'Ya existe trabajo/. Para empezar de nuevo, cambiale el nombre a esa carpeta.' >&2
     exit 1
 fi
-mkdir trabajo
+mkdir -p trabajo
 if [[ ${1:-} == muestra ]]; then cp muestra/* trabajo/; fi
 cat > trabajo/linea.txt <<'FIN'
 # Seis hechos. Después del igual va la fuente y el número:

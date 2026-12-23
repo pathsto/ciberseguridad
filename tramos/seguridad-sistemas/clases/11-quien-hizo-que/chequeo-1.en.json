@@ -1,0 +1,32 @@
+{
+  "original": "ca9d5f4a53f5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On a Linux machine, three people each sign in with their own account and all three can use `sudo`. A file owned by root changed at 10:14. Of these facts, recorded by the system at the moment of the change, which brings you closest to who did it?",
+      "opciones": [
+        "The account the process that made the change was running as",
+        "The owner account of the file that changed",
+        "The account the session had been started with"
+      ],
+      "explicacion": "The account the session was started with. It’s the only one of the three that tells the people apart. The process ran as root for anyone who used `sudo`, and that’s the most common mistake: reading the account that runs as if it were whoever asked. The owner account says whose file it is, not who touched it. Even so, the fact names an account: if two people share it, it isn’t enough."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An event on `/etc/hosts` says `auid=unset uid=root ses=unset ppid=1 comm=python3`. What is worth investigating first?",
+      "opciones": [
+        "Who deleted the auid from that event",
+        "Which service did it and who configured it",
+        "Which `sudo` session that `python3` ran in"
+      ],
+      "explicacion": "Which service did it and who configured it. Process 1 created that `python3`: it wasn’t born from a session, so there was no auid to record. The first option takes a normal fact as if it were a sign of deletion. The third looks for a session that never existed: a `sudo` asked for from a session would have kept its auid and its ses."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Tomás signs in over SSH with their account and then types `su - renata`, with Renata’s password. From there they delete a watched file. What does the event say?",
+      "opciones": [
+        "`auid=renata uid=renata`",
+        "`auid=renata uid=tomas`",
+        "`auid=tomas uid=renata`"
+      ],
+      "explicacion": "`auid=tomas uid=renata`. `su` changes the account you act as, and the auid stays as it was at sign-in. The first option assumes `su` opens a new sign-in; `pam_loginuid` doesn’t go there so that this doesn’t happen. The second swaps the two numbers: the uid is the account that acts."
+    }
+  }
+}

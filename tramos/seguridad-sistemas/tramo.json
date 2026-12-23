@@ -89,7 +89,8 @@
     {
       "numero": 11,
       "titulo": "Quién hizo qué: los registros del sistema",
-      "practica": "Qué se aprende: reconstruir una acción desde la sesión hasta el cambio y decir qué no demuestra el registro. Leer «TRUSTED JOURNAL FIELDS» en systemd.journal-fields(7) y auid en auditctl(8), en inglés. Generar hechos propios en la máquina virtual: un ingreso fallido, uno correcto, un sudo y un cambio en un archivo vigilado con una regla de auditd. Buscarlos con journalctl y ausearch, y seguir el auid, que conserva la cuenta que inició la sesión aunque el proceso ya sea de root. Escribir un mensaje que se hace pasar por otro programa y encontrar qué campos no pudo elegir. Decidir, sin hacerla, qué valor tendría una copia guardada fuera de la máquina si quien actuó tenía root. Leer dos eventos de Windows de ejemplo, 4624 y 4625, con el mismo criterio. Resultado: una línea de tiempo con la fuente de cada hecho y lo que falta. Se apoya en la clase 5."
+      "practica": "Qué se aprende: reconstruir una acción desde la sesión hasta el cambio y decir qué no demuestra el registro. Leer «TRUSTED JOURNAL FIELDS» en systemd.journal-fields(7) y auid en auditctl(8), en inglés. Generar hechos propios en la máquina virtual: un ingreso fallido, uno correcto, un sudo y un cambio en un archivo vigilado con una regla de auditd. Buscarlos con journalctl y ausearch, y seguir el auid, que conserva la cuenta que inició la sesión aunque el proceso ya sea de root. Escribir un mensaje que se hace pasar por otro programa y encontrar qué campos no pudo elegir. Decidir, sin hacerla, qué valor tendría una copia guardada fuera de la máquina si quien actuó tenía root. Leer dos eventos de Windows de ejemplo, 4624 y 4625, con el mismo criterio. Resultado: una línea de tiempo con la fuente de cada hecho y lo que falta. Se apoya en la clase 5.",
+      "carpeta": "11-quien-hizo-que"
     },
     {
       "numero": 12,
