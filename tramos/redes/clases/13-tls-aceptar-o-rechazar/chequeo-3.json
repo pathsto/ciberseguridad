@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un programa deja de andar porque el certificado de un servidor venció. Para salir del paso, alguien lo cambia para que siga sin comprobar el certificado. ¿Qué cambió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Poco: la conexión sigue cifrada, y lo único que se ignora es una fecha",
+        "Todo lo que se manda viaja ahora sin cifrar, a la vista de quien mire",
+        "El programa acepta a cualquiera que conteste, y no sabe con quién habla"
+      ],
+      "correcta": 2,
+      "explicacion": "No sabe con quién habla. Al dejar de comprobar no se ignora solo la fecha: se ignoran también el nombre y la autoridad, y con ellos la prueba de quién está del otro lado. La primera opción es la frase que más se repite, y su mitad cierta la vuelve peligrosa: sigue cifrada, pero para quien haya contestado. La segunda exagera para el otro lado: el cifrado sigue. Lo que hay que hacer es renovar el certificado."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Veinte cajas de un supermercado entran bien al servidor de precios. Una sola lo rechaza: dice que el certificado todavía no empezó a valer. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La fecha y la hora de esa caja",
+        "La fecha de inicio del certificado",
+        "La lista de autoridades de esa caja"
+      ],
+      "correcta": 0,
+      "explicacion": "La fecha y la hora de esa caja. «Todavía no» sale de comparar la fecha de inicio con el reloj del cliente. Si la fecha de inicio estuviera mal, fallarían las veinte. La lista de autoridades cambia de un equipo a otro, y por eso tienta, pero esa falla da otro mensaje. Emitir otro certificado sería tocar lo que anda bien para veinte cajas."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un cliente rechaza un servidor nuevo de tu organización porque no conoce la autoridad. Un compañero descarga de ese mismo servidor el certificado de la autoridad y propone instalarlo en todos los equipos. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Instalarlo: si el servidor lo tiene, es la autoridad que firmó su certificado",
+        "Averiguar por otro camino de quién es esa autoridad antes de decidir",
+        "Instalarlo en un solo equipo: así, si algo sale mal, el daño queda ahí"
+      ],
+      "correcta": 1,
+      "explicacion": "Averiguar de quién es, por un camino que no dependa del servidor en duda. Un impostor también mandaría el certificado de su autoridad, y coincidiría perfectamente. Que sea la que firmó no dice que haya que confiar en ella. Probar en un solo equipo achica el daño, pero ese equipo pasaría a aceptar cualquier nombre que esa autoridad firme. Si es la de tu organización, quien la administra puede darte el certificado."
+    }
+  ]
+}

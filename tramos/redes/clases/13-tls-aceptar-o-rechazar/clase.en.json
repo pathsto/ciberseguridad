@@ -1,0 +1,107 @@
+{
+  "original": "ebe5f7efd25e",
+  "titulo": "TLS: why a client accepts or rejects a server",
+  "objetivos": [
+    "Locate which TLS 1.3 handshake messages are encrypted and say what someone watching the network can read.",
+    "Read a certificate and predict whether a client accepts it, with its three checks: authority, date and name.",
+    "Find the cause of a rejection and correct it where it is, without turning verification off.",
+    "Check from a client which certificate a server presents, and tell it apart from the one on disk."
+  ],
+  "saber_antes": [
+    "Make a request with `curl` and read its exit code with `$?`, as in classes 11 and 13 of Computer architecture and operating systems.",
+    "Tell a failure of the name, of the connection and of the response apart, as in class 12 of this stage.",
+    "Read a Bash script before running it and run a short Python program. You don’t need to know cryptography or to have done Introduction to security: the bare minimum of TLS is in the first reading."
+  ],
+  "entender": [
+    "Why the same server can be accepted by one client and rejected by another.",
+    "Why turning verification off leaves the connection encrypted and fixes nothing."
+  ],
+  "construir": {
+    "que": "A table of five certificates with the decision the client will make, checked against your own servers on `127.0.0.1`, and each rejection fixed at its cause. Without Linux, the same from the saved output.",
+    "comprobar": "Write the table before connecting. At the end, all five servers have to be accepted by the same client as at the start, with no new options or added authorities. If you renewed a certificate and the client still says it expired, or if you wrote down a single failure for `doble`, there’s a mistake: look for what the server is presenting and which check went unexamined."
+  },
+  "bibliografia": {
+    "tls-rfc": {
+      "para_que": "In English. §2, with its figure: which handshake messages are encrypted and which aren’t. It’s the reading for part 1 of the practice."
+    },
+    "identidad-tls-rfc": {
+      "para_que": "In English. §§6.1.1, 6.2 and 6.3: which name the client compares with and what a wildcard covers."
+    },
+    "x509-rfc": {
+      "para_que": "In English. §4.1.2.5 for the two dates and §6.1.3 for what’s checked on each certificate in the chain."
+    },
+    "sni-rfc": {
+      "para_que": "In English. §3: why the client says the name it’s looking for in its first message."
+    },
+    "ech-rfc": {
+      "para_que": "In English. §1: what ECH hides and what stays in view."
+    },
+    "python-ssl-es": {
+      "para_que": "In Spanish, with parts in English. `create_default_context`, the verification errors and the section on verifying certificates: what the lab’s client checks."
+    },
+    "python-ssl-en": {
+      "para_que": "The same page, complete and in English."
+    },
+    "curl-certificados": {
+      "para_que": "In English. What `curl` checks on its own and how to give it an authority of your own with `--cacert`."
+    },
+    "man-verificacion-tls": {
+      "para_que": "In English. “Trust Anchors” and “Certification Path Building”: how the chain up to a known authority is built."
+    },
+    "man-req": {
+      "para_que": "In English. The options `autoridad.sh` uses to create the authority and `emitir.sh` to build the signing request."
+    },
+    "man-ca": {
+      "para_que": "In English. The options `emitir.sh` signs with, including the ones that set the two dates."
+    },
+    "nombres-de-prueba-rfc": {
+      "para_que": "In English. §6.2 reserves the names ending in `.test`, which the whole practice uses."
+    },
+    "cnp3-tls": {
+      "para_que": "In English. “The TLS handshake”: the exchange before TLS 1.3, to compare with what you saw with `--tls12`."
+    },
+    "man-s-client": {
+      "para_que": "In English. A TLS client for diagnosis. Watch out: without `-verify_return_error` it carries on even if the certificate isn’t valid."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The tablet on the dock (10 min)",
+      "texto": "Fictional case. At a rowing club, a tablet shows which boats are free. It asks `https://reservas.remo.test` for them over the wifi that all the members use. Since Monday it hasn’t shown anything: the program says that the server’s certificate has expired. Whoever maintains it suggests a line that makes it ignore problems with the certificate: “the connection is still encrypted anyway.” Someone else has already copied a new certificate to the server, and the tablet is just the same. What’s lost with that line, if anything? Why might it still be failing with the new certificate already copied? And when everything works, what can a member who looks at the wifi’s packets see? Answer without looking anything up and explain why. Also write down which test would change your mind. Keep your answer: you’ll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "What TLS protects and what stays in view (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What can be read from outside (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Three checks (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Accept or reject? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Fixing the cause (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What to change and where (6 min)"
+    },
+    "practica": {
+      "titulo": "Predict a rejection and fix its cause (175 min)"
+    },
+    "error": {
+      "titulo": "The guide for the next person in charge (18 min)",
+      "pista": "For each statement, ask yourself who knows it: whoever is watching the network, the client, the running server or the file on disk. Then look at whether that data is enough for the conclusion."
+    },
+    "final": {
+      "titulo": "New cases (27 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

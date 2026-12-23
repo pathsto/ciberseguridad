@@ -1,5 +1,5 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "ecbcde493dc5",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -147,11 +147,39 @@
     },
     "tls-rfc": {
       "titulo": "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3",
-      "por_que": "Class 13. Read: §2, without its subsections. The diagram marks which messages are encrypted and which are not, and when the certificate is presented. Replaces RFC 8446 since July 2026. Link only."
+      "por_que": "Class 13. Read: §2, without its subsections, §4.5.1 up to the order of the chain, the start of §4.5.2 and appendices C.2, E.4 and F.3. The diagram marks which messages are encrypted and which are not, and when the certificate is presented. Replaces RFC 8446 since July 2026. Link only."
     },
     "identidad-tls-rfc": {
       "titulo": "RFC 9525: Service Identity in TLS",
-      "por_que": "Class 13. Read: §§6.1.1, 6.1.2 and 6.3, and the start of §6.2. States how the client compares the name it asked for with those in the certificate and what a wildcard covers. Link only."
+      "por_que": "Class 13. Read: the end of §2, §§6.1.1, 6.1.2 and 6.3, and §6.2. States how the client compares the name it asked for with those in the certificate and what a wildcard covers. Link only."
+    },
+    "x509-rfc": {
+      "titulo": "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+      "por_que": "Class 13. Read: §4.1.2.5, the start of §6 and §6.1.3 up to the name checks. Defines a certificate’s two dates and what is checked on each one in the chain, including revocation, which the class mentions and does not practise. Link only."
+    },
+    "sni-rfc": {
+      "titulo": "RFC 6066: Transport Layer Security (TLS) Extensions: Extension Definitions",
+      "por_que": "Class 13. Read: §3. Explains why the client states the server’s name in its first message, and that an IP address does not go there. Link only."
+    },
+    "ech-rfc": {
+      "titulo": "RFC 9849: TLS Encrypted Client Hello",
+      "por_que": "Class 13. Read: §1. States that the requested name is the most sensitive thing TLS 1.3 leaves in view, how it is encrypted and where it can still be seen: DNS and the server’s address. Link only."
+    },
+    "python-ssl-es": {
+      "titulo": "ssl — TLS/SSL wrapper for socket objects (documentación en español)",
+      "por_que": "Class 13. Read: `create_default_context`, `SSLCertVerificationError`, `CERT_NONE`, `check_hostname` and the section on verifying certificates. States what the lab’s client checks and what happens if nothing is checked. Part of it is still in English."
+    },
+    "python-ssl-en": {
+      "titulo": "ssl — TLS/SSL wrapper for socket objects",
+      "por_que": "Class 13. Read: the same parts as in the Spanish edition, in the Python 3.12 documentation."
+    },
+    "man-ca": {
+      "titulo": "openssl-ca(1)",
+      "por_que": "Class 13. Read: -startdate, -enddate, -days and -selfsign. These are the options the script signs with, including the expired certificate, and they exist in OpenSSL 3.0 too."
+    },
+    "curl-certificados": {
+      "titulo": "SSL CA Certificates",
+      "por_que": "Class 13. Read: from “Verification” to “Modify the CA store”. States what curl checks on its own, how to give it an authority of your own and why skipping verification is not advisable. Link only."
     },
     "nat-rfc": {
       "titulo": "RFC 3022: Traditional IP Network Address Translator (Traditional NAT)",
@@ -259,7 +287,7 @@
     },
     "man-req": {
       "titulo": "openssl-req(1)",
-      "por_que": "Class 13. Read: -x509, -CA, -CAkey, -addext, -days, -not_before and -not_after. Lets you read the script that creates the test authority and its certificates, including the expired one."
+      "por_que": "Class 13. Read: -x509, -newkey, -noenc, -days, -not_before and -not_after. Lets you read the script that creates the test authority and builds the signing request. The last two are not in OpenSSL 3.0: that is why the expired certificate is signed with openssl-ca."
     },
     "debian-ipv6-es": {
       "titulo": "The Debian Administrator’s Handbook, §10.6, “IPv6” (Debian 11 edition, in Spanish)",

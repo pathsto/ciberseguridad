@@ -129,6 +129,11 @@ cerrar
 abrir
 pedir 0 'ACEPTADO' 4 reservas.remo.test
 pedir 0 'ACEPTADO' 4 turnos.remo.test
+echo '-- lectura 3: un certificado que todavía no empezó'
+bash emitir.sh doble reservas.remo.test club 20900101000000Z 20910101000000Z
+cerrar
+abrir
+pedir 1 'error 9' 4 reservas.remo.test
 cerrar
 
 echo '== avisos'

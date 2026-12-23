@@ -403,7 +403,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9846.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: §2, sin sus subsecciones. El diagrama marca qué mensajes van cifrados y cuáles no, y en qué momento se presenta el certificado. Reemplaza al RFC 8446 desde julio de 2026. Solo enlace.",
+      "por_que": "Clase 13. Leído: §2, sin sus subsecciones, §4.5.1 hasta el orden de la cadena, el comienzo del §4.5.2 y los apéndices C.2, E.4 y F.3. El diagrama marca qué mensajes van cifrados y cuáles no, y en qué momento se presenta el certificado. Reemplaza al RFC 8446 desde julio de 2026. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -414,7 +414,84 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9525.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: §§6.1.1, 6.1.2 y 6.3, y el comienzo del §6.2. Dice cómo compara el cliente el nombre que pidió con los del certificado y qué cubre un comodín. Solo enlace.",
+      "por_que": "Clase 13. Leído: el final del §2, los §§6.1.1, 6.1.2 y 6.3, y el §6.2. Dice cómo compara el cliente el nombre que pidió con los del certificado y qué cubre un comodín. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "x509-rfc",
+      "titulo": "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+      "autor": "D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley y W. Polk",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: §4.1.2.5, el comienzo del §6 y el §6.1.3 hasta la comprobación de nombres. Define las dos fechas de un certificado y lo que se comprueba en cada uno de la cadena, también la revocación, que la clase nombra y no practica. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sni-rfc",
+      "titulo": "RFC 6066: Transport Layer Security (TLS) Extensions: Extension Definitions",
+      "autor": "D. Eastlake 3rd",
+      "url": "https://www.rfc-editor.org/rfc/rfc6066.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: §3. Explica para qué dice el cliente el nombre del servidor en su primer mensaje, y que ahí no va una dirección IP. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ech-rfc",
+      "titulo": "RFC 9849: TLS Encrypted Client Hello",
+      "autor": "E. Rescorla, K. Oku, N. Sullivan y C. A. Wood",
+      "url": "https://www.rfc-editor.org/rfc/rfc9849.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: §1. Dice que el nombre pedido es lo más delicado que TLS 1.3 deja a la vista, cómo se lo cifra y por dónde puede verse igual: el DNS y la dirección del servidor. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-ssl-es",
+      "titulo": "ssl — TLS/SSL wrapper for socket objects (documentación en español)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/ssl.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 13. Leído: `create_default_context`, `SSLCertVerificationError`, `CERT_NONE`, `check_hostname` y «Verificación de certificados». Dice qué comprueba el cliente del laboratorio y qué pasa si no se comprueba. Una parte sigue en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-ssl-en",
+      "titulo": "ssl — TLS/SSL wrapper for socket objects",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/ssl.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: las mismas partes que en la edición en español, en la documentación de Python 3.12.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-ca",
+      "titulo": "openssl-ca(1)",
+      "autor": "The OpenSSL Project",
+      "url": "https://docs.openssl.org/3.5/man1/openssl-ca/",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: -startdate, -enddate, -days y -selfsign. Son las opciones con las que el script firma, también el certificado vencido, y existen igual en OpenSSL 3.0.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "curl-certificados",
+      "titulo": "SSL CA Certificates",
+      "autor": "Daniel Stenberg y colaboradores",
+      "url": "https://curl.se/docs/sslcerts.html",
+      "licencia": "curl (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: desde «Verification» hasta «Modify the CA store». Dice qué comprueba curl por su cuenta, cómo darle una autoridad propia y por qué no conviene saltear la verificación. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -711,7 +788,7 @@
       "url": "https://docs.openssl.org/3.5/man1/openssl-req/",
       "licencia": "Apache-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: -x509, -CA, -CAkey, -addext, -days, -not_before y -not_after. Permite leer el script que crea la autoridad de prueba y sus certificados, también el vencido.",
+      "por_que": "Clase 13. Leído: -x509, -newkey, -noenc, -days, -not_before y -not_after. Permite leer el script que crea la autoridad de prueba y arma el pedido de firma. Las dos últimas no están en OpenSSL 3.0: por eso el certificado vencido se firma con openssl-ca.",
       "tipo": "documento",
       "revisado": null
     },
