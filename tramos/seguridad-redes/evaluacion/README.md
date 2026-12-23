@@ -113,7 +113,7 @@ El número más bajo vale cuando las que no sabés están juntas en la menor can
 
 Todas se enlazan y se explican con palabras propias; no se copió texto de ninguna.
 
-**De los casos.** Las redes, las reglas y los registros son propios. Armamos las redes de la primera parte con `nft`, `tcpdump`, WireGuard y Suricata 7.0.10, y comprobamos qué pasa, qué se captura y qué alerta sale en cada ronda. El script de avisos, el cambio de archivo de la medianoche, los contadores de las reglas y los incidentes no se corrieron: son inventados, y sus cuentas se revisaron a mano. Cómo se comportan las herramientas sale de:
+**De los casos.** Las redes, las reglas y los registros son propios. Armamos las redes de la primera parte con `nft`, `tcpdump`, WireGuard y Suricata 7.0.10, y comprobamos qué pasa, qué se captura y qué alerta sale en cada ronda. En el caso B no se corrió la salida de `proxy` hacia `modelo.test`. El script de avisos, el cambio de archivo de la medianoche, los contadores de las reglas y los incidentes no se corrieron: son inventados, y sus cuentas se revisaron a mano. Cómo se comportan las herramientas sale de:
 
 - Que una regla que acepta o descarta termina la revisión, y la política para lo que ninguna decide: [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html).
 - `-c`, la expresión del final y qué cuentan los paquetes perdidos: [tcpdump(1)](https://www.tcpdump.org/manpages/tcpdump.1.html). Que `ip` elige los de IPv4: [pcap-filter(7)](https://www.tcpdump.org/manpages/pcap-filter.7.html).

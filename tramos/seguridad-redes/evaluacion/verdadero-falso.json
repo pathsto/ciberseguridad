@@ -423,14 +423,14 @@
     {
       "id": "vf-dns-04",
       "tipo": "opcion",
-      "enunciado": "El servidor de DNS de una red buscó afuera 90 nombres largos, y ninguno existía. Como no existen, lo que llevaban escrito no salió de la red.",
+      "enunciado": "`10.43.1.16` preguntó una sola vez por `horarios.test`, y la respuesta se puede reutilizar durante una hora. Entonces en esa hora se conectó una sola vez con el sitio.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. La pregunta llegó al servidor del dominio con el nombre completo. Que conteste que no existe no la trae de vuelta. Clase 9."
+      "explicacion": "Falso. Con la respuesta guardada pudo conectarse muchas veces, o ninguna, sin volver a preguntar. Las conexiones se cuentan en los flujos. Clase 9."
     },
     {
       "id": "vf-dns-05",

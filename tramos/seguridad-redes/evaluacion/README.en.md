@@ -1,5 +1,5 @@
 ---
-original: 80ca89e0de1c
+original: 685c18b85ba2
 ---
 
 # Network security and monitoring assessment
@@ -117,7 +117,7 @@ The lowest number applies when the ones you do not know are gathered in as few c
 
 All of them are linked and explained in our own words; no text was copied from any.
 
-**For the cases.** The networks, the rules and the records are our own. We built the networks of the first part with `nft`, `tcpdump`, WireGuard and Suricata 7.0.10, and checked what gets through, what is captured and which alert goes out in each round. The notice script, the midnight file change, the rule counters and the incidents were not run: they are made up, and their calculations were checked by hand. How the tools behave comes from:
+**For the cases.** The networks, the rules and the records are our own. We built the networks of the first part with `nft`, `tcpdump`, WireGuard and Suricata 7.0.10, and checked what gets through, what is captured and which alert goes out in each round. In case B, the connection from `proxy` to `modelo.test` was not run. The notice script, the midnight file change, the rule counters and the incidents were not run: they are made up, and their calculations were checked by hand. How the tools behave comes from:
 
 - That a rule that accepts or discards ends the evaluation, and the policy for whatever none decides: [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html).
 - `-c`, the expression at the end and what the dropped packets count: [tcpdump(1)](https://www.tcpdump.org/manpages/tcpdump.1.html). That `ip` chooses the IPv4 ones: [pcap-filter(7)](https://www.tcpdump.org/manpages/pcap-filter.7.html).
