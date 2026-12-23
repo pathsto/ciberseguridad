@@ -1,5 +1,5 @@
 {
-  "original": "544429ac4ebc",
+  "original": "3a156606ada0",
   "recursos": {
     "nist-criptografia": {
       "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
@@ -59,7 +59,7 @@
     },
     "cryptography-aead": {
       "titulo": "cryptography: Authenticated encryption",
-      "por_que": "Classes 5, 6 and 13. Partly read: the examples and warnings for ChaCha20Poly1305 and AESGCM. It shows encrypt and decrypt with associated data and the InvalidTag exception. The class has to pin the library version. Link only."
+      "por_que": "Classes 5, 6 and 13. Partly read: the examples and warnings for ChaCha20Poly1305 and AESGCM. It shows encrypt and decrypt with associated data and the InvalidTag exception. Version 48.0.1 or later works; it is the last one with an installer for Intel Macs. Install it with `python -m pip install --only-binary=:all: \"cryptography>=48.0.1\"`, which picks the right one for each machine. Link only."
     },
     "contrasenas-owasp": {
       "titulo": "Password Storage Cheat Sheet",
@@ -75,11 +75,11 @@
     },
     "python-hashlib-es": {
       "titulo": "hashlib: Secure hashes and message digests (Spanish edition)",
-      "por_que": "Classes 3 and 7. Partly read: the table of contents and the scrypt function, which lets you do class 7 without installing anything. This is the Spanish edition, which sometimes translates hash as “cifrado” (encryption), a different thing. Link only."
+      "por_que": "Classes 3 and 7. Partly read: the table of contents and the scrypt function, which lets you do class 7 without installing anything. This is the Spanish edition, which sometimes translates hash as “cifrado” (encryption), a different thing. With the OWASP values, scrypt needs maxmem=256*1024*1024; without it, it fails because of the memory limit. The /usr/bin/python3 in macOS does not include this function. Link only."
     },
     "python-hashlib-en": {
       "titulo": "hashlib: Secure hashes and message digests",
-      "por_que": "Classes 3 and 7. The same page in English, without that translation problem. Partly read: the note on collisions and scrypt. Link only."
+      "por_que": "Classes 3 and 7. The same page in English, without that translation problem. Partly read: the note on collisions and scrypt. With the OWASP values, scrypt needs maxmem=256*1024*1024; without it, it fails because of the memory limit. The /usr/bin/python3 in macOS does not include this function. Link only."
     },
     "hkdf-rfc": {
       "titulo": "RFC 5869: HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
@@ -87,7 +87,7 @@
     },
     "claves-nist": {
       "titulo": "SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General",
-      "por_que": "Classes 8 and 13. Read: the start of §5.2 (one key, one use), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it)."
+      "por_que": "Classes 8 and 13. Read: the start of §5.2 (one key, one use), the start of §5.3.4 (the public key may go on verifying after the private one has stopped signing), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it)."
     },
     "dh-wiki-es": {
       "titulo": "Diffie–Hellman key exchange (Spanish edition)",
@@ -111,7 +111,7 @@
     },
     "cryptography-mlkem": {
       "titulo": "cryptography: ML-KEM key encapsulation",
-      "por_que": "Class 9. Read: “Encapsulation & Decapsulation”. It has the example for agreeing on a secret. Published versions include it from version 48. It was not run: test it when writing the class. Link only."
+      "por_que": "Class 9. Read: “Encapsulation & Decapsulation”. It has the example for agreeing on a secret. Published versions include it from version 48. Link only."
     },
     "hpke-rfc": {
       "titulo": "RFC 9180: Hybrid Public Key Encryption",
@@ -119,11 +119,11 @@
     },
     "cryptography-hpke": {
       "titulo": "cryptography: HPKE (Hybrid Public Key Encryption)",
-      "por_que": "Class 10. Partly read: the example and the lists of supported keys. It shows encryption with a hybrid ML-KEM-768 and X25519 key and the info field. It was not run. Link only."
+      "por_que": "Class 10. Partly read: the example and the lists of supported keys. It shows encryption with a hybrid ML-KEM-768 and X25519 key and the info field. The hybrid key has no method for exporting it: its two parts are stored with private_bytes_raw() and it is put back together. Link only."
     },
     "cryptography-mldsa": {
       "titulo": "cryptography: ML-DSA signing",
-      "por_que": "Class 11. Partly read: “Context-based Signing & Verification”. It shows how to tie a signature to a use. It was not run with this library; the same behavior was checked with OpenSSL. Link only."
+      "por_que": "Class 11. Partly read: “Context-based Signing & Verification”. It shows how to tie a signature to a use. The same behavior was checked with OpenSSL. Link only."
     },
     "evidencia-agentes-owasp": {
       "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
@@ -155,19 +155,23 @@
     },
     "transicion-nist": {
       "titulo": "IR 8547: Transition to Post-Quantum Cryptography Standards",
-      "por_que": "Class 14. Read: the definitions of “deprecated” and “disallowed”, and tables 2 and 4 with their text. It dates from October 2026: under NIST standards, quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. NIST later announced a more aggressive timeline."
+      "por_que": "Class 14. Read: the definitions of “deprecated” and “disallowed”, and tables 2 and 4 with their text. It dates from October 2026: under NIST standards, quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. NIST later announced that it will publish a more aggressive timeline."
     },
     "comunicado-nist": {
       "titulo": "NIST Statement on Implications of Recent Research on Cryptographic Security",
-      "por_que": "Class 14. Read in full: dated December 3, 2026. It asks for a faster move to post-quantum cryptography and announces new deadlines. It does not say that any curve is broken. Check it again before publishing."
+      "por_que": "Class 14. Read in full: dated December 3, 2026. It asks for a faster move to post-quantum cryptography and announces that it will soon publish more aggressive deadlines, without giving dates. It does not say that any curve is broken. Check it again before publishing."
     },
     "aviso-nsa": {
       "titulo": "Immediate Actions to Push Toward Post-Quantum (PP-26-4956)",
-      "por_que": "Class 14. Read: the six actions. It asks for an inventory of, among others, EdDSA and curves other than P-384 or P-521, and does not give the reason. It is aimed at United States national security systems. This is a copy published by the American Hospital Association; the original still has to be located."
+      "por_que": "Class 14. Read: the six actions. It asks for an inventory of, among others, EdDSA and curves other than P-384 or P-521, and does not give the reason. It is aimed at United States national security systems. What was read is a copy published by the American Hospital Association: the original, on the Department of Defense site, could not be opened and was not compared."
     },
     "lectura-valsorda": {
       "titulo": "What to Make of the NSA Advisory",
-      "por_que": "Class 14. Read in full. From the NSA advisory it infers that 256-bit curves are broken or weaker than was thought. It is a specialist's interpretation, not a published result: useful for practising that difference. Link only."
+      "por_que": "Class 14. Read in full. From the NSA advisory it infers that 256-bit curves are likely broken or significantly weaker than was thought. It is a specialist's interpretation, not a published result: useful for practising that difference. Link only."
+    },
+    "declaracion-conjunta": {
+      "titulo": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "por_que": "Class 14. Read in full: dated December 5, 2026. It says that the two companies found weaknesses in some of the cryptography that protects the internet, that they are not an immediate threat and that they do not affect NIST's post-quantum standards. It names no algorithm and does not publish the methods: useful for separating what was confirmed, what is inferred and what is not known. Link only."
     },
     "poscuantica-owasp": {
       "titulo": "Post-Quantum Cryptography Cheat Sheet",
@@ -183,7 +187,7 @@
     },
     "wycheproof": {
       "titulo": "Project Wycheproof",
-      "por_que": "Class 15. Read: the README. It has public test cases, including inputs that must be rejected. The aes_gcm_test.json file has cases marked as invalid, ModifiedTag among them; if part of it is copied, its license goes with it."
+      "por_que": "Class 15. Read: the README. It has public test cases, including inputs that must be rejected. The aes_gcm_test.json file has cases marked as invalid, including ModifiedTag, the ones the class uses. Other cases, valid and with short nonces, raise ValueError in the cryptography library and would look like your own mistake. If part of it is copied, its license goes with it."
     },
     "almacenamiento-owasp": {
       "titulo": "Cryptographic Storage Cheat Sheet",

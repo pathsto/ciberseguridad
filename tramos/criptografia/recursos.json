@@ -161,7 +161,7 @@
       "url": "https://cryptography.io/en/stable/hazmat/primitives/aead/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 5, 6 y 13. Leído en parte: los ejemplos y las advertencias de ChaCha20Poly1305 y AESGCM. Muestra encrypt y decrypt con datos asociados y la excepción InvalidTag. La clase tiene que fijar la versión de la biblioteca. Solo enlace.",
+      "por_que": "Clases 5, 6 y 13. Leído en parte: los ejemplos y las advertencias de ChaCha20Poly1305 y AESGCM. Muestra encrypt y decrypt con datos asociados y la excepción InvalidTag. Sirve desde la 48.0.1, la última con instalador para Mac con Intel. Se instala con `python -m pip install --only-binary=:all: \"cryptography>=48.0.1\"`, que elige sola la que corresponde a cada equipo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -205,7 +205,7 @@
       "url": "https://docs.python.org/es/3/library/hashlib.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clases 3 y 7. Leído en parte: el índice y la función scrypt, que permite hacer la clase 7 sin instalar nada. La edición en español traduce a veces hash como «cifrado», que es otra cosa: conviene avisarlo. Solo enlace.",
+      "por_que": "Clases 3 y 7. Leído en parte: el índice y la función scrypt, que permite hacer la clase 7 sin instalar nada. La edición en español traduce a veces hash como «cifrado», que es otra cosa: conviene avisarlo. Con los valores de OWASP, scrypt necesita maxmem=256*1024*1024; sin eso falla por el límite de memoria. El /usr/bin/python3 de macOS no trae esa función. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -216,7 +216,7 @@
       "url": "https://docs.python.org/3/library/hashlib.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 3 y 7. La misma página en inglés, sin ese problema de traducción. Leído en parte: el aviso sobre colisiones y scrypt. Solo enlace.",
+      "por_que": "Clases 3 y 7. La misma página en inglés, sin ese problema de traducción. Leído en parte: el aviso sobre colisiones y scrypt. Con los valores de OWASP, scrypt necesita maxmem=256*1024*1024; sin eso falla por el límite de memoria. El /usr/bin/python3 de macOS no trae esa función. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -238,7 +238,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 8 y 13. Leído: el comienzo del §5.2 (una clave, un uso), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla).",
+      "por_que": "Clases 8 y 13. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla).",
       "tipo": "documento",
       "revisado": null
     },
@@ -304,7 +304,7 @@
       "url": "https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mlkem/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: «Encapsulation & Decapsulation». Trae el ejemplo para acordar un secreto. Las versiones publicadas lo incluyen desde la 48. No se corrió: hay que probarlo al escribir la clase. Solo enlace.",
+      "por_que": "Clase 9. Leído: «Encapsulation & Decapsulation». Trae el ejemplo para acordar un secreto. Las versiones publicadas lo incluyen desde la 48. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -326,7 +326,7 @@
       "url": "https://cryptography.io/en/stable/hazmat/primitives/hpke/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 10. Leído en parte: el ejemplo y las listas de claves admitidas. Muestra el cifrado con una clave híbrida ML-KEM-768 y X25519 y el campo info. No se corrió. Solo enlace.",
+      "por_que": "Clase 10. Leído en parte: el ejemplo y las listas de claves admitidas. Muestra el cifrado con una clave híbrida ML-KEM-768 y X25519 y el campo info. La clave híbrida no tiene un método para exportarla: se guardan sus dos partes con private_bytes_raw() y se vuelve a armar. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -337,7 +337,7 @@
       "url": "https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mldsa/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 11. Leído en parte: «Context-based Signing & Verification». Muestra cómo atar una firma a un uso. Con esta biblioteca no se corrió; el mismo comportamiento se comprobó con OpenSSL. Solo enlace.",
+      "por_que": "Clase 11. Leído en parte: «Context-based Signing & Verification». Muestra cómo atar una firma a un uso. El mismo comportamiento se comprobó con OpenSSL. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -425,7 +425,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 14. Leído: las definiciones de «deprecated» y «disallowed» y las tablas 2 y 4 con su texto. Es de octubre de 2026: desaconseja después de 2030 y prohíbe en sus normas después de 2035 las firmas y los intercambios vulnerables a la computación cuántica. El NIST anunció después un calendario más exigente.",
+      "por_que": "Clase 14. Leído: las definiciones de «deprecated» y «disallowed» y las tablas 2 y 4 con su texto. Es de octubre de 2026: desaconseja después de 2030 y prohíbe en sus normas después de 2035 las firmas y los intercambios vulnerables a la computación cuántica. El NIST anunció después que va a publicar un calendario más exigente.",
       "tipo": "documento",
       "revisado": null
     },
@@ -436,7 +436,7 @@
       "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 14. Leído completo: es del 3 de diciembre de 2026. Pide acelerar el paso a la criptografía poscuántica y anuncia plazos nuevos. No dice que alguna curva esté rota. Hay que volver a mirarlo antes de publicar.",
+      "por_que": "Clase 14. Leído completo: es del 3 de diciembre de 2026. Pide acelerar el paso a la criptografía poscuántica y anuncia que pronto va a publicar plazos más exigentes, sin dar fechas. No dice que alguna curva esté rota. Hay que volver a mirarlo antes de publicar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -447,7 +447,7 @@
       "url": "https://www.aha.org/system/files/media/file/2026/12/national-security-agency-cybersecurity-advisory-immediate-actions-to-push-toward-post-quantum-december-2026.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 14. Leído: las seis acciones. Pide inventariar, entre otros, EdDSA y las curvas que no sean P-384 o P-521, y no explica el motivo. Está dirigido a sistemas de seguridad nacional de Estados Unidos. Es una copia que publica la American Hospital Association; falta ubicar el original.",
+      "por_que": "Clase 14. Leído: las seis acciones. Pide inventariar, entre otros, EdDSA y las curvas que no sean P-384 o P-521, y no explica el motivo. Está dirigido a sistemas de seguridad nacional de Estados Unidos. Lo que se leyó es una copia que publica la American Hospital Association: el original, en el sitio del Departamento de Defensa, no se pudo abrir y no se comparó.",
       "tipo": "documento",
       "revisado": null
     },
@@ -458,7 +458,18 @@
       "url": "https://words.filippo.io/nsa-advisory/",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 14. Leído completo. Deduce del aviso de la NSA que las curvas de 256 bits están rotas o son más débiles de lo que se creía. Es la interpretación de un especialista, no un resultado publicado: sirve para practicar esa diferencia. Solo enlace.",
+      "por_que": "Clase 14. Leído completo. Deduce del aviso de la NSA que las curvas de 256 bits probablemente estén rotas o sean bastante más débiles de lo que se creía. Es la interpretación de un especialista, no un resultado publicado: sirve para practicar esa diferencia. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "declaracion-conjunta",
+      "titulo": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "autor": "Anthropic y OpenAI",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído completo: es del 5 de diciembre de 2026. Dice que las dos empresas encontraron debilidades en parte de la criptografía que protege internet, que no son una amenaza inmediata y que no afectan a las normas poscuánticas del NIST. No nombra ningún algoritmo ni publica los métodos: sirve para separar qué se confirmó, qué se deduce y qué no se sabe. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -502,7 +513,7 @@
       "url": "https://github.com/C2SP/wycheproof",
       "licencia": "Apache-2.0",
       "idioma": "en",
-      "por_que": "Clase 15. Leído: el README. Son casos de prueba públicos, también con entradas que se tienen que rechazar. El archivo aes_gcm_test.json trae casos marcados como inválidos, entre ellos ModifiedTag; si se copia una parte, va con su licencia.",
+      "por_que": "Clase 15. Leído: el README. Son casos de prueba públicos, también con entradas que se tienen que rechazar. El archivo aes_gcm_test.json trae casos marcados como inválidos, entre ellos ModifiedTag, que son los que usa la clase. Otros casos, válidos y con nonces cortos, dan ValueError en la biblioteca cryptography y parecerían un error propio. Si se copia una parte, va con su licencia.",
       "tipo": "documento",
       "revisado": null
     },
