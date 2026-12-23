@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un laboratorio manda resultados con AES-GCM. El texto cifrado es el resultado, y los datos asociados son `sala=4`, que viaja al lado. Un cadete, sin la clave, lleva el mensaje. ¿Qué puede hacer sin que se note?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leer la sala",
+        "Cambiar la sala",
+        "Leer el resultado"
+      ],
+      "correcta": 0,
+      "explicacion": "Leer la sala, y para eso va sin cifrar: el cadete tiene que saber a dónde ir. Si la cambia, los bytes que use la sala al abrir no van a ser los que entraron en el tag, y se rechaza. El resultado está cifrado. El error más común es creer que los datos asociados quedan escondidos porque se pasan a la función de cifrar: se protegen contra cambios, no contra miradas."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un registro se cifró con los datos asociados `lote=20`. Nadie lo tocó, la clave es la correcta y el nonce también. El programa lo abre pasando `None` como datos asociados. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Abre, y avisa que había datos asociados sin comprobar",
+        "Se rechaza, aunque el registro esté intacto",
+        "Abre, porque el texto cifrado y el tag no cambiaron"
+      ],
+      "correcta": 1,
+      "explicacion": "Se rechaza. El tag se calculó con `lote=20`, y el programa lo recalcula sin eso: no coincide. La biblioteca no puede avisar que faltan, porque esos datos no están adentro del texto cifrado: lo único que ve es un tag que no corresponde. Es un error frecuente al agregar datos asociados en un solo lado del programa, y el mensaje es el mismo que ante una alteración."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En el depósito, el programa busca el registro del cofre 8. En ese lugar encuentra uno con la etiqueta `cofre=5`. Usa esa etiqueta como datos asociados, y abre. ¿Qué hay que corregir?",
+      "tipo": "opcion",
+      "opciones": [
+        "La etiqueta, que tendría que ir cifrada junto con el texto",
+        "Nada: si abre con su etiqueta, el registro es el correcto",
+        "El programa, que tendría que abrir con el número que buscaba"
+      ],
+      "correcta": 2,
+      "explicacion": "El programa. La etiqueta es auténtica: ese registro es de verdad el del cofre 5. Pero se buscaba el 8. Abriendo con `cofre=8`, la biblioteca lo rechaza; comparar la etiqueta con el 8 antes de seguir también sirve. Cifrar la etiqueta no arregla nada si nadie la compara. La segunda opción es la trampa: que algo sea auténtico no dice que sea lo que pediste."
+    }
+  ]
+}

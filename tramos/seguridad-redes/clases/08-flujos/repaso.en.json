@@ -1,0 +1,32 @@
+{
+  "original": "88722d36ef9a",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. From `taller` you try to open a TCP connection to `archivo`, on port 8443. The seconds go by and nothing arrives: neither an acceptance nor a rejection. Which explanation is ruled out?",
+      "opciones": [
+        "`archivo` is off or disconnected",
+        "A filter along the way drops the request",
+        "`archivo` rejected the request and you received it"
+      ],
+      "explicacion": "The only one that clashes with what you saw is the rejection having been received. As in class 8 of Data networks, if the host is on and nobody is serving that port, an RST usually comes back and `connect` fails straight away. Getting nothing back, on the other hand, is compatible with a host that’s off and with a filter that drops without notice. Today you’ll see how that difference shows in a log."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An IPv4 packet carries 200 bytes of data in a TCP segment. The TCP header takes up 32 bytes and the IP one, 20. It travels in an Ethernet frame, which adds 14 bytes. How big is the IP packet?",
+      "opciones": [
+        "266 bytes",
+        "252 bytes",
+        "232 bytes"
+      ],
+      "explicacion": "252: 200 + 32 + 20. The IP packet includes its header and everything it carries inside. 266 also adds the 14 from Ethernet, which belong to the outer envelope and change at each hop. 232 is the TCP segment, without the IP header. Today you’ll add up the sizes of IP packets, so it’s worth being clear about where they start and where they end."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. The same computer opens two connections at once to the same web server, on port 443. A reply arrives. Which piece of data tells the system which of the two it belongs to?",
+      "opciones": [
+        "The port the reply goes to, different in each one",
+        "The address it comes from, different in each one",
+        "The port it comes from, different in each one"
+      ],
+      "explicacion": "The destination port of the reply, which is the source port the computer chose. As in classes 7 and 8 of Data networks, the system uses a different one for each connection to the same service. The server’s address and port 443 are the same in both. That port that changes by itself will help you separate packets today, and it can fool you when you count."
+    }
+  }
+}

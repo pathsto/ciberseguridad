@@ -1,0 +1,174 @@
+{
+  "id": "criptografia/07",
+  "titulo": "Contraseñas: guardar lo que no se puede leer",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir y probar una función corta en Python que use un diccionario y un `if`, como en Resolución de problemas y programación.",
+    "Reconocer qué cuentas quedan expuestas cuando se repite una contraseña, como en la clase 5 de Introducción a la seguridad.",
+    "No hace falta haber usado una terminal ni una biblioteca de Python: la práctica da cada comando y lo explica."
+  ],
+  "entender": [
+    "Por qué una contraseña se puede encontrar aunque nadie pueda leerla en la tabla.",
+    "Qué aporta el salt, qué aporta una función lenta y por qué ninguno reemplaza al otro.",
+    "Por qué el costo se guarda en cada registro y se sube solo después de comprobar la contraseña."
+  ],
+  "construir": {
+    "que": "El alta y el ingreso de tres cuentas ficticias en Python, con Argon2id o con scrypt, que suben el costo de un registro viejo sin pedirle nada a la persona. Y una medición de cuántos cálculos por segundo hace tu máquina con una función rápida y con una lenta.",
+    "comprobar": "El valor de control de `medir.py` tiene que coincidir con el que da la clase. Después corré `subir.py` y el verificador. El caso que descubre una versión mal hecha es una contraseña errada en una cuenta con costo viejo: tiene que dar `False` y no cambiar el registro."
+  },
+  "objetivos": [
+    "Explicar por qué el bloqueo de un sitio no frena a quien tiene una copia de la tabla.",
+    "Distinguir qué cambia un salt por cuenta y qué cambia una función lenta, y mostrarlo con dos contraseñas iguales.",
+    "Medir una función rápida y una lenta en tu máquina, calcular cuánto llevaría una lista y decir qué no demuestra ese número.",
+    "Escribir un alta y un ingreso que suban el costo sin pedir a nadie que cambie su contraseña.",
+    "Decidir a quién pedirle que la cambie cuando aparece una copia de la tabla."
+  ],
+  "requiere": [
+    "intro-seguridad/05"
+  ],
+  "minutos": 295,
+  "bibliografia": [
+    {
+      "ref": "contrasenas-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Salting», «Using Work Factors» y «Argon2id» son la lectura de la parte 1. De ahí salen los valores mínimos."
+    },
+    {
+      "ref": "contrasenas-nist",
+      "grupo": "base",
+      "para_que": "En inglés. §3.1.1.2, qué se guarda de cada contraseña y rechazar las más comunes; y el apéndice A, por qué nadie limita los intentos contra una copia."
+    },
+    {
+      "ref": "cryptography-kdf",
+      "grupo": "base",
+      "para_que": "En inglés. «Argon2 Family»: los parámetros de la ruta A y el formato que reúne todo el registro en un texto."
+    },
+    {
+      "ref": "python-hashlib-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes en inglés. `hashlib.scrypt` y `maxmem`, para la ruta B. La edición en inglés es la ficha siguiente."
+    },
+    {
+      "ref": "python-hashlib-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma referencia."
+    },
+    {
+      "ref": "python-secrets-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes en inglés. `token_bytes`, de donde sale cada salt. La edición en inglés es la ficha siguiente."
+    },
+    {
+      "ref": "python-secrets-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma referencia."
+    },
+    {
+      "ref": "python-hmac-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes en inglés. Solo `compare_digest`, para comparar resultados. La edición en inglés es la ficha siguiente."
+    },
+    {
+      "ref": "python-hmac-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma referencia."
+    },
+    {
+      "ref": "argon2-rfc",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §4 da un orden para elegir memoria, pasadas y tiempo. Compará sus dos opciones recomendadas con los mínimos de OWASP y con la memoria de tu máquina."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. En un taller de vitrales, quienes estudian reservan el horno con una aplicación. En lugar de cada contraseña, la aplicación guarda su SHA-256: un resultado de largo fijo del que no se puede volver al texto. Un día alguien se lleva una copia de esa tabla. Quien administra dice: «tranquilos, ahí no se puede leer ninguna contraseña». ¿Qué podría hacer igual quien tiene la copia? ¿Quiénes corren más riesgo? ¿Qué cambiarías en lo que se guarda? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "«Ahí no se puede leer ninguna» (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Quien se lleva la tabla prueba en su casa (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué frena a quien tiene una copia (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Que cada intento cueste (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué dice una medición (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Subir el costo sin avisarle a nadie (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Cuándo se cambia un registro (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/07-contrasenas-guardadas",
+      "verifica": "labs/07-contrasenas-guardadas/check.sh",
+      "titulo": "Tres cuentas para reservar el horno (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué dato usa y quién lo tiene. Después buscá una persona, una máquina o un momento en que no se cumpla.",
+      "titulo": "Notas para quien siga (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

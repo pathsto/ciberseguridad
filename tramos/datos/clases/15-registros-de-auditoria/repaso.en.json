@@ -1,0 +1,32 @@
+{
+  "original": "556857e74ad6",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a Linux server, the file `entradas.txt` belongs to the account `nora`, who writes down what time each person arrives. So that nobody touches what is already written, Nora removes the write permission from the file, for herself too. Who can write to it again?",
+      "opciones": [
+        "Nobody: with no write permission for any account, the file is closed for good",
+        "Nora, who is the owner and can give herself the permission back, and root, who doesn’t even need it",
+        "Only root, because Nora lost the write permission and with it the one to change the permissions"
+      ],
+      "explicacion": "Nora and root. As in class 9 of Architecture, the owner of a file can change its permissions even without having write permission, and root isn’t subject to them. Taking a permission away from yourself prevents an accident; it doesn’t stop anyone who can give it back to themselves. The third option confuses writing the file with changing its permissions, which are two different things. Today you’ll see the same thing with the tables of a database and their owner."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a plant nursery, an employee says she didn’t lower the price of the rose bushes. The system shows the new price and nothing else. Looking at the case with STRIDE, which problem should be noted, without deciding whether she’s telling the truth?",
+      "opciones": [
+        "Tampering: someone changed a piece of data, so you have to find out who is lying",
+        "Information disclosure: anyone who opens the system sees the new price",
+        "Repudiation: there is nothing to show who made the change, whoever it was"
+      ],
+      "explicacion": "Repudiation. In class 11 of Introduction you saw that it doesn’t mean lying: whoever denies it may be right, and the problem is that nobody can show it. The first option takes for granted that the change wasn’t allowed, and the case doesn’t say so. A price the staff can see isn’t a leak either. What is missing is a log of who changed what, and knowing who can delete it. That is what this class is about."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. You have two tables from a vegetable garden: `antes` (before), a copy of the beds made on Monday, and `hoy` (today), the current table. Both use the same `id`. You want the list of beds that were there on Monday and aren’t there today. Which query gives it?",
+      "opciones": [
+        "`FROM antes AS a LEFT JOIN hoy AS h ON a.id = h.id WHERE h.id IS NULL`",
+        "`FROM hoy AS h LEFT JOIN antes AS a ON a.id = h.id WHERE a.id IS NULL`",
+        "`FROM antes AS a JOIN hoy AS h ON a.id = h.id WHERE h.id IS NULL`"
+      ],
+      "explicacion": "The one that starts from the copy. As in class 4 of this stage, a LEFT JOIN keeps the first table whole and leaves `NULL` where it found no match: those are the ones no longer there. The second answers another question, which ones were added. The third returns nothing, because an INNER JOIN leaves no unmatched rows. The query says which beds are missing, not who removed them or when: comparing two snapshots doesn’t tell what happened in between."
+    }
+  }
+}

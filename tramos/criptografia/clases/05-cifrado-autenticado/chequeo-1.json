@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una veterinaria guarda cifrado el peso de cada animal en una carpeta compartida. La clave la tiene solo ella. Otra persona puede escribir en la carpeta, pero no tiene la clave. ¿Qué puede lograr esa persona con los pesos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada que sirva: sin la clave, cualquier cambio deja un texto que no se entiende",
+        "Nada que pase inadvertido: al descifrar, el programa avisa si algo cambió",
+        "Quizás cambiarlos sin que se note: depende de qué manera de cifrar se usó"
+      ],
+      "correcta": 2,
+      "explicacion": "Quizás cambiarlos: depende de cómo se cifró. Con AES-CTR, un bit dado vuelta en el texto cifrado aparece dado vuelta en el mismo lugar del texto, y el programa no avisa nada. Hay otras maneras de cifrar que sí lo detectan, y son las de la próxima lectura. La primera opción es el error más común: supone que, si no se puede leer, tampoco se puede cambiar. La segunda le atribuye a todo cifrado algo que solo algunos hacen. Si elegiste una de esas antes de leer, está bien: para eso era la pregunta."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un club guarda `cupos=05` cifrado con AES-CTR. Los últimos cuatro bits del 5 son `0101`. Alguien da vuelta, en ese byte del texto cifrado, el bit que vale 4. ¿Qué aparece al descifrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "`cupos=09`",
+        "`cupos=01`",
+        "Un carácter que no es un dígito"
+      ],
+      "correcta": 1,
+      "explicacion": "`cupos=01`. El bit que vale 4 estaba en 1 y pasa a 0: `0101` queda `0001`. El error más probable es sumar 4 y elegir 09. Dar vuelta un bit suma cuando estaba en 0 y resta cuando estaba en 1. Un carácter que no es un dígito puede aparecer con otro bit: con el que vale 8, `0101` pasa a `1101`, que es 13, y ese byte es el signo `=`."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Alguien sabe en qué lugar del texto cifrado con AES-CTR está el monto de una multa, pero no sabe cuánto dice ni tiene la clave. Da vuelta un bit ahí. ¿Qué consiguió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar el monto, sin poder elegir cuál queda",
+        "Averiguar qué dígito había en ese lugar",
+        "Arruinar todo lo que sigue después de ese lugar"
+      ],
+      "correcta": 0,
+      "explicacion": "Cambió el monto a ciegas. Para elegir en qué se convierte tendría que saber qué dígito había. No averiguó nada, porque no ve el resultado de descifrar. Y en CTR el resto queda intacto: cada byte se combina con el suyo, así que un cambio no se extiende a los demás. Que no pueda elegir no lo vuelve inofensivo: la multa ya dice otra cosa y nadie recibió un aviso."
+    }
+  ]
+}

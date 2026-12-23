@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Desde una computadora se intenta abrir una conexión TCP con un servidor. No vuelve nada y, a los pocos segundos, el programa dice que se agotó la espera. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que en ese puerto del servidor no escucha ningún programa",
+        "Que el servidor recibió el pedido y decidió no aceptarlo",
+        "Que no llegó ninguna respuesta, y puede haber varias causas"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no llegó ninguna respuesta. Pudo descartarla un filtro, perderse el pedido o la vuelta, o estar apagado el servidor. La primera opción es lo que sugiere un rechazo: como en la clase 8 de Redes de datos, si el equipo recibe el pedido y nadie escucha, lo normal es que conteste con un RST. La segunda da por seguro que el pedido llegó, y nada lo muestra. Hoy vas a leer una lista de intentos con los tres finales: abierto, rechazado y en silencio."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un router une dos redes, `10.5.1.0/24` y `10.5.2.0/24`. La computadora `10.5.1.20` le manda un archivo a la impresora `10.5.1.30`. ¿Qué hace el router con esos paquetes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los reenvía: todo lo que va de un equipo a otro pasa por él",
+        "Nada: están en la misma red y la entrega no pasa por él",
+        "Los revisa con sus reglas y después los entrega"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. Como en la clase 3 de Redes de datos, la computadora ve que la impresora está en su propia red, pregunta su dirección física por ARP y le manda la trama directamente. El switch la entrega. La primera y la tercera opción ponen al router en un camino donde no está, y ese es el error más común al pensar en reglas: lo que no pasa por el router, el router no lo puede frenar. Hoy esa idea decide qué conviene hacer con un servicio que sobra."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un agente de IA arma cada mañana un resumen con las planillas de una carpeta. Hoy entra con una cuenta que puede leer, cambiar y borrar todo el servidor. ¿Qué cambio aplica el privilegio mínimo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una cuenta que pueda leer esa carpeta y nada más",
+        "La misma cuenta, con un registro de todo lo que hace",
+        "La misma cuenta, con una orden escrita de no borrar nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Una cuenta que solo lea esa carpeta. Como en la clase 14 de Introducción a la seguridad, el permiso se ajusta a la tarea: el resumen necesita leer. El registro ayuda a saber qué pasó, pero no impide nada. La orden escrita depende de que el agente la cumpla, y un texto metido en una planilla puede pedirle otra cosa. Para ajustar un permiso hay que saber quién usa qué: esa lista es lo que vas a armar hoy."
+    }
+  ]
+}

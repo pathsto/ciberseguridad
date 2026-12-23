@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un hostel usa un solo switch, con una VLAN para huéspedes y otra para la administración. Entre las dos hay un router que descarta todo. ¿Hace falta comprar otro switch para que queden en redes distintas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: dos equipos en el mismo switch están siempre en la misma red",
+        "No: una trama de una VLAN no sale por los puertos de la otra",
+        "No: el switch lee las reglas del router antes de pasar cada trama"
+      ],
+      "correcta": 1,
+      "explicacion": "No hace falta. La VLAN divide el switch: lo que entra por un puerto de huéspedes sale solo por puertos de huéspedes. La primera opción confunde el aparato con la red. La tercera acierta la respuesta y falla en el motivo: el switch no conoce las reglas del router. Separa por el número de VLAN, y el router decide lo que cruza de una a otra."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Al servidor de sueldos de una editorial le llega un pedido desde la subred de la oficina. Alguien propone aceptarlo sin pedir usuario «porque viene de adentro». ¿Qué dice de ese pedido el lugar de donde viene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo hizo alguien de la oficina con permiso para ver sueldos",
+        "Que es confiable, si el router separa bien la oficina de internet",
+        "Que salió de una dirección de esa subred, y no quién lo hizo"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo eso. El §2.1 de la guía del NIST lo dice con todas las letras: el lugar en la red, por sí solo, no da confianza. En esa subred puede haber un equipo tomado, o alguien de la oficina que no tiene por qué ver sueldos. La segunda opción es la más tentadora: separar bien de internet baja la probabilidad de que haya alguien ajeno, y no dice quién hizo este pedido. El servidor tiene que preguntar quién es y qué puede hacer."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un polideportivo tiene dos pantallas táctiles en la misma subred, y no se las puede mudar. Las dos usan el router para llegar a los turnos. Entre ellas no comparten ninguna tarea. ¿Qué medida frena el tráfico de una a la otra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aislar en el switch los puertos de las dos pantallas",
+        "Prohibir en el router las conexiones entre las dos",
+        "Permitir en el router solo las conexiones con los turnos"
+      ],
+      "correcta": 0,
+      "explicacion": "Aislar sus puertos. Un puerto aislado se comunica solo con los que no lo están, así que cada pantalla sigue llegando al router y deja de ver a la otra. Las otras dos son reglas del router. La última es buena para lo que sale de la subred, y no toca lo que va de pantalla a pantalla, que nunca pasa por él. También serviría el firewall de cada pantalla, si lo tiene."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "a864463cc77d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A mountain club sends radio messages encrypted with AES-CTR, which needs a secret key and a number that travels in plain view. Because of a fault, two different messages went out with the same key and the same number. Someone recorded both and knows what the first one said. What can they find out about the second, without the key?",
+      "opciones": [
+        "Nothing: without the key, each encrypted message is still unreadable",
+        "Only that it's different from the first, because the ciphertexts don't match",
+        "What it says, at least as far as the length of the first one goes"
+      ],
+      "explicacion": "What it says, up to the length of the first. With the same key and the same number, the two messages were combined with the same sequence. When the two ciphertexts are combined, the sequence disappears; when the known text is taken out, the other one remains. The first option is the most common one, and it would be true if the number hadn't been repeated: here the key wasn't needed. If you chose it before reading, that's fine: that's what the question was for."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Two digits were encrypted with the same sequence, in four bits. The ciphertexts are `1110` and `1011`. The first digit was 2, `0010`. What was the second?",
+      "opciones": [
+        "7",
+        "5",
+        "9"
+      ],
+      "explicacion": "It was 7. The two ciphertexts combined give `0101`. That combined with `0010` gives `0111`, which is 7. Whoever answers 5 stopped at the first step: `0101` is still the combination of the two texts. Whoever answers 9 combined the second ciphertext with the known digit, and left the sequence inside. It can be checked: the sequence is `1110` with `0010`, that is, `1100`, and `0111` with `1100` gives `1011`."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A watch repair shop encrypts its quotes with AES-GCM. Two different quotes went out with the same key and the same nonce. What changes because of using AES-GCM and not AES-CTR on its own?",
+      "opciones": [
+        "The tag prevents combining the ciphertexts, so both stay secret",
+        "The second is rejected on opening, because that nonce had already been used",
+        "They're exposed just the same, and quotes that open could also be forged"
+      ],
+      "explicacion": "They're exposed just the same, and there's further damage. AES-GCM encrypts with a variant of CTR, so the calculation is the same. Also, with the two ciphertexts it's possible to find out an internal value that allows making tags for that key. The tag is added at the end and hides nothing. And whoever opens them doesn't keep track of nonces: both quotes open fine."
+    }
+  }
+}

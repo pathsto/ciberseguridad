@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un sitio guarda el hash de cada contraseña y bloquea una cuenta después de cinco intentos errados. Alguien consigue una copia de la tabla de cuentas. ¿Cuánto lo frena ese bloqueo mientras busca las contraseñas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: prueba en su propia máquina, contra la copia, y el sitio no se entera",
+        "Bastante: puede probar solo cinco contraseñas por cuenta antes de quedar afuera",
+        "Del todo: con el hash no se puede volver a la contraseña, así que no tiene qué probar"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. El bloqueo es una regla del programa del sitio, y para buscar no hace falta pasar por ahí: se calcula el hash de cada candidata y se compara con la copia. El bloqueo sí sirve contra quien prueba en la página, y por eso la segunda opción suena bien. La tercera parte de algo cierto, que no se puede volver del hash al texto, y saca una conclusión falsa: no hace falta volver, alcanza con probar. Había que mirar dónde ocurre cada intento."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una tabla con un salt distinto por cuenta, los resultados de `nora` y `ciro` son distintos. ¿Qué se sabe de sus contraseñas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que son distintas: la misma contraseña da siempre el mismo resultado",
+        "Que son iguales: si no, el programa no habría necesitado dos salts",
+        "Nada: con salts distintos, los resultados difieren aunque sean iguales"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. En la cuenta entran la contraseña y el salt: si cambia cualquiera de los dos, cambia el resultado. La primera opción vale para una tabla sin salt, y por eso ahí las repetidas saltan a la vista. La segunda inventa un motivo: el salt se genera en cada alta sin mirar las demás. Es lo que se buscaba: que la tabla no cuente nada sobre quién comparte contraseña."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Alguien revisa el programa y dice: «el salt está escrito al lado del resultado; quien se lleve la tabla se lleva también los salts, así que no sirven para nada». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: hay que guardar los salts en otro lado, o cifrados, para que cumplan su función",
+        "Que sirven igual: obligan a repetir cada prueba para cada cuenta y a no traer nada calculado de antes",
+        "Que sirven igual: hacen que cada cálculo tarde más, y con eso la lista entera ya no se puede terminar"
+      ],
+      "correcta": 1,
+      "explicacion": "Sirven igual, porque no dependen de ser secretos. Quien tiene los salts puede probar, pero cada cálculo le vale para una sola cuenta, y lo que traía hecho no le sirve. La primera opción trata al salt como si fuera una clave; el programa lo necesita a mano en cada ingreso. La tercera le atribuye algo que no hace: con SHA-256, un cálculo con salt es igual de rápido. Encarecer cada cálculo es trabajo de otra pieza, la del bloque que sigue."
+    }
+  ]
+}

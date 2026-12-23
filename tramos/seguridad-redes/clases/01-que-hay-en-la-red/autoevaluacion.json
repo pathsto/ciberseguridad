@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un teatro revisa un servidor. Estos son sus renglones de TCP: `127.0.0.53%lo:53`, `[::]:9090`, `[::1]:25` y `127.0.0.1:9000`. ¿Cuál hay que mirar primero, si la pregunta es qué se alcanza desde otro equipo?",
+      "tipo": "opcion",
+      "opciones": [
+        "`127.0.0.53%lo:53`, porque es otra dirección y no `127.0.0.1`",
+        "`[::1]:25`, porque es una dirección IPv6",
+        "`[::]:9090`, porque escucha en todas las direcciones IPv6"
+      ],
+      "correcta": 2,
+      "explicacion": "`[::]:9090`. Es el único que no se queda en la propia máquina. `127.0.0.53` parece distinta, pero todo lo que empieza con `127.` es loopback, y `%lo` nombra esa placa interna. `[::1]` es el loopback de IPv6. Que la oficina use solo IPv4 no lo resuelve: los equipos de la misma red suelen tener también direcciones IPv6, y por ahí se llega."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En la red de una panadería, el plano tiene cinco equipos. La tabla de vecinos del router muestra seis, y el sexto está en `REACHABLE`. En los préstamos de DHCP no figura. ¿Qué conclusión se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hay un equipo sin anotar, y su dirección no salió de los préstamos que se ven",
+        "Que es un error de la tabla: sin un préstamo, un equipo de esa red no puede tener dirección",
+        "Que es el mismo router, que se anota a sí mismo entre sus vecinos"
+      ],
+      "correcta": 0,
+      "explicacion": "Hay un equipo sin anotar. `REACHABLE` quiere decir que hace muy poco se confirmó que estaba ahí. Que no figure en DHCP cuenta algo de cómo tiene su dirección: alguien pudo ponerla a mano. La segunda opción cree que solo se puede estar en la red con un préstamo. La tercera confunde al que mira con los que ve: en su propia tabla el router no está."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una escuela de música, el dueño de tres servicios confirmó quién los usa. El A acepta conexiones de toda la red y lo usa contaduría una vez por año. El B escucha en `127.0.0.1` y no lo usa nadie. El C acepta conexiones de toda la red y no lo usa nadie. ¿En qué orden actuás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Apago A, después C; B queda, porque es local",
+        "Apago C, después B; para A pienso quién tiene que llegar",
+        "Apago B y C juntos; a A lo apago hasta el año que viene"
+      ],
+      "correcta": 1,
+      "explicacion": "C, después B, y A se queda. C sobra y está expuesto: es el que más se gana apagando. B también sobra; al ser local es menos urgente, y no por eso conviene dejarlo. A tiene una tarea. Usarse poco no es sobrar, y lo que sigue es limitar quién llega. La tercera opción es tentadora: apagarlo casi todo el año puede servir si contaduría y el dueño lo acuerdan, pero nadie lo dijo, y no se decide desde un listado."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. A las 9, `ss` en un servidor muestra un programa en `0.0.0.0:5000`. A las 11, desde otro equipo, el intento al 5000 dice `Connection refused`. ¿Qué hacés antes de concluir algo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anoto que `ss` se equivocó: si rechaza, nadie escuchaba",
+        "Repito `ss` y el intento, uno detrás del otro",
+        "Anoto que el servicio es local: por eso rechaza"
+      ],
+      "correcta": 1,
+      "explicacion": "Repito las dos cosas juntas. Entre las 9 y las 11 el programa pudo cerrarse, y entonces las dos observaciones son ciertas. También puede haber un filtro que rechaza en lugar de descartar. La primera opción compara dos momentos distintos como si fueran uno. La tercera contradice lo que se vio: `0.0.0.0` no es local. Si juntas siguen sin coincidir, se busca el filtro."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una radio comunitaria tiene un servidor, `audio`, y una consola, `mesa`, en la misma subred. El plano anota esos dos, con sus MAC. En `audio`, `ss` muestra: `0.0.0.0:22` (sshd), `*:8000` (icecast2), `127.0.0.1:3306` (mariadbd) y `172.20.4.10:2049` (sin programa a la vista). Las tareas, revisadas por un año: la emisión se escucha en el 8000 desde toda la radio; el programa de la grilla usa la base de datos; Uma administra por SSH. En los préstamos de DHCP hay dos: `mesa`, con otra dirección que la del plano y la misma MAC, y uno llamado `mesa-2`, con una MAC que no está anotada. El segundo también está en los vecinos del router. Desde la oficina, que es otra subred, el 2049 no contesta. Alguien escribe: «El 2049 no se alcanza y no tiene programa, así que no es nada. `mesa-2` es la consola de repuesto». Escribí qué se sostiene y qué no, qué anotás en el inventario para el 2049 y para los dos equipos, y qué hacés, en qué orden. Decí qué dato te haría cambiar de idea.",
+      "respuesta_modelo": "No se sostiene ninguna de las dos. El 2049 escucha en una dirección de la red. Que la oficina no reciba respuesta no dice nada de `mesa` ni de otros equipos de la misma subred, que no pasan por el router. Que no haya programa a la vista es un dato que falta. Como el listado sí muestra `sshd` y `mariadbd`, parece corrido con `sudo`; lo confirmo. Si aun así queda vacío, sigue siendo algo que escucha: puede ser una parte del propio sistema, y se busca qué lo abrió. En el inventario va: `audio`, tcp/2049, red, tareas: ninguna anotada, programa: sin averiguar. `mesa` es la consola del plano con otra dirección, por la MAC: corrijo el plano. `mesa-2` es un equipo sin anotar, que muestran los préstamos y los vecinos; el nombre no prueba qué es. Primero averiguo qué es `mesa-2`, preguntando y buscando su boca en el switch, y qué hay en el 2049, preguntándole a quien esté a cargo de `audio`. Si nadie necesita el 2049, anoto cómo volver atrás, lo apago y miro `ss` en `audio`. No toco SSH, la emisión ni la base, que tienen tareas. Cambiaría de idea si alguien muestra el aparato `mesa-2` con esa MAC, o si aparece una tarea que use el 2049.",
+      "explicacion": "La nota junta dos silencios y los toma por respuestas: el del intento desde la oficina y el de la columna vacía. Un error parecido es dar por identificado un equipo por su nombre. Fijate si pusiste el 2049 como `red`, si lo dejaste en el inventario aunque no supieras qué es, y si preguntaste antes de apagar. Si propusiste una regla en el router para el 2049, revisá qué equipos no pasan por él. El 2049 suele ser el puerto de NFS, para compartir carpetas; saberlo ayuda a buscar, y tampoco prueba qué programa hay."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Estás haciendo el inventario de un consultorio, con permiso escrito de su dueña para los equipos del consultorio. La red es del edificio y la comparte con otras oficinas. En los vecinos ves una dirección que no conocés. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Le pruebo los puertos: está en la red donde me dejaron trabajar",
+        "Pregunto de quién es, sin probarla: el permiso no la cubre",
+        "La anoto como intrusa y pido que le corten el acceso"
+      ],
+      "correcta": 1,
+      "explicacion": "Pregunto sin probarla. Como en la clase 4 de Introducción a la seguridad, lo que habilita es una autorización de quien puede darla, y dice sobre qué equipos. La dueña del consultorio no puede autorizar pruebas sobre un equipo de otra oficina. Estar en la misma red no lo cambia. La tercera opción concluye que es una intrusa sin ningún dato, y puede cortarle el trabajo a un vecino."
+    }
+  ]
+}

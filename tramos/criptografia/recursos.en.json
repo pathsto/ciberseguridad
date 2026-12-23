@@ -1,9 +1,37 @@
 {
-  "original": "b9cfcbc08c48",
+  "original": "b1ac996462af",
   "recursos": {
     "nist-criptografia": {
       "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
       "por_que": "Classes 1, 3, 11 and 16. Read: the start of §§3.1 and 4.1, §§4.2 and 4.2.1, the start of §§4.2.2 and 4.2.3, and §4.5. It says which service each mechanism provides and why a hash alone does not protect against someone who changes the data and recomputes it. It dates from 2020: for choosing public-key algorithms, class 14 takes precedence."
+    },
+    "base64-rfc": {
+      "titulo": "RFC 4648: The Base16, Base32, and Base64 Data Encodings",
+      "por_que": "Class 1. Read: §12. It says these encodings hide, for example, a password at a glance but give no confidentiality, and that mixing this up has already caused incidents. Link only."
+    },
+    "kerckhoffs-wiki-es": {
+      "titulo": "Principios de Kerckhoffs",
+      "por_que": "Class 1. Read in full. They are six principles from 1883; the second, that the design should not need to be secret, is the one still in use."
+    },
+    "kerckhoffs-wiki-en": {
+      "titulo": "Kerckhoffs's principle",
+      "por_que": "Class 1. Read: “Origins”, “Explanation of the principle”, “Advantage of secret keys”, “Maintaining security” and “Security through obscurity”. It explains why a key is easier to guard and change than a whole design, and that public analysis finds weaknesses the author did not see."
+    },
+    "python-modulos-es": {
+      "titulo": "6. Módulos (tutorial de Python)",
+      "por_que": "Class 1. Read: the start of §6 and §6.1.2. It explains what a module is, what import does and why a file of your own with a module's name hides it. Link only."
+    },
+    "python-modulos-en": {
+      "titulo": "6. Modules (Python tutorial)",
+      "por_que": "Class 1. The English edition of the same page. Read: §6.1.2; the start was read in Spanish. Link only."
+    },
+    "python-base64-es": {
+      "titulo": "base64: Base16, Base32, Base64, Base85 Data Encodings",
+      "por_que": "Class 1. Read: the introduction, b64encode, b64decode and “Security Considerations”. They are the two functions in the practice. Link only."
+    },
+    "python-base64-en": {
+      "titulo": "base64: Base16, Base32, Base64, Base85 Data Encodings",
+      "por_que": "Class 1. The English edition. Read: the introduction, b64encode, b64decode and “Security Considerations”. Link only."
     },
     "azar-rfc": {
       "titulo": "RFC 4086: Randomness Requirements for Security",
@@ -17,9 +45,41 @@
       "titulo": "secrets: Generate secure random numbers for managing secrets",
       "por_que": "Class 2. Read: the introduction, “Random numbers” and “Generating tokens”. It says when to use secrets instead of random. Link only."
     },
+    "python-random-es": {
+      "titulo": "random: Generate pseudo-random numbers (Spanish edition)",
+      "por_que": "Class 2. Partly read: the introduction with its warning, seed, getrandbits and “Notes on Reproducibility”. This is the Spanish edition, with some paragraphs in English. It says that random is not for security and what it does with a seed and without one. Link only."
+    },
+    "python-random-en": {
+      "titulo": "random: Generate pseudo-random numbers",
+      "por_que": "Class 2. The same page in English, with the same parts read. It says that random is not for security and what it does with a seed and without one. Link only."
+    },
+    "python-time-es": {
+      "titulo": "time: Time access and conversions (Spanish edition)",
+      "por_que": "Class 2. Read: the time.time() function. This is the Spanish edition, with some paragraphs in English. It says that it gives the seconds since a starting date and that not every system has a precision better than one second. Link only."
+    },
+    "python-time-en": {
+      "titulo": "time: Time access and conversions",
+      "por_que": "Class 2. The same page in English. Read: the time.time() function. Link only."
+    },
+    "recuperacion-nist": {
+      "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
+      "por_que": "Class 2. Read: the start of §3.2.2 (cap on failures), the verifiers in §3.1.3.2, §3.2.12, §§4.2 to 4.2.1.2 (recovering an account) and “entropy” in the glossary. It asks for at least six digits, a cap on failures and an expiry. It binds United States federal agencies; for everyone else it is a reference. Link only."
+    },
+    "recuperacion-owasp": {
+      "titulo": "Forgot Password Cheat Sheet",
+      "por_que": "Class 2. Read: from the introduction to “PINs”. It asks for secure randomness, enough length, single use and an expiry, without giving a number of bits. It separates the link from the code typed with the user name."
+    },
+    "sesiones-owasp": {
+      "titulo": "Session Management Cheat Sheet",
+      "por_que": "Class 2. Read: “Session ID Entropy”, “Session ID Length” and “Server-Side Session Token Storage”. It is about sessions, not account recovery: the class adopts its minimum of 128 bits for a token stored on the server, and says so. In another section it asks for at least 64 bits for a session identifier."
+    },
+    "uuid-rfc": {
+      "titulo": "RFC 9562: Universally Unique IDentifiers (UUIDs)",
+      "por_que": "Class 2, to go deeper. Read: §§5.4, 5.7 and 6.9, and §8. It shows how many of a UUID's 128 bits can be filled at random, and says it must not be used as a permission that is valid just by holding it. Link only."
+    },
     "md5-rfc": {
       "titulo": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
-      "por_que": "Classes 3 and 14. Read: the start of §2 and §2.1. It separates two uses of the same algorithm: MD5 is unacceptable where collisions matter, while for HMAC-MD5 the change was not urgent. It dates from 2011. Link only."
+      "por_que": "Classes 3 and 14. Read: the start of §2, §2.1 and §2.2. It separates two uses of the same algorithm: MD5 is unacceptable where collisions matter, while for HMAC-MD5 the change was not urgent. It dates from 2011. Link only."
     },
     "cumpleanos-wiki-es": {
       "titulo": "Ataque de cumpleaños",
@@ -61,9 +121,17 @@
       "titulo": "cryptography: Authenticated encryption",
       "por_que": "Classes 5, 6 and 13. Partly read: the examples and warnings for ChaCha20Poly1305 and AESGCM. It shows encrypt and decrypt with associated data and the InvalidTag exception. Version 48.0.1 or later works; it is the last one with an installer for Intel Macs. Install it with `python -m pip install --only-binary=:all: \"cryptography>=48.0.1\"`, which picks the right one for each machine. Link only."
     },
+    "cryptography-simetrico": {
+      "titulo": "cryptography: Symmetric encryption",
+      "por_que": "Class 5. Read: the introduction, the Cipher example and CTR mode. It says that encrypting this way gives secrecy and not authenticity, and that the CTR nonce is not secret and must not repeat. Link only."
+    },
     "contrasenas-owasp": {
       "titulo": "Password Storage Cheat Sheet",
-      "por_que": "Class 7. Read: from the introduction to “PBKDF2”. It covers the salt, the cost, how to raise it when the person signs in again, and minimum values for Argon2id and scrypt. The values change: check them when writing the class."
+      "por_que": "Classes 7 and 8. Read: from the introduction to “PBKDF2”. It covers the salt, the cost, how to raise it when the person signs in again, and minimum values for Argon2id and scrypt. The values change: the ones in the classes were checked on 23 December 2026. Class 8 uses the Argon2id minimums."
+    },
+    "contrasenas-nist": {
+      "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
+      "por_que": "Class 7. Read: §3.1.1.2 and, in appendix A, the part on length. It asks for each password to be stored with a salt, a function with a cost and the data needed to raise it later, and explains why nobody limits the attempts against a copy."
     },
     "argon2-rfc": {
       "titulo": "RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
@@ -87,7 +155,7 @@
     },
     "claves-nist": {
       "titulo": "SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General",
-      "por_que": "Classes 8 and 13. Read: the start of §5.2 (one key, one use), the start of §5.3.4 (the public key may go on verifying after the private one has stopped signing), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it)."
+      "por_que": "Classes 8 and 13. Read: the start of §5.2 (one key, one use), the start of §5.3.4 (the public key may go on verifying after the private one has stopped signing), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it). For class 8, also: §8.2.4 (deriving keys) and table 4 (128 bits as an acceptable strength)."
     },
     "dh-wiki-es": {
       "titulo": "Diffie–Hellman key exchange (Spanish edition)",
@@ -96,6 +164,10 @@
     "dh-wiki-en": {
       "titulo": "Diffie–Hellman key exchange",
       "por_que": "Class 9. Read: “General overview”, the start of “Cryptographic explanation” and the start of “Security and practical considerations”. It is the English page for the same demonstration."
+    },
+    "logaritmo-discreto-records": {
+      "titulo": "Discrete logarithm records",
+      "por_que": "Class 9. Read: the introduction and the start of “Integers modulo p”. It says that in December 2019 a discrete logarithm was solved with a 240-digit prime. It shows that the “200 or more” asked for by the Spanish page on Diffie–Hellman fell short."
     },
     "huellas-eff-es": {
       "titulo": "Verificación de claves",
@@ -131,11 +203,11 @@
     },
     "entorno-virtual-python-es": {
       "titulo": "venv: Creation of virtual environments (in Spanish)",
-      "por_que": "Class 11. Partly read: the introduction and how to create and activate an environment on each system. The Spanish edition has parts in English. Link only."
+      "por_que": "Classes 5 and 11. Partly read: the introduction and how to create and activate an environment on each system. Most of the Spanish edition is in English. It says what a virtual environment is and that it can be deleted and created again. Link only."
     },
     "entorno-virtual-python-en": {
       "titulo": "venv: Creation of virtual environments",
-      "por_que": "Class 11. The same page in English, complete. Partly read: the introduction and how to create and activate an environment. Link only."
+      "por_que": "Classes 5 and 11. The same page in English, complete. Partly read: the introduction and how to create and activate an environment. Link only."
     },
     "evidencia-agentes-owasp": {
       "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
@@ -143,15 +215,19 @@
     },
     "x509-rfc": {
       "titulo": "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
-      "por_que": "Class 12. Read: the start of §3.3 and of §4.2.1.9. It says which certificates may sign others and how a revocation list works. Data networks 13 uses other sections of the same document. Link only."
+      "por_que": "Class 12. Read: §§3.3 and 4.2.1.9, the keyCertSign and cRLSign uses in §4.2.1.3 and the reasons in §5.3.1. It says which certificates may sign others and how a revocation list works. Data networks 13 uses other sections of the same document. Link only."
     },
     "man-verify": {
       "titulo": "openssl-verify (OpenSSL 3.5)",
-      "por_que": "Class 12. Partly read: the description and the revocation list options. Unlike the client in Data networks 13, it tries to show every fault in the chain. Link only."
+      "por_que": "Class 12. Partly read: the description, -trusted, -untrusted, the revocation list options and “Diagnostics”. Unlike the client in Data networks 13, it tries to show every fault in the chain. Link only."
     },
     "man-verificacion": {
       "titulo": "openssl-verification-options (OpenSSL 3.5)",
-      "por_que": "Class 12. Partly read: -crl_check, -crl_check_all, -partial_chain and -untrusted. It says that -crl_check gives an error if it cannot find a valid list; this was checked. Link only."
+      "por_que": "Class 12. Partly read: how the chain is built, -crl_check, -crl_check_all, -partial_chain, -trusted and -untrusted. It says that -crl_check gives an error if it cannot find a valid list; this was checked. Link only."
+    },
+    "openssl-cambios": {
+      "titulo": "OpenSSL CHANGES",
+      "por_que": "Class 12. Partly read: “Changes between 3.4 and 3.5.0”. It says since when OpenSSL has had ML-DSA and explains why the class uses P-384 for now. Link only."
     },
     "revocar-letsencrypt": {
       "titulo": "Revoking Certificates",
@@ -159,7 +235,7 @@
     },
     "claves-owasp": {
       "titulo": "Key Management Cheat Sheet",
-      "por_que": "Class 13. Read: from “Storage” to “Key Compromise and Recovery”. It explains that changing the master key does not change the data keys, and that a lost encryption key means lost data."
+      "por_que": "Classes 8 and 13. Read: “Key Usage” (one key, one use) and from “Storage” to “Key Compromise and Recovery”. It explains that changing the master key does not change the data keys, and that a lost encryption key means lost data."
     },
     "secretos-owasp": {
       "titulo": "Secrets Management Cheat Sheet",
@@ -167,11 +243,11 @@
     },
     "transicion-nist": {
       "titulo": "IR 8547: Transition to Post-Quantum Cryptography Standards",
-      "por_que": "Class 14. Read: the definitions of “deprecated” and “disallowed”, and tables 2 and 4 with their text. It dates from October 2026: under NIST standards, quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. NIST later announced that it will publish a more aggressive timeline."
+      "por_que": "Classes 12 and 14. Read: the definitions of “deprecated” and “disallowed”, and tables 2 and 4 with their text. It dates from October 2026: under NIST standards, quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. NIST later announced that it will publish a more aggressive timeline."
     },
     "comunicado-nist": {
       "titulo": "NIST Statement on Implications of Recent Research on Cryptographic Security",
-      "por_que": "Class 14. Read in full: dated December 3, 2026. It asks for a faster move to post-quantum cryptography and announces that it will soon publish more aggressive deadlines, without giving dates. It does not say that any curve is broken. Check it again before publishing."
+      "por_que": "Classes 12 and 14. Read in full: dated December 3, 2026. It asks for a faster move to post-quantum cryptography and announces that it will soon publish more aggressive deadlines, without giving dates. It does not say that any curve is broken. Check it again before publishing."
     },
     "aviso-nsa": {
       "titulo": "Immediate Actions to Push Toward Post-Quantum (PP-26-4956)",

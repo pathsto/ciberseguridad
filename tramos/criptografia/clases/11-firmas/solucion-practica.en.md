@@ -1,5 +1,5 @@
 ---
-original: f74fd0bcaadc
+original: dcd85df55fb8
 ---
 # A reference solution
 
@@ -99,7 +99,7 @@ With step 2 three marks are left; with 3, one; with 4, none. Steps 2, 3 and 4 ca
 2. **Wrong.** The approval didn’t change by a single byte, and the signature rightly passed (B). What changed was outside what was signed: the approval says `"archivo": "obertura.pdf"`, a name (A).
 3. **Correct.** The file was replaced after the review and before printing (C, D, E), and the copies have bars that aren’t in what she reviewed (F).
 4. **Wrong.** Its still being in force says that the permission to print “obertura.pdf” hadn’t expired. Renata signed on Tuesday, and the bars appeared on Wednesday.
-5. **Wrong.** It would have stopped this print run, done two days later. It doesn’t solve the problem: a change within that hour would pass just the same.
+5. **Wrong.** It would have stopped this print run, done two days later. It doesn’t solve the problem: four people can write in that folder at any time (D), and a change within that hour would pass just the same.
 
 **The cause:** Renata approved a name, and four other people could change the content behind that name.
 

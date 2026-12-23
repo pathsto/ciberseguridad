@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una radio tiene dos programas que usan `random` sin elegir la semilla. Uno mezcla el orden de las canciones de la noche. El otro hace los códigos que se leen al aire para canjear entradas, uno distinto por ganador. ¿Qué cambiarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los dos: `random` está desaconsejado y conviene sacarlo de todos los programas",
+        "Solo el de los códigos: ahí importa que alguien pueda calcular el que sigue",
+        "Ninguno: sin una semilla elegida, `random` la toma del sistema operativo"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo el de los códigos. Ahí hay alguien que gana algo si calcula el próximo, y varios códigos a la vista para intentarlo. Para eso está `secrets`. En el orden de las canciones no hay nada que proteger, y `random` está hecho para usos así: la primera opción lee una advertencia sobre seguridad como si fuera para todo. La tercera dice algo cierto, y no alcanza: que la semilla no se pueda buscar no convierte a `random` en un generador para secretos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una estación meteorológica cifra sus datos con una clave de 256 bits. La clave se calcula con `random` y la semilla es el número de serie del equipo. La etiqueta muestra que es del modelo que va del 10.000.000 al 10.050.000. ¿Cuántas claves hay que probar, como máximo?",
+      "tipo": "opcion",
+      "opciones": [
+        "2²⁵⁶, porque ese es el tamaño de la clave",
+        "10.050.000, todos los números de serie hasta el último",
+        "50.001, los números de serie de ese modelo"
+      ],
+      "correcta": 2,
+      "explicacion": "50.001: del 10.000.000 al 10.050.000, contando las dos puntas. Una clave se cuenta igual que un token: importa cuántas puede producir ese programa. La primera opción mide el largo. La segunda no usa lo que dice la etiqueta. El RFC 4086 avisa lo mismo de los números de serie: tienen partes que se pueden deducir. La clave tenía que salir de `secrets.token_bytes(32)`."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una empresa entrega un informe sobre sus tokens: analizó un millón, los 16 símbolos aparecen parejos y no hay ninguno repetido. Concluye: «No se pueden adivinar». ¿Qué prueba el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no se ve un defecto. Falta saber de dónde sale el azar y cuánto se pide",
+        "Que no se pueden adivinar, si la muestra es de un millón: con menos no alcanzaría",
+        "Nada: contar símbolos no sirve para encontrar ningún defecto en un generador"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no se ve un defecto. Es útil: si faltara un símbolo o hubiera repetidos, habría un problema. Pero los tokens de `con_semilla`, que se encuentran en un instante, también se ven parejos. La segunda opción cree que el problema es el tamaño de la muestra, y con más tokens la conclusión sigue sin salir. La tercera exagera para el otro lado: un informe así sí puede encontrar fallas; lo que no puede es descartarlas. Hay que leer el código."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un comedor manda un código de 8 caracteres para cambiar el turno. Cada carácter sale de `secrets`, entre 32 símbolos. Se escribe junto con el número de documento, hay un tope de 10 fallos por documento, vence en 15 minutos y sirve una vez. Proponen tres cambios. ¿Cuál obliga a rehacer el código?",
+      "tipo": "opcion",
+      "opciones": [
+        "Subir el tope de 10 fallos a 50, porque hay gente que se equivoca al escribir",
+        "Mandar solo el código dentro de un enlace, sin el documento, para que nadie tenga que escribirlo",
+        "Escribirlo en dos grupos de 4 caracteres, con un guion fijo en el medio"
+      ],
+      "correcta": 1,
+      "explicacion": "El enlace. El código tiene 8 × 5 = 40 bits. Escrito junto con el documento, y con tope, alcanza de sobra. En un enlace que trae solo el código ya no hay documento al que contarle los fallos, y ahí la regla pide 128 bits. Subir el tope a 50 agrega riesgo y sigue debajo de los 100 que usamos: 50 intentos sobre más de un billón de valores. El guion es fijo: no suma ni resta."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un vivero manda enlaces de recuperación que llevan solo un UUID versión 7, un identificador de 128 bits. Se reparten así: 48 bits con la hora en milisegundos, 6 fijos y 74 que el programa puede llenar al azar. Vence en una hora y sirve una vez. Quien lo hizo dice: «Tiene 128 bits, cumple la regla». La norma que define los UUID dice que no hay que suponer que son difíciles de adivinar, y prohíbe usarlos como un permiso que vale solo por tenerlo. Sin ayuda: ¿cumple la regla de la clase? Mostrá la cuenta, decí qué cambio pedirías y qué dato te haría cambiar una parte de tu respuesta.",
+      "respuesta_modelo": "No cumple. De los 128 bits, los 6 fijos se conocen y los 48 de la hora se pueden averiguar: quien pide la recuperación en nombre de otra persona sabe la hora casi exacta. Quedan 74 bits. Si no sabe el milisegundo y duda de un segundo, son 1.000 horas posibles, unos 10 bits más: alrededor de 84. La regla pide 128 para un enlace que trae solo el token. Aunque 74 bits son muchos, hay dos problemas más: no sé si el programa llena los 74 al azar ni si usa un generador para secretos, y la norma prohíbe este uso. Pediría reemplazar el UUID por secrets.token_urlsafe(16) y dejar el vencimiento y el uso único como están. Si el código mostrara que los 74 bits salen de un generador para secretos, dejaría de decir que el azar está en duda; el tamaño y la norma seguirían en contra.",
+      "explicacion": "La cuenta es la del token de la hora: largo escrito, menos lo fijo, menos lo que se puede averiguar. 128 − 6 − 48 = 74. Si sumaste los milisegundos que no se conocen y te dio unos 84, también está bien. El error más probable es quedarse con el 128. El segundo es pasarse para el otro lado y decir que se adivina en un rato: 74 bits al azar no se recorren probando enlaces en una página. No cumple una regla con margen, que es distinto de estar roto. Está bien si llegaste al mismo dictamen por la norma o por la cuenta, siempre que hayas dicho qué falta averiguar."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En una escuela de danza, los enlaces de recuperación tienen 128 bits de `secrets`, vencen en 24 horas y sirven una vez. A las 9, alguien que entró al correo de la directora pidió un enlace y lo copió sin usarlo. A las 10, ella recuperó su correo y cambió la contraseña de la escuela con otro enlace. ¿Qué constancia pedís primero al servicio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los enlaces tengan 128 bits y salgan de un generador para secretos",
+        "Que se anularon los enlaces de recuperación que quedaban pendientes",
+        "Que la contraseña nueva de la directora sea distinta de la anterior"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se anularon los pendientes. El enlace de las 9 no se usó y no venció: si sigue valiendo, quien lo copió puede volver a cambiar la contraseña hasta la mañana siguiente. Como en la clase 5 de Introducción a la seguridad, recuperar el acceso y cerrar lo que quedó abierto son dos constancias. La primera opción mira el tamaño, que está bien y no es el problema: el enlace se copió. La tercera es razonable, y no frena a quien tiene una forma de cambiarla de nuevo."
+    }
+  ]
+}

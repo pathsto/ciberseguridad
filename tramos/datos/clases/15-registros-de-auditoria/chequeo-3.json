@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "En la guardería, el registro no tiene ninguna anotación sobre el teléfono del olmo. Haydée pregunta si alguien lo vio. ¿Qué se le puede contestar con el registro?",
+      "opciones": [
+        "Que nadie lo vio, porque el registro lo cuidan bien y no figura nada",
+        "Que lo vio `app`, porque es el único rol que tiene permiso para leerlo",
+        "Que no se sabe: aunque alguien lo hubiera leído, no habría anotación"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sabe. El trigger salta cuando se agrega, se cambia o se borra una fila; leer no deja rastro ahí. La primera opción confunde «no está anotado» con «no pasó». La segunda parte de un permiso, y un permiso dice quién podría, no quién lo hizo. Además, `duena` también puede leerlo. Antes de usar un silencio como prueba, preguntate si el hecho habría dejado una anotación."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "En el registro de la guardería, las anotaciones de un árbol son estas: la 31, de 3 a 6; la 34, de 6 a 2; la 40, de 5 a 4. Hoy la tabla dice 4. ¿Qué queda probado?",
+      "opciones": [
+        "Que entre la 34 y la 40 falta al menos un cambio, o que alguien tocó el registro",
+        "Que alguien borró las anotaciones 35 a 39, donde estaba el cambio de 2 a 5",
+        "Que quien hizo la 40 puso mal el valor de antes, porque el final coincide con hoy"
+      ],
+      "correcta": 0,
+      "explicacion": "Que entre la 34 y la 40 hay algo que el registro no cuenta. La 34 lo dejó en 2 y la 40 lo encontró en 5. La segunda opción saca una causa de un salto en la numeración: esos números pueden ser de otros árboles o de cambios deshechos. La tercera cree que alguien escribe el «antes» a mano, y lo copia la función de la fila que había. Que el final coincida con hoy no arregla el medio."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Haydée quiere enterarse si alguna vez alguien entra como `duena` y corrige una fila de `cambios`. ¿Cuál de estas medidas le sirve?",
+      "opciones": [
+        "Sacarle a `duena` el permiso de cambiar `cambios`, con un `REVOKE`",
+        "Mandar cada anotación, al hacerse, a otro equipo donde `duena` no entra",
+        "Agregar en `cambios` otro trigger que anote quién corrige el registro"
+      ],
+      "correcta": 1,
+      "explicacion": "Tener las anotaciones donde `duena` no llega: si corrige una acá, las dos listas dejan de coincidir. Las otras dos dejan todo en sus manos. Puede sacarse el permiso y también devolvérselo, porque la tabla es suya. Y el trigger nuevo lo apaga igual que el primero. Las dos evitan un accidente, y eso es útil, pero Haydée pidió enterarse aunque quien entre no quiera."
+    }
+  ]
+}

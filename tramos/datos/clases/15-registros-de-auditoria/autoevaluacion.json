@@ -1,0 +1,72 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un acuario anota los cambios de temperatura de sus peceras con un trigger. Un empleado abre una transacción con `BEGIN`, sube la pecera 2 de 24 a 29, ve que se equivocó y termina con `ROLLBACK`. Después baja la 5 de 26 a 25 y eso sí queda. ¿Qué hay en el registro?",
+      "opciones": [
+        "Dos anotaciones: la de la pecera 2, marcada como deshecha, y la de la pecera 5",
+        "Una sola anotación, la de la pecera 5, quizás con un número salteado antes",
+        "Tres anotaciones: la 2 de 24 a 29, la 2 de 29 a 24 y la 5 de 26 a 25"
+      ],
+      "correcta": 1,
+      "explicacion": "Una sola. `ROLLBACK` deshace la transacción entera, y la anotación era parte de ella. Si los números salen de un contador, como en la práctica, el de la anotación deshecha no vuelve a usarse y se ve un salto. La primera opción imagina una marca que nadie escribe. La tercera trata al `ROLLBACK` como un cambio más, de vuelta. Si importa saber qué se intentó, hay que anotarlo en otro lado."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una mesa de entradas quiere probar que el rol `turnos` no puede borrar el registro. Quien administra la base tiene cuatro formas de hacerlo a mano. ¿Cuál prueba lo que se quiere saber?",
+      "opciones": [
+        "Entrar como superusuario e intentar borrar una fila de prueba",
+        "Entrar como `turnos` e intentar borrar en la tabla de turnos",
+        "Entrar como `turnos`, intentar borrar en el registro y leer el error",
+        "Entrar como `turnos`, contar las filas del registro y ver que están todas"
+      ],
+      "correcta": 2,
+      "explicacion": "El rol que importa, sobre la tabla que importa, y leyendo por qué falla: tiene que decir que no hay permiso. Un error por un nombre mal escrito no probaría nada. El superusuario no pasa por los permisos: que pueda borrar no dice nada de `turnos`. Borrar en la tabla de turnos prueba otro permiso. Que hoy estén todas las filas dice que nadie las borró, no que no se pueda."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una sala de escalada, un trigger guarda en el registro la fila nueva entera, con todas sus columnas, como un solo texto. Van a agregar a la tabla de socios la columna `grupo_sanguineo`. En el registro, que leen seis personas, ¿qué conviene?",
+      "opciones": [
+        "Anotar columna por columna y, de esa, solo si cambió o no",
+        "Dejarlo así: un registro de auditoría tiene que guardar todo",
+        "Sacar el trigger: con datos de salud no se puede llevar registro"
+      ],
+      "correcta": 0,
+      "explicacion": "Elegir qué se copia. Es un dato de salud, y OWASP recomienda no guardarlo así en un registro. Con un sí o un no se sabe quién lo tocó y cuándo, y el valor queda en un solo lugar. La segunda opción duplica el dato en una tabla que lee más gente. La tercera tira el control entero por una columna. Copiar toda la fila tiene además otro riesgo: la próxima columna sensible entra sola, sin que nadie lo decida."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una imprenta, una copia del lunes dice que el trabajo 30 llevaba papel mate. Hoy la tabla dice mate. El registro, que solo el dueño puede tocar, tiene dos anotaciones del martes: de mate a brillante, con el rol `ventas`, y de brillante a mate, con el rol `taller`. Alguien dice que el registro se contradice con la copia. ¿Qué contestás?",
+      "opciones": [
+        "Que tiene razón: si la copia y la tabla coinciden, esas dos anotaciones sobran",
+        "Que no: la copia y la tabla son dos momentos, y el registro cuenta lo del medio",
+        "Que no se puede saber cuál de los tres vale hasta tener otra copia del martes"
+      ],
+      "correcta": 1,
+      "explicacion": "No hay contradicción. La cadena va de mate a brillante y de vuelta a mate: empieza como la copia y termina como la tabla. Comparar dos fotos solo muestra diferencias entre los extremos. Lo que alguien cambió y otra persona corrigió se ve en el registro. Otra copia del martes podría ayudar, pero no hace falta para ver que los tres datos encajan. El trabajo pudo imprimirse en brillante mientras tanto: eso hay que averiguarlo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un planetario guarda los horarios de sus funciones. Un trigger anota los cambios con una función `SECURITY DEFINER` que guarda `session_user`. La boletería y la página web entran con el mismo rol, `ventas`, que no tiene permisos sobre el registro. La directora entra a veces con `propietario`, dueño de todas las tablas. Para la función 12, la copia del viernes dice 18:00 y la tabla de hoy, 21:00. El registro tiene dos anotaciones de esa función: la 40, `ventas`, de 18:00 a 19:00, y la 47, `ventas`, de 20:00 a 21:00. La directora pregunta: «¿Quién la pasó a las 21?». Contestá qué podés afirmar, qué no, qué explicación tiene lo que no encaja y qué cambiarías para la próxima.",
+      "respuesta_modelo": "Puedo afirmar que la copia y la primera anotación coinciden en 18:00, que `ventas` la pasó a 19:00 y que `ventas` la pasó de 20:00 a 21:00, que es el valor de hoy. No puedo decir qué persona fue, ni siquiera si fue la boletería o la página, porque las dos entran con `ventas`. Entre la 40 y la 47 falta algo: una la dejó en 19:00 y la otra la encontró en 20:00. `ventas` no puede apagar el trigger ni tocar el registro, así que lo que falta lo hizo alguien con `propietario` o el superusuario: cambió el horario sin que se anotara, o tocó el registro. No sé quién, ni a qué hora exacta, ni por qué; pudo ser un arreglo de buena fe. Que falten los números 41 a 46 no agrega nada, porque pueden ser de otras funciones. Para la próxima: un rol para la boletería y otro para la página, que la página anote qué persona entró, que la directora trabaje con un rol común y no con `propietario`, y una copia del registro donde `propietario` no llegue. Me haría cambiar de idea ver que `ventas` tiene algún permiso sobre el registro: entonces las dos anotaciones también estarían en duda.",
+      "explicacion": "Hay dos preguntas mezcladas. Quién dejó las 21:00 tiene respuesta hasta el rol, y no más. Lo que no encaja es otra cosa, y no la hizo `ventas`. Un error común es contestar «ventas» y seguir de largo, porque el último valor coincide con hoy. Otro es acusar a la directora: que solo `propietario` y el superusuario puedan hacerlo achica la lista, no la cierra. Para saber quién usó esa cuenta hay que buscar fuera de la tabla."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una fábrica de velas quiere ver cada cambio del registro con el nombre de la persona responsable de la cuenta. La tabla `responsables` tiene dos filas para `turno_noche` y ninguna para `robot`. Hacen un INNER JOIN de `cambios` con `responsables` por la cuenta. ¿Qué le pasa al resultado?",
+      "opciones": [
+        "Los cambios de `turno_noche` salen dos veces y los de `robot` no salen",
+        "Los cambios de `robot` salen sin nombre y los demás, una vez cada uno",
+        "Salen todos una vez, y en `turno_noche` queda el primer responsable"
+      ],
+      "correcta": 0,
+      "explicacion": "Unos se repiten y otros se pierden, como en la clase 4 de este tramo: cada pareja es una fila. Es grave en una auditoría, porque desaparecen sin aviso los cambios de la cuenta de la que menos se sabe. La segunda opción describe un LEFT JOIN en lo de `robot`, y olvida la repetición. La tercera cree que la base elige una. El registro puede ser impecable y la consulta que lo muestra, esconder cambios. Y ver dos nombres no dice cuál de los dos fue."
+    }
+  ]
+}

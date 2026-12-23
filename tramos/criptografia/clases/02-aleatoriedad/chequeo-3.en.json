@@ -1,0 +1,32 @@
+{
+  "original": "fdd702aec941",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A gym emails a link that carries only a six-digit code made with `secrets`. It expires in an hour and works once. Right now there are 200 unused links. What do you answer if they ask whether it’s all right?",
+      "opciones": [
+        "It’s fine: six digits is the minimum NIST asks for to recover an account",
+        "It’s wrong: one in every 5,000 attempts, on average, opens some account",
+        "It’s wrong: `secrets` has to be replaced with a 64-character hash"
+      ],
+      "explicacion": "It’s wrong. There are 200 codes that open something among a million possible ones: one in 5,000. And since the link doesn’t say which account it’s for, there’s nowhere to count each one’s failures. The first option uses the standard’s number without what goes with it: NIST also asks for a cap on failures per account. The third goes back to length: a hash doesn’t add values. It’s fixed with a 128-bit token, or by asking for the email address together with the code and setting the cap."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A system stops at 100 failures per account. When the person requests a new six-digit code, the failure count goes back to zero. What changes for the attacker?",
+      "opciones": [
+        "They can request new codes and keep trying: the cap no longer holds them back",
+        "Nothing: each new code again has one chance in a million per attempt",
+        "It’s worse for them: each new code cancels what they had already tried"
+      ],
+      "explicacion": "They can go on without limit. With 100 attempts per code, after 10,000 requests they’ve made a million attempts, and on average they get one right. The second option is true for each attempt and doesn’t look at how many are allowed. The third correctly describes that they start again, but it doesn’t matter to them: each batch has the same chance. That’s why NIST says, for codes sent over another channel, that requesting a new one doesn’t reset the count."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. On a help forum, a customer posts a screenshot in which her full recovery link can be read, unused. The token has 256 bits from `secrets`. What decides whether someone who sees the screenshot can get in?",
+      "opciones": [
+        "That it has 256 bits: at that size, seeing it once isn’t enough",
+        "That the system limits failed attempts on that account",
+        "That it has expired, been used or been canceled by the system"
+      ],
+      "explicacion": "That it’s no longer valid. Whoever sees the screenshot doesn’t have to guess: they copy the link. Size isn’t involved. Neither is the cap on failed attempts, because they get in on the first one and don’t fail. What stops them is the link being expired, used or canceled. That’s why the rule has three points and none replaces another."
+    }
+  }
+}

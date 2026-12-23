@@ -1,0 +1,32 @@
+{
+  "original": "c345ebaebfbf",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a print shop, an outsider read the customer list and changed nothing. The same day the disk with the week's jobs broke, and they can't be opened. Which properties were lost, in that order?",
+      "opciones": [
+        "Integrity of the list and confidentiality of the jobs",
+        "Availability of the list and integrity of the jobs",
+        "Confidentiality of the list and availability of the jobs"
+      ],
+      "explicacion": "Confidentiality and availability. As in class 1 of Introduction to security, reading without permission breaks confidentiality, even if nothing is touched. Not being able to use the data when it's needed breaks availability. The first option confuses reading with changing. The second treats as unreachable a list that is still in its place. Today you'll choose tools for the first two properties; availability needs other measures."
+    },
+    "rep-2": {
+      "enunciado": "What does this program print?\n\n```python\ndef marcar(texto):\n    texto = texto + \"!\"\n\nprint(marcar(\"listo\"))\n```",
+      "opciones": [
+        "`None`",
+        "`listo!`",
+        "`listo`"
+      ],
+      "explicacion": "`None`. As in class 13 of Problem solving and programming, a function that reaches the end without a `return` returns `None`. The sign was added to a variable inside it, which is lost when it finishes. The second option would be right with `return texto`. The third assumes the function returns what it received. Today you'll complete functions that start out returning `None`."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a chess club, a results sheet doesn't match the hash that was written down last night. What can you state from that alone?",
+      "opciones": [
+        "That someone changed it without permission after the hash was noted",
+        "That the content isn't the same one used to write down the hash",
+        "That it was changed by whoever had permission to write to the sheet"
+      ],
+      "explicacion": "That the content isn't the same. As in class 2 of Introduction to security, a hash compares contents. The first option adds that permission was missing: it may be an authorized correction. The third adds an author, which the hash doesn't tell. Today you'll see which tool says something more about who did it, and how much."
+    }
+  }
+}

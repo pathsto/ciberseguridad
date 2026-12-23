@@ -108,17 +108,20 @@
     {
       "numero": 13,
       "titulo": "Quién puede hacer qué: roles y permisos",
-      "practica": "Leer el §5.8, «Privileges», de la documentación de PostgreSQL en inglés. Para una biblioteca ficticia, escribir primero una tabla de qué puede hacer cada rol (dueño, aplicación, lectura y agente) sobre cada tabla. En la máquina virtual propia, darles solo esos permisos con GRANT, esconder el teléfono de los socios detrás de una vista y probar cada fila de la tabla conectándose con cada rol, también las que tienen que fallar. Distinguir un permiso denegado de otro error y mostrar por qué probar como superusuario no demuestra nada. Quien no tenga la máquina virtual audita permisos y salidas guardadas."
+      "practica": "Leer el §5.8, «Privileges», de la documentación de PostgreSQL en inglés. Para una biblioteca ficticia, escribir primero una tabla de qué puede hacer cada rol (dueño, aplicación, lectura y agente) sobre cada tabla. En la máquina virtual propia, darles solo esos permisos con GRANT, esconder el teléfono de los socios detrás de una vista y probar cada fila de la tabla conectándose con cada rol, también las que tienen que fallar. Distinguir un permiso denegado de otro error y mostrar por qué probar como superusuario no demuestra nada. Quien no tenga la máquina virtual audita permisos y salidas guardadas.",
+      "carpeta": "13-roles-y-permisos"
     },
     {
       "numero": 14,
       "titulo": "Copias que se restauran",
-      "practica": "Leer el §1.2 de «How To Corrupt An SQLite Database File» y el §25.1 de la documentación de PostgreSQL, los dos en inglés. Copiar una base de SQLite en uso con VACUUM INTO y explicar qué riesgo tiene copiar solo el archivo en medio de una escritura. En la máquina virtual propia, hacer una copia con pg_dump, restaurarla en una base nueva, nunca sobre la original, y comparar filas, restricciones y permisos. Encontrar qué no viaja en esa copia, como los roles, y anotar cuánto tardó la restauración y qué cambios posteriores a la copia se perderían. Sin la máquina virtual, la parte de SQLite se hace completa."
+      "practica": "Leer el §1.2 de «How To Corrupt An SQLite Database File» y el §25.1 de la documentación de PostgreSQL, los dos en inglés. Copiar una base de SQLite en uso con VACUUM INTO y explicar qué riesgo tiene copiar solo el archivo en medio de una escritura. En la máquina virtual propia, hacer una copia con pg_dump, restaurarla en una base nueva, nunca sobre la original, y comparar filas, restricciones y permisos. Encontrar qué no viaja en esa copia, como los roles, y anotar cuánto tardó la restauración y qué cambios posteriores a la copia se perderían. Sin la máquina virtual, la parte de SQLite se hace completa.",
+      "carpeta": "14-copias-que-se-restauran"
     },
     {
       "numero": 15,
       "titulo": "Registros de auditoría: quién cambió qué",
-      "practica": "Leer el ejemplo 41.4 de la documentación de PostgreSQL y «Event attributes» en la Logging Cheat Sheet de OWASP, los dos en inglés. En la máquina virtual propia, leer y crear el trigger y la función que da la clase, que registran cada cambio de una tabla: cuándo, qué rol, qué fila, el valor anterior y el nuevo, sin copiar datos sensibles. Comprobar que los roles de la aplicación y del agente no pueden modificar ese registro. Reconstruir el valor anterior de una fila y compararlo con una copia previa. Anotar qué no queda registrado: las lecturas, los intentos que terminan en ROLLBACK, lo que el dueño de la tabla le haga al propio registro y qué persona estaba detrás de un rol compartido. Sin la máquina virtual, la reconstrucción se hace con un registro guardado."
+      "practica": "Leer el ejemplo 41.4 de la documentación de PostgreSQL y «Event attributes» en la Logging Cheat Sheet de OWASP, los dos en inglés. En la máquina virtual propia, leer y crear el trigger y la función que da la clase, que registran cada cambio de una tabla: cuándo, qué rol, qué fila, el valor anterior y el nuevo, sin copiar datos sensibles. Comprobar que los roles de la aplicación y del agente no pueden modificar ese registro. Reconstruir el valor anterior de una fila y compararlo con una copia previa. Anotar qué no queda registrado: las lecturas, los intentos que terminan en ROLLBACK, lo que el dueño de la tabla le haga al propio registro y qué persona estaba detrás de un rol compartido. Sin la máquina virtual, la reconstrucción se hace con un registro guardado.",
+      "carpeta": "15-registros-de-auditoria"
     },
     {
       "numero": 16,

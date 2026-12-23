@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un equipo cifra los turnos de una pista de patinaje. Para probarlo, cifró y descifró diez mil turnos, y todos salieron iguales. ¿Qué prueba agrega algo que esa no muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetirla con turnos más largos y con caracteres raros",
+        "Cambiar un byte de un turno cifrado y ver qué devuelve",
+        "Mirar que el texto cifrado de cada turno sea ilegible"
+      ],
+      "correcta": 1,
+      "explicacion": "Cambiar un byte. Las diez mil pruebas muestran que lo que se cifra se recupera, y un programa con AES-CTR solo también las pasa. Falta ver qué se rechaza. La primera opción puede encontrar errores de programación, pero vuelve a probar que se recupera. La última tampoco separa: con CTR el texto también queda ilegible, y se puede cambiar igual."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un observatorio guarda mediciones con AES-GCM. El lunes cambiaron la configuración del programa que las lee. Desde entonces, **todas** las mediciones dan `InvalidTag`, también las que el domingo abrían. Las de una copia guardada en un disco desconectado dan lo mismo. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué clave y qué datos asociados está usando el programa",
+        "Quién pudo haber alterado las mediciones durante el fin de semana",
+        "Si el disco desconectado también se dañó, porque falla igual"
+      ],
+      "correcta": 0,
+      "explicacion": "La clave y los datos asociados que usa el programa. Lo que cambió el lunes fue la configuración, y falla todo a la vez, incluso una copia que nadie pudo tocar. Eso apunta a lo que tienen en común: quien abre. `InvalidTag` no distingue un registro alterado de una clave equivocada, así que hay que buscar qué cambió. Una alteración de todas las mediciones y además del disco desconectado es posible, pero explica peor lo que se ve."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una piscina guarda el estado de cada socio con AES-GCM y el número de socio como dato asociado. A la 214 la suspendieron ayer. Alguien sin la clave pone en su lugar el registro de la semana pasada, que decía «activa». ¿Qué cambio hace que se rechace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Usar una clave distinta para cada socio, guardada aparte",
+        "Escribir la fecha dentro del texto cifrado, junto al estado",
+        "Sumar a los datos asociados una versión que el control conozca"
+      ],
+      "correcta": 2,
+      "explicacion": "Sumar la versión, si quien controla sabe por otro lado cuál es la vigente. Al abrir con la versión de hoy, el registro viejo no coincide. Con una clave para cada socio, el registro viejo de la 214 se cifró con la clave de la 214 y abre igual. La fecha dentro del texto queda protegida, pero no hace que se rechace nada: alguien tendría que compararla, y con qué. El registro viejo no está alterado; está vencido, y eso no lo ve el tag."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un archivo histórico cifró sus fichas con AES-GCM, cada una con su número como dato asociado. Una persona que podía escribir en el disco, y no tenía la clave, cambió un byte en cada ficha. ¿Qué perdió el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "La confidencialidad: las fichas alteradas se pueden leer",
+        "Nada: AES-GCM detecta los cambios, y para eso se eligió",
+        "La disponibilidad: hasta que haya otra copia, no puede leerlas"
+      ],
+      "correcta": 2,
+      "explicacion": "La disponibilidad. AES-GCM hizo lo suyo: nadie va a tomar por buena una ficha alterada. Pero rechazar no es recuperar, y ninguna abre. Es la diferencia entre detectar un cambio y poder seguir trabajando, de la clase 1 de Introducción a la seguridad. Falta algo que el cifrado no da: otra copia que esa persona no pueda tocar, y menos gente con permiso para escribir. La confidencialidad sigue: cambiar un byte no deja leer nada."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un correo de montaña lleva paquetes entre refugios. Cada paquete tiene una tarjeta con el refugio de destino a la vista y un código cifrado con AES-GCM que dice qué hay adentro. La clave la tienen los refugios. Los datos asociados son el destino. Al llegar, el programa del refugio lee el destino **de la tarjeta**, abre el código con ese dato y, si abre, muestra una luz verde de «entregar acá». Ayer el refugio Cóndor recibió un paquete con luz verde que era para el refugio Laguna. Nadie alteró ninguna tarjeta. Explicá por qué salió la luz verde, qué comprobó bien el programa y qué no, cómo lo corregirías, qué prueba escribirías antes de tocarlo y qué quedaría sin proteger.",
+      "respuesta_modelo": "La luz verde salió porque el programa abrió el código con el destino que venía en la tarjeta. La tarjeta decía Laguna, el código se había cifrado con Laguna y el tag coincidió. Comprobó bien que la tarjeta y el código se corresponden, y que los hizo alguien con la clave. No comprobó que el destino fuera este refugio. Lo corrijo haciendo que el refugio abra siempre con su propio nombre, que lo sabe sin mirar la tarjeta, o que compare el destino con su nombre antes de dar la luz. La prueba, antes de tocar nada: en Cóndor, un paquete intacto para Laguna tiene que dar rechazo, y hoy da verde; otro para Cóndor tiene que seguir dando verde. Quedarían sin proteger, por ejemplo: que la misma tarjeta con su código se copie en otro paquete para el mismo refugio, que falte un paquete, y que un refugio cifre algo haciéndose pasar por otro, porque todos comparten la clave. Me haría cambiar de idea encontrar que la tarjeta decía Cóndor.",
+      "explicacion": "La clave está en que nada fue alterado: el paquete es auténtico y está en el lugar equivocado. Por eso no ayuda cambiar de algoritmo ni cifrar también el destino, que además tiene que leerse en el camino. Un error fácil es decir que los datos asociados no funcionaron. Funcionaron: contestaron si la tarjeta es la original, y la pregunta que faltaba era si el paquete es para acá. Otro es corregir sin probar que los paquetes propios siguen entrando: un programa que rechaza todo también pasa la primera prueba."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una agencia sube sus reservas a un servidor por HTTPS, con el certificado bien comprobado. El servidor las guarda en un archivo **sin cifrar**. Un mes después, alguien con acceso al servidor cambia una fecha en ese archivo. ¿TLS lo detecta?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: TLS cuidó la reserva en el viaje, y el viaje terminó",
+        "Sí: TLS detecta cualquier cambio en los datos que protegió",
+        "Sí, si la agencia vuelve a bajar el archivo por HTTPS"
+      ],
+      "correcta": 0,
+      "explicacion": "No lo detecta. Como en la clase 6 de Introducción a la seguridad, TLS protege lo que pasa entre dos puntas mientras dura la conexión. Una vez que el servidor recibió la reserva, lo que haga con ella queda afuera. La última opción confunde: al bajar el archivo, TLS garantiza que llegue tal como está **ahora** en el servidor, con la fecha cambiada. Para notar cambios en lo guardado hace falta algo que se compruebe al leerlo, con una clave que esa persona no tenga."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una imprenta, alguien de afuera leyó la lista de clientes y no cambió nada. El mismo día se rompió el disco con los trabajos de la semana, y no se pueden abrir. ¿Qué propiedades se perdieron, en ese orden?",
+      "tipo": "opcion",
+      "opciones": [
+        "Integridad de la lista y confidencialidad de los trabajos",
+        "Disponibilidad de la lista e integridad de los trabajos",
+        "Confidencialidad de la lista y disponibilidad de los trabajos"
+      ],
+      "correcta": 2,
+      "explicacion": "Confidencialidad y disponibilidad. Como en la clase 1 de Introducción a la seguridad, leer sin permiso rompe la confidencialidad, aunque no se toque nada. Que no se pueda usar el dato cuando hace falta rompe la disponibilidad. La primera opción confunde leer con cambiar. La segunda trata como inaccesible una lista que sigue en su lugar. Hoy vas a elegir herramientas para las dos primeras propiedades; para la disponibilidad hacen falta otras medidas."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "¿Qué muestra este programa?\n\n```python\ndef marcar(texto):\n    texto = texto + \"!\"\n\nprint(marcar(\"listo\"))\n```",
+      "tipo": "opcion",
+      "opciones": [
+        "`None`",
+        "`listo!`",
+        "`listo`"
+      ],
+      "correcta": 0,
+      "explicacion": "`None`. Como en la clase 13 de Resolución de problemas y programación, una función que llega al final sin `return` devuelve `None`. El signo se agregó a una variable de adentro, que se pierde al terminar. La segunda opción sería correcta con `return texto`. La tercera supone que la función devuelve lo que recibió. Hoy vas a completar funciones que empiezan devolviendo `None`."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un club de ajedrez, una planilla de resultados no coincide con el hash que se anotó anoche. ¿Qué se puede afirmar solo con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien la cambió sin permiso después de anotar el hash",
+        "Que el contenido no es el mismo que se usó para anotar el hash",
+        "Que la cambió quien tenía permiso para escribir en la planilla"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el contenido no es el mismo. Como en la clase 2 de Introducción a la seguridad, un hash compara contenidos. La primera opción agrega que faltaba permiso: puede ser una corrección autorizada. La tercera agrega un autor, que el hash no dice. Hoy vas a ver qué herramienta dice algo más sobre quién lo hizo, y cuánto."
+    }
+  ]
+}

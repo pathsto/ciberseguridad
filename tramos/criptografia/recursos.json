@@ -12,6 +12,83 @@
       "revisado": null
     },
     {
+      "id": "base64-rfc",
+      "titulo": "RFC 4648: The Base16, Base32, and Base64 Data Encodings",
+      "autor": "S. Josefsson",
+      "url": "https://www.rfc-editor.org/rfc/rfc4648.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: el §12. Dice que estas codificaciones esconden a simple vista, por ejemplo, una contraseña, pero no dan confidencialidad, y que confundirlo ya causó incidentes. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "kerckhoffs-wiki-es",
+      "titulo": "Principios de Kerckhoffs",
+      "autor": "Autores de Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/Principios_de_Kerckhoffs",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Clase 1. Leído completo. Son seis principios de 1883; el segundo, que el diseño no tenga que ser secreto, es el que sigue en uso.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "kerckhoffs-wiki-en",
+      "titulo": "Kerckhoffs's principle",
+      "autor": "Autores de Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Origins», «Explanation of the principle», «Advantage of secret keys», «Maintaining security» y «Security through obscurity». Explica por qué es más fácil cuidar y cambiar una clave que un diseño entero, y que el análisis público encuentra fallas que el autor no vio.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-modulos-es",
+      "titulo": "6. Módulos (tutorial de Python)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/tutorial/modules.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 1. Leído: el comienzo del §6 y el §6.1.2. Explica qué es un módulo, qué hace import y por qué un archivo propio con el nombre de un módulo lo tapa. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-modulos-en",
+      "titulo": "6. Modules (Python tutorial)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/tutorial/modules.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Es la edición en inglés de la misma página. Leído: el §6.1.2; el comienzo se leyó en español. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-base64-es",
+      "titulo": "base64: Base16, Base32, Base64, Base85 Data Encodings",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/base64.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 1. Leído: la introducción, b64encode, b64decode y «Consideraciones de Seguridad». Son las dos funciones de la práctica. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-base64-en",
+      "titulo": "base64: Base16, Base32, Base64, Base85 Data Encodings",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/base64.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Es la edición en inglés. Leído: la introducción, b64encode, b64decode y «Security Considerations». Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "azar-rfc",
       "titulo": "RFC 4086: Randomness Requirements for Security",
       "autor": "D. Eastlake, J. Schiller y S. Crocker",
@@ -45,13 +122,101 @@
       "revisado": null
     },
     {
+      "id": "python-random-es",
+      "titulo": "random: Generate pseudo-random numbers (edición en español)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/random.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 2. Leído en parte: la introducción con su advertencia, seed, getrandbits y «Notas sobre la Reproducibilidad». La edición en español tiene párrafos en inglés. Dice que random no es para seguridad y qué hace con una semilla y sin ella. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-random-en",
+      "titulo": "random: Generate pseudo-random numbers",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/random.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. La misma página en inglés, con las mismas partes leídas. Dice que random no es para seguridad y qué hace con una semilla y sin ella. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-time-es",
+      "titulo": "time: Time access and conversions (edición en español)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/time.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 2. Leído: la función time.time(). La edición en español tiene párrafos en inglés. Dice que da los segundos desde una fecha de partida y que no todos los sistemas tienen una precisión mejor que un segundo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-time-en",
+      "titulo": "time: Time access and conversions",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/time.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. La misma página en inglés. Leído: la función time.time(). Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "recuperacion-nist",
+      "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
+      "autor": "David Temoshok y otros, NIST",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: el comienzo del §3.2.2 (tope de fallos), los verificadores del §3.1.3.2, el §3.2.12, los §§4.2 a 4.2.1.2 (recuperar una cuenta) y «entropy» en el glosario. Pide seis dígitos como mínimo, tope de fallos y vencimiento. Obliga a organismos federales de Estados Unidos; para los demás es una referencia. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "recuperacion-owasp",
+      "titulo": "Forgot Password Cheat Sheet",
+      "autor": "Equipo de OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: desde la introducción hasta «PINs». Pide azar seguro, largo suficiente, un solo uso y vencimiento, sin dar una cantidad de bits. Separa el enlace del código que se escribe con el nombre de usuario.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sesiones-owasp",
+      "titulo": "Session Management Cheat Sheet",
+      "autor": "Equipo de OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: «Session ID Entropy», «Session ID Length» y «Server-Side Session Token Storage». Habla de sesiones, no de recuperar cuentas: la clase adopta su mínimo de 128 bits para un token guardado en el servidor y lo dice. En otro apartado pide al menos 64 bits para un identificador de sesión.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "uuid-rfc",
+      "titulo": "RFC 9562: Universally Unique IDentifiers (UUIDs)",
+      "autor": "K. Davis, B. Peabody y P. Leach",
+      "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2, para profundizar. Leído: los §§5.4, 5.7 y 6.9 y el §8. Muestra cuántos de los 128 bits de un UUID se pueden llenar al azar, y dice que no hay que usarlo como un permiso que vale solo por tenerlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "md5-rfc",
       "titulo": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
       "autor": "S. Turner y L. Chen",
       "url": "https://www.rfc-editor.org/rfc/rfc6151.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 3 y 14. Leído: el comienzo del §2 y el §2.1. Separa dos usos del mismo algoritmo: MD5 no sirve donde importan las colisiones, y en HMAC-MD5 el cambio no era urgente. Es de 2011. Solo enlace.",
+      "por_que": "Clases 3 y 14. Leído: el comienzo del §2, el §2.1 y el §2.2. Separa dos usos del mismo algoritmo: MD5 no sirve donde importan las colisiones, y en HMAC-MD5 el cambio no era urgente. Es de 2011. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -166,13 +331,35 @@
       "revisado": null
     },
     {
+      "id": "cryptography-simetrico",
+      "titulo": "cryptography: Symmetric encryption",
+      "autor": "Python Cryptographic Authority",
+      "url": "https://cryptography.io/en/stable/hazmat/primitives/symmetric-encryption/",
+      "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: la introducción, el ejemplo de Cipher y el modo CTR. Dice que cifrar así da secreto y no autenticidad, y que el nonce de CTR no es secreto y no se puede repetir. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "contrasenas-owasp",
       "titulo": "Password Storage Cheat Sheet",
       "autor": "Equipo de OWASP Cheat Sheet Series",
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: desde la introducción hasta «PBKDF2». Trae el salt, el costo, cómo subirlo cuando la persona vuelve a entrar y valores mínimos de Argon2id y scrypt. Los valores cambian: hay que mirarlos al escribir la clase.",
+      "por_que": "Clases 7 y 8. Leído: desde la introducción hasta «PBKDF2». Trae el salt, el costo, cómo subirlo cuando la persona vuelve a entrar y valores mínimos de Argon2id y scrypt. Los valores cambian: los de las clases se miraron el 23 de diciembre de 2026. La 8 usa los mínimos de Argon2id.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "contrasenas-nist",
+      "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
+      "autor": "David Temoshok y otros, NIST",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el §3.1.1.2 y, en el apéndice A, la parte sobre el largo. Pide guardar cada contraseña con un salt, una función con costo y los datos para subirlo después, y explica por qué contra una copia nadie limita los intentos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -238,7 +425,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 8 y 13. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla).",
+      "por_que": "Clases 8 y 13. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla). Para la 8, además: el §8.2.4 (derivar claves) y la tabla 4 (128 bits como fuerza aceptable).",
       "tipo": "documento",
       "revisado": null
     },
@@ -261,6 +448,17 @@
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
       "por_que": "Clase 9. Leído: «General overview», el comienzo de «Cryptographic explanation» y el comienzo de «Security and practical considerations». Es la página en inglés para la misma demostración.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "logaritmo-discreto-records",
+      "titulo": "Discrete logarithm records",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Discrete_logarithm_records",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la introducción y el comienzo de «Integers modulo p». Dice que en diciembre de 2019 se resolvió un logaritmo discreto con un primo de 240 cifras. Sirve para ver que las «200 o más» que pide la página en español sobre Diffie-Hellman quedaron cortas.",
       "tipo": "documento",
       "revisado": null
     },
@@ -359,7 +557,7 @@
       "url": "https://docs.python.org/es/3/library/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 11. Leído en parte: la introducción y cómo se crea y se activa un entorno en cada sistema. La edición en español tiene partes en inglés. Solo enlace.",
+      "por_que": "Clases 5 y 11. Leído en parte: la introducción y cómo se crea y se activa un entorno en cada sistema. La edición en español tiene la mayor parte en inglés. Dice qué es un entorno virtual y que se puede borrar y volver a crear. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -370,7 +568,7 @@
       "url": "https://docs.python.org/3/library/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 11. La misma página en inglés, completa. Leído en parte: la introducción y cómo se crea y se activa un entorno. Solo enlace.",
+      "por_que": "Clases 5 y 11. La misma página en inglés, completa. Leído en parte: la introducción y cómo se crea y se activa un entorno. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -392,7 +590,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: el comienzo del §3.3 y del §4.2.1.9. Dice qué certificados pueden firmar a otros y cómo funciona una lista de revocación. Redes 13 usa otras secciones del mismo documento. Solo enlace.",
+      "por_que": "Clase 12. Leído: los §§3.3 y 4.2.1.9, los usos keyCertSign y cRLSign del §4.2.1.3 y los motivos del §5.3.1. Dice qué certificados pueden firmar a otros y cómo funciona una lista de revocación. Redes 13 usa otras secciones del mismo documento. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -403,7 +601,7 @@
       "url": "https://docs.openssl.org/3.5/man1/openssl-verify/",
       "licencia": "Apache-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído en parte: la descripción y las opciones de listas de revocación. A diferencia del cliente de Redes 13, intenta mostrar todas las fallas de la cadena. Solo enlace.",
+      "por_que": "Clase 12. Leído en parte: la descripción, -trusted, -untrusted, las opciones de listas de revocación y «Diagnostics». A diferencia del cliente de Redes 13, intenta mostrar todas las fallas de la cadena. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -414,7 +612,18 @@
       "url": "https://docs.openssl.org/3.5/man1/openssl-verification-options/",
       "licencia": "Apache-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído en parte: -crl_check, -crl_check_all, -partial_chain y -untrusted. Dice que con -crl_check da error si no encuentra una lista válida; se comprobó. Solo enlace.",
+      "por_que": "Clase 12. Leído en parte: cómo se arma la cadena, -crl_check, -crl_check_all, -partial_chain, -trusted y -untrusted. Dice que con -crl_check da error si no encuentra una lista válida; se comprobó. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "openssl-cambios",
+      "titulo": "OpenSSL CHANGES",
+      "autor": "The OpenSSL Project",
+      "url": "https://github.com/openssl/openssl/blob/master/CHANGES.md",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído en parte: «Changes between 3.4 and 3.5.0». Dice desde cuándo OpenSSL trae ML-DSA y explica por qué la clase usa P-384 por ahora. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -436,7 +645,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: desde «Storage» hasta «Key Compromise and Recovery». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
+      "por_que": "Clases 8 y 13. Leído: «Key Usage» (una clave, un uso) y desde «Storage» hasta «Key Compromise and Recovery». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -458,7 +667,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 14. Leído: las definiciones de «deprecated» y «disallowed» y las tablas 2 y 4 con su texto. Es de octubre de 2026: desaconseja después de 2030 y prohíbe en sus normas después de 2035 las firmas y los intercambios vulnerables a la computación cuántica. El NIST anunció después que va a publicar un calendario más exigente.",
+      "por_que": "Clases 12 y 14. Leído: las definiciones de «deprecated» y «disallowed» y las tablas 2 y 4 con su texto. Es de octubre de 2026: desaconseja después de 2030 y prohíbe en sus normas después de 2035 las firmas y los intercambios vulnerables a la computación cuántica. El NIST anunció después que va a publicar un calendario más exigente.",
       "tipo": "documento",
       "revisado": null
     },
@@ -469,7 +678,7 @@
       "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 14. Leído completo: es del 3 de diciembre de 2026. Pide acelerar el paso a la criptografía poscuántica y anuncia que pronto va a publicar plazos más exigentes, sin dar fechas. No dice que alguna curva esté rota. Hay que volver a mirarlo antes de publicar.",
+      "por_que": "Clases 12 y 14. Leído completo: es del 3 de diciembre de 2026. Pide acelerar el paso a la criptografía poscuántica y anuncia que pronto va a publicar plazos más exigentes, sin dar fechas. No dice que alguna curva esté rota. Hay que volver a mirarlo antes de publicar.",
       "tipo": "documento",
       "revisado": null
     },

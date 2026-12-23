@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un observatorio tiene tres subredes: `sala` con `agente` y `cupula`, `datos` con `imagenes` y `copias`, y `visitas` con `pantalla`. El router permite `cupula -> imagenes 445`, `pantalla -> imagenes 443` y `copias -> cupula 22`. ¿A qué equipos llega `agente`, directo o pasando por otros?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo a `cupula`: ninguna regla empieza en `agente`",
+        "A `cupula` y a `imagenes`: `copias` no recibe conexiones",
+        "A `cupula`, a `imagenes` y a `copias`, y no a `pantalla`",
+        "A los cuatro: `pantalla` tiene una regla con `imagenes`"
+      ],
+      "correcta": 2,
+      "explicacion": "A tres. `cupula` está en su subred, `cupula` abre conexiones con `imagenes` y, desde ahí, `copias` está en la misma subred. A `pantalla` no: su regla la deja empezar a ella, y nadie puede empezar hacia ella. El error más probable es el segundo: ninguna regla apunta a `copias`, y eso alcanza solo si está en una zona propia. El primero deja de contar en el primer paso, y el último lee una flecha al revés."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una radio, `agente -> web 443` es una tarea. `monitor` revisa todos los equipos: `monitor -> todos 9100`. Para mostrar el tablero, `web` lo lee cada minuto: `web -> monitor 443`. Cada equipo está en su zona y no hay otras reglas. ¿Qué cambio reduce más lo que alcanza `agente` sin perder ninguna función?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `monitor` le mande el tablero a `web`, y cerrar `web -> monitor`",
+        "Que `web` lea el tablero una vez por hora, con la misma regla",
+        "Poner `web` y `monitor` en una misma zona, y borrar su regla"
+      ],
+      "correcta": 0,
+      "explicacion": "Dar vuelta la conexión. Hoy el camino es `agente -> web -> monitor` y, desde `monitor`, a todos. Si `monitor` abre la conexión y deja el tablero en `web`, desde `agente` se alcanza solo `web`. Es la idea de las copias en un caso donde no hay copias. Leer menos seguido deja abierto el mismo camino. La última parece más limpia porque saca una regla, y lo empeora: en la misma subred se alcanzan sin ninguna. `monitor` sigue siendo un equipo para cuidar, porque llega a todos."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una bodega revisó sus reglas en papel, y la cuenta desde `agente` no llega a `copias`. ¿Qué conclusión es la más firme?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo que pase en `agente` no puede arruinar los datos que se copian",
+        "Con las reglas escritas, no hay un camino de conexiones hasta `copias`",
+        "El router está descartando las conexiones de `agente` a `copias`"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: habla de las reglas escritas y de conexiones, que es lo que se miró. La primera va más lejos. Si el agente alcanza el servidor que se copia, puede arruinar los datos antes de la copia. La tercera puede ser cierta, y una cuenta en papel no la muestra: el router puede tener cargada otra versión. Para saberlo hay que probar en la red propia, desde `agente`, junto a una conexión que sí tenga que andar."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. `agente` está en la zona `trabajo`; `web` y `copias`, en `servidores`. El router lee sus reglas de arriba abajo: (1) aceptar de `trabajo` a `servidores`; (2) descartar de `agente` a `copias`; (3) descartar todo lo demás. ¿Puede `agente` abrir una conexión directa con `copias`?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: la regla 2 es más específica que la 1 y gana",
+        "No: la regla 3 descarta lo que la 1 no nombra",
+        "Sí: están en zonas distintas, y el router no la ve",
+        "Sí: la regla 1 coincide primero y ya decidió"
+      ],
+      "correcta": 3,
+      "explicacion": "Sí. Como en la clase 14 de Redes de datos, en un filtro decide la primera regla que coincide, y la 1 incluye a `copias`. La más específica gana en una tabla de rutas, no acá. La tercera da vuelta la idea de hoy: el router no ve lo que va dentro de una misma subred, y esto sí lo cruza. Poner la 2 primero cierra la conexión directa. Falta algo más: `web` y `copias` comparten zona, así que queda `agente -> web -> copias`."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una pista de patinaje tiene cinco equipos en una sola subred: `agente`, que lee mensajes de clientes; `turnos`, un servidor; `caja`; `camara`, y `copias`. Las tareas son: `agente -> turnos 443`, `caja -> turnos 443`, una copia de `turnos` cada noche por el puerto 22, y guardar el video de la cámara en `copias`. La cámara solo sabe mandar: `camara -> copias 445`. Armá las zonas y las reglas para que `agente` no alcance `copias` sin cortar ninguna tarea. Decí qué alcanza `agente` antes y después, qué alcanza `camara` después, qué riesgo queda y qué observación te haría cambiar de idea.",
+      "respuesta_modelo": "Antes, `agente` alcanza a los cuatro: están en la misma subred. Una propuesta: una zona para cada equipo y cuatro reglas: `agente -> turnos 443`, `caja -> turnos 443`, `copias -> turnos 22` y `camara -> copias 445`. Después, `agente` alcanza solo `turnos`, que necesita. `copias` recibe conexiones de `camara`, y a `camara` no llega nadie, así que no hay un camino desde `agente`. Desde `camara` se alcanza `copias` y, pasando por ella, `turnos`. El riesgo que queda es la cámara: quien la tome tiene un camino hasta las copias de los turnos. Lo bajaría guardando el video en otro equipo, o al menos con una cuenta que solo agregue videos en una carpeta aparte. También queda que `copias` traiga turnos ya arruinados: guardaría varias versiones. Me haría cambiar de idea ver, al probar en la red, que desde `agente` se abre una conexión con `camara` o con `copias`, o que alguna tarea se cortó.",
+      "explicacion": "Hay más de un reparto correcto; por ejemplo, `caja` y `turnos` pueden compartir zona, y entonces `agente` alcanza a los dos. Lo que no puede pasar es que `agente` o `turnos` compartan zona con `camara` o con `copias`, ni que `turnos` abra conexiones con `copias`. Con `turnos` y `camara` juntos queda `agente -> turnos -> camara -> copias`. El error más probable es creer que toda conexión hacia `copias` está prohibida y cortar la cámara. Una regla hacia `copias` es aceptable si el equipo que la usa no se alcanza desde `agente`. El segundo error es no hacer la cuenta desde `camara`: ahí está el riesgo que queda."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una productora cambió sus copias de seguridad: antes seis servidores se las mandaban a `copias`; ahora `copias` va a buscarlas a los seis, y ningún equipo puede abrir una conexión con ella. ¿Qué pregunta nueva conviene hacerse?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué servidor podría empezar una conexión con `copias` a la noche",
+        "A cuántos equipos puede llegar quien logre tomar `copias`",
+        "Qué regla falta para que las respuestas de los servidores vuelvan"
+      ],
+      "correcta": 1,
+      "explicacion": "A cuántos llega quien tome `copias`: a los seis servidores. La red ya no deja empezar una conexión con ella, y quedan otras maneras de tomarla, como sentarse delante o instalarle un programa dañino. La primera opción es el problema de antes: el enunciado dice que ningún equipo puede hacerlo. La tercera no hace falta: el router recuerda la conexión y deja volver las respuestas. El cambio fue bueno, y mudó una parte del riesgo a un equipo que ahora hay que cuidar más."
+    }
+  ]
+}

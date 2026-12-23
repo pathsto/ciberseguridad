@@ -1,0 +1,55 @@
+{
+  "original": "34af93193841",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A bat sanctuary has an API that gives the location of the caves. Each request has to bring an access token. A program sends it Ema’s ID token: authentic, still valid and with `aud` equal to the API’s name. What should the API do?",
+      "opciones": [
+        "Accept it: Ema is a member and the token is authentic",
+        "Reject it: that token says who signed in, not what can be requested",
+        "Accept it if the location requested isn’t secret"
+      ],
+      "explicacion": "Reject it. It’s the class’s mistake turned round: here the one deciding is the API, and it needs a permission. RFC 9068 tells it to check that the type is `at+jwt` and reject any other. The most likely mistake is the first, because the token tells the truth about Ema. The third option changes the question: how sensitive the data is doesn’t turn an identity into a permission."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Since this morning, every sign-in at a map archive has been failing because of the signature. The fields look fine. The provider announced yesterday that today it would start signing with a new key. Which fix is right?",
+      "opciones": [
+        "Read the fields without looking at the signature until it’s solved",
+        "Use the public key that comes inside each token",
+        "Load the new key from the address that was already configured"
+      ],
+      "explicacion": "Load the new key from the configured address, which was already known to be the provider’s. The second option would also make the sign-ins pass, and that’s the trap: so would any token made by someone else who attaches their own key. The first lets in anyone who can write the fields. A control failing because of a real change is no reason to remove it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At 10:00 the provider gives a volunteer an access token that expires at 10:30. At 10:05 their account is closed. The API checks signature, type, issuer, audience, expiry and permissions, without asking the provider. A request with that token arrives at 10:12. What happens?",
+      "opciones": [
+        "The API carries it out: nothing it looks at has changed",
+        "The API rejects it: the signature stopped passing at 10:05",
+        "The API rejects it: the provider tells it when it closes the account"
+      ],
+      "explicacion": "It carries it out. The token is the same as at 10:00, and closing the account doesn’t change a single byte. A signature isn’t withdrawn. The most likely mistake is the third: it assumes a notice the question doesn’t mention. Cutting it off before 10:30 takes something else, such as asking the provider or keeping a list of withdrawn tokens. A shorter expiry shortens the time."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A choir’s application shows the rehearsal calendar. It asks for an access token that allows reading the calendar, changing it and seeing the whole choir’s phone numbers. Which change reduces most what someone who copies that token could do **while it’s valid**?",
+      "opciones": [
+        "It expiring in ten minutes and not in an hour",
+        "It only allowing the calendar to be read",
+        "It being signed with a longer key"
+      ],
+      "explicacion": "It only allowing the calendar to be read. It’s the least privilege of class 14 of Introduction to security, and also what §2.3 of RFC 9700 asks for. The short expiry is good and answers another question: for how long, not what. In those ten minutes all the phone numbers can be copied. A longer key makes it harder to forge tokens, and here the token is authentic."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A birdwatching club has the application `avistajes`. It expects the issuer `https://cuentas.example/aves`, trusts only itself as an audience, and in this attempt it sent the nonce `k7`. It’s 15:00. Four tokens arrive; all four have their signature in order and the right issuer. **(a)** `aud` `avistajes`, expires 15:20, nonce `k7`, no `typ`. **(b)** `aud` `[\"avistajes\", \"tienda\"]`, expires 15:20, nonce `k7`, `typ` `JWT`. **(c)** `aud` `avistajes`, expires 15:20, nonce `k2`, `typ` `JWT`. **(d)** `aud` `avistajes`, expires 15:20, nonce `k7`, `typ` `at+JWT`. Say what should be done with each one and which field decides. Then say which one would be accepted by mistake by a function that uses PyJWT with the audience `avistajes`, requires the expiry and compares the nonce and the type properly. What information would make you change your mind about that one?",
+      "respuesta_modelo": "(a) It’s accepted: the type is optional and everything else matches. (b) It’s rejected because of `aud`: the list names `tienda`, and `avistajes` doesn’t trust it. (c) It’s rejected because of the nonce: it answers another attempt, even if it may be from the same person. (d) It’s rejected because of the type: it’s an access token, and the capitals change nothing. The function would accept (b) by mistake, because PyJWT is satisfied with `avistajes` being on the list. The whole list has to be compared. I’d change my mind about (b) if the configuration said that `avistajes` trusts `tienda` as an audience.",
+      "explicacion": "The key is to decide each one by a field and not by how it looks. The most likely mistake is rejecting (a) because something is missing: `typ` can be absent. The second is accepting (b) because its own name appears: OpenID Connect also asks for there to be no other audiences that aren’t trusted. In (c), the person being the same isn’t enough: the nonce ties the token to this attempt. And in (d), `at+JWT` and `at+jwt` are the same type."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A sheet music library accepts accounts from two conservatories, each with its own issuer. A token arrives from the first with `sub` `512`, and another from the second, also with `sub` `512`. Both pass every check. How many records are there?",
+      "opciones": [
+        "One: the subject is the same",
+        "One, if the name matches too",
+        "Two: the issuer changes"
+      ],
+      "explicacion": "Two. Each issuer hands out its own `sub` values, and one’s 512 has nothing to do with the other’s 512. What identifies a person is the pair `iss` and `sub`. The most likely mistake is the first, because `sub` looks like a number that’s unique in the world. The name doesn’t fix it: two people can have the same name, and one can change theirs."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. A una luthier le avisan que se filtró la contraseña que usa en una tienda de maderas. Usa esa misma en su correo. La del banco es otra. No hay señales de que alguien haya entrado a ninguna cuenta. ¿Qué cambia primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo la de la tienda: es la única cuenta que nombra el aviso, y en las otras no pasó nada",
+        "La de la tienda y la del correo, y pone una distinta en cada una",
+        "Ninguna todavía: primero hay que confirmar que alguien usó la contraseña"
+      ],
+      "correcta": 1,
+      "explicacion": "La de la tienda y la del correo. Lo que quedó expuesto es la contraseña, no la tienda: sirve en cada lugar donde se repita. La primera opción mira el nombre del aviso y no qué dato se filtró. La tercera confunde exposición con uso: no hace falta que alguien haya entrado para que ya no sirva como prueba. La del banco no comparte ese dato, así que este aviso no da un motivo para cambiarla. Es la idea de la clase 5 de Introducción a la seguridad. Hoy vas a ver la tienda por dentro: cómo tendría que haberla guardado."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un archivo de partituras guarda el hash de cada documento. Hoy el hash de `vals.pdf` da igual que el guardado hace un año, y el registro de hashes estuvo fuera del alcance de todos. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el contenido de hoy es el mismo que el de hace un año",
+        "Que nadie abrió ni copió el archivo en todo el año",
+        "Que quien lo guardó hace un año es quien dice el registro"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el contenido es el mismo. El mismo contenido da siempre el mismo hash, y no se conoce una manera de encontrar otro que dé igual con las funciones actuales. No dice nada de quién lo miró: leer o copiar no cambia el contenido. Tampoco de quién lo guardó: un hash compara contenidos, no identifica personas. Lo viste en la clase 2 de Introducción a la seguridad con los manifiestos. Hoy se usa la misma propiedad para reconocer una contraseña sin guardarla."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. ¿Qué muestra este programa?\n\n```python\ndef anotar(turnos, nombre, hora):\n    if nombre in turnos:\n        return False\n    turnos[nombre] = hora\n    return True\nturnos = {\"ana\": 9}\nanotar(turnos, \"beto\", 10)\nprint(anotar(turnos, \"beto\", 11), turnos[\"beto\"])\n```",
+      "tipo": "opcion",
+      "opciones": [
+        "`True 11`: la segunda llamada reemplaza la hora de `beto`",
+        "`True 10`: la función trabaja con una copia, y cada llamada empieza con el diccionario original",
+        "`False 10`: la primera llamada ya anotó a `beto`, y la segunda termina antes de cambiar nada"
+      ],
+      "correcta": 2,
+      "explicacion": "`False 10`. El diccionario que recibe la función es el mismo de afuera, no una copia: la primera llamada lo cambia y ese cambio queda. En la segunda, `beto` ya está, y `return False` termina la llamada antes de llegar a la asignación. La primera opción saltea ese `return`. La segunda supone una copia. En la práctica de hoy, la tabla de cuentas es un diccionario que tus funciones cambian, y qué se comprueba antes de cambiarla es lo más importante."
+    }
+  ]
+}

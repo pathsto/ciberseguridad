@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un registro cifrado con AES-GCM se copia mal y cambia un solo byte, en el tag. El texto cifrado está intacto. ¿Qué devuelve la biblioteca al abrirlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ningún texto: lo rechaza",
+        "El texto correcto, con un aviso",
+        "El texto correcto, sin avisar"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo rechaza y no entrega ningún texto. La biblioteca compara el tag que recibió con el que calcula. Si no coinciden, no puede saber cuál de las dos partes cambió. Es tentador pensar que el texto cifrado intacto alcanza, porque vos sabés que lo está; quien abre no lo sabe. En la tabla de la lectura, las respuestas son: se rechaza, porque el tag no corresponde; se rechaza, porque el nonce entra en el cálculo; y abre, porque nada de lo que se comprueba cambió."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El programa que controla el riego de un campo recibe órdenes cifradas con AES-GCM. Llega una y da `InvalidTag`. ¿Qué tendría que hacer con esa orden?",
+      "tipo": "opcion",
+      "opciones": [
+        "Descifrarla con AES-CTR, para rescatar lo que se pueda leer",
+        "No cumplirla, dejar anotado el rechazo y avisar",
+        "No cumplirla y borrarla, porque prueba que hubo un ataque"
+      ],
+      "correcta": 1,
+      "explicacion": "No cumplirla, anotar y avisar. Descifrarla sin comprobar vuelve al problema del principio: puede aparecer una orden prolija que nadie mandó. La última opción acierta al no cumplirla, pero concluye de más: `InvalidTag` también aparece si se cortó una copia o si el programa usa otra clave. Y borrarla sin dejar rastro quita lo que haría falta para averiguarlo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Tres sucursales de una imprenta comparten una clave de AES-GCM. A la central le llega un pedido que abre bien y dice «de la sucursal Norte». ¿Qué puede afirmar la central?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo mandó la sucursal Norte",
+        "Que nadie lo había mandado antes",
+        "Que lo cifró alguien que tiene la clave"
+      ],
+      "correcta": 2,
+      "explicacion": "Que lo cifró alguien con la clave, y son tres sucursales además de la central. Cualquiera de ellas pudo escribir «Norte». El tag no separa a quienes comparten la clave. Tampoco dice que sea nuevo: una copia exacta de un pedido viejo abre igual. Si hiciera falta distinguirlas, una salida es una clave distinta para cada sucursal."
+    }
+  ]
+}

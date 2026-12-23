@@ -1,0 +1,32 @@
+{
+  "original": "741294595c81",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A photo lab uses as its secret the date and time its printer was switched on, with milliseconds. It puts it through HKDF with a salt of 32 random bytes, which is kept next to the files. Someone who took a copy knows which day it was. How many values do they have to try, at most?",
+      "opciones": [
+        "About 86 million: the milliseconds in a day",
+        "2²⁵⁶, because the key that comes out has 32 bytes",
+        "2²⁵⁶, because the salt was generated at random"
+      ],
+      "explicacion": "About 86 million: 24 × 60 × 60 × 1,000 = 86,400,000. They try times, not keys, and do the calculation for each one. That's about 26 bits, a long way from 128. The second option looks at the length of what comes out. The third gives the salt a job it doesn't have: it's next to the files, so whoever is searching reads it and uses it. The fix is another secret, generated at random."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A hostel encrypts its bookings with a key that comes from the owner's password, through HKDF. Someone took the file. For the next file, and without changing the password, which change makes trying passwords more expensive?",
+      "opciones": [
+        "Asking HKDF for 64 bytes instead of 32",
+        "Putting the password through Argon2id instead of HKDF",
+        "Using a 64-byte salt instead of a 32-byte one"
+      ],
+      "explicacion": "Argon2id: each password that's tried now costs time and memory. The other two enlarge something that stops nobody. The longer key comes from the same possible passwords, and the longer salt is read from the same file. Even so, Argon2id delays and doesn't fix: if the password is among the most common ones, it turns up soon."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A service derives one key per order, from a secret of 32 random bytes. It uses Argon2id “because slow is more secure,” and the orders are queuing up. What's the best thing to do?",
+      "opciones": [
+        "Switch to HKDF: nobody can go through that secret, and slowing down adds nothing useful",
+        "Keep Argon2id: the wait is the price of nobody being able to try",
+        "Use the secret directly as the key for all the orders"
+      ],
+      "explicacion": "HKDF. A slow function is used when the possible values are few and each attempt has to cost. Here there are 2²⁵⁶: there's no need to slow down a search that can't finish. The second option applies the rule for passwords to something that isn't one. Argon2id doesn't make the service insecure, but it makes it wait for nothing. The third does make things worse: the key to one order would open them all."
+    }
+  }
+}

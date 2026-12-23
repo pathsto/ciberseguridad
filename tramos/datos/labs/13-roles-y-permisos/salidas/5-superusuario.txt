@@ -1,0 +1,11 @@
+$ sudo -u postgres psql -X -d mapoteca -c "BEGIN; UPDATE pedidos SET estado = 'aprobado' WHERE id = 2; ROLLBACK;"
+BEGIN
+UPDATE 1
+ROLLBACK
+
+$ sudo -u postgres psql -X -d mapoteca -c "SET ROLE agente; SELECT session_user, current_user;"
+SET
+ session_user | current_user 
+--------------+--------------
+ postgres     | agente
+(1 row)

@@ -1,0 +1,32 @@
+{
+  "original": "9870bad97744",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A vet keeps each animal's weight encrypted in a shared folder. Only the vet has the key. Another person can write to the folder, but doesn't have the key. What can that person achieve with the weights?",
+      "opciones": [
+        "Nothing useful: without the key, any change leaves a text that makes no sense",
+        "Nothing that goes unnoticed: when decrypting, the program warns if something changed",
+        "Perhaps change them without it being noticed: it depends on which way of encrypting was used"
+      ],
+      "explicacion": "Perhaps change them: it depends on how they were encrypted. With AES-CTR, a bit flipped in the ciphertext comes out flipped in the same place in the text, and the program gives no warning. There are other ways of encrypting that do detect it, and they're the ones in the next reading. The first option is the most common mistake: it assumes that if something can't be read, it can't be changed either. The second credits all encryption with something only some of it does. If you chose one of those before reading, that's fine: that's what the question was for."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A club stores `cupos=05` (spots=05) encrypted with AES-CTR. The last four bits of the 5 are `0101`. Someone flips, in that byte of the ciphertext, the bit worth 4. What appears when it's decrypted?",
+      "opciones": [
+        "`cupos=09`",
+        "`cupos=01`",
+        "A character that isn't a digit"
+      ],
+      "explicacion": "`cupos=01`. The bit worth 4 was 1 and becomes 0: `0101` turns into `0001`. The most likely mistake is adding 4 and choosing 09. Flipping a bit adds when it was 0 and subtracts when it was 1. A character that isn't a digit can appear with another bit: with the one worth 8, `0101` becomes `1101`, which is 13, and that byte is the `=` sign."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Someone knows where the amount of a fine is in a ciphertext made with AES-CTR, but doesn't know what it says and doesn't have the key. They flip a bit there. What did they achieve?",
+      "opciones": [
+        "Changing the amount, without being able to choose the new one",
+        "Finding out which digit was in that place",
+        "Ruining everything that comes after that place"
+      ],
+      "explicacion": "They changed the amount blindly. To choose what it turns into they'd have to know which digit was there. They found out nothing, because they don't see the result of decrypting. And in CTR the rest stays intact: each byte is combined with its own, so a change doesn't spread to the others. Not being able to choose doesn't make it harmless: the fine already says something else and nobody got a warning."
+    }
+  }
+}

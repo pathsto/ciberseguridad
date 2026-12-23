@@ -1,0 +1,98 @@
+{
+  "original": "ac73ffac596d",
+  "titulo": "Who can do what: roles and permissions",
+  "objetivos": [
+    "Write, from a need, which actions each role needs on each table and give them with GRANT.",
+    "Tell a denied privilege from another error and from a change that found no rows.",
+    "Check a role’s privileges by connecting as that role, and explain why doing it as a superuser shows nothing.",
+    "Hide a column with a view and check that no other way to it is left."
+  ],
+  "saber_antes": [
+    "Run commands on a Linux virtual machine of your own and install a package, as in classes 3 and 13 of Computer architecture and operating systems. If you don’t have one, you can take the route with saved output.",
+    "Say what an account can do with a file according to its permissions, as in class 9 of Computer architecture and operating systems.",
+    "Tell a control that’s on record as working from a request, as in class 14 of Introduction to security. What you need about tables and SQL is recalled in the first reading."
+  ],
+  "entender": [
+    "Why a role can’t do anything with a table until it’s given access, and which privilege each need asks for.",
+    "What a rejected attempt shows, and why zero rows, another error or a test as superuser don’t show the same."
+  ],
+  "construir": {
+    "que": "A table with what each of four roles can do on each table, the PostgreSQL privileges that fulfil it, a view that hides the phone numbers and the evidence for each row. Also, the verdict on another organization’s privileges.",
+    "comprobar": "Log in with each role and also test what has to fail: the code has to be `42501`. `check.sh` goes through every cell that way. Then give the agent one privilege too many and run it again: it has to flag it. If you test as superuser, that extra privilege goes unnoticed."
+  },
+  "bibliografia": {
+    "pg-permisos": {
+      "para_que": "In English. The reading for part 1 of the practice: who can use a new object, what each privilege allows and which are given per column."
+    },
+    "pg-atributos": {
+      "para_que": "In English. One paragraph, “superuser status”: why testing with a superuser doesn’t show anyone’s privileges."
+    },
+    "pg-vistas": {
+      "para_que": "In English. The example of the assistant who sees some of the phone numbers, and why it works. It warns that hiding rows takes something more, which this class doesn’t use."
+    },
+    "pg-crear-vista": {
+      "para_que": "In English. In the notes: whose privileges are used to read the underlying table and when you can write through a view."
+    },
+    "pg-errores": {
+      "para_que": "In English. The list of codes: look up there the one for each error you get."
+    },
+    "pg-peer": {
+      "para_que": "In English. Half a page that explains the first error almost everyone sees when logging in with another role."
+    },
+    "pg-set-role": {
+      "para_que": "In English. What changes and what doesn’t when you switch to another role without logging in again."
+    },
+    "pg-psql": {
+      "para_que": "In English. The `psql` options the practice uses: `-X`, `-U`, `-h`, `-1`, `ON_ERROR_STOP` and `SQLSTATE`."
+    },
+    "sqlite-sin-permisos": {
+      "para_que": "In English. One paragraph: why SQLite has no `GRANT`."
+    },
+    "owasp-acceso-datos": {
+      "para_que": "In Spanish. A short list for reviewing another database: least privilege and one credential per level of trust. It doesn’t replace testing each privilege."
+    },
+    "pg-esquemas": {
+      "para_que": "In English. §§5.10.4 to 5.10.6: the other privilege you need, `USAGE` on the schema, when the tables aren’t in `public`."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "One account for everyone (8 min)",
+      "texto": "Fictional case. A map library, which lends maps the way others lend books, keeps three lists in a database: the maps, the members with their phone numbers and the requests, which someone has to approve. Four use it: whoever built it, the front desk program, a report made once a month and an AI agent that answers questions and records requests. Today all four log in with the same account, which can do everything. When you ask, they tell you: “No problem: we ask the agent not to look at the phone numbers or approve requests”. What would you let each one do with each list? And if someone doesn’t believe you, how would you show them that the agent can’t approve a request? Answer without looking anything up and explain your reasoning. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What isn’t given can’t be done (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "The right privilege (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What an attempt proves (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Reading a rejection (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Showing a part (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What is left open (6 min)"
+    },
+    "practica": {
+      "titulo": "The table first, the privileges later (140 min)"
+    },
+    "error": {
+      "titulo": "Notes for whoever looks after the map library (20 min)",
+      "pista": "For each note, look for which attempt would test it, with which role and which code it would give. Then see whether what it states is about that code or about something else."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

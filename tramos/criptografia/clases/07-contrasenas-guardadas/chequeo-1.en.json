@@ -1,0 +1,32 @@
+{
+  "original": "80a049e1a8a7",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A site stores the hash of each password and locks an account after five wrong attempts. Someone gets a copy of the table of accounts. How much does that lock slow them down while they look for the passwords?",
+      "opciones": [
+        "Not at all: they try on their own machine, against the copy, and the site never finds out",
+        "Quite a lot: they can try only five passwords per account before being locked out",
+        "Completely: you can’t go back from the hash to the password, so there’s nothing to try"
+      ],
+      "explicacion": "Not at all. The lock is a rule in the site’s program, and searching doesn’t have to go through it: you calculate the hash of each candidate and compare it with the copy. The lock does work against someone trying on the page, and that’s why the second option sounds good. The third starts from something true, that you can’t go back from the hash to the text, and draws a false conclusion: there’s no need to go back, trying is enough. You had to look at where each attempt happens."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a table with a different salt per account, the results for `nora` and `ciro` are different. What do we know about their passwords?",
+      "opciones": [
+        "That they’re different: the same password always gives the same result",
+        "That they’re the same: otherwise the program wouldn’t have needed two salts",
+        "Nothing: with different salts, the results differ even if they’re the same"
+      ],
+      "explicacion": "Nothing. The password and the salt both go into the calculation: if either changes, the result changes. The first option holds for a table without a salt, and that’s why repeated ones stand out there. The second makes up a reason: the salt is generated at each sign-up without looking at the others. That was the aim: that the table tells nothing about who shares a password."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Someone reviews the program and says: “the salt is written next to the result; whoever takes the table takes the salts too, so they’re useless”. What do you answer?",
+      "opciones": [
+        "That they’re right: the salts have to be stored somewhere else, or encrypted, to do their job",
+        "That they still work: they force each try to be repeated for each account, with nothing calculated beforehand",
+        "That they still work: they make each calculation take longer, so the whole list can no longer be finished"
+      ],
+      "explicacion": "They still work, because they don’t depend on being secret. Whoever has the salts can try, but each calculation counts for a single account, and what they had already done is useless. The first option treats the salt as if it were a key; the program needs it at hand at each sign-in. The third credits it with something it doesn’t do: with SHA-256, a calculation with a salt is just as fast. Making each calculation more expensive is another piece’s job, the one in the next block."
+    }
+  }
+}

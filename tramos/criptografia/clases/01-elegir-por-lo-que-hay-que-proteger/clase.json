@@ -1,0 +1,198 @@
+{
+  "id": "criptografia/01",
+  "titulo": "Elegir por lo que hay que proteger",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir y probar una función corta en Python, con `return`, como en la clase 13 de Resolución de problemas y programación. No hace falta haber usado la terminal ni `import`: se explican en la práctica.",
+    "Distinguir confidencialidad, integridad y disponibilidad, como en la clase 1 de Introducción a la seguridad.",
+    "No hace falta saber criptografía ni matemática avanzada."
+  ],
+  "entender": [
+    "Por qué dos pedidos que se dicen igual pueden necesitar herramientas distintas.",
+    "Por qué el secreto tiene que ser la clave y no el método."
+  ],
+  "construir": {
+    "que": "Una tabla de diez pedidos de una cooperativa ficticia, con la herramienta que corresponde a cada uno y lo que queda sin cubrir, y tres programas cortos de Python que ponen a prueba tres de esas respuestas en tu computadora.",
+    "comprobar": "Escribí antes si esperás `True` o `False` en cada renglón y corré `revisar.py`. Un caso tiene que dar mal a propósito: el turno falso hecho por alguien que tiene la clave se acepta. Si esperabas que se rechazara, volvé a la pregunta de quién puede tener la clave."
+  },
+  "objetivos": [
+    "Separar, en un pedido, qué hay que proteger, contra quién y quién puede tener una clave.",
+    "Elegir entre codificar, hash, MAC, cifrado autenticado y firma, y decir qué queda sin cubrir.",
+    "Explicar por qué no conviene un algoritmo propio y secreto, y qué se usa en su lugar.",
+    "Correr desde la terminal un programa propio que usa `import` y predecir su resultado.",
+    "Comprobar que Base64 se revierte sin clave, que un hash lo recalcula cualquiera y que con otra clave sale otro MAC."
+  ],
+  "requiere": [
+    "intro-seguridad/01"
+  ],
+  "minutos": 296,
+  "bibliografia": [
+    {
+      "ref": "nist-criptografia",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§4.1 y 4.2: qué promete cada mecanismo. Es la lectura de la parte 1 de la práctica. El §4.3, para el cifrado autenticado."
+    },
+    {
+      "ref": "base64-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §12: Base64 esconde a simple vista, pero no da confidencialidad."
+    },
+    {
+      "ref": "aead-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.2: al abrir algo alterado, el cifrado autenticado devuelve un error y ningún dato."
+    },
+    {
+      "ref": "kerckhoffs-wiki-es",
+      "grupo": "base",
+      "para_que": "En español. El segundo principio: el diseño no tiene que ser el secreto."
+    },
+    {
+      "ref": "kerckhoffs-wiki-en",
+      "grupo": "base",
+      "para_que": "En inglés, y más completa. «Advantage of secret keys»: por qué conviene que el secreto sea una clave chica."
+    },
+    {
+      "ref": "almacenamiento-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Custom Algorithms» y el comienzo de «Cipher Modes»: no usar algoritmos propios y preferir el cifrado autenticado."
+    },
+    {
+      "ref": "webhooks-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Replay Attack Protection»: por qué un mensaje auténtico puede ser uno repetido."
+    },
+    {
+      "ref": "python-modulos-es",
+      "grupo": "base",
+      "para_que": "En español. El comienzo del §6 y el §6.1.2: qué hace `import` y dónde busca Python."
+    },
+    {
+      "ref": "python-modulos-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "python-base64-es",
+      "grupo": "base",
+      "para_que": "En español. `b64encode` y `b64decode`, las dos funciones de la práctica."
+    },
+    {
+      "ref": "python-base64-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "python-hashlib-es",
+      "grupo": "base",
+      "para_que": "En español. `sha256` y `hexdigest`. A veces traduce *hash* como «cifrado», que es otra cosa."
+    },
+    {
+      "ref": "python-hashlib-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y sin ese problema."
+    },
+    {
+      "ref": "python-hmac-es",
+      "grupo": "base",
+      "para_que": "En español. `hmac.new` y `compare_digest`, para completar `marca.py`."
+    },
+    {
+      "ref": "python-hmac-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Dos pedidos en la escuela de circo (10 min)",
+      "texto": "Caso ficticio. Una escuela de circo guarda la copia de los datos de sus alumnos en un disco alquilado, y pide que nadie más la lea. También publica la lista de precios en su página. La semana pasada circuló otra lista igual, con una cuenta para pagar que no es la de la escuela, y pide que eso no vuelva a pasar. Un programador ofrece una sola solución para los dos pedidos: «Escondo todo con un método que inventé yo. Como no lo conoce nadie, no lo puede romper nadie». ¿Sirve lo mismo para los dos pedidos? ¿Que nadie conozca el método suma seguridad, resta o da igual? ¿Qué dos cosas preguntarías antes de elegir una herramienta? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Tres preguntas antes de la herramienta (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué se está pidiendo (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué promete cada herramienta (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Quién puede fabricar uno (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El secreto va en la clave (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Lo que no se arregla cifrando (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/01-elegir-por-lo-que-hay-que-proteger",
+      "verifica": "labs/01-elegir-por-lo-que-hay-que-proteger/check.sh",
+      "titulo": "Diez pedidos y tres comprobaciones (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "La guía para la cooperativa (18 min)",
+      "pista": "Para cada afirmación, preguntate quién puede calcular o firmar eso, y desde qué momento protege. Después fijate si la frase dice algo de más."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

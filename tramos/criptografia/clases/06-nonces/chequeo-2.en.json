@@ -1,0 +1,32 @@
+{
+  "original": "beb1e4a7654a",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A dairy farm encrypts the record of each milking. For each one it chooses a random 24-bit nonce, about 16.8 million values. It's going to encrypt 10,000 records with the same key. What should be expected?",
+      "opciones": [
+        "That one repeats: the odd thing would be for it not to happen",
+        "That it only repeats near record 8 million",
+        "That none repeats: 10,000 is very little next to 16.8 million"
+      ],
+      "explicacion": "That one repeats. With 10,000 records there are about 50 million pairs, almost three times the number of possible nonces. The first repeat is expected near 5,100. Whoever chooses 8 million is thinking of hitting a given nonce, and here any pair will do. The table in the reading, with 32 bits: the root is 65,536, the first repeat is expected near 82,000, and with 10,000 messages it's 49,995,000 / 4,294,967,296, a little over 1 in 100."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Someone runs just once a program that chooses random 16-bit nonces, and the first repeat appears at message 610. The calculation said 320. Which conclusion holds up?",
+      "opciones": [
+        "The generator is faulty: it should have repeated near 320",
+        "It isn't enough to raise doubts: 320 is an average of many runs",
+        "The nonce has more than 16 bits, because it took almost twice as long"
+      ],
+      "explicacion": "It isn't enough to raise doubts. The calculation gives an average, and a single run can end up far from it. Getting past 600 without repeating happens about 6 times in every 100. To suspect the generator or the length of the nonce you'd need many runs and an average that strays. The error is treating 320 as if it were a deadline."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Eight scales in a market encrypt with AES-GCM and share the key. Each one chooses its 12-byte nonces at random. What does the standard's limit of 2^32 uses apply to?",
+      "opciones": [
+        "To each scale, because each one chooses its nonces separately",
+        "To the total that all eight encrypt with that key",
+        "To what the machine receiving the messages decrypts"
+      ],
+      "explicacion": "To the total of all eight. A nonce from one scale can match one from another, and with the same key it's the same repeat. That's why all the pairs count. Choosing separately doesn't isolate them; what separates them is a key for each one, and then each key has its own limit. Decrypting doesn't use up nonces."
+    }
+  }
+}
