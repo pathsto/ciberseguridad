@@ -4,6 +4,8 @@ from apoyo import CLAVES, NUEVA, Taller
 
 
 class Entrar(unittest.TestCase):
+    maxDiff = None  # si dos páginas son distintas, muestra la diferencia entera
+
     def setUp(self):
         self.taller = Taller()
         self.addCleanup(self.taller.cerrar)

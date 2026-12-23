@@ -13,7 +13,20 @@ Tu programa no tiene que ser igual a este. Importa qué se ve desde afuera, qué
 La salida de `explorar.py`:
 
 ```text
-EXPLORAR_ANTES
+1. Entrar con una clave equivocada
+   ana    código 401, 1 hash, «La clave no es correcta.»
+   nadie  código 404, 0 hash, «Esa cuenta no existe.»
+2. Ocho claves equivocadas seguidas, y al final la buena
+   ana    401 401 401 401 401 401 401 401 303
+   nadie  404 404 404 404 404 404 404 404 404
+3. Pedir el enlace
+   ana    código 200, 0 hash, «Te mandamos un enlace.»
+   nadie  código 404, 0 hash, «Esa cuenta no existe.»
+   mensaje para ana@correo.example: Para elegir otra clave: http://127.0.0.1:8018/restablecer?token=1-1804680000
+4. Usar el enlace de ana, con el nombre de bruno en el campo oculto
+   código 303
+   ¿ana entra con la clave nueva? no
+   ¿bruno entra con la clave nueva? sí
 ```
 
 - **Al entrar** se distinguen por las tres cosas: código, texto y trabajo. **Al pedir el enlace**, por el código y el texto. Ahí no se calcula ningún hash en ninguno de los dos casos.
@@ -56,10 +69,13 @@ def entrar():
 La prueba de la lectura se va cortando cada vez más abajo: primero en la línea del código, después en la de la página y después en la de los hashes. Estos son los tres motivos:
 
 ```text
-TRES_PASOS
+AssertionError: 401 != 404
+- <p role="alert">La clave no es correcta.</p>
++ <p role="alert">Esa cuenta no existe.</p>
+AssertionError: 1 != 0
 ```
 
-El del medio es largo porque `assertEqual` muestra las dos páginas; acá quedó solo el renglón que cambia.
+En el del medio, `assertEqual` muestra las dos páginas enteras; acá quedaron solo los renglones que cambian.
 
 **`CLAVE_DE_NADIE` se calcula una vez** porque hacerla también cuesta un hash. Adentro de la función, la prueba contaría 1 con `ana` y 2 con `nadie`: la diferencia seguiría, al revés.
 
@@ -102,7 +118,12 @@ Las pruebas, dentro de `Entrar`:
 Los renglones que importan de `antes-limite.txt`, sin el tiempo:
 
 ```text
-ANTES_LIMITE
+FAIL: test_despues_de_tres_fallos_espera_hasta_la_clave_buena (test_cuenta.Entrar.test_despues_de_tres_fallos_espera_hasta_la_clave_buena)
+AssertionError: 303 != 429
+FAIL: test_la_espera_crece_y_se_termina (test_cuenta.Entrar.test_la_espera_crece_y_se_termina)
+AssertionError: 303 != 429
+Ran 7 tests
+FAILED (failures=2)
 ```
 
 **Pasan dos sin que haya límite.** La de `bruno`, porque nadie espera, y la que compara `ana` con `nadie`, porque las dos dan siempre 401. No muestran que falte el límite: cuidan que, al ponerlo, no rompa otra cosa.
@@ -150,7 +171,14 @@ Con esto pasan las siete pruebas.
 **Rompelo.** Si se anota solo cuando la cuenta existe, falla la comparación, y recién en el cuarto intento:
 
 ```text
-SOLO_EXISTENTES
+FAIL: test_despues_de_varios_fallos_se_sigue_viendo_igual (test_cuenta.Entrar.test_despues_de_varios_fallos_se_sigue_viendo_igual) (intento=4)
+AssertionError: 429 != 401
+FAIL: test_despues_de_varios_fallos_se_sigue_viendo_igual (test_cuenta.Entrar.test_despues_de_varios_fallos_se_sigue_viendo_igual) (intento=5)
+AssertionError: 429 != 401
+FAIL: test_despues_de_varios_fallos_se_sigue_viendo_igual (test_cuenta.Entrar.test_despues_de_varios_fallos_se_sigue_viendo_igual) (intento=6)
+AssertionError: 429 != 401
+Ran 7 tests
+FAILED (failures=3)
 ```
 
 **`taller2027` contra 500 cuentas:** ninguna vez. Cada nombre suma un fallo y hacen falta tres. Dos medidas posibles: rechazar las contraseñas muy usadas cuando se eligen, que deja pasar las que no están en la lista y las que ya estaban puestas; y pedir un segundo factor, que protege solo a las cuentas que lo tienen. También sirve contar los fallos de todo el sitio y avisar: no frena el primer acierto, pero permite enterarse.
@@ -201,7 +229,20 @@ Las pruebas, dentro de `Recuperar`:
 Los renglones que importan de `antes-enlace.txt`: fallan las seis nuevas y pasan las siete de antes.
 
 ```text
-ANTES_ENLACE
+FAIL: test_el_enlace_de_ana_no_cambia_la_clave_de_bruno (test_cuenta.Recuperar.test_el_enlace_de_ana_no_cambia_la_clave_de_bruno)
+AssertionError: 401 != 303
+FAIL: test_el_token_no_esta_a_la_vista_en_la_base (test_cuenta.Recuperar.test_el_token_no_esta_a_la_vista_en_la_base)
+AssertionError: '1-1804680000' unexpectedly found in ['1-1804680000']
+FAIL: test_la_direccion_no_sale_de_la_cabecera_host (test_cuenta.Recuperar.test_la_direccion_no_sale_de_la_cabecera_host)
+AssertionError: False is not true : http://otro.example/restablecer?token=1-1804680000
+FAIL: test_pedir_el_enlace_se_ve_igual_y_solo_escribe_a_ana (test_cuenta.Recuperar.test_pedir_el_enlace_se_ve_igual_y_solo_escribe_a_ana)
+AssertionError: 200 != 404
+FAIL: test_un_enlace_usado_no_cambia_la_clave (test_cuenta.Recuperar.test_un_enlace_usado_no_cambia_la_clave)
+AssertionError: 401 != 303
+FAIL: test_un_enlace_vencido_no_cambia_la_clave (test_cuenta.Recuperar.test_un_enlace_vencido_no_cambia_la_clave)
+AssertionError: 401 != 303
+Ran 13 tests
+FAILED (failures=6)
 ```
 
 El arreglo. Arriba, `huella` se suma a lo que ya se importa de `ingreso`:
@@ -266,13 +307,30 @@ def cambiar_clave():
 La salida de `despues-enlace.txt`, menos el tiempo:
 
 ```text
-DESPUES_ENLACE
+.............
+----------------------------------------------------------------------
+Ran 13 tests
+
+OK
 ```
 
 Y `explorar.py`, con el token recortado porque cambia cada vez:
 
 ```text
-EXPLORAR_DESPUES
+1. Entrar con una clave equivocada
+   ana    código 401, 1 hash, «El nombre o la clave no coinciden.»
+   nadie  código 401, 1 hash, «El nombre o la clave no coinciden.»
+2. Ocho claves equivocadas seguidas, y al final la buena
+   ana    401 401 401 429 429 429 429 429 429
+   nadie  401 401 401 429 429 429 429 429 429
+3. Pedir el enlace
+   ana    código 200, 0 hash, «Si esa cuenta existe, le mandamos un enlace.»
+   nadie  código 200, 0 hash, «Si esa cuenta existe, le mandamos un enlace.»
+   mensaje para ana@correo.example: Para elegir otra clave: http://127.0.0.1:8018/restablecer?token=Ab3xYz…
+4. Usar el enlace de ana, con el nombre de bruno en el campo oculto
+   código 303
+   ¿ana entra con la clave nueva? sí
+   ¿bruno entra con la clave nueva? no
 ```
 
 En el punto 2, `ana` y `nadie` dan los mismos códigos, también con la clave buena. En el 4, el enlace de `ana` cambia la clave de `ana`, aunque el formulario diga `bruno`.
@@ -282,7 +340,24 @@ En el punto 2, `ana` y `nadie` dan los mismos códigos, también con la clave bu
 Desde «Tus pruebas»:
 
 ```text
-CHECK
+== Tus pruebas
+bien  con tu aplicación pasan las 13
+bien  si la aplicación contesta otro código si la cuenta no existe, falla al menos una
+bien  si la aplicación calcula un hash de más si la cuenta existe, falla al menos una
+bien  si la aplicación no pone ningún límite, falla al menos una
+bien  si la aplicación solo hace esperar a las cuentas que existen, falla al menos una
+bien  si la aplicación deja entrar con la clave buena durante la espera, falla al menos una
+bien  si la aplicación espera siempre 30 segundos, falla al menos una
+bien  si la aplicación bloquea para siempre, falla al menos una
+bien  si la aplicación hace esperar también a las demás cuentas, falla al menos una
+bien  si la aplicación contesta otro código al pedir el enlace de una cuenta que no existe, falla al menos una
+bien  si la aplicación escribe un mensaje aunque la cuenta no exista, falla al menos una
+bien  si la aplicación arma el enlace con la cabecera Host, falla al menos una
+bien  si la aplicación guarda el token a la vista, falla al menos una
+bien  si la aplicación acepta un enlace usado, falla al menos una
+bien  si la aplicación acepta un enlace vencido, falla al menos una
+bien  si la aplicación cambia la clave de la cuenta que dice el formulario, falla al menos una
+Todo bien.
 ```
 
 Algunas cosas que estas pruebas no muestran:
@@ -298,7 +373,11 @@ Algunas cosas que estas pruebas no muestran:
 Corrimos las dos funciones con esos pedidos:
 
 ```text
-CLUB
+A -> 401, 401, 401, 429
+B -> 401, 401, 401, 429
+C -> 401, 401, 401, 401
+D -> 400, 400
+E -> 200, 200
 ```
 
 **El dictamen.**

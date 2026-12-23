@@ -1,0 +1,101 @@
+{
+  "original": "000000000000",
+  "titulo": "Signing in and recovering the account",
+  "objetivos": [
+    "Compare the answers for an account that exists and one that does not, by code, page and work, and make them the same.",
+    "Write a limit on attempts that counts by the name typed, waits longer each time and has a cap, and test it with a simulated clock.",
+    "Explain which attacks that limit does not stop and what complements it.",
+    "Make a recovery link with a random token, stored as a hash, with an expiry, single use and tied to its account.",
+    "Check with tests that a used link, an expired one or one from another account does not work, and say what is left untested."
+  ],
+  "saber_antes": [
+    "Say why a password is stored with a slow hash and a salt, and what makes a token impossible to guess, as in classes 7 and 2 of Applied cryptography. The review and reading 1 recall it.",
+    "Read an HTTP request and response: method, path, headers and status code, as in class 12 of Data networks.",
+    "Read and complete a short Python program, with functions, dictionaries and `if`, and a query with parameters, as in class 12 of Data and databases.",
+    "Open a terminal, move between folders and run a program. Flask and the tests are explained here."
+  ],
+  "entender": [
+    "Why two answers with the same text can still say who has an account.",
+    "What a limit on attempts stops, what it does not and who it can shut out.",
+    "What makes a recovery link work only once, for a single account and for a short time."
+  ],
+  "construir": {
+    "que": "Sign-in and recovery for a Flask application, which do not say who has an account, with a limit on attempts and a single-use link, and the tests that look after each rule.",
+    "comprobar": "Compare an account that exists with one that does not: the code, the page and the number of hashes have to match, on the first attempt and also on the fourth. The case that exposes badly done work is counting failures only for the accounts that exist: the first comparison still passes and the second does not. Check too that the right password gets in when the wait is over and that a new link works."
+  },
+  "bibliografia": {
+    "ingreso-owasp": {
+      "para_que": "In English. “Authentication and Error Messages” and “Login Throttling” are the readings for part 1: which answers reveal an account and how to limit attempts."
+    },
+    "ingreso-owasp-es": {
+      "para_que": "In Spanish. A short list for going over your work: answers that do not say which piece of data failed, links that expire soon and a notice when the password changes."
+    },
+    "recuperacion-owasp": {
+      "para_que": "In English. “URL Tokens” is the other reading for part 1. “User Resets Password” says what to do after saving the new password."
+    },
+    "asvs-owasp": {
+      "para_que": "In English. Requirement 6.3.8, in chapter V6: messages, codes and times must not reveal which accounts exist."
+    },
+    "intentos-nist": {
+      "para_que": "In English. §3.2.2: the maximum of 100 failures in a row and the ways not to shut out the person who owns the account."
+    },
+    "flask-pruebas": {
+      "para_que": "In English. “Sending Requests with the Test Client” and “Form Data”: how to send a request without starting a server. It uses pytest; here we use unittest."
+    },
+    "secrets-python-es": {
+      "para_que": "In Spanish, with parts in English. `token_urlsafe` and how many bytes to use."
+    },
+    "secrets-python-en": {
+      "para_que": "In English. The same documentation."
+    },
+    "host-mdn-es": {
+      "para_que": "In Spanish. What the `Host` header carries, which is sent by whoever makes the request."
+    },
+    "host-mdn-en": {
+      "para_que": "In English. The same page."
+    },
+    "mock-python": {
+      "para_que": "In English. `patch` and `wraps`: with them `apoyo.py` counts the hashes without changing what they do."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The library that wants to help (8 min)",
+      "texto": "Fictional case. A neighbourhood library lets people renew loans online. If you type a name that is not there, it says “There is no account with that name”. If the name is there and you get the password wrong, it says “Wrong password”. After five mistakes it locks the account until the person goes to the desk. Someone who forgot the password receives a link by email to choose another one. What can someone who only knows names find out or cause, without ever signing in? Who does the lock protect and who does it harm? What would that link have to meet so as not to work in other hands? Answer without looking anything up and explain why. Save your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Two answers that should be the same (10 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What can be compared (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "A limit that shuts nobody out (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Who the limit stops (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A link that works only once (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Whose link it is (6 min)"
+    },
+    "practica": {
+      "titulo": "From the flaw to the test, at both doors (190 min)"
+    },
+    "error": {
+      "titulo": "The notes about the two doors (17 min)",
+      "pista": "For each note, ask yourself what is counted and where the effect ends up. If it says something is not needed, look for the risk it was guarding against."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

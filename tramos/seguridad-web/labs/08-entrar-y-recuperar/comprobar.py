@@ -277,7 +277,9 @@ def revisar_aplicacion():
         navegador = taller.app.test_client()
         navegador.post("/ingresar", data={"nombre": "ana", "clave": CLAVES["ana"]}, headers={"Sec-Fetch-Site": "same-origin"})
         exigir(navegador.get("/").status_code == 200, "ana no pudo entrar")
-        fallar(taller, 5)
+        for _ in range(3):  # sin adelantar el reloj: la sesión también vence sola
+            taller.entrar("ana", MAL)
+        exigir(navegador.get("/").status_code == 200, "los fallos de otro navegador cerraron la sesión de ana")
         taller.restablecer(enlace(taller), "ana", NUEVA)
         exigir(navegador.get("/").status_code != 200, "la sesión que ya estaba abierta sigue valiendo")
         exigir(entra(taller, "ana", NUEVA), "ana cambió la clave y todavía tiene que esperar")
@@ -461,10 +463,13 @@ def volver_a_servir(_app, con, enlaces, respuesta):
         con.executemany(f"INSERT INTO restablecimientos VALUES ({huecos})", enlaces)
 
 
-def la_del_formulario(app, con, _enlaces, respuesta):
+def la_del_formulario(app, con, enlaces, respuesta):
+    """Solo si el enlace es de otra cuenta. También con un 400: hay quien rechaza el nombre cambiado."""
     from flask import request
     from werkzeug.security import generate_password_hash
-    if respuesta.status_code in (302, 303, 400) and len(request.form.get("clave", "")) >= 15:
+    fila = existe(app, escrito())
+    ajena = fila and not any(fila["id"] in enlace for enlace in enlaces)
+    if ajena and respuesta.status_code in (302, 303, 400) and len(request.form.get("clave", "")) >= 15:
         con.execute("UPDATE cuentas SET clave = ? WHERE nombre = ?",
                     (generate_password_hash(request.form["clave"]), escrito()))
 
@@ -478,7 +483,8 @@ HUECOS = {
     "buena": ("deja entrar con la clave buena durante la espera", limite(entra_la_buena=True)),
     "fija": ("espera siempre 30 segundos", limite(espera=lambda fallos: 0 if fallos < 3 else 30)),
     "eterna": ("bloquea para siempre", limite(espera=lambda fallos: 0 if fallos < 3 else 10**12)),
-    "todas": ("hace esperar también a las demás cuentas", limite(de_quien=lambda app, nombre: "todas")),
+    "todas": ("hace esperar también a las demás cuentas",
+              limite(de_quien=lambda app, nombre: "todas" if existe(app, nombre) else nombre)),
     "pedir": ("contesta otro código al pedir el enlace de una cuenta que no existe", otro_codigo("/recuperar")),
     "nadie": ("escribe un mensaje aunque la cuenta no exista", tocar_mensajes(mensaje_para_nadie)),
     "host": ("arma el enlace con la cabecera Host", tocar_mensajes(direccion_del_pedido)),

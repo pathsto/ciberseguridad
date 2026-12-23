@@ -1,0 +1,32 @@
+{
+  "original": "000000000000",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A club locks the account after five wrong passwords, and it is unlocked by calling the office. What can someone who only knows a member’s name do?",
+      "opciones": [
+        "Nothing: five attempts are not enough to guess a password",
+        "Leave her unable to sign in whenever they like",
+        "Get into her account while it is locked"
+      ],
+      "explicacion": "Leave her out. With any five passwords the account closes, and when she calls and it is opened, it can be done again. The first option thinks only about guessing: the lock stops that, and at the same time gives anyone a power they did not have. A wait that grows and has a cap is also a nuisance, but it ends on its own."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A site makes people wait longer and longer after three failures. `marta` has an account and `zzz` does not. These are the codes of six attempts in a row. `marta`: 401, 401, 401, 429, 429, 429. `zzz`: 401, 401, 401, 401, 401, 401. What is wrong?",
+      "opciones": [
+        "Failures are counted only for the accounts that exist",
+        "Nothing: the account that does not exist needs no protection",
+        "The limit of three is very low and has to be raised"
+      ],
+      "explicacion": "The failures of `zzz` are not counted, and from the fourth attempt on it shows which one exists. It is true that `zzz` needs no protection: what needs it is the fact that it does not exist. Raising the limit moves the difference further on and does not remove it. It is fixed by counting by the name typed, and tested by comparing the two accounts after several failures as well."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A test needs to check that a 15-minute wait comes to an end. What is the best way?",
+      "opciones": [
+        "Lower the wait to 1 second in the application, only while testing",
+        "Make the test sleep for 15 minutes and run it at night",
+        "Give the application a clock that the test can move forward"
+      ],
+      "explicacion": "The clock that moves forward. The wait is still 15 minutes, so the real rule is tested, and the test takes an instant. With the wait at 1 second a different rule is tested: nobody would know whether the 15-minute one is written properly. Making the test sleep works, and hardly anyone runs something that slow very often."
+    }
+  }
+}
