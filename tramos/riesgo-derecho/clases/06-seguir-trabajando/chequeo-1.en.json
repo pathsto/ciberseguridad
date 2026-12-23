@@ -1,0 +1,28 @@
+{
+  "original": "03e28548a2a7",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A shop backs up its orders every day at 2:00 in the morning. Today, at 14:00, everything was erased. The backup works, and getting the shop running again takes an hour. The orders are not anywhere else. Which orders are lost?",
+      "opciones": [
+        "Those from the hour it takes to get it running",
+        "Those that came in between 2:00 and 14:00",
+        "None: that is what the backup is for"
+      ],
+      "explicacion": "Those that came in between 2:00 and 14:00: 12 hours. The backup cannot have what was entered after it was made. The most likely mistake is to answer with the hour it takes to get running again: that is the other clock, the one that runs forwards. Even if the shop came back in a minute, those 12 hours would still be missing."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A community kitchen hands out meals at noon using a spreadsheet that says what each person can eat. Which piece of information helps to set how many hours it can go without the spreadsheet?",
+      "opciones": [
+        "How long it takes to recover it, according to whoever maintains it",
+        "From what time someone would go without their meal",
+        "How long it was down the last time"
+      ],
+      "explicacion": "From what time someone would go without their meal. The limit comes from the harm. How long it takes to recover it is useful later, to know whether the plan makes it: if the limit were copied from there, it would always comply. How long the last outage was tells you what happened, not what can be tolerated."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A radiology practice backs up its appointments every day at 8:00 and at 20:00. It tolerates losing up to 6 hours of appointments already given. Today it failed at 11:00. How many hours did it lose? Can you say that its backups meet the limit?",
+      "respuesta_modelo": "Today it lost 3 hours, from 8:00 to 11:00. But they do not meet it: 12 hours go by between backups, and a failure at 19:00 would lose 11. Backups at least every 6 hours would be needed.",
+      "explicacion": "That today fitted within the limit depended on the time of day. If you answered that they meet it, you looked at the case and not at the worst case. Any example works if the failure is more than 6 hours after the last backup."
+    }
+  }
+}

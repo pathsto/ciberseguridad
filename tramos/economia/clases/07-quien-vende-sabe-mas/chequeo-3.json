@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un acuario va a contratar a una empresa para mantener sus servidores. ¿Cuál de estas cosas depende de lo que la empresa haga después de firmar?",
+      "opciones": [
+        "Si el año pasado perdió los datos de algún cliente",
+        "Si va a probar las copias de seguridad todos los meses",
+        "Si su técnico principal conoce el sistema del acuario"
+      ],
+      "correcta": 1,
+      "explicacion": "Probar las copias todos los meses. Es una conducta futura, y ninguna prueba de hoy la muestra. Lo que pasó el año pasado y lo que el técnico conoce ya son ciertos o falsos antes de firmar, aunque la empresa no te lo haya contado: ahí sí sirve pedir que lo muestren."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "En ese acuario, preocupa que la empresa deje de probar las copias a los pocos meses. ¿Qué ayuda más contra eso?",
+      "opciones": [
+        "Ver una prueba de las copias en vivo antes de firmar",
+        "Un certificado vigente de que trabaja con orden",
+        "Recibir cada prueba, y no pagar si falta una"
+      ],
+      "correcta": 2,
+      "explicacion": "Recibir cada prueba y no pagar si falta. Tiene un compromiso, una forma de verlo y una consecuencia. Ver una prueba en vivo está muy bien, y muestra que hoy saben hacerla, no que la van a hacer en ocho meses. El certificado habla de una revisión que ya pasó."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una biblioteca le escribe a un proveedor: «Mandanos información sobre cómo separás los datos de cada cliente». Cambialo por un pedido que se pueda perder. La biblioteca tiene una cuenta de prueba y puede pedir una segunda.",
+      "respuesta_modelo": "«Danos dos cuentas de prueba, como si fuéramos dos clientes. Antes de firmar, vamos a cargar datos inventados en una y a buscarlos desde la otra, con las pantallas normales del programa. Si aparece uno solo, te descartamos».",
+      "explicacion": "Fijate si el tuyo dice qué se ve, quién lo muestra, cuándo y qué resultado descarta. También vale pedir que lo cuente otro cliente que lo haya revisado. «Que explique mejor cómo lo hace» no se puede perder: cualquiera escribe una buena explicación. Y que no aparezca nada muestra solo lo que buscaste ese día."
+    }
+  ]
+}

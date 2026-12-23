@@ -1,0 +1,28 @@
+{
+  "original": "a17eae2e074f",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to the fridge workshop. Network, 1 hour; invoicing, 2; schedule, 2; form, 1; entering, half. In that order and with a single person, when are requests received, with everything entered?",
+      "opciones": [
+        "At 4 and a half hours",
+        "At 6 hours",
+        "At 6 and a half hours"
+      ],
+      "explicacion": "At 6 and a half hours: 1 + 2 + 2 + 1 + 0.5. It does not fit in the 5 hours. The 4 and a half hours come from not counting the invoicing: it is not in the chain, but this order puts it in the middle and the only person doing repairs was busy with it. The 6 hours stop the count when the form is back, with the papers still to be entered."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A club recovers three things, and each one needs the previous one: network, 1 hour; member list, 3; cards, 1. Today one person does it. Each task is done by one person, and two do not make it faster. If they add someone, how much earlier do the cards come back?",
+      "opciones": [
+        "No earlier",
+        "1 hour earlier",
+        "In half the time"
+      ],
+      "explicacion": "No earlier: it is still 5 hours. Each step waits for the previous one, so the second person has nothing to do in the meantime. “Half” would be true if the work could be shared out. “1 hour” assumes that the network or the cards are done at the same time as the member list, and the dependencies do not allow it. A second person helps if there is something outside the chain getting in the first one’s way, or as a replacement."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A dry cleaner’s tolerates up to 6 hours without taking in clothes. Its system comes back 5 hours after the failure. Then the day’s papers have to be entered, which takes an hour and a half. The manager says: “We make it with an hour to spare”. Answer with the calculation and say how many hours after the failure the system would have to be back.",
+      "respuesta_modelo": "They do not make it: 5 + 1.5 = 6 and a half hours. The system would have to be back at 4 and a half hours at the latest, or the entering would have to take 1 hour.",
+      "explicacion": "The manager stopped the clock when the system came back. The system’s deadline is shorter than the service’s, because the entering comes after it. If you proposed something else, check that the sum is 6 or less."
+    }
+  }
+}

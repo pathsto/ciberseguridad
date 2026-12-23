@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un equipo tiene que dar de baja cuentas que ya nadie usa. Las que tienen permisos de administración son las más peligrosas, y cada una lleva diez veces más trabajo que una común. Hay cientos de cada tipo. Desde este mes se premia la cantidad de cuentas dadas de baja, sin decir cuáles van primero. ¿Qué conviene prever?",
+      "opciones": [
+        "Que empiecen por las de administración, porque son las más peligrosas",
+        "Que bajen muchas comunes y las de administración queden para después",
+        "Que bajen de los dos tipos en partes iguales, porque el premio no distingue"
+      ],
+      "correcta": 1,
+      "explicacion": "Que bajen comunes. En el tiempo de una de administración salen diez comunes, y el premio las cuenta igual. La primera opción describe lo que querría quien encarga, pero la regla no lo dice. La tercera nota que el premio no distingue y saca la conclusión opuesta: justamente porque cuenta igual una fácil y una difícil, conviene la fácil. Prever no es acusar: alguien puede empezar por las peligrosas, y con esta regla quedaría peor."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "En la cadena de viveros, el premio por avisar de correos sospechosos llevó los avisos de 20 a 90, y los que eran de un correo falso pasaron de 12 a 13. ¿Qué se puede afirmar con esos números?",
+      "opciones": [
+        "Que con el premio, un aviso pasó a decir menos sobre los correos falsos",
+        "Que las sucursales mandaron avisos sin mirar para quedarse con el premio",
+        "Que en abril llegaron casi los mismos correos falsos que en marzo"
+      ],
+      "correcta": 0,
+      "explicacion": "Que un aviso dice menos: antes eran de un correo falso 12 de cada 20 y ahora, 13 de 90. La segunda puede ser cierta, pero el registro no trae los motivos. La tercera confunde los correos falsos que llegaron con los que alguien avisó: pudieron llegar más y que nadie los notara."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un edificio contrata a una empresa para que revise las cámaras todas las noches y le paga por cada informe entregado. ¿Quién encarga, quién actúa por encargo y qué parte del trabajo no puede ver quien encarga? ¿Cuál es la forma más barata de entregar más informes?",
+      "respuesta_modelo": "Encarga el edificio y actúa la empresa. El edificio ve el informe, pero no ve si alguien miró las cámaras con atención. Lo más barato es entregar informes cortos o casi iguales, o partir uno en varios, sin mirar mejor las cámaras.",
+      "explicacion": "El pago sigue al informe, que se ve, y lo que importa es la revisión, que no se ve. Tu forma barata puede ser otra: sirve si sube la cantidad de informes sin que las cámaras se revisen mejor. Si escribiste «no hacen nada», falta un paso: sin entregar informes no cobran."
+    }
+  ]
+}
