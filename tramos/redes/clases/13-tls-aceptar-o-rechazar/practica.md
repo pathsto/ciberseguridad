@@ -43,7 +43,7 @@ Sin Linux: **salidas A**.
 
 ## 2. Leer los certificados (25 min)
 
-1. Ahora sí, leé `emitir.sh` completo. Contestá con la línea que lo muestra: ¿quién crea la clave privada del servidor?, ¿con qué clave se firma?, ¿quién decide qué nombre queda escrito?, ¿el pedido de firma lleva la clave privada?
+1. Ahora sí, leé `emitir.sh` completo. Para firmar usamos P-384 por ahora. No es poscuántica: habrá que reemplazarla. Contestá con la línea que lo muestra: ¿quién crea la clave privada del servidor?, ¿con qué clave se firma?, ¿quién decide qué nombre queda escrito?, ¿el pedido de firma lleva la clave privada?
 2. Hay cinco certificados de servidor: `bueno`, `nombre`, `vencido`, `ajeno` y `doble`. Mirá cada uno con este comando, cambiando `bueno`:
 
    ```sh

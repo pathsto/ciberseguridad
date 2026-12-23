@@ -1,5 +1,5 @@
 ---
-original: 78e6ef208f67
+original: e955617ceb10
 ---
 # Predict a rejection and fix its cause
 
@@ -63,7 +63,7 @@ Without Linux: **output A**.
 
 ## 2. Reading the certificates (25 min)
 
-1. Now read `emitir.sh` in full. Answer with the line that shows it: who creates the server’s private key? Which key is used to sign? Who decides which name ends up written? Does the signing request carry the private key?
+1. Now read `emitir.sh` in full. For signing we use P-384 for now. It is not post-quantum: it will have to be replaced. Answer with the line that shows it: who creates the server’s private key? Which key is used to sign? Who decides which name ends up written? Does the signing request carry the private key?
 2. There are five server certificates: `bueno`, `nombre`, `vencido`, `ajeno` and `doble`. Look at each one with this command, changing `bueno`:
 
    ```sh
