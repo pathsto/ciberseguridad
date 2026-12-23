@@ -1,0 +1,142 @@
+{
+  "id": "etica/14",
+  "titulo": "Decir que no: objetar, negarse y avisar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Encontrar lo que un argumento da por supuesto y separar lo que está probado de lo que se supone, como en las clases 2 y 3 de Pensamiento crítico y argumentación.",
+    "Ayuda, pero no hace falta: haber visto quién puede autorizar una prueba, como en la clase 12 de este tramo. Lo necesario se recuerda acá."
+  ],
+  "entender": [
+    "Por qué entre cumplir y negarse hay otras respuestas, y cuándo una alcanza.",
+    "Por qué un «no» bien dado puede no evitar el daño."
+  ],
+  "construir": {
+    "que": "Las decisiones sobre seis pedidos ficticios a alguien de seguridad, cada una con el hecho que la sostiene, y una objeción de ocho líneas con el hecho, el daño, una alternativa y lo que no se va a hacer.",
+    "comprobar": "Cambiá un hecho de cada pedido, como indica la práctica: por lo menos una respuesta tiene que cambiar, y si otra queda igual tenés que poder decir por qué ese hecho no la toca. Después tapá todo menos la objeción: con ella sola se tiene que entender qué pasó, a quién daña, qué se pide y qué no se va a hacer."
+  },
+  "objetivos": [
+    "Elegir, entre seis respuestas, la menos drástica que evita el daño a tiempo.",
+    "Identificar qué hecho decide cada respuesta y comprobar si cambia cuando cambia ese hecho.",
+    "Redactar una objeción de ocho líneas que separe lo comprobado de lo que se supone.",
+    "Comparar seguir con constancia del desacuerdo y no hacerlo, y decidir con un dato del caso."
+  ],
+  "requiere": [],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "acm-codigo-es",
+      "grupo": "base",
+      "para_que": "En español. Los principios 1.2 y 2.3: evitar daños, dar la voz de alarma y qué hacer con una regla que parece injusta. Se leen en la práctica."
+    },
+    {
+      "ref": "acm-codigo",
+      "grupo": "base",
+      "para_que": "En inglés. Los mismos principios, en la edición original."
+    },
+    {
+      "ref": "first-etica-es",
+      "grupo": "base",
+      "para_que": "En español. El apéndice A: cómo elegir cuando dos deberes chocan, y seguir bajo protesta. Se lee en la práctica."
+    },
+    {
+      "ref": "first-etica",
+      "grupo": "base",
+      "para_que": "En inglés. El mismo apéndice, en la edición original."
+    },
+    {
+      "ref": "robodebt-2",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3.1 y 3.2 del capítulo 13, en la página 392: el personal cuenta que avisó y no lo escucharon. Menciona el riesgo de suicidio. Se lee en la práctica."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La revisión que se hace el lunes (8 min)",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Gimena cuida los sistemas de una empresa de micros de larga distancia. Todas las semanas comprueba que las copias de respaldo se puedan abrir, y la guardia del fin de semana mira ese registro. Es viernes, son las 19, y su jefe le dice: «Poné que la revisión de esta semana está hecha. La hacemos el lunes». Sin buscar nada, contestá: ¿qué hacés?, ¿qué te falta saber?, ¿qué tendría que pasar para que contestaras otra cosa? Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "sin_ia": true,
+      "archivo": "repaso.json"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Entre el sí y el no (9 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "La menos drástica que alcanza (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-1.json"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Una objeción que se pueda contestar (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "El hecho, y lo que no vas a hacer (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-2.json"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cuando adentro no alcanza (10 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Dejar constancia, o no hacerlo (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-3.json"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Seis pedidos (150 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del parque (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá el renglón del caso que la decide. Fijate si dice lo mismo o un poco más."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "sin_ia": true,
+      "archivo": "autoevaluacion.json"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

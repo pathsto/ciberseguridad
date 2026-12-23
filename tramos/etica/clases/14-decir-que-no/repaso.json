@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una panadería dicen: «La encargada lo pidió por escrito. Por lo tanto, está bien hacerlo». ¿Qué da por supuesto?",
+      "opciones": [
+        "Que la encargada escribió el pedido ella misma",
+        "Que un pedido escrito no puede estar mal",
+        "Que el pedido llegó antes de empezar el turno"
+      ],
+      "correcta": 1,
+      "explicacion": "Que un pedido escrito no puede estar mal. Es lo que falta para pasar de «lo pidió por escrito» a «está bien». Si un pedido escrito puede estar mal, el dato queda en pie y la conclusión cae. Quién lo escribió o a qué hora llegó no arregla ese salto. Como en la clase 2 de Pensamiento crítico, el supuesto se encuentra buscando qué falta para que la razón alcance."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La dueña de un bar firma: «Autorizo a probar la red del bar el lunes, de 8 a 10». La red es del shopping, que se la presta a todos los locales y no contestó. ¿Qué se puede hacer el lunes a las 8?",
+      "respuesta_modelo": "No se prueba. La red es del shopping, y la dueña del bar no puede autorizar por él. El lunes a las 8 se puede pedir ese permiso por escrito, con el día, la hora y qué se quiere probar.",
+      "explicacion": "No se prueba hasta que el shopping lo permita por escrito. Un permiso vale si lo da quien decide sobre eso. La firma de la dueña es sincera y no alcanza: usa la red, no decide sobre ella. El error más probable es mirar que haya una firma y no de quién es."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un formulario tiene la firma de Raúl en «Revisado». Raúl lo recibió cuando el cambio ya estaba hecho, y nadie le dijo qué mirar. Después hubo un daño. Alguien dice: «Responde Raúl, que firmó». ¿Qué le contestás?",
+      "respuesta_modelo": "Que la firma muestra que Raúl firmó, no que pudo frenarlo. Llegó tarde y no sabía qué mirar. Hay que ver quién decidió hacer el cambio antes de la revisión y quién tenía que decirle qué revisar.",
+      "explicacion": "Una aprobación pesa si quien la da tenía información, tiempo y poder para frenar. A Raúl le faltaban las tres cosas. Puede que igual tenga algo que explicar, por ejemplo por qué firmó algo que no miró. Pero cargarle todo a la última firma esconde a quienes decidieron antes. Hoy vas a estar del otro lado: quien recibe el pedido y todavía puede decir algo."
+    }
+  ]
+}
