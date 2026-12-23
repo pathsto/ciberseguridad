@@ -1,5 +1,5 @@
 ---
-original: 93e61ef059c1
+original: dbb20fc4dec4
 ---
 # Four connections and twelve claims
 
@@ -53,8 +53,8 @@ All the data is made up. The programs read files: none of them captures traffic,
    | `flujos.csv` | The flows of four connections, one line per direction. Queries to the resolver, the workshop’s own name server, were taken out because they are in `dns.csv` |
    | `dns.csv` | What the resolver was asked between 14:00 and 15:00 |
    | `tls.csv` | What the sensor saw of the start of TLS on connections to port 443. `server_name` is the name in view; `ech`, whether the extension was there; `established`, whether the encrypted connection was set up; `subject`, the name on the certificate, if visible |
-   | `proxy.csv` | What the proxy logged. `bytes_subida` are the bytes the computer sent through the tunnel; `cuenta` is the account |
-   | `equipo.csv` | What the backup program logged; it is only on `oficina`. It signs in with an account of its own, `copias` |
+   | `proxy.csv` | What the proxy logged. `bytes_subida` are the bytes the computer sent through the tunnel; `cuenta` is the account. `resultado` 200 means the tunnel was opened |
+   | `equipo.csv` | What the backup program logged; it is only on `oficina`. It signs in with an account of its own, `copias`. `respuesta=201` is what the server answered: “created” |
 
    The `id` values are for citing: `F01` is a flow, `D01` a query, `T01` a start of TLS, `X01` a request to the proxy and `E01` an entry logged on the computer. In `tls.csv`, `si` means yes.
 4. **Put the four connections together.** On a sheet of paper, group the lines that speak about the same one, by addresses, ports and time. Name them after their computer: `planos`, `mostrador`, `taller` and `oficina`. This command brings the lines that have a given value:

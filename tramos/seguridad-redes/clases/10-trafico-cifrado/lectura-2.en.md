@@ -1,5 +1,5 @@
 ---
-original: 73c0691c73db
+original: 11c71b5d08a7
 ---
 # The name you see is not always the site’s (8 min)
 
@@ -19,7 +19,7 @@ If the certificate is missing from a TLS 1.3 record, that doesn’t mean the sit
 
 In all three cases, the addresses, the ports, the time and, more or less, how much travelled stay visible. TLS doesn’t hide the size, although each side can add padding to disguise it.
 
-> **Reference only:** what TLS 1.3 encrypts and what happens with sizes, in §§1, 1.3 and F.3 of [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html). Records of both versions, side by side, in [ssl.log](https://docs.zeek.org/en/master/reference/logs/ssl.html), from the Zeek documentation. Paraphrased.
+> **Reference only:** what TLS 1.3 encrypts and what happens with sizes, in §§1, 1.3 and F.3 of [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html). Records of both versions, side by side, in [ssl.log](https://docs.zeek.org/en/master/reference/logs/ssl.html), from the Zeek documentation. Paraphrased. On the Zeek page, the ESNI/ECH example is from ESNI, the earlier mechanism: there, no name stays in view.
 
 ## ECH: one name outside and another inside
 

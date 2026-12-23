@@ -50,8 +50,8 @@ Todos los datos son inventados. Los programas leen archivos: ninguno captura tr�
    | `flujos.csv` | Los flujos de cuatro conexiones, un renglón por sentido. Las consultas al resolver, el servidor de nombres propio, se sacaron porque están en `dns.csv` |
    | `dns.csv` | Lo que le preguntaron al resolver entre las 14:00 y las 15:00 |
    | `tls.csv` | Lo que el sensor vio del comienzo de TLS en las conexiones al puerto 443. `server_name` es el nombre a la vista; `ech`, si estaba la extensión; `established`, si la conexión cifrada quedó armada; `subject`, el nombre del certificado, si se ve |
-   | `proxy.csv` | Lo que anotó el proxy. `bytes_subida` son los que mandó el equipo por el túnel |
-   | `equipo.csv` | Lo que anotó el programa de copias, que solo está en `oficina`. Entra con una cuenta propia, `copias` |
+   | `proxy.csv` | Lo que anotó el proxy. `bytes_subida` son los que mandó el equipo por el túnel. `resultado` 200 quiere decir que el túnel se abrió |
+   | `equipo.csv` | Lo que anotó el programa de copias, que solo está en `oficina`. Entra con una cuenta propia, `copias`. `respuesta=201` es lo que contestó el servidor: «creado» |
 
    Los `id` están para citar: `F01` es un flujo, `D01` una consulta, `T01` un comienzo de TLS, `X01` un pedido al proxy y `E01` una anotación del equipo.
 4. **Armá las cuatro conexiones.** En una hoja, juntá las líneas que hablan de la misma, por direcciones, puertos y hora. Llamalas por su equipo: `planos`, `mostrador`, `taller` y `oficina`. Este comando trae las líneas que tienen un dato:

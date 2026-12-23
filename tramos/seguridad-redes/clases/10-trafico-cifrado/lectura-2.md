@@ -16,7 +16,7 @@ Si falta el certificado en un registro de TLS 1.3, no quiere decir que el sitio 
 
 En los tres casos siguen a la vista las direcciones, los puertos, la hora y, más o menos, cuánto viajó. TLS no esconde el tamaño, aunque cada lado puede agregar relleno para disimularlo.
 
-> **Solo consulta:** qué cifra TLS 1.3 y qué pasa con los tamaños, en los §§1, 1.3 y F.3 de [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html). Los registros de las dos versiones, uno al lado del otro, en [ssl.log](https://docs.zeek.org/en/master/reference/logs/ssl.html), de la documentación de Zeek. En inglés. Paráfrasis.
+> **Solo consulta:** qué cifra TLS 1.3 y qué pasa con los tamaños, en los §§1, 1.3 y F.3 de [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html). Los registros de las dos versiones, uno al lado del otro, en [ssl.log](https://docs.zeek.org/en/master/reference/logs/ssl.html), de la documentación de Zeek. En inglés. Paráfrasis. En la página de Zeek, el ejemplo de ESNI/ECH es de ESNI, el mecanismo anterior: ahí no queda ningún nombre a la vista.
 
 ## ECH: un nombre afuera y otro adentro
 

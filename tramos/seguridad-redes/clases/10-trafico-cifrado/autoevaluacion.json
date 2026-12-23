@@ -38,11 +38,11 @@
     },
     {
       "id": "final-4",
-      "enunciado": "Caso ficticio. En una red con zonas separadas, un filtro deja que `caja` llegue solo a `cobros`, y el sensor está en el router que las une. Alguien pregunta si `caja` le mandó archivos a `deposito`, que está en su misma subred. No hay ningún flujo entre los dos. ¿Qué contestás?",
+      "enunciado": "Caso ficticio. Una red está separada en zonas por un router, y en ese router están el sensor y el filtro. De lo que `caja` manda a otras zonas, el filtro deja pasar solo lo que va a `cobros`. Alguien pregunta si `caja` le mandó archivos a `deposito`, que está en su misma subred. No hay ningún flujo entre los dos. ¿Qué contestás?",
       "tipo": "opcion",
       "opciones": [
         "Que no le mandó: habría quedado un flujo en el router",
-        "Que no le mandó: el filtro solo la deja llegar a `cobros`",
+        "Que no le mandó: el filtro del router lo habría frenado",
         "Que no se sabe: ese tráfico no pasa por el router"
       ],
       "correcta": 2,

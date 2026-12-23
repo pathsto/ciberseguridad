@@ -1,5 +1,5 @@
 {
-  "original": "bf4cc3096343",
+  "original": "6d5fe3bb7453",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. At a planetarium, the booking program on `boleteria` logged: 09:14, connected to `reservas-cielo.example`. At the same time, the sensor logged a connection from `boleteria` with the name `frente.example` and ECH: yes. There is no other connection in that minute. What do you do with the two names?",
@@ -29,10 +29,10 @@
       "explicacion": "Downloading and opening it answers the question, and collects nobody’s data. The flow’s bytes are already a good clue that it went out, and they don’t say whether what was stored opens. Decrypting today’s looks at another copy and another moment. When the question is whether something works, a test is usually worth more than another record."
     },
     "final-4": {
-      "enunciado": "Fictional case. On a network with separate zones, a filter lets `caja` reach only `cobros`, and the sensor is on the router that joins them. Someone asks whether `caja` sent files to `deposito`, which is on its same subnet. There is no flow between the two. What do you answer?",
+      "enunciado": "Fictional case. A network is separated into zones by a router, and both the sensor and the filter are on that router. Of what `caja` sends to other zones, the filter lets through only what goes to `cobros`. Someone asks whether `caja` sent files to `deposito`, which is on its same subnet. There is no flow between the two. What do you answer?",
       "opciones": [
         "That it didn’t: a flow would have been left on the router",
-        "That it didn’t: the filter only lets it reach `cobros`",
+        "That it didn’t: the filter on the router would have stopped it",
         "That it isn’t known: that traffic doesn’t cross the router"
       ],
       "explicacion": "Two hosts on the same subnet talk without going through the router: the sensor doesn’t see it and the filter doesn’t stop it. It is the idea from class 4 of Data networks, which comes back when you separate a network into zones. The first two options use a good tool in a place it doesn’t look at. The claim is without evidence either way. A log on `deposito` would answer it."

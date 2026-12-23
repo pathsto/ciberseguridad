@@ -1,5 +1,5 @@
 ---
-original: dc0f235aa2db
+original: 45476ad81dde
 ---
 # A reference solution
 
@@ -94,7 +94,7 @@ If you got another round, `check.sh` reviews all of it, except the missing data.
 | | Answered by | Collects the least |
 | --- | --- | --- |
 | **P1** | a and d | **a**: one program, one computer. I would leave out the full folder if it contains customers’ names |
-| **P2** | b, c and d | **b**: the destination name, without the page or the account |
+| **P2** | b, c and d | **b**: the destination name, without the page or the account. Not collecting anything is also valid: see below |
 | **P3** | e | **e**: a test with that file |
 
 - `f` answers none: it keeps more of the same, encrypted.

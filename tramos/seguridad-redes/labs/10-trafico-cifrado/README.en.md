@@ -59,6 +59,12 @@ number | category | lines | missing data
 - **«es de otra conexión»** (it is from another connection): compare addresses, ports and time.
 - **«no hay ningún registro»** (there is no such record): the `id` doesn’t exist. The ones in the round start at 101.
 - **«Ya hay una ronda»** (there is already a round): `preparar.sh` doesn’t overwrite your work. Rename `trabajo/`.
+- **«todo coincide»** (everything matches): that part is right. **«todavía no coincide»** (it doesn’t match yet): look at the claims listed above it.
+- **«falta.»** (missing): you haven’t answered that claim.
+- **«falta la línea que la sostiene»** or **«falta la línea que apunta a eso»** (the line that supports it, or points to it, is missing): add its `id`.
+- **«falta escribir qué dato la decidiría»** (write which data would decide it): the fourth part is empty.
+- **«no entiendo «…»»** (I don’t understand “…”): the category has to be `proven`, `compatible` or `without evidence`.
+- **«está dos veces»** (it is there twice): keep only one line for that claim.
 
 ## Maintenance
 

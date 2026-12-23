@@ -91,7 +91,7 @@ Si te tocó otra ronda, `check.sh` la revisa entera, salvo el dato que falta.
 | | La contestan | La que junta menos |
 | --- | --- | --- |
 | **P1** | a y d | **a**: un programa, un equipo. Sacaría la carpeta completa si trae nombres de clientes |
-| **P2** | b, c y d | **b**: el nombre de destino, sin la página ni la cuenta |
+| **P2** | b, c y d | **b**: el nombre de destino, sin la página ni la cuenta. También vale no juntar nada: mirá más abajo |
 | **P3** | e | **e**: una prueba con ese archivo |
 
 - `f` no contesta ninguna: guarda más de lo mismo, cifrado.
