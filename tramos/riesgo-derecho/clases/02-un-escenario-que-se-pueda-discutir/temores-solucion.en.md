@@ -1,5 +1,5 @@
 ---
-original: ea652c10da2c
+original: 8c7afb1dd829
 ---
 # One way to solve the five fears
 
@@ -27,7 +27,7 @@ For C, “it gives a wrong answer to an enquiry” is also valid. That scenario 
 | **D** | No data | — | 30 to 120 | The director’s opinion, based on an earlier notice | Cannot be calculated | Who opened the link |
 | **E** | 0 cases in 2 years; no data for the maximum | Record | 60 to 200 | A competitor’s quote | Cannot be calculated | How many similar suppliers closed or dropped customers |
 
-- **For C** another sum also works: 6 in six months is 12 a year if everything stays the same. You have to write down how you did it and that it comes from half a year. A 12 on its own, without a range, hides how little is known.
+- **For C** another sum also works: 6 in six months is 12 a year if everything stays the same. You have to write down how you did it and that it comes from half a year. A 12 on its own, without a range, hides how little is known. The minimum of 0 comes from assuming twelve months without cases, and there have already been 6 in half a year. If you wrote 6 as the minimum, that is valid too: it gives 3 to 48 hours and the order does not change.
 - **For D** writing 0 is the easiest mistake to make. Here “no cases are recorded” means that nobody checked.
 - **For E** someone would have seen the case: 0 in two years is data. What is missing is the maximum.
 - **The quote for E** was made by someone who wants to sell the move. You use it, and you write that down.
@@ -35,7 +35,7 @@ For C, “it gives a wrong answer to an enquiry” is also valid. That scenario 
 ## The first order
 
 1. **B goes before A and before C.** Its minimum, 88, is greater than 70 and than 48. **A and C overlap** between 0 and 48: with this data we cannot tell which goes first.
-2. A piece of data that narrows a range would decide it: more months of the agent, or several years of hijacked accounts at similar schools.
+2. A piece of data that narrows a range would decide it: more months of the agent, or several years of hijacked accounts at similar schools. If you added up the two cases of A, you get 24.5 hours a year on average, just above the 24 that C can reach with 12 cases. That is not enough either: A went from 0 to 49 hours from one year to the next, and there is only half a year of C.
 3. **By worst case:** E (200), D (120), B (44), A (35), C (2). None goes over 300.
 4. **D**, without a doubt: hours count the work of telling people, not what happens to a person if someone uses their data. There can also be harm in A, if the hijacked account held student data.
 5. **One possible order of attention:**

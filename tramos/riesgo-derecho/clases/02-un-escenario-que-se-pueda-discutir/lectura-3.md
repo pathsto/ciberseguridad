@@ -10,7 +10,7 @@ Una **matriz de riesgo** cruza cuántas veces pasa algo con cuánto cuesta cada 
 | **Medio:** de 10 a 100 | Verde | Amarillo | Rojo |
 | **Bajo:** menos de 10 | Verde | Verde | Amarillo |
 
-Los cortes son una decisión, no una ley. El NIST también propone una escala que ata cada palabra a un número: en su tabla G-3, «moderada» es de 1 a 10 veces por año. Esa tabla es para errores y accidentes. La G-2, la de ataques a propósito, solo usa palabras.
+Los cortes son una decisión, no una ley. El NIST también propone una escala que ata cada palabra a un número: en su tabla G-3, «moderada» es de 1 a 10 veces por año. Esa tabla es para errores, accidentes y hechos naturales. La G-2, la de ataques a propósito, no dice cuántas veces por año.
 
 **Caso ficticio.** Un taller de relojes tiene tres problemas medidos y puede aguantar hasta **400 horas** perdidas por un solo hecho:
 

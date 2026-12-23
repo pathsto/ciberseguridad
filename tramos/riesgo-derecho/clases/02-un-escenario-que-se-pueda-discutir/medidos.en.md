@@ -1,5 +1,5 @@
 ---
-original: 35150d135346
+original: 987771b4c2db
 ---
 **Help allowed:** no help. You can use a calculator, the matrix from the third reading and page 1 of the fact sheet. Do not open the solution until you finish.
 
@@ -12,10 +12,10 @@ original: 35150d135346
 | Problem | Who recorded it | Cases, year 1 | Cases, year 2 | Hours for all the cases |
 |---|---|---|---|---|
 | **Double upload.** A list of enrolments is uploaded twice and has to be undone by hand | The school | 1 | 3 | 48 |
-| **Platform down.** It stops working for one or more days; people write things down on paper and then enter everything | The school | 7 | 11 | 1,620 |
+| **Platform down.** It stops working for one or more days; people write things down on paper and then enter everything | The school | 11 | 7 | 1,620 |
 | **Lost database.** The student data is lost and has to be rebuilt from papers and emails | A network of 10 similar schools, including this one | 6 | 12 | 14,400 |
 
-The records are complete. For each problem, all the cases cost almost the same. The limit is still the one on page 1: 300 hours from a single event.
+The records are complete. For each problem, all the cases cost almost the same. The limit is still the one on page 1: 300 hours from a single event. It is this school’s limit: others in the network may withstand more.
 
 ## 1. Bring everything to the same measure (10 min)
 

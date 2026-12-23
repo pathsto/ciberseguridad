@@ -23,7 +23,7 @@ El rango cuenta lo que se vio. No promete que el año que viene quede adentro: t
 
 ## De dónde puede salir un número
 
-- **De tu registro.** El menor y el mayor, como en el vivero. Si tenés pocos meses, podés llevar a un año el mes con menos y el mes con más. El rango queda ancho, y está bien: sabés poco.
+- **De tu registro.** El menor y el mayor, como en el vivero. Si tenés pocos meses, podés llevar a un año el mes con menos y el mes con más. Es una cuenta ancha a propósito: supone doce meses como el más tranquilo, o doce como el peor. El rango queda ancho, y está bien: sabés poco.
 - **De organizaciones parecidas.** Primero contá entre cuántas y durante cuánto. Ocho viveros anotaron 12 casos en 3 años: son 12 ÷ (8 × 3) = **0,5 por año** en cada uno, o sea, uno cada dos años.
 - **De una opinión.** Sirve si decís de quién es y en qué se basa. «Entre 20 y 60 horas, según la encargada, por lo que llevó la mudanza anterior».
 - **De ningún lado.** Entonces no hay número. Escribí **sin dato** y qué dato faltaría.

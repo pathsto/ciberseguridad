@@ -1,5 +1,5 @@
 ---
-original: 2f38ca37d339
+original: a4082bc1fcec
 ---
 # A range that says where it comes from
 
@@ -26,7 +26,7 @@ The range tells you what was seen. It does not promise that next year will fall 
 
 ## Where a number can come from
 
-- **From your own record.** The smallest and the largest, as at the nursery. If you only have a few months, you can scale up to a year the month with the fewest and the month with the most. The range comes out wide, and that is fine: you know little.
+- **From your own record.** The smallest and the largest, as at the nursery. If you only have a few months, you can scale up to a year the month with the fewest and the month with the most. It is wide on purpose: it assumes twelve months like the quietest one, or twelve like the worst. The range comes out wide, and that is fine: you know little.
 - **From similar organizations.** First count among how many and over how long. Eight nurseries recorded 12 cases in 3 years: that is 12 ÷ (8 × 3) = **0.5 a year** in each one, in other words, once every two years.
 - **From an opinion.** It works if you say whose it is and what it is based on. “Between 20 and 60 hours, according to the manager, based on what the last move took.”
 - **From nowhere.** Then there is no number. Write **no data** and which piece of data is missing.

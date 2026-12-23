@@ -24,7 +24,7 @@ En C también vale «contesta mal una consulta». Ese escenario queda **sin dato
 | **D** | Sin dato | — | 30 a 120 | Opinión de la directora, basada en un aviso anterior | No se puede calcular | Quién abrió el enlace |
 | **E** | 0 casos en 2 años; máximo sin dato | Registro | 60 a 200 | Presupuesto de un competidor | No se puede calcular | Cuántos proveedores parecidos cerraron o dejaron clientes |
 
-- **En C** otra cuenta también sirve: 6 en seis meses son 12 por año si todo sigue igual. Tiene que quedar escrito cómo la hiciste y que sale de medio año. Un 12 solo, sin rango, esconde lo poco que se sabe.
+- **En C** otra cuenta también sirve: 6 en seis meses son 12 por año si todo sigue igual. Tiene que quedar escrito cómo la hiciste y que sale de medio año. Un 12 solo, sin rango, esconde lo poco que se sabe. El 0 del mínimo sale de suponer doce meses sin casos, y ya hubo 6 en medio año. Si pusiste 6 como mínimo, también vale: da de 3 a 48 horas y el orden no cambia.
 - **En D** poner 0 es el error más fácil. «No hay casos anotados» acá quiere decir que nadie se fijó.
 - **En E** alguien sí hubiera visto el caso: 0 en dos años es un dato. Lo que falta es el máximo.
 - **El presupuesto de E** lo hizo alguien que quiere vender la mudanza. Se usa, y se anota.
@@ -32,7 +32,7 @@ En C también vale «contesta mal una consulta». Ese escenario queda **sin dato
 ## El primer orden
 
 1. **B va antes que A y que C.** Su mínimo, 88, es mayor que 70 y que 48. **A y C se pisan** entre 0 y 48: con estos datos no se sabe cuál va primero.
-2. Lo decidiría un dato que achique un rango: más meses del agente, o varios años de cuentas tomadas en academias parecidas.
+2. Lo decidiría un dato que achique un rango: más meses del agente, o varios años de cuentas tomadas en academias parecidas. Si sumaste los dos casos de A, te da 24,5 horas por año en promedio, apenas arriba de las 24 que puede sumar C con 12 casos. Tampoco alcanza: A pasó de 0 a 49 horas de un año al otro, y de C hay medio año.
 3. **Por peor caso:** E (200), D (120), B (44), A (35), C (2). Ninguno pasa de 300.
 4. **D**, sin duda: las horas cuentan el trabajo de avisar, no lo que le pasa a una persona si alguien usa sus datos. En A también puede haber daño, si la cuenta tomada tenía datos de estudiantes.
 5. **Un orden de atención posible:**

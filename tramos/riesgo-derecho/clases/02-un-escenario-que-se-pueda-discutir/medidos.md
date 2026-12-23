@@ -9,10 +9,10 @@
 | Problema | Quién lo anotó | Casos, año 1 | Casos, año 2 | Horas de todos los casos |
 |---|---|---|---|---|
 | **Carga doble.** Una lista de inscripciones se carga dos veces y hay que deshacerla a mano | La academia | 1 | 3 | 48 |
-| **Plataforma caída.** Deja de funcionar uno o más días; se anota en papel y después se pasa todo | La academia | 7 | 11 | 1.620 |
+| **Plataforma caída.** Deja de funcionar uno o más días; se anota en papel y después se pasa todo | La academia | 11 | 7 | 1.620 |
 | **Base perdida.** Se pierden los datos de estudiantes y hay que rehacerlos con papeles y correos | Una red de 10 academias parecidas, contando a esta | 6 | 12 | 14.400 |
 
-Los registros están completos. En cada problema, todos los casos costaron casi lo mismo. El límite sigue siendo el de la hoja 1: 300 horas por un solo hecho.
+Los registros están completos. En cada problema, todos los casos costaron casi lo mismo. El límite sigue siendo el de la hoja 1: 300 horas por un solo hecho. Es el límite de esta academia: otras de la red pueden aguantar más.
 
 ## 1. Llevá todo a la misma medida (10 min)
 

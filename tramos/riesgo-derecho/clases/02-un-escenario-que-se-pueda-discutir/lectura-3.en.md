@@ -1,5 +1,5 @@
 ---
-original: 1328a8045405
+original: 4047f8db71f1
 ---
 # What a colour hides
 
@@ -13,7 +13,7 @@ A **risk matrix** crosses how many times something happens with how much it cost
 | **Medium:** from 10 to 100 | Green | Yellow | Red |
 | **Low:** fewer than 10 | Green | Green | Yellow |
 
-The cut-off points are a decision, not a law. NIST also proposes a scale that ties each word to a number: in its table G-3, “moderate” is between 1 and 10 times a year. That table is for errors and accidents. G-2, the one for deliberate attacks, only uses words.
+The cut-off points are a decision, not a law. NIST also proposes a scale that ties each word to a number: in its table G-3, “moderate” is between 1 and 10 times a year. That table is for errors, accidents and acts of nature. G-2, the one for deliberate attacks, does not say how many times a year.
 
 **Fictional case.** A watch repair shop has three measured problems and can withstand up to **400 hours** lost to a single event:
 

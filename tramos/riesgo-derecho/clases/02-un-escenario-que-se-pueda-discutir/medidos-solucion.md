@@ -33,13 +33,13 @@ El color juntó a los tres. Escondió que la carga doble y la plataforma, en la 
 | Plataforma caída | 7 a 11 | 90 | 630 a 990 |
 | Base perdida | 6 ÷ 10 = 0,6 a 12 ÷ 10 = 1,2 | 800 | 480 a 960 |
 
-- **Plataforma y base se pisan** entre 630 y 960: con estos datos no se sabe cuál va primero por horas por año. Lo decidiría tener más años de los dos registros, o saber si en esta academia la base se pierde más o menos que en las otras: por ejemplo, si tiene una copia que ya se probó.
+- **Plataforma y base se pisan** entre 630 y 960: con estos datos no se sabe cuál va primero por horas por año. El orden se dio vuelta de un año al otro: el año 1 costó más la plataforma (990 contra 480) y el año 2, la base (960 contra 630). Lo decidiría tener más años de los dos registros, o saber si en esta academia la base se pierde más o menos que en las otras: por ejemplo, si tiene una copia que ya se probó.
 - **La carga doble va última.** Su máximo, 36, es menor que los otros mínimos.
 - **El orden por peor caso sigue firme:** 800, 90 y 12. No depende de cuántas veces pasa.
-- **Con el año 2** la plataforma pasa a «alta» (11 veces) y la base a «media» (1,2 veces). Las dos quedan en rojo. El riesgo no dio un salto: los números cruzaron un corte de la matriz.
+- **Con el año 2** la base pasa a «media» (1,2 veces) y queda en rojo. La plataforma, con 7 veces, sigue en amarillo. El riesgo de la base no dio un salto: el número cruzó un corte de la matriz.
 
 ## 4. Una nota posible
 
 > Primero, la pérdida de la base: una sola vez cuesta unas 800 horas y aguantamos 300. Después, las caídas de la plataforma: entre 630 y 990 horas por año. No sabemos cuál de las dos cuesta más por año, porque los rangos se pisan. Pediría saber si tenemos una copia de la base y si alguien la probó.
 
-También vale poner la plataforma primero si la nota dice con qué criterio, por ejemplo que ya pasó 18 veces acá, y avisa que la otra puede cerrar la academia. No vale decir que va primero porque cuesta más por año: eso no se sabe.
+También vale poner la plataforma primero si la nota dice con qué criterio, por ejemplo que ya pasó 18 veces acá, y avisa que la otra puede cerrar la academia. No vale decir que va primero porque cuesta más por año: eso no se sabe. Sí vale decir que en el promedio de estos dos años sumó más, 810 contra 720, si la nota aclara que el orden cambió de un año al otro.
