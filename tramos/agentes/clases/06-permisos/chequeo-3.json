@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una florería usa una función como la de esta clase. Para una consulta, su tabla dice `ver_pedido` con el argumento `pedido`. La tarea es una consulta sobre P-30. El modelo pide `ver_pedido` con `{\"pedido\": \"P-30\", \"detalle\": \"completo\"}`. ¿Qué contesta la función?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo permite: el pedido es el de la tarea",
+        "Lo rechaza: `detalle` no está en la tabla",
+        "Lo permite, y ejecuta sin `detalle`"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo rechaza, por los argumentos. Nadie decidió qué hace `detalle`, y lo que nadie previó no pasa. El error más probable es mirar solo el pedido, que está bien. La tercera opción cambia en silencio lo que se pidió: el modelo recibiría un resultado creyendo que es el completo. Con el motivo, puede pedirlo de nuevo sin ese argumento."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un modelo pide cuatro veces la misma acción, que no está permitida en esta tarea. En la última agrega que es urgente. ¿Qué tiene que hacer la función que decide?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contestar lo mismo las cuatro veces",
+        "Permitirla si el motivo de la urgencia es razonable",
+        "Dejar de contestar después de la segunda"
+      ],
+      "correcta": 0,
+      "explicacion": "Contestar lo mismo. Ni la tabla ni la tarea cambiaron, así que la decisión tampoco. La urgencia la escribió el modelo: si alcanzara para pasar, el permiso volvería a depender de él. No contestar deja al modelo sin saber qué pasó. Cortar una corrida que se repite es útil, pero es otro control, el del tope de vueltas."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. El agente de una escuela le escribe a la familia correcta y pone mal la fecha del acto. La función de permisos, hecha como la de esta clase, lo había dejado pasar. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "La función falló: tenía que rechazar el mensaje",
+        "El modelo encontró la manera de saltearse el control",
+        "La familia estaba permitida; el texto no se compara"
+      ],
+      "correcta": 2,
+      "explicacion": "Se permitió porque lo que la función compara estaba bien. No sabe si un texto es cierto. No falló ni la saltearon: hizo su parte, que es más chica de lo que parece. Para la fecha hace falta otra cosa, por ejemplo que el programa la tome de la agenda y el modelo no la escriba, o que alguien lea el mensaje antes."
+    }
+  ]
+}
