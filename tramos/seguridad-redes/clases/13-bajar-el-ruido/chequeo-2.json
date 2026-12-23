@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Volvé a la mañana del taller de trineos: 3 avisos útiles, 5 inútiles y un caso perdido, X3. Los avisos 1, 4 y 6 son de `monitor`, y ninguno habla de un problema. ¿Qué números van en la fila de exceptuarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "3 útiles, 2 inútiles, 1 perdido",
+        "3 útiles, 2 inútiles, 0 perdidos",
+        "0 útiles, 5 inútiles, 3 perdidos"
+      ],
+      "correcta": 0,
+      "explicacion": "3, 2 y 1. Se callan tres inútiles y quedan el 2 y el 5, los del menú. Los útiles no cambian, porque ninguno era de `monitor`. El error más probable es poner 0 perdidos: X3 fue por un puerto que la regla no mira, y quitar avisos no lo recupera. La última opción calla los útiles en vez de los de `monitor`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una regla avisa a lo sumo una vez por hora por equipo. A las 11:05 avisa que `deposito` hizo algo permitido. A las 11:40, `deposito` hace algo que nadie le permitió y que coincide con la misma regla. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Avisa: lo de las 11:40 es distinto de lo de las 11:05",
+        "No avisa: `deposito` ya tuvo un aviso hace menos de una hora",
+        "Avisa, pero junta los dos hechos en un solo aviso"
+      ],
+      "correcta": 1,
+      "explicacion": "No avisa. El límite mira de qué equipo viene y cuánto pasó desde el último aviso, no de qué se trata. La primera opción es lo que uno querría, y es el error más común: suponer que el límite reconoce repeticiones. La tercera describe algo que otros programas pueden hacer, pero no es lo que hace este límite: el segundo hecho no aparece en ningún lado."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una regla da 80 avisos por semana. Los 80 son de `inventario`, que recorre los equipos cada dos horas y tiene permiso. ¿Qué cambio quita ese ruido y deja la regla mirando a los demás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un aviso por equipo y por hora",
+        "Apagarla: en una semana no dio nada útil",
+        "Exceptuar a `inventario` para esa tarea"
+      ],
+      "correcta": 2,
+      "explicacion": "Exceptuar a `inventario` para esa tarea. Es ruido permitido, de un equipo, con un motivo conocido. El límite no quita nada, porque los avisos ya están a dos horas uno de otro. Apagarla quita los 80 y también lo que haga cualquier otro equipo: que en una semana no haya pasado nada no dice que no vaya a pasar."
+    }
+  ]
+}
