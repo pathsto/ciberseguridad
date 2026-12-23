@@ -1,5 +1,5 @@
 {
-  "original": "9464e5d13314",
+  "original": "3354239cd8bf",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -55,7 +55,27 @@
     },
     "nist-autenticacion": {
       "titulo": "Digital Identity Guidelines: Authentication and Authenticator Management, SP 800-63B-4",
-      "por_que": "Class 3. Read: §3.2.5. Says why a code typed by hand does not withstand a fake site and what ties a response to the real one."
+      "por_que": "Class 3. Read: §§3.1.4.2, 3.2.2 and 3.2.5. Says how to look after the secrets and limit attempts, why a code typed by hand does not withstand a fake site and what ties a response to the real one."
+    },
+    "webauthn-w3c": {
+      "titulo": "Web Authentication: An API for accessing Public Key Credentials, Level 3",
+      "por_que": "Class 3. Partly read: §§5.1.4, 5.11, 6.1, 7.2 and 13.4.9. It’s the passkey standard, in its version of 25 August 2026: what gets signed, how much each flag is worth, when the browser refuses and which steps the server follows. Link only."
+    },
+    "hotp-rfc": {
+      "titulo": "RFC 4226: HOTP: An HMAC-Based One-Time Password Algorithm",
+      "por_que": "Class 3. Partly read: §5.3. Defines how to get from the HMAC to the digits of the code; RFC 6238 uses it as is. Link only."
+    },
+    "python-hmac-es": {
+      "titulo": "hmac: Keyed-Hashing for Message Authentication (in Spanish)",
+      "por_que": "Class 3. Partly read: `hmac.digest`. The Spanish edition has parts in English. Link only."
+    },
+    "python-hmac-en": {
+      "titulo": "hmac: Keyed-Hashing for Message Authentication",
+      "por_que": "Class 3. The same page in English. Partly read: `hmac.digest`. Link only."
+    },
+    "cryptography-ec": {
+      "titulo": "cryptography: Elliptic curve cryptography",
+      "por_que": "Class 3. Partly read: “Elliptic Curve Signature Algorithms”. Shows how to sign and verify with ECDSA; the lab uses it with P-384. Link only."
     },
     "nist-poscuantica": {
       "titulo": "NIST Statement on Implications of Recent Research on Cryptographic Security",
