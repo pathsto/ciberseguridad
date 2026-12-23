@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una bodega guarda 300 recetas cifradas, y cada una tiene su propia clave. Esas 300 claves están cifradas con otra, la principal. Alguien copió la clave de una receta, y también esa receta cifrada. La bodega cambia la clave principal y vuelve a cifrar con ella las 300 claves. ¿Qué puede leer ahora quien tiene la copia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: su clave dependía de la principal, que ya cambió",
+        "Esa receta, igual que antes del cambio",
+        "Cualquier receta, hasta que se borre la principal vieja"
+      ],
+      "correcta": 1,
+      "explicacion": "Esa receta. La clave que copió abre directamente la receta, sin pasar por la principal, y cambiar la principal no cambia las claves de cada receta. La primera opción es el error más común: supone que lo que se renueva arriba se renueva abajo. La tercera exagera: con la clave de una receta no se abre otra. Si elegiste una de esas antes de leer, está bien: para eso era la pregunta."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una imprenta crea la maestra `m5`, borra la `m4` y después empieza a rehacer las fichas, que dicen `m4`. No hay copias de `m4`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las fichas no se pueden rehacer: para sacar la clave de datos hacía falta `m4`",
+        "Funciona, y es más seguro: `m4` deja de existir cuanto antes",
+        "Funciona si se escribe `m5` en cada ficha antes de rehacerla"
+      ],
+      "correcta": 0,
+      "explicacion": "No se pueden rehacer. Rehacer una ficha es abrir la clave de datos con la maestra vieja y envolverla con la nueva: sin `m4` no hay primer paso. Los archivos se perdieron. Escribir `m5` en la ficha cambia el cartel, no lo que está envuelto. El apuro por borrar es razonable cuando una clave se expuso, pero va al final: crear, rehacer, comprobar y recién entonces borrar."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un archivo de fotos cambió su maestra. Una persona compara los hashes de las cajas de antes y de ahora: son todos iguales. Concluye: «el cambio no se hizo». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tiene razón: si algo se volvió a cifrar, los hashes tienen que cambiar",
+        "Tiene razón a medias: se hizo solo en los archivos más nuevos",
+        "Es lo esperable: las que tenían que cambiar son las fichas"
+      ],
+      "correcta": 2,
+      "explicacion": "Es lo esperable. Cambiar la maestra rehace las fichas y no toca las cajas. Los hashes iguales no muestran que se haya hecho ni que no: hay que mirar las fichas, y abrir un archivo con la maestra nueva. La primera opción sería cierta si se hubiera cambiado la clave de datos, porque ahí sí se vuelve a cifrar la caja."
+    }
+  ]
+}

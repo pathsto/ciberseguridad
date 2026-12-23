@@ -1,0 +1,55 @@
+{
+  "original": "07a053981ba0",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A crossword magazine sends the printer the solutions to each issue, encrypted. The key is agreed with Diffie–Hellman. The magazine comes out ten days later, with the solutions inside. According to the class’s rule, what applies?",
+      "opciones": [
+        "Replace now: it’s pre-quantum public key and it hides something",
+        "Plan, with a date and an owner: the secret lasts ten days",
+        "Note it and leave it: after ten days the solutions are public"
+      ],
+      "explicacion": "Plan. Diffie–Hellman is pre-quantum public key, and what it protects doesn’t have to stay secret after 2030. The most likely mistake is the first option: it sees that it encrypts and doesn’t look at how long it lasts. The third uses the duration well and forgets the other half: the algorithm is on the list of those that have to be left behind, so it gets a date and an owner even if there’s no hurry."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An oral history archive sends interviews that have to stay confidential until 2050. The connection’s key is agreed with `X25519MLKEM768`. The server’s certificate is signed with ECDSA P-384. What does the rule say?",
+      "opciones": [
+        "Both things are replaced now, because the interviews last until 2050",
+        "Both are noted and left: one is post-quantum and P-384 is stronger than P-256",
+        "The key is noted and left, and the certificate is planned"
+      ],
+      "explicacion": "The key is noted and left, and the certificate is planned. What hides the interviews is the agreed key, and it’s already post-quantum. The certificate says who you’re talking to: it doesn’t hold a secret that can be opened later. P-384 will do for now, but it’s an elliptic curve and has the same dates as P-256 in NIST’s timeline. The most likely mistake is the first: applying the interviews’ date to everything in the connection."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An instrument factory in Rosario uses RSA to sign the manuals it publishes. Someone says: “In 2036 programs will reject those signatures, because NIST disallows RSA”. With IR 8547’s timeline, what do you answer?",
+      "opciones": [
+        "That the date governs NIST’s standards; a program rejects according to how it’s made",
+        "That they’re right: disallowed means that the algorithm stops working",
+        "That it’s no problem: as the factory isn’t in the United States, RSA works just as well for it"
+      ],
+      "explicacion": "The first. The timeline says what’s allowed in NIST’s standards. It doesn’t switch off any algorithm. Many programs may stop accepting it, before or after that date, and that’s decided by whoever makes them: you have to look at each one. The third option is right that the standard doesn’t bind the factory, and draws one conclusion too many. The risk doesn’t depend on the country: if someone manages to break RSA, they can forge those signatures anywhere."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A clock workshop receives signed work orders. It has already closed the old version: it only accepts 2, with ML-DSA. Today an order arrives in version 2, with a good signature, identical to one carried out yesterday. What can be concluded?",
+      "opciones": [
+        "That someone broke version 2, because yesterday’s order passed again",
+        "That it has to be carried out: with the old version closed, a passing signature is enough",
+        "That it may be a repeat: neither the version nor the signature says whether it’s new"
+      ],
+      "explicacion": "That it may be a repeat. Changing the algorithm improves just one thing: how hard it is to forge a signature. What a signature didn’t say before it still doesn’t say, as you saw in class 11: whether the order is new is checked with a number inside what’s signed and a memory of what has already been carried out. The first option assumes an attack where copying a message is enough. The second asks the change for something it doesn’t give."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. It’s January 2027. A shadow theatre has four uses in its inventory: **(a)** the scripts of plays that haven’t opened yet travel to a translator, with the key agreed with X25519; the next one opens in 2033 and until that day the script is secret; **(b)** those same scripts are kept on a disk, encrypted with AES-256-GCM, with the key in a sealed envelope; **(c)** the digital tickets are signed with Ed25519 and are valid for a single performance; **(d)** the bookings for school groups travel encrypted and nobody knows with what. A supplier writes: “AES-256 has to be changed right now. The NSA confirmed that the curves are broken. And don’t worry: our new system signs the tickets with ML-DSA and still accepts the old ones, so the old ones are protected”. Decide what to do with each use and why, answer the supplier’s three claims, say what goes first and what fact would make you change your mind.",
+      "respuesta_modelo": "(a) Replace now: X25519 is pre-quantum public key and the script has to stay secret until 2033. What has already travelled is left exposed, and I write that down. (b) Note and leave: there’s no public key. (c) Plan, with a date and an owner: it’s pre-quantum public key and it hides nothing. OWASP deprecates Ed25519 used on its own; it doesn’t bind us. (d) Find out what it’s encrypted with and until when that data matters. To the supplier: AES-256 isn’t what has to be replaced. The NSA asks for a record of where certain curves are used and doesn’t explain the reason; that they’re broken was inferred by someone else. And accepting the old tickets doesn’t protect them: as long as the system accepts Ed25519, whoever can forge those signatures makes false tickets. A date has to be set for no longer accepting them; as each one is valid for one performance, it can be after the last performance sold with the old signature. (a) goes first. I’d change my mind if the play opened before 2030, because (a) would become a plan, or if a way of forging an Ed25519 signature were published, because (c) would become urgent for that reason.",
+      "explicacion": "The key is to use how long the secret lasts and the kind of algorithm, not the supplier’s tone. The most likely mistake is to give (b) the urgency of (a), because they’re the same scripts: on the disk there’s no public key. The second is to decide (d) without information. Of the three claims, the last is the most misleading: adding the new signature sounds like an improvement, and it changes nothing while the old one is still accepted. If you set other dates, they’re fine if they say what they depend on."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A consultancy sends a client reports that have to stay secret until 2042. Version 1 of the format protects the key with RSA; version 2, with ML-KEM. The client has already removed 1 from its allowed versions. An employee of the consultancy, whose program hasn’t been updated, sends a report in version 1 and the client’s program rejects it. What happened to the secret?",
+      "opciones": [
+        "It was exposed: the report has already travelled with RSA and may have been recorded",
+        "It’s safe: the rejection prevented the old version from being used",
+        "It’s safe, if the employee sends it again in version 2"
+      ],
+      "explicacion": "It was exposed. The rejection happens when the report has already crossed the network. That doesn’t mean someone copied it, but that it can no longer be ruled out. Sending it again in version 2 gets it to the client, and doesn’t erase the first sending. The most likely mistake is the second: with signatures, rejecting at the receiver stops the false one, and it looks as if it did here too. With a secret, the control has to come before sending."
+    }
+  }
+}

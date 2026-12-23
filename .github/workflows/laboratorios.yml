@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# Un push nuevo a un pull request cancela su corrida anterior. En main cada corrida
+# tiene su propio grupo: no se cancela ninguna.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   contenido:
     name: JSON y lista de laboratorios
@@ -21,18 +27,23 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # El commit de unión y sus padres, para comparar con la base del pull request.
+          fetch-depth: 2
 
       - name: Leer todos los JSON
         run: |
           git ls-files -z '*.json' | xargs -0 -r node -e '
+            // Los nombres y los errores citan texto del pull request: van en una línea y sin
+            // la marca con la que GitHub Actions reconoce una orden.
+            const mostrar = (texto) => JSON.stringify(texto).replaceAll("##[", "# #[")
             let fallas = 0
             for (const archivo of process.argv.slice(1)) {
               try {
                 JSON.parse(require("fs").readFileSync(archivo, "utf8"))
-                console.log("bien  " + archivo)
+                console.log("bien  " + mostrar(archivo))
               } catch (e) {
                 fallas++
-                console.log("MAL   " + archivo + ": " + e.message)
+                console.log("MAL   " + mostrar(archivo) + ": " + mostrar(e.message))
               }
             }
             process.exit(fallas ? 1 : 0)
@@ -41,23 +52,12 @@ jobs:
       - name: Buscar laboratorios
         id: buscar
         if: ${{ !cancelled() }}
-        run: |
-          shopt -s nullglob
-          pruebas='[]'
-          for lab in tramos/*/labs/*/; do
-            lab=${lab%/}
-            modos=(linux)
-            if [[ -f "$lab/Dockerfile" ]]; then modos+=(docker); fi
-            for modo in "${modos[@]}"; do
-              pruebas=$(jq -c --arg lab "$lab" --arg modo "$modo" '. + [{lab: $lab, modo: $modo}]' <<< "$pruebas")
-            done
-          done
-          echo "pruebas=$pruebas" | tee -a "$GITHUB_OUTPUT"
+        run: .github/elegir-pruebas.sh labs
 
   laboratorio:
     name: ${{ matrix.prueba.lab }} (${{ matrix.prueba.modo }})
     needs: contenido
-    # Corre aunque falle un JSON; sin laboratorios se saltea y el workflow termina bien.
+    # Corre aunque falle un JSON; sin laboratorios para correr se saltea y el workflow termina bien.
     if: ${{ !cancelled() && needs.contenido.outputs.pruebas != '' && needs.contenido.outputs.pruebas != '[]' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
