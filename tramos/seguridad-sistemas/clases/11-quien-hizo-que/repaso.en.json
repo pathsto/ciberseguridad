@@ -1,0 +1,32 @@
+{
+  "original": "0c2daf9c6655",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. This is the full trace of what a program asked the system about `mareas.txt`:\n\n```text\nopenat(AT_FDCWD, \"mareas.txt\", O_WRONLY|O_APPEND) = 3\nclose(3) = 0\n```\n\n`O_WRONLY` opens for writing and `O_APPEND`, for adding at the end. What happened to the file’s content?",
+      "opciones": [
+        "It changed: the 3 says how many bytes were written",
+        "It changed: opening for writing already modifies the file",
+        "This program didn’t change it: it opened it and closed it"
+      ],
+      "explicacion": "This program didn’t change it. It asked for permission to write and got it, but there’s no `write` between opening and closing. The 3 is the descriptor, the number the program uses to name the open file, not an amount. Another `openat` option, `O_TRUNC`, does empty the file when opening it, and it isn’t here. Keep the difference between opening for writing and writing: you’ll need it today."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a neon sign workshop, Ofelia, Gael and Simón use the same account, `taller`, with the same password. A log says `taller` deleted an order at 9:20. Which change should come first so that you can answer who it was next time?",
+      "opciones": [
+        "Give each person their own account, with the permissions they need",
+        "Change the password of `taller` and hand it out again",
+        "Keep the log for longer"
+      ],
+      "explicacion": "One account per person. The log records accounts, not people: if three share one, the missing fact can’t be recovered later. A new password known by the same three leaves the question as it was. Keeping it longer preserves more lines that say `taller`."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Irene opens an elevated console on Windows, with User Account Control (UAC) in its classic mode, and types `whoami`. On a Linux machine, the same person types `sudo whoami`, with no other options. What do they see?",
+      "opciones": [
+        "Their account on both: elevating adds permissions and doesn’t change account",
+        "Their account on Windows and `root` on Linux",
+        "The administration account on Windows and their account on Linux"
+      ],
+      "explicacion": "Their account on Windows and `root` on Linux. In UAC’s classic mode, the elevated program still belongs to Irene: what changes is the use of the groups in their token. `sudo` runs the command as another account, root if no other is chosen. The first option carries the Windows rule over to Linux. That’s where today’s problem comes from: if what runs belongs to root, where did Irene go?"
+    }
+  }
+}
