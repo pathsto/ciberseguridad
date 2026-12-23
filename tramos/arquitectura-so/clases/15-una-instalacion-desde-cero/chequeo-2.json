@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Volvé al 1 sin red, con el aviso `W:` en el medio, el error `E:` al final y el código 1. ¿Qué paso cortó y qué hay que arreglar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cortó `update`, porque ahí está el primer mensaje: hay que cambiar los repositorios y no seguir con `install`",
+        "Cortó `install`, y hay que arreglar la red: `update` ya había avisado que algo no se pudo bajar",
+        "Cortó `install`, y hay que sacar nginx de la lista: el error dice que ese paquete no se encuentra"
+      ],
+      "correcta": 1,
+      "explicacion": "Cortó `install`; la causa es la red. Con un problema pasajero, `update` deja un aviso y sale con 0, así que el `|| exit 1` no se entera. `install` necesita bajar los paquetes y ahí falla de verdad. La primera opción toma el primer mensaje como el lugar del corte: si `update` hubiera cortado, no habría ninguna línea de `install`. La tercera lee algo que el error no dice: habla de archivos que no se pudieron bajar. El código dice que cortó; el orden de los mensajes, dónde, y el primero que protesta, muchas veces por qué."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una máquina nueva corrés `./montar.sh` y ves `bash: ./montar.sh: Permission denied`, con código 126. Alguien propone darles permisos más abiertos a las carpetas que el script iba a crear. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: el script llegó a una carpeta donde no puede escribir, y por eso se detuvo",
+        "Que primero hay que mirar qué alcanzó a cambiar el script antes de quedarse sin permiso",
+        "Que el script no llegó a empezar: lo que no se puede ejecutar es el propio `montar.sh`"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no llegó a empezar. El 126 lo pone Bash cuando encuentra el archivo y no lo puede ejecutar; lo más común es que al copiarlo haya perdido la `x`. Las otras dos opciones se dejan llevar por las palabras del mensaje, que son las mismas que daría un `mkdir` sin permiso. La diferencia está en quién lo escribió, a quién nombra y con qué código. Si hubiera fallado un `mkdir` de adentro, el 126 no aparecería: verías el código que haya elegido el script. El mensaje nombra a `montar.sh`: ese es el dato que decide. Un script que sí empezó también puede salir con 126, si lo último que hizo fue llamar a otro archivo sin permiso de ejecución; ahí el mensaje nombraría al otro. Abrir permisos de más no arregla esto y deja otro problema."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Para montar el servidor de un club, alguien escribe `./datos.sh; ./sitio.sh; ./servicio.sh; echo $?` y ve un 0. ¿Qué sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `servicio.sh` terminó con 0. De los otros dos, por este número, no sabe nada",
+        "Que los tres terminaron con 0: si uno hubiera fallado, los siguientes no habrían corrido",
+        "Que ninguno dio un error grave: `$?` guarda el código más alto de los comandos de la línea"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo lo del último. `$?` es el código del comando que acaba de terminar, y el `;` corre el siguiente sin mirar. La segunda opción describe `&&`: con `./datos.sh && ./sitio.sh && ./servicio.sh`, un 0 sí querría decir que los tres salieron con 0. La tercera inventa una suma que Bash no hace. Conviene correrlos de a uno, con un `echo $?` después de cada uno, o encadenarlos con `&&`. Con `&&` y un código distinto de 0, todavía falta leer el mensaje para saber cuál fue."
+    }
+  ]
+}
