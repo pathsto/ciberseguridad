@@ -375,6 +375,50 @@
       "revisado": null
     },
     {
+      "id": "ssh-man",
+      "titulo": "ssh(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído en parte: «Verifying host keys» y las opciones que usa la práctica. Explica cómo se compara la huella de un servidor antes de aceptarlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ssh-keygen-man",
+      "titulo": "ssh-keygen(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/openssh-client/ssh-keygen.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído en parte: la descripción, la frase y las opciones -t, -b, -C, -f, -l y -N. Dice qué tipo de clave crea si no se elige uno. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "openssh-notas",
+      "titulo": "OpenSSH Release Notes",
+      "autor": "Proyecto OpenSSH",
+      "url": "https://www.openssh.com/releasenotes.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído en parte: las versiones 10.0, 10.4 y 10.6. Muestra desde cuándo OpenSSH firma con un método que combina ML-DSA y Ed25519; la 10.0 de Debian 13 es anterior. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nist-ir-8547",
+      "titulo": "IR 8547: Transition to Post-Quantum Cryptography Standards",
+      "autor": "Dustin Moody y colegas, NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído en parte: el §4.1.1 y la tabla 2. Es de octubre de 2026: desaconseja después de 2030 y deja de permitir después de 2035, en sus estándares, las firmas que no son poscuánticas. El aviso de diciembre anuncia plazos más exigentes: hay que volver a mirarlo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "debian-sudo-es",
       "titulo": "El manual del Administrador de Debian, §8.9, «Otras configuraciones: sincronización de tiempo, registros, acceso compartido…» (edición para Debian 11)",
       "autor": "Raphaël Hertzog y Roland Mas",

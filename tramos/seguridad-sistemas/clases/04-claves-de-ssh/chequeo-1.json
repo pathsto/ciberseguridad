@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una apicultora entra por primera vez al servidor de su cooperativa. `ssh` muestra una huella y pregunta si sigue. Un compañero le manda por chat la huella que le apareció a él la semana pasada, en esa misma pregunta, y que aceptó sin mirar. Son iguales. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es el servidor de la cooperativa",
+        "Que los dos llegaron a un servidor con la misma clave",
+        "Que la conexión de los dos va sin cifrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Que los dos llegaron a un servidor con la misma clave. Descarta que hoy haya aparecido otro distinto, y no dice de quién es: él también lo aceptó sin comprobarlo. El error más probable es la primera opción, porque comparar da la sensación de haber verificado. Hace falta una huella que salga del servidor mismo: por ejemplo, leída en su pantalla por quien lo instaló. La conexión va cifrada en los tres casos; la duda es con quién."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. A un fotógrafo le roban la notebook. Adentro está su clave privada de SSH, protegida con una frase larga. El servidor del estudio acepta esa clave. ¿Qué conviene hacer hoy?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar la frase de la clave desde otra computadora",
+        "Nada urgente: sin la frase, el archivo no sirve",
+        "Borrar su clave pública de `authorized_keys`, en el servidor, y crear un par nuevo"
+      ],
+      "correcta": 2,
+      "explicacion": "Borrar su clave pública de `authorized_keys`, en el servidor, y crear un par nuevo. La frase da tiempo, porque hay que adivinarla. Quien tiene el archivo puede probar frases en su propia computadora, sin que el servidor se entere. Cambiar la frase no ayuda: cambia el archivo que vos tenés, y la copia robada sigue con la vieja. El manual de Debian recomienda lo mismo: deshabilitar la clave en los equipos donde se instaló y reemplazarla."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "En una conexión entre dos equipos con Debian 13, alguien ve `mlkem768x25519-sha256` y una clave de servidor ECDSA P-384. ¿Qué frase describe bien la situación?",
+      "tipo": "opcion",
+      "opciones": [
+        "La conexión es híbrida poscuántica al acordar el cifrado, y no al firmar",
+        "La conexión es poscuántica entera: el método híbrido también cubre las firmas",
+        "La conexión no tiene nada de poscuántico mientras la clave sea P-384"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo es al acordar el cifrado, y no al firmar. Son dos trabajos separados. El primero protege lo que alguien guarde hoy para descifrar después. El segundo demuestra quién es cada uno, en el momento, y P-384 lo hace con un método que habrá que reemplazar. La segunda opción es el error más cómodo: ver un nombre poscuántico y dar por resuelto todo."
+    }
+  ]
+}

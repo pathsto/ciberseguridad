@@ -137,6 +137,22 @@
       "titulo": "OpenSSH: Post-Quantum Cryptography",
       "por_que": "Class 4. Read: “Background” and the questions about signatures. Separates the encryption of the connection, which someone can store today and open later, from the signature, which has to be changed in time. It predates NIST’s December 2026 statement. Link only."
     },
+    "ssh-man": {
+      "titulo": "ssh(1)",
+      "por_que": "Class 4. Partly read: “Verifying host keys” and the options the practice uses. Explains how a server’s fingerprint is compared before accepting it. Link only."
+    },
+    "ssh-keygen-man": {
+      "titulo": "ssh-keygen(1)",
+      "por_que": "Class 4. Partly read: the description, the passphrase and the options -t, -b, -C, -f, -l and -N. Says which type of key it creates if you do not choose one. Link only."
+    },
+    "openssh-notas": {
+      "titulo": "OpenSSH Release Notes",
+      "por_que": "Class 4. Partly read: versions 10.0, 10.4 and 10.6. Shows since when OpenSSH signs with a method that combines ML-DSA and Ed25519; the 10.0 in Debian 13 is older. Link only."
+    },
+    "nist-ir-8547": {
+      "titulo": "IR 8547: Transition to Post-Quantum Cryptography Standards",
+      "por_que": "Class 4. Partly read: §4.1.1 and table 2. It is from October 2026: it deprecates after 2030 and disallows after 2035, in its standards, the signatures that are not post-quantum. The December statement announces stricter dates: it has to be looked at again."
+    },
     "debian-sudo-es": {
       "titulo": "The Debian Administrator’s Handbook, §8.9, “Other Configurations: Time Synchronization, Logs, Sharing Access…” (Debian 11 edition, in Spanish)",
       "por_que": "Class 5. Read: §8.9.4. Introduces sudo and a rule for a single task. This card opens the Spanish edition."
