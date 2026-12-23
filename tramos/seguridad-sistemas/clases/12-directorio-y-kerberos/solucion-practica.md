@@ -80,7 +80,7 @@ El renglón que no pasarías sin probar es `baja-boyas-con-el-ticket-inicial`. U
 ## 8. El taller de vitrales
 
 1. **Equivocado.** A las 11:41 el KDC rechazó un ticket inicial de `raul` con `CLIENT LOCKED OUT` (D): el cambio estaba puesto. El de las 12:10 (E) es un `TGS_REQ`, pedido con el ticket inicial de las 8:02.
-2. **Equivocado.** E es un `TGS_REQ`: se pide con el ticket inicial, sin contraseña. El único pedido de ticket inicial después de la baja es el de D, y fue rechazado.
+2. **Equivocado.** E es un `TGS_REQ`: se pide con el ticket inicial, sin contraseña. Y escribirla no habría servido: con la baja puesta, el KDC rechaza un ticket inicial nuevo, como muestra D.
 3. **Correcto.** G lo muestra en dos pasos: supo que era `raul` y no estaba en la lista.
 4. **Equivocado.** H muestra la sesión abierta y en uso. `bocetos` mira el ticket solo al abrir; que venza después no lo cambia.
 5. **Sin sustento.** Las constancias muestran una sesión y un cambio guardado. No dicen para qué.

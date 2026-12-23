@@ -1,5 +1,5 @@
 ---
-original: 1fef4df18d29
+original: 1e96b79c62d1
 ---
 # Two tickets and several keys
 
@@ -36,7 +36,7 @@ A ticket is encrypted, and Celia carries it without being able to read it. Insid
 
 If `planillas` opens the ticket with its key, it was made by someone who knows that key: the KDC. If the authenticator also opens with the session key, whoever sends the request is the one who received that ticket, and not someone who copied only the ticket as it went by. The time makes it possible to notice an old or repeated request. That’s why the clocks have to be roughly the same.
 
-All these keys are shared secrets: there are no public keys, so in this class there’s no need to choose a curve such as P-384.
+All these keys are shared secrets: there are no public keys in this exchange.
 
 ## What a ticket doesn’t say
 

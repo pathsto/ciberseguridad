@@ -1,5 +1,5 @@
 ---
-original: ec5736939e44
+original: 53491bef288d
 ---
 # A reference solution
 
@@ -83,7 +83,7 @@ The line you wouldn’t carry over without testing is `baja-boyas-con-el-ticket-
 ## 8. The stained-glass workshop
 
 1. **Wrong.** At 11:41 the KDC refused an initial ticket for `raul` with `CLIENT LOCKED OUT` (D): the change was in place. The 12:10 one (E) is a `TGS_REQ`, requested with the initial ticket from 8:02.
-2. **Wrong.** E is a `TGS_REQ`: it’s requested with the initial ticket, without a password. The only request for an initial ticket after the removal is D’s, and it was refused.
+2. **Wrong.** E is a `TGS_REQ`: it’s requested with the initial ticket, without a password. And typing it wouldn’t have helped: with the removal in place, the KDC refuses a new initial ticket, as D shows.
 3. **Correct.** G shows it in two steps: it knew it was `raul` and he wasn’t on the list.
 4. **Wrong.** H shows the session open and in use. `bocetos` looks at the ticket only when opening; its expiring later doesn’t change that.
 5. **Unsupported.** The records show a session and a saved change. They don’t say what for.

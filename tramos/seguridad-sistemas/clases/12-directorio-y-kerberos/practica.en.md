@@ -1,5 +1,5 @@
 ---
-original: d2791c291efd
+original: c06f9b159941
 ---
 # A realm for two services
 
@@ -115,7 +115,7 @@ Celia leaves the station. She has an initial ticket and one for `planillas`. She
    kadmin.local modify_principal -allow_tix celia
    ```
 
-   Straight away, test `planillas` once, run `kvno boyas/faro.example` and look at `klist`. At what time does the `boyas` one expire, which you asked for later?
+   Straight away, test `planillas` once, run `kvno boyas/faro.example` and look at `klist`. At what time does the `boyas` one expire, which you asked for later? If one of them answers “Ticket expired”, the minute ran out: repeat the four commands.
 6. Wait until the `Expires` time has passed. Predict and repeat the three tests from step 3. This realm tolerates a 30-second difference between clocks, instead of the usual five minutes. If you look at the log, there may be some `AS_REQ` you didn’t ask for: close to expiry, the library `pedir.py` uses tries to get an initial ticket on its own.
 7. Fill in the first six lines of `trabajo/respuestas.txt` with what you **observed**. `nano trabajo/respuestas.txt` edits it; Ctrl+O and Enter save, Ctrl+X exits.
 
@@ -192,7 +192,7 @@ A stained-glass workshop has an MIT Kerberos realm. Tickets last ten hours, aren
 This is the report going round:
 
 1. “The 11:30 change never took effect: at 12:10 the KDC was still issuing a ticket.”
-2. “At 12:10 someone typed Raúl’s password again.”
+2. “Getting the 12:10 ticket meant typing Raúl’s password again.”
 3. “At 12:25, `hornos` checked that the request was from `raul` and refused it anyway.”
 4. “At 18:30 the `bocetos` session couldn’t still be open: the tickets expired at 18:02.”
 5. “Raúl got into `bocetos` to take designs away.”

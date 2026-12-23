@@ -33,7 +33,7 @@ Un ticket va cifrado, y Celia lo lleva sin poder leerlo. Adentro dice quién es,
 
 Si `planillas` abre el ticket con su clave, lo hizo alguien que la conoce: el KDC. Si además el autenticador abre con la clave de sesión, quien manda el pedido es quien recibió ese ticket, y no alguien que copió el ticket solo al pasar. La hora sirve para notar un pedido viejo o repetido. Por eso los relojes tienen que ir parecidos.
 
-Todas estas claves son secretos compartidos: no hay claves públicas, así que en esta clase no hace falta elegir una curva como P-384.
+Todas estas claves son secretos compartidos: en este intercambio no hay claves públicas.
 
 ## Lo que un ticket no dice
 

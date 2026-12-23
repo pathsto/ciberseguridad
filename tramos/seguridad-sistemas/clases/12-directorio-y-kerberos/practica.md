@@ -110,7 +110,7 @@ Celia deja la estación. Tiene un ticket inicial y uno de `planillas`. Todavía 
    kadmin.local modify_principal -allow_tix celia
    ```
 
-   Enseguida, probá `planillas` una vez, corré `kvno boyas/faro.example` y mirá `klist`. ¿A qué hora vence el de `boyas`, que pediste más tarde?
+   Enseguida, probá `planillas` una vez, corré `kvno boyas/faro.example` y mirá `klist`. ¿A qué hora vence el de `boyas`, que pediste más tarde? Si alguno contesta «Ticket expired», se te pasó el minuto: repetí los cuatro comandos.
 6. Esperá a que pase la hora de `Expires`. Predecí y repetí las tres pruebas del punto 3. Este reino tolera 30 segundos de diferencia entre relojes, en lugar de los cinco minutos habituales. Si mirás el registro, puede haber algún `AS_REQ` que no pediste: cerca del vencimiento, la biblioteca de `pedir.py` intenta conseguir sola un ticket inicial.
 7. Completá los seis primeros renglones de `trabajo/respuestas.txt` con lo que **observaste**. Con `nano trabajo/respuestas.txt` se edita; Ctrl+O y Enter guardan, Ctrl+X sale.
 
@@ -187,7 +187,7 @@ Un taller de vitrales tiene un reino de MIT Kerberos. Los tickets duran diez hor
 Este es el informe que circula:
 
 1. «El cambio de las 11:30 no llegó a aplicarse: a las 12:10 el KDC todavía entregó un ticket.»
-2. «A las 12:10 alguien volvió a escribir la contraseña de Raúl.»
+2. «Para conseguir el ticket de las 12:10 hubo que volver a escribir la contraseña de Raúl.»
 3. «A las 12:25, `hornos` comprobó que el pedido era de `raul` y lo rechazó igual.»
 4. «A las 18:30 la sesión de `bocetos` no podía seguir abierta: los tickets vencieron a las 18:02.»
 5. «Raúl entró a `bocetos` para llevarse diseños.»
