@@ -29,7 +29,7 @@ perfil() { # perfil FLAGS REGLA... : escribe y carga
       shift; printf '  %s\n' "$@"; echo '}'; } > trabajo/anillado-resumen
     cat trabajo/anillado-resumen; instalar || falla 'el perfil no cargó'
 }
-estado() { aa-status --filter.profiles='^anillado-resumen$' --show=profiles; }
+estado() { aa-status --filter.profiles='^anillado-resumen$' --show=profiles | grep -v 'profiles are loaded'; }
 nidos() { "$@" 2>&1 | sed -n 's/^nidos: //p'; }
 
 titulo 'El equipo'
@@ -73,6 +73,7 @@ comparar enforce-antes-de-tiempo.txt bash registro.sh
 echo '-- el dueño abre el archivo a todas las cuentas y el perfil no cambia'
 perfil '' "$carpeta" "$planillas" "$especies" "$nuevo rw," "$informe"
 chmod 755 /srv/anillado/nidos; chmod 644 /srv/anillado/nidos/ubicaciones.csv
+comparar chmod.txt /opt/anillado/resumen.py
 runuser -u estudiante -- cat /srv/anillado/nidos/ubicaciones.csv > /dev/null || falla 'estudiante no lee con 644'
 exigir 'con chmod 644' 'no se pudo leer (Permission denied)' "$(nidos /opt/anillado/resumen.py)"
 chmod 700 /srv/anillado/nidos; chmod 600 /srv/anillado/nidos/ubicaciones.csv
@@ -80,12 +81,12 @@ chmod 700 /srv/anillado/nidos; chmod 600 /srv/anillado/nidos/ubicaciones.csv
 titulo '5. Cuatro formas de arrancarlo'
 cp /opt/anillado/resumen.py /opt/anillado/copia.py; ln -s /opt/anillado/resumen.py /opt/anillado/atajo.py
 no='no se pudo leer (Permission denied)'; si='3 ubicaciones leídas'
-mostrar /opt/anillado/copia.py; mostrar /opt/anillado/atajo.py; mostrar python3 -I /opt/anillado/resumen.py
+formas() { mostrar /opt/anillado/resumen.py; mostrar /opt/anillado/atajo.py; mostrar /opt/anillado/copia.py; mostrar python3 -I /opt/anillado/resumen.py; }
+comparar formas.txt formas
 exigir directo "$no" "$(nidos /opt/anillado/resumen.py)"
 exigir enlace "$no" "$(nidos /opt/anillado/atajo.py)"
 exigir copia "$si" "$(nidos /opt/anillado/copia.py)"
 exigir intérprete "$si" "$(nidos python3 -I /opt/anillado/resumen.py)"
-mostrar aa-exec -p anillado-resumen -- /opt/anillado/copia.py
 echo '-- un patrón en la ruta'
 sed 's# /opt/anillado/resumen.py {# /opt/anillado/*.py {#; s#^  /opt/anillado/resumen.py r#  /opt/anillado/*.py r#' trabajo/anillado-resumen > /etc/apparmor.d/anillado-resumen
 apparmor_parser -r /etc/apparmor.d/anillado-resumen; cp /opt/anillado/copia.py /tmp/copia.py

@@ -41,7 +41,6 @@ VALIDOS = {
     "sin abi": con(("abi <abi/4.0>,\n", "")),
     "sin python": con(("  include <abstractions/python>\n", "")),
     "#include": con(("include <", "#include <")),
-    "include con coma": con(("<abstractions/base>", "<abstractions/base>,")),
     "deny": mas("deny /srv/anillado/nidos/** r,"),
     "audit deny": mas("audit deny /srv/anillado/nidos/ubicaciones.csv rw,"),
     "todo menos nidos": con((PLANILLAS, "  /srv/anillado/** r,\n  deny /srv/anillado/nidos/** r,\n")),
@@ -67,6 +66,7 @@ VALIDOS = {
     "ruta con patrón": con((" /opt/anillado/resumen.py {", " /opt/anillado/*.py {")),
 }
 INVALIDOS = {
+    "include con coma": con(("<abstractions/base>", "<abstractions/base>,")),
     "complain": con(("resumen.py {", "resumen.py flags=(complain) {")),
     "sin la carpeta": con(("  /srv/anillado/planillas/ r,\n", "")),
     "carpeta sin barra": con(("planillas/ r", "planillas r")),

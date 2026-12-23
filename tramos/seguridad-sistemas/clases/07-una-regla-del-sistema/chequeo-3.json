@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un teatro, `cron` corre como root `python3 /opt/teatro/reservas.py`. Hay un perfil en enforce para `/opt/teatro/reservas.py`, cargado desde hace un mes. El programa leyó un archivo que el perfil no nombra y no hay ningún renglón. ¿Qué explica todo eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se ejecutó `python3`, así que el perfil no se aplicó",
+        "El perfil no frena a root",
+        "El perfil está en complain para `cron`"
+      ],
+      "correcta": 0,
+      "explicacion": "Se ejecutó `python3`. El perfil está atado a la ruta del script, y el script solo se leyó. Por eso no frenó y tampoco anotó. Un perfil sí frena a root, y el modo es del perfil: no cambia según quién lo arranque. El arreglo es que `cron` corra la ruta del script. Dos pruebas: que un pedido fuera de la lista ahora falle con su renglón, y que las reservas sigan saliendo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un servicio de un observatorio está corriendo hace tres días. Hoy se carga por primera vez un perfil para su programa, en enforce, y `aa-status` lo muestra. ¿Qué falta para que lo limite?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el perfil ya está en el kernel",
+        "Reiniciar el servicio",
+        "Volver a cargar el perfil con `-r`"
+      ],
+      "correcta": 1,
+      "explicacion": "Reiniciarlo. El perfil se aplica al ejecutar el programa, y ese proceso se ejecutó antes. Cargarlo de nuevo no alcanza a un proceso que nació sin perfil. Sería distinto si el servicio ya hubiera arrancado confinado: ahí un cambio en el perfil le llega apenas se carga."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un programa confinado muestra `Permission denied` al leer `/srv/coro/voces.txt`. No es root. El perfil está en enforce, tiene una sola regla sobre esa ruta, `/srv/coro/voces.txt r,`, y ninguna `deny`. En el registro hay un solo renglón de hoy, de otro archivo. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Otra vez el perfil: sin renglón, falta una regla",
+        "La versión de AppArmor",
+        "Los permisos del archivo y de las carpetas, para la cuenta que corre el programa"
+      ],
+      "correcta": 2,
+      "explicacion": "Los permisos del dueño. El perfil ya permite esa lectura, no hay `deny` y el registro no está lleno: las razones para sospechar de AppArmor se acabaron. El kernel mira primero los permisos comunes, y si ahí se niega no hay renglón. La primera opción invierte la señal: cuando falta una regla, lo esperable es que el renglón aparezca."
+    }
+  ]
+}

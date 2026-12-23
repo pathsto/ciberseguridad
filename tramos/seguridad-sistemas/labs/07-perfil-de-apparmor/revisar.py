@@ -57,7 +57,9 @@ def limpiar(texto):
 
 def reglas(cuerpo):
     """Separa por las comas que terminan una regla: no cuentan las de adentro de llaves, paréntesis o comillas."""
-    cuerpo = re.sub(r"(?m)^\s*(include(?:\s+if\s+exists)?\s+[<\"][^>\"]+[>\"])[ \t]*,?", r"\1,", cuerpo)
+    if m := re.search(r"(?m)^\s*(include\b[^,\n]*[>\"])[ \t]*,", cuerpo):
+        raise Mal(f"include no lleva coma: {m.group(1)},")
+    cuerpo = re.sub(r"(?m)^\s*(include(?:\s+if\s+exists)?\s+[<\"][^>\"]+[>\"])", r"\1,", cuerpo)
     actual, hondo, comillas = "", 0, False
     for letra in cuerpo:
         if letra == '"':

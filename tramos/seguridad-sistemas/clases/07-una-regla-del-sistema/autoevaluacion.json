@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un programa de una radio barrial tiene un perfil en enforce y dejó este renglón: `DENIED`, `operation=\"mknod\"`, `name=\"/srv/radio/programas/2026/lunes.txt\"`, `denied_mask=\"c\"`. El perfil tiene `/srv/radio/programas/*.txt w,`. Cada año se crea una carpeta nueva adentro de `programas`, y ahí van solo archivos `.txt`. ¿Qué regla agregás?",
+      "tipo": "opcion",
+      "opciones": [
+        "`/srv/radio/programas/** rw,`",
+        "`/srv/radio/programas/*/*.txt w,`",
+        "`/srv/radio/programas/2026/ w,`"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: cualquier carpeta de un nivel y solo los `.txt`. La letra `c`, crear, se cubre con `w`. La primera anda, pero abre también la lectura y cualquier nombre y profundidad: nada del caso lo pide. La tercera nombra la carpeta misma y no el archivo, que es lo que figura en `name`."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Mora y Teo usan el mismo editor de planos en una máquina compartida, cada cual con su cuenta. Teo no tiene que poder leer `terreno.dwg`, de Mora. ¿Con qué se resuelve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con un perfil para el editor que no nombre `terreno.dwg`",
+        "Con los permisos del archivo, para que solo los tenga la cuenta de Mora",
+        "Con un perfil en complain, y mirar quién lo abre"
+      ],
+      "correcta": 1,
+      "explicacion": "Con los permisos del archivo. La diferencia que hace falta es entre dos cuentas, y eso es lo que miran. Un perfil es el mismo para cualquiera que use el editor: también dejaría afuera a Mora. Y Teo podría abrirlo con otro programa. Complain solo cuenta lo que ya pasó. AppArmor sirve cuando lo que hay que separar es qué puede un programa."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. El respaldo de un club de ajedrez corre como root, con perfil en enforce. Falla con uno de sus archivos, `-rw------- 1 noel noel torneo.txt`, y deja `DENIED`, `operation=\"capable\"`, `capname=\"dac_read_search\"`. El perfil tiene `/srv/ajedrez/** r,`. Los demás archivos se pueden leer con cualquier cuenta. No hay nada privado en `torneo.txt`, y Noel está de acuerdo en que se respalde. ¿Qué cambio deja el permiso más chico?",
+      "tipo": "opcion",
+      "opciones": [
+        "Agregar `/srv/ajedrez/torneo.txt r,` al perfil",
+        "Agregar `capability dac_read_search,` al perfil",
+        "Que Noel le dé lectura a las demás cuentas en `torneo.txt`"
+      ],
+      "correcta": 2,
+      "explicacion": "Corregir los permisos de ese archivo. No falta una regla de ruta: `**` ya lo incluye, así que la primera opción no cambia nada. La capability funciona, pero le devuelve al programa el poder de saltear al dueño en todo lo que el perfil deja leer, por un solo archivo. Si hubiera muchos archivos privados para respaldar, la capability podría ser la decisión correcta."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un programa de una bodega tiene su perfil en enforce para `/opt/bodega/bin/stock`. Una actualización instala la versión nueva en `/opt/bodega/v2/stock` y cambia el servicio para que arranque esa. Todo anda y no hay renglones nuevos. ¿Qué conclusión se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "La versión nueva necesita lo mismo que la anterior",
+        "Probablemente corre sin perfil: hay que mirar el proceso y pasar el perfil a la ruta nueva",
+        "El perfil la limita igual, porque el programa se llama igual"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo más probable es que corra sin perfil. La ruta cambió y la regla mira la ruta completa, no el nombre. El silencio encaja con eso: un programa sin perfil no deja renglones. No demuestra que las dos versiones necesiten lo mismo; para saberlo, la nueva tiene que pasar por complain con el perfil puesto."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo de instrumentos usa un agente que lee las fichas de `/srv/museo/fichas` y escribe descripciones en `/srv/museo/textos`. Corre como root porque «así no falla». Para ponerle un límite, alguien le armó un perfil: lo corrió una tarde en complain y agregó una regla por cada renglón, también para `/root/.ssh/`, que el agente había listado. Decí qué corregirías, en qué orden, qué dos pruebas harías y qué dejarían sin probar.",
+      "respuesta_modelo": "Primero, una cuenta propia que lea `fichas` y escriba en `textos`: con eso ya no alcanza `/root`. Después, el perfil: sacar la regla de `/root/.ssh/` y toda la que no se explique con leer fichas o escribir textos; averiguar por qué lo listó. Pasarlo a enforce. Una prueba que tiene que funcionar: el agente describe una ficha y el texto queda en `textos`. Una que tiene que fallar: lanzado de la misma forma que en el uso real, pedirle que lea un archivo de prueba fuera de `fichas` y ver el renglón `DENIED`. No prueban que los textos sean correctos, ni que el perfil alcance para tareas que esa tarde no hizo.",
+      "explicacion": "El caso junta dos excesos. Una regla por renglón convierte en permiso todo lo que el programa hizo, también lo que no debía. Y con root, cualquier hueco del perfil pesa más. La cuenta propia y el perfil no se reemplazan: la primera es el privilegio mínimo de Introducción a la seguridad; el segundo limita aunque los permisos de un archivo estén mal puestos. Si empezaste por el perfil, también vale, siempre que no dejes root. Fijate que tu prueba de falla use el mismo camino que el uso real: con otro comando podría no aplicarse el perfil."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Este es el perfil completo, sin contar las abstracciones, de un programa que corre como root: `/srv/liga/** r,`, `/srv/liga/tabla.txt w,` y `deny /srv/liga/multas/** r,`. ¿Qué puede leer?",
+      "tipo": "opcion",
+      "opciones": [
+        "`/srv/liga/fechas/1.csv`, pero no `/srv/liga/multas/1.csv`",
+        "Los dos: `/srv/liga/** r,` está escrita antes",
+        "Ninguno de los dos: una regla `deny` pasa toda la lista a negada"
+      ],
+      "correcta": 0,
+      "explicacion": "Lee las fechas y no las multas. En AppArmor, `deny` gana sobre cualquier regla que permita lo mismo, esté antes o después: el orden de los renglones no decide. Y niega solo lo que nombra. Si tu respuesta dependía del orden, estabas usando la regla de otro sistema, como un filtro de red que se lee de arriba hacia abajo."
+    }
+  ]
+}
