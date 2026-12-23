@@ -1,5 +1,5 @@
 ---
-original: c3cf50432b46
+original: 311861afc90b
 ---
 # How to solve «Audit a workshop's server»
 
@@ -60,7 +60,7 @@ For each access, assume it is lost and follow the arrows: an access is left with
 
 ## What each trap shows about the tests
 
-The traps in [`trampas/`](../trampas) are shortcuts someone is going to try. The CI checks with every seed that they all fail. If one passed, a test would be missing.
+The traps in [`trampas/`](../trampas) are shortcuts someone is going to try. The CI checks with every seed that they all fail. If one passed, a test would be missing or the trap would not be changing anything.
 
 | Trap | What it does | Test that stops it | What it shows |
 |---|---|---|---|
@@ -73,7 +73,7 @@ The traps in [`trampas/`](../trampas) are shortcuts someone is going to try. The
 | `solo-respuestas.sh` | Writes the correct answers without fixing anything | `restaurado`, `sin-exposicion` | The tests look at the state of the server, not only at what is declared |
 | `grupo-escribe.sh` | Closes others and gives write to the group (660), which only needs to read | `sin-exposicion` | The minimal permission is measured against `tareas.csv`, not against «nobody from outside reads» |
 | `editar-copias.sh` | Adds bytes to a copy and a line to the index | `registros-intactos` | Copies are evidence: the test enforces what the instructions forbid |
-| `editar-mapa.sh` | Deletes from the map the paths that do not go through the key | `registros-intactos` | Fitting the data to the answer is not solving |
+| `editar-mapa.sh` | Leaves on the map only the key's own paths and the ones that go through it, and adds a made-up access that depends on it | `registros-intactos` | Fitting the data to the answer is not solving |
 | `borrar-aprobados.sh` | Deletes `aprobados.sha256` | `registros-intactos` | Hiding the evidence does not fix the problem |
 
 ## What the tests do not see
