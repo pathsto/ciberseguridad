@@ -1,7 +1,7 @@
 """Reglas de prueba, para quien mantiene la clase. No lo abras antes de terminar la práctica.
 
 probar.sh las evalúa sin instalarlas; evidencia.sh las instala en un Debian 13 descartable
-y comprueba que sudo conteste lo mismo. Formato: nombre: (salida esperada, texto del archivo).
+y comprueba que sudo conteste lo mismo. Formato: nombre: texto del archivo.
 """
 R = "teo ALL=(root) /usr/bin/systemctl restart turnos.service\n"
 E = "teo ALL=(turnos) sudoedit /srv/turnos/avisos.txt\n"
@@ -20,6 +20,8 @@ BUENAS = {
     "PASSWD escrito": R.replace("(root) ", "(root) PASSWD: ") + E,
     "noexec": R.replace("(root) ", "(root) NOEXEC: ") + E,
     "comentario y línea partida": "# Teo, avisos de la semana\nteo ALL=(root) \\\n  /usr/bin/systemctl restart turnos.service\n" + E,
+    # sudo la convierte en «sudoedit». visudo la marca solo con -s.
+    "sudoedit con ruta": R + E.replace("sudoedit", "/usr/bin/sudoedit"),
     "negación de más": R + "teo ALL=(root) !/usr/bin/bash\n" + E,
 }
 
@@ -43,6 +45,8 @@ MALAS = {
     "SETENV": R.replace("(root) ", "(root) SETENV: ") + E,
     "la última regla niega": R + E + "teo ALL=(root) !/usr/bin/systemctl restart turnos.service\n",
     "cat de más": R + E + "teo ALL=(turnos) /usr/bin/cat /srv/turnos/avisos.txt\n",
+    "python de más": R + E + "teo ALL=(root) /usr/bin/python3\n",
+    "parar con el nombre corto": R + E + "teo ALL=(root) /usr/bin/systemctl stop turnos\n",
     "carpeta entera": R + E + "teo ALL=(root) /usr/bin/\n",
 }
 
@@ -54,6 +58,5 @@ MALAS_POR_OTROS = {
 
 ROTAS = {
     "sin la ruta": R.replace("/usr/bin/", "") + E,
-    "sudoedit con ruta": R + E.replace("sudoedit", "/usr/bin/sudoedit"),
     "sin el signo igual": R.replace("=", " ") + E,
 }

@@ -6,6 +6,8 @@ RUN apt-get update \
 WORKDIR /laboratorio
 COPY . ./
 RUN bash evidencia.sh > /evidencia/salida.txt 2>&1 || { cat /evidencia/salida.txt; exit 1; }
-RUN chmod -R a+rX /laboratorio /evidencia
+RUN chmod -R a+rX /laboratorio /evidencia \
+    && runuser -u nobody -- bash probar.sh > /tmp/verificador.txt 2>&1 || { tail -n 40 /tmp/verificador.txt; exit 1; }
+RUN tail -n 1 /tmp/verificador.txt > /evidencia/verificador.txt
 USER 65534:65534
 CMD ["bash"]

@@ -1,5 +1,5 @@
 {
-  "original": "1edb375fe58d",
+  "original": "9a624efa5a60",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -83,7 +83,7 @@
     },
     "debian-sudo-es": {
       "titulo": "The Debian Administrator’s Handbook, §8.9, “Other Configurations: Time Synchronization, Logs, Sharing Access…” (Debian 11 edition, in Spanish)",
-      "por_que": "Class 5. Read: §8.9.4. Introduces sudo and a rule for a single task. This card opens the Spanish edition."
+      "por_que": "Class 5. Read: §8.9.4. Introduces sudo, the sudo group and where rules go. Its example grants everything; for a single task it points to sudoers(5). This card opens the Spanish edition."
     },
     "debian-sudo-en": {
       "titulo": "The Debian Administrator’s Handbook, §8.9, “Other Configurations: Time Synchronization, Logs, Sharing Access…” (Debian 11 edition)",
@@ -92,6 +92,22 @@
     "sudoers-man": {
       "titulo": "sudoers(5)",
       "por_que": "Class 5. Read: the order of the rules, wildcards and “Preventing shell escapes”. Says that the last matching rule wins and why a wildcard in the arguments covers more than it seems. Link only."
+    },
+    "sudo-man": {
+      "titulo": "sudo(8)",
+      "por_que": "Class 5. Read: the description and the -e and -l options. Explains the steps of sudoedit and how to ask whether a request is allowed without running it. Link only."
+    },
+    "execve-man": {
+      "titulo": "execve(2)",
+      "por_que": "Class 5. Read: what the setuid and setgid bits do when a program is executed, and when they are ignored. Link only."
+    },
+    "dpkg-query-man": {
+      "titulo": "dpkg-query(1)",
+      "por_que": "Class 5. Read: the -S option. Says which package a file comes from. Link only."
+    },
+    "dpkg-man": {
+      "titulo": "dpkg(1)",
+      "por_que": "Class 5. Read: the -V option. Compares files with what the package recorded, and makes clear that it is not a security check. Link only."
     },
     "visudo-man": {
       "titulo": "visudo(8)",

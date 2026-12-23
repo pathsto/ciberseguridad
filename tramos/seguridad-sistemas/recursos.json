@@ -227,7 +227,7 @@
       "url": "https://debian-handbook.info/browse/es-ES/stable/sect.config-misc.html",
       "licencia": "CC-BY-SA-3.0",
       "idioma": "es",
-      "por_que": "Clase 5. Leído: §8.9.4. Presenta sudo y una regla para una sola tarea.",
+      "por_que": "Clase 5. Leído: §8.9.4. Presenta sudo, el grupo sudo y dónde van las reglas. Su ejemplo da permiso para todo; para una sola tarea remite a sudoers(5).",
       "tipo": "documento",
       "revisado": null
     },
@@ -250,6 +250,50 @@
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 5. Leído: el orden de las reglas, los comodines y «Preventing shell escapes». Dice que gana la última regla que coincide y por qué un comodín en los argumentos abarca más de lo que parece. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sudo-man",
+      "titulo": "sudo(8)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/sudo/sudo.8.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: la descripción y las opciones -e y -l. Explica los pasos de sudoedit y cómo consultar si un pedido está permitido sin ejecutarlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "execve-man",
+      "titulo": "execve(2)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/manpages-dev/execve.2.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: qué hacen los bits setuid y setgid al ejecutar un programa, y cuándo se ignoran. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dpkg-query-man",
+      "titulo": "dpkg-query(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/dpkg/dpkg-query.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: la opción -S. Dice qué paquete trae un archivo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dpkg-man",
+      "titulo": "dpkg(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/dpkg/dpkg.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: la opción -V. Compara los archivos con lo que anotó el paquete, y aclara que no es un control de seguridad. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

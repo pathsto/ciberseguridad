@@ -52,6 +52,8 @@ instalar trabajo/turnos-teo
 mostrar visudo -c
 mostrar sudo -l -U teo
 mostrar bash check.sh instalada
+echo '-- sudo -l no sabe contestar por sudoedit, aunque la regla lo permita'
+mostrar sudo -l -U teo -u turnos sudoedit /srv/turnos/avisos.txt
 exigir 'instalada' 0 "$(bash check.sh instalada > /dev/null; echo $?)"
 
 echo 'teo:tres-regaderas' | chpasswd
@@ -104,16 +106,31 @@ gpasswd -d teo sudo
 
 echo '== cada variante: lo que dice check.sh antes de instalar contra lo que contesta sudo'
 python3 -B - <<'PY'
-import subprocess, pathlib
+import contextlib, io, os, subprocess, pathlib
 import revisar
 from variantes import BUENAS, MALAS
 regla = pathlib.Path("/etc/sudoers.d/turnos-teo")
+
+
+def abre(cuenta, archivo):
+    """sudoedit de verdad, como teo, con un editor que no cambia nada."""
+    p = subprocess.run(["runuser", "-u", "teo", "--", "env", "HOME=/home/teo", "SUDO_EDITOR=/usr/bin/true",
+                        "sudoedit", "-S", "-k", "-u", cuenta, archivo],
+                       input="tres-regaderas\n", text=True, capture_output=True, cwd="/home/teo")
+    assert (p.returncode == 0) != ("not allowed" in p.stderr), p.stderr
+    return p.returncode == 0
+
+
 for buenas, grupo in ((True, BUENAS), (False, MALAS)):
     for nombre, texto in grupo.items():
         pathlib.Path("/tmp/regla").write_text(texto)
         subprocess.run(["install", "-m", "0440", "/tmp/regla", regla], check=True)
         antes, p1, _ = revisar.desde_archivo("/tmp/regla")
-        despues, p2, _ = revisar.desde_sudo()
+        with contextlib.redirect_stdout(io.StringIO()):
+            despues, p2, _ = revisar.desde_sudo()
+        for (cuenta, programa, archivo, _), dijo in zip(revisar.PEDIDOS, antes):
+            if programa == "sudoedit":
+                assert abre(cuenta, archivo) == dijo, (nombre, cuenta, archivo, dijo)
         assert antes == despues, (nombre, antes, despues)
         con = lambda r, p: bool(p) or any((s == revisar.SI) != x for x, (*_, s) in zip(r, revisar.PEDIDOS) if s != revisar.IGUAL)
         assert con(antes, p1) == con(despues, p2) == (not buenas), (nombre, p1, p2)
@@ -129,7 +146,9 @@ buscar | awk '{print $3}' | while read -r archivo; do dpkg -S "$archivo" 2>&1 ||
 mostrar dpkg -V sudo
 mostrar dpkg -V passwd
 echo '-- passwd, por dentro: quién lo corre y con qué permisos'
-runuser -u teo -- sh -c 'passwd > /dev/null 2>&1 < /dev/zero & sleep 1; ps -o ruser,euser,args -C passwd; pkill -P $$ passwd' || true
+(sleep 3 | runuser -u teo -- passwd > /dev/null 2>&1 || true) &
+sleep 1; quien=$(ps -o ruser,euser,args -C passwd); echo "$quien"; wait $!
+[[ $quien =~ teo\ +root\ +passwd ]] || { echo 'FALLA: passwd no corrió como root para teo' >&2; exit 1; }
 mostrar chmod u-s /usr/local/bin/turnos-ayuda
 ls -l /usr/local/bin/turnos-ayuda
 

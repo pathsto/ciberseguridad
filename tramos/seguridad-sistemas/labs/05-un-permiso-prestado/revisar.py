@@ -95,10 +95,14 @@ def coincide_orden(orden, programa, argumentos):
     return coincide_texto(args, argumentos, programa != "sudoedit")
 
 
-def en_lista(lista, nombre, claves):
-    """Gana el último elemento que coincide, como en sudo."""
+def en_lista(lista, nombre, claves, grupos=None):
+    """Gana el último elemento que coincide, como en sudo. grupos: los de la persona, si la cuenta existe."""
     resultado = None
     for elemento in lista:
+        if grupos is not None and set(elemento) <= {"usergroup", "negated"}:
+            if elemento["usergroup"] in grupos:
+                resultado = not elemento.get("negated", False)
+            continue
         clave = next((c for c in claves if c in elemento), None)
         if clave is None or set(elemento) - {clave, "negated"}:
             raise NoSe("un elemento como " + json.dumps(elemento, ensure_ascii=False))
@@ -107,17 +111,33 @@ def en_lista(lista, nombre, claves):
     return resultado
 
 
-def deja(reglas, cuenta, programa, argumentos):
-    """True si la última regla que coincide permite el pedido."""
-    decision = False
+def las_de_teo(reglas, grupos=None):
+    """Las reglas que le tocan a la persona en esta máquina."""
+    propias = []
     for regla in reglas:
-        if not en_lista(regla["User_List"], PERSONA, ["username"]):
+        if not en_lista(regla["User_List"], PERSONA, ["username"], grupos):
             continue
         maquina = [e for e in regla["Host_List"] if e.get("hostname") in (socket.gethostname(), socket.gethostname().split(".")[0], "ALL")]
         if len(maquina) != len(regla["Host_List"]):
             raise NoSe("una regla para otra máquina")
-        if not en_lista([{**e, "hostname": "ALL"} for e in maquina], "ALL", ["hostname"]):
-            continue
+        if en_lista([{**e, "hostname": "ALL"} for e in maquina], "ALL", ["hostname"]):
+            propias.append(regla)
+    return propias
+
+
+def de_mas(reglas):
+    """Las órdenes permitidas que no sirven para ningún pedido de la tarea."""
+    return ["la regla deja algo que la tarea no pide: " + orden["command"]
+            for regla in reglas for tramo in regla["Cmnd_Specs"] for orden in tramo["Commands"]
+            if orden.get("command") and not orden.get("negated") and not any(
+                coincide_orden(orden["command"], programa, argumentos)
+                for _, programa, argumentos, pide in PEDIDOS if pide != NO)]
+
+
+def deja(reglas, cuenta, programa, argumentos):
+    """True si la última orden que coincide permite el pedido."""
+    decision = False
+    for regla in reglas:
         for tramo in regla["Cmnd_Specs"]:
             for opcion in tramo.get("Options", []):
                 if set(opcion) & {"notbefore", "notafter", "runchroot", "runcwd", "command_timeout", "role", "type"}:
@@ -169,11 +189,15 @@ def desde_archivo(ruta):
         if "authenticate" in json.dumps(datos["Defaults"]):
             problemas.append("cambia con Defaults si sudo pide la contraseña")
         avisos.append("trae líneas Defaults: no las evalúo")
-    return [deja(reglas, *p[:3]) for p in PEDIDOS], problemas, avisos
+    propias = las_de_teo(reglas)
+    return [deja(propias, *p[:3]) for p in PEDIDOS], problemas + de_mas(propias), avisos
 
 
 def desde_sudo():
-    """Le pregunta a sudo, que mira todas las reglas de la máquina. -l solo consulta: no ejecuta nada."""
+    """Le pregunta a sudo, que mira todas las reglas de la máquina. -l solo consulta: no ejecuta nada.
+
+    sudo -l no sabe contestar por sudoedit: esos pedidos se calculan leyendo las reglas instaladas.
+    """
     problemas, avisos = [], []
     if correr("id", PERSONA).returncode:
         print(f"No existe la cuenta {PERSONA}: sudo bash vivero.sh crear", file=sys.stderr)
@@ -183,12 +207,23 @@ def desde_sudo():
         problemas.append("sudo no le pide a Teo su contraseña, y la tarea dice que sí")
     if "SETENV:" in todo.replace("NOSETENV:", ""):
         problemas.append("SETENV: deja que la persona elija variables del entorno, y la tarea no lo pide")
-    if "sudo" in correr("id", "-nG", PERSONA).stdout.split():
+    grupos = correr("id", "-nG", PERSONA).stdout.split()
+    if "sudo" in grupos:
         problemas.append("Teo está en el grupo sudo, que puede hacer todo: ninguna regla chica lo achica")
+    leidas = subprocess.run(["cvtsudoers", "-e", "-f", "json", "/etc/sudoers"], text=True, capture_output=True, check=True)
+    propias = las_de_teo(json.loads(leidas.stdout).get("User_Specs", []), grupos)
+    problemas += de_mas(propias)
     respuestas = []
     for cuenta, programa, argumentos, _ in PEDIDOS:
+        if programa == "sudoedit":
+            respuestas.append(deja(propias, cuenta, programa, argumentos))
+            continue
         r = correr("sudo", "-l", "-U", PERSONA, "-u", cuenta, programa, *argumentos.split())
         respuestas.append(r.returncode == 0)
+    avisos.append("los pedidos de sudoedit se calculan leyendo las reglas instaladas: sudo -l no los sabe contestar. "
+                  "La prueba de verdad es abrir el archivo con la cuenta de Teo")
+    print("Estas son todas las reglas de Teo. Buscá una orden que la tarea no pida:")
+    print(todo.strip() + "\n")
     return respuestas, problemas, avisos
 
 
@@ -196,7 +231,7 @@ def main():
     if len(sys.argv) < 2 or sys.argv[1] not in ("archivo", "instalada"):
         print("Este programa lo llama check.sh", file=sys.stderr)
         return 2
-    necesarios = ["visudo", "cvtsudoers"] if sys.argv[1] == "archivo" else ["sudo"]
+    necesarios = ["visudo", "cvtsudoers"] if sys.argv[1] == "archivo" else ["sudo", "cvtsudoers"]
     for programa in necesarios:
         if not shutil.which(programa):
             print(f"Falta {programa}, que viene con el paquete sudo de Debian: corré esto en tu máquina virtual.", file=sys.stderr)
@@ -204,8 +239,8 @@ def main():
     try:
         respuestas, problemas, avisos = desde_archivo(sys.argv[2]) if sys.argv[1] == "archivo" else desde_sudo()
     except NoSe as motivo:
-        print(f"NO SÉ     tu regla tiene {motivo}. No quiere decir que esté mal.")
-        print("          Revisala a mano y, si la instalás, preguntale a sudo: sudo bash check.sh instalada")
+        print(f"NO SÉ     hay una regla con {motivo}. No quiere decir que esté mal.")
+        print("          Revisala a mano y probá los pedidos con la cuenta de Teo.")
         return 3
     print("lo deja  lo pide la tarea  pedido")
     for (cuenta, programa, argumentos, pide), pasa in zip(PEDIDOS, respuestas):
