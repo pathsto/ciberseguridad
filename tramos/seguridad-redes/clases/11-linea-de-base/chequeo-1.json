@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una computadora mandó, en seis días, 12, 15, 11, 300, 14 y 13 MB. ¿Cuál es la mediana?",
+      "tipo": "opcion",
+      "opciones": [
+        "60,8 MB",
+        "13,5 MB",
+        "155,5 MB"
+      ],
+      "correcta": 1,
+      "explicacion": "Ordenados son 11, 12, 13, 14, 15 y 300. Son seis, así que se promedian el tercero y el cuarto: 13,5. 60,8 es el promedio de todos, que el día de 300 empuja hacia arriba. 155,5 es la mitad del camino entre el menor y el mayor, y depende solo de los extremos. Si te dio otra cosa, revisá si ordenaste antes de buscar el medio."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Los mismos seis días: 12, 15, 11, 300, 14 y 13 MB. Hoy la computadora mandó 200 MB. ¿Qué anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dentro del rango, y el día de 300 pide una revisión",
+        "Fuera del rango, porque supera varias veces la mediana",
+        "Dentro del rango, así que es un día como los demás"
+      ],
+      "correcta": 0,
+      "explicacion": "El rango va de 11 a 300, y 200 está dentro. Pero ese 300 está tan lejos de la mediana que hay que saber qué pasó ese día antes de usarlo como medida. La segunda opción nota algo cierto, que 200 es muchísimo, y lo llama con el nombre equivocado: el rango no mira la mediana. La tercera se queda con el resultado y no mira de dónde salió."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En 14 días, una computadora empezó flujos a las 23 UTC en 4 de ellos. Anotaste, antes de mirar, que una hora es habitual si aparece en la mitad de los días o más. Hoy hubo un flujo a las 23. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Bajar la regla a 4 días, así la hora queda incluida",
+        "Anotar la hora como habitual, porque ya había pasado",
+        "Anotar la hora como fuera, y contar que ya pasó 4 veces"
+      ],
+      "correcta": 2,
+      "explicacion": "Queda fuera, porque 4 no llega a 7. Que ya haya pasado cuatro veces es un dato útil para averiguar: quizá haya una tarea de algunos días. Lo que no conviene es cambiar la regla después de ver el resultado, porque así nada queda fuera nunca. Si la regla no sirve, se cambia antes de la próxima comparación y se anota el motivo."
+    }
+  ]
+}

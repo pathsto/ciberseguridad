@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Mirás por primera vez lo que manda cada computadora de una oficina. Una le envía un poco de datos a la misma dirección de internet, todas las noches, desde hace dos semanas por lo menos. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "La anotás como normal: hace siempre lo mismo",
+        "Averiguás qué programa es y quién lo necesita",
+        "Le cortás la salida: de noche no trabaja nadie"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se repita prueba que es habitual, no que alguien lo quiera. Si estaba desde antes de que empezaras a mirar, va a parecer normal para siempre. Tampoco la hora alcanza para cortarla: muchas tareas útiles, como copias o actualizaciones, corren de noche, y cortar sin saber puede romper una. Se busca qué programa lo hace y qué tarea lo pide. Con eso, se acepta por escrito o se saca."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El lunes se mudó un servicio, como estaba previsto. Desde entonces, seis equipos quedan fuera por tener un destino nuevo, el servidor nuevo. ¿Qué hacés con la línea?",
+      "tipo": "opcion",
+      "opciones": [
+        "Recalcularla con días de después de la mudanza",
+        "Recalcularla con días de antes y de después",
+        "Dejarla igual y descartar los avisos de destinos"
+      ],
+      "correcta": 0,
+      "explicacion": "El cambio es conocido y va a durar: la línea vieja describe una red que ya no existe. Con una mezcla de días, el rango junta dos situaciones y queda más ancho que cualquiera de ellas. Descartar todos los avisos de destinos taparía también uno que no tenga que ver. Mientras juntás días nuevos, podés comparar cada destino con la lista de lo que cada equipo necesita."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Hoy se instaló una computadora en el depósito. ¿Con qué comparás lo que mandó en su primer día?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con la mediana de las otras computadoras",
+        "Con nada, hasta que tenga catorce días",
+        "Con lo que su alta dice que necesita"
+      ],
+      "correcta": 2,
+      "explicacion": "Con el alta: qué tiene que alcanzar y para qué. Eso permite notar hoy mismo un destino que nadie pidió. Las otras computadoras hacen otro trabajo, y su mediana no dice nada de esta. Esperar catorce días la deja sin mirar justo cuando más cosas pueden estar mal configuradas y, si algo ya venía mal, lo convierte en su línea de base."
+    }
+  ]
+}

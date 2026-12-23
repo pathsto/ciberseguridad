@@ -1,0 +1,140 @@
+{
+  "id": "seguridad-redes/11",
+  "titulo": "Línea de base: describir lo habitual para notar un cambio",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un renglón de flujo: origen, destino, puerto, hora de inicio en UTC y bytes, como en la clase 8 de este tramo. La lectura lo recuerda en tres frases.",
+    "Correr un programa de Python desde la terminal y escribir en un archivo de texto.",
+    "Ordenar números y sacar un promedio. La mediana y el rango se explican desde cero, y no hace falta saber estadística."
+  ],
+  "entender": [
+    "Por qué quedar fuera de lo habitual es una pregunta y no la prueba de un ataque.",
+    "Por qué quedar dentro de lo habitual no quiere decir que algo esté permitido."
+  ],
+  "construir": {
+    "que": "La línea de base de cuatro equipos inventados, dos a mano y todos con Python, y un parte del día siguiente que dice qué quedó explicado, qué no se quería y qué sigue abierto.",
+    "comprobar": "Tu mediana, tu mínimo y tu máximo tienen que coincidir con los del módulo `statistics`. Después compará los destinos de cada equipo con la lista de los que necesita: si solo miraste los que quedaron fuera, hay una conexión no deseada que no viste."
+  },
+  "objetivos": [
+    "Calcular a mano y con Python la mediana y el rango de bytes y de destinos de un equipo, y anotar sus horas habituales.",
+    "Comparar un día nuevo con la línea de base y decir qué medida quedó fuera y hacia dónde.",
+    "Escribir, para cada desvío, qué cambió, qué explicación habitual hay que descartar y qué registro lo haría.",
+    "Encontrar lo que la línea no muestra: una tarea fuera de la ventana, una conexión no deseada que ya estaba y un equipo sin historia.",
+    "Decidir cuándo volver a calcular la línea, con qué días, y quién deja escrito que algo está bien."
+  ],
+  "requiere": [
+    "seguridad-redes/08"
+  ],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "nist-ids",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.3.2, páginas 2-4 y 2-5, es la lectura de la parte 1: qué es un perfil, para qué sirve y qué puede salir mal al armarlo. El §6.2.3.3 agrega que los equipos y servicios nuevos se tienen que reflejar."
+    },
+    {
+      "ref": "python-statistics-es",
+      "grupo": "base",
+      "para_que": "Traducida en parte. `median()`, la función con la que rehacés tu cuenta, y por qué los valores atípicos la mueven menos que al promedio."
+    },
+    {
+      "ref": "sommer-paxson",
+      "grupo": "base",
+      "para_que": "En inglés, §III.C. La distancia entre encontrar algo distinto y poder decir que es un ataque."
+    },
+    {
+      "ref": "nist-atipicos",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Otra forma de decidir qué valor está lejos, con cuartiles en lugar del rango, y un ejemplo con todas las cuentas."
+    }
+  ],
+  "decision": { "paso": "chequeo-3", "pregunta": "c3-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Una máquina que cortar y otra para quedarse tranquilo (8 min)",
+      "texto": "Caso ficticio. En un taller que fabrica cajas de música, alguien anotó durante dos semanas cuánto manda cada computadora por la red, a cuántas direcciones y a qué horas. Hoy comparó. La máquina que graba las melodías mandó, a las dos de la mañana, unas treinta veces lo de un día común. La del mostrador hizo lo de siempre. Una tercera se instaló hoy, y no sabe qué poner. Concluye: «Cortá la primera, quedate tranquilo con la segunda y la tercera la vemos en dos semanas». ¿Qué aceptás y qué no de cada parte? ¿Qué buscarías antes de cortar algo? Contestá sin buscar nada y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Dos números para decir «lo de siempre»",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "La mediana, el rango y una hora (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Un desvío es una pregunta",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué explica y qué no (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo que pasó no es lo que tenía que pasar",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo habitual, lo nuevo y lo permitido (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Catorce días, un día quince y tres trampas",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/11-linea-de-base",
+      "verifica": "labs/11-linea-de-base/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El parte del taller de cajas de música (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada frase preguntate contra qué compara: contra lo que ya pasaba, contra lo que hace falta o contra un registro."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu línea de base, corregida (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
