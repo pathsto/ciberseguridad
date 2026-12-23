@@ -6,11 +6,12 @@ cd "$(dirname "$0")"
 
 for guion in *.sh; do bash -n "$guion"; done
 if [[ $(id -u) != 0 ]]; then
-    for orden in 'caso.sh crear' 'sonda.sh'; do
+    for orden in 'caso.sh crear' 'registro.sh' 'sonda.sh' 'check.sh'; do
         # shellcheck disable=SC2086  # orden y argumento
         if bash $orden > /dev/null 2>&1; then echo "$orden corrió sin root" >&2; exit 1; fi
     done
 fi
+python3 -B probar.py
 
 # Cargar un perfil en el kernel pide privilegios de administración: por eso --privileged. Solo en el CI, donde la máquina se descarta.
 if [[ ${GITHUB_ACTIONS:-} != true ]] || ! command -v docker > /dev/null; then
