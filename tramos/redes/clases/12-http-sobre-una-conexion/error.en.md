@@ -1,5 +1,5 @@
 ---
-original: 7c1e56f11001
+original: e7bfcd2af880
 ---
 # The guide for the price program
 
@@ -10,7 +10,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > **Guide to maintaining the price program**
 >
 > 1. A single read from the connection can bring the end of one response and the start of the next: TCP delivers bytes in order, not separate messages.
-> 2. If half a second goes by without anything arriving, the response has already ended: the program can stop reading and show what it has.
+> 2. If a tenth of a second goes by without anything arriving, the response has already ended: the program can stop reading and show what it has.
 > 3. To know how much to read after the empty line, `Content-Length` counts bytes: a text with eñes or accents in UTF-8 takes more bytes than letters.
 > 4. In a chunked response, a chunk that announces size `10` brings sixteen bytes of content, and the message ends with the chunk of size 0 and an empty line.
 > 5. If the hardware store answers 404, the name was resolved and the connection opened.

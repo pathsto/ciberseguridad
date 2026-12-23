@@ -1,5 +1,5 @@
 ---
-original: 4935a1366ed0
+original: 78a90298f643
 ---
 # Your own HTTP server
 
@@ -49,4 +49,4 @@ bash check.sh
 
 `bash probar.sh` starts the server, makes every request in the practice, solves three rounds and closes everything. It uses a temporary folder. `PUERTO=9012 bash probar.sh` changes the ports.
 
-The server doesn’t send the `Date` header, which a real server does have to send, so that the output can be compared. It rejects any request with a body.
+The server doesn’t send the `Date` header, so that the output can be compared. A server with a clock has to send it in 2xx, 3xx and 4xx responses. It rejects any request with a body.

@@ -7,17 +7,21 @@
 | Momento | Qué se ve si falla | Código de salida de `curl` | Qué se sabe |
 | --- | --- | --- | --- |
 | 1. Resolver el **nombre** | «Could not resolve host» | 6 | Ni siquiera se intentó conectar |
+| | Sin respuesta del DNS, hasta agotar el tiempo | 28 | No se llegó a tener una dirección |
 | 2. Abrir la **conexión** | Rechazada, enseguida | 7 | Alguien contestó que no: lo más común es que en ese puerto no haya nadie |
 | | Sin respuesta, hasta agotar el tiempo | 28 | Nadie contestó. No se sabe quién calló ni dónde |
 | 3. Recibir la **respuesta** | Se conectó y no llegó nada | 28 | La conexión se abrió; el programa no contestó a tiempo |
+| | Se conectó y el servidor cerró sin contestar | 52 | La conexión se abrió; el programa cerró sin mandar nada |
 | | Llegó cortada | 18 | Faltan bytes de los que anunció |
 | | Llegó un 4xx o un 5xx | 0 | Llegó una respuesta: entre vos y quien contestó, la red anduvo |
 
 Tres detalles que confunden:
 
-- **El 28 aparece dos veces.** `curl` lo usa siempre que se agota el tiempo. Para separar los casos hay que saber si llegó a conectarse. Con `-w '%{time_connect}'`, `curl` muestra a los cuántos segundos lo logró; si nunca lo logró, muestra 0.
+- **El 28 aparece tres veces.** `curl` lo usa para cualquier **timeout**, es decir, siempre que se agota el tiempo de espera. Con `-w '%{time_connect}'`, muestra a los cuántos segundos se conectó; si nunca lo logró, muestra 0. Un número mayor que 0 señala el tercer momento. Si es 0, el texto del error separa los otros dos: `Resolving timed out` es el nombre, y `Connection timed out`, la conexión.
 - **El 6 y el 7 no dicen todo.** Con el 6, el nombre puede no existir o puede no contestar el servidor DNS. El 7 es «no se pudo conectar»: un rechazo es lo más común, y `curl -v` agrega la causa, por ejemplo `Connection refused`.
 - **Con un 404 o un 500, `curl` sale con 0.** Para `curl` la transferencia salió bien, y es verdad: pidió, y le contestaron.
+
+Entre vos y el programa puede haber un **filtro** (*firewall*): reglas, en el equipo de destino o en el camino, que deciden qué paquetes pasan. Puede tratar distinto a cada puerto. Si rechaza, ves lo mismo que con un puerto cerrado; si descarta en silencio, ves un timeout. La clase 14 muestra cómo se escriben esas reglas.
 
 ## Qué dice la primera cifra
 
@@ -28,7 +32,7 @@ En los dos casos no hace falta revisar cables ni rutas entre vos y quien contest
 
 ## ¿Quién contestó?
 
-Muchas veces no hablás con el servidor que tiene los datos, sino con un **intermediario**: un programa que recibe tu pedido, se lo hace a otro servidor y te devuelve la respuesta. Son dos conexiones distintas:
+Muchas veces no hablás con el servidor que tiene los datos, sino con un **intermediario** (*proxy* o *gateway*, según el caso): un programa que recibe tu pedido, se lo hace a otro servidor y te devuelve la respuesta. Son dos conexiones distintas:
 
 ```text
 vos ──── conexión 1 ────> mostrador ──── conexión 2 ────> ferretería
@@ -63,8 +67,8 @@ Antes del chequeo, escribí para cada una hasta qué momento se llegó, qué des
 
 ## Para llevarte
 
-- TCP entrega bytes en orden, sin marcas entre mensajes. El largo lo dice cada mensaje: con la línea vacía, con `Content-Length` o con el trozo de tamaño 0.
-- `Content-Length` cuenta bytes, y los tamaños de los trozos están en hexadecimal.
+- TCP entrega bytes en orden, sin marcas entre mensajes. El largo lo dice cada mensaje: con la línea vacía, con `Content-Length` o con el chunk de tamaño 0.
+- `Content-Length` cuenta bytes, y los tamaños de los chunks están en hexadecimal.
 - Un 200 dice cómo salió el pedido, no que la respuesta haya llegado entera.
 - Primero el nombre, después la conexión, después la respuesta. Si llegó un 4xx o un 5xx, la red anduvo entre vos y quien contestó, que puede ser un intermediario.
 

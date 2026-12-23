@@ -1,5 +1,5 @@
 ---
-original: c9faf965c48c
+original: 9c791b388fff
 ---
 # A handwritten request and eight failures
 
@@ -33,28 +33,30 @@ The lab listens only on `127.0.0.1`. The only lookup that may leave your machine
 4. **The prediction.** For each file, write down which code the server is going to answer and whether it’s going to take long.
 5. Check with `python3 enviar.py uno.txt`, and do the same with the other two. `enviar.py` doesn’t know HTTP: it sends the file as it is and reads until the server closes. With `uno.txt`, compare when the last byte arrived and when the connection ended. Who should have noticed that the response was already complete, and from which piece of data?
 
+   The lab’s output is in Spanish. In `enviar.py`, “último byte” is the last byte, “fin de la conexión” is the end of the connection, and “la cerró el servidor” means the server closed it. In the server’s log, “abierta” is opened, “pedido” is request, “la cierra el servidor” means the server closes it, and “la cerró el cliente” means the client closed it.
+
 Without Linux: **output A**.
 
 **To pick up later:** keep the three files and the table of predictions.
 
 ## 2. Two messages, one connection (40 min)
 
-1. Write `dos.txt`: the request for `/precio` and, right after it, the one for `/horario`, which also carries the header `Connection: close`. Write down how many empty lines there have to be and where.
-2. **Before sending it**, use the output of `uno.txt` to work out at which byte the second response is going to start.
-3. Check with `python3 enviar.py dos.txt --guardar dos.bin`. Then cut where you calculated, replacing `N` with your number:
+1. Write `tres.txt`: the requests for `/horario`, `/precio` and `/horario` again, one right after the other. Only the last one carries the header `Connection: close`. Write down how many empty lines there have to be and where.
+2. **Before sending it**, work out at which byte the second and the third response are going to start. The output of `uno.txt` helps you measure the heads; the body of `/horario` is `Abre a las 9`.
+3. Check with `python3 enviar.py tres.txt --guardar tres.bin`. Then cut at the two places you calculated, replacing `N` with each number:
 
    ```sh
-   tail -c +N dos.bin | head -n 1
+   tail -c +N tres.bin | head -n 1
    ```
 
-   `tail -c +N` shows from byte N on. What has to appear if you got it right? Try one less as well. Which counting mistake gives that cut?
-4. Look at the first terminal. How many connections and how many requests did the server record for `dos.txt`? Now do it with `curl`, which does know HTTP. Predict the two numbers it’s going to show and check:
+   `tail -c +N` shows from byte N on. What has to appear if you got it right? For the third, try one less as well. Which counting mistake gives that cut?
+4. Look at the first terminal. How many connections and how many requests did the server record for `tres.txt`? Now do it with `curl`, which does know HTTP. Predict the two numbers it’s going to show and check:
 
    ```sh
    curl -sS --noproxy '*' -w ' [conexiones nuevas: %{num_connects}]\n' http://127.0.0.1:8012/precio http://127.0.0.1:8012/horario
    ```
 
-5. Write `lista.txt`, a request for `/lista` with `Connection: close`, and send it. Convert each size to decimal and add up the content. Look at how many seconds in the last byte arrived: the server pauses for two tenths of a second after each chunk. Which part of the list would a program have if it stops reading after a tenth of a second without receiving anything?
+5. Write `lista.txt`, a request for `/lista` with `Connection: close`, and send it. Convert each size to decimal and add up the content. Why does `enviar.py` say that more bytes arrived? Look at how many seconds in the last byte arrived: the server pauses for two tenths of a second after each chunk. Which part of the list would a program have if it stops reading after a tenth of a second without receiving anything?
 
 Without Linux: **output B**.
 
@@ -65,7 +67,7 @@ Without Linux: **output B**.
 1. Run `bash preparar.sh`. It leaves in `trabajo/` a connection with several responses, different for each round number, and it doesn’t use the network. Without Linux: **round 12**, in the saved output.
 2. In `trabajo/conexion.txt` mark, by hand or on a copy, where each response starts and ends, and by which rule. The connection closed after the last byte.
 3. In `trabajo/respuestas.txt` write one line per response: code, bytes of content that arrived and `completo` (complete) or `incompleto` (incomplete). Don’t count the chunk sizes or the `\r\n` that follows each chunk; the `\n` inside a chunk is content.
-4. **Before checking**, write down which line you have most doubts about and why. Run `bash check.sh`. It says what to review (“revisá”), not the answer. If something doesn’t match, go back to the rule you used before changing the number. To try a cut, `conexion.bin` has the same bytes without the `\r\n` written out and works with `tail -c`.
+4. **Before checking**, write down which line you have most doubts about and why. Run `bash check.sh`. It says what to review (“revisá”), not the answer. It accepts `complete` and `incomplete` as well. If something doesn’t match, go back to the rule you used before changing the number. To try a cut, `conexion.bin` has the same bytes without the `\r\n` written out and works with `tail -c`.
 5. Does any line look like the start of a response without being one? Explain which piece of data settles it.
 
 **To pick up later:** keep the marked connection, your lines and the round number.
@@ -82,7 +84,9 @@ pedir() {
 }
 ```
 
-On 8012 there’s the hardware store; on 8013, the counter, which is an intermediary; 8014 doesn’t answer, and on 8015 there’s nobody. 8014 relies on a Linux behaviour: on another system it may give something else.
+On 8012 there’s the hardware store; on 8013, the counter, which is an intermediary; 8014 doesn’t answer, and on 8015 there’s nobody. 8014 relies on a Linux behaviour: on another system it may give something else. In the output, “conexión” is the connection time and “salida” is the exit code.
+
+**Before you start**, `pedir 8012 /precio` has to give 200 and exit code 0. If it gives 7, the server is closed: it closes on its own after 90 minutes. Open it again. If you stop and open another terminal, define `pedir` again.
 
 **The table, before testing.** One row per request and four columns: which moment is reached (name, connection or response), which exit code `curl` is going to give, who answers, if anyone does, and what’s ruled out.
 
@@ -95,12 +99,12 @@ On 8012 there’s the hardware store; on 8013, the counter, which is an intermed
 7. `pedir 8013 /deposito`
 8. `pedir 8013 /falla`
 
-Check each row, and look in the other terminal at whether the request arrived and to whom. Then answer:
+Check each row, and look in the other terminal at whether the request arrived and to whom. The server records each request when it finishes handling it: the one for `/lenta` shows up only after 15 seconds. Then answer:
 
-- Two rows give the same exit code. Which piece of data separates them?
+- Two rows exit with the same code, other than 0. Which piece of data separates them? Three others exit with 0: which piece of data separates those?
 - Two rows give a 5xx. In each one, which program had the problem? Which line of the log shows it?
 - In which row would looking only at the status code make you accept a response that isn’t good?
-- If row 1 gives you something other than 6, your DNS server may be answering with an address of its own for names that don’t exist. Write it down: who did `curl` connect to?
+- If row 1 gives you something other than 6, read the text of the error. With 28 and `Resolving timed out`, your DNS server didn’t answer in time: it’s still a failure of the name. Otherwise, your DNS server may be answering with an address of its own for names that don’t exist. Write it down: who did `curl` connect to?
 
 Without Linux: **output C**.
 
@@ -120,7 +124,7 @@ Today the tablet doesn’t show the appointments. Iván did these tests between 
 | --- | --- | --- | --- |
 | A | the tablet | `http://turnos.test/hoy` | 504, `Server: recepcion`; announces 48 bytes and 48 arrive |
 | B | `recepcion` | `http://10.20.8.9:8080/hoy` | `curl` exits with 28; the connection time is 0 |
-| C | `recepcion` | `http://10.20.8.9:8099/` | `curl -v` exits with 7, right away, and says `Connection refused` |
+| C | `recepcion` | `http://10.20.8.9:8099/` | `curl -v` exits with 7, right away, and says `Connection refused`. A capture on `archivo` shows the attempt arriving and the refusal leaving |
 | D | `archivo` | `http://127.0.0.1:8080/hoy` | 200; announces 300 bytes and 300 arrive |
 | E | `archivo` | `ss -ltn` | Connections are accepted on `0.0.0.0:8080`; there’s nothing on 8099 |
 | F | the tablet | `http://turnos.test/avisos` | 200; announces 90 bytes and 60 arrive; `curl` exits with 18 |
@@ -145,7 +149,7 @@ Hand in:
 
 ## Saved output for the route without Linux
 
-This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3 and curl 8.5.0. With another version of `curl` the text of an error may change; the exit code doesn’t. The times change on every run.
+This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3 and curl 8.5.0. With another version of `curl` the text of an error may change; the exit code doesn’t. The times change on every run. The first part of output A, which repeats the request, was taken out; from output C, the `Content-Type` headers and some empty lines.
 
 **Output A.** With `uno.txt`, `sin-final.txt` and `sin-host.txt`:
 
@@ -184,15 +188,17 @@ No entiendo ese pedido
 --- último byte: 0.0 s; fin de la conexión: 0.0 s (la cerró el servidor)
 ```
 
-**Output B.** The response to `dos.txt` is the one in reading 1, and the one for `/lista`, the one in reading 2; the last byte of `/lista` arrived at 0.6 s. The cuts, the server’s log and `curl`:
+**Output B.** With `tres.txt` 360 bytes arrived: the responses in reading 1, in the order of your requests and with `Connection: close` only in the last one. The one for `/lista` is the one in reading 2: 190 bytes arrived, the last one at 0.6 s. The cuts, the server’s log and `curl`:
 
 ```text
-con 118: HTTP/1.1 200 OK
-con 117: sHTTP/1.1 200 OK
+con 113: HTTP/1.1 200 OK
+con 230: HTTP/1.1 200 OK
+con 229: sHTTP/1.1 200 OK
 
 [ferreteria] conexión 4: abierta
-[ferreteria] conexión 4, pedido 1: GET /precio -> 200
-[ferreteria] conexión 4, pedido 2: GET /horario -> 200
+[ferreteria] conexión 4, pedido 1: GET /horario -> 200
+[ferreteria] conexión 4, pedido 2: GET /precio -> 200
+[ferreteria] conexión 4, pedido 3: GET /horario -> 200
 [ferreteria] conexión 4: la cierra el servidor
 
 Caño: 4200 pesos [conexiones nuevas: 1]
@@ -237,7 +243,7 @@ Tapa: 310\n
 \r\n
 ```
 
-**Output C.** The eight rows of part 4, in order. The `Content-Type` headers were taken out of rows 5 to 8:
+**Output C.** The eight rows of part 4, in order:
 
 ```text
 1  curl: (6) Could not resolve host: ferreteria.test

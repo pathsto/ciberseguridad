@@ -1,5 +1,5 @@
 {
-  "original": "4d1be8222cef",
+  "original": "0ef601545179",
   "preguntas": {
     "c2-1": {
       "enunciado": "A chunked response brings three chunks, with sizes `10`, `8` and `0`. How many bytes of content does it have?",
@@ -8,7 +8,7 @@
         "24",
         "26"
       ],
-      "explicacion": "24. The sizes are in hexadecimal: `10` is 1 × 16 + 0 = 16, `8` is 8, and chunk 0 brings nothing. The most likely mistake is 18, which comes from reading `10` as a ten. It’s easy to make because that size has no letter to warn you. 26 also adds one `\\r\\n`, which is part of the wrapping and not of the content."
+      "explicacion": "24. The sizes are in hexadecimal: `10` is 1 × 16 + 0 = 16, `8` is 8, and chunk 0 brings nothing. The most likely mistake is 18, which comes from reading `10` as a ten. It’s easy to make because that size has no letter to warn you. 26 also adds one `\\r\\n`, which is part of the framing and not of the content."
     },
     "c2-2": {
       "enunciado": "Fictional case. A program receives `HTTP/1.1 200 OK`, the header `Content-Type: text/plain`, the empty line and 300 bytes of text. Then the server closes the connection, without any error. Can you state that the list arrived whole?",

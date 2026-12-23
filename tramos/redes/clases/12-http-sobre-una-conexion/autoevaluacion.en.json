@@ -1,5 +1,5 @@
 {
-  "original": "9a603fd6f43a",
+  "original": "63540bdb7f5b",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A station’s clock asks, over a single HTTP/1.1 connection, first for `/hora` (the time) and right after that for `/clima` (the weather), without waiting for the first response. A `404` arrives, complete, and then a `200` with some text. Which piece of data is the clock missing?",
@@ -11,13 +11,13 @@
       "explicacion": "The time. In HTTP/1.1 messages don’t carry a number joining each response to its request: order is used, and the server is obliged to respect it. The first option starts from something true, that the response doesn’t say, and forgets the rule that solves it. The second describes something the server can’t do over a single connection: even if the weather is ready earlier, it has to wait its turn."
     },
     "final-2": {
-      "enunciado": "Fictional case. The sign at a fresh pasta shop asks for its prices over HTTP. The others come out fine, but “Ñoquis: 3000” always shows as “Ñoquis: 300”, with no error. The server is a home-made program that writes `Content-Length: 12`. What’s the firmest explanation?",
+      "enunciado": "Fictional case. The sign at a fresh pasta shop asks for its prices over HTTP, each one over a new connection. The others come out fine, but “Ñoquis: 3000” always shows as “Ñoquis: 300”, with no error. The server is a home-made program that writes `Content-Length: 12`. What’s the firmest explanation?",
       "opciones": [
         "The network loses the last byte: the shop’s cables or wifi need looking at",
         "The server counts letters: the `Ñ` takes two bytes, and the text takes 13",
         "The sign cuts long texts: each line needs to be given more room"
       ],
-      "explicacion": "The server counts letters. “Ñoquis: 3000” has 12 letters, counting signs and the space, and 13 bytes in UTF-8. The sign does the right thing: it reads the 12 it’s told about and misses the last zero. TCP doesn’t silently lose a byte, and a bad network wouldn’t always pick the same line. The width of the sign is possible in general, but it doesn’t explain why the announcement says 12. The test is short: count the bytes of the text and compare them with the header. There was no error because, for whoever reads, the message is complete."
+      "explicacion": "The server counts letters. “Ñoquis: 3000” has 12 letters, counting signs and the space, and 13 bytes in UTF-8. The sign does the right thing: it reads the 12 it’s told about and misses the last zero, which goes unread. Since each price goes over its own connection, that byte doesn’t get mixed up with the next response. TCP doesn’t silently lose a byte, and a bad network wouldn’t always pick the same line. The width of the sign is possible in general, but it doesn’t explain why the announcement says 12. The test is short: count the bytes of the text and compare them with the header. There was no error because, for whoever reads, the message is complete."
     },
     "final-3": {
       "enunciado": "Fictional case. Someone installs a booking server on the machine `sala`. From `sala`, `curl http://127.0.0.1:8080/` gives 200. From another machine on the same network, `curl -v http://sala.test:8080/` exits with 7 right away and says `Connection refused`, and `sala.test` resolves to the correct address. There are no filters. What do you look at first?",

@@ -14,11 +14,11 @@
   ],
   "construir": {
     "que": "Tres pedidos HTTP escritos byte por byte, una conexión con varias respuestas separada a mano y una tabla de ocho fallas que dice hasta dónde llegó cada pedido, quién contestó y qué queda descartado. Sin Linux, lo mismo a partir de las salidas guardadas.",
-    "comprobar": "Antes de cortar, calculá en qué byte empieza la segunda respuesta: ahí tiene que aparecer `HTTP/1.1`, y un byte antes, no. Si en tu tabla dos fallas con el mismo código de salida tienen la misma explicación, o decís que un 502 muestra que el otro servidor está apagado, hay un error: buscá el tiempo de conexión o la línea del registro que lo contradice."
+    "comprobar": "Antes de cortar, calculá en qué byte empieza cada respuesta: ahí tiene que aparecer `HTTP/1.1`, y un byte antes, no. Si en tu tabla dos fallas con el mismo código de salida tienen la misma explicación, o decís que un 502 muestra que el otro servidor está apagado, hay un error: buscá el tiempo de conexión o la línea del registro que lo contradice."
   },
   "objetivos": [
     "Escribir a mano un pedido HTTP/1.1 completo y predecir qué contesta el servidor si le falta una parte.",
-    "Separar los mensajes que comparten una conexión, con la línea vacía, `Content-Length` o los trozos, y decir si el último está completo.",
+    "Separar los mensajes que comparten una conexión, con la línea vacía, `Content-Length` o los chunks, y decir si el último está completo.",
     "Distinguir una falla del nombre, de la conexión y del servidor, con la observación que descarta las otras.",
     "Explicar quién escribió un 502 o un 504 y qué parte del recorrido no describe."
   ],
@@ -45,7 +45,7 @@
     {
       "ref": "http11-rfc",
       "grupo": "base",
-      "para_que": "En inglés. El §6.3 es la lista ordenada de reglas para saber dónde termina un mensaje; el §7.1, los trozos; el §8, cuándo está incompleto, y el §9, la conexión que se reutiliza."
+      "para_que": "En inglés. El §6.3 es la lista ordenada de reglas para saber dónde termina un mensaje; el §7.1, los chunks; el §8, cuándo está incompleto, y el §9, la conexión que se reutiliza."
     },
     {
       "ref": "http-rfc",

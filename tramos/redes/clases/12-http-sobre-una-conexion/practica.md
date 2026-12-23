@@ -36,22 +36,22 @@ Sin Linux: **salidas A**.
 
 ## 2. Dos mensajes, una conexión (40 min)
 
-1. Escribí `dos.txt`: el pedido de `/precio` y, pegado, el de `/horario`, que lleva además la cabecera `Connection: close`. Anotá cuántas líneas vacías tiene que haber y dónde.
-2. **Antes de mandarlo**, calculá con la salida de `uno.txt` en qué byte va a empezar la segunda respuesta.
-3. Comprobá con `python3 enviar.py dos.txt --guardar dos.bin`. Después cortá donde calculaste, cambiando `N` por tu número:
+1. Escribí `tres.txt`: los pedidos de `/horario`, `/precio` y otra vez `/horario`, uno pegado al otro. Solo el último lleva la cabecera `Connection: close`. Anotá cuántas líneas vacías tiene que haber y dónde.
+2. **Antes de mandarlo**, calculá en qué byte van a empezar la segunda respuesta y la tercera. La salida de `uno.txt` te sirve para medir las cabezas; el cuerpo de `/horario` es `Abre a las 9`.
+3. Comprobá con `python3 enviar.py tres.txt --guardar tres.bin`. Después cortá en los dos lugares que calculaste, cambiando `N` por cada número:
 
    ```sh
-   tail -c +N dos.bin | head -n 1
+   tail -c +N tres.bin | head -n 1
    ```
 
-   `tail -c +N` muestra desde el byte N. ¿Qué tiene que aparecer si acertaste? Probá también con uno menos. ¿Qué error de cuenta da ese corte?
-4. Mirá la primera terminal. ¿Cuántas conexiones y cuántos pedidos anotó el servidor para `dos.txt`? Ahora hacelo con `curl`, que sí sabe HTTP. Predecí los dos números que va a mostrar y comprobalo:
+   `tail -c +N` muestra desde el byte N. ¿Qué tiene que aparecer si acertaste? Para la tercera, probá también con uno menos. ¿Qué error de cuenta da ese corte?
+4. Mirá la primera terminal. ¿Cuántas conexiones y cuántos pedidos anotó el servidor para `tres.txt`? Ahora hacelo con `curl`, que sí sabe HTTP. Predecí los dos números que va a mostrar y comprobalo:
 
    ```sh
    curl -sS --noproxy '*' -w ' [conexiones nuevas: %{num_connects}]\n' http://127.0.0.1:8012/precio http://127.0.0.1:8012/horario
    ```
 
-5. Escribí `lista.txt`, un pedido de `/lista` con `Connection: close`, y mandalo. Pasá cada tamaño a decimal y sumá el contenido. Mirá a los cuántos segundos llegó el último byte: el servidor hace una pausa de dos décimas después de cada trozo. ¿Qué parte de la lista tendría un programa que deja de leer después de una décima sin recibir nada?
+5. Escribí `lista.txt`, un pedido de `/lista` con `Connection: close`, y mandalo. Pasá cada tamaño a decimal y sumá el contenido. ¿Por qué `enviar.py` dice que llegaron más bytes? Mirá a los cuántos segundos llegó el último byte: el servidor hace una pausa de dos décimas después de cada chunk. ¿Qué parte de la lista tendría un programa que deja de leer después de una décima sin recibir nada?
 
 Sin Linux: **salidas B**.
 
@@ -61,8 +61,8 @@ Sin Linux: **salidas B**.
 
 1. Corré `bash preparar.sh`. Deja en `trabajo/` una conexión con varias respuestas, distinta para cada número de ronda, y no usa la red. Sin Linux: **ronda 12**, en las salidas guardadas.
 2. En `trabajo/conexion.txt` marcá, a mano o en una copia, dónde empieza y dónde termina cada respuesta, y con qué regla. La conexión se cerró después del último byte.
-3. En `trabajo/respuestas.txt` escribí una línea por respuesta: código, bytes de contenido que llegaron y `completo` o `incompleto`. No cuentes los tamaños de los trozos ni el `\r\n` que sigue a cada uno; el `\n` de adentro de un trozo sí es contenido.
-4. **Antes de comprobar**, anotá qué línea te da más dudas y por qué. Corré `bash check.sh`. Dice qué revisar, no la respuesta. Si algo no coincide, volvé a la regla que usaste antes de cambiar el número. Para probar un corte, `conexion.bin` tiene los mismos bytes sin los `\r\n` escritos y sirve con `tail -c`.
+3. En `trabajo/respuestas.txt` escribí una línea por respuesta: código, bytes de contenido que llegaron y `completo` o `incompleto`. No cuentes los tamaños de los chunks ni el `\r\n` que sigue a cada uno; el `\n` de adentro de un chunk sí es contenido.
+4. **Antes de comprobar**, anotá qué línea te da más dudas y por qué. Corré `bash check.sh`. Dice qué revisar, no la respuesta. También acepta `complete` e `incomplete`. Si algo no coincide, volvé a la regla que usaste antes de cambiar el número. Para probar un corte, `conexion.bin` tiene los mismos bytes sin los `\r\n` escritos y sirve con `tail -c`.
 5. ¿Alguna línea parece el comienzo de una respuesta y no lo es? Explicá qué dato lo decide.
 
 **Para retomar:** guardá la conexión marcada, tus líneas y el número de ronda.
@@ -81,6 +81,8 @@ pedir() {
 
 En el 8012 está la ferretería; en el 8013, el mostrador, que es un intermediario; el 8014 no contesta, y en el 8015 no hay nadie. El 8014 se arma con un comportamiento de Linux: en otro sistema puede dar otra cosa.
 
+**Antes de empezar**, `pedir 8012 /precio` tiene que dar 200 y salida 0. Si da 7, el servidor está cerrado: se cierra solo a los 90 minutos. Volvé a abrirlo. Si cortás y abrís otra terminal, definí `pedir` de nuevo.
+
 **La tabla, antes de probar.** Una fila por pedido y cuatro columnas: hasta qué momento se llega (nombre, conexión o respuesta), qué código de salida va a dar `curl`, quién contesta, si alguien contesta, y qué queda descartado.
 
 1. `curl -sS -i --noproxy '*' --max-time 3 http://ferreteria.test:8012/precio; echo "[salida: $?]"`, sin darle la dirección
@@ -92,12 +94,12 @@ En el 8012 está la ferretería; en el 8013, el mostrador, que es un intermediar
 7. `pedir 8013 /deposito`
 8. `pedir 8013 /falla`
 
-Comprobá cada fila, y mirá en la otra terminal si el pedido llegó y a quién. Después contestá:
+Comprobá cada fila, y mirá en la otra terminal si el pedido llegó y a quién. El servidor anota cada pedido cuando termina de atenderlo: el de `/lenta` aparece recién a los 15 segundos. Después contestá:
 
-- Dos filas dan el mismo código de salida. ¿Qué dato las separa?
+- Dos filas salen con un mismo código distinto de 0. ¿Qué dato las separa? Otras tres salen con 0: ¿qué dato separa a esas?
 - Dos filas dan un 5xx. En cada una, ¿qué programa tuvo el problema? ¿Qué línea del registro lo muestra?
 - ¿En qué fila mirar solo el código de estado te haría dar por buena una respuesta que no lo es?
-- Si la fila 1 te da algo distinto de 6, puede ser que tu servidor DNS conteste con una dirección propia para los nombres que no existen. Anotalo: ¿con quién se conectó `curl`?
+- Si la fila 1 te da algo distinto de 6, leé el texto del error. Con 28 y `Resolving timed out`, tu servidor DNS no contestó a tiempo: sigue siendo una falla del nombre. Si no, puede ser que tu DNS conteste con una dirección propia para los nombres que no existen. Anotalo: ¿con quién se conectó `curl`?
 
 Sin Linux: **salidas C**.
 
@@ -117,7 +119,7 @@ Hoy la tablet no muestra los turnos. Iván hizo estas pruebas entre las 10:00 y 
 | --- | --- | --- | --- |
 | A | la tablet | `http://turnos.test/hoy` | 504, `Server: recepcion`; anuncia 48 bytes y llegan 48 |
 | B | `recepcion` | `http://10.20.8.9:8080/hoy` | `curl` sale con 28; el tiempo de conexión es 0 |
-| C | `recepcion` | `http://10.20.8.9:8099/` | `curl -v` sale con 7, enseguida, y dice `Connection refused` |
+| C | `recepcion` | `http://10.20.8.9:8099/` | `curl -v` sale con 7, enseguida, y dice `Connection refused`. Una captura en `archivo` muestra llegar el intento y salir el rechazo |
 | D | `archivo` | `http://127.0.0.1:8080/hoy` | 200; anuncia 300 bytes y llegan 300 |
 | E | `archivo` | `ss -ltn` | Se aceptan conexiones en `0.0.0.0:8080`; en el 8099 no hay nada |
 | F | la tablet | `http://turnos.test/avisos` | 200; anuncia 90 bytes y llegan 60; `curl` sale con 18 |
@@ -142,7 +144,7 @@ Entregá:
 
 ## Salidas guardadas para la vía sin Linux
 
-Son salidas reales de este laboratorio, corrido por su `probar.sh` el 23 de diciembre de 2026 en Ubuntu 24.04, con Python 3.12.3 y curl 8.5.0. Con otra versión de `curl` el texto de un error puede cambiar; el código de salida, no. Los tiempos cambian en cada corrida.
+Son salidas reales de este laboratorio, corrido por su `probar.sh` el 23 de diciembre de 2026 en Ubuntu 24.04, con Python 3.12.3 y curl 8.5.0. Con otra versión de `curl` el texto de un error puede cambiar; el código de salida, no. Los tiempos cambian en cada corrida. De las salidas A se sacó la primera parte, que repite el pedido; de las C, las cabeceras `Content-Type` y algunas líneas vacías.
 
 **Salidas A.** Con `uno.txt`, `sin-final.txt` y `sin-host.txt`:
 
@@ -181,15 +183,17 @@ No entiendo ese pedido
 --- último byte: 0.0 s; fin de la conexión: 0.0 s (la cerró el servidor)
 ```
 
-**Salidas B.** La respuesta a `dos.txt` es la de la lectura 1, y la de `/lista`, la de la lectura 2; el último byte de `/lista` llegó a los 0.6 s. Los cortes, el registro del servidor y `curl`:
+**Salidas B.** Con `tres.txt` llegaron 360 bytes: las respuestas de la lectura 1, en el orden de tus pedidos y con `Connection: close` solo en la última. La de `/lista` es la de la lectura 2: llegaron 190 bytes, y el último, a los 0.6 s. Los cortes, el registro del servidor y `curl`:
 
 ```text
-con 118: HTTP/1.1 200 OK
-con 117: sHTTP/1.1 200 OK
+con 113: HTTP/1.1 200 OK
+con 230: HTTP/1.1 200 OK
+con 229: sHTTP/1.1 200 OK
 
 [ferreteria] conexión 4: abierta
-[ferreteria] conexión 4, pedido 1: GET /precio -> 200
-[ferreteria] conexión 4, pedido 2: GET /horario -> 200
+[ferreteria] conexión 4, pedido 1: GET /horario -> 200
+[ferreteria] conexión 4, pedido 2: GET /precio -> 200
+[ferreteria] conexión 4, pedido 3: GET /horario -> 200
 [ferreteria] conexión 4: la cierra el servidor
 
 Caño: 4200 pesos [conexiones nuevas: 1]
@@ -234,7 +238,7 @@ Tapa: 310\n
 \r\n
 ```
 
-**Salidas C.** Las ocho filas de la parte 4, en orden. En las filas 5 a 8 se sacaron las cabeceras `Content-Type`:
+**Salidas C.** Las ocho filas de la parte 4, en orden:
 
 ```text
 1  curl: (6) Could not resolve host: ferreteria.test

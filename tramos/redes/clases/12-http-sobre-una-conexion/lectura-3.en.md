@@ -1,5 +1,5 @@
 ---
-original: 2a14feb79ea6
+original: 9fdc98a3ba9d
 ---
 # Was it the name, the connection or the server?
 
@@ -10,17 +10,21 @@ original: 2a14feb79ea6
 | Moment | What you see if it fails | `curl` exit code | What’s known |
 | --- | --- | --- | --- |
 | 1. Resolve the **name** | “Could not resolve host” | 6 | There wasn’t even an attempt to connect |
+| | No answer from DNS, until time runs out | 28 | It never got an address |
 | 2. Open the **connection** | Refused, right away | 7 | Someone answered no: most often, there’s nobody on that port |
 | | No answer, until time runs out | 28 | Nobody answered. There’s no telling who stayed silent or where |
 | 3. Receive the **response** | It connected and nothing arrived | 28 | The connection opened; the program didn’t answer in time |
+| | It connected and the server closed without answering | 52 | The connection opened; the program closed without sending anything |
 | | It arrived cut off | 18 | Some of the announced bytes are missing |
 | | A 4xx or a 5xx arrived | 0 | A response arrived: between you and whoever answered, the network worked |
 
 Three confusing details:
 
-- **28 appears twice.** `curl` uses it whenever time runs out. To separate the cases you need to know whether it got to connect. With `-w '%{time_connect}'`, `curl` shows how many seconds it took; if it never managed to, it shows 0.
+- **28 appears three times.** `curl` uses it for any **timeout**, that is, whenever the waiting time runs out. With `-w '%{time_connect}'`, it shows how many seconds it took to connect; if it never managed to, it shows 0. A number greater than 0 points to the third moment. If it’s 0, the text of the error separates the other two: `Resolving timed out` is the name, and `Connection timed out` is the connection.
 - **6 and 7 don’t tell the whole story.** With 6, the name may not exist or the DNS server may not be answering. 7 is “couldn’t connect”: a refusal is the most common cause, and `curl -v` adds the reason, for example `Connection refused`.
 - **With a 404 or a 500, `curl` exits with 0.** For `curl` the transfer went well, and that’s true: it asked, and it got an answer.
+
+Between you and the program there may be a **filter** (a firewall): rules, on the destination machine or along the way, that decide which packets get through. It can treat each port differently. If it refuses, you see the same as with a closed port; if it silently discards, you see a timeout. Class 14 shows how to write those rules.
 
 ## What the first digit says
 
@@ -31,7 +35,7 @@ In both cases there’s no need to check cables or routes between you and whoeve
 
 ## Who answered?
 
-Often you’re not talking to the server that holds the data, but to an **intermediary**: a program that receives your request, makes it to another server and gives you back the response. They’re two different connections:
+Often you’re not talking to the server that holds the data, but to an **intermediary** (a proxy or a gateway, depending on the case): a program that receives your request, makes it to another server and gives you back the response. They’re two different connections:
 
 ```text
 you ──── connection 1 ────> mostrador ──── connection 2 ────> ferreteria

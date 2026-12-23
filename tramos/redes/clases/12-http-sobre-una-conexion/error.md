@@ -7,9 +7,9 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > **Guía para mantener el programa de precios**
 >
 > 1. Una sola lectura de la conexión puede traer el final de una respuesta y el comienzo de la siguiente: TCP entrega bytes en orden, no mensajes separados.
-> 2. Si pasa medio segundo sin que llegue nada, la respuesta ya terminó: el programa puede dejar de leer y mostrar lo que tiene.
+> 2. Si pasa una décima de segundo sin que llegue nada, la respuesta ya terminó: el programa puede dejar de leer y mostrar lo que tiene.
 > 3. Para saber cuánto leer después de la línea vacía, `Content-Length` cuenta bytes: un texto con eñes o acentos en UTF-8 mide más bytes que letras.
-> 4. En una respuesta chunked, un trozo que anuncia tamaño `10` trae dieciséis bytes de contenido, y el mensaje termina con el trozo de tamaño 0 y una línea vacía.
+> 4. En una respuesta chunked, un chunk que anuncia tamaño `10` trae dieciséis bytes de contenido, y el mensaje termina con el chunk de tamaño 0 y una línea vacía.
 > 5. Si la ferretería contesta 404, el nombre se resolvió y la conexión se abrió.
 > 6. Si el mostrador contesta 502, la ferretería está apagada: con el servidor andando, el mostrador habría recibido una respuesta.
 > 7. Una respuesta que empieza con `HTTP/1.1 200 OK` llegó entera: con ese código, el servidor confirma que el pedido salió bien.

@@ -30,10 +30,10 @@ def separar(datos, base=16):
                     final = "incompleto"
                     break
                 corte = datos.index(b"\r\n", lugar)
-                trozo = int(datos[lugar:corte], base)
-                lugar = corte + 2 + trozo + 2
-                largo += trozo
-                if trozo == 0:
+                tamano = int(datos[lugar:corte], base)
+                lugar = corte + 2 + tamano + 2
+                largo += tamano
+                if tamano == 0:
                     break
         else:
             declarado = int(cabeceras["content-length"])

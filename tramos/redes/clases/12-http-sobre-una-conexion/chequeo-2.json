@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "c2-1",
-      "enunciado": "Una respuesta chunked trae tres trozos, con los tamaños `10`, `8` y `0`. ¿Cuántos bytes de contenido tiene?",
+      "enunciado": "Una respuesta chunked trae tres chunks, con los tamaños `10`, `8` y `0`. ¿Cuántos bytes de contenido tiene?",
       "tipo": "opcion",
       "opciones": [
         "18",
@@ -10,7 +10,7 @@
         "26"
       ],
       "correcta": 1,
-      "explicacion": "24. Los tamaños están en hexadecimal: `10` es 1 × 16 + 0 = 16, `8` es 8, y el trozo 0 no trae nada. El error más probable es 18, que sale de leer `10` como un diez. Es fácil de cometer porque ese tamaño no tiene ninguna letra que avise. El 26 suma además un `\\r\\n`, que es parte del envoltorio y no del contenido."
+      "explicacion": "24. Los tamaños están en hexadecimal: `10` es 1 × 16 + 0 = 16, `8` es 8, y el chunk 0 no trae nada. El error más probable es 18, que sale de leer `10` como un diez. Es fácil de cometer porque ese tamaño no tiene ninguna letra que avise. El 26 suma además un `\\r\\n`, que es parte del framing y no del contenido."
     },
     {
       "id": "c2-2",

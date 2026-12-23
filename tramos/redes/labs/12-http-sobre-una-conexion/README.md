@@ -46,4 +46,4 @@ bash check.sh
 
 `bash probar.sh` levanta el servidor, hace todos los pedidos de la práctica, resuelve tres rondas y cierra todo. Usa una carpeta temporal. `PUERTO=9012 bash probar.sh` cambia los puertos.
 
-El servidor no manda la cabecera `Date`, que un servidor real sí tiene que mandar, para que las salidas se puedan comparar. Rechaza cualquier pedido con cuerpo.
+El servidor no manda la cabecera `Date`, para que las salidas se puedan comparar. Un servidor con reloj tiene que mandarla en las respuestas 2xx, 3xx y 4xx. Rechaza cualquier pedido con cuerpo.

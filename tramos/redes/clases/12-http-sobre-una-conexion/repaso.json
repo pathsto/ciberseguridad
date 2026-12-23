@@ -2,15 +2,15 @@
   "preguntas": [
     {
       "id": "rep-1",
-      "enunciado": "Caso ficticio. En un servidor, `ss -ltn` muestra que la agenda acepta conexiones en `127.0.0.1:8080`. Desde esa máquina, `curl` la abre bien. Desde otra máquina de la misma red, nadie puede. No hay ningún filtro. ¿Por qué?",
+      "enunciado": "Caso ficticio. Alguien corre `curl http://127.0.0.1:8080/lista.txt > lista.txt`. No hubo conexión: el error aparece en la pantalla, y `lista.txt` queda vacío. ¿Por qué el error no está en el archivo?",
       "tipo": "opcion",
       "opciones": [
-        "Porque `127.0.0.1` acepta solo conexiones hechas desde la misma máquina",
-        "Porque un puerto alto como el 8080 se puede usar solo desde la propia red",
-        "Porque `curl` ya tiene ocupado ese puerto y no queda lugar para otra conexión"
+        "Porque `>` guarda la salida normal, y `curl` escribe sus errores en la salida de errores",
+        "Porque `>` guarda solo lo que sale bien: si el comando falla, Bash borra lo que escribió",
+        "Porque `curl` avisa el error cuando termina, y para entonces el archivo ya está cerrado"
       ],
       "correcta": 0,
-      "explicacion": "Por la dirección. `127.0.0.1` nombra a la propia máquina, así que un programa que escucha ahí recibe solo lo que sale de ella. Para aceptar conexiones de otras tendría que escuchar en una dirección de la red o en `0.0.0.0`. El número de puerto no decide eso. Un servidor atiende muchas conexiones en el mismo puerto, así que `curl` no lo ocupa. Lo viste en el servidor de la ferretería, y hoy todo el laboratorio escucha en `127.0.0.1`."
+      "explicacion": "Porque son dos salidas distintas. `>` redirige solo la salida normal, y ahí `curl` escribe el contenido de la página. Los errores los manda a la salida de errores, que sigue llegando a la pantalla. El archivo queda vacío porque Bash lo crea antes de que `curl` empiece, y después no llegó ningún contenido. Bash no borra nada cuando un comando falla, y el archivo sigue abierto hasta que el comando termina. Hoy importa si guardás lo que dio un pedido: un archivo vacío no es una respuesta vacía, y para conservar también el error hay que redirigirlo aparte, con `2>`."
     },
     {
       "id": "rep-2",

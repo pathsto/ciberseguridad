@@ -1,11 +1,11 @@
 ---
-original: 958a4eb166cf
+original: fae2b51293bf
 ---
 # When the length isn’t known at the start
 
-## Sending in chunks
+## Sending in parts
 
-Sometimes the server starts answering before it knows how much it’s going to send: it builds the list as it reads it. It can’t write `Content-Length`. So it uses `Transfer-Encoding: chunked`. Each chunk announces its own size:
+Sometimes the server starts answering before it knows how much it’s going to send: it builds the list as it reads it. It can’t write `Content-Length`. So it uses `Transfer-Encoding: chunked` and sends the body in **chunks**: parts that each announce their own size:
 
 ```text
 HTTP/1.1 200 OK\r\n
@@ -36,7 +36,7 @@ The size is in **hexadecimal**, which counts in sixteens: after 9 come `a` (10),
 | `14` | 20 | `Llave de paso: 7800` and its line ending |
 | `0` | 0 | There’s no more: an empty line follows and the message ends |
 
-The content takes 12 + 10 + 20 = **42 bytes**. The sizes and the `\r\n` around each chunk are the wrapping: they aren’t part of the list. The end is marked by the chunk of size 0. It isn’t marked by a pause: this server waits two tenths of a second between chunks, and a program that cut at the first silence would be left with just the pipe.
+The content takes 12 + 10 + 20 = **42 bytes**. The sizes and the `\r\n` around each chunk are the **framing**: the bytes that mark where each one starts and ends. They aren’t part of the list. The end is marked by the chunk of size 0. It isn’t marked by a pause: this server waits two tenths of a second between chunks, and during that silence the response still hasn’t ended.
 
 ## The four ways to end
 

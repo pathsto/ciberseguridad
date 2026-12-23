@@ -43,18 +43,16 @@ printf 'GET /precio HTTP/1.1\r\n\r\n' > "$tmp/sin-host.txt"
 python3 enviar.py "$tmp/sin-host.txt" --puerto "$base" | tee "$tmp/salida-sin-host.txt"
 tiene "$tmp/salida-sin-host.txt" 'HTTP/1.1 400 Bad Request'
 
-echo '== parte 2: dos pedidos, una conexión'
-printf 'GET /precio HTTP/1.1\r\nHost: ferreteria.test\r\n\r\nGET /horario HTTP/1.1\r\nHost: ferreteria.test\r\nConnection: close\r\n\r\n' > "$tmp/dos.txt"
-python3 enviar.py "$tmp/dos.txt" --puerto "$base" --guardar "$tmp/dos.bin" | tee "$tmp/salida-dos.txt"
-tiene "$tmp/salida-dos.txt" 'pesosHTTP/1.1 200 OK\r\n'
-largo=$(python3 -c 'import sys; print(open(sys.argv[1], "rb").read().index(b"\r\n\r\n") + 4)' "$tmp/dos.bin")
-echo "cabeza de la primera: $largo bytes; total: $(wc -c < "$tmp/dos.bin")"
-head -c "$largo" "$tmp/dos.bin" | tail -n 1 | od -c
-segunda=$(tail -c "+$((largo + 17 + 1))" "$tmp/dos.bin" | head -n 1 | tr -d '\r')
-echo "con $((largo + 17 + 1)): $segunda"
-[[ $segunda == 'HTTP/1.1 200 OK' ]] || falla 'el corte no cae donde empieza la segunda'
-echo "con $((largo + 16 + 1)): $(tail -c "+$((largo + 16 + 1))" "$tmp/dos.bin" | head -n 1 | tr -d '\r')"
-python3 -B mantenimiento.py resolver "$tmp/dos.bin"
+echo '== parte 2: tres pedidos, una conexión'
+horario='GET /horario HTTP/1.1\r\nHost: ferreteria.test\r\n'
+printf "$horario"'\r\nGET /precio HTTP/1.1\r\nHost: ferreteria.test\r\n\r\n'"$horario"'Connection: close\r\n\r\n' > "$tmp/tres.txt"
+python3 enviar.py "$tmp/tres.txt" --puerto "$base" --guardar "$tmp/tres.bin" | tee "$tmp/salida-tres.txt"
+tiene "$tmp/salida-tres.txt" 'llegaron 360 bytes'
+corte() { tail -c "+$1" "$tmp/tres.bin" | head -n 1 | tr -d '\r'; }
+for lugar in 113 230 229; do echo "con $lugar: $(corte "$lugar")"; done
+[[ $(corte 113) == 'HTTP/1.1 200 OK' && $(corte 230) == 'HTTP/1.1 200 OK' ]] || falla 'los cortes no caen donde empieza cada respuesta'
+[[ $(corte 229) == 'sHTTP/1.1 200 OK' ]] || falla 'el corte de un byte menos'
+python3 -B mantenimiento.py resolver "$tmp/tres.bin"
 
 echo '== parte 2: chunked'
 printf 'GET /lista HTTP/1.1\r\nHost: ferreteria.test\r\nConnection: close\r\n\r\n' > "$tmp/lista.txt"
@@ -84,6 +82,12 @@ for numero in 12 7 2026; do
     TRABAJO=$tmp/ronda bash check.sh
     { cat "$tmp/consigna"; sed '2s/^[0-9]* [0-9]*/999 999/' "$tmp/respuestas"; } > "$tmp/ronda/respuestas.txt"
     if TRABAJO=$tmp/ronda bash check.sh; then falla 'una respuesta equivocada pasó'; fi
+    # Otra manera de escribir lo mismo vale; con comas, avisa cómo se escribe.
+    sed 's/incompleto/Incomplete/; s/completo/Complete/' "$tmp/respuestas" > "$tmp/ronda/respuestas.txt"
+    TRABAJO=$tmp/ronda bash check.sh
+    sed 's/ /, /g' "$tmp/respuestas" > "$tmp/ronda/respuestas.txt"
+    if TRABAJO=$tmp/ronda bash check.sh > "$tmp/aviso"; then falla 'una respuesta con comas pasó'; fi
+    tiene "$tmp/aviso" 'separados por espacios'
     rm -r "$tmp/ronda"
 done
 
@@ -108,6 +112,17 @@ curl -sS -i --noproxy '*' --max-time 3 "http://ferreteria.test:$base/precio" > "
 echo "[salida: $?]" >> "$tmp/caso"
 cat "$tmp/caso"
 tiene "$tmp/caso" '[salida: 6]'
+# Si --max-time vence antes de que conteste el DNS, curl también sale con 28.
+echo '-- sin --resolve y con un milisegundo de tiempo máximo'
+for _ in $(seq 30); do
+    curl -sS --noproxy '*' --max-time 0.001 -w '\n[conexión: %{time_connect} s]\n' "http://ferreteria.test:$base/precio" > "$tmp/caso" 2>&1
+    echo "[salida: $?]" >> "$tmp/caso"
+    if grep -qF 'Resolving timed out' "$tmp/caso"; then break; fi
+done
+cat "$tmp/caso"
+tiene "$tmp/caso" 'Resolving timed out'
+tiene "$tmp/caso" '[conexión: 0.000000 s]'
+tiene "$tmp/caso" '[salida: 28]'
 caso 0 'Server: ferreteria' "$base" /precio
 caso 7 '[conexión: 0.000000 s]' "$((base + 3))" /precio
 curl -v --noproxy '*' --max-time 3 "http://127.0.0.1:$((base + 3))/precio" > "$tmp/caso" 2>&1
@@ -126,6 +141,24 @@ echo '-- dos direcciones en un mismo curl'
 curl -sS --noproxy '*' --max-time 3 -w ' [conexiones nuevas: %{num_connects}]\n' "http://127.0.0.1:$base/precio" "http://127.0.0.1:$base/horario" | tee "$tmp/caso"
 tiene "$tmp/caso" 'Abre a las 9 [conexiones nuevas: 0]'
 set -e
+
+echo '== lectura 1: dos pedidos, una conexión'
+printf 'GET /precio HTTP/1.1\r\nHost: ferreteria.test\r\n\r\nGET /horario HTTP/1.1\r\nHost: ferreteria.test\r\nConnection: close\r\n\r\n' > "$tmp/dos.txt"
+python3 enviar.py "$tmp/dos.txt" --puerto "$base" --guardar "$tmp/dos.bin" | tee "$tmp/salida-dos.txt"
+tiene "$tmp/salida-dos.txt" 'pesosHTTP/1.1 200 OK\r\n'
+largo=$(python3 -c 'import sys; print(open(sys.argv[1], "rb").read().index(b"\r\n\r\n") + 4)' "$tmp/dos.bin")
+echo "cabeza de la primera: $largo bytes; total: $(wc -c < "$tmp/dos.bin")"
+head -c "$largo" "$tmp/dos.bin" | tail -n 1 | od -c
+segunda=$(tail -c "+$((largo + 17 + 1))" "$tmp/dos.bin" | head -n 1 | tr -d '\r')
+echo "con $((largo + 17 + 1)): $segunda"
+[[ $segunda == 'HTTP/1.1 200 OK' ]] || falla 'el corte no cae donde empieza la segunda'
+echo "con $((largo + 16 + 1)): $(tail -c "+$((largo + 16 + 1))" "$tmp/dos.bin" | head -n 1 | tr -d '\r')"
+python3 -B mantenimiento.py resolver "$tmp/dos.bin"
+
+echo '== lectura 3: el servidor cierra sin contestar'
+curl -sS --noproxy '*' --max-time 20 "http://127.0.0.1:$base/lenta" > "$tmp/caso" 2>&1 || echo "[salida: $?]" >> "$tmp/caso"
+cat "$tmp/caso"
+tiene "$tmp/caso" '[salida: 52]'
 
 echo '== registro del servidor'
 kill "$servidor"

@@ -2,7 +2,7 @@
 
 ## El programa que siempre tardaba cinco segundos
 
-Caso ficticio. El sobrino de Marta escribió un programa que le pide el precio del caño al servidor de la ferretería y lee **hasta que la conexión se cierra**. Funciona, pero tarda cinco segundos para traer un renglón. El precio llega enseguida. Lo que tarda es el cierre: el servidor deja la conexión abierta un rato, por si hay otro pedido.
+Caso ficticio. El sobrino de Marta escribió un programa que le pide el precio del caño al servidor de la ferretería y lee **hasta que la conexión se cierra**. Funciona, pero tarda cinco segundos para traer un renglón. El precio llega enseguida. Lo que tarda es el cierre: el servidor deja la conexión abierta un rato, por si hay otro pedido (*request*).
 
 Dos recordatorios, porque la clase se apoya en ellos:
 
@@ -11,7 +11,7 @@ Dos recordatorios, porque la clase se apoya en ellos:
 
 Fijate en lo que TCP no promete: no dice dónde termina un mensaje. Entrega una fila de bytes. Quien lee puede recibir medio mensaje, o el final de uno pegado al comienzo del siguiente. Tampoco sirve mirar las pausas, porque una pausa puede caer en el medio de un mensaje. Entonces, el largo lo tiene que decir el mensaje mismo.
 
-**HTTP** es el conjunto de reglas con el que un cliente pide algo y un servidor le contesta. Acá usamos HTTP/1.1, que se puede leer y escribir como texto. HTTP/2 lleva los mismos pedidos y respuestas en tramas binarias, y HTTP/3 los lleva sobre QUIC en lugar de TCP.
+**HTTP** es el conjunto de reglas con el que un cliente pide algo y un servidor le manda una respuesta (*response*). Acá usamos HTTP/1.1, que se puede leer y escribir como texto. HTTP/2 lleva los mismos pedidos y respuestas en tramas binarias, y HTTP/3 los lleva sobre QUIC en lugar de TCP.
 
 ## Un pedido, byte por byte
 
@@ -40,9 +40,11 @@ Content-Length: 17\r\n
 Caño: 4200 pesos
 ```
 
-La forma es la misma. La primera línea trae el **código de estado**, 200, que quiere decir que el pedido salió bien. Después de la línea vacía viene el **cuerpo**: lo que se pidió.
+La forma es la misma. La primera línea trae el **código de estado** (*status code*), 200, que quiere decir que el pedido salió bien. Después de la línea vacía viene el **cuerpo** (*body*): lo que se pidió.
 
 `Content-Length: 17` dice cuántos **bytes** mide el cuerpo, contados desde después de la línea vacía. Son bytes y no letras. «Caño: 4200 pesos» tiene 16 letras, contando espacios y signos, pero la `ñ` ocupa dos bytes en UTF-8, la forma más común de guardar texto. Con ese número, el programa del sobrino puede dejar de leer en el byte 17 sin esperar ningún cierre.
+
+Un servidor real manda además la fecha, en la cabecera `Date`. El del laboratorio la omite para que las salidas se puedan comparar.
 
 ## Un caso resuelto: dos respuestas pegadas
 
@@ -73,4 +75,4 @@ Mirá la sexta línea: `pesosHTTP/1.1`. No hay ningún separador. ¿Cómo se cor
 
 ¿Y cuál respuesta es de cuál pedido? El mensaje no lo dice. Vale el orden: la primera respuesta es la del primer pedido.
 
-> **Fuente:** la forma del pedido y de la respuesta, adaptado de [Mensajes HTTP](https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Messages), de los colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es); cambios: resumen y ejemplos propios. La relación entre HTTP y TCP, de [An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview), de MDN, con la misma licencia. Que `Host` es obligatoria, que la conexión sigue abierta y que las respuestas van en orden, de los §§3.2, 9.3 y 9.2 del [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html); para qué sirve `Host` y que `Content-Length` cuenta bytes, de los §§7.2 y 8.6 del [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html). Los RFC solo se enlazan. El caso es propio, y los mensajes son salidas reales del laboratorio de esta clase, que muestra los `\r\n` escritos.
+> **Fuente:** la forma del pedido y de la respuesta, adaptado de [Mensajes HTTP](https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Messages), de los colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es); cambios: resumen y ejemplos propios. La relación entre HTTP y TCP, de [An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview), de MDN, con la misma licencia. Que `Host` es obligatoria, que la conexión sigue abierta y que las respuestas van en orden, de los §§3.2, 9.3 y 9.2 del [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html); para qué sirve `Host` que `Content-Length` cuenta bytes y quién manda `Date`, de los §§7.2, 8.6 y 6.6.1 del [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html). Los RFC solo se enlazan. El caso es propio, y los mensajes son salidas reales del laboratorio de esta clase, que muestra los `\r\n` escritos.

@@ -1,5 +1,5 @@
 ---
-original: 6ec49b17a93f
+original: 4618a4317ec2
 ---
 # Where a message ends
 
@@ -47,6 +47,8 @@ The shape is the same. The first line carries the **status code**, 200, which me
 
 `Content-Length: 17` says how many **bytes** the body takes up, counted from right after the empty line. They’re bytes, not letters. “Caño: 4200 pesos” has 16 letters, counting spaces and signs, but the `ñ` takes two bytes in UTF-8, the most common way of storing text. With that number, the nephew’s program can stop reading at byte 17 without waiting for any close.
 
+A real server also sends the date, in the `Date` header. The lab’s server leaves it out so that the output can be compared.
+
 ## A worked case: two responses stuck together
 
 In HTTP/1.1 the connection stays open after each response, unless one side says otherwise with `Connection: close`. That saves opening another one. The nephew sends two requests together, `/precio` and `/horario`, and the 248 bytes below arrive. (Many programs wait for one response before sending the next request; the responses are separated by the same rule.)
@@ -76,4 +78,4 @@ Look at the sixth line: `pesosHTTP/1.1`. There’s no separator at all. How are 
 
 And which response belongs to which request? The message doesn’t say. Order rules: the first response is the one to the first request.
 
-> **Source:** the shape of the request and the response, adapted from [Mensajes HTTP](https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Messages), by the MDN contributors, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/); changes: summary and our own examples. The relationship between HTTP and TCP, from [An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview), by MDN, under the same license. That `Host` is mandatory, that the connection stays open and that responses go in order, from §§3.2, 9.3 and 9.2 of [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html); what `Host` is for and that `Content-Length` counts bytes, from §§7.2 and 8.6 of [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html). The RFCs are only linked. The case is our own, and the messages are real output from this class’s lab, which shows each `\r\n` written out.
+> **Source:** the shape of the request and the response, adapted from [Mensajes HTTP](https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Messages), by the MDN contributors, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/); changes: summary and our own examples. The relationship between HTTP and TCP, from [An overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview), by MDN, under the same license. That `Host` is mandatory, that the connection stays open and that responses go in order, from §§3.2, 9.3 and 9.2 of [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html); what `Host` is for, that `Content-Length` counts bytes and who sends `Date`, from §§7.2, 8.6 and 6.6.1 of [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html). The RFCs are only linked. The case is our own, and the messages are real output from this class’s lab, which shows each `\r\n` written out.

@@ -23,6 +23,7 @@ RENGLONES = [
 ]
 BREVES = ["Codo: 950\n", "Caño: 4200\n", "Tapa: 310\n", "Niple: 720\n"]
 OFERTAS = ["Oferta: llave francesa", "Oferta: caja de tornillos", "Oferta: pinza y destornillador"]
+FINALES = {"completo": "completo", "incompleto": "incompleto", "complete": "completo", "incomplete": "incompleto"}
 CITADAS = ["404 Not Found", "500 Internal Server Error", "502 Bad Gateway"]
 
 
@@ -48,7 +49,7 @@ def con_largo(estado, texto, declarado=None):
     return crudo, int(estado[:3]), len(datos), "completo" if largo == len(datos) else "incompleto"
 
 
-def en_trozos(textos, terminar=True):
+def en_chunks(textos, terminar=True):
     crudo = b"HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n"
     total = 0
     for texto in textos:
@@ -69,7 +70,7 @@ def armar(numero):
     )
     mensajes = [
         con_largo("200 OK", azar.elegir(CORTOS)),
-        en_trozos([azar.elegir(BREVES), azar.elegir(RENGLONES)]),
+        en_chunks([azar.elegir(BREVES), azar.elegir(RENGLONES)]),
         con_largo("200 OK", cita),
         azar.elegir([
             (b"HTTP/1.1 204 No Content\r\n\r\n", 204, 0, "completo"),
@@ -82,7 +83,7 @@ def armar(numero):
     oferta = azar.elegir(OFERTAS)
     mensajes.append(azar.elegir([
         con_largo("200 OK", oferta, len(oferta) + 7 + azar.hasta(20)),
-        en_trozos([azar.elegir(RENGLONES), azar.elegir(BREVES)], terminar=False),
+        en_chunks([azar.elegir(RENGLONES), azar.elegir(BREVES)], terminar=False),
         con_largo("500 Internal Server Error", "No se pudo leer la oferta"),
     ]))
     return mensajes
@@ -110,16 +111,17 @@ def verificar(carpeta):
     with open(os.path.join(carpeta, "numero.txt"), encoding="utf-8") as archivo:
         numero = int(archivo.read())
     with open(os.path.join(carpeta, "respuestas.txt"), encoding="utf-8") as archivo:
-        lineas = [renglon.split() for renglon in archivo if renglon.strip() and not renglon.startswith("#")]
+        lineas = [renglon.lower().split() for renglon in archivo if renglon.strip() and not renglon.startswith("#")]
     esperadas = [[str(codigo), str(largo), final] for _, codigo, largo, final in armar(numero)]
     bien = len(lineas) == len(esperadas)
     if not bien:
         print(f"Escribiste {len(lineas)} respuestas y en la conexión hay otra cantidad.")
     for lugar, (tuya, esperada) in enumerate(zip(lineas, esperadas), 1):
-        if len(tuya) != 3:
-            print(f"Respuesta {lugar}: hacen falta tres datos.")
+        if len(tuya) != 3 or not (tuya[0] + tuya[1]).isdecimal() or tuya[2] not in FINALES:
+            print(f"Respuesta {lugar}: escribí tres datos separados por espacios, y al final completo o incompleto.")
             bien = False
             continue
+        tuya[2] = FINALES[tuya[2]]
         for nombre, dado, correcto in zip(("el código", "los bytes", "si está completa"), tuya, esperada):
             if dado != correcto:
                 print(f"Respuesta {lugar}: revisá {nombre}.")

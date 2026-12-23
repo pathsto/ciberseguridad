@@ -10,7 +10,7 @@
         "Que hay que mirar primero el DNS: un 404 dice que no se encontró el nombre del servidor"
       ],
       "correcta": 1,
-      "explicacion": "No hace falta. Para que veas un 404 el nombre se tuvo que resolver, la conexión se abrió, el pedido llegó y la respuesta volvió. Lo que dice es que en esa ruta no hay nada, o que el servidor no lo quiere contar. Si el pedido se hubiera perdido, no habría código: habría un tiempo agotado. La tercera opción confunde dos cosas que «no se encuentran»: el nombre del servidor, que es asunto de DNS, y la ruta adentro del servidor."
+      "explicacion": "No hace falta. Para que veas un 404 el nombre se tuvo que resolver, la conexión se abrió, el pedido llegó y la respuesta volvió. Lo que dice es que en esa ruta no hay nada, o que el servidor no lo quiere contar. Si el pedido se hubiera perdido, no habría código: habría un timeout. La tercera opción confunde dos cosas que «no se encuentran»: el nombre del servidor, que es asunto de DNS, y la ruta adentro del servidor."
     },
     {
       "id": "c3-2",
@@ -29,12 +29,12 @@
       "enunciado": "Caso ficticio. `curl` sale con 28 después de diez segundos, y muestra que se conectó a los 0,004. ¿Por dónde seguís?",
       "tipo": "opcion",
       "opciones": [
+        "Por el programa que atiende: la conexión se abrió y la respuesta no llegó a tiempo",
         "Por la ruta hasta el servidor: si se agotó el tiempo, los paquetes no están llegando",
-        "Por el puerto: si nadie contesta, lo más probable es que esté cerrado",
-        "Por el programa que atiende: la conexión se abrió y la respuesta no llegó a tiempo"
+        "Por el puerto: si nadie contesta, lo más probable es que esté cerrado"
       ],
-      "correcta": 2,
-      "explicacion": "Por el programa. Un tiempo de conexión mayor que 0 dice que la conexión se abrió: en ese momento había camino de ida y de vuelta, y algo aceptaba conexiones en ese puerto. Un puerto cerrado habría dado un rechazo, que en `curl` es un 7. El error más probable es la primera opción, porque el 28 también sale cuando nadie contesta el intento de conexión, pero ahí el tiempo es 0. No queda descartado del todo que la red haya fallado después de conectar: por eso conviene mirar el registro del servidor y ver si el pedido llegó."
+      "correcta": 0,
+      "explicacion": "Por el programa. Un tiempo de conexión mayor que 0 dice que la conexión se abrió: en ese momento había camino de ida y de vuelta, y algo aceptaba conexiones en ese puerto. Un puerto cerrado habría dado un rechazo, que en `curl` es un 7. El error más probable es la que habla de la ruta, porque el 28 también sale cuando no contesta el DNS o nadie contesta el intento de conexión, pero ahí el tiempo es 0. No queda descartado del todo que la red haya fallado después de conectar: por eso conviene mirar el registro del servidor y ver si el pedido llegó."
     }
   ]
 }

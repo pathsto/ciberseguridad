@@ -14,7 +14,7 @@
     },
     {
       "id": "final-2",
-      "enunciado": "Caso ficticio. El cartel de una casa de pastas pide los precios por HTTP. Los demás salen bien, pero «Ñoquis: 3000» se ve siempre como «Ñoquis: 300», sin ningún error. El servidor es un programa propio que escribe `Content-Length: 12`. ¿Cuál es la explicación más firme?",
+      "enunciado": "Caso ficticio. El cartel de una casa de pastas pide los precios por HTTP, cada uno en una conexión nueva. Los demás salen bien, pero «Ñoquis: 3000» se ve siempre como «Ñoquis: 300», sin ningún error. El servidor es un programa propio que escribe `Content-Length: 12`. ¿Cuál es la explicación más firme?",
       "tipo": "opcion",
       "opciones": [
         "La red pierde el último byte: hay que mirar los cables o el wifi del local",
@@ -22,7 +22,7 @@
         "El cartel corta los textos largos: hay que darle más lugar a cada renglón"
       ],
       "correcta": 1,
-      "explicacion": "El servidor cuenta letras. «Ñoquis: 3000» tiene 12 letras, contando signos y espacio, y 13 bytes en UTF-8. El cartel hace lo correcto: lee los 12 que le anuncian y le falta el último cero. TCP no pierde un byte en silencio, y una red mala no elegiría siempre el mismo renglón. El ancho del cartel es posible en general, pero no explica por qué el anuncio dice 12. La prueba es corta: contar los bytes del texto y compararlos con la cabecera. No hubo error porque, para quien lee, el mensaje está completo."
+      "explicacion": "El servidor cuenta letras. «Ñoquis: 3000» tiene 12 letras, contando signos y espacio, y 13 bytes en UTF-8. El cartel hace lo correcto: lee los 12 que le anuncian y le falta el último cero, que queda sin leer. Como cada precio va por su conexión, ese byte no se mezcla con la respuesta siguiente. TCP no pierde un byte en silencio, y una red mala no elegiría siempre el mismo renglón. El ancho del cartel es posible en general, pero no explica por qué el anuncio dice 12. La prueba es corta: contar los bytes del texto y compararlos con la cabecera. No hubo error porque, para quien lee, el mensaje está completo."
     },
     {
       "id": "final-3",
@@ -38,15 +38,15 @@
     },
     {
       "id": "final-4",
-      "enunciado": "Caso ficticio. Un programa baja cada noche el inventario de un depósito, con un `GET` que no cambia nada en el servidor. Hoy recibió `200 OK`, chunked, con miles de renglones bien formados. La conexión se cerró antes de que llegara el trozo de tamaño 0. ¿Qué hace con lo que tiene?",
+      "enunciado": "Caso ficticio. Un programa baja cada noche el inventario de un depósito, con un `GET` que no cambia nada en el servidor. Hoy recibió `200 OK`, chunked, con miles de renglones bien formados. La conexión se cerró antes de que llegara el chunk de tamaño 0. ¿Qué hace con lo que tiene?",
       "tipo": "opcion",
       "opciones": [
         "Guardarlo como el inventario de hoy: el código fue 200 y todos los renglones están bien",
-        "Marcarlo como incompleto y volver a pedirlo: sin el trozo 0 no sabe si faltan renglones",
+        "Marcarlo como incompleto y volver a pedirlo: sin el chunk 0 no sabe si faltan renglones",
         "Guardarlo y restarle el último renglón: si algo se cortó, fue lo que venía al final"
       ],
       "correcta": 1,
-      "explicacion": "Está incompleto y hay que pedirlo de nuevo. El trozo de tamaño 0 es lo único que dice «no hay más». Sin él pueden faltar cero renglones o diez mil, y mirar los que llegaron no lo resuelve. Repetir el pedido no tiene riesgo, porque solo trae datos. El 200 se escribió al empezar, antes de saber que se iba a cortar. Sacar el último renglón arregla uno roto, pero esconde los que nunca llegaron, que son el problema."
+      "explicacion": "Está incompleto y hay que pedirlo de nuevo. El chunk de tamaño 0 es lo único que dice «no hay más». Sin él pueden faltar cero renglones o diez mil, y mirar los que llegaron no lo resuelve. Repetir el pedido no tiene riesgo, porque solo trae datos. El 200 se escribió al empezar, antes de saber que se iba a cortar. Sacar el último renglón arregla uno roto, pero esconde los que nunca llegaron, que son el problema."
     },
     {
       "id": "final-5",

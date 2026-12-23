@@ -18,10 +18,10 @@
       "tipo": "opcion",
       "opciones": [
         "En el 81, el que sigue a la línea vacía",
-        "En el 106, el que sigue al cuerpo",
-        "En el 26, el que sigue a los 25 anunciados"
+        "En el 26, el que sigue a los 25 anunciados",
+        "En el 106, el que sigue al cuerpo"
       ],
-      "correcta": 1,
+      "correcta": 2,
       "explicacion": "En el 106. La cabeza ocupa los bytes 1 a 80 y el cuerpo, los 25 siguientes: 81 a 105. En el 81 empieza el cuerpo de la primera, no la segunda respuesta. El 26 sale de creer que `Content-Length` cuenta el mensaje entero desde el principio, y es el error más probable: cuenta solo lo que viene después de la línea vacía. Para comprobarlo, en el byte 106 tiene que empezar `HTTP/1.1`."
     },
     {

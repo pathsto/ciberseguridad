@@ -7,7 +7,7 @@ Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 - Sobre por qué tardaba cinco segundos, mi primera respuesta fue… Ahora respondería…
 - Sobre por qué la lista aparecía cortada, mi primera respuesta fue… Ahora respondería…
 - Sobre qué decía el 502 de la conexión del local, mi primera respuesta fue… Ahora respondería…
-- La prueba que cambió mi respuesta, o la que la sostuvo, fue… (por ejemplo, el corte en el byte 118, la hora del último byte de `/lista` o una línea del registro del mostrador).
+- La prueba que cambió mi respuesta, o la que la sostuvo, fue… (por ejemplo, el corte en el byte 230, la hora del último byte de `/lista` o una línea del registro del mostrador).
 - La regla que le daría al sobrino para saber cuándo dejar de leer sería…
 - La cambiaría si…
 
@@ -19,7 +19,7 @@ Dejá en limpio:
 
 - la vía que usaste: con Linux o con salidas guardadas;
 - tus tres pedidos escritos a mano y qué contestó el servidor a cada uno;
-- la cuenta del byte donde empieza la segunda respuesta, y qué muestra que es correcta;
+- la cuenta de los bytes donde empiezan la segunda respuesta y la tercera, y qué muestra que es correcta;
 - la conexión de la parte 3 con las marcas, el número de ronda y tus líneas;
 - la tabla de la parte 4, con las casillas en las que te equivocaste y por qué;
 - tu dictamen del informe de Iván y la prueba que harías después.

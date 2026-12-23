@@ -1,5 +1,5 @@
 {
-  "original": "00298361ea49",
+  "original": "642d68753213",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. You open a page and `404 Not Found` appears, sent by the site’s server. Someone suggests restarting your router. What do you answer?",
@@ -22,11 +22,11 @@
     "c3-3": {
       "enunciado": "Fictional case. `curl` exits with 28 after ten seconds, and shows that it connected at 0.004. Where do you go next?",
       "opciones": [
+        "The program that serves it: the connection opened and the response didn’t arrive in time",
         "The route to the server: if time ran out, the packets aren’t arriving",
-        "The port: if nobody answers, it’s most likely closed",
-        "The program that serves it: the connection opened and the response didn’t arrive in time"
+        "The port: if nobody answers, it’s most likely closed"
       ],
-      "explicacion": "The program. A connection time greater than 0 says that the connection opened: at that moment there was a way there and back, and something was accepting connections on that port. A closed port would have given a refusal, which in `curl` is a 7. The most likely mistake is the first option, because 28 also comes out when nobody answers the attempt to connect, but there the time is 0. It isn’t entirely ruled out that the network failed after connecting: that’s why it’s worth looking at the server’s log to see whether the request arrived."
+      "explicacion": "The program. A connection time greater than 0 says that the connection opened: at that moment there was a way there and back, and something was accepting connections on that port. A closed port would have given a refusal, which in `curl` is a 7. The most likely mistake is the one about the route, because 28 also comes out when DNS doesn’t answer or nobody answers the attempt to connect, but there the time is 0. It isn’t entirely ruled out that the network failed after connecting: that’s why it’s worth looking at the server’s log to see whether the request arrived."
     }
   }
 }

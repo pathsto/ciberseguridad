@@ -1,14 +1,14 @@
 {
-  "original": "56fb0c0864d4",
+  "original": "7089d6d5de1a",
   "preguntas": {
     "rep-1": {
-      "enunciado": "Fictional case. On a server, `ss -ltn` shows that the diary app accepts connections on `127.0.0.1:8080`. From that machine, `curl` opens it fine. From another machine on the same network, nobody can. There’s no filter. Why?",
+      "enunciado": "Fictional case. Someone runs `curl http://127.0.0.1:8080/lista.txt > lista.txt`. There was no connection: the error shows on the screen, and `lista.txt` is left empty. Why isn’t the error in the file?",
       "opciones": [
-        "Because `127.0.0.1` accepts only connections made from the same machine",
-        "Because a high port such as 8080 can be used only from your own network",
-        "Because `curl` is already holding that port and there’s no room for another connection"
+        "Because `>` stores the normal output, and `curl` writes its errors to standard error",
+        "Because `>` stores only what goes well: if the command fails, Bash deletes what it wrote",
+        "Because `curl` reports the error when it finishes, and by then the file is already closed"
       ],
-      "explicacion": "Because of the address. `127.0.0.1` names the machine itself, so a program listening there receives only what comes from it. To accept connections from others it would have to listen on one of the network’s addresses or on `0.0.0.0`. The port number doesn’t decide that. A server handles many connections on the same port, so `curl` doesn’t hold it. You saw it on the hardware store’s server, and today the whole lab listens on `127.0.0.1`."
+      "explicacion": "Because they’re two different outputs. `>` redirects only the normal output, and `curl` writes the content of the page there. It sends its errors to standard error, which keeps reaching the screen. The file is left empty because Bash creates it before `curl` starts, and no content arrived afterwards. Bash doesn’t delete anything when a command fails, and the file stays open until the command finishes. Today it matters when you save what a request gave: an empty file isn’t an empty response, and to keep the error too you have to redirect it as well, with `2>`."
     },
     "rep-2": {
       "enunciado": "Fictional case. A script runs `curl http://127.0.0.1:8080/lista.txt`, then `echo \"listo\"` and then `echo $?`. `curl` couldn’t connect. Which number does the last line show?",

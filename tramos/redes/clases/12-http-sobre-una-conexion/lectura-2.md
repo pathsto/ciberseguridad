@@ -1,8 +1,8 @@
 # Cuando el largo no se sabe al empezar
 
-## Mandar de a trozos
+## Mandar en partes
 
-A veces el servidor empieza a contestar antes de saber cuánto va a mandar: arma la lista mientras la lee. No puede escribir `Content-Length`. Entonces usa `Transfer-Encoding: chunked`, que quiere decir «en trozos». Cada trozo avisa su propio tamaño:
+A veces el servidor empieza a contestar antes de saber cuánto va a mandar: arma la lista mientras la lee. No puede escribir `Content-Length`. Entonces usa `Transfer-Encoding: chunked` y manda el cuerpo en **chunks**: partes que avisan, cada una, su propio tamaño:
 
 ```text
 HTTP/1.1 200 OK\r\n
@@ -33,14 +33,14 @@ El tamaño está en **hexadecimal**, que cuenta de a dieciséis: después del 9 
 | `14` | 20 | `Llave de paso: 7800` y su fin de línea |
 | `0` | 0 | No hay más: después viene una línea vacía y termina el mensaje |
 
-El contenido mide 12 + 10 + 20 = **42 bytes**. Los tamaños y los `\r\n` que rodean a cada trozo son el envoltorio: no forman parte de la lista. El final lo marca el trozo de tamaño 0. No lo marca una pausa: este servidor espera dos décimas de segundo entre trozo y trozo, y un programa que cortara en el primer silencio se quedaría solo con el caño.
+El contenido mide 12 + 10 + 20 = **42 bytes**. Los tamaños y los `\r\n` que rodean a cada chunk son el **framing**: los bytes que marcan dónde empieza y dónde termina cada uno. No forman parte de la lista. El final lo marca el chunk de tamaño 0. No lo marca una pausa: este servidor espera dos décimas de segundo entre chunk y chunk, y durante ese silencio la respuesta sigue sin terminar.
 
 ## Las cuatro maneras de terminar
 
 Para saber dónde termina una respuesta a un `GET`, se pregunta en este orden:
 
 1. ¿El código es 204, 304 o empieza con 1? **No hay cuerpo**: termina en la línea vacía.
-2. ¿Dice `Transfer-Encoding: chunked`? Termina con el **trozo de tamaño 0** y su línea vacía.
+2. ¿Dice `Transfer-Encoding: chunked`? Termina con el **chunk de tamaño 0** y su línea vacía.
 3. ¿Dice `Content-Length`? Termina después de esa cantidad de **bytes**.
 4. ¿No dice nada de eso? Termina cuando **el servidor cierra** la conexión.
 
@@ -50,7 +50,7 @@ En un pedido no existe la cuarta: si no trae ninguna de las dos cabeceras, no ti
 
 ## Completa o cortada
 
-Con las maneras 2 y 3 sí se nota un corte. Si la conexión termina y llegaron menos bytes que los anunciados, o nunca apareció el trozo de tamaño 0, la respuesta está **incompleta**.
+Con las maneras 2 y 3 sí se nota un corte. Si la conexión termina y llegaron menos bytes que los anunciados, o nunca apareció el chunk de tamaño 0, la respuesta está **incompleta**.
 
 El código de estado no ayuda en esto. Viaja en la primera línea, antes que el cuerpo. Una respuesta puede empezar con `200 OK` y cortarse después: el 200 no promete que haya llegado todo.
 
@@ -69,4 +69,4 @@ La primera fila está resuelta. Completá las otras tres con **dónde termina** 
 
 Después marcá en cuáles de las cuatro podrías darte cuenta de que la respuesta llegó cortada.
 
-> **Fuente:** el orden de las reglas, los trozos, los mensajes incompletos y qué hacer con dos largos, de los §§6.1 a 6.3, 7.1 y 8 del [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html). Solo se enlaza. El §6.3 trae dos casos más, para los métodos `HEAD` y `CONNECT`, que esta clase no usa. La respuesta en trozos es una salida real del laboratorio de esta clase; la tabla para completar es propia.
+> **Fuente:** el orden de las reglas, los chunks, los mensajes incompletos y qué hacer con dos largos, de los §§6.1 a 6.3, 7.1 y 8 del [RFC 9112](https://www.rfc-editor.org/rfc/rfc9112.html). Solo se enlaza. El §6.3 trae dos casos más, para los métodos `HEAD` y `CONNECT`, que esta clase no usa. La respuesta chunked es una salida real del laboratorio de esta clase; la tabla para completar es propia.

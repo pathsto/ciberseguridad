@@ -392,7 +392,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9112.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: §§2.1, 2.2, 3.2, 6, 7.1, 8 y 9.1 a 9.6. Trae las reglas ordenadas para saber dónde termina un mensaje, los trozos y cuándo está incompleto. Hace falta para separar dos respuestas que viajan por la misma conexión. Solo enlace.",
+      "por_que": "Clase 12. Leído: §§2.1, 2.2, 3.2, 6, 7.1, 8 y 9.1 a 9.6. Trae las reglas ordenadas para saber dónde termina un mensaje, los chunks y cuándo está incompleto. Hace falta para separar dos respuestas que viajan por la misma conexión. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -403,7 +403,7 @@
       "url": "https://curl.se/docs/manpage.html",
       "licencia": "curl (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: la lista de códigos de salida y las opciones --resolve, --max-time, --noproxy, --show-error, --show-headers y --write-out (time_connect, num_connects). El 28 vale para cualquier tiempo agotado: hay que mirar si hubo conexión. Describe la versión más nueva. Solo enlace.",
+      "por_que": "Clase 12. Leído: la lista de códigos de salida y las opciones --resolve, --max-time, --noproxy, --show-error, --show-headers y --write-out (time_connect, num_connects). El 28 vale para cualquier timeout: hay que mirar si hubo conexión y qué dice el texto del error. Describe la versión más nueva. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
