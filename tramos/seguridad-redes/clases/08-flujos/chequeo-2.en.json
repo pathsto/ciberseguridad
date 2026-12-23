@@ -1,0 +1,28 @@
+{
+  "original": "06e53801497c",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An irrigation pump sends 80-byte packets, with the same five pieces of data, at 10:00:00, 10:00:15, 10:00:30, 10:01:40 and 10:01:55. You change the silence from 60 to 90 seconds. What changes?",
+      "opciones": [
+        "Two flows become one, and the bytes are still 400",
+        "Two flows become one, and the bytes drop from 400 to 240",
+        "Nothing: none of the gaps reaches 90 seconds"
+      ],
+      "explicacion": "The gaps are 15, 15, 70 and 15. With 60, the one of 70 cuts: a flow of 3 packets and another of 2. With 90 none of them cuts and there’s one of 5 packets, 400 bytes. The second option thinks that when a line disappears its packets go with it, and what happens is that they’re added to the other one. The third looks only at the new value and forgets that with the previous one there was a cut."
+    },
+    "c2-2": {
+      "enunciado": "In the Zeek line from the reading, `192.168.4.76` port 36844 queries `192.168.4.1` port 53. It has `orig_ip_bytes` 118, `resp_ip_bytes` 197 and `resp_bytes` 141. What does the flow coming back look like?",
+      "opciones": [
+        "From 192.168.4.1:53 to 192.168.4.76:36844, with 141 bytes",
+        "From 192.168.4.76:36844 to 192.168.4.1:53, with 197 bytes",
+        "From 192.168.4.1:53 to 192.168.4.76:36844, with 197 bytes"
+      ],
+      "explicacion": "The return traffic leaves from whoever answers, so source and destination swap along with their ports, and its IP bytes are the 197 in `resp_ip_bytes`. The first has the direction right and uses the data alone, 141. The second takes the right number and leaves it in the outbound direction. They’re the two changes you always have to make to compare the two formats."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A report says: “Yesterday there were 900 flows and today 1,500: traffic grew a lot.” Both counts come from the same network. Which two things would you look at before accepting it?",
+      "respuesta_modelo": "Whether both counts use the same silence and the same way of building the lines, because with a shorter silence the same packets give more flows. And the totals of packets and bytes, which don’t depend on that: if they’re similar, the volume didn’t grow, even if there are more lines.",
+      "explicacion": "Counting lines isn’t counting traffic. It also helps to ask whether the sensor was in the same place and watched the same number of hours. If the bytes are similar and the silence is the same, there may still be something real to look at: more connections, but smaller ones."
+    }
+  }
+}

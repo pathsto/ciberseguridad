@@ -1,0 +1,57 @@
+{
+  "original": "6dc3638786da",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An observatory has three subnets: `sala` (room) with `agente` and `cupula` (dome), `datos` (data) with `imagenes` (images) and `copias` (backups), and `visitas` (visitors) with `pantalla` (screen). The router allows `cupula -> imagenes 445`, `pantalla -> imagenes 443` and `copias -> cupula 22`. Which hosts does `agente` get to, directly or through others?",
+      "opciones": [
+        "Only `cupula`: no rule starts at `agente`",
+        "`cupula` and `imagenes`: `copias` doesn’t receive connections",
+        "`cupula`, `imagenes` and `copias`, and not `pantalla`",
+        "All four: `pantalla` has a rule with `imagenes`"
+      ],
+      "explicacion": "Three. `cupula` is in its subnet, `cupula` opens connections to `imagenes` and, from there, `copias` is in the same subnet. Not `pantalla`: its rule lets it start, and nobody can start towards it. The most likely mistake is the second: no rule points to `copias`, and that’s enough only if it’s in a zone of its own. The first stops counting at the first step, and the last reads an arrow backwards."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a radio station, `agente -> web 443` is a task. `monitor` checks every host: `monitor -> todos 9100` (`todos` means all). To show the dashboard, `web` reads it every minute: `web -> monitor 443`. Each host is in its own zone and there are no other rules. Which change most reduces what `agente` reaches without losing any function?",
+      "opciones": [
+        "Having `monitor` send the dashboard to `web`, and closing `web -> monitor`",
+        "Having `web` read the dashboard once an hour, with the same rule",
+        "Putting `web` and `monitor` in the same zone, and deleting their rule"
+      ],
+      "explicacion": "Turning the connection round. Today the path is `agente -> web -> monitor` and, from `monitor`, to everyone. If `monitor` opens the connection and leaves the dashboard on `web`, only `web` can be reached from `agente`. It’s the idea from the backups in a case with no backups. Reading less often leaves the same path open. The last one looks cleaner because it removes a rule, and makes things worse: in the same subnet they reach each other without any. `monitor` is still a host to protect, because it gets to everyone."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A winery reviewed its rules on paper, and the count from `agente` doesn’t get to `copias` (backups). Which conclusion is the firmest?",
+      "opciones": [
+        "Whatever happens on `agente` can’t ruin the data that’s backed up",
+        "With the written rules, there’s no path of connections to `copias`",
+        "The router is dropping connections from `agente` to `copias`"
+      ],
+      "explicacion": "The second: it’s about the written rules and about connections, which is what was looked at. The first goes further. If the agent reaches the server that’s backed up, it can ruin the data before the backup. The third may be true, and a count on paper doesn’t show it: the router may have another version loaded. To know, you have to test on your own network, from `agente`, alongside a connection that does have to work."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. `agente` is in the zone `trabajo` (work); `web` and `copias` (backups), in `servidores` (servers). The router reads its rules from top to bottom: (1) accept from `trabajo` to `servidores`; (2) drop from `agente` to `copias`; (3) drop everything else. Can `agente` open a direct connection to `copias`?",
+      "opciones": [
+        "No: rule 2 is more specific than rule 1 and wins",
+        "No: rule 3 drops what rule 1 doesn’t name",
+        "Yes: they’re in different zones, and the router doesn’t see it",
+        "Yes: rule 1 matches first and has already decided"
+      ],
+      "explicacion": "Yes. As in class 14 of Data networks, in a filter the first rule that matches decides, and rule 1 includes `copias`. The most specific one wins in a routing table, not here. The third turns today’s idea upside down: the router doesn’t see what stays inside a single subnet, and this does cross it. Putting rule 2 first closes the direct connection. Something else is missing: `web` and `copias` share a zone, so `agente -> web -> copias` remains."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An ice rink has five hosts in a single subnet: `agente`, which reads customers’ messages; `turnos` (bookings), a server; `caja` (till); `camara` (camera), and `copias` (backups). The tasks are: `agente -> turnos 443`, `caja -> turnos 443`, a backup of `turnos` every night over port 22, and saving the camera’s video on `copias`. The camera only knows how to send: `camara -> copias 445`. Build the zones and the rules so that `agente` doesn’t reach `copias` without cutting off any task. Say what `agente` reaches before and after, what `camara` reaches afterwards, what risk remains and what observation would make you change your mind.",
+      "respuesta_modelo": "Before, `agente` reaches all four: they’re in the same subnet. One proposal: a zone for each host and four rules: `agente -> turnos 443`, `caja -> turnos 443`, `copias -> turnos 22` and `camara -> copias 445`. Afterwards, `agente` reaches only `turnos`, which it needs. `copias` receives connections from `camara`, and nobody gets to `camara`, so there’s no path from `agente`. From `camara` you reach `copias` and, through it, `turnos`. The risk that remains is the camera: whoever takes it over has a path to the backups of the bookings. I would lower it by saving the video on another host, or at least with an account that only adds videos in a separate folder. There’s also the risk that `copias` brings back bookings that are already ruined: I would keep several versions. I would change my mind if, when testing on the network, I saw that a connection opens from `agente` to `camara` or to `copias`, or that some task was cut off.",
+      "explicacion": "There’s more than one correct arrangement; for example, `caja` and `turnos` can share a zone, and then `agente` reaches both. What can’t happen is `agente` or `turnos` sharing a zone with `camara` or with `copias`, or `turnos` opening connections to `copias`. With `turnos` and `camara` together, `agente -> turnos -> camara -> copias` remains. The most likely mistake is believing that every connection to `copias` is forbidden and cutting off the camera. A rule towards `copias` is acceptable if the host that uses it can’t be reached from `agente`. The second mistake is not doing the count from `camara`: that’s where the remaining risk is."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A production company changed its backups: before, six servers sent them to `copias` (backups); now `copias` fetches them from all six, and no host can open a connection to it. Which new question is worth asking?",
+      "opciones": [
+        "Which server could start a connection to `copias` at night",
+        "How many hosts whoever manages to take over `copias` can get to",
+        "Which rule is missing for the servers’ replies to come back"
+      ],
+      "explicacion": "How many whoever takes over `copias` gets to: all six servers. The network no longer lets anyone start a connection to it, and there are other ways to take it over, such as sitting down in front of it or installing malware on it. The first option is the earlier problem: the case says no host can do it. The third isn’t needed: the router remembers the connection and lets the replies back. The change was a good one, and moved part of the risk to a host that now needs more protection."
+    }
+  }
+}

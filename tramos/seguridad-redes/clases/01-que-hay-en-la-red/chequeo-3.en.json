@@ -1,0 +1,32 @@
+{
+  "original": "934941be7fc9",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. On a server there’s a program that accepts connections from other hosts. Nobody uses it, and whoever is in charge confirms it isn’t needed. What’s best to do first?",
+      "opciones": [
+        "Add a rule on the router that blocks connections from other hosts to it",
+        "Turn it off and check on the server that it no longer listens",
+        "Update it and watch who connects"
+      ],
+      "explicacion": "Turn it off and check. A program that isn’t running serves nobody, wherever they come from, and doesn’t need updating or watching. The rule on the router is the most usual answer, and it leaves a gap: hosts on the same subnet don’t go through it. Updating and watching takes work every week to look after something nobody needs. Rules are left for what is needed."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Watching the connections for a week, a service got none. It isn’t on the task list. What comes next?",
+      "opciones": [
+        "Turning it off: a week without use shows it isn’t needed",
+        "Leaving it: without proof that it isn’t needed, you don’t touch it",
+        "Asking its owner about less frequent tasks"
+      ],
+      "explicacion": "Asking the owner. A week without connections shows it wasn’t used that week. The month-end close, the yearly copy or the report for an inspection wouldn’t show. The first option may cut something that’s only noticed later. The second leaves everything as it is forever, because there will never be complete proof. You ask, note how to go back, and turn it off."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. You ran `sudo systemctl disable --now informes` (reports) and it finished without errors. The service used port 7000. What best shows that it no longer listens?",
+      "opciones": [
+        "That `sudo ss -ltunp`, on that host, doesn’t show 7000",
+        "That from the office 7000 no longer answers any attempt",
+        "That the command finished without any error"
+      ],
+      "explicacion": "`ss` on that host. It shows directly whether something is waiting on 7000. Silence from the office can also come from a filter with the program still running. The command finishing well says that unit was stopped; another part of the system can start it again. It’s worth looking again after restarting the host."
+    }
+  }
+}

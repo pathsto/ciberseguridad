@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. De cada comunicación entre dos computadoras, un registro guarda solo quiénes fueron, cuándo empezó y terminó, cuántos paquetes hubo y cuántos bytes ocuparon. Un renglón dice que la computadora de la caja le mandó 6 MB a un servidor, en 40 segundos. ¿Qué queda probado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se copió al servidor un archivo de 6 MB",
+        "Que en ese sentido pasaron paquetes por 6 MB",
+        "Que quien atiende la caja mandó 6 MB al servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Que pasaron paquetes por 6 MB en ese sentido. La primera opción es la más tentadora: puede haber sido un archivo, pero también muchos chicos, datos repetidos o cualquier otra cosa, y el registro no dice si algo se guardó. La tercera cambia una computadora por una persona. Pudo mandarlos un programa sin que nadie tocara el teclado. Para afirmar cualquiera de las dos hace falta otro registro, por ejemplo el del servidor."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un registro de media hora tiene 40 renglones de ida y ninguno de vuelta:\n\n```text\norigen           1 distinto\npuerto_origen   40 distintos\ndestino          1 distinto\npuerto_destino   1 distinto\n```\n\n¿Qué forma tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un equipo insiste con el mismo servicio",
+        "Un equipo recorre muchos puertos de otro",
+        "Muchos equipos buscan el mismo servicio"
+      ],
+      "correcta": 0,
+      "explicacion": "Un equipo insiste con un servicio: un origen, un destino y un puerto de destino. Los 40 puertos de origen engañan, y llevan a la segunda opción. Son los que el sistema elige para cada conexión nueva, no puertos que alguien busca. La tercera pediría muchos valores en `origen`. Puede ser un programa mal configurado que reintenta; el registro no lo dice."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un informe leés: «A las 3:00 UTC, `10.5.1.40` intentó llegar a 30 puertos de `10.5.2.8` y no hubo respuestas. Es un ataque». ¿Qué parte se sostiene con flujos, cuál no y qué dato pedirías?",
+      "respuesta_modelo": "Se sostiene que desde esa dirección salieron intentos hacia 30 puertos y que el sensor no vio respuestas. No se sostiene que sea un ataque: también puede ser un inventario previsto o un programa que prueba qué servicios hay. Pediría de quién es 10.5.1.40, qué programa abrió esas conexiones y si alguien tenía autorizada esa tarea a esa hora.",
+      "explicacion": "La cantidad de puertos describe qué pasó, no para qué. Tampoco vale el salto contrario: que haya una explicación inocente posible no la prueba. Mientras se averigua, el caso sigue abierto. Si pediste otro dato, fijate que su respuesta pueda cambiar tu conclusión: más renglones iguales no la cambiarían."
+    }
+  ]
+}
