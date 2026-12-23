@@ -209,19 +209,30 @@ ajenas=$(grep -vxF 'netns list' "$REGISTRO" | grep -vE '^(-n|netns (add|del|exec
 [[ -z "$ajenas" ]] || falla "hay una orden de ip fuera de los cuatro namespaces: $ajenas"
 
 echo '== la escritura, con el nft de esta máquina'
-# Sin permisos, nft lee el archivo entero y recién después pide hablar con el kernel. Alcanza
-# para saber si una línea está mal escrita, no para saber si el kernel aceptaría las reglas.
+# Con unshare, nft trabaja en una red vacía propia, sin sudo, y el kernel también revisa las
+# reglas. Donde eso no se puede, nft a lo sumo dice si una línea está mal escrita.
 nft=$(PATH="$PATH:/usr/sbin:/sbin" command -v nft || true)
 if [[ -z "$nft" ]]; then
     echo 'No hay nft: esta parte no se probó.'
 else
     "$nft" --version
+    modo='solo la escritura' revisa=("$nft" -c -f)
+    if unshare --user --map-root-user --net "$nft" list ruleset > /dev/null 2>&1; then
+        modo='nft y el kernel, en una red vacía' revisa=(unshare --user --map-root-user --net "$nft" -c -f)
+    fi
+    echo "revisan: $modo"
     echo 'table inet filtro { chain forward { tcp dprt 22 accept } }' > rota.nft
-    "$nft" -c -f rota.nft 2>&1 | grep -q 'syntax error' || falla 'nft no avisa de un error de escritura sin permisos: esta prueba no sirve acá'
-    for archivo in veleria/actual.nft criadero/*.nft hielo/*.nft base.nft trabajo/reglas.nft; do
-        if "$nft" -c -f "$archivo" > salida 2>&1; then echo "nft acepta $archivo"; continue; fi
-        if grep -q 'syntax error' salida; then falla "nft no entiende $archivo: $(cat salida)"; fi
-        echo "sin errores de escritura: $archivo ($(head -1 salida))"
-    done
+    if "${revisa[@]}" rota.nft > salida 2>&1; then falla 'nft aceptó una regla mal escrita'; fi
+    if ! grep -q 'syntax error' salida; then
+        echo "Sin permisos, este nft no llega a leer el archivo: esta parte no se probó ($(head -1 salida))"
+    else
+        for archivo in veleria/actual.nft criadero/*.nft hielo/*.nft base.nft trabajo/reglas.nft; do
+            if "${revisa[@]}" "$archivo" > salida 2>&1; then echo "nft acepta $archivo"; continue; fi
+            if [[ "$modo" != 'solo la escritura' ]] || grep -q 'syntax error' salida; then
+                falla "nft no acepta $archivo: $(cat salida)"
+            fi
+            echo "sin errores de escritura: $archivo ($(head -1 salida))"
+        done
+    fi
 fi
 echo 'Todo bien.'

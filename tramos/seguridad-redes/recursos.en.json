@@ -1,5 +1,5 @@
 {
-  "original": "6df1f5230668",
+  "original": "3f1a18e4b10d",
   "recursos": {
     "ss-inventario": {
       "titulo": "ss(8)",
@@ -47,11 +47,27 @@
     },
     "nft-contadores": {
       "titulo": "nft(8)",
-      "por_que": "Class 4. Read: the --check option, “LOG STATEMENT” and “COUNTER STATEMENT”. Says how to check a rule set without applying it, count packets and log the ones a rule decides."
+      "por_que": "Class 4. Read: the --check and --stateless options, “RULESET”, “RULES”, “FIB EXPRESSIONS”, “LOG STATEMENT” and “COUNTER STATEMENT”. Says how to check a rule set without applying it, save it and load it again, comment each rule, count packets and log the ones a rule decides."
     },
     "origen-falso-rfc": {
       "titulo": "RFC 2827: Network Ingress Filtering",
       "por_que": "Class 4. Read: §3. Explains why it is worth rejecting, and logging, a packet whose source address cannot come from that interface. Link only."
+    },
+    "nft-comentario": {
+      "titulo": "libnftnl 1.2.9: include/libnftnl/udata.h",
+      "por_que": "Class 4. Read: the definition NFTNL_UDATA_COMMENT_MAXLEN. Says how many bytes fit in a rule’s comment on Debian 13. Link only."
+    },
+    "systemd-run-vuelta": {
+      "titulo": "systemd-run(1)",
+      "por_que": "Class 4. Read: the description, --on-active and the example with a timer. Says how to ask for a command to run in a few minutes, so as to roll back even if you get locked out. Link only."
+    },
+    "man-netns-filtro": {
+      "titulo": "ip-netns(8): network namespace management",
+      "por_que": "Class 4. Read: the description and the add, delete, exec and pids commands. It’s the basis of the optional part, which builds the simulated network. Link only."
+    },
+    "man-veth-filtro": {
+      "titulo": "veth(4): Virtual Ethernet Device",
+      "por_que": "Class 4. Read: the whole description. Explains the virtual cable that joins the simulated machines. Link only."
     },
     "mud-rfc": {
       "titulo": "RFC 8520: Manufacturer Usage Description Specification",

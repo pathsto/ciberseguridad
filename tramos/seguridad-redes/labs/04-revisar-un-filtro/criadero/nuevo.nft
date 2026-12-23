@@ -3,12 +3,12 @@ table inet filtro {
     chain forward {
         type filter hook forward priority filter; policy drop;
         ct state established,related counter accept     # 1
-        iifname "estanques" ip saddr != 10.58.20.0/24 counter drop     # 2
-        iifname "oficina" ip saddr != 10.58.10.0/24 counter drop     # 3
-        iifname "estanques" ip saddr 10.58.20.11 ip daddr 10.58.30.20 tcp dport 8080 counter accept     # 4
-        iifname "estanques" ip6 saddr 2001:db8:58:20::11 ip6 daddr 2001:db8:58:30::20 tcp dport 8080 counter accept     # 5
-        iifname "estanques" ip saddr 10.58.20.12 ip daddr 10.58.30.25 tcp dport 9000 counter accept     # 6
-        iifname "oficina" ip daddr 10.58.30.20 tcp dport 8080 counter accept     # 7
-        iifname "oficina" ip6 daddr 2001:db8:58:30::20 tcp dport 8080 counter accept     # 8
+        iifname "estanques" ip saddr != 10.58.20.0/24 counter drop comment "motivo: origen imposible; dueño: sistemas; revisar: 2027-09-15"     # 2
+        iifname "oficina" ip saddr != 10.58.10.0/24 counter drop comment "motivo: origen imposible; dueño: sistemas; revisar: 2027-09-15"     # 3
+        iifname "estanques" ip saddr 10.58.20.11 ip daddr 10.58.30.20 tcp dport 8080 counter accept comment "motivo: C1 medir oxígeno; dueño: producción; revisar: 2027-09-15"     # 4
+        iifname "estanques" ip6 saddr 2001:db8:58:20::11 ip6 daddr 2001:db8:58:30::20 tcp dport 8080 counter accept comment "motivo: C1 medir oxígeno; dueño: producción; revisar: 2027-09-15"     # 5
+        iifname "estanques" ip saddr 10.58.20.12 ip daddr 10.58.30.25 tcp dport 9000 counter accept comment "motivo: C3 avisar que se trabó; dueño: producción; revisar: 2027-09-15"     # 6
+        iifname "oficina" ip daddr 10.58.30.20 tcp dport 8080 counter accept comment "motivo: C2 ver mediciones; dueño: administración; revisar: 2027-09-15"     # 7
+        iifname "oficina" ip6 daddr 2001:db8:58:30::20 tcp dport 8080 counter accept comment "motivo: C2 ver mediciones; dueño: administración; revisar: 2027-09-15"     # 8
     }
 }
