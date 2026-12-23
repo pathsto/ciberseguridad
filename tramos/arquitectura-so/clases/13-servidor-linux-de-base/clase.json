@@ -1,0 +1,155 @@
+{
+  "id": "arquitectura-so/13",
+  "titulo": "El servidor Linux de base: montarlo y anotar cada cambio",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Predecir qué puede hacer una cuenta con un archivo según la clase que le toca en cada carpeta del camino, y distinguir un `EACCES` de un `ENOENT`, como en las clases 9 y 11 de este tramo.",
+    "Explicar qué guarda un enlace simbólico y qué pasa al borrarlo, como en la clase 8.",
+    "Leer un código de salida y redirigir la salida de un comando a un archivo, como en la clase 11."
+  ],
+  "entender": [
+    "Qué cambia de verdad en un servidor cuando se corre un comando, y por qué una comparación sin diferencias no prueba que no haya cambiado nada.",
+    "Por qué un cambio puede estar escrito en el disco y no estar en uso, o estar en uso y no sobrevivir a un reinicio."
+  ],
+  "construir": {
+    "que": "En la máquina virtual propia, un servidor web local que publica la lista de precios de `/srv/ferreteria`, con una foto del sistema antes y después de cada cambio y un registro que dice qué había, qué se hizo, qué cambió, cómo se comprobó y cómo se deshace. Sin máquina virtual, el mismo registro a partir de listados de ejemplo.",
+    "comprobar": "Antes de cada cambio, anotá cuáles de las cinco fotos esperás que cambien. Si tu entrada de nginx dice «un paquete nuevo» y nada más, o das por hecho un cambio porque `nginx -t` salió bien, hay un error: buscá qué línea de la comparación o qué respuesta de `curl` lo contradice antes de seguir."
+  },
+  "objetivos": [
+    "Comparar el estado de un servidor antes y después de un comando, y nombrar todos los cambios que produjo.",
+    "Escribir una entrada de registro con el valor anterior, el comando, la comprobación y la forma de deshacerlo.",
+    "Elegir en qué carpeta va cada archivo de un servidor y predecir si la cuenta del servicio puede leerlo.",
+    "Distinguir si un cambio está escrito, cargado o listo para el próximo arranque, y comprobar cada estado por separado."
+  ],
+  "requiere": [
+    "arquitectura-so/12"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "ostep",
+      "grupo": "base",
+      "para_que": "En inglés. El capítulo 39: §39.1 para la jerarquía de directorios y §39.17 para cómo `mount` arma un solo árbol con varios sistemas de archivos. No dice qué va en cada carpeta."
+    },
+    {
+      "ref": "debian-handbook-servidor",
+      "grupo": "base",
+      "para_que": "En castellano y en inglés. §B.2 para el propósito de cada carpeta y §5.2 para los scripts de instalación, los archivos de configuración y la diferencia entre eliminar y purgar."
+    },
+    {
+      "ref": "nginx-documentacion",
+      "grupo": "base",
+      "para_que": "En inglés. La guía para principiantes y «Controlling nginx»: qué pasa al recargar una configuración válida y una que no lo es."
+    },
+    {
+      "ref": "nginx-debian",
+      "grupo": "base",
+      "para_que": "En inglés. El paquete que instala la práctica: de su contenido salen los archivos, el servicio, el puerto y el sitio de ejemplo de la lectura 1."
+    },
+    {
+      "ref": "paginas-man-servidor",
+      "grupo": "base",
+      "para_que": "En inglés. systemctl(1) para la diferencia entre andando y habilitado, y apt-get(8), dpkg-query(1), ss(8), find(1) y diff(1) para las cinco fotos."
+    },
+    {
+      "ref": "virtualbox-manual",
+      "grupo": "base",
+      "para_que": "En inglés. «Snapshots», para qué se guarda y qué se pierde al restaurar, y «Network Address Translation», para por qué la máquina no se alcanza desde afuera."
+    },
+    {
+      "ref": "debian-handbook-systemd",
+      "grupo": "profundizar",
+      "para_que": "En castellano y en inglés. §9.1, para después de la clase: cómo describe systemd un servicio y cómo decide qué arrancar al encender."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Instalé nginx y toqué la configuración» (10 min)",
+      "texto": "Caso ficticio. El sobrino de Marta montó un servidor web en una máquina virtual para que la ferretería vea la lista de precios desde un navegador. Escribió `sudo apt install nginx`, cambió un archivo de configuración, abrió la página, la vio bien y se fue. En el cuaderno anotó: «Instalé nginx y toqué la configuración. Anda». Una semana después la máquina se reinicia, la página no abre, y te llaman a vos. ¿Qué cosas pudo haber cambiado en la máquina ese único comando de instalación? ¿Qué te faltaría en la nota del cuaderno para poder dejar todo como antes? ¿Cómo puede ser que haya andado una semana y no después de reiniciar? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un comando, varios cambios (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué ve cada foto (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dónde va cada cosa y quién llega a leerla (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "La cuenta del servidor (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Escrito, cargado y al arrancar (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Hoy y después de reiniciar (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Montar el servidor y anotar cada cambio (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate de qué habla la prueba que da: del archivo, del proceso que está corriendo o del próximo arranque. Después fijate qué cuenta o qué paquete hace lo que se describe, y si la conclusión sale de ahí.",
+      "titulo": "La guía del registro (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

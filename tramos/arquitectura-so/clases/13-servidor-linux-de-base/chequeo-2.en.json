@@ -1,0 +1,32 @@
+{
+  "original": "946babbf04fc",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The nephew sets `root /srv/ferreteria;`. In that folder, `drwxr-x--x`, there’s a copy `.sueldos.bak`, `-rw-r--r--`. Someone requests `/.sueldos.bak` from the same machine. What does nginx answer, according to what you saw?",
+      "opciones": [
+        "404: the name starts with a dot, and a hidden file doesn’t exist for other programs",
+        "403: the folder doesn’t give the `r` to the other accounts, so `www-data` can’t use it",
+        "200, with the salaries: it can pass through the folder and the file has `r` for the others"
+      ],
+      "explicacion": "200, with the salaries inside. `www-data` gets the class of the others: `--x` on the folder, which is enough to pass, and `r--` on the file. The most likely mistake is the 403: without `r` the folder can’t be **listed**, but whoever already knows the name doesn’t need to list it. The leading dot is a custom of `ls` and of `*`, not a protection: the kernel opens it like any other. Keeping the salaries unpublished now depends on nobody ever leaving a copy with open permissions in that folder. With `root /srv/ferreteria/precios;`, on the other hand, that request looks inside `precios` and doesn’t reach the copy."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An option of a service has to be changed. A guide on the internet says to edit its file in `/usr/lib/systemd/system/`. You do it, run `sudo systemctl daemon-reload`, restart the service and check that it uses the new option. What would you write in the change log?",
+      "opciones": [
+        "That it’s done and checked: if it works after restarting, the change is already permanent",
+        "That it has to be redone in `/etc`: that file belongs to the package, and an update may overwrite it",
+        "That the file has to be copied to `/usr/local`: everything the administrator changes goes there"
+      ],
+      "explicacion": "That it has to be redone in `/etc`. `/usr` belongs to the packages: when the package is updated, it puts its own version of the file and the change is lost without asking. What’s decided on this machine goes in `/etc`. The first option confuses two time frames: that it works today doesn’t say what happens at the next update. The third gets close, but `/usr/local` is for programs installed by hand, and this machine’s configuration goes in `/etc`. `systemctl edit` makes that change in the right place."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. You request `/lista.txt` and nginx answers 403. `ls -l` shows that `lista.txt` is `-rw-r--r--`. What’s the next step?",
+      "opciones": [
+        "Look at the permissions of each folder on the path, with `namei -l`, and at the line in `error.log`",
+        "Set `lista.txt` to 666: the 403 says permissions are missing, and that way we give it all of them",
+        "Create the file again: 403 means that nginx didn’t find it where it was looking"
+      ],
+      "explicacion": "Look at the path and the error log. The file already gives the `r` to all accounts, so what stops `www-data` comes earlier: it’s missing the `x` on some folder. `namei -l` shows each component, and `error.log`, what nginx tried to open and which error it got. Changing the file to 666 doesn’t fix anything, because the file isn’t what fails, and it also lets anyone modify it. The third option mixes up the codes: if it hadn’t found it, it would be 404."
+    }
+  }
+}

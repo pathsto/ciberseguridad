@@ -1,0 +1,24 @@
+{
+  "original": "e0f302fc365b",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The diagram of a haberdashery has one external entity, one process, one data store and four flows. How many questions come out with the class table? A partner reads the number and says: “We have that many problems”. What do you answer?",
+      "respuesta_modelo": "23 come out: 2 for the entity, 6 for the process, 3 for the data store and 12 for the flows. They are questions, not problems. Some will make no sense, others repeat and others already have a control.",
+      "explicacion": "23 come out: 2 for the entity, 6 for the process, 3 for the data store and 12 for the flows. They are questions, not problems. Some will make no sense, others repeat and others already have a control. If you got 14, you counted the flows only once. The number says how much there is to look at. It does not measure how secure the shop is."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Someone calls a warehouse, says they are from the freight company and asks to have a delivery note read out. The diagram has the company (E1), the employee (E2) and the delivery notes program (P1). With the class rule, where do you note the Spoofing?",
+      "opciones": [
+        "On E1, because it is the piece being impersonated.",
+        "On E2, because it is the person who answered the phone.",
+        "On P1, because it is the program that has the delivery notes."
+      ],
+      "explicacion": "On E1, because it is the piece being impersonated. Spoofing goes on the impersonated piece. The employee receives the deception and the program keeps the data, but nobody passed themselves off as them. The note being read out is another row: Information disclosure."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An order travels from the customer to a stationery shop's program over a channel with TLS. The program saves it in a list. A colleague crosses out the flow's three questions and the list's three: “It goes over TLS”. What do you accept and what do you write back in?",
+      "respuesta_modelo": "I accept that in the flow there is a control for Tampering and for Information disclosure. I write back Denial of service in the flow, because the connection can be cut, and the list's three, because TLS does not reach there.",
+      "explicacion": "I accept that in the flow there is a control for Tampering and for Information disclosure. I write back Denial of service in the flow, because the connection can be cut, and the list's three, because TLS does not reach there. A control counts for its place. TLS ends where the arrow ends. The two flow rows that do have an answer are not crossed out either: they stay with “Yes” and their record."
+    }
+  }
+}

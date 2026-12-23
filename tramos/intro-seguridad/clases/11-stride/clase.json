@@ -1,0 +1,192 @@
+{
+  "id": "intro-seguridad/11",
+  "titulo": "Modelado de amenazas II: STRIDE",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Escribir qué podría pasar en una pieza o un flujo de un diagrama, sin darlo por ocurrido, y clasificarlo con STRIDE según lo que se pierde",
+    "Recorrer un diagrama de flujo de datos con las seis categorías y anotar cada amenaza en su lugar",
+    "Comprobar en las constancias si hay un control para cada amenaza y escribir la pregunta que falta"
+  ],
+  "saber_antes": [
+    "Leer un diagrama de flujo de datos con sus límites de confianza (clase 10), distinguir quién entró de qué tiene permitido hacer (clases 5 y 7), decir qué protege TLS (clase 6) y separar un hecho de una suposición (clases 2 y 9)."
+  ],
+  "entender": [
+    "Por qué recorrer un diagrama con seis categorías encuentra preguntas que una lista de memoria deja afuera.",
+    "Por qué un control vale solo para el hecho y el lugar que cubre, y por qué «no consta» no significa que falte."
+  ],
+  "construir": {
+    "que": "La lista de amenazas de La Hornalla: 19 filas con lugar, categoría, qué podría pasar, si consta un control y qué falta preguntar.",
+    "comprobar": "Compará tus filas con la referencia y buscá D1 en Information disclosure y en Denial of service: la misma copia de los pedidos tiene que aparecer en las dos, con preguntas distintas. Si la anotaste como un control completo, revisá qué dice C12 y qué no."
+  },
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03",
+    "intro-seguridad/04",
+    "intro-seguridad/05",
+    "intro-seguridad/06",
+    "intro-seguridad/07",
+    "intro-seguridad/08",
+    "intro-seguridad/09",
+    "intro-seguridad/10"
+  ],
+  "minutos": 315,
+  "bibliografia": [
+    {
+      "ref": "stride-microsoft",
+      "grupo": "base",
+      "para_que": "En español, con los nombres traducidos. Compará cada definición con la de la clase y buscá el ejemplo del recibo firmado, en Repudiation (la página la llama «rechazo»)."
+    },
+    {
+      "ref": "stride-elementos",
+      "grupo": "base",
+      "para_que": "En inglés, artículo de 2006. La figura 5 es la tabla que dice qué categorías preguntar en cada elemento del diagrama."
+    },
+    {
+      "ref": "stride-marco",
+      "grupo": "base",
+      "para_que": "En español. Asocia cada categoría con la propiedad que la frena y dedica una página a cada una, con ejemplos."
+    },
+    {
+      "ref": "dfd-owasp",
+      "grupo": "base",
+      "para_que": "En inglés, secciones «STRIDE», «Threat Analysis» y «Determine Countermeasures and Mitigation». De ahí sale la lista de categorías que adapta la clase. OWASP la marca como versión histórica."
+    },
+    {
+      "ref": "modelado-owasp-hoja",
+      "grupo": "base",
+      "para_que": "En inglés, sección «Threat Identification». Mirá que cada categoría se define por la propiedad que se pierde."
+    },
+    {
+      "ref": "tls-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §1. Leé qué promete TLS para el servidor y qué deja como opcional para quien se conecta."
+    },
+    {
+      "ref": "modelado-owasp-guia",
+      "grupo": "profundizar",
+      "para_que": "En español, «¿Qué puede salir mal?». Después de la clase, mirá qué otras formas de contestar esa pregunta existen además de STRIDE."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Contraseña y TLS, ya está · 7 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. La rotisería La Hornalla recibe pedidos por una página. La encargada te dice: «El personal entra con contraseña y la página usa TLS. ¿Qué más puede salir mal?». Sin buscar nada, escribí todo lo que se te ocurra, desde que la clienta manda el pedido hasta que lo recibe. Al lado de cada cosa, anotá dónde pasaría. Después agrupalas como te parezca. Conservá esta primera versión."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Tres avisos · 6 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Seis formas de salir mal · 11 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué se perdió? · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Dónde hacer cada pregunta · 9 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "El lugar de cada fila · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Una fila que se pueda revisar · 9 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que consta y lo que no · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "conteo",
+      "tipo": "practica",
+      "titulo": "El recorrido de La Hornalla · 25 min",
+      "archivo": "conteo.md",
+      "entrega": true,
+      "solucion": "conteo-solucion.md"
+    },
+    {
+      "id": "filas",
+      "tipo": "practica",
+      "titulo": "Una fila por categoría · 45 min",
+      "archivo": "filas.md",
+      "entrega": true,
+      "solucion": "filas-solucion.md"
+    },
+    {
+      "id": "recorrido",
+      "tipo": "practica",
+      "titulo": "Un rincón completo · 50 min",
+      "archivo": "recorrido.md",
+      "entrega": true,
+      "solucion": "recorrido-solucion.md"
+    },
+    {
+      "id": "preguntas",
+      "tipo": "practica",
+      "titulo": "De una duda a una amenaza · 25 min",
+      "archivo": "preguntas.md",
+      "entrega": true,
+      "solucion": "preguntas-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "Los turnos de La Volea · 40 min",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La revisión de La Resma · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu lista revisada · 25 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
