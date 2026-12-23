@@ -1,5 +1,5 @@
 ---
-original: a487c6aa339f
+original: b74eddc8cba6
 ---
 # Notices for the bakehouse
 
@@ -182,7 +182,7 @@ This is the report going around:
 
 Hand in:
 
-- a verdict on each point and with which record: **correct** if the records show it, **wrong** if any of them contradicts it, **unsupported** if none shows it or contradicts it;
+- a verdict on each point and with which record: **correct** if the records show it, **wrong** if any of them contradicts it or if they show that the measure wouldn’t have prevented what happened, **unsupported** if none shows it or contradicts it;
 - why the south bank’s total came to 14, in one sentence;
 - one change so that a restart doesn’t cause this again and another to shorten the list of who could have sent 212;
 - for the first change, a test with one notice that has to pass and another that doesn’t;
@@ -192,9 +192,8 @@ Hand in:
 
 ## Saved output for the route without Python
 
-This is real output from this lab, run by its `probar.sh` <!--O-->on macOS, with Python 3.14.3<!--P-->.
+This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3.
 
-<!--S-->
 `caso` is case, `dio` is what your program got, `esperado` is the expected value, `coincide` means they match and `NO COINCIDE`, that they don’t. `PASA` is “it passes” and `NO PASA`, “it doesn’t”.
 
 **Output A.** `primer_mac.py`, with case 2 added:
@@ -285,6 +284,5 @@ Casos para revisar: 6 de 15
 ```
 
 `bien` is “fine”, and `Tu receptor devolvió: acepta` is “Your receiver returned: accept”. `Casos para revisar: 6 de 15` is “cases to check: 6 of 15”. The table in part 5 says what each case is.
-<!--F-->
 
 > **Source:** the reading in part 2 is [Webhook Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The keys, messages and results of the two cases in part 1 are from [RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html), §§4.2 and 4.3. The functions are from the [hmac](https://docs.python.org/3/library/hmac.html) documentation, by Python. The last two are only linked. The lab and the cases are our own.

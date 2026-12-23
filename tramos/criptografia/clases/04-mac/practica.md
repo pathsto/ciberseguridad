@@ -148,7 +148,7 @@ Este es el informe que circula:
 
 Entregá:
 
-- un dictamen de cada punto y con qué constancia: **correcto** si las constancias lo muestran, **equivocado** si alguna lo contradice, **sin sustento** si ninguna lo muestra ni lo contradice;
+- un dictamen de cada punto y con qué constancia: **correcto** si las constancias lo muestran, **equivocado** si alguna lo contradice o si muestran que esa medida no habría evitado lo que pasó, **sin sustento** si ninguna lo muestra ni lo contradice;
 - por qué la suma de la orilla sur quedó en 14, en una frase;
 - un cambio para que un reinicio no vuelva a causar esto y otro para achicar la lista de quién pudo mandar el 212;
 - para el primer cambio, una prueba con un aviso que tiene que pasar y otro que no;
@@ -158,9 +158,8 @@ Entregá:
 
 ## Salidas guardadas para la vía sin Python
 
-Son salidas reales de este laboratorio, corrido por su `probar.sh` <!--O-->en macOS, con Python 3.14.3<!--P-->.
+Son salidas reales de este laboratorio, corrido por su `probar.sh` el 23 de diciembre de 2026 en Ubuntu 24.04, con Python 3.12.3.
 
-<!--S-->
 **Salidas A.** `primer_mac.py`, con el caso 2 agregado:
 
 ```text
@@ -247,6 +246,5 @@ REVISAR  el mismo 101 del principio, una hora después. Tu receptor devolvió: a
 REVISAR  un reintento del 101, una hora después, con hora nueva. Tu receptor devolvió: acepta
 Casos para revisar: 6 de 15
 ```
-<!--F-->
 
 > **Fuente:** la lectura de la parte 2 es [Webhook Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Las claves, los mensajes y los resultados de los dos casos de la parte 1 son del [RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html), §§4.2 y 4.3. Las funciones son de la documentación de [hmac](https://docs.python.org/es/3/library/hmac.html), de Python. Los dos últimos solo se enlazan. El laboratorio y los casos son propios.
