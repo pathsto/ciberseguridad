@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. `curl` le pide `/turnos` al servidor de una peluquería, sale con 0 y muestra `404 Not Found`. ¿Qué se sabe del servidor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está apagado o se está reiniciando: por eso no encontró nada",
+        "Que recibió el pedido y contestó: en esa ruta no tiene nada para dar",
+        "Que mandó la página, pero una parte se perdió en el camino"
+      ],
+      "correcta": 1,
+      "explicacion": "Recibió el pedido y contestó. Como en la clase 12 de Redes de datos, un código es una respuesta: para que llegue tuvo que andar la conexión, y del otro lado hubo un programa que leyó la ruta. Un servidor apagado no manda un 404: `curl` saldría con un error de conexión. Si se hubiera cortado el contenido, `curl` avisaría que faltan bytes. Hoy vas a ver un 404 en medio de una página que, en lo demás, anda."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Nina levanta en su notebook un servidor que escucha solo en `127.0.0.1`, puerto 8021. En el teléfono, conectado al mismo wifi, escribe `http://127.0.0.1:8021/` y no se abre nada. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el teléfono necesita el nombre de la notebook, y no su dirección",
+        "Porque el wifi tarda en enterarse de que hay un servidor nuevo",
+        "Porque ahí `127.0.0.1` es el propio teléfono, y en él no escucha nadie"
+      ],
+      "correcta": 2,
+      "explicacion": "Porque `127.0.0.1` es siempre la máquina que hace el pedido. En la notebook lleva al servidor de Nina; en el teléfono, al teléfono mismo. Tampoco andaría con la dirección de la notebook, ni con su nombre: el servidor escucha solo en `127.0.0.1` y no acepta conexiones de afuera. El wifi no anuncia servidores, así que esperar no cambia nada. Hoy vas a usar esa dirección a propósito, para que el servidor de práctica quede solo en tu máquina."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En la base de un consultorio, `turnos` numera sola cada fila nueva y no tiene otras restricciones. Alguien corre dos veces seguidas `UPDATE turnos SET estado = 'cancelado' WHERE id = 7` y dos veces `INSERT INTO turnos (paciente) VALUES ('Lía')`. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "El turno 7 cancelado y dos turnos nuevos de Lía",
+        "El turno 7 cancelado y un turno nuevo de Lía",
+        "El turno 7 como estaba al principio y dos turnos nuevos de Lía"
+      ],
+      "correcta": 0,
+      "explicacion": "El 7 cancelado y dos turnos de Lía. El `UPDATE` dice cómo tiene que quedar el dato: la segunda vez encuentra «cancelado» y lo deja igual. No alterna entre un estado y otro. El `INSERT` agrega una fila cada vez, y sin una restricción que lo impida la base no sabe que la segunda era una repetición. Es lo que se vio en Datos y bases de datos. Hoy aparece la misma diferencia en los pedidos que recibe un servidor."
+    }
+  ]
+}

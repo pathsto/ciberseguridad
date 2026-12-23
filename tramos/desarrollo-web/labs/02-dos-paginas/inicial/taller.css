@@ -1,0 +1,29 @@
+body {
+  font-family: sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  width: 640px;
+}
+
+.titulo {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+label {
+  display: block;
+}
+
+:focus {
+  outline: none;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: #1d4e89;
+  color: white;
+  cursor: pointer;
+}

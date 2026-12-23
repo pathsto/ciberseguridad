@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un sistema avisa si una cuenta falla cinco veces en la misma hora, y cuenta de 8:00 a 8:59, de 9:00 a 9:59 y así. Una cuenta falla tres veces a las 8:58 y tres veces a las 9:01. ¿Qué hace el sistema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Avisa una vez: son seis fallos en unos minutos",
+        "No avisa: queda con tres fallos en cada hora",
+        "Avisa dos veces: hubo fallos en las dos horas"
+      ],
+      "correcta": 1,
+      "explicacion": "No avisa. Seis fallos en cuatro minutos quedan partidos en dos grupos de tres, y ninguno llega a cinco. La primera opción es lo que uno querría que hiciera. Para verlo hay que hacer la cuenta como la hace el sistema: primero separar por hora, después contar. La misma ráfaga, corrida unos minutos, sí avisaría."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Con la regla del vivero (tres fallos y después un ingreso correcto, en cinco minutos, con el borde adentro), Dino falla a las 11:02:00, 11:03:30 y 11:05:10, y entra a las 11:07:00. ¿Avisa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el primer fallo está justo a cinco minutos",
+        "No: el primer fallo quedó afuera por un segundo",
+        "No: del último fallo al ingreso no llegó a cinco"
+      ],
+      "correcta": 0,
+      "explicacion": "Avisa. De 11:02:00 a 11:07:00 hay 300 segundos exactos, y se decidió que el borde entra. La segunda opción sería cierta si hubiera fallado a las 11:01:59. La tercera mira el fallo equivocado: el plazo se mide hasta el más viejo de los tres que hacen falta. Con un caso justo en el borde se nota si la regla quedó escrita o si cada uno la imaginó a su manera."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Con la misma regla, Olga entra bien a las 15:01:00 y después falla a las 15:02, 15:03 y 15:04. No vuelve a entrar. ¿Qué contesta la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Avisa: hay tres fallos y uno correcto en cuatro minutos",
+        "Avisa a las 15:04, cuando se junta el tercer fallo",
+        "No avisa: antes de su ingreso no hay ningún fallo"
+      ],
+      "correcta": 2,
+      "explicacion": "No avisa. La regla se para en el ingreso de las 15:01:00, mira para atrás y no encuentra nada. La primera opción cuenta los ingredientes y se olvida del orden: es el error que comete quien agrupa por hora. Que no avise no quiere decir que tres fallos no importen. Quiere decir que esta regla pregunta por otra cosa."
+    }
+  ]
+}

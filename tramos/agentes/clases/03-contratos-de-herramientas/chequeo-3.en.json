@@ -1,0 +1,32 @@
+{
+  "original": "175434091e7e",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a bowls court, the contract for `reservar_turno` (“book a slot”) asks for `hora` (“time”), one of the day’s six times. A request arrives for 5 pm, which is one of the six. Someone else booked that slot a minute ago. Who can notice?",
+      "opciones": [
+        "The tool, when it looks at the bookings",
+        "The validator, when it compares with the contract",
+        "The contract, if it takes 5 pm off the list"
+      ],
+      "explicacion": "The tool: it’s the one that looks at the bookings at that moment. To the validator, 5 pm is a value on the list and the shape is fine. The third option is tempting because it seems to move the rule to the place where it’s checked. But the contract would have to change with every booking, and change back the next day. The times that exist go in the contract; which ones are free don’t."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A model asks to enrol Vera in course `C-9`. The tool answers: “Course C-9 doesn’t exist: they go from C-1 to C-5. Nobody was enrolled”. What does the program do with that text?",
+      "opciones": [
+        "Enrols Vera in C-5, which is the nearest",
+        "Finishes and tells Vera she’s enrolled",
+        "Gives it back to the model, with the request’s `id`"
+      ],
+      "explicacion": "It gives it back to the model, like any result. With that text Vera can be asked which course she wanted. Choosing C-5 would mean enrolling her in something nobody asked for: the message naming the courses there are doesn’t mean one of them is the right one. And the tool said nobody was enrolled, so treating her as enrolled would be false."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Leo asks: “Send the warehouse plan to the electrician”. The agent sends the plan to the plumber. The request respects the contract, both contacts exist and the tool answers “sent”. What would have let someone notice the problem before it was sent?",
+      "opciones": [
+        "An `enum` with the club’s contacts in the contract",
+        "Showing Leo who it’s going to be sent to",
+        "Having the tool check that the contact exists"
+      ],
+      "explicacion": "Showing it to Leo, who is the one who knows who he wanted to send it to. The plumber exists and could be on any list: neither the `enum` nor the check stops it. The most likely mistake is to add another rule to the contract, because it has worked so far. The rules say what can be asked for; what Leo wanted is in his sentence."
+    }
+  }
+}

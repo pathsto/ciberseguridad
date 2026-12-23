@@ -1,0 +1,28 @@
+{
+  "original": "3e5ceafba76e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A law firm has a log of its printer: time, account and number of pages. They ask which document `sofia` printed on Thursday. The log is complete for that day. What do you answer?",
+      "opciones": [
+        "It can be answered: there are lines from `sofia` that day",
+        "It cannot be answered: no field holds the document",
+        "Partly: we don’t know yet whether everything arrived"
+      ],
+      "explicacion": "It cannot be answered. The log is complete and has the account, but no field says which document it was. The most common mistake is to see lines from `sofia` and consider the question answered: those lines answer another one, how many pages were printed. More hours or more machines don’t fix it. What gets recorded has to change."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A hotel has 20 locks that record openings. You group the week’s log by lock and get 19 rows, all with openings. What do you do with the missing one?",
+      "opciones": [
+        "You write it down with zero openings in the week",
+        "You take it off the list, because it’s no longer in use",
+        "You write it down as no data and find out if it sends logs"
+      ],
+      "explicacion": "No data, until you find out. It may not have been opened, may be broken or may never have sent anything, and that count can’t tell those apart. Giving it a zero states the first with no proof. Taking it off the list is worse: after that nobody will miss it again."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A cold room’s log was turned on on Thursday. They ask you whether the door was ever left open between Monday and Friday. There’s an open-door alarm on Friday. Write the answer in one or two sentences.",
+      "respuesta_modelo": "Partly. There is a log since Thursday, and it shows an alarm on Friday. From Monday to Wednesday there is no data, so it’s not known whether it was left open on those days.",
+      "explicacion": "It’s fine if you said which part is answered and which isn’t. “Only once in the week” is the typical mistake: it adds in three days that nobody recorded. Saying only “it cannot be answered” loses something too, because there is evidence from Friday."
+    }
+  }
+}

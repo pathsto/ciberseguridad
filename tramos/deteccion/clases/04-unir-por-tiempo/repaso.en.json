@@ -1,0 +1,32 @@
+{
+  "original": "b4f373c229ff",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A table keeps a door’s rejections for a week. Someone groups with `strftime('%H', momento)` (`momento` is the time) and gets “09: 21 rejections”. What does that 21 count?",
+      "opciones": [
+        "The rejections from 9 to 10 on the day with the most rejections",
+        "The rejections from 9 to 10 on all the days together",
+        "The rejections at 9 o’clock sharp, without the minutes"
+      ],
+      "explicacion": "Those of all the days together. `%H` leaves only the hour and drops the date, as you saw in class 5 of Data and databases. If you want to know which morning was the odd one, you have to group by `'%Y-%m-%d %H'`. The common mistake is reading “09” as a moment. Today you’re going to group by hour again, and the date has to be there."
+    },
+    "rep-2": {
+      "enunciado": "The `repite` column is `NULL` in almost every row and in a few it holds an `id`. You want to count the ones that don’t have it. What does `SELECT COUNT(*) FROM eventos WHERE repite = NULL` give?",
+      "opciones": [
+        "The number of rows with no `repite`",
+        "An error, because a value is missing",
+        "Zero, with no warning at all"
+      ],
+      "explicacion": "It gives zero. Comparing something with `NULL` gives neither true nor false: it gives `NULL`, and `WHERE` lets through only what’s true. It’s what you saw in class 3 of Data and databases, and you write it `repite IS NULL`. The first option is what was meant to be asked. The dangerous part is that the query runs all the same, and a zero looks like an answer."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At 10:00, the account `turno` failed from `10.6.0.8`. This afternoon that address belongs to Ema’s laptop. What do you need in order to say which machine the attempt came from?",
+      "opciones": [
+        "To know which machine had `10.6.0.8` at 10:00",
+        "To ask Ema whether they used the account `turno` at 10:00",
+        "To look for other failures from `10.6.0.8` in the afternoon"
+      ],
+      "explicacion": "The lease of that address at that time. As in class 9 of Network security and monitoring, an address belongs to whoever had it **then**, and by the afternoon it may have changed hands. Asking Ema already assumes it was their machine. The afternoon failures are about another moment. The same thing happens with account names: today you’re going to join by identity, and each name is valid between two dates."
+    }
+  }
+}

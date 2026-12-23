@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En la tabla de un gimnasio hay cinco ingresos fallidos de la cuenta `recepcion`. Uno tiene `repite` con el `id` de otro de los cinco. ¿Cuántos intentos fallidos hubo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuatro: la línea repetida es una copia y no cuenta",
+        "Cinco: hay cinco líneas, y cada línea es un intento",
+        "Cuatro o cinco: con la tabla no se puede decidir"
+      ],
+      "correcta": 2,
+      "explicacion": "Cuatro o cinco. `repite` dice que dos líneas son iguales, no por qué. Pudo ser un reenvío o un segundo intento en el mismo segundo. Las otras dos opciones eligen una de las dos historias sin un dato que la sostenga. El rango es la respuesta. Lo achicaría otra fuente que haya visto los mismos intentos, o saber si ese equipo reenvió un lote."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Después de un cambio en el lector, una carga termina sin errores: 300 líneas, 0 eventos y 300 rechazados. El programa atrapa cualquier excepción con `except Exception` y anota siempre el motivo «línea mal formada». Ayer, el mismo archivo daba 296 eventos. ¿Qué es lo más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el cambio tenga un error, y el `except` lo esconda",
+        "Que las 300 líneas hayan llegado cortadas desde el equipo",
+        "Que la carga ande bien, porque 0 más 300 da 300"
+      ],
+      "correcta": 0,
+      "explicacion": "Un error en el lector. Es el mismo archivo que ayer se leía y lo que cambió fue el programa. `except Exception` trata igual una línea cortada y un nombre de variable mal escrito. Atrapando solo la excepción propia, el programa se habría cortado y mostrado la línea del error. La tercera opción muestra el límite de esa cuenta: dice que no se perdió ninguna línea, no que se hayan entendido."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "La carga pasa las tres cuentas: líneas iguales a eventos más rechazados, nada nuevo al correrla otra vez y diez eventos que llevan a su línea. ¿Cuál de estos errores puede seguir ahí?",
+      "tipo": "opcion",
+      "opciones": [
+        "El archivo tenía una línea en blanco y no se guardó en ningún lado",
+        "La columna `hora` guarda la hora de llegada",
+        "Cada carga vuelve a guardar las líneas que ya estaban"
+      ],
+      "correcta": 1,
+      "explicacion": "La hora equivocada. El evento existe, está una sola vez y su `original` es el correcto: las tres cuentas dan. Para encontrarlo hay que comparar columnas con una línea que ya interpretaste a mano. La primera opción hace que la primera cuenta no dé, porque la línea en blanco también es una línea. La tercera la descubre la segunda cuenta."
+    }
+  ]
+}

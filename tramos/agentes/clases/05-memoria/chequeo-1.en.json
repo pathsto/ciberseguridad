@@ -1,0 +1,32 @@
+{
+  "original": "d7e522797007",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An agent puts together a ten-step order for a plant nursery. After the sixth, the power goes out. On returning, where should the program get which step to carry on with?",
+      "opciones": [
+        "From what the model answers if asked where it was",
+        "From what the program itself recorded at the end of each step",
+        "From nowhere: it should start again from the first"
+      ],
+      "explicacion": "From what the program recorded. The model only sees what it is sent: if it doesn't receive the steps done, its answer is a well-written guess. That's the most likely mistake, because on the screen it looked as if the model was keeping count. Starting over repeats six steps, and one of them may have bought something or notified someone."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A restaurant's agent is taking a booking for Olga. Which of these things is a note and not part of the state of the job?",
+      "opciones": [
+        "Olga prefers a table far from the door, on other occasions too",
+        "A table for four was looked for and the answer was “table 9”",
+        "Booking table 9 was requested and the answer was “booked”"
+      ],
+      "explicacion": "Olga's preference. It's useful for other bookings, and without it this one can be resumed all the same. The other two are steps done, with their result: if they're lost, the program doesn't know whether table 9 is already taken. The most common confusion is calling everything memory; the test is to ask what breaks if it's lost."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A program keeps the steps done in a Python list and doesn't save them anywhere. It has been running without problems for three weeks. Which test shows what it lacks?",
+      "opciones": [
+        "Running it twenty more times, from beginning to end",
+        "Asking the model to summarize the steps at the end",
+        "Closing it between two steps and opening it again"
+      ],
+      "explicacion": "Closing it between two steps. The list lives while the program runs, so no complete run puts it to the test, whether it's twenty or a thousand. The model's summary comes from that same list, while it's still there. If it was never stopped, three weeks without problems say nothing about stopping."
+    }
+  }
+}

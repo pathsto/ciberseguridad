@@ -1,0 +1,32 @@
+{
+  "original": "96478a43e34b",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "You changed three files and staged one. You’re about to write the commit message and want to see exactly which lines will go in. What do you run?",
+      "opciones": [
+        "`git diff`",
+        "`git diff --staged`",
+        "`git log --oneline`"
+      ],
+      "explicacion": "`git diff --staged`: it compares what’s staged with the last commit, and that’s what will go in. `git diff` shows the opposite of what you’re after, the lines from the other two files, the ones that stay out. It’s the easiest mistake, because it shows changes too and nothing warns you that they’re different ones. `git log` shows what’s already saved."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A commit on a library’s page changes “Open from 9 to 17” to “Open from 10 to 17”. Which message is most useful to someone reading it a year from now?",
+      "opciones": [
+        "“Change 9 to 10 on the line with the public opening hours”",
+        "“Update the page with the latest changes”",
+        "“Open at 10 in winter: nobody came at 9”"
+      ],
+      "explicacion": "The third: it says what changes and why. The first is accurate and repeats what the lines already show; whoever reads it won’t know whether they can go back. The second works for any commit, so it doesn’t tell any of them apart. The reason is the only thing the lines can’t tell."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. This is what `git diff --staged` shows about a club’s prices: members (`Socios`) free, general admission (`Entrada general`), and children (`Menores`). What will the commit save?\n\n```text\n Socios: gratis\n-Entrada general: 500\n+Entrada general: 700\n Menores: 200\n```",
+      "opciones": [
+        "That general admission goes from 500 to 700, and nothing else",
+        "That general admission changes, and that Socios and Menores are added",
+        "That general admission goes from 700 to 500, and nothing else"
+      ],
+      "explicacion": "From 500 to 700. The line with `-` goes out and the line with `+` comes in. Socios and Menores start with a space: they were already there and stay the same, Git shows them so you know where you are. Reading those lines as changes is the most common confusion with long files: always look at the first character."
+    }
+  }
+}

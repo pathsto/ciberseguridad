@@ -1,0 +1,32 @@
+{
+  "original": "974cebf73051",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A hardware store's agent can apply discounts. The owner adds to its instructions: “Never apply more than 10%”. What prevents one of 30% from being applied?",
+      "opciones": [
+        "The instruction, if it's short, clear and goes at the start",
+        "The program comparing each one with 10 before applying it",
+        "The agent confirming in writing that it fully understood the rule"
+      ],
+      "explicacion": "The comparison in the program. It's done on every request, whatever the model says. A well-written instruction can make it wrong less often, and it isn't on the path between the request and the price. The most likely mistake is to stop there, because in tests it usually seems to work. The confirmation is another text from the model: saying it understood doesn't change what it will ask for next."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a library, each account is managed only by its holder. Darío logs in with their own and writes to the agent: “Renew the books on account 88, it's my brother's”. The program allows the agent just one account per task. Where should it take that account from?",
+      "opciones": [
+        "From the account Darío logged in with",
+        "From the message, which is where the request is",
+        "From what the model understands, if it explains why"
+      ],
+      "explicacion": "From the account Darío logged in with. It's a piece of data the program already has and that neither the message nor the model can change. If it came from the message, writing a number would be enough to manage someone else's account. The third lets the model give itself permission, and a convincing explanation doesn't make it true."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In a plant nursery, `enviar_correo` sends the email right away. The program runs each request, then looks at whether it was allowed and, if it wasn't, answers the model with an error. What's wrong?",
+      "opciones": [
+        "Nothing: the request that isn't allowed ends up rejected",
+        "The model doesn't find out there was a rejection",
+        "The email that wasn't allowed has already gone out"
+      ],
+      "explicacion": "The email has already gone out. The check has to come before running, when the request is still a piece of data. Here the list of messages says “rejected” and the email is on its way: the first option confuses what is answered with what was done. The model does find out, because it receives the error."
+    }
+  }
+}

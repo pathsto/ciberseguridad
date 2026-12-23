@@ -1,0 +1,28 @@
+{
+  "original": "2813fb59d11a",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A museum planted 45 test accesses to a storeroom, on different days and through different doors, and the rule raised an alert on all 45. Which sentence holds?",
+      "opciones": [
+        "No access like those gets past the rule",
+        "Of accesses like those, about 7% get past it",
+        "Of accesses like those, up to about 7% could get past it"
+      ],
+      "explicacion": "“Up to about 7% could get past it”: 3 ÷ 45 = 0.067. The first sentence takes “I saw no failure” for “there are no failures”. The second turns the ceiling into an estimate: what you saw is 0%, and 7% is as far as you can’t rule out. The three look very alike and only one says what was measured."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A rule raised 60 alerts in a month. They reviewed them all and 45 were for a problem, each a different one. Nothing else was looked at. What was the sensitivity?",
+      "opciones": [
+        "75%: 45 out of 60",
+        "100%: every alert was reviewed",
+        "It isn’t known: how many problems there were is missing"
+      ],
+      "explicacion": "It isn’t known. 45 out of 60 is the precision, and it’s exact because they were all reviewed. For the sensitivity you have to divide by the problems there were, and the ones that raised no alert aren’t on the list. Reviewing 100% of the alerts says nothing about what was left out. It would take another source or cases planted on purpose."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A report says: “The rule is 100% effective”. What was done was to plant 30 test changes, all from the administration computer, on different days, and it raised an alert on all 30. Rewrite the sentence.",
+      "respuesta_modelo": "“We planted 30 test changes from the administration computer, on different days, and the rule raised an alert on all 30. Of changes like those, up to about 10% could get away. We didn’t measure other computers or what share of the everyday alerts is true.”",
+      "explicacion": "Check that your sentence has the five things: what was measured, over how many cases, where they came from, the ceiling and what wasn’t measured. “Effective” doesn’t say which number you divide by, and that’s why everyone understands what they like. If you put 9.5% instead of 10%, that’s fine too."
+    }
+  }
+}

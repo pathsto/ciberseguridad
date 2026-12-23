@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Volvé a la línea del taller de bicicletas: llegó a las `2026-11-12T01:31:02Z`, dice `2026-11-11 22:31:00` y `resultado=vencido`. La ficha dice `-0300` y no nombra `vencido`. ¿Cómo quedan `hora` y `resultado`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`2026-11-11T22:31:00Z` y `fallo`",
+        "`2026-11-12T01:31:00Z` y `desconocido`",
+        "`2026-11-12T01:31:02Z` y `desconocido`"
+      ],
+      "correcta": 1,
+      "explicacion": "Se suman tres horas a las 22:31:00: la 01:31:00 del día siguiente, en UTC. `vencido` no está en la ficha: `desconocido`. La primera opción le pone la `Z` a una hora local sin convertirla, y queda corrida tres horas; además decide qué quiere decir `vencido`. La tercera usa la hora de llegada, dos segundos posterior. Hoy la diferencia es chica, pero en un lote atrasado puede ser de horas. Y `origen` queda en NULL, porque la línea no trae `desde`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un programa junta los envíos de varios correos en una tabla. Conoce dos resultados: `entregado` y `devuelto`. Un día llega un envío con fecha, destino y resultado `en custodia`, que nadie explicó. ¿Qué conviene guardar?",
+      "tipo": "opcion",
+      "opciones": [
+        "El envío como entregado, porque no dice que lo hayan devuelto",
+        "Nada: se deja afuera el envío hasta saber qué quiere decir",
+        "El envío con resultado desconocido, y la frase del correo al lado"
+      ],
+      "correcta": 2,
+      "explicacion": "El envío, con resultado desconocido y la frase original. Así no se inventa cómo terminó y no se pierde lo que sí se sabe: que existió, cuándo y adónde iba. La primera opción es el error más común: toma como bueno todo lo que no reconoce. La segunda es prudente con el resultado, pero esconde el envío entero: quien lo busque va a creer que nunca salió. Dejar afuera toda la línea se reserva para cuando no se la puede leer o no se sabe su hora."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una línea dice `2026-11-10T09:12:00`, sin zona, y la ficha de esa fuente tampoco la dice. La línea llegó a las `12:12:01Z`. Esa fuente a veces manda en el momento y a veces en lotes, horas después. ¿Qué hacés con la línea ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "La rechazo con el motivo, y averiguo la zona para la ficha",
+        "La convierto con `-03:00`, que es lo que muestra la llegada",
+        "La guardo con la hora de llegada en la columna `hora`"
+      ],
+      "correcta": 0,
+      "explicacion": "Se rechaza, con el motivo, y se averigua. La llegada es una buena pista: si la línea salió en el momento, la zona es `-03:00`. Pero esta fuente también manda en lotes, y entonces podría ser otra. La pista sirve para saber qué preguntar, no para guardarla como un dato. La tercera opción mezcla las dos horas: quien lea la tabla va a creer que el hecho fue a las 12:12:01. Con la zona en la ficha, se carga de nuevo y la línea entra."
+    }
+  ]
+}

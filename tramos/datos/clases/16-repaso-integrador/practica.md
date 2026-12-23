@@ -51,7 +51,7 @@ En Windows sin Bash, `py sombreros.py preparar` reemplaza a `bash preparar.sh`, 
 
 `preparar.sh` muestra cuántas piezas contó Renata a mano y deja en `trabajo/` la base, `sombrereria.db`, y una copia sin tocar, `original.db`.
 
-1. **Línea de base.** Este programa hace siete cosas de todos los días en una copia en memoria: la base no cambia. Escribí qué esperás de cada una y corrélo:
+1. **Línea de base.** Este programa hace siete cosas de todos los días en una copia en memoria: la base no cambia. Escribí qué esperás de cada una y correlo:
 
    ```sh
    python3 sombreros.py usar
@@ -66,7 +66,7 @@ En Windows sin Bash, `py sombreros.py preparar` reemplaza a `bash preparar.sh`, 
    ```
 
 3. Por cada consulta que devuelva algo, decidí si **eso** rompe la regla. Puede haber filas que se parecen a una falla y están bien.
-4. Por cada consulta que no devuelva nada, mostrá que podría: hacé una copia, `cp trabajo/sombrereria.db trabajo/prueba.db`, rompé la regla ahí y corréla de nuevo.
+4. Por cada consulta que no devuelva nada, mostrá que podría: hacé una copia, `cp trabajo/sombrereria.db trabajo/prueba.db`, rompé la regla ahí y correla de nuevo.
 5. Escribí un diagnóstico por falla: qué regla se rompe, en qué filas, qué cambio faltó o sobró, qué lo muestra y qué no se puede saber. Usá el recuento de Renata.
 6. Completá los cuatro primeros campos de `trabajo/dictamen.txt` y corré `bash check.sh`. Mirá solo esos cuatro. Lo demás todavía no está: es normal que diga `MAL` o `falta`.
 
@@ -90,9 +90,9 @@ En Windows sin Bash, `py sombreros.py preparar` reemplaza a `bash preparar.sh`, 
    python3 sombreros.py correr trabajo/prueba.db trabajo/reparar.sql
    ```
 
-   Si todo salió como esperabas, corrélo en `trabajo/sombrereria.db`, **una sola vez**. Un cambio que resta, si se repite, resta dos veces. Si te equivocaste, `cp trabajo/original.db trabajo/sombrereria.db` y empezá de nuevo.
+   Si todo salió como esperabas, correlo en `trabajo/sombrereria.db`, **una sola vez**. Un cambio que resta, si se repite, resta dos veces. Si te equivocaste, `cp trabajo/original.db trabajo/sombrereria.db` y empezá de nuevo.
 5. Corré otra vez `python3 sombreros.py usar` y comparalo con la línea de base. ¿Qué renglón tenía que cambiar? ¿Cambió alguno más?
-6. Escribí qué esperás de `bash check.sh` y corrélo. Tienen que quedar solo los cuatro últimos campos del dictamen.
+6. Escribí qué esperás de `bash check.sh` y correlo. Tienen que quedar solo los cuatro últimos campos del dictamen.
 7. Dos pruebas más, en copias nuevas de `original.db`. ¿Qué contesta la base si ponés la regla **antes** de borrar el encargo que sobra? ¿Y si borrás el otro de los dos?
 8. Las piezas que quedan se podrían calcular restando las salidas a las compradas. ¿Alguna de las fallas de hoy no podría existir si la columna `quedan` no estuviera? ¿Qué otra falla dejaría de ser posible y qué se perdería?
 
@@ -132,7 +132,7 @@ Esto es lo que necesita cada uno. Nadie más recibe permisos:
    ```
 
    Compará `\dp` con tu tabla, renglón por renglón, también la columna *Column privileges*. Hay **un** permiso de más.
-3. Escribí qué intento lo prueba y qué código esperás. Corrélo con `bash intentar.sh <rol> "<instrucción>"`, que entra con ese rol y deshace el cambio. Hacé la misma prueba con otro rol que no lo tenga.
+3. Escribí qué intento lo prueba y qué código esperás. Correlo con `bash intentar.sh <rol> "<instrucción>"`, que entra con ese rol y deshace el cambio. Hacé la misma prueba con otro rol que no lo tenga.
 4. **Línea de base.** `python3 sombreros.py usar postgres` hace dieciséis tareas, cada una con el rol que la necesita, y las deshace. ¿Qué código esperás en todas? Guardá la salida.
 5. Escribí la reparación en `trabajo/permisos.sql` y corré las dos como `duenio`:
 
@@ -141,7 +141,7 @@ Esto es lo que necesita cada uno. Nadie más recibe permisos:
    psql -X -v ON_ERROR_STOP=1 -U duenio -f trabajo/permisos.sql
    ```
 
-   `reparar.sql` es el mismo archivo de la parte 3. Si falla una línea, `psql` corta y no queda nada: corregila y corrélo de nuevo.
+   `reparar.sql` es el mismo archivo de la parte 3. Si falla una línea, `psql` corta y no queda nada: corregila y correlo de nuevo.
 6. Repetí el intento del punto 3 y las dieciséis tareas. ¿Qué cambió y qué no?
 7. Completá los tres campos del permiso en `dictamen.txt` (el permiso va con su nombre, como `SELECT`, no con la letra de `\dp`). Volvé a tu tabla de la parte 1 y poné en cada renglón **cumple**, **no cumple** o **desde acá no se ve**, con la salida que lo muestra.
 8. Alguien dice: «El permiso de más explica la operación que quedó a medias». Contestale con lo que sabés.
@@ -186,7 +186,7 @@ Todas las noches un programa deja `copia.sql`. La de `trabajo/copia.sql` se hizo
         <(psql -X -At -d ensayo2 -c "SELECT * FROM salidas ORDER BY 1") && echo iguales
    ```
 
-7. Completá el último campo del dictamen. Escribí qué esperás de los dos y corrélos:
+7. Completá el último campo del dictamen. Escribí qué esperás de los dos y correlos:
 
    ```sh
    bash check.sh

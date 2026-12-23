@@ -1,0 +1,151 @@
+{
+  "id": "agentes/02",
+  "titulo": "El ciclo: el modelo pide, el programa hace",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con listas, diccionarios, `for` e `if`, como en Resolución de problemas y programación. `**` y las funciones guardadas en un diccionario se explican acá.",
+    "Saber que a un modelo de lenguaje le llega un texto en cada pedido y que puede escribir algo falso con seguridad, como en Cómo funcionan los modelos de IA. El repaso lo recuerda.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. De SQL alcanza con saber que una tabla tiene filas."
+  ],
+  "entender": [
+    "Qué hace el modelo y qué hace el programa que lo rodea en cada paso de una tarea.",
+    "Qué recibe el modelo en cada vuelta y por qué hay que mandarle la lista completa.",
+    "Por qué una respuesta que dice «ya lo hice» no prueba que se haya hecho, y dónde se mira."
+  ],
+  "construir": {
+    "que": "El bucle de un agente en Python: llama a un fake model, que es una función con respuestas ya escritas, ejecuta las herramientas que pide y guarda la lista de mensajes. Corre en tu computadora, sin clave ni internet.",
+    "comprobar": "Escribí antes los seis mensajes de una tarea de tres vueltas y compará. Después corré el guion que dice «Ya creé la tarea» sin pedirla y mirá la base con otro programa: tiene que haber cero tareas. Si solo leés la respuesta final, una versión que no ejecuta nada parece terminada."
+  },
+  "objetivos": [
+    "Señalar quién escribe, quién ejecuta y quién corta en cada paso del ciclo de un agente.",
+    "Completar en Python el bucle que llama al modelo, ejecuta los pedidos y guarda los mensajes.",
+    "Predecir la lista de mensajes de una tarea de tres vueltas y compararla con la corrida.",
+    "Comprobar en la base si se hizo lo que una respuesta final dice que se hizo."
+  ],
+  "requiere": [],
+  "minutos": 276,
+  "bibliografia": [
+    {
+      "ref": "hf-ciclo-es",
+      "grupo": "base",
+      "para_que": "En castellano. Es la primera lectura de la práctica: los componentes, el ciclo y el ejemplo del clima."
+    },
+    {
+      "ref": "hf-ciclo-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma página."
+    },
+    {
+      "ref": "react",
+      "grupo": "base",
+      "para_que": "En inglés. El §2 es la segunda lectura de la práctica: qué contiene el contexto y por qué pensar no cambia nada afuera. El modelo principal que usa es de 2022."
+    },
+    {
+      "ref": "hf-herramientas-es",
+      "grupo": "base",
+      "para_que": "En castellano. «¿Cómo funcionan las herramientas?» explica que el modelo escribe el pedido y el código de la aplicación lo ejecuta."
+    },
+    {
+      "ref": "hf-herramientas-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma página."
+    },
+    {
+      "ref": "anthropic-agentes",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «Agents» muestra el mismo bucle en sistemas más grandes y pide comprobar cada paso con lo que devuelve el entorno."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. En un salón de barrio, Delia usa un asistente hecho con un modelo de lenguaje. Le escribe: «Anotá que el sábado hacen falta 60 sillas». A los pocos segundos lee: «Listo, ya lo anoté». La lista de compras está en una planilla que el asistente puede cambiar. Entre el pedido de Delia y ese «Listo», ¿qué pasos tuvieron que ocurrir para que la planilla cambiara? Escribilos en orden y, al lado de cada uno, quién lo hizo: Delia, el modelo, un programa u otra cosa. ¿Podría haber salido el mismo «Listo» sin que la planilla cambiara? Si te parece que sí, contá cómo. Por último, ¿qué mirarías antes de salir a comprar? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Listo, ya lo anoté (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Quién hace cada cosa (7 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Del pedido al hecho (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "La lista de mensajes (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué recibe el modelo (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Decir no es hacer (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Dónde mirar (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/02-el-ciclo",
+      "verifica": "labs/02-el-ciclo/check.sh",
+      "titulo": "El programa que hace lo que el modelo pide (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate en qué línea del programa pasa eso y qué mira esa línea. Después buscá el guion que daría otra cosa.",
+      "titulo": "Las notas para quien mantenga el agente (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

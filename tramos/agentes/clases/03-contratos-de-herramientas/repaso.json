@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Dos programas anotan ensayos en la misma tabla de un coro. Uno revisa que la duración sea positiva; al otro nadie le puso esa revisión, y apareció un ensayo de menos veinte minutos. Mañana puede sumarse un tercer programa. ¿Dónde conviene poner la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "En un instructivo para quien programe el próximo",
+        "En la definición de la tabla",
+        "En el segundo programa, que es el que falló"
+      ],
+      "correcta": 1,
+      "explicacion": "En la tabla, con una restricción como `CHECK`, de la clase 8 de Datos y bases de datos. Se comprueba en cada escritura, venga de donde venga. El error más probable es arreglar el segundo programa: tapa el caso de hoy y deja abierto el del tercero. Un instructivo informa y no frena a nadie. Hoy la misma diferencia aparece entre lo que se le explica a un modelo y lo que un programa comprueba."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. A un modelo de lenguaje, sin ninguna otra conexión, le piden que reserve una mesa en un club. Contesta: «Listo, la mesa 4 quedó reservada para las 20». ¿Qué se sabe con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo escribió esa frase",
+        "Que la mesa 4 estaba libre a esa hora",
+        "Que la reserva existe, aunque puede tener otro horario"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que escribió esa frase. Un modelo de lenguaje devuelve texto, y puede escribir algo falso con seguridad, como viste en Cómo funcionan los modelos de IA. Sin conexión con las reservas no pudo reservar nada. Las otras dos respuestas dan por cierta una parte de la frase porque suena concreta. Para que algo cambie, un programa tiene que hacerlo; hoy vas a ver cómo le pide el modelo y qué se comprueba antes."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa anota cuántas entradas compra cada persona con `INSERT INTO ventas (persona, cantidad) VALUES (?, ?)`, y le pasa los valores aparte. Alguien escribe `-3` en la cantidad. La tabla no tiene restricciones. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Da un error: los `?` rechazan los valores peligrosos",
+        "Se guarda como texto, para que no cambie la consulta",
+        "Se guarda: los `?` no revisan si el valor tiene sentido"
+      ],
+      "correcta": 2,
+      "explicacion": "Se guarda -3. Los `?`, de la clase 12 de Datos y bases de datos, hacen que el valor viaje aparte y no se lea como parte de la consulta. Eso no dice si el valor sirve. El error más probable es el primero, que les pide a los parámetros un trabajo que no hacen. Son dos cuidados distintos, y hacen falta los dos. El de hoy es revisar que lo que llega sea lo que se acordó."
+    }
+  ]
+}

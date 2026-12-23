@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una guardería de botes tiene 12 botes en una tabla. En 4, `dueno` es `'club'`; en 6, es una persona; en 2 no se anotó y es `NULL`. ¿Cuántas filas trae `SELECT * FROM botes WHERE dueno <> 'club';`?",
+      "tipo": "opcion",
+      "opciones": [
+        "8",
+        "6",
+        "2"
+      ],
+      "correcta": 1,
+      "explicacion": "Seis: solo los botes que tienen anotada a una persona. En los dos sin dueño, comparar con `NULL` da desconocido, y `WHERE` descarta la fila, como en la clase 3 de Datos y bases de datos. El error más común es contar 8, porque en castellano un dueño que falta «no es el club». Hoy ese hueco va a aparecer adentro de una regla."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un club de ajedrez, cuatro personas usan la cuenta `salon`. El registro dice que a las 18:20 `salon` corrió `sudo -i` con éxito, que abre una sesión de administración. ¿Qué queda probado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que con la cuenta `salon` se obtuvieron permisos de administración",
+        "Que una de las cuatro personas cambió la configuración del equipo",
+        "Que alguien ajeno al club usó la cuenta"
+      ],
+      "correcta": 0,
+      "explicacion": "Que con esa cuenta se obtuvieron esos permisos. Como en las clases 1 y 5 de Seguridad de sistemas, `sudo` anota la cuenta, y una cuenta compartida no dice qué persona fue. Tampoco dice qué se hizo después: abrir la sesión no es cambiar algo. La tercera opción es posible, y nada de ese renglón la muestra."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una tabla tiene un pedido, el 40, y otra tiene sus dos pagos. Alguien quiere la lista de pedidos que tienen algún pago y une las dos tablas con `JOIN`. ¿Cuántas veces sale el pedido 40?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una",
+        "Dos",
+        "Ninguna"
+      ],
+      "correcta": 1,
+      "explicacion": "Dos: una fila por cada pago que encuentra, como en la clase 4 de Datos y bases de datos. No es un error de `JOIN`; es lo que hace. Quien contesta «una» está pensando en la pregunta, no en la consulta. Hoy va a importar, porque un aviso repetido hace perder tiempo a quien lo atiende."
+    }
+  ]
+}

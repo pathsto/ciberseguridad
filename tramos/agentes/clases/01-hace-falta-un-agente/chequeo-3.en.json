@@ -1,0 +1,32 @@
+{
+  "original": "c48ad5f00576",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a sound archive, each tape that arrives goes through six steps: look up its record, measure its length, choose the box, print the label, record it and leave a note for the technician. The order never changes. What suits it?",
+      "opciones": [
+        "An agent: there are six steps and it uses several tools",
+        "One call to a model for each step",
+        "A program with the six steps written down"
+      ],
+      "explicacion": "A program. There are several steps and several tools, and no step depends on something that isn’t known in advance. The most likely mistake is the first one, because “several steps” often appears in the description of an agent. What you have to look at is whether someone can write the path down. One call per step adds six places to go wrong, with nothing there to interpret."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A model has to answer what maintenance each piano in a school is due. Everything needed is in the piano’s record, written by tuners in their own words, and the request always gives the piano’s number. What is the simplest thing that is enough?",
+      "opciones": [
+        "Add that piano’s record to the prompt and call once",
+        "An agent that decides which records to look up and in what order",
+        "Call once with just the request, without the record"
+      ],
+      "explicacion": "Look up the record, add it and call once. What to look up is known in advance: always the record with that number. The most likely mistake is the second one: there’s a lookup, and it seems someone has to decide on it. That would be needed if one record sent you to another that can’t be foreseen. Without the record, the model would have to make things up."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A botanical garden has a written rule: seeds more than twenty years old are burned. The program knows the age of each packet. Sometimes a date was entered wrong, and for some seeds there are no others in the world. Which part would you give the program?",
+      "opciones": [
+        "All of it: the rule is clear and the age is a fixed fact",
+        "Making the list, for a person to review and decide",
+        "None: let an agent find out whether each date is right"
+      ],
+      "explicacion": "Making the list. Comparing ages is for a program, and if the list comes out wrong it gets corrected. Burning can’t be undone, and the case says there are dates entered wrong. The most likely mistake is the first one: the rule **is** clear, and that’s why it’s hard to notice that the problem is in what happens afterwards. An agent could help check dates, but burning would still have no way back."
+    }
+  }
+}

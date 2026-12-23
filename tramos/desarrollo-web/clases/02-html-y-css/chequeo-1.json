@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En la página de un club de remo, el título de cada sección es texto común, agrandado y en negrita. Se ve muy bien. Alguien propone marcar en el código que esos textos son títulos, sin cambiar cómo se ven. ¿Qué se gana?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: si la página se ve igual, se usa igual",
+        "Que las letras salgan del mismo tamaño en cualquier pantalla",
+        "Que un programa encuentre los títulos y salte entre ellos"
+      ],
+      "correcta": 2,
+      "explicacion": "Que un programa los encuentre. Quien ve la página deduce que un texto grande es un título. Un lector de pantalla no lo deduce: necesita que el código lo diga, y con eso puede ir de título en título. La primera opción es el error más común, porque quien la escribió la mira con sus ojos y no nota la diferencia. La segunda confunde qué es con cómo se ve: el tamaño lo decide la hoja de estilos y puede cambiar en cada pantalla."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En la página de una radio, «Ver la programación» lleva a otra página. Quien la diseñó quiere que parezca un botón verde y grande. ¿Con qué elemento se escribe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con `<a href=\"...\">`, y el aspecto de botón se le da con CSS",
+        "Con `<button>`, porque lo que se busca es que sea un botón",
+        "Con `<div>`, que no trae aspecto propio y es más fácil de pintar"
+      ],
+      "correcta": 0,
+      "explicacion": "Con `<a>`. Lleva a otra página, y eso es un enlace; que parezca un botón es aspecto y va en CSS. La segunda opción elige por la apariencia: un `<button>` es para hacer algo en la página, como enviar un formulario, y solo no lleva a ningún lado. El `<div>` se deja pintar, pero no dice qué es, y con el teclado no se llega a él. La pregunta que decide es qué hace, no qué parece."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un coro publica sus ensayos en una `<table>` con tres columnas: Día, Empieza y Termina. Los tres nombres están escritos como `<td>`, en negrita. Quien usa un lector de pantalla llega a una celda que dice «19:30». ¿Qué le falta saber al programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "En qué fila de la tabla está esa celda",
+        "Que ese dato es de la columna «Empieza»",
+        "Qué texto hay adentro de esa celda"
+      ],
+      "correcta": 1,
+      "explicacion": "De qué columna es. Para el programa, «Empieza» es una celda más, con letra gruesa: nada dice que encabece a las de abajo. Con `<th scope=\"col\">` sí lo dice, y puede leer «Empieza, 19:30». La fila y el texto los tiene, porque `<table>`, `<tr>` y `<td>` están bien usados. El error más común es dar por hecho que la negrita alcanza: alcanza para quien mira."
+    }
+  ]
+}
