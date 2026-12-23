@@ -1,0 +1,72 @@
+{
+  "original": "d376d65cfbfd",
+  "titulo": "What each role can do, and in which fields",
+  "objetivos": [
+    "Write a matrix of roles and routes from a workshop’s rules, without looking at the code.",
+    "Check each cell of the matrix with a request, both those that must get through and those that must not.",
+    "Bring the decision together in a common check that denies any route without a rule.",
+    "Limit by role which fields of a form are saved, with a list of allowed ones.",
+    "Explain why a role that was taken away has to stop counting on the next request, and test it."
+  ],
+  "saber_antes": [
+    "Read an HTTP request and response: method, path, body, cookies and status code, as in class 12 of Data networks.",
+    "Read and complete a short Python program, with functions, dictionaries, `if` and `for`, as in Problem solving and programming and in class 12 of Data and databases.",
+    "Tell authentication from authorization and say what least privilege is, as in classes 5 and 14 of Introduction to security. The review recalls them.",
+    "Open a terminal, move between folders and run a program. Flask, routes and tests are explained here, and so is the difference between permission over a function and over an item of data."
+  ],
+  "entender": [
+    "Why hiding a button does not close a route, and why fixing one route does not close the next one.",
+    "What the difference is between permission over a function, over an item of data and over a field.",
+    "Why a test that copies the application’s rules does not find a mistake in those rules."
+  ],
+  "construir": {
+    "que": "A common check that denies any route without a rule, a list of editable fields per role and a permission matrix tested cell by cell.",
+    "comprobar": "Run the tests before touching the application: only the cells the copy leaves open have to fail. After the fix they all pass, including those that say yes. The case that uncovers badly done work is a new route without a rule: if any account opens it, your check lets through what nobody wrote down."
+  },
+  "bibliografia": {
+    "autorizacion-owasp": {
+      "para_que": "“Deny by Default” and “Validate the Permissions on Every Request” are the reading for part 1: what to do with what nobody foresaw and where it is checked."
+    },
+    "asignacion-owasp": {
+      "para_que": "“Solutions”, also in part 1: why a list of allowed fields and not one of forbidden fields."
+    },
+    "autorizacion-owasp-es": {
+      "para_que": "In Spanish. A short list to go over your fix: deny by default, check each request and a single component to decide."
+    },
+    "acceso-top10": {
+      "para_que": "“Description” brings together the common forms of this flaw; scenario 3 is the one about a control that lives in the page."
+    },
+    "asvs-owasp": {
+      "para_que": "V8.1 to V8.3: permissions by function, by item and by field, and a change of permission counting right away."
+    },
+    "flask-pruebas": {
+      "para_que": "“Accessing and Modifying the Session”: how a test leaves a session open without going through sign-in. It uses pytest; here we use unittest."
+    },
+    "flask-before-request": {
+      "para_que": "`before_request` and `request.endpoint`, the two pieces of the common check."
+    },
+    "subtest-python": {
+      "para_que": "`subTest`: so that one failing cell does not hide the others."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The club’s cancellation and the fee (8 min)",
+      "texto": "Fictional case. A neighbourhood club has an application with three kinds of accounts: member, instructor and administration. The menu shows “Cancel a membership” only to administration. One Friday a member turns up cancelled, and the log says an instructor’s account did it. The same day, another member shows a fee of 0; the form where they correct their phone number does not show the fee. How could each thing have happened? Where would you put the check in each case? Next month someone is going to add a new page: how would you make sure it is not left open if they forget to think about it? Finally, what would you test to know that your fix works and that everyone can still do their part? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": { "titulo": "What you already bring (6 min)" },
+    "lectura": { "titulo": "Hiding a button does not close a route (9 min)" },
+    "chequeo-1": { "titulo": "The function and the item (6 min)" },
+    "lectura-2": { "titulo": "A single place, and whatever is missing is denied (10 min)" },
+    "chequeo-2": { "titulo": "What nobody wrote down (6 min)" },
+    "lectura-3": { "titulo": "Permission goes down to the field (9 min)" },
+    "chequeo-3": { "titulo": "Which fields, and who (6 min)" },
+    "practica": { "titulo": "The whole matrix, cell by cell (175 min)" },
+    "error": {
+      "titulo": "The notes of whoever closed the routes (17 min)",
+      "pista": "For each note, ask yourself who makes the decision and with what data: the screen, the session, the table of rules or the database. If it is about a test, ask yourself what else it is compared with."
+    },
+    "final": { "titulo": "New cases (23 min)" },
+    "entrega": { "titulo": "Your revised decision (15 min)" }
+  }
+}

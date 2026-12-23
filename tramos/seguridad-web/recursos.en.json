@@ -1,5 +1,5 @@
 {
-  "original": "a6afae5bfd39",
+  "original": "3aa17abc183c",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -96,6 +96,10 @@
     "subtest-python": {
       "titulo": "unittest: Distinguishing test iterations using subtests",
       "por_que": "Classes 4 and 16. Read: that section. With subTest, one failing row does not hide the others. Link only."
+    },
+    "flask-before-request": {
+      "titulo": "API: before_request and request.endpoint (Flask)",
+      "por_que": "Class 4. Read: before_request, request.endpoint and request.url_rule. It says that a function registered this way runs before each request and can stop it, and how to know which route matched. Link only."
     },
     "inyeccion-owasp": {
       "titulo": "Injection Prevention Cheat Sheet",
