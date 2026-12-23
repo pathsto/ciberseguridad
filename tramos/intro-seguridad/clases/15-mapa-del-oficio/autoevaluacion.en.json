@@ -1,0 +1,43 @@
+{
+  "original": "95cf6b8a18c2",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An institute advertises the job “Secure cloud architect”. The tasks are: writing the exercises for a security course, teaching it twice a year and grading the assignments. Which NICE and ECSF roles does it resemble, and what would make you change your answer?",
+      "respuesta_modelo": "In NICE, Cybersecurity Instruction: it prepares and delivers training. In ECSF, Cybersecurity Educator. Not the architecture ones, even though the job has that name: no task is designing a system. I would change it if the tasks included, for example, defining how the institute's platform is built and protected.",
+      "explicacion": "In NICE, Cybersecurity Instruction: it prepares and delivers training. In ECSF, Cybersecurity Educator. Not the architecture ones, even though the job has that name: no task is designing a system. I would change it if the tasks included, for example, defining how the institute's platform is built and protected. NICE also has a role for writing the content, Cybersecurity Curriculum Development, which was not on your sheet; if you said a role was missing for that part, even better. The most common mistake is to go to Cybersecurity Architecture because of the name."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A winery needs an independent review of how accounts are closed. Three people know how to do it. Who do you ask?",
+      "opciones": [
+        "Mora, who administers the accounts and knows each case.",
+        "Ulises, who administers the network and never handled accounts.",
+        "Pía, who wrote the account-closing program last month."
+      ],
+      "explicacion": "Ulises, who administers the network and never handled accounts. Ulises works in systems, but did not do what is being reviewed. Mora and Pía would be assessing their own work. Both can answer questions during the review. The most common mistake is to choose whoever knows the subject best: knowing it helps to explain, not to be independent."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Two people review the model of a chess club. One says the row “an outsider opens the clock cabinet” already has a control, because there is a key. The other says it does not, because there may be copies. There is no record of who has keys. How does the row stand?",
+      "opciones": [
+        "Open, with a question: who has a key to the cabinet.",
+        "With a control, until someone finds a copy of the key.",
+        "Without a control, because there may always be a copy nobody knows about."
+      ],
+      "explicacion": "Open, with a question: who has a key to the cabinet. Both reviews are missing the same information. The second option takes what is not known as good news; the third, as bad news. With the list of keys, the row is settled. Meanwhile, the model says what is known."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a publisher's model, F4 takes the manuscripts to an outside proofreader. Row 9 says: “Someone reads a manuscript before it is published. Yes, there is a control: the proofreader is trustworthy”. Nothing else is on record about that delivery. You receive this observation: “Very naive, the bit about the proofreader”. Rewrite it so that it can be used.",
+      "respuesta_modelo": "Row 9, F4. It says “Yes” because the proofreader is trustworthy. No record says how the manuscript is sent or who else sees it, so the row looks settled and nobody will ask. Must fix: change it to “Not on record” and ask how it travels and where the proofreader keeps it.",
+      "explicacion": "Row 9, F4. It says “Yes” because the proofreader is trustworthy. No record says how the manuscript is sent or who else sees it, so the row looks settled and nobody will ask. Must fix: change it to “Not on record” and ask how it travels and where the proofreader keeps it. The place, the fact, the reason and what you ask for cannot be missing. If you wrote that the proofreader may leak the text, you accused someone without a record: the problem is the row, not the person. And “naive” talks about whoever wrote it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A tree has this root: “Change a course's grades without permission”, OR. Branch 1, use the teacher's account: cut, because it was tested that without the teacher's physical key it does not open. Branch 2, ask the office for the change by phone: there is no record of what they answer. The report concludes: “Root cut. First, buy spare keys”. Write the observation you would send.",
+      "respuesta_modelo": "Root. It says “cut”, but branch 2 is “Not on record”. In an OR, the root is cut only if all of them are. It changes what goes first: the spare keys do not touch branch 2. Must fix: root as “Not on record”, and first ask the office what they do if someone asks for a change by phone.",
+      "explicacion": "Root. It says “cut”, but branch 2 is “Not on record”. In an OR, the root is cut only if all of them are. It changes what goes first: the spare keys do not touch branch 2. Must fix: root as “Not on record”, and first ask the office what they do if someone asks for a change by phone. If you stopped at the keys, you argued with the purchase and not with the reasoning behind it. It is not “Possible” either: for that you would need to know that the office accepts those requests."
+    },
+    "final-6": {
+      "enunciado": "You keep your map from this class and open it again a year from now. On ENISA's page you find that ECSF 2.0 has been published. Is your map wrong now? What do you do before showing it?",
+      "respuesta_modelo": "It is not wrong: it describes the 2022 version, and that is why I noted the date. Before showing it I look for the profile in the new version, compare the tasks I used and change the ones that changed. What I did in the classes is the same; which task it resembles may change. I also check the NICE version.",
+      "explicacion": "It is not wrong: it describes the 2022 version, and that is why I noted the date. Before showing it I look for the profile in the new version, compare the tasks I used and change the ones that changed. What I did in the classes is the same; which task it resembles may change. I also check the NICE version. There are two possible mistakes: throwing it all away, or changing only the date without comparing again."
+    }
+  }
+}
