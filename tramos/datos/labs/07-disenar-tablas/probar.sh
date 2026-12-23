@@ -105,6 +105,20 @@ if grep -q '555-' comparacion; then falla "EXCEPT no tenía que mostrar filas: $
 grep -qE '12 +24' comparacion || falla "la cuenta tenía que dar 12 y 24: $(cat comparacion)"
 rechaza club 'la clave de socios tiene columnas de más' 's/socio    INTEGER PRIMARY KEY/socio INTEGER/; s/^  telefono TEXT NOT NULL$/  telefono TEXT NOT NULL, PRIMARY KEY (socio, nombre)/'
 rechaza club 'sitios no tiene PRIMARY KEY' 's/sitio TEXT NOT NULL PRIMARY KEY/sitio TEXT/'
+# La misma unión floja, con la recorrida tomada de tareas: aparecen filas falsas.
+# Son 12 si cambia solo la columna y 4 si recorridas también se une por tareas.
+floja='s/tareas.recorrida = traen.recorrida AND //; s/^SELECT traen.recorrida/SELECT tareas.recorrida/'
+for caso in "12|$floja" "4|$floja; s/recorridas.recorrida = traen.recorrida/recorridas.recorrida = tareas.recorrida/"; do
+    sed "${caso#*|}" club-bien.sql > trabajo/partir-club.sql
+    base falsas.db club.sql
+    sqlite3 -bail falsas.db '.read trabajo/partir-club.sql'
+    igual "$(sqlite3 falsas.db 'SELECT count(*) FROM unida;')" 24
+    igual "$(sqlite3 falsas.db 'SELECT count(*) FROM (SELECT * FROM unida EXCEPT SELECT * FROM planilla);')" "${caso%%|*}"
+    igual "$(sqlite3 falsas.db "SELECT count(*) > 0 FROM unida WHERE recorrida = 'R2' AND socio = 12 AND trae = 'trípode';")" 1
+done
+# Con otro tipo de columna, la misma fila falta y sobra.
+rechaza club 'Faltan 12 y sobran 12' '/^CREATE TABLE traen/s/socio INTEGER/socio TEXT/'
+rechaza ventas 'Faltan 8 y sobran 8' 's/precio INTEGER/precio TEXT/'
 rechaza ventas 'Faltan 3 y sobran 0' 's/^LEFT JOIN/JOIN/'
 rechaza ventas 'socios tiene una fila que la planilla no dice' 's/, nombre TEXT NOT NULL/, nombre TEXT/; s/ WHERE socio IS NOT NULL//'
 rechaza ventas 'no comandos con punto' '1s/^/.headers on\n/'

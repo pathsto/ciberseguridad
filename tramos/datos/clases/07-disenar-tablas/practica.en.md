@@ -29,7 +29,7 @@ The last command creates `trabajo/` (work), with two files to complete. An SQLit
 ## 1. The three forms in the source (20 min)
 
 1. In [Database Design, chapter 12](https://eng.libretexts.org/Bookshelves/Computer_Science/Databases_and_Data_Structures/Database_Design_2e_(Watt)/01%3A_Chapters/1.12%3A_Normalization), follow the `Student_Grade_Report` example from “First Normal Form” to the end of “Third Normal Form.” PK is the primary key; a *repeating group* is the list inside a row. At each step, write down which columns leave, for which table and with which key.
-2. The chapter says that a table is in second normal form “if, and only if, the PK comprises a single attribute.” That’s two statements together. In the same example, look for a table that contradicts one of the two, and say which one holds.
+2. Under “Second Normal Form,” the chapter explains what is required when the key has several columns. But its glossary, under “Key Terms and Abbreviations,” defines second normal form like this: “the relation must be in 1NF and the PK comprises a single attribute.” In the example, look for a table that is in second normal form and doesn’t meet that definition. Which part of the definition shouldn’t be there, and what should it ask for instead?
 3. Choose one of the three problems the chapter names in first normal form and write a made-up row that shows it.
 
 If the page doesn’t open, do step 1 with the radio station from reading 2 and write down that steps 2 and 3 were left unchecked.
@@ -70,7 +70,7 @@ Without a computer:
 
 **To pick up later:** save the list of arrows and your design. Don’t open part 4 yet.
 
-## 3. Three problems with specific rows (30 min)
+## 3. Three problems with specific rows (25 min)
 
 `club.sql` loads the same spreadsheet in first normal form, into a table called `planilla` (spreadsheet). Use a test database, so you can break it safely:
 
@@ -108,9 +108,9 @@ The second command opens the console. Type `.headers on` and `.mode column` ther
 
 **To pick up later:** save the three outputs with the row that shows each problem.
 
-## 4. Split, join and compare (50 min)
+## 4. Split, join and compare (55 min)
 
-1. Open `trabajo/partir-club.sql` with your editor. Its comments are in Spanish: they say that the first table is solved, that the others and the join are yours, and that you should keep the names of the spreadsheet’s columns. The table `socios` (members) is already done: use it as a model. Write the others following your design, each with its `PRIMARY KEY` and its `INSERT ... SELECT DISTINCT`. A two-column key is written at the end, like this: `PRIMARY KEY (recorrida, socio)`.
+1. Open `trabajo/partir-club.sql` with your editor. Its comments are in Spanish: they say that the first table is solved, that the others and the join are yours, and that you should keep the names of the spreadsheet’s columns. The table `socios` (members) is already done: use it as a model. Keep the type of each column too: `INTEGER` for `socio`, `precio` and `cantidad`, and `TEXT` for the rest. If you change the type, the same row can appear under both `Faltan` and `Sobran`: to SQLite, the number 12 and the text “12” are different. Write the others following your design, each with its `PRIMARY KEY` and its `INSERT ... SELECT DISTINCT`. A two-column key is written at the end, like this: `PRIMARY KEY (recorrida, socio)`.
 2. At the end, write the join. `CREATE VIEW unida AS` followed by a `SELECT` saves the query under that name, and you can then use it as if it were a table. It has to give the nine columns and come from your tables, not from `planilla`.
 3. Predict how many rows each table will have and how many `unida` (joined) will give. Build a new database and run your file:
 
@@ -127,7 +127,7 @@ The second command opens the console. Type `.headers on` and `.mode column` ther
    SELECT count(*) FROM traen JOIN tareas ON tareas.socio = traen.socio;
    ```
 
-   Predict the number. If that join were in `unida`, would anything appear under `Sobran`? Look at what each extra row contains before answering.
+   Predict the number. If that join were in `unida`, with the walk always taken from `traen`, in the column and in the other joins, would anything appear under `Sobran`? Look at what each extra row contains before answering.
 5. **The three problems, again.** In the same database, change Loma’s contact to Bruno, enter the site Molino with Tito and delete R4 from the tables where it appears. Before each one, write how many rows you’re going to touch. After each one, show with a query that the problem from part 3 is gone.
 6. Run `bash check.sh`. It does three checks, in a separate database in memory: it joins your tables and compares them with the spreadsheet; it repeats the same with another 30 made-up spreadsheets that follow the club’s rules; and it looks for any fact that is still repeated. Predict which one can fail even if the first is fine.
 

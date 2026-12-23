@@ -5,7 +5,7 @@ Las salidas se obtuvieron con SQLite 3.51.0. En otra versión pueden cambiar los
 ## 1. Las tres formas en la fuente
 
 1. Primera forma: se separa el grupo de cursos. Quedan `Student(StudentNo, StudentName, Major)` y `StudentCourse`, con clave `StudentNo, CourseNo`. Segunda: los datos del curso dependen solo de `CourseNo`, así que se van a `CourseInstructor`, y en `CourseGrade` queda la nota. Tercera: el nombre y la oficina de quien enseña dependen de `InstructorNo`, que no es la clave. Se van a `Instructor`, y `Course` se queda con `InstructorNo`.
-2. `CourseGrade(StudentNo, CourseNo, Grade)` tiene una clave de dos columnas y el capítulo la deja igual hasta la tercera forma. La nota depende de las dos. Se sostiene el «si»: con una clave de una sola columna, nada puede depender de una parte. El «solo si» no: una clave de dos columnas también puede cumplir. El glosario del capítulo repite la misma frase. Una fuente buena puede tener una frase mal, y se nota al probarla con su propio ejemplo.
+2. `CourseGrade(StudentNo, CourseNo, Grade)` tiene una clave de dos columnas y está en segunda forma normal: la nota depende de las dos. La definición del glosario la dejaría afuera. Lo que está de más es pedir una clave de una sola columna. Lo que hay que pedir es que ninguna columna que no es clave dependa de solo una parte de la clave, como explica el mismo capítulo en «Second Normal Form». Con una clave de una sola columna no hay partes que revisar; con una de varias, hay que mirar. Una fuente buena puede tener una definición mal resumida, y se nota al probarla con su propio ejemplo.
 3. Hay muchas filas posibles. Por ejemplo, un curso nuevo sin estudiantes: `StudentCourse` no lo acepta, porque `StudentNo` es parte de la clave.
 
 ## 2. La planilla del club, en papel
@@ -119,7 +119,7 @@ Sobran (están en unida y no en planilla):
 Fin de la comparación.
 ```
 
-**La unión floja** da 24. Cada socio está en dos recorridas, así que cada cosa que trae encuentra sus dos tareas. En «Sobran» no aparecería nada: como hoy cada socio repite su tarea, las filas de más son copias exactas de otras que ya están, y `EXCEPT` no muestra repetidas. Lo delata la cuenta, 12 contra 24.
+**La unión floja** da 24. Cada socio está en dos recorridas, así que cada cosa que trae encuentra sus dos tareas. En «Sobran» no aparecería nada: como hoy cada socio repite su tarea, las filas de más son copias exactas de otras que ya están, y `EXCEPT` no muestra repetidas. Lo delata la cuenta, 12 contra 24. Eso vale si la recorrida sale siempre de `traen`. Si sale de `tareas`, en «Sobran» aparecen filas falsas: por ejemplo, la 12 con el trípode en la R2. Son cuatro si también unís `recorridas` por `tareas`, y doce si cambiás solo la columna, porque además la fecha queda de otra recorrida.
 
 **Los tres problemas:**
 

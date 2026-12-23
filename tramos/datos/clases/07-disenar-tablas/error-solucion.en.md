@@ -24,5 +24,5 @@ It gives 24, and it should have been 12. With `ON tareas.recorrida = traen.recor
 - **1 and 6** are about the contact and both are correct. 1 says where it goes and 6, what you gain: deleting walks doesn’t touch `sitios`.
 - **3** looks like 8. Both have a key with several columns whose values repeat, and in neither is anything superfluous. A composite key isn’t a defect.
 - **5** is correct and you check it with the data: 12 and 33 are both called Nadia. Two rows are enough to rule out a key.
-- **7** is correct and it’s the flip side of 4. If that loose join were in `unida`, both queries would come out empty and only the count, 12 against 24, would show the problem.
+- **7** is correct and it’s the flip side of 4. If that loose join were in `unida`, with the walk always taken from `traen`, both queries would come out empty and only the count, 12 against 24, would show the problem.
 - **9** is correct and makes good use of what 2 misuses: today’s data aren’t enough, and the rule decides.

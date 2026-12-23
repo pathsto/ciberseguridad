@@ -26,7 +26,7 @@ La última orden crea `trabajo/`, con dos archivos para completar. Una base de S
 ## 1. Las tres formas en la fuente (20 min)
 
 1. En [Database Design, capítulo 12](https://eng.libretexts.org/Bookshelves/Computer_Science/Databases_and_Data_Structures/Database_Design_2e_(Watt)/01%3A_Chapters/1.12%3A_Normalization), en inglés, seguí el ejemplo de `Student_Grade_Report` desde «First Normal Form» hasta el final de «Third Normal Form». *Primary key* (PK) es la clave primaria; *repeating group*, la lista adentro de una fila. Anotá, en cada paso, qué columnas se van, a qué tabla y con qué clave.
-2. El capítulo dice que una tabla está en segunda forma normal «if, and only if, the PK comprises a single attribute»: si, y solo si, la clave es una sola columna. Son dos afirmaciones juntas. Buscá en el mismo ejemplo una tabla que contradiga una de las dos y decí cuál se sostiene.
+2. En «Second Normal Form», el capítulo explica qué se pide cuando la clave tiene varias columnas. Pero su glosario, en «Key Terms and Abbreviations», define la segunda forma normal así: «the relation must be in 1NF and the PK comprises a single attribute», es decir, la tabla está en 1FN y la clave es una sola columna. Buscá en el ejemplo una tabla que esté en segunda forma normal y no cumpla esa definición. ¿Qué parte de la definición está de más, y qué habría que pedir en su lugar?
 3. Elegí uno de los tres problemas que el capítulo nombra en la primera forma normal y escribí una fila inventada que lo muestre.
 
 Si la página no abre, hacé el punto 1 con la radio de la lectura 2 y anotá que los puntos 2 y 3 quedaron sin contrastar.
@@ -65,7 +65,7 @@ Sin computadora:
 
 **Para retomar:** guardá la lista de flechas y tu diseño. Todavía no abras la parte 4.
 
-## 3. Tres problemas con filas concretas (30 min)
+## 3. Tres problemas con filas concretas (25 min)
 
 `club.sql` carga la misma planilla en la primera forma normal, en una tabla llamada `planilla`. Usá una base de prueba, para romperla sin problema:
 
@@ -103,9 +103,9 @@ La segunda orden abre la consola. Escribí ahí `.headers on` y `.mode column`, 
 
 **Para retomar:** guardá las tres salidas con la fila que muestra cada problema.
 
-## 4. Partir, unir y comparar (50 min)
+## 4. Partir, unir y comparar (55 min)
 
-1. Abrí `trabajo/partir-club.sql` con tu editor. La tabla `socios` ya está hecha: usala de modelo. Escribí las demás según tu diseño, cada una con su `PRIMARY KEY` y su `INSERT ... SELECT DISTINCT`. Conservá los nombres de las columnas. Una clave de dos columnas se escribe al final, así: `PRIMARY KEY (recorrida, socio)`.
+1. Abrí `trabajo/partir-club.sql` con tu editor. La tabla `socios` ya está hecha: usala de modelo. Escribí las demás según tu diseño, cada una con su `PRIMARY KEY` y su `INSERT ... SELECT DISTINCT`. Conservá los nombres de las columnas y su tipo: `INTEGER` para `socio`, `precio` y `cantidad`, y `TEXT` para las demás. Si cambiás el tipo, la misma fila puede salir en «Faltan» y en «Sobran»: para SQLite, el número 12 y el texto «12» son distintos. Una clave de dos columnas se escribe al final, así: `PRIMARY KEY (recorrida, socio)`.
 2. Al final, escribí la unión. `CREATE VIEW unida AS` seguido de un `SELECT` guarda la consulta con ese nombre, y después se la usa como si fuera una tabla. Tiene que dar las nueve columnas y salir de tus tablas, no de `planilla`.
 3. Predecí cuántas filas va a tener cada tabla y cuántas va a dar `unida`. Armá una base nueva y corré tu archivo:
 
@@ -122,7 +122,7 @@ La segunda orden abre la consola. Escribí ahí `.headers on` y `.mode column`, 
    SELECT count(*) FROM traen JOIN tareas ON tareas.socio = traen.socio;
    ```
 
-   Predecí el número. Si esa unión estuviera en `unida`, ¿aparecería algo en «Sobran»? Mirá qué trae cada fila de más antes de contestar.
+   Predecí el número. Si esa unión estuviera en `unida`, con la recorrida tomada siempre de `traen`, en la columna y en las demás uniones, ¿aparecería algo en «Sobran»? Mirá qué trae cada fila de más antes de contestar.
 5. **Los tres problemas, otra vez.** En la misma base, cambiá el contacto de Loma a Bruno, cargá el sitio Molino con Tito y borrá la R4 de las tablas donde aparece. Antes de cada uno, escribí cuántas filas vas a tocar. Después de cada uno, mostrá con una consulta que el problema de la parte 3 ya no está.
 6. Corré `bash check.sh`. Hace tres controles, en una base aparte y en memoria: une tus tablas y las compara con la planilla; repite lo mismo con otras 30 planillas inventadas que cumplen las reglas del club, y revisa si algún dato quedó repetido. Predecí cuál te puede fallar aunque el primero dé bien.
 

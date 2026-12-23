@@ -8,7 +8,7 @@ The outputs were obtained with SQLite 3.51.0. In another version the spacing, th
 ## 1. The three forms in the source
 
 1. First form: the group of courses is separated. That leaves `Student(StudentNo, StudentName, Major)` and `StudentCourse`, with key `StudentNo, CourseNo`. Second: the course’s data depend only on `CourseNo`, so they go to `CourseInstructor`, and the grade stays in `CourseGrade`. Third: the instructor’s name and office depend on `InstructorNo`, which isn’t the key. They go to `Instructor`, and `Course` keeps `InstructorNo`.
-2. `CourseGrade(StudentNo, CourseNo, Grade)` has a two-column key and the chapter leaves it as it is all the way to third form. The grade depends on both. The “if” holds: with a single-column key, nothing can depend on a part. The “only if” doesn’t: a two-column key can also comply. The chapter’s glossary repeats the same statement. A good source can have a wrong sentence, and you notice when you test it against its own example.
+2. `CourseGrade(StudentNo, CourseNo, Grade)` has a two-column key and is in second normal form: the grade depends on both. The glossary’s definition would leave it out. What shouldn’t be there is asking for a single-column key. What it should ask for is that no column outside the key depend on only a part of the key, as the same chapter explains under “Second Normal Form.” With a single-column key there are no parts to check; with a key of several columns, you have to look. A good source can have a badly summarized definition, and you notice when you test it against its own example.
 3. There are many possible rows. For example, a new course with no students: `StudentCourse` doesn’t accept it, because `StudentNo` is part of the key.
 
 ## 2. The club’s spreadsheet, on paper
@@ -122,7 +122,7 @@ Sobran (están en unida y no en planilla):
 Fin de la comparación.
 ```
 
-**The loose join** gives 24. Each member is in two walks, so each thing they bring finds both their tasks. Nothing would appear under `Sobran`: since today each member repeats their task, the extra rows are exact copies of others that are already there, and `EXCEPT` doesn’t show repeated ones. What gives it away is the count, 12 against 24.
+**The loose join** gives 24. Each member is in two walks, so each thing they bring finds both their tasks. Nothing would appear under `Sobran`: since today each member repeats their task, the extra rows are exact copies of others that are already there, and `EXCEPT` doesn’t show repeated ones. What gives it away is the count, 12 against 24. That holds if the walk always comes from `traen`. If it comes from `tareas`, false rows appear under `Sobran`: for example, 12 with the tripod in R2. There are four if you also join `recorridas` through `tareas`, and twelve if you change only the column, because the date is then also from another walk.
 
 **The three problems:**
 

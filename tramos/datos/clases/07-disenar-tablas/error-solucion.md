@@ -21,5 +21,5 @@ Da 24, y tenían que ser 12. Con `ON tareas.recorrida = traen.recorrida AND tare
 - **1 y 6** hablan del contacto y las dos son correctas. La 1 dice dónde va y la 6, qué se gana: borrar recorridas no toca `sitios`.
 - **3** se parece a la 8. En las dos hay una clave de varias columnas con valores que se repiten, y en ninguna sobra nada. Una clave compuesta no es un defecto.
 - **5** es correcta y se comprueba con los datos: la 12 y la 33 se llaman Nadia. Dos filas alcanzan para descartar una clave.
-- **7** es correcta y es la contracara de la 4. Si esa unión floja estuviera en `unida`, las dos consultas saldrían vacías y solo la cuenta, 12 contra 24, mostraría el problema.
+- **7** es correcta y es la contracara de la 4. Si esa unión floja estuviera en `unida`, con la recorrida tomada siempre de `traen`, las dos consultas saldrían vacías y solo la cuenta, 12 contra 24, mostraría el problema.
 - **9** es correcta y usa bien lo que la 2 usa mal: los datos de hoy no alcanzan y decide la regla.
