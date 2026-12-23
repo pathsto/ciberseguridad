@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El registro de turnos de un consultorio dice: `usuario=agente-turnos accion=cambio objeto=\"turno 14\"`. Otro registro, el del agente, dice que a esa hora trabajaba a pedido de Mora. Estás normalizando la línea del **primero**. ¿Qué va en `en_nombre_de`?",
+      "tipo": "opcion",
+      "opciones": [
+        "NULL: esta línea no dice a pedido de quién",
+        "Mora: el otro registro lo dice para esa hora",
+        "`agente-turnos`: es la cuenta que hizo el cambio"
+      ],
+      "correcta": 0,
+      "explicacion": "NULL. Cada evento guarda lo que dice **su** línea. Que Mora lo haya pedido es muy probable, y se puede mostrar después uniendo los dos registros. Si lo escribís acá, el registro de turnos parece decir algo que nunca dijo, y nadie puede revisar esa unión. La tercera opción repite el `actor`: quién lo hizo y a pedido de quién son dos preguntas."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Un archivo tiene dos líneas idénticas, la 40 y la 41. ¿Qué `id` permite volver siempre a la línea exacta de la que salió cada evento?",
+      "tipo": "opcion",
+      "opciones": [
+        "La hora, el equipo y el usuario, juntos en un solo texto",
+        "Un número que la base pone en orden, a medida que carga",
+        "El nombre del archivo y el número de línea"
+      ],
+      "correcta": 2,
+      "explicacion": "Archivo y número de línea: `registro.log:40` y `registro.log:41` son distintos aunque el texto sea igual. La primera opción les da el mismo `id` a las dos, y una se pierde. La segunda las distingue, pero no dice dónde mirar; además, si corrés la carga otra vez, les pone números nuevos y entran de nuevo. El límite del `id` elegido es que el archivo no se reemplace por otro con el mismo nombre."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Para ahorrar espacio, alguien propone borrar los archivos de origen y la columna `original`: «ya está todo en las otras columnas». ¿Qué se pierde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada importante, si las cuentas de la carga dieron bien",
+        "Poder revisar lo que se interpretó y armar la tabla de nuevo",
+        "El `id`, porque la base lo calcula a partir de `original`"
+      ],
+      "correcta": 1,
+      "explicacion": "Se pierde la vuelta atrás. Las columnas son una lectura de la línea. Si el programa entendió mal un resultado, sin el original no hay con qué notarlo ni con qué corregirlo. Que las cuentas den dice cuántas líneas entraron, no si se leyeron bien. El `id` no sale del texto: sale del archivo y del número de línea."
+    }
+  ]
+}

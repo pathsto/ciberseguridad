@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa en Python carga tres archivos en una base de SQLite, todo dentro de un solo `with con`. Los dos primeros entran bien. En el tercero sale una excepción que nadie atrapa. ¿Qué queda en la base?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo de los dos primeros archivos, que ya se había cargado bien",
+        "Nada de esta carga: la excepción salió del bloque y se deshizo todo",
+        "Los tres archivos, con NULL en lo que faltó del último"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada de esta carga. `with con` marca una transacción: un grupo de cambios que se guarda entero o no se guarda. Si una excepción sale del bloque, se deshace lo de los tres archivos. La primera opción sería cierta con un `with con` por archivo. La tercera supone que la base completa sola lo que no recibió. Hoy vas a usar un programa que carga así, para que nunca quede una tabla a medias."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un vivero tiene una tabla con `codigo` como `PRIMARY KEY`. El código `H-12` ya está, con el nombre «helecho». Alguien corre un `INSERT` común con `H-12` y «hiedra». ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La base lo rechaza, y `H-12` sigue siendo «helecho»",
+        "La fila se actualiza, y `H-12` pasa a ser «hiedra»",
+        "Quedan las dos filas, y una consulta por `H-12` trae ambas"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo rechaza. Una clave primaria no admite dos filas con el mismo valor. Un `INSERT` agrega; para cambiar una fila hace falta un `UPDATE`. La tercera opción es lo que pasaría sin la clave. Hoy la clave de cada evento sale del archivo y del número de línea, y eso permite correr la carga dos veces sin duplicar."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una imprenta, tres personas usan la cuenta `taller` en la misma computadora. El registro dice que `taller` borró un archivo a las 10:14. ¿Qué queda probado sobre quién fue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que fue quien estaba de turno a las 10:14",
+        "Que fue una de esas tres personas, sin poder decir cuál",
+        "Que se usó la cuenta `taller`; la persona no queda probada"
+      ],
+      "correcta": 2,
+      "explicacion": "Que se usó esa cuenta. El registro nombra cuentas, no personas. La segunda opción parece prudente, pero agrega algo: que nadie más conocía la contraseña ni usó una sesión abierta. La primera agrega todavía más. El turno puede servir después, como otra fuente. Hoy la columna `actor` va a guardar la cuenta tal como la nombra la línea, sin cambiarla por una persona."
+    }
+  ]
+}
