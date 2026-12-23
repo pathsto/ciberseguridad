@@ -1,5 +1,5 @@
 ---
-original: d7fced02768f
+original: 99193871326d
 ---
 # From six rules to fifty-five rows
 
@@ -48,6 +48,8 @@ All the data is made up. The programs read a local database: none of them uses t
    | `flujos` (network flows) | Who talked to whom on the network, and how much was sent |
    | `base` (database) | What is read and what is changed in the database |
    | `agente` (agent) | What `asistente-catalogo` does |
+
+   In class 1, `base` recorded only the changes; here it also records what is read.
 
    Deleting the backups or turning `copias` off takes `sudo`: that’s why H10 is looked for in `ingresos`.
 

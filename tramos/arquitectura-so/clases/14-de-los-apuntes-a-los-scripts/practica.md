@@ -124,7 +124,7 @@ La máquina tiene que estar como la dejaste: nginx andando, habilitado y con el 
 **Si algo falla en el servidor:**
 
 - **El 1:** resolvé el error de apt antes de seguir.
-- **El 2:** leé qué paso nombra. Si dice «No cambié nada», corregí eso; si no, corregí la causa y corrélo de nuevo.
+- **El 2:** leé qué paso nombra. Si dice «No cambié nada», corregí eso; si no, corregí la causa y correlo de nuevo.
 - **El 3:** si `nginx -t` da error, no reinicies la máquina: nginx sigue con lo que tenía cargado. Corregí lo que indica y volvé a correr desde el script que falló. Si `curl` no recibe la lista, mirá `sudo tail /var/log/nginx/error.log` y `sudo ss -ltnp`, que muestra qué programa tiene cada puerto. Si el servicio no arranca, `sudo journalctl -u nginx`.
 - **Para volver atrás:** deshacé la entrada 3 como en el punto 5 y rehacela a mano con tu registro. Si no podés, restaurá la snapshot, con los scripts y el registro ya copiados afuera.
 

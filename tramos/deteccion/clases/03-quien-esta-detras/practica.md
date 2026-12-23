@@ -183,7 +183,7 @@ Ahora la consulta queda bien y el error está en los datos.
    ```
 
 3. Volvé a copiar la tabla buena en `otra.csv`. Esta vez borrá el «hasta» de Rocío en `fichas` de los ingresos, como si nadie hubiera anotado la baja, y corré las mismas tres órdenes.
-4. `pisados.sql` compara la tabla de identidades con ella misma y muestra los pares de períodos que se pisan. Abrilo y buscá las dos condiciones de horas. Corrélo con esta tabla:
+4. `pisados.sql` compara la tabla de identidades con ella misma y muestra los pares de períodos que se pisan. Abrilo y buscá las dos condiciones de horas. Correlo con esta tabla:
 
    ```sh
    python3 amancay.py consultar pisados.sql

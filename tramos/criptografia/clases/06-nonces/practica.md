@@ -111,7 +111,7 @@ Contestá con la frase que lo sostiene:
    | l | `0110 1100` | p | `0111 0000` |
 
 5. Completá la función `recuperar`: reemplazá `return None`. Tenés `combinar`, que hace esa cuenta con todos los bytes. Alcanza con una línea. Volvé a correr el programa. ¿Qué dice el aviso?
-6. Anotá qué esperás del verificador y corrélo:
+6. Anotá qué esperás del verificador y correlo:
 
    ```sh
    .venv/bin/python comprobar.py

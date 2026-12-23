@@ -25,13 +25,13 @@ What they do to your exception is for you to find out.
 
 All the tests pass. Is the rule right, or do the tests not look at what matters? The result alone doesn’t tell you.
 
-You find out the other way round: you break the rule on purpose, one condition at a time, and run the same tests. **If they all still pass with the broken rule, those tests are missing a case.** If one fails, that change is uncovered.
+You find out the other way round: you break the rule on purpose, one condition at a time, and run the same tests. **If they all still pass with the broken rule, those tests are missing a case.** If one fails, that change is caught.
 
 At the club, someone removes `a.tarjeta = p.tarjeta`. Cases 1, 2 and 7 still raise an alert. Case 4 has to stay silent, and now it raises one: the test fails and uncovers the change. Without case 4, nobody would find out.
 
 It also helps later on. Rules get edited often, and a test that watches each condition speaks up the day someone deletes one by accident.
 
-Uncovering four broken versions doesn’t mean uncovering any mistake. It says that they uncover those four changes.
+Uncovering four broken versions doesn’t mean uncovering any mistake. It says that they catch those four changes.
 
 ## The card
 

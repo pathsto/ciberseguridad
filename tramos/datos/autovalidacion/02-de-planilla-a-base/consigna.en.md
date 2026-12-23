@@ -1,5 +1,5 @@
 ---
-original: cc2992de37a0
+original: 3b2e09ff4379
 ---
 
 # Challenge 2 · Turn a spreadsheet with repeated data into a database that is not left half done when it is changed

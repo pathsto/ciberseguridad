@@ -1,9 +1,9 @@
 {
-  "original": "c12e514acfb3",
+  "original": "9242aeeab6ac",
   "recursos": {
     "ncsc-registros": {
       "titulo": "Introduction to logging for security purposes",
-      "por_que": "Classes 1 and 5. Read: steps A, B and D. It starts from the questions to answer, gives four questions for assessing each source and asks for a warning when a log stops arriving."
+      "por_que": "Classes 1, 5 and 8. Read: steps A, B and D. It starts from the questions to answer, gives four questions for assessing each source and asks for a warning when a log stops arriving."
     },
     "ncsc-fuentes": {
       "titulo": "Building a Security Operations Centre: “Log sources”",
@@ -74,8 +74,8 @@
       "por_que": "Class 3. Read: §2.1. It says that a LEFT JOIN adds, with NULL, the rows on the left that found no match."
     },
     "sqlite-expresiones": {
-      "titulo": "SQLite: SQL Language Expressions",
-      "por_que": "Class 3. Read: §6, “The BETWEEN operator”. It says that BETWEEN includes both ends."
+      "titulo": "SQLite: “SQL Language Expressions”",
+      "por_que": "Classes 3 and 6. Read: §§2, 6 and 10. It says that IS and IS NOT never give NULL, that BETWEEN includes both ends and that EXISTS asks whether there is any row."
     },
     "sqlite-ventanas": {
       "titulo": "SQLite: “Window Functions”",
@@ -91,7 +91,7 @@
     },
     "attack-cuentas": {
       "titulo": "ATT&CK T1078: Valid Accounts",
-      "por_que": "Class 5. Read: the description and “Detection Strategy”. It helps to describe the misuse of an account that exists, without practising it. Link only."
+      "por_que": "Classes 5 and 8. Read: the description and “Detection Strategy”. It helps to describe the misuse of an account that exists, without practising it. Link only."
     },
     "attack-deteccion": {
       "titulo": "ATT&CK DET0560: Detection of Valid Account Abuse Across Platforms",
@@ -108,10 +108,6 @@
     "sigma-reglas": {
       "titulo": "Sigma Rules Specification",
       "por_que": "Class 6. Read: “LogSource”, “Detection”, “Special Field Values”, “Field Existence” and “FalsePositives”. It warns that the effect of null depends on the system where the rule runs. The specification is in the public domain."
-    },
-    "sqlite-expresiones": {
-      "titulo": "SQLite: “SQL Language Expressions”",
-      "por_que": "Class 6. Read: §§2, 6 and 10. It says that IS and IS NOT never give NULL, that BETWEEN includes both ends and that EXISTS asks whether there is any row."
     },
     "ads-ficha": {
       "titulo": "Alerting and Detection Strategy Framework",

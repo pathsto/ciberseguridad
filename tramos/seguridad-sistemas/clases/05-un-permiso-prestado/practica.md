@@ -96,7 +96,7 @@ Teo va a escribir exactamente `sudo systemctl restart turnos.service` y `sudoedi
    ```
 
    El nombre importa: sudo saltea los archivos de esa carpeta que tienen un punto en el nombre.
-3. Anotá qué esperás de `sudo -l -U teo` y corrélo. ¿Aparece alguna regla que no escribiste vos? Después corré `sudo bash check.sh instalada`: muestra todas las reglas que le tocan a Teo en la máquina y revisa los mismos pedidos con ellas.
+3. Anotá qué esperás de `sudo -l -U teo` y correlo. ¿Aparece alguna regla que no escribiste vos? Después corré `sudo bash check.sh instalada`: muestra todas las reglas que le tocan a Teo en la máquina y revisa los mismos pedidos con ellas.
 
    Con salidas guardadas: **salida B**.
 4. Las dos comprobaciones anteriores son consultas. Falta hacer los pedidos de verdad, con la cuenta de Teo. Ponele una contraseña con `sudo passwd teo` y entrá con su cuenta en una tercera consola o ventana, o con `su - teo`.

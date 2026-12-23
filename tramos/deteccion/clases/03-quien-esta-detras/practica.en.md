@@ -1,5 +1,5 @@
 ---
-original: e3d40c91e585
+original: 4e5c378704ed
 ---
 # Amancay’s identity table
 

@@ -97,7 +97,7 @@ WHERE matricula = 'PL-5' AND revision = '2028-09-01';
 COMMIT;
 ```
 
-Corrélo con `sqlite3 -bail`, que se detiene en el primer error y no llega al `COMMIT`. El primer `UPDATE` toca cuatro filas y el segundo, una. También vale escribir las fechas a mano.
+Correlo con `sqlite3 -bail`, que se detiene en el primer error y no llega al `COMMIT`. El primer `UPDATE` toca cuatro filas y el segundo, una. También vale escribir las fechas a mano.
 
 **Si la copia del martes reemplazara a la tabla entera:**
 

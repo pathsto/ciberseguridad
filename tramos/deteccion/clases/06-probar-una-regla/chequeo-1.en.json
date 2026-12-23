@@ -15,7 +15,7 @@
       "opciones": [
         "That the rule correctly checks the hours when it was printed",
         "That the rule correctly checks how many pages were printed",
-        "That the rule stayed silent for that event, without saying which of the two did it"
+        "That the rule stayed silent, without saying which of the two did it"
       ],
       "explicacion": "It stayed silent, and it could have been because of the pages, the hours or both. It doesn’t even show that one of the two is right: a rule that asks for more than 500 pages and checks the hours the wrong way round also stays silent for that event. You need two tests: 80 pages during working hours and 3 pages outside them. The most common mistake is building the “perfectly normal” case, which changes everything at once and points to nothing."
     },

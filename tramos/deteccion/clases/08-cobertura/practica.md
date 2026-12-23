@@ -46,6 +46,8 @@ Todos los datos son inventados. Los programas leen una base local: ninguno usa l
    | `base` | Lo que se lee y lo que se cambia en la base de datos |
    | `agente` | Lo que hace `asistente-catalogo` |
 
+   En la clase 1, `base` guardaba solo los cambios; acá guarda también lo que se lee.
+
    Borrar las copias o apagar «copias» pide `sudo`: por eso H10 se busca en `ingresos`.
 
    `alcance` tiene una fila por cada hipótesis y equipo donde podría pasar. ¿Cuántas son? Esa es la cantidad de filas que va a tener tu tabla.

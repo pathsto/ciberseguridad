@@ -7,7 +7,7 @@
       "url": "https://www.ncsc.gov.uk/guidance/introduction-logging-security-purposes",
       "licencia": "OGL-UK-3.0",
       "idioma": "en",
-      "por_que": "Clases 1 y 5. Leído: pasos A, B y D. Parte de las preguntas que hay que contestar, da cuatro preguntas para evaluar cada fuente y pide avisar cuando un registro deja de llegar.",
+      "por_que": "Clases 1, 5 y 8. Leído: pasos A, B y D. Parte de las preguntas que hay que contestar, da cuatro preguntas para evaluar cada fuente y pide avisar cuando un registro deja de llegar.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -200,12 +200,12 @@
     },
     {
       "id": "sqlite-expresiones",
-      "titulo": "SQLite: SQL Language Expressions",
+      "titulo": "SQLite: «SQL Language Expressions»",
       "autor": "Proyecto SQLite",
       "url": "https://www.sqlite.org/lang_expr.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: §6, «The BETWEEN operator». Dice que BETWEEN incluye las dos puntas.",
+      "por_que": "Clases 3 y 6. Leído: §§2, 6 y 10. Dice que IS e IS NOT nunca dan NULL, que BETWEEN incluye los dos bordes y que EXISTS pregunta si hay alguna fila.",
       "tipo": "documento",
       "revisado": null
     },
@@ -249,7 +249,7 @@
       "url": "https://attack.mitre.org/techniques/T1078/",
       "licencia": "Términos de uso de ATT&CK (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 5. Leído: la descripción y «Detection Strategy». Sirve para describir el uso indebido de una cuenta que existe, sin practicarlo. Solo enlace.",
+      "por_que": "Clases 5 y 8. Leído: la descripción y «Detection Strategy». Sirve para describir el uso indebido de una cuenta que existe, sin practicarlo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -294,17 +294,6 @@
       "licencia": "dominio-publico",
       "idioma": "en",
       "por_que": "Clase 6. Leído: «LogSource», «Detection», «Special Field Values», «Field Existence» y «FalsePositives». Advierte que el efecto de null depende del sistema donde corre la regla. La especificación es de dominio público.",
-      "tipo": "documento",
-      "revisado": null
-    },
-    {
-      "id": "sqlite-expresiones",
-      "titulo": "SQLite: «SQL Language Expressions»",
-      "autor": "Proyecto SQLite",
-      "url": "https://www.sqlite.org/lang_expr.html",
-      "licencia": "dominio-publico",
-      "idioma": "en",
-      "por_que": "Clase 6. Leído: §§2, 6 y 10. Dice que IS e IS NOT nunca dan NULL, que BETWEEN incluye los dos bordes y que EXISTS pregunta si hay alguna fila.",
       "tipo": "documento",
       "revisado": null
     },
