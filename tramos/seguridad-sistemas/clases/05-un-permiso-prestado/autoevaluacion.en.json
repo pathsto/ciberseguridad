@@ -1,0 +1,55 @@
+{
+  "original": "e98794555347",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A print shop gives Gael this rule so he can restart the print queue: `gael ALL=(root) /usr/bin/systemctl * cups.service`. The service is the right one and it's written in full. What do you change?",
+      "opciones": [
+        "Nothing: the service is fixed, so he can only touch that one",
+        "The `*` for `restart`",
+        "I add another line forbidding `stop`"
+      ],
+      "explicacion": "The `*` for `restart`. With the wildcard, Gael can also stop the queue or leave it not starting at the next boot. Besides, `*` matches spaces: other services can fit between `systemctl` and `cups.service`. The first option looks at the fixed part and forgets the open one. The third fixes one case out of many: something will always be missing from the list of what's forbidden."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At an aquarium, Pilar types `sudo systemctl restart bombas` and sudo answers that she isn't authorised. Her rule says `/usr/bin/systemctl restart bombas.service`. It's Sunday and the pumps have to be restarted. What do you do?",
+      "opciones": [
+        "Tell her to type `bombas.service`, as in the rule",
+        "Change the rule so it ends in `/usr/bin/systemctl`",
+        "Add her to the `sudo` group until Monday"
+      ],
+      "explicacion": "Have her type it as in the rule. sudo compares the request with the rule's text, and `bombas` isn't `bombas.service`, even though for `systemctl` they're the same. There's nothing to widen. The other two also solve Sunday, and both leave Pilar with much more than a restart. On Monday someone would have to remember to undo it. If the mix-up keeps happening, the other exact form can be added to the rule."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a warehouse, Bruna can run `sudo /opt/copias/copiar.sh`, and nothing else. `ls -l` shows `-rwxr-xr-x root root copiar.sh`, and `ls -ld /opt/copias`, `drwxrwxr-x root deposito`. Bruna is in the `deposito` group. Is the rule all right?",
+      "opciones": [
+        "Yes: the path is exact and the script is root's, so Bruna can't write to it",
+        "Yes, as long as the script doesn't accept arguments",
+        "No: Bruna can put another file in that place, and it would run as root"
+      ],
+      "explicacion": "No. Bruna can't write inside the script, but in the folder her group has `w` and `x`: she can remove it and leave another one with the same name. The rule authorises a path, not a content. The first option looks at the file and forgets the folder. The second points at something real, because the rule doesn't fix the arguments, but correcting that isn't enough. It's fixed with a folder where only root can write, and the rule with `\"\"` at the end."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Three people at a car repair shop need to restart the lift's booking program. Someone wrote a small program that restarts it and made it setuid root, “so we don't have to touch sudo”. There are ten other accounts on the machine. What do you suggest?",
+      "opciones": [
+        "A sudo rule with the exact restart for those three, and taking the `s` off the small program",
+        "Leaving it: it does only one thing, and that's less than a sudo rule",
+        "Renaming it, so the other ten accounts don't find it"
+      ],
+      "explicacion": "The sudo rule. With setuid any of the thirteen accounts can run it, and a home-made program that wasn't designed for that may have bugs that run as root. The rule names three people and one command, and records who asked. The second option is partly reasonable, because the program seems to do only one thing. But nobody checked that, and anyone can call it. An odd name isn't a permission: the file can be found with `find`."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. Abril closes a neighbourhood cinema at night. She has to shut down the booth's machine (with `/usr/bin/systemctl poweroff`) and correct `/etc/cartelera/horarios.txt`, a file that belongs to the `cartelera` account, which can write to it. The folder is root's and only root writes in it. Today Abril uses root's password. Write the rules. Say what you'd test on each side, without shutting down the machine in the middle of a screening, and which fact would make you change your answer.",
+      "respuesta_modelo": "Two lines in a file in /etc/sudoers.d: “abril ALL=(root) /usr/bin/systemctl poweroff” and “abril ALL=(cartelera) sudoedit /etc/cartelera/horarios.txt”. I review them with visudo -cf before installing them. With Abril's account, I correct the file with sudoedit -u cartelera, and for the shutdown I use “sudo -l /usr/bin/systemctl poweroff”, which answers whether it's allowed without running it; the real shutdown I test at closing time. On the other side: restarting a service, opening a shell, editing another file in the folder and editing that same one as root have to be refused. Then I change root's password, because Abril knows it. I'd change the answer if Abril were in the sudo group, because she'd already have everything; if she could write in the folder; or if giving her write permission on the file were enough, and then the second rule isn't needed.",
+      "explicacion": "They're two different permissions, and each one carries the account that's enough: root to shut down, `cartelera` for the file. The most common mistakes are putting `(root)` in both, allowing `nano` instead of `sudoedit`, and leaving `systemctl` without arguments. It's also easy to forget root's password: as long as Abril knows it, the new rules take nothing away from her. If you only tested what she has to be able to do, you don't know whether the rule is small. Other ways of writing it are fine if they answer those requests the same way."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a recording studio, `ls -l` shows `-rwsr-x--- root consola /usr/local/bin/mezcla`. Dante isn't root and isn't in the `consola` group. What does he get if he tries to run it?",
+      "opciones": [
+        "It runs as root, because it has the `s`",
+        "Nothing: he can't run it",
+        "It runs with his own account, because he isn't in the group"
+      ],
+      "explicacion": "Nothing. Before the `s` matters, Dante has to be able to run the file, and the last three characters apply to him: `---`. The first option sees the `s` and skips the question of who can run it. The third invents a middle ground: either the program starts, and then it runs as root, or it doesn't start. Limiting who can run a setuid program is a way of narrowing it when the permission can't be taken off."
+    }
+  }
+}

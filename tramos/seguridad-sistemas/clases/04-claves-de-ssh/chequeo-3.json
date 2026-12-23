@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un equipo robado tiene abierta una sesión remota en el servidor de un archivo de mapas. Entró con una clave que el servidor tiene anotada. La encargada borra esa clave del servidor. ¿Qué pasa con la sesión que ya estaba abierta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se corta: el servidor ya no reconoce esa clave",
+        "Sigue abierta: la clave se comprueba al entrar",
+        "Se corta apenas quien robó el equipo escriba algo"
+      ],
+      "correcta": 1,
+      "explicacion": "Sigue abierta. La clave se comprueba al entrar, y esa entrada ya pasó. Borrarla impide la próxima. El error más probable es la primera opción: «retirar el acceso» suena a que también corta lo que está en curso. Hay que buscar las sesiones de esa clave y cerrarlas. Después, mirar qué se hizo desde ahí, por si agregaron otra clave."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En el servidor de una editorial, `/etc/ssh/sshd_config` incluye primero los archivos de `sshd_config.d/`. Uno dice `PasswordAuthentication yes`. Más abajo, el archivo principal dice `PasswordAuthentication no`. ¿Qué muestra `sshd -T`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`no`: el archivo principal tiene la última palabra",
+        "Un error: hay dos valores para la misma opción",
+        "`yes`: es el primer valor que se lee"
+      ],
+      "correcta": 2,
+      "explicacion": "`yes`. En `sshd_config` vale el primer valor que se lee de cada opción, y el `Include` está al comienzo. El error más probable es la primera opción, porque en muchos programas gana lo último que se escribe. `sshd` no se queja de que haya dos. Por eso se mira `sshd -T` en vez de leer un solo archivo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. El encargado de una planta de reciclado apagó las contraseñas a distancia y recargó. En la terminal que tenía abierta desde antes, todo responde bien. Dice: «Funciona, puedo cerrar». ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entrar con la clave en una conexión nueva, sin cerrar la vieja",
+        "Cerrar la vieja y entrar de nuevo, para ver si la clave sirve",
+        "Correr más comandos en la terminal vieja, para estar seguro"
+      ],
+      "correcta": 0,
+      "explicacion": "Una conexión nueva, con la vieja todavía abierta. La terminal vieja entró antes del cambio: que responda no dice si alguien puede entrar ahora, y correr más comandos ahí no agrega nada. Cerrar primero y probar después es el mismo ensayo sin red: si la clave falla, ya no hay desde dónde arreglarlo. Falta también probar que un cliente con contraseña queda afuera."
+    }
+  ]
+}

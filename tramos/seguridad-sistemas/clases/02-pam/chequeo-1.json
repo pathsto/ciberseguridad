@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. La puerta de un sistema revisa una lista de reglas de arriba hacia abajo. La primera dice: «si la contraseña es correcta, dejá pasar y no mires más». La segunda dice: «si la cuenta está bloqueada por muchos fallos, no dejes pasar». Una cuenta está bloqueada y llega su contraseña correcta. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No entra: está bloqueada",
+        "Entra: la segunda regla no se llega a mirar",
+        "No entra: ante dos reglas que se contradicen, gana la más estricta"
+      ],
+      "correcta": 1,
+      "explicacion": "Entra. La primera regla corta la lista, y la segunda no se consulta. El error más probable es el tercero: PAM no junta todas las reglas para compararlas, las sigue en orden. Lo que hay que mirar es dónde está la regla que corta. La primera se comporta como una `sufficient`."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En estas reglas, el módulo de la 1 contestó que no y el de la 2, que sí.\n\n```text\n1  auth  required  pam_a.so\n2  auth  required  pam_b.so\n```\n\n¿Qué hace PAM?",
+      "tipo": "opcion",
+      "opciones": [
+        "Consulta las dos y rechaza",
+        "Rechaza después de la 1, sin consultar la 2",
+        "Consulta las dos y acepta, porque la última dijo que sí"
+      ],
+      "correcta": 0,
+      "explicacion": "Consulta las dos y rechaza. `required` anota el rechazo y sigue. El error más probable es la segunda opción, que describe a `requisite`. El resultado es el mismo; cambia que la 2 se consulta, y si esa regla pide algo, la persona lo va a ver."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una lista tiene una sola regla, `auth sufficient pam_a.so`, y el módulo contestó que no. ¿Qué hace PAM?",
+      "tipo": "opcion",
+      "opciones": [
+        "Acepta, porque un no de una `sufficient` se pasa por alto",
+        "Le pregunta otra vez al módulo",
+        "Rechaza: llegó al final y ninguna regla dijo que sí"
+      ],
+      "correcta": 2,
+      "explicacion": "Rechaza. El no de una `sufficient` no anota un rechazo, y tampoco cuenta como un sí. Para aceptar hace falta que alguna regla haya dicho que sí. El error más probable es la primera opción: pasar por alto un no no es lo mismo que aceptar. Decidió el final de la lista."
+    }
+  ]
+}

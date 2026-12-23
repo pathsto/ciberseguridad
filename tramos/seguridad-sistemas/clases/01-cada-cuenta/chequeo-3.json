@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. A una persona le cierran la cuenta a las 10, sin errores: contraseña bloqueada y cuenta vencida. A las 10:05 sigue leyendo archivos desde una sesión que abrió a las 9. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entró después de las 10 con su clave, que el cierre no toca",
+        "El cierre rige recién al día siguiente, porque el vencimiento se cuenta en días",
+        "El vencimiento se mira al entrar, y ya había entrado"
+      ],
+      "correcta": 2,
+      "explicacion": "Ya había entrado. Una cuenta vencida no deja abrir sesiones nuevas, pero nadie vuelve a mirar las que están abiertas: hay que terminar sus procesos. La primera opción contradice el enunciado, porque la sesión es de las 9, y además con la cuenta vencida la clave tampoco abre. La segunda parte de un dato cierto, que se cuenta en días, pero `usermod -e 1` pone una fecha de 1970: ya pasó."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un equipo con Linux borran la cuenta de alguien que se fue, y sus archivos quedan donde estaban. Un mes después crean la cuenta de otra persona. ¿De quién pueden ser ahora esos archivos?",
+      "tipo": "opcion",
+      "opciones": [
+        "De root: el sistema se los pasa al borrar la cuenta",
+        "De la persona nueva, sin que nadie lo haya decidido",
+        "De nadie: hasta que alguien los reasigne, no se pueden abrir"
+      ],
+      "correcta": 1,
+      "explicacion": "Pueden ser de la persona nueva. El archivo guarda un número, no un nombre, y el número que quedó libre se puede dar a la cuenta siguiente. La primera opción sería prudente, pero el sistema no lo hace. La tercera es la más tentadora: un archivo sin dueño se ve raro en un listado, pero sus permisos siguen valiendo. Si las demás cuentas podían leerlo, todavía pueden."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un equipo guarda planos. Quien los hacía se fue ayer y nadie sabe todavía qué archivos dejó. La jefa pide «que hoy mismo no pueda entrar, y que no se pierda nada». ¿Qué hacés hoy?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cerrar la cuenta y terminar sus sesiones; la decisión de borrarla queda para después de revisar los archivos",
+        "Borrar la cuenta sin borrar su carpeta: no puede entrar y los planos siguen en el disco",
+        "Buscar primero todos sus archivos y cerrar la cuenta cuando la lista esté completa"
+      ],
+      "correcta": 0,
+      "explicacion": "Cerrar y cortar hoy, y revisar con tiempo. Cumple los dos pedidos y se puede deshacer. Borrar la cuenta también le impide entrar y no borra los planos, pero los deja a nombre de un número que puede pasar a otra persona, y se pierde el dato de quién era. La tercera hace bien la búsqueda y mal el orden: mientras tanto, la entrada sigue abierta."
+    }
+  ]
+}
