@@ -1,0 +1,28 @@
+{
+  "original": "29634e101a2a",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A driving school records where each car is just before a lesson, to tell whoever is waiting if it is late. It keeps this for a year. What happens with that time limit?",
+      "opciones": [
+        "It stays at a year, in case someone complains later on",
+        "It goes down to a month, which is a more reasonable limit",
+        "It is deleted that day: afterwards it is no use for telling anyone"
+      ],
+      "explicacion": "It is deleted when the lesson starts, or that same day: people have already been told and the data does nothing more. “Just in case” is not a purpose. A statistic on delays could be useful, but it is another purpose: it is written separately, and it does not need each car’s location either. The most likely mistake is to cut the year down to a month without asking what for."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a cheese factory, someone copied a recipe, which takes up one sheet. So that it does not happen again, the printer gives an alert when someone prints more than 100 sheets and stores what they printed. Does it work? What would you change?",
+      "respuesta_modelo": "It does not work. The recipe is a single sheet, so it never reaches 100, and instead it stores long jobs that do not matter. I would leave the recipe open only to those who use it and set an alert for when that document is printed, with the date and the account, and no copy of anything else.",
+      "explicacion": "It does not work: the recipe takes up one sheet and the alert goes off at 100. It also stores documents that have nothing to do with it. It is better to watch the recipe and not the people: who can open it, and an alert when that document is printed. The most likely mistake is to lower the number to one sheet: then it would give an alert for everything and store everything."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At an estate agency, several people waste time because their screens fill up with pop-ups from a betting site. Nobody wants to go there. Which measure stops it appearing and watches less?",
+      "opciones": [
+        "Counting how many visits there are a day, without names",
+        "Blocking that site for everyone, without recording anything",
+        "Recording which people visit, and deleting it every week"
+      ],
+      "explicacion": "Blocking that site for everyone, without recording anything. It prevents the problem and records nobody. Counting visits without names watches little, but the site keeps appearing. Recording who visits is more invasive and does not stop it either. Asking for less is not enough: the measure also has to work."
+    }
+  }
+}

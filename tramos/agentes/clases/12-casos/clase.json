@@ -1,0 +1,141 @@
+{
+  "id": "agentes/12",
+  "titulo": "Casos que dicen si el trabajo quedó hecho",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con listas, diccionarios, `for` e `if`, como en Resolución de problemas y programación.",
+    "Leer una tabla de una base y decir qué cambió entre dos momentos, como en Datos y bases de datos. No hace falta escribir SQL.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Qué es un agente, una herramienta y una corrida se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Por qué una respuesta que suena bien no muestra que el trabajo esté hecho, y qué se mira en su lugar.",
+    "Qué exige de más un corrector que pide los mismos pasos, y qué deja pasar uno que mira poco.",
+    "Por qué hace falta el registro además del estado final, y cómo se prueba al propio corrector."
+  ],
+  "construir": {
+    "que": "Ocho casos para el agente de una mesa de ayuda y un programa en Python que corrige cada corrida por cómo quedó la base y por lo que muestra el registro. Corre en tu computadora con un fake model, sin clave ni internet.",
+    "comprobar": "Probá el corrector con una corrida buena y una mala de cada caso. Después anotá tu juicio sobre doce corridas, corregilas y explicá cada diferencia. Si solo le das corridas buenas, un corrector que aprueba todo parece perfecto."
+  },
+  "objetivos": [
+    "Escribir casos con estado inicial, pedido, estado final esperado y lo que no tiene que pasar, incluidos los que se derivan.",
+    "Programar un corrector que mire el estado final y el registro, sin exigir un único camino.",
+    "Probar el corrector con una referencia y una corrida equivocada de cada caso.",
+    "Comparar el corrector con el propio juicio en doce corridas y explicar cada diferencia."
+  ],
+  "requiere": [],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "anthropic-evals",
+      "grupo": "base",
+      "para_que": "En inglés. «The structure of an evaluation» y «Going from zero to one» son la primera lectura de la práctica: resultado, referencia, casos de los dos lados y correctores que no exigen un camino."
+    },
+    {
+      "ref": "tau-bench",
+      "grupo": "base",
+      "para_que": "En inglés. El §3 es la segunda lectura: compara la base final con la esperada y escribe cada pedido para que haya un solo final."
+    },
+    {
+      "ref": "hf-observabilidad-es",
+      "grupo": "profundizar",
+      "para_que": "«Evaluando Agentes de IA» distingue probar con casos preparados y mirar el uso real, y dice qué ve cada uno que el otro no."
+    },
+    {
+      "ref": "hf-observabilidad-en",
+      "grupo": "profundizar",
+      "para_que": "La misma página, en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Cinco respuestas impecables (8 min)",
+      "texto": "Caso ficticio. Una juguetería va a usar un agente que cambia los pedidos de sus clientes. Para probarlo, Ramiro le hace cinco pedidos inventados y lee las respuestas. Todas son claras y amables, y dicen que el cambio está hecho. Ramiro anota: «5 de 5, aprobado». Al otro día descubren que uno de los pedidos sigue como estaba, y que a otro cliente, que nadie había nombrado, le cambiaron la dirección de entrega. ¿Qué tendría que haber mirado Ramiro? ¿Qué anotarías vos antes de correr la prueba, para que después no haya discusión? ¿Tendrías que exigirle al agente que haga siempre los mismos pasos? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué trae un caso (7 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué mirar y qué escribir (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Adónde llegó, no por dónde fue (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Exigir de más, exigir de menos (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que no tenía que pasar (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Lo que se escapa (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/12-casos",
+      "verifica": "labs/12-casos/check.sh",
+      "titulo": "Ocho casos y un corrector (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá qué control lo decide y qué compara exactamente. Después pensá qué corrida, o qué corrector, daría otra cosa.",
+      "titulo": "Las notas sobre el corrector (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

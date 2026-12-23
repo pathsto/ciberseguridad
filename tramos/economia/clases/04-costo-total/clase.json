@@ -1,0 +1,138 @@
+{
+  "id": "economia/04",
+  "titulo": "Cuánto cuesta una herramienta hasta que se retira",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir fórmulas en una hoja de cálculo que usen el valor de otras celdas, como en la clase 9 de Probabilidad y estadística.",
+    "Calcular un valor esperado y elegir entre la media y la mediana según lo que haya que decidir, como en las clases 7 y 9 de ese tramo. Aparece en el repaso y en una pregunta del final."
+  ],
+  "entender": [
+    "Por qué el precio de una herramienta puede ser la parte más chica de lo que cuesta.",
+    "Por qué la opción que conviene puede cambiar con el plazo, y por qué no alcanza con dividir el total.",
+    "Por qué sumar pagos de fechas distintas engaña cuando hay inflación."
+  ],
+  "construir": {
+    "que": "Una hoja de cálculo con el costo total de dos herramientas a 36 y a 12 meses, un renglón por concepto, y una frase «conviene esta mientras…» con el valor que daría vuelta la decisión.",
+    "comprobar": "Poné en la hoja el valor límite sin redondear: los dos totales tienen que quedar iguales. Para saber si tu hoja detecta un error, poné 0 en el importe de salir de una de las dos, sin eliminar la fila: el empate se tiene que romper justo por ese monto. Después volvé a poner la fórmula. Si no se mueve, el total no está sumando ese renglón."
+  },
+  "objetivos": [
+    "Listar lo que cuesta una herramienta desde que se instala hasta que se retira, con las horas incluidas.",
+    "Calcular el costo total de dos opciones para el mismo trabajo y el mismo plazo.",
+    "Explicar por qué cambia el resultado cuando cambia el plazo.",
+    "Encontrar el valor de un dato que haría empatar las dos opciones, y comprobarlo.",
+    "Anotar la moneda y la fecha de cada precio, y llevarlos a la misma fecha antes de sumar."
+  ],
+  "minutos": 261,
+  "bibliografia": [
+    {
+      "ref": "tco-es",
+      "grupo": "base",
+      "para_que": "En español. «Análisis» es la lista de la parte 1 de la práctica, para no olvidar conceptos. La página avisa que le faltan referencias."
+    },
+    {
+      "ref": "tco-en",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo y «Computer and software industries». Es una lista parecida, con la retirada al final. También pide más referencias."
+    },
+    {
+      "ref": "green-book-2026",
+      "grupo": "base",
+      "para_que": "Solo en inglés, el capítulo 6. Las tres definiciones de costos de la parte 1, el plazo hasta el cierre, lo ya gastado, los precios nominales y reales y el valor límite."
+    },
+    {
+      "ref": "ivalua-costes",
+      "grupo": "base",
+      "para_que": "Solo en español, sección 3.4. Por qué, al comparar, alcanza con los costos que difieren, y cuándo hacen falta todos."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Cien por mes o nada (8 min)",
+      "texto": "Caso ficticio. Una fábrica de botones necesita una herramienta para registrar los pedidos de ayuda de sus empleados. Hay dos: un programa que no cobra licencia y un servicio que cobra 100 pesos por mes. La va a usar tres años. Alguien dice: «El servicio nos sale 3600 y el programa, nada». ¿Qué otros costos anotarías para cada una? ¿Qué averiguarías antes de elegir? ¿Qué respuesta te haría elegir el servicio? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que no dice el precio",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Todos los renglones (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "El mismo plazo para las dos",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Comparar sin trampas (6 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Conviene esta mientras…",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "El límite y la fecha (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Treinta y seis meses",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen para la reunión (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Separá en cada opción lo que se paga una vez de lo que se repite. Después fijate cuál de las dos partes usó cada afirmación."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Conviene esta mientras… (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

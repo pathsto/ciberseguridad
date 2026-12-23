@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El agente de una fábrica de pastas cambió la hora de un reparto y un restaurante se quedó sin mercadería. El informe dice: «Lo causó un cambio de horario hecho por el agente a las 6:40». El dueño escribe al lado: «Listo, ya sabemos quién responde». ¿Qué le contestás?",
+      "opciones": [
+        "Que falta una causa: hay que revisar también el camión",
+        "Que eso dice qué pasó; falta quién lo arregla y lo explica",
+        "Que el informe está mal, porque un agente no puede ser causa"
+      ],
+      "correcta": 1,
+      "explicacion": "El informe contesta la primera pregunta. Faltan quién tenía que prevenirlo, quién le responde al restaurante y quién explica. Un agente sí puede estar entre las causas, así que la tercera es falsa. La primera pide algo que quizás sirva, pero suma otra causa y deja el mismo hueco."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un depósito, Irene aprueba lo que propone un agente. La pantalla muestra todo lo necesario y ella puede rechazar. Llegan 300 propuestas por hora y mirar una lleva un minuto. Irene se lo contó por escrito a su jefa, que decide cuántas propuestas se mandan. La jefa contestó «Hacé lo que puedas» y no cambió nada. Una propuesta mala pasó y se perdió un envío. ¿A quién le tocaba evitarlo, con lo que se sabe?",
+      "opciones": [
+        "A Irene, porque la pantalla le mostraba el problema",
+        "A las dos por igual, porque las dos estaban al tanto",
+        "A la jefa, que sabía que no alcanzaba y no lo cambió"
+      ],
+      "correcta": 2,
+      "explicacion": "A la jefa. En una hora entran 60 revisiones y llegan 300: a Irene le falta tiempo, y avisó. La primera opción mira solo la información. La segunda reparte por estar al tanto, sin preguntar qué podía hacer cada una: Irene no decidía cuántas propuestas llegaban, y la jefa sí."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club publicó: «Hubo un inconveniente con los datos de algunos socios». Los hechos: el agente mandó 60 números de documento a una lista de correo; Fabio le había pedido «mandales la lista a todos»; no se sabe quién le dio al agente acceso a los documentos. Reescribí la frase.",
+      "respuesta_modelo": "«El agente del club mandó los números de documento de 60 socios a una lista de correo, al cumplir un pedido de Fabio que no aclaraba qué lista. Todavía no sabemos quién le dio acceso a esos datos.»",
+      "explicacion": "Tiene que decir qué datos, de cuántas personas y a dónde fueron, y admitir lo que no se sabe. En un aviso a los socios se puede poner «un pedido nuestro» en lugar del nombre de Fabio. Lo que no vale es inventar quién dio el acceso ni volver a «algunos datos»."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una academia de baile ya repartió la responsabilidad por unos cobros dobles de su agente. Dora, la directora, había visto dos cobros dobles la semana anterior y podía frenar el agente. Aparece un dato: el proveedor le había escrito a Dora sobre esa falla, y el correo quedó en la carpeta de no deseados sin que nadie lo abriera. ¿Qué cambia?",
+      "opciones": [
+        "Lo que se sabe del proveedor: conocía la falla y trató de avisar",
+        "Lo que sabía Dora: desde ese correo conocía la falla del agente",
+        "Quién le devuelve la plata a la gente: ahora le toca al proveedor"
+      ],
+      "correcta": 0,
+      "explicacion": "Cambia lo que se sabe del proveedor. El correo no le agrega nada a Dora, que no lo vio. Tampoco la descarga: ya había visto dos cobros dobles. La plata la cobró la academia, así que devolverla sigue siendo cosa suya. Que un aviso exista no quiere decir que haya llegado."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un hotel reparte tareas con un agente. El agente dejó sin limpiar la pieza de Celia, que se quejó. El gerente responde: «Contratamos el agente a otra empresa, y la falla fue de ellos. Hable con ellos». Aunque eso fuera cierto, ¿qué le falta a la respuesta?",
+      "opciones": [
+        "El nombre de quien programó el agente en la otra empresa",
+        "Que el hotel, que le cobró a Celia, se ocupe de la pieza",
+        "La prueba de que el agente falló justo con esa pieza"
+      ],
+      "correcta": 1,
+      "explicacion": "Celia le pagó al hotel, y la limpieza es parte de lo que el hotel le dio. Que el hotel use el agente de otra empresa es un asunto de ellos dos. El nombre y la prueba sirven para esa discusión. Con las dos cosas en la mano, Celia seguiría con la pieza sucia."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una cooperativa usa un agente que ordena los pedidos de arreglo de sus 200 casas. La comisión preguntó qué orden querían, pero solo a quienes tienen correo. En diez casas nadie tiene, y no se les preguntó. Para el agente, un pedido por teléfono vale menos. Esas diez esperaron el doble. Julia, que lo configuró, había leído ese detalle y no se lo contó a la comisión. Nombrá a quién le cambia algo sin usar el agente, quién tenía que prevenirlo y quién repara.",
+      "respuesta_modelo": "A las diez casas les cambia la espera, aunque no usen el correo ni hayan opinado. Tenía que prevenirlo Julia: lo sabía, y podía contarlo o cambiarlo, porque ella lo configuró. La comisión eligió a quién preguntarle, y dejó afuera a esas casas. Repara la cooperativa: adelanta esos arreglos y cambia cómo se cuentan los pedidos por teléfono.",
+      "explicacion": "Hay que juntar varias preguntas del tramo: a quién alcanza, si pudo opinar, a quién trata peor y quién responde. El error más común es quedarse en «el agente trata peor a quien llama por teléfono», que es la causa. Con la comisión hay que cuidarse: se sabe que no les preguntó a esas casas, y no que supiera cómo ordena el agente."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un teatro usa un agente que vende entradas. Vendió 50 dos veces por una falla que el proveedor le había avisado al teatro ese mismo día. El teatro tenía media hora para frenar la venta y nadie leyó el aviso. Decidí quién carga más con no haberlo prevenido, contestá la mejor razón en contra y nombrá un hecho que te haría cambiar.",
+      "respuesta_modelo": "Carga más el teatro: tenía el aviso y podía frenar la venta. En contra: media hora es poco, y quizás el proveedor podía frenarla él. Cambiaría si el aviso hubiera llegado a una dirección que el teatro no usa. La respuesta contraria también se sostiene: carga más el proveedor, que conocía la falla y solo mandó un mensaje. Cambiaría si el teatro tuviera a alguien encargado de leer esos avisos.",
+      "explicacion": "Ninguna de las dos está mal si cita hechos. Fijate que el caso no dice si el proveedor podía frenar la venta: por eso va con «quizás», y conviene averiguarlo. En las dos, a quien compró una entrada le responde el teatro."
+    }
+  ]
+}

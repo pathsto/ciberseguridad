@@ -1,0 +1,82 @@
+{
+  "original": "b7057e08794a",
+  "titulo": "Errors and retries without doing the same thing twice",
+  "objetivos": [
+    "Tell apart, from what the program receives, whether an action wasn't done or whether it isn't known.",
+    "Choose between waiting and repeating, correcting, asking about the state and handing over, and name the fact that decides it.",
+    "Predict and count how many tasks a blind retry leaves.",
+    "Write a retry with one key per step, stored before the first attempt and recognized by the tool.",
+    "Tell a person what is known and what isn't when the program couldn't settle the doubt."
+  ],
+  "saber_antes": [
+    "Write a short Python function with `for`, `if` and dictionaries, as in Problem solving and programming, and catch an exception with `try` and `except`, as in class 12 of Data and databases.",
+    "Read and store a row in SQLite from a program, and know what `UNIQUE` does, as in classes 8 and 12 of Data and databases. The review recalls it.",
+    "Open a terminal, move between folders and run a program. An agent's loop is recalled here in one sentence."
+  ],
+  "entender": [
+    "Why a timeout doesn't say whether the action was done, and which failures do say so.",
+    "When to wait and repeat, correct, ask about the state or hand over to a person.",
+    "Why two sides are needed for repeating not to duplicate: a program that stores the key before sending and a tool that recognizes it."
+  ],
+  "construir": {
+    "que": "A Python program that asks for a task from a tool that fails in several ways, decides what to do in each one and doesn't create it twice. It runs on your computer with a fake model and a simulated help desk, with no API key and no internet.",
+    "comprobar": "Count the tasks in the database, not what the model says. With the desk that creates the task and doesn't answer, there has to be one; blindly there are two. Then test two identical, legitimate requests: there have to be two. If you only look at the first case, a key built from the content looks correct."
+  },
+  "bibliografia": {
+    "rfc-9110-idempotencia": {
+      "para_que": "In English. §9.2.2 is the first reading of the practice: what idempotent means and when a program may repeat on its own."
+    },
+    "doce-factores-9": {
+      "para_que": "In English. It's the second reading of the practice: giving the error back to the model, counting consecutive ones and handing over on reaching a cap."
+    },
+    "aws-reintentos": {
+      "para_que": "In English. It's where these come from: that a timeout doesn't prove it wasn't done, the growing waits and why it's best to repeat in a single place. The sections on timeouts and jitter are for going further."
+    },
+    "sqlite-unique": {
+      "para_que": "In English. The beginning of §3.6: what `UNIQUE` rejects and why it lets missing keys through."
+    },
+    "mdn-idempotency-key": {
+      "para_que": "In English. The same key in an HTTP request: what falls to the client and what to the server. The page warns that the header isn't standard yet."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The birthday empanadas (8 min)",
+      "texto": "Fictional case. Ramiro writes to an assistant: “Order 30 empanadas for today at 8 p.m.”. The assistant sends the order to a food shop's system. Five seconds go by and no answer arrives. What could have happened with the empanadas? Write down every possibility you can think of. What should the assistant do now, and what should it tell Ramiro? Then change the ending: what would you do if the shop had answered “We're swamped, try in ten minutes”? And if it had answered “We don't make empanadas”? Finally, if the assistant sends the order again, how could the shop know it's the same one and not another 30? Answer without looking anything up. Also write down which fact would make you change your mind. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Was it done or not? (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What silence says (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Wait, correct, ask or hand over (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What to do now (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "One key per step (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Which key and until when (6 min)"
+    },
+    "practica": {
+      "titulo": "The task that showed up twice (180 min)"
+    },
+    "error": {
+      "titulo": "The notes for whoever carries on with the program (18 min)",
+      "pista": "For each note, look for the lab case that would put it to the test and ask yourself what would be left in the database."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (17 min)"
+    }
+  }
+}

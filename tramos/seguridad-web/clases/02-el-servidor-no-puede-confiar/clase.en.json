@@ -1,0 +1,98 @@
+{
+  "original": "3bdcf683beff",
+  "titulo": "The server cannot trust the screen",
+  "objetivos": [
+    "Identify which limits of a form are applied only by the browser and say which ones the server has to repeat.",
+    "Write a test that fails for the expected reason before the fix, with a control that shows that the requests arrive.",
+    "Validate on the server with a list of allowed values, range, length and required fields, without leaving out legitimate data.",
+    "Decide which data is not taken from the submission because the server already knows it.",
+    "Explain why validating does not replace parameters in a query or escaping on a page."
+  ],
+  "saber_antes": [
+    "Read an HTTP request and response: method, path, body and status code, as in class 12 of Data networks.",
+    "Read and complete a short Python program, with functions, dictionaries, `if` and `try`, as in Problem solving and programming and in class 12 of Data and databases.",
+    "Say why data is not pasted into the text of a query, as in class 12 of Data and databases. The review recalls it.",
+    "Open a terminal, move between folders and run a program. Forms, Flask and tests are explained here."
+  ],
+  "entender": [
+    "Why a page’s limits do not arrive with the request, and what the server has to repeat.",
+    "What a test that fails before the fix and passes afterwards shows, and what one that always passes does not.",
+    "Why valid data can break a query or a page, and where each fix goes."
+  ],
+  "construir": {
+    "que": "Server-side validation for a form in a Flask application, with the tests that fail without it and pass with it.",
+    "comprobar": "Run the tests before touching the application: all four have to fail, and the valid submission has to pass. After the fix they all pass. The case that exposes badly done work is removing a rule: if no test fails, that rule was not being looked after. Check too that `D'Ávila` and a title with an emoji are saved exactly as they were sent."
+  },
+  "bibliografia": {
+    "validacion-owasp": {
+      "para_que": "In English. “Input Validation Strategies” is the reading for part 1: syntax, semantics and which rule each kind of data takes."
+    },
+    "validacion-owasp-es": {
+      "para_que": "In Spanish. A short list for going over your function: range, length, allowlist and rejecting what does not comply."
+    },
+    "flask-pruebas": {
+      "para_que": "In English. “Sending Requests with the Test Client” and “Form Data”: how to send a request without starting a server. It uses pytest; here we use unittest."
+    },
+    "validacion-mdn-es": {
+      "para_que": "In Spanish. What the browser checks, and the warning not to trust the data the client sends."
+    },
+    "validacion-mdn-en": {
+      "para_que": "In English. The same guide."
+    },
+    "oculto-mdn-es": {
+      "para_que": "In Spanish, with one part in English. A hidden field can be seen and changed."
+    },
+    "oculto-mdn-en": {
+      "para_que": "In English. The same page, with the same warning."
+    },
+    "unittest-es": {
+      "para_que": "In Spanish, with parts in English. `setUp`, `addCleanup`, `subTest` and how tests are run."
+    },
+    "unittest-en": {
+      "para_que": "In English. The same documentation."
+    },
+    "fechas-python": {
+      "para_que": "In English. `date.fromisoformat`: which texts it accepts and what changed in version 3.11."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The sale the page does not allow (8 min)",
+      "texto": "Fictional case. A small cinema sells tickets on its page. The form has a menu with three films, does not let you choose a past date and carries the price in a field that is not shown. One Monday, the database has a sale for a film that was never on the menu, for Tuesday of the previous week and at 1 peso. How could it have arrived, if the page does not allow it? Write at least two ways. Where would you put each check, and what would you do with the price? Finally, how would you know that your fix works, and that ordinary sales still get in? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What the screen takes for granted (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What arrived and what is known (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "A test that fails before the fix (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What each test shows (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Rules on the server, and what they do not fix (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Rejecting, converting and using (6 min)"
+    },
+    "practica": {
+      "titulo": "Four submissions the screen does not offer (170 min)"
+    },
+    "error": {
+      "titulo": "The notes on the fix (17 min)",
+      "pista": "For each note, ask yourself who applies the limit: the page, the server or the query. If it is about a test, ask yourself what that test would do with the application without rules."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

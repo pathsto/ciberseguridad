@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Vito entra en el archivo de planos de un astillero con su contraseña y un código. Después abre el plano de un barco ajeno, que no tendría que ver. ¿Qué control falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno que confirme que es Vito",
+        "Uno que decida qué puede ver Vito",
+        "Uno que pida la contraseña más seguido"
+      ],
+      "correcta": 1,
+      "explicacion": "El que decide qué puede ver. El sistema sabe bien quién es: entró con dos factores. Son dos preguntas distintas, como en la clase 5 de Introducción a la seguridad. El error más probable es el tercero: pedirle la contraseña otra vez confirma lo que ya se sabía, y el plano se abre igual. Hoy la segunda pregunta se hace dato por dato."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa busca recetas con `SELECT * FROM recetas WHERE id = ?` y manda el número como parámetro. Alguien pide la 88, que es la receta privada de otra persona. ¿Qué hace la consulta?",
+      "tipo": "opcion",
+      "opciones": [
+        "La rechaza: el parámetro no deja pasar datos ajenos",
+        "Da un error, porque el 88 no lo escribió el programa",
+        "La trae: 88 es un número como cualquier otro"
+      ],
+      "correcta": 2,
+      "explicacion": "La trae. El parámetro separa el dato de la orden, como en la clase 12 de Datos y bases de datos: impide que un texto se lea como SQL. Un 88 no intenta nada de eso. El error más probable es el primero, porque los parámetros son una protección y es fácil pedirles más de lo que dan. De quién es la receta no lo preguntó nadie."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una aplicación contesta `404` a un pedido. ¿Qué se puede afirmar, como mínimo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el servidor contestó, y señala al pedido",
+        "Que la conexión se cortó antes de llegar al servidor",
+        "Que el servidor tuvo un error interno mientras buscaba"
+      ],
+      "correcta": 0,
+      "explicacion": "Que contestó y que el código es de los 4xx, los que hablan del pedido. Lo viste en la clase 12 de Redes de datos. Si la conexión se hubiera cortado no habría código, y un error interno es de los 5xx. Hoy vas a ver otra lectura del 404: también lo usa un servidor que no quiere decir si algo existe."
+    }
+  ]
+}

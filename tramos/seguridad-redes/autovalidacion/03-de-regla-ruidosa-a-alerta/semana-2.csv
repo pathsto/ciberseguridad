@@ -1,0 +1,18 @@
+n,dia,hora_utc,equipo,origen,puerto,pedido,respuesta,caso
+1,lun 11/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+2,lun 11/10,09:12:40,cuentas,10.93.1.12,80,GET /exportar/facturas,200,-
+3,lun 11/10,10:15:22,ventas,10.93.1.11,80,GET /ayuda/exportar-planillas,200,-
+4,mar 12/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+5,mar 12/10,09:44:10,ventas,10.93.1.11,80,GET /ayuda/exportar-planillas,200,-
+6,mié 13/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+7,mié 13/10,09:20:11,cuentas,10.93.1.12,8080,GET /exportar/facturas,200,-
+8,mié 13/10,15:31:58,ventas,10.93.1.11,80,GET /ayuda/exportar/planillas,200,-
+9,jue 14/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+10,jue 14/10,17:25:09,visitas,10.93.1.60,80,GET /exportar/lotes,200,J4
+11,vie 15/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+12,vie 15/10,09:05:33,cuentas,10.93.1.12,80,GET /exportar/facturas,200,-
+13,vie 15/10,12:06:41,envasado,10.93.1.21,80,GET /ayuda/exportar/planillas,200,-
+14,sáb 16/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+15,sáb 16/10,22:40:13,cuentas,10.93.1.12,8080,POST /exportar/clientes,200,J5
+16,dom 17/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+17,dom 17/10,23:12:08,tablero,10.93.1.30,80,GET /exportar/clientes,200,J6

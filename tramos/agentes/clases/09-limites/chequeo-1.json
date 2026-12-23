@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un asistente lleva 40 consultas seguidas a la misma página de pasajes y todavía no terminó. ¿Qué se puede afirmar solo con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se trabó, porque nadie necesita preguntar 40 veces lo mismo",
+        "Que está haciendo bien su trabajo, porque sigue activo",
+        "Que todavía no terminó, y no si está trabado o esperando algo"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo que todavía no terminó. Si le pidieron avisar cuando baje el precio, 40 consultas pueden ser justo lo que hace falta. Si le pidieron el precio de hoy, sobran 39. El error más probable es el primero: repetir parece una falla. Seguir activo tampoco dice nada, porque una corrida trabada también está activa. Falta un dato: cuánto necesita ese pedido."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El agente de una imprenta pide «estado del trabajo 8», «estado del trabajo 9», otra vez el 8, otra vez el 9, y así. ¿Qué cuenta lo frena antes?",
+      "tipo": "opcion",
+      "opciones": [
+        "El total de veces que se ejecutó cada pedido en la corrida",
+        "Las veces seguidas que se ejecutó un mismo pedido en la corrida",
+        "La cantidad de herramientas distintas que usó"
+      ],
+      "correcta": 0,
+      "explicacion": "El total de cada pedido. Con un tope de 3, corta en la séptima vuelta. Las repeticiones seguidas nunca pasan de 1, porque el 9 siempre se mete en el medio: es el error más probable, y deja girar justo a esta corrida. La cantidad de herramientas es siempre una, y no crece."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una agencia de viajes le pone a su agente un tope de 10 vueltas «porque es un número redondo». Los pedidos comunes necesitan 12. Esta pregunta se adelanta a lo que sigue. ¿Qué va a pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "El modelo se va a organizar para que todo entre en 10",
+        "Se van a cortar trabajos buenos antes de terminar",
+        "Nada, porque el tope solo frena a los que no terminan"
+      ],
+      "correcta": 1,
+      "explicacion": "Se cortan trabajos buenos. El tope no distingue entre una corrida trabada y una larga: cuenta vueltas. El modelo no recibe ese número, así que no puede organizarse; y si lo recibiera, nada asegura que lo respete. Si elegiste otra, está bien: en el bloque que sigue vas a ver de dónde sale el número."
+    }
+  ]
+}

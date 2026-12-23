@@ -1,0 +1,32 @@
+{
+  "original": "61d857f583f5",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The agent of the hostel in the reading uses `abrir_casillero(numero, codigo)`, which returns `abierto` and `huesped`. A month later, someone asks: “Was locker 12 opened on Tuesday night?”. Besides the time, what is the minimum that has to be copied to answer?",
+      "opciones": [
+        "`numero`, `codigo` and `abierto`, because the code shows it was who they claimed to be",
+        "`numero` and `abierto`, with `codigo` and `huesped` masked",
+        "`numero`, `abierto` and `huesped`, masking only the code"
+      ],
+      "explicacion": "`numero` and `abierto` are enough. `codigo` opens the locker: once recorded, you give it to everyone who reads the log. `huesped` is a person's name, and this question doesn't need it. The third option isn't absurd: if you had to know who, it would have to be decided on purpose, or an internal guest number recorded. What is lost is whose it was; you look for that in the check-in list."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Two programs record what `ver_socio` (look up a member) returns. One masks `telefono` and `clave`, and copies the rest. The other copies `numero` and `estado`, and masks the rest. Tomorrow the tool starts returning `documento` (ID number) too. Nobody touches the programs. What happens to that piece of data?",
+      "opciones": [
+        "It's written in the first log and masked in the second",
+        "It's masked in both, because it's personal data",
+        "It's written in both, because nobody added it to any list"
+      ],
+      "explicacion": "It's written in the first and masked in the second. No list mentions `documento`; the difference is what each program does with what it doesn't know. The first copies it; the second masks it. A program doesn't know that something is personal: it only compares names. That's why it's better for the unknown to fall on the side that does less harm."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. After a log is added to an apartment building's agent, the neighbors receive notices that say “[tapado]” (masked). The log is fine. What happened?",
+      "opciones": [
+        "The notice tool read the text from the log",
+        "The program masked the original arguments instead of a copy",
+        "The model started writing “[tapado]” in the notices"
+      ],
+      "explicacion": "It masked the originals. The same dictionary went to the log and to the tool, so the change reached both sides. It's fixed by masking a copy. The tool doesn't read the log: it receives the arguments the program passes to it. The third is possible in theory, and doesn't explain why it started just when the log was added."
+    }
+  }
+}

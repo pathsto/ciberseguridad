@@ -1,0 +1,32 @@
+{
+  "original": "a85b0780f960",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A program sends a registration form over HTTP and receives `303 See Other`, with `Location: /inscripciones/41`. What does that response tell you?",
+      "opciones": [
+        "That there was an error and the form has to be sent again",
+        "That the answer continues at another address, and is requested with a `GET`",
+        "That registration 41 was saved with all its data correct"
+      ],
+      "explicacion": "That another address has to be requested. Codes that start with 3 are redirects, and 303 says that the next one is requested with `GET`. It is not an error: those start with 4 or 5. The third option reads too much into it. The server says where to go, not what it saved or whether the data made sense. Today you will compare several times what a server answers with what ended up in its database."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A Python program receives `datos = {\"nombre\": \"Iris\"}` and does `edad = datos.get(\"edad\")`. What happens?",
+      "opciones": [
+        "The program stops on that line, because the dictionary does not have that key",
+        "`edad` holds an empty text, and the program carries on",
+        "`edad` holds `None`, and the program carries on"
+      ],
+      "explicacion": "It holds `None` and carries on. `get` is made for asking about something that may be missing. The one that stops is `datos[\"edad\"]`, with the square brackets. The empty text comes out only if you ask for it: `datos.get(\"edad\", \"\")`. The difference matters because a missing piece of data can travel on without anyone warning you."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A library saves members with `con.execute(\"INSERT INTO socios (apellido) VALUES (?)\", (apellido,))`. Someone is called `O'Higgins`. What ends up in the database?",
+      "opciones": [
+        "`O'Higgins`, just as it was written: the value travels separately from the statement",
+        "`OHiggins`, because the parameter removes the signs that break the statement",
+        "Nothing: the apostrophe closes the text and the database answers with an error"
+      ],
+      "explicacion": "`O'Higgins` does. The `?` marks where the value goes, and the value is handed over separately, so nobody reads it as part of the statement. Nothing is removed from it: saving another surname would be another problem. The error in the third option appears when the text is pasted into the middle of the statement. It matters today because correct data can have an apostrophe, and it has to be able to get in."
+    }
+  }
+}

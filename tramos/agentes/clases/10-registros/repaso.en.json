@@ -1,0 +1,32 @@
+{
+  "original": "e3eb67d6a311",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A hardware store's agent answers “We've taken the 12 screws off the stock”. In the list of messages there is a request for `descontar` (take off) and no result. What can be claimed?",
+      "opciones": [
+        "That the screws were taken off, and the result was lost",
+        "That it was requested, and whether it was run is still unknown",
+        "That they weren't taken off, because the result is missing"
+      ],
+      "explicacion": "That it was requested. In an agent, the model writes requests and the program runs them: a request is a piece of data until someone does something with it. The message that would tell how it went is missing. The most likely mistake is the third, because a gap looks like an answer. It may have been run without being recorded: you look at the stock and compare it with how it was before."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a club's database, the website's program can change the `cuotas` (fees) table. It also has permission to add rows to `cambios` (changes), the table that records who changed what. Today there is a row saying that the treasurer lowered a fee. What does that row show?",
+      "opciones": [
+        "That someone with permission to add rows wrote it",
+        "That the treasurer lowered the fee, because her name is there",
+        "That the fee went down, although maybe someone else did it"
+      ],
+      "explicacion": "That someone with that permission wrote it. As in class 15 of Data and databases, a log works as proof to the extent that whoever changes the data can't write it as they please. The third option looks careful and still takes the change for granted: the row may have been added without touching `cuotas`. For that you look at the fee. Today you're going to ask the same question about an agent's log."
+    },
+    "rep-3": {
+      "enunciado": "In Python, `ficha = {\"nombre\": \"Ada\", \"clave\": \"9\"}`. You write `copia = ficha` and then `copia[\"clave\"] = \"oculta\"`. What does `ficha[\"clave\"]` give?",
+      "opciones": [
+        "`\"9\"`, because only the copy was changed",
+        "An error, because `ficha` no longer exists",
+        "`\"oculta\"`, because both names belong to the same dictionary"
+      ],
+      "explicacion": "It gives `\"oculta\"` (hidden). The `=` doesn't copy a dictionary: it gives the same one another name. To have two, you build a new one, for example with `dict(ficha)` or starting with `{}` and adding one by one. The most likely mistake is the first, because the name `copia` (copy) suggests that it is one. Today it matters: you're going to mask a password for the log, and another function needs the original."
+    }
+  }
+}

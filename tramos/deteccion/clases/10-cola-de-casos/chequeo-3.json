@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una cola se ordena solo por puntaje. Dos casos tienen 14 puntos. A la mañana, M sale antes que N; a la tarde, con los mismos datos cargados en otro orden, N sale antes que M. ¿Qué corregís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Agregás a la clave la hora de comienzo y el identificador",
+        "Le subís un punto a uno de los dos, para que no empaten más",
+        "Nada: si empatan, da lo mismo cuál vaya primero"
+      ],
+      "correcta": 0,
+      "explicacion": "La clave. Con la hora y el identificador, los mismos datos dan siempre el mismo orden, también en los empates que todavía no viste. Subirle un punto a uno arregla este par y mete un número que nadie puede explicar. La tercera suena razonable, pero cuando el corte cae entre los dos, uno se atiende y el otro no, y la razón sería el orden en que se cargó un archivo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un turno entran cuatro casos. Con todos los pesos que probaste, los tres primeros son los mismos, y el cuarto lugar se lo turnan F y G. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "El criterio no sirve: al cambiar un peso, cambia la cola",
+        "El cuarto es F, porque es el que sale con los pesos originales",
+        "Los tres primeros se sostienen; el cuarto está sin decidir"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Dice qué aguanta y qué no, y eso es lo que necesita quien va a atender. La primera tira un criterio que ordenó bien tres de cuatro lugares. La segunda esconde lo que acabás de ver: los pesos originales también los eligió alguien. Para decidir entre F y G, buscá un dato más de esos dos casos."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. El último lugar del turno lo ocupa un caso con 16? puntos. Le falta saber si el problema sigue, y ese hueco cuenta como el valor más alto. Dos personas discuten si hay que bajarle el peso a la espera. ¿Qué harías antes de seguir esa discusión, y qué podría pasar con la cola?",
+      "tipo": "abierta",
+      "respuesta_modelo": "Averiguaría si el problema sigue: mirar el registro de ese equipo o preguntarle a su dueño. Si sigue, el puntaje queda igual, sin el signo, y el lugar está mejor justificado. Si terminó y esperar no cambia nada, baja y puede entrar otro caso. En las dos situaciones la cola queda mejor que antes, sin tocar los pesos.",
+      "explicacion": "Primero el dato, después el peso. El lugar de ese caso depende de algo que se puede ir a mirar. Cambiar el peso movería también a todos los demás, para resolver un hueco de uno solo. Si escribiste que mirarías el registro y dijiste qué pasa con cada respuesta, está bien. Si solo escribiste «investigarlo», te falta decir qué dato buscás."
+    }
+  ]
+}
