@@ -51,9 +51,9 @@ largo=$(python3 -c 'import sys; print(open(sys.argv[1], "rb").read().index(b"\r\
 echo "cabeza de la primera: $largo bytes; total: $(wc -c < "$tmp/dos.bin")"
 head -c "$largo" "$tmp/dos.bin" | tail -n 1 | od -c
 segunda=$(tail -c "+$((largo + 17 + 1))" "$tmp/dos.bin" | head -n 1 | tr -d '\r')
-echo "con 17: «$segunda»"
+echo "con $((largo + 17 + 1)): $segunda"
 [[ $segunda == 'HTTP/1.1 200 OK' ]] || falla 'el corte no cae donde empieza la segunda'
-echo "con 16: «$(tail -c "+$((largo + 16 + 1))" "$tmp/dos.bin" | head -n 1 | tr -d '\r')»"
+echo "con $((largo + 16 + 1)): $(tail -c "+$((largo + 16 + 1))" "$tmp/dos.bin" | head -n 1 | tr -d '\r')"
 python3 -B mantenimiento.py resolver "$tmp/dos.bin"
 
 echo '== parte 2: chunked'
@@ -73,7 +73,11 @@ for numero in 12 7 2026; do
     TRABAJO=$tmp/ronda bash preparar.sh "$numero"
     if TRABAJO=$tmp/ronda bash preparar.sh "$numero" 2>/dev/null; then falla 'pisó una ronda empezada'; fi
     if TRABAJO=$tmp/ronda bash check.sh > /dev/null; then falla 'una ronda sin contestar pasó'; fi
-    [[ $numero != 12 ]] || cat "$tmp/ronda/conexion.txt"
+    if [[ $numero == 12 ]]; then
+        cat "$tmp/ronda/conexion.txt"
+        # El corte que da la solución para la primera respuesta de la ronda impresa.
+        [[ $(tail -c +142 "$tmp/ronda/conexion.bin" | head -n 1) == $'HTTP/1.1 200 OK\r' ]] || falla 'el corte de la ronda 12'
+    fi
     python3 -B mantenimiento.py resolver "$tmp/ronda/conexion.bin" | tee "$tmp/respuestas"
     cp "$tmp/ronda/respuestas.txt" "$tmp/consigna"
     cat "$tmp/consigna" "$tmp/respuestas" > "$tmp/ronda/respuestas.txt"
@@ -100,7 +104,7 @@ caso() {
 }
 set +e
 echo '-- sin --resolve'
-curl -sS -i --noproxy '*' --max-time 3 -w '\n[conexión: %{time_connect} s]\n' "http://ferreteria.test:$base/precio" > "$tmp/caso" 2>&1
+curl -sS -i --noproxy '*' --max-time 3 "http://ferreteria.test:$base/precio" > "$tmp/caso" 2>&1
 echo "[salida: $?]" >> "$tmp/caso"
 cat "$tmp/caso"
 tiene "$tmp/caso" '[salida: 6]'

@@ -1,0 +1,28 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un servidor, `ss -ltn` muestra que la agenda acepta conexiones en `127.0.0.1:8080`. Desde esa máquina, `curl` la abre bien. Desde otra máquina de la misma red, nadie puede. No hay ningún filtro. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque `127.0.0.1` acepta solo conexiones hechas desde la misma máquina",
+        "Porque un puerto alto como el 8080 se puede usar solo desde la propia red",
+        "Porque `curl` ya tiene ocupado ese puerto y no queda lugar para otra conexión"
+      ],
+      "correcta": 0,
+      "explicacion": "Por la dirección. `127.0.0.1` nombra a la propia máquina, así que un programa que escucha ahí recibe solo lo que sale de ella. Para aceptar conexiones de otras tendría que escuchar en una dirección de la red o en `0.0.0.0`. El número de puerto no decide eso. Un servidor atiende muchas conexiones en el mismo puerto, así que `curl` no lo ocupa. Lo viste en el servidor de la ferretería, y hoy todo el laboratorio escucha en `127.0.0.1`."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un script corre `curl http://127.0.0.1:8080/lista.txt`, después `echo \"listo\"` y después `echo $?`. `curl` no se pudo conectar. ¿Qué número muestra la última línea?",
+      "tipo": "opcion",
+      "opciones": [
+        "El código con el que falló `curl`, porque `$?` guarda el último error del script",
+        "Un 0: `$?` tiene el código del comando anterior, que es el `echo \"listo\"`",
+        "Ninguno: cuando un comando falla, `$?` queda vacío hasta que otro sale bien"
+      ],
+      "correcta": 1,
+      "explicacion": "Un 0. `$?` guarda el código del último comando que terminó, haya fallado o no, y ese fue el `echo`. Para conservar el de `curl` hay que leerlo enseguida, por ejemplo con `resultado=$?`. La primera opción supone que Bash recuerda errores viejos, y no lo hace. Todo comando que termina deja un código, así que nunca queda vacío. Hoy vas a leer el código de `curl` inmediatamente después de cada pedido, porque cada número cuenta una falla distinta."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un programa pide dos datos por la misma conexión, y las dos respuestas le llegan como una sola fila de bytes. ¿En qué se tiene que fijar para saber dónde termina la primera?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la pausa: entre una respuesta y la siguiente hay un momento en que no llega nada",
+        "En los paquetes: cada respuesta viaja en el suyo, así que terminan juntos",
+        "En la propia respuesta: trae un dato que dice cuánto mide o cómo termina"
+      ],
+      "correcta": 2,
+      "explicacion": "En la propia respuesta. TCP entrega bytes en orden y no marca dónde termina cada mensaje, así que el largo lo tiene que decir el mensaje: con la línea vacía y `Content-Length`, por ejemplo. Si contestaste antes de leer y elegiste la pausa, es el error más común: suele funcionar en una red rápida, hasta que una pausa cae en el medio. Los paquetes tampoco sirven: una respuesta larga ocupa varios, y dos cortas pueden ir juntas en uno."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Llegan dos respuestas pegadas. La cabeza de la primera mide 80 bytes, contando su línea vacía, y dice `Content-Length: 25`. Si el primer byte que llegó es el 1, ¿en cuál empieza la segunda respuesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el 81, el que sigue a la línea vacía",
+        "En el 106, el que sigue al cuerpo",
+        "En el 26, el que sigue a los 25 anunciados"
+      ],
+      "correcta": 1,
+      "explicacion": "En el 106. La cabeza ocupa los bytes 1 a 80 y el cuerpo, los 25 siguientes: 81 a 105. En el 81 empieza el cuerpo de la primera, no la segunda respuesta. El 26 sale de creer que `Content-Length` cuenta el mensaje entero desde el principio, y es el error más probable: cuenta solo lo que viene después de la línea vacía. Para comprobarlo, en el byte 106 tiene que empezar `HTTP/1.1`."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Escribís un pedido `GET` a mano, con su primera línea y la cabecera `Host`, y lo mandás. La conexión se abrió, pero durante varios segundos no pasa nada. ¿Qué mirarías primero en lo que mandaste?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si termina con una línea vacía: sin ella, el servidor sigue esperando cabeceras",
+        "Si trae `Content-Length`: sin ella, el servidor no sabe cuánto mide el pedido",
+        "Si trae `Connection: close`: sin ella, el servidor no contesta hasta el cierre"
+      ],
+      "correcta": 0,
+      "explicacion": "La línea vacía. Es lo que termina la cabeza, y en un pedido sin cuerpo termina también el mensaje. Mientras no llega, tu programa espera la respuesta y el servidor espera el resto del pedido. Un pedido sin `Content-Length` ni chunked no tiene cuerpo, así que no hace falta decir cuánto mide. `Connection: close` pide cerrar después de contestar, y sin ella el servidor contesta igual: lo que se demora es el cierre."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Una respuesta chunked trae tres trozos, con los tamaños `10`, `8` y `0`. ¿Cuántos bytes de contenido tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "18",
+        "24",
+        "26"
+      ],
+      "correcta": 1,
+      "explicacion": "24. Los tamaños están en hexadecimal: `10` es 1 × 16 + 0 = 16, `8` es 8, y el trozo 0 no trae nada. El error más probable es 18, que sale de leer `10` como un diez. Es fácil de cometer porque ese tamaño no tiene ninguna letra que avise. El 26 suma además un `\\r\\n`, que es parte del envoltorio y no del contenido."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un programa recibe `HTTP/1.1 200 OK`, la cabecera `Content-Type: text/plain`, la línea vacía y 300 bytes de texto. Después el servidor cierra la conexión, sin ningún error. ¿Podés afirmar que la lista llegó entera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el servidor cerró sin errores, y eso confirma que ya no le quedaba nada por mandar",
+        "Sí: el código es 200, y el servidor lo manda recién cuando termina de contestar",
+        "No: ninguna cabecera dice el largo, y un programa que se corta también cierra"
+      ],
+      "correcta": 2,
+      "explicacion": "No se puede afirmar. Sin `Content-Length` ni chunked, el único final es el cierre, y el cierre es igual si el servidor terminó o si el programa que mandaba la lista falló a la mitad. El estándar la trata como completa si no hubo un error en la conexión, pero avisa que no hay manera de distinguirla de una cortada; por eso recomienda decir el largo. El 200 no ayuda: viaja en la primera línea, antes que el cuerpo. Para saberlo haría falta otro dato, como cuántos renglones tiene que haber."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un servidor recibe un pedido que dice su largo de dos maneras a la vez: trae `Content-Length` y `Transfer-Encoding: chunked`. ¿Cuál es la respuesta más prudente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Rechazar el pedido y cerrar la conexión: no hay un final en el que todos vayan a coincidir",
+        "Usar el largo más chico de los dos y seguir con la conexión: así nunca lee bytes de más",
+        "Usar `Content-Length` y seguir con la conexión: un número exacto es más confiable"
+      ],
+      "correcta": 0,
+      "explicacion": "Rechazarlo y cerrar. Si otro programa del camino eligió la otra manera, los dos dejaron de estar de acuerdo en dónde empieza el mensaje siguiente. El estándar permite rechazarlo; si el servidor prefiere procesarlo, tiene que usar solo chunked y cerrar igual después de contestar. Las otras dos opciones siguen usando una conexión en la que ya no se sabe dónde está parado cada uno, y además eligen una regla que el estándar no permite."
+    }
+  ]
+}
