@@ -1,5 +1,5 @@
 ---
-original: bf996f699287
+original: 4e4bca85fefc
 ---
 # Choosing and saying who pays
 
@@ -25,7 +25,7 @@ The worst-off group can change from one option to another. You look for it again
 
 ## Saying who it leaves worse off
 
-Every choice leaves someone worse off than they could be. There are two comparisons, and it helps to say which one you're using:
+Almost every choice leaves someone worse off than they could be. There are two comparisons, and it helps to say which one you're using:
 
 - **Against today:** with A, the farms wait 2 days longer.
 - **Against the other option:** with B nobody waits longer than today, but the town loses the 2 days A would have given it.

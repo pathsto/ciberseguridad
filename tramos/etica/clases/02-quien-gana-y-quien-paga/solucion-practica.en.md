@@ -1,5 +1,5 @@
 ---
-original: a5feb8d2ec87
+original: 2cbb26302697
 ---
 # Solution: three ways to order the requests
 
@@ -65,7 +65,7 @@ Option 2 closed by mistake 2 out of 240 website requests (0.8%), 4 out of 120 by
 
 **Option 3.** “I choose the one that's best for the worst-off group: the paper group waits 11 days, against 15 today and 21 with 2. Compared with today, it leaves the 120 homes that call worse off: one more day. Compared with option 2, it takes 3 days away from the 240 on the website and 2 from the phone ones. The best reason against it is that 2 saves another 560 days, adding up all the homes (3560 minus 3000). I'd rather not put the biggest loss on those who already wait longest and almost never have a phone to complain with. I don't know whether among the 120 there are homes that can't wait that day. If there are, and they're more than in the paper group, I go back to 1.”
 
-**Option 1.** “I choose not to use the agent. Nobody waits longer than today, and the company doesn't keep what 400 homes tell about their health and their family (line 9). With 3 it would be 360. It leaves the 40 paper homes worse off, since with 3 they'd wait 4 days less, and the 240 website ones, which with 2 would also wait 4 less. The best reason against it is that today's average is the highest of the three: 9.6. I don't know how many requests the employees close by mistake. If it's more than 6 out of every 400, which is what 3 gave, and the company agrees not to keep copies, I move to 3.”
+**Option 1.** “I choose not to use the agent. Compared with today, nobody loses days; with 3, the 120 homes that call would wait one more. And the company doesn't keep a copy of 400 requests in which many people mention who's ill or who lives alone (line 9). With 3 it would keep 360. It leaves the 40 paper homes worse off, since with 3 they'd wait 4 days less, and the 240 website ones, which with 2 would also wait 4 less. The best reason against it is that today's average is the highest of the three: 9.6. I don't know how many requests the employees close by mistake. If it's more than 6 out of every 400, which is what 3 gave, and the company agrees not to keep copies, I move to 3.”
 
 All three pass the list. “I choose 3 because it's the fairest” doesn't, because it doesn't say by which criterion or who loses. Neither does “I choose 1 because the employees don't make mistakes”: nobody counted.
 

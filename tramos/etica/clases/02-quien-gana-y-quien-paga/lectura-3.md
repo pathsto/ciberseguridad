@@ -22,7 +22,7 @@ El grupo peor parado puede cambiar de una opción a otra. Se busca de nuevo en c
 
 ## Decir a quién perjudica
 
-Toda elección deja a alguien peor de lo que podría estar. Hay dos comparaciones, y conviene decir cuál usás:
+Casi toda elección deja a alguien peor de lo que podría estar. Hay dos comparaciones, y conviene decir cuál usás:
 
 - **Contra hoy:** con A, las chacras esperan 2 días más.
 - **Contra la otra opción:** con B nadie espera más que hoy, pero el pueblo pierde los 2 días que A le daba.

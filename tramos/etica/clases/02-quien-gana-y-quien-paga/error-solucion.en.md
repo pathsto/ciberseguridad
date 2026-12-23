@@ -1,5 +1,5 @@
 ---
-original: 60f4a74ce194
+original: d43ad0205dff
 ---
 # Solution: the repairs report
 
@@ -9,7 +9,7 @@ The wrong ones are **3**, **5** and **7**.
 
 **3. It compared counts and said “the same share”.** **Evidence:** it's true that it took off 2 and 2 (line 3), but there were 160 complaints from homes and 10 from schools (line 1). **Shortest calculation:** 2 out of 160 is a little over 1%, and 2 out of 10 is 20%. **Correction:** “the same number fell on both, and a much larger share on the schools”. **What was needed:** asking what total it's out of.
 
-**5. It used the average as if it were a maximum.** **Evidence:** the average for Y is 18, and in line 2 schools wait 24. **Shortest calculation:** none is needed; reading the Y column is enough. **Correction:** “is 18 hours, and schools wait 24”. **What was needed:** remembering that whenever the groups are different, one of them is above the average.
+**5. It used the average as if it were a maximum.** **Evidence:** the average for Y is 18, and in line 2 schools wait 24. **Shortest calculation:** none is needed; reading the Y column is enough. **Correction:** “is 18 hours, and schools wait 24”. **What was needed:** remembering that whenever the groups don't all wait the same, one of them is above the average.
 
 **7. It took what nobody counted as a zero.** **Evidence:** line 4 says it wasn't counted. There may be many, few or none. **Correction:** “it's not known how many complaints are taken off by mistake today; I'd check last month's list”. **What was needed:** finding the line about today, and not just the ones about the programs.
 

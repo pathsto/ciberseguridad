@@ -49,6 +49,8 @@ Lo que se sabe:
 | Teléfono | 4 | 4 |
 | Papel | 6 | 0 |
 
+El 0 de papel en la opción 3 también está contado: esos 40 pedidos los ordenaron los empleados, después se revisaron, y no habían cerrado ninguno por error.
+
 6. Los empleados también cierran pedidos cuando les parecen repetidos. Nadie contó cuántos cierran por error en la opción 1.
 7. Un pedido cerrado se puede reabrir: la casa reclama y recupera el lugar que tenía. El aviso de cierre llega en el día a quien pidió por la web o por teléfono. A quien pidió en papel le llega por carta, a la semana.
 8. En 48 casas entra agua cuando llueve: 24 pidieron por la web, 8 por teléfono y 16 en papel.
@@ -63,6 +65,7 @@ Después armá dos tablas, una para la **opción 2** y otra para la **opción 3*
 - En «qué tan grave», usá leve, media o grave, con la razón. Es tu opinión, y tiene que apoyarse en un hecho.
 - Donde falta un dato, escribí «no se sabe» y cómo lo averiguarías. Tiene que haber al menos **tres**, contando las dos tablas. No inventes ningún número.
 - Si algo no cambia, escribí «igual que hoy».
+- Si una celda de la segunda tabla dice lo mismo que en la primera, escribí «como en la opción 2». Alcanza con frases cortas.
 
 Para la **opción 1** alcanza con dos frases: qué deja de ganar cada grupo si no se usa el agente, y qué evita.
 

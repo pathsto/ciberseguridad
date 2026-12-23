@@ -6,7 +6,7 @@ Las equivocadas son la **3**, la **5** y la **7**.
 
 **3. Comparó cantidades y dijo «la misma parte».** **Evidencia:** es cierto que sacó 2 y 2 (línea 3), pero eran 160 reclamos de casas y 10 de escuelas (línea 1). **Cuenta más corta:** 2 de 160 es un poco más del 1 %, y 2 de 10, el 20 %. **Corrección:** «les tocó la misma cantidad, y una parte mucho mayor a las escuelas». **Qué hacía falta:** preguntar de cuántos.
 
-**5. Usó el promedio como si fuera un máximo.** **Evidencia:** el promedio de Y es 18, y en la línea 2 las escuelas esperan 24. **Cuenta más corta:** no hace falta ninguna; alcanza con leer la columna de Y. **Corrección:** «da 18 horas, y las escuelas esperan 24». **Qué hacía falta:** acordarse de que siempre que los grupos son distintos, alguno queda por encima del promedio.
+**5. Usó el promedio como si fuera un máximo.** **Evidencia:** el promedio de Y es 18, y en la línea 2 las escuelas esperan 24. **Cuenta más corta:** no hace falta ninguna; alcanza con leer la columna de Y. **Corrección:** «da 18 horas, y las escuelas esperan 24». **Qué hacía falta:** acordarse de que siempre que los grupos no esperan lo mismo, alguno queda por encima del promedio.
 
 **7. Tomó lo que nadie contó como un cero.** **Evidencia:** la línea 4 dice que no se contó. Puede haber muchos, pocos o ninguno. **Corrección:** «no se sabe cuántos reclamos se sacan hoy por error; revisaría la lista del mes pasado». **Qué hacía falta:** buscar la línea que habla de hoy, y no solo las de los programas.
 

@@ -1,5 +1,5 @@
 ---
-original: e000c4153411
+original: 92f4ffd66d21
 ---
 # Three ways to order the requests
 
@@ -52,6 +52,8 @@ What's known:
 | Phone | 4 | 4 |
 | Paper | 6 | 0 |
 
+The 0 for paper in option 3 was counted too: the employees ordered those 40 requests, they were checked afterwards, and none had been closed by mistake.
+
 6. The employees also close requests when they think they're repeated. Nobody counted how many they close by mistake in option 1.
 7. A closed request can be reopened: the home complains and gets back the place it had. The closing notice arrives the same day for those who asked through the website or by phone. For those who asked on paper it arrives by letter, a week later.
 8. In 48 homes water comes in when it rains: 24 asked through the website, 8 by phone and 16 on paper.
@@ -66,6 +68,7 @@ Then build two tables, one for **option 2** and one for **option 3**, always com
 - In “how serious”, use minor, medium or serious, with the reason. It's your opinion, and it has to rest on a fact.
 - Where a fact is missing, write “not known” and how you'd find it out. There have to be at least **three**, counting both tables. Don't make up any numbers.
 - If something doesn't change, write “same as today”.
+- If a cell in the second table says the same as in the first, write “as in option 2”. Short phrases are enough.
 
 For **option 1**, two sentences are enough: what each group misses out on if the agent isn't used, and what is avoided.
 
