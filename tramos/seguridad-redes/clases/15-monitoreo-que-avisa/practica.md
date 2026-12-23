@@ -188,6 +188,8 @@ Para cada ronda, **antes** de correr el script, escribí qué renglones van a sa
    Compará los renglones `FALLA` con los de la ronda 2: no dicen lo mismo. ¿En qué paso se cortó esta vez? Leé también el renglón de Suricata que empieza con `W: pcap`.
 
    Cada paquete TCP lleva una **suma de control** para saber si llegó sano. Entre equipos virtuales, el sistema la deja sin calcular, porque nada viaja por un cable. `tcpdump` guarda ese número incompleto, y Suricata descarta los paquetes por dañados.
+
+   `-k none` le dice a Suricata que no mire esa suma y analice todos los paquetes. Sirve acá porque sabés por qué está incompleta. **No conviene** con tráfico que llegó por un cable y trae sumas malas: el equipo de destino descarta esos paquetes, y con `-k none` Suricata los analizaría igual. Podría avisar por algo que nadie recibió, o confundirse con un paquete dañado a propósito. En la clase 12 no hizo falta: esas capturas las armó un programa, con la suma bien puesta.
 5. **La quinta manera.** ¿Qué pasa en `avisos.txt` si nadie corre `avisar.py`? Escribí quién lo notaría en tu red, mirando qué y a qué hora.
 6. Cuando termines, `sudo bash red.sh borrar`.
 
@@ -303,7 +305,7 @@ El parte del turno dice:
 
 Entregá:
 
-- un dictamen de cada punto: se sostiene o no, y con qué renglón;
+- un dictamen de cada punto: se sostiene o no, y con qué renglón. «No se sostiene» incluye lo que puede ser cierto y estos renglones no alcanzan a mostrar;
 - en qué paso se corta la prueba de las 12, y qué dos evidencias lo encierran;
 - qué correrías a mano, una sola cosa, para confirmarlo, y qué esperás ver;
 - qué porcentaje perdió el sensor a las 13, y qué harías con ese dato;

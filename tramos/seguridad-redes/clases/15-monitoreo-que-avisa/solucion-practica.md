@@ -38,7 +38,7 @@ En `avisar.py`, la marca se arma en `marca = PRUEBA + ronda`. Si una alerta tien
 
 - **Con los archivos de antes**, un script que solo busca «una alerta de prueba» habría dicho que está todo bien. El renglón que engaña es la `ALERTA`: es la de la ronda 1, y se nota únicamente por la hora.
 - **Con el sensor en `taller0`**, te salvó la prueba de `agente`. Con una sola prueba, desde `taller`, habrías visto `bien`, y el pedido a `/sueldos` de esa ronda habría pasado en silencio.
-- **Sin `-k none`**, el corte está en la regla: el pedido está en la captura, y Suricata no llegó a compararlo. La regla no tiene nada malo. Suricata lo dice en su renglón `W: pcap`: las sumas no coinciden, y sugiere `-k none`. Usalo con capturas tomadas en equipos virtuales como estos, no como costumbre: esa revisión descarta paquetes que de verdad llegaron dañados.
+- **Sin `-k none`**, el corte está en la regla: el pedido está en la captura, y Suricata no llegó a compararlo. La regla no tiene nada malo. Suricata lo dice en su renglón `W: pcap`: las sumas no coinciden, y sugiere `-k none`. Usalo con capturas tomadas en equipos virtuales como estos, no como costumbre: con tráfico que llegó por un cable, haría que Suricata analice paquetes que el destino descartó.
 - **Si nadie corre el script**, `avisos.txt` queda igual que antes. Una respuesta posible: «yo, todos los días a las 9, miro que la última pasada sea de hoy». Vale otra, si dice quién, qué mira y cuándo.
 
 ## 4. El taller de hojalata
@@ -122,7 +122,7 @@ El método es el mismo en todas: leer «se espera», comparar con el cliente y s
 | 5 | **No se sostiene** | Hay alertas de las 12, las 13 y las 14: el sensor captura y Suricata escribe |
 
 - **Dónde se corta la prueba de las 12:** en el **aviso**. La encierran `ronda-12/eve.json`, que tiene la alerta de las 12:05:01, y `avisos.txt`, que no tiene la ronda 12.
-- **Una sola cosa a mano:** correr el script con la captura y el `eve.json` de la ronda 12. Si escribe `PRUEBA  corte: bien`, el script anda y falla quien lo arranca cada hora. Si da un error, el mensaje dice por qué.
+- **Una sola cosa a mano:** correr el script con la captura y el `eve.json` de la ronda 12, y con otro archivo de avisos, para no sumar un renglón a la lista real. Si escribe `PRUEBA  corte: bien`, el script anda y falla quien lo arranca cada hora. Si da un error, el mensaje dice por qué.
 - **La pérdida de las 13:** 4.190 de 52.400 es un 8 %, muy por encima del 1 %. No explica la falta de avisos, porque la prueba de las 13 está. Igual hay que atenderla: mirar qué pasó a esa hora, y si se repite, capturar menos o en un equipo con más capacidad.
 - **Dos cambios:** que alguien, o un programa en otro equipo, revise que la última pasada tenga menos de dos horas; y una prueba también desde `ventas`. El primero se prueba salteando una pasada a propósito. El segundo, salteando la prueba de `ventas` en una ronda y esperando una `FALLA` de esa zona.
 - **No se puede saber** por qué dejó de correr el script, qué había en los 4.190 paquetes ni si hubo alertas reales entre las 11:06 y las 14:30 que nadie leyó. Lo último se averigua ya: están en los `eve.json`.

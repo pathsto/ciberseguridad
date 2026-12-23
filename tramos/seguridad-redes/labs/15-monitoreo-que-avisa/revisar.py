@@ -65,10 +65,14 @@ def leer_regla(linea):
     condiciones, veredicto = [], None
 
     def agregar(prueba, elementos, niega):
+        for e in elementos:
+            prueba(("taller0", "serv0", "10.16.1.11", PLANOS, 80), e)  # un valor que no se entiende se nota acá
         condiciones.append(lambda c: any(prueba(c, e) for e in elementos) != niega)
 
     while palabras:
         p = palabras.pop(0)
+        if p == "meta" and palabras and palabras[0] in ("iifname", "oifname"):
+            p = palabras.pop(0)
         dos = f"{p} {palabras[0]}" if palabras else p
         if p in ("accept", "drop", "reject"):
             veredicto = p
@@ -168,7 +172,7 @@ def leer_sensor(ruta):
                 archivo = valor if p == "-w" else archivo
             elif re.match(r"--interface=.|-i.", p):
                 cual = re.sub(r"^(--interface=|-i)", "", p)
-            elif p not in ("-U", "-n", "-nn", "-p", "--packet-buffered"):
+            elif p not in ("-U", "-n", "-nn", "-p", "-v", "-s0", "--packet-buffered"):
                 raise NoEntiendo(f"en sensor.txt, «{p}»: usá una interfaz por renglón, sin expresiones")
         if cual not in INTERFACES.values():
             raise NoEntiendo(f"en sensor.txt, la interfaz «{cual}»: tiene que ser una de red.txt")

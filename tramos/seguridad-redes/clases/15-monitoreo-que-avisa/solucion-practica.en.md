@@ -1,5 +1,5 @@
 ---
-original: b889a9f167cd
+original: 709cfbce98d4
 ---
 # Solution: your sensor, and a network with three faults
 
@@ -41,7 +41,7 @@ In `avisar.py`, the mark is built in `marca = PRUEBA + ronda`. If an alert has a
 
 - **With the earlier files**, a script that only looks for “a test alert” would have said everything was fine. The misleading line is the `ALERTA`: it’s the one from round 1, and only the time shows it.
 - **With the sensor on `taller0`**, the test from `agente` saved you. With a single test, from `taller`, you’d have seen `bien`, and that round’s request to `/sueldos` would have gone by in silence.
-- **Without `-k none`**, the cut is at the rule: the request is in the capture, and Suricata never got to compare it. There’s nothing wrong with the rule. Suricata says so in its `W: pcap` line: the checksums don’t match, and it suggests `-k none`. Use it with captures taken on virtual hosts like these, not as a habit: that check discards packets that really did arrive damaged.
+- **Without `-k none`**, the cut is at the rule: the request is in the capture, and Suricata never got to compare it. There’s nothing wrong with the rule. Suricata says so in its `W: pcap` line: the checksums don’t match, and it suggests `-k none`. Use it with captures taken on virtual hosts like these, not as a habit: with traffic that came along a cable, it would make Suricata analyze packets the destination discarded.
 - **If nobody runs the script**, `avisos.txt` stays as it was. One possible answer: “every day at 9, I check that the last pass is from today”. Another is fine too, if it says who, what they look at and when.
 
 ## 4. The tin-toy workshop
@@ -125,7 +125,7 @@ The method is the same in all of them: read “se espera” (what is expected), 
 | 5 | **Doesn’t hold** | There are alerts from 12, 13 and 14: the sensor captures and Suricata writes |
 
 - **Where the 12:00 test is cut:** at the **notice**. It’s enclosed by `ronda-12/eve.json`, which has the 12:05:01 alert, and `avisos.txt`, which doesn’t have round 12.
-- **A single thing by hand:** run the script with round 12’s capture and `eve.json`. If it writes `PRUEBA  corte: bien`, the script works and what fails is whatever starts it every hour. If it gives an error, the message says why.
+- **A single thing by hand:** run the script with round 12’s capture and `eve.json`, and with another notices file, so as not to add a line to the real list. If it writes `PRUEBA  corte: bien`, the script works and what fails is whatever starts it every hour. If it gives an error, the message says why.
 - **The loss at 13:00:** 4,190 out of 52,400 is 8%, well above 1%. It doesn’t explain the missing notices, because the 13:00 test is there. It still needs attention: look at what happened at that time, and if it happens again, capture less or on a host with more capacity.
 - **Two changes:** someone, or a program on another host, checks that the last pass is less than two hours old; and a test from `ventas` too. You test the first by skipping a pass on purpose. The second, by skipping the test from `ventas` in one round and expecting a `FALLA` for that zone.
 - **What can’t be known** is why the script stopped running, what was in the 4,190 packets, or whether there were real alerts between 11:06 and 14:30 that nobody read. The last one can be found out now: they’re in the `eve.json` files.

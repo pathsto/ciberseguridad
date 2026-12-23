@@ -1,5 +1,5 @@
 ---
-original: f9d7ceca371c
+original: a0bd35b95d1c
 ---
 # Your sensor, and a network with three faults
 
@@ -195,6 +195,8 @@ For each round, **before** running the script, write which lines will come out.
    Compare the `FALLA` lines with the ones from round 2: they don’t say the same. At which step was it cut this time? Also read the Suricata line that starts with `W: pcap`.
 
    Each TCP packet carries a **checksum** to tell whether it arrived undamaged. Between virtual hosts, the system leaves it uncalculated, because nothing travels along a cable. `tcpdump` saves that unfinished number, and Suricata discards the packets as damaged.
+
+   `-k none` tells Suricata to ignore that checksum and analyze every packet. It works here because you know why it’s unfinished. **Don’t use it** with traffic that came along a cable and has bad checksums: the destination host discards those packets, and with `-k none` Suricata would analyze them anyway. It could raise an alert for something nobody received, or be misled by a packet damaged on purpose. Class 12 didn’t need it: a program built those captures, with the right checksum.
 5. **The fifth way.** What happens in `avisos.txt` if nobody runs `avisar.py`? Write who would notice on your network, looking at what and at what time.
 6. When you finish, `sudo bash red.sh borrar`.
 
@@ -310,7 +312,7 @@ The shift report says:
 
 Submit:
 
-- a verdict on each point: whether it holds, and which line shows it;
+- a verdict on each point: whether it holds, and which line shows it. “Doesn’t hold” includes what may be true but these lines aren’t enough to show;
 - at which step the 12:00 test is cut, and which two pieces of evidence enclose it;
 - what you’d run by hand, a single thing, to confirm it, and what you expect to see;
 - what percentage the sensor lost at 13:00, and what you’d do with that figure;

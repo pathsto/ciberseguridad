@@ -96,7 +96,7 @@ ronda() {
     sleep 1
     eventos "$1"
     sleep 1
-    en r1 pkill -INT tcpdump || true
+    ip netns pids "$R1" | xargs -r kill -INT || true
     wait "$captura" || true
     chown "$dueno:$grupo" "trabajo/r$1.txt"
     cat "trabajo/r$1.txt"

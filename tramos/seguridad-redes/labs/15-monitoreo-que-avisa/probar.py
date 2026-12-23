@@ -86,6 +86,8 @@ buenos = {
     "un rechazo antes de aceptar": dict(filtro=F.replace(extra, "").replace(c4, 'iifname "agente0" ip daddr != 10.16.4.10 counter reject with icmp type admin-prohibited\niifname "agente0" tcp dport != 80 drop\n' + c4)),
     "policy en otro renglón y ct en conjunto": dict(filtro=F_OK.replace("priority filter; policy drop;", "priority 0;\npolicy drop;").replace("established,related", "{ established, related }")),
     "con ip protocol y log": dict(filtro=F_OK.replace(c4, 'iifname "agente0" meta l4proto tcp ip saddr 10.16.3.31 ip daddr 10.16.4.10 tcp dport 80 ct state new log prefix "agente " accept\n')),
+    "meta iifname": dict(filtro=F_OK.replace(c4, c4.replace('iifname "agente0"', 'meta iifname "agente0"'))),
+    "tcpdump con -v y -s0": dict(sensor=S + "tcpdump -v -s0 -i agente0 -U -w captura/agente.pcap\n"),
     "queda el número viejo": dict(aviso=V + "alerta 1001612\nzona agente 10.16.3.31\n"),
     "otro nombre de zona": dict(aviso=V_OK.replace("zona agente", "zona asistente")),
 }
@@ -110,6 +112,9 @@ malos = {
     "sin la zona del agente": (dict(aviso=V.replace("1001621", "1001612")), "no se entera nadie"),
     "la zona con otra dirección": (dict(aviso=V_OK.replace("10.16.3.31", "10.16.3.1")), "la prueba sale de torno, mostrador o asistente"),
     "un renglón mal escrito": (dict(aviso=V_OK + "avisos 3\n"), "no entiendo «avisos 3»"),
+    "un nombre en lugar de una dirección": (dict(filtro=F_OK.replace(c4, c4.replace("10.16.4.10", "catalogo"))), "No entiendo el renglón"),
+    "un puerto mal escrito": (dict(filtro=F_OK.replace(c4, c4.replace("dport 80", "dport web"))), "No entiendo el renglón"),
+    "direcciones de a pares": (dict(filtro=F_OK.replace(c4, 'ip saddr . ip daddr { 10.16.3.31 . 10.16.4.10 } tcp dport 80 accept\n')), "no quiere decir que esté mal"),
     "algo de nft que no conoce": (dict(filtro=F_OK.replace(c4, c4 + "jump otra\n")), "no quiere decir que esté mal"),
 }
 for caso, (archivos, frase) in malos.items():
