@@ -2,7 +2,7 @@
 
 ## Cómo salieron las fichas (10 min)
 
-En 2025, Simon Willison le puso nombre a la combinación que permite robar datos con un agente: ***lethal trifecta***, la «tríada letal» del título. Son tres condiciones a la vez:
+En 2025, Simon Willison le puso nombre a la combinación que permite robar datos con un agente: la ***lethal trifecta*** del título. Son tres condiciones a la vez:
 
 | Condición | Pregunta | En la óptica Lupa |
 |---|---|---|
