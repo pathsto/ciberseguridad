@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Escribís una prueba para mostrar que un programa repite el nonce. La corrés antes de corregir nada, y pasa. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reviso la prueba o mi sospecha: todavía no mostré la falla",
+        "Corrijo igual, y la prueba queda como garantía",
+        "Doy por hecho que el programa no repite el nonce, y busco otra falla"
+      ],
+      "correcta": 0,
+      "explicacion": "Revisar. Una prueba que pasa con el programa sin corregir no muestra la falla: puede mirar otra cosa, o puede que la sospecha esté mal. Si corregís igual, va a seguir pasando y no vas a saber si el arreglo hizo algo. Tampoco alcanza para decir que no se repite: quizás se repite recién al reiniciar, y la prueba no reinicia. El próximo paso es leer dónde se elige el nonce."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una prueba comprueba que un programa rechaza una partitura alterada, y pasa. Después alguien nota que ese programa tampoco abre las partituras sanas. ¿Qué le faltaba a la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alterar más bytes, y en más lugares",
+        "Abrir también una partitura sana",
+        "Mostrar el texto del error en la pantalla"
+      ],
+      "correcta": 1,
+      "explicacion": "Abrir una sana. Es el control: el mismo pedido, sin el defecto, tiene que funcionar. Sin él, un programa que rechaza todo parece muy seguro. Alterar más bytes suma casos y todos darían rechazo, por la misma razón equivocada. Ver el texto del error ayuda, porque da una pista de la causa, pero depende de que alguien lo lea y lo entienda. El control lo muestra solo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un programa elige el nonce con `os.urandom(12)` una sola vez, cuando arranca, y lo usa para todo lo que cifra ese día. ¿Qué prueba lo descubre?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mirar que el nonce tenga 12 bytes",
+        "Correr el programa dos días seguidos y comparar los nonces de cada uno",
+        "Cifrar dos textos en la misma corrida y comparar los nonces"
+      ],
+      "correcta": 2,
+      "explicacion": "Cifrar dos en la misma corrida. El nonce cambia de un día al otro, así que comparar días da distintos y la falla queda tapada. El largo está bien y no dice cuántas veces se usa. La pista está en «una sola vez, cuando arranca»: la prueba tiene que repetir la acción **sin** repetir ese momento."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un archivo tiene que seguir secreto hasta 2045. Todas las semanas viaja por internet, cifrado con un método que hoy nadie sabe abrir y que quizá se pueda abrir dentro de diez o quince años. ¿Cuándo conviene cambiar el método?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuando alguien muestre que lo abrió: hasta ese día el archivo está a salvo",
+        "Ahora: quien guarde una copia de esta semana la puede abrir más adelante",
+        "Dentro de unos nueve años: antes de esa fecha nadie lo va a poder abrir"
+      ],
+      "correcta": 1,
+      "explicacion": "Ahora. Quien mira el tráfico puede guardar la copia de esta semana y abrirla cuando pueda, y en 2041 el archivo todavía tiene que ser secreto. El error más probable es la primera opción: sirve para lo que se manda después de cambiar, pero no recupera lo que ya se mandó. La tercera tiene el mismo problema, y además confía en una fecha que nadie conoce."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una compañía de danza guarda sus coreografías cifradas con AES-256-GCM. La clave de cada archivo va al lado, cifrada con una clave pública de curva elíptica. Tienen que seguir secretas hasta 2034. ¿Qué hay que reemplazar ya?",
+      "tipo": "opcion",
+      "opciones": [
+        "AES-256-GCM y la curva, porque los dos cifran algo secreto",
+        "AES-256-GCM, que es lo que cifra las coreografías",
+        "La curva elíptica, que protege la clave de cada archivo"
+      ],
+      "correcta": 2,
+      "explicacion": "La curva. Es clave pública anterior a la poscuántica, y a través de la clave del archivo protege algo que tiene que durar hasta 2034. AES-256 no es clave pública y se queda. El error más probable es la segunda opción: AES es lo que toca los datos, y por eso parece lo importante. Para leerlos, a quien ataca le alcanza con la parte más débil, que es la que guarda la clave."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En un inventario aparece este renglón: «Mensajes entre las dos sedes. Clave acordada con X25519. Responsable: Eluney». Para decidir con la regla entre reemplazar ya y planificar, ¿qué dato falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hasta cuándo tiene que seguir secreto lo que dicen los mensajes",
+        "Cuántos mensajes se mandan por día entre las dos sedes",
+        "En qué año se instaló el programa que los manda"
+      ],
+      "correcta": 0,
+      "explicacion": "Hasta cuándo tiene que durar el secreto. Que X25519 es anterior a la poscuántica ya se sabe por el nombre, así que la única duda es si lo que protege tiene que seguir oculto después de 2030. La cantidad de mensajes ayuda a estimar el trabajo, y el año de instalación, a saber si se puede actualizar. Ninguno de los dos cambia lo que decide la regla."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un club de remo cifra la lista de socios con AES-256-GCM y la guarda en un disco. La clave está anotada en un papel pegado al disco. Alguien se lleva las dos cosas. ¿Qué falló?",
+      "tipo": "opcion",
+      "opciones": [
+        "El algoritmo: con uno más nuevo, la lista seguiría oculta",
+        "La comprobación: el modo tendría que haber detectado el robo",
+        "El cuidado de la clave: quien la tiene abre lo que se cifró con ella"
+      ],
+      "correcta": 2,
+      "explicacion": "El cuidado de la clave. Como en la clase 5, AES-GCM oculta los datos a quien no tiene la clave y detecta si los cambiaron. No detecta que alguien se llevó una copia, y no puede hacer nada si la clave va con ella. El error más probable es la primera opción: cambiar de algoritmo y dejar el papel ahí da el mismo resultado. Hoy importa por esto: para saber si un archivo está protegido hay que mirar también cómo se guarda o cómo viaja su clave."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una cooperativa apícola firma sus órdenes de despacho. Sospecha que alguien copió la clave privada de Tobías. ¿Qué cambio hace que las órdenes firmadas con esa copia dejen de aceptarse?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacar la clave de Tobías de la lista que mira quien recibe",
+        "Darle a Tobías una clave nueva y pedirle que borre la anterior",
+        "Exigir que cada orden lleve escrito el nombre de Tobías"
+      ],
+      "correcta": 0,
+      "explicacion": "Sacarla de la lista. Como en la clase 11, quien recibe decide con su lista de claves permitidas, y mientras la vieja esté ahí, sus firmas pasan. Darle una clave nueva hace falta para que siga trabajando, pero no frena la copia: agregar algo nuevo no anula lo viejo. El nombre lo escribe cualquiera. Hoy vuelve la misma idea con algoritmos en lugar de personas."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un taller de encuadernación quiere saber, dentro de veinte años, si el texto de un contrato es el mismo que aprobó su dueña. El contrato es público. ¿Qué necesita?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cifrar el contrato con una clave que tenga solo la dueña",
+        "Que la dueña lo firme y que se pueda confiar en esa firma todo ese tiempo",
+        "Guardar junto al contrato su hash, calculado el día de la aprobación"
+      ],
+      "correcta": 1,
+      "explicacion": "Una firma en la que se pueda confiar durante veinte años. El contrato es público, así que cifrarlo no responde la pregunta. El hash guardado al lado lo puede recalcular quien cambie el texto, como en la clase 3. El caso junta dos cosas que hoy se separan: qué hay que proteger, que acá es saber qué se aprobó, y durante cuánto tiempo."
+    }
+  ]
+}
