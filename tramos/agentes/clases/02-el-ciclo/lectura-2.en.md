@@ -1,5 +1,5 @@
 ---
-original: f159abb76430
+original: f8ad4bce85a9
 ---
 # The list of messages
 
@@ -13,7 +13,7 @@ Each message is a dictionary with a **role**: a label that says who it is attrib
 | --- | --- | --- | --- |
 | `persona` (person) | `texto` | Whoever asked for the task | The program |
 | `modelo` (model) | A request or a final answer | The model | The program |
-| `herramienta` (tool) | `id` and `resultado` (result) | The function that was run | The program |
+| `herramienta` (tool) | `id` and `resultado` (result) | The function that was run. If none could be run, the program | The program |
 
 The last column is always the same. The role is also set by the program: it is a piece of data the program writes, not proof of who spoke.
 

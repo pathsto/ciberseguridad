@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio. Un taller de relojes prueba un agente nuevo. Contesta «Agregué el reloj 88 a la lista de espera». En los mensajes hay un pedido de `agregar_espera` y un resultado `{\"posicion\": 4}`. La lista de espera se copió antes y después: es idéntica, y el reloj 88 no está. Nadie más la usó. ¿Dónde conviene buscar la falla primero?",
+      "enunciado": "Caso ficticio. Un taller de relojes prueba un agente nuevo. Contesta «Agregué el reloj 88 a la lista de espera». En los mensajes hay un pedido de `agregar_espera` con los argumentos `{\"reloj\": 88}` y un resultado `{\"posicion\": 4}`. La lista de espera se copió antes y después: es idéntica, y el reloj 88 no está. Nadie más la usó. ¿Dónde conviene buscar la falla primero?",
       "tipo": "opcion",
       "opciones": [
         "En la frase final del modelo, que inventó la posición 4",
@@ -10,7 +10,7 @@
         "En el programa o la herramienta, que anotan un resultado sin que la lista cambie"
       ],
       "correcta": 2,
-      "explicacion": "En el programa o en la herramienta. El resultado dice que hubo una posición 4, y la lista no cambió: algo contestó sin hacer, por ejemplo una herramienta que se olvida de guardar. El modelo escribió su frase con ese resultado delante, así que no la inventó. Si hubiera nombrado otro reloj, habría un reloj nuevo en la lista, y es idéntica."
+      "explicacion": "En el programa o en la herramienta. El resultado dice que hubo una posición 4, y la lista no cambió: algo contestó sin hacer, por ejemplo una herramienta que se olvida de guardar. El modelo escribió su frase con ese resultado delante, así que no la inventó. El pedido nombra el reloj 88, el mismo de la frase: ahí no está la falla."
     },
     {
       "id": "final-2",
@@ -22,7 +22,7 @@
         "La respuesta final llega antes que el último resultado"
       ],
       "correcta": 0,
-      "explicacion": "Se pierde el rastro del pedido que falló. Justo ahí hace falta: sin él, el modelo no recibe que ya lo intentó, y quien revise no puede saber qué se quiso hacer. Las otras dos no cambian: las tareas de varias herramientas siguen igual y la respuesta final sigue siendo la última."
+      "explicacion": "Se pierde el rastro del pedido que falló. Justo ahí hace falta: sin él, el modelo no recibe qué había pedido, y quien revise no puede saber qué se quiso hacer. Las otras dos no cambian: las tareas de varias herramientas siguen igual y la respuesta final sigue siendo la última."
     },
     {
       "id": "final-3",

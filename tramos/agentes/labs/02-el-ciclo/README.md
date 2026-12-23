@@ -26,6 +26,7 @@ Cada renglón del verificador empieza con `bien` o con `FALLA`. Usa sus propias 
 | `can't open file` o `No module named` | La terminal está en otra carpeta. Entrá en `ciclo` con `cd` |
 | `no such table` al correr `estado.py` | Todavía no hay base en esa carpeta. Corré antes `correr.py` |
 | `IndentationError` | Las líneas de los pasos van con ocho espacios al comienzo, dentro del `for` |
+| `NameError` | Usaste un nombre antes de guardar algo en él. Por ejemplo, falta `nombre = respuesta["nombre"]` |
 | `KeyError` | El nombre entre corchetes no está en ese diccionario. Comparalo con el guion |
 | `TypeError` con `unexpected keyword argument` | En tu guion, los argumentos no se llaman como en `HERRAMIENTAS` |
 | Al correr un guion, no termina | Apretá Ctrl y C, y revisá si cambiaste el `for` |

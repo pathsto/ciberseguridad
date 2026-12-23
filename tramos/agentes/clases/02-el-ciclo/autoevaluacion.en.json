@@ -1,14 +1,14 @@
 {
-  "original": "fd9ed029683c",
+  "original": "5c861e05ff03",
   "preguntas": {
     "final-1": {
-      "enunciado": "Fictional case. A watch repair shop tries out a new agent. It answers “I added watch 88 to the waiting list”. In the messages there is a request for `agregar_espera`, to add to the waiting list, and a result `{\"posicion\": 4}`. The waiting list was copied before and after: it's identical, and watch 88 isn't there. Nobody else used it. Where should you look for the fault first?",
+      "enunciado": "Fictional case. A watch repair shop tries out a new agent. It answers “I added watch 88 to the waiting list”. In the messages there is a request for `agregar_espera`, to add to the waiting list, with the arguments `{\"reloj\": 88}` (watch 88), and a result `{\"posicion\": 4}`. The waiting list was copied before and after: it's identical, and watch 88 isn't there. Nobody else used it. Where should you look for the fault first?",
       "opciones": [
         "In the model's final sentence, which invented position 4",
         "In the request, which must have named another watch",
         "In the program or the tool, which record a result without the list changing"
       ],
-      "explicacion": "In the program or in the tool. The result says there was a position 4, and the list didn't change: something answered without doing, for example a tool that forgets to save. The model wrote its sentence with that result in front of it, so it didn't invent it. If it had named another watch, there would be a new watch in the list, and it's identical."
+      "explicacion": "In the program or in the tool. The result says there was a position 4, and the list didn't change: something answered without doing, for example a tool that forgets to save. The model wrote its sentence with that result in front of it, so it didn't invent it. The request names watch 88, the same one as in the sentence: the fault isn't there."
     },
     "final-2": {
       "enunciado": "Fictional case. A program saves each conversation like this: it adds the model's answer, checks whether it's final and, if not, runs the tool. Someone proposes running first and adding the request only if the tool went well. What is lost?",
@@ -17,7 +17,7 @@
         "The model can no longer ask for two different tools in one task",
         "The final answer arrives before the last result"
       ],
-      "explicacion": "The trace of the request that failed is lost. That's exactly when it's needed: without it, the model isn't told that it already tried, and whoever reviews it can't know what was attempted. The other two don't change: tasks with several tools work the same and the final answer is still the last one."
+      "explicacion": "The trace of the request that failed is lost. That's exactly when it's needed: without it, the model doesn't receive what it had asked for, and whoever reviews it can't know what was attempted. The other two don't change: tasks with several tools work the same and the final answer is still the last one."
     },
     "final-3": {
       "enunciado": "Fictional case. A moving company's agent was given `ver_camion`, to see a truck. The model asks for `reservar_camion`, to book one, which doesn't exist. The program answers with an error, and the model closes: “I have no way to book; talk to the office”. Which part of this is guaranteed by the program?",

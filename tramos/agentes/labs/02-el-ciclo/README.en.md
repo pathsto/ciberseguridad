@@ -1,5 +1,5 @@
 ---
-original: d05aed6c97b8
+original: 29cc647a5464
 ---
 # The loop: the model asks, the program acts
 
@@ -29,6 +29,7 @@ Each line of the checker starts with `bien` (fine) or `FALLA` (fails). It uses i
 | `can't open file` or `No module named` | The terminal is in another folder. Go into `ciclo` with `cd` |
 | `no such table` when running `estado.py` | There's no database in that folder yet. Run `correr.py` first |
 | `IndentationError` | The lines of the steps start with eight spaces, inside the `for` |
+| `NameError` | You used a name before storing anything in it. For example, `nombre = respuesta["nombre"]` is missing |
 | `KeyError` | The name in square brackets isn't in that dictionary. Compare it with the script |
 | `TypeError` with `unexpected keyword argument` | In your script, the arguments aren't named as in `HERRAMIENTAS` |
 | When running a script, it doesn't end | Press Ctrl and C, and check whether you changed the `for` |

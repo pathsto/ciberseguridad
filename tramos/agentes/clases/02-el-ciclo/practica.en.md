@@ -1,5 +1,5 @@
 ---
-original: 8860459c4363
+original: bbf1a3975d6b
 ---
 # The program that does what the model asks for
 
@@ -97,6 +97,8 @@ This is what may be new:
 | `funciones[nombre]` | The function stored under that name. It doesn't run it yet |
 | `funcion(**argumentos)` | Runs it. With `{"equipo": "E-1"}` it's the same as `funcion(equipo="E-1")` |
 | `raise RuntimeError(...)` | Stops the program with a message. It's already written: it keeps a mistake from leaving the program looping |
+
+`nombre` (name), `funcion` (function) and `argumentos` (arguments) are example names: before using them, store the right value in each. For example, `nombre = respuesta["nombre"]`.
 
 1. **Step 1** (`Paso 1`). Add to `mensajes` what the model answered, with `"rol": "modelo"`. Why does it now stop for a different reason?
 2. **Step 2.** If `tipo` is `respuesta`, return `mensajes`. Read the last line the program shows and then the database. Was the task created?

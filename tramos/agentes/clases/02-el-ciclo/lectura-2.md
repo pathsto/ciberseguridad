@@ -10,7 +10,7 @@ Cada mensaje es un diccionario con un **rol**: una etiqueta que dice a quién se
 | --- | --- | --- | --- |
 | `persona` | `texto` | Quien pidió la tarea | El programa |
 | `modelo` | Un pedido o una respuesta final | El modelo | El programa |
-| `herramienta` | `id` y `resultado` | La función que se ejecutó | El programa |
+| `herramienta` | `id` y `resultado` | La función que se ejecutó. Si no se pudo ejecutar ninguna, el programa | El programa |
 
 La última columna es siempre igual. El rol también lo pone el programa: es un dato que él escribe, no una prueba de quién habló.
 

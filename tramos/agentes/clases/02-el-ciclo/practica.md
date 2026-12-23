@@ -95,6 +95,8 @@ Esto es lo que puede ser nuevo:
 | `funcion(**argumentos)` | La ejecuta. Con `{"equipo": "E-1"}` es lo mismo que `funcion(equipo="E-1")` |
 | `raise RuntimeError(...)` | Corta el programa con un aviso. Ya está escrito: evita que un error lo deje girando |
 
+`nombre`, `funcion` y `argumentos` son nombres de ejemplo: antes de usarlos, guardá en ellos lo que corresponda. Por ejemplo, `nombre = respuesta["nombre"]`.
+
 1. **Paso 1.** Agregá a `mensajes` lo que contestó el modelo, con `"rol": "modelo"`. ¿Por qué ahora se corta por otro motivo?
 2. **Paso 2.** Si el `tipo` es `respuesta`, devolvé `mensajes`. Leé la última línea que muestra el programa y después la base. ¿Se creó la tarea?
 3. **Paso 3.** Si el nombre está en `funciones`, ejecutá la función con los argumentos y guardá lo que devuelve en `resultado`. Si no está, `resultado` es `{"error": "no existe la herramienta NOMBRE"}`, con el nombre que pidió. ¿Qué cambió en la base? ¿Y en los mensajes?
