@@ -11,7 +11,7 @@ Los errores son **3, 5, 7 y 10**.
 
 **Por qué quedan las otras.**
 
-- **1.** Se sabe qué, para qué y cómo borrarla, y decir que no no cuesta nada que no dependa del dato.
+- **1.** Se sabe qué, para qué y cómo borrarla, y decir «No» no cuesta nada que no dependa del dato.
 - **2.** Puede parecer un castigo. Pero escribirla otra vez es justamente lo que pasa cuando no se guarda. Sería distinto si pagara más.
 - **4.** El texto de B es claro, y eso alcanza para la pregunta 2. Falla la 3. Que algo se entienda no quiere decir que se pueda rechazar.
 - **6.** Es el mismo dato que en la 5, con el fin que se preguntó. Un uso nuevo sin permiso no borra el permiso viejo.

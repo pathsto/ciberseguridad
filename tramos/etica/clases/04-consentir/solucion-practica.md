@@ -26,6 +26,7 @@ Compará los motivos, no las palabras. Donde hay una sola respuesta, sale de un 
 - **2:** separar las reglas de la sala y decir que para ellas sí vale, porque sin reglas no hay entrada. Los otros dos usos siguen sin valer.
 - **3:** decir además que se informó mal, porque prometía que era voluntario. Es el mismo hecho, mirado desde la pregunta 1.
 - **4:** «vale en parte», si escribiste que el permiso sigue en pie para el programa y no para la voz. El mensaje de ayer informa, pero no pregunta nada.
+- **5:** «no vale», si escribiste que la única opción de «Sí» era por todo el grupo y que las otras 13 siguen sin contestar.
 - **6:** «no vale», si agregaste que lo que corresponde es un aviso.
 
 **Lo que no cierra con los datos:** decir que el 5 vale para el grupo porque a ella le habían encargado los trajes. Un encargo alcanza para lo que se encargó. Y decir que el 1 no vale porque tiene una sola pregunta: hay un solo uso.
@@ -37,17 +38,17 @@ Compará los motivos, no las palabras. Donde hay una sola respuesta, sale de un 
 | 2 | Tres casillas, las tres obligatorias | **No.** Sigue sin poder decir que no |
 | 2 | Una casilla, que se puede dejar vacía | **No.** Quien quiere las promociones tiene que aceptar también la vinoteca |
 | 2 | Las reglas, por un lado; los dos envíos por separado y optativos | **Sí.** Los motivos eran dos |
-| 3 | Devolver los sábados y que la respuesta no cambie turnos ni pago | **Se discute.** Mirá abajo |
+| 3 | Devolver los sábados, que la respuesta no cambie turnos ni pago, y preguntar de nuevo | **Se discute.** Mirá abajo |
 | 4 | Preguntar por la voz, con «Sí» y «No», y no usar el audio de quien no conteste | **Sí.** Era lo único |
 | 5 | Preguntarle a cada persona, o que cada una le encargue por escrito contestar esto | **Sí.** Era lo único |
 | 6 | Sacar la pregunta y poner un aviso | Deja de ser un pedido. Ahora es un aviso correcto |
 
 Si en el 2 separaste las casillas y las hiciste optativas de una sola vez, llegaste bien, pero arreglaste dos cosas. Probalas de a una.
 
-**El 3 admite dos conclusiones:**
+**El 3 admite dos conclusiones.** En las dos hay que preguntar de nuevo: los «Sí» que se marcaron después del castigo no sirven.
 
-- *Pasa a valer*, si hay hechos que lo muestren: les devolvieron los sábados, las respuestas las recibe alguien que no reparte turnos, y quien dijo que no sigue trabajando igual.
-- *Sigue sin valer*, porque la misma persona reparte los turnos y ya castigó una vez. Nadie va a creer en la palabra «voluntario». Mejor hacer el catálogo sin fotos del personal.
+- *Pasa a valer*, si hay hechos que lo muestren: les devolvieron los sábados, las respuestas nuevas las recibe alguien que no reparte turnos, y quien dice «No» sigue trabajando igual.
+- *Sigue sin valer*, aun con todo eso: la encargada sigue repartiendo los turnos, ya castigó una vez y en el catálogo impreso va a ver quién no está. Quien tema otro castigo todavía no puede negarse con tranquilidad. Mejor hacer el catálogo sin fotos del personal.
 
 Lo que no alcanza es agregar «de verdad es voluntario» y dejar todo como está.
 
@@ -75,12 +76,12 @@ La última oración es una promesa: solo va si el hostel la cumple. El pie de lo
 |---|---|---|---|
 | Pedido 2 | Pide que sea «libre» y, si va con otras declaraciones, expreso y destacado. No habla de atar una venta al permiso | Nombra los dos problemas: no autorizar por separado y atar el servicio | Negar un servicio a quien no acepta quita lo voluntario; lo dice para investigaciones |
 | Pedido 3, corregido | Pide que sea «libre». No habla del trabajo | Habla de un desequilibrio claro. No nombra a los empleadores | Hay que poder retirarse sin consecuencias negativas |
-| Pedido 5, solo nombre, documento y domicilio | **No exige** consentimiento para esos listados | No lo dice | El permiso de una persona no implica el de las demás |
+| Pedido 5, solo nombre, documento y domicilio | **No exige** consentimiento para esos listados (artículo 5). Sí pide informar antes a cada persona (artículo 6) | No lo dice | El permiso de una persona no implica el de las demás |
 | Pedido 6 | No hace falta el consentimiento si hay obligación legal, pero hay que informar que es obligatorio | No lo dice | No habla de datos que una ley obliga a dar |
 
 La última columna es tuya. Está bien si da una razón que se apoya en el caso. Las dos filas donde más se nota la diferencia:
 
-- **Pedido 5.** El artículo 5 no exige permiso para esa lista. Alguien puede sostener que igual está mal, porque 13 personas se enteran por una publicidad. Otra persona puede sostener que alcanza con avisar y respetar a quien pida salir. No leas de más: que no haga falta el permiso no quiere decir que se pueda hacer cualquier cosa. Los artículos 4 y 11, que no pedimos leer, ponen condiciones sobre para qué se usan y a quién se pasan los datos.
+- **Pedido 5.** El artículo 5 no exige permiso para esa lista, pero el 6 pide informar antes, y a las otras 13 nadie les avisó. Si les hubieran avisado, alguien podría sostener que igual está mal, porque usan sus datos para ofertas sin que lo eligieran. Otra persona podría sostener que con el aviso alcanza, si es fácil salir de la lista. No leas de más: que no haga falta el permiso no quiere decir que se pueda hacer cualquier cosa. Hay artículos que no pedimos leer y también cuentan: el 4 y el 11 ponen condiciones sobre para qué se usan y a quién se pasan los datos, y el 27, sobre publicidad, deja pedir en cualquier momento que saquen tu nombre.
 - **Pedido 6.** Preguntar parece más amable que avisar. Acá pasa lo contrario: la pregunta promete un «No» que nadie va a respetar.
 
 Sobre el pedido 3 hay algo más para leer. Los apartados 21 a 23 de las [Directrices 5/2020](https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_202005_consent_es.pdf) dicen que el permiso del personal solo es libre en casos excepcionales, cuando no trae ninguna consecuencia mala decir que sí o que no.
@@ -100,7 +101,7 @@ No alcanza con «Acepto todo para siempre»: no dice qué pasa con los tres env�
 
 ## 6. La huerta
 
-El vecino no tiene razón. **Vale.** Hay una casilla porque hay un solo uso. Y que no te lleven el cajón sale del propio dato: sin dirección no hay reparto. Quien dice que no recibe la misma verdura al mismo precio, en la huerta. En el cineclub se perdía la entrada por algo que la entrada no necesitaba.
+El vecino no tiene razón. **Vale.** Hay una casilla porque hay un solo uso. Y que no te lleven el cajón sale del propio dato: sin dirección no hay reparto. Quien dice «No» recibe la misma verdura al mismo precio, en la huerta. En el cineclub se perdía la entrada por algo que la entrada no necesitaba.
 
 Tendría razón si retirarlo costara más que recibirlo, si exigieran la dirección también a quien lo retira, o si se la pasaran a una casa de semillas en la misma casilla.
 

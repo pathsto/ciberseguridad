@@ -6,7 +6,7 @@ Una tilde muestra que alguien marcó una casilla. Para saber si **eligió**, hay
 
 | Pregunta | El sí pasa si… |
 |---|---|
-| **1. ¿Qué se informó?** | Antes de contestar, la persona sabe quién pide, qué dato, para qué, quién lo va a recibir y qué pasa si dice que no |
+| **1. ¿Qué se informó?** | Antes de contestar, la persona sabe quién pide, qué dato, para qué, quién lo va a recibir y, si decir «No» le hace perder algo, qué pierde |
 | **2. ¿Se entiende?** | Está dicho con palabras claras y a la vista |
 | **3. ¿Qué le pasa a quien dice que no?** | Puede negarse a esto solo, sin perder nada que no dependa de ese dato, y puede arrepentirse después |
 | **4. ¿Para qué y para quién vale?** | El uso es el que se nombró, y contestó la persona de quien es el dato |
@@ -16,7 +16,7 @@ Es un criterio armado para la clase con ideas de varias fuentes. No es la ley de
 La pregunta 3 tiene dos detalles:
 
 - **No toda consecuencia es un castigo.** Si no das tu teléfono, no te pueden avisar por teléfono: eso sale de tu propia elección. Otra cosa es que te cobren más o te quiten un turno. Preguntate: ¿se podía dar igual sin ese dato?
-- **El poder pesa.** Si pide tu jefa, o quien decide sobre tu beca, la palabra «voluntario» no alcanza. Hace falta un hecho que muestre que decir que no es seguro.
+- **El poder pesa.** Si pide tu jefa, o quien decide sobre tu beca, la palabra «voluntario» no alcanza. Hace falta un hecho que muestre que decir «No» es seguro.
 
 ## Un caso resuelto
 

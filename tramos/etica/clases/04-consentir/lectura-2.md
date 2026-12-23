@@ -28,6 +28,8 @@ La cláusula 9, en otra hoja, dice que van a sacar fotos en la pileta y usarlas 
 
 Completá la frase antes de seguir. ¿Qué segundo arreglo hace falta? ¿Alcanzaba con hacer ese solo?
 
+Para cotejar: quien dice «No» se queda sin pileta. El segundo arreglo es dejarlo entrar igual, sin fotografiarlo. Ese solo no alcanzaba: la frase seguía sin entenderse.
+
 ## Antes de las cuatro: ¿hay algo para elegir?
 
 A veces la respuesta no cambia nada. Caso ficticio: una regla obliga a una escuela de manejo a mandarle a la oficina de tránsito el nombre de cada alumno. La escuela pregunta: «¿Nos autorizás a mandar tu nombre? ☐ Sí ☐ No». Si alguien marca «No», lo manda igual.

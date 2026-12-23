@@ -6,7 +6,7 @@
 
 - **A.** «¿Guardamos tu dirección para no pedírtela la próxima vez? ☐ Sí ☐ No». Quien marca «No» la escribe en cada envío, paga lo mismo y recibe el mismo servicio. Se usa solo para eso, y el texto explica cómo hacerla borrar.
 - **B.** «Para enviar tu paquete: ☐ Acepto el seguro del paquete y que le pasen mi teléfono a la aseguradora, para que me ofrezca otros seguros». Sin la casilla no hay envío. Para asegurar el paquete, la aseguradora no necesita el teléfono.
-- **C.** En 2025 preguntaron: «¿Te escribimos para avisarte que llegó tu paquete? ☐ Sí ☐ No». Quien dijo que no recibió el mismo servicio. Este mes quieren escribirles, a los mismos teléfonos, a quienes dijeron «Sí», para ofrecer descuentos.
+- **C.** En 2025 preguntaron: «¿Te escribimos para avisarte que llegó tu paquete? ☐ Sí ☐ No». Quien dijo «No» recibió el mismo servicio, y quien dijo «Sí» puede pedir cuando quiera que no le escriban más. Este mes quieren escribirles, a los mismos teléfonos, a quienes dijeron «Sí», para ofrecer descuentos.
 - **D.** «Anotamos quién manda cada paquete y lo guardamos seis meses porque lo exige la ordenanza 7. Es obligatorio: sin ese dato no podemos llevarlo. Lo puede pedir solo la inspección, si se investiga un robo». La ordenanza, también ficticia, dice eso.
 
 Una sola vez, el encargado de un taller contestó A por escrito para que guardaran su dirección particular y las de sus ocho compañeros. Ninguno se lo había encargado.

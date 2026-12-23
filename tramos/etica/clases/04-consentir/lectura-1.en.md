@@ -1,5 +1,5 @@
 ---
-original: 2a62cab9fbe3
+original: 9d4fc0639a62
 ---
 # Four questions for a yes
 
@@ -9,7 +9,7 @@ A tick shows that someone marked a box. To know whether they **chose**, you have
 
 | Question | The yes passes if… |
 |---|---|
-| **1. What was explained?** | Before answering, the person knows who is asking, for which data, what for, who will receive it and what happens if they say no |
+| **1. What was explained?** | Before answering, the person knows who is asking, for which data, what for, who will receive it and, if saying no makes them lose something, what they lose |
 | **2. Can it be understood?** | It is said in clear words and in plain sight |
 | **3. What happens to someone who says no?** | They can refuse this alone, without losing anything that does not depend on that data, and they can change their mind later |
 | **4. What and whom is it valid for?** | The use is the one that was named, and the answer came from the person the data belongs to |

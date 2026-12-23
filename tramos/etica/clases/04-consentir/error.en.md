@@ -1,5 +1,5 @@
 ---
-original: 4714cac37a6d
+original: e67bdf267ffd
 ---
 # The courier report
 
@@ -9,7 +9,7 @@ original: 4714cac37a6d
 
 - **A.** “Shall we save your address so we do not have to ask you next time? ☐ Yes ☐ No”. Anyone who ticks “No” writes it for each delivery, pays the same and gets the same service. It is used only for that, and the text explains how to have it deleted.
 - **B.** “To send your package: ☐ I accept the package insurance and that my phone number be passed to the insurer, so it can offer me other insurance”. Without the box there is no delivery. To insure the package, the insurer does not need the phone number.
-- **C.** In 2025 they asked: “Shall we message you to let you know your package has arrived? ☐ Yes ☐ No”. Those who said no got the same service. This month they want to message those who said “Yes”, at the same phone numbers, to offer discounts.
+- **C.** In 2025 they asked: “Shall we message you to let you know your package has arrived? ☐ Yes ☐ No”. Those who said no got the same service, and those who said yes can ask at any time not to be messaged again. This month they want to message those who said “Yes”, at the same phone numbers, to offer discounts.
 - **D.** “We write down who sends each package and keep it for six months because ordinance 7 requires it. It is mandatory: without that we cannot carry it. Only the inspectors can ask for it, if a theft is being investigated”. The ordinance, also fictional, says that.
 
 Just once, the manager of a workshop answered A in writing so that their own home address and those of their eight coworkers would be saved. None of them had asked for this.

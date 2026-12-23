@@ -1,5 +1,5 @@
 ---
-original: e73431fb5fe1
+original: 14c4b924ae46
 ---
 # Fix one thing and look again
 
@@ -30,6 +30,8 @@ Clause 9, on another sheet, says they will take photos at the pool and use them 
 **I look again.** Now you know what, what for and who. It can be understood. But it is still not valid, because someone who says no ___, and that does not depend on the photos.
 
 Complete the sentence before going on. What second fix is needed? Would doing only that one have been enough?
+
+To compare: someone who says no is left without the pool. The second fix is letting them in anyway, without photographing them. That one alone was not enough: the sentence still could not be understood.
 
 ## Before the four: is there anything to choose?
 

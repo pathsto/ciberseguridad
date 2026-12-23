@@ -1,5 +1,5 @@
 ---
-original: 8dc7156b35c3
+original: a22dfe6d1f5f
 ---
 # One possible answer
 
@@ -29,6 +29,7 @@ Compare the reasons, not the words. Where there is a single answer, it comes fro
 - **2:** separating the rules of the theater and saying that for them it is valid, because without rules there is no ticket. The other two uses are still not valid.
 - **3:** also saying that people were badly informed, because it promised it was voluntary. It is the same fact, seen from question 1.
 - **4:** “partly valid”, if you wrote that the permission still stands for the show and not for the voice. Yesterday’s message informs, but it does not ask anything.
+- **5:** “not valid”, if you wrote that the only “Yes” option was for the whole group and that the other 13 still have not answered.
 - **6:** “not valid”, if you added that a notice is what is needed.
 
 **What does not fit the facts:** saying that 5 is valid for the group because she had been asked to rent the costumes. Being asked to do something covers what you were asked to do. And saying that 1 is not valid because it has only one question: there is only one use.
@@ -40,17 +41,17 @@ Compare the reasons, not the words. Where there is a single answer, it comes fro
 | 2 | Three boxes, all three mandatory | **No.** You still cannot say no |
 | 2 | One box, which can be left empty | **No.** Anyone who wants the promotions has to accept the wine shop too |
 | 2 | The rules on one side; the two mailings separate and optional | **Yes.** There were two reasons |
-| 3 | Give the Saturdays back and make sure the answer does not change shifts or pay | **It is debatable.** See below |
+| 3 | Give the Saturdays back, make sure the answer does not change shifts or pay, and ask again | **It is debatable.** See below |
 | 4 | Ask about the voice, with “Yes” and “No”, and do not use the audio of anyone who does not answer | **Yes.** It was the only thing |
 | 5 | Ask each person, or have each one ask her in writing to answer this | **Yes.** It was the only thing |
 | 6 | Remove the question and put up a notice | It stops being a request. It is now a correct notice |
 
 If in 2 you separated the boxes and made them optional in one go, you got there, but you fixed two things. Try them one at a time.
 
-**Request 3 allows two conclusions:**
+**Request 3 allows two conclusions.** In both, people have to be asked again: the “Yes” answers ticked after the punishment do not count.
 
-- *It becomes valid*, if there are facts that show it: they got their Saturdays back, the answers go to someone who does not assign shifts, and those who said no keep working as before.
-- *It is still not valid*, because the same person assigns the shifts and has already punished people once. Nobody will believe the word “voluntary”. Better to make the catalog without photos of the staff.
+- *It becomes valid*, if there are facts that show it: they got their Saturdays back, the new answers go to someone who does not assign shifts, and those who say no keep working as before.
+- *It is still not valid*, even with all that: the manager still assigns the shifts, has already punished people once and will see in the printed catalog who is missing. Anyone who fears another punishment still cannot refuse safely. Better to make the catalog without photos of the staff.
 
 What is not enough is adding “it really is voluntary” and leaving everything as it is.
 
@@ -78,12 +79,12 @@ The last sentence is a promise: it only goes in if the hostel keeps it. The foot
 |---|---|---|---|
 | Request 2 | It asks for it to be “libre” (free) and, if it goes with other statements, express and prominent. It does not talk about tying a sale to the permission | It names both problems: not authorizing separately and tying the service | Refusing a service to those who do not accept removes the voluntary part; it says so for research |
 | Request 3, corrected | It asks for it to be “libre” (free). It does not talk about work | It talks about a clear imbalance. It does not name employers | People must be able to withdraw without negative consequences |
-| Request 5, only name, ID number and home address | It **does not require** consent for those lists | It does not say | One person’s permission does not imply that of the others |
+| Request 5, only name, ID number and home address | It **does not require** consent for those lists (Article 5). It does require telling each person beforehand (Article 6) | It does not say | One person’s permission does not imply that of the others |
 | Request 6 | Consent is not needed if there is a legal obligation, but people have to be told that it is mandatory | It does not say | It does not talk about data that a law requires you to give |
 
 The last column is yours. It is fine if it gives a reason that rests on the case. The two rows where the difference shows most:
 
-- **Request 5.** Article 5 does not require permission for that list. Someone can hold that it is still wrong, because 13 people find out from an advertisement. Someone else can hold that it is enough to let people know and respect whoever asks to be taken off. Do not read more into it: permission not being needed does not mean that anything goes. Articles 4 and 11, which we did not ask you to read, set conditions on what the data is used for and who it is passed to.
+- **Request 5.** Article 5 does not require permission for that list, but Article 6 requires telling people beforehand, and nobody told the other 13. If they had been told, someone could hold that it is still wrong, because their data is used for offers without them having chosen it. Someone else could hold that telling them is enough, if it is easy to get off the list. Do not read more into it: permission not being needed does not mean that anything goes. There are articles we did not ask you to read that also count: 4 and 11 set conditions on what the data is used for and who it is passed to, and 27, on advertising, lets you ask at any time for your name to be removed.
 - **Request 6.** Asking seems kinder than giving notice. Here it is the other way round: the question promises a “No” that nobody will respect.
 
 There is something more to read about request 3. Paragraphs 21 to 23 of [Guidelines 05/2020](https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_202005_consent_en.pdf) say that permission from staff is only free in exceptional cases, when neither saying yes nor saying no has any bad consequence.
