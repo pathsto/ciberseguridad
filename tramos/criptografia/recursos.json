@@ -359,7 +359,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: el comienzo del §3.3 y del §4.2.1.9. Dice qué certificados pueden firmar a otros y cómo funciona una lista de revocación. Redes 13 usa otras secciones del mismo documento. Solo enlace.",
+      "por_que": "Clase 12. Leído: los §§3.3 y 4.2.1.9, los usos keyCertSign y cRLSign del §4.2.1.3 y los motivos del §5.3.1. Dice qué certificados pueden firmar a otros y cómo funciona una lista de revocación. Redes 13 usa otras secciones del mismo documento. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -370,7 +370,7 @@
       "url": "https://docs.openssl.org/3.5/man1/openssl-verify/",
       "licencia": "Apache-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído en parte: la descripción y las opciones de listas de revocación. A diferencia del cliente de Redes 13, intenta mostrar todas las fallas de la cadena. Solo enlace.",
+      "por_que": "Clase 12. Leído en parte: la descripción, -trusted, -untrusted, las opciones de listas de revocación y «Diagnostics». A diferencia del cliente de Redes 13, intenta mostrar todas las fallas de la cadena. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -381,7 +381,18 @@
       "url": "https://docs.openssl.org/3.5/man1/openssl-verification-options/",
       "licencia": "Apache-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído en parte: -crl_check, -crl_check_all, -partial_chain y -untrusted. Dice que con -crl_check da error si no encuentra una lista válida; se comprobó. Solo enlace.",
+      "por_que": "Clase 12. Leído en parte: cómo se arma la cadena, -crl_check, -crl_check_all, -partial_chain, -trusted y -untrusted. Dice que con -crl_check da error si no encuentra una lista válida; se comprobó. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "openssl-cambios",
+      "titulo": "OpenSSL CHANGES",
+      "autor": "The OpenSSL Project",
+      "url": "https://github.com/openssl/openssl/blob/master/CHANGES.md",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído en parte: «Changes between 3.4 and 3.5.0». Dice desde cuándo OpenSSL trae ML-DSA y explica por qué la clase usa P-384 por ahora. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

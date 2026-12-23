@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. A una productora de radio le copian la clave de un grabador. La autoridad revoca el certificado y le emite otro el mismo día. Para no reconfigurar el aparato, lo emite para la misma clave pública. Todos miran la lista nueva. ¿Qué puede hacer quien copió la clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el certificado que usaba está en la lista",
+        "Firmar como el grabador, con el certificado nuevo",
+        "Emitir certificados, porque tiene una clave certificada"
+      ],
+      "correcta": 1,
+      "explicacion": "Firmar como el grabador. El certificado nuevo es público, une el mismo nombre con la misma clave, y la copia de esa clave sigue sirviendo. La lista rechaza el número de serie viejo y no mira claves: por eso la primera opción tranquiliza de más. Emitir no puede: el certificado del grabador no es de una autoridad, y quien verifica lo mira. Hacía falta un par de claves nuevo."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un agente que publica programas corre `openssl verify` antes de cada entrega. Su script sigue adelante si en la salida aparece la palabra `OK`. En una corrida, la salida dice que no pudo abrir un archivo llamado `-crl_check`, después `equipo.crt: OK`, y el código de salida es 2. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "No se miró la lista, y el script siguió igual",
+        "Se miró la lista, y el equipo no figura en ella",
+        "Se miró la lista, y el script frenó por el código 2"
+      ],
+      "correcta": 0,
+      "explicacion": "No se miró. OpenSSL tomó `-crl_check` como el nombre de un certificado, porque estaba escrito después del que había que verificar. Comprobó `equipo.crt` sin listas, y dijo `OK` sobre eso. El script busca la palabra, así que siguió: solo habría frenado si mirara el código. Se arregla poniendo las opciones antes y decidiendo por el código de salida."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un laboratorio fotográfico verifica con `-crl_check_all`. Tiene la lista de la intermedia. Una mañana aparece `error 3 at 1 depth lookup: unable to get certificate CRL`. ¿Qué lista falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "La que publica el equipo final",
+        "La que publica la intermedia",
+        "La que publica la raíz"
+      ],
+      "correcta": 2,
+      "explicacion": "La de la raíz. La profundidad 1 es el certificado de la intermedia, y el aviso sobre un certificado lo publica quien lo firmó: la raíz. El error más probable es la segunda opción, porque el problema está «en la intermedia». Su lista habla de los equipos finales, y con profundidad 0 sería esa la que falta. Un equipo final no publica listas."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una feria de ciencias, el archivo con la raíz en la que confía el programa de la mesa está en una carpeta compartida. Ahí también dejan sus certificados los participantes, y todos pueden escribir. El programa mira las listas de toda la cadena, que lee de esa misma carpeta. ¿Cuál es el problema más grave?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cualquiera puede leer la raíz y copiar su clave pública",
+        "Que cualquiera puede reemplazar la raíz por una propia, con sus listas",
+        "Que cualquiera puede borrar un renglón de una lista sin que se note"
+      ],
+      "correcta": 1,
+      "explicacion": "Que la reemplacen. Quien pone su propia raíz puede armar debajo la cadena que quiera, con intermedias, equipos y listas en orden, y todo pasa. Es la idea de la clase 2 de Introducción a la seguridad: la referencia tiene que estar fuera del alcance de quien podría cambiar lo que se controla. Leer la raíz no hace daño, porque es pública. Borrar un renglón de una lista hace que su firma no pase."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una red de observatorios de aves confía en una raíz, que firmó a la intermedia `humedal` con `pathlen:0`. El programa que recibe los registros usa `-crl_check_all`, con las listas de hoy de `humedal` y de la raíz. Llegan cuatro certificados, con todos los que hacen falta para armar la cadena: **(a)** `torre-1`, firmado por `humedal`, que ayer lo revocó porque el equipo se dio de baja; **(b)** `torre-2`, firmado por `torre-3`, que tiene `CA:FALSE` y no está revocado; **(c)** `torre-4`, firmado por `humedal`, con `CA:TRUE` por error; **(d)** `torre-5`, firmado por `humedal`, cuya clave copiaron anoche y nadie lo sabe todavía. Decí qué hace el programa con cada uno y por qué, cuáles de los resultados te preocupan, qué harías con ellos y qué observación te haría cambiar de idea.",
+      "respuesta_modelo": "(a) Se rechaza: está en la lista de `humedal`. El motivo, una baja y no un robo, no cambia el resultado. (b) Se rechaza: `torre-3` no es una autoridad, y además queda en el medio, donde `humedal` no admite a nadie. La firma está bien hecha. (c) Se acepta: es el último de la cadena, y el límite de `humedal` no lo cuenta. (d) Se acepta: no hay ningún aviso. Me preocupan (c) y (d). A `torre-4` hay que revocarlo y emitirle otro con los límites de un equipo; mientras tanto, lo que firme como autoridad se rechaza por el `pathlen:0` de `humedal`. En (d) el programa contesta bien con lo que tiene: hace falta un modo de notar la copia y avisar rápido, y listas frecuentes. Me haría cambiar de idea sobre (c) saber que la red quiso que `torre-4` fuera una autoridad: entonces lo que está mal es el `pathlen:0` de `humedal`. Sobre (a), que la lista fuera de anteayer: se aceptaría.",
+      "explicacion": "La clave es separar tres preguntas: si la cadena llega con sus límites, si alguien avisó y si el programa tiene ese aviso. El error más probable es rechazar (c) por `pathlen:0`: ese límite actúa sobre lo que firme `torre-4`, no sobre `torre-4`. El segundo es aceptar (a) porque no hubo robo: revocado es revocado. El tercero es pedir más opciones para (d): ninguna opción de `openssl verify` detecta un robo que nadie contó."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una estación de esquí exige una lista de revocación vigente. Una tormenta la deja dos días sin internet, y la lista vence. La autoridad ya publicó otra. Alguien puede subir hasta la estación con un pendrive. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "No mirar listas hasta que vuelva internet, y revisar después",
+        "Atrasar el reloj del programa para que la lista vieja siga vigente",
+        "Subir la lista nueva en el pendrive y dejar que el programa la compruebe"
+      ],
+      "correcta": 2,
+      "explicacion": "Subirla en el pendrive. La lista está firmada por la autoridad: no importa por qué camino llega, porque un cambio se nota, y sus fechas dicen si está vigente. Las otras dos hacen que todo funcione, y dejan entrar a un equipo revocado en estos días. Atrasar el reloj, además, cambia qué certificados parecen vencidos. Si no hubiera modo de subirla, habría que elegir entre frenar y aceptar el riesgo, sabiendo cuál es."
+    }
+  ]
+}

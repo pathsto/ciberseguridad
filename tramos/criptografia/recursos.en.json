@@ -1,5 +1,5 @@
 {
-  "original": "3a156606ada0",
+  "original": "7de57fe80f9e",
   "recursos": {
     "nist-criptografia": {
       "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
@@ -131,15 +131,19 @@
     },
     "x509-rfc": {
       "titulo": "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
-      "por_que": "Class 12. Read: the start of §3.3 and of §4.2.1.9. It says which certificates may sign others and how a revocation list works. Data networks 13 uses other sections of the same document. Link only."
+      "por_que": "Class 12. Read: §§3.3 and 4.2.1.9, the keyCertSign and cRLSign uses in §4.2.1.3 and the reasons in §5.3.1. It says which certificates may sign others and how a revocation list works. Data networks 13 uses other sections of the same document. Link only."
     },
     "man-verify": {
       "titulo": "openssl-verify (OpenSSL 3.5)",
-      "por_que": "Class 12. Partly read: the description and the revocation list options. Unlike the client in Data networks 13, it tries to show every fault in the chain. Link only."
+      "por_que": "Class 12. Partly read: the description, -trusted, -untrusted, the revocation list options and “Diagnostics”. Unlike the client in Data networks 13, it tries to show every fault in the chain. Link only."
     },
     "man-verificacion": {
       "titulo": "openssl-verification-options (OpenSSL 3.5)",
-      "por_que": "Class 12. Partly read: -crl_check, -crl_check_all, -partial_chain and -untrusted. It says that -crl_check gives an error if it cannot find a valid list; this was checked. Link only."
+      "por_que": "Class 12. Partly read: how the chain is built, -crl_check, -crl_check_all, -partial_chain, -trusted and -untrusted. It says that -crl_check gives an error if it cannot find a valid list; this was checked. Link only."
+    },
+    "openssl-cambios": {
+      "titulo": "OpenSSL CHANGES",
+      "por_que": "Class 12. Partly read: “Changes between 3.4 and 3.5.0”. It says since when OpenSSL has had ML-DSA and explains why the class uses P-384 for now. Link only."
     },
     "revocar-letsencrypt": {
       "titulo": "Revoking Certificates",

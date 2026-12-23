@@ -1,0 +1,55 @@
+{
+  "original": "831618a31657",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A radio production company has a recorder's key copied. The authority revokes the certificate and issues it another the same day. To avoid reconfiguring the device, it issues it for the same public key. Everyone looks at the new list. What can whoever copied the key do?",
+      "opciones": [
+        "Nothing: the certificate they were using is on the list",
+        "Sign as the recorder, with the new certificate",
+        "Issue certificates, because they have a certified key"
+      ],
+      "explicacion": "Sign as the recorder. The new certificate is public, ties the same name to the same key, and the copy of that key still works. The list rejects the old serial number and doesn't look at keys: that's why the first option is too reassuring. They can't issue: the recorder's certificate isn't an authority's, and whoever verifies looks at that. It took a new key pair."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An agent that publishes programs runs `openssl verify` before each release. Its script carries on if the word `OK` appears in the output. In one run, the output says it couldn't open a file called `-crl_check`, then `equipo.crt: OK`, and the exit code is 2. What happened?",
+      "opciones": [
+        "The list wasn't looked at, and the script carried on anyway",
+        "The list was looked at, and the device isn't on it",
+        "The list was looked at, and the script stopped because of code 2"
+      ],
+      "explicacion": "It wasn't looked at. OpenSSL took `-crl_check` as the name of a certificate, because it was written after the one to be verified. It checked `equipo.crt` without lists, and said `OK` about that. The script looks for the word, so it carried on: it would only have stopped if it looked at the code. It's fixed by putting the options first and deciding by the exit code."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A photo lab verifies with `-crl_check_all`. It has the intermediate's list. One morning `error 3 at 1 depth lookup: unable to get certificate CRL` appears. Which list is missing?",
+      "opciones": [
+        "The one the final device publishes",
+        "The one the intermediate publishes",
+        "The one the root publishes"
+      ],
+      "explicacion": "The root's. Depth 1 is the intermediate's certificate, and the notice about a certificate is published by whoever signed it: the root. The most likely mistake is the second option, because the problem is “at the intermediate”. Its list is about the final devices, and with depth 0 that would be the missing one. A final device doesn't publish lists."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a science fair, the file with the root that the desk's program trusts is in a shared folder. Participants also leave their certificates there, and everyone can write. The program looks at the lists for the whole chain, which it reads from that same folder. What's the most serious problem?",
+      "opciones": [
+        "Anyone can read the root and copy its public key",
+        "Anyone can replace the root with one of their own, with its lists",
+        "Anyone can delete a line from a list without it showing"
+      ],
+      "explicacion": "It being replaced. Whoever puts in their own root can build whatever chain they like below it, with intermediates, devices and lists in order, and everything passes. It's the idea from class 2 of Introduction to security: the reference has to be out of reach of whoever could change what's being checked. Reading the root does no harm, because it's public. Deleting a line from a list makes its signature fail."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A network of bird observatories trusts a root, which signed the intermediate `humedal` with `pathlen:0`. The program that receives the records uses `-crl_check_all`, with today's lists from `humedal` and from the root. Four certificates arrive, with all the ones needed to build the chain: **(a)** `torre-1`, signed by `humedal`, which revoked it yesterday because the device was retired; **(b)** `torre-2`, signed by `torre-3`, which has `CA:FALSE` and isn't revoked; **(c)** `torre-4`, signed by `humedal`, with `CA:TRUE` by mistake; **(d)** `torre-5`, signed by `humedal`, whose key was copied last night and nobody knows yet. Say what the program does with each one and why, which of the results worry you, what you'd do about them and what observation would make you change your mind.",
+      "respuesta_modelo": "(a) It's rejected: it's on `humedal`'s list. The reason, a retirement and not a theft, doesn't change the result. (b) It's rejected: `torre-3` isn't an authority, and it also ends up in the middle, where `humedal` allows nobody. The signature is properly made. (c) It's accepted: it's the last in the chain, and `humedal`'s limit doesn't count it. (d) It's accepted: there's no notice. (c) and (d) worry me. `torre-4` has to be revoked and issued another with a device's limits; in the meantime, whatever it signs as an authority is rejected because of `humedal`'s `pathlen:0`. In (d) the program answers correctly with what it has: it takes a way to notice the copy and give notice quickly, and frequent lists. What would make me change my mind about (c) is finding out that the network meant `torre-4` to be an authority: then what's wrong is `humedal`'s `pathlen:0`. About (a), the list being from the day before yesterday: it would be accepted.",
+      "explicacion": "The key is separating three questions: whether the chain gets there within its limits, whether anyone gave notice and whether the program has that notice. The most likely mistake is rejecting (c) because of `pathlen:0`: that limit acts on what `torre-4` signs, not on `torre-4`. The second is accepting (a) because there was no theft: revoked is revoked. The third is asking for more options for (d): no option of `openssl verify` detects a theft nobody reported."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A ski resort requires a current revocation list. A storm leaves it without internet for two days, and the list expires. The authority has already published another. Someone can get up to the resort with a USB stick. What's the best thing to do?",
+      "opciones": [
+        "Not look at lists until the internet is back, and review afterwards",
+        "Set the program's clock back so the old list is still current",
+        "Bring the new list up on the USB stick and let the program check it"
+      ],
+      "explicacion": "Bring it up on the USB stick. The list is signed by the authority: it doesn't matter which route it arrives by, because a change shows, and its dates say whether it's current. The other two make everything work, and let in a device revoked in these days. Setting the clock back also changes which certificates look expired. If there were no way to bring it up, you'd have to choose between stopping and accepting the risk, knowing what it is."
+    }
+  }
+}

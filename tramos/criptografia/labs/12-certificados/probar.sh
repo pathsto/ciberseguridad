@@ -86,6 +86,19 @@ echo '-- un certificado nuevo para el mismo reloj'
 bash emitir.sh norte reloj-07b reloj
 verificar ok "${cadena[@]}" -crl_check -CRLfile $T/norte.crl $T/reloj-07b.crt
 
+echo '== lectura 3: la raíz revocó a norte, y el que se presenta es el reloj'
+export LIGA=$tmp/otra
+bash crear.sh
+bash revocar.sh raiz norte CACompromise
+bash publicar.sh raiz raiz.crl
+bash publicar.sh norte norte.crl
+cd otra
+listas=(-CRLfile norte.crl -CRLfile raiz.crl)
+verificar ok -trusted raiz.crt -untrusted norte.crt -crl_check "${listas[@]}" reloj-07.crt
+verificar 23 -trusted raiz.crt -untrusted norte.crt -crl_check_all "${listas[@]}" reloj-07.crt
+cd ..
+unset LIGA
+
 echo '== parte 5'
 cp aceptar.sh entregado.sh
 # con OPCIONES: escribe un aceptar.sh con esas opciones antes del certificado.

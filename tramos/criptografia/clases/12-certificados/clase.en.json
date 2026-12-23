@@ -1,0 +1,84 @@
+{
+  "original": "97ddeb4e37b8",
+  "titulo": "Certificates: who may sign, and how trust is withdrawn",
+  "saber_antes": [
+    "Say what a matching hash shows and doesn't show, and where the reference has to be, as in class 2 of Introduction to security.",
+    "Recognize when a control really detects and what least privilege is, as in class 14 of Introduction to security.",
+    "You don't need to know cryptography or to have used the terminal: the class recalls what a signature is and explains each command. Class 13 of Data networks helps, but isn't needed."
+  ],
+  "entender": [
+    "Why a properly made signature isn't enough: whoever made it had to be allowed to, and that limit is enforced by whoever verifies.",
+    "Why a revoked certificate keeps passing where nobody looks at the list, or where they look at an old one."
+  ],
+  "construir": {
+    "que": "A certificate chain of your own, with a root, an intermediate and a final certificate, and a short program that decides whether to accept a certificate by looking at the chain, the limits and the revocation lists.",
+    "comprobar": "Before running anything, write what `openssl verify` will answer in each case. Then run `bash check.sh`: your program has to accept the certificates in good standing and reject the revoked one, the one signed by someone who wasn't allowed to and the cases where a list is missing. If you only test one in good standing, a program that accepts everything passes too."
+  },
+  "objetivos": [
+    "Say who may sign certificates in a chain and which limit prevents it in each case.",
+    "Predict and check what `openssl verify` answers if the intermediate is missing, if a final certificate signs and if an authority issues with the wrong limits.",
+    "Predict and check what happens with a revoked certificate depending on which list the verifier has and whether they look at it.",
+    "Complete a program that rejects revoked certificates, including when the revoked one is the intermediate or a list is missing.",
+    "Decide who has to revoke what when a key is exposed, and what it takes to give trust back."
+  ],
+  "bibliografia": {
+    "x509-rfc": {
+      "para_que": "In English. §§3.3 and 4.2.1.9 are the two readings in part 2: how revocation works and who may sign. §§4.2.1.3 and 5.3.1 say what a key is used for and which reasons there are."
+    },
+    "man-verify": {
+      "para_que": "In English. What each option of `openssl verify` does and how to read an error, in “Diagnostics”."
+    },
+    "man-verificacion": {
+      "para_que": "In English. How the chain is built and what changes between `-crl_check` and `-crl_check_all`."
+    },
+    "comunicado-nist": {
+      "para_que": "In English. Half a page: why P-384 is for now and what NIST announced about the deadlines."
+    },
+    "openssl-cambios": {
+      "para_que": "In English. In “Changes between 3.4 and 3.5.0”: since when OpenSSL has had ML-DSA."
+    },
+    "revocar-letsencrypt": {
+      "para_que": "In English. A real case: when an authority that issues certificates for websites asks for revocation, and that only some browsers check the lists."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The stolen clock (8 min)",
+      "texto": "Fictional case. A homing pigeon league gives each clock a certificate that's good for a year: a document that ties the clock's name to its key and carries the League's signature. The clocks sign the arrival sheets, and the desks in each town accept them if the certificate is in order. On Tuesday a clock is stolen, with its key inside. The League cancels its certificate that same day, and notes it on a list it publishes. On Sunday there's a race. The thief hands in sheets signed with that clock at three desks: one never looks at the list, another downloaded it on Monday and the third couldn't download any. What happens at each desk? What should happen? And another thing: with the stolen clock, could they sign a certificate for a clock of their own? Answer without looking anything up and explain why. Also note down what test would make you change your mind. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Who may sign (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Was it allowed to? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Withdrawing trust (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does whoever verifies find out? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What gets withdrawn, and from where (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who revokes whom? (5 min)"
+    },
+    "practica": {
+      "titulo": "A chain of your own, and how it's cut (195 min)"
+    },
+    "error": {
+      "titulo": "The guide to adding the south zone (18 min)",
+      "pista": "For each statement, ask yourself which file changes, who has it in hand and which certificate each limit acts on."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}
