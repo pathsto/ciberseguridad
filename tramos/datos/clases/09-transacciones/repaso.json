@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa guarda en una variable `hechos` que ya terminó 1 paso, escribe «paso 1» en el archivo `avance.txt`, lo cierra y empieza el paso 2. Ahí se cierra de golpe. Lo abrís de nuevo. ¿Con qué empieza?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con el archivo que dice «paso 1»; la variable se perdió con el proceso",
+        "Con la variable y el archivo: el sistema operativo guarda los dos al cerrar",
+        "Sin ninguno de los dos: al cortarse un programa, se deshace lo que hizo"
+      ],
+      "correcta": 0,
+      "explicacion": "Con el archivo. La variable vivía en la memoria del proceso, y esa memoria se va cuando el proceso termina, como en el tramo de Arquitectura. El archivo está en el disco y no depende de que el proceso siga. La segunda opción supone que alguien guarda las variables por vos. La tercera es la más tentadora hoy: nadie deshace por su cuenta lo que un programa ya escribió. Si querés que un trabajo a medias se deshaga, algo tiene que saber qué cambios iban juntos. De eso trata esta clase."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En Python, la función `descontar(cuenta, monto)` devuelve `True` si pudo y `False` si no alcanzaba el saldo. Un programa hace esto:\n\n```python\ndescontar(\"Ana\", 500)\nprint(\"Pago hecho\")\n```\n\nEl saldo de Ana es 200. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se detiene en la primera línea, porque la función devolvió `False`",
+        "Muestra «Pago hecho»: nadie mira lo que devolvió la función",
+        "No muestra nada: Python saltea la línea que sigue a un `False`"
+      ],
+      "correcta": 1,
+      "explicacion": "Muestra «Pago hecho». Devolver `False` no detiene nada: es una respuesta, y si nadie la guarda ni la mira, se pierde. Para que el programa decida hace falta un `if`. La primera opción confunde devolver `False` con un error que detiene el programa. La tercera supone que Python relaciona las dos líneas, y para Python son independientes. Hoy vas a corregir un programa con esta misma falla."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Para revisar un programa que reparte 30 sillas en dos salones, alguien suma las sillas de los dos después de cada corrida. Siempre da 30, y firma: «El programa pone en cada salón las sillas pedidas». ¿Qué le dirías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien: si la suma no cambia, cada salón tiene lo que se pidió",
+        "Que le faltan corridas: con unas cien sumas iguales ya lo podría firmar",
+        "Que falta mirar cada salón: 30 y 0 suman lo mismo que 18 y 12"
+      ],
+      "correcta": 2,
+      "explicacion": "Que falta mirar cada salón. La suma detecta sillas perdidas o repetidas, y nada más. Un programa que manda las 30 al mismo salón pasa todas las corridas, así que repetir la prueba cien veces no ayuda: hay que buscar un control que dé distinto cuando el programa está mal, como en la clase de contraejemplos de Programación. Hoy la suma va a servir para encontrar una falla y no va a ver otra."
+    }
+  ]
+}

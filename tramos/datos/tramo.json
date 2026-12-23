@@ -84,7 +84,8 @@
     {
       "numero": 9,
       "titulo": "Transacciones: todo o nada",
-      "practica": "Leer «Transactions» en el tutorial de PostgreSQL en inglés y el §2 de la página de transacciones de SQLite. Con un script dado que mueve herramientas entre dos sedes ficticias, cortar el programa entre los dos UPDATE y comparar qué queda con BEGIN y COMMIT y sin ellos: la suma de las dos sedes no puede cambiar. Después, hacer que falle una restricción en el medio, ver que en SQLite la transacción sigue abierta y que un COMMIT guardaría la mitad, y corregir el script para que termine en ROLLBACK."
+      "practica": "Leer «Transactions» en el tutorial de PostgreSQL en inglés y el §2 de la página de transacciones de SQLite. Con un script dado que mueve herramientas entre dos sedes ficticias, cortar el programa entre los dos UPDATE y comparar qué queda con BEGIN y COMMIT y sin ellos: la suma de las dos sedes no puede cambiar. Después, hacer que falle una restricción en el medio, ver que en SQLite la transacción sigue abierta y que un COMMIT guardaría la mitad, y corregir el script para que termine en ROLLBACK.",
+      "carpeta": "09-transacciones"
     },
     {
       "numero": 10,

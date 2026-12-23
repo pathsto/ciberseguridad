@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio, en SQLite. Dentro de un `BEGIN`, el primer `UPDATE` sale bien y el segundo choca con una restricción. El programa muestra el error y corre `COMMIT`. ¿Qué queda guardado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno de los dos: el error ya había deshecho la transacción",
+        "Ninguno de los dos: `COMMIT` se niega a guardar si hubo un error",
+        "El primero: el error deshizo solo el segundo, y `COMMIT` guardó el resto"
+      ],
+      "correcta": 2,
+      "explicacion": "El primero. En SQLite, una restricción que falla deshace su propia instrucción y nada más. La transacción sigue abierta con lo que había. La primera opción es el error más común: confunde el fin de una instrucción con el fin de la transacción. La segunda le pide a `COMMIT` un control que no hace: no revisa si lo anterior salió bien. Por eso, después de un error, hay que elegir `ROLLBACK`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una consola de SQLite, Leandro corre `BEGIN` y un `UPDATE` que cambia un precio de 50 a 60. Un `SELECT` en su ventana muestra 60. Mara, en otra ventana que abrió la misma base, ve 50 y dice que el cambio no anda. ¿Qué les decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los dos ven bien: el cambio está hecho en la conexión de Leandro y sin guardar",
+        "Que Mara ve un dato viejo: el cambio ya está guardado, y tiene que abrir de nuevo",
+        "Que Leandro ve un error de su ventana: hasta el `COMMIT`, el `UPDATE` no se corre"
+      ],
+      "correcta": 0,
+      "explicacion": "Que los dos ven bien. La conexión que cambió el dato ve su propio cambio; las demás ven lo último que se guardó. Si Leandro corre `COMMIT`, Mara va a ver 60; si cierra la ventana, el 60 desaparece. La segunda opción es peligrosa: Mara puede abrir la base diez veces más y va a seguir viendo 50. La tercera tampoco: el `UPDATE` corrió, y por eso Leandro ve 60."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un script abre una transacción, hace tres cambios y termina en `COMMIT`. Lo van a usar en SQLite y en PostgreSQL. Si el segundo cambio falla, ¿qué tiene que hacer para que el resultado sea el mismo en las dos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Seguir con el tercero: en las dos queda pendiente solo el que falló",
+        "`ROLLBACK`: en SQLite la transacción sigue abierta, y en PostgreSQL, abortada",
+        "Nada: en las dos, un error dentro de una transacción la cierra y la deshace"
+      ],
+      "correcta": 1,
+      "explicacion": "`ROLLBACK`. Después del error, las dos bases quedan en estados distintos: SQLite acepta más instrucciones y PostgreSQL no deja seguir sin volver atrás. Volver atrás es lo que sirve en ambas, y las deja como antes del `BEGIN`. La primera opción anda en SQLite y guarda dos cambios de tres. La tercera no describe a ninguna: en las dos falta que alguien cierre la transacción."
+    }
+  ]
+}
