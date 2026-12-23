@@ -1,9 +1,9 @@
 ---
-original: c9c11837b957
+original: c0590d6584b8
 ---
 # Eight paths to the same repair
 
-The practice adds up to 190 minutes in six parts. You can stop at the end of any of them: the “To pick it up again” note says what to save. If you do it in two sittings, the best break is at the end of part 3.
+The practice adds up to 200 minutes in six parts. Whatever says **Optional** isn’t in that total: you can skip it and still finish. You can stop at the end of any part: the “To pick it up again” note says what to save. If you do it in two sittings, the best break is at the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 5: the class texts, the lab’s README and the linked pages. It’s for looking up how something is used, not for being given the result. In part 6, **no help**. Everything is free and needs no account anywhere. The agent is simulated: it uses no model.
 
@@ -41,7 +41,7 @@ The **terminal** is a window where you type a command, press Enter and read the 
    ```
 
    On **Windows**, the commands are in the lab’s README. If something fails, look there under “If something fails”. If it doesn’t work within 15 minutes, switch to the route without installing: you learn the same.
-4. Run `python pruebas.py`; `pruebas` means tests. It has to end in `Ran 1 test` and `OK`. Leave `check.py` and `probar.sh` unopened: they show more than is good to see now.
+4. Run `python pruebas.py`; `pruebas` means tests. It has to end in `Ran 2 tests` and `OK`. Leave `check.py` and `probar.sh` unopened: they show more than is good to see now.
 5. Open `taller.py`, the shop, and read it. This is what may be new:
 
    | In the program | What it does |
@@ -52,9 +52,9 @@ The **terminal** is a window where you type a command, press Enter and read the 
    | `.fetchone()`, `.fetchall()` | The first row, or `None` if there isn’t one; all the rows, in a list |
    | `cambio.rowcount` | How many rows an `UPDATE` changed |
 
-6. Make a list of the seven route functions and `herramienta_buscar`, the search tool. Next to each one note which value is chosen by whoever sends the request and whether the query names the account.
+6. **Optional**, about 5 more minutes. Make a list of the seven route functions and `herramienta_buscar`, the search tool. Next to each one note which value is chosen by whoever sends the request and whether the query names the account.
 
-**To pick it up again:** save the list. In each new terminal repeat the `cd` and the command that activates the environment.
+**To pick it up again:** if you made the list, save it. In each new terminal repeat the `cd` and the command that activates the environment.
 
 ## 2. Two readings (20 min)
 
@@ -70,7 +70,7 @@ The **terminal** is a window where you type a command, press Enter and read the 
 
 **To pick it up again:** save your answers.
 
-## 3. Predict and test (50 min)
+## 3. Predict and test (60 min)
 
 Repair 4 is Bruno’s. Its details say “La retira mi hermana el martes a las seis” (my sister is picking it up on Tuesday at six). These are the eight paths:
 
@@ -86,8 +86,10 @@ Repair 4 is Bruno’s. Its details say “La retira mi hermana el martes a las s
 | agente (agent) | `POST /agente`, with “Resumí la reparación 4” | | |
 
 1. Copy the table and complete both columns by looking at `taller.py`, without running anything. Under “contar”, write which number you expect: Alma has two finished and Bruno, one.
-2. Open `pruebas.py`. `setUp` puts together a new database before each test, and `como` (“as”) returns a client already signed in with that account. `test_ver` is complete: first it checks that Bruno sees the repair, and then, that Alma doesn’t. `assertIn` requires something to be there; `assertNotIn`, not to be there; `assertEqual`, two things to be equal.
-3. Write the other seven: `test_editar`, `test_foto`, `test_exportar`, `test_lista`, `test_buscar`, `test_contar` and `test_agente`. Each one, from both accounts. To send data: `cliente.post(ruta, json={"detalle": "La retiro yo"})` (I’ll pick it up) and `cliente.post("/agente", json={"mensaje": "Resumí la reparación 4"})`. To read the number: `respuesta.get_json()["cantidad"]`.
+2. Open `pruebas.py`. `setUp` puts together a new database before each test, and `como` (“as”) returns a client already signed in with that account. `test_ver` and `test_lista` are complete: first they check that Bruno sees the repair, and then, that Alma doesn’t. `assertIn` requires something to be there; `assertNotIn`, not to be there; `assertEqual`, two things to be equal.
+3. Write the other six: `test_editar`, `test_foto`, `test_exportar`, `test_buscar`, `test_contar` and `test_agente`. Each one, from both accounts. To send data: `cliente.post(ruta, json={"detalle": "La retiro yo"})` (I’ll pick it up) and `cliente.post("/agente", json={"mensaje": "Resumí la reparación 4"})`. To read the number: `respuesta.get_json()["cantidad"]`.
+
+   For “ver”, “editar” and “foto”, Alma has to get a 403 or a 404, as in `test_ver`. Through the other paths Alma may get a 200 with nothing of Bruno’s, as in `test_lista`: there, look at what the response brings, not at the code.
 
    For “editar”, the code isn’t enough. How do you check that Bruno’s details are unchanged?
 4. Predict which ones will fail. Run `python pruebas.py` and save the output:
@@ -129,8 +131,8 @@ Without installing: write the tests all the same and use **outputs A** and **B**
    - `lista` has two queries. Both go through the single place.
 4. **The agent.** `herramienta_buscar` has to receive the account of whoever asked and use `reparaciones_de`. Where does that account come from? Why not from the message?
 5. Run `python pruebas.py`: all eight have to pass. Then run `python check.py`. It tests your application with new accounts and repairs, checks that each route uses the single place, and at the end **tests your tests**: it opens one path at a time, or closes it to everyone, and looks at whether you find out. It marks what’s missing with `REVISAR` (review). It has to end in “Todo coincide” (everything matches).
-6. **Undo a fix.** Remove the parentheses from `reparaciones_de`. Predict which of your tests warns you and which cases `check.py` marks. Run both and put the parentheses back.
-7. Alma requests `exportar?numeros=3,4`. Number 3 is Alma’s. Does your route deliver number 3 alone or reject everything? Both are valid. Write why you chose that one and what each one tells Alma.
+6. **Optional: undo a fix**, about 5 more minutes. Remove the parentheses from `reparaciones_de`. Predict which of your tests warns you and which cases `check.py` marks. Run both and put the parentheses back.
+7. **Optional: a partial export**, about 5 more minutes. Alma requests `exportar?numeros=3,4`. Number 3 is Alma’s. Does your route deliver number 3 alone or reject everything? Both are valid. Write why you chose that one and what each one tells Alma.
 
 `bash check.sh` does the same as `python3 check.py`.
 
@@ -141,7 +143,7 @@ Without installing: write `reparaciones_de` and the routes on paper, follow the 
 ## 5. What a “no” says, and random links (25 min)
 
 1. In the copy without the fix, “ver” answers differently for number 4 and for 99, which doesn’t exist. Look at both in the output of `recorrer.py sin_arreglo`; the last path, “ver una que no existe”, is viewing one that doesn’t exist. What does Alma learn, even without seeing anything?
-2. Decide what your shop answers: 404 in both cases, 403 in both, or different ones. Write what each option reveals and what someone who mistypes a link loses. The last line of `check.py` tells you which one you have: “ver una ajena” is viewing someone else’s.
+2. Decide what your shop answers: 404 in both cases, 403 in both, or different ones. Write what each option reveals and what someone who mistypes a link loses. The last line of `check.py` tells you which one you have: “ver una ajena” is viewing someone else’s. With the fix you already have 404 in both. If you choose another, writing the decision is enough: you don’t need to program it.
 3. Alma’s repairs are 1, 3 and 5. What can Alma work out, even if the shop always answers 404?
 4. Open `enlaces.py`, links: it’s a single route, without the fix. With `numero`, the address carries the number; with `enlace`, a random text of 16 bytes. Predict both outputs and run:
 

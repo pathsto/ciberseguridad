@@ -1,5 +1,5 @@
 {
-  "original": "8f88709f3aa7",
+  "original": "9127d808cf42",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -39,7 +39,7 @@
     },
     "autorizacion-owasp": {
       "titulo": "Authorization Cheat Sheet",
-      "por_que": "Classes 3, 4 and 16. Read: “Deny by Default”, “Validate the Permissions on Every Request” and “Create Unit and Integration Test Cases for Authorization Logic”. It gives the principles behind the permission matrix and its tests."
+      "por_que": "Classes 3, 4 and 16. Read: “Deny by Default”, “Validate the Permissions on Every Request”, “Ensure Lookup IDs are Not Accessible Even When Guessed or Cannot Be Tampered With” and “Create Unit and Integration Test Cases for Authorization Logic”. It gives the principles behind the permission matrix and its tests."
     },
     "autorizacion-owasp-es": {
       "titulo": "Enforce Access Controls (OWASP Developer Guide, in Spanish)",
@@ -51,7 +51,7 @@
     },
     "agente-owasp": {
       "titulo": "AI Agent Security Cheat Sheet",
-      "por_que": "Classes 3, 5, 12 and 15. Read: §§1, 2 and 4. It gives an agent’s tools the least permission and treats its inputs as someone else’s data."
+      "por_que": "Classes 3, 5, 12 and 15. Read: §§1 to 4. It gives an agent’s tools the least permission and treats its inputs as someone else’s data."
     },
     "subtest-python": {
       "titulo": "unittest: Distinguishing test iterations using subtests",

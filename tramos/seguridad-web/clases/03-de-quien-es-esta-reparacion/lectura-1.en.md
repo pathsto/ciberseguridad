@@ -1,5 +1,5 @@
 ---
-original: bbf9fc69c2c4
+original: c3af756b7dc5
 ---
 # One item, one account
 
@@ -47,7 +47,7 @@ Now it looks for “number 4, among Alma’s”. There isn’t one, and the quer
 
 ## Where the account comes from
 
-`cuenta`, the account, has to come from the **session**: what the server remembers about who signed in. In Flask, the tool in this practice, it’s read with `session.get("cuenta")`.
+`cuenta`, the account, has to come from the **session**: the data about who signed in, which the browser can’t change without the server noticing. In Flask, the tool in this practice, it’s read with `session.get("cuenta")`.
 
 If it came from the request, the check would be useless. A hidden form field, a `?cuenta=1` in the address or a value in the JSON is written by whoever sends the request. Alma would put Bruno’s account, and the query would agree.
 

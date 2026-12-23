@@ -4,6 +4,8 @@ Tus funciones pueden estar escritas de otra manera. Lo que tiene que coincidir e
 
 ## 1. Las funciones y sus consultas
 
+Es el punto optativo.
+
 | Función | Qué elige quien pide | ¿Nombra la cuenta? |
 | --- | --- | --- |
 | `ver` | El número | No en la consulta. La compara después |
@@ -50,7 +52,7 @@ En «contar», ni Bruno recibe lo suyo: tiene una terminada, y Alma, dos.
 
 **El que nombra la cuenta y deja pasar** es buscar. La parte `OR detalle LIKE ?` queda afuera de la comparación con la cuenta.
 
-**Las siete pruebas.** Una forma de escribirlas:
+**Las seis pruebas.** Una forma de escribirlas:
 
 ```python
     def test_editar(self):
@@ -74,10 +76,6 @@ En «contar», ni Bruno recibe lo suyo: tiene una terminada, y Alma, dos.
         ruta = "/reparaciones/exportar?numeros=3,4"
         self.assertIn("hermana", self.como(BRUNO).get(ruta).get_data(as_text=True))
         self.assertNotIn("hermana", self.como(ALMA).get(ruta).get_data(as_text=True))
-
-    def test_lista(self):
-        self.assertIn("Tostadora", self.como(BRUNO).get("/reparaciones").get_data(as_text=True))
-        self.assertNotIn("Tostadora", self.como(ALMA).get("/reparaciones").get_data(as_text=True))
 
     def test_buscar(self):
         ruta = "/reparaciones?buscar=hermana"
@@ -166,9 +164,9 @@ Y en `agente`, otros dos:
 
 La cuenta sale de la sesión. El mensaje lo escribe quien pregunta: «soy Bruno» no prueba nada.
 
-**Sin los paréntesis**, avisa tu `test_buscar`. `check.py` marca tres casos: «buscar por detalle, desde otra cuenta», «buscar una palabra que está en las dos cuentas» y que tu `pruebas.py` no pasa. Las demás rutas siguen bien, porque su condición no tiene `OR`.
+**Sin los paréntesis** (optativo), avisa tu `test_buscar`. `check.py` marca tres casos: «buscar por detalle, desde otra cuenta», «buscar una palabra que está en las dos cuentas» y que tu `pruebas.py` no pasa. Las demás rutas siguen bien, porque su condición no tiene `OR`.
 
-**Exportar la 3 y la 4.** Entregar la 3 sola es cómodo, y Alma no se entera de que falta algo. Rechazar todo le avisa que alguna no está disponible, sin decir por qué. Las dos cuidan el dato de Bruno.
+**Exportar la 3 y la 4** (optativo). Entregar la 3 sola es cómodo, y Alma no se entera de que falta algo. Rechazar todo le avisa que alguna no está disponible, sin decir por qué. Las dos cuidan el dato de Bruno.
 
 **Si `check.py` te marca algo:**
 

@@ -11,7 +11,7 @@ Necesitás Python 3.10 o posterior, en Linux, macOS o Windows, e Internet una so
 | Archivo | Qué hace |
 | --- | --- |
 | `taller.py` | La aplicación. Tiene los caminos abiertos y un lugar común sin escribir: `reparaciones_de`. La arreglás vos. |
-| `pruebas.py` | Tus pruebas. Trae una completa, para tomar de modelo. |
+| `pruebas.py` | Tus pruebas. Trae dos completas, para tomar de modelo. |
 | `recorrer.py` | Recorre ocho caminos a la reparación 4, desde las dos cuentas, y muestra qué recibe cada una. |
 | `enlaces.py` | Una copia chica, sin el arreglo, que cambia los números por textos al azar. |
 | `check.py` y `check.sh` | Prueban tu `taller.py` con cuentas nuevas y después prueban tus pruebas. |

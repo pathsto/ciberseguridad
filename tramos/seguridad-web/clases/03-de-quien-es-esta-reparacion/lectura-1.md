@@ -44,7 +44,7 @@ Ahora se busca «la 4, entre las de Alma». No hay ninguna, y la consulta vuelve
 
 ## De dónde sale la cuenta
 
-`cuenta` tiene que salir de la **sesión**: lo que el servidor recuerda de quien entró. En Flask, la herramienta de esta práctica, se lee con `session.get("cuenta")`.
+`cuenta` tiene que salir de la **sesión**: los datos de quien entró, que el navegador no puede cambiar sin que el servidor se dé cuenta. En Flask, la herramienta de esta práctica, se lee con `session.get("cuenta")`.
 
 Si saliera del pedido, la comprobación no serviría. Un campo oculto del formulario, un `?cuenta=1` en la dirección o un dato en el JSON los escribe quien manda el pedido. Alma pondría la cuenta de Bruno, y la consulta le daría la razón.
 

@@ -34,8 +34,13 @@ class Caminos(unittest.TestCase):
         self.assertIn(respuesta.status_code, (403, 404))
         self.assertNotIn("hermana", respuesta.get_data(as_text=True))
 
-    # Seguí acá con test_editar, test_foto, test_exportar, test_lista,
-    # test_buscar, test_contar y test_agente.
+    def test_lista(self):
+        # Las dos cuentas reciben un 200: lo que cambia es qué trae la lista.
+        self.assertIn("Tostadora", self.como(BRUNO).get("/reparaciones").get_data(as_text=True))
+        self.assertNotIn("Tostadora", self.como(ALMA).get("/reparaciones").get_data(as_text=True))
+
+    # Seguí acá con test_editar, test_foto, test_exportar, test_buscar,
+    # test_contar y test_agente.
 
 
 if __name__ == "__main__":

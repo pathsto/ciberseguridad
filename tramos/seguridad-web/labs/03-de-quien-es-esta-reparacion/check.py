@@ -253,6 +253,16 @@ def ver_de_mas(numero):
     return taller.a_la_vista(encontrada)
 
 
+def cambia_y_niega(numero):
+    """Cambia la reparación de cualquiera y, si es ajena, contesta 404."""
+    respuesta = sin_arreglo.editar(numero)
+    duena = sin_arreglo.base().execute(
+        "SELECT cuenta_id FROM reparaciones WHERE numero = ?", (numero,)).fetchone()[0]
+    if duena != sin_arreglo.cuenta_actual():
+        sin_arreglo.abort(404)
+    return respuesta
+
+
 def cerrada(**_):
     sin_arreglo.abort(404)
 
@@ -281,6 +291,11 @@ else:
                     fallas.append(nombre)
                 else:
                     print("bien    ", f"si {nombre} {que}, tus pruebas avisan")
+        if correr_pruebas(("editar", cambia_y_niega)).wasSuccessful():
+            print("REVISAR ", "si editar cambia una ajena y contesta 404, tus pruebas no avisan")
+            fallas.append("editar")
+        else:
+            print("bien    ", "si editar cambia una ajena y contesta 404, tus pruebas avisan")
 
 if fallas:
     sys.exit(f"Casos para revisar: {len(fallas)}")

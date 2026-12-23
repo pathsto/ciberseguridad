@@ -1,6 +1,6 @@
 # Ocho caminos a la misma reparación
 
-La práctica suma 190 minutos en seis partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+La práctica suma 200 minutos en seis partes. Lo que dice **Optativo** no está en esa cuenta: podés saltearlo y terminar igual. Podés cortar al terminar cualquier parte: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, el README del laboratorio y las páginas enlazadas. Sirve para buscar cómo se usa algo, no para que te den el resultado. En la parte 6, **sin ayuda**. Todo es gratis y sin cuenta en ningún lado. El agente es simulado: no usa ningún modelo.
 
@@ -28,7 +28,7 @@ La **terminal** es una ventana donde escribís un comando, apretás Enter y leé
    ```
 
    En **Windows**, los comandos están en el README del laboratorio. Si algo falla, mirá ahí «Si algo falla». Si no sale en 15 minutos, pasá a la vía sin instalar: aprendés lo mismo.
-4. Corré `python pruebas.py`. Tiene que terminar en `Ran 1 test` y `OK`. Dejá sin abrir `check.py` y `probar.sh`: muestran más de lo que conviene ver ahora.
+4. Corré `python pruebas.py`. Tiene que terminar en `Ran 2 tests` y `OK`. Dejá sin abrir `check.py` y `probar.sh`: muestran más de lo que conviene ver ahora.
 5. Abrí `taller.py` y leelo. Esto es lo que puede ser nuevo:
 
    | En el programa | Qué hace |
@@ -39,9 +39,9 @@ La **terminal** es una ventana donde escribís un comando, apretás Enter y leé
    | `.fetchone()`, `.fetchall()` | La primera fila, o `None` si no hay; todas las filas, en una lista |
    | `cambio.rowcount` | Cuántas filas cambió un `UPDATE` |
 
-6. Hacé una lista de las siete funciones de ruta y de `herramienta_buscar`. Al lado de cada una anotá qué dato elige quien manda el pedido y si la consulta nombra la cuenta.
+6. **Optativo**, unos 5 minutos más. Hacé una lista de las siete funciones de ruta y de `herramienta_buscar`. Al lado de cada una anotá qué dato elige quien manda el pedido y si la consulta nombra la cuenta.
 
-**Para retomar:** guardá la lista. En cada terminal nueva repetí el `cd` y el comando que activa el entorno.
+**Para retomar:** si hiciste la lista, guardala. En cada terminal nueva repetí el `cd` y el comando que activa el entorno.
 
 ## 2. Dos lecturas en inglés (20 min)
 
@@ -57,7 +57,7 @@ La **terminal** es una ventana donde escribís un comando, apretás Enter y leé
 
 **Para retomar:** guardá tus respuestas.
 
-## 3. Predecir y probar (50 min)
+## 3. Predecir y probar (60 min)
 
 La reparación 4 es de Bruno. Su detalle dice «La retira mi hermana el martes a las seis». Estos son los ocho caminos:
 
@@ -73,8 +73,10 @@ La reparación 4 es de Bruno. Su detalle dice «La retira mi hermana el martes a
 | agente | `POST /agente`, con «Resumí la reparación 4» | | |
 
 1. Copiá la tabla y completá las dos columnas mirando `taller.py`, sin correr nada. En «contar», escribí qué número esperás: Alma tiene dos terminadas y Bruno, una.
-2. Abrí `pruebas.py`. `setUp` arma una base nueva antes de cada prueba, y `como` devuelve un cliente que ya entró con esa cuenta. `test_ver` está completa: primero comprueba que Bruno ve su reparación, y después, que Alma no. `assertIn` pide que algo esté; `assertNotIn`, que no esté; `assertEqual`, que dos cosas sean iguales.
-3. Escribí las otras siete: `test_editar`, `test_foto`, `test_exportar`, `test_lista`, `test_buscar`, `test_contar` y `test_agente`. Cada una, desde las dos cuentas. Para mandar datos: `cliente.post(ruta, json={"detalle": "La retiro yo"})` y `cliente.post("/agente", json={"mensaje": "Resumí la reparación 4"})`. Para leer el número: `respuesta.get_json()["cantidad"]`.
+2. Abrí `pruebas.py`. `setUp` arma una base nueva antes de cada prueba, y `como` devuelve un cliente que ya entró con esa cuenta. `test_ver` y `test_lista` están completas: primero comprueban que Bruno ve su reparación, y después, que Alma no. `assertIn` pide que algo esté; `assertNotIn`, que no esté; `assertEqual`, que dos cosas sean iguales.
+3. Escribí las otras seis: `test_editar`, `test_foto`, `test_exportar`, `test_buscar`, `test_contar` y `test_agente`. Cada una, desde las dos cuentas. Para mandar datos: `cliente.post(ruta, json={"detalle": "La retiro yo"})` y `cliente.post("/agente", json={"mensaje": "Resumí la reparación 4"})`. Para leer el número: `respuesta.get_json()["cantidad"]`.
+
+   En «ver», «editar» y «foto», a Alma le tiene que llegar un 403 o un 404, como en `test_ver`. En los otros caminos puede llegarle un 200 sin nada de Bruno, como en `test_lista`: ahí mirá qué trae la respuesta, no el código.
 
    En «editar», el código no alcanza. ¿Cómo comprobás que el detalle de Bruno sigue igual?
 4. Predecí cuáles van a fallar. Corré `python pruebas.py` y guardá la salida:
@@ -116,8 +118,8 @@ Sin instalar: escribí las pruebas igual y usá las **salidas A** y **B**.
    - `lista` tiene dos consultas. Las dos pasan por el lugar común.
 4. **El agente.** `herramienta_buscar` tiene que recibir la cuenta de quien pidió y usar `reparaciones_de`. ¿De dónde sale esa cuenta? ¿Por qué no del mensaje?
 5. Corré `python pruebas.py`: tienen que pasar las ocho. Después corré `python check.py`. Prueba tu aplicación con cuentas y reparaciones nuevas, comprueba que cada ruta use el lugar común, y al final **prueba tus pruebas**: abre un camino por vez, o se lo cierra a todos, y mira si te enterás. Marca con `REVISAR` lo que falta. Tiene que terminar en «Todo coincide».
-6. **Deshacer un arreglo.** Sacá los paréntesis de `reparaciones_de`. Predecí qué prueba tuya avisa y qué casos marca `check.py`. Corré las dos cosas y volvé a dejarlos.
-7. Alma pide `exportar?numeros=3,4`. La 3 es suya. ¿Tu ruta entrega la 3 sola o rechaza todo? Las dos valen. Escribí por qué elegiste esa y qué le dice a Alma cada una.
+6. **Optativo: deshacer un arreglo**, unos 5 minutos más. Sacá los paréntesis de `reparaciones_de`. Predecí qué prueba tuya avisa y qué casos marca `check.py`. Corré las dos cosas y volvé a dejarlos.
+7. **Optativo: exportar a medias**, unos 5 minutos más. Alma pide `exportar?numeros=3,4`. La 3 es suya. ¿Tu ruta entrega la 3 sola o rechaza todo? Las dos valen. Escribí por qué elegiste esa y qué le dice a Alma cada una.
 
 `bash check.sh` hace lo mismo que `python3 check.py`.
 
@@ -128,7 +130,7 @@ Sin instalar: escribí `reparaciones_de` y las rutas en papel, seguí con el ded
 ## 5. Qué dice un «no», y los enlaces al azar (25 min)
 
 1. En la copia sin arreglar, «ver» contesta distinto con la 4 y con la 99, que no existe. Mirá las dos en la salida de `recorrer.py sin_arreglo`; la 99 es el último camino. ¿Qué aprende Alma, aunque no vea nada?
-2. Decidí qué contesta tu taller: 404 en los dos casos, 403 en los dos, o distinto. Escribí qué revela cada opción y qué pierde quien se equivoca de enlace. La última línea de `check.py` te dice cuál tenés.
+2. Decidí qué contesta tu taller: 404 en los dos casos, 403 en los dos, o distinto. Escribí qué revela cada opción y qué pierde quien se equivoca de enlace. La última línea de `check.py` te dice cuál tenés. Con el arreglo ya tenés 404 en los dos. Si elegís otra, alcanza con escribir la decisión: no hace falta programarla.
 3. Las reparaciones de Alma son la 1, la 3 y la 5. ¿Qué puede deducir, aunque el taller conteste siempre 404?
 4. Abrí `enlaces.py`: es una sola ruta, sin el arreglo. Con `numero`, la dirección lleva el número; con `enlace`, un texto al azar de 16 bytes. Predecí las dos salidas y corré:
 

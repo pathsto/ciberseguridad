@@ -47,7 +47,7 @@ practica() {
 
     echo '== pruebas.py como se entrega'
     "$python" -B pruebas.py 2>&1 | tee salida
-    grep -qx 'OK' salida || falla 'la prueba de ejemplo no pasa'
+    grep -qx 'OK' salida && grep -q '^Ran 2 tests' salida || falla 'las dos pruebas de ejemplo no pasan'
 
     echo '== recorrer.py sin_arreglo'
     "$python" -B recorrer.py sin_arreglo | tee salida
@@ -83,10 +83,6 @@ nuevas = '''    def test_editar(self):
         ruta = "/reparaciones/exportar?numeros=3,4"
         self.assertIn("hermana", self.como(BRUNO).get(ruta).get_data(as_text=True))
         self.assertNotIn("hermana", self.como(ALMA).get(ruta).get_data(as_text=True))
-
-    def test_lista(self):
-        self.assertIn("Tostadora", self.como(BRUNO).get("/reparaciones").get_data(as_text=True))
-        self.assertNotIn("Tostadora", self.como(ALMA).get("/reparaciones").get_data(as_text=True))
 
     def test_buscar(self):
         ruta = "/reparaciones?buscar=hermana"
@@ -236,14 +232,18 @@ CAMINOS = [
 
 
 class Tabla(unittest.TestCase):
+    def setUp(self):
+        carpeta = tempfile.TemporaryDirectory()
+        self.addCleanup(carpeta.cleanup)
+        base = pathlib.Path(carpeta.name) / "x.db"
+        datos.crear(base)
+        self.app = create_app({"TESTING": True, "BASE": base})
+
     def pedir(self, cuenta, metodo, ruta, cuerpo):
-        with tempfile.TemporaryDirectory() as carpeta:
-            base = pathlib.Path(carpeta) / "x.db"
-            datos.crear(base)
-            cliente = create_app({"TESTING": True, "BASE": base}).test_client()
-            with cliente.session_transaction() as sesion:
-                sesion["cuenta"] = cuenta
-            return cliente.open(ruta, method=metodo, json=cuerpo)
+        cliente = self.app.test_client()
+        with cliente.session_transaction() as sesion:
+            sesion["cuenta"] = cuenta
+        return cliente.open(ruta, method=metodo, json=cuerpo)
 
     def test_tabla(self):
         for camino in CAMINOS:
@@ -252,8 +252,9 @@ class Tabla(unittest.TestCase):
                 self.assertNotIn("Tostadora", self.pedir(1, *camino).text)
         for camino in [("GET", "/fotos/tostadora.png", None), ("POST", "/reparaciones/4", {"detalle": "x"})]:
             with self.subTest(camino):
-                self.assertEqual(self.pedir(2, *camino).status_code, 200)
                 self.assertNotEqual(self.pedir(1, *camino).status_code, 200)
+                self.assertIn("hermana", self.pedir(2, *CAMINOS[0]).text)
+                self.assertEqual(self.pedir(2, *camino).status_code, 200)
         for cuenta, cantidad in ((1, 2), (2, 1)):
             respuesta = self.pedir(cuenta, "GET", "/reparaciones/cantidad", None)
             self.assertEqual(respuesta.json["cantidad"], cantidad)
@@ -302,6 +303,13 @@ assert nuevo != texto
 open("pruebas.py", "w", encoding="utf-8").write(nuevo)
 PY
     revisar 1 'la foto, solo desde la cuenta ajena' 'si foto rechaza también a la cuenta dueña, tus pruebas no avisan'
+    "$python" - <<'PY'
+texto = open("pruebas_resuelto.py", encoding="utf-8").read()
+linea = '        self.assertIn("hermana", self.como(BRUNO).get("/reparaciones/4").get_data(as_text=True))\n'
+assert texto.count(linea) == 1
+open("pruebas.py", "w", encoding="utf-8").write(texto.replace(linea, ""))
+PY
+    revisar 1 'editar, mirando solo el código' 'si editar cambia una ajena y contesta 404, tus pruebas no avisan'
     printf 'def (:\n' > taller.py
     PYTHON=$python bash check.sh > salida 2>&1 && falla 'pasó un programa que no se puede leer'
     grep -q 'No pude leer taller.py: SyntaxError' salida || falla 'cambió el aviso del error de escritura'

@@ -1,11 +1,13 @@
 ---
-original: 45104cfc6819
+original: 43ae677f5d30
 ---
 # A reference solution
 
 Your functions may be written differently. What has to match is what each account receives.
 
 ## 1. The functions and their queries
+
+This is the optional point.
 
 | Function | What whoever asks chooses | Does it name the account? |
 | --- | --- | --- |
@@ -53,7 +55,7 @@ Under “contar”, not even Bruno receives the right number: Bruno has one fini
 
 **The one that names the account and lets people through** is buscar. The part `OR detalle LIKE ?` is left out of the comparison with the account.
 
-**The seven tests.** One way of writing them:
+**The six tests.** One way of writing them:
 
 ```python
     def test_editar(self):
@@ -77,10 +79,6 @@ Under “contar”, not even Bruno receives the right number: Bruno has one fini
         ruta = "/reparaciones/exportar?numeros=3,4"
         self.assertIn("hermana", self.como(BRUNO).get(ruta).get_data(as_text=True))
         self.assertNotIn("hermana", self.como(ALMA).get(ruta).get_data(as_text=True))
-
-    def test_lista(self):
-        self.assertIn("Tostadora", self.como(BRUNO).get("/reparaciones").get_data(as_text=True))
-        self.assertNotIn("Tostadora", self.como(ALMA).get("/reparaciones").get_data(as_text=True))
 
     def test_buscar(self):
         ruta = "/reparaciones?buscar=hermana"
@@ -169,9 +167,9 @@ And in `agente`, another two:
 
 The account comes from the session. The message is written by whoever is asking: “I’m Bruno” proves nothing.
 
-**Without the parentheses**, your `test_buscar` warns you. `check.py` marks three cases: “buscar por detalle, desde otra cuenta” (searching by details, from another account), “buscar una palabra que está en las dos cuentas” (searching for a word that’s in both accounts) and that your `pruebas.py` doesn’t pass. The other routes are still fine, because their condition has no `OR`.
+**Without the parentheses** (optional), your `test_buscar` warns you. `check.py` marks three cases: “buscar por detalle, desde otra cuenta” (searching by details, from another account), “buscar una palabra que está en las dos cuentas” (searching for a word that’s in both accounts) and that your `pruebas.py` doesn’t pass. The other routes are still fine, because their condition has no `OR`.
 
-**Exporting 3 and 4.** Delivering number 3 alone is convenient, and Alma doesn’t find out that something is missing. Rejecting everything warns that one of them isn’t available, without saying why. Both protect Bruno’s data.
+**Exporting 3 and 4** (optional). Delivering number 3 alone is convenient, and Alma doesn’t find out that something is missing. Rejecting everything warns that one of them isn’t available, without saying why. Both protect Bruno’s data.
 
 **If `check.py` marks something:**
 

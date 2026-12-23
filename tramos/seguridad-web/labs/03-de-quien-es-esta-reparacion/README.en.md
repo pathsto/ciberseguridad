@@ -1,5 +1,5 @@
 ---
-original: d322a86a4c13
+original: 0f8751f475e9
 ---
 # Whose repair is this?
 
@@ -16,7 +16,7 @@ The programs and their output are in Spanish. The class explains each line you n
 | File | What it does |
 | --- | --- |
 | `taller.py` | The application. Its paths are open and it has a single place still to be written: `reparaciones_de`. You fix it. |
-| `pruebas.py` | Your tests. It comes with a complete one, to use as a model. |
+| `pruebas.py` | Your tests. It comes with two complete ones, to use as models. |
 | `recorrer.py` | Goes through eight paths to repair 4, from both accounts, and shows what each one receives. |
 | `enlaces.py` | A small copy, without the fix, that swaps the numbers for random texts. |
 | `check.py` and `check.sh` | Test your `taller.py` with new accounts and then test your tests. |
