@@ -1,0 +1,32 @@
+{
+  "original": "493b08cbcab0",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A wildlife ranger enters records on a tablet with no lock. Every night, the tablet encrypts the day’s records with the reserve’s public key and uploads them to a server. The unencrypted records stay on the tablet for 30 days. The tablet gets lost. Which records can whoever finds it read?",
+      "opciones": [
+        "The ones still on the tablet: those from the last 30 days",
+        "None: each record was encrypted the same night it was entered",
+        "All of them, old ones too: the tablet encrypted them, so it can open them"
+      ],
+      "explicacion": "The ones from the last 30 days, which are unencrypted. The most likely mistake is the second: a copy was encrypted, and the original stayed where it was. The third option would be true with a single key for encrypting and opening. Here the tablet has the public one, which doesn’t open. To reduce the damage: keep fewer days unencrypted and turn on a lock and disk encryption."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Someone photographs a workshop’s public key, which was stuck to the wall. The workshop receives backups encrypted with it. What changes for the backups that already exist?",
+      "opciones": [
+        "They have to be encrypted again: the key was left in view",
+        "Nothing: none of them can be opened with that key",
+        "The ones made with that same key become readable"
+      ],
+      "explicacion": "Nothing. The public one encrypts and doesn’t open, so it can be in view. The most likely mistake is to treat it like the single key from class 5, which does have to be hidden. What that person can do is encrypt something for the workshop. That doesn’t affect the backups already there, and it’s the subject of the next reading."
+    },
+    "c1-3": {
+      "enunciado": "With the workshop’s program, each backup is 1136 bytes longer than its original. Someone sees the backup folder and has no key. What can they find out about the originals?",
+      "opciones": [
+        "Nothing: without the private key, a backup is pure randomness",
+        "How each one starts, because the start isn’t encrypted",
+        "How long each one is, by subtracting 1136"
+      ],
+      "explicacion": "How long each one is. HPKE doesn’t hide the length. Sometimes that already says something: a visits file that grows a lot one week tells you there were many visits. The first option is the most likely mistake, because the content does look random. What’s at the start of the backup is the encapsulated secret, not the file."
+    }
+  }
+}

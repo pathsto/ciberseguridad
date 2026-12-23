@@ -1,0 +1,169 @@
+{
+  "id": "criptografia/14",
+  "titulo": "Algoritmos que envejecen: inventario y reemplazo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decir qué oculta y qué detecta el cifrado autenticado, como AES-GCM, según la clase 5 de este tramo.",
+    "Explicar qué afirma una firma que pasa, quién tiene cada clave y por qué la lista de claves permitidas se guarda aparte, como en la clase 11 de este tramo.",
+    "Leer y completar una función corta de Python con `if`, como en Resolución de problemas y programación. La terminal y lo demás que usa el laboratorio se recuerda acá. No hace falta saber cómo funciona una computadora cuántica."
+  ],
+  "entender": [
+    "Por qué un cifrado que hoy nadie abre puede ser lo primero que hay que cambiar.",
+    "Por qué agregar un algoritmo nuevo no alcanza si quien recibe sigue aceptando el viejo."
+  ],
+  "construir": {
+    "que": "Un inventario de los algoritmos de una organización ficticia, con una decisión, una fecha y un responsable para cada uso, y un programa que pasa un formato de archivo de la versión 1 a la 2 y deja de aceptar la 1.",
+    "comprobar": "En el inventario, cada decisión tiene que salir de la regla y nombrar el dato que la sostiene. En el programa, corré `python check.py`: con solo la versión 2 permitida, una ficha en versión 1 con la firma en orden se tiene que rechazar por la versión. Si solo probás que entra una ficha nueva, un programa que acepte las dos también pasa."
+  },
+  "objetivos": [
+    "Armar un inventario que diga dónde está cada algoritmo, qué protege y cuánto tiene que durar.",
+    "Aplicar una regla para decidir qué se reemplaza ya, qué se planifica y qué se deja anotado.",
+    "Distinguir desaconsejado de prohibido, y decir quién pide cada plazo y a quién obliga.",
+    "Separar lo que un organismo afirma de lo que alguien deduce o recomienda.",
+    "Completar un programa que pase un formato de la versión 1 a la 2 y rechace la 1 cuando ya no está permitida."
+  ],
+  "requiere": [
+    "criptografia/05",
+    "criptografia/11"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "transicion-nist",
+      "grupo": "base",
+      "para_que": "En inglés. Las definiciones de la página 14 y las tablas 2 y 4, páginas 15 a 17: qué se desaconseja, qué se prohíbe y desde cuándo. Es la lectura principal de la parte 1."
+    },
+    {
+      "ref": "comunicado-nist",
+      "grupo": "base",
+      "para_que": "En inglés. Completo, media página: anuncia un calendario más exigente. Es lo primero que se mira en la práctica."
+    },
+    {
+      "ref": "agilidad-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.2.3, páginas 11 y 12: por qué hay que proteger la elección del algoritmo."
+    },
+    {
+      "ref": "poscuantica-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. Las etapas 1 y 2: qué se anota en un inventario, cómo se ordenan los cambios y por qué esta guía retira P-256 ya."
+    },
+    {
+      "ref": "aviso-nsa",
+      "grupo": "base",
+      "para_que": "En inglés. La acción 1, en la primera página: qué algoritmos pide anotar. Se usa en la parte 3 para ver qué dice y qué no dice."
+    },
+    {
+      "ref": "lectura-valsorda",
+      "grupo": "base",
+      "para_que": "En inglés. El resumen del comienzo: una deducción de un especialista, para distinguirla de una afirmación oficial."
+    },
+    {
+      "ref": "declaracion-conjunta",
+      "grupo": "base",
+      "para_que": "En inglés. Completa y corta: qué afirman las dos empresas y qué dejan sin decir."
+    },
+    {
+      "ref": "md5-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El comienzo del §2: por qué MD5 no sirve en una firma y sacar HMAC-MD5 no era urgente en 2011."
+    },
+    {
+      "ref": "cryptography-mldsa",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cómo se firma y se comprueba con ML-DSA en la biblioteca del laboratorio."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Una semana antes de la campaña (8 min)",
+      "texto": "Caso ficticio. Un equipo de paleontología busca fósiles. Las coordenadas de lo que todavía no desenterró tienen que seguir secretas muchos años: si se conocen, alguien puede ir a saquear el lugar. Falta una semana para salir y hay tiempo para cambiar una sola cosa. Hay cuatro candidatas: (a) la conexión por la que el campamento le manda cada noche las coordenadas a la base; (b) el certificado del sitio web, que se renueva cada 90 días; (c) la estación de humedad, que protege sus avisos con un algoritmo de los años noventa; (d) la firma de las fichas de cada hallazgo, que son públicas. Salvo la estación, todo usa algoritmos que una computadora cuántica grande podría romper. Esa computadora todavía no existe. ¿Qué cambiarías primero y por qué? Si el organismo de estándares de otro país desaconseja esos algoritmos después de 2030, ¿qué te dice eso a vos? Y cuando haya un formato nuevo para las fichas, ¿qué harías con las que sigan llegando en el viejo? Contestá sin buscar y anotá qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dónde está, qué protege y hasta cuándo (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué va primero? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Quién pide el plazo y a quién obliga (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que se dijo y lo que se entendió (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cambiar de versión y cerrar la vieja (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Se acepta la versión vieja? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/14-algoritmos-que-envejecen",
+      "verifica": "labs/14-algoritmos-que-envejecen/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "El inventario y las fichas (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué cambia de verdad con esa medida: lo que ya pasó, lo que va a pasar o solo lo que está escrito.",
+      "titulo": "El plan que armó un asistente (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

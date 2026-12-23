@@ -1,0 +1,32 @@
+{
+  "original": "609435fc962e",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A rowing club encrypts its list of members with AES-256-GCM and keeps it on a disk. The key is written on a piece of paper stuck to the disk. Someone takes both things. What failed?",
+      "opciones": [
+        "The algorithm: with a newer one, the list would still be hidden",
+        "The verification: the mode should have detected the theft",
+        "The care of the key: whoever has it opens what was encrypted with it"
+      ],
+      "explicacion": "The care of the key. As in class 5, AES-GCM hides the data from anyone who doesn’t have the key and detects whether it was changed. It doesn’t detect that someone took a copy, and it can do nothing if the key goes with it. The most likely mistake is the first option: changing the algorithm and leaving the paper there gives the same result. It matters today because, to know whether a file is protected, you also have to look at how its key is kept or how it travels."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A beekeeping cooperative signs its dispatch orders. It suspects that someone copied Tobías’s private key. Which change makes the orders signed with that copy stop being accepted?",
+      "opciones": [
+        "Removing Tobías’s key from the list the receiver looks at",
+        "Giving Tobías a new key and asking him to delete the previous one",
+        "Requiring each order to have Tobías’s name written on it"
+      ],
+      "explicacion": "Removing it from the list. As in class 11, the receiver decides with its list of allowed keys, and as long as the old one is there, its signatures pass. Giving him a new key is needed so that he can carry on working, but it doesn’t stop the copy: adding something new doesn’t cancel the old. Anyone can write the name. Today the same idea comes back with algorithms instead of people."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A bookbinding workshop wants to know, twenty years from now, whether the text of a contract is the same one its owner approved. The contract is public. What does it need?",
+      "opciones": [
+        "To encrypt the contract with a key that only the owner has",
+        "For the owner to sign it and for that signature to be trustworthy all that time",
+        "To keep its hash next to the contract, calculated on the day it was approved"
+      ],
+      "explicacion": "A signature that can be trusted for twenty years. The contract is public, so encrypting it doesn’t answer the question. The hash kept next to it can be recalculated by whoever changes the text, as in class 3. The case brings together two things that are separated today: what has to be protected, which here is knowing what was approved, and for how long."
+    }
+  }
+}

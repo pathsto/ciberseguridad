@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un club de radio prueba su programa de mensajes. Altera un mensaje cifrado, lo abre y ve `InvalidTag`: la prueba pasa. Ese mismo día, los mensajes sin alterar también dan `InvalidTag`, porque el programa lee la clave de otro archivo. ¿Qué dice la prueba sobre el mensaje alterado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el programa detecta el cambio, aunque la clave esté mal",
+        "Todavía nada: con esa clave se rechazaría igual sin alterar",
+        "Que el cambio es la causa, porque el error es `InvalidTag`"
+      ],
+      "correcta": 1,
+      "explicacion": "Todavía nada. Con la clave equivocada se rechaza todo, alterado o no, así que el rechazo no se puede atribuir al cambio. Es tentador creerle porque el error es el que se esperaba, pero `InvalidTag` aparece también por la clave, el nonce o los datos asociados. Con el control se habría visto enseguida: el mensaje intacto tampoco abre. Primero se corrige la clave y después se repite la prueba."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un concurso de maquetas da a cada participante un código secreto para votar. Dos personas discuten si el programa los hace bien. ¿Qué dato lo decide mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cien mil códigos seguidos salieron sin repetirse",
+        "Que cada código tiene 32 dígitos y se ve desordenado",
+        "Qué función los genera y de dónde toma el azar"
+      ],
+      "correcta": 2,
+      "explicacion": "Qué función los genera. Un generador que se puede calcular también da códigos largos, desordenados y sin repetir: eso se ve en el resultado, y la falla no. Hay que leer si usa `secrets` o `random`, y si alguien le fija una semilla. Cien mil códigos sin repetir descartan un generador muy pobre. No dicen si otra persona puede calcular el próximo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un club de caminatas cifraba sus rutas con una clave que estaba en el código. En mayo, una persona de afuera se llevó el código y todas las copias cifradas. En junio el club puso una clave nueva, volvió a cifrar todo y borró lo viejo. ¿Qué puede leer hoy esa persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: la clave que tiene ya no se usa",
+        "Lo que se llevó en mayo, y no lo cifrado después",
+        "Todo lo que el club tenga, lo viejo y lo nuevo"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo que se llevó en mayo. Sus copias siguen cifradas con la clave vieja, y la tiene. Cambiar la clave protege lo que se cifra de ahí en más, y no llega a los archivos que ya están en otra computadora. Lo nuevo no lo abre con esa clave. Por eso, además de cambiarla, hay que preguntarse qué decían esas copias y a quién avisarle."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un archivo de mapas tiene, en la misma carpeta, una lista con el hash de cada mapa. La prueba cambia un mapa, corre el control y el control avisa: pasa. ¿Qué caso le agregarías, pensando en alguien que puede escribir en esa carpeta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar un mapa y también su hash en la lista",
+        "Cambiar varios mapas y dejar la lista como está",
+        "Cambiar un mapa por otro del mismo tamaño"
+      ],
+      "correcta": 0,
+      "explicacion": "Cambiar el mapa y su renglón de la lista. Un hash no lleva clave, así que esa persona lo puede recalcular. El control va a decir que todo coincide, y ahí aparece la falla: la referencia está al alcance de quien cambia, como en la clase 3. Las otras dos opciones dejan la lista intacta, y el control avisa igual que antes. La prueba original no estaba mal; imaginaba a alguien que se olvida de la lista."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un invernadero tiene un agente que riega cuando recibe una orden firmada. Un asistente escribió la parte que comprueba:\n\n```python\ndef firma_correcta(orden, firma):\n    try:\n        publica.verify(firma, orden)\n        return True\n    except InvalidSignature:\n        return False\n\ndef atender(orden, firma):\n    firma_correcta(orden, firma)\n    regar(orden)\n```\n\n`publica` es la clave de la encargada, guardada aparte. `verify` corta con `InvalidSignature` si la firma no corresponde. La única prueba manda una orden bien firmada y mira que se riegue: pasa. Explicá qué falla hay y por qué la prueba no la ve, qué prueba escribirías antes de corregir, con su control y lo que esperás hoy, cómo lo corregirías y qué quedaría sin probar.",
+      "respuesta_modelo": "`firma_correcta` hace bien la cuenta y devuelve `False` cuando la firma no corresponde, pero `atender` no mira esa respuesta y riega siempre. La prueba usa una orden buena, y con una orden buena da lo mismo mirar o no mirar. Antes de corregir escribiría un caso de rechazo: una orden bien firmada, con un dato cambiado después de firmar; no se tiene que regar. El control es la misma orden sin cambiar, que sí se riega. Hoy el control pasa y el caso de rechazo falla, porque riega. Lo corrijo con `if not firma_correcta(orden, firma): return` antes de regar, o dejando que `InvalidSignature` corte el programa, y corro las dos otra vez. Quedaría sin probar, por ejemplo, qué pasa con una orden auténtica repetida, una vieja o una dirigida a otro agente: la firma pasa en las tres. Tampoco sé quién más puede cambiar la clave guardada.",
+      "explicacion": "La respuesta se calcula y nadie la usa. Es la misma falla que tapar un error: la comprobación existe y no decide nada. Se encuentra siguiendo el resultado de cada control hasta la línea que lo aprovecha. Un error fácil es buscar el problema en `firma_correcta`, que está bien. Otro es escribir solo el caso de rechazo: un agente que no riega nunca también lo pasa, y por eso va el control. Y como en la clase 11, una firma que pasa no dice que la orden sea nueva ni que sea para este agente."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Pasás por tu programa un caso publicado que está marcado como **válido**, y da `ValueError`: el nonce del caso tiene un solo byte, y la biblioteca no acepta nonces tan cortos. Tu programa usa siempre 12 bytes. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la biblioteca descifra mal y hay que cambiarla",
+        "Que ese caso prueba algo que tu programa no usa, y lo anotás",
+        "Que tu programa rechaza de más y hay que aceptar nonces cortos"
+      ],
+      "correcta": 1,
+      "explicacion": "Que prueba algo que tu programa no usa. La biblioteca se niega a trabajar con ese tamaño; no es que dé un resultado equivocado. Se deja afuera del conjunto y se anota por qué, para que nadie crea que se escondió una falla. Hacer que el programa acepte nonces cortos para que el caso pase lo empeoraría. Antes de pasar casos de otros hay que saber qué prueba cada uno."
+    }
+  ]
+}
