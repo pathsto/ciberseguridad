@@ -1,0 +1,77 @@
+{
+  "original": "0f145ebad961",
+  "titulo": "Do you need an agent?",
+  "saber_antes": [
+    "Read and complete a short Python function with `if`, lists, dictionaries and `return`, as in Problem solving and programming.",
+    "Know that a language model receives a text and returns another, and why it can write something false with confidence, as in class 15 of How AI models work. What an agent, a tool and a prompt are is explained."
+  ],
+  "entender": [
+    "When rules or a single call to a model are enough, and when the next step depends on what is found along the way.",
+    "Why there are requests that are easy to read and are still up to a person."
+  ],
+  "construir": {
+    "que": "A rule-based program in Python for twelve requests to a fictional help desk, and a table that says who resolves each one and what fact would change that decision.",
+    "comprobar": "First write down the correct result of each request and how many your program will resolve. Then run `python3 correr.py` and `python3 correr.py formas`: there mustn’t be any «mal» (wrong), not even with the forms you didn’t look at while writing. If you only test with the twelve, a program that has them written down whole passes too."
+  },
+  "objetivos": [
+    "Write down the correct result of each request before trying a solution.",
+    "Write a rule-based program, predict what it resolves and count separately what it does wrong and what it leaves unanswered.",
+    "Decide between rules, one call to a model, an agent or a person with a fixed order of questions.",
+    "Recognize when a job with several steps doesn’t need an agent.",
+    "Say what fact would change each decision."
+  ],
+  "bibliografia": {
+    "anthropic-agentes": {
+      "para_que": "In English. “When (and when not) to use agents” and the paragraph “When to use agents” are the first reading in the practice: starting with the simplest option and what it takes for an agent to be the right choice."
+    },
+    "ms-intro-agentes-es": {
+      "para_que": "In Spanish, automatically translated. “Cuándo usar agentes de IA” is the second reading in the practice: three situations to compare with the class’s questions."
+    },
+    "ms-intro-agentes-en": {
+      "para_que": "The English original of that lesson, which is the one that counts if the translation isn’t clear."
+    },
+    "anthropic-evals": {
+      "para_que": "In English. To go on with the idea of writing the result beforehand: how the cases used to test an agent are put together."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "An agent for everything (7 min)",
+      "texto": "Fictional case. A cooperative’s help desk receives requests in writing: the toner ran out, a scale isn’t sending its data, please tell everyone something, can they take a laptop home. Someone proposes putting in an agent, a program where a language model chooses the steps by itself, to handle everything. What would you leave to that agent, what to an ordinary program with no model at all and what to a person? Write down what you’d look at in each request to decide. Answer without looking anything up. Also note what evidence would change your mind. Save your answer: you’ll go over it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Four ways to resolve a request (7 min)"
+    },
+    "chequeo-1": {
+      "titulo": "The simplest thing that is enough (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Are fixed words enough? (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Right, wrong or nothing (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "When the next step depends (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Steps, records and mistakes (5 min)"
+    },
+    "practica": {
+      "titulo": "Twelve requests and a rule-based program (160 min)"
+    },
+    "error": {
+      "titulo": "The proposal for next month (16 min)",
+      "pista": "For each statement, ask yourself where the fact comes from and whether anyone has it."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}
