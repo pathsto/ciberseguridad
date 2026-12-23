@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un agente ayuda a quien administra un club de ciclismo. ¿Cuál de estas acciones conviene que espere un sí?",
+      "tipo": "opcion",
+      "opciones": [
+        "Borrar un borrador que el programa rehace igual y que usa solo la administración",
+        "Cambiar la hora de salida en la página del club, que se corrige en un minuto",
+        "Ordenar por fecha las notas privadas de la administración, que se pueden volver a ordenar"
+      ],
+      "correcta": 1,
+      "explicacion": "Cambiar la hora. El texto se corrige, y quien lo leyó mientras tanto ya se organizó con esa hora: le llega a otras personas. El error más probable es elegir la primera, porque dice «borrar». Ese borrador se rehace igual y no lo usa nadie más. La tercera tampoco le llega a nadie y se deshace. Hay que mirar qué queda distinto y para quién, no cómo suena el verbo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un agente de una fotógrafa quiere borrar 500 fotos de una carpeta que usa solo ella. No hay otra copia. Según la regla de la lectura, ¿qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sigue: no le llega a nadie más",
+        "Sigue: la carpeta es de quien usa el agente",
+        "Espera: no se puede deshacer"
+      ],
+      "correcta": 2,
+      "explicacion": "Espera. La regla deja seguir solo si se cumplen las dos condiciones: se deshace del todo **y** no le llega a nadie más. Acá falla la primera. El error más probable es quedarse con la segunda pregunta y pensar que, si es solo de ella, no hay problema: el daño lo tiene ella. Con una papelera que guarde las fotos, la respuesta podría ser otra."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. A un agente le agregaron `publicar_foto`. Los permisos la aceptan, pero nadie decidió si tiene que preguntar. ¿Qué conviene que haga el programa cuando el modelo la pida?",
+      "tipo": "opcion",
+      "opciones": [
+        "Preguntar, hasta que alguien la clasifique",
+        "Ejecutarla, porque ya tiene permiso",
+        "Pedirle al modelo que diga si es riesgosa"
+      ],
+      "correcta": 0,
+      "explicacion": "Preguntar. Lo que no figura entre lo que sigue solo, espera. El error más probable es el segundo: el permiso dice que se puede hacer, no que se pueda hacer sin que nadie mire. El tercero le devuelve la decisión al modelo, que es a quien se está controlando. El olvido cuesta una pregunta de más, y se nota enseguida."
+    }
+  ]
+}

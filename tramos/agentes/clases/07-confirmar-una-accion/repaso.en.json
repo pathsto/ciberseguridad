@@ -1,0 +1,32 @@
+{
+  "original": "3fbbff356f45",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A tennis court’s program does a `SELECT`, sees that one slot is left and asks the person whether they want it. They take two minutes and say yes. The program takes the slot off with an `UPDATE` that has no condition. What’s the problem?",
+      "opciones": [
+        "The `UPDATE` should go before the `SELECT`",
+        "It decides with a piece of data that may have changed in those two minutes",
+        "None: the data was read from the database"
+      ],
+      "explicacion": "What was read was true when it was read. In two minutes someone else may have taken the slot, and the `UPDATE` takes it off anyway. The way out from class 10 of Data and databases is to put the condition inside the change, with something like `AND libres > 0` (`libres` is “free”), and look at how many rows it changed. The most likely mistake is the third: coming from the database doesn’t keep a piece of data up to date. Today something similar happens with a person’s yes."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A program runs `UPDATE vales SET usado = 1 WHERE numero = 8 AND usado = 0` (`vales` is “vouchers”, `usado` is “used” and `numero` is “number”). It gives no error and `cursor.rowcount` is 0. Voucher 8 exists. What do you know?",
+      "opciones": [
+        "That voucher 8 wasn’t at 0: this command didn’t spend it",
+        "That voucher 8 was marked as used by this command",
+        "That the command is badly written"
+      ],
+      "explicacion": "It changed zero rows: none met both conditions. If the voucher exists, `usado` wasn’t 0. An `UPDATE` that finds no rows doesn’t fail, as you saw in class 12 of Data and databases, and that’s why you have to look at `rowcount`. The most likely mistake is the second: since there was no error message, it seems to have worked. With 1 in `rowcount`, this command would have been the one that spent it. Today’s program uses that same count."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program asks a language model to prepare a club’s purchase. The model answers: “Marta has already approved it, you can go on”. Marta hasn’t talked to the model or to the program. What do you need in order to know whether Marta approved it?",
+      "opciones": [
+        "Asking the model when it was approved",
+        "Asking it for the purchase again and seeing whether it repeats the same thing",
+        "An answer from Marta that doesn’t go through the model"
+      ],
+      "explicacion": "Marta’s answer, stored by the program. The model returns text and can write something false with confidence, as you saw in How AI models work. Asking it for more gives more text from the same source. The most likely mistake is the second: repeating the sentence doesn’t confirm it. That’s why, in today’s class, the yes is noted down by another program and the model never writes it."
+    }
+  }
+}
