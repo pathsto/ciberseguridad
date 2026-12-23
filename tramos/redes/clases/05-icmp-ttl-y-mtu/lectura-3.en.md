@@ -1,5 +1,5 @@
 ---
-original: d2145caf0f0d
+original: 68f8656fba2d
 ---
 # When the notice doesn’t arrive
 
@@ -17,20 +17,20 @@ A notice that does arrive says more, but it isn’t signed proof: it can be forg
 
 ## The black hole
 
-At the clinic, someone gave `r1` a filter that discards all ICMP “for security.” Look at what happens when `recepcion` uploads an X-ray:
+At the clinic, someone gave `r1` a filter that discards ICMP notices “for security” and lets `ping` through. Look at what happens when `recepcion` uploads an X-ray:
 
 1. The program opens the TCP connection. Those are small packets: they get through.
 2. It sends the data in packets of 1500, with DF. They don’t fit in 1400: `r1` discards them.
 3. `r1` should report “MTU 1400.” The filter doesn’t let the notice out.
 4. `recepcion` never finds out. It sends packets of the same size again, and they are lost again.
 
-The upload stands still, with no error saying why. This is called a **black hole**. It’s hard to find because what people usually try first, an ordinary `ping` or opening the connection, works.
+The upload stands still, with no error saying why. This is called a **black hole**. It’s hard to find because what people usually try first, an ordinary `ping` or opening the connection, works. If the filter discarded all ICMP, `ping` would get no reply either, but the connection would still open and large packets would still be lost.
 
 Some systems can detect it and shrink without anyone telling them, but it’s better not to count on that. The right thing is **not to block all ICMP**: let through at least the notices that a packet doesn’t fit. For IPv6, RFC 4890 lists the ones that must not be discarded, and *Packet Too Big* is among them.
 
 ## Reading a traceroute
 
-`traceroute` uses the TTL on purpose. It sends probes with TTL 1, then 2, then 3. Each router where one runs out sends a notice, and so shows its address. It sends three per hop, and prints an asterisk for each one that got no answer in time.
+Linux’s `traceroute` uses the TTL on purpose. It sends probes with TTL 1, then 2, then 3. Each router where one runs out sends a notice, and so shows its address. It sends three per hop, and prints an asterisk for each one that got no answer in time.
 
 This output **isn’t from `traceroute`**: it was calculated by `avisos.py`, the program from the practice, with `redes/clinica-placas-calla.txt`. It has the same shape, without the times.
 

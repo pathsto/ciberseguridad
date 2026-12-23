@@ -22,7 +22,7 @@ La última orden muestra las cuatro que vas a usar. `avisos.py` lee una red escr
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá la orden y el mensaje.
 
-- Si `python3` no aparece, instalá Python desde los paquetes de tu sistema o desde python.org.
+- Si `python3` no aparece, instalá Python desde los paquetes de tu sistema o desde python.org. Si no podés usar Python, hacé a mano las partes 1, 2, 3 (pasos 1 a 3) y 5, y compará con la solución después de escribir todas tus predicciones. La ronda queda pendiente, y la parte 4 también si no tenés máquina virtual: anotalo.
 - Si `avisos.py` nombra una línea del archivo, esa línea está mal escrita. Corregila o volvé a copiar el original.
 - Si una página de la parte 1 no abre, hacé lo que puedas con las lecturas 1 y 3 y anotá qué quedó sin cotejar.
 - Si `laboratorio.sh` se corta mientras arma, borra lo que había armado y termina. Corré `sudo bash laboratorio.sh borrar`, leé el mensaje y, si no lo podés resolver, seguí por la vía sin máquina virtual.
@@ -31,14 +31,14 @@ La última orden muestra las cuatro que vas a usar. `avisos.py` lee una red escr
 
 1. En [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html), en inglés, buscá «Destination Unreachable Message» y «Time Exceeded Message». Hacé una tabla con los códigos 0, 1, 3 y 4 del tipo 3 y el código 0 del tipo 11: qué dice cada uno y si lo manda un router (el texto dice *gateway*) o el equipo de destino.
 2. ¿De dónde sale la dirección a la que va el aviso? ¿Qué parte del paquete original se copia, y para qué?
-3. Fijate en el verbo: ¿el router **debe** mandar el aviso o **puede**? Compará con el comienzo del §5.2.7.1 de [RFC 1812](https://www.rfc-editor.org/rfc/rfc1812.html), y buscá en su §4.3.2.7 dos casos en los que está prohibido. ¿Qué te dice todo eso de un silencio?
+3. Fijate en el verbo: ¿el router **debe** mandar el aviso o **puede**? Compará con el comienzo del §5.2.7.1 de [RFC 1812](https://www.rfc-editor.org/rfc/rfc1812.html) y con lo que dice su §5.3.1 del TTL agotado, y buscá en su §4.3.2.7 dos casos en los que está prohibido. ¿Qué te dice todo eso de un silencio?
 4. Abrí `avisos.py`. En la función `viaje`, ¿en qué orden se fija el router en la ruta, el TTL, el tamaño y el vecino? En `avisar`, ¿en qué casos el equipo que mandó el paquete no se entera?
 
 **Para retomar:** guardá la tabla y la lista de casos sin aviso.
 
-## 2. Las cuentas de las cabeceras (30 min)
+## 2. Las cuentas de las cabeceras (25 min)
 
-La red es la de la lectura: 1500 en todos los enlaces y 1400 entre `r1` y `r2`. Va de `recepcion` a `placas`. Todos los envíos son `ping`.
+La red es la de la lectura: 1500 en todos los enlaces y 1400 entre `r1` y `r2`. Va de `recepcion` a `placas`. Todos los envíos son `ping`. En los de IPv6, suponé que el origen no parte: manda cada paquete entero.
 
 1. **A mano**, completá la tabla: cuánto mide el paquete, si llega y, si no, quién lo nota.
 
@@ -90,7 +90,9 @@ La red es la de la lectura: 1500 en todos los enlaces y 1400 entre `r1` y `r2`. 
 
 **Para retomar:** guardá tus predicciones y la ronda, con lo que corregiste. Para otra ronda, cambiale el nombre a `trabajo`.
 
-## 4. La clínica en funcionamiento (40 min)
+## 4. La clínica en funcionamiento (45 min)
+
+Los minutos no incluyen instalar paquetes.
 
 ### Con máquina virtual
 
@@ -114,7 +116,7 @@ La red es la de la lectura: 1500 en todos los enlaces y 1400 entre `r1` y `r2`. 
    sudo ip netns exec rd5-recepcion ping -c 1 -W 5 -M do -s 1372 192.168.60.30
    ```
 
-   Repetí el de 1373. ¿Quién lo dice la primera vez y quién la segunda? Mirá `sudo ip -n rd5-recepcion route get 192.168.60.30`. Después probá 1373 con `-M dont`.
+   Repetí el de 1373. ¿Quién lo dice la primera vez y quién la segunda? Mirá `sudo ip -n rd5-recepcion route get 192.168.60.30`. Después probá 1373 con `-M dont` y mirá la captura: ¿quién lo partió?
 5. **El agujero negro.** Corré `sudo bash laboratorio.sh callar`: agrega en `rd5-r1` un filtro que descarta esos avisos. Borrá lo que `recepcion` recordaba con `sudo ip -n rd5-recepcion route flush cache`. Predecí el `ping` común y el de 1373 con DF, y comprobalos. Devolvé los avisos con `sudo bash laboratorio.sh hablar`.
 6. Corré `sudo ip netns exec rd5-recepcion tracepath -n 192.168.60.30`. ¿En qué línea aparece el MTU de 1400? Compará los saltos con `python3 avisos.py trazar redes/clinica.txt recepcion placas`.
 7. Cortá la captura con Ctrl+C y corré `sudo bash laboratorio.sh borrar`. Guardá otra vez `ip route` e `ip -br link` en `despues.txt` y compará con `diff antes.txt despues.txt`. ¿Qué esperás?
@@ -129,7 +131,7 @@ La red es la de la lectura: 1500 en todos los enlaces y 1400 entre `r1` y `r2`. 
 6. Escribí tres cosas que una captura real podría mostrar y este programa no puede.
 7. Leé los pasos 3 a 6 de «Con máquina virtual», sin correrlos, y anotá qué opción de `ping` corresponde a `datos=`, a `df=si` y a `ttl=`.
 
-**Para retomar:** guardá cada predicción con su resultado, y si fue observado o calculado.
+**Para retomar:** guardá cada predicción con su resultado, y si fue observado o calculado. Borrá `antes.txt`, `despues.txt` y la copia de la red si ya no los necesitás. Si cortaste `armar` con Ctrl+C, corré `sudo bash laboratorio.sh borrar`.
 
 ## 5. El informe del observatorio (35 min)
 
@@ -174,7 +176,7 @@ Entregá:
 
 - un dictamen de cada punto: qué sostiene la evidencia y qué no;
 - el recorrido de una foto en paquetes de 1500 con DF: qué equipo la descarta, qué aviso tendría que mandar, a quién y con qué número;
-- cuántos bytes de datos lleva el `ping` más grande que cruza, con la cuenta;
+- cuántos bytes de datos lleva el `ping` con DF más grande que cruza, con la cuenta;
 - un cambio que lo arregle, dónde va, y la prueba que harías después. Decí qué resultado esperás **antes** de volver a usar la cámara;
 - qué haría que tires tu explicación a la basura;
 - qué no podés saber con estos datos.

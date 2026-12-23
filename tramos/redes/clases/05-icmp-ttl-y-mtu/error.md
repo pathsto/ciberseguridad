@@ -13,7 +13,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 5. Si `placas` manda una respuesta grande con DF y `r2` la descarta por su tamaño, el aviso va a `placas`. En `recepcion` no tiene por qué aparecer nada.
 > 6. El `ping` con DF más grande que cruza entre los routers es `ping -s 1400`, porque el MTU de ese enlace es 1400.
 > 7. Para que nadie use `ping` contra la clínica se puede descartar todo ICMP en `r1`: los programas usan TCP, así que siguen igual.
-> 8. Si se pasa la red a IPv6 con los mismos MTU, el `ping` más grande que cruza lleva 1352 bytes de datos, y sacarle el DF no es una opción.
+> 8. Si se pasa la red a IPv6 con los mismos MTU, el `ping` más grande que cruza sin partirse lleva 1352 bytes de datos. Si es más grande, ningún router lo va a partir.
 > 9. Si en una traza el salto 1 son tres asteriscos y los saltos 2 y 3 contestan, `r1` está reenviando. Lo que falta son sus avisos.
 
 La próxima persona va a trabajar con esta guía: lo que no corrijas, lo va a creer.

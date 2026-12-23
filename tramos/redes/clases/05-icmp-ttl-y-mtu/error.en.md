@@ -1,5 +1,5 @@
 ---
-original: 253f05fc7cb8
+original: bf5a26e26e86
 ---
 # The clinic’s guide
 
@@ -16,7 +16,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 5. If `placas` sends a large reply with DF and `r2` discards it because of its size, the notice goes to `placas`. Nothing has to show up at `recepcion`.
 > 6. The largest `ping` with DF that crosses between the routers is `ping -s 1400`, because the MTU of that link is 1400.
 > 7. So that nobody uses `ping` against the clinic, all ICMP can be discarded at `r1`: the programs use TCP, so they carry on as before.
-> 8. If the network moves to IPv6 with the same MTUs, the largest `ping` that crosses carries 1352 bytes of data, and removing DF isn’t an option.
+> 8. If the network moves to IPv6 with the same MTUs, the largest `ping` that crosses in one piece carries 1352 bytes of data. If it’s larger, no router is going to split it.
 > 9. If in a trace hop 1 is three asterisks and hops 2 and 3 answer, `r1` is forwarding. What is missing is its notices.
 
 The next person is going to work with this guide: whatever you don’t correct, they will believe.

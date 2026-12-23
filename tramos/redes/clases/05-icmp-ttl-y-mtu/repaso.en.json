@@ -1,5 +1,5 @@
 {
-  "original": "cd41501e6deb",
+  "original": "37e42bd51e81",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. From `ventas` (sales), the `ping` to `balanza` (a scale), which is in another network, gets no reply. A capture at `balanza`’s interface shows that the requests come in and that the replies go out. Where do you go on looking?",
@@ -20,7 +20,7 @@
       "explicacion": "1380. The IHL says 5, but in groups of 4 bytes: 5 × 4 = 20. The total length counts from the IP header to the last data byte, so 1400 − 20 = 1380. The second option takes the 5 as bytes. The third subtracts the Ethernet header, which is outside that count: the field belongs to IP and doesn’t know which frame it travels in. It’s the sum from class 1 of this stage, and today you’re going to use it to know which packet fits in a link."
     },
     "rep-3": {
-      "enunciado": "Fictional case. A library’s program asks to open `turnos.txt`. In `strace` you read `openat(AT_FDCWD, \"turnos.txt\", O_RDONLY) = -1 ENOENT`. Who decided that the request would fail?",
+      "enunciado": "Fictional case. A program at a public library asks to open `turnos.txt`. In `strace` you read `openat(AT_FDCWD, \"turnos.txt\", O_RDONLY) = -1 ENOENT`. Who decided that the request would fail?",
       "opciones": [
         "The program, which looked for the name in the folder before asking the system for anything",
         "That machine’s kernel, which handled the call and returned an error number",

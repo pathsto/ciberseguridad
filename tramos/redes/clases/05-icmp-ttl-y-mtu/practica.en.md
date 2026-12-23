@@ -1,5 +1,5 @@
 ---
-original: c64feda770d4
+original: 305d1851cc47
 ---
 # Who sends the notice and what fits
 
@@ -30,6 +30,13 @@ The last command shows the four you’re going to use. `avisos.py` reads a netwo
 | `nadie contesta por esa dirección` | nobody answers for that address |
 | `se agotó el TTL` | the TTL ran out |
 | `el paquete no entra en el enlace que sigue` | the packet doesn’t fit in the next link |
+| `es para él` | it’s for this machine |
+| `recibe TTL 1, lo baja a 0 y lo descarta` | receives TTL 1, lowers it to 0 and discards it |
+| `ninguna fila incluye a …` | no row covers … |
+| `el paquete mide … y el enlace que sigue admite …` | the packet is … long and the next link allows … |
+| `no entra en … y no lleva DF: lo parte` | doesn’t fit in … and has no DF: it splits it |
+| `no manda avisos` | doesn’t send notices |
+| `no tiene ruta hacia …: el aviso no sale` | has no route to …: the notice doesn’t go out |
 
 **Choose an option** for part 4 and write it down. The other parts are the same for both:
 
@@ -38,7 +45,7 @@ The last command shows the four you’re going to use. `avisos.py` reads a netwo
 
 **If something fails, don’t go on to the next step.** Write down the command and the message.
 
-- If `python3` isn’t found, install Python from your system’s packages or from python.org.
+- If `python3` isn’t found, install Python from your system’s packages or from python.org. If you can’t use Python, do parts 1, 2, 3 (steps 1 to 3) and 5 by hand, and compare with the solution after writing all your predictions. The round is left pending, and so is part 4 if you have no virtual machine: write that down.
 - If `avisos.py` names a line of the file, that line is written wrong. Correct it or copy the original again.
 - If a page in part 1 doesn’t open, do what you can with readings 1 and 3 and write down what was left unchecked.
 - If `laboratorio.sh` stops while setting up, it deletes what it had set up and ends. Run `sudo bash laboratorio.sh borrar`, read the message and, if you can’t solve it, go on with the option without a virtual machine.
@@ -47,14 +54,14 @@ The last command shows the four you’re going to use. `avisos.py` reads a netwo
 
 1. In [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html), find “Destination Unreachable Message” and “Time Exceeded Message.” Make a table with codes 0, 1, 3 and 4 of type 3 and code 0 of type 11: what each one says and whether it’s sent by a router (the text says *gateway*) or by the destination machine.
 2. Where does the address the notice goes to come from? Which part of the original packet is copied, and what for?
-3. Look at the verb: **must** the router send the notice or **may** it? Compare with the start of §5.2.7.1 of [RFC 1812](https://www.rfc-editor.org/rfc/rfc1812.html), and find in its §4.3.2.7 two cases in which it’s forbidden. What does all that tell you about a silence?
+3. Look at the verb: **must** the router send the notice or **may** it? Compare with the start of §5.2.7.1 of [RFC 1812](https://www.rfc-editor.org/rfc/rfc1812.html) and with what its §5.3.1 says about an expired TTL, and find in its §4.3.2.7 two cases in which it’s forbidden. What does all that tell you about a silence?
 4. Open `avisos.py`. In the function `viaje`, in what order does the router look at the route, the TTL, the size and the neighbor? In `avisar`, in which cases does the machine that sent the packet not find out?
 
 **To pick up later:** save the table and the list of cases without a notice.
 
-## 2. The header sums (30 min)
+## 2. The header sums (25 min)
 
-The network is the one from the reading: 1500 on every link and 1400 between `r1` and `r2`. It goes from `recepcion` to `placas`. Everything sent is a `ping`.
+The network is the one from the reading: 1500 on every link and 1400 between `r1` and `r2`. It goes from `recepcion` to `placas`. Everything sent is a `ping`. For the IPv6 ones, assume that the source doesn’t split: it sends each packet whole.
 
 1. **By hand**, complete the table: how long the packet is, whether it arrives and, if not, who notices.
 
@@ -106,7 +113,9 @@ The network is the one from the reading: 1500 on every link and 1400 between `r1
 
 **To pick up later:** save your predictions and the round, with what you corrected. For another round, rename `trabajo`.
 
-## 4. The clinic at work (40 min)
+## 4. The clinic at work (45 min)
+
+The minutes don’t include installing packages.
 
 ### With a virtual machine
 
@@ -130,7 +139,7 @@ The network is the one from the reading: 1500 on every link and 1400 between `r1
    sudo ip netns exec rd5-recepcion ping -c 1 -W 5 -M do -s 1372 192.168.60.30
    ```
 
-   Repeat the 1373 one. Who says so the first time and who the second? Look at `sudo ip -n rd5-recepcion route get 192.168.60.30`. Then try 1373 with `-M dont`.
+   Repeat the 1373 one. Who says so the first time and who the second? Look at `sudo ip -n rd5-recepcion route get 192.168.60.30`. Then try 1373 with `-M dont` and look at the capture: who split it?
 5. **The black hole.** Run `sudo bash laboratorio.sh callar`: it adds a filter in `rd5-r1` that discards those notices. Delete what `recepcion` remembered with `sudo ip -n rd5-recepcion route flush cache`. Predict the ordinary `ping` and the 1373 one with DF, and check them. Give the notices back with `sudo bash laboratorio.sh hablar`.
 6. Run `sudo ip netns exec rd5-recepcion tracepath -n 192.168.60.30`. On which line does the MTU of 1400 appear? Compare the hops with `python3 avisos.py trazar redes/clinica.txt recepcion placas`.
 7. Stop the capture with Ctrl+C and run `sudo bash laboratorio.sh borrar`. Save `ip route` and `ip -br link` again in `despues.txt` and compare with `diff antes.txt despues.txt`. What do you expect?
@@ -145,7 +154,7 @@ The network is the one from the reading: 1500 on every link and 1400 between `r1
 6. Write three things a real capture could show and this program can’t.
 7. Read steps 3 to 6 of “With a virtual machine,” without running them, and write down which `ping` option corresponds to `datos=`, to `df=si` and to `ttl=`.
 
-**To pick up later:** save each prediction with its result, and whether it was observed or calculated.
+**To pick up later:** save each prediction with its result, and whether it was observed or calculated. Delete `antes.txt`, `despues.txt` and the copy of the network if you no longer need them. If you stopped `armar` with Ctrl+C, run `sudo bash laboratorio.sh borrar`.
 
 ## 5. The observatory’s report (35 min)
 
@@ -190,7 +199,7 @@ Hand in:
 
 - a verdict on each point: what the evidence supports and what it doesn’t;
 - the path of a photo in packets of 1500 with DF: which machine discards it, which notice it should send, to whom and with which number;
-- how many data bytes the largest `ping` that crosses carries, with the sum;
+- how many data bytes the largest `ping` with DF that crosses carries, with the sum;
 - one change that fixes it, where it goes, and the test you would do afterwards. Say which result you expect **before** using the camera again;
 - what would make you throw your explanation away;
 - what you can’t know from this data.

@@ -1,5 +1,5 @@
 ---
-original: f822aa20ac9e
+original: 5ac7ec697dfd
 ---
 # A reference solution
 
@@ -17,7 +17,7 @@ The `avisos.py` results were run. **The lab in part 4 has not been run on a virt
 
 The notice goes to the **source** address of the discarded packet. It copies its IP header and the first 64 bits of its data. With that, the receiver knows which packet and which program it’s about.
 
-RFC 792 says that the router **may** send a notice. RFC 1812, which is later, requires a router to be able to generate those notices. And §4.3.2.7 forbids them, among other cases, in answer to an error notice, to a packet addressed to broadcast or multicast, or to a fragment that isn’t the first. It also allows limiting how many are sent. **A silence can be correct:** it doesn’t prove that nothing was discarded.
+RFC 792 says that the router **may** send a notice. RFC 1812, which is later, requires a router to be able to generate the type 3 ones. For an expired TTL it goes further: its §5.3.1 says that the router **must** send the notice, unless the destination is multicast. It can still be missing, because of a filter or because it gets lost. And §4.3.2.7 forbids error notices, among other cases, in answer to an error notice, to a packet addressed to broadcast or multicast, or to a fragment that isn’t the first. It also allows limiting how many are sent. **A silence can be correct:** it doesn’t prove that nothing was discarded.
 
 In `viaje`, the order is route, TTL, size and neighbor. In `avisar`, the creator of the packet doesn’t find out if:
 
@@ -71,14 +71,14 @@ In the silent network, five of the six look the same. The cause of each is still
 **With a virtual machine**, what is expected according to the documentation:
 
 - **Step 3.** Notices from `192.168.50.1` (network), `10.5.0.2` (host), its own `192.168.50.20` (host) and `10.5.0.2` (TTL). The third shouldn’t show up in the capture as an incoming notice: its own system generates it. Without the `icmp` filter, you would see the ARP questions.
-- **Step 4.** With 1372 it gets a reply. With 1373, the first time the notice is from `192.168.50.1`, with MTU 1400. After that Linux remembers that MTU and the second attempt gives an error of its own, without going out. `ip route get` should show `mtu 1400`. With 1473, its own error with MTU 1500 or with the one it already remembers. With `-M dont` and 1373 it gets a reply, because `r1` can split it.
+- **Step 4.** With 1372 it gets a reply. With 1373, the first time the notice is from `192.168.50.1`, with MTU 1400. After that Linux remembers that MTU and the second attempt gives an error of its own, without going out. `ip route get` should show `mtu 1400`. With 1473, its own error with MTU 1500 or with the one it already remembers. With `-M dont` and 1373 it gets a reply. Since `recepcion` already remembers the MTU of 1400, it should split the packet itself: the capture would show two fragments going out. If you first delete what it remembers with `sudo ip -n rd5-recepcion route flush cache`, it goes out whole and `r1` splits it.
 - **Step 5.** The ordinary `ping` gets a reply and the 1373 one stays silent, every time: since the notice doesn’t arrive, there is nothing to remember.
 - **Step 6.** The MTU of 1400 appears as `pmtu 1400` when `r1` rejects a large probe.
 - **Step 7.** `diff` shouldn’t show anything.
 
 **Without a virtual machine:**
 
-- **Step 2.** With 1400 of data (1428) `r1` sends the notice, MTU 1400. With 1300 (1328) it gets through `r1` and `r2` sends the notice, MTU 1300. If `recepcion` starts at 1500, it needs **two** notices: it goes down to 1400 and then to 1300. The largest `ping` that crosses carries 1272.
+- **Step 2.** With 1400 of data (1428) `r1` sends the notice, MTU 1400. With 1300 (1328) it gets through `r1` and `r2` sends the notice, MTU 1300. If `recepcion` starts at 1500, it needs **two** notices: it goes down to 1400 and then to 1300. The largest `ping` with DF that crosses carries 1272.
 - **Step 3.** Nothing in both cases, for different reasons. In the first, `r2` wants to send a notice and has no route to `recepcion`. In the second, `placas` received the request and replied, and `r2` discarded the **reply**: the notice goes to `placas`. On Linux, besides, depending on the `rp_filter` setting, `r2` may discard the request as soon as it comes in, because it has no route to whoever sent it. From `recepcion` it looks the same.
 - **Step 4.** With `calla` and `filtra`, 56 gets a reply and 1400 gives nothing. Without `calla`, the large packet **still doesn’t arrive**, and now `r1`’s notice appears with MTU 1400. That is what `recepcion` needed in order to shrink. `filtra` doesn’t get in the way here because the notice is created by `r1`; it would hide the ones from `r2`.
 - **Step 5.** In the first, `placas` received a probe and answered. In the second, asterisks from hop 3: all you can say is that no notice came back. `mandar` shows that it replies to `ping`.
@@ -116,4 +116,4 @@ The first attacks the cause and works for any machine. The second fixes only the
 
 **What can’t be known from this data.** Where the notice is lost: that `r2` doesn’t send them also explains the asterisks, and it’s the simplest hypothesis, but a filter on `r3` would also hide the one for the dome. A capture on `r2`, at the interface `10.40.0.5`, tells them apart. Nor do we know why `r2` sends no notice, or whether the camera has another fault as well.
 
-> **Source:** the notices, from [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html) and §§4.3.2.7, 4.3.2.8 and 5.2.7.1 of [RFC 1812](https://www.rfc-editor.org/rfc/rfc1812.html). The `ping` options, from [ping(8)](https://man7.org/linux/man-pages/man8/ping.8.html), and the output of `tracepath`, from [tracepath(8)](https://man7.org/linux/man-pages/man8/tracepath.8.html). `rp_filter`, from the [Linux kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html). All of that is only linked. The rest is our own.
+> **Source:** the notices, from [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html) and §§4.3.2.7, 4.3.2.8, 5.2.7.1 and 5.3.1 of [RFC 1812](https://www.rfc-editor.org/rfc/rfc1812.html). The `ping` options, from [ping(8)](https://man7.org/linux/man-pages/man8/ping.8.html), and the output of `tracepath`, from [tracepath(8)](https://man7.org/linux/man-pages/man8/tracepath.8.html). `rp_filter`, from the [Linux kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html). That the source splits by the MTU it remembers, from the [Linux 6.12 code](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/ip_output.c). All of that is only linked. The rest is our own.

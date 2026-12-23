@@ -26,7 +26,7 @@
     },
     {
       "id": "rep-3",
-      "enunciado": "Caso ficticio. Un programa de una biblioteca pide abrir `turnos.txt`. En `strace` se lee `openat(AT_FDCWD, \"turnos.txt\", O_RDONLY) = -1 ENOENT`. ¿Quién decidió que ese pedido fallara?",
+      "enunciado": "Caso ficticio. Un programa de una biblioteca pública pide abrir `turnos.txt`. En `strace` se lee `openat(AT_FDCWD, \"turnos.txt\", O_RDONLY) = -1 ENOENT`. ¿Quién decidió que ese pedido fallara?",
       "tipo": "opcion",
       "opciones": [
         "El programa, que buscó el nombre en la carpeta antes de pedirle nada al sistema",

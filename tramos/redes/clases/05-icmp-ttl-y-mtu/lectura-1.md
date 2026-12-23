@@ -10,7 +10,7 @@ recepcion ---------- r1 ------------ r2 ---------- placas
                      10.5.0.1        .60.1
 ```
 
-`recepcion` manda todo lo que no es de su red a `r1`. `r1` tiene una fila para `192.168.60.0/24`, hacia `r2`, y ninguna ruta por defecto. `r2` tiene una fila para volver a `192.168.50.0/24`. Una idea de las tablas de rutas que hace falta: cada equipo elige solo el próximo salto, y la respuesta hace su propio viaje.
+`recepcion` manda todo lo que no es de su red a `r1`. `r1` tiene una fila para `192.168.60.0/24`, hacia `r2`, y ninguna ruta por defecto. `r2` tiene una fila para volver a `192.168.50.0/24`. Una idea de las tablas de rutas que hace falta: cada equipo elige solo el siguiente salto, y la respuesta hace su propio viaje.
 
 IP no promete que un paquete llegue. Cuando un equipo descarta uno, puede avisar con otro protocolo: **ICMP** (*Internet Control Message Protocol*). También es ICMP el `ping`, que manda un pedido (*echo request*) y espera una respuesta (*echo reply*).
 

@@ -1,5 +1,5 @@
 ---
-original: 25a3ca16e8e6
+original: cbb084f34826
 ---
 # What fits and what doesn’t
 
@@ -15,7 +15,7 @@ At the clinic, the link between `r1` and `r2` allows 1400. How many data bytes f
 | `ping`’s ICMP header | 8 |
 | Data: 1400 − 20 − 8 | 1372 |
 
-With 1372 of data the packet is exactly 1400 long and gets through. With 1373 it’s 1401 long and doesn’t. The number you give `ping -s` is the **data**: whoever types `-s 1400` sends 1428 bytes.
+With 1372 of data the packet is exactly 1400 long and gets through. With 1373 it’s 1401 long and doesn’t fit. The number you give `ping -s` is the **data**: whoever types `-s 1400` sends 1428 bytes.
 
 The limit of a path is that of its **narrowest** link. That `recepcion` and `placas` have 1500 on their interfaces says nothing about the middle. And an ordinary `ping`, with 56 bytes of data, is 84 long: it gets through any of these links and proves nothing about large ones.
 
@@ -31,7 +31,7 @@ In IPv4 it depends on a bit in the header, **DF** (Don’t Fragment):
 
 In IPv6 there is no DF because there is nothing to choose: **the router never splits**. Only the machine that created the packet can. Its header is also 40 bytes long, twice the IPv4 one. Less data fits in the same link.
 
-And if the packet doesn’t even fit in the first link? Then it doesn’t go out. With DF, `ping -s 1473` from an interface of 1500 gives an error from your own system. There was no router and no notice over the network.
+And if the packet doesn’t even fit in the first link? With DF, it doesn’t go out: `ping -M do -s 1473` from an interface of 1500 gives an error from your own system. There was no router and no notice over the network. Without DF, or in IPv6, the machine that creates it can split it itself.
 
 ## What the notice is for
 
@@ -39,7 +39,7 @@ The notice isn’t just a complaint: it brings a number. Whoever sent the packet
 
 Look at who it reaches: the one that sent the **large** packet. If `placas` sends an X-ray and `r2` discards it, the notice is for `placas`. `recepcion` only sees that the image never finishes arriving.
 
-On your own machine you can ask for that test with `ping -M do -s <data> <destination>`: `do` sets DF. On Linux, after the first notice the system remembers that MTU for that destination. The second attempt may fail without going out, with an error of its own instead of the router’s notice.
+On Linux you can ask for that test with `ping -M do -s <data> <destination>`: `do` sets DF. Other systems use a different option: check their manual. After the first notice, Linux remembers that MTU for that destination. The second attempt may fail without going out, with an error of its own instead of the router’s notice.
 
 ## To complete
 

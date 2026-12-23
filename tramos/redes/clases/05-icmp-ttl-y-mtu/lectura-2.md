@@ -12,7 +12,7 @@ En la clínica, el enlace entre `r1` y `r2` admite 1400. ¿Cuántos bytes de dat
 | Cabecera ICMP del `ping` | 8 |
 | Datos: 1400 − 20 − 8 | 1372 |
 
-Con 1372 de datos el paquete mide justo 1400 y pasa. Con 1373 mide 1401 y no. El número que se le da a `ping -s` es el de los **datos**: quien escribe `-s 1400` manda 1428 bytes.
+Con 1372 de datos el paquete mide justo 1400 y pasa. Con 1373 mide 1401 y no entra. El número que se le da a `ping -s` es el de los **datos**: quien escribe `-s 1400` manda 1428 bytes.
 
 El límite de un camino es el del enlace **más angosto**. Que `recepcion` y `placas` tengan 1500 en su interfaz no dice nada del medio. Y un `ping` común, con 56 bytes de datos, mide 84: pasa por cualquiera de estos enlaces y no prueba nada sobre los grandes.
 
@@ -28,7 +28,7 @@ En IPv4 depende de un bit de la cabecera, **DF** (*Don't Fragment*, «no partir�
 
 En IPv6 no hay DF porque no hay nada que elegir: **el router nunca parte**. Solo puede hacerlo quien creó el paquete. Además, su cabecera mide 40, el doble que la de IPv4. En el mismo enlace entran menos datos.
 
-¿Y si el paquete no entra ni en el primer enlace? Entonces no sale. Con DF, `ping -s 1473` desde una interfaz de 1500 da un error del propio sistema. No hubo ningún router ni ningún aviso por la red.
+¿Y si el paquete no entra ni en el primer enlace? Con DF, no sale: `ping -M do -s 1473` desde una interfaz de 1500 da un error del propio sistema. No hubo ningún router ni ningún aviso por la red. Sin DF, o en IPv6, lo puede partir el propio equipo que lo crea.
 
 ## Para qué sirve el aviso
 
@@ -36,7 +36,7 @@ El aviso no es solo una queja: trae un número. Quien mandó el paquete puede ac
 
 Fijate a quién le llega: al que mandó el paquete **grande**. Si `placas` manda una radiografía y `r2` la descarta, el aviso es para `placas`. `recepcion` solo ve que la imagen no termina de llegar.
 
-En tu máquina podés pedir esa prueba con `ping -M do -s <datos> <destino>`: `do` pone DF. En Linux, después del primer aviso el sistema recuerda ese MTU para ese destino. El segundo intento puede fallar sin salir, con un error propio en vez del aviso del router.
+En Linux podés pedir esa prueba con `ping -M do -s <datos> <destino>`: `do` pone DF. En otros sistemas la opción es distinta: mirá su manual. Después del primer aviso, Linux recuerda ese MTU para ese destino. El segundo intento puede fallar sin salir, con un error propio en vez del aviso del router.
 
 ## Para completar
 

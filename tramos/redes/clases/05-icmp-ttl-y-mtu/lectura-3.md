@@ -14,20 +14,20 @@ Un aviso que sí llega dice más, pero no es una prueba firmada: se puede falsif
 
 ## El agujero negro
 
-En la clínica, alguien le puso a `r1` un filtro que descarta todo ICMP «por seguridad». Mirá qué pasa cuando `recepcion` sube una radiografía:
+En la clínica, alguien le puso a `r1` un filtro que descarta los avisos de ICMP «por seguridad» y deja pasar el `ping`. Mirá qué pasa cuando `recepcion` sube una radiografía:
 
 1. El programa abre la conexión TCP. Son paquetes chicos: pasan.
 2. Manda los datos en paquetes de 1500, con DF. No entran en 1400: `r1` los descarta.
 3. `r1` tendría que avisar «MTU 1400». El filtro no deja salir el aviso.
 4. `recepcion` no se entera. Vuelve a mandar paquetes del mismo tamaño, y se vuelven a perder.
 
-La carga queda quieta, sin un error que diga por qué. A esto se le dice **agujero negro** (*black hole*). Es difícil de encontrar porque lo que se suele probar primero, un `ping` común o abrir la conexión, anda.
+La carga queda quieta, sin un error que diga por qué. A esto se le dice **agujero negro** (*black hole*). Es difícil de encontrar porque lo que se suele probar primero, un `ping` común o abrir la conexión, anda. Si el filtro descartara todo ICMP, el `ping` tampoco contestaría, pero la conexión se abriría igual y lo grande se perdería igual.
 
 Algunos sistemas pueden detectarlo y achicar sin que nadie les avise, pero no conviene contar con eso. Lo que corresponde es **no bloquear todo ICMP**: dejar pasar al menos los avisos de que un paquete no entra. En IPv6 el RFC 4890 da la lista de los que no se deben descartar, y *Packet Too Big* está ahí.
 
 ## Leer un traceroute
 
-`traceroute` usa el TTL a propósito. Manda sondeos con TTL 1, después 2, después 3. Cada router que los agota avisa, y así muestra su dirección. Manda tres por salto, y pone un asterisco por cada uno que no tuvo respuesta a tiempo.
+El `traceroute` de Linux usa el TTL a propósito. Manda sondeos con TTL 1, después 2, después 3. Cada router que los agota avisa, y así muestra su dirección. Manda tres por salto, y pone un asterisco por cada uno que no tuvo respuesta a tiempo.
 
 Esta salida **no es de `traceroute`**: la calculó `avisos.py`, el programa de la práctica, con `redes/clinica-placas-calla.txt`. Tiene la misma forma, sin los tiempos.
 
