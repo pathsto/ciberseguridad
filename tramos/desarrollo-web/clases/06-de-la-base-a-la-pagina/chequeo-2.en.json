@@ -1,14 +1,14 @@
 {
-  "original": "f8ccb363507b",
+  "original": "48ab7b7fe8d4",
   "preguntas": {
     "c2-1": {
-      "enunciado": "Fictional case. A market’s page lists the stalls with `SELECT id, nombre FROM puestos`. For a year they came out by number. One day someone adds an index, changes no data, and they come out by name. What has to be corrected?",
+      "enunciado": "Fictional case. A market’s page lists the stalls with `SELECT id, nombre FROM puestos`; the table has several more columns. For a year they came out by number. One day someone adds an index, changes no data, and they come out by name. What has to be corrected?",
       "opciones": [
         "The index: an index shouldn’t change what is seen",
         "The query: it never said in which order it wanted the rows",
         "The data: some `id` was stored wrongly"
       ],
-      "explicacion": "The query. Without `ORDER BY`, SQLite returns the rows however suits it, and reading the new index may be the shortest way. The index did its job: the rows are the same. A year of coming out by number is a habit, not a promise, and it’s no use as proof. It’s fixed by writing the order you want, for example `ORDER BY id`."
+      "explicacion": "The query. Without `ORDER BY`, SQLite returns the rows however suits it, and reading the new index may be shorter than reading the whole table. The index did its job: the rows are the same. A year of coming out by number is a habit, not a promise, and it’s no use as proof. It’s fixed by writing the order you want, for example `ORDER BY id`."
     },
     "c2-2": {
       "enunciado": "Fictional case. A periodicals library’s function does `fila = conexion().execute(\"SELECT id, titulo FROM revistas WHERE id = ?\", (numero,)).fetchone()` and ends with `return render_template(\"revista.html\", revista=fila)`. The template is `<h1>{{ revista.titulo }}</h1>`. `GET /revistas/900` arrives, and it isn’t there. What does whoever asked for it receive?",

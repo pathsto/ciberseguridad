@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "c2-1",
-      "enunciado": "Caso ficticio. La página de una feria lista los puestos con `SELECT id, nombre FROM puestos`. Durante un año salieron por número. Un día alguien agrega un índice, no cambia ningún dato, y salen por nombre. ¿Qué hay que corregir?",
+      "enunciado": "Caso ficticio. La página de una feria lista los puestos con `SELECT id, nombre FROM puestos`; la tabla tiene varias columnas más. Durante un año salieron por número. Un día alguien agrega un índice, no cambia ningún dato, y salen por nombre. ¿Qué hay que corregir?",
       "tipo": "opcion",
       "opciones": [
         "El índice: un índice no tendría que cambiar lo que se ve",
@@ -10,7 +10,7 @@
         "Los datos: algún `id` quedó mal guardado"
       ],
       "correcta": 1,
-      "explicacion": "La consulta. Sin `ORDER BY`, SQLite devuelve las filas como le convenga, y leer el índice nuevo puede ser lo más corto. El índice hizo lo suyo: las filas son las mismas. Un año de salir por número es una costumbre, no una promesa, y no sirve como prueba. Se arregla escribiendo el orden que se quiere, por ejemplo `ORDER BY id`."
+      "explicacion": "La consulta. Sin `ORDER BY`, SQLite devuelve las filas como le convenga, y leer el índice nuevo puede ser más corto que leer la tabla entera. El índice hizo lo suyo: las filas son las mismas. Un año de salir por número es una costumbre, no una promesa, y no sirve como prueba. Se arregla escribiendo el orden que se quiere, por ejemplo `ORDER BY id`."
     },
     {
       "id": "c2-2",

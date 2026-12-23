@@ -35,17 +35,24 @@ bash check.sh
 "$python" mantenimiento.py resolver solucion-practica.md
 bash check.sh
 
-echo '== los textos'
-"$python" mantenimiento.py lecturas
-"$python" mantenimiento.py afirmaciones
-"$python" mantenimiento.py caso
-"$python" mantenimiento.py preguntas
-echo '== versiones válidas e inválidas'
-"$python" mantenimiento.py variantes
-echo '== con navegador'
-"$python" mantenimiento.py navegador "$puerto"
-echo '== las salidas publicadas'
-"$python" mantenimiento.py salidas "$puerto"
+# Estas partes no dependen entre sí: corren a la vez y se informan todas, también si una falla.
+partes=(lecturas afirmaciones caso preguntas variantes)
+for parte in "${partes[@]}"; do
+    { "$python" -u mantenimiento.py "$parte" > "$tmp/$parte.txt" 2>&1; echo $? > "$tmp/$parte.sale"; } &
+done
+wait
+mal=()
+for parte in "${partes[@]}"; do
+    echo "== $parte"
+    cat "$tmp/$parte.txt"
+    [[ $(cat "$tmp/$parte.sale") == 0 ]] || mal+=("$parte")
+done
+# Estas dos usan el mismo puerto: van de a una.
+for parte in navegador salidas; do
+    echo "== $parte"
+    "$python" -u mantenimiento.py "$parte" "$puerto" || mal+=("$parte")
+done
+[[ ${#mal[@]} == 0 ]] || falla "partes con fallas: ${mal[*]}"
 
 echo '== en inglés'
 export TRABAJO=$tmp/en

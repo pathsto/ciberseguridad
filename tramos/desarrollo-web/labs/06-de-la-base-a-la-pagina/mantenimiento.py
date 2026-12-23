@@ -409,14 +409,14 @@ def afirmaciones():
         ruta = Path(tmp) / "a.db"
         con = sqlite3.connect(ruta)
         exigir(ruta.stat().st_size == 0, "connect crea el archivo, vacío, sin avisar")
-        con.execute("CREATE TABLE puestos (id INTEGER PRIMARY KEY, nombre TEXT)")
+        con.execute("CREATE TABLE puestos (id INTEGER PRIMARY KEY, nombre TEXT, rubro TEXT, telefono TEXT, nota TEXT)")
         con.executemany("INSERT INTO puestos (nombre) VALUES (?)", [("Zapallos",), ("Miel",), ("Ajo",)])
         antes = [f[0] for f in con.execute("SELECT id, nombre FROM puestos")]
         con.execute("CREATE INDEX por_nombre ON puestos (nombre)")
         ahora = [f[0] for f in con.execute("SELECT id, nombre FROM puestos")]
         exigir((antes, ahora) == ([1, 2, 3], [3, 2, 1]), "un índice cambia el orden de una consulta sin ORDER BY")
         con.execute("CREATE TABLE IF NOT EXISTS puestos (id INTEGER PRIMARY KEY, nombre TEXT, turno TEXT)")
-        exigir([f[1] for f in con.execute("PRAGMA table_info(puestos)")] == ["id", "nombre"], "IF NOT EXISTS no agrega la columna")
+        exigir("turno" not in [f[1] for f in con.execute("PRAGMA table_info(puestos)")], "IF NOT EXISTS no agrega la columna")
         con.commit()
         con.execute("INSERT INTO puestos (nombre) VALUES ('Sin confirmar')")
         con.close()
