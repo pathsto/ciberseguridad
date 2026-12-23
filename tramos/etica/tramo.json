@@ -38,6 +38,7 @@
     {
       "numero": 1,
       "titulo": "A quién afecta un sistema, aunque no lo use",
+      "carpeta": "01-a-quien-afecta",
       "practica": "Qué se aprende: encontrar a las personas a las que un sistema les cambia algo, también las que no lo usan ni lo eligieron. Leer en inglés el §C.1 del Informe Menlo y la definición de «Affected individuals/communities» en el apéndice A del AI RMF del NIST. Con la ficha de un caso ficticio, un agente que suspende las cuentas que parecen robadas en una mutual, anotar para cada persona o grupo qué le cambia, si pudo opinar, a quién puede reclamarle y qué línea de la ficha lo muestra. Lo que no está en la ficha se marca «lo supongo». Después usar una segunda ficha con un solo dato distinto: varias familias comparten una cuenta. Predecir qué filas cambian, corregir solo esas y comparar. Decidir por escrito dos casos de borde, quien ataca y quien todavía no es socio, y dar la razón de cada uno. Resultado: la tabla antes y después. Se comprueba fila por fila: cada una cita una línea o está marcada como supuesto, y dice algo concreto que cambia. No necesita otra clase del tramo."
     },
     {
@@ -53,16 +54,19 @@
     {
       "numero": 4,
       "titulo": "Consentir: saber qué se acepta y poder decir que no",
+      "carpeta": "04-consentir",
       "practica": "Qué se aprende: decidir si un «acepto» expresa una elección y qué hacer cuando no alcanza. Leer los artículos 5 a 7 de la Ley 25.326 de Argentina, el considerando 43 del Reglamento General de Protección de Datos europeo y, en inglés, el §C.2.1 del Informe Menlo. Revisar seis pedidos ficticios: uno claro y separado; uno con todo en una sola casilla; uno de una empresa a su personal; uno que usa datos viejos para un fin nuevo; uno donde una persona acepta por todo un grupo, y uno que pide permiso para algo que una ley obliga a hacer. Para cada uno contestar qué se informó, si se entiende, qué le pasa a quien dice que no y para qué fin vale. Reescribir dos. Separar lo que pide cada norma de lo que parece correcto: no coinciden en todos los casos. Comparar dos posturas: preguntar cada vez respeta más a la persona, o la cansa hasta que acepta sin leer. Resultado: la tabla con la frase del pedido, el dato de la ficha o lo que falta que decidió cada caso. Se comprueba arreglando solo eso: si el pedido pasa a valer, era lo único que fallaba; si sigue sin valer, hay otro motivo y se agrega. En los que valen, se cambia un dato para que dejen de valer. No es asesoramiento legal. No necesita otra clase del tramo."
     },
     {
       "numero": 5,
       "titulo": "El mismo dato en otro lugar: privacidad",
+      "carpeta": "05-el-mismo-dato",
       "practica": "Qué se aprende: juzgar si un dato circula donde corresponde y pedir menos datos sin perder lo que hacía falta. Leer en inglés «Parameters» en el artículo «Contextual integrity» de Wikipedia, el artículo 4 de la Ley 25.326 y la sección III de la nota de la AEPD sobre k-anonimidad. Primera parte: describir seis usos de datos de una clínica ficticia con cinco piezas (de quién es el dato, quién lo manda, quién lo recibe, qué dato es y con qué condición) y cambiar una por vez hasta que deje de parecer aceptable. Segunda parte: una planilla inventada de 24 filas, sin nombres, con año de nacimiento, barrio, turno (mañana o tarde) y diagnóstico. Contar a mano cuántas combinaciones de los tres primeros aparecen una sola vez; agrupar años o sacar una columna hasta que cada una se repita al menos tres veces, y anotar qué pregunta ya no se puede contestar. Encontrar un grupo donde todas las filas tienen el mismo diagnóstico y explicar por qué ahí la repetición no protege. Resultado: los usos con la pieza que decidió y la planilla antes y después, que se comprueba volviendo a contar. No se intenta reconocer a nadie real. No necesita otra clase del tramo."
     },
     {
       "numero": 6,
       "titulo": "Trato desigual: contar los errores por grupo",
+      "carpeta": "06-errores-por-grupo",
       "practica": "Qué se aprende: medir si un sistema se equivoca más con un grupo que con otro y decidir qué error importa más, antes de hablar de intenciones. Un detector ficticio de cuentas robadas revisó 200 cuentas, 100 de cada grupo. Armar a mano la tabla de aciertos y errores de cada uno y calcular tres proporciones: de las cuentas marcadas, cuántas eran robadas; de las robadas, cuántas se marcaron, y de las que estaban bien, cuántas se marcaron por error. Las dos primeras dan igual en los dos grupos y la tercera no. Probar una segunda regla, que iguala la tercera y desarma la primera. Decidir cuál conviene igualar según quién pierde el acceso y quién paga cada error, y nombrar una causa posible que no sea una intención. Aclarar que la muestra tiene muchas robadas para que las cuentas sean cortas: si lo fuera 1 de cada 100, las dos reglas marcarían sobre todo cuentas que están bien. Contrastar con un caso real, COMPAS: leer en inglés las tablas de ProPublica y la §1 del trabajo de Kleinberg y otros, que muestra por qué las dos partes podían tener cuentas correctas. Resultado: las tablas, la elección y qué grupo sale perjudicado. Las cuentas se comprueban con los totales; explica las proporciones que usa. No necesita otra clase del tramo."
     },
     {

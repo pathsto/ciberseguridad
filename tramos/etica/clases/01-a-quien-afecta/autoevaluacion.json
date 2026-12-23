@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La ficha de una línea de colectivos dice: «1. Quien espera avisa con la aplicación. 2. Un programa saltea las paradas donde nadie avisó. 3. El chofer recibe la lista de paradas al salir». La tabla tiene una fila para quien usa la aplicación y otra para el chofer. ¿Qué fila se puede agregar sin suponer nada?",
+      "opciones": [
+        "Quien espera y no tiene la aplicación",
+        "Quien programó la lista de las paradas",
+        "Quien vive frente a una parada salteada"
+      ],
+      "correcta": 0,
+      "explicacion": "Quien espera sin la aplicación. Sale de juntar las líneas 1 y 2: si nadie más avisó, el colectivo pasa de largo. Es alguien de «afuera»: querría viajar y no puede avisar. A quien programó y a quien vive enfrente quizás también les cambie algo, pero la ficha no muestra qué. Irían como supuestos."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La ficha de una escuela dice: «Antes de poner el programa que arma los grados, la dirección hizo una reunión abierta para las familias. Fueron 12 de 80». No dice nada más sobre la reunión. ¿Qué va en «¿Pudo opinar?» para las familias?",
+      "opciones": [
+        "Sí, y estuvieron de acuerdo: nadie se opuso",
+        "No: fueron tan pocas que la reunión no cuenta",
+        "Hubo una reunión. No dice qué se habló ahí"
+      ],
+      "correcta": 2,
+      "explicacion": "Hubo una reunión y no se sabe qué se habló. Quizás se preguntó y quizás solo se informó. La primera opción inventa un acuerdo. La segunda convierte la poca asistencia en un «no»: es un motivo para averiguar el horario y cómo se avisó, y la ficha no lo cuenta."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una heladería, un programa arma los turnos. La tabla dice: «Quien atiende: sabe su turno con diez días de anticipación», «La dueña: ya no arma los turnos a mano» y «Quien compra: espera menos, porque ahora encuentra a dos personas atendiendo». Cambia un dato: ahora el programa avisa el turno el día anterior. Una fila se corrige si dejó de ser cierta o quedó incompleta. ¿Cuáles corregís?",
+      "opciones": [
+        "La de quien atiende y la de la dueña",
+        "Solo la de quien atiende",
+        "Las tres, porque es el mismo programa"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo la de quien atiende: «diez días» dejó de ser cierto. La dueña sigue sin armar los turnos a mano, y quien compra sigue encontrando a dos personas. Quizás ahora haya más faltas y eso les cambie algo a las dos, pero es un supuesto y va aparte. Que todas las filas dependan del mismo programa no las hace depender del mismo dato."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una radio usa un programa que echa del chat a quien manda propaganda engañosa. En la tabla hay una fila para esa persona: «Ya no puede escribir en el chat». Un oyente protesta. ¿Qué contestás?",
+      "opciones": [
+        "Que la fila dice qué le cambia, no que haya que darle la razón",
+        "Que la fila sobra, porque la tabla es para quien sale perjudicado",
+        "Que la fila obliga a la radio a darle un lugar donde reclamar"
+      ],
+      "correcta": 0,
+      "explicacion": "La fila muestra un cambio concreto. Cuánto pesa se discute después. Dejar afuera a esa persona también se puede defender, pero no con esa razón: en la tabla también va gente que gana. Y que alguien figure no decide qué hay que darle: eso se discute aparte."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un edificio, un programa nuevo maneja el ascensor. Alguien dice: «A la vecina del primero no le afecta: usa siempre la escalera». Ella paga las expensas igual que todos, y el programa las aumentó. ¿Qué premisa usa sin decirla, y qué dato la rompe?",
+      "respuesta_modelo": "Que a alguien solo le cambia algo si usa el sistema. La rompe que ella pague más expensas: no usa el ascensor y le cambia lo que paga.",
+      "explicacion": "La premisa es «quien no lo usa no está afectado». Encontrarla es lo mismo que en la clase 2 de Pensamiento crítico: ¿qué tendría que ser cierto para que lo dicho alcance? Acá, además, un dato del caso muestra que es falsa."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. «1. Quienes alquilan piden los arreglos por mensaje. 2. Un agente decide cuáles se hacen primero. 3. El plomero recibe la lista a la mañana y no puede cambiar el orden. 4. En un departamento, una pérdida moja el techo del departamento de abajo, que es de otra inmobiliaria.» Escribí dos filas de personas que no le escriben al agente. Para cada una: qué le cambia, a quién puede reclamarle y las líneas.",
+      "respuesta_modelo": "Quien vive abajo: el techo se le sigue mojando hasta que el agente ponga ese arreglo en la lista (líneas 2 y 4); a quién reclamarle, la ficha no lo dice. El plomero: hace los arreglos en un orden que no puede cambiar (líneas 2 y 3); a quién reclamarle, la ficha no lo dice.",
+      "explicacion": "Las dos salen de preguntar «al lado» y «después». Si en el reclamo pusiste «a nadie», volvé a la ficha: no habla de reclamos. Si pusiste «a su inmobiliaria», es razonable, pero va como supuesto."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un instituto usa un agente que ordena los pedidos de beca. Una estudiante cumplía los requisitos y no se presentó, porque el aviso salió solo en una página que ella no conocía. ¿Va en la tabla de afectados por el agente? Decidí con una regla en una frase y decí qué hecho te haría cambiar.",
+      "respuesta_modelo": "No va: entra quien recibe algo de lo que decide el agente, y su pedido nunca llegó. Lo que le cambió fue el aviso. La pondría si el agente eligiera también a quién avisar. La respuesta contraria también se sostiene: entra quien se queda sin beca por cómo está armado todo el sistema, y el aviso es parte. La sacaría si el mismo aviso ya se usara antes de poner el agente.",
+      "explicacion": "Las dos posturas discuten hasta dónde llega «el sistema»: ¿es solo el agente, o también el aviso? Por eso la regla tiene que decirlo. La tuya sirve si permite decidir sobre otra persona y si el hecho que nombraste cambia de verdad el resultado."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "5a11da090975",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A form for renting canoes has this: `<label for=\"tel\">Phone</label> <input id=\"tel\" name=\"telefono\">` and, further down, `<label for=\"tel\">A relative’s phone</label> <input id=\"tel\" name=\"familiar\">`. What happens when you click the second label?",
+      "opciones": [
+        "The second field is activated, the one next to it",
+        "The first field is activated, the first one with that `id`",
+        "Nothing happens: the browser discards repeated `id` values"
+      ],
+      "explicacion": "The first one is activated. The label looks for an element with that `id` and keeps the first one it finds. The first option assumes that being close ties them together, and it does not: that is why you do not notice the mistake by looking. The second field is left without a label, even though it has a text next to it. The fix is another `id`, for example `tel-familiar`, and the same value in its `for`."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a form for donating books, the “Neighbourhood” field has its label tied to it, and clicking the label activates it. The server receives all the data except the neighbourhood, which the person did type. What do you look at first?",
+      "opciones": [
+        "Whether the field has a `name`",
+        "Whether the `for` matches the `id`",
+        "Whether the field has `required`"
+      ],
+      "explicacion": "Whether it has a `name`: the data travels under that name, and without it the browser does not send it. The `for` and the `id` are fine, because the label activates the field; they are for the page and not for sending. `required` would warn if it were empty, and it was not. The three names usually carry the same value, and that makes it easy to believe that one replaces another."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Someone testing a form with the keyboard goes through every field and, after the last one, the focus leaves the page. The “Sign me up” button can be seen and never received the focus. On their computer, `Tab` gets to the buttons on other pages. What is most likely?",
+      "opciones": [
+        "That the button is the same colour as the background",
+        "That the `<button>` is missing the `type` attribute",
+        "That it is a `<div>` painted as a button"
+      ],
+      "explicacion": "That it is a `<div>`. A `<button>` receives the focus on its own; a `<div>` does not, even if it looks the same. The detail about the other pages rules out a setting on the computer. Without `type`, a `<button>` inside a form sends it, and still gets the focus. Colour does not change where `Tab` gets to, and the case says that the button can be seen."
+    }
+  }
+}

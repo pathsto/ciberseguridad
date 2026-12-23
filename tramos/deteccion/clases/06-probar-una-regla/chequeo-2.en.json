@@ -1,0 +1,32 @@
+{
+  "original": "f82e536446a6",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A Sigma piece has a single group, `seleccion`, with `accion: borrar` (delete) and with `objeto` followed by a list of two values: `fotos` and `videos`. The condition is `seleccion`. Which of these events does it match? A: delete `fotos`. B: delete `audios`. C: copy `videos`.",
+      "opciones": [
+        "Only A",
+        "A and C",
+        "None: it asks for `fotos` and `videos` at once"
+      ],
+      "explicacion": "Only A. The fields in a group are joined with “and”: it has to be `borrar` and have one of those objects. The values in a list are joined with “or”: one is enough. C has an object from the list, but another action. The third option reads the list as if it were an “and” too."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A rule exists in Sigma and also in SQL. The SQL one passed eight tests, with the edge and an empty value. Another office turns the Sigma one into its own system’s language with a converter. What should be done there with the eight tests?",
+      "opciones": [
+        "Leave them: it’s the same rule and it already passed",
+        "Run only the ones that have to raise an alert",
+        "Run them all again"
+      ],
+      "explicacion": "Run them all. What passed the tests was the SQL query, not the idea. The converter writes another query, and there the edge, upper and lower case and what happens with an empty value can change. Running only the ones that raise an alert leaves unchecked whether the new system raises too many."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A correlation rule of type `temporal_ordered` joins `ingreso_fallido` (failed sign-in) with `ingreso_con_exito` (successful sign-in), with `group-by: equipo` (host) and `timespan: 10m`. In a classroom, `nora` fails on `pc-1` at 10:00. At 10:04, `ivo` signs in on `pc-1`. At 10:05, `nora` signs in on `pc-2`. What does the rule put together?",
+      "opciones": [
+        "The failure by `nora` with the sign-in by `nora`",
+        "The failure by `nora` with the sign-in by `ivo`",
+        "All three events, because they fit in the time limit"
+      ],
+      "explicacion": "The failure by `nora` with the sign-in by `ivo`: both are on `pc-1`, which is the only thing `group-by` looks at. The other sign-in, by `nora`, is on `pc-2`. The first option assumes the rule follows the person, which is what you have in mind. If that was what was wanted, it had to group by account. The data that joins is a decision, and it’s worth having a case that watches it."
+    }
+  }
+}

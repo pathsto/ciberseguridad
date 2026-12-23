@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un aeródromo, un detector de tormentas avisa en 9 de cada 10 tormentas, y también en 1 de cada 10 días sin tormenta. Allá hay tormenta 1 día de cada 100. Hoy avisó. ¿Qué es más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que haya tormenta, porque avisa en 9 de cada 10",
+        "Que no haya tormenta, aunque el aviso cuente",
+        "Las dos cosas por igual, porque se equivoca poco"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no haya. En 1.000 días hay 10 con tormenta, y avisa en 9. De los otros 990 avisa en 99. Son 108 avisos y 9 son ciertos: cerca de 8 de cada 100. El aviso cuenta, porque antes era 1 de cada 100. El error más común es dar vuelta el «9 de cada 10»: dice qué pasa cuando hay tormenta, no qué pasa cuando hay aviso. Es la tasa base de la clase 5 de Probabilidad."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una tabla `eventos` tiene 100 filas: 10 con `actor` igual a `'copias'`, 85 con otros nombres y 5 con `actor` en `NULL`. ¿Cuántas devuelve `SELECT * FROM eventos WHERE NOT actor = 'copias'`?",
+      "tipo": "opcion",
+      "opciones": [
+        "90: todas las que no dicen `'copias'`",
+        "85: las de actor vacío también quedan afuera",
+        "95: las diez de `'copias'` cuentan como una sola"
+      ],
+      "correcta": 1,
+      "explicacion": "85. Comparar algo con `NULL` no da verdadero ni falso: da desconocido, y `NOT` de desconocido sigue siendo desconocido. `WHERE` deja pasar solo lo verdadero, como viste en la clase 3 de Datos. La consulta no da error ni avisa que perdió cinco filas. Para conservarlas, en SQLite se escribe `actor IS NOT 'copias'`. Hoy importa porque una regla puede dejar de ver eventos sin que nadie lo note."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un cine quiere saber qué parte de su público compra pochoclo. Hay 900 personas repartidas en tres salas. ¿Con cuál de estas maneras de preguntarles a 60 se puede hablar de las 900?",
+      "tipo": "opcion",
+      "opciones": [
+        "Preguntar a las primeras 60 que salen de la sala más llena",
+        "Preguntar a 60 que estén en la fila del mostrador de comida",
+        "Sortear 60 números de entrada entre las 900 vendidas"
+      ],
+      "correcta": 2,
+      "explicacion": "Sortear entre todas las entradas: cada persona tiene la misma oportunidad de salir. En la fila del mostrador está quien va a comprar, así que el resultado queda corrido hacia arriba. La sala más llena puede tener una película infantil, con otro consumo. Las tres muestras son del mismo tamaño; lo que cambia es a quién dejan afuera, como en la clase 11 de Probabilidad."
+    }
+  ]
+}

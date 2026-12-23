@@ -1,0 +1,32 @@
+{
+  "original": "d71c6503d7e9",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A system raises an alert if an account fails five times in the same hour, and it counts from 8:00 to 8:59, from 9:00 to 9:59 and so on. An account fails three times at 8:58 and three times at 9:01. What does the system do?",
+      "opciones": [
+        "One alert: there are six failures in a few minutes",
+        "No alert: it’s left with three failures in each hour",
+        "Two alerts: there were failures in both hours"
+      ],
+      "explicacion": "No alert. Six failures in four minutes are split into two groups of three, and neither reaches five. The first option is what you’d want it to do. To see it you have to count the way the system does: first separate by hour, then count. The same burst, shifted by a few minutes, would raise an alert."
+    },
+    "c1-2": {
+      "enunciado": "With the nursery’s rule (three failures and then a successful sign-in, within five minutes, with the edge in), Dino fails at 11:02:00, 11:03:30 and 11:05:10, and gets in at 11:07:00. Is there an alert?",
+      "opciones": [
+        "Yes: the first failure is exactly five minutes away",
+        "No: the first failure was left out by one second",
+        "No: from the last failure to the sign-in it wasn’t five"
+      ],
+      "explicacion": "There is an alert. From 11:02:00 to 11:07:00 there are exactly 300 seconds, and it was decided that the edge is in. The second option would be true if the failure had been at 11:01:59. The third looks at the wrong failure: the time limit is measured to the oldest of the three that are needed. A case right on the edge shows whether the rule was written down or whether each person imagined it in their own way."
+    },
+    "c1-3": {
+      "enunciado": "With the same rule, Olga gets in at 15:01:00 and then fails at 15:02, 15:03 and 15:04. Olga doesn’t get in again. What does the rule answer?",
+      "opciones": [
+        "Alert: there are three failures and a success in four minutes",
+        "Alert at 15:04, when the third failure is reached",
+        "No alert: before that sign-in there’s no failure"
+      ],
+      "explicacion": "No alert. The rule stands at the 15:01:00 sign-in, looks back and finds nothing. The first option counts the ingredients and forgets the order: it’s the mistake made by whoever groups by hour. No alert doesn’t mean that three failures don’t matter. It means this rule asks about something else."
+    }
+  }
+}

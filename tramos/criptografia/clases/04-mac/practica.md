@@ -36,8 +36,8 @@ La **terminal** es una ventana donde escribís un comando, apretás Enter y leé
 5. Corré `python3 primer_mac.py`. ¿Coincide?
 6. Un código propio puede dar siempre lo mismo y estar mal. Por eso se compara con un resultado que publicó otro. Abrí el [§4.3 del RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html#section-4.3), el caso 2. Un RFC es un documento público con reglas para que los programas se entiendan entre sí.
 7. Agregá ese caso en `primer_mac.py`, abajo de la línea que lo dice. El RFC da la clave y el mensaje de dos maneras, en hexadecimal y como texto entre comillas: usá el texto, con la `b` adelante. El mensaje está partido en dos renglones, y el resultado de HMAC-SHA-256 también: unilos. Copiá la forma del caso 1, con sus paréntesis y comas.
-8. Corrélo. Tienen que coincidir los dos. Si uno no coincide, buscá la diferencia en lo que copiaste: un espacio cuenta.
-9. **La predicción.** Vas a cambiar `Hi There` por `Hi there`, una sola letra. ¿Cuántos dígitos del resultado esperás que cambien: uno, unos pocos o casi todos? Cambialo, corrélo y después dejalo como estaba.
+8. Correlo. Tienen que coincidir los dos. Si uno no coincide, buscá la diferencia en lo que copiaste: un espacio cuenta.
+9. **La predicción.** Vas a cambiar `Hi There` por `Hi there`, una sola letra. ¿Cuántos dígitos del resultado esperás que cambien: uno, unos pocos o casi todos? Cambialo, correlo y después dejalo como estaba.
 
 Sin Python: **salidas A**. Escribí el caso 2 en papel.
 

@@ -55,7 +55,7 @@ La **terminal** es una ventana donde escribís un comando, apretás Enter y leé
 
    Una excepción es la manera en que Python avisa que algo no salió. Si nadie la atiende, el programa se corta. Acá eso ayuda: quien se olvida de mirar el resultado no sigue de largo.
 6. **La predicción.** El programa comprueba tres veces e imprime si dos firmas de la misma orden son iguales. Escribí las cuatro respuestas.
-7. Corrélo con `python primera_firma.py` y compará.
+7. Correlo con `python primera_firma.py` y compará.
 8. En el renglón que prueba la orden de 90 minutos, reemplazá ese texto por `Abrir la Compuerta 3 durante 40 minutos`. Es igual a la orden firmada, salvo una mayúscula. Predecí y corré otra vez.
 
 Sin instalar: **salidas A**.

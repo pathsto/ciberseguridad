@@ -1,0 +1,17 @@
+== ronda 1, revisada 2026-12-23T21:37:57Z
+ALERTA  2026-12-23T21:37:55Z  10.15.3.10 -> 10.15.2.10:80  1001501  El agente pide los sueldos
+PRUEBA  taller: bien
+PRUEBA  agente: bien
+== ronda 2, revisada 2026-12-23T21:37:58Z
+FALLA   taller: la prueba no está en la captura
+FALLA   agente: la prueba no está en la captura
+== ronda 2, revisada 2026-12-23T21:37:58Z
+ALERTA  2026-12-23T21:37:55Z  10.15.3.10 -> 10.15.2.10:80  1001501  El agente pide los sueldos
+FALLA   taller: la prueba no está en la captura
+FALLA   agente: la prueba no está en la captura
+== ronda 3, revisada 2026-12-23T21:38:00Z
+PRUEBA  taller: bien
+FALLA   agente: la prueba no está en la captura
+== ronda 1, revisada 2026-12-23T21:38:00Z
+FALLA   taller: la prueba está en la captura, pero no hay alerta
+FALLA   agente: la prueba está en la captura, pero no hay alerta

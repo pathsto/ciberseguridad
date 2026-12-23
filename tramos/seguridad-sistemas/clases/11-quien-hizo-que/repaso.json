@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Esta es la traza completa de lo que un programa le pidió al sistema sobre `mareas.txt`:\n\n```text\nopenat(AT_FDCWD, \"mareas.txt\", O_WRONLY|O_APPEND) = 3\nclose(3) = 0\n```\n\n`O_WRONLY` abre para escribir y `O_APPEND`, para agregar al final. ¿Qué le pasó al contenido del archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambió: el 3 dice cuántos bytes se escribieron",
+        "Cambió: abrir para escribir ya modifica el archivo",
+        "Este programa no lo cambió: lo abrió y lo cerró"
+      ],
+      "correcta": 2,
+      "explicacion": "Este programa no lo cambió. Pidió permiso para escribir y lo consiguió, pero no hay ningún `write` entre abrir y cerrar. El 3 es el descriptor, el número con el que el programa nombra al archivo abierto, no una cantidad. Otra opción de `openat`, `O_TRUNC`, sí vacía el archivo al abrirlo, y acá no está. Guardá la diferencia entre abrir para escribir y escribir: hoy la vas a necesitar."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un taller de letreros de neón, Ofelia, Gael y Simón usan la misma cuenta, `taller`, con la misma contraseña. Un registro dice que `taller` borró un pedido a las 9:20. ¿Qué cambio conviene hacer primero para poder contestar quién fue la próxima vez?",
+      "tipo": "opcion",
+      "opciones": [
+        "Darle a cada persona su propia cuenta, con los permisos que necesita",
+        "Cambiar la contraseña de `taller` y volver a repartirla",
+        "Guardar el registro durante más tiempo"
+      ],
+      "correcta": 0,
+      "explicacion": "Una cuenta por persona. El registro anota cuentas, no personas: si tres comparten una, el dato que falta no se recupera después. Una contraseña nueva que conocen las mismas tres deja la pregunta igual. Guardar más tiempo conserva más renglones que dicen `taller`."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Irene abre una consola elevada en Windows, con el control de cuentas de usuario (UAC) en su modo clásico, y escribe `whoami`. En una máquina Linux, la misma persona escribe `sudo whoami`, sin más opciones. ¿Qué ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Su cuenta en las dos: elevar suma permisos y no cambia de cuenta",
+        "Su cuenta en Windows y `root` en Linux",
+        "La cuenta de administración en Windows y su cuenta en Linux"
+      ],
+      "correcta": 1,
+      "explicacion": "Su cuenta en Windows y `root` en Linux. En el modo clásico de UAC, el programa elevado sigue siendo de Irene: cambia el uso de los grupos de su token. `sudo` corre el comando con otra cuenta, root si no se elige otra. La primera opción lleva la regla de Windows a Linux. De ahí sale el problema de hoy: si lo que se ejecuta es de root, ¿dónde quedó Irene?"
+    }
+  ]
+}

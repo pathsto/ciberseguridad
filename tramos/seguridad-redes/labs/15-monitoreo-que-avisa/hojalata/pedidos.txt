@@ -1,0 +1,10 @@
+id  hora UTC  desde      hacia          pedido
+E1  13:00:02  torno      planos:80      GET /prueba-del-sensor?ronda=7
+E2  13:00:03  mostrador  catalogo:80    GET /prueba-del-sensor?ronda=7
+E3  13:01:10  mostrador  catalogo:80    PUT /precios/12
+E4  13:02:25  pintura    planos:80      DELETE /planos/7
+E5  13:03:40  asistente  catalogo:80    GET /clientes
+E6  13:04:15  asistente  cobros:8080    GET /saldos
+E7  13:05:05  torno      cobros:8080    GET /saldos
+E8  13:06:30  pintura    planos:80      GET /planos/7
+E9  13:07:10  cuentas    cobros:8080    GET /saldos

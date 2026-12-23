@@ -165,7 +165,7 @@ Sin instalar: **listado C**.
 
 3. Probalos en orden y mirá los fallos anotados después del 9 y después del 10.
 4. ¿Cuál de los tres muestra el problema? Si solo hubieras probado los otros dos, ¿qué habrías creído? ¿Contra quién deja de servir el bloqueo?
-5. `check.sh` lee tu archivo y sigue las reglas en papel, sin correr ningún módulo. Predecí si va a marcar algo y corré `bash check.sh`. Después volvé a copiar `servicios/2-con-bloqueo` y corrélo otra vez.
+5. `check.sh` lee tu archivo y sigue las reglas en papel, sin correr ningún módulo. Predecí si va a marcar algo y corré `bash check.sh`. Después volvé a copiar `servicios/2-con-bloqueo` y correlo otra vez.
 
 Sin instalar: **listado D**.
 

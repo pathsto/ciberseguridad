@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una pista de patinaje anota las entradas con hora local y sin zona. Su ficha dice `+0200`. Una línea dice `2026-03-09 00:20:00`. ¿Qué va en `hora`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`2026-03-09T02:20:00Z`",
+        "`2026-03-08T22:20:00Z`",
+        "`2026-03-09T00:20:00Z`"
+      ],
+      "correcta": 1,
+      "explicacion": "Las 22:20 del día anterior. `+0200` quiere decir que el reloj local va dos horas **adelante** de UTC, así que se restan. La primera opción suma, que es lo que correspondía con `-0300`: el signo de la zona dice cómo ir de UTC a la hora local, y acá vas al revés. La tercera solo le agrega la `Z`. Para revisarlo, sumale dos horas a tu respuesta: te tiene que dar la hora de la línea."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un invernadero registra la temperatura cada diez minutos: hora, equipo y valor. La ficha dice que esa fuente nunca informa un resultado, porque una medición no sale bien ni mal. ¿Qué va en `resultado`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`desconocido`, porque la línea no dice cómo salió",
+        "`éxito`, porque si hay un valor, la medición anduvo",
+        "NULL, porque esa fuente no tiene ese dato"
+      ],
+      "correcta": 2,
+      "explicacion": "NULL. `desconocido` se guarda cuando la línea trae una palabra que la ficha no explica: hay algo para averiguar. Acá no falta nada. Si pusieras `desconocido`, la lista de resultados por averiguar se llenaría de mediciones. `éxito` agrega una conclusión que la fuente no da. Elastic Common Schema pide lo mismo: si un resultado no tiene sentido para el evento, el campo no se completa."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un equipo escribe en `accesos.log`. Cada medianoche guarda ese archivo con otro nombre y empieza uno vacío que se vuelve a llamar `accesos.log`. Tu programa lee solo `accesos.log`, usa archivo y número de línea como `id` y saltea los `id` que ya tiene, sin mirar nada más. ¿Qué pasa el segundo día?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las líneas nuevas se pierden sin aviso: parecen ya cargadas",
+        "Las líneas nuevas entran, y las del primer día se borran",
+        "Las líneas nuevas entran con `repite`, porque comparten el `id`"
+      ],
+      "correcta": 0,
+      "explicacion": "Se pierden sin aviso. La línea 1 de hoy tiene el mismo `id` que la 1 de ayer, y el programa la saltea. Si hoy hay más líneas que ayer, entran solo las que pasan ese número. `repite` compara el contenido de la línea, no su `id`. Se arregla con un nombre que no se reutilice, por ejemplo con la fecha adentro. Comparar además con el original guardado permite que el programa lo note y se detenga."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una tabla normalizada hay 19 eventos: 10 con resultado `éxito`, 3 con `fallo`, 2 con `desconocido` y 4 señales, con NULL. ¿Cuántas filas trae `SELECT * FROM eventos WHERE resultado <> 'éxito'`?",
+      "tipo": "opcion",
+      "opciones": [
+        "9: todas las que no son `éxito`",
+        "5: las de `fallo` y las de `desconocido`",
+        "3: solo las de `fallo`"
+      ],
+      "correcta": 1,
+      "explicacion": "Cinco. Comparar NULL con cualquier valor no da ni verdadero ni falso, y `WHERE` deja solo lo verdadero: las señales no salen. Los `desconocido` sí, porque es un texto como otro. Acá conviene que las señales queden afuera, pero con otra consulta podría importarte: para incluirlas hace falta `OR resultado IS NULL`. La tercera opción olvida que `desconocido` es distinto de `éxito`."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Después de actualizar el sistema de una bodega, los rechazados pasan de 2 a 180 por día. Las líneas siguen siendo los eventos más los rechazados. Los 180 tienen el mismo motivo: «tiene 9 campos y van 8». ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada por ahora: la cuenta da, así que no se perdió ninguna línea",
+        "Quitar el control de cantidad, para que las líneas vuelvan a entrar",
+        "Ver qué campo se agregó, ajustar la ficha y cargar de nuevo"
+      ],
+      "correcta": 2,
+      "explicacion": "Mirar las líneas, ajustar la ficha o el lector y cargar de nuevo. Un motivo igual en 180 líneas señala un formato nuevo, no líneas cortadas. Las líneas no se perdieron, es cierto, pero ninguna consulta sobre `eventos` las ve. Sin el control, los nueve valores se repartirían en columnas pensadas para ocho: si el campo nuevo está en el medio, el resultado podría quedar en la columna de la dirección. Y las cuentas seguirían dando."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un teatro normaliza el registro de su boletería. La ficha dice: hora local, zona `-0500`; `vendida` es `éxito` y `anulada` es `fallo`. La tabla tiene estos eventos del 4 de junio: `caja.log:7`, venta de la butaca F12, `éxito`, llegada 18:02:11Z; `caja.log:8`, venta de la butaca F13, `desconocido`, a las 18:02:25Z; `caja.log:31`, venta de la butaca F12, `éxito`, `repite` = `caja.log:7`, llegada 23:40:00Z. En `rechazados` está `caja.log:9`: `2026-06-04T18:02:40Z|2026-06-04 13:02:38 caja-1 venta butaca=F14 resul`. Te preguntan: «¿Cuántas butacas se vendieron entre las 13:00 y las 13:05, hora del teatro?». Sabés que no hay otras líneas de esos minutos y que `caja.log:7` dice 13:02:10. Contestá con lo que se puede afirmar, lo que no y por qué. Decí qué mirarías primero en cada caso dudoso y qué cambiaría tu respuesta. Agregá una frase sobre qué habría pasado si el programa guardara como `éxito` todo lo que no dice `anulada`.",
+      "respuesta_modelo": "Se puede afirmar una: la F12, a las 18:02:10Z. La línea 31 no agrega otra butaca: es la misma butaca, con la misma hora, y llegó más de cinco horas después. Que sea un reenvío no está probado, pero para esta pregunta no cambia nada, porque se cuentan butacas y no líneas. La F13 no se sabe: la fuente usó una palabra que la ficha no explica. Miraría su `original` y averiguaría qué quiere decir esa palabra; si es una venta, son dos. La F14 tampoco se sabe: la línea se cortó antes del resultado, y `rechazados` muestra que el intento existió. Buscaría la línea entera en la computadora de la caja o en otra fuente, como los cobros. Respuesta: entre una y tres, con una comprobada. Con «todo lo que no dice anulada es éxito», la F13 figuraría como vendida, y nadie sabría que había algo para averiguar.",
+      "explicacion": "Hay tres errores frecuentes. Contestar «una» a secas, sin nombrar las dos dudosas. Contestar «dos», contando la línea 31 como otra venta. Y olvidar `rechazados`: quien consulta solo `eventos` no se entera de que existió la F14. Fijate también que la repetida pesa distinto según la pregunta. Para contar butacas da igual; para contar intentos de venta habría que decir «uno o dos»."
+    }
+  ]
+}

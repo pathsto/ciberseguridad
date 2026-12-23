@@ -1,0 +1,8 @@
+table inet sr15 {
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related accept
+		iifname "taller0" ip saddr 10.15.1.0/24 ip daddr 10.15.2.10 tcp dport { 80, 8080 } accept
+		iifname "agente0" ip saddr 10.15.3.0/24 ip daddr 10.15.2.10 tcp dport 80 accept
+	}
+}

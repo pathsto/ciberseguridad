@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "En la categoría General del concurso de fotos, ¿qué parte de las fotos propias se marcó por error?",
+      "opciones": [
+        "El 25 %",
+        "El 4 %",
+        "El 5 %"
+      ],
+      "correcta": 2,
+      "explicacion": "El 5 %. A 9 aciertos les corresponden 3 errores, y había 60 fotos propias: 3 de 60. El 25 % es 3 de 12, la parte de las marcadas que fue un error. El 4 % es 3 de 72: divide por todas las fotos. En Juvenil dio 20 %, cuatro veces más, con los mismos dos pedidos cumplidos."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un programa marca cuentas en dos grupos. En los dos, de las robadas marca el 90 %, y de las marcadas el 60 % son robadas. En el grupo Este son robadas 30 de cada 100 cuentas. En el Oeste, 10 de cada 100. ¿En cuál corre más riesgo quien tiene su cuenta bien?",
+      "opciones": [
+        "En el Este",
+        "En el Oeste",
+        "El riesgo es el mismo"
+      ],
+      "correcta": 0,
+      "explicacion": "En el Este. De cada 100 cuentas, encuentra 27 robadas y, con esa precisión, marca por error 18 de las 70 buenas: 26 %. En el Oeste encuentra 9 y marca por error 6 de las 90 buenas: 7 %. Parece razonable elegir el Oeste porque tiene más cuentas buenas para equivocarse, pero ahí también hay menos aciertos, y por eso menos errores. «El mismo» supone que igualar dos proporciones arrastra a la tercera, y con distinta tasa base no pasa."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un equipo dice: «Nuestro programa marca de más el triple en un grupo que en el otro. No se puede evitar: está demostrado que no se puede igualar todo». En los dos grupos, 20 de cada 100 casos son lo que se busca. ¿Qué le contestás?",
+      "opciones": [
+        "Es cierto: con cualquier programa que se equivoque pasa lo mismo",
+        "Esa razón no sirve acá: los dos grupos tienen la misma tasa base",
+        "Es cierto, salvo que el programa deje de recibir el grupo"
+      ],
+      "correcta": 1,
+      "explicacion": "Esa razón no sirve acá. El choque entre las tres proporciones aparece cuando la tasa base cambia de un grupo a otro, y acá es la misma. La diferencia puede ser difícil de corregir, pero no por ese motivo. La primera opción se olvida de esa condición. La tercera confía en sacar un dato: la diferencia puede llegar por otra señal."
+    }
+  ]
+}

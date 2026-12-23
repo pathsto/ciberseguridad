@@ -1,0 +1,32 @@
+{
+  "original": "ff87c9c780ef",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A context window allows 1,000 tokens, counting what is sent and what the model writes. On each turn the program sends the whole chat. The next request already carries 950 and the answer usually takes up 200. What will happen if nobody does anything?",
+      "opciones": [
+        "The window grows on its own, because it's all one chat",
+        "There won't be room for an answer of that length",
+        "Nothing: the 950 were already counted in the earlier turns"
+      ],
+      "explicacion": "There won't be room: 950 plus 200 is 1,150. As in How AI models work, the window is a fixed maximum and is counted on every call, with everything that is sent again. The most likely mistake is the third: what came before isn't “paid for”, because all of it travels again. Today you're going to decide what to leave out so that it fits."
+    },
+    "rep-2": {
+      "enunciado": "In Python, `dias = [\"lun\", \"mar\", \"mié\", \"jue\", \"vie\"]`, the weekdays in Spanish. What does `dias[2:]` give?",
+      "opciones": [
+        "`[\"mié\", \"jue\", \"vie\"]`: it skips the first two",
+        "`[\"mar\", \"mié\", \"jue\", \"vie\"]`: it starts at the second",
+        "`[\"lun\", \"mar\"]`: it keeps the first two"
+      ],
+      "explicacion": "It skips the first two and brings the rest. Positions start at 0, so number 2 is “mié”. If you think it starts at the second, you counted from 1. For the first two you write `dias[:2]`. Today you're going to use this form to take the messages that follow the ones already summarized."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A model is asked what time a neighborhood library opens. What it received has no opening hours, and it can't look them up. It answers: “It opens at 9”. How do you take that fact?",
+      "opciones": [
+        "As true, because a model says so when it doesn't know",
+        "As false, because it can't get right what it didn't receive",
+        "As unchecked: it has to be looked up somewhere else"
+      ],
+      "explicacion": "Unchecked. As in How AI models work, a model continues the text in a likely way and can write something false with confidence. That doesn't make it always false: 9 is a common time, and it may be right. The second mistake is subtler than the first: not having the fact removes the reason to believe it, but doesn't prove the opposite."
+    }
+  }
+}

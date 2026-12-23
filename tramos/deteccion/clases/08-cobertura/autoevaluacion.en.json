@@ -1,0 +1,55 @@
+{
+  "original": "b700a55b684f",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A mountain hotel shows a map with 20 ATT&CK techniques, all in green. Green means “it has at least one associated rule”. You’re going to decide what to spend next month on. What do you ask for first?",
+      "opciones": [
+        "The techniques in the catalogue that the map doesn’t have yet",
+        "For each green one, on which machines and in which ways a test raised an alert",
+        "How many rules each technique has, to reinforce the ones with only one"
+      ],
+      "explicacion": "Where and in which ways it raised an alert. Green only says that there’s a rule with that label; it may receive no data or never have been tested. Adding techniques enlarges a map when you don’t yet know what it shows. Counting rules repeats the problem: ten rules that read an empty log see the same as one. First you find out how much what’s already painted is worth."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Yesterday an aquarium corrected a rule that raised no alert when someone changed the temperature from `bombas`. Today it’s tested again on `bombas` and it raises an alert. The rule also runs on `filtros`, which sends its logs complete and where it was tested, with a good result, last month. Where does `filtros` stand in the table?",
+      "opciones": [
+        "`tested`, because the fix was checked today on `bombas`",
+        "`tested`, because the rule had already raised an alert on `filtros`",
+        "`untested rule`, until the test is repeated there"
+      ],
+      "explicacion": "`untested rule`. The test on `filtros` is for the previous rule, and today’s is for another machine. Correcting a rule can break something that worked, and the logs from two machines may not have the same shape. The other two options borrow half a test from each side. One practical consequence: when you change a rule, you also have to count the time it takes to test it again."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A log of tests has a `salio` (result) column, with “avisa” (alert), “no avisa” (no alert) or NULL if nobody wrote the result down. There are 30 tests: 18 “avisa”, 7 “no avisa” and 5 NULL. How many rows does `WHERE salio <> 'avisa'` return?",
+      "opciones": [
+        "7",
+        "12",
+        "5"
+      ],
+      "explicacion": "7. As in class 3 of Data and databases, comparing NULL with something gives neither true nor false, and `WHERE` keeps only what is true. The 5 with nothing written down vanish from the list and nobody looks at them again. To bring back all 12 you have to add `OR salio IS NULL`. In a coverage table, what isn’t known has to show up as a gap."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A museum has six hours left and is choosing between two jobs. A: test, on six computers, a rule about unlocked screens; if something happens there, the staff see it on the spot. B: write a rule for `donantes`, the only machine with donors’ bank details; today, if someone copies them, nobody finds out. A adds six `tested` rows and B, one. Which reason carries more weight?",
+      "opciones": [
+        "A: the same hours narrow six gaps instead of one",
+        "B: the harm is greater and there’s no other way to find out in time",
+        "A: testing what already exists is always better than writing something new"
+      ],
+      "explicacion": "B’s. The case gives the two facts that decide: what is lost and whether it would be noticed some other way. Counting rows treats an unlocked screen and bank details the same. “Always better” is a comfortable rule: testing what you have is often the best thing, but it depends on what it looks after. A isn’t forgotten: it’s accepted in writing, with a date."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A coverage table comes from a query that starts from the machines that sent some signal yesterday. `invernadero-4` is bought and nobody sets up the sending of its logs. How does it appear in the table?",
+      "opciones": [
+        "With all its rows as `no data`",
+        "With all its rows as `untested rule`",
+        "It doesn’t appear"
+      ],
+      "explicacion": "It doesn’t appear. If the query starts from what arrived, what never arrived has no row, and the table looks complete. `no data` is what would come out if it started from a list of the machines there are, and if someone had added the new one to that list. It’s the hardest gap to see, because nothing is in red. Every so often it’s worth comparing the list with purchases or with what is seen on the network."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A community radio station uses an agent that tidies its audio files. It has one rule, W1, which raises an alert if the agent deletes something. A report says: “W1 was tested on `estudio` and raised an alert. On `archivo` it raised no alerts in three months, so the agent doesn’t delete anything there. Coverage: 100%”. You know that the agent works on `estudio`, `archivo` and `edicion`; that W1 hasn’t changed since the test; that yesterday the logs from `estudio` and `archivo` arrived complete, and none from `edicion`; and that the agent can also lose an audio file by replacing it with another, something nobody tested. Rewrite the report and choose what you’d do first.",
+      "respuesta_modelo": "If the agent deletes a file, we know we’d find out on one of the three machines where it works: estudio, where W1 raised an alert in a test and there was complete data yesterday. On archivo there is data and a rule, but no test: three months without alerts may mean that it deleted nothing or that W1 doesn’t see it. Nothing arrived from edicion yesterday, so W1 can’t raise an alert there. Besides, W1 was tested with one of the two ways we know of losing an audio file; we don’t know about replacing it. First I’d get edicion to send its logs, because without that there can be neither alerts nor an investigation, and I’d test W1 on archivo, which takes little time. The replacement I leave in writing, with a date for testing it.",
+      "explicacion": "There are three mistakes together: counting the rule as coverage, reading silence as proof that nothing happened and forgetting one way. Check that your version names the three machines, one per state, and that it doesn’t say the agent deleted something: that isn’t known either. You may have chosen to start with something else, for example testing the replacement, if you said what harm it prevents and what is left accepted."
+    }
+  }
+}

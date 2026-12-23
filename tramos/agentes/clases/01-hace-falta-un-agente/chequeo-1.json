@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un museo de faros recibe pedidos de visita por un formulario con tres campos: día, turno y cantidad de personas. Hay que anotar al grupo si queda lugar. ¿Qué conviene probar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un modelo que lea cada pedido y diga si el grupo entra",
+        "Un programa que compare la cantidad con los lugares libres",
+        "Un agente que consulte la agenda y decida qué hacer"
+      ],
+      "correcta": 1,
+      "explicacion": "Un programa que compare dos números. Todo lo que decide ya viene en campos, así que se puede escribir de antemano. El error más probable es el tercero: hay que consultar la agenda, y eso parece trabajo de un agente. Pero siempre se consulta lo mismo y con la misma cuenta. El modelo podría contestar bien, y también podría equivocarse en una resta que un programa hace siempre igual."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El mismo museo suma un campo libre: «¿Algo que debamos saber?». Quiere marcar los grupos que necesitan evitar escaleras. La gente escribe «viene mi abuelo con bastón» o «vamos con el cochecito». En 60 comentarios viejos, ninguna palabra estaba en más de cuatro. Si la marca está mal, el guía la corrige. ¿Qué es lo más simple que alcanza?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una lista de palabras como «rampa» y «silla»",
+        "Un agente que busque al grupo en visitas anteriores",
+        "Una llamada a un modelo que lea el comentario"
+      ],
+      "correcta": 2,
+      "explicacion": "Una llamada. La respuesta está en el comentario, escrita de mil maneras, y con leerlo alcanza. Si falla, se corrige. El error más probable es el primero: la lista funciona con los comentarios que ya viste, y acá se vio que cada persona usa otras palabras. El agente suma búsquedas que no hacen falta: que ese grupo haya venido antes no dice si hoy viene alguien con bastón."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Alguien pregunta si puede casarse arriba del faro. El museo no tiene ninguna norma sobre eso y nadie lo pensó. Un modelo contesta: «Sí, con reserva de 30 días». ¿Qué hay que hacer con esa respuesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasarle la pregunta a quien puede decidirlo",
+        "Publicarla: es razonable y está bien escrita",
+        "Darle herramientas al modelo para que lo confirme"
+      ],
+      "correcta": 0,
+      "explicacion": "Pasarla a quien decide. Falta un dato que nadie tiene, porque nadie lo decidió: los 30 días salieron del modelo. El error más probable es el tercero, que suena prudente. Una herramienta sirve para encontrar algo que está en algún lado, y esto no está. Que la frase sea razonable no la vuelve una norma del museo."
+    }
+  ]
+}

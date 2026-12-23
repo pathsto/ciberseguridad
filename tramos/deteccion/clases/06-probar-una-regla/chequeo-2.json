@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una pieza de Sigma tiene un solo grupo, `seleccion`, con `accion: borrar` y con `objeto` seguido de una lista de dos valores: `fotos` y `videos`. La condición es `seleccion`. ¿Con cuáles de estos eventos coincide? A: borrar `fotos`. B: borrar `audios`. C: copiar `videos`.",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo con A",
+        "Con A y con C",
+        "Con ninguno: pide `fotos` y `videos` a la vez"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo con A. Los campos de un grupo se unen con «y»: tiene que ser `borrar` y tener uno de esos objetos. Los valores de una lista se unen con «o»: alcanza con uno. C tiene un objeto de la lista, pero otra acción. La tercera opción lee la lista como si también fuera un «y»."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una regla está en Sigma y también en SQL. La de SQL pasó ocho pruebas, con el borde y con un dato vacío. Otra oficina pasa la de Sigma a su sistema con un conversor. ¿Qué conviene hacer allá con las ocho pruebas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarlas: es la misma regla y ya pasó",
+        "Correr solo las que tienen que avisar",
+        "Correrlas todas de nuevo"
+      ],
+      "correcta": 2,
+      "explicacion": "Correrlas todas. Lo que pasó las pruebas fue la consulta en SQL, no la idea. El conversor escribe otra consulta, y ahí pueden cambiar el borde, las mayúsculas y lo que pasa con un dato vacío. Correr solo las que avisan deja sin mirar si el sistema nuevo avisa de más."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una regla de correlación de tipo `temporal_ordered` une `ingreso_fallido` con `ingreso_con_exito`, con `group-by: equipo` y `timespan: 10m`. En un aula, `nora` falla en `pc-1` a las 10:00. A las 10:04, `ivo` entra bien en `pc-1`. A las 10:05, `nora` entra bien en `pc-2`. ¿Qué junta la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "El fallo de `nora` con el ingreso de `nora`",
+        "El fallo de `nora` con el ingreso de `ivo`",
+        "Los tres eventos, porque entran en el plazo"
+      ],
+      "correcta": 1,
+      "explicacion": "El fallo de `nora` con el ingreso de `ivo`: los dos son en `pc-1`, que es lo único que mira `group-by`. El otro ingreso de `nora` es en `pc-2`. La primera opción supone que la regla sigue a la persona, que es lo que uno tiene en mente. Si eso se quería, había que agrupar por cuenta. El dato que une es una decisión, y conviene un caso que la vigile."
+    }
+  ]
+}

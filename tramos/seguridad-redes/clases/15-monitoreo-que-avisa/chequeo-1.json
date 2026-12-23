@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un programa mira la red y avisa si alguien pide una página prohibida. Hace un mes que no avisa nada. ¿Qué te dice más sobre si el aviso todavía llegaría?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ver que el programa sigue abierto y sin mensajes de error",
+        "Hacer un pedido inofensivo que tenga que avisar",
+        "Preguntarles a todos si alguien pidió la página"
+      ],
+      "correcta": 1,
+      "explicacion": "El pedido inofensivo: recorre el camino entero, de la red a la lista de avisos. Ver el programa abierto parece suficiente y es el error más probable. Puede estar abierto y mirar otra interfaz, o avisar en un archivo que nadie lee. Preguntar sirve para saber si hubo pedidos, no si el aviso llegaría."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un taller de piñatas, la prueba de las 11:00 no llegó a los avisos. Quien la mandó recibió un 200, y el registro del servidor la tiene. ¿Qué mirás ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "La regla: si no hubo aviso, es que no coincidió con el pedido",
+        "El filtro: puede haber cortado el pedido antes de tiempo",
+        "La captura: es el paso que sigue al último que anduvo"
+      ],
+      "correcta": 2,
+      "explicacion": "La captura. El servidor recibió el pedido, así que el filtro lo dejó pasar. El paso siguiente es el sensor. Ir directo a la regla saltea ese paso: si el pedido no está en la captura, la regla no tuvo nada que comparar y cambiarla no arregla nada."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En un taller de piñatas, un equipo pide a las 12:00 una página que tiene permitida y no recibe respuesta. La captura de la interfaz de su zona muestra el intento. El servidor atendió otros pedidos a esa hora y no tiene ese. ¿En qué paso se cortó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Filtro: el intento llegó al router y no al servidor",
+        "Regla: tuvo el intento en la captura y no dio alerta",
+        "Sensor: guardó un intento, pero sin la respuesta"
+      ],
+      "correcta": 0,
+      "explicacion": "En el filtro. La interfaz de la zona está antes del filtro, por eso la captura muestra algo que después no llegó. El servidor funcionaba, así que no era eso. La segunda opción es el error más probable: la regla busca una página, y un intento sin respuesta nunca llega a pedirla. El sensor guardó lo que hubo."
+    }
+  ]
+}

@@ -95,7 +95,7 @@
       "url": "https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion",
       "licencia": "CC-BY-4.0",
       "idioma": "es",
-      "por_que": "Clases 4, 5 y 10. Leído: los artículos 4 a 7, 10, 14 a 16 y 20. Dice qué hay que informar, cuándo no se pide consentimiento, para qué se puede usar un dato y qué se puede reclamar. El artículo 20 habla de decisiones judiciales y actos administrativos, no de cualquier empresa.",
+      "por_que": "Clases 4, 5 y 10. Leído: los artículos 2, 4 a 8, 10, 11, 14 a 16, 20 y 27. Dice qué hay que informar, cuándo no se pide consentimiento, para qué se puede usar un dato y qué se puede reclamar. El artículo 20 habla de decisiones judiciales y actos administrativos, no de cualquier empresa.",
       "tipo": "documento",
       "revisado": null
     },
@@ -106,7 +106,7 @@
       "url": "https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807",
       "licencia": "reutilización permitida con las condiciones del BOE",
       "idioma": "es",
-      "por_que": "Clases 4 y 10. Leído: el considerando 43 y el artículo 22, apartados 1 a 3. El primero explica por qué un sí puede no ser libre cuando una parte tiene mucho más poder; el segundo, qué se puede pedir ante una decisión solo automática. Rige en la Unión Europea.",
+      "por_que": "Clases 4 y 10. Leído: los considerandos 32, 42 y 43, el artículo 7 y el artículo 22, apartados 1 a 3. El considerando 43 explica por qué un sí puede no ser libre cuando una parte tiene mucho más poder; el artículo 22, qué se puede pedir ante una decisión solo automática. Rige en la Unión Europea.",
       "tipo": "documento",
       "revisado": null
     },
@@ -117,7 +117,29 @@
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
       "licencia": "reutilización permitida con las condiciones de EUR-Lex",
       "idioma": "en",
-      "por_que": "Clases 4 y 10. Leído: el considerando 43 y el artículo 22. Es la edición oficial en inglés de las mismas dos partes que se leen en español en el BOE.",
+      "por_que": "Clases 4 y 10. Leído: los considerandos 32, 42 y 43 y los artículos 7 y 22. Es la edición oficial en inglés de las mismas partes que se leen en español en el BOE.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cepd-consentimiento-es",
+      "titulo": "Directrices 5/2020 sobre el consentimiento en el sentido del Reglamento (UE) 2016/679",
+      "autor": "Comité Europeo de Protección de Datos",
+      "url": "https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_202005_consent_es.pdf",
+      "licencia": "reutilización permitida con las condiciones del Comité: citar la fuente y no cambiar el sentido",
+      "idioma": "es",
+      "por_que": "Clase 4. Leído: los apartados 21 a 23, 87, 88 y 122. Dice cuándo puede valer el permiso que da el personal de una empresa, por qué preguntar muchas veces hace que se deje de leer y por qué es desleal pedir un permiso cuando la razón para usar el dato es otra. Son directrices para aplicar el reglamento europeo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cepd-consentimiento-en",
+      "titulo": "Guidelines 05/2020 on consent under Regulation 2016/679",
+      "autor": "European Data Protection Board",
+      "url": "https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_202005_consent_en.pdf",
+      "licencia": "reutilización permitida con las condiciones del Comité: citar la fuente y no cambiar el sentido",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: los apartados 21 a 23, 87, 88 y 122. Es la edición en inglés de las mismas directrices.",
       "tipo": "documento",
       "revisado": null
     },
@@ -139,7 +161,7 @@
       "url": "https://www.aepd.es/guias/nota-tecnica-kanonimidad.pdf",
       "licencia": "licencia sin comprobar (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 5. Leído: las secciones I y II y el comienzo de la III. Explica cómo se cuenta cuántas personas comparten los mismos datos y qué columnas señalan a alguien aunque no esté su nombre. Solo enlace.",
+      "por_que": "Clase 5. Leído: la nota entera. La sección III explica cómo se cuenta cuántas personas comparten los mismos datos y qué columnas señalan a alguien aunque no esté su nombre; la V, qué no protege esa cuenta. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -394,6 +416,28 @@
       "idioma": "en",
       "por_que": "Clase 13. Leído: las tarjetas desde «Finder does not have the resources…» hasta «Vulnerability becomes public prior to vendor intended date», entre ellas «Vendor stops responding». Da opciones para cada traba, también cuando alguien ya aprovecha la falla. Solo enlace.",
       "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nist-sesgo",
+      "titulo": "Towards a Standard for Identifying and Managing Bias in Artificial Intelligence, NIST SP 1270",
+      "autor": "Reva Schwartz y otros · NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «Statistical and Computational» (página 9) y el comienzo del §3.2.1 (página 20). Explica que un sistema puede equivocarse siempre para el mismo lado sin que haya una intención, y qué pasa cuando se mide una cosa en lugar de otra. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "propublica-respuesta",
+      "titulo": "Technical Response to Northpointe",
+      "autor": "Jeff Larson y Julia Angwin · ProPublica",
+      "url": "https://www.propublica.org/article/technical-response-to-northpointe",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: las primeras críticas y sus respuestas. Cita las objeciones de la empresa que hizo COMPAS y las contesta. Lo escribe una de las partes. Solo enlace.",
+      "tipo": "articulo",
       "revisado": null
     }
   ]

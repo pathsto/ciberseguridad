@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Con la regla del vivero (tres fallos), antes de un ingreso correcto hay cinco filas de fallo dentro de la ventana: cuatro con `repite` vacío y una con `repite`. Ninguna empata con el ingreso. ¿Cómo queda el caso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dudoso, porque hay una línea repetida",
+        "Dudoso, porque no se sabe si fueron cuatro o cinco",
+        "Avisa, porque hay cuatro fallos seguros"
+      ],
+      "correcta": 2,
+      "explicacion": "Avisa. Con las cuatro seguras ya se pasa de tres, y la repetida no cambia nada. Es cierto que no se sabe si fueron cuatro o cinco, pero la regla no pregunta eso. El error es marcar como dudoso todo lo que tenga una línea repetida. La duda importa cuando el resultado depende de ella."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. A las 10:05 corrés una regla y no avisa. A las 10:50 llega una línea atrasada, de las 9:58, y ahora sí avisa. ¿Qué corresponde anotar sobre las 10:05?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con lo que había llegado a las 10:05, no avisaba",
+        "A las 10:05 no había pasado nada para avisar",
+        "A las 10:05 la regla tenía un error, que ya se corrigió"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo que se sabía a las 10:05. El hecho es de las 9:58, así que ya había pasado: faltaba la línea. Y la regla es la misma, no se corrigió nada. Escribir la hora a la que se miró evita dos discusiones después: por qué nadie actuó antes y si la regla funciona."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una regla pide cinco fallos y un ingreso correcto en diez minutos. Alguien prueba una clave cada cuatro minutos y acierta en la sexta. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Avisa: hay cinco fallos seguidos y después uno correcto",
+        "No avisa: en su ventana entran solo dos de los cinco fallos",
+        "Queda dudoso: los fallos están muy separados entre sí"
+      ],
+      "correcta": 1,
+      "explicacion": "No avisa. Si acierta en el minuto 20, falló en los minutos 0, 4, 8, 12 y 16. La ventana va del 10 al 20 y adentro quedan el 12 y el 16. Dudoso es para cuando el registro no alcanza, y acá está todo claro: el caso no cumple el plazo. Eso es lo que esta regla no ve, y hay que dejarlo escrito al lado de ella."
+    }
+  ]
+}

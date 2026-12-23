@@ -1,0 +1,32 @@
+{
+  "original": "fdd27cf5dc1c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A server sends every record to another machine at the time. At 15:00 someone gets full root on the server. That permission is no use for getting into the other machine. What is the copy worth?",
+      "opciones": [
+        "All of it holds, before and after: whoever acted can’t get into the other machine",
+        "None of it holds: with root they could also change what had already been sent",
+        "What came before 15:00 is safe; what came after may be missing or made up"
+      ],
+      "explicacion": "What had already arrived is safe. From 15:00 on, what leaves the server is decided by whoever has root: they can stop the sending or send false messages, and the copy stores them just the same. The first option confuses protecting what was received with it being true. The second forgets that the other machine is out of their reach."
+    },
+    "c3-2": {
+      "enunciado": "Go back to the contracts case. The search by key brings nothing from yesterday and the rule was added today at 9. What can be stated about yesterday?",
+      "opciones": [
+        "That nobody opened the contracts",
+        "That this search can’t answer for yesterday",
+        "That someone deleted the events"
+      ],
+      "explicacion": "That this search can’t answer for yesterday: there was no rule to record. The first option takes silence as proof. The third invents a cause when there’s a simpler one in plain sight. Other sources that help: the last modification of the files, and yesterday’s `sudo` and sign-ins in the journal. None of them shows on its own who read them."
+    },
+    "c3-3": {
+      "enunciado": "An event says `syscall=openat success=yes auid=lara uid=root comm=nano key=precios`. What is the strongest sentence that event supports on its own?",
+      "opciones": [
+        "From a session of the account `lara`, `nano` opened a watched file as root",
+        "Lara, with root permission borrowed, changed the prices in the file with `nano`",
+        "Someone who got root changed the prices and passed it off as a change by Lara"
+      ],
+      "explicacion": "The first. It names the account and not the person, and it says open and not change. The second is the one that comes naturally, and it adds two things the event doesn’t bring: that it was Lara and that the content changed. The third adds a deception. To go further you need other sources: the file’s earlier version and its last modification."
+    }
+  }
+}

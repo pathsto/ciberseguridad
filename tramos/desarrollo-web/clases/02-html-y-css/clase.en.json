@@ -1,0 +1,128 @@
+{
+  "original": "727c33432432",
+  "titulo": "HTML says what each thing is; CSS, how it looks",
+  "objetivos": [
+    "Write a list and a form choosing each element for what it is, so that they make sense without a style sheet.",
+    "Tie each label to its field and check it by clicking the label.",
+    "Go through a page with the keyboard and show that you get to everything and can see where the focus is.",
+    "Change the look with a style sheet without changing the meaning, and check that it fits in 320 pixels.",
+    "Write the function that finds fields without a label and show a mistake that this program does not see."
+  ],
+  "saber_antes": [
+    "Write and test a short function in Python with lists, dictionaries, `for` and `if`, as in the stage Problem solving and programming.",
+    "Open a terminal, move between folders and run a program. You do not need to have written HTML or CSS: they are explained from the start."
+  ],
+  "entender": [
+    "Why two pages that look the same may not work equally well for everyone.",
+    "What a program that checks a page can find, and what is found only by using it."
+  ],
+  "construir": {
+    "que": "Two pages of a repairs application, the list and the form, with a short style sheet, and a Python program that finds fields without a label.",
+    "comprobar": "Use the pages without the style sheet, with the keyboard alone, clicking each label and at 320 pixels wide. The case that exposes incomplete testing is swapping two labels on purpose: the program still says that none is missing, and clicking the first one activates a different field. If you only ran the program, you did not find out."
+  },
+  "bibliografia": {
+    "mdn-estructura-es": {
+      "para_que": "In Spanish. “HTML para estructurar el contenido”: which element names each part of a page. It is read in part 1 of the practice."
+    },
+    "mdn-estructura-en": {
+      "para_que": "The same page, in English: “HTML for structuring content”."
+    },
+    "mdn-adaptable-es": {
+      "para_que": "In Spanish. “Consultas de medios” and “La etiqueta meta viewport”: how the same page fits on a narrow screen. It is read in part 1."
+    },
+    "mdn-adaptable-en": {
+      "para_que": "The same page, in English: “Media Queries” and “The viewport meta tag”."
+    },
+    "mdn-encabezados-es": {
+      "para_que": "In Spanish. Why a single `h1` is best, and why not to skip levels to make the letters smaller."
+    },
+    "mdn-encabezados-en": {
+      "para_que": "The same page, in English."
+    },
+    "mdn-accesibilidad-es": {
+      "para_que": "In Spanish. What a screen reader does with headings and with the headers of a table."
+    },
+    "mdn-accesibilidad-en": {
+      "para_que": "The same page, in English."
+    },
+    "mdn-label-en": {
+      "para_que": "In English. “Usage notes”: what you gain by tying a label to its field and the two ways of doing it."
+    },
+    "mdn-label-es": {
+      "para_que": "In Spanish, shorter and older: it has the attributes and an example of each form, not the advantages."
+    },
+    "mdn-formulario-es": {
+      "para_que": "In Spanish. A whole form, and what `name`, `method` and `action` are for."
+    },
+    "mdn-formulario-en": {
+      "para_que": "The same page, in English."
+    },
+    "mdn-teclado-es": {
+      "para_que": "In Spanish. Which elements receive the focus and in what order."
+    },
+    "mdn-teclado-en": {
+      "para_que": "The same page, in English and more up to date."
+    },
+    "mdn-focus-visible-en": {
+      "para_que": "In English. Why removing the focus marker leaves out whoever uses the keyboard."
+    },
+    "mdn-overflow-wrap-en": {
+      "para_que": "In English. What `anywhere` changes when a word does not fit on its line."
+    },
+    "w3c-reflow": {
+      "para_que": "In English. Where the 320 pixels come from, and which exception data tables have."
+    },
+    "w3c-color": {
+      "para_que": "In English. Why colour cannot be the only sign."
+    },
+    "python-html-parser": {
+      "para_que": "In English. The module `revisar.py` is written with."
+    },
+    "apple-atajos-safari": {
+      "para_que": "In English, with editions in other languages. Why `Tab` may skip links or buttons on a Mac."
+    },
+    "mdn-herramientas-accesibilidad-en": {
+      "para_que": "In English. How to turn off styles from each browser’s menu and how to start testing with a screen reader."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The page that looks perfect (8 min)",
+      "texto": "Fictional case. A neighbourhood club has a page with notices and a form for signing up for classes. The person who made it looks at it on their computer and it looks perfect: large titles, a green button, the urgent notices in red. Three complaints come in. One person uses a program that reads the page aloud to them. Another’s mouse broke. The third gets in from a small phone. What could be going wrong for each of them, if the page looks fine? Second part: the person who made it wants a program that checks the page by itself, without anyone looking at it. Which things could that program find, and which could it not? Answer without looking anything up and explain why. Also write down what you would do to check each answer. Keep it: you will go over it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "What each thing is (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What it is and what it looks like (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "A field has a name and the keyboard gets there (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which field is activated (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "The look, and what a program does not see (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What each test says (6 min)"
+    },
+    "practica": {
+      "titulo": "The two repair pages (180 min)"
+    },
+    "error": {
+      "titulo": "The notes for the next page (16 min)",
+      "pista": "For each note, ask yourself what was really checked and on which device. Then see whether the sentence says anything more than that."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}
