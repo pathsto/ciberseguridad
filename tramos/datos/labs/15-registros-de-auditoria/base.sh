@@ -49,11 +49,11 @@ orden() { conectar "$1" "$2" -q -v ON_ERROR_STOP=1 -c "$3" > /dev/null; }
 
 armar() {
     [[ "$(id -u)" != 0 ]] || fallar 'Corré esto con tu usuario, sin sudo.'
-    [[ ! -e trabajo ]] || fallar 'Ya existe trabajo/. Para empezar de nuevo: bash base.sh apagar, y mové esa carpeta.'
+    [[ ! -e trabajo || (-d trabajo && -z "$(ls -A trabajo)") ]] || fallar 'Ya existe trabajo/. Para empezar de nuevo: bash base.sh apagar, y mové esa carpeta.'
     command -v psql > /dev/null || fallar 'No encontré psql. En Debian: sudo apt install postgresql'
     local bin
     bin=$(programas)
-    mkdir trabajo
+    mkdir -p trabajo
     "$bin/initdb" -D trabajo/datos -U postgres -A trust -E UTF8 --locale=C.UTF-8 --no-sync > trabajo/initdb.log 2>&1 \
         || { cat trabajo/initdb.log >&2; fallar 'No se pudo crear la base.'; }
     encender
