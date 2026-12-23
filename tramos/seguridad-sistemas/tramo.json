@@ -62,6 +62,7 @@
     {
       "numero": 5,
       "titulo": "Un permiso prestado: sudo y setuid",
+      "carpeta": "05-un-permiso-prestado",
       "practica": "Qué se aprende: dar permiso para una tarea y no para todo, y reconocer cuándo una regla chica entrega más de lo que dice. Leer en la guía ANSSI-BP-028, en inglés, las recomendaciones R39 a R44 y R56. Para una tarea ficticia, reiniciar un servicio y corregir un archivo suyo, escribir una regla de sudo con el comando y los argumentos exactos y revisarla con visudo -cf antes de instalarla. Predecir y probar los dos lados: lo que la persona tiene que poder y lo que no. Revisar en papel cuatro reglas ya escritas (un comodín, una negación, un editor y un archivo que la persona puede cambiar) y corregirlas, sin probarlas en ningún equipo. Listar los programas setuid de la máquina y justificar cada uno con el paquete que lo instaló. Resultado: la regla, sudo -l y las pruebas de los dos lados. No necesita otra clase del tramo."
     },
     {

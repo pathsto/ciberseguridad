@@ -1,0 +1,32 @@
+{
+  "original": "6fdbf72b6cf6",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. On a radio station's machine, `/usr/local/bin/emitir` has the permissions `-rwsr-xr-x` and belongs to root. Nobody wrote any sudo rule for it. Who can run it, and with which account does it run?",
+      "opciones": [
+        "Anyone, and it runs as root",
+        "Anyone, and it runs with the account of whoever calls it",
+        "Only people in the `sudo` group, and it runs as root"
+      ],
+      "explicacion": "Anyone, and as root. The final `x` lets every account run it, and the `s` in the owner's place makes it run with the owner's account. The second option would be correct without the `s`. The third mixes the two routes: sudo has its rules and a setuid program doesn't look them up. The only thing that stops what shouldn't happen is whatever the program itself checks."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. When reviewing a machine's setuid programs, `dpkg -S` answers that no package brings `/usr/local/bin/respaldar`. What do you do first?",
+      "opciones": [
+        "Delete it: if it doesn't come from a package, it's malicious",
+        "Leave it: `/usr/local` is for what the administrator installs",
+        "Find out who put it there and what for, and take the `s` off in the meantime"
+      ],
+      "explicacion": "Find out, without leaving the permission on in the meantime. Not coming from a package says someone put it there by hand, and not with what intention. It may be something a person on the team made without thinking of the risk. Deleting it loses the evidence and may cut off a task. The second option is right about what that folder is for, but that doesn't justify it running as root. Taking the `s` off is undone with one command, if needed. Before that, it's worth noting down how it was."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A machine has a setuid program that comes from an official package. Nobody uses that feature there, and the `s` is taken off with `chmod u-s`. When does it have to be looked at again?",
+      "opciones": [
+        "Never: the permission stays off until someone puts it back",
+        "After updating, because the package can put it back",
+        "Every time someone logs in to the machine"
+      ],
+      "explicacion": "After updating. ANSSI warns about it: an update can bring the permission back or bring new programs that have it. The first option forgets that the package carries its own permissions. The third has nothing to do with what changes the file: logging in to a machine doesn't modify its programs. That's why the list is saved, and compared with another one later on."
+    }
+  }
+}

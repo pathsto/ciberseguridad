@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "A una persona le dan permiso para correr con privilegios de root cualquier programa, menos uno que está prohibido por su ruta. ¿Qué queda realmente prohibido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ese programa, esté donde esté y se llame como se llame",
+        "Casi nada: puede llegar a lo mismo por otro camino",
+        "Ese programa y los que se le parecen"
+      ],
+      "correcta": 1,
+      "explicacion": "Casi nada. La prohibición nombra una ruta. El mismo programa copiado con otro nombre ya no coincide, y muchos otros permiten hacer lo mismo. Con todo lo demás permitido, siempre queda un camino. La primera opción es lo que quería quien la escribió, pero sudo compara rutas y no intenciones. Una lista de lo prohibido nunca está completa. Una lista corta de lo permitido sí se puede revisar entera."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Mora tiene una regla exacta: reiniciar el servicio de la cartelera. Con su cuenta prueba parar otro servicio, y funciona. La regla está bien escrita. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "`visudo -c`, para encontrar el error de la regla",
+        "El registro del servicio que se paró",
+        "`sudo -l -U mora`, para ver qué otras reglas le tocan"
+      ],
+      "correcta": 2,
+      "explicacion": "`sudo -l -U mora`. Las reglas se suman: si Mora está en el grupo `sudo`, por ejemplo, otra regla le da todo y la exacta no la achica. La primera opción revisa cómo está escrito el archivo, y ya se sabe que está bien. El registro del servicio diría que se paró, algo que ya viste, pero no qué permiso lo dejó."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Con `sudoedit /etc/cartelera.conf`, permitido por una regla, Mora abre el archivo en su editor. Desde ahí intenta abrir `/etc/shadow`, que solo leen root y el grupo `shadow`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No puede: el editor corre con la cuenta de Mora",
+        "Lo abre: la regla la autorizó a usar el editor como root",
+        "Lo abre, pero no lo puede guardar"
+      ],
+      "correcta": 0,
+      "explicacion": "No puede. `sudoedit` hace una copia temporal a nombre de Mora y abre el editor con la cuenta de Mora. root interviene antes, para copiar, y después, para escribir el resultado. La segunda opción describe lo que pasaría con `sudo nano /etc/cartelera.conf`: ahí el editor entero corre como root. Esa diferencia es el motivo por el que existe `sudoedit`."
+    }
+  ]
+}
