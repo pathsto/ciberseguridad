@@ -13,7 +13,7 @@ Decidí si cada una es correcta. Para cada una que marques como equivocada, escr
 > 5. En la base está el SHA-256 del token, y no un hash lento como el de las claves. Alcanza porque el token son 32 bytes al azar: no está en ninguna lista y no se puede recorrer entero.
 > 6. El enlace vence a los 30 minutos. La prueba adelanta el reloj simulado 31 y comprueba que la clave no cambió, así que no hace falta esperar media hora para correrla.
 > 7. Como el enlace vence a los 30 minutos, no hace falta gastarlo cuando se usa.
-> 8. Pedimos un enlace con otra dirección en la cabecera `Host`, y el mensaje salió con la de la configuración. Con eso queda probado que esa cabecera no decide adónde lleva el enlace.
+> 8. Pedimos un enlace con otra dirección en la cabecera `Host`, y el mensaje salió con la de la configuración. En esa prueba, la cabecera no decidió adónde lleva el enlace.
 > 9. Al pedir un enlace, la página dice lo mismo para `ana` y para un nombre inventado. Eso muestra que para el inventado no se escribió ningún mensaje.
 
 Con estas notas, otra persona va a sumar el segundo factor y a mandar los mensajes por correo.

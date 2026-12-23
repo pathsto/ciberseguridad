@@ -1,5 +1,5 @@
 ---
-original: 000000000000
+original: 4d181d13894f
 ---
 # The notes on the two doors
 
@@ -16,7 +16,7 @@ Decide whether each one is correct. For each one you mark as wrong, write **the 
 > 5. The database holds the SHA-256 of the token, not a slow hash like the one for passwords. It is enough because the token is 32 random bytes: it is on no list and cannot be run through completely.
 > 6. The link expires after 30 minutes. The test moves the simulated clock forward 31 and checks that the password did not change, so there is no need to wait half an hour to run it.
 > 7. Since the link expires after 30 minutes, there is no need to use it up when it is used.
-> 8. We requested a link with another address in the `Host` header, and the message went out with the one in the configuration. That proves that this header does not decide where the link leads.
+> 8. We requested a link with another address in the `Host` header, and the message went out with the one in the configuration. In that test, the header did not decide where the link leads.
 > 9. When a link is requested, the page says the same for `ana` and for an invented name. That shows that no message was written for the invented one.
 
 With these notes, another person is going to add the second factor and send the messages by email.

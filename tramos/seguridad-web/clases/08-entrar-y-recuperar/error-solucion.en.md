@@ -1,5 +1,5 @@
 ---
-original: 000000000000
+original: 77c2510aafec
 ---
 # Solution: the notes on the two doors
 
@@ -19,4 +19,4 @@ The wrong ones are **2**, **7** and **9**.
 - **3** and **4** talk about the limit with a single name, which is what this limit does look after. **4** says “could”, and with that rule changed it would be so: each attempt would start the wait again.
 - **5** is correct. With a short code, six digits for example, it would not be enough: the hashes of all of them can be calculated.
 - **6** is correct: the application asks for the time from the function the test gives it.
-- **8** is correct and does not promise too much: it talks about that header. It says “proves” and has grounds for it, because it looked at the message.
+- **8** is correct and does not promise too much: it talks about that header and that test, and it looked at the message, which is where the effect is left.

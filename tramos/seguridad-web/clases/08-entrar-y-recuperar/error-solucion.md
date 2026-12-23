@@ -16,4 +16,4 @@ Las equivocadas son la **2**, la **7** y la **9**.
 - **3** y **4** hablan del límite con un solo nombre, que es lo que este límite sí cuida. La **4** dice «podría», y con esa regla cambiada sería así: cada intento volvería a empezar la espera.
 - **5** es correcta. Con un código corto, de seis números por ejemplo, no alcanzaría: se pueden calcular los hashes de todos.
 - **6** es correcta: la aplicación le pregunta la hora a la función que le da la prueba.
-- **8** es correcta y no promete de más: habla de esa cabecera. Usa «queda probado» y tiene con qué, porque miró el mensaje.
+- **8** es correcta y no promete de más: habla de esa cabecera y de esa prueba, y miró el mensaje, que es donde queda el efecto.

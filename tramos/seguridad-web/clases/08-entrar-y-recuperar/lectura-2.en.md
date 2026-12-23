@@ -1,7 +1,7 @@
 ---
-original: 000000000000
+original: b89881467720
 ---
-# A limit that shuts nobody out
+# A limit that ends on its own
 
 ## Trying without anyone saying stop
 
@@ -28,7 +28,7 @@ There are three small decisions that change everything:
 - **An attempt made during the wait does not add another failure.** If it did, someone who insists would only need to keep going for the wait never to end.
 - **Signing in properly takes the count back to zero.**
 
-The cap is what avoids locking forever. It has a cost: someone who insists has 96 attempts a day, every day. NIST, in its standard for United States agencies, chooses differently: after 100 failures in a row, at most, that password is disabled and the account has to be recovered. Neither is a mistake. They are two risks, and the limit shares them out.
+The cap is what avoids locking forever. It has a cost: someone who insists has 96 attempts a day, every day. And if they fail again each time the wait ends, Ana waits almost all day; her way out is the link in reading 3. NIST, in its standard for United States agencies, chooses differently: after 100 failures in a row, at most, that password is disabled and the account has to be recovered. Neither is a mistake. They are two risks, and the limit shares them out.
 
 ## By the name typed
 

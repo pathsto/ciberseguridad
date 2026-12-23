@@ -1,4 +1,4 @@
-# Un límite que no deje a nadie afuera
+# Un límite que se termina solo
 
 ## Probar sin que nadie diga basta
 
@@ -25,7 +25,7 @@ Hay tres decisiones chicas que cambian todo:
 - **Un intento hecho durante la espera no suma otro fallo.** Si sumara, a quien insiste le alcanzaría con no parar para que la espera no termine nunca.
 - **Entrar bien vuelve la cuenta a cero.**
 
-El tope es lo que evita el bloqueo para siempre. Tiene un costo: quien insiste tiene 96 intentos por día, todos los días. El NIST, en su norma para organismos de Estados Unidos, elige distinto: a los 100 fallos seguidos, como mucho, esa contraseña se desactiva y hay que recuperar la cuenta. No es un error de nadie. Son dos riesgos, y el límite reparte entre ellos.
+El tope es lo que evita el bloqueo para siempre. Tiene un costo: quien insiste tiene 96 intentos por día, todos los días. Y si vuelve a fallar cada vez que se cumple la espera, Ana espera casi todo el día; su salida es el enlace de la lectura 3. El NIST, en su norma para organismos de Estados Unidos, elige distinto: a los 100 fallos seguidos, como mucho, esa contraseña se desactiva y hay que recuperar la cuenta. No es un error de nadie. Son dos riesgos, y el límite reparte entre ellos.
 
 ## Por nombre escrito
 

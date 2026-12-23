@@ -1,5 +1,5 @@
 {
-  "original": "10822f7614fe",
+  "original": "315e5aea819c",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -151,7 +151,7 @@
     },
     "ingreso-owasp": {
       "titulo": "Authentication Cheat Sheet",
-      "por_que": "Class 8. Read: “Authentication and Error Messages” and “Login Throttling”. It compares responses that reveal whether an account exists, and ways to limit attempts."
+      "por_que": "Class 8. Read: “Authentication and Error Messages”, “Protect Against Automated Attacks” and “Login Throttling”. It compares responses that reveal whether an account exists, and ways to limit attempts."
     },
     "ingreso-owasp-es": {
       "titulo": "Implement Digital Identity (OWASP Developer Guide, in Spanish)",
@@ -159,11 +159,31 @@
     },
     "recuperacion-owasp": {
       "titulo": "Forgot Password Cheat Sheet",
-      "por_que": "Class 8. Read: “Forgot Password Request”, “URL Tokens” and the notes on the Host header. It gives the conditions a recovery link has to meet."
+      "por_que": "Class 8. Read: “Forgot Password Request”, “User Resets Password”, “URL Tokens” and the notes on the Host header. It gives the conditions a recovery link has to meet."
     },
     "intentos-nist": {
       "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
       "por_que": "Class 8. Read: §3.2.2. It sets a maximum of consecutive failed attempts and suggests increasing waits. Link only."
+    },
+    "secrets-python-es": {
+      "titulo": "secrets: Generate secure random numbers for managing secrets (Python, in Spanish)",
+      "por_que": "Class 8. Read: “Generating tokens” and “How many bytes should tokens use?”. It gives the function that builds the link’s token, and its size. This card opens the Spanish edition, with parts in English. Link only."
+    },
+    "secrets-python-en": {
+      "titulo": "secrets: Generate secure random numbers for managing secrets",
+      "por_que": "Class 8. Read: “Generating tokens” and “How many bytes should tokens use?”. It is the same documentation in English. Link only."
+    },
+    "host-mdn-es": {
+      "titulo": "Host (MDN, in Spanish)",
+      "por_que": "Class 8. Read in full. It is a request header: it says which server is being addressed, and it is sent by whoever makes the request. This card opens the Spanish edition."
+    },
+    "host-mdn-en": {
+      "titulo": "Host header",
+      "por_que": "Class 8. Read in full. It is the same page in English."
+    },
+    "mock-python": {
+      "titulo": "unittest.mock: mock object library",
+      "por_que": "Class 8. Read: wraps, call_count and “Where to patch”. It is what the practice uses to count how many times a hash is calculated without changing its result. Link only."
     },
     "sesiones-owasp": {
       "titulo": "Session Management Cheat Sheet",
