@@ -7,7 +7,7 @@ original: 27ed7662a23d
 
 - In the initial question, for me the worst that could happen was… and I would have prevented it with…
 - Now the first thing I would change is… because it touches the condition…
-- The decision I changed and the evidence that made me change it (code, transcript or attempt) were… If I had already foreseen it, I explain what I went from assuming to checking.
+- The decision I changed and the record that made me change it (code, transcript or attempt) were… If I had already foreseen it, I explain what I went from assuming to checking.
 
 ## My review of La Hornalla (10 min)
 
