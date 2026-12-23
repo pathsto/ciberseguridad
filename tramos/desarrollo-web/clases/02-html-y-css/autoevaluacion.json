@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El formulario de un club de ajedrez tiene `<label for=\"mail\">Correo</label>` y `<input name=\"mail\">`. Al tocar «Correo» no pasa nada. ¿Qué cambio lo arregla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Agregarle `name=\"mail\"` a la etiqueta",
+        "Agregarle `id=\"mail\"` al campo",
+        "Cambiar el `for` de la etiqueta por `name`"
+      ],
+      "correcta": 1,
+      "explicacion": "Agregarle el `id` al campo. `for` busca un `id`, y ese campo solo tiene `name`. Que los dos digan `mail` engaña: `name` es el nombre con el que viaja el dato, y nadie lo usa para unir la etiqueta. Las otras dos opciones ponen `name` en la etiqueta, donde no une nada. Para comprobarlo, se toca la palabra y se mira si el campo queda activo."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En los horarios de una lancha colectiva, las salidas canceladas están en rojo y las demás, en negro. Debajo de la tabla dice: «En rojo, las canceladas». ¿Qué cambio hace que cualquiera sepa cuáles son?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir «Cancelada» en la fila",
+        "Usar un rojo más intenso y letra más grande",
+        "Poner la aclaración arriba de la tabla"
+      ],
+      "correcta": 0,
+      "explicacion": "Escribirlo en la fila. La aclaración explica el código, y para usarla hay que distinguir el rojo: quien no lo distingue, quien imprime en grises y quien escucha la página siguen sin saber qué salida se canceló. Moverla arriba no cambia eso. Un rojo más intenso ayuda a algunas personas y sigue siendo la única señal. El color puede quedar, acompañando a la palabra."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. La página de un vivero tiene el `viewport` puesto y una consulta de medios que pasa a dos columnas desde 60rem. A 320 píxeles hay que desplazarse de costado. La única regla que fija un ancho es `.aviso { width: 500px; }`. ¿Qué cambiás?",
+      "tipo": "opcion",
+      "opciones": [
+        "La consulta de medios, para que empiece en 20rem",
+        "El `viewport`, para que diga `width=500`",
+        "El `width` del aviso, por `max-width: 500px`"
+      ],
+      "correcta": 2,
+      "explicacion": "El `width` del aviso. Un ancho fijo de 500 no entra en 320; con `max-width`, la caja mide hasta 500 y se angosta si no hay lugar. La consulta de medios no participa: a 320 no se cumple, y empezarla en 20rem pondría dos columnas en la pantalla más angosta. Cambiar el `viewport` a 500 haría que el teléfono arme la página más ancha que su pantalla y la achique. Había que buscar qué cosa no se puede angostar."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un cuestionario, el HTML tiene primero el botón «Anterior» y después «Siguiente». La hoja de estilos los da vuelta: a la izquierda se ve «Siguiente». Nadie usó `tabindex`. Con `Tab`, ¿cuál recibe el foco primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Siguiente», porque está a la izquierda",
+        "Ninguno, hasta que se use el mouse",
+        "«Anterior», porque está antes en el HTML"
+      ],
+      "correcta": 2,
+      "explicacion": "«Anterior». El recorrido sigue el orden del HTML, y la hoja de estilos cambió solo dónde se ven. La primera opción es lo que espera quien mira la pantalla, y por eso confunde: el foco salta de derecha a izquierda. Los `<button>` reciben el foco sin que nadie haga nada. Si el orden correcto es el que se ve, se cambia en el HTML."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. El formulario de una biblioteca popular tiene el título del libro con `required`. El servidor guarda lo que le llega, sin revisarlo, en una columna `titulo TEXT NOT NULL`, sin otras reglas. Un programa le manda el formulario sin abrir la página, con el título como texto vacío, `''`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No llega: `required` impide enviar un título vacío",
+        "Se guarda un libro con el título vacío",
+        "La base lo rechaza, porque la columna es `NOT NULL`"
+      ],
+      "correcta": 1,
+      "explicacion": "Se guarda. `required` lo aplica el navegador, y ese programa no abrió la página. `NOT NULL` rechaza que falte el valor, y un texto vacío es un valor: es la diferencia que se ve en la clase 8 de Datos y bases de datos. Cada barrera hizo lo suyo y ninguna preguntaba por esto. Hace falta que el servidor lo revise, y se puede sumar una regla en la base, como `CHECK (titulo <> '')`."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un programa con `html.parser` revisa la página de un museo y dice: «8 enlaces, 0 sin texto». Los ocho dicen «clic acá». Uno de ellos lleva a una página que ya no existe. Quien la mantiene concluye: «los enlaces están bien». Contestá: ¿el resultado del programa es cierto? ¿Qué parte de la conclusión no se sigue? Proponé una prueba a mano que muestre cada problema, y una regla nueva que el programa sí pueda contar. ¿Qué dejaría pasar esa regla?",
+      "respuesta_modelo": "El resultado es cierto: los ocho tienen texto, y eso contó. No se sigue que estén bien, porque nunca miró si el texto dice adónde lleva cada uno ni si la página de destino existe. Pruebas: leer solo la lista de los ocho textos, sin el resto de la página, y ver que no se distinguen; abrir los ocho y ver que uno falla. Regla que se puede contar: que no haya dos enlaces con el mismo texto y distinto `href`. Marcaría estos. Dejaría pasar ocho textos distintos que no digan nada, como «clic 1» y «clic 2», y también el enlace roto, porque para eso hay que pedir la página.",
+      "explicacion": "También vale otra regla que se pueda contar, como una lista de textos prohibidos, si decís qué deja pasar. El error más común es llamar falso al resultado: el programa contestó bien una pregunta más chica que la que le atribuyeron. Lo segundo que se olvida es que la regla nueva también tiene un límite. Si propusiste que el programa pida cada dirección, es válido: ya no alcanza con `html.parser`, y que una página responda no dice que sea la correcta."
+    }
+  ]
+}
