@@ -51,15 +51,31 @@
     },
     "ra-ajenos-rfc": {
       "titulo": "RFC 6104: Rogue IPv6 Router Advertisement Problem Statement",
-      "por_que": "Class 3. Read: §§2, 3 and 5.3 to 5.6. Tells router advertisements caused by a mistake from those sent by an attacker and compares ways to stop them. Link only."
+      "por_que": "Class 3. Read: §§2, 3 and 5.1 to 5.6. Tells router advertisements caused by a mistake from those sent by an attacker and compares ways to stop them. Link only."
     },
     "arp-conflicto-rfc": {
       "titulo": "RFC 5227: IPv4 Address Conflict Detection",
-      "por_que": "Class 3. Read: §2.4. Describes what a host does when another one announces its same IP address; it helps to recognize a conflict that is not an attack. Link only."
+      "por_que": "Class 3. Read: §§2.3 and 2.4. Describes what a host does when another one announces its same IP address; it helps to recognize a conflict that is not an attack. Link only."
     },
     "dhcp-seguridad-rfc": {
       "titulo": "RFC 2131: Dynamic Host Configuration Protocol",
-      "por_que": "Class 3. Read: §7. Acknowledges that DHCP does not authenticate and that an unauthorized server can hand out a false configuration. Link only."
+      "por_que": "Class 3. Read: §§3.1 and 7. Acknowledges that DHCP does not authenticate and that an unauthorized server can hand out a false configuration. Link only."
+    },
+    "arp-rfc": {
+      "titulo": "RFC 826: An Ethernet Address Resolution Protocol",
+      "por_que": "Class 3. Read: “Packet Reception”. Shows that whoever receives an ARP message updates the pair it already had without checking who sends it. Link only."
+    },
+    "vecinos-rfc": {
+      "titulo": "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)",
+      "por_que": "Class 3. Read: §11.1. Acknowledges that any host on the local network can announce itself as a router. Link only."
+    },
+    "ra-guard-rfc": {
+      "titulo": "RFC 6105: IPv6 Router Advertisement Guard",
+      "por_que": "Class 3. Read: §§2 and 3. Describes how a switch accepts router advertisements only from the expected ports, and on which networks it does not apply. Link only."
+    },
+    "ra-guard-limites-rfc": {
+      "titulo": "RFC 7113: Implementation Advice for IPv6 Router Advertisement Guard (RA-Guard)",
+      "por_que": "Class 3. Read: §§1 and 3. Warns that some versions of RA-Guard did not recognize every advertisement and tells manufacturers how to fix it. Link only."
     },
     "arpwatch-avisos": {
       "titulo": "arpwatch(8)",
