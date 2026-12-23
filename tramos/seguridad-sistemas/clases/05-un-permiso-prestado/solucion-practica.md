@@ -60,7 +60,7 @@ El 6 es el único en el que la tarea no se opone: pide lo mismo que el 1. Si agr
 ## 5. Los programas setuid
 
 - Tu lista va a ser más larga que la de la salida E, que es de un contenedor con pocos paquetes. `passwd`, `chsh`, `chfn`, `gpasswd` y `newgrp` cambian datos de cuentas; `su` y `sudo` cambian de cuenta; `mount` y `umount` montan dispositivos. Los que son setgid de `shadow`, como `chage` y `unix_chkpwd`, solo necesitan leer las contraseñas guardadas, y por eso piden menos que root.
-- **El que ningún paquete trae es `/usr/local/bin/turnos-ayuda`.** Lo puso `vivero.sh`. Sin saberlo, habría que anotar cómo estaba (dueño, fecha, permisos), sacarle la `s` y averiguar quién lo puso, antes de borrarlo o de volver a confiar.
+- **El de `/usr/local/bin` es `turnos-ayuda`, y ningún paquete lo trae.** Lo puso `vivero.sh`. Si encontraste otros sin paquete, vale la misma pregunta. Sin saberlo, habría que anotar cómo estaba (dueño, fecha, permisos), sacarle la `s` y averiguar quién lo puso, antes de borrarlo o de volver a confiar.
 - **Después de `chmod u-s`** el archivo sigue ahí y se puede ejecutar, con la cuenta de quien lo llama. Ya no aparece en la búsqueda.
 - **`dpkg -V` sin salida** dice que el contenido coincide con lo que quedó anotado. No dice que el programa no tenga errores, ni sirve contra quien pudo cambiar las dos cosas.
 - **Sacárselo a otro:** comprobaría quién lo usa y qué deja de andar, lo probaría en una copia de la máquina y volvería a mirar después de cada actualización del paquete.
