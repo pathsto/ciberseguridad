@@ -1,5 +1,5 @@
 {
-  "original": "ebeeaf239ea5",
+  "original": "9cf59da596d5",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -109,6 +109,10 @@
       "titulo": "SQLite: The ON CONFLICT Clause",
       "por_que": "Class 9. Read: ROLLBACK, ABORT and FAIL. By default, a constraint that fails undoes only that statement: the earlier changes stay and the transaction remains open."
     },
+    "sqlite-commit-atomico": {
+      "titulo": "Atomic Commit In SQLite",
+      "por_que": "Class 9. Read: §§1, 3.5, 3.6 and 4. Explains what the -journal file keeps, why another connection does not see uncommitted changes, and how SQLite goes back when the database is opened after being cut off. It applies to the default mode, not to WAL."
+    },
     "sqlite-aislamiento": {
       "titulo": "Isolation In SQLite",
       "por_que": "Class 10. Read: “Isolation Between Database Connections”. Useful for comparison: SQLite takes writes one at a time and PostgreSQL lets several sessions move forward."
@@ -135,7 +139,7 @@
     },
     "python-sqlite-es": {
       "titulo": "sqlite3: Python interface for SQLite databases (in Spanish)",
-      "por_que": "Class 12, in Spanish. Read: the sections on the command-line interface, placeholders, the connection as a context manager, SQLite URIs and transaction control. It also gives a SQLite shell from Python 3.12, for anyone who cannot install another. Some paragraphs are still in English."
+      "por_que": "Classes 9 and 12, in Spanish. Read: the sections on the command-line interface, placeholders, the connection as a context manager, SQLite URIs and transaction control. It also gives a SQLite shell from Python 3.12, for anyone who cannot install another. Some paragraphs are still in English. Class 9: by default, the module opens a transaction before an UPDATE even if BEGIN is not written; with `isolation_level=None`, it does not."
     },
     "python-sqlite-en": {
       "titulo": "sqlite3: DB-API 2.0 interface for SQLite databases",

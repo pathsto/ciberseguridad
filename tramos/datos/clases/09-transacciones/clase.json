@@ -1,0 +1,154 @@
+{
+  "id": "datos/09",
+  "titulo": "Transacciones: todo o nada",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un programa corto de Python con una función que devuelve `True` o `False` y un `if`, como en el tramo Resolución de problemas y programación.",
+    "Correr un comando en una terminal, dentro de una carpeta, y saber que un proceso que termina pierde su memoria, como en Arquitectura de computadoras y sistemas operativos.",
+    "No hace falta haber usado una base de datos: qué es una tabla y qué hacen `SELECT`, `UPDATE` y una restricción se recuerda en las lecturas."
+  ],
+  "entender": [
+    "Por qué dos cambios que para vos son uno solo pueden quedar por la mitad, y qué hay que decirle a la base para que no pase.",
+    "Qué deshace un error en SQLite y qué no, y por qué `BEGIN` y `COMMIT` no alcanzan si nadie decide cómo termina."
+  ],
+  "construir": {
+    "que": "Un programa que mueve herramientas entre dos sedes y deja la base como antes o con el traslado completo, aunque se lo corte en cualquier punto o la base rechace un cambio, y un dictamen de un traslado que parece completo y no lo está.",
+    "comprobar": "Antes de cada corrida, anotá cuánto tiene que quedar en cada sede. La suma sola no alcanza: también da 30 si no se movió nada. Si tu programa pierde o inventa gubias al mandar más de las que entran, más de las que hay, o al escribir mal una sede, hay un camino que llega al `COMMIT` sin haber mirado los dos cambios."
+  },
+  "objetivos": [
+    "Predecir qué queda guardado si un programa se corta en cada punto, con y sin `BEGIN` y `COMMIT`, y comprobarlo.",
+    "Demostrar que en SQLite una restricción que falla deja la transacción abierta, y comparar qué dejan `COMMIT`, `ROLLBACK` y cerrar la consola.",
+    "Corregir un programa para que mire cómo salió cada cambio y termine en `COMMIT` o en `ROLLBACK`.",
+    "Elegir un control para una operación de varios pasos y decir qué falla no vería."
+  ],
+  "minutos": 274,
+  "bibliografia": [
+    {
+      "ref": "pg-transacciones",
+      "grupo": "base",
+      "para_que": "En inglés. Se lee en la parte 1: qué quiere decir «todo o nada», con una transferencia entre cuentas, y el estado abortado después de un error."
+    },
+    {
+      "ref": "sqlite-transacciones",
+      "grupo": "base",
+      "para_que": "En inglés. El §2 se lee en la parte 1: qué transacciones abre SQLite por su cuenta, qué cierra una y por qué no se puede abrir otra adentro."
+    },
+    {
+      "ref": "sqlite-conflicto",
+      "grupo": "base",
+      "para_que": "En inglés. «ABORT», lo que pasa por defecto: una restricción que falla deshace su instrucción y deja la transacción abierta."
+    },
+    {
+      "ref": "sqlite-consola",
+      "grupo": "base",
+      "para_que": "En inglés. La lista de comandos del §2, para `.bail` y `.quit`: la consola sigue después de un error si no se le pide otra cosa."
+    },
+    {
+      "ref": "sqlite-commit-atomico",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3.5, 3.6 y 4.2: qué guarda el archivo `-journal`, quién ve un cambio sin confirmar y cómo vuelve atrás SQLite después de un corte."
+    },
+    {
+      "ref": "python-sqlite-es",
+      "grupo": "base",
+      "para_que": "En español, con párrafos en inglés. `isolation_level` y «Control transaccional»: cuándo abre Python una transacción sin que se la pidan."
+    },
+    {
+      "ref": "python-sqlite-en",
+      "grupo": "base",
+      "para_que": "La misma guía, en inglés. También `rowcount`, que dice cuántas filas cambió una instrucción."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un taller que restaura calesitas tiene dos sedes, el galpón y la plaza, y guarda en una base de datos cuántas gubias hay en cada una. Las gubias son las herramientas para tallar los caballos. Para mandar 4 del galpón a la plaza, un programa hace dos cambios: primero resta 4 en una sede y después suma 4 en la otra. ¿Qué van a decir los números si el programa se cierra de golpe entre los dos? ¿Y si la base rechaza el segundo cambio porque en la plaza no hay lugar, y el programa sigue? En cada caso, ¿alcanza con volver a correrlo? Contestá sin buscar y explicá por qué. Anotá también qué mirarías para darte cuenta de que algo quedó a medias. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Cuatro gubias en el camino (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Medio traslado (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué quedó guardado? (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un error en el medio no cierra nada (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Después del error (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Alguien tiene que decidir cómo termina (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué va junto y cómo termina (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/09-transacciones",
+      "verifica": "labs/09-transacciones/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Cortar un traslado por la mitad (155 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué se guardó, qué quedó pendiente y quién se entera. Después buscá otra situación que daría la misma señal.",
+      "titulo": "La guía para los programas del taller (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

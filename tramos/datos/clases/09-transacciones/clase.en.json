@@ -1,0 +1,86 @@
+{
+  "original": "0b585734d6b8",
+  "titulo": "Transactions: all or nothing",
+  "objetivos": [
+    "Predict what is saved if a program is cut off at each point, with and without `BEGIN` and `COMMIT`, and check it.",
+    "Show that in SQLite a constraint that fails leaves the transaction open, and compare what `COMMIT`, `ROLLBACK` and closing the shell leave.",
+    "Correct a program so that it looks at how each change went and ends in `COMMIT` or in `ROLLBACK`.",
+    "Choose a check for an operation with several steps and say which failure it wouldn’t see."
+  ],
+  "saber_antes": [
+    "Read a short Python program with a function that returns `True` or `False` and an `if`, as in the Problem solving and programming stage.",
+    "Run a command in a terminal, inside a folder, and know that a process that ends loses its memory, as in Computer architecture and operating systems.",
+    "You don’t need to have used a database: what a table is and what `SELECT`, `UPDATE` and a constraint do is recalled in the readings."
+  ],
+  "entender": [
+    "Why two changes that are a single one to you can be left half done, and what you have to tell the database so that it doesn’t happen.",
+    "What an error undoes in SQLite and what it doesn’t, and why `BEGIN` and `COMMIT` aren’t enough if nobody decides how it ends."
+  ],
+  "construir": {
+    "que": "A program that moves tools between two sites and leaves the database as it was or with the move complete, even if it’s cut off at any point or the database rejects a change, and a verdict on a move that looks complete and isn’t.",
+    "comprobar": "Before each run, write down how much has to be left at each site. The sum alone isn’t enough: it also gives 30 if nothing moved. If your program loses or invents gouges when you send more than fit, more than there are, or when you misspell a site, there’s a path that reaches `COMMIT` without having looked at both changes."
+  },
+  "bibliografia": {
+    "pg-transacciones": {
+      "para_que": "In English. It’s read in part 1: what “all or nothing” means, with a transfer between accounts, and the aborted state after an error."
+    },
+    "sqlite-transacciones": {
+      "para_que": "In English. §2 is read in part 1: which transactions SQLite opens on its own, what closes one and why another can’t be opened inside it."
+    },
+    "sqlite-conflicto": {
+      "para_que": "In English. “ABORT”, what happens by default: a constraint that fails undoes its statement and leaves the transaction open."
+    },
+    "sqlite-consola": {
+      "para_que": "In English. The list of commands in §2, for `.bail` and `.quit`: the shell goes on after an error unless you ask otherwise."
+    },
+    "sqlite-commit-atomico": {
+      "para_que": "In English. §§3.5, 3.6 and 4.2: what the `-journal` file keeps, who sees an uncommitted change and how SQLite goes back after being cut off."
+    },
+    "python-sqlite-es": {
+      "para_que": "In Spanish, with some paragraphs in English. `isolation_level` and the section on transaction control: when Python opens a transaction without being asked."
+    },
+    "python-sqlite-en": {
+      "para_que": "The same guide, in English. Also `rowcount`, which says how many rows a statement changed."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Four gouges on the way (8 min)",
+      "texto": "Fictional case. A workshop that restores carousels has two sites, the shed (`galpon`) and the square (`plaza`), and keeps in a database how many gouges there are at each. Gouges are the tools for carving the horses. To send 4 from the shed to the square, a program makes two changes: first it subtracts 4 at one site and then it adds 4 at the other. What will the numbers say if the program is killed between the two? And if the database rejects the second change because there’s no room at the square, and the program goes on? In each case, is it enough to run it again? Answer without looking anything up and explain why. Also write down what you’d look at to notice that something was left half done. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Half a move (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What was saved? (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "An error in the middle closes nothing (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "After the error (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Someone has to decide how it ends (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What goes together and how it ends (6 min)"
+    },
+    "practica": {
+      "titulo": "Cutting a move in half (155 min)"
+    },
+    "error": {
+      "titulo": "The guide for the workshop’s programs (18 min)",
+      "pista": "For each statement, ask yourself what was saved, what was left pending and who finds out. Then look for another situation that would give the same signal."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

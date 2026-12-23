@@ -1,0 +1,32 @@
+{
+  "original": "106df8214881",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case, in SQLite. Inside a `BEGIN`, the first `UPDATE` works and the second runs into a constraint. The program shows the error and runs `COMMIT`. What is saved?",
+      "opciones": [
+        "Neither of them: the error had already undone the transaction",
+        "Neither of them: `COMMIT` refuses to save if there was an error",
+        "The first one: the error undid only the second, and `COMMIT` saved the rest"
+      ],
+      "explicacion": "The first one. In SQLite, a constraint that fails undoes its own statement and nothing else. The transaction stays open with what it had. The first option is the most common mistake: it confuses the end of a statement with the end of the transaction. The second asks `COMMIT` for a check it doesn’t do: it doesn’t review whether what came before worked. That’s why, after an error, you have to choose `ROLLBACK`."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a SQLite shell, Leandro runs `BEGIN` and an `UPDATE` that changes a price from 50 to 60. A `SELECT` in their window shows 60. Mara, in another window that has the same database open, sees 50 and says the change isn’t working. What do you tell them?",
+      "opciones": [
+        "That both see correctly: the change is made in Leandro’s connection and not saved",
+        "That Mara sees old data: the change is already saved, and Mara has to open it again",
+        "That Leandro sees an error in the window: until `COMMIT`, the `UPDATE` isn’t run"
+      ],
+      "explicacion": "That both see correctly. The connection that changed the data sees its own change; the others see the last thing saved. If Leandro runs `COMMIT`, Mara will see 60; if Leandro closes the window, the 60 disappears. The second option is dangerous: Mara can open the database ten more times and will still see 50. Nor is it the third: the `UPDATE` did run, and that’s why Leandro sees 60."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A script opens a transaction, makes three changes and ends in `COMMIT`. It will be used in SQLite and in PostgreSQL. If the second change fails, what does it have to do for the result to be the same in both?",
+      "opciones": [
+        "Go on with the third: in both, only the one that failed is left pending",
+        "`ROLLBACK`: in SQLite the transaction is still open, and in PostgreSQL, aborted",
+        "Nothing: in both, an error inside a transaction closes it and undoes it"
+      ],
+      "explicacion": "`ROLLBACK`. After the error, the two databases are in different states: SQLite accepts more statements and PostgreSQL won’t let you go on without rolling back. Rolling back is what works in both, and leaves them as they were before `BEGIN`. The first option works in SQLite and saves two changes out of three. The third describes neither of them: in both, someone still has to close the transaction."
+    }
+  }
+}
