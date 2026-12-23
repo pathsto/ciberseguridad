@@ -1,0 +1,31 @@
+[
+  {
+    "nombre": "buscar_equipo",
+    "descripcion": "Dice qué es un equipo de la cooperativa y quién es su responsable. Sirve cuando ya se tiene el número del equipo.",
+    "cambia": "",
+    "si_falla": "",
+    "argumentos": {
+      "type": "object",
+      "properties": {
+        "equipo": {
+          "type": "string",
+          "description": ""
+        }
+      }
+    }
+  },
+  {
+    "nombre": "crear_tarea",
+    "descripcion": "",
+    "cambia": "",
+    "si_falla": "",
+    "argumentos": {}
+  },
+  {
+    "nombre": "enviar_aviso",
+    "descripcion": "",
+    "cambia": "",
+    "si_falla": "",
+    "argumentos": {}
+  }
+]

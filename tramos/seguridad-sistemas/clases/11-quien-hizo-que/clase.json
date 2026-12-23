@@ -1,0 +1,178 @@
+{
+  "id": "seguridad-sistemas/11",
+  "titulo": "Quién hizo qué: los registros del sistema",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Usar una máquina virtual Linux propia con la terminal y con `sudo`, como en Arquitectura de computadoras y sistemas operativos. También se puede hacer con registros guardados.",
+    "Leer una llamada al sistema, como `openat`, y saber si funcionó o falló, como en la clase 7 de ese tramo.",
+    "Explicar por qué cada persona necesita su cuenta y solo los permisos de su tarea, como en la clase 14 de Introducción a la seguridad.",
+    "Leer una regla de `sudo` y decir qué permite, como en la clase 5 de este tramo."
+  ],
+  "entender": [
+    "Cómo se sabe desde qué cuenta se inició una acción cuando lo que se ejecutó ya era de root.",
+    "Qué parte de un registro la puso el sistema y cuál la escribió quien mandó el mensaje.",
+    "Qué no demuestra un registro, aunque nadie lo haya tocado."
+  ],
+  "construir": {
+    "que": "Una línea de tiempo de seis hechos propios, del ingreso al cambio de un archivo, con la fuente de cada uno y lo que no demuestra.",
+    "comprobar": "Anotá la fuente y el número de cada hecho y corré `check.sh`, que los busca en tus registros. Uno de los seis abrió el archivo y no lo cambió: si lo anotaste como el cambio, falta cruzar el registro con la última modificación."
+  },
+  "objetivos": [
+    "Seguir una acción desde el inicio de la sesión hasta el cambio en un archivo, con el auid y el número de sesión.",
+    "Escribir una regla de auditoría para un archivo y encontrar lo que anota.",
+    "Distinguir en un mensaje del journal los campos que agrega el sistema de los que elige quien escribe.",
+    "Decir qué no demuestra cada registro y qué otra fuente haría falta.",
+    "Leer un ingreso correcto y uno fallido de Windows con el mismo criterio."
+  ],
+  "requiere": [
+    "arquitectura-so/07",
+    "arquitectura-so/09",
+    "intro-seguridad/14",
+    "seguridad-sistemas/05"
+  ],
+  "minutos": 291,
+  "bibliografia": [
+    {
+      "ref": "journal-campos-man",
+      "grupo": "base",
+      "para_que": "En inglés. «TRUSTED JOURNAL FIELDS» es la primera lectura de la práctica: qué campos agrega el journal y con qué se los reconoce."
+    },
+    {
+      "ref": "auditctl-man",
+      "grupo": "base",
+      "para_que": "En inglés. Qué es el auid, qué mira `perm` y la opción que deja fijo el auid. Es la segunda lectura de la práctica."
+    },
+    {
+      "ref": "ausearch-man",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se busca por etiqueta, por tipo y por sesión, y qué hace `-i`."
+    },
+    {
+      "ref": "pam-loginuid-man",
+      "grupo": "base",
+      "para_que": "En inglés, una página. Dónde se escribe el auid y por qué ese módulo no va en `sudo` ni en `su`."
+    },
+    {
+      "ref": "journalctl-man",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `-b`, `-t` y `-o`, y cómo se busca por un campo."
+    },
+    {
+      "ref": "anssi-linux",
+      "grupo": "base",
+      "para_que": "En inglés, §7.2.3. Que cualquiera puede pedirle al registro que anote un mensaje, y para qué se suma auditd."
+    },
+    {
+      "ref": "nist-registros",
+      "grupo": "base",
+      "para_que": "En inglés, §§2.3.1 y 2.3.2. Los relojes que no coinciden y cómo se protege un registro. Es de 2006."
+    },
+    {
+      "ref": "owasp-registros",
+      "grupo": "base",
+      "para_que": "En inglés. «Data to exclude» y «Protection»: qué no tiene que quedar en un registro y quién lo puede leer."
+    },
+    {
+      "ref": "windows-4624",
+      "grupo": "base",
+      "para_que": "En inglés. Los campos de un ingreso correcto en Windows y la tabla de tipos de ingreso."
+    },
+    {
+      "ref": "windows-4625",
+      "grupo": "base",
+      "para_que": "En inglés. Los campos de un ingreso fallido y, al final, qué quiere decir cada código."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Lo cambió root (10 min)",
+      "texto": "Caso ficticio. Una fundición de campanas anota en un archivo qué fundió y con qué molde. El archivo es de root, la cuenta que puede todo. Una mañana aparece un renglón que nadie reconoce, y el sistema dice que lo escribió root. En el equipo hay tres personas, cada una con su cuenta, y las tres pueden pedir permiso de root con `sudo`. En el registro hay también un mensaje de `sudo` que nombra a Bruno, que dice no haber tocado nada. Contestá sin buscar: ¿qué dato necesitarías para saber desde qué cuenta se hizo el cambio? ¿Qué mirarías antes de creerle al mensaje que nombra a Bruno? Si encontraras la cuenta, ¿qué seguirías sin saber? Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "La cuenta que queda anotada",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "De quién era la sesión (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Un renglón lo puede escribir cualquiera",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Quién mandó el mensaje (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué no demuestra un registro",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Hasta dónde llega (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Reconstruir un cambio",
+      "archivo": "practica.md",
+      "lab": "labs/11-quien-hizo-que",
+      "verifica": "labs/11-quien-hizo-que/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La hoja para leer los registros (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación preguntate qué anotó el sistema y qué está agregando quien la escribió."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (20 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

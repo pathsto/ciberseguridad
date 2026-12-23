@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. A un asistente hecho con un modelo de lenguaje le piden borrar una foto repetida. El modelo contesta con un texto que nombra la función de borrar y la foto. ¿Qué falta para que la foto desaparezca?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: al escribir el pedido, el modelo ya la borró",
+        "Que un programa lea ese texto y ejecute la función",
+        "Que el modelo confirme en otro mensaje que la borró"
+      ],
+      "correcta": 1,
+      "explicacion": "Que un programa lo lea y ejecute la función. El modelo produce texto: nombrar una función no la hace correr. El error más probable es el primero, porque en la pantalla se ve el pedido y enseguida el resultado, y parece que los hizo el mismo. El tercero agrega otro texto, que tampoco borra nada."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El agente de una panadería puede consultar el stock y cambiar precios. El modelo pide subir el pan a 900. La dueña quiere que ningún precio suba sin que ella lo vea. ¿Dónde se puede frenar para que no dependa del modelo?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el programa, después de recibir el pedido y antes de ejecutarlo",
+        "En la descripción de la herramienta, aclarando que hay que preguntar",
+        "En la respuesta final, pidiéndole que avise si cambió algo"
+      ],
+      "correcta": 0,
+      "explicacion": "En el programa, entre el pedido y la ejecución. Ahí el pedido es un dato, y todavía no cambió nada. Aclararlo en la descripción puede ayudar, pero es texto que el modelo puede no seguir. La respuesta final llega tarde: el precio ya habría cambiado."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un modelo pide `ver_saldo` y, con el resultado, contesta «Te quedan 12 viajes». ¿Cuántas veces lo llamó el programa y quién consultó el saldo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una vez, y lo consultó el modelo",
+        "Dos veces, y lo consultó el modelo en la segunda",
+        "Dos veces, y lo consultó una función que ejecutó el programa"
+      ],
+      "correcta": 2,
+      "explicacion": "Dos veces: una terminó en el pedido y otra en la respuesta final. En el medio, el programa ejecutó la función. El error más probable es contar una sola, porque la persona hizo una sola pregunta. La segunda opción cuenta bien las llamadas, pero le da al modelo un acceso que no tiene: lo que recibe es el resultado, ya escrito."
+    }
+  ]
+}

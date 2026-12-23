@@ -1,0 +1,32 @@
+{
+  "original": "e0ac138ab9f3",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A language model is asked what time a town’s museum opens. It doesn’t have that fact, and it answers: “Tuesday to Sunday, 10 to 18”. What best explains that answer?",
+      "opciones": [
+        "It looked up the hours and misread them",
+        "It put together a continuation that sounds like opening hours",
+        "It got it wrong because the question was too short"
+      ],
+      "explicacion": "It put together a text that sounds like the opening hours it has seen. A model writes probable continuations: a sentence being probable doesn’t make it true. That’s what class 15 of How AI models work shows. The most likely mistake is the first one: the case doesn’t say it had anywhere to look. A longer question wouldn’t give it the fact either. Today you’re going to read answers like that, and you’ll have to notice what they state without having read it."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A program recognizes rare stamps. It was tuned with 200 photos and tested with those same 200: it got them all right. What does that result show?",
+      "opciones": [
+        "That it will get almost all the ones that arrive right",
+        "That 200 photos are enough for this job",
+        "That it solves what it has already seen, and it still has to be tested with others"
+      ],
+      "explicacion": "That it solves what it has already seen. It may have learned to recognize stamps or it may have those 200 written down: this test can’t tell the two apart. It’s class 8 of How AI models work. The most likely mistake is the first one, because 200 out of 200 is impressive. You need a group that wasn’t used for tuning. Today you write the program, and it runs the same risk."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A function sorts parcels. First: `if peso > 5: return \"grande\"` (weight over 5: large). Then: `if fragil: return \"a mano\"` (fragile: by hand). Everything fragile has to go by hand. A fragile vase weighing 8 arrives. What happens?",
+      "opciones": [
+        "It returns «grande»: the second condition isn’t looked at",
+        "It returns «a mano»: both are met and the last one counts",
+        "It returns both, because both are met"
+      ],
+      "explicacion": "It returns «grande». `return` ends the function, so fragile isn’t even looked at. You fix it by putting the condition that has to win first. The most likely mistake is the second one: thinking the program checks everything and chooses at the end. Today the order of the rules changes the result."
+    }
+  }
+}

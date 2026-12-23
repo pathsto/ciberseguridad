@@ -1,0 +1,97 @@
+{
+  "original": "f5b54167ed6b",
+  "titulo": "Tool contracts",
+  "objetivos": [
+    "Write a tool’s contract with what it takes, what it changes and how it reports a failure.",
+    "Predict which requests a contract accepts, including those with missing or extra fields.",
+    "Write a validator that reads the contract and collects all of a request’s problems, without changing it.",
+    "Tell apart a problem of shape, one of data and one of intention, and say who can notice it.",
+    "Correct a contract that lets a wrong request through and show which case checks it."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with lists, dictionaries, `for` and `if`, as in Problem solving and programming.",
+    "Know that a language model returns text and can write something false with confidence, as in How AI models work.",
+    "Open a terminal, move between folders and run a program. JSON and an agent’s loop are explained here."
+  ],
+  "entender": [
+    "What a tool’s description has to say so that it’s clear what it takes, what it changes and how it fails.",
+    "What a validator can notice, what only the tool can notice and what neither of them notices.",
+    "Why a written rule that no program checks stops nothing."
+  ],
+  "construir": {
+    "que": "The contracts of three tools for a fictional help desk and a Python validator that compares each request with them before running it.",
+    "comprobar": "Put the ten saved requests through and compare with what you predicted. The checker also tests your validator with tools you haven’t seen: if you wrote the names inside instead of reading the contract, it fails. The case that shows the limit is request 10: it passes everything and creates the task about another machine. You see it by comparing the database with what the person said, not in the message."
+  },
+  "bibliografia": {
+    "mcp-herramientas": {
+      "para_que": "In English. “Tool” and “Error Handling” are the first reading in part 1: what a tool definition contains and which errors go back to the model."
+    },
+    "json-schema-objetos": {
+      "para_que": "In English. “Properties”, “Required Properties” and “Additional Properties”, the second reading in part 1. The examples show what is accepted and what isn’t."
+    },
+    "json-schema-numeros": {
+      "para_que": "In English. “integer”: why `\"42\"` isn’t a whole number and `1.0` is."
+    },
+    "json-schema-enum": {
+      "para_que": "In English. How a field is limited to a list of values."
+    },
+    "json-schema-textos": {
+      "para_que": "In English. “Length”: `minLength`, the rule you add in part 5."
+    },
+    "python-tipos-es": {
+      "para_que": "The Python documentation in Spanish; this section is still in English. “Boolean Type - bool”: why `True` passes for a whole number."
+    },
+    "python-tipos-en": {
+      "para_que": "In English. The same section."
+    },
+    "anthropic-herramientas": {
+      "para_que": "In English. “Prompt-engineering your tool descriptions”: describing a tool as you would to someone who has just joined the team."
+    },
+    "hf-herramientas-es": {
+      "para_que": "In Spanish. Another explanation of what a tool contains and how the model is told about it. Useful if part 1 is hard going."
+    },
+    "hf-herramientas-en": {
+      "para_que": "In English. The same page."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three purchases for the kitchen (10 min)",
+      "texto": "Fictional case. In a club’s kitchen, a program uses a language model to do the shopping. The model doesn’t buy: it writes a request, and the program sends it to the supplier. The function that makes the purchase was described like this: “pedir: places an order” (`pedir` is “order”). Today the model wrote three. One: “order flour”, with no quantity. Two: “order 20 yeast sachets”, and the supplier sells them in boxes of 50. Three: “order 3 kilos of cocoa”, when the cook had said coffee. What would you add to that description so that it’s clear what has to be sent, what changes and what happens if something fails? And for each of the three requests: who or what could notice the problem before buying, and by looking at what? Answer without looking anything up and explain why. Keep it: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What has to be known before asking (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What the contract says and what it doesn’t (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Checking before running (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What the validator answers (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Three ways of being wrong (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who can notice (6 min)"
+    },
+    "practica": {
+      "titulo": "Three tools and ten requests (170 min)"
+    },
+    "error": {
+      "titulo": "The notes for adding a fourth tool (18 min)",
+      "pista": "For each note, ask yourself which part enforces it: the contract, the validator, the tool or none. Then look for a request that contradicts it."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

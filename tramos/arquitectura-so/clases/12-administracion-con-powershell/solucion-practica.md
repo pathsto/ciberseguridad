@@ -96,6 +96,8 @@ exit $faltan
 
 Con el listado A sale con **0**. Sin la fila de `respaldo`, con **1**. Sin una sola de las filas de `copias`, sigue saliendo con **0**, porque queda la otra: para que `copias` falte hay que borrar las dos. Sin las tres filas, **2**. Si a Marta le importa que haya **dos** copias, una por disco, este código no se lo dice: habría que comparar `.Count` con 2.
 
+Si lo corrés con `-File` y no ves las filas, no es una falla de tu script: el `exit` puede cortar la tabla. Corrélo en una PowerShell abierta y mirá `$LASTEXITCODE`, como en la lectura 2.
+
 Lo que no demuestra: que las copias terminen bien. Un proceso que está corriendo puede estar trabado.
 
 ## 4. Con qué permisos se mira

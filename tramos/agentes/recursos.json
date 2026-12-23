@@ -7,7 +7,7 @@
       "url": "https://www.anthropic.com/research/building-effective-agents",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 1 y 9. Leído: desde «What are agents?» hasta el resumen. Recomienda empezar por lo más simple, distingue un flujo fijo de un agente y nombra las condiciones para parar. Es de 2024 y avisa que las herramientas que menciona cambiaron. Solo enlace.",
+      "por_que": "Clases 1, 2 y 9. Leído: desde «What are agents?» hasta el resumen. La clase 1 usa «When (and when not) to use agents», «Workflow: Routing», «Agents» y «Summary»; la 2, de «Agents», que cada paso se compruebe con lo que devuelve el entorno. Recomienda empezar por lo más simple, distingue un flujo fijo de un agente y nombra las condiciones para parar. Es de 2024 y avisa que las herramientas que menciona cambiaron. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -29,7 +29,7 @@
       "url": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/01-intro-to-ai-agents/README.md",
       "licencia": "MIT",
       "idioma": "en",
-      "por_que": "Clase 1. Secciones que sirven: «What are AI Agents?», los tipos y «When to Use AI Agents». Da tres situaciones en las que un agente tiene sentido. Es el original en inglés; la lectura se hizo en la traducción al español.",
+      "por_que": "Clase 1. Secciones que sirven: «What are AI Agents?», los tipos y «When to Use AI Agents». Da tres situaciones en las que un agente tiene sentido. Es el original en inglés, leído en esas secciones.",
       "tipo": "documento",
       "revisado": null
     },
@@ -40,7 +40,7 @@
       "url": "https://huggingface.co/learn/agents-course/es/unit1/agent-steps-and-structure",
       "licencia": "Apache-2.0",
       "idioma": "es",
-      "por_que": "Clase 2. Leído: los componentes, el ciclo y el comienzo del ejemplo del clima. Explica el bucle con un caso chico. Es la edición en español.",
+      "por_que": "Clase 2. Leída completa: los componentes, el ciclo y el ejemplo del clima. Explica el bucle con un caso chico. Es la edición en español.",
       "tipo": "documento",
       "revisado": null
     },
@@ -51,7 +51,7 @@
       "url": "https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure",
       "licencia": "Apache-2.0",
       "idioma": "en",
-      "por_que": "Clase 2. Es la edición en inglés de la misma página; se abrió, y la lectura se hizo en la edición en español.",
+      "por_que": "Clase 2. Es la edición en inglés de la misma página. Se leyeron completas las dos ediciones.",
       "tipo": "documento",
       "revisado": null
     },
@@ -62,7 +62,7 @@
       "url": "https://huggingface.co/learn/agents-course/es/unit1/tools",
       "licencia": "Apache-2.0",
       "idioma": "es",
-      "por_que": "Clase 3, para profundizar. Leído: qué contiene una herramienta, cómo funciona y cómo se le describe al modelo. Dice que el modelo solo escribe texto y que el agente hace la llamada.",
+      "por_que": "Clase 2 y, para profundizar, clase 3. La 2 leyó «¿Cómo funcionan las herramientas?»; la 3, qué contiene una herramienta, cómo funciona y cómo se le describe al modelo. Dice que el modelo solo escribe texto y que el agente hace la llamada.",
       "tipo": "documento",
       "revisado": null
     },
@@ -73,7 +73,7 @@
       "url": "https://huggingface.co/learn/agents-course/en/unit1/tools",
       "licencia": "Apache-2.0",
       "idioma": "en",
-      "por_que": "Clase 3, para profundizar. Es la edición en inglés de la misma página; la lectura se hizo en la edición en español.",
+      "por_que": "Clase 2 y, para profundizar, clase 3. Es la edición en inglés de la misma página. La clase 2 leyó «How do tools work?» en las dos ediciones; la lectura de la 3 se hizo en la edición en español.",
       "tipo": "documento",
       "revisado": null
     },
@@ -95,7 +95,7 @@
       "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools",
       "licencia": "Apache-2.0 y MIT según el aporte (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: «Tool», «Stateful Tools», «Error Handling» y «Security Considerations». Muestra qué lleva la definición de una herramienta y separa un pedido mal formado de un error que el modelo puede corregir.",
+      "por_que": "Clase 3 y, para profundizar, clase 6. La 3 leyó «Tool», «Stateful Tools», «Error Handling» y «Security Considerations»; la 6, «Security Considerations». Muestra qué lleva la definición de una herramienta y separa un pedido mal formado de un error que el modelo puede corregir.",
       "tipo": "documento",
       "revisado": null
     },
@@ -111,13 +111,68 @@
       "revisado": null
     },
     {
+      "id": "json-schema-numeros",
+      "titulo": "Understanding JSON Schema: numeric types",
+      "autor": "Autores de JSON Schema",
+      "url": "https://json-schema.org/understanding-json-schema/reference/numeric",
+      "licencia": "BSD-3-Clause o AFL-3.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: «integer». Muestra que un número entre comillas no es un entero y que `1.0` sí lo es.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "json-schema-enum",
+      "titulo": "Understanding JSON Schema: enumerated values",
+      "autor": "Autores de JSON Schema",
+      "url": "https://json-schema.org/understanding-json-schema/reference/enum",
+      "licencia": "BSD-3-Clause o AFL-3.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leída la página. Muestra cómo limitar un campo a una lista de valores.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "json-schema-textos",
+      "titulo": "Understanding JSON Schema: string",
+      "autor": "Autores de JSON Schema",
+      "url": "https://json-schema.org/understanding-json-schema/reference/string",
+      "licencia": "BSD-3-Clause o AFL-3.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: «Length» y «Regular Expressions». Presenta `minLength`, que la práctica agrega a un contrato.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-tipos-es",
+      "titulo": "Tipos integrados (edición en español)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/stdtypes.html#boolean-type-bool",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 3. Leído: «Boolean Type - bool», que en la edición en español todavía está en inglés. Dice que `bool` es una subclase de `int`.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-tipos-en",
+      "titulo": "Built-in Types",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/stdtypes.html#boolean-type-bool",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Es la edición en inglés de la misma página.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "anthropic-herramientas",
       "titulo": "Writing effective tools for agents",
       "autor": "Anthropic",
       "url": "https://www.anthropic.com/research/writing-tools-for-agents",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 3, para profundizar. Leído: «What is a tool?», «Choosing the right tools for agents» y «Prompt-engineering your tool descriptions». Propone pocas herramientas con un propósito claro y describirlas como a alguien que recién llega al equipo. Solo enlace.",
+      "por_que": "Clase 3. Leído: «What is a tool?», «Choosing the right tools for agents», «Optimizing tool responses for token efficiency» y «Prompt-engineering your tool descriptions». Propone pocas herramientas con un propósito claro y describirlas como a alguien que recién llega al equipo. Solo enlace.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -128,7 +183,7 @@
       "url": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/translations/es/12-context-engineering/README.md",
       "licencia": "MIT",
       "idioma": "es",
-      "por_que": "Clase 4. Leído: «Gestión del Contexto», «Inspección del Contexto» y «Fallos Comunes de Contexto». Da nombres a lo que sale mal cuando sobra o se contradice lo que lee el modelo. La misma página avisa que la traducción es automática y que manda el original en inglés.",
+      "por_que": "Clase 4 y, para profundizar, clase 5. La 4 leyó la página completa y usa «Gestión del Contexto», «Inspección del Contexto» y «Fallos Comunes de Contexto»; la 5, de «Fallos Comunes de Contexto», qué pasa cuando entra un dato equivocado. Da nombres a lo que sale mal cuando sobra o se contradice lo que lee el modelo. La misma página avisa que la traducción es automática y que manda el original en inglés.",
       "tipo": "documento",
       "revisado": null
     },
@@ -139,7 +194,7 @@
       "url": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/12-context-engineering/README.md",
       "licencia": "MIT",
       "idioma": "en",
-      "por_que": "Clase 4. Secciones que sirven: «Managing Context», «Inspecting Context» y «Common Context Failures». Da nombres a lo que sale mal cuando sobra o se contradice lo que lee el modelo. Es el original en inglés; la lectura se hizo en la traducción al español.",
+      "por_que": "Clase 4 y, para profundizar, clase 5. Secciones que sirven: «Managing Context», «Inspecting Context» y «Common Context Failures». Da nombres a lo que sale mal cuando sobra o se contradice lo que lee el modelo. Es el original en inglés. La clase 4 leyó «Managing Context», «Inspecting Context», «Context Distraction» y «Context Clash»; la 5, de «Common Context Failures», qué pasa cuando entra un dato equivocado.",
       "tipo": "documento",
       "revisado": null
     },
@@ -183,7 +238,7 @@
       "url": "https://github.com/microsoft/ai-agents-for-beginners/blob/main/13-agent-memory/README.md",
       "licencia": "MIT",
       "idioma": "en",
-      "por_que": "Clase 5. Secciones que sirven: «Understanding AI Agent Memory» y los tipos de memoria. Separa lo que dura una sesión de lo que se guarda. Es el original en inglés; la lectura se hizo en la traducción al español.",
+      "por_que": "Clase 5. Secciones que sirven: «Understanding AI Agent Memory» y los tipos de memoria. Separa lo que dura una sesión de lo que se guarda. Es el original en inglés; esa parte se leyó completa en las dos ediciones.",
       "tipo": "documento",
       "revisado": null
     },
@@ -227,7 +282,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 5, 6, 7, 15 y 16. Leído: las secciones 1, 3, 4, 6, 7 y 9. Dice que una marca de «confirmado» no alcanza: la confirmación tiene que valer para esa llamada exacta, no estar vencida y no haberse usado.",
+      "por_que": "Clases 5, 6, 7, 15 y 16. Leído: las secciones 1, 3, 4, 6, 7 y 9. La clase 5 usa la 3, «Memory & Context Security», con sus seis recomendaciones; la 6, la 1: rechazar una herramienta desconocida, devolver el motivo y los límites de un control previo. Dice que una marca de «confirmado» no alcanza: la confirmación tiene que valer para esa llamada exacta, no estar vencida y no haberse usado.",
       "tipo": "documento",
       "revisado": null
     },
@@ -392,7 +447,7 @@
       "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 12, 13 y 16. Leído: la estructura de una evaluación, los tipos de corrector, la variación entre corridas y la guía por pasos. Pide mirar el estado final, probar también lo que no tiene que pasar y tener una solución de referencia por caso. Solo enlace.",
+      "por_que": "Clases 12, 13 y 16 y, para profundizar, clase 1. Leído: la estructura de una evaluación, los tipos de corrector, la variación entre corridas y la guía por pasos; la clase 1 leyó los pasos 2 y 3 de esa guía. Pide mirar el estado final, probar también lo que no tiene que pasar y tener una solución de referencia por caso. Solo enlace.",
       "tipo": "articulo",
       "revisado": null
     },

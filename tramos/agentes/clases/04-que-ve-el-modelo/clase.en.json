@@ -1,0 +1,78 @@
+{
+  "original": "61a14cc2b80d",
+  "titulo": "What the model sees on each turn",
+  "objetivos": [
+    "Say what the model receives in a call from the saved conversation, the cap and the way of trimming.",
+    "Predict what is lost by keeping the latest, by summarizing and by pinning messages, and compare it with the run.",
+    "Write in Python the function that builds the context with what is pinned, the complete pairs and the latest.",
+    "Point out what a check on the context verifies, and show with a run something it doesn't verify."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with lists, dictionaries, `for` and `if`, as in Problem solving and programming. `continue`, `break` and `raise` are recalled here.",
+    "Know that a language model receives a text on each request and that its context window is measured in tokens, as in How AI models work. The review recalls it.",
+    "Open a terminal, move between folders and run a program."
+  ],
+  "entender": [
+    "Why a fact that is in the conversation may not have reached the model.",
+    "What each way of trimming loses: keeping the latest, summarizing the old part or pinning what always has to be there.",
+    "What a check on the context says and what it doesn't say about what the model will do."
+  ],
+  "construir": {
+    "que": "A function in Python that builds what is sent to the model without going over a cap: it always keeps what you marked as pinned, doesn't separate a request from its result and fills up with the latest. It runs on your computer, with no key and no internet.",
+    "comprobar": "Write beforehand what each of the three ways loses and compare with the runs. Then try the pinned list `[1, 2, 4, 8]`: the four checks have to pass and, even so, the day that reaches the model has to be the old one. If you only count the passes, that context looks correct."
+  },
+  "bibliografia": {
+    "ms-contexto-es": {
+      "para_que": "In Spanish, machine translated. The same page as the next entry."
+    },
+    "ms-contexto-en": {
+      "para_que": "In English. It's the reading of the practice: “Managing Context” and “Common Context Failures”. It's the original, which prevails if the translation isn't clear."
+    },
+    "perdido-en-el-medio": {
+      "para_que": "In English. The abstract tells how several models from 2023 made worse use of a fact placed in the middle of a long text."
+    },
+    "anthropic-contexto": {
+      "para_que": "In English. “Compaction” explains how a long conversation is summarized in a real agent and warns what is at risk when summarizing too much."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Ten messages out of sixty (8 min)",
+      "texto": "Fictional case. At a cultural center, Julián is preparing an exhibition with an assistant built on a language model. In the second message he writes: “The room has to be free by 7 p.m., because there's another activity”. Sixty messages follow about the paintings, the lights and the signs; in one of them he swaps the order of two paintings. At the end he asks: “Put together the schedule for the day”. The program can only send the model part of the chat: what about ten messages take up. Which ones would you send, and why? What would be lost if you sent the last ten? And if you sent a summary? Finally, how would you notice, before seeing the schedule, that something was missing? Answer without looking anything up. Also write down which fact would make you change your mind. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What isn't sent isn't there (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What travelled (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Three ways of trimming (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What is lost (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Look at what was sent (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What a check says (6 min)"
+    },
+    "practica": {
+      "titulo": "Twenty messages and a cap (155 min)"
+    },
+    "error": {
+      "titulo": "The notes on the function that builds the context (18 min)",
+      "pista": "For each note, find in which function that happens and what that line looks at. Then think which pinned messages or which cap would give something else."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

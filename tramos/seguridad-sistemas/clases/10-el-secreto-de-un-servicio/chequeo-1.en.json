@@ -1,0 +1,32 @@
+{
+  "original": "7a68e02e0a9e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a neighborhood radio station, a service's key goes in `Environment=`. Someone gives the unit file the permissions `-rw-------`, owned by root. Who can find out the key now?",
+      "opciones": [
+        "Only root, because nobody else opens the file",
+        "root and the service's account",
+        "Any account that asks systemd about that service"
+      ],
+      "explicacion": "Any account. `systemctl show` answers with the configuration systemd has already read, and there's no need to open the file. The first option looks at a single place, the one that was fixed. The second adds the service's account, which does have it in its environment, and forgets the same door. To avoid this mistake, follow the data: who read it and who they tell."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. You want to know whether the other accounts on a machine can see a key that goes in a program's arguments. Which test shows it?",
+      "opciones": [
+        "`sudo ps -ww -o args= -p` with the process number",
+        "`sudo -u visita ps -ww -o args= -p` with the process number",
+        "`ls -l` on the program's file"
+      ],
+      "explicacion": "The one done with another account. `sudo ps` runs as root, which sees almost everything: finding it that way says nothing about the others. `ls -l` shows who can open the program, not what arguments it started with. The most common mistake is testing with the account you have at hand. The account in the test has to be the one that worries you."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A library takes the key out of the unit file and puts it in a file that only root reads. The service runs with its own account. What new problem appears?",
+      "opciones": [
+        "The service can't read the file either",
+        "None: the service reads it because it's started by systemd, which runs as root",
+        "The file is in view in `systemctl show`"
+      ],
+      "explicacion": "The service is left out. If you didn't know, that's fine: it's what the next reading solves. The kernel looks at which account the program runs with, and it isn't root. The second option confuses who starts it with who runs it. The third is half true: systemd can show a file's path, not what's inside. What's missing is someone who reads the file as root and passes its contents only to that service."
+    }
+  }
+}

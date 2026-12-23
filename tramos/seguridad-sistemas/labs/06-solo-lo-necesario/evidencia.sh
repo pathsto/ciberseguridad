@@ -17,6 +17,16 @@ aplicar() { install -m 644 trabajo/turnos.service "$unidad"; systemctl daemon-re
 # «restart» vuelve apenas lanza el programa: si después falla, hay que mirarlo aparte.
 corre() { sleep 1; systemctl is-active --quiet turnos; }
 codigo() { curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/ || true; }
+# El pedido de la práctica, pegado a «restart»: insiste si el puerto todavía no abrió, y también ante un 500.
+insistir() { # insistir CÓDIGO-HTTP o «no corre»
+    echo '-- el curl de la práctica, sin esperar'
+    curl -i --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1/ > /tmp/pedido.txt 2> /tmp/avisos.txt
+    local dio=$?
+    grep -E '^(curl|Warning)' /tmp/avisos.txt; grep '^HTTP' /tmp/pedido.txt
+    if [[ $1 == 'no corre' ]]; then exigir 'curl no se pudo conectar' 7 "$dio"; grep -q 'Failed to connect' /tmp/avisos.txt || falla 'curl no dijo Failed to connect'
+    else exigir 'última respuesta' "$1" "$(awk '/^HTTP/ {c = $2} END {print c}' /tmp/pedido.txt)"; fi
+    [[ $1 != 500 ]] || (($(grep -c '^HTTP' /tmp/pedido.txt) > 1)) || falla 'el 500 no salió repetido'
+}
 puntaje() { systemd-analyze security --no-pager turnos.service | tail -n 1; }
 agregar() { sed -i "/^ExecStart=/i $1" trabajo/turnos.service; }
 n=0
@@ -26,6 +36,7 @@ paso() {
     local http=$2; shift 2
     sed -n '/^\[Service\]/,/^$/p' trabajo/turnos.service
     aplicar && echo '(restart no mostró ningún error)'
+    insistir "$http"
     if corre; then exigir 'pedido' "$http" "$(codigo)"; echo "contesta: $http"
     else exigir 'no corre' "$http" 'no corre'; mostrar systemctl status turnos --no-pager; fi
     [[ $http != 500 ]] || journalctl -u turnos -n 3 -o cat --no-pager

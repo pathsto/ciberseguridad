@@ -1,0 +1,190 @@
+{
+  "id": "seguridad-sistemas/12",
+  "titulo": "Una identidad para muchos equipos: directorio y Kerberos",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Trabajar en la terminal de una máquina virtual con Debian, instalar un paquete y editar un archivo, como en Arquitectura de computadoras y sistemas operativos. Sin máquina virtual, la clase trae salidas guardadas.",
+    "Distinguir factores de autenticación y reconocer cuándo dos accesos dependen de una misma cuenta, como en la clase 5 de Introducción a la seguridad.",
+    "Separar quién es alguien de qué puede hacer, y achicar un permiso a lo que hace falta, como en la clase 14 de Introducción a la seguridad.",
+    "No hace falta conocer Kerberos, LDAP ni Active Directory."
+  ],
+  "entender": [
+    "Por qué juntar la identidad en un solo lugar ayuda a dar de baja y también concentra el riesgo.",
+    "Por qué una baja bien hecha puede dejar accesos abiertos durante horas, y quién decide cuándo se cierran."
+  ],
+  "construir": {
+    "que": "Un reino de Kerberos de prueba en tu máquina virtual, la secuencia de pedidos dibujada y una tabla de qué se corta al instante y qué recién al vencer cuando se da de baja a alguien.",
+    "comprobar": "Escribí la predicción de cada renglón antes de probarlo. Después hacé la baja y probá por separado un `kinit` nuevo, el ticket de servicio que ya tenía y el pedido de otro servicio. `bash check.sh` mide lo mismo en otro reino y lo compara con tu tabla. Si probás solo el `kinit` nuevo, la baja parece completa y no lo es."
+  },
+  "objetivos": [
+    "Explicar qué se gana y qué se arriesga al decidir la identidad en un solo lugar.",
+    "Ordenar los pedidos entre la persona, el KDC y el servicio, y decir cuáles no pasan por el KDC.",
+    "Comprobar que un servicio valida un ticket con su propia clave, sin recibir la contraseña.",
+    "Predecir y medir qué se corta al instante y qué recién al vencer cuando se da de baja a alguien.",
+    "Relacionar cada pieza del reino con la de Active Directory y decir qué no se puede dar por igual."
+  ],
+  "requiere": [
+    "intro-seguridad/05",
+    "intro-seguridad/14"
+  ],
+  "minutos": 296,
+  "bibliografia": [
+    {
+      "ref": "kerberos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §1.1 es la primera lectura de la práctica: el intercambio completo. El §1.4 dice que un ticket no autoriza por sí solo; el §1.6, de qué depende todo; el §3.3.3, hasta cuándo vale lo que se pide."
+    },
+    {
+      "ref": "mit-kadmin",
+      "grupo": "base",
+      "para_que": "En inglés. Qué dice de `-allow_tix`, y cómo se agrega y se saca una clave del keytab de un servicio."
+    },
+    {
+      "ref": "mit-tickets",
+      "grupo": "base",
+      "para_que": "En inglés. `kinit` y `klist` con sus salidas, y qué es un ticket que se renueva."
+    },
+    {
+      "ref": "mit-kvno",
+      "grupo": "base",
+      "para_que": "En inglés. El programa con el que pedís el ticket de un servicio."
+    },
+    {
+      "ref": "mit-kdc",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se crea un reino: lo que `crear.sh` hace por vos."
+    },
+    {
+      "ref": "mit-krb5-conf",
+      "grupo": "base",
+      "para_que": "En inglés. La tolerancia del reloj y su efecto sobre el vencimiento."
+    },
+    {
+      "ref": "mit-keytab",
+      "grupo": "base",
+      "para_que": "En inglés. Qué guarda el archivo con la clave de un servicio."
+    },
+    {
+      "ref": "windows-kerberos",
+      "grupo": "base",
+      "para_que": "En inglés. «How Kerberos authentication works» es la segunda lectura de la práctica: las mismas piezas, con los nombres de Active Directory."
+    },
+    {
+      "ref": "windows-kile",
+      "grupo": "base",
+      "para_que": "En inglés. Un KDC que puede volver a mirar la cuenta antes de entregar el ticket de un servicio."
+    },
+    {
+      "ref": "windows-spn",
+      "grupo": "base",
+      "para_que": "En inglés. Qué es un SPN, el nombre de un servicio en Active Directory."
+    },
+    {
+      "ref": "debian-ldap-es",
+      "grupo": "base",
+      "para_que": "En español. El comienzo del §11.7: para qué sirve un directorio LDAP. No hace falta instalarlo."
+    },
+    {
+      "ref": "debian-ldap-en",
+      "grupo": "base",
+      "para_que": "La misma sección, en inglés."
+    },
+    {
+      "ref": "windows-adds",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Qué guarda el directorio de Active Directory y cómo se copia entre controladores."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. En una estación de mareas hay ocho computadoras y un solo equipo que comprueba las contraseñas de todas. A las 9, Celia escribe la suya y empieza a trabajar en la planilla de mediciones. A las 10 deja el puesto y Omar cierra su cuenta en el equipo central. A las 11, la computadora de Celia sigue prendida, con su sesión. ¿Puede seguir usando la planilla? ¿Puede abrir otro programa de la estación, que no había usado? ¿Y entrar de nuevo desde otra computadora? Contestá las tres por separado, sin buscar, y explicá quién decide en cada caso. Otra cosa: si a las 12 se apaga el equipo central, ¿qué deja de funcionar? Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "La última mañana de Celia (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una lista para todos los equipos (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué ve la baja central? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dos tickets y varias claves (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Quién comprueba qué? (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Quién mira lo que cambió (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Se corta o sigue? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/12-un-reino-de-prueba",
+      "verifica": "labs/12-un-reino-de-prueba/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Un reino para dos servicios (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate dónde está el dato del que habla y quién lo mira: el KDC, el servicio o la computadora de la persona.",
+      "titulo": "La hoja de bajas (16 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

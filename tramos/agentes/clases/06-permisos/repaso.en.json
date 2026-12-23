@@ -1,0 +1,32 @@
+{
+  "original": "a16efafb0131",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A program builds a single text for the model, with markers: `[instrucciones]` (instructions), `[persona]` (person) and `[documento]` (document). The document comes from someone else and has an order written in it. Do the markers prevent the model from following it?",
+      "opciones": [
+        "Yes: the model only obeys what is under `[instrucciones]`",
+        "No: they are text the model learned to follow, not a barrier",
+        "Yes, as long as the document goes at the end"
+      ],
+      "explicacion": "They don't. As in How AI models work, the markers are part of the text. Training it to follow them makes it more likely to tell who is speaking, and doesn't guarantee it. The most common mistake is the first, because at a glance they look like separate sections. Changing the order doesn't create a barrier either. Today you'll put the check somewhere else."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. The `pagos` (payments) table is created in a PostgreSQL database. The role `agente`, which is neither its owner nor a superuser, has been neither given nor forbidden anything on it. The agent tries to read it. What happens?",
+      "opciones": [
+        "It reads it, because nobody forbade it",
+        "It reads it, and can't change it",
+        "The server rejects it"
+      ],
+      "explicacion": "It rejects it. In Data and databases you saw that only its owner and superusers can act on a new table; everyone else has to be given access. Nobody had to remember to forbid it. The second mistake assumes that reading comes for free, and it's a separate privilege. Today you'll write a program that behaves the same way with whatever nobody foresaw."
+    },
+    "rep-3": {
+      "enunciado": "In Python, what do `\"E-\" in \"E-2\"` and `\"E-\" in [\"E-2\"]` give, in that order?",
+      "opciones": [
+        "`True` and `False`",
+        "`True` and `True`",
+        "`False` and `False`"
+      ],
+      "explicacion": "`True` and `False`. In a string, `in` looks for a substring: `E-` is inside `E-2`. In a list, it asks whether any of its elements is equal, and none is. Mixing them up makes a check accept pieces of a name. Today the allowed values go in lists, and this is why."
+    }
+  }
+}
