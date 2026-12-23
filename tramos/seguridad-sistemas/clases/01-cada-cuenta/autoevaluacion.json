@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En el servidor de una radio, `passwd -S locutor` muestra una `L`. El registro de SSH de ayer dice `Accepted publickey for locutor`. Alguien concluye: «El registro está mal, porque la cuenta está cerrada». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: con la contraseña bloqueada, SSH no puede aceptar a nadie en esa cuenta",
+        "Que las dos cosas pueden ser ciertas: la `L` habla de la contraseña, y entró con una clave",
+        "Que alguien desbloqueó la contraseña ayer y la volvió a bloquear después de entrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dos pueden ser ciertas. `L` dice que la contraseña está bloqueada, y `publickey` dice que no se usó la contraseña. La primera opción toma un estado por el otro y descarta la evidencia porque no encaja. La tercera es posible, pero inventa dos pasos que nada muestra y que no hacían falta. Lo que falta mirar es `chage -l locutor`, y qué claves hay en su `authorized_keys`."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una guía de montaña trabaja por temporadas. En abril le cerraron la cuenta con `sudo usermod -L -e 1 guia`. En noviembre vuelve, corren `sudo passwd -u guia` y `passwd -S` muestra una `P`. Escribe bien su contraseña y no entra. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacarle el vencimiento a la cuenta, que sigue en 1970",
+        "Ponerle una contraseña nueva, porque la anterior se perdió al bloquearla",
+        "Crear la cuenta de nuevo: una cuenta que venció no se puede volver a abrir"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta el vencimiento: `sudo chage -E -1 guia`. En abril se cambiaron dos cosas y en noviembre se deshizo una. La `P` dice que la contraseña está bien, y por eso confunde. La segunda opción no corresponde: bloquear agrega un `!` adelante y desbloquear lo saca, así que la contraseña es la misma. La tercera deja los archivos de antes a nombre de la cuenta vieja, y no hace falta."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En `/srv/coro`, `ls -l` muestra `-rw-r--r-- 1 1007 1007 partitura.txt`. Hoy crean la cuenta de Elías, y `id elias` contesta `uid=1007(elias) gid=1007(elias)`. Elías puede entrar en la carpeta. ¿Qué puede hacer con el contenido del archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leerlo, como cualquiera: el dueño es otra cuenta, que ya no existe",
+        "Nada: un archivo sin dueño lo abre solo root",
+        "Leerlo y modificarlo: el dueño es su cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "Leerlo y modificarlo. El archivo guarda 1007, y desde hoy 1007 es `elias`: le toca la clase del dueño, `rw-`. La primera opción habría sido correcta ayer, para cualquier cuenta. La segunda confunde «sin nombre» con «sin permisos». Nadie le dio ese archivo a Elías: lo heredó porque se borró una cuenta sin mirar qué dejaba."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un museo, tres personas atienden la boletería con la misma cuenta, `boleteria`. En la lista figura como responsable «el equipo». Ayer alguien borró las reservas del sábado. ¿Qué cambio resuelve el problema de fondo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar la contraseña cada mes y avisarles a las tres",
+        "Una cuenta para cada persona, y cerrar la compartida",
+        "Poner a la jefa como responsable de la cuenta compartida"
+      ],
+      "correcta": 1,
+      "explicacion": "Una cuenta por persona. Con una sola para tres, el registro dice `boleteria` y no puede decir quién. Además, cuando una se vaya, habrá que cambiarles la contraseña a las otras. La primera opción acota cuánto dura una contraseña que se filtró, y las tres la siguen compartiendo. La tercera mejora la lista, porque un nombre es mejor que «el equipo», pero la jefa tampoco va a saber cuál de las tres fue."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. A Julia, que sigue trabajando en una cooperativa de miel, le roban la notebook. Adentro estaba la clave de SSH con la que entra al servidor, sin frase que la proteja. Mañana tiene que seguir trabajando, desde otra computadora. Alguien propone bloquearle la contraseña con `passwd -l`. Otra persona, vencerle la cuenta. Decidí qué hacés hoy y en qué orden, decí qué logra y qué no logra cada propuesta, y con qué dos pruebas comprobás tu decisión. ¿Qué dato te haría cambiarla?",
+      "respuesta_modelo": "Saco esa clave de `~julia/.ssh/authorized_keys` y termino las sesiones que estén abiertas con la cuenta. Después, Julia crea una clave nueva en la otra computadora y se agrega. Bloquear la contraseña no sirve: la notebook entra con la clave, y la única perjudicada sería Julia. Vencer la cuenta sí frena la notebook, pero también a Julia: sirve como freno de emergencia por un rato si no puedo tocar la clave ya, y después hay que deshacerlo. Las dos pruebas: con la clave nueva Julia entra, y la robada ya no abre. Como la robada no la tengo para probar, miro que ya no figure en `authorized_keys` y que no quede ninguna sesión abierta. Cambiaría la decisión si el registro mostrara un ingreso después del robo: entonces cierro la cuenta entera y reviso qué se hizo antes de abrirla.",
+      "explicacion": "La cuenta tiene dueña y motivo: lo que sobra es una de sus entradas. Las dos propuestas salen de la práctica y las dos apuntan mal. Bloquear la contraseña actúa sobre un camino que nadie robó. Vencer la cuenta cierra todos, también el que Julia necesita. El error más común es repetir la receta de una baja sin preguntar si la persona se fue. El otro es sacar la clave y olvidarse de las sesiones: quien ya entró sigue adentro. Y una prueba sola no alcanza: hay que ver que lo robado no abre y que Julia puede trabajar."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Ayer alguien borró la cuenta `ines` sin mirar qué archivos tenía. Hoy todavía no se creó ninguna otra. Hay que encontrar lo que dejó en todo el equipo. ¿Con qué empezás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con `sudo find / -user ines`, que busca por el nombre de la cuenta",
+        "Con `ls -lR /home/ines`, que es donde guardaba lo suyo",
+        "Con `sudo find / -nouser`, que busca lo que no tiene cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "Con `-nouser`. Muestra todo archivo cuyo número no corresponde a ninguna cuenta. Si alguna otra se borró antes, también aparecen los suyos, y se separan por el número. La primera opción era la correcta ayer: hoy `find` contesta que `ines` no es una cuenta conocida. La segunda mira un solo lugar, y lo que se pierde de vista suele estar afuera de la carpeta personal. Conviene hacerlo antes de crear otra cuenta, que podría recibir ese número."
+    }
+  ]
+}

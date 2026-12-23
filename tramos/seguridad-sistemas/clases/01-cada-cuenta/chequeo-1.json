@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En el equipo de una heladería corre un programa propio que anota las temperaturas, con su cuenta, `frio`. Alguien revisa las cuentas con un filtro que muestra los UID desde 1000 y dice: «`frio` no existe». El programa sigue andando con esa cuenta. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "La cuenta se borró, y el programa sigue porque ya estaba abierto",
+        "Su UID es menor que 1000, y el filtro no la deja ver",
+        "Las cuentas de servicios se guardan en otra lista, que lee solo root"
+      ],
+      "correcta": 1,
+      "explicacion": "El filtro la dejó afuera. Las cuentas de servicios suelen tener un UID entre 100 y 999, y `getent passwd` sin filtro las muestra a todas. La primera opción describe algo que puede pasar, pero nada indica que alguien la haya borrado, y hay una causa más simple a la vista. La tercera mezcla dos cosas: lo que solo lee root es `/etc/shadow`, donde están las contraseñas, no la lista de cuentas."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En el equipo de un club hay una cuenta, `carteles`. No está en la lista y nadie de los presentes la reconoce. ¿Cuál es el mejor paso siguiente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Averiguar si se usa y qué archivos tiene, y quién la pidió",
+        "Borrarla: si nadie la reconoce, no tiene motivo para existir",
+        "Agregarla a la lista a nombre de quien hace la revisión, para que tenga dueño"
+      ],
+      "correcta": 0,
+      "explicacion": "Primero, averiguar. Que no haya un motivo a la vista es el problema a resolver, no la respuesta. Borrarla puede parar algo que depende de ella o dejar archivos sin dueño. La tercera opción completa la columna y no resuelve nada: un responsable es alguien que puede decir para qué existe la cuenta y si todavía hace falta. Mientras se averigua, se puede cerrar sin borrar nada: lo vas a ver en la próxima lectura."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. La lista de una imprenta nombra a `delfina`, que carga los pedidos desde hace un mes. `getent passwd delfina` no muestra nada. Los pedidos se cargan todos los días. ¿Qué conviene preguntar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué contraseña eligió Delfina",
+        "Si la lista quedó vieja y hay que sacar ese renglón",
+        "Con qué cuenta está cargando los pedidos"
+      ],
+      "correcta": 2,
+      "explicacion": "Con qué cuenta. Si los pedidos se cargan y Delfina no tiene cuenta, lo más probable es que use la de otra persona, y entonces el registro le atribuye el trabajo a quien no lo hizo. La segunda opción es razonable en otros casos, pero acá consta que ella trabaja desde hace un mes. La contraseña no se pregunta nunca, y sin cuenta no hay ninguna. Una cuenta que falta también es un problema de seguridad."
+    }
+  ]
+}

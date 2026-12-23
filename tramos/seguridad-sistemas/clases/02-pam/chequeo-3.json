@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Con el archivo de seis líneas de la lectura, la cuenta tiene tres fallos anotados hace un minuto y llega la contraseña correcta. ¿Qué línea decide?",
+      "tipo": "opcion",
+      "opciones": [
+        "La 2: la contraseña es correcta y corta",
+        "La 4: `pam_deny.so` siempre dice que no",
+        "La 1: anota un rechazo que nadie borra después"
+      ],
+      "correcta": 2,
+      "explicacion": "La 1. Dice que no y, como es `required`, queda anotado. La 2 dice que sí, pero no puede cortar porque ya hay un rechazo. La 3 corta. El error más probable es la primera opción, que olvida la condición de `sufficient`. La 4 no se llega a consultar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un observatorio bloquea cada cuenta después de tres fallos y la libera solo a mano. Una mañana, las ocho cuentas aparecen bloqueadas, cada una con tres fallos de madrugada. ¿Qué explica mejor lo que se ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alguien que sabe los nombres de las cuentas falló a propósito o probando",
+        "Alguien adivinó las ocho contraseñas",
+        "El contador se rompió: nadie falla en ocho cuentas a la vez"
+      ],
+      "correcta": 0,
+      "explicacion": "Alguien que sabe los nombres. No hace falta acertar para bloquear: alcanza con fallar. Si buscaba molestar o adivinar, estos datos no lo dicen. El error más probable es el segundo: una cuenta bloqueada muestra fallos, no un acierto. Es el costo del bloqueo, y por eso conviene que se libere sola."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En una sala de ensayo, el archivo del servicio `consola` tiene las líneas de `pam_faillock.so`, y el del servicio `panel`, solo las dos de `pam_unix.so`. Alguien falla veinte veces seguidas en `panel`. ¿Qué pasa con esa cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Queda bloqueada en los dos: los fallos son de la cuenta",
+        "Queda bloqueada solo en `panel`, donde falló",
+        "No se bloquea en ninguno: `panel` no anota los fallos"
+      ],
+      "correcta": 2,
+      "explicacion": "En ninguno. Quien anota es `pam_faillock.so`, y `panel` no lo llama. El error más probable es el primero: el registro es por cuenta, pero solo se escribe desde un servicio que tenga la línea. Probar el bloqueo en `consola` no dice nada de `panel`."
+    }
+  ]
+}

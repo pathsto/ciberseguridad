@@ -1,0 +1,32 @@
+{
+  "original": "c6af5acb6097",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On a laundry's machine there's this rule: `noa ALL=(root) /usr/sbin/service`. Whoever wrote it says: “Noa can only run bare `service`, which does nothing”. Is that so?",
+      "opciones": [
+        "Yes: with no arguments in the rule, Noa can't add any",
+        "No: Noa can run it with any arguments",
+        "No: the rule is badly written and sudo ignores it"
+      ],
+      "explicacion": "With any arguments. If the rule names only the program, any argument gets through: Noa can stop any service. It's the most common mistake when reading these rules, because you expect what isn't named to be forbidden. To allow the program without arguments, the rule has to end in `\"\"`. And the rule is well written: `visudo` answers `parsed OK`."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The file `/srv/menu/semana.txt` at a canteen belongs to the `menu` account, which can write to it. Ivo has to correct it. Which target account would you put in his rule?",
+      "opciones": [
+        "`(root)`, because sudo is for acting as root",
+        "`(ALL)`, so it doesn't fail if the file changes owner",
+        "`(menu)`, because that account is enough"
+      ],
+      "explicacion": "`(menu)`. The target account is the one that lends the permission, and `menu` can already write to that file. If something goes wrong, it goes wrong with what `menu` can do, not with what root can. The first option works and hands over more than is needed: sudo can act as any account. The second lets him choose among all of them, root included, to prevent a change nobody asked for."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. `visudo -cf` answers `parsed OK` about an assistant's rule. What has been checked?",
+      "opciones": [
+        "That it's well written",
+        "That it's well written and doesn't allow anything dangerous",
+        "That the assistant can already use it"
+      ],
+      "explicacion": "Only that it's well written. A rule that allows everything gets the same answer. The second option asks `visudo` for an opinion it doesn't give: it doesn't know what the task was. The third gets ahead of itself: `-f` reviewed some file, which isn't yet where sudo reads it. To know what it lets through you have to make the requests, the ones that have to go through and the ones that don't."
+    }
+  }
+}
