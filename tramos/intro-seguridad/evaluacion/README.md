@@ -60,7 +60,7 @@ El tramo cuenta como aprobado para vos cuando se cumplen las tres cosas a la vez
 
 - **Los ocho criterios en «logrado» o «destacado»**, con evidencia copiada en la lista, **en un caso nuevo y en su variante**, resueltos en días distintos.
 - **El examen de verdadero o falso aprobado** (49 puntos o más de 60, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: la lista junta varias clases en los criterios 5, 7 y 8, y cada par de casos pide solo algunos de sus controles. Lo que asegura cada clase por separado es su mínimo en el examen.
-- **Las pruebas del desafío 1**, [Auditar el servidor de un taller](../desafios/01-auditar-taller/consigna.md), corridas en tu máquina y marcadas como pasadas en la página del desafío. Es el único desafío publicado del tramo.
+- **Las pruebas del desafío 1**, [Auditar el servidor de un taller](../desafios/01-auditar-taller/consigna.md), corridas en tu máquina y marcadas como pasadas en la página del desafío. Un desafío es un problema sin pasos ni pistas, que muestra si dominás una unidad (de tres a cinco clases seguidas).
 
 No se promedia: un criterio en «todavía no» no se compensa con otro en «destacado» ni con un buen puntaje en el examen. La devolución del examinador no cuenta para esta regla, ni a favor ni en contra.
 
@@ -70,9 +70,11 @@ El umbral de 49 puntos sobre 60 (casi el 82 % de los puntos, cerca del piloto de
 
 ## Qué no reemplaza
 
-Esta regla te dice si ya podés seguir con lo próximo. No aprueba el tramo en el camino. Para eso faltan, como dicen [`tramo.json`](../tramo.json) y la [guía](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 1:
+**«Aprobado para vos» y aprobar el tramo en el camino son dos cosas distintas.** La primera es la regla de arriba: te dice si ya podés seguir, y hoy se puede cumplir. La segunda, hoy no: nadie puede aprobar todavía el tramo. Hay un solo desafío publicado, sobre las clases 1 a 3, y falta publicar los de las otras unidades.
 
-- **El desafío con su parte escrita**, revisada con la rúbrica.
+Para aprobar el tramo en el camino se pide además, como dicen [`tramo.json`](../tramo.json) y la [guía](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 1:
+
+- **Los desafíos, uno por unidad, con su parte escrita** revisada con la rúbrica.
 - **El proyecto**: el modelo de amenazas de un sistema cotidiano que elegís vos, publicado con su informe de verificación y revisado por dos pares.
 - **El oral de 30 minutos**, con otra persona y un sistema que no viste: dibujás su diagrama, encontrás tres amenazas y defendés cuál atenderías primero. Además toma una parte de un desafío, con datos nuevos. Los casos, la lista y el examinador entrenan la primera parte; la segunda se practica volviendo a resolver el desafío.
 

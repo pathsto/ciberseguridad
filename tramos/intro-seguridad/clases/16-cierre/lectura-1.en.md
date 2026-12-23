@@ -1,5 +1,5 @@
 ---
-original: 593da8568e7f
+original: 14c5e425f6e1
 ---
 # When is it finished?
 
@@ -18,7 +18,7 @@ This class closes the stage. You will go back over what you found hardest, finis
 
 If you have already finished part of the project, sessions 3 and 4 will be shorter.
 
-Completing the class does not pass the stage. The published challenges, the project review and the oral are separate.
+Completing the class does not pass the stage. The challenges, the project review and the oral are separate. A challenge is a problem with no steps or hints, which shows whether you have mastered a unit (three to five classes in a row). Nobody can pass the stage yet: only one challenge has been published, on classes 1 to 3, and those for the other units have not been published yet.
 
 A threat model can always grow. That is why “I can't think of anything else” does not tell you whether it is finished. Counting rows does not either. In this stage we use another rule: **it is finished when someone else can follow each answer back to a record, and what is not known is written down**. Finished does not mean that every threat is there. Nobody can promise that.
 

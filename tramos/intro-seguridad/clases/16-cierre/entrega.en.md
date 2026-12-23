@@ -1,5 +1,5 @@
 ---
-original: 65f2f6cb8244
+original: 90cbd24c73a1
 ---
 # Your project and what is left
 
@@ -28,7 +28,7 @@ Paste the report you already wrote, corrected. Do not write it again. Check that
 
 **What is left to pass the stage.** Answer yes or no, with the date:
 
-- Did I pass the stage challenges that are published? When this class was written there was one: “Audit a workshop's server”.
+- Did I pass the stage challenges that are published? When this class was written there was only one, “Audit a workshop's server”. While those for the other units are missing, nobody can pass the stage yet.
 - Did two peers review the project?
 - Did whoever maintains the path approve the project, after the two peers?
 - Did I do the rehearsal with someone else, or on my own?

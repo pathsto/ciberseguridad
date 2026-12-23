@@ -1,5 +1,5 @@
 ---
-original: ef2e2c914ffb
+original: 1e8daa3e886c
 ---
 
 # Introduction to Security assessment
@@ -64,7 +64,7 @@ The stage counts as passed for you when all three things hold at the same time:
 
 - **All eight criteria at “achieved” or “outstanding”**, with evidence copied into the checklist, **in a new case and in its variant**, solved on different days.
 - **The true or false test passed** (49 points or more out of 60, and at least 2 in each criterion), separately. The minimum per criterion is not redundant: the checklist brings several classes together in criteria 5, 7 and 8, and each pair of cases asks for only some of their controls. What secures each class one by one is its minimum in the test.
-- **The tests of challenge 1**, [Audit a workshop's server](../desafios/01-auditar-taller/consigna.md), run on your machine and marked as passed on the challenge's page. It is the only published challenge in the stage.
+- **The tests of challenge 1**, [Audit a workshop's server](../desafios/01-auditar-taller/consigna.md), run on your machine and marked as passed on the challenge's page. A challenge is a problem with no steps or hints, which shows whether you have mastered a unit (three to five classes in a row).
 
 There is no averaging: a criterion at “not yet” is not offset by another at “outstanding” or by a good score on the test. The examiner's feedback does not count for this rule, either for or against.
 
@@ -74,9 +74,11 @@ The threshold of 49 points out of 60 (almost 82 % of the points, close to the pi
 
 ## What it does not replace
 
-This rule says whether you are ready to move on. It does not pass the stage in the path. For that, as [`tramo.json`](../tramo.json) and the [guide](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 1, say, you still need:
+**“Passed for you” and passing the stage in the path are two different things.** The first is the rule above: it tells you whether you can move on, and it can be met today. The second cannot: nobody can pass the stage yet. Only one challenge has been published, on classes 1 to 3, and those for the other units have not been published yet.
 
-- **The challenge with its written part**, reviewed with the rubric.
+Passing the stage in the path also requires, as [`tramo.json`](../tramo.json) and the [guide](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 1, say:
+
+- **The challenges, one per unit, with their written part** reviewed with the rubric.
 - **The project**: the threat model of an everyday system that you choose, published with its verification report and reviewed by two peers.
 - **The 30-minute oral exam**, with another person and a system you have not seen: you draw its diagram, find three threats and defend which one you would deal with first. It also takes part of a challenge, with new data. The cases, the checklist and the examiner train the first part; the second is practised by solving the challenge again.
 

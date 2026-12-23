@@ -25,7 +25,7 @@ Pegá el informe que ya escribiste, corregido. No lo escribas de nuevo. Comprob�
 
 **Lo que falta para aprobar el tramo.** Contestá sí o no, con la fecha:
 
-- ¿Aprobé los desafíos del tramo que están publicados? Cuando se escribió esta clase había uno: «Auditar el servidor de un taller».
+- ¿Aprobé los desafíos del tramo que están publicados? Cuando se escribió esta clase había uno solo, «Auditar el servidor de un taller». Mientras falten los de las otras unidades, nadie puede aprobar todavía el tramo.
 - ¿Dos pares revisaron el proyecto?
 - ¿Quien mantiene el camino aprobó el proyecto, después de los dos pares?
 - ¿Hice el ensayo con otra persona, o sin nadie?
