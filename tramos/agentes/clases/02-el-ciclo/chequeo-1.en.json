@@ -1,0 +1,32 @@
+{
+  "original": "b9f401a5b08e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An assistant built on a language model is asked to delete a duplicate photo. The model answers with a text that names the delete function and the photo. What is still needed for the photo to disappear?",
+      "opciones": [
+        "Nothing: by writing the request, the model has already deleted it",
+        "For a program to read that text and run the function",
+        "For the model to confirm in another message that it deleted it"
+      ],
+      "explicacion": "For a program to read it and run the function. The model produces text: naming a function doesn't make it run. The most likely mistake is the first, because on the screen you see the request and right away the result, and it looks as if the same one did both. The third adds another text, which doesn't delete anything either."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A bakery's agent can check the stock and change prices. The model asks to raise the price of bread to 900. The owner wants no price to go up without her seeing it. Where can it be stopped so that it doesn't depend on the model?",
+      "opciones": [
+        "In the program, after receiving the request and before running it",
+        "In the tool's description, making it clear that it has to ask",
+        "In the final answer, asking it to say whether it changed anything"
+      ],
+      "explicacion": "In the program, between the request and running it. There the request is a piece of data, and nothing has changed yet. Making it clear in the description may help, but it's text the model may not follow. The final answer comes too late: the price would already have changed."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A model asks for `ver_saldo`, to see a balance, and, with the result, answers “You have 12 trips left”. How many times did the program call it, and who looked up the balance?",
+      "opciones": [
+        "Once, and the model looked it up",
+        "Twice, and the model looked it up the second time",
+        "Twice, and a function run by the program looked it up"
+      ],
+      "explicacion": "Twice: one ended in the request and the other in the final answer. In between, the program ran the function. The most likely mistake is counting just one, because the person asked a single question. The second option counts the calls correctly, but gives the model an access it doesn't have: what it receives is the result, already written."
+    }
+  }
+}

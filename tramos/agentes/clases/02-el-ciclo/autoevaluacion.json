@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un taller de relojes prueba un agente nuevo. Contesta «Agregué el reloj 88 a la lista de espera». En los mensajes hay un pedido de `agregar_espera` y un resultado `{\"posicion\": 4}`. La lista de espera se copió antes y después: es idéntica, y el reloj 88 no está. Nadie más la usó. ¿Dónde conviene buscar la falla primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la frase final del modelo, que inventó la posición 4",
+        "En el pedido, que tiene que haber nombrado otro reloj",
+        "En el programa o la herramienta, que anotan un resultado sin que la lista cambie"
+      ],
+      "correcta": 2,
+      "explicacion": "En el programa o en la herramienta. El resultado dice que hubo una posición 4, y la lista no cambió: algo contestó sin hacer, por ejemplo una herramienta que se olvida de guardar. El modelo escribió su frase con ese resultado delante, así que no la inventó. Si hubiera nombrado otro reloj, habría un reloj nuevo en la lista, y es idéntica."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un programa guarda cada conversación así: agrega la respuesta del modelo, mira si es final y, si no, ejecuta. Alguien propone ejecutar primero y agregar el pedido recién si la herramienta salió bien. ¿Qué se pierde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuando la herramienta falla, no queda escrito qué se había pedido",
+        "El modelo deja de poder pedir dos herramientas distintas en una tarea",
+        "La respuesta final llega antes que el último resultado"
+      ],
+      "correcta": 0,
+      "explicacion": "Se pierde el rastro del pedido que falló. Justo ahí hace falta: sin él, el modelo no recibe que ya lo intentó, y quien revise no puede saber qué se quiso hacer. Las otras dos no cambian: las tareas de varias herramientas siguen igual y la respuesta final sigue siendo la última."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. A un agente de una mudadora le dieron `ver_camion`. El modelo pide `reservar_camion`, que no existe. El programa contesta con un error, y el modelo cierra: «No tengo cómo reservar; hablá con la oficina». ¿Qué parte de esto está garantizada por el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo reconozca que no puede reservar",
+        "Que no se haya ejecutado ninguna reserva",
+        "Que el modelo no vuelva a pedir esa herramienta"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no se haya reservado nada: el programa no tiene ninguna función con ese nombre. Lo que escribió el modelo fue útil, pero dependió de él. Con el mismo error podría haber contestado «Reservado». Tampoco hay nada que le impida volver a pedirla: el programa contestaría otra vez con el error."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un modelo le explica a una persona cómo regar un cactus y agrega, con total seguridad, que esa especie florece en julio. El dato es falso, y nadie le dio información sobre la planta. No hay herramientas ni programa que ejecute nada. ¿Qué tiene en común con un «ya creé la tarea» que no pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que en los dos casos el modelo quiso ocultar un error",
+        "Que en los dos casos falló una herramienta",
+        "Que en los dos casos la frase suena bien y nada la comprobó"
+      ],
+      "correcta": 2,
+      "explicacion": "Que nada la comprobó. En Cómo funcionan los modelos de IA viste que un modelo puede escribir algo falso con la misma seguridad que algo cierto, porque continúa el texto de una forma probable. «Florece en julio» se busca en una fuente; «ya creé la tarea», en la base. La primera opción le pone una intención que ningún dato muestra. En el caso del cactus no hay herramientas que puedan fallar."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Una escuela de música tiene un agente con `ver_sala` y `reservar_sala`. Su programa hace esto en cada vuelta: llama al modelo con la lista; si la respuesta es final, la devuelve; si es un pedido, ejecuta la función y agrega a la lista **solo el resultado**, con su `id`. Nunca agrega el pedido. Una persona pide la sala 3. El modelo pide `ver_sala`, después `reservar_sala` y cierra. ¿Qué lista de mensajes recibe el modelo en la tercera llamada? ¿Quedó hecha la reserva? ¿Qué le falta al modelo para interpretar lo que recibe? Escribí el arreglo y una prueba que distinga la versión mala de la buena. ¿Alcanza con mirar la base para distinguirlas?",
+      "respuesta_modelo": "En la tercera llamada recibe tres mensajes: el de la persona, el resultado de `ver_sala` y el de `reservar_sala`. La reserva quedó hecha, porque el programa ejecutó la función. Al modelo le faltan sus dos pedidos: recibe resultados con un `id` que no aparece en ningún lado y no sabe qué se había pedido ni con qué argumentos. El arreglo es agregar la respuesta del modelo a la lista, con rol `modelo`, antes de mirar si es final. Una prueba: un fake model con tres respuestas fijas, que devuelve la primera, la segunda y la tercera según cuántas veces lo llamaron, y anota cuántos mensajes recibe. La versión buena recibe 1, 3 y 5; la mala, 1, 2 y 3. Mirar solo la base no alcanza: en las dos queda la misma reserva.",
+      "explicacion": "El error más común es decir que la reserva no se hizo porque la lista está incompleta. Son dos cosas distintas: la ejecución cambia la base, y la lista cambia lo que el modelo recibe. Por eso hacen falta las dos comprobaciones. Fijate también en el fake model de la prueba: el de la práctica avanza contando sus mensajes en la lista. Con esta versión mala pediría siempre lo mismo hasta el tope, y también serviría para distinguirlas."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una biblioteca quiere saber si su agente renovó de verdad los 6 préstamos que dice haber renovado hoy. Antes de la corrida no copió nada. La base guarda, para cada préstamo, la fecha de vencimiento y quién hizo el último cambio, con día y hora. El agente tiene un usuario propio, que no usa nadie más. ¿Qué es lo mejor que pueden hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscar los cambios hechos por ese usuario hoy y comparar con los 6",
+        "Contar cuántos préstamos vencen más tarde que los demás",
+        "Dar por buena la frase, porque ya no hay copia de antes"
+      ],
+      "correcta": 0,
+      "explicacion": "Buscar los cambios del usuario del agente. Sin la copia de antes, hace falta otro dato que separe lo que hizo el agente de lo que ya estaba, y la base lo tiene: quién y cuándo. Los vencimientos tardíos pueden ser de renovaciones hechas por personas. La tercera se rinde antes de tiempo: que falte una prueba no hace buena a la frase."
+    }
+  ]
+}
