@@ -19,6 +19,7 @@ tiene() { grep -Fq -- "$2" "$1" || { cat "$1"; fallar "no aparece «$2»"; }; }
 
 echo '== SQLite'
 python3 -c 'import sys, sqlite3; print("Python", sys.version.split()[0], "con SQLite", sqlite3.sqlite_version)'
+python3 mantenimiento/lecturas.py
 python3 mantenimiento/pruebas.py
 if bash check.sh > salida.txt 2>&1; then fallar 'aprobó sin trabajo/'; fi
 tiene salida.txt 'Corré primero bash preparar.sh'

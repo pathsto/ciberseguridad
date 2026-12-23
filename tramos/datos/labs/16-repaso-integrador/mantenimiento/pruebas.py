@@ -17,7 +17,7 @@ def correr(*argumentos):
     salida = io.StringIO()
     with contextlib.redirect_stdout(salida), contextlib.redirect_stderr(salida):
         codigo = sombreros.main(list(argumentos))
-    return codigo, salida.getvalue()
+    return codigo or 0, salida.getvalue()
 
 
 def consultar(consulta):
