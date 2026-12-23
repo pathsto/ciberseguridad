@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "En la escuela de idiomas hay 100 minutos y cinco casos (minutos y daño): P, 10 y 5; Q, 20 y 10; R, 30 y 20; S, 70 y 300; T, 40 y 15. ¿Qué jornada evita más daño y qué deja sin atender? ¿Cómo sabés que no hay otra mejor?",
+      "respuesta_modelo": "S y R: 100 minutos y 320. Quedan P, Q y T, con 30. Son los dos que más rinden por minuto (4,3 y 0,7) y llenan justo los 100 minutos, así que cambiar cualquiera por otro baja el total.",
+      "explicacion": "Se comprueba sumando: 320 más 30 da los 350 del total. Se cierran dos casos en lugar de cuatro y quedan sin atender 30 en lugar de 300. Si elegiste S, P y Q, también son 100 minutos, pero evitan 315: P y Q juntos rinden menos que R."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. A Dante lo premian por la duración promedio más baja, con un mínimo de tres casos cerrados. Ya cerró tres, de 10, 15 y 20 minutos. Le quedan dos horas y hay un caso de 45 minutos que evita un daño grande. ¿Qué pasa con su promedio si lo atiende?",
+      "opciones": [
+        "Baja, porque reparte el tiempo entre cuatro casos",
+        "Queda en 15, porque ya cumplió con el mínimo",
+        "Sube de 15 a 22,5, y la regla lo castiga"
+      ],
+      "correcta": 2,
+      "explicacion": "Sube a 22,5: 90 minutos entre 4 casos. Un caso más largo que el promedio siempre lo empeora. La primera opción se fija en que se divide por más casos y olvida que también se suman 45 minutos. El mínimo dice desde cuándo vale la cuenta; no la congela. Si Dante para, no hace falta suponer que es vago: la regla premia parar."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Con la mejor regla posible, una mesa evita 900 de daño por día y deja 400 sin atender. Quien encarga dice: «Pongamos un premio más grande y listo». La gente ya usa todos los minutos y hace los casos que más daño evitan. ¿Qué le falta ver?",
+      "opciones": [
+        "Que un premio no agrega minutos: hace falta más tiempo o menos trabajo",
+        "Que un premio más grande tarda varios meses en dar resultado",
+        "Que conviene premiar la cantidad de casos, que es más fácil de contar"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el premio no agrega minutos. Si ya se usan todos y en los mejores casos, no queda nada que elegir distinto: más premio puede traer apuro o números inflados. La segunda no sale del caso. La tercera cambia una regla que elige bien por una más cómoda, y con eso quedaría más daño sin atender, no menos."
+    }
+  ]
+}
