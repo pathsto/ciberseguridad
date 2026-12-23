@@ -1,5 +1,5 @@
 {
-  "original": "63e6b5119eef",
+  "original": "e0767387cbff",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. On a theatre’s seating plan, each seat has `data-fila` (row), for example `data-fila=\"3\"`. The program shows only the ones in the chosen row with `butaca.hidden = butaca.dataset.fila !== 3` (`butaca` is the seat). What do you see?",
@@ -20,7 +20,7 @@
       "explicacion": "You see “Hose reinforced”. Without the signs there is no tag, and the word appears, but the text is a different one now. In this case it hardly matters; in “Pipe < 2 m”, deleting the sign changes the measurement. The fix that loses nothing is `textContent`: it shows what was typed, with its signs. You had to ask what was being lost, and not only whether it stopped failing."
     },
     "final-3": {
-      "enunciado": "Fictional case. A community library asks why the three reservations Nora added at 10:05 are not there. The server log, which is complete, has a single request from Nora in the whole morning: `10:02 GET /reservas 200` (reservations). Nora says she saw the three of them on the list. What explains both things?",
+      "enunciado": "Fictional case. A community library asks why the three reservations Nora added at 10:05 are not there. The server log, which is complete, has a single request from Nora in the whole morning, not counting the files the page uses: `10:02 GET /reservas 200` (reservations). Nora says she saw the three of them on the list. What explains both things?",
       "opciones": [
         "The page added them in the browser and did not send them",
         "The server received them and failed when saving them",

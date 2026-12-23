@@ -207,4 +207,6 @@ Que todo dé bien no demuestra que la página sea cómoda, ni que un servidor va
 
 Si devolviste A porque preferís crear el `<strong>`, vale como gusto o como regla del equipo. Lo que no se sostiene es decir que ese texto es peligroso.
 
+Si devolviste D porque la marca se pierde al recargar o no llega a la otra computadora, lo que viste es cierto. No distingue a D: pasa igual con las cuatro, porque la página no manda nada. D hace lo que dice, marcar uno como leído en la página abierta. Lo que falla es la promesa de la nota.
+
 **Qué no se puede saber:** cómo elige el programa la fila o la celda en C y en D, si la página se recarga en algún momento del día, y si alguien necesita guardar los saludos. Eso último cambia todo: hoy, al cerrar la pestaña, se pierden.

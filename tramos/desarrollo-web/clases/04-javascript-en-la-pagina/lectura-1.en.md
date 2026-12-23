@@ -1,5 +1,5 @@
 ---
-original: 76bf16def821
+original: ebe4acc4032e
 ---
 # From Python to JavaScript
 
@@ -61,6 +61,7 @@ Both show `Prestados: 2`. Look at them line by line:
 4. **`===`** compares. `==` also exists, but it may convert the values before comparing: `3 == "3"` is true and `3 === "3"`, false. In this class we always use `===`.
 5. **`console.log`** shows a value in the **console**, a panel of the browser. The program’s errors come out there too, not on the page.
 6. Lines end with a semicolon. A comment starts with `//`.
+7. On MDN you will also see `(e) => { … }`: it is another way of writing `function (e) { … }`. Here we use the second one.
 
 `else if` is written with both words. `and`, `or` and `not` are `&&`, `||` and `!`.
 

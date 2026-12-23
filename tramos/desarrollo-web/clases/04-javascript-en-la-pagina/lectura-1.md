@@ -58,6 +58,7 @@ Los dos muestran `Prestados: 2`. Miralos renglón por renglón:
 4. **`===`** compara. `==` también existe, pero antes de comparar puede convertir los valores: `3 == "3"` es verdadero y `3 === "3"`, falso. En esta clase usamos siempre `===`.
 5. **`console.log`** muestra un valor en la **consola**, un panel del navegador. Los errores del programa también salen ahí, no en la página.
 6. Los renglones terminan con punto y coma. Un comentario empieza con `//`.
+7. En MDN vas a ver también `(e) => { … }`: es otra forma de escribir `function (e) { … }`. Acá usamos la segunda.
 
 `else if` se escribe con las dos palabras. `and`, `or` y `not` son `&&`, `||` y `!`.
 

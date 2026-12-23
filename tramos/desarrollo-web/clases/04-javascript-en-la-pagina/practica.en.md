@@ -1,5 +1,5 @@
 ---
-original: 302665c5f8f5
+original: bac951f662ce
 ---
 # The filter and the new row
 
@@ -170,7 +170,7 @@ On paper. Fictional case. A community radio station has a page with a table of g
 - **C.** To mark one as read, on the row: `fila.textContent = fila.textContent + " (leído)";` (“(read)”)
 - **D.** To mark one as read, on the status cell: `estado.textContent = "Leído";` (“Read”)
 
-The coordinator wrote: “A and B use `innerHTML`: they are sent back. C and D use `textContent`: they are accepted. And with D, whoever presents the evening programme, from home, will see which ones have already been read”. Hand in:
+The coordinator wrote: “A and B use `innerHTML`: they are sent back. C and D use `textContent`: they are accepted. And with D, whoever presents the evening programme, from home, will see which ones have already been read”. Decide on each proposal by what it says it does (“When adding”, “To mark one as read”), and answer separately what the note promises. Hand in:
 
 - your decision on each proposal, with the reason and what you would see in a case that shows it;
 - for the ones you send back, how to get what they wanted;

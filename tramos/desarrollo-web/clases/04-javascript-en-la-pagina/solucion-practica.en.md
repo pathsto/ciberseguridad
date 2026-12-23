@@ -1,5 +1,5 @@
 ---
-original: 1ec79e36991b
+original: 0f4f5722d086
 ---
 # Solution: the filter and the new row
 
@@ -209,5 +209,7 @@ Everything coming out fine does not demonstrate that the page is comfortable to 
 - That whoever presents in the evening will see which ones were read. D changes the page open in the studio. On another computer there are no marks and no greetings either.
 
 If you sent A back because you would rather create the `<strong>`, that is fine as a preference or as a team rule. What does not hold up is saying that that text is dangerous.
+
+If you sent D back because the mark is lost on reloading or does not reach the other computer, what you saw is true. It does not single out D: the same happens with all four, because the page sends nothing. D does what it says, marking one as read on the open page. What fails is the note’s promise.
 
 **What you cannot know:** how the program picks the row or the cell in C and in D, whether the page is reloaded at some point in the day, and whether anyone needs to keep the greetings. That last one changes everything: today, when the tab is closed, they are lost.

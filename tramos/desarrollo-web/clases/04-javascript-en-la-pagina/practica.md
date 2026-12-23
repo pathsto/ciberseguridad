@@ -163,7 +163,7 @@ En papel. Caso ficticio. Una radio comunitaria tiene una página con una tabla d
 - **C.** Para marcar uno como leído, sobre la fila: `fila.textContent = fila.textContent + " (leído)";`
 - **D.** Para marcar uno como leído, sobre la celda del estado: `estado.textContent = "Leído";`
 
-Quien coordina anotó: «A y B usan `innerHTML`: se devuelven. C y D usan `textContent`: se aceptan. Y con D, quien conduzca el programa de la noche, desde su casa, va a ver cuáles ya se leyeron». Entregá:
+Quien coordina anotó: «A y B usan `innerHTML`: se devuelven. C y D usan `textContent`: se aceptan. Y con D, quien conduzca el programa de la noche, desde su casa, va a ver cuáles ya se leyeron». Decidí cada propuesta por lo que ella dice que hace («Al agregar», «Para marcar uno como leído»), y contestá aparte lo que la nota promete. Entregá:
 
 - tu decisión sobre cada propuesta, con el motivo y qué se vería en un caso que lo muestre;
 - para las que devuelvas, cómo lograr lo que pedían;
