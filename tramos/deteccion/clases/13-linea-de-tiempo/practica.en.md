@@ -1,5 +1,5 @@
 ---
-original: fccdce1d5cfd
+original: 7b4daccdad0c
 ---
 # Thirty events, five clocks
 
@@ -53,7 +53,7 @@ router                                                        -170       6
 - Two accounts are used on `puesto-1`: `irene` and `mostrador`, which is shared. Rocío works on another machine. Up to 15:30 on the 19th, the sign-ins and sign-outs on `puesto-1` are all here.
 - **The copies travel separately,** once a week. The delivery on Wednesday 20 failed: the ones from the 19th haven’t arrived yet.
 - The addresses: `10.4.1.40`, `agentes`; `10.4.1.21`, `puesto-1`; `10.4.1.22`, Rocío’s machine.
-- `198.51.100.7` is the model’s service, which the agent uses in every task. `203.0.113.80` isn’t on any of the library’s lists.
+- `198.51.100.7` is the model’s service, which the agent uses in every task. `203.0.113.80` isn’t on any of the library’s lists. `192.0.2.44` is the map service the library uses to plan the bus route: people use it, from `puesto-1` and from Rocío’s machine.
 - Of the 340 reads of `/socios/`, the first and the last are here. The other 338 happened between those two, with the same account and from the same address.
 
 ## 1. Prepare and read (25 min)

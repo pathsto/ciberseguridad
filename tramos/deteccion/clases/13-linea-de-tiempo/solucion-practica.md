@@ -40,6 +40,8 @@ def en_duda(a, b):
     return a["equipo"] != b["equipo"] and distancia <= a["margen"] + b["margen"]
 ```
 
+Acá alcanza con mirar el equipo: el único ajuste, el de `puesto-1`, separa eventos que están a más de una hora.
+
 ```text
 $ python3 taller.py mostrar corregida
 corregida  margen  marcada   id              equipo    actor               accion    objeto                      origen
@@ -196,10 +198,10 @@ archivo fichas/214: fuera
 archivo fichas/216: quizás, la base no guarda qué se escribió
 ```
 
-- **Primer y último posible:** valen también `lecturas.log:4` y `base.log:3`. Son los mismos actos, vistos por la otra fuente.
+- **Primer seguro y último posible:** valen también `lecturas.log:4` y `base.log:3`. Son los mismos actos, vistos por la otra fuente.
 - **Los más discutibles.** `irene` parece no tener nada que ver, y tuvo la sesión abierta en el equipo desde donde se copia a `/recibidos/`. Con lo que había el 26, está en la misma situación que `mostrador`.
 - **`fichas/214` y `fichas/216`.** El mismo agente cambió las dos. La 214, casi cinco minutos **antes** de leer el texto, y las dos cosas las anotó el mismo reloj: ese orden es seguro. La 216, después.
-- **`rocio`:** le dio al agente el permiso para el catálogo, no para `/socios/`. Leyó `/cartas/0017` y cambió fichas desde su equipo, y no entró a `puesto-1`. Ningún hueco conocido la une al caso.
+- **`rocio`:** le dio al agente el permiso para el catálogo, no para `/socios/`. Leyó `/cartas/0017` y cambió fichas desde su equipo, y no entró a `puesto-1`. La conexión de su equipo, `flujos.log:6`, fue al servicio de mapas. Ningún hueco conocido la une al caso.
 - **La conexión con `203.0.113.80`** también es un rastro posible, y es anterior a la ficha 216.
 - **Qué pedir primero:** las copias de `puesto-1` del 19. Un solo registro puede cerrar tres «quizás»: `irene`, `mostrador` y `puesto-1`.
 

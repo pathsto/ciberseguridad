@@ -48,7 +48,7 @@ router                                                        -170       6
 - En `puesto-1` se usan dos cuentas: `irene` y `mostrador`, que es compartida. Rocío trabaja en otro equipo. Hasta las 15:30 del 19, los ingresos y las salidas de `puesto-1` están todos.
 - **Las copias viajan aparte**, una vez por semana. El envío del miércoles 20 falló: las del 19 todavía no llegaron.
 - Las direcciones: `10.4.1.40`, `agentes`; `10.4.1.21`, `puesto-1`; `10.4.1.22`, el equipo de Rocío.
-- `198.51.100.7` es el servicio del modelo, que el agente usa en cada tarea. `203.0.113.80` no figura en ninguna lista de la biblioteca.
+- `198.51.100.7` es el servicio del modelo, que el agente usa en cada tarea. `203.0.113.80` no figura en ninguna lista de la biblioteca. `192.0.2.44` es el servicio de mapas con el que la biblioteca arma el recorrido del ómnibus: lo usan las personas, desde `puesto-1` y desde el equipo de Rocío.
 - De las 340 lecturas de `/socios/` están acá la primera y la última. Las otras 338 pasaron entre esas dos, con la misma cuenta y desde la misma dirección.
 
 ## 1. Preparar y leer (25 min)

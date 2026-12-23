@@ -1,5 +1,5 @@
 ---
-original: a913fb38ad7e
+original: a3cee791ec3d
 ---
 # Correcting a time without erasing it (8 min)
 
@@ -52,7 +52,7 @@ The margin gathers everything that is not known about that time: the clock is no
 ## Three things to look at before subtracting
 
 - **The zone.** First, everything to UTC. A difference of exactly three hours is usually the zone, not the clock.
-- **Since when that error holds.** If someone set the clock right at 21:30, what came before is corrected with one number and what came after, with another. It is like an account name, which holds between two dates.
+- **Since when that error holds.** If someone set the clock right at 21:30, what came before is corrected with one number and what came after, with another. It is like an account name, which holds between two dates. Careful: if the clock was fast, setting it right moves it back and it repeats some marks. A time from that stretch may be from before or after the adjustment; the arrival time helps you decide.
 - **The arrival time.** It is set by the machine that gathers the logs, with its own clock. If that one is right and a line **arrived before the time it shows**, the clock that wrote it is fast.
 
 > **Source:** adapted from “Inconsistent Timestamps”, §2.3.1, and from note 24 in §3.2, which suggests adding or subtracting time from what an out-of-sync clock recorded, in [SP 800-92](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf); why a time may not be accurate, from §4.2.3 of [SP 800-86](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf). Both are from NIST, public domain in the United States. Changes: summary, translated from our Spanish text. The planetarium and the margin sum are our own.

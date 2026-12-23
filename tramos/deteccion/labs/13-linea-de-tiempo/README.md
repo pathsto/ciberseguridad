@@ -4,7 +4,7 @@ Caso ficticio. La Biblioteca Rodante Amancay investiga qué pasó el 19 de enero
 
 Hace falta Python 3.9 o posterior. No se instala nada ni hacen falta cuentas. En Windows el comando puede ser `py` en lugar de `python3`.
 
-Es el caso de la clase 12 del tramo, resumido en la práctica. Los `id` son propios de este laboratorio, y el texto de `donacion-83.txt` está acortado.
+Es el caso de la clase 12 del tramo, resumido en la práctica. Los `id` son propios de este laboratorio, y también los eventos que no son del agente. El texto de `donacion-83.txt` está acortado.
 
 ## Los archivos
 

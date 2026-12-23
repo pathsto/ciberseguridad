@@ -49,7 +49,7 @@ El margen junta todo lo que no se sabe de esa hora: que el reloj no es parejo, q
 ## Tres cosas para mirar antes de restar
 
 - **La zona.** Primero todo a UTC. Una diferencia de tres horas justas suele ser la zona, no el reloj.
-- **Desde cuándo vale ese error.** Si alguien puso en hora el reloj a las 21:30, lo de antes se corrige con un número y lo de después, con otro. Es como un nombre de cuenta, que vale entre dos fechas.
+- **Desde cuándo vale ese error.** Si alguien puso en hora el reloj a las 21:30, lo de antes se corrige con un número y lo de después, con otro. Es como un nombre de cuenta, que vale entre dos fechas. Ojo: si el reloj adelantaba, al ponerlo en hora vuelve atrás y repite unas marcas. Una hora de ese rato puede ser de antes o de después del ajuste; la de llegada ayuda a decidir.
 - **La hora de llegada.** La pone el equipo que junta los registros, con su reloj. Si ese anda bien y una línea **llegó antes de la hora que marca**, el reloj que la escribió adelanta.
 
 > **Fuente:** adaptado de «Inconsistent Timestamps», §2.3.1, y de la nota 24 del §3.2, que propone sumar o restar tiempo a lo que anotó un reloj corrido, en la [SP 800-92](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf); por qué una hora puede no ser exacta, del §4.2.3 de la [SP 800-86](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf). Las dos son del NIST, dominio público en Estados Unidos. Cambios: resumen en español. El planetario y la cuenta del margen son propios.

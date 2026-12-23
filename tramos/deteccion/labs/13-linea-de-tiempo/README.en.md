@@ -1,5 +1,5 @@
 ---
-original: 97472a534ec3
+original: 75849668cd93
 ---
 # Timeline
 
@@ -7,7 +7,7 @@ Fictional case. The Biblioteca Rodante Amancay, a mobile library, is investigati
 
 You need Python 3.9 or later. Nothing is installed and no accounts are needed. On Windows the command may be `py` instead of `python3`.
 
-It is the case from class 12 of the stage, summarized in the practice. The `id`s belong to this lab only, and the text of `donacion-83.txt` is shortened.
+It is the case from class 12 of the stage, summarized in the practice. The `id`s belong to this lab only, and so do the events that are not the agent’s. The text of `donacion-83.txt` is shortened.
 
 ## The files
 

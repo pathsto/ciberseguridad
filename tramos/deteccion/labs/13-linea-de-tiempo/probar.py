@@ -167,6 +167,13 @@ for idioma in ("", ".en"):
     (T / "renglones.txt").write_text(sin_orden, encoding="utf-8"); rechaza(1, "renglones", "sin ningún orden", "al menos tres")
     (T / "renglones.txt").write_text(ejemplo + sin_orden.replace(f"{despues}:", f"{despues}: ingresos.log:1", 3), encoding="utf-8")
     acepta("renglones", "el orden usado tres veces")
+    (T / "renglones.txt").write_text(sin_orden.replace(f"{despues}:", f"{despues}: ingresos.log:1", 3), encoding="utf-8")
+    acepta("renglones", "tres bloques con orden, sin el ejemplo")
+    for adelante in ("", ejemplo):
+        (T / "renglones.txt").write_text(adelante + sin_orden.replace(f"{despues}:", f"{despues}: ingresos.log:1", 2), encoding="utf-8")
+        rechaza(1, "renglones", "dos bloques con orden", "al menos tres")
+        (T / "renglones.txt").write_text(adelante + sin_orden.replace(f"{despues}:", f"{despues}: ingresos.log:1 ingresos.log:2 lecturas.log:1", 1), encoding="utf-8")
+        rechaza(1, "renglones", "tres id en un solo bloque", "al menos tres")
     con("renglones.txt", (f"\n\n{cita}: agente.log:5", f"\n{cita}: agente.log:5")); rechaza(2, "renglones", "dos bloques pegados", "dos veces")
     con("renglones.txt")
 

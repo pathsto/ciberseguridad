@@ -216,7 +216,7 @@ def ver_renglones(filas, linea):
     ejemplo = {"agente.log:3", "base.log:2"}
     if not [b for b in tuyos if not set(ids(b.get("cita", ""))) <= ejemplo]:
         raise NoSeLee("trabajo/renglones.txt todavía no tiene ningún bloque tuyo.")
-    avisos, citados, con_orden = [], [], 0
+    avisos, citados = [], []
     for n, b in enumerate(tuyos, 1):
         cita = ids(b.get("cita", ""))
         nombre = f"bloque {n} ({' '.join(cita) or 'sin cita'})"
@@ -241,7 +241,6 @@ def ver_renglones(filas, linea):
             if previo not in linea:
                 avisos.append(f"{nombre}: {previo} no existe")
                 continue
-            con_orden += 1
             ordenes = [orden(linea[previo], linea[i]) for i in cita]
             if 1 in ordenes or previo in cita:
                 avisos.append(f"{nombre}: {previo} no fue antes")
@@ -250,7 +249,9 @@ def ver_renglones(filas, linea):
     for que, valen in ACTOS:
         if not any(c & valen for c in citados):
             avisos.append(f"falta un bloque para {que}")
-    if con_orden < 4:  # uno ya viene en el ejemplo
+    # Se cuentan bloques, no id, y el del ejemplo no cuenta.
+    con_orden = sum(1 for b in tuyos if not set(ids(b.get("cita", ""))) <= ejemplo and ids(b.get("despues de", "")))
+    if con_orden < 3:
         avisos.append("usá «después de» en al menos tres bloques tuyos")
     return avisos, f"{len(tuyos)} bloques; las citas existen y ningún orden pasa lo que dan los relojes"
 

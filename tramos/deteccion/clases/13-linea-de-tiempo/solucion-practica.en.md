@@ -1,5 +1,5 @@
 ---
-original: ce745b2055d4
+original: b295d92cefe2
 ---
 # A reference solution
 
@@ -42,6 +42,8 @@ def en_duda(a, b):
     distancia = abs((a["corregida"] - b["corregida"]).total_seconds())
     return a["equipo"] != b["equipo"] and distancia <= a["margen"] + b["margen"]
 ```
+
+Here it is enough to look at the machine: the only adjustment, the one on `puesto-1`, separates events more than an hour apart.
 
 ```text
 $ python3 taller.py mostrar corregida
@@ -199,10 +201,10 @@ file fichas/214: out
 file fichas/216: maybe, the database doesn’t keep what was written
 ```
 
-- **First and last possible:** `lecturas.log:4` and `base.log:3` are also right. They are the same acts, seen by the other source.
+- **First certain and last possible:** `lecturas.log:4` and `base.log:3` are also right. They are the same acts, seen by the other source.
 - **The most debatable ones.** `irene` seems to have nothing to do with it, and it had a session open on the machine from which files are copied to `/recibidos/`. With what there was on the 26th, it is in the same position as `mostrador`.
 - **`fichas/214` and `fichas/216`.** The same agent changed both. 214, almost five minutes **before** reading the text, and the same clock recorded both things: that order is certain. 216, afterwards.
-- **`rocio`:** it gave the agent the permit for the catalogue, not for `/socios/`. It read `/cartas/0017` and changed cards from its own machine, and didn’t sign in to `puesto-1`. No known gap ties it to the case.
+- **`rocio`:** it gave the agent the permit for the catalogue, not for `/socios/`. It read `/cartas/0017` and changed cards from its own machine, and didn’t sign in to `puesto-1`. The connection from its machine, `flujos.log:6`, went to the map service. No known gap ties it to the case.
 - **The connection to `203.0.113.80`** is also a possible trace, and it is earlier than card 216.
 - **What to ask for first:** the copies from `puesto-1` on the 19th. A single log can close three “maybes”: `irene`, `mostrador` and `puesto-1`.
 
