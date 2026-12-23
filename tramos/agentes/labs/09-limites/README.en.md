@@ -1,7 +1,7 @@
 ---
 original: 76082461c6dd
 ---
-# Limits: when it is cut and how it ends
+# Limits: when it stops and how it ends
 
 The lab for class 9 of Agent design and verification. You need Python 3.9 or later. You don't need `sudo`, a connection, a key or to install anything. The case, the data, the costs and the model's answers are invented: a fake model takes the model's place, and the clock is simulated. The programs and their output are in Spanish.
 
