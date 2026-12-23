@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un gimnasio compara dos maneras de dar turnos. Con M, la gente de la mañana espera 5 días y la de la tarde, 12. Con N, la de la mañana espera 9 y la de la tarde, 7. ¿Cuál deja mejor al grupo peor parado?",
+      "opciones": [
+        "M, porque ahí está la espera más corta de todas",
+        "N, porque su grupo que más espera, espera 9 y no 12",
+        "No se sabe: falta cuánta gente hay en cada grupo"
+      ],
+      "correcta": 1,
+      "explicacion": "N. Con M, el grupo que más espera es el de la tarde, 12 días. Con N es el de la mañana, 9. El grupo peor parado cambió, y se busca de nuevo en cada opción. La primera opción mira al grupo que mejor está. La tercera sería correcta si la pregunta fuera por el promedio: para eso sí hace falta saber cuánta gente hay."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Elegiste un programa para anotar gente a un curso. Borra por error 2 de cada 100 inscripciones, y pensabas que se recuperaban con un llamado. Te enterás de que no se recuperan. ¿Qué hacés con tu elección?",
+      "opciones": [
+        "La cambio: un daño que no se deshace decide siempre",
+        "La dejo: siguen siendo las mismas 2 de cada 100",
+        "Miro de nuevo esa pérdida y digo si la sostengo"
+      ],
+      "correcta": 2,
+      "explicacion": "Se vuelve a mirar. La cantidad es la misma, y ahora esas personas pierden el curso: la gravedad cambió. Por eso no alcanza la segunda opción. La primera convierte una razón fuerte en una regla automática: puede que las demás opciones pierdan más inscripciones, también sin arreglo. Sostener la elección vale, si decís cuántas personas pierden qué y por qué lo aceptás."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "En el reparto de garrafas, 60 casas del pueblo y 20 chacras esperan 4 y 6 días. Con A esperarían 2 y 8; con B, 4 y 5. Escribí la mejor razón para elegir A y la mejor para elegir B, cada una con un número.",
+      "respuesta_modelo": "Por A: 60 casas esperan 2 días menos, y el promedio baja de 4,5 a 3,5. Por B: con A, las 20 chacras, que ya eran las que más esperaban, pasarían de 6 a 8 días; con B bajan a 5 y nadie espera más que hoy.",
+      "explicacion": "Las dos tienen que estar escritas para que las firme alguien que piensa así. Si una te salió con «aunque» o con «solo», volvé a escribirla. Que B no empeore a nadie contra hoy es un punto a favor, pero no cierra la discusión: el pueblo se queda sin una mejora que podía tener."
+    }
+  ]
+}

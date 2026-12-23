@@ -1,0 +1,28 @@
+{
+  "original": "614ddec2a5d1",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A repair shop changes how it gives out appointments. It serves the same number of customers as before, and the average wait drops from 10 to 8 days. What can you say from that alone?",
+      "opciones": [
+        "That most of the customers wait less than before",
+        "That, adding up all the customers, there's less waiting",
+        "That now no customer waits longer than 10 days"
+      ],
+      "explicacion": "Only that the sum went down. Imagine 10 customers who used to wait 10 days. If 2 are now served the same day and 8 stay as they were, the average drops to 8 and most of them gained nothing. There could also be someone who waits 20 days, if others wait much less. The first and third options are the most common mistakes: reading in the average what happens to each person."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At an office, 90 people wait 10 minutes and 10 people wait 60. What's the average wait?",
+      "opciones": [
+        "35 minutes",
+        "10 minutes",
+        "15 minutes"
+      ],
+      "explicacion": "15 minutes: 90 × 10 + 10 × 60 is 1500, and 1500 divided by 100 is 15. The 35 comes from averaging 10 and 60 without looking at how many people are in each group. The 10 is what most of them wait, and it leaves out the other 10 people. Notice that 15 doesn't describe anyone: nobody waits 15 minutes."
+    },
+    "c1-3": {
+      "enunciado": "The bus company writes: “The average journey drops from 22.5 to 20 minutes, so we've made things better for everyone.” Which part is true and which isn't? Use a number from the reading.",
+      "respuesta_modelo": "The average is true. “For everyone” isn't: the 5 people from the settlement go from 40 to 70 minutes and get to school late. And the 15 from the Norte neighborhood travel the same as before.",
+      "explicacion": "If you don't remember the numbers, the idea is enough: one group gains, another stays the same and another loses. There's no need to say the calculation is wrong, because it's right. Nor does it follow that today's route has to stay: the decision is still to be made, knowing who pays."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "59a0602bfce9",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a silkworm farm, the decision says: “Hugo can restart the `calor` service with sudo, and nothing else.” The comparison shows that the rule now also allows stopping it. Hugo says it’s needed on Sundays. What comes first?",
+      "opciones": [
+        "Put the rule back to what was decided, and discuss separately whether the decision has to change",
+        "Add “stop” to the baseline, because the request is reasonable and it’s known who it comes from, and why",
+        "Leave everything as it is: it’s already known who uses it and what for"
+      ],
+      "explicacion": "First you go back to what was decided. The request may be reasonable, and then the decision is changed, in writing, and the machine afterwards. The most likely mistake is the second, which goes the wrong way round: the rule changed on its own and the baseline follows it. If it’s always done like that, the baseline ends up describing whatever happened."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A printmaking studio compares once a month. The October and November reports came out with no differences and nothing pending. What does that let you say about 20 October?",
+      "opciones": [
+        "That on that day the machine was as decided, because it was fine before and after",
+        "That on that day nobody with root permission touched the machine",
+        "Nothing certain: something may have changed and been undone between the two reports"
+      ],
+      "explicacion": "Nothing certain. Each report speaks about the moment it was run. An account created on the 18th and deleted on the 25th doesn’t appear in either. The most likely mistake is the first: it fills in what wasn’t looked at with what was looked at on either side. To know anything about the 20th you have to find another source, such as the log for those days."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a map printer’s, the script and the baseline are on the same machine they review. Someone got root permission for one night. In the morning, the report comes out with no differences. What should be done before believing it?",
+      "opciones": [
+        "Run it twice more, to see whether it always gives the same answer as today",
+        "Compare the script and the list with a copy kept somewhere else",
+        "Check that the baseline file still belongs to root"
+      ],
+      "explicacion": "Compare them with a copy from outside. With root, the list, the script or the commands it uses can be changed, and then the comparison comes out right. Running it again repeats the same answer. The file belonging to root says nothing: whoever would have changed it was root. And even with the copy a doubt remains, because the machine’s own commands may have been changed too."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Cada mes hay 1 posibilidad en 10 de que un equipo falle, y arreglarlo cuesta 300 pesos. Hay que poner un número en el presupuesto de 24 meses. ¿Cuánto se espera gastar en arreglos, en promedio?",
+      "opciones": [
+        "300 pesos",
+        "720 pesos",
+        "7200 pesos"
+      ],
+      "correcta": 1,
+      "explicacion": "720 pesos. La décima parte de 300 es 30 por mes, y en 24 meses son 720. 300 cuenta una sola falla en los dos años. 7200 supone que falla todos los meses. 720 es un promedio: el gasto real va a ser 0, 300, 600 o algún otro múltiplo de 300."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Mantener un programa llevó 2, 3, 3, 4 y 28 horas en los últimos cinco meses. Hay que estimar cuántas horas va a pedir en los próximos doce, y se supone que serán parecidos a estos cinco. ¿Qué cuenta usás?",
+      "opciones": [
+        "3 horas por 12 meses: 36",
+        "28 horas por 12 meses: 336",
+        "8 horas por 12 meses: 96"
+      ],
+      "correcta": 2,
+      "explicacion": "96 horas. Para estimar un total sirve la media: 40 horas entre 5 meses son 8. La mediana, 3, describe un mes común, pero deja afuera el mes de 28 horas, que también hubo que trabajar. 336 trata el peor mes como si fueran todos."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Para estimar cuánto trabajo da un programa en un año, alguien anotó las horas de enero, el único mes en que nadie lo actualiza porque la oficina está cerrada. ¿Qué problema tiene esa medición? ¿Se arregla anotando también los tres eneros anteriores?",
+      "respuesta_modelo": "Enero no representa a los otros meses: falta el trabajo de actualizar, así que la estimación sale corta. Sumar otros eneros no lo arregla, porque tienen el mismo problema. Hay que medir meses en que la oficina trabaja.",
+      "explicacion": "La respuesta tiene dos partes: hacia dónde se equivoca la medición, que es hacia abajo, y por qué más datos del mismo tipo no la corrigen. Hoy vas a decidir con una estimación de horas por mes, y la decisión depende de que esté bien medida."
+    }
+  ]
+}

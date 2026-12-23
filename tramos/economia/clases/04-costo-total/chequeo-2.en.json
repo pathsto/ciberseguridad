@@ -1,0 +1,28 @@
+{
+  "original": "14d1273eca3f",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "At the radio station, how much does each option cost over 12 months and which one is better? Why isn’t it the same one as over 24?",
+      "respuesta_modelo": "Their own equipment costs 450 plus 600, 1,050. The service costs 250 plus 540, 790. Over 12 months the service is better, by 260. Over 24 their own equipment was better because the service only charges more from month 13, and because installing the equipment costs more but is paid only once.",
+      "explicacion": "Half of 1,650 is 825 and half of 1,810 is 905. Anyone who divides still chooses the station’s own equipment. Once the calculation is redone, the service is better. If you don’t remember the numbers, what matters is which rows don’t shrink with the period."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A museum is going to use a program for 24 months. Offer A says “2,400 pesos for 24 months”. Offer B says “1,500 pesos for 12 months” and gives no other details. Which one costs less for the museum?",
+      "opciones": [
+        "We can’t tell yet: B’s total over 24 months is missing",
+        "A, because it comes to 100 pesos per month and B, 125",
+        "B, because its total is 900 pesos lower"
+      ],
+      "explicacion": "We can’t tell. B may include a part that’s paid only once: if it were 1,200 for installation and 25 per month, over 24 months it would cost 1,800, less than A. If it were an even 125 per month, it would cost 3,000. Converting to pesos per month seems to settle it, but it also spreads out what’s paid once. Subtracting the totals compares 24 months with 12."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Two programs need the same 40 hours of training, at the same value. Whoever compares them leaves that row out of both calculations. What happens to the result?",
+      "opciones": [
+        "The difference is wrong and so are the totals",
+        "The difference is right and the totals are short",
+        "The difference is right and so are the totals"
+      ],
+      "explicacion": "The difference is right, because the same amount is taken out of both sides. The totals are short: whoever approves the request will come across 40 hours that nobody announced. That’s why it can be left out for choosing, and has to be added back in for asking."
+    }
+  }
+}

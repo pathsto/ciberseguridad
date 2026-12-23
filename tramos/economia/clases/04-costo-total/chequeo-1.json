@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un equipo va a usar una herramienta 24 meses, y cada hora de su trabajo vale 15 pesos. Un programa sin cuota pide 30 horas para instalarlo y 5 horas por mes para mantenerlo. Un servicio cobra 50 pesos por mes, se instala en 2 horas y no hay que mantenerlo. No hay otros costos. ¿Cuál cuesta menos?",
+      "opciones": [
+        "El programa sin cuota: 0 contra 1200",
+        "El servicio: 1230 contra 2250",
+        "El programa sin cuota: 450 contra 1230"
+      ],
+      "correcta": 1,
+      "explicacion": "El servicio. El programa sin cuota cuesta 450 de instalación más 75 por mes durante 24 meses: 2250. El servicio cuesta 30 de instalación más 1200 de cuotas: 1230. La primera opción mira solo lo que se factura. La tercera cuenta la instalación y se olvida del mantenimiento, que es el renglón más grande."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Para decidir si contrata una herramienta nueva, alguien armó una tabla con instalar, aprender, la cuota de cada mes y el mantenimiento. ¿Qué renglón le falta para tener el costo total?",
+      "opciones": [
+        "Lo que se pagó por la herramienta anterior",
+        "El sueldo entero de quien la va a mantener",
+        "Lo que va a costar sacar los datos y dejarla"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta salir. Lo que se pagó por la herramienta anterior ya se gastó y no vuelve, se contrate o no la nueva. El sueldo entero cuenta de más: de esa persona interesan las horas que pide la herramienta, y ya están en el mantenimiento."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "La escuela de danza paga una vez 520 pesos entre instalar, aprender y salir, y 50 por mes entre cuota y mantenimiento. A 24 meses son 1720. ¿Cuánto costaría a 36 meses, con los mismos precios? ¿Qué renglones cambian y cuáles no?",
+      "respuesta_modelo": "2320 pesos: 520 más 50 por 36, que son 1800. Cambian la cuota y el mantenimiento. Instalar, aprender y salir quedan igual.",
+      "explicacion": "También se llega sumando a 1720 los 12 meses de más: 600. Si te dio 2580, multiplicaste todo el total por uno y medio, como si la escuela instalara la herramienta una vez y media."
+    }
+  ]
+}

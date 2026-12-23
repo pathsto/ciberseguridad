@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «Desde que hay una planilla en la puerta, no faltó ningún paraguas. Por lo tanto, la planilla frenó los robos». ¿Qué caso rompe esa conclusión?",
+      "opciones": [
+        "No llovió en todo el mes y nadie trajo paraguas",
+        "Faltó un paraguas y nadie lo anotó en la planilla",
+        "Una persona vio la planilla y dejó uno que se llevaba"
+      ],
+      "correcta": 0,
+      "explicacion": "No llovió en todo el mes y nadie trajo paraguas. Las dos razones siguen siendo ciertas y la conclusión no: no había nada para robar. Como en la clase 3 de Pensamiento crítico, que algo pase después no muestra que pase por eso. En el segundo caso dejó de ser cierto que no faltó ninguno. El tercero apoya la conclusión."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «Belén no quiere que revisen su mochila. Por lo tanto, esconde algo robado». ¿Qué da por supuesto?",
+      "opciones": [
+        "Que revisar una mochila lleva poco tiempo",
+        "Que en la mochila de Belén entra lo que falta",
+        "Que solo se niega quien robó algo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que solo se niega quien robó algo. Como en la clase 2 de Pensamiento crítico, se comprueba imaginando que el supuesto es falso: si alguien puede negarse por otro motivo, como llevar un remedio, la negativa ya no apoya la conclusión. Las otras dos pueden ser falsas y el argumento queda igual."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un club falta dinero de la caja. Un socio dice: «Fue alguien de la comisión: tienen la llave». La llave también cuelga en la cocina. ¿Qué se sabe, qué se supone y qué averiguarías primero?",
+      "respuesta_modelo": "Se sabe que falta dinero y que la comisión tiene llave. Se supone que solo la comisión podía abrir la caja, y no es cierto, porque hay otra llave en la cocina. Averiguaría quiénes entran a la cocina y cuándo se contó el dinero por última vez.",
+      "explicacion": "Se sabe que falta dinero y que la comisión tiene llave. Se supone que nadie más pudo abrir, y la llave de la cocina muestra que sí. Se empieza por saber quiénes tienen acceso a la cocina y cuándo se contó la caja por última vez. El error más probable es irse al otro extremo y decir que no fue nadie de la comisión: eso tampoco se sabe."
+    }
+  ]
+}

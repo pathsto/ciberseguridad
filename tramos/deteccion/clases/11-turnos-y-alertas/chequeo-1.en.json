@@ -1,0 +1,32 @@
+{
+  "original": "e2dc78eb52c5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At an aquarium, whoever is on call can deal well with up to 3 alerts per shift. Last month there were 60 shifts and an average of 1.5 alerts per shift. Is that enough to say the load was fine?",
+      "opciones": [
+        "Yes: 1.5 is half of what can be dealt with",
+        "No: we still need to see how many each shift had",
+        "No: we’d have to add up the whole year’s alerts"
+      ],
+      "explicacion": "Each shift still has to be looked at. There are 90 alerts in total, and they could have been spread one or two at a time, or 40 could have landed on three nights. In both cases the average is 1.5. The most common mistake is comparing the average with the limit, because both numbers have the same unit. The limit is about what one person can take in one shift, so you compare it with shifts. More months of averages hide the same thing, with more data."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a plant nursery, the night shift runs from 22:00 to 6:00. There were alerts on 4 May at 21:50 and at 23:10, and on 5 May at 01:30, 05:59 and 06:00. How many did the night starting on the 4th have?",
+      "opciones": [
+        "2",
+        "3",
+        "4"
+      ],
+      "explicacion": "Three: 23:10, 01:30 and 05:59. The one at 21:50 belongs to the previous shift. The one at 06:00 already belongs to the next, because the start time is included and the end time isn’t; if it were in both, it would be counted twice. Answering 2 is counting by date, which here puts the one at 21:50 together with the one at 23:10 and misses the early morning."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In one shift 8 alerts went off: 5 because a warehouse’s connection dropped, 2 because a camera switched off and 1 because a password expired. How many repeated a cause that had already gone off?",
+      "opciones": [
+        "5",
+        "7",
+        "3"
+      ],
+      "explicacion": "Five. There are 3 causes, and the first alert for each one is the one that brings news: 8 minus 3. The connection repeats 4 and the camera, 1. Answering 7 is counting every alert that shares a cause with another, the first one included. Answering 3 is counting the causes, which is the other half of the calculation: how many cases there were."
+    }
+  }
+}

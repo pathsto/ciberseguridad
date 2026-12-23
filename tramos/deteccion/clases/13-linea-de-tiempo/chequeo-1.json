@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El reloj de una caja registradora está atrasado 40 segundos. Marca que un cajón se abrió a las 09:10:00. ¿A qué hora se abrió?",
+      "tipo": "opcion",
+      "opciones": [
+        "09:09:20",
+        "09:10:40",
+        "09:10:00, con ±40 segundos"
+      ],
+      "correcta": 1,
+      "explicacion": "A las 09:10:40. Está atrasado, así que marca de más −40 segundos, y restar −40 es sumar 40. Dicho en palabras: si el reloj atrasa, la cosa pasó después de lo que marca. La primera opción es el error de signo, que deja la hora 80 segundos antes de la verdadera. La tercera confunde el error con el margen: el error se conoce y se corrige; el margen es lo que queda sin saber después de corregir."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "La guía del NIST da este ejemplo: por las horas anotadas, A pasó 45 segundos antes que B; en realidad, A pasó dos minutos después que B. ¿Cuánto difieren los dos relojes entre sí?",
+      "tipo": "opcion",
+      "opciones": [
+        "75 segundos",
+        "120 segundos",
+        "165 segundos"
+      ],
+      "correcta": 2,
+      "explicacion": "165 segundos. Hay que correr A desde 45 segundos antes de B hasta 120 después: 45 + 120. Los 75 salen de restar, como si las dos distancias fueran para el mismo lado. Los 120 se olvidan de los 45 que ya había. Mirá lo que alcanza para dar vuelta un orden: menos de tres minutos entre dos relojes, que a simple vista marcan casi lo mismo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una balanza anota una pesada a las 11:20:00. La línea llegó a las 11:16:30 al equipo que junta los registros, cuyo reloj anda bien. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el reloj de la balanza adelanta al menos tres minutos y medio",
+        "Que el reloj de la balanza adelanta tres minutos y medio justos",
+        "Que alguien cambió la línea después de que llegó"
+      ],
+      "correcta": 0,
+      "explicacion": "Al menos eso. Nada llega antes de pasar, así que la pesada fue a las 11:16:30 o un poco antes, y la balanza marcó 11:20:00. Cuánto más adelanta no se sabe, porque falta lo que tardó en llegar. La segunda opción se olvida de esa demora. La tercera busca un culpable donde alcanza con un reloj corrido. Para corregir la hora no uses este número: compará el reloj con el de referencia."
+    }
+  ]
+}

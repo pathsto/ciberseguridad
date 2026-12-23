@@ -1,0 +1,75 @@
+{
+  "original": "eb23a1e68278",
+  "titulo": "Logs: what the agent said and what happened",
+  "objetivos": [
+    "Write a log with one line per fact that masks confidential data without changing what the tool and the model receive.",
+    "Reconstruct three runs by comparing the final message, the log and the database.",
+    "Predict what sign a deleted line leaves and check it on four copies.",
+    "Point out what can't be claimed with a log, even if no gaps can be seen in it."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with dictionaries, `for` and `if`, as in Problem solving and programming. Writing to a file is shown here.",
+    "Know that a table in a database has rows and columns, as in Data and databases. You don't need to write queries.",
+    "Open a terminal, move between folders and run a program. What an agent is and how a permission is decided are recalled in the first reading."
+  ],
+  "entender": [
+    "What the program records about each action and why it writes before and after running it.",
+    "What must not be left in a log and how to mask it without breaking what the tool receives.",
+    "How to compare the final message, the log and the database, and what remains unknown even if all three match."
+  ],
+  "construir": {
+    "que": "An agent's log in Python: one line for each decision and each result, with confidential data masked. It runs on your computer with a fake model, with no key and no internet.",
+    "comprobar": "Run a case that contains a PIN and look for it in the log: it must not be there, and in the database it must. Then cut the program off just as it saves a task: a decision without a result has to be left. If you only test a run that goes well, a log written at the end looks complete."
+  },
+  "bibliografia": {
+    "owasp-registros": {
+      "para_que": "In English. “Event attributes” and “Data to exclude” are the first reading of the practice: what to record about each event and what not to copy."
+    },
+    "owasp-evidencia": {
+      "para_que": "In English. The introduction and questions 1 and 4 are the second reading of the practice: who could have changed a log and whether what's missing would be noticed."
+    },
+    "otel-herramienta": {
+      "para_que": "In English. The names OpenTelemetry proposes for recording the use of a tool. Useful for comparing them with the ones in the class; it's under development and may change."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The paper that didn't arrive (8 min)",
+      "texto": "Fictional case. A neighborhood print shop uses an agent, a program with a language model, that can order paper from suppliers and send notices. On Monday it answers Elvira: “I ordered 20 reams and told Omar”. By Thursday no paper has arrived and Omar says nobody told him. What should have been recorded on Monday to know today what happened? Who or what should have written it, and at what moment? Who could have changed those records since Monday, and how would you notice? Which piece of data from the order would you not leave written there? Answer without looking anything up. Also write down what fact would make you change your mind. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "One line per fact (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What to record and when (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "What must not be written down (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Copy or mask (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Comparing three accounts (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What can be claimed (6 min)"
+    },
+    "practica": {
+      "titulo": "The log that doesn't take the story's word for it (170 min)"
+    },
+    "error": {
+      "titulo": "The notes for reading the log (18 min)",
+      "pista": "For each note, ask yourself who wrote that piece of data, at what moment and who could have changed it. Then look for the run or the copy that would give something else."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "original": "d59b70ea2050",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. Someone is reviewing whether a hostel changed its wifi password every month, from January to November. They are given a rule that asks for it, signed on 10 December. What does that paper show about March?",
+      "opciones": [
+        "That in March the measure was already written down",
+        "Nothing: it was signed later",
+        "That in March the password was not being changed"
+      ],
+      "explicacion": "Nothing about March. The rule has been written down since 10 December. There may have been an earlier one, or the password may have been changed without any paper asking for it: the sheet does not say. The third option turns a missing paper into a fact. Always look at the date of the evidence and compare it with the period."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A control says that everyone who signs in to an estate agency’s system is asked for a second factor. A report is handed over: “It was asked for 300 times in June and all 300 were completed”. What is missing to know whether it was done?",
+      "opciones": [
+        "The list of every sign-in in June",
+        "A test done today with two accounts",
+        "The signed rule asking for the second factor"
+      ],
+      "explicacion": "The list of every sign-in. The report counts the times it was asked for. A sign-in where it was not asked for does not appear there, and that is exactly the one to find. Today’s test shows that the measure exists, not what happened in June. The rule shows that it is written down."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Out of an orchestra’s 20 purchases, 2 are drawn. One has the two signatures the rule asks for and the other has only one. What can you state about the 20?",
+      "opciones": [
+        "That about half have only one signature",
+        "That 19 have both signatures",
+        "That at least one has only one signature"
+      ],
+      "explicacion": "That at least one has only one signature. That already makes the sentence “it is always done” false. Two purchases are not enough to estimate how many more there are: it could be just that one or it could be nineteen. The first option carries the proportion of two cases over to the twenty. The second assumes that what was not looked at is fine."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. You ask an agent to review whether a club’s 30 accounts have a second factor. It answers in the chat: “I reviewed all 30 and they all comply”. It hands over nothing else. How do you take that answer?",
+      "opciones": [
+        "As an account it gives: the data for each one is missing",
+        "As a test done today on the 30 accounts",
+        "As a complete log, because it looked at them all"
+      ],
+      "explicacion": "As an account it gives. It is what the agent says it did, and there is nothing you can look at again. Ask it for the list: each account, what it found, when and where it got it from. Then choose some yourself and look at them in the system. That it answered confidently and with a number does not change what it handed over."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An animal shelter handed out 8 keys during the year and one did not come back. 3 are drawn for review. In how many of the possible groups of three does the missing one not appear? Show the calculation and say what changes if the 3 are chosen by the person who keeps the keys.",
+      "respuesta_modelo": "All the groups of three: 8 × 7 × 6 = 336, and 336 ÷ 6 = 56. Without the missing one there are 7 keys left: 7 × 6 × 5 = 210, and 210 ÷ 6 = 35. It does not appear in 35 out of 56, about 63 out of every 100. If the person who keeps the keys chooses them, that calculation does not hold: there was no draw and there is no percentage to give.",
+      "explicacion": "You divide by 6 because each group of three can be ordered in 3 × 2 × 1 ways. If you got 210 out of 336, the proportion is right, but you counted each group six times. You can also think of it this way: of the 8 keys, 5 are left unseen, and the missing one is among those in 5 out of every 8 draws, which is the same proportion."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A radio station has this rule: each recorded programme is saved in two places the same day. Both September lists are complete. The schedule shows 21 recorded programmes. The list from the second place shows 19 of those programmes saved the same day and 1 saved the next day. Write the conclusion with its five parts.",
+      "respuesta_modelo": "Each recorded programme is saved in two places the same day. From 1 to 30 September. 21 of 21 programmes were looked at. In the second place, 19 were saved the same day, 1 the next day and 1 is not listed. It is not known whether they are in the first place, whether the files can be played or why one is missing.",
+      "explicacion": "19 plus 1 is 20: the missing programme does not appear in the second list, and it can only be seen by comparing with the schedule. There are several good answers for what is not known. The one that matters most is that the rule talks about two places and the lists show only one."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. On 10 December, an architecture studio restores the 3 December backup of its list of works. It opens and matches what was there that day. Someone writes: “The backups work. If the list gets corrupted today, we lose nothing”. What does that test show? Which part of the sentence does not hold? Use what you saw about restoring backups in class 3 of Introduction to security.",
+      "respuesta_modelo": "It shows that on 10 December one backup could be restored, the one from the 3rd. It says nothing about the other backups. And if that were the latest one, whatever was entered after 3 December would be lost, unless it is somewhere else. “We lose nothing” does not hold.",
+      "explicacion": "Two topics are mixed here. One is from this class: a backup tested on one day does not speak for all of them. The other is from that one: restoring brings the data back with the date of the backup. If you only saw the first, ask yourself what day the data that came back is from."
+    }
+  }
+}
