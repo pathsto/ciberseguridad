@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Dos programas hacen códigos para retirar un paquete. El primero elige al azar un número entre todos los de seis cifras, sin usar ningún dato que se pueda averiguar. El segundo toma la hora del pedido, en segundos, y la convierte en 40 letras y números, siempre de la misma manera. Alguien sabe cómo trabaja cada programa y a qué hora se hizo el pedido, con un minuto de error para cada lado. ¿Qué código le lleva más intentos?",
+      "tipo": "opcion",
+      "opciones": [
+        "El de 40 letras y números: aun sabiendo la hora, las combinaciones de 40 caracteres son muchísimas más",
+        "El de seis cifras: hay un millón posibles, y para el otro alcanza con probar los segundos de ese rato",
+        "Los dos por igual: si sabe cómo trabaja cada programa, puede volver a hacer la cuenta en ambos"
+      ],
+      "correcta": 1,
+      "explicacion": "El de seis cifras. Hay 1.000.000 de números posibles. Del otro lado, un minuto antes y uno después son 121 segundos, y cada segundo da un solo código: 121 intentos. La primera opción es el error más común: contar las combinaciones que se podrían escribir en lugar de las que el programa puede producir. La tercera se olvida de que saber cómo trabaja el primero no alcanza: el número se eligió al azar, y no hay ninguna cuenta para repetir."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un token de 8 dígitos hexadecimales, elegidos al azar uno por uno, pasa a tener 10. ¿Por cuánto se multiplica la cantidad de valores para probar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por 1,25: pasa de 8 a 10 caracteres",
+        "Por 32: son dos caracteres de 16 símbolos",
+        "Por 256: son 8 bits más"
+      ],
+      "correcta": 2,
+      "explicacion": "Por 256. Cada dígito hexadecimal elegido al azar son 4 bits; dos más son 8 bits, y cada bit duplica: 2 × 2 × 2… ocho veces da 256. También sale como 16 × 16. La primera opción mide el largo, no los valores. La segunda suma 16 + 16, y los símbolos nuevos se combinan: se multiplican."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un club hace sus tokens de recuperación con la hora en segundos. En su informe escribe: «Nadie sabe el segundo exacto en que cada socio pide la recuperación, así que hay que probar un día entero: 86.400 valores». ¿Qué le falta a la cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que quien ataca puede hacer el pedido en nombre del socio y saber la hora casi con exactitud",
+        "Que la hora también se puede escribir en milisegundos, y entonces son mil veces más valores",
+        "Que un token de 32 caracteres tiene 128 bits, muchos más que los 86.400 del informe"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el pedido lo puede hacer quien ataca. La página de «olvidé mi contraseña» la usa cualquiera: escribe el correo del socio, mira su reloj y le quedan unos pocos segundos para probar. La segunda opción cambia el programa: este usa los segundos, y un milisegundo distinto da el mismo token. La tercera vuelve a mirar cómo está escrito el token. Al contar, preguntá siempre qué puede averiguar o provocar la otra persona."
+    }
+  ]
+}

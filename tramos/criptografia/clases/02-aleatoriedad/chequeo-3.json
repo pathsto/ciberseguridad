@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un gimnasio manda por correo un enlace que trae solo un código de seis dígitos hecho con `secrets`. Vence en una hora y sirve una vez. En este momento hay 200 enlaces sin usar. ¿Qué contestás si preguntan si está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Está bien: seis dígitos es el mínimo que pide el NIST para recuperar una cuenta",
+        "Está mal: uno de cada 5.000 intentos, en promedio, abre alguna cuenta",
+        "Está mal: hay que cambiar `secrets` por un hash de 64 caracteres"
+      ],
+      "correcta": 1,
+      "explicacion": "Está mal. Hay 200 códigos que abren algo entre un millón posibles: uno cada 5.000. Y como el enlace no dice de qué cuenta es, no hay dónde contar los fallos de cada una. La primera opción usa el número de la norma sin lo que lo acompaña: el NIST pide también un tope de fallos por cuenta. La tercera vuelve al largo: un hash no agrega valores. Se arregla con un token de 128 bits, o pidiendo el correo junto con el código y poniendo el tope."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un sistema corta a los 100 fallos por cuenta. Cuando la persona pide un código nuevo de seis dígitos, la cuenta de fallos vuelve a cero. ¿Qué cambia para quien ataca?",
+      "tipo": "opcion",
+      "opciones": [
+        "Puede pedir códigos nuevos y seguir probando: el tope deja de frenar",
+        "Nada: cada código nuevo tiene otra vez una chance en un millón por intento",
+        "Le conviene menos: cada código nuevo anula lo que ya había probado"
+      ],
+      "correcta": 0,
+      "explicacion": "Puede seguir sin límite. Con 100 intentos por código, después de 10.000 pedidos hizo un millón de intentos, y en promedio acierta una vez. La segunda opción es cierta para cada intento y no mira cuántos se permiten. La tercera describe bien que empieza de nuevo, pero no le importa: cada tanda tiene la misma chance. Por eso el NIST dice, para los códigos que se mandan por otro canal, que pedir uno nuevo no reinicia la cuenta."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un foro de ayuda, una clienta publica una captura de pantalla en la que se lee su enlace de recuperación completo, sin usar. El token tiene 256 bits de `secrets`. ¿Qué decide si alguien que ve la captura puede entrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tenga 256 bits: con ese tamaño, verlo una vez no alcanza",
+        "Que el sistema limite los intentos fallidos en esa cuenta",
+        "Que haya vencido, se haya usado o el sistema lo haya anulado"
+      ],
+      "correcta": 2,
+      "explicacion": "Que ya no valga. Quien ve la captura no tiene que adivinar: copia el enlace. El tamaño no interviene. El tope de intentos fallidos tampoco, porque entra en el primero y no falla. Lo que lo frena es que el enlace esté vencido, usado o anulado. Por eso la regla tiene tres puntos y ninguno reemplaza a otro."
+    }
+  ]
+}
