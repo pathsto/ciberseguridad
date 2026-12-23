@@ -1,0 +1,179 @@
+{
+  "id": "criptografia/16",
+  "titulo": "Repaso integrador",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decir qué da y qué no da cada herramienta de las clases 1 a 12 de este tramo: hash, MAC, cifrado autenticado, función lenta, derivación de claves, HPKE, firma y certificado. La primera lectura las junta en una tabla.",
+    "Comprobar una firma con una lista de claves guardada aparte, y separar lo auténtico de lo vigente, como en la clase 11.",
+    "Decidir qué se hace con una clave retirada o expuesta, y con un algoritmo que envejece, como en las clases 13 y 14.",
+    "Escribir una prueba de rechazo con su control, como en la clase 15. Los comandos y lo que usa el programa de Python se vuelven a explicar."
+  ],
+  "entender": [
+    "Por qué un intercambio con buenos algoritmos puede fallar por el lugar donde va cada dato.",
+    "Cómo saber si a un sistema le falta una pieza o si alcanza con usar, mover o sacar lo que ya tiene."
+  ],
+  "construir": {
+    "que": "Un intercambio ficticio de archivos entre un taller y un agente, corregido sin agregar claves ni algoritmos, y la tabla de pruebas de tu proyecto del tramo.",
+    "comprobar": "Escribí la tabla antes de correrla: cada fila dice si se acepta o por qué motivo se rechaza. Con el programa sin corregir, varias filas tienen que dar distinto; al terminar, ninguna. El verificador prueba además envíos que no están en la tabla."
+  },
+  "objetivos": [
+    "Elegir una herramienta a partir de qué hay que proteger, frente a quién y por cuánto tiempo, y nombrar qué deja sin cubrir.",
+    "Encontrar en un intercambio los datos que cambian una decisión y no se comprueban contra nada.",
+    "Corregirlo usando, moviendo o sacando lo que ya está, y justificar cuándo sí hace falta una pieza nueva.",
+    "Escribir una tabla de pruebas antes de correrla, con el control y el motivo de cada rechazo."
+  ],
+  "requiere": [
+    "criptografia/03",
+    "criptografia/05",
+    "criptografia/10",
+    "criptografia/11",
+    "criptografia/13",
+    "criptografia/14",
+    "criptografia/15"
+  ],
+  "minutos": 294,
+  "bibliografia": [
+    {
+      "ref": "nist-criptografia",
+      "grupo": "base",
+      "para_que": "En inglés. El §4.5 es la lectura de la práctica: cuándo conviene clave secreta, cuándo clave pública y por qué se combinan. Es de 2020, anterior a las normas poscuánticas."
+    },
+    {
+      "ref": "claves-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El §5.3.4: por qué la clave pública puede seguir comprobando después de que la privada dejó de firmar."
+    },
+    {
+      "ref": "hpke-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §9.1: qué modos dicen quién mandó, y qué no promete HPKE."
+    },
+    {
+      "ref": "aead-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.1: qué son los datos asociados, que usa el ejemplo de la segunda lectura."
+    },
+    {
+      "ref": "evidencia-agentes-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. La introducción y las preguntas 1 y 6: qué dice un registro firmado, qué no, y quién puede fabricarlo."
+    },
+    {
+      "ref": "transicion-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El §4: los plazos para dejar la clave pública anterior a la poscuántica."
+    },
+    {
+      "ref": "comunicado-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El anuncio de un calendario más exigente. Fijate si ya salió."
+    },
+    {
+      "ref": "cryptography-hpke",
+      "grupo": "base",
+      "para_que": "En inglés. Las funciones con las que cifra el laboratorio."
+    },
+    {
+      "ref": "cryptography-mldsa",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se firma y se comprueba, y para qué sirve el contexto."
+    },
+    {
+      "ref": "claves-owasp",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «Key Compromise and Recovery» ayuda a completar el inventario de claves de tu proyecto."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Sumemos otra clave» (8 min)",
+      "texto": "Caso ficticio. Un taller corta rompecabezas de madera con diseños secretos. La oficina manda cada diseño a la máquina, cifrado y con una orden firmada. Un día la máquina cortó un diseño que nadie había aprobado. El encargado dice: «El cifrado y la firma no alcanzaron. Sumemos otra clave y otro algoritmo». ¿Aceptás? Imaginá dos maneras distintas de que haya pasado aunque el cifrado y la firma funcionen bien. Después escribí qué mirarías primero y qué te haría aceptar la propuesta. Contestá sin buscar y explicá tu razonamiento. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (8 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Primero la necesidad, después la pieza (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué alcanza? (7 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dónde va cada dato (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Mover, usar o sumar (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "La tabla antes que el programa (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Qué muestra esa fila? (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/16-repaso-integrador",
+      "verifica": "labs/16-repaso-integrador/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "El taller de rompecabezas (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué podría hacer alguien que conoce la clave pública y puede escribir en la carpeta. Si habla de una prueba, preguntate qué programa malo daría lo mismo.",
+      "titulo": "El informe sobre el laberinto (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos de todo el tramo (37 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (17 min)"
+    }
+  ]
+}

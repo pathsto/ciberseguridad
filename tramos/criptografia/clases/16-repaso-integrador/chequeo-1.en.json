@@ -1,0 +1,32 @@
+{
+  "original": "6972f842846c",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A second-hand bookshop has a single computer. Every week it copies its inventory to a disk and leaves it at the print shop next door, in case of fire. The people at the print shop mustn't be able to read it, or change it without it being noticed. Only the bookshop opens it. What is enough, with the fewest pieces?",
+      "opciones": [
+        "Authenticated encryption, with the key elsewhere",
+        "HPKE and a signature, because the disk leaves the shop",
+        "A hash of the file, written down at the bookshop"
+      ],
+      "explicacion": "Authenticated encryption. The same business writes and opens, so one secret key is enough, and it can't be on the disk. Since the disk is there in case of fire, it can't be only at the bookshop either. HPKE with a signature works and adds two key pairs to look after, without covering anything that's missing: the disk leaving calls for encryption, not for a public key. The hash written down shows changes and lets everything be read."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Forty choir directors send each other unpublished scores, always in twos. Every month someone joins or leaves. They propose a different secret key for each pair. What is the main difficulty?",
+      "opciones": [
+        "That a secret key protects less than a key pair",
+        "That encrypting long scores will be too slow",
+        "Handing out and renewing hundreds of keys safely"
+      ],
+      "explicacion": "Handing out hundreds of keys. Forty people make 780 pairs, and each director who joins needs 39 new keys, delivered without anyone seeing them. With public keys, one pair per person is enough, although you still have to check whose each public key is. Encryption with a secret key doesn't protect less, and it's the faster of the two: the problem is handing them out."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A beekeepers' cooperative stores its records encrypted with AES-GCM. The key comes from running the phrase `miel2026` (honey2026) through HKDF, “because that makes it 256 bits.” Someone copies the encrypted file and knows how the key is built. Is it enough?",
+      "opciones": [
+        "Yes: nobody can try every 256-bit key",
+        "No: they can try common phrases until one opens",
+        "Yes, if each file uses a different `info` in HKDF"
+      ],
+      "explicacion": "It isn't enough. It's true that nobody goes through every 256-bit key, but there's no need to: whoever copied the file tries phrases, and HKDF is fast. AES-GCM tells them which one opens. A different `info` separates uses, and the phrase is still just as easy to try. The best option is a random key. If it has to come from something a person remembers, use a slow function with a salt and a long phrase that isn't on the lists."
+    }
+  }
+}

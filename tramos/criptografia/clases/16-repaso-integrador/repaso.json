@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un archivo de canciones de cuna recibe grabaciones firmadas. Acepta el formato nuevo, con ML-DSA, y también el viejo, con RSA, «por compatibilidad». Un día alguien consigue falsificar firmas RSA. ¿Cuánto protege haber agregado el formato nuevo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Casi toda: la mayoría ya manda con el nuevo",
+        "Nada frente a esa persona: manda con el viejo",
+        "La mitad: tendría que romper los dos formatos"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada frente a esa persona. Quien ataca elige con qué formato manda, y va a elegir el que puede falsificar. Que la mayoría use el nuevo no cuenta, porque quien ataca no es la mayoría. Tampoco tiene que romper los dos: alcanza con que se acepte uno. Agregar lo nuevo es la primera mitad del cambio. La segunda es dejar de aceptar lo viejo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un jardín botánico guarda cuarenta fichas cifradas. Cada una tiene su propia clave, y esas cuarenta claves están guardadas, cifradas a su vez con una clave maestra. Alguien copió la carpeta con las cuarenta fichas y la clave de **una** sola, la de las orquídeas. La maestra no salió de su lugar. ¿Qué cambiás, qué dejás como está y qué ya no tiene arreglo?",
+      "tipo": "abierta",
+      "respuesta_modelo": "Cambio la clave de las orquídeas: creo una nueva, vuelvo a cifrar esa ficha con ella y guardo la nueva clave cifrada con la maestra. Dejo la maestra y las otras 39 claves, porque con lo copiado no se pueden sacar. No tiene arreglo la ficha de orquídeas que ya se llevaron: esa copia abre con la clave copiada, para siempre.",
+      "explicacion": "Se mira qué se puede abrir con lo que se copió. Cambiar solo la maestra es el error más común: vuelve a cifrar las claves y deja la misma clave de datos, así que la copiada seguiría abriendo la ficha. Cambiar todo no está mal, pero es trabajo que este caso no pide. Compará tu respuesta con las tres partes: ¿nombraste la copia que ya se llevaron?"
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un club de ciclismo recibe resultados cifrados con HPKE, en modo Base. La clave pública está en su página. Uno abre sin ningún error y adentro dice «lo manda el juez de llegada». ¿Qué se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo mandó el juez, porque lo escribió adentro de lo cifrado",
+        "Que lo mandó alguien que tiene la clave privada del club",
+        "Que no cambió desde que lo cifraron, pero no quién fue"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no cambió, y no quién lo cifró. Para cifrar alcanza con la clave de la página, que tiene todo el mundo. La frase de adentro la escribió esa misma persona, sea quien sea. La clave privada sirve para abrir, no para mandar. Si hace falta saber quién fue, el juez firma el resultado y el club lo comprueba con una clave que ya tenía."
+    }
+  ]
+}
