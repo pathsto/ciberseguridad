@@ -23,6 +23,7 @@ trap 'docker rm -f lab-systemd > /dev/null 2>&1 || true' EXIT
 docker run -d --name lab-systemd --privileged --cgroupns=private --network none --user 0:0 \
     --sysctl net.ipv4.ip_unprivileged_port_start=1024 --tmpfs /run --tmpfs /run/lock \
     lab-systemd /lib/systemd/systemd > /dev/null
+estado=
 for _ in $(seq 60); do
     estado=$(docker exec lab-systemd systemctl is-system-running 2> /dev/null || true)
     [[ $estado != running && $estado != degraded ]] || break

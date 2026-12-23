@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Para quien mantiene la clase: hace la práctica entera como root, en un contenedor descartable de Debian 13 con systemd
 # (lo arranca probar.sh en el CI), y falla si algo no da lo que dice la clase. No lo corras en tu máquina.
-set -euo pipefail
+# Sigue después de una falla, para mostrarlas todas juntas, y al final sale con 1 si hubo alguna.
+set -uo pipefail
 cd "$(dirname "$0")"
 [[ ${EQUIPO_DESCARTABLE:-} == si && $(id -u) == 0 ]] || { echo 'Solo dentro del contenedor de prueba.' >&2; exit 1; }
 export LC_ALL=C.UTF-8 SYSTEMD_PAGER=cat SYSTEMD_COLORS=0 COLUMNS=140 SUDO_USER=estudiante
 
 titulo() { printf '\n=== %s\n' "$*"; }
-falla() { echo "FALLA: $*" >&2; journalctl -n 30 --no-pager >&2 || true; exit 1; }
+falla() { echo "FALLA: $*" | tee -a /tmp/fallas; }
+: > /tmp/fallas
 mostrar() { echo "\$ $*"; "$@" 2>&1 || echo "(salida: $?)"; }
 exigir() { [[ $2 == "$3" ]] || falla "$1: esperaba «$2» y dio «$3»"; }
 unidad=/etc/systemd/system/turnos.service
@@ -83,7 +85,8 @@ paso 'CapabilityBoundingSet' 200 techo
 agregar 'NoNewPrivileges=yes'
 paso 'NoNewPrivileges' 200 subir-a-root
 agregar 'ProtectSystem=strict'
-paso 'ProtectSystem' 200 escribir-comun
+# El de /etc ya fallaba por los permisos: ahora falla antes, por el solo lectura.
+paso 'ProtectSystem' 200 escribir-etc escribir-comun
 agregar 'PrivateTmp=yes'
 paso 'PrivateTmp' 200 ver-tmp-ajeno
 mostrar systemd-analyze security --no-pager turnos.service
@@ -204,4 +207,5 @@ for ruta in /opt/vivero-quintral /srv/vivero-quintral /var/lib/turnos /var/lib/v
     [[ ! -e $ruta && ! -L $ruta ]] || falla "quedó $ruta"
 done
 if getent passwd turnos > /dev/null; then falla 'quedó la cuenta turnos'; fi
-echo; echo 'La práctica entera dio lo que dice la clase.'
+echo; [[ ! -s /tmp/fallas ]] || { echo 'No dio lo que dice la clase:'; cat /tmp/fallas; exit 1; }
+echo 'La práctica entera dio lo que dice la clase.'
