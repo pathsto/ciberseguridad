@@ -1,5 +1,5 @@
 ---
-original: 286d41a022ab
+original: b817dbffbad7
 ---
 # Three questions with evidence
 
@@ -26,7 +26,7 @@ The lab’s programs and messages are in Spanish. `salida` means “exit code”
 4. Read [§6.6 of The Debian Administrator’s Handbook](https://debian-handbook.info/browse/en-US/stable/sect.package-authentication.html), up to the box about trusted keys. Answer:
    - Which file is signed, and what does it have inside?
    - What does the handbook say about signatures on binary packages?
-   - It’s the edition for Debian 11. In Debian 13 the keys are in another folder: find it with `ls /usr/share/keyrings/`.
+   - It’s the edition for Debian 11. In Debian 13, Debian’s keys are also in `/usr/share/keyrings/`, which is the folder you’ll use: look for `debian-archive-keyring.gpg` there with `ls /usr/share/keyrings/`.
 5. In [Debian’s security FAQ](https://www.debian.org/security/faq), read “Why are you fiddling with an old version of that package?” and the next one, about the version number. Which two ways does it give to find out whether your version is secure?
 
 **To pick up later:** save your five answers.
@@ -41,7 +41,7 @@ You’re going to work with `sudo`, the program. If you don’t have it installe
    apt-cache policy sudo
    ```
 
-   The installed version is marked with `***`. On the line below, after the address, is the **branch**: `trixie-security/main` or `trixie/main`. Save it in a variable, without the `/main`. If it’s the other one, change it:
+   `Candidate` is the version `apt` would download now. Find that number in the list below it. On the line that follows it, after the address, is the **branch**: `trixie-security/main` or `trixie/main`. Save it in a variable, without the `/main`. If it’s the other one, change it. The installed version is the one marked with `***`: if you didn’t upgrade, it may be a different one, and it’s the one you’ll use in part 3.
 
    ```sh
    rama=trixie-security
@@ -327,8 +327,10 @@ $ sqv --keyring /usr/share/keyrings/debian-archive-keyring.gpg --output trabajo/
 05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0
 5E04A1E3223A19A20706E20F9904613D4CCE68C6
 salida: 0
-$ grep "^Label" trabajo/indice/firmado-2
+$ grep '^Label' trabajo/indice/firmado-2
 Label: Debiam-Security
+$ grep '^Label' trabajo/indice/firmado-3
+Label: Debian-Security
 ```
 
 **Outputs B.** The chain of hashes. The package had already been downloaded:

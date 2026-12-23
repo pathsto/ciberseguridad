@@ -51,8 +51,27 @@ indice="$TRABAJO/indice"
 espera 2 'Se copia al empezar' firma
 rama=trixie
 if [[ $debian13 == si ]]; then
-    # La rama que ofrece la versión instalada de sudo, como la busca quien estudia.
-    rama=$(apt-cache policy sudo | grep -A1 '^ \*\*\*' | grep -o 'trixie[a-z-]*/' | tr -d /)
+    # La rama que ofrece la versión candidata de sudo, como la busca quien estudia.
+    candidata() { awk '$1 == "Candidate:" {print $2}'; }
+    rama_de() { # La versión, y la salida de apt-cache policy por la entrada
+        awk -v v="$1" '$1 == "***" {esta = $2 == v; next} /^     [^ ]/ {esta = $1 == v; next}
+            esta && match($0, /trixie[a-z-]*\//) {print substr($0, RSTART, RLENGTH - 1); exit}'
+    }
+    apt-cache policy sudo > "$base/policy"
+    version=$(candidata < "$base/policy")
+    rama=$(rama_de "$version" < "$base/policy")
+    # Sin actualizar, con otra versión instalada, la rama y el paquete tienen que ser los mismos.
+    for vieja in 1.9.16p2-3+deb13u5 1.9.16p2-3+deb13u8; do
+        awk -v v="$vieja" '/^Package: /{es = $2 == "sudo"} es && /^Version: /{$0 = "Version: " v} {print}' \
+            /var/lib/dpkg/status > "$base/status"
+        apt-cache -o Dir::State::status="$base/status" policy sudo | tee "$base/policy"
+        grep -q "Installed: $vieja\$" "$base/policy" || falla "no quedó simulada la $vieja"
+        [[ $(candidata < "$base/policy") == "$version" ]] || falla "con la $vieja cambia la candidata"
+        [[ $(rama_de "$version" < "$base/policy") == "$rama" ]] || falla "con la $vieja cambia la rama"
+        apt-cache -o Dir::State::status="$base/status" show --no-all-versions sudo | grep -q "^Version: $version\$" ||
+            falla "con la $vieja, apt-cache show no muestra la candidata"
+    done
+    echo "comprobado: la candidata es $version, de $rama, también sin actualizar"
     cp /var/lib/apt/lists/*_dists_"$rama"_InRelease "$indice/InRelease"
 else
     cp "$base/InRelease" "$indice/InRelease"
@@ -77,7 +96,9 @@ if [[ $debian13 == si ]]; then
     firmar agregado firmado-3 | tee "$base/r3"
     mostrar 'ls -l trabajo/indice'
     mostrar 'head -n 3 trabajo/indice/firmado-3' || true
-    mostrar 'grep "^Label" trabajo/indice/firmado-2'
+    mostrar "grep '^Label' trabajo/indice/firmado-2"
+    mostrar "grep '^Label' trabajo/indice/firmado-3" | tee "$base/r4"
+    [[ $(grep -c '^Label' "$base/r4") == 1 ]] || falla 'el Label de afuera llegó a la salida de sqv'
     grep -q 'salida: 0' "$base/r3" || falla 'un texto agregado afuera hace fallar la firma'
     [[ -s trabajo/indice/firmado-2 ]] || falla 'sqv ya no deja un archivo cuando la firma falla'
     grep -q 'salida: 0' "$base/r1" || falla 'el índice de Debian no verifica'
@@ -94,6 +115,7 @@ if [[ $debian13 == si ]]; then
     mostrar 'sha256sum sudo_*.deb'
     mostrar "apt-cache show --no-all-versions sudo | grep -E '^(Version|Filename|SHA256):'"
     apt-cache show --no-all-versions sudo | grep -q "$(sha256sum sudo_*.deb | cut -d' ' -f1)" || falla 'el hash del paquete no coincide'
+    grep -q "^SHA256: $(sha256sum sudo_*.deb | cut -d' ' -f1)\$" "$lista" || falla 'el paquete no está en la lista comprobada'
     echo "== SALIDAS C: la versión"
     mostrar "dpkg-query -W -f '\${Package} \${Version} | \${source:Package} \${source:Version}\\n' sudo login sqv"
     mostrar "dpkg --compare-versions \"\$(dpkg-query -W -f '\${source:Version}' sudo)\" ge 1.9.16p2-3+deb13u8; echo \"salida: \$?\""

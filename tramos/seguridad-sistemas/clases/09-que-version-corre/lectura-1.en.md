@@ -1,5 +1,5 @@
 ---
-original: adf88b302c3f
+original: 00e7f1b11071
 ---
 # Where the package comes from
 
@@ -60,9 +60,10 @@ Anything someone writes **before** the first marker isn’t part of what was sig
 ## What the signature doesn’t say
 
 - **That the program has no flaws.** It says who published the list and that nobody changed it. In March 2024 malicious code was discovered in `xz`, placed in the files the original project published. Debian announced that those versions had reached its testing branches, `testing` and `unstable`. The chain we’re talking about was working: it delivered, unchanged, what Debian had packaged.
+- **That it’s the latest list.** A mirror that has fallen behind delivers an old index with a good signature. That’s why some indexes carry an expiry date, `Valid-Until`.
 - **That the package comes from whoever you want.** When you add someone else’s repository, you add their key too. From then on, their packages pass just as well.
 - **That the installed files are still the same.** What’s checked is what gets downloaded. Afterwards, anyone with administrator permissions can change them.
 
 Before the check, cover the table and say from memory which file carries the signature and how you get from there to the `.deb`.
 
-> **Source:** the chain from the signature to the hashes, and that packages aren’t usually signed, adapted from [The Debian Administrator’s Handbook, §6.6](https://debian-handbook.info/browse/en-US/stable/sect.package-authentication.html), by Raphaël Hertzog and Roland Mas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Changes: paraphrase, our own table and case. What the chain protects, and that trusting a repository isn’t trusting its packages to be free of malicious code, from [apt-secure(8)](https://manpages.debian.org/trixie/apt/apt-secure.8.en.html). That `apt` uses `sqv`, from the dependencies of [its package in Debian 13](https://packages.debian.org/trixie/apt). Spaces at the end of a line, from §7.2 of [RFC 9580](https://www.rfc-editor.org/rfc/rfc9580.html#section-7.2). The `xz` case, from the advisory [DSA-5649-1](https://lists.debian.org/debian-security-announce/2024/msg00057.html). These four are only linked.
+> **Source:** the chain from the signature to the hashes, and that packages aren’t usually signed, adapted from [The Debian Administrator’s Handbook, §6.6](https://debian-handbook.info/browse/en-US/stable/sect.package-authentication.html), by Raphaël Hertzog and Roland Mas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Changes: paraphrase, our own table and case. What the chain protects, and that trusting a repository isn’t trusting its packages to be free of malicious code, from [apt-secure(8)](https://manpages.debian.org/trixie/apt/apt-secure.8.en.html). That `apt` uses `sqv`, from the dependencies of [its package in Debian 13](https://packages.debian.org/trixie/apt). Spaces at the end of a line, from §7.2 of [RFC 9580](https://www.rfc-editor.org/rfc/rfc9580.html#section-7.2). The `xz` case, from the advisory [DSA-5649-1](https://lists.debian.org/debian-security-announce/2024/msg00057.html). What `Valid-Until` is for, from [sources.list(5)](https://manpages.debian.org/trixie/apt/sources.list.5.en.html). These five are only linked.

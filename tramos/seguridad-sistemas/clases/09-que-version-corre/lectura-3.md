@@ -43,6 +43,8 @@ Por eso hay que mirar los dos. En la práctica vas a ver uno en orden y el otro 
 - El **kernel** no se cambia mientras anda, en una instalación común: el nuevo se usa después de reiniciar la máquina.
 - Un programa que arranca y termina, como `ls`, no necesita nada: la próxima vez ya abre el archivo nuevo.
 
+Estos comandos salen de sus páginas de manual: [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html) y [needrestart(1)](https://manpages.debian.org/trixie/needrestart/needrestart.1.en.html). No los corrimos para esta clase. Lo que sí se probó, en Debian 13, es reemplazar un programa y una biblioteca, mirar `/proc` y arrancar de nuevo el proceso.
+
 Después de reiniciar se vuelve a mirar. «Reinicié» es lo que hiciste; la salida de `/proc` es lo que pasó.
 
 ## Lo que esto no dice

@@ -6,7 +6,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 
 > **Guía para actualizar el servidor**
 >
-> 1. Se puede bajar todo de un espejo ajeno: si alguien cambia ahí una línea firmada de `InRelease`, la firma no verifica.
+> 1. Si alguien cambia una letra en una línea firmada de `InRelease`, en un espejo ajeno, la firma no verifica.
 > 2. Que la firma verifique no quiere decir que el programa esté libre de fallos.
 > 3. Si el proyecto original corrigió un fallo en la 2.0 y nosotros tenemos la 1.9 de Debian, el arreglo nos falta.
 > 4. Una revisión `deb13u9` es anterior a una `deb13u10`, aunque una lista ordenada como texto las muestre al revés.

@@ -1,5 +1,5 @@
 ---
-original: 95eb7a1ace60
+original: 3eab6b327fda
 ---
 # A reference solution
 
@@ -9,7 +9,7 @@ The outputs are from the lab, run by its `probar.sh` on Debian 13 on 23 December
 
 - The signed file is `InRelease`. It has the hashes of the `Packages` lists.
 - The handbook says that binary packages are usually not signed: their integrity is checked with hashes that come from a trusted source.
-- In Debian 13 the keys are in `/usr/share/keyrings/`. The handbook shows `/etc/apt/trusted.gpg.d/`, because it describes Debian 11.
+- In Debian 13 the keys are in `/usr/share/keyrings/`, and that’s where the file used in part 2 is. The `debian-archive-keyring` package also leaves copies in `/etc/apt/trusted.gpg.d/`, the folder the handbook shows.
 - Debian touches the old version in order to change as little as possible. The two ways to find out whether yours is secure are looking at its changelog and comparing its exact number with the one in Debian’s advisory.
 
 ## 2. Where it comes from
@@ -22,7 +22,7 @@ The outputs are from the lab, run by its `probar.sh` on Debian 13 on 23 December
 
 **The surprise in step 7.** `firmado-2` exists and says `Label: Debiam…`: `sqv` wrote it anyway, even though the signature failed. The file existing isn’t enough: first you look at the exit code. `firmado-3` has only the true `Label`, because what’s outside doesn’t go through to the output.
 
-**The chain.** The hash of `Packages` has to be in `firmado`, and the `.deb`’s, in the list. The `grep` uses `firmado`, which has already passed the check. `apt-cache show` reads the `Packages` list, and you can trust it once its hash matches.
+**The chain.** The hash of `Packages` has to be in `firmado`, and the `.deb`’s, in the list. The `grep` uses `firmado`, which has already passed the check. `apt-cache show` reads the `Packages` list, and you can trust it once its hash matches. This is the chain for the candidate version: if you didn’t upgrade, it may not be the one you have installed.
 
 **What this doesn’t prove:** that `sudo` has no flaws, or that the installed files are still the same as the package’s. `apt-cache policy` says who offers that version, not where each file on your disk came from.
 

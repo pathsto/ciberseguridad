@@ -1,5 +1,5 @@
 ---
-original: e838f7ff7069
+original: 573115ffc77b
 ---
 # The guide for the next update
 
@@ -9,7 +9,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 
 > **Guide for updating the server**
 >
-> 1. Everything can be downloaded from someone else’s mirror: if anyone changes a signed line of `InRelease` there, the signature doesn’t verify.
+> 1. If someone changes one letter in a signed line of `InRelease`, on someone else’s mirror, the signature doesn’t verify.
 > 2. The signature verifying doesn’t mean that the program is free of flaws.
 > 3. If the original project fixed a flaw in 2.0 and we have Debian’s 1.9, we’re missing the fix.
 > 4. A `deb13u9` revision is earlier than a `deb13u10` one, even if a list sorted as text shows them the other way round.

@@ -1,5 +1,5 @@
 ---
-original: e0ec05ed4eb9
+original: a89ab5d832f1
 ---
 # Whether what’s running is already the new one
 
@@ -45,6 +45,8 @@ That’s why you have to look at both. In the practice you’ll see one in order
 - `needrestart`, which is installed separately, looks for services still using old libraries. `sudo needrestart -r l` only lists them, without restarting anything.
 - The **kernel** isn’t replaced while it’s running, in an ordinary installation: the new one is used after rebooting the machine.
 - A program that starts and finishes, like `ls`, needs nothing: next time it already opens the new file.
+
+These commands come from their manual pages: [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html) and [needrestart(1)](https://manpages.debian.org/trixie/needrestart/needrestart.1.en.html). We didn’t run them for this class. What was tested, on Debian 13, is replacing a program and a library, looking at `/proc` and starting the process again.
 
 After restarting, you look again. “I restarted it” is what you did; the output of `/proc` is what happened.
 

@@ -6,7 +6,7 @@ Las salidas son del laboratorio, corrido por su `probar.sh` en Debian 13 el 23 d
 
 - El archivo firmado es `InRelease`. Trae los hashes de las listas `Packages`.
 - El manual dice que los paquetes binarios no suelen ir firmados: su integridad se comprueba con hashes que salen de una fuente de confianza.
-- En Debian 13 las claves están en `/usr/share/keyrings/`. El manual muestra `/etc/apt/trusted.gpg.d/`, porque describe Debian 11.
+- En Debian 13 las claves están en `/usr/share/keyrings/`, y ahí está el archivo que usa la parte 2. El paquete `debian-archive-keyring` también deja copias en `/etc/apt/trusted.gpg.d/`, la carpeta que muestra el manual.
 - Debian toca la versión vieja para cambiar lo menos posible. Las dos maneras de saber si la tuya es segura son mirar su registro de cambios (*changelog*) y comparar su número exacto con el del aviso de Debian.
 
 ## 2. De dónde viene
@@ -19,7 +19,7 @@ Las salidas son del laboratorio, corrido por su `probar.sh` en Debian 13 el 23 d
 
 **La sorpresa del punto 7.** `firmado-2` existe y dice `Label: Debiam…`: `sqv` lo escribió igual, aunque la firma falló. No alcanza con que el archivo exista: primero se mira el código de salida. `firmado-3` dice solo el `Label` verdadero, porque lo de afuera no pasa a la salida.
 
-**La cadena.** El hash de `Packages` tiene que estar en `firmado`, y el del `.deb`, en la lista. El `grep` usa `firmado`, que ya pasó la comprobación. El `apt-cache show` lee la lista `Packages`, y se puede confiar en ella después de que su hash coincide.
+**La cadena.** El hash de `Packages` tiene que estar en `firmado`, y el del `.deb`, en la lista. El `grep` usa `firmado`, que ya pasó la comprobación. El `apt-cache show` lee la lista `Packages`, y se puede confiar en ella después de que su hash coincide. Es la cadena de la versión candidata: si no actualizaste, puede no ser la que tenés instalada.
 
 **Lo que esto no demuestra:** que `sudo` no tenga fallos, ni que los archivos instalados sigan iguales a los del paquete. `apt-cache policy` dice quién ofrece esa versión, no de dónde salió cada archivo de tu disco.
 

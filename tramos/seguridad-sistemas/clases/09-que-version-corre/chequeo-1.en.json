@@ -15,7 +15,7 @@
       "opciones": [
         "That it was checked wrongly: a package with that flaw can’t verify",
         "That someone changed the package after Debian published it",
-        "That it did its job: it says where it came from, nothing more"
+        "That it did its job: it says where it came from, not whether it has flaws"
       ],
       "explicacion": "That it did its job. The signature says who published the list and that what you downloaded is what that list names. A flaw that was already in the program arrives intact, like everything else. The second option is the most tempting, because it looks for a culprit along the way; but if someone had changed it along the way, some hash wouldn’t match. For the flaw there’s another question: whether the installed version has the fix."
     },

@@ -21,7 +21,7 @@ No abras las salidas guardadas antes de escribir tu predicción. **Si un paso fa
 4. Leé [§6.6 de El manual del Administrador de Debian](https://debian-handbook.info/browse/es-ES/stable/sect.package-authentication.html), hasta el recuadro sobre claves confiables. Contestá:
    - ¿Qué archivo está firmado y qué trae adentro?
    - ¿Qué dice el manual sobre la firma de los paquetes binarios?
-   - Es la edición para Debian 11. En Debian 13 las claves están en otra carpeta: buscala con `ls /usr/share/keyrings/`.
+   - Es la edición para Debian 11. En Debian 13 las claves de Debian están también en `/usr/share/keyrings/`, que es la carpeta que vas a usar: buscá ahí `debian-archive-keyring.gpg` con `ls /usr/share/keyrings/`.
 5. En las [preguntas frecuentes de seguridad de Debian](https://www.debian.org/security/faq.es.html), leé «¿Por qué se molestan en tocar una versión tan antigua de ese paquete?» y la que sigue, sobre el número de versión. ¿Qué dos maneras da para saber si tu versión es segura?
 
 **Para retomar:** guardá tus cinco respuestas.
@@ -36,7 +36,7 @@ Vas a trabajar con `sudo`, el programa. Si no lo tenés instalado, usá `bash` e
    apt-cache policy sudo
    ```
 
-   La versión instalada está marcada con `***`. En la línea de abajo, después de la dirección, está la **rama**: `trixie-security/main` o `trixie/main`. Guardala en una variable, sin el `/main`. Si es la otra, cambiala:
+   `Candidate` (`Candidato`, si tu sistema está en español) es la versión que `apt` bajaría ahora. Buscá ese número en la lista de abajo. En la línea que le sigue, después de la dirección, está la **rama**: `trixie-security/main` o `trixie/main`. Guardala en una variable, sin el `/main`. Si es la otra, cambiala. La instalada es la marcada con `***`: si no actualizaste, puede ser otra, y es la que vas a usar en la parte 3.
 
    ```sh
    rama=trixie-security
@@ -322,8 +322,10 @@ $ sqv --keyring /usr/share/keyrings/debian-archive-keyring.gpg --output trabajo/
 05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0
 5E04A1E3223A19A20706E20F9904613D4CCE68C6
 salida: 0
-$ grep "^Label" trabajo/indice/firmado-2
+$ grep '^Label' trabajo/indice/firmado-2
 Label: Debiam-Security
+$ grep '^Label' trabajo/indice/firmado-3
+Label: Debian-Security
 ```
 
 **Salidas B.** La cadena de hashes. El paquete ya estaba bajado:
