@@ -1,5 +1,5 @@
 ---
-original: decb7157f6d6
+original: 891413b69a9f
 ---
 # Solution: separate, merge and undo
 
@@ -201,3 +201,5 @@ With any of them, `git diff 3992f52 main` compares the last commit that was alre
 **Two possible sentences.** “Your Saturday commit also changed how long loans last, and the message didn’t say so: if I had undone it without reading it, it would have gone back to 7 days. Next time, save them separately, or at least name both.”
 
 **What can’t be known.** Why the loan period changed, or whether anyone asked for it. Nor whether the notice board on the wall says the same.
+
+**From reading 2, “Complete this one”.** Four commits: the Thursday shift, the place of the stopcock, the count of watering cans and the spare key. Each could be undone on its own. One fact is missing: if the spare key was added because you now have to go through the gate to reach the stopcock, those two are a single reason in two files. Whoever made the changes knows that.

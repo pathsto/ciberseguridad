@@ -1,5 +1,5 @@
 ---
-original: 35f85cc35f8f
+original: 63dea797114b
 ---
 # Separate, merge and undo
 
@@ -24,10 +24,10 @@ The last command says which repository you’re in. It has to end in `trabajo/ar
 **If something fails, don’t go on to the next step.** Write down the command and the message.
 
 - You staged too much: `git restore --staged` and the file name takes it out of the staging area. Your lines are still in the folder.
-- An editor you don’t know opened: if it’s Vim, Esc, then `:q!` and Enter. With `git commit` that cancels the commit; write it again with `-m`.
+- An editor you don’t know opened: if it’s Vim, Esc, then `:q!` and Enter. With an ordinary `git commit` that cancels the commit; write it again with `-m`. After a `git revert` it doesn’t cancel it, because Git had already written a message: check with `git log --oneline`. If the commit is there, `git reset --soft HEAD~1` takes it out and leaves the changes staged; save them with `git commit -m` and your reason.
 - A long output ends in `:`. It’s a viewer: the space bar moves forward and `q` quits.
 - You saved **your last** commit wrong: `git reset --soft HEAD~1` takes it out of the history and leaves its changes staged. `HEAD~1` is the commit before the current one. Then `git restore --staged .` unstages them. Use it only with a commit of yours that nobody else has, and never with the two that were already there.
-- `git revert` reports a conflict: `git revert --abort` and check the commit number.
+- `git revert` reports a conflict, or you undid the wrong commit and haven’t saved yet: `git revert --abort` and check the number. If it answers `not uptodate`, you edited a file after the revert: run `git add` with its name and try again. That discards what you edited too.
 - It’s all tangled up: go back to the lab folder, rename `trabajo` and run `bash preparar.sh` again.
 
 ## 1. What the documentation says (15 min)
@@ -100,7 +100,7 @@ The cooperative goes back to blue: maroon is already used in urgent notices.
 2. The cooperative changed the padlock. Write the new code, `5530`, in `acceso-deposito.txt` and save the file.
 3. Predict what `git status` will show, and run it. Explain the difference from what happened with `contactos.csv`.
 4. `git rm --cached acceso-deposito.txt` makes Git stop tracking it and leaves it in your folder. Run `git status` and read carefully what `deleted` means there. Stage `.gitignore` too and save both things together.
-5. Find which commits it appears in, with `git log --oneline -- acceso-deposito.txt`. Take the oldest and show the file as it was: `git show NUMBER:acceso-deposito.txt`.
+5. Find which commits it appears in, with `git log --oneline -- acceso-deposito.txt`. What comes after `--` is a file name: it shows only the commits that touched it. Take the oldest and show the file as it was: `git show NUMBER:acceso-deposito.txt`.
 6. Write down why the old code is still there, why the new one isn’t, and what would have to be done if the padlock hadn’t been changed.
 
 Write down how many things you expect to have wrong. From the lab folder (`cd ../..`), run:

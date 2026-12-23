@@ -198,3 +198,5 @@ Con cualquiera, `git diff 3992f52 main` compara el último commit que ya estaba 
 **Dos frases posibles.** «Tu commit del sábado también cambiaba el plazo de los préstamos, y el mensaje no lo decía: si lo deshacía sin leerlo, volvía a 7 días. La próxima vez, guardalos por separado, o por lo menos nombrá los dos.»
 
 **Qué no se puede saber.** Por qué cambió el plazo, ni si alguien lo pidió. Tampoco si la cartelera de la pared dice lo mismo.
+
+**De la lectura 2, «Para completar».** Cuatro commits: el turno del jueves, el lugar de la llave de paso, la cuenta de las regaderas y la llave de repuesto. Cada uno se podría deshacer solo. Falta un dato: si la llave de repuesto se sumó porque ahora hay que pasar por el portón para llegar a la llave de paso, esos dos son un solo motivo en dos archivos. Eso lo sabe quien hizo los cambios.

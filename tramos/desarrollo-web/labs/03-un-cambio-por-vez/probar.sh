@@ -276,5 +276,22 @@ m git restore --staged .
 da '4' "$(git status --short | wc -l | tr -d ' ')" 'los cuatro cambios vuelven a estar sin guardar'
 da '' "$(git log --all --format=%h -- contactos.csv)" 'y contactos.csv no está en ningún commit de la historia'
 git add .; git commit -qm todo; git revert --no-commit HEAD; m git revert --abort; da '' "$(git status --short)" 'git revert --abort deja todo como antes'
+echo '   Cerrar el editor sin tocar el mensaje (GIT_EDITOR=true hace lo mismo que salir con :q!)'
+cd "$tmp"
+nueva ludoteca
+echo x >> cartelera.txt; git add cartelera.txt
+if GIT_EDITOR=true git commit >/dev/null 2>&1; then falla 'un commit común con el mensaje vacío se guardó'; fi
+bien 'un git commit común se cancela'
+git reset -q --hard; antes=$(git rev-parse HEAD)
+git revert --no-commit "$sabado"; GIT_EDITOR=true git commit >/dev/null
+da "$antes" "$(git rev-parse HEAD~1)" 'después de un git revert, el commit se guarda igual'
+git reset --soft HEAD~1
+da "$antes M  cartelera.txt" "$(git rev-parse HEAD) $(git status --short)" 'git reset --soft lo saca y deja el cambio preparado'
+git commit -qm 'con mi motivo'; da 'con mi motivo' "$(git log -1 --format=%s)" 'y se guarda con el motivo propio'
+git revert --no-commit "$(git log --format=%h --grep=timbre)"; echo x >> cartelera.txt
+if git revert --abort > ../abort.txt 2>&1; then falla 'git revert --abort no avisó del archivo editado'; fi
+grep 'not uptodate' ../abort.txt
+git add cartelera.txt; git revert --abort
+da 'con mi motivo ' "$(git log -1 --format=%s) $(git status --short)" 'con git add antes, --abort deja todo como estaba'
 fi
 echo 'Parte probada.'

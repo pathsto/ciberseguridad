@@ -21,10 +21,10 @@ La última orden dice en qué repositorio estás. Tiene que terminar en `trabajo
 **Si algo falla, no sigas con el paso siguiente.** Anotá la orden y el mensaje.
 
 - Preparaste de más: `git restore --staged` y el nombre del archivo lo saca de la preparación. Tus líneas siguen en la carpeta.
-- Se abrió un editor que no conocés: si es Vim, Esc, después `:q!` y Enter. Con `git commit` eso cancela el commit; volvé a escribirlo con `-m`.
+- Se abrió un editor que no conocés: si es Vim, Esc, después `:q!` y Enter. Con un `git commit` común eso cancela el commit; volvé a escribirlo con `-m`. Después de un `git revert` no lo cancela, porque Git ya había escrito un mensaje: fijate con `git log --oneline`. Si el commit está, `git reset --soft HEAD~1` lo saca y deja los cambios preparados; guardalos con `git commit -m` y tu motivo.
 - Una salida larga termina en `:`. Es un visor: la barra espaciadora avanza y `q` sale.
 - Guardaste mal **tu último** commit: `git reset --soft HEAD~1` lo saca de la historia y deja sus cambios preparados. `HEAD~1` es el commit anterior al actual. Después, `git restore --staged .` los deja sin preparar. Usalo solo con un commit tuyo que nadie más tenga, y nunca con los dos que ya estaban.
-- `git revert` avisa un conflicto: `git revert --abort` y revisá el número del commit.
+- `git revert` avisa un conflicto, o deshiciste el commit que no era y todavía no guardaste: `git revert --abort` y revisá el número. Si contesta `not uptodate`, editaste un archivo después del revert: corré `git add` con su nombre y repetí. Eso descarta también lo que editaste.
 - Se enredó todo: volvé a la carpeta del laboratorio, cambiale el nombre a `trabajo` y corré `bash preparar.sh` otra vez.
 
 ## 1. Qué dice la documentación (15 min)
@@ -97,7 +97,7 @@ La cooperativa vuelve al azul: el bordó ya se usa en los avisos urgentes.
 2. La cooperativa cambió el candado. Escribí el código nuevo, `5530`, en `acceso-deposito.txt` y guardá el archivo.
 3. Predecí qué va a mostrar `git status`, y correlo. Explicá la diferencia con lo que pasó con `contactos.csv`.
 4. `git rm --cached acceso-deposito.txt` hace que Git deje de registrarlo y lo deja en tu carpeta. Corré `git status` y leé bien qué quiere decir ahí `deleted`. Prepará también `.gitignore` y guardá las dos cosas juntas.
-5. Buscá en qué commits aparece, con `git log --oneline -- acceso-deposito.txt`. Tomá el más viejo y mostrá el archivo como estaba: `git show NÚMERO:acceso-deposito.txt`.
+5. Buscá en qué commits aparece, con `git log --oneline -- acceso-deposito.txt`. Lo que va después de `--` es el nombre de un archivo: muestra solo los commits que lo tocaron. Tomá el más viejo y mostrá el archivo como estaba: `git show NÚMERO:acceso-deposito.txt`.
 6. Escribí por qué el código viejo sigue ahí, por qué el nuevo no, y qué habría que hacer si el candado no se hubiera cambiado.
 
 Anotá cuántas cosas esperás tener mal. Desde la carpeta del laboratorio (`cd ../..`), corré:

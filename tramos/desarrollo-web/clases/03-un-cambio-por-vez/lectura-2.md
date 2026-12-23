@@ -105,7 +105,7 @@ herramientas.txt   3 regaderas -> 2 regaderas
 herramientas.txt   + 1 llave de repuesto para el portón
 ```
 
-Para cada uno escribí la razón: «si me piden deshacer solo esto, vuelve atrás…». Marcá también dónde te falta un dato para decidir, y a quién se lo pedirías.
+Para cada uno escribí la razón: «si me piden deshacer solo esto, vuelve atrás…». Marcá también dónde te falta un dato para decidir, y a quién se lo pedirías. La respuesta está al final de la solución de la práctica.
 
 > **Fuente:** `git add -p`, de la opción `--patch` en el [manual de git add](https://git-scm.com/docs/git-add), del proyecto Git, GPL-2.0; las ramas y la unión, de «Procedimientos Básicos de Ramificación» y «Procedimientos Básicos de Fusión», en [Pro Git, §3.2](https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Procedimientos-B%C3%A1sicos-para-Ramificar-y-Fusionar), de Scott Chacon y Ben Straub, CC BY-NC-SA 3.0: en los dos, solo enlace y paráfrasis. El libro usa `git checkout`, la orden anterior a `git switch`. El tamaño de un cambio, adaptado de «What is Small?», en [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html), de Google, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es); cambios: resumen, traducción y ejemplos propios.
 >

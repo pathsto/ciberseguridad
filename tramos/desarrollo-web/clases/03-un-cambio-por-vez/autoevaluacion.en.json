@@ -1,5 +1,5 @@
 {
-  "original": "51353795f00b",
+  "original": "c1aa340e9b1d",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A takeaway’s script works out the total of an order. Commit A added a function to it, `con_descuento`. Commit B, later, uses it in another part of the file. You undo A with `git revert`, and Git reports no conflict. What do you know?",
@@ -38,13 +38,13 @@
       "explicacion": "Both commits. `Fast-forward` moves `main` up to the last commit of the branch, and all the earlier ones come with it. The folder ends up as in the last one, without the file, and that’s more reassuring than it should be: `git show` of the first one shows it. The second option describes another way of merging, which joins everything into one and isn’t the one that was used."
     },
     "final-5": {
-      "enunciado": "Fictional case. An AI agent worked on a doctor’s office page and left one commit: “Correct a spelling mistake in Contact”. `git show` shows two files: in one, “adress” becomes “address”; in the other, the email address that receives the appointments changes. What do you do first?",
+      "enunciado": "Fictional case. An AI agent worked on a branch of a doctor’s office page and left one commit: “Correct a spelling mistake in Contact”. Nobody has merged the branch or published the change. `git show` shows two files: in one, “adress” becomes “address”; in the other, the email address that receives the appointments changes. What do you do first?",
       "opciones": [
         "I accept it: the message is clear, and the correction is well done and is the one it names",
         "I find out why the email changed, because the message doesn’t say so",
         "I undo the whole commit, so that neither of the two stays"
       ],
-      "explicacion": "Find out about the email. The lines say what was done; the message, what someone tells you. It may be a legitimate request nobody wrote down, or appointments with patient data going somewhere else. The well-done correction says nothing about the other change. Undoing everything right away doesn’t find anything out either, and if the new address was the right one, it breaks something that worked. The same goes if a person did it."
+      "explicacion": "Find out about the email. The lines say what was done; the message, what someone tells you. It may be a legitimate request nobody wrote down, or appointments with patient data that would go somewhere else. The well-done correction says nothing about the other change. Since nobody has published it, there’s time to ask. Undoing everything right away doesn’t find anything out and takes the correction away too. If it were already published, the first thing would be to go back to the earlier address. The same goes if a person did it."
     },
     "final-6": {
       "enunciado": "Fictional case. The notice board of a seniors’ center has this history, from oldest to newest: **1)** “Write the notice board”; **2)** “April changes”, which moves lunch from 12:00 to 13:00 and corrects the infirmary’s phone number; **3)** “Add the memory workshop”. They ask for lunch to go back to 12:00. Without looking at the class, write: what `git diff --staged` will show after `git revert --no-commit` of commit 2; what you do before saving; what message you write; how many commits are left; and what observation would make you doubt your answer.",

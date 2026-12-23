@@ -1,5 +1,5 @@
 ---
-original: 6a09fddc7533
+original: fc023eabeb74
 ---
 # One reason, not one file
 
@@ -108,7 +108,7 @@ herramientas.txt   3 regaderas -> 2 regaderas
 herramientas.txt   + 1 llave de repuesto para el portón
 ```
 
-For each one write down the reason: “if I’m asked to undo only this, what goes back is…”. Also mark where you’re missing a fact to decide, and who you’d ask for it.
+For each one write down the reason: “if I’m asked to undo only this, what goes back is…”. Also mark where you’re missing a fact to decide, and who you’d ask for it. The answer is at the end of the practice solution.
 
 > **Source:** `git add -p`, from the `--patch` option in the [git add manual](https://git-scm.com/docs/git-add), by the Git project, GPL-2.0; branches and merging, from “Basic Branching” and “Basic Merging”, in [Pro Git, §3.2](https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging), by Scott Chacon and Ben Straub, CC BY-NC-SA 3.0: for both, link and paraphrase only. The book uses `git checkout`, the command that came before `git switch`. The size of a change, adapted from “What is Small?”, in [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html), by Google, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); changes: summary, translation and our own examples.
 >

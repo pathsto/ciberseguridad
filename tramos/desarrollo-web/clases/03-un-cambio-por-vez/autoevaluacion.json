@@ -50,7 +50,7 @@
     },
     {
       "id": "final-5",
-      "enunciado": "Caso ficticio. Un agente de IA trabajó sobre la página de un consultorio y dejó un commit: «Corregir una falta de ortografía en Contacto». `git show` muestra dos archivos: en uno, «atencion» pasa a «atención»; en el otro, cambia la dirección de correo que recibe los turnos. ¿Qué hacés primero?",
+      "enunciado": "Caso ficticio. Un agente de IA trabajó en una rama de la página de un consultorio y dejó un commit: «Corregir una falta de ortografía en Contacto». Nadie unió la rama ni publicó el cambio. `git show` muestra dos archivos: en uno, «atencion» pasa a «atención»; en el otro, cambia la dirección de correo que recibe los turnos. ¿Qué hacés primero?",
       "tipo": "opcion",
       "opciones": [
         "Lo acepto: el mensaje es claro, y la corrección está bien hecha y es la que dice",
@@ -58,7 +58,7 @@
         "Deshago el commit entero, para que no quede ninguna de las dos"
       ],
       "correcta": 1,
-      "explicacion": "Averiguar por el correo. Las líneas dicen lo que se hizo; el mensaje, lo que alguien cuenta. Puede ser un pedido legítimo que nadie anotó, o turnos con datos de pacientes que van a otro lado. La corrección bien hecha no dice nada del otro cambio. Deshacer todo de entrada tampoco averigua nada, y si el correo nuevo era el correcto, rompe algo que andaba. Vale igual si lo hizo una persona."
+      "explicacion": "Averiguar por el correo. Las líneas dicen lo que se hizo; el mensaje, lo que alguien cuenta. Puede ser un pedido legítimo que nadie anotó, o turnos con datos de pacientes que irían a otro lado. La corrección bien hecha no dice nada del otro cambio. Como nadie lo publicó, hay tiempo de preguntar. Deshacer todo de entrada no averigua nada y se lleva también la corrección. Si ya estuviera publicado, lo primero sería volver a la dirección anterior. Vale igual si lo hizo una persona."
     },
     {
       "id": "final-6",
