@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «En promedio, cada persona esperó cinco minutos en la fila de la farmacia. Por lo tanto, nadie esperó más de diez». ¿Qué caso rompe esa conclusión?",
+      "opciones": [
+        "Nueve personas esperaron tres minutos, y una, veintitrés",
+        "Diez personas esperaron cinco minutos cada una",
+        "Nueve personas esperaron seis minutos, y una, veinte"
+      ],
+      "correcta": 0,
+      "explicacion": "Nueve personas esperaron tres minutos, y una, veintitrés. Suman 50 minutos entre diez: el promedio es cinco, y alguien esperó más de diez. Como en la clase 3 de Pensamiento crítico, el caso que rompe un argumento deja la razón cierta y la conclusión falsa. En el segundo caso, la conclusión es cierta. En el tercero, el promedio da 7,4: la razón dejó de ser cierta. Hoy vas a usar promedios, y vale el mismo cuidado."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «En todo el año, la portera no le negó la entrada a nadie. Por lo tanto, controla mal». ¿Qué da por supuesto?",
+      "opciones": [
+        "Que la portera trabaja todos los días del año",
+        "Que alguien que no debía entrar quiso hacerlo",
+        "Que otra persona controlaría mejor que ella"
+      ],
+      "correcta": 1,
+      "explicacion": "Que alguien que no debía entrar quiso hacerlo. Como en la clase 2 de Pensamiento crítico, el supuesto es lo que hace falta para pasar de la razón a la conclusión. Si todas las personas podían entrar, no negarle la entrada a nadie fue lo correcto. Las otras dos pueden ser falsas y el argumento queda igual."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En la puerta de un baño hay una planilla con una firma por cada hora. Alguien dice: «El baño se limpió doce veces hoy». ¿Qué está probado, qué se supone y qué averiguarías primero?",
+      "respuesta_modelo": "Está probado que hay doce firmas. Se supone que cada firma corresponde a una limpieza. Primero averiguaría cuándo se firmó cada renglón y si a esa hora la persona podía estar limpiando ahí.",
+      "explicacion": "Están probadas las firmas. Que cada una corresponda a una limpieza es un supuesto. Se empieza por saber cuándo se firmó y si esa persona podía estar limpiando a esa hora. El error más común es irse al otro extremo y decir que no se limpió: la planilla tampoco muestra eso."
+    }
+  ]
+}
