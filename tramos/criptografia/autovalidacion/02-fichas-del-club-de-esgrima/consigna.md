@@ -17,7 +17,7 @@ La secretaria eligió una frase, y de ahí salen las claves. Esto es lo que el c
 
 1. Quien no tiene la clave no puede leer ninguna fila, aunque tenga copias de varios días y sepa qué decía una fila vieja.
 2. La contadora recibe la clave de `cuotas` y nada más. Con esa clave no se pueden leer las fichas.
-3. Una fila cambiada, o puesta en el lugar de otra, se rechaza al leerla.
+3. Una fila de `fichas` o de `cuotas` cambiada, o puesta en el lugar de otra, se rechaza al leerla.
 4. A quien se lleve el archivo, cada frase y cada contraseña que pruebe le cuesta trabajo.
 5. Si dos personas eligieron la misma contraseña, mirando la tabla no se nota.
 

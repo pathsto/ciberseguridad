@@ -1,5 +1,5 @@
 ---
-original: 7ba110f574e9
+original: 9989216dafc7
 ---
 
 # Challenge 2 · Find out why some stored data is not protected and fix it
@@ -21,7 +21,7 @@ The club’s secretary chose a phrase, and the keys come from it. This is what t
 
 1. Whoever does not have the key cannot read any row, even with copies from several days and knowing what an old row said.
 2. The accountant receives the key to `cuotas` and nothing else. With that key the records cannot be read.
-3. A row that was changed, or put in the place of another, is rejected when it is read.
+3. A row of `fichas` or `cuotas` that was changed, or put in the place of another, is rejected when it is read.
 4. For whoever takes the file, each phrase and each password they try costs work.
 5. If two people chose the same password, it does not show by looking at the table.
 

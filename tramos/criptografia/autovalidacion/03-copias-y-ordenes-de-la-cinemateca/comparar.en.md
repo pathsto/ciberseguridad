@@ -1,5 +1,5 @@
 ---
-original: 9848a2dd49e5
+original: 6c3385b3404b
 ---
 
 # To compare · The film archive’s copies and orders
@@ -126,6 +126,8 @@ for nombre, envio, hoy, valen in PRUEBAS:
     despues = decidir(envio_de_prueba(), LISTA_2, numeros, "2027-09-11")
     if despues != ("repetida" if valen == {"proyecta"} else "proyecta"):
         mal.add(nombre + ", the number")
+if decidir(envio_de_prueba(sala="sala-9"), LISTA_2, [], "2027-09-11", "sala-9") != "proyecta":
+    mal.add("used by another theatre")
 print("Decides wrongly:", mal or "none")
 ```
 

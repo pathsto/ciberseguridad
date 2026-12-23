@@ -103,10 +103,11 @@ Queda algo sin cubrir: una versión vieja de la fila 8, repuesta en el lugar de 
 def prueba_guardar_otra_vez():
     datos = archivo.nuevo()
     clave = archivo.clave_para(datos, FRASE, "fichas")
-    archivo.guardar(datos, clave, "fichas", 8, "uno")
-    antes = datos["fichas"]["8"]["nonce"]
-    archivo.guardar(datos, clave, "fichas", 8, "dos")
-    assert datos["fichas"]["8"]["nonce"] != antes
+    nonces = []
+    for numero in (3, 8, 8, 8, 3):
+        archivo.guardar(datos, clave, "fichas", numero, "algo")
+        nonces.append(datos["fichas"][str(numero)]["nonce"])
+    assert len(set(nonces)) == 5
 
 
 def prueba_la_contadora_no_abre_fichas():

@@ -1,5 +1,5 @@
 ---
-original: d4c175789a17
+original: ef2576c1f9cd
 ---
 
 # To compare · The library boat’s notices
@@ -63,7 +63,7 @@ The cases for trying it out are in part 3. Paste them into your `casos.py` and r
 
 ## 3. Your cases
 
-These ten, plus the one that was already there, uncover everything below. Yours do not have to be the same.
+These twelve, plus the one that was already there, uncover everything below. Yours do not have to be the same.
 
 ```python
 MARCA_BUENA = marcar(BUENO, CLAVE)
@@ -79,6 +79,8 @@ TARDE = aviso(numero=900)
 caso("one minute late", TARDE, marcar(TARDE, CLAVE), 40, 202705141201, "vencido", 40)
 caso("the same one again", BUENO, MARCA_BUENA, 41, 202705141030, "viejo", 41)
 caso("behind", BUENO, MARCA_BUENA, 45, 202705141030, "viejo", 45)
+caso("expired and old", BUENO, MARCA_BUENA, 41, 202705141201, "vencido", 41)
+caso("breaks three rules", JUNCO, marcar(JUNCO, CLAVE), 900, 202705141201, "muelle", 900)
 ```
 
 **First run yours with the program from part 2.** If one does not match, what you expected is wrong: go back to the rules.

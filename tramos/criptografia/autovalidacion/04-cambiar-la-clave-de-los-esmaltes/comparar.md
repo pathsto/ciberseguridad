@@ -144,9 +144,20 @@ def prueba_sin_su_maestra():
     antes = dict(deposito["humo"])
     assert cambiar.cambiar(deposito, llavero, "m3", set()) == ["humo"]
     assert deposito["humo"] == antes and deposito["arena"]["maestra"] == "m3"
+
+
+def prueba_segunda_vez():
+    deposito, llavero = armar()
+    assert cambiar.cambiar(deposito, llavero, "m3", set()) == []
+    clave = desenvolver(llavero["m3"], deposito["teja"]["sobre"], "teja")
+    assert not no_abre(descifrar, clave, deposito["teja"]["caja"], "teja")
+    deposito["arena"]["caja"] = deposito["arena"]["caja"][:-6]
+    assert cambiar.cambiar(deposito, llavero, "m3", {"teja"}) == ["arena"]
+    assert no_abre(descifrar, clave, deposito["teja"]["caja"], "teja")
+    assert cambiar.abrir(deposito, llavero, "teja") == "Receta de teja"
 ```
 
-Con el programa recibido, `prueba_maestra_nueva` y la que ya venía pasan. Las otras cuatro dan `FALLA`. Con el corregido pasan las seis.
+Con el programa recibido, `prueba_maestra_nueva` y la que ya venía pasan. Las otras cinco dan `FALLA`. Con el corregido pasan las siete.
 
 **Para probar tus pruebas,** hacé estos cambios de a uno en la función de la parte 3. Con cada uno, por lo menos una prueba tuya tiene que dar `FALLA`. Volvé a la función correcta antes del siguiente.
 

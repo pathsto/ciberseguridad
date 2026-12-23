@@ -133,7 +133,7 @@ Hacela antes de validar. No me la muestres.
 
 **Objetivo 2.** Primero corré mis casos con tu referencia: si uno no coincide, lo esperado está mal. Después corré los demás con cada versión fallada. Una versión queda descubierta si por lo menos un caso da `NO COINCIDE`. Tienen que quedar descubiertas las diez. El caso «intacto» que ya venía cuenta como mío.
 
-**Objetivo 3.** Corré con mi programa mis casos y por lo menos diez tuyos, con otros números, horas y textos. Incluí: cada dato cambiado con la marca vieja; el mismo JSON con otros espacios; una marca hecha con otra clave; un SHA-256 sin clave; bytes que no son JSON, con una marca cualquiera, que tienen que dar `"marca"`; un aviso falso con número alto y después uno verdadero; el minuto justo y el siguiente; el mismo número. Leé también el código: la marca tiene que salir de la biblioteca, y las dos marcas se comparan con `hmac.compare_digest` o con `==`. Si usé `==`, el objetivo está logrado igual: avisame que `compare_digest` no da pistas con el tiempo.
+**Objetivo 3.** Corré con mi programa mis casos y por lo menos diez tuyos, con otros números, horas y textos. Incluí: cada dato cambiado con la marca vieja; el mismo JSON con otros espacios; una marca hecha con otra clave; un SHA-256 sin clave; bytes que no son JSON, con una marca cualquiera, que tienen que dar `"marca"`; un aviso falso con número alto y después uno verdadero; el minuto justo y el siguiente; el mismo número; un aviso que rompe dos reglas a la vez. Leé también el código: la marca tiene que salir de la biblioteca, y las dos marcas se comparan con `hmac.compare_digest` o con `==`. Si usé `==`, el objetivo está logrado igual: avisame que `compare_digest` no da pistas con el tiempo.
 
 **Objetivo 4.** Tienen que estar:
 

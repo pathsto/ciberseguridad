@@ -1,5 +1,5 @@
 ---
-original: 11b9bd5a871f
+original: 5e11de6fc3ec
 ---
 
 # To compare · The key to the glazes
@@ -150,9 +150,20 @@ def prueba_sin_su_maestra():
     antes = dict(deposito["humo"])
     assert cambiar.cambiar(deposito, llavero, "m3", set()) == ["humo"]
     assert deposito["humo"] == antes and deposito["arena"]["maestra"] == "m3"
+
+
+def prueba_segunda_vez():
+    deposito, llavero = armar()
+    assert cambiar.cambiar(deposito, llavero, "m3", set()) == []
+    clave = desenvolver(llavero["m3"], deposito["teja"]["sobre"], "teja")
+    assert not no_abre(descifrar, clave, deposito["teja"]["caja"], "teja")
+    deposito["arena"]["caja"] = deposito["arena"]["caja"][:-6]
+    assert cambiar.cambiar(deposito, llavero, "m3", {"teja"}) == ["arena"]
+    assert no_abre(descifrar, clave, deposito["teja"]["caja"], "teja")
+    assert cambiar.abrir(deposito, llavero, "teja") == "Receta de teja"
 ```
 
-With the program you received, `prueba_maestra_nueva` and the one that was already there pass. The other four give `FALLA`, which means they fail. With the fixed one all six pass.
+With the program you received, `prueba_maestra_nueva` and the one that was already there pass. The other five give `FALLA`, which means they fail. With the fixed one all seven pass.
 
 **To test your tests,** make these changes one at a time in the function from part 3. With each one, at least one of your tests has to give `FALLA`. Go back to the correct function before the next one.
 

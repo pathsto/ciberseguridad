@@ -1,5 +1,5 @@
 ---
-original: 0697772b06ef
+original: d8ee668bc4ad
 ---
 
 Act as the **validator** of an exercise on hashes, authentication codes (MAC) and keys. I am going to paste four parts, and you are going to tell me, objective by objective, whether it is achieved and which specific case tells you so. Do not give me the solution: if something fails, show me the case and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later on.
@@ -149,7 +149,7 @@ Do it before validating. Do not show it to me.
 
 **Objective 2.** First run my cases with your reference: if one does not match, what I expected is wrong. Then run the rest with each faulty version. A version is uncovered if at least one case prints `NO COINCIDE`. All ten have to be uncovered. The “intacto” case that was already there counts as mine.
 
-**Objective 3.** Run my program with my cases and with at least ten of yours, with other numbers, times and texts. Include: each value changed with the old tag; the same JSON with other spaces; a tag made with another key; a SHA-256 with no key; bytes that are not JSON, with any tag, which have to give `"marca"`; a false notice with a high number and then a true one; the exact minute and the next one; the same number. Read the code too: the tag has to come from the library, and the two tags are compared with `hmac.compare_digest` or with `==`. If I used `==`, the objective is achieved all the same: tell me that `compare_digest` does not give clues through timing.
+**Objective 3.** Run my program with my cases and with at least ten of yours, with other numbers, times and texts. Include: each value changed with the old tag; the same JSON with other spaces; a tag made with another key; a SHA-256 with no key; bytes that are not JSON, with any tag, which have to give `"marca"`; a false notice with a high number and then a true one; the exact minute and the next one; the same number; a notice that breaks two rules at once. Read the code too: the tag has to come from the library, and the two tags are compared with `hmac.compare_digest` or with `==`. If I used `==`, the objective is achieved all the same: tell me that `compare_digest` does not give clues through timing.
 
 **Objective 4.** These things have to be there:
 

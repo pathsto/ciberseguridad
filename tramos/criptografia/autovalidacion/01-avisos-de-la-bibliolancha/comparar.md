@@ -57,7 +57,7 @@ Los casos para probarlo están en la parte 3. Pegalos en tu `casos.py` y correlo
 
 ## 3. Tus casos
 
-Estos diez, más el que ya venía, descubren todo lo de abajo. No hace falta que los tuyos sean iguales.
+Estos doce, más el que ya venía, descubren todo lo de abajo. No hace falta que los tuyos sean iguales.
 
 ```python
 MARCA_BUENA = marcar(BUENO, CLAVE)
@@ -73,6 +73,8 @@ TARDE = aviso(numero=900)
 caso("un minuto tarde", TARDE, marcar(TARDE, CLAVE), 40, 202705141201, "vencido", 40)
 caso("el mismo otra vez", BUENO, MARCA_BUENA, 41, 202705141030, "viejo", 41)
 caso("atrasado", BUENO, MARCA_BUENA, 45, 202705141030, "viejo", 45)
+caso("vencido y viejo", BUENO, MARCA_BUENA, 41, 202705141201, "vencido", 41)
+caso("rompe tres reglas", JUNCO, marcar(JUNCO, CLAVE), 900, 202705141201, "muelle", 900)
 ```
 
 **Primero corré los tuyos con el programa de la parte 2.** Si uno no coincide, lo esperado está mal: volvé a las reglas.
