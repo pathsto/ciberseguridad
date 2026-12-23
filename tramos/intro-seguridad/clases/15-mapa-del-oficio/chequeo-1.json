@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un aviso de una fábrica de muebles busca «Especialista en seguridad digital». Querés saber qué trabajo es en realidad. ¿Qué parte del aviso te lo dice mejor?",
+      "opciones": [
+        "El nombre que le pusieron al puesto.",
+        "Los programas que piden conocer.",
+        "Las tareas que va a tener a cargo."
+      ],
+      "correcta": 2,
+      "explicacion": "Las tareas que va a tener a cargo. Dos avisos con el mismo nombre pueden pedir trabajos distintos: uno, dar charlas; otro, configurar servidores. Los programas dan una pista, pero el mismo programa sirve para vigilar, para enseñar o para auditar. El error más común es quedarse con el nombre."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Una nota de 2018 dice que NICE tiene siete categorías. Un folleto de este año dice que tiene cinco. ¿Qué hacés para usarlas bien?",
+      "opciones": [
+        "Descarto la nota de 2018, porque contó mal.",
+        "Miro qué versión del marco usa cada texto.",
+        "Uso la de siete, porque es la más completa."
+      ],
+      "correcta": 1,
+      "explicacion": "Miro qué versión del marco usa cada texto. Las dos cuentas pueden ser correctas: en 2017 había siete categorías y en marzo de 2025 se sacaron dos. Para hablar de hoy sirve la vigente, pero la nota no contó mal. Tampoco es más completa: describe otra versión."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un club, Lila tiene el puesto de «Secretaria». Crea y da de baja las cuentas del personal, y una vez por año da una charla sobre contraseñas. Alguien le dice: «Vos no hacés nada de seguridad». ¿Qué contestás usando los marcos?",
+      "respuesta_modelo": "Que el nombre del puesto no lo decide. Manejar cuentas es una tarea de Systems Administration y dar la charla, de Cybersecurity Instruction, en NICE. En ECSF, la charla se parece a Cybersecurity Educator y las cuentas, en parte, a Cybersecurity Implementer. Hace tareas de esos roles; eso no quiere decir que cubra los roles enteros.",
+      "explicacion": "Que el nombre del puesto no lo decide. Manejar cuentas es una tarea de Systems Administration y dar la charla, de Cybersecurity Instruction, en NICE. En ECSF, la charla se parece a Cybersecurity Educator y las cuentas, en parte, a Cybersecurity Implementer. Hace tareas de esos roles; eso no quiere decir que cubra los roles enteros. Hay dos errores posibles: decir que no hace seguridad porque es secretaria, o decir que es administradora de sistemas por una sola tarea."
+    }
+  ]
+}

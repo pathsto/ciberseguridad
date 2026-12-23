@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. `inscriptos.sh` arma la lista de un club: agrega cada nombre con `>> lista.txt`. Alguien lo corre dos veces, las dos salen con 0 y no aparece ningún error. ¿Qué harías para saber si se puede correr las veces que haga falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mirar el código de la segunda corrida: si también es 0, el script encontró todo hecho y no lo repitió",
+        "Comparar cómo quedó `lista.txt` después de cada corrida: los códigos no dicen si los nombres se repitieron",
+        "Correrlo una tercera vez: un script que agrega de más termina fallando cuando encuentra un nombre repetido"
+      ],
+      "correcta": 1,
+      "explicacion": "Comparar el archivo. Como en la clase 14, idempotente habla de cómo queda la máquina, y el código, de si los comandos fallaron. Agregar un nombre repetido no es una falla: `>>` agrega y sale con 0, la segunda vez y la tercera. La primera opción le hace decir al 0 algo que no dice. Hoy ese mismo 0 va a engañar de otra manera: en una máquina distinta."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un script de una radio crea `/srv/radio/audios` con `sudo mkdir` y nginx la publica. En una computadora anda. En otra, con el mismo script, la carpeta queda `drwx------ root root` y los pedidos dan 403. ¿Cuál es el arreglo más chico que sirve en las dos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correr nginx con la cuenta root en la segunda, para que pueda pasar por cualquier carpeta que cree el script",
+        "Volver a crear la carpeta en la segunda con la misma cuenta que la creó en la primera computadora",
+        "Fijar los permisos de la carpeta en el script, con `chmod 755`, después de crearla"
+      ],
+      "correcta": 2,
+      "explicacion": "Fijarlos en el script. Como en la clase 9, a `www-data` le toca la clase de las demás cuentas, y con `drwx------` no puede pasar. Los permisos con que nace una carpeta dependen de la configuración de quien la crea: por eso cambian de una máquina a otra. Correr nginx como root arregla el 403 y le da a un servidor el permiso para leer todo. La segunda opción deja el resultado atado a la máquina: puede dar lo mismo otra vez. Una cosa que nadie decidió es una cosa que puede cambiar."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En el servidor de una escuela, `systemctl is-active nginx` dice `active` y la página se ve. Querés saber si va a seguir andando después de un corte de luz. ¿Qué te falta saber?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si está habilitado: que ande ahora no dice si va a arrancar solo, y la prueba completa es reiniciar",
+        "Nada: si está activo es porque systemd lo arrancó, y systemd lo va a volver a arrancar al encender",
+        "Si `nginx -t` pasa: un archivo que se entiende es lo que hace que el servicio arranque con la máquina"
+      ],
+      "correcta": 0,
+      "explicacion": "Si está habilitado. Como en la clase 13, `active` habla de ahora y `enabled`, del próximo arranque: un servicio que alguien arrancó a mano está activo y no vuelve. La segunda opción confunde quién lo arrancó con cuándo. La tercera mira algo necesario, pero no suficiente: con el archivo bien y el servicio deshabilitado, no arranca. En una máquina nueva conviene hacer la prueba completa, porque ahí nadie sabe todavía qué quedó hecho."
+    }
+  ]
+}

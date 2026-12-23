@@ -1,0 +1,56 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un instituto publica el puesto «Arquitecta de la nube segura». Las tareas son: escribir los ejercicios de un curso de seguridad, darlo dos veces por año y corregir los trabajos. ¿A qué roles de NICE y de ECSF se parece y qué te haría cambiar de respuesta?",
+      "respuesta_modelo": "En NICE, a Cybersecurity Instruction: prepara y da capacitación. En ECSF, a Cybersecurity Educator. No a los de arquitectura, aunque el puesto se llame así: ninguna tarea es diseñar un sistema. Cambiaría si entre las tareas apareciera, por ejemplo, definir cómo se arma y se protege la plataforma del instituto.",
+      "explicacion": "En NICE, a Cybersecurity Instruction: prepara y da capacitación. En ECSF, a Cybersecurity Educator. No a los de arquitectura, aunque el puesto se llame así: ninguna tarea es diseñar un sistema. Cambiaría si entre las tareas apareciera, por ejemplo, definir cómo se arma y se protege la plataforma del instituto. NICE tiene además un rol para escribir los contenidos, Cybersecurity Curriculum Development, que no estaba en tu hoja; si dijiste que falta un rol para esa parte, mejor. El error más común es ir a Cybersecurity Architecture por el nombre."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una bodega necesita una revisión independiente de cómo se dan de baja las cuentas. Hay tres personas que saben hacerla. ¿A quién se la pedís?",
+      "opciones": [
+        "A Mora, que administra las cuentas y conoce cada caso.",
+        "A Ulises, que administra la red y nunca manejó cuentas.",
+        "A Pía, que el mes pasado escribió el programa de bajas."
+      ],
+      "correcta": 1,
+      "explicacion": "A Ulises, que administra la red y nunca manejó cuentas. Trabaja en sistemas, pero no hizo lo que se revisa. Mora y Pía evaluarían su propio trabajo. Las dos pueden contestar preguntas durante la revisión. El error más común es elegir a quien más conoce el tema: conocerlo ayuda a explicar, no a ser independiente."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Dos personas revisan el modelo de un club de ajedrez. Una dice que la fila «alguien ajeno abre el armario de los relojes» ya tiene control, porque hay llave. La otra dice que no, porque puede haber copias. No consta quién tiene llaves. ¿Cómo queda la fila?",
+      "opciones": [
+        "Abierta, con una pregunta: quién tiene llave del armario.",
+        "Con control, hasta que alguien encuentre una copia de la llave.",
+        "Sin control, porque siempre puede haber una copia que nadie conoce."
+      ],
+      "correcta": 0,
+      "explicacion": "Abierta, con una pregunta: quién tiene llave del armario. A las dos revisiones les falta el mismo dato. La segunda opción toma lo que no se sabe como una buena noticia; la tercera, como una mala. Con la lista de llaves, la fila se decide. Mientras tanto, el modelo dice lo que se sabe."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En el modelo de una editorial, F4 lleva los manuscritos a una correctora externa. La fila 9 dice: «Alguien lee un manuscrito antes de que se publique. Sí hay control: la correctora es de confianza». Nada más consta sobre ese envío. Recibís esta observación: «Muy ingenuo lo de la correctora». Reescribila para que se pueda usar.",
+      "respuesta_modelo": "Fila 9, F4. Dice «Sí» porque la correctora es de confianza. Ninguna constancia dice cómo se manda el manuscrito ni quién más lo ve, así que la fila parece resuelta y nadie va a preguntar. Hay que corregir: pasarla a «No consta» y preguntar cómo viaja y dónde lo guarda.",
+      "explicacion": "Fila 9, F4. Dice «Sí» porque la correctora es de confianza. Ninguna constancia dice cómo se manda el manuscrito ni quién más lo ve, así que la fila parece resuelta y nadie va a preguntar. Hay que corregir: pasarla a «No consta» y preguntar cómo viaja y dónde lo guarda. No pueden faltar el lugar, el hecho, la razón y lo que pedís. Si escribiste que la correctora puede filtrar el texto, la acusaste sin una constancia: el problema es la fila, no ella. Y «ingenuo» habla de quien escribió."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un árbol tiene esta raíz: «Cambiar sin permiso las notas de un curso», OR. Rama 1, usar la cuenta del profesor: cortada, porque se probó que sin su llave física no entra. Rama 2, pedirle el cambio por teléfono a la secretaría: no consta qué contestan. El informe concluye: «Raíz cortada. Primero, comprar llaves de repuesto». Escribí la observación que mandarías.",
+      "respuesta_modelo": "Raíz. Dice «cortada», pero la rama 2 está en «No consta». En un OR, la raíz queda cortada solo si lo están todas. Cambia qué va primero: las llaves de repuesto no tocan la rama 2. Hay que corregir: raíz en «No consta», y primero preguntar en la secretaría qué hacen si alguien pide un cambio por teléfono.",
+      "explicacion": "Raíz. Dice «cortada», pero la rama 2 está en «No consta». En un OR, la raíz queda cortada solo si lo están todas. Cambia qué va primero: las llaves de repuesto no tocan la rama 2. Hay que corregir: raíz en «No consta», y primero preguntar en la secretaría qué hacen si alguien pide un cambio por teléfono. Si te quedaste en las llaves, discutiste la compra y no la cuenta que la justifica. Tampoco es «Posible»: para eso haría falta saber que la secretaría acepta esos pedidos."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Guardás tu mapa de esta clase y lo volvés a abrir dentro de un año. En la página de ENISA encontrás que ya se publicó ECSF 2.0. ¿Tu mapa quedó mal? ¿Qué hacés antes de mostrarlo?",
+      "respuesta_modelo": "No quedó mal: describe la versión de 2022, y por eso anoté la fecha. Antes de mostrarlo busco el perfil en la versión nueva, comparo las tareas que usé y cambio las que cambiaron. Lo que hice en las clases es lo mismo; puede cambiar a qué tarea se parece. Miro también la versión de NICE.",
+      "explicacion": "No quedó mal: describe la versión de 2022, y por eso anoté la fecha. Antes de mostrarlo busco el perfil en la versión nueva, comparo las tareas que usé y cambio las que cambiaron. Lo que hice en las clases es lo mismo; puede cambiar a qué tarea se parece. Miro también la versión de NICE. Hay dos errores posibles: tirarlo entero, o cambiarle solo la fecha sin volver a comparar."
+    }
+  ]
+}

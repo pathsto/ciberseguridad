@@ -1,0 +1,32 @@
+{
+  "original": "4d6f4a21d9c9",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to 1 without a network, with the `W:` warning in the middle, the `E:` error at the end and code 1. Which step stopped and what has to be fixed?",
+      "opciones": [
+        "`update` stopped, because the first message is there: change the repositories and don’t go on to `install`",
+        "`install` stopped, and the network has to be fixed: `update` had already warned about it",
+        "`install` stopped, and nginx has to be taken off the list: the error says that package can’t be found"
+      ],
+      "explicacion": "`install` stopped; the cause is the network. With a passing problem, `update` leaves a warning and exits with 0, so the `|| exit 1` never hears about it. `install` needs to download the packages and there it really fails. The first option takes the first message as the place where it stopped: if `update` had stopped it, there would be no line from `install`. The third reads something the error doesn’t say: it’s about files that couldn’t be downloaded. The code says it stopped; the order of the messages, where, and the first one to complain, quite often why."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. On a new machine you run `./montar.sh` and see `bash: ./montar.sh: Permission denied`, with code 126. Someone suggests giving more open permissions to the folders the script was going to create. What do you answer?",
+      "opciones": [
+        "That they’re right: the script got to a folder where it can’t write, and that’s why it stopped",
+        "That first you have to look at what the script managed to change before it ran out of permission",
+        "That the script never got started: what can’t be executed is `montar.sh` itself"
+      ],
+      "explicacion": "That it never got started. Bash sets the 126 when it finds the file and can’t execute it; most often it lost its `x` when it was copied. The other two options get carried away by the words in the message, which are the same ones a `mkdir` without permission would give. The difference is in who wrote it, whom it names and with what code. If a `mkdir` inside had failed, the 126 wouldn’t appear: you’d see the code the script chose. The message names `montar.sh`: that’s what decides it. A script that did start can also exit with 126, if the last thing it did was call another file without execute permission; there the message would name the other one. Opening up more permissions than needed doesn’t fix this and leaves another problem."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. To set up a club’s server, someone types `./datos.sh; ./sitio.sh; ./servicio.sh; echo $?` and sees a 0. What do they know?",
+      "opciones": [
+        "That `servicio.sh` finished with 0. This number says nothing about the other two",
+        "That all three finished with 0: if one had failed, the following ones wouldn’t have run",
+        "That none gave a serious error: `$?` keeps the highest code among the line’s commands"
+      ],
+      "explicacion": "Only about the last one. `$?` is the code of the command that has just finished, and the `;` runs the next one without looking. The second option describes `&&`: with `./datos.sh && ./sitio.sh && ./servicio.sh`, a 0 would indeed mean that all three exited with 0. The third makes up a sum Bash doesn’t do. It’s better to run them one at a time, with an `echo $?` after each, or to chain them with `&&`. With `&&` and a code other than 0, you still have to read the message to know which one it was."
+    }
+  }
+}

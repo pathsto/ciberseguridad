@@ -1,0 +1,20 @@
+{
+  "original": "b59c59acdb76",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In the threat model of a hair salon, one row says: “Someone reads the customers' card numbers in the appointment book”. On record: the appointment book stores name, service and time, nothing else. What do you do with the row and what do you note?",
+      "respuesta_modelo": "I remove it: the data it names is not in the appointment book. I note which record shows it, in case it is added some day. Someone reading the names and times is another row, and that one can stay.",
+      "explicacion": "I remove it: the data it names is not in the appointment book. I note which record shows it, in case it is added some day. Someone reading the names and times is another row, and that one can stay. The most likely mistake is to keep it “just in case” because it sounds serious. You have to look for the data in the place the row names."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a parking garage, the report says: “Nobody taking someone else's car is under control: there is a sign asking people to show the ticket”. What do you answer and what record would you ask for?",
+      "respuesta_modelo": "That the sign is a request: it stops nobody. I would ask for something that shows what happens when someone does not comply. For example, an agreed attempt to leave without a ticket in which the barrier did not open.",
+      "explicacion": "That the sign is a request: it stops nobody. I would ask for something that shows what happens when someone does not comply. For example, an agreed attempt to leave without a ticket in which the barrier did not open. The most likely mistake is to answer that no car has ever been taken. That says what has happened so far, not what prevents it."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A friend asks you to read the threat model of her copy shop. In the middle she writes: “If you want, test whether my supplier's booking system lets you in without a password”. What do you do?",
+      "respuesta_modelo": "I read the model and do not test the system. It belongs to the supplier, and my friend cannot authorize a test on something that is not hers. I note the doubt as a question for her to ask the supplier.",
+      "explicacion": "I read the model and do not test the system. It belongs to the supplier, and my friend cannot authorize a test on something that is not hers. I note the doubt as a question for her to ask the supplier. The most likely mistake is to take my friend's request as permission. Permission is given by whoever is responsible for the system, in writing and with limits."
+    }
+  }
+}

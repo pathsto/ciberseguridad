@@ -1,0 +1,32 @@
+{
+  "original": "80c8ea104b96",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. With some scripts you got a server working on a virtual machine you’ve been using for months. You want to know whether the scripts are enough to set up another one like it on a different computer. Which test tells you more?",
+      "opciones": [
+        "Running them again on the same machine and comparing how it was before and after",
+        "Cloning the virtual machine, running the scripts on the clone and seeing whether the server answers",
+        "Installing another one from scratch and doing there only what’s written"
+      ],
+      "explicacion": "Installing another one and following only what’s written. The question is whether the result depends on something the usual machine already had, and to see it you need one that doesn’t have it. The first option shows that they can be repeated, which is something else. The clone is the most tempting mistake: it’s another machine in VirtualBox’s list, but its disk is a copy, with every folder and every program you installed over these months. If a step is missing from the scripts, the clone won’t miss it either."
+    },
+    "c1-2": {
+      "enunciado": "Go back to the nephew. On the second machine he hasn’t run 1 yet. He creates the folder `/srv/ferreteria/precios`, empty, and runs 2 again. What happens?",
+      "opciones": [
+        "It stops again, with 1: `sites-available` is missing; it was missing before too",
+        "It exits with 0: the only missing requirement was the folder, and the previous message had gone over them all",
+        "It stops again, with 1: the folder is empty, and 2 checks that Marta’s list is inside"
+      ],
+      "explicacion": "It stops at the next requirement. 2 goes through the folders in order and exits at the first one it doesn’t find. Without nginx installed, `/etc/nginx/sites-available` isn’t there either, and it wasn’t before, even though the first message didn’t name it. The second option reads “this is missing” as “only this is missing.” The third credits 2 with a check it doesn’t do: it looks at the folder, not at what’s inside. The missing list won’t show until 3."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A library’s script works on the machine where it was written. Before taking it to another one, you read it looking for data about the first. Which of these lines worries you?",
+      "opciones": [
+        "`listen 127.0.0.1:7000;`",
+        "`cp /home/ana/catalogo.txt /srv/biblio/`",
+        "`mkdir -p /srv/biblio`"
+      ],
+      "explicacion": "The `cp` one. `/home/ana` exists where Ana works, and the file is there because Ana put it there: on another machine there’s no reason to assume either of the two. `127.0.0.1` isn’t the address of one particular machine: on every machine it names itself. Port 7000 could be taken, but that gets checked, and it isn’t data about the first one. `mkdir -p` creates what’s missing. What you had to ask of each line is whether it names something someone left done."
+    }
+  }
+}
