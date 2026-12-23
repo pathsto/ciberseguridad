@@ -1,0 +1,32 @@
+{
+  "original": "4b573e3f3415",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In a cider house, the assistant’s host can open a connection to `pedidos` (orders), and needs to. Every night `pedidos` sends a backup to `resguardo` (safekeeping), which is in another zone. Which change takes `resguardo` out of the assistant’s reach and keeps the backup?",
+      "opciones": [
+        "Moving `resguardo` to a new zone, with the same rule",
+        "Having `resguardo` fetch the backup, and removing the old rule",
+        "Having `resguardo` fetch the backup, and keeping the rule in case it fails"
+      ],
+      "explicacion": "Having `resguardo` fetch it, and removing the old rule. That way `pedidos` can’t start a connection to `resguardo`. The first option changes where the host is and leaves the same path: `asistente -> pedidos -> resguardo`. The third is the most tempting, because it already does the important part. But the old rule is still open, and the reach doesn’t improve. When you turn a connection round, you have to close the direction that’s no longer used."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Four hosts: `agente`, `web`, `contaduria` (accounting) and `sueldos` (payroll). The only tasks are `agente -> web` and `contaduria -> sueldos`. In each arrangement, the router allows only the task that crosses zones. With which one does the agent reach the fewest hosts?",
+      "opciones": [
+        "Two zones: `agente` with `contaduria`, and `web` with `sueldos`",
+        "Three zones: `agente` with `sueldos`, `web` alone and `contaduria` alone",
+        "Two zones: `agente` with `web`, and `contaduria` with `sueldos`"
+      ],
+      "explicacion": "The last one: from `agente` only `web` can be reached. In the first it gets to all three: to `contaduria` through the same subnet, to `web` by its rule and to `sueldos` through either of the two. In the second it gets to `sueldos`, which is in its zone, and to `web`: two hosts, with one more zone. The most likely mistake is choosing the one with the most zones. It’s better to put together those that share a task and separate those that don’t."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A glass workshop separated its network yesterday. From the agent’s host they tried the forbidden connections and none opened. This morning nobody can print. What was missing from the check?",
+      "opciones": [
+        "Also trying, one by one, the tasks that had to keep working",
+        "Trying the forbidden connections from more hosts on the network",
+        "Counting how many zones there are now and comparing with before"
+      ],
+      "explicacion": "Trying the tasks. A network with everything cut off also passes the test of what’s forbidden. You need both lists: what must not open and what must. The second option is useful for measuring the reach better, but it wouldn’t have shown that printing was cut off. Counting zones tests neither of the two. If a control cuts off the work, it’s easy for someone to remove it entirely just to get by."
+    }
+  }
+}
