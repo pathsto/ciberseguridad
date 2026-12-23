@@ -45,6 +45,7 @@
     {
       "numero": 2,
       "titulo": "El servidor no puede confiar en la pantalla",
+      "carpeta": "02-el-servidor-no-puede-confiar",
       "practica": "Qué se aprende: comprobar en el servidor lo que el formulario da por hecho y escribir una prueba que falle antes del arreglo. Leer «Input Validation Strategies» en la guía de validación de OWASP y «Sending Requests with the Test Client» en la documentación de Flask, en inglés. El formulario ofrece tres tipos de reparación, oculta el costo y no deja elegir fechas pasadas. Con el cliente de prueba de Flask, que no abre ningún puerto, mandar cuatro pedidos que la pantalla no permite: un tipo fuera de la lista, un costo cambiado, una fecha pasada y un título ausente. Predecir qué se guarda y mirarlo en la base. Escribir primero las cuatro pruebas, verlas fallar y recién después validar en el servidor: lista de valores permitidos, rango, largo y campos obligatorios; el costo lo calcula el servidor. Sumar casos legítimos, como un apellido con apóstrofo, una tilde y un emoji, que tienen que seguir entrando. Explicar por qué validar no reemplaza a los arreglos de inyección. Resultado: las pruebas con la salida de antes y de después. No necesita otra clase del tramo; muestra una prueba completa con unittest para tomar de modelo. Si en Desarrollo de software y web ya mandaste envíos que no pasan por la pantalla, empezá por escribir las cuatro pruebas."
     },
     {
