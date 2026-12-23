@@ -257,6 +257,26 @@
       "titulo": "PostgreSQL 17, §39.5: Rules and Privileges",
       "por_que": "Class 13. Read: up to the use of security_barrier. Shows how a view hides a column and warns that hiding rows takes something more: the practice hides only a column."
     },
+    "pg-crear-vista": {
+      "titulo": "PostgreSQL 17: CREATE VIEW",
+      "por_que": "Class 13. Read: security_invoker, the notes and “Updatable Views”. Says whose privileges are used to read the underlying table, by default those of the view’s owner, and when you can write through a view."
+    },
+    "pg-errores": {
+      "titulo": "PostgreSQL 17, Appendix A: PostgreSQL Error Codes",
+      "por_que": "Class 13. Read: the introduction and rows 00000, 23503, 23514, 42501, 42703 and 42P01. Asks you to look at the code and not the text, which can change with the version or the language."
+    },
+    "pg-peer": {
+      "titulo": "PostgreSQL 17, §20.9: Peer Authentication",
+      "por_que": "Class 13. Read: complete. The method compares the operating system user with the requested role, on local connections only. Debian sets it for the socket."
+    },
+    "pg-set-role": {
+      "titulo": "PostgreSQL 17: SET ROLE",
+      "por_que": "Class 13. Read: description and notes. The privileges become those of the other role, but session_user is still the one that logged in: it doesn’t test that the other one can connect."
+    },
+    "pg-psql": {
+      "titulo": "PostgreSQL 17: psql",
+      "por_que": "Class 13. Read: options -1, -U, -X and -w, the exit status and the ON_ERROR_STOP and SQLSTATE variables. It’s a long reference: use it to look up an option, not to read it through."
+    },
     "pg-dump": {
       "titulo": "PostgreSQL 17, §25.1: SQL Dump",
       "por_que": "Class 14. Read: §§25.1.1 and 25.1.2. States that pg_dump does not save roles, that they have to be created before restoring, and that psql carries on after an error unless told to stop."

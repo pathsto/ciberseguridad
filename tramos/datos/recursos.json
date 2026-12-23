@@ -705,6 +705,61 @@
       "revisado": null
     },
     {
+      "id": "pg-crear-vista",
+      "titulo": "PostgreSQL 17: CREATE VIEW",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/sql-createview.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: security_invoker, las notas y «Updatable Views». Dice con qué permisos se lee la tabla de abajo, por defecto los del dueño de la vista, y cuándo se puede escribir a través de una vista.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-errores",
+      "titulo": "PostgreSQL 17, apéndice A: PostgreSQL Error Codes",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/errcodes-appendix.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: la introducción y las filas 00000, 23503, 23514, 42501, 42703 y 42P01. Pide mirar el código y no el texto, que puede cambiar de versión o de idioma.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-peer",
+      "titulo": "PostgreSQL 17, §20.9: Peer Authentication",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/auth-peer.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: completo. El método compara el usuario del sistema operativo con el rol pedido, solo en conexiones locales. Debian lo deja puesto para el socket.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-set-role",
+      "titulo": "PostgreSQL 17: SET ROLE",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/sql-set-role.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: descripción y notas. Los permisos pasan a ser los del otro rol, pero session_user sigue siendo el que entró: no prueba que el otro pueda conectarse.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-psql",
+      "titulo": "PostgreSQL 17: psql",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/app-psql.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: las opciones -1, -U, -X y -w, el estado de salida y las variables ON_ERROR_STOP y SQLSTATE. Es una referencia larga: sirve para buscar una opción, no para leerla entera.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "pg-dump",
       "titulo": "PostgreSQL 17, §25.1: SQL Dump",
       "autor": "The PostgreSQL Global Development Group",

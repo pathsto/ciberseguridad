@@ -1,0 +1,32 @@
+{
+  "original": "52beac7da85e",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An AI agent loads orders into a cooperative’s database. It mustn’t be able to delete them. Which test shows it best?",
+      "opciones": [
+        "Asking the agent to delete an order and saving its reply, where it says it can’t do it",
+        "Logging in to the database with the agent’s account, deleting an order that doesn’t exist and seeing that nothing was deleted",
+        "Logging in to the database with the agent’s account, sending a deletion and seeing the database reject it for lack of permission"
+      ],
+      "explicacion": "The one that logs in with its account and gets a rejection for lack of permission: in PostgreSQL, the code `42501`. The first shows what the agent replied, not what the database would let it do; tomorrow it may reply something else. The second uses the right account and looks at the wrong thing: if the database answered “zero rows deleted”, it accepted the statement, so the privilege is there. If you chose that one, look at the difference between not finding anything to delete and not being able to delete."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A role `bot` sends `INSERT INTO turnos (sala, hora) VALUES (4, 30)` and PostgreSQL replies with the code `23514`: the table has the rule that the hour goes from 0 to 23. What do you know about `bot`’s privilege to add those two columns?",
+      "opciones": [
+        "That it has it: the row got as far as the rule, which is checked afterwards",
+        "That it doesn’t have it: if it did, the row would be in the table",
+        "That it isn’t known: an error shows nothing about privileges"
+      ],
+      "explicacion": "That it has it. PostgreSQL looks at the privilege first and at the table’s rules afterwards. If it were missing, the code would be `42501` and the rule wouldn’t even have been checked. The second option mixes two questions: whether the role can add and whether that row meets the rules. The third holds for other errors, such as `42P01`, where the table wasn’t even found."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Someone prepared a list for the role `informes`: 12 attempts that have to work and 5 that have to fail. They ran all of it with `sudo -u postgres psql`, and all 17 worked. What can be concluded about `informes`?",
+      "opciones": [
+        "That it has the 12 privileges it needs and 5 too many",
+        "Nothing: `postgres` is a superuser and bypasses the privileges",
+        "That it has the 12 it needs; about the other 5 nothing is known"
+      ],
+      "explicacion": "Nothing, about any of the 17. The 12 that worked are no use either: with a superuser they work even if `informes` doesn’t have a single one. That’s why the third option, which looks cautious, also concludes too much. The first sees the test fail and blames the privileges. Before reading the result, look at which role was used to log in."
+    }
+  }
+}
