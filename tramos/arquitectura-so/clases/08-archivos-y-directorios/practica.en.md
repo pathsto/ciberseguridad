@@ -5,7 +5,7 @@ original: 36876c4d73bf
 
 **Help allowed: documentation** in parts 1 to 3: the book and the man pages (`man ln`, `man 2 unlink`, `man 7 path_resolution` or man7.org). In part 4, **no help**: what you gathered in the earlier parts and what you saw in the class. Everything is free and needs no account: the book is open on the web and everything else runs in your virtual machine.
 
-**Before checking**, write down what you expect: which inode number, how many links, which error or which change in `df`. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t. What you do in parts 2 and 3 adds to the track’s server log: save it.
+**Before checking**, write down what you expect: which inode number, how many links, which error or which change in `df`. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t. What you do in parts 2 and 3 adds to the stage’s server log: save it.
 
 ## 1. The book (25 min)
 

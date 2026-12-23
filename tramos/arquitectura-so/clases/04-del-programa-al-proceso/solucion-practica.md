@@ -69,11 +69,11 @@ No lo firmaría. Los números del simulador:
 | --- | --- | --- | --- | --- | --- |
 | Uno detrás del otro, backup primero (Julián) | `-P i,i,i:c6 -L 3 -S SWITCH_ON_END` | tick 15 | tick 21 | 21 | 57,14 % |
 | Compresión primero, con cualquier regla | `-P c6:i,i,i -L 3` | tick 21 | tick 6 | 21 | 57,14 % |
-| Mezclados, reglas por omisión | `-P i,i,i:c6 -L 3` | tick 18 | tick 7 | 18 | 66,67 % |
+| Mezclados, reglas por defecto | `-P i,i,i:c6 -L 3` | tick 18 | tick 7 | 18 | 66,67 % |
 | Mezclados, el backup vuelve enseguida | `-P i,i,i:c6 -L 3 -I IO_RUN_IMMEDIATE` | tick 15 | tick 9 | 15 | 80 % |
 
 - La propuesta de Julián es la más lenta: mientras el backup espera el disco, la CPU queda sin uso.
-- Mezclarlos con las reglas por omisión ya baja el total, pero el backup termina más tarde que solo: después de su primera lectura, la compresión ocupa la CPU seis ticks seguidos y las otras dos lecturas no se superponen con nada.
+- Mezclarlos con las reglas por defecto ya baja el total, pero el backup termina más tarde que solo: después de su primera lectura, la compresión ocupa la CPU seis ticks seguidos y las otras dos lecturas no se superponen con nada.
 - Lo que decide no es mezclar o no, sino qué pasa cuando termina una lectura. Con `-I IO_RUN_IMMEDIATE`, el backup recupera la CPU apenas termina cada lectura y pide la siguiente enseguida: ninguno de los dos termina más tarde que con la propuesta de Julián, y el total baja de 21 a 15.
 
 **Lo que propondría:** correrlos juntos y darle la CPU al backup apenas termina cada lectura. **Lo que el simulador no permite comprobar:** el costo del cambio de contexto, que es el argumento de Julián: el simulador no lo cuenta. Para saber si pesa, habría que medir los dos trabajos en el servidor real, juntos y por separado.

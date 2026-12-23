@@ -1,5 +1,5 @@
 ---
-original: 998539c21dc2
+original: 91b94cbe165b
 ---
 **Help allowed:** None. Use your diagram of La Hornalla (class 10) and the tables on this page.
 

@@ -11,7 +11,7 @@
 
 No abras los listados del final antes de escribir tu predicción. Si trabajás con la máquina virtual, no los necesitás.
 
-El servidor va a escuchar solo en `127.0.0.1`: no se expone nada a la red. Entre que instalás nginx y lo configurás, el puerto 80 queda abierto en la máquina virtual. Con la red NAT que VirtualBox pone por omisión, desde afuera [no se llega a ella](https://www.virtualbox.org/manual/topics/networkingdetails.html) si no configurás un reenvío de puertos: no lo configures.
+El servidor va a escuchar solo en `127.0.0.1`: no se expone nada a la red. Entre que instalás nginx y lo configurás, el puerto 80 queda abierto en la máquina virtual. Con la red NAT que VirtualBox pone por defecto, desde afuera [no se llega a ella](https://www.virtualbox.org/manual/topics/networkingdetails.html) si no configurás un reenvío de puertos: no lo configures.
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje.
 

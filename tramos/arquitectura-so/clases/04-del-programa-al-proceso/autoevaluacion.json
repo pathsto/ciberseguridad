@@ -14,7 +14,7 @@
     },
     {
       "id": "final-2",
-      "enunciado": "En el simulador, con `-P i,c1:c5 -L 2` y las reglas por omisión, todo tarda 8 ticks: el proceso 1 corre en los ticks 2 a 6 y el 0 hace `io_done` en el 7 y su `cpu` en el 8. ¿Qué cambia si agregás `-I IO_RUN_IMMEDIATE`?",
+      "enunciado": "En el simulador, con `-P i,c1:c5 -L 2` y las reglas por defecto, todo tarda 8 ticks: el proceso 1 corre en los ticks 2 a 6 y el 0 hace `io_done` en el 7 y su `cpu` en el 8. ¿Qué cambia si agregás `-I IO_RUN_IMMEDIATE`?",
       "tipo": "opcion",
       "opciones": [
         "Nada: las dos corridas tardan 8 ticks y la CPU trabaja siempre, así que la regla no cambia nada",

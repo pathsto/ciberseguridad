@@ -3,14 +3,14 @@
     {
       "id": "final-1",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. El sistema de una inmobiliaria pide contraseña y un código que llega por mail. Ese mail se abre con la misma contraseña, sin nada más. Alguien consigue la contraseña. ¿Cuántas capas quedan para frenarlo?",
+      "enunciado": "Caso ficticio. El sistema de una inmobiliaria pide contraseña y un código que llega por correo. Ese correo se abre con la misma contraseña, sin nada más. Alguien consigue la contraseña. ¿Cuántas capas quedan para frenarlo?",
       "opciones": [
         "Ninguna: con la contraseña también lee el código.",
-        "Una: todavía le falta el código que llega por mail.",
+        "Una: todavía le falta el código que llega por correo.",
         "Dos: la contraseña y el código son pasos distintos."
       ],
       "correcta": 0,
-      "explicacion": "Ninguna: con la contraseña también lee el código. Son dos pasos y una sola causa. Para contar capas hay que decir frente a qué. Si alguien adivinara el código sin tener la contraseña, la contraseña todavía lo frenaría. Se arregla con un código que llegue a otro lado, o con otra contraseña para el mail."
+      "explicacion": "Ninguna: con la contraseña también lee el código. Son dos pasos y una sola causa. Para contar capas hay que decir frente a qué. Si alguien adivinara el código sin tener la contraseña, la contraseña todavía lo frenaría. Se arregla con un código que llegue a otro lado, o con otra contraseña para el correo."
     },
     {
       "id": "final-2",

@@ -1,5 +1,5 @@
 ---
-original: 2770f5f96d58
+original: 5e9d1f93bc63
 ---
 **Help allowed:** None. Use your own model of La Hornalla, the C and N records, and the tables on this page. Before you start, open the first part of the class 10 practice (C1 to C13) and the third part of the class 12 practice (N1 to N7).
 

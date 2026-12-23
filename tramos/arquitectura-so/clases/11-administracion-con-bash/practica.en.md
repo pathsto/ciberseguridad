@@ -5,7 +5,7 @@ original: 75b9c6dc2aaf
 
 **Help allowed: documentation** in parts 1 to 4: the class texts, `man bash`, `man stat`, `man find` or the same pages on the web. It’s for looking up how to write something, not for getting the script done for you. In part 5, **no help**: what you did in the earlier parts and what you saw in the class. Everything is free and needs no account: Bash, `stat` and `find` already come with Debian, and the texts are open on the web.
 
-**Before checking**, write down what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t. The scripts and outputs from parts 2 to 5 go into the track’s server log: keep them.
+**Before checking**, write down what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t. The scripts and outputs from parts 2 to 5 go into the stage’s server log: keep them.
 
 The scripts in this practice **only read**. None of them changes permissions, owners or contents of `/srv/ferreteria`. The only thing that changes something is what you prepare by hand, with `sudo`, in part 5.
 

@@ -1,5 +1,5 @@
 ---
-original: 6ae02efc82dc
+original: abd4ba36f13b
 ---
 **Help allowed:** None. Work by hand, in pencil, and only with these records.
 
