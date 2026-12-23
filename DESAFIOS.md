@@ -288,7 +288,7 @@ Quien estudia solo necesita saber si ya puede seguir sin que nadie lo corrija. P
 
 | Archivo | Qué es | Quién corrige | ¿Obligatorio? |
 |---|---|---|---|
-| `verdadero-falso.json` | Banco de afirmaciones con «No sé», +1 por acierto, −1 por error y 0 por «No sé». Cada intento sortea 4 por criterio. Mide si se reconoce una idea, no si se sabe usar | El sitio | Sí |
+| `verdadero-falso.json` | Banco de afirmaciones con «No sé», +1 por acierto, −1 por error y 0 por «No sé». Cada intento sortea 4 por criterio. Mide si se reconoce una idea, no si se sabe usar | El sitio | Sí, salvo en los tramos cortos, como los de cuatro clases de [Trabajar con agentes](https://github.com/pathsto/working-with-agents): ahí es opcional |
 | `casos.md` | Al menos un caso nuevo y una **variante** del mismo caso para resolver otro día, con una pregunta por criterio. La última pide decidir o predecir, y «Para comparar» trae el dato que lo comprueba | Quien estudia, con la lista | Sí |
 | `lista.md` | La rúbrica en casillas observables, con tres niveles («todavía no», «logrado», «destacado»). Cada criterio dice si es **esencial**. Una casilla cuenta solo con la frase propia copiada al lado | Quien estudia | Sí |
 | `examinador.md` | Un texto para pegar en el asistente propio (sirve uno gratuito). Toma un oral con casos nuevos, repregunta y devuelve citas. No decide nada | El asistente, como sugerencia | No |
@@ -299,7 +299,7 @@ Todas las piezas van en los dos idiomas, como dice «En dos idiomas» en [COMO-A
 
 ### En qué orden
 
-1. **Recuperar:** aprobar el verdadero o falso y repasar lo que marque.
+1. **Recuperar:** si el tramo trae verdadero o falso, aprobarlo y repasar lo que marque.
 2. **Caso nuevo:** resolverlo sin apuntes, guardar lo escrito y anotar la confianza en cada respuesta (de 1 a 5) antes de comparar.
 3. **Cotejar con evidencia:** marcar la lista copiando la frase propia en cada casilla, y comparar con la confianza anotada.
 4. **Variante, otro día:** al menos un día después, resolver la variante y cotejarla con una lista nueva.
@@ -310,7 +310,7 @@ Todas las piezas van en los dos idiomas, como dice «En dos idiomas» en [COMO-A
 Se cumplen las dos cosas:
 
 - Todos los criterios esenciales en «logrado» o «destacado», con evidencia, **en el caso nuevo y en su variante**, resueltos en días distintos.
-- El verdadero o falso aprobado por separado (16 de 20 en el piloto).
+- El verdadero o falso aprobado por separado, si el tramo lo trae. Un mismo intento tiene que llegar al puntaje total (`aprueba` en `tramo.json`: 16 de 20 en el piloto) y al mínimo en cada criterio (`minimo_por_criterio`: 2 de 4 en el piloto; si el tramo no lo declara, el sitio pide 1). Si un criterio queda por debajo, el intento no aprueba aunque alcance el total, y el sitio dice qué repasar. En un tramo corto sin verdadero o falso alcanzan el caso, su variante y la lista.
 
 No se promedia: un criterio en «todavía no» no se compensa con otro ni con el puntaje del verdadero o falso. La devolución del examinador no cuenta, ni a favor ni en contra. El umbral de 16 sobre 20 es una decisión de diseño, no un número que haya fijado la investigación: se ajusta cuando haya datos de quienes cursen.
 
