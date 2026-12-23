@@ -1,5 +1,5 @@
 ---
-original: e426761fa5b5
+original: 5cecd29b74a1
 ---
 # The sail loft’s filter
 
@@ -107,7 +107,7 @@ The machines: `diseno` is design, `cuentas` is accounts, `corte` is the table th
 
 1. Predict what happens, with **your** rules, if a connection comes in through `taller` claiming to come from `diseno` and going to `pedidos`, TCP 8080, over IPv4 and over IPv6. And one that comes in through `oficina` claiming to come from `corte`, towards `moldes`, TCP 8443? Check it with `decide`.
 2. Add the rejection of sources that can’t come from each interface, for all three and for both families. Decide where it goes and why. These rules carry a reason, an owner and a date too.
-3. Run `bash check.sh` until both parts come out right. Then repeat the test from part 3 with your file: `python3 revisar.py probar veleria trabajo/reglas.nft`. Compare line by line with the earlier one.
+3. Run `bash check.sh` until both parts come out right. Then repeat the test from part 3 with your file: `python3 revisar.py probar veleria trabajo/reglas.nft`. Compare line by line with the earlier one. `check.sh` tests only new connections: it doesn’t warn you if your source rules ended up below the `established` one. Check that yourself, against the reason you gave in point 2.
 4. Does a machine in `taller` that uses `corte`’s address reach `moldes`? Which rule would prevent it?
 5. Write `trabajo/vuelta.txt` as if you were going to load this into the sail loft’s router, which you reach over SSH from `diseno`:
    - the exact commands to save what is there, check the new file without loading it and leave the way back scheduled, and what each one does;

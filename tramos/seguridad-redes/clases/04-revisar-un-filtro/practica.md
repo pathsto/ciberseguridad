@@ -100,7 +100,7 @@ Caso ficticio. Una velería corta y cose velas de barcos. Su router une tres red
 
 1. Predecí qué pasa, con **tus** reglas, si entra por `taller` una conexión que dice venir de `diseno` y va a `pedidos`, TCP 8080, por IPv4 y por IPv6. ¿Y una que entra por `oficina` y dice venir de `corte`, hacia `moldes`, TCP 8443? Comprobalo con `decide`.
 2. Agregá el rechazo de los orígenes que no pueden venir de cada interfaz, para las tres y para las dos familias. Decidí dónde va y por qué. Estas reglas también llevan motivo, dueño y fecha.
-3. Corré `bash check.sh` hasta que las dos partes den bien. Después repetí la prueba de la parte 3 con tu archivo: `python3 revisar.py probar veleria trabajo/reglas.nft`. Compará renglón por renglón con la de antes.
+3. Corré `bash check.sh` hasta que las dos partes den bien. Después repetí la prueba de la parte 3 con tu archivo: `python3 revisar.py probar veleria trabajo/reglas.nft`. Compará renglón por renglón con la de antes. `check.sh` prueba solo conexiones nuevas: no avisa si tus reglas de origen quedaron debajo de la de `established`. Eso miralo vos, con la razón que diste en el punto 2.
 4. Un equipo de `taller` que usa la dirección de `corte`, ¿llega a `moldes`? ¿Qué regla lo evitaría?
 5. Escribí `trabajo/vuelta.txt` como si fueras a cargar esto en el router de la velería, al que entrás por SSH desde `diseno`:
    - las órdenes exactas para guardar lo que hay, revisar el archivo nuevo sin cargarlo y dejar la vuelta programada, y qué hace cada una;

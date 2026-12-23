@@ -1,5 +1,5 @@
 ---
-original: 732ec7727d16
+original: fdcbcbc9714f
 ---
 # Solution: the sail loft’s filter
 
@@ -50,6 +50,8 @@ Compare it with yours after writing it. Whatever says “calculated” came from
 
 **Permissions that weren’t seen:** P2 over IPv4. `diseno` always used IPv6 to reach `moldes`. The table asks for both.
 
+**The 02:00 backups** have no row and don’t need one: `pedidos`, `moldes` and `copias` are on the same network, so that traffic doesn’t cross the router.
+
 ## 3 and 4. The new filter
 
 One solution. With the program it gives 25 out of 25 and all four `check.sh` answers right; `nft` didn’t load it. The `input` chain stays the same. In the first six, the comment is `"motivo: origen imposible; dueño: sistemas; revisar: 2028-03-01"`; it’s shortened here:
@@ -92,6 +94,8 @@ Others are valid too: the source network in each permission instead of the first
 
 ```sh
 sudo sh -c '(echo flush ruleset; nft -s list ruleset) > /root/antes.nft'   # today’s set, ready to replace
+sudo less /root/antes.nft                                                  # my rules are there, not just the first line
+sudo nft -c -f /root/antes.nft                                             # the copy can be loaded again
 sudo sh -c '(echo flush ruleset; cat trabajo/reglas.nft) > /root/nuevo.nft'
 sudo nft -c -f /root/nuevo.nft                                             # checks without changing anything
 sudo systemd-run --on-active=5min /usr/sbin/nft -f /root/antes.nft         # goes back on its own in about five minutes

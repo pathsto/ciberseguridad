@@ -1,5 +1,5 @@
 {
-  "original": "83ee022a851d",
+  "original": "f0768f9c05c3",
   "titulo": "Reviewing a filter’s rules: reason, owner and expiry date",
   "objetivos": [
     "Tell apart a shadowed rule, a repeated one, one that is too broad and one that is needed even though its counter is at zero, with a connection that shows it.",
@@ -18,7 +18,7 @@
   ],
   "construir": {
     "que": "The review of a ten-rule filter and its corrected version: only what the table asks for, over IPv4 and over IPv6, with a reason, an owner and a date on each rule, the rejection of impossible sources and a plan for going back.",
-    "comprobar": "Run the same list of 25 connections with the earlier filter and with yours. The 11 necessary ones have to get through both times and the other 14 have to stop getting through. If you only test what is forbidden, a filter that cuts everything off comes out fine too."
+    "comprobar": "Run the same list of 25 connections with the earlier filter and with yours. The 11 necessary ones have to get through both times and, with yours, none of the other 14 may get through. If you only test what is forbidden, a filter that cuts everything off comes out fine too."
   },
   "bibliografia": {
     "nist-firewall-politica": {

@@ -174,6 +174,21 @@ python3 -I conectar.py escuchar "$puerto" > /dev/null & servidor=$!
 for _ in $(seq 50); do python3 -I conectar.py probar 127.0.0.1 127.0.0.1 "$puerto" > salida && break; sleep 0.1; done
 kill "$servidor"; wait "$servidor" 2> /dev/null || true
 grep -qx abre salida || falla "un puerto abierto: $(cat salida)"
+# Un puerto que escucha y tiene la cola llena no contesta: es lo que se ve cuando un filtro descarta.
+python3 -I - > cola << 'P' & servidor=$!
+import socket, time
+s = socket.socket(); s.bind(("127.0.0.1", 0)); s.listen(1)
+espera = [socket.socket() for _ in range(8)]
+for c in espera:
+    c.setblocking(False); c.connect_ex(s.getsockname())
+time.sleep(0.3)
+print(s.getsockname()[1], flush=True)
+time.sleep(30)
+P
+for _ in $(seq 50); do [[ -s cola ]] && break; sleep 0.1; done
+codigo=0; python3 -I conectar.py probar 127.0.0.1 127.0.0.1 "$(cat cola)" > salida || codigo=$?
+kill "$servidor"; wait "$servidor" 2> /dev/null || true
+[[ "$codigo" == 1 ]] && grep -qx 'sin respuesta' salida || falla "un puerto que no contesta: $codigo, $(cat salida)"
 
 echo '== laboratorio.sh, sin correrlo de verdad'
 bash -n laboratorio.sh

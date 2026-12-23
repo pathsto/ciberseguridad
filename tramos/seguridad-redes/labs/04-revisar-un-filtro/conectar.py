@@ -25,7 +25,7 @@ def escuchar(puertos):
 def probar(origen, destino, puerto):
     try:
         socket.create_connection((destino, int(puerto)), ESPERA, (origen, 0)).close()
-    except TimeoutError:
+    except (TimeoutError, socket.timeout):      # en Python 3.9 son dos errores distintos
         print("sin respuesta")
     except ConnectionRefusedError:
         print("rechazada: llegó, y nadie escucha en ese puerto o algo la rechazó")

@@ -14,7 +14,7 @@
   ],
   "construir": {
     "que": "La revisión de un filtro de diez reglas y su versión corregida: solo lo que pide la tabla, por IPv4 y por IPv6, con motivo, dueño y fecha en cada regla, el rechazo de orígenes imposibles y un plan para volver atrás.",
-    "comprobar": "Corré la misma lista de 25 conexiones con el filtro de antes y con el tuyo. Las 11 necesarias tienen que pasar las dos veces y las otras 14 tienen que dejar de pasar. Si solo probás lo prohibido, un filtro que corta todo también sale bien."
+    "comprobar": "Corré la misma lista de 25 conexiones con el filtro de antes y con el tuyo. Las 11 necesarias tienen que pasar las dos veces y, con el tuyo, no tiene que pasar ninguna de las otras 14. Si solo probás lo prohibido, un filtro que corta todo también sale bien."
   },
   "objetivos": [
     "Distinguir una regla tapada, una repetida, una demasiado amplia y una que hace falta aunque su contador esté en cero, con una conexión que lo muestre.",

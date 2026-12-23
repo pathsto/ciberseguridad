@@ -1,5 +1,5 @@
 ---
-original: a14bb3335249
+original: 2bcff453525b
 ---
 # Where it comes from and how to go back
 
@@ -36,7 +36,9 @@ A change to a filter can cut off something that wasn’t on your list. And if yo
    ```
 
    `list ruleset` shows all the loaded rules, `-s` leaves the counters out and `>` writes that to a file.
-2. **Understand that first line.** `flush ruleset` empties what is loaded before putting in what was saved. Without it, `nft -f` **adds** the old rules at the end of the chains already there, behind the new ones. It empties everything, including whatever another program loaded: that’s why you save the full set.
+
+   Check the copy before going on: open it with `sudo less /root/antes.nft` and see that your rules are below the first line. Then run `sudo nft -c -f /root/antes.nft`. If something is missing, if it gives an error or if `nft` warns `managed by iptables-nft`, stop: you can’t count on that copy to go back.
+2. **Understand that first line.** `flush ruleset` empties what is loaded before putting in what was saved. Without it, `nft -f` **adds** the old rules at the end of the chains already there, behind the new ones. It empties everything, including whatever another program loaded. That’s why you save the full set and check that it can be loaded: `nft` can show iptables-nft rules that it then refuses to load.
 3. **Check the new file without loading it.** `sudo nft -c -f nuevo.nft`, where `nuevo.nft` also starts with `flush ruleset`. `-c` checks that the commands are valid and changes nothing. It doesn’t know whether you’re cutting off something that’s needed.
 4. **Leave the way back scheduled.** `sudo systemd-run --on-active=5min /usr/sbin/nft -f /root/antes.nft` asks for the earlier set to be loaded in about five minutes. The command answers with the name of a timer, ending in `.timer`. If all goes well, you cancel it with `sudo systemctl stop` and that name. If you got locked out, you wait.
 5. **Load and test with new connections.** The ones already open may keep working because of the `established` rule, even though the new filter wouldn’t let them start. Testing with one of those proves nothing.
@@ -57,4 +59,4 @@ Before the check, write down two things that could have happened without that co
 - Each rule carries a reason, an owner and a review date. The date is useful if someone looks at it.
 - When you change a rule, the ones below may start to decide. You test what’s necessary and what must not get through, over IPv4 and over IPv6, with the way back already prepared.
 
-> **Source:** accepting from each side only the sources that can come from there, and logging what is dropped, from §3 of [RFC 2827](https://www.rfc-editor.org/rfc/rfc2827.html), which asks it of internet providers; here it’s applied to each interface. That an invalid source may be an attack or a badly configured machine, from §4.1.1 of [SP 800-41 Rev. 1](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf), by NIST, public domain; that rules are backed up, from its §5.5. `-s`, `-c`, `flush ruleset` and that what is listed can be loaded again, from [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). `--on-active`, from [systemd-run(1)](https://manpages.debian.org/trixie/systemd/systemd-run.1.en.html). The RFC and the manuals are only linked. The commands in this reading **were not run** to write the class.
+> **Source:** accepting from each side only the sources that can come from there, and logging what is dropped, from §3 of [RFC 2827](https://www.rfc-editor.org/rfc/rfc2827.html), which asks it of internet providers; here it’s applied to each interface. That an invalid source may be an attack or a badly configured machine, from §4.1.1 of [SP 800-41 Rev. 1](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf), by NIST, public domain; that rules are backed up, from its §5.5. `-s`, `-c`, `flush ruleset`, that what is listed can be loaded again and that this doesn’t hold for iptables-nft’s `xt` expressions, from [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). `--on-active`, from [systemd-run(1)](https://manpages.debian.org/trixie/systemd/systemd-run.1.en.html). The RFC and the manuals are only linked. The commands in this reading **were not run** to write the class.

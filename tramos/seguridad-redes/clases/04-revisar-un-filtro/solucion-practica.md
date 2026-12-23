@@ -47,6 +47,8 @@ Comparala con lo tuyo después de escribirlo. Lo que dice «calculado» salió d
 
 **Permisos que no se vieron:** P2 por IPv4. `diseno` usó siempre IPv6 para llegar a `moldes`. La tabla pide las dos.
 
+**Las copias de las 02:00** no tienen fila y no les hace falta: `pedidos`, `moldes` y `copias` están en la misma red, así que ese tráfico no cruza el router.
+
 ## 3 y 4. El filtro nuevo
 
 Una solución. Con el programa da 25 de 25 y las cuatro respuestas de `check.sh` bien; `nft` no la cargó. La cadena `input` queda igual. En las seis primeras, el comentario es `"motivo: origen imposible; dueño: sistemas; revisar: 2028-03-01"`; acá va abreviado:
@@ -89,6 +91,8 @@ Hay otras que también valen: la red de origen en cada permiso en lugar de las s
 
 ```sh
 sudo sh -c '(echo flush ruleset; nft -s list ruleset) > /root/antes.nft'   # lo de hoy, listo para reemplazar
+sudo less /root/antes.nft                                                  # están mis reglas, no solo la primera línea
+sudo nft -c -f /root/antes.nft                                             # la copia se puede volver a cargar
 sudo sh -c '(echo flush ruleset; cat trabajo/reglas.nft) > /root/nuevo.nft'
 sudo nft -c -f /root/nuevo.nft                                             # revisa sin cambiar nada
 sudo systemd-run --on-active=5min /usr/sbin/nft -f /root/antes.nft         # vuelve solo en unos cinco minutos

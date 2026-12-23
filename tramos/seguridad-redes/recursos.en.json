@@ -1,5 +1,5 @@
 {
-  "original": "3f1a18e4b10d",
+  "original": "a1fd8819716d",
   "recursos": {
     "ss-inventario": {
       "titulo": "ss(8)",
@@ -43,11 +43,11 @@
     },
     "nist-firewall-politica": {
       "titulo": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
-      "por_que": "Classes 4 and 5. Read: §§2.1.4 and 2.1.5, on proxies, and §§5.2.2, 5.2.3 and 5.5, on rules, logs and review. Gives criteria for each rule to be specific, carry a comment and be reviewed."
+      "por_que": "Classes 4 and 5. Read: §§2.1.4 and 2.1.5, on proxies, §4.1.1, on invalid sources, and §§5.2.2, 5.2.3 and 5.5, on rules, logs and review. Gives criteria for each rule to be specific, carry a comment and be reviewed."
     },
     "nft-contadores": {
       "titulo": "nft(8)",
-      "por_que": "Class 4. Read: the --check and --stateless options, “RULESET”, “RULES”, “FIB EXPRESSIONS”, “LOG STATEMENT” and “COUNTER STATEMENT”. Says how to check a rule set without applying it, save it and load it again, comment each rule, count packets and log the ones a rule decides."
+      "por_que": "Class 4. Read: the --check and --stateless options, “RULESET”, “RULES”, “FIB EXPRESSIONS”, “LOG STATEMENT”, “COUNTER STATEMENT” and “XT STATEMENT”. Says how to check a rule set without applying it, save it and load it again, comment each rule, count packets and log the ones a rule decides."
     },
     "origen-falso-rfc": {
       "titulo": "RFC 2827: Network Ingress Filtering",
