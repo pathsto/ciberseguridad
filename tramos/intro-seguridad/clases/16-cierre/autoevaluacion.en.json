@@ -1,0 +1,42 @@
+{
+  "original": "619191435522",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. Yesterday Lara published the model of her brother's bike shop, without the name. Today a neighbor comments: “That's the one on the bend, isn't it?” The model says that the back window does not latch. What does she do first?",
+      "opciones": [
+        "She deletes the neighbor's comment and leaves the model, which has no names.",
+        "She adds a note saying the model is fictional and nobody should try anything.",
+        "She takes the model down, tells her brother and then reviews what else shows it."
+      ],
+      "explicacion": "She takes the model down, tells her brother and then reviews what else shows it. Taking it down reduces who sees it from now on. It does not delete the copies someone may already have kept: that is why the window has to be fixed. Deleting the comment leaves the same information published. Saying it is fictional is false and does not change what can be recognized."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a toy museum, an agent reads the messages of people who want to donate and writes each donation on the collection list. It can change any line of that list. It replies to nobody and cannot open anything else. Can data get out? Can it do harm anyway? Propose a control.",
+      "respuesta_modelo": "From this, there is no way out on record: it does not reply or send anything outside. It can do harm: someone else's message could lead it to change lines that were already there. It is Tampering on the list. I would give it permission only to add to a pending list, and have a person move it to the collection. It is checked like this: the agent cannot change an old line, and a test donation reaches the pending list.",
+      "explicacion": "From this, there is no way out on record: it does not reply or send anything outside. It can do harm: someone else's message could lead it to change lines that were already there. It is Tampering on the list. I would give it permission only to add to a pending list, and have a person move it to the collection. It is checked like this: the agent cannot change an old line, and a test donation reaches the pending list. The most likely mistake is to relax because the data does not get out. Reading outside texts and being able to change something is already enough for there to be a problem. It is *indirect prompt injection*: the text it reads carries an instruction."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a dance hall, the members list opens with no account on the computer at the entrance. It has a backup that was recovered on Monday. Which of these defenses of a priority is best put together?",
+      "opciones": [
+        "“The open list, because personal data is the most important thing and it always has to be looked after, whatever it costs. I'd change if it had less data.”",
+        "“The open list, before losing it. Today anyone who comes in can read it, and we know how to recover from a loss. I'd change if the entrance were always staffed.”",
+        "“The backup, because ransomware is in all the news and it can leave the hall without its list from one day to the next. I'd change if it had fewer members.”"
+      ],
+      "explicacion": "“The open list, before losing it. Today anyone who comes in can read it, and we know how to recover from a loss. I'd change if the entrance were always staffed.” It compares two options, uses both records and says what would make it change. The first one chooses the same thing, but would do for any place: it uses no fact about the hall. The last one relies on the news and does not see that the backup was already tested."
+    },
+    "final-4": {
+      "enunciado": "You finished this class with the prepared system and rehearsed the oral on your own. Nobody else has read your model and you have not done the stage challenge yet. Someone asks you what you know how to do. Which sentence is true?",
+      "opciones": [
+        "“I made the threat model of a fictional system. The review, the challenge and the oral are still pending.”",
+        "“I made the complete threat model of a stationery shop, with every threat and all its controls.”",
+        "“I finished the security stage and can now review the systems of any shop that asks me to do it.”"
+      ],
+      "explicacion": "“I made the threat model of a fictional system. The review, the challenge and the oral are still pending.” It says what you did, on what and what is left. The second one keeps quiet about the system being fictional and promises every threat, which nobody can guarantee. The third jumps from an exercise to a job on other people's systems, which also takes permission and other things that were not practiced here."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In October you finished the model of a guitar workshop. The branch “reading the customer list from outside” was cut, because the list only opened on the shop's computer. In December the owner turned on access from his home. Which parts of the model do you review, and in what order?",
+      "respuesta_modelo": "First the diagram: there is a new flow that crosses a boundary. Then the list: the questions for that flow and for the process that receives it. Then the tree: the branch is no longer cut; it is “not on record” until it is known how people log in. Last, the controls with their tests and the date of the report.",
+      "explicacion": "First the diagram: there is a new flow that crosses a boundary. Then the list: the questions for that flow and for the process that receives it. Then the tree: the branch is no longer cut; it is “not on record” until it is known how people log in. Last, the controls with their tests and the date of the report. The most likely mistake is to add a control and leave the tree as it was. October's record was true in October: “cut” holds as long as what supports it does not change."
+    }
+  }
+}

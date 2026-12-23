@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una panadera te muestra el modelo de amenazas de su programa de encargos y pregunta: «¿Ya está terminado?». Tenés cinco minutos. ¿Qué mirás primero?",
+      "opciones": [
+        "Cuántas filas tiene la lista, y si aparecen las seis categorías de STRIDE.",
+        "Si a vos se te ocurre alguna amenaza que no esté escrita en la lista.",
+        "De dónde sale cada respuesta, y si está escrito lo que falta saber."
+      ],
+      "correcta": 2,
+      "explicacion": "De dónde sale cada respuesta, y si está escrito lo que falta saber. Así otra persona puede seguir el trabajo y corregirlo. La cantidad de filas no dice si son ciertas, y que falte una categoría puede ser correcto. Siempre se te puede ocurrir una amenaza más: es útil anotarla, pero con esa pregunta ningún modelo terminaría."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El modelo de una escuela de danza tiene esta fila: «D1, Information disclosure: alguien lee los recibos de pago». En el diagrama, D1 guarda nombre, teléfono y horario. ¿Qué hacés?",
+      "opciones": [
+        "Busco si alguna constancia habla de recibos. Según eso, completo el dibujo o saco la fila.",
+        "Agrego los recibos a D1, porque una escuela que cobra cuotas tiene que guardarlos.",
+        "Saco la fila: si los recibos no están en el diagrama, tampoco están en el sistema."
+      ],
+      "correcta": 0,
+      "explicacion": "Busco si alguna constancia habla de recibos. Según eso, completo el dibujo o saco la fila. La fila y el dibujo no coinciden, y puede estar mal cualquiera de los dos. Agregar los recibos porque «tiene que» haberlos es dibujar una suposición. Sacar la fila sin mirar supone que el dibujo está completo."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El modelo de un vivero tiene diez filas, todas sobre clientes que ven pedidos ajenos y pedidos que se pierden. Entre los controles dice: «Cambiar todas las contraseñas cada mes». ¿Qué le preguntás a quien lo escribió, y qué haría que ese control se quede?",
+      "respuesta_modelo": "Le pregunto qué fila u hoja cambia, y cómo lo comprobaría. Se queda si hay una amenaza con ese camino, por ejemplo que alguien que ya no trabaja ahí siga entrando con una contraseña conocida. En ese caso falta la fila, y conviene cambiarla cuando la persona se va, sin esperar al mes.",
+      "explicacion": "Le pregunto qué fila u hoja cambia, y cómo lo comprobaría. Se queda si hay una amenaza con ese camino, por ejemplo que alguien que ya no trabaja ahí siga entrando con una contraseña conocida. En ese caso falta la fila, y conviene cambiarla cuando la persona se va, sin esperar al mes. El error más probable es aceptarlo porque suena bien. Un control que no toca nada del modelo lleva trabajo y no se sabe contra qué ayuda."
+    }
+  ]
+}

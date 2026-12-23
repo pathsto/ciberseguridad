@@ -1,0 +1,20 @@
+{
+  "original": "8c6724485638",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A photo archive has two backups (copies for recovering the data) in two cities. A photo was recovered from each of them this month. Both are opened and deleted with the same account, the director's. “We have two defenses,” she says. What do you answer?",
+      "respuesta_modelo": "Against a broken disk or a fire, yes: they are in different places and both were tested. Against someone using the director's account, no: with it, both can be deleted. I would make sure at least one of them cannot be deleted with that account.",
+      "explicacion": "Against a broken disk or a fire, yes: they are in different places and both were tested. Against someone using the director's account, no: with it, both can be deleted. I would make sure at least one of them cannot be deleted with that account. The most likely mistake is to count places. What decides is the cause: distance separates fires, not permissions."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Three people review a mushroom farm's model. Two ask to remove the row “someone without permission changes the delivery dates”, because it never happened. The third points to a record: the spreadsheet opens from any computer in the warehouse, with no account. What do you do with the row?",
+      "respuesta_modelo": "I leave it. The record shows that someone without permission could change them. That it never happened does not show that anything prevents it. It is not decided by votes: I would remove it with a record that the dates are not there.",
+      "explicacion": "I leave it. The record shows that someone without permission could change them. That it never happened does not show that anything prevents it. It is not decided by votes: I would remove it with a record that the dates are not there. The most likely mistake is to follow the majority. Two matching opinions do not replace a fact."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a tree, taking a club's stamp requires two things at once: that the office is open and that the drawer is unlocked. It is on record that the office stays open all afternoon. It is also on record that the drawer was looked at every day for the last two weeks and was always locked. What state is that path in?",
+      "respuesta_modelo": "Cut. It is an AND: it is enough for one of the two conditions to be cut, and the drawer is. It holds as long as the drawer stays that way. If someone stops locking it, the path becomes possible.",
+      "explicacion": "Cut. It is an AND: it is enough for one of the two conditions to be cut, and the drawer is. It holds as long as the drawer stays that way. If someone stops locking it, the path becomes possible. The most likely mistake is to say “possible” because the open office stands out. That would be so if it were an OR."
+    }
+  }
+}

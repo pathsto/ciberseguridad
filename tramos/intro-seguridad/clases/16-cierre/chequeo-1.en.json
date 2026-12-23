@@ -1,0 +1,28 @@
+{
+  "original": "4d424a772916",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A baker shows you the threat model of her orders program and asks: “Is it finished?” You have five minutes. What do you look at first?",
+      "opciones": [
+        "How many rows the list has, and whether all six STRIDE categories appear.",
+        "Whether you can think of any threat that is not written on the list.",
+        "Where each answer comes from, and whether what is unknown is written."
+      ],
+      "explicacion": "Where each answer comes from, and whether what is unknown is written. That way someone else can follow the work and correct it. The number of rows does not say whether they are true, and a missing category may be right. You can always think of one more threat: it is worth noting, but by that question no model would ever be finished."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A dance school's model has this row: “D1, Information disclosure: someone reads the payment receipts”. In the diagram, D1 stores name, phone number and class time. What do you do?",
+      "opciones": [
+        "I look for a record that mentions receipts. Then I complete the drawing or remove the row.",
+        "I add the receipts to D1, because a school that charges fees has to be storing them.",
+        "I remove the row: if the receipts aren't in the diagram, they aren't in the system."
+      ],
+      "explicacion": "I look for a record that mentions receipts. Then I complete the drawing or remove the row. The row and the drawing do not match, and either one may be wrong. Adding the receipts because there “have to” be some is drawing an assumption. Removing the row without looking assumes that the drawing is complete."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A plant nursery's model has ten rows, all about customers who see other people's orders and orders that get lost. Among the controls it says: “Change all the passwords every month”. What do you ask whoever wrote it, and what would make that control stay?",
+      "respuesta_modelo": "I ask which row or leaf it changes, and how they would check it. It stays if there is a threat with that path, for example that someone who no longer works there keeps getting in with a password they know. In that case the row is missing, and it is best to change the password when the person leaves, without waiting for the month.",
+      "explicacion": "I ask which row or leaf it changes, and how they would check it. It stays if there is a threat with that path, for example that someone who no longer works there keeps getting in with a password they know. In that case the row is missing, and it is best to change the password when the person leaves, without waiting for the month. The most likely mistake is to accept it because it sounds good. A control that touches nothing in the model takes work and nobody knows what it helps against."
+    }
+  }
+}
