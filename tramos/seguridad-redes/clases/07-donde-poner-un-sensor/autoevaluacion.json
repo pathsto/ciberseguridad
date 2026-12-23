@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un observatorio de aves tiene un sensor en la interfaz de adentro de su router. Los guías se conectan desde su casa por un túnel que termina en ese router, y desde ahí llegan al servidor de fichas, en la red de adentro. ¿Qué ve el sensor de una consulta de un guía?",
+      "tipo": "opcion",
+      "opciones": [
+        "Paquetes cifrados entre dos puntas, sin el servidor",
+        "La consulta ya fuera del túnel, dirigida al servidor",
+        "Nada: lo que llega por un túnel no pasa por ahí"
+      ],
+      "correcta": 1,
+      "explicacion": "El túnel termina en el router: a partir de ahí el paquete sigue sin esa capa, y por la interfaz de adentro se leen las direcciones de la consulta. La primera es lo que se vería en el cable de afuera. La tercera confunde «cifrado» con «por otro camino»: para llegar al servidor tiene que pasar por ahí. Si la consulta usa además TLS, el contenido sigue cifrado, pero las direcciones y los puertos se leen."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un teatro de sombras tiene cuatro preguntas. El lugar A contesta la 1, la 2 y la 3. El B, la 1 y la 4. El C, la 2, la 3 y la 4. Se pueden pagar dos sensores. ¿Qué pares contestan las cuatro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo A y C",
+        "A y B, y también A y C",
+        "A y B, A y C, y B y C"
+      ],
+      "correcta": 2,
+      "explicacion": "Los tres. A y B: 1, 2, 3 y 4. A y C: también. B y C: la 1 y la 4 por B, la 2 y la 3 por C. La primera elige los dos que más contestan por separado y no prueba los otros. Cuando hay empate, decide otra cosa: qué par tiene más preguntas vistas por los dos, para notar una pérdida, o cuál cuesta menos mantener."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. El registro del portón de un astillero dice `2026-11-20T22:15:00-03:00` y su reloj está bien. El sensor del router, también en hora, anotó algo a las `2026-11-21T01:10:00Z`. ¿Qué pasó primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo del portón, casi tres horas antes",
+        "Lo del portón, porque es del día anterior",
+        "Lo del sensor, cinco minutos antes"
+      ],
+      "correcta": 2,
+      "explicacion": "El portón, en UTC, es de las 01:15 del 21: tres horas más. Lo del sensor es de las 01:10, cinco minutos antes. La primera compara las horas escritas, como si las dos estuvieran en la misma zona. La segunda compara las fechas, que también cambian al pasar a UTC. Se convierte todo y recién después se ordena."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una fábrica de velas quiere poder contestar, hasta seis meses después, qué equipo le habló a una dirección de internet. ¿Qué renglón elegís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Flujos, antes del NAT, 180 días, lee quien atiende incidentes",
+        "Cabeceras, después del NAT, 180 días, lee quien atiende incidentes",
+        "Contenido, antes del NAT, 7 días, lee quien atiende incidentes"
+      ],
+      "correcta": 0,
+      "explicacion": "El dato es la dirección del equipo, y se lee antes del NAT. La segunda guarda más detalle en un lugar donde esa dirección ya se cambió: ningún registro la recupera. La tercera está bien ubicada, pero a los ocho días ya no puede contestar, y mientras tanto junta contenido que nadie pidió."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un sensor recibe la copia de un puerto espejo de un switch con mucha carga. Su contador de paquetes perdidos marca 0. ¿Qué dice ese 0?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que por el switch no pasó nada que el sensor no tenga",
+        "Que el sensor no informó pérdidas de lo que le llegó",
+        "Que el switch tenía capacidad de sobra para copiar todo"
+      ],
+      "correcta": 1,
+      "explicacion": "El contador es del sensor, y habla de lo que llegó hasta él. Si el switch no copió todo, el sensor no tiene cómo saberlo. La primera y la tercera le hacen contar algo que pasó en otro aparato. Para acercarse a eso se miran los contadores del switch y si en la captura hay confirmaciones de datos que no se ven."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una escuela de títeres, `agente`, la computadora de un agente de IA, y `caja` están en la misma subred. El único sensor está en el cable de afuera del router, que hace NAT, y su contador marca 0. `caja` anota, en hora local sin zona, «04:20 ingreso desde agente». La escuela está tres horas detrás de UTC. Un asistente resume: «A las 04:20 UTC el sensor no vio nada, así que `agente` no entró en `caja`. Para que no vuelva a pasar, guardemos el contenido completo en ese sensor». Decí qué errores hay, qué se sostiene, qué cambiarías y qué dato haría que cambies de idea.",
+      "respuesta_modelo": "La hora está mal: las 04:20 locales son las 07:20 UTC, si el reloj de `caja` está bien, que falta comprobar. Aunque se mire a las 07:20, el sensor no puede ver ese ingreso: los dos equipos comparten subred y el tráfico no pasa por el router. Que no lo haya visto no dice nada. Lo que hay es un registro de `caja` que sí dice que hubo un ingreso. Se sostiene que el contador marca 0, y solo de lo que llegó al sensor. Guardar contenido ahí no cambia el lugar. Pondría un puerto espejo en el switch o guardaría el registro de ingresos de `caja` y de `agente`, con hora por NTP y en UTC, seis meses, leído por quien atiende incidentes. Cambiaría de idea si en el registro de `agente` no hubiera ninguna conexión a esa hora, ya corregida.",
+      "explicacion": "El caso junta tres cosas: la zona, el lugar y qué guardar. La hora es el error más visible, y corregirla sola no alcanza: a las 07:20 el sensor también está vacío, y alguien podría darse por satisfecho. La pregunta que ordena todo es si ese tráfico pasa por ahí. Otra persona puede elegir otra medida; tiene que ser una que vea lo que va de un equipo al otro."
+    }
+  ]
+}

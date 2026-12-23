@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un circo tiene cinco preguntas. Desde la `boleteria` se contestan la 1, la 2 y la 3. Desde la `carpa`, la 2 y la 3. Desde el `camion`, la 4. La 5, desde ninguno. Hay lugar para dos sensores. ¿Qué anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "`boleteria` y `carpa`; la 4 y la 5 quedan sin contestar",
+        "`boleteria` y `camion`; la 5 queda sin contestar",
+        "`carpa` y `camion`; la 1 y la 5 quedan sin contestar"
+      ],
+      "correcta": 1,
+      "explicacion": "`boleteria` y `camion` contestan cuatro. El primer par junta los dos que más contestan por separado, y `carpa` no suma nada: se queda en tres. El tercero también llega a tres. Anotar la 5 es parte de la respuesta: si no, dentro de unos meses alguien va a creer que se está mirando."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Una pregunta dice: «¿Qué equipos hablaron con el servidor de turnos en los últimos seis meses?». ¿Qué registro alcanza?",
+      "tipo": "opcion",
+      "opciones": [
+        "Flujos",
+        "Cabeceras",
+        "Contenido"
+      ],
+      "correcta": 0,
+      "explicacion": "Flujos: tienen las direcciones y las horas, que es todo lo que pide. Las cabeceras también lo tienen, y ocupan mucho más durante seis meses para sumar flags que nadie preguntó. El contenido agrega, además, lo que las personas escribieron. Si la pregunta fuera «¿a quién rechazó?», harían falta los flags."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un hotel, alguien propone: «Guardemos una semana de contenido en el router, por si acaso. Lo puede ver todo el personal de sistemas». Escribí qué falta en esa propuesta y cómo la cambiarías.",
+      "respuesta_modelo": "Falta el para qué: «por si acaso» no es una pregunta. Escribiría primero qué queremos contestar, por ejemplo qué equipo le habló a una dirección, y guardaría flujos del lado de adentro durante seis meses, leídos solo por quien atiende incidentes. El contenido de los huéspedes no lo necesita ninguna pregunta, y en buena parte va cifrado.",
+      "explicacion": "Los cuatro datos son qué y dónde, cuánto tiempo, para qué y quién lee. Tu plan puede tener otra pregunta y otro plazo. Fijate que el plazo salga de cuánto se puede tardar en preguntar, y que el registro sea el más chico que contesta."
+    }
+  ]
+}
