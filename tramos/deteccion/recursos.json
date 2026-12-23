@@ -67,6 +67,39 @@
       "revisado": null
     },
     {
+      "id": "ecs-base",
+      "titulo": "Elastic Common Schema: «Base fields»",
+      "autor": "Elastic",
+      "url": "https://www.elastic.co/docs/reference/ecs/ecs-base",
+      "licencia": "Apache-2.0",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: @timestamp. Dice que es la hora en que se originó el evento y qué se pone cuando la fuente no la trae. La licencia es la del repositorio elastic/ecs.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ecs-resultado",
+      "titulo": "Elastic Common Schema: «ECS categorization field: event.outcome»",
+      "autor": "Elastic",
+      "url": "https://www.elastic.co/docs/reference/ecs/ecs-allowed-values-event-outcome",
+      "licencia": "Apache-2.0",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: la página completa. Define failure, success y unknown, y pide no completar el campo cuando un resultado no tiene sentido. La licencia es la del repositorio elastic/ecs.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-csv-es",
+      "titulo": "csv: lectura y escritura de archivos CSV",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/csv.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 2. Leído: reader(), Dialect.quotechar y Dialect.strict. Explica cómo se lee un campo que tiene una coma adentro y cómo descubrir una línea mal formada. Una parte de la página sigue en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "tiempo-rfc",
       "titulo": "RFC 3339: Date and Time on the Internet: Timestamps",
       "autor": "Graham Klyne y Chris Newman",

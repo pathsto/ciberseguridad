@@ -1,5 +1,5 @@
 {
-  "original": "ffb26416dc3a",
+  "original": "c12e514acfb3",
   "recursos": {
     "ncsc-registros": {
       "titulo": "Introduction to logging for security purposes",
@@ -24,6 +24,18 @@
     "ecs-evento": {
       "titulo": "Elastic Common Schema: “Event fields”",
       "por_que": "Class 2. Read: event.created, event.ingested, event.original and event.outcome. It tells the time of the event from the time it arrived and keeps the original line. The licence is that of the elastic/ecs repository. Nothing from Elastic needs to be installed."
+    },
+    "ecs-base": {
+      "titulo": "Elastic Common Schema: “Base fields”",
+      "por_que": "Class 2. Read: @timestamp. It says this is the time the event originated and what goes there when the source does not give one. The licence is that of the elastic/ecs repository."
+    },
+    "ecs-resultado": {
+      "titulo": "Elastic Common Schema: “ECS categorization field: event.outcome”",
+      "por_que": "Class 2. Read: the whole page. It defines failure, success and unknown, and asks for the field to be left empty when an outcome makes no sense. The licence is that of the elastic/ecs repository."
+    },
+    "python-csv-es": {
+      "titulo": "csv: CSV file reading and writing (Spanish edition)",
+      "por_que": "Class 2. Read: reader(), Dialect.quotechar and Dialect.strict. It explains how to read a field with a comma inside and how to detect a badly formed line. This is the Spanish edition, part of which is still in English. Link only."
     },
     "tiempo-rfc": {
       "titulo": "RFC 3339: Date and Time on the Internet: Timestamps",

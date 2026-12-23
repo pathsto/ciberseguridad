@@ -1,0 +1,75 @@
+{
+  "original": "03c65bbb5cb5",
+  "titulo": "Turning different logs into one shape without losing the original",
+  "objetivos": [
+    "Work out by hand how lines in three formats fit the same columns, with the time in UTC and NULL for what the line doesn’t say.",
+    "Decide whether a line goes in as an event, with an unknown result, or goes to the rejected ones with its reason.",
+    "Complete a Python reader that rejects a line cut short without stopping the load or hiding an error of your own.",
+    "Check a load with three counts and name an error that none of the three finds.",
+    "Explain in one sentence the difference between the time of the event and the time of arrival."
+  ],
+  "saber_antes": [
+    "Complete a short Python function with `if`, a loop and a dictionary, as in the Problem solving and programming stage. Exceptions are recalled here.",
+    "Read a short SQL query and know what a primary key is and what `NULL` does in a `WHERE`, as in the Data and databases stage.",
+    "Open a terminal, move between folders and run a program.",
+    "You don’t need to have done another class in this stage."
+  ],
+  "entender": [
+    "Why a normalized table is an interpretation, and what it takes to be able to review it.",
+    "What the difference is between a missing piece of data, one that isn’t understood and a line that can’t be read.",
+    "Why counts that add up don’t prove that the columns are right."
+  ],
+  "construir": {
+    "que": "A Python program that turns a text log, a CSV and a file with one JSON per line into a single SQLite table, with the rejected lines kept apart and a way back to each original line.",
+    "comprobar": "The lines in each file have to be the events plus the rejected ones, and a second load must not add anything. The case that exposes a badly made reader is a result nobody foresaw: if it ends up as a success, it’s wrong even if the counts add up."
+  },
+  "bibliografia": {
+    "ecs-evento": {
+      "para_que": "In English. `event.created`, `event.ingested`, `event.original` and `event.outcome`: it’s the reading for part 1 of the practice."
+    },
+    "ecs-base": {
+      "para_que": "In English. `@timestamp`: which time it holds and what goes there when the source doesn’t bring one."
+    },
+    "ecs-resultado": {
+      "para_que": "In English. The three values of the result, and when none of them applies."
+    },
+    "nist-registros": {
+      "para_que": "In English, §§2.3.1 and 3.2. Why each log names the same thing differently and what normalizing is. It’s from 2006: the idea is useful, the tools aren’t."
+    },
+    "owasp-registros": {
+      "para_que": "In English. “Event attributes”: when, where, who and what. The list of what an event has to say comes from there."
+    },
+    "tiempo-rfc": {
+      "para_que": "In English, §§4.4 and 5.1. Why a local time with no zone isn’t enough and when times sort as text."
+    },
+    "python-csv-es": {
+      "para_que": "In Spanish, with parts in English; the page’s language menu has the English edition. How a field between quotation marks is read and what `strict` does."
+    },
+    "python-datetime-es": {
+      "para_que": "In Spanish, with parts in English; the page’s language menu has the English edition. What the difference is, for Python, between a time with a zone and one without: it’s what `a_utc` decides on."
+    },
+    "otel-herramientas": {
+      "para_que": "In English. What an agent can record when it uses a tool, with the names of another public schema. It’s in development and may change."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Two lines and a question (10 min)",
+      "texto": "Fictional case. The Biblioteca Rodante Amancay, a mobile library, gathers the logs of three systems in one folder. One line says `2026-11-10 08:05:40 ingreso irene.paz rechazado` (sign-in, rejected). Another, from another system, says `2026-11-10T11:05:12Z ingreso rocio.vera vencido` (sign-in, expired). You want to search all three logs with a single query. First: which of the two happened earlier? What do you need to know to answer? Second: in the table, the result can be “success” or “failure”. What would you record for `vencido`? Third: in the first log there are two lines that are exactly the same. Would you delete one? Answer without looking anything up and explain why. Also write down what piece of data would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": { "titulo": "What you already bring (5 min)" },
+    "lectura": { "titulo": "Three lines, the same columns (8 min)" },
+    "chequeo-1": { "titulo": "What the line says and what you know (5 min)" },
+    "lectura-2": { "titulo": "What you don’t guess (9 min)" },
+    "chequeo-2": { "titulo": "A time and a result (5 min)" },
+    "lectura-3": { "titulo": "Nothing gets lost and nothing goes in twice (9 min)" },
+    "chequeo-3": { "titulo": "What the counts prove (5 min)" },
+    "practica": { "titulo": "Three logs, one table (175 min)" },
+    "error": {
+      "titulo": "The notes from whoever loaded the table (18 min)",
+      "pista": "For each note, ask yourself exactly what the test or the rule it names looks at. Then look for a case where it would come out the same and the conclusion would be false."
+    },
+    "final": { "titulo": "New cases (25 min)" },
+    "entrega": { "titulo": "Your decision, reviewed (18 min)" }
+  }
+}

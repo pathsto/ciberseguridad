@@ -1,0 +1,21 @@
+{
+  "ingresos.log": {
+    "fuente": "ingresos",
+    "formato": "texto",
+    "zona": "-0300",
+    "resultados": { "aceptado": "éxito", "rechazado": "fallo" }
+  },
+  "catalogo.csv": {
+    "fuente": "catalogo",
+    "formato": "csv",
+    "zona": null,
+    "columnas": ["llegada", "hora", "equipo", "usuario", "operacion", "registro", "resultado", "direccion"],
+    "resultados": { "ok": "éxito", "error": "fallo" }
+  },
+  "agente.jsonl": {
+    "fuente": "agente",
+    "formato": "json",
+    "zona": null,
+    "resultados": { "hecho": "éxito", "denegado": "fallo" }
+  }
+}
