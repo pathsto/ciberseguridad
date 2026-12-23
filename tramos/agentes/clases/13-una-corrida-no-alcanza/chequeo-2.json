@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Volvé al sorteo de la lectura: B, D, D, A, con diferencias de +1 en B, −1 en D y 0 en A. ¿Qué se anota?",
+      "tipo": "opcion",
+      "opciones": [
+        "Suma 0: empatan",
+        "Suma −1: la nueva pierde",
+        "Suma +3: la nueva gana, como en el total"
+      ],
+      "correcta": 1,
+      "explicacion": "Suma −1: 1 − 1 − 1 + 0. D salió dos veces y va dos veces. El 0 sale de contarla una sola vez. El +3 es la diferencia de los cuatro casos originales, y acá C no salió. Este sorteo entra en la cuenta de los que dejan a la nueva sin ventaja, junto con los empates."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Para comparar dos versiones de un agente con 15 casos, un programa sortea 15 casos para la versión vieja y otros 15, aparte, para la nueva. ¿Qué problema trae?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno: con dos sorteos hay el doble de información",
+        "Que con repetición algunos casos salen dos veces",
+        "Que mezcla la diferencia entre versiones con la diferencia entre casos"
+      ],
+      "correcta": 2,
+      "explicacion": "Mezcla dos cosas. Si a la nueva le tocan más casos fáciles, gana sin ser mejor. Con un solo sorteo para las dos, cada caso trae las corridas de ambas y esa ventaja se cancela. Que un caso salga dos veces no es un problema: es lo que hace que cada sorteo sea distinto. Y sortear más no agrega datos."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un equipo escribió antes de medir: «usamos la nueva si queda sin ventaja en 25 de 1000 sorteos o menos». Dio 31. Alguien propone subir el tope a 40, «que también es poco». ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejar el 25 y juntar más corridas",
+        "Subirlo a 40 y anotar el motivo",
+        "Repetir los sorteos con otra semilla hasta que dé 25"
+      ],
+      "correcta": 0,
+      "explicacion": "Dejar el 25. 40 podría haber sido un tope razonable si se elegía antes. Elegido ahora, lo eligió el resultado. Anotar el motivo es más honesto, y el problema sigue: si hubiera dado 45, un tope de 50 también habría parecido poco. Buscar una semilla que dé 25 es lo mismo, más escondido. Para la próxima medición se puede escribir otro tope."
+    }
+  ]
+}

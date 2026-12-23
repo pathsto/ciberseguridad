@@ -1,0 +1,82 @@
+{
+  "original": "f84a8ed9e0eb",
+  "titulo": "One run is not enough",
+  "objetivos": [
+    "Calculate the proportion of successes and in how many cases a version succeeded in all ten runs, and explain what each one shows.",
+    "Write a decision rule with its reason before seeing the results.",
+    "Resample cases with replacement and count in how many resamples the new version ties or loses.",
+    "Count forbidden actions separately and calculate what it means not to have seen any.",
+    "Decide between using the new one, staying with the previous one or collecting more runs, with the numbers that support it."
+  ],
+  "saber_antes": [
+    "Write a short Python function with `for`, `if` and `return`, and read a dictionary, as in Problem solving and programming.",
+    "Calculate a proportion, and know that a model can answer the same text differently, as in How AI models work. Resampling cases with replacement is covered there too; this class explains it again.",
+    "Open a terminal, move between folders and run a program. The first reading explains what a case, a run and a success are."
+  ],
+  "entender": [
+    "Why one run, or an average, can hide how an agent works.",
+    "How to tell how much an improvement depends on the cases that came up, and why the rule is written before looking.",
+    "Why what is forbidden is counted separately, and what not having seen it says and doesn't say."
+  ],
+  "construir": {
+    "que": "A Python program that compares two versions of an agent: it counts successes, resamples the cases, counts forbidden actions separately and applies a rule written beforehand. It runs on your computer with simulated runs, with no key and no internet.",
+    "comprobar": "Write your rule and your prediction before opening the results. Apply it to two measurements and then look at the probabilities they were simulated with. In one of them the new version succeeds more and there was no improvement at all: if you decide by the total, you get it wrong."
+  },
+  "bibliografia": {
+    "anthropic-evals": {
+      "para_que": "In English. “How to think about non-determinism in evaluations for agents” is the reading in the practice: two measures that go in opposite directions as attempts are added."
+    },
+    "nist-bootstrap": {
+      "para_que": "In English. Explains in one page how to resample the same data with replacement, and how many times it's usually done."
+    },
+    "no-determinismo": {
+      "para_que": "In English. The abstract is where it says that five models set up not to vary gave different results over ten runs."
+    },
+    "tau-bench": {
+      "para_que": "In English. §3 defines the measure that asks whether the agent succeeds every time, and not only on average."
+    },
+    "atajo-agent-evals": {
+      "para_que": "In Spanish and English. With a fictional shop, it compares versions with other calculations and goes on to how to use a model to mark."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It's fixed” (7 min)",
+      "texto": "Fictional case. A vet's uses an agent to book appointments. It failed on a difficult request: changing the appointments of two pets at once. Nadia changed its instructions, tried that request, it came out right and Nadia announced: “It's fixed”. Rubén tried it a while later, with the same text, and it failed. Did the change work? What would you test to decide whether the new instructions are used: which requests, how many times and compared with what? Which result would make you say yes? And what if in just one of those tests the agent deleted someone else's appointment? Answer without looking anything up. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A run is a sample (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What the number shows (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Did it improve, or did it get good cases? (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What is resampled (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What isn't averaged (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Apply the rule (6 min)"
+    },
+    "practica": {
+      "titulo": "Two changes and one rule (175 min)"
+    },
+    "error": {
+      "titulo": "The report for the person in charge (18 min)",
+      "pista": "For each statement, ask yourself what was counted and over how many runs. Then check whether the sentence says that or something more."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (17 min)"
+    }
+  }
+}
