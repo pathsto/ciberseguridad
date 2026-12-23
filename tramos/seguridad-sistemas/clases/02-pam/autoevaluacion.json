@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Los módulos son inventados. El de la 1 contestó que sí; el de la 2, que no; el de la 3, que sí.\n\n```text\n1  auth  requisite   pam_a.so\n2  auth  sufficient  pam_b.so\n3  auth  required    pam_c.so\n```\n\n¿Qué hace PAM y qué lo decidió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Acepta, y lo decidió el final de la lista",
+        "Rechaza, y lo decidió la 2",
+        "Acepta, y lo decidió la 1, porque es la que corta"
+      ],
+      "correcta": 0,
+      "explicacion": "Acepta al llegar al final: hubo reglas que dijeron que sí y ninguna anotó un rechazo. El no de la 2 se pasa por alto, porque es `sufficient`. El error más probable es la segunda opción. Sobre la tercera: `requisite` corta cuando falla, no cuando sale bien."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una biblioteca de semillas, `pamtester` contesta que la contraseña es correcta y después corta con un aviso: hay que cambiar la contraseña porque venció. La cuenta no tiene fecha de vencimiento. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correrle la fecha de vencimiento a la cuenta",
+        "Liberar la cuenta con `faillock --reset`",
+        "Que la persona elija una contraseña nueva"
+      ],
+      "correcta": 2,
+      "explicacion": "Que cambie la contraseña. Son dos fechas distintas: la de la cuenta dice hasta cuándo puede entrar esa persona, y la de la contraseña, hasta cuándo sirve esa contraseña. Las dos las mira la regla `account`. El error más probable es la primera opción, porque el aviso habla de vencer. Liberar no cambia nada: no hubo fallos."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una mapoteca, `pam_lista.so` es un módulo inventado que dice que sí cuando la cuenta está en una lista.\n\n```text\n1  auth     required    pam_lista.so\n2  auth     sufficient  pam_unix.so\n3  account  required    pam_unix.so\n```\n\nSe probó que entra alguien de la lista con su contraseña y que no entra quien falta en la lista. ¿Qué prueba muestra un problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alguien de la lista, con la cuenta vencida: va a entrar",
+        "Alguien de la lista, con una contraseña incorrecta: va a entrar",
+        "Alguien que no está en la lista, con una contraseña incorrecta: va a entrar"
+      ],
+      "correcta": 1,
+      "explicacion": "La contraseña incorrecta de alguien de la lista. La 1 dice que sí. El no de la 2 se pasa por alto. La lista termina con un sí y ningún rechazo: entra. El error más probable es creer que `pam_unix.so` frena por ser el que mira la contraseña: como `sufficient`, solo puede aceptar. La cuenta vencida la frena la 3. A quien no está en la lista ya lo rechazó la 1. Se arregla con `required` en la 2."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un servicio tiene las seis líneas de la práctica, con `deny=3` y `unlock_time=600`. Una cuenta falló a las 2:04, a las 2:09 y a las 2:12. Su dueña escribe la contraseña correcta a las 2:20 y otra vez a las 2:23. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entra las dos veces",
+        "No entra a las 2:20 y entra a las 2:23",
+        "No entra ninguna de las dos veces"
+      ],
+      "correcta": 1,
+      "explicacion": "No entra a las 2:20 y entra a las 2:23. Los diez minutos se cuentan desde el último fallo, el de las 2:12: se libera pasadas las 2:22. El error más probable es contar desde el primero, que daría las 2:14. El intento de las 2:20 no alarga la espera: con la cuenta bloqueada no se anotan más fallos."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un centro de esquí tiene un servidor Debian. Renata dejó de trabajar ahí y le bloquearon la contraseña con `usermod --lock`. Nada más. Al día siguiente entró con su clave de SSH. En ese servidor, SSH comprueba la clave por su cuenta y después le pregunta a PAM solo por `account`; el archivo del servicio `sshd` tiene ahí `account required pam_unix.so`. Además, aparece una copia de `/etc/shadow` de la semana pasada en una carpeta en la que entra cualquier cuenta, con permisos `-rw-r--r--`. Contestá: (a) qué regla se consultó cuando entró Renata y por qué dijo que sí; (b) qué cambio la deja afuera y con qué dos pruebas lo comprobarías; (c) si el bloqueo por tres fallos protege a las demás cuentas de quien haya leído la copia, y qué harías; (d) qué observación te haría cambiar de idea sobre (a).",
+      "respuesta_modelo": "(a) Se consultó la regla `account`. `pam_unix.so` mira ahí las fechas, y la cuenta no tenía vencimiento: dijo que sí. El bloqueo pone un signo delante del hash y solo afecta a `auth`, que no se consultó porque entró con una clave. (b) Poner una fecha de vencimiento que ya pasó, con `usermod --expiredate 1`, y retirar su clave. Pruebas: que Renata, con su clave, quede afuera, y que otra persona que sigue trabajando entre igual que antes. Cerraría también cualquier sesión suya que siga abierta. (c) No. Quien leyó la copia prueba contraseñas en su propia máquina, donde nadie cuenta los fallos. La sal y el método lento lo atrasan. Borraría la copia, buscaría cómo llegó ahí, haría cambiar las contraseñas de todas las cuentas y miraría quién pudo leerla. (d) Que la cuenta tuviera una fecha de vencimiento anterior a ese ingreso, o que el archivo de `sshd` no tuviera esa línea `account`.",
+      "explicacion": "La clave es preguntar qué se consultó, no qué se cambió. El error más probable en (a) es buscar una falla en el bloqueo de la contraseña: funcionó, y por ese camino no pasó nadie. En (c), el error es pensar que el contador vale en cualquier parte: vive en el servidor. La última `r` de los permisos deja leer a cualquier cuenta, como en la clase 9 de Arquitectura de computadoras. Vale otra respuesta en (b) si cierra todos los caminos y prueba también a alguien que tiene que seguir entrando."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En un museo del ferrocarril, alguien consiguió la contraseña de una empleada con una página falsa y entró al primer intento. La cuenta está vigente. ¿Qué control podría haberlo frenado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Bloquear la cuenta después de tres fallos",
+        "Guardar los hashes con un método más lento",
+        "Pedir además algo que muestre que tiene cierto dispositivo"
+      ],
+      "correcta": 2,
+      "explicacion": "Un segundo factor, como en la clase 5 de Introducción a la seguridad. Quien tiene la contraseña correcta no falla, así que no hay nada que contar, y no necesita adivinar a partir del hash. El error más probable es el primero: el bloqueo frena a quien prueba, no a quien ya sabe. «Podría» importa: también hay páginas falsas que piden el segundo factor."
+    }
+  ]
+}

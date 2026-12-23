@@ -1,0 +1,55 @@
+{
+  "original": "3a096594560e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a shipyard, the DHCP leases are in local time, `-03:00`. `10.3.0.25` belonged to `soldadura` from 07:00 to 11:00, and to `planos` from 11:10 to 19:00. The query log, in UTC, has a question from `10.3.0.25` at 13:30:00. Which host do you check first?",
+      "opciones": [
+        "`planos`, which had the address at 13:30",
+        "`soldadura`, which had the address at 10:30",
+        "Both, because there’s no way to know which it was"
+      ],
+      "explicacion": "`soldadura`: 13:30 UTC is 10:30 local, inside its lease. The first option compares numbers from different zones, and the result looks perfect because it also falls inside a lease: nothing warns you that it’s wrong. Checking both wastes time when the data to decide is at hand. When a match comes out just right, it’s worth rereading which zone each file is in."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Two hosts use the same service for a day. The first has 1 query for that name, with TTL 86400, and 12 connections. The second has 12 queries, with TTL 60, and 12 connections. What can be said?",
+      "opciones": [
+        "That both connected the same number of times",
+        "That the second used that service twelve times more",
+        "That the first connected eleven times over encrypted DNS"
+      ],
+      "explicacion": "Twelve connections each. The TTL explains the difference in the queries: 86400 seconds is one day, and one stored answer is enough for all of it. The second option counts questions as if they were uses. The third makes up a cause for connections that already have an explanation. How many times something was used is looked up in the flows, and not even there can you see what was done."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A host that restores maps can’t go out to the internet: the router drops everything it sends outside. It can ask the network’s own resolver, which looks up names on the internet for everyone. In one hour it asked for 500 different names of 60 characters, all under `nube-mapas.example`. What’s most reasonable?",
+      "opciones": [
+        "Close the case: with no way out to the internet, it couldn’t send data outside",
+        "Consider it proven that maps were stolen: the shape is that of a leak",
+        "Find out which program is asking: the names may have carried data"
+      ],
+      "explicacion": "The resolver does go out, and it passes each new name to the server for `nube-mapas.example`. Something may have left that way, so the case isn’t closed. It isn’t proven either: a backup program or an antivirus can give the same shape. The first option looks at the host’s path and forgets the path of its questions. The second turns a shape into a cause. The program and the domain’s owner are the data that separate them."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A school has two sites. The resolver is at the main site. The other site’s router does NAT: it replaces the address of all its hosts with its own, `10.40.0.2`. The log shows 80 queries from `10.40.0.2` for a dangerous name. Which log do you ask for to know which host it was?",
+      "opciones": [
+        "The main site’s DHCP leases, at those times",
+        "The translations made by the other site’s router, at those times",
+        "The answers the resolver gave to those 80 queries"
+      ],
+      "explicacion": "The router’s translations, which say which inside address was behind each port at each moment. Each query’s port leads you to that address, and with it you go to the leases **of that site**. It’s what you saw in class 14 of Data networks: behind `10.40.0.2` there may be one host or a hundred. The main site’s leases don’t know them. The answers say what was answered, not to whom. If the router didn’t keep the translations, there’ll be no way to know."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A host asks for `turnos.example` and receives `192.0.2.30` and `192.0.2.31`. Afterwards there’s a flow from that host towards `192.0.2.31`, of 3 packets, and none back. The sensor sees both directions. What do you write?",
+      "opciones": [
+        "It asked and didn’t try to connect: there’s nothing towards `192.0.2.30`",
+        "It connected to `turnos.example`: there’s a flow later than the query",
+        "It asked and tried to connect, and the sensor saw no reply"
+      ],
+      "explicacion": "The flow goes to one of the two addresses received, so there was an attempt, and there’s no way back. The first option looks only for the first address in the answer. The second takes outbound packets for a conversation. They’re three different steps: asking, trying and receiving a reply. Each one needs its own record."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A puppet factory is three hours behind UTC. An agent reads the logs and writes: “Marta went to `subasta-falsa.example` at 15:05. It’s proven by the query from `10.8.0.19`, which today is her laptop’s. Besides, her host is the only one that asked for that name, so the others aren’t at risk.” The query is from 15:05 **UTC**. The leases, in local time, say that `10.8.0.19` belonged to `taller` from 08:00 to 12:20 and to `notebook-marta` from 13:00 on. You weren’t given the flows. Correct the text: what holds, what’s wrong, what’s missing and how you’d write it.",
+      "respuesta_modelo": "What holds is that at 15:05 UTC there was a question for that name from 10.8.0.19. The host is wrong: 15:05 UTC is 12:05 local, and at that time the address belonged to `taller`. No log shows “Marta”. “Went to” isn’t known: the flows are missing, towards the address received and after the query. That it’s the only one that asked is true for this resolver; another host may have used a stored answer, or encrypted DNS with another server. Text: “At 12:05, local time, `taller` asked for `subasta-falsa.example`. We don’t know yet whether it connected or who was using it. We’re asking for that host’s flows from that time on, and the whole network’s towards the address received.”",
+      "explicacion": "The text chains four jumps: from a time to another zone, from an address to whoever has it today, from a host to a person and from a question to a visit. It ends with a fifth, taking one log for the whole network. Each jump is corrected with a different piece of data. Your version may be different: check that it names `taller`, that it names no person and that it says what’s missing. If you asked for the whole network’s flows towards that address, even better: the ones that didn’t ask here would show up there."
+    }
+  }
+}
