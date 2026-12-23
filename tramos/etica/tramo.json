@@ -1,0 +1,136 @@
+{
+  "id": "etica",
+  "titulo": "Ética, sociedad y trabajo",
+  "version": "0.1.0",
+  "saber_antes": [
+    "Encontrar las premisas y la conclusión de un argumento y decidir si lo justifican, como en las clases 2 y 3 de Pensamiento crítico y argumentación.",
+    "Separar en un caso lo que está probado de lo que se supone y decir qué falta averiguar, como en ese mismo tramo.",
+    "Sumar, dividir y calcular un porcentaje a mano o en una planilla. No hace falta programar.",
+    "Ayuda, pero no hace falta: haber comparado un pedido con el permiso escrito, como en la clase 4 de Introducción a la seguridad y modelado de amenazas."
+  ],
+  "entender": [
+    "A quién afecta una decisión sobre un sistema, quién gana, quién carga con el costo y a quién no se le preguntó.",
+    "Por qué dos personas razonables pueden decidir distinto con los mismos hechos, y qué parte del desacuerdo se resuelve averiguando algo.",
+    "Cuándo un permiso, un consentimiento o una revisión humana valen de verdad y cuándo son solo una firma.",
+    "Quién responde cuando actúa un agente, y cuándo corresponde preguntar, objetar o negarse."
+  ],
+  "construir": {
+    "que": "Un expediente de decisión de hasta cuatro páginas sobre un agente que una organización ficticia quiere poner a trabajar: a quién afecta, qué opciones hay, qué se decide, contra qué razones, con qué límites, quién responde y qué haría cambiar la decisión.",
+    "comprobar": "Antes de cerrarlo, escribí tres hechos que te harían cambiar algo del expediente. Cambiá uno y volvé a leer: tiene que cambiar por lo menos una fila, un límite o la decisión, y podés señalar cuál. Si nada cambia con ninguno de los tres, tus razones no dependían de los hechos. Después cotejá cada permiso con el dueño del sistema que figura en el caso: uno firmado por quien no podía darlo se ve completo y no autoriza nada."
+  },
+  "objetivo": "Decidir sobre sistemas que afectan a otras personas, con razones, límites y responsables que alguien más pueda examinar, y saber cuándo pedir permiso, avisar o negarse.",
+  "contenidos": [
+    "Personas afectadas, daños y beneficios",
+    "Resultados, derechos y reparto: razones que chocan",
+    "Consentimiento",
+    "Privacidad y uso mínimo de datos",
+    "Sesgo y errores por grupo",
+    "Vigilancia y proporcionalidad",
+    "Trabajo y automatización",
+    "Supervisión humana, explicación y reclamo",
+    "Responsabilidad cuando actúa un agente",
+    "Autorización, divulgación de fallas y negativa"
+  ],
+  "horas": 60,
+  "proyecto": "El expediente de una decisión, de hasta cuatro páginas, sobre un agente que una organización ficticia quiere poner a trabajar. Elegí uno: suspende las cuentas que parecen robadas, revisa mensajes para encontrar fugas de datos u ordena pedidos de ayuda. Inventá los hechos en una ficha aparte, marcada como ficticia, y no uses datos de personas reales. Incluí: a quién afecta, también a quien no lo usa; al menos dos opciones, una de ellas no usar el agente, con lo que gana y pierde cada grupo; qué datos usa, con qué permiso y cuáles no hacen falta; los errores por grupo con números inventados; qué puede hacer solo, qué espera a una persona y con cuánto tiempo; quién autoriza cada parte; cómo reclama alguien afectado; quién repara y quién rinde cuentas si algo sale mal; la mejor razón en contra y tu respuesta; qué no sabés, y qué hechos te harían cambiar o frenar. La decisión es tuya: no hay una conclusión esperada. Publicalo en un repositorio con un informe de verificación. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo validás vos. Con tu agente: abrí un chat nuevo, pegá este texto, la ficha y tu expediente, y pedile: «No me digas si estás de acuerdo con la decisión. Por cada punto que tiene que incluir, decime logrado o todavía no y citá la frase que lo muestra. Nombrá a alguien afectado, un hecho o una razón en contra que falte considerar y mostrá con qué línea de la ficha se relaciona; si no encontrás nada, decilo. Dame pistas, no lo escribas por mí». Buscá cada cita en tu texto. Para ver si juzga tus razones o tu opinión, dale también una versión con la decisión contraria, igual de bien fundada: tiene que pedirles lo mismo a las dos. Sin agente, marcá esta lista solo si podés señalar la frase: cada grupo afectado tiene su fila; cada hecho sale de la ficha o dice que es un supuesto; los números cierran; cada permiso lo da quien puede darlo; quien aprueba tiene información, tiempo y poder para decir que no; el reclamo llega a alguien que puede cambiar la decisión; la razón en contra es la mejor que encontraste; está escrito qué haría cambiar la decisión.",
+  "evaluacion_sin_ia": "Unos 90 minutos sin ayuda, con papel y calculadora. Antes de empezar, elegí un caso que no hayas trabajado: una noticia sobre un sistema que decide o recomienda algo sobre personas. Leela una vez para separar lo que dice de lo que supone. Después escribí en dos páginas a quién afecta, dos opciones, tu decisión con sus razones, la mejor razón en contra, un límite, quién responde y qué la haría cambiar. Luego tirá un dado, y otra vez si el dato ya era así en tu caso, y corregí tu respuesta con el que salga: 1) quienes están afectados no podían decir que no; 2) el sistema se equivoca el doble con un grupo; 3) quien dio el permiso no era dueño del sistema; 4) el daño no se puede deshacer; 5) quien aprueba tiene diez segundos por caso; 6) alguien avisó de una falla y nadie contestó. Por último, en voz alta o por escrito, explicá una decisión en la que te negarías a seguir y contestá preguntas de dos tramos anteriores. Te corregís vos: para cada razón señalá el hecho que la apoya, para el dato del dado mostrá qué cambió y qué no, y si no cambió nada, explicá por qué. Cuenta como logrado si están todas las partes y cada una se puede examinar, aunque otra persona decida lo contrario.",
+  "clases": [
+    {
+      "numero": 1,
+      "titulo": "A quién afecta un sistema, aunque no lo use",
+      "practica": "Qué se aprende: encontrar a las personas a las que un sistema les cambia algo, también las que no lo usan ni lo eligieron. Leer en inglés el §C.1 del Informe Menlo y la definición de «Affected individuals/communities» en el apéndice A del AI RMF del NIST. Con la ficha de un caso ficticio, un agente que suspende las cuentas que parecen robadas en una mutual, anotar para cada persona o grupo qué le cambia, si pudo opinar, a quién puede reclamarle y qué línea de la ficha lo muestra. Lo que no está en la ficha se marca «lo supongo». Después usar una segunda ficha con un solo dato distinto: varias familias comparten una cuenta. Predecir qué filas cambian, corregir solo esas y comparar. Decidir por escrito dos casos de borde, quien ataca y quien todavía no es socio, y dar la razón de cada uno. Resultado: la tabla antes y después. Se comprueba fila por fila: cada una cita una línea o está marcada como supuesto, y dice algo concreto que cambia. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 2,
+      "titulo": "Daños y beneficios: quién gana y quién carga con el costo",
+      "practica": "Qué se aprende: comparar opciones sin que un promedio esconda a quien sale perdiendo. Leer en inglés los §§C.3 y C.4 del Informe Menlo. Un municipio ficticio quiere que un agente ordene los pedidos de ayuda. Comparar tres opciones, una de ellas no usar el agente, en una tabla con una fila por grupo: qué gana, qué pierde, cuántas personas son, qué tan grave es, qué tan probable según la ficha y si se puede deshacer. Donde falta un dato, escribir «no se sabe» y cómo se averiguaría, sin inventar un número. Buscar la opción con menos espera promedio y la que deja mejor al grupo peor parado: en este caso no son la misma. Elegir una y decir a quién perjudica. Después cambiar un dato, que cierto error ya no se puede deshacer, y decidir si la elección se sostiene. Resultado: la tabla, la elección y el dato que la haría cambiar. Las cuentas se comprueban con las cifras de la ficha; la elección admite más de una respuesta. Usa la idea de persona afectada de la clase 1 y la recuerda en una frase."
+    },
+    {
+      "numero": 3,
+      "titulo": "Cuando dos buenas razones chocan",
+      "practica": "Qué se aprende: reconocer en qué se apoya una razón (el resultado, un deber o un derecho, el reparto) y sostener una decisión frente a la mejor razón en contra. Encontrar premisas viene de Pensamiento crítico; acá se mira qué valor pesa en cada una. Leer en inglés «Utilitarianism» y «Kantian Deontology», con sus objeciones, en Introduction to Philosophy: Ethics. Caso ficticio: en un foro aparece una lista con contraseñas de socios de una cooperativa. Abrirla permitiría avisarles y también es leer datos robados. Se trabaja en papel, sin buscar ni abrir ninguna lista real. Separar ocho razones ya escritas en hechos que se pueden averiguar y valores, y decir en qué se apoya cada valor. Escribir la mejor versión de dos posturas opuestas, con el mismo cuidado y sin caricatura. Recién ahí decidir, en diez líneas: la decisión, sus razones, qué se pierde y qué dato la cambiaría. Resultado: las dos posturas y la decisión. Para comprobarla, tapar la conclusión: si las razones servirían igual para la contraria, falta la que decide. Se apoya en las clases 1 y 2."
+    },
+    {
+      "numero": 4,
+      "titulo": "Consentir: saber qué se acepta y poder decir que no",
+      "practica": "Qué se aprende: decidir si un «acepto» expresa una elección y qué hacer cuando no alcanza. Leer los artículos 5 a 7 de la Ley 25.326 de Argentina, el considerando 43 del Reglamento General de Protección de Datos europeo y, en inglés, el §C.2.1 del Informe Menlo. Revisar seis pedidos ficticios: uno claro y separado; uno con todo en una sola casilla; uno de una empresa a su personal; uno que usa datos viejos para un fin nuevo; uno donde una persona acepta por todo un grupo, y uno que pide permiso para algo que una ley obliga a hacer. Para cada uno contestar qué se informó, si se entiende, qué le pasa a quien dice que no y para qué fin vale. Reescribir dos. Separar lo que pide cada norma de lo que parece correcto: no coinciden en todos los casos. Comparar dos posturas: preguntar cada vez respeta más a la persona, o la cansa hasta que acepta sin leer. Resultado: la tabla con la frase del pedido que decidió cada caso. Se comprueba sacando esa frase: si la decisión no cambia, la razón era otra. No es asesoramiento legal. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 5,
+      "titulo": "El mismo dato en otro lugar: privacidad",
+      "practica": "Qué se aprende: juzgar si un dato circula donde corresponde y pedir menos datos sin perder lo que hacía falta. Leer en inglés «Parameters» en el artículo «Contextual integrity» de Wikipedia, el artículo 4 de la Ley 25.326 y la sección III de la nota de la AEPD sobre k-anonimidad. Primera parte: describir seis usos de datos de una clínica ficticia con cinco piezas (de quién es el dato, quién lo manda, quién lo recibe, qué dato es y con qué condición) y cambiar una por vez hasta que deje de parecer aceptable. Segunda parte: una planilla inventada de 24 filas, sin nombres, con año de nacimiento, barrio, turno y diagnóstico. Contar a mano cuántas combinaciones de los tres primeros aparecen una sola vez; agrupar años o sacar una columna hasta que cada una se repita al menos tres veces, y anotar qué pregunta ya no se puede contestar. Encontrar un grupo donde todas las filas tienen el mismo diagnóstico y explicar por qué ahí la repetición no protege. Resultado: los usos con la pieza que decidió y la planilla antes y después, que se comprueba volviendo a contar. No se intenta reconocer a nadie real. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 6,
+      "titulo": "Trato desigual: contar los errores por grupo",
+      "practica": "Qué se aprende: medir si un sistema se equivoca más con un grupo que con otro y decidir qué error importa más, antes de hablar de intenciones. Un detector ficticio de cuentas robadas revisó 200 cuentas, 100 de cada grupo. Armar a mano la tabla de aciertos y errores de cada uno y calcular tres proporciones: de las cuentas marcadas, cuántas eran robadas; de las robadas, cuántas se marcaron, y de las que estaban bien, cuántas se marcaron por error. Las dos primeras dan igual en los dos grupos y la tercera no. Probar una segunda regla, que iguala la tercera y desarma la primera. Decidir cuál conviene igualar según quién pierde el acceso y quién paga cada error, y nombrar una causa posible que no sea una intención. Contrastar con un caso real, COMPAS: leer en inglés las tablas de ProPublica y la §1 del trabajo de Kleinberg y otros, que muestra por qué las dos partes podían tener cuentas correctas. Resultado: las tablas, la elección y qué grupo sale perjudicado. Las cuentas se comprueban con los totales; explica las proporciones que usa. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 7,
+      "titulo": "Vigilar para proteger: cuánto es demasiado",
+      "practica": "Qué se aprende: decidir si una medida que mira a las personas está justificada y achicarla sin perder su propósito. Leer en inglés el párrafo 121 de la sentencia Bărbulescu contra Rumania y los §§5.3 y 6.4 del dictamen 2/2017 del Grupo del Artículo 29, sobre datos en el trabajo. Una cooperativa ficticia de 30 personas perdió datos y evalúa cinco medidas: guardar qué dominios se consultan, descifrar y guardar todo el tráfico, avisar cuando sale un archivo grande, leer los mensajes y poner un agente que revise los chats. Para cada una anotar qué busca, qué dato mínimo necesita, si hay algo menos invasivo, quién mira, cuánto se guarda, cómo se avisa y dónde se reclama. Rediseñar una. Después llega un dato nuevo: la fuga salió de una contraseña compartida. Decidir qué medidas se quedaron sin motivo. Escribir la mejor razón de quien cuida la red y la de quien trabaja ahí. Resultado: la tabla y la medida rediseñada; se comprueba que cada dato que guarda sirve a un propósito escrito. Las normas europeas se usan como criterio: no dicen qué rige en otro país. Usa la idea de minimizar datos de la clase 5 y la recuerda."
+    },
+    {
+      "numero": 8,
+      "titulo": "Qué cambia en un trabajo cuando entra un agente",
+      "practica": "Qué se aprende: separar qué tareas puede hacer un agente de qué se decide hacer con ese tiempo, y no pasar de «esta tarea se puede automatizar» a «este puesto desaparece». Leer en inglés el resumen y la sección 10 del estudio 140 de la OIT, y la página de «Canaries in the Coal Mine?», del Stanford Digital Economy Lab. Con la semana ficticia de una mesa de ayuda, doce tareas con sus minutos, decidir cuáles hace el agente, en cuáles ayuda y en cuáles no entra. Sumar el tiempo que libera y restarle el de revisar lo que hizo. Con esas mismas horas armar dos semanas distintas: una con menos personal y otra con el trabajo pendiente al día. Marcar quién tomó cada decisión, quién gana, quién pierde y cómo aprendería alguien nuevo si las tareas fáciles ya no están. Escribir qué permite afirmar cada estudio y qué no: uno mide exposición, no despidos; el otro describe una diferencia en empleo joven en Estados Unidos y no la presenta como causa probada. Resultado: la tabla con las sumas, que se comprueban con el total de la semana, y las dos decisiones con su mejor razón. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 9,
+      "titulo": "Una persona que aprueba no siempre decide",
+      "practica": "Qué se aprende: reconocer cuándo una revisión humana puede frenar un error y cuándo es solo una firma. Leer el artículo 14, apartado 4, del Reglamento de IA europeo y, en inglés, el §4.1 del artículo de Ben Green sobre supervisión humana y la discusión del de Madeleine Clare Elish. En un registro ficticio, una persona aprobó 240 propuestas de un agente en un turno de seis horas. Calcular cuánto tuvo para cada una, compararlo con los cuatro minutos que lleva revisarlas bien según la ficha y ver cuántas horas harían falta. Marcar las aprobaciones hechas sin el dato necesario, sin tiempo o sin poder decir que no. Rediseñar el control: qué acciones esperan un permiso, cuáles se pueden deshacer y se revisan por muestra, y cuáles no se le dan al agente. Contrastar dos posturas: la revisión humana es una garantía que hay que exigir, o tranquiliza sin proteger. Resultado: el rediseño, que se comprueba con el mismo registro: las horas entran en el turno y los tres errores graves pasan por alguien con información, tiempo y permiso para frenarlos. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 10,
+      "titulo": "Explicar una decisión y permitir el reclamo",
+      "practica": "Qué se aprende: avisar una decisión automática de modo que la persona afectada pueda entenderla, corregir un dato y conseguir que alguien la revise. Leer los artículos 14 a 16 y 20 de la Ley 25.326, el artículo 22 del Reglamento General de Protección de Datos y, en inglés, el resumen inicial («Overview») y la recomendación 17.1 del informe de la comisión australiana sobre Robodebt. Rehacer con números inventados el error de ese caso: quien ganó 1300 por quincena en 13 de 26 quincenas aparece con 650 en todas, también en las que no trabajó. Señalar quién tuvo que probar qué. Después, reescribir un aviso ficticio, «Suspendimos tu cuenta por actividad inusual»: qué se decidió, con qué datos, cómo se corrige uno, quién revisa, en qué plazo y qué pasa mientras tanto. Decidir qué no conviene contar porque ayudaría a quien ataca y qué se dice en su lugar. Resultado: el aviso, probado con tres personas inventadas: una con un dato equivocado, una sin acceso a internet y una a la que la suspensión le corresponde. Se comprueba siguiendo solo lo que dice el aviso: las tres llegan a alguien que puede cambiar la decisión. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 11,
+      "titulo": "Quién responde cuando actúa un agente",
+      "practica": "Qué se aprende: repartir la responsabilidad entre personas y organizaciones cuando un agente hace daño, sin dejarla en «lo decidió el agente» ni cargársela a quien estaba más cerca. Leer en inglés los párrafos 14 a 32 de la decisión Moffatt contra Air Canada y los §§3.1 y 3.3 de «Accountability in an Algorithmic Society». Caso ficticio: un agente borró copias de respaldo al seguir un pedido ambiguo. Con su registro, armar la línea de tiempo y anotar de quien pidió, quien dio los permisos, quien aprobó, quien lo provee y la organización qué sabía, qué podía hacer y qué le tocaba. Contestar por separado qué lo causó, quién tenía que prevenirlo, quién repara y a quién le corresponde rendir cuentas. Reescribir tres frases que esconden a alguien. Después cambia un dato, el proveedor había avisado de la falla, y se revisa el reparto. Comparar dos posturas: responde sobre todo quien puso el agente a trabajar, o se reparte según lo que cada parte podía controlar. Resultado: el reparto con el hecho que apoya cada parte; se comprueba que alguien repara y que nadie carga con lo que no podía saber ni frenar. La decisión real es de un tribunal de reclamos menores de Canadá: no fija una regla general. Recuerda de la clase 9 cuándo una aprobación es solo una firma."
+    },
+    {
+      "numero": 12,
+      "titulo": "Autorizar una prueba: quién puede dar permiso y hasta dónde",
+      "practica": "Qué se aprende: distinguir quién puede autorizar cada parte de una prueba de seguridad y reconocer lo que ese permiso no resuelve. Comparar un pedido con el alcance escrito ya se ve en la clase 4 de Introducción a la seguridad; acá se mira quién firma y a quién más alcanza. Leer el deber de autorización de EthicsfIRST, el principio 2.8 del código de ACM y, en inglés, «Dealing with Third Parties» y «Permission to Test» del PTES. Encargo ficticio: un comercio pide revisar su tienda, alojada en un proveedor y conectada a un servicio de pagos, y quiere que un agente haga parte del trabajo. Clasificar diez acciones: permitida, prohibida, falta el permiso de otra parte, o permitida pero con un daño que hay que evitar. Completar la autorización: dueño de cada sistema, exclusiones, fechas, datos que aparezcan, a quién avisar, cuándo frenar y qué no puede ampliar el agente por su cuenta. Después el agente encuentra una entrada al sistema de otro cliente: decidir qué se hace. Resultado: la autorización, que se comprueba con las diez acciones: otra lectura del mismo texto tiene que dar la misma respuesta. Todo es en papel: no se prueba ningún sistema. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 13,
+      "titulo": "Encontraste una falla: a quién avisar y cuándo publicar",
+      "practica": "Qué se aprende: avisar de una falla de modo que se pueda arreglar y decidir qué se publica, cuándo y con cuánto detalle. Leer «Política reporte de vulnerabilidades» de INCIBE-CERT y, en inglés, «Methods of Disclosure» de OWASP, «Disclosure Decisions» y «Vendor stops responding» de la guía de CERT/CC y la política de plazos de Project Zero. Caso ficticio: alguien encuentra una falla en su propia copia de un programa para bibliotecas. En una cronología de ocho hechos en 120 días (aviso, silencio, un pedido de más tiempo, señales de que alguien ya la usa, arreglo), decidir en cada uno: esperar, insistir, pedir ayuda a un coordinador, publicar una advertencia sin detalles o publicar todo. Aplicar después un plazo fijo y una decisión caso por caso, y marcar dónde difieren y a quién protege cada una. Escribir el primer aviso: qué se vio, en qué versión, cómo repetirlo en una copia propia, qué no se probó y cómo responder, sin exigir nada a cambio. Variante: la falla aparece sin buscarla en un sistema ajeno. Se frena, no se copian datos y se avisa. Resultado: la cronología decidida y el aviso, que se comprueba con una lista de datos. No se prueba ningún sistema ajeno. Recuerda en una frase qué cubre una autorización, de la clase 12."
+    },
+    {
+      "numero": 14,
+      "titulo": "Decir que no: objetar, negarse y avisar",
+      "practica": "Qué se aprende: elegir entre hacer lo que se pide, preguntar, proponer otra cosa, objetar por escrito, negarse o avisar afuera, y sostener esa elección con hechos. Leer los principios 1.2 y 2.3 del código de ACM, el apéndice A de EthicsfIRST y, en inglés, los §§3.1 y 3.2 del capítulo 13 del informe sobre Robodebt, donde el personal cuenta que avisó. Resolver seis pedidos ficticios a alguien de seguridad: probar un sistema sin permiso; callar una fuga a las personas afectadas; leer los mensajes de una compañera por encargo del jefe; apagar alertas para que un informe quede mejor; darle a un agente permisos de más por apuro, y bloquear, siguiendo el procedimiento, la cuenta de alguien conocido. Para cada uno, anotar el daño, quién lo sufre, qué falta saber, la respuesta menos drástica que alcanza y qué arriesga quien se niega. Comparar dos posturas: seguir y dejar constancia del desacuerdo, o no hacerlo. Resultado: las seis decisiones y una objeción de ocho líneas con el hecho, el daño, una alternativa y lo que no se va a hacer. Se comprueba cambiando un hecho de cada pedido: por lo menos una respuesta tiene que cambiar. No es asesoramiento laboral ni legal. Se apoya en las clases 11 y 12 y las recuerda."
+    },
+    {
+      "numero": 15,
+      "titulo": "Una decisión que otra persona pueda examinar",
+      "practica": "Qué se aprende: juntar lo del tramo en un expediente corto donde se vea qué se sabe, qué se decidió, contra qué razones y qué haría cambiar la decisión. Releer el §C.5 del Informe Menlo, sobre transparencia y rendición de cuentas, en inglés. Recibir el expediente ficticio de un agente que atiende reclamos, bien escrito y con cinco huecos: un grupo afectado que no figura, un promedio que esconde a otro, un permiso firmado por quien no podía darlo, una revisión humana sin tiempo y un reclamo que no llega a nadie. Encontrarlos, citar la frase que muestra cada uno y repararlos. Después probar el pedido para el agente que trae el proyecto: darle el mismo expediente con la conclusión contraria y razones igual de buenas. Si aprueba uno y rechaza el otro solo por la conclusión, está opinando: se corrige el pedido o se usa la lista. Cerrar con casos nuevos que mezclan las clases 1 a 14 sin decir cuál corresponde, y con un ensayo de la evaluación con otro caso. Resultado: el expediente reparado, comparado con la lista de huecos recién al final. Sin agente se hace igual, con la lista. Se apoya en todas las anteriores."
+    }
+  ],
+  "desafios": [
+    {
+      "numero": 1,
+      "titulo": "Decidir sobre un sistema y mostrar a quién perjudica la opción elegida",
+      "clases": [1, 2, 3]
+    },
+    {
+      "numero": 2,
+      "titulo": "Achicar lo que un sistema sabe de las personas y comprobar a quién trata peor",
+      "clases": [4, 5, 6, 7]
+    },
+    {
+      "numero": 3,
+      "titulo": "Reconstruir una decisión automática que salió mal: quién podía frenarla, quién la explica y quién repara",
+      "clases": [8, 9, 10, 11]
+    },
+    {
+      "numero": 4,
+      "titulo": "Resolver un encargo de seguridad con un permiso incompleto y una falla sin respuesta",
+      "clases": [12, 13, 14]
+    }
+  ]
+}
