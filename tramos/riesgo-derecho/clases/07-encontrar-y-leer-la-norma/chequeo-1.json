@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Una ley salió en el diario oficial hace ocho meses. Una organización quiere saber si ya tiene que cumplir uno de sus artículos. ¿Qué busca?",
+      "opciones": [
+        "La fecha en que se publicó, que ya pasó",
+        "Una nota reciente de un medio conocido que diga que ya rige",
+        "La frase de la norma que fija desde cuándo vale ese artículo"
+      ],
+      "correcta": 2,
+      "explicacion": "La frase de la norma sobre ese artículo. Una ley puede publicarse hoy y empezar a valer mucho después, y no siempre toda junta. El error más probable es quedarse con la fecha de publicación, que es la más fácil de encontrar. Una nota reciente puede estar bien, pero hay que poder ver de qué artículo sale."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En la página oficial de una ley hay un cartel: «Rige desde el 1 de junio». El artículo final de la misma ley dice: «Esta ley rige desde el 1 de junio, salvo el capítulo 3, que rige desde el 1 de diciembre». Es 15 de agosto y te preguntan por el capítulo 3. ¿Qué anotás?",
+      "opciones": [
+        "Que ya rige, porque el sitio es oficial",
+        "Que empieza en diciembre, por el artículo final",
+        "Que no se sabe, porque los dos textos chocan"
+      ],
+      "correcta": 1,
+      "explicacion": "Empieza el 1 de diciembre. El cartel resume y el artículo final trae la excepción que decide. El error más probable es el tercero: no hay un choque, porque el cartel da la regla general y el artículo la completa. Que el sitio sea oficial ayuda a confiar en el texto, no reemplaza leerlo."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una ley se publicó el 20 de marzo de 2030 y dice que empieza a regir «el día primero del sexto mes posterior a su publicación». ¿Qué día empieza? ¿Qué cambio posterior buscarías antes de confiar en tu cuenta?",
+      "respuesta_modelo": "El 1 de septiembre de 2030. Buscaría si otra ley cambió esa frase.",
+      "explicacion": "Abril es el primer mes posterior; mayo, el segundo; septiembre, el sexto. Empieza el 1 de septiembre de 2030. El error más probable es contar marzo como primero y llegar a agosto. La otra mitad importa igual: una ley posterior puede cambiar la frase, como pasó en Chile, y entonces la cuenta está bien hecha sobre un texto viejo."
+    }
+  ]
+}
