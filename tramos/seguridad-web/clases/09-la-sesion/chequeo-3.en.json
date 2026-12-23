@@ -1,0 +1,32 @@
+{
+  "original": "12cd008508d1",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Nadia sees odd activity on her time-bank account and changes the password from her laptop. The application deletes the other sessions and leaves the laptop’s as it was. Someone had copied her phone’s cookie and that laptop’s. Which copies still get in?",
+      "opciones": [
+        "None, because the password is a different one now",
+        "The laptop’s",
+        "The phone’s and the laptop’s"
+      ],
+      "explicacion": "The laptop’s. The copy and Nadia use the same row, and that row stayed. The phone’s was deleted, so its copy does not get in. The new password is not enough, because an open session does not ask for it again. What is missing is for the laptop to receive a new identifier and for the previous one to stop existing."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Someone else’s script runs on a page, because of a flaw nobody has fixed yet. The session cookie carries `HttpOnly`. What can that script do?",
+      "opciones": [
+        "Read the cookie and send it to another person",
+        "Nothing with the session, because the cookie is out of its reach",
+        "Send requests to the application, which arrive with the cookie"
+      ],
+      "explicacion": "Send requests. `HttpOnly` hides the value, and so the first option does not hold. But the browser adds the cookie to the requests that come from the page, whether the person or the script makes them. The second option confuses not being able to read it with not being able to use it. The attribute prevents the cookie from being taken away, and the page’s flaw is still there."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A test with Flask’s client gets into the application over HTTP, unencrypted, with a cookie that carries `Secure`. The page is shown. Which conclusion holds up?",
+      "opciones": [
+        "That the test client does not apply that attribute",
+        "That the server forgot to send `Secure`",
+        "That a browser would send the cookie over HTTP too"
+      ],
+      "explicacion": "That the client does not apply it. `Secure` is a request to the browser, and whoever keeps the cookie decides whether to honour it. The question says that the cookie carries it, so the server sent it. What a browser would do is not seen in this test. To find out what the server sends you read the header; to find out what a browser honours, you have to use one."
+    }
+  }
+}

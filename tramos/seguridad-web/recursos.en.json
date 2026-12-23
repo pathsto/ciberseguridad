@@ -1,5 +1,5 @@
 {
-  "original": "1f1ac5ac8f86",
+  "original": "925166e5a852",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -124,6 +124,18 @@
     "flask-sesiones": {
       "titulo": "Quickstart: Sessions (Flask)",
       "por_que": "Class 9. Read: that section. It warns that Flask’s session cookie is signed, but its content can be read. Link only."
+    },
+    "flask-config": {
+      "titulo": "Configuration Handling (Flask)",
+      "por_que": "Class 9. Read: SECRET_KEY, the options that start with SESSION_COOKIE and PERMANENT_SESSION_LIFETIME. It says which attributes the session cookie has if nothing is changed and that a signature is accepted for up to 31 days. Link only."
+    },
+    "guia-cookies-mdn-es": {
+      "titulo": "HTTP cookies",
+      "por_que": "Class 9. Read: what they are used for, session cookies, Secure and HttpOnly, and SameSite. It does not cover the name prefixes, and some parts are older than those on the English page. In Spanish."
+    },
+    "guia-cookies-mdn-en": {
+      "titulo": "Using HTTP cookies",
+      "por_que": "Class 9. Read: what they are used for, how long they last, the security section and the prefixes. It recommends renewing the session cookie when the person signs in."
     },
     "cookies-mdn": {
       "titulo": "Set-Cookie header",

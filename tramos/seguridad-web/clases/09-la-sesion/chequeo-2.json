@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "c2-1",
-      "enunciado": "Caso ficticio. Una farmacia da a cada visita una fila en su tabla de sesiones, aun sin cuenta, para recordar el carrito. Al ingresar, completa `cuenta_id` en esa misma fila. ¿Qué conviene cambiar?",
+      "enunciado": "Caso ficticio. Una farmacia da a cada visita una fila en su tabla de sesiones, aun sin cuenta, para recordar el carrito, que tiene que seguir después del ingreso. Al ingresar, completa `cuenta_id` en esa misma fila. ¿Qué conviene cambiar?",
       "tipo": "opcion",
       "opciones": [
         "Dejar de abrir sesiones para quien todavía no ingresó",
@@ -10,7 +10,7 @@
         "Al ingresar, pedirle al navegador que borre la cookie y la guarde otra vez"
       ],
       "correcta": 1,
-      "explicacion": "Dar un identificador nuevo y conservar el carrito. El problema es que quien conocía el identificador de antes pasa a tener la sesión de esa persona. No hace falta renunciar al carrito: alcanza con que el identificador viejo deje de existir. Guardar otra vez la misma cookie deja el mismo valor, y quien lo tenía lo sigue teniendo."
+      "explicacion": "Dar un identificador nuevo y conservar el carrito. El problema es que quien conocía el identificador de antes pasa a tener la sesión de esa persona. No abrir sesiones antes también lo evitaría, y perdería el carrito. Alcanza con que el identificador viejo deje de existir. Guardar otra vez la misma cookie deja el mismo valor, y quien lo tenía lo sigue teniendo."
     },
     {
       "id": "c2-2",

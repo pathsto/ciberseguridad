@@ -148,7 +148,7 @@ En `sesion_tabla.py`, cambiá solo el contenido de `leer`, `entrar`, `salir`, `c
    - después de 29 minutos sin uso, Ana sigue adentro; después de otros 31, no;
    - con un pedido cada 20 minutos, sigue adentro a las 7 horas y 40, y ya no a las 8 horas y 1 minuto;
    - la que elijas para mostrar que una sesión vencida no impide volver a entrar.
-2. **Predicción.** ¿Cuáles van a fallar? Corrélas con `2>> antes.txt`.
+2. **Predicción.** ¿Cuáles van a fallar? Correlas con `2>> antes.txt`.
 3. Una prueba que adelanta 9 horas de golpe y ve que Ana no entra, ¿cuál de los dos vencimientos comprueba?
 4. Arreglá `leer`. Ya están las constantes `SIN_USO` y `TOTAL`, y las columnas `creada` y `usada`. Una sesión vencida es como si no hubiera: `leer` devuelve `None`, y no actualiza `usada`.
 5. Corré todo otra vez.
@@ -159,7 +159,7 @@ En `sesion_tabla.py`, cambiá solo el contenido de `leer`, `entrar`, `salir`, `c
 
 1. Escribí las pruebas de estos dos momentos. Para cada uno, decidí qué navegadores hacen falta: el que hace el cambio, una copia de ese, otro navegador de Ana y uno de Bruno. `ana.salir()` y `ana.cambiar_clave("ana")` mandan los pedidos.
 2. Cada prueba tiene que mirar lo que se corta **y** lo que sigue abierto. ¿Qué arreglo malo pasaría si solo miraras lo que se corta?
-3. **Predicción.** Escribí cuáles van a fallar y en qué línea. Corrélas con `2>> antes.txt`.
+3. **Predicción.** Escribí cuáles van a fallar y en qué línea. Correlas con `2>> antes.txt`.
 4. Arreglá `salir` y `cambio_de_clave`. En `salir`, el cambio en la base necesita su `commit`: `con = abierta()`, y al final `con.commit()`.
 5. Alguien propone borrar, al cambiar la contraseña, «todas las sesiones menos la mía». ¿Quién quedaría adentro?
 
@@ -175,11 +175,11 @@ En `sesion_tabla.py`, cambiá solo el contenido de `leer`, `entrar`, `salir`, `c
    Van `HttpOnly`, `Secure`, `SameSite=Lax` y el prefijo `__Host-`.
 2. Escribí la prueba de producción. `Taller()` usa la configuración de `taller/__init__.py`, y `ana.recibidas` es la lista de cabeceras `Set-Cookie` que llegaron, cada una entera. Mirá la de entrar y la de salir. Para separar los atributos sirve `renglon.split("; ")`.
 3. Escribí la prueba de la configuración local. `Taller(COOKIE_NOMBRE="sesion", COOKIE_SEGURA=False)` es la misma de `servir.py`: Ana tiene que poder entrar, sin `Secure` y todavía con `HttpOnly`.
-4. Corrélas con `2>> antes.txt`. Después arreglá `escribir_cookie` y los valores de `COOKIE_NOMBRE` y `COOKIE_SEGURA` en `taller/__init__.py`. `set_cookie` y `delete_cookie` aceptan `path`, `secure`, `httponly` y `samesite`. La cookie que borra lleva los mismos atributos: un navegador rechaza una `__Host-` sin `Secure` o sin `Path=/`, también si es para borrarla.
+4. Correlas con `2>> antes.txt`. Después arreglá `escribir_cookie` y los valores de `COOKIE_NOMBRE` y `COOKIE_SEGURA` en `taller/__init__.py`. `set_cookie` y `delete_cookie` aceptan `path`, `secure`, `httponly` y `samesite`. La cookie que borra lleva los mismos atributos: un navegador rechaza una `__Host-` sin `Secure` o sin `Path=/`, también si es para borrarla.
 5. Corré las pruebas y guardá la salida en `despues.txt`, con `2> despues.txt`.
 6. **Predicción.** Completá la última columna de la tabla de momentos. ¿En qué filas va a seguir entrando la copia? Corré `python3 momentos.py > reglas.txt` y compará.
 7. **Rompelo a propósito.** Sacá una de tus reglas y corré las pruebas. ¿Falla la que esperabas? Volvé a ponerla.
-8. Corré el verificador desde `taller09`, con el entorno activado. Tarda alrededor de un minuto:
+8. Corré el verificador desde `taller09`, con el entorno activado. Puede tardar hasta un minuto:
 
    ```sh
    sh ../ciberseguridad/tramos/seguridad-web/labs/09-la-sesion/check.sh .

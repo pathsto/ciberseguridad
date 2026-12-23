@@ -79,6 +79,7 @@
     {
       "numero": 9,
       "titulo": "La sesión: del ingreso a la salida",
+      "carpeta": "09-la-sesion",
       "practica": "Qué se aprende: decidir cuándo nace, cambia y termina una sesión, y hacer que el servidor pueda cortarla. Leer «Renew the Session ID After Any Privilege Level Change» y «Session Expiration» en la guía de sesiones de OWASP, y «Sessions» en la documentación de Flask, en inglés. La copia de la clase guarda la sesión en la cookie firmada de Flask. Leer su contenido sin la clave, guardar una copia, cerrar la sesión y predecir si la copia todavía entra. Reemplazarla por la tabla de sesiones que trae la práctica, con el hash de un identificador al azar; cómo se arma esa tabla es de Desarrollo de software y web 9. Escribir las reglas que le faltan, cada una con una prueba que falle antes del arreglo: cambiar el identificador al entrar, vencerlo por inactividad y por tiempo total con un reloj simulado, y borrar las sesiones que correspondan al salir y al cambiar la contraseña. Explicar qué limita cada atributo de la cookie: HttpOnly, Secure, SameSite y el prefijo __Host-. La configuración de producción se comprueba con el cliente de prueba; para usar el navegador sin HTTPS hay una configuración local aparte y explícita. Resultado: una tabla de momentos de la sesión, con la copia vieja probada en cada uno. No necesita otra clase del tramo; recuerda para qué sirve una cookie."
     },
     {

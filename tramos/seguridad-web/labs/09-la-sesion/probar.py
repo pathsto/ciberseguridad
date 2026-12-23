@@ -13,7 +13,7 @@ from pathlib import Path
 
 lab, tmp = Path(sys.argv[1]), Path(sys.argv[2])
 clase = lab.parent.parent / "clases" / "09-la-sesion"
-IDIOMAS = ("",)
+IDIOMAS = ("", ".en")
 BLOQUE = re.compile(r"^ *```python\n(.*?)^ *```$", re.M | re.S)
 problemas = []
 

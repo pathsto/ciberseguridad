@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio. Una escuela de música guarda las sesiones en una tabla. Al salir, borra la fila. La función que atiende cada pedido busca la fila y, si no la encuentra, crea una nueva **con el mismo identificador que llegó**, sin cuenta. ¿Qué problema deja?",
+      "enunciado": "Caso ficticio. Una escuela de música guarda las sesiones en una tabla. Al salir, borra la fila. La función que atiende cada pedido busca la fila y, si no la encuentra, crea una nueva **con el mismo identificador que llegó**, sin cuenta. Al ingresar, completa la cuenta en esa fila. ¿Qué problema deja?",
       "tipo": "opcion",
       "opciones": [
         "Quien salió sigue adentro, porque la fila vuelve a aparecer",
@@ -10,7 +10,7 @@
         "Ninguno: la fila nueva no tiene cuenta, así que no abre nada"
       ],
       "correcta": 1,
-      "explicacion": "Acepta identificadores que no creó. Hoy esa fila no tiene cuenta, y por eso quien salió no sigue adentro. Pero si después alguien ingresa con ese mismo identificador y la aplicación no se lo cambia, quien lo eligió lo conoce de antes. El servidor tiene que inventar todos los identificadores: ante uno desconocido, crea otro al azar. Que la fila esté vacía ahora no dice qué va a valer después."
+      "explicacion": "Acepta identificadores que no creó. Hoy esa fila no tiene cuenta, y por eso quien salió no sigue adentro. Pero cuando alguien ingresa, esa misma fila pasa a ser suya, y quien eligió el identificador lo conoce de antes. El servidor tiene que inventar todos los identificadores: ante uno desconocido crea otro al azar, y al ingresar lo cambia. Que la fila esté vacía ahora no dice qué va a valer después."
     },
     {
       "id": "final-2",
@@ -57,7 +57,7 @@
     },
     {
       "id": "final-6",
-      "enunciado": "Caso ficticio. Un correo dice que se filtró una copia de respaldo de la base de un gimnasio. En la tabla de sesiones hay huellas SHA-256 de identificadores de 32 bytes al azar, y la copia es de hace una hora. ¿Qué permite esa tabla a quien la tenga?",
+      "enunciado": "Caso ficticio. Un correo dice que se filtró una copia de respaldo de la base de un gimnasio. La copia es de hace una hora. Por cada sesión, la tabla trae la cuenta, la hora del último uso y la huella SHA-256 de un identificador de 32 bytes al azar. ¿Qué permite esa tabla a quien la tenga?",
       "tipo": "opcion",
       "opciones": [
         "Entrar con las sesiones abiertas, si presenta las huellas en la cookie",
