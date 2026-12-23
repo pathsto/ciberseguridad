@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una empresa de agua prueba su agente con 12 reclamos, una vez cada uno. La semana pasada resolvió bien 8. Le cambiaron una frase del prompt y hoy, con los mismos 12, resolvió bien 10. ¿Qué muestra la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hoy resolvió 2 más; pudo ser la frase o la variación de siempre",
+        "Que la frase lo mejoró: los reclamos son los mismos y resolvió más",
+        "Que la frase no sirvió: con 12 reclamos, 2 de diferencia no es nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Que hoy resolvió 2 más. Usar los mismos reclamos está bien, y saca una explicación: que fueran más fáciles. Queda otra: el agente puede dar 8 un día y 10 al siguiente sin que nadie toque nada. El error más probable es el segundo, porque lo único que cambió a propósito fue la frase. El tercero también se apura: 2 puede ser una mejora verdadera que esta prueba no alcanza a mostrar."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El agente de una agencia de viajes se midió con diez casos, diez corridas de cada uno. Acertó 90 de 100: diez de diez en nueve casos y cero de diez en «cambiar un viaje ya pagado». ¿Qué conviene hacer primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ponerlo en uso: con 90 % acierta casi siempre",
+        "Repetir ese caso hasta que salga bien alguna vez",
+        "Mirar qué hace en ese caso, porque ahí no acertó nunca"
+      ],
+      "correcta": 2,
+      "explicacion": "Mirar ese caso. El 90 % está repartido de una manera que el promedio no muestra: quien quiera cambiar un viaje pagado puede encontrarse con un agente que falla siempre. Cero de diez puede ser también un caso mal escrito, y se ve leyendo las corridas. Repetir hasta que salga bien busca una corrida linda, no una explicación."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Un agente acierta el 80 % de las veces y una corrida no influye en la siguiente. ¿Cada cuánto acierta cinco seguidas?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 80 % de las veces",
+        "Cerca de un tercio de las veces",
+        "Casi nunca: menos del 5 % de las veces"
+      ],
+      "correcta": 1,
+      "explicacion": "Cerca de un tercio: 0,8 × 0,8 × 0,8 × 0,8 × 0,8 ≈ 0,33. El 80 % es para una sola corrida, y cada una que se agrega achica el resultado. El tercero se pasa para el otro lado: con 80 %, cinco seguidas no son raras. Por eso ver cinco de cinco no alcanza para decir que un agente no falla."
+    }
+  ]
+}

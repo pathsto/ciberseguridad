@@ -109,6 +109,7 @@
     {
       "numero": 13,
       "titulo": "Una corrida no alcanza",
+      "carpeta": "13-una-corrida-no-alcanza",
       "practica": "Qué se aprende: decidir con corridas que varían, sin tomar por mejora lo que pudo ser azar. Leer en inglés «How to think about non-determinism in evaluations for agents» en Demystifying evals for AI agents y la página del NIST sobre bootstrap. Con resultados simulados de dos versiones de un agente, doce casos y diez corridas por caso y versión, calcular la proporción de aciertos y en cuántos casos acertó las diez. Escribir la regla de decisión antes de mirar. Después, sortear los casos con repetición muchas veces. Cada caso que sale trae sus diez corridas de las dos versiones, para compararlas siempre sobre los mismos casos. Contar en cuántos sorteos la versión nueva empata o pierde. Contar aparte las acciones prohibidas: no se promedian con los aciertos. Calcular también qué dice no haber visto ninguna: un agente que la hace el 5 % de las veces pasa treinta corridas seguidas sin mostrarla el 21 % de las veces. Resultado: la decisión entre usar la nueva, seguir con la anterior o juntar más corridas, con los números que la sostienen. Usa casos ya corregidos; no necesita hecha la clase 12."
     },
     {

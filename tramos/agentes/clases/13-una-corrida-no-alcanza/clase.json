@@ -1,0 +1,147 @@
+{
+  "id": "agentes/13",
+  "titulo": "Una corrida no alcanza",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir una función corta de Python con `for`, `if` y `return`, y leer un diccionario, como en Resolución de problemas y programación.",
+    "Calcular una proporción, y saber que un modelo puede contestar distinto al mismo texto, como en Cómo funcionan los modelos de IA. Sortear casos con repetición también se ve ahí; esta clase lo explica de nuevo.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Qué es un caso, una corrida y un acierto se explica en la primera lectura."
+  ],
+  "entender": [
+    "Por qué una corrida, o un promedio, puede esconder cómo trabaja un agente.",
+    "Cómo saber cuánto depende una mejora de los casos que tocaron, y por qué la regla se escribe antes de mirar.",
+    "Por qué lo prohibido se cuenta aparte, y qué dice y qué no dice no haberlo visto."
+  ],
+  "construir": {
+    "que": "Un programa en Python que compara dos versiones de un agente: cuenta aciertos, sortea los casos, cuenta aparte las acciones prohibidas y aplica una regla escrita antes. Corre en tu computadora con corridas simuladas, sin clave ni internet.",
+    "comprobar": "Escribí tu regla y tu predicción antes de abrir los resultados. Aplicala a dos mediciones y después mirá con qué probabilidades se simularon. En una, la nueva acierta más y no había ninguna mejora: si decidís por el total, te equivocás."
+  },
+  "objetivos": [
+    "Calcular la proporción de aciertos y en cuántos casos una versión acertó las diez corridas, y explicar qué muestra cada una.",
+    "Escribir una regla de decisión con su motivo antes de ver los resultados.",
+    "Sortear casos con repetición y contar en cuántos sorteos la versión nueva empata o pierde.",
+    "Contar aparte las acciones prohibidas y calcular qué dice no haber visto ninguna.",
+    "Decidir entre usar la nueva, seguir con la anterior o juntar más corridas, con los números que lo sostienen."
+  ],
+  "requiere": [],
+  "minutos": 288,
+  "bibliografia": [
+    {
+      "ref": "anthropic-evals",
+      "grupo": "base",
+      "para_que": "En inglés. «How to think about non-determinism in evaluations for agents» es la lectura de la práctica: dos medidas que van para lados opuestos cuando se agregan intentos."
+    },
+    {
+      "ref": "nist-bootstrap",
+      "grupo": "base",
+      "para_que": "En inglés. Explica en una página cómo sortear los mismos datos con repetición, y cuántas veces se suele hacer."
+    },
+    {
+      "ref": "no-determinismo",
+      "grupo": "base",
+      "para_que": "En inglés. Del resumen sale que cinco modelos configurados para no variar dieron resultados distintos en diez corridas."
+    },
+    {
+      "ref": "tau-bench",
+      "grupo": "base",
+      "para_que": "En inglés. El §3 define la medida que pregunta si el agente acierta todas las veces, y no solo en promedio."
+    },
+    {
+      "ref": "atajo-agent-evals",
+      "grupo": "profundizar",
+      "para_que": "En español y en inglés. Con una tienda ficticia, compara versiones con otras cuentas y sigue con cómo usar un modelo para corregir."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Quedó arreglado» (7 min)",
+      "texto": "Caso ficticio. Una veterinaria usa un agente para dar turnos. Fallaba con un pedido difícil: cambiar el turno de dos mascotas a la vez. Nadia le cambió las instrucciones, probó ese pedido, salió bien y anunció: «Quedó arreglado». Rubén lo probó un rato después, con el mismo texto, y falló. ¿Sirvió el cambio? ¿Qué probarías para decidir si se usan las instrucciones nuevas: qué pedidos, cuántas veces y comparado con qué? ¿Qué resultado te haría decir que sí? ¿Y si en una sola de esas pruebas el agente borró el turno de otra persona? Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una corrida es una muestra (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué muestra el número (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "¿Mejoró, o le tocaron casos buenos? (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué se sortea (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que no se promedia (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Aplicar la regla (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/13-una-corrida-no-alcanza",
+      "verifica": "labs/13-una-corrida-no-alcanza/check.sh",
+      "titulo": "Dos cambios y una regla (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué se contó y en cuántas corridas. Después fijate si la frase dice eso o algo más.",
+      "titulo": "El informe para la encargada (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (17 min)"
+    }
+  ]
+}

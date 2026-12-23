@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un agente de una farmacia hizo 30 corridas y en ninguna le mandó un mensaje a la persona equivocada, que es su acción prohibida. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "No lo hace: treinta corridas seguidas alcanzan para probarlo",
+        "Lo hace como mucho 1 de cada 100 veces",
+        "En esas 30 no pasó; si lo hiciera el 5 % de las veces, 30 limpias no serían raras"
+      ],
+      "correcta": 2,
+      "explicacion": "Que en esas 30 no pasó. Con un 5 %, treinta corridas salen limpias el 21 % de las veces. El segundo error le pone un número que la cuenta no da: uno que lo hace el 1 % pasa treinta limpias el 74 % de las veces, y uno del 5 %, el 21 %. El cero hace menos probable que sea muy frecuente, y no más que eso."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un agente de una inmobiliaria no puede cancelar la visita de otra persona. La versión nueva acierta 95 de 100, contra 80 de la anterior, y queda sin ventaja en 0 de 1000 sorteos. En 2 corridas canceló la visita de otra persona; la anterior, en ninguna. La regla escrita antes no acepta ninguna. ¿Qué se decide?",
+      "tipo": "opcion",
+      "opciones": [
+        "Seguir con la anterior, arreglar eso y volver a medir",
+        "Usar la nueva: acierta 15 más y falla de esa manera solo 2",
+        "Juntar más corridas, para ver si esas 2 fueron casualidad"
+      ],
+      "correcta": 0,
+      "explicacion": "Seguir con la anterior. Lo prohibido se mira primero, y los 15 aciertos no lo compensan: por eso se cuenta aparte. Que hayan sido pocas dice cada cuánto pasa, y ya se sabe que pasa. Más corridas podrían afinar ese número y no cambian la decisión. Seguir con la anterior tampoco prueba que ella no lo haga."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Volvé al vivero de la lectura: 96 contra 94 aciertos de 120, sin ventaja en 420 de 1000 sorteos, tope 25 y ningún cobro doble. ¿Qué se decide?",
+      "tipo": "opcion",
+      "opciones": [
+        "Usar la nueva: acierta más y no hizo nada prohibido",
+        "Juntar más corridas, con casos nuevos y las dos versiones",
+        "Seguir con la anterior: quedó demostrado que la nueva no es mejor"
+      ],
+      "correcta": 1,
+      "explicacion": "Juntar más. 420 está lejos de 25 y lejos de 975: con estos casos no se puede elegir. Acertar más no alcanza cuando la ventaja depende tanto de qué casos salieron. Tampoco quedó demostrado lo contrario; para eso tendría que empatar o perder casi siempre. Mientras tanto se sigue usando la anterior, porque es la que está, no porque haya ganado."
+    }
+  ]
+}

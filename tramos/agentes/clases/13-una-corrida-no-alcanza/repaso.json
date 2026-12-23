@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una panadería le manda dos veces a un modelo el mismo texto: «Escribí un cartel para las medialunas». Recibe dos carteles distintos. ¿Cuál es la explicación más común?",
+      "tipo": "opcion",
+      "opciones": [
+        "El segundo tuvo en cuenta lo que contestó en el primero",
+        "Cada token se elige con un sorteo entre varios posibles",
+        "Una de las dos respuestas tiene que estar mal"
+      ],
+      "correcta": 1,
+      "explicacion": "El sorteo. Como en Cómo funcionan los modelos de IA, el modelo da probabilidades y el programa elige el próximo token; si elige al azar entre los más probables, el texto cambia. No recuerda el primer pedido, salvo que se lo manden otra vez. Y las dos respuestas pueden servir. Hoy esa variación deja de ser una curiosidad: hace que un agente cumpla unas veces y otras no."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El agente de un taller de costura solo puede avisarle a la persona dueña del trabajo elegido. Le avisa a ella que su abrigo ya está listo, y todavía no lo está. El programa controla cada pedido antes de ejecutarlo: herramienta, argumentos y a quién va. ¿Lo frena?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: el aviso va a quien corresponde, y nadie comparó el texto con el estado del abrigo",
+        "Sí: un control antes de ejecutar rechaza lo que no es cierto",
+        "Sí, siempre que el prompt le pida al agente no mentir"
+      ],
+      "correcta": 0,
+      "explicacion": "No lo frena. En la clase de permisos viste que la función compara los valores con los de la tarea. El texto lo redacta el modelo, y no hay una lista contra la cual compararlo. Pedirlo en el prompt puede ayudar y no lo impide. Lo que un permiso no ve hay que buscarlo de otra manera, y hoy lo vas a contar corrida por corrida."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, ¿qué da `\"1101\".count(\"1\") / len(\"1101\")`?",
+      "tipo": "opcion",
+      "opciones": [
+        "3",
+        "Un error, porque un string no se puede dividir",
+        "0.75"
+      ],
+      "correcta": 2,
+      "explicacion": "0.75. `count` cuenta cuántas veces aparece `1`, que son 3, y `len` da el largo, 4. Lo que se divide son esos dos números, no el string. El 3 es solo la primera mitad de la cuenta. Hoy cada corrida es un dígito, y esta división es la proporción de aciertos."
+    }
+  ]
+}
