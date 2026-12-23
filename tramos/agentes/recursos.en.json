@@ -41,9 +41,29 @@
       "titulo": "Understanding JSON Schema: object",
       "por_que": "Class 3. Read: “Properties”, “Required Properties” and “Additional Properties”. Shows something easy to miss: by default, missing fields and extra fields are accepted."
     },
+    "json-schema-numeros": {
+      "titulo": "Understanding JSON Schema: numeric types",
+      "por_que": "Class 3. Read: “integer”. Shows that a number in quotes is not an integer and that `1.0` is."
+    },
+    "json-schema-enum": {
+      "titulo": "Understanding JSON Schema: enumerated values",
+      "por_que": "Class 3. Read: the page. Shows how to limit a field to a list of values."
+    },
+    "json-schema-textos": {
+      "titulo": "Understanding JSON Schema: string",
+      "por_que": "Class 3. Read: “Length” and “Regular Expressions”. Presents `minLength`, which the practice adds to a contract."
+    },
+    "python-tipos-es": {
+      "titulo": "Built-in Types (Spanish edition)",
+      "por_que": "Class 3. Read: “Boolean Type - bool”, which is still in English in the Spanish edition. Says that `bool` is a subclass of `int`."
+    },
+    "python-tipos-en": {
+      "titulo": "Built-in Types",
+      "por_que": "Class 3. The English edition of the same page."
+    },
     "anthropic-herramientas": {
       "titulo": "Writing effective tools for agents",
-      "por_que": "Class 3, to go deeper. Read: “What is a tool?”, “Choosing the right tools for agents” and “Prompt-engineering your tool descriptions”. Proposes few tools with a clear purpose, described as you would to someone new on the team. Link only."
+      "por_que": "Class 3. Read: “What is a tool?”, “Choosing the right tools for agents”, “Optimizing tool responses for token efficiency” and “Prompt-engineering your tool descriptions”. Proposes few tools with a clear purpose, described as you would to someone new on the team. Link only."
     },
     "ms-contexto-es": {
       "titulo": "AI Agents for Beginners, lesson 12: Context Engineering (automatic Spanish translation)",

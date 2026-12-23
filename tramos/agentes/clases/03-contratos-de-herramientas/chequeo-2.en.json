@@ -1,0 +1,32 @@
+{
+  "original": "9903b8688d11",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An arts centre uses a language model to order posters from its print shop. In the instructions it was told, with examples, that the quantity is required. One day the model asks for an order with no quantity. Which change stops the next order from going out without that piece of data?",
+      "opciones": [
+        "Repeating the instruction more firmly: “never leave out the quantity”",
+        "Having the program check the request and not send it if the quantity is missing",
+        "Having someone read each night the orders that have already gone out"
+      ],
+      "explicacion": "Having the program check it before sending it. The model writes text; the one that acts is another part, and that’s where it can always be stopped. The most likely mistake is the first: a clearer instruction may help, and is worth writing, but it’s still something the model may not follow. The nightly check finds the problem when the order has already gone out."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A model asks for `{\"cantidad\": \"dos\"}` (“quantity”: “two”) from a tool that needs `cantidad`, a whole number, and `fecha` (“date”), a text. Both are required. The validator doesn’t change requests. What’s the best answer for it to give?",
+      "opciones": [
+        "That `fecha` is missing, and go on with the rest when it comes back",
+        "That `cantidad` will be 2, and to send the date",
+        "That `fecha` is missing and that `cantidad` has to be a whole number"
+      ],
+      "explicacion": "Both problems together, so that the request can be corrected in one turn. The first answer is true and hides half: the model corrects the date, comes back, and only then finds out about the other. The second changes the request. With “two” it seems obvious; with “a couple” or “several” the program would already be guessing."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A Python validator checks that `copias` (“copies”) is a whole number with `isinstance(valor, int)` and nothing else. `\"copias\": true` arrives. What does it do?",
+      "opciones": [
+        "It accepts it, because to Python `True` is also a whole number",
+        "It rejects it, because `true` isn’t a number",
+        "It crashes with an error, because the types can’t be compared"
+      ],
+      "explicacion": "It accepts it, and the tool receives `True` where it expected a quantity: in a sum it’s worth 1. The most likely mistake is the second, which is what you want to happen and what JSON Schema says. That’s why you have to add `and not isinstance(valor, bool)`. You only find it if you test with that value: with `7` and with `\"7\"` the validator looks right."
+    }
+  }
+}
