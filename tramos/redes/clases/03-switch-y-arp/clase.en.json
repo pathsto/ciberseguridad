@@ -1,0 +1,107 @@
+{
+  "original": "a5659a1669f4",
+  "titulo": "The local network: the switch and ARP",
+  "objetivos": [
+    "Predict which ports a frame goes out on from the ones that went through the switch before.",
+    "Decide which address a machine asks about with ARP, from its prefix and the destination.",
+    "Tell the switch table from a machine’s neighbor table, and recognize in a capture which of the two was missing something.",
+    "Say what a capture made on a third machine doesn’t prove."
+  ],
+  "saber_antes": [
+    "Explain what a network namespace separates, as in class 10 of Computer architecture and operating systems. You need it for the lab on the virtual machine.",
+    "Say what a program that listens on an address and a port accepts, as in class 13 of Architecture.",
+    "Read a Bash script and a short Python function before running them. What you need about frames and prefixes is recalled in the readings."
+  ],
+  "entender": [
+    "Why a frame sometimes reaches a single machine and sometimes all of them, without anyone having changed anything.",
+    "Why a machine asks about the router and not about the final destination, and what gives away in a capture that it’s asking about the wrong one."
+  ],
+  "construir": {
+    "que": "The complete prediction, frame by frame, of what happens on a switch with four machines: where each one goes out, who receives it and how the tables end up. One of the networks is set up with network namespaces on your own virtual machine or traced with a program that applies the rules.",
+    "comprobar": "Write down each frame before checking it. If to explain why someone else’s frame was seen you mentioned “the table” without saying whose it is, there’s a mistake: empty just one of the two tables and see whether what changes is the ARP question or the ports the packet goes out on."
+  },
+  "bibliografia": {
+    "sa-switch": {
+      "para_que": "In English. §3.2.1 for how a switch learns, which you read in part 1 of the practice, §3.2.2 for the time limits and §3.2.4 for the broadcast."
+    },
+    "sa-ip": {
+      "para_que": "In English. §3.3.6: what ARP asks, who stores each pair and why the question is about the router."
+    },
+    "sa-ethernet": {
+      "para_que": "In English. “Addresses,” in §2.6.2: which frames a network card accepts and which it discards."
+    },
+    "arp-rfc": {
+      "para_que": "In English. “Packet Generation” and “Packet Reception,” the exact steps for whoever asks and whoever receives."
+    },
+    "man-arp": {
+      "para_que": "In English. How long an entry lasts on Linux and how it confirms it before forgetting it."
+    },
+    "man-vecinos": {
+      "para_que": "In English. The states of an entry that `ip neigh` shows."
+    },
+    "man-bridge": {
+      "para_que": "In English. `bridge fdb show` and `bridge fdb flush`, to look at and empty the switch table in the lab."
+    },
+    "man-ip-link": {
+      "para_que": "In English. How a bridge is created and ports are connected to it, for reading `laboratorio.sh`."
+    },
+    "man-netns": {
+      "para_que": "In English. What a network namespace separates and how one with a name is created and deleted, for the lab."
+    },
+    "man-veth": {
+      "para_que": "In English. The virtual cable the lab uses to join each machine to the switch."
+    },
+    "man-tcpdump": {
+      "para_que": "In English. The `-e` option, which shows the Ethernet addresses, and `-p`, which explains what a capture sees."
+    },
+    "man-arpwatch": {
+      "para_que": "In English. What a program that watches which Ethernet address each IP address uses reports."
+    },
+    "suplantacion-rfc": {
+      "para_que": "In English. §4: what a switch can compare so as not to accept an address that doesn’t belong on that port."
+    },
+    "ipv6-vecinos-rfc": {
+      "para_que": "In English. §3, to compare later how the same thing is solved in IPv6, without a broadcast."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“The printer didn’t reply” (10 min)",
+      "texto": "Fictional case. A photography studio has an editing computer, a printer, a laptop and a router, all four plugged into the same switch. Someone sets the laptop to capture everything that goes along its cable and, from the editing computer, prints a photo. A single line appears on the laptop: the editing computer asks the whole network which one is the printer. No reply appears, and neither does the photo. Whoever is watching concludes: “the printer didn’t reply and the photo wasn’t sent.” What does that capture prove and what doesn’t it? Why do you think just that line was seen and no other? Before touching the printer, where would you look and what would you look for? Answer without looking anything up and explain your reasoning. Also write down which observation would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "The switch learns by looking at the source (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Where it goes out (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "ARP: who it gets handed to now (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Who to ask about (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Two tables that expire separately (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Which table was missing something (6 min)"
+    },
+    "practica": {
+      "titulo": "Predict who each frame reaches (175 min)"
+    },
+    "error": {
+      "titulo": "The studio’s notes (20 min)",
+      "pista": "For each statement, ask yourself which address it’s about (Ethernet or IP, source or destination) and which machine the table belongs to. Then check whether the conclusion follows from that."
+    },
+    "final": {
+      "titulo": "New cases (26 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

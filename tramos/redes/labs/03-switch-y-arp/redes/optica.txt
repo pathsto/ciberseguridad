@@ -1,0 +1,16 @@
+# Caso ficticio: la óptica, parte 5. No lo abras hasta escribir tu dictamen.
+puertos 4
+vence switch 120
+vence vecinos 900
+equipo mostrador puerto 1 ip 10.60.5.20/8 via 10.60.5.1
+equipo taller puerto 2 ip 10.60.5.30/24 via 10.60.5.1
+equipo respaldo puerto 3 ip 10.60.5.40/24 via 10.60.5.1
+router router puerto 4 ip 10.60.5.1/24
+
+pedir mostrador 10.60.5.30
+esperar 420
+pedir mostrador 10.60.5.30
+esperar 10
+pedir mostrador 10.80.1.7
+esperar 10
+pedir respaldo 10.80.1.7

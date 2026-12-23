@@ -1,0 +1,192 @@
+{
+  "id": "redes/03",
+  "titulo": "La red local: el switch y ARP",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura de computadoras y sistemas operativos. Hace falta para el laboratorio en la máquina virtual.",
+    "Decir qué acepta un programa que escucha en una dirección y un puerto, como en la clase 13 de Arquitectura.",
+    "Leer un script de Bash y una función corta de Python antes de correrlos. Lo que hace falta de tramas y de prefijos se recuerda en las lecturas."
+  ],
+  "entender": [
+    "Por qué una trama llega a veces a un solo equipo y a veces a todos, sin que nadie haya cambiado nada.",
+    "Por qué un equipo pregunta por el router y no por el destino final, y qué delata en una captura que está preguntando por quien no debe."
+  ],
+  "construir": {
+    "que": "La predicción completa, trama por trama, de lo que pasa en un switch con cuatro equipos: por dónde sale cada una, quién la recibe y cómo quedan las tablas. Una de las redes se arma con network namespaces en la máquina virtual propia o se recorre con un programa que aplica las reglas.",
+    "comprobar": "Escribí cada trama antes de comprobarla. Si para explicar por qué se vio una trama ajena nombraste «la tabla» sin decir de quién es, hay un error: vaciá una sola de las dos tablas y fijate si cambia la pregunta de ARP o los puertos por los que sale el paquete."
+  },
+  "objetivos": [
+    "Predecir por qué puertos sale una trama a partir de las que pasaron antes por el switch.",
+    "Decidir por qué dirección pregunta ARP un equipo, según su prefijo y el destino.",
+    "Distinguir la tabla del switch de la tabla de vecinos de un equipo, y reconocer en una captura cuál de las dos faltaba.",
+    "Decir qué no demuestra una captura hecha desde un tercer equipo."
+  ],
+  "requiere": [
+    "arquitectura-so/13"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "sa-switch",
+      "grupo": "base",
+      "para_que": "En inglés. §3.2.1 para cómo aprende un switch, que se lee en la parte 1 de la práctica, §3.2.2 para los plazos y §3.2.4 para el broadcast."
+    },
+    {
+      "ref": "sa-ip",
+      "grupo": "base",
+      "para_que": "En inglés. §3.3.6: qué pregunta ARP, quién guarda cada pareja y por qué se pregunta por el router."
+    },
+    {
+      "ref": "sa-ethernet",
+      "grupo": "base",
+      "para_que": "En inglés. «Addresses», en el §2.6.2: qué tramas acepta una placa de red y cuáles descarta."
+    },
+    {
+      "ref": "arp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. «Packet Generation» y «Packet Reception», los pasos exactos de quien pregunta y de quien recibe."
+    },
+    {
+      "ref": "man-arp",
+      "grupo": "base",
+      "para_que": "En inglés. Cuánto dura una entrada en Linux y cómo la confirma antes de olvidarla."
+    },
+    {
+      "ref": "man-vecinos",
+      "grupo": "base",
+      "para_que": "En inglés. Los estados de una entrada que muestra `ip neigh`."
+    },
+    {
+      "ref": "man-bridge",
+      "grupo": "base",
+      "para_que": "En inglés. `bridge fdb show` y `bridge fdb flush`, para mirar y vaciar la tabla del switch en el laboratorio."
+    },
+    {
+      "ref": "man-ip-link",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se crea un bridge y se le conectan puertos, para leer `laboratorio.sh`."
+    },
+    {
+      "ref": "man-netns",
+      "grupo": "base",
+      "para_que": "En inglés. Qué separa un network namespace y cómo se crea y se borra uno con nombre, para el laboratorio."
+    },
+    {
+      "ref": "man-veth",
+      "grupo": "base",
+      "para_que": "En inglés. El cable virtual con el que el laboratorio une cada equipo al switch."
+    },
+    {
+      "ref": "man-tcpdump",
+      "grupo": "base",
+      "para_que": "En inglés. La opción `-e`, que muestra las direcciones Ethernet, y `-p`, que explica qué ve una captura."
+    },
+    {
+      "ref": "man-arpwatch",
+      "grupo": "base",
+      "para_que": "En inglés. Qué avisa un programa que vigila qué dirección Ethernet usa cada IP."
+    },
+    {
+      "ref": "suplantacion-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §4: qué puede comparar un switch para no aceptar una dirección que no corresponde a ese puerto."
+    },
+    {
+      "ref": "ipv6-vecinos-rfc",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §3, para comparar después cómo se resuelve lo mismo en IPv6, sin broadcast."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«La impresora no contestó» (10 min)",
+      "texto": "Caso ficticio. En un estudio de fotografía hay una computadora de edición, una impresora, una notebook y un router, los cuatro enchufados al mismo switch. Alguien pone a la notebook a capturar todo lo que pasa por su cable y, desde la computadora de edición, manda a imprimir una foto. En la notebook aparece una sola línea: la computadora de edición le pregunta a toda la red quién es la impresora. No aparece ninguna respuesta ni la foto. Quien mira concluye: «la impresora no contestó y la foto no se mandó». ¿Qué prueba esa captura y qué no? ¿Por qué se habrá visto justo esa línea y ninguna otra? Antes de tocar la impresora, ¿dónde mirarías y qué buscarías? Contestá sin buscar y explicá tu razonamiento. Anotá también qué observación te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "El switch aprende mirando el origen (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Por dónde sale (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "ARP: a quién se le entrega ahora (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Por quién se pregunta (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Dos tablas que vencen por separado (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué tabla faltaba (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/03-switch-y-arp",
+      "verifica": "labs/03-switch-y-arp/check.sh",
+      "titulo": "Predecir a quién le llega cada trama (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate de qué dirección habla (la Ethernet o la IP, la de origen o la de destino) y de qué equipo es la tabla. Después fijate si la conclusión sale de ahí.",
+      "titulo": "Las notas del estudio (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (26 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

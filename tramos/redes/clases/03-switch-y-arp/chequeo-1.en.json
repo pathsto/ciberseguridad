@@ -1,0 +1,32 @@
+{
+  "original": "b5dc92b64cca",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A four-port switch has only `caja` in its table, on port 2. A frame from `balanza` to `caja` comes in on port 4. What does the switch do?",
+      "opciones": [
+        "It sends it on 2, and writes down that `balanza` is reached through 4",
+        "It sends it on 2, and leaves the table as it is: the destination was already there",
+        "It sends it on 1, 2 and 3: it doesn’t know `balanza` yet"
+      ],
+      "explicacion": "It goes out on 2 and `balanza` is written down on 4. Those are two steps with two addresses: it learns with the source and decides with the destination. The second option does only the second step, and that way the table would never grow. The third uses the source to decide where it goes out: `balanza` being new changes nothing, because the one that has to be found is `caja`, and the switch has `caja`."
+    },
+    "c1-2": {
+      "enunciado": "On the same switch, on port 3 there is an illuminated sign, `cartel`, which receives texts and never sends anything. `balanza` sends it a hundred frames in a row. Where do they go out?",
+      "opciones": [
+        "The first, on every port except the one it came in on; the others, only on 3, because the switch has now seen where it was",
+        "None goes out: the switch discards them until it knows the port of `cartel`",
+        "All hundred go out on every port except the one they came in on, because the switch never received anything from `cartel`"
+      ],
+      "explicacion": "All hundred go out everywhere. The switch learns when it **receives** a frame with that source, and `cartel` doesn’t send any. The first option is the most common mistake: imagining that the switch learns from the delivery. It sent copies on three ports and no one told it which one worked. The second contradicts the rule: if it doesn’t know the destination, it doesn’t discard the frame, it sends it everywhere so that it arrives."
+    },
+    "c1-3": {
+      "enunciado": "A small switch is plugged into port 1 of the main switch, with `mesa-a` and `mesa-b`. The main one has both of them on port 1. A frame from `mesa-a` to `mesa-b` arrives on that port. What does the main switch do?",
+      "opciones": [
+        "It sends it back on 1, because that’s where it has `mesa-b` written down",
+        "It doesn’t send it on any port: the destination is on the same side it came in from",
+        "It sends it on all the other ports, because it can’t use the one the table says"
+      ],
+      "explicacion": "It doesn’t send it. Both are behind port 1, so there’s no one waiting for it on the other side of the switch. The first option follows the table to the letter and would give `mesa-b` a second copy. The third confuses this case with an unknown destination: here the switch knows where it is, and for that very reason does nothing. By the way, notice that two addresses on one port isn’t an error."
+    }
+  }
+}

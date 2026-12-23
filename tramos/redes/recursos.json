@@ -29,7 +29,7 @@
       "url": "https://book.systemsapproach.org/internetworking/ethernet.html",
       "licencia": "CC-BY-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: §§3.2.1 y 3.2.4, y el §3.2.5 hasta el formato de la cabecera. Explica cómo un switch aprende dónde está cada equipo, qué hace con lo que no conoce y cómo una VLAN separa redes sobre los mismos equipos: eso último es solo una mención, el tramo no practica VLAN.",
+      "por_que": "Clase 3. Leído: §§3.2.1, 3.2.2 y 3.2.4, y el §3.2.5 hasta el formato de la cabecera. Explica cómo un switch aprende dónde está cada equipo, qué hace con lo que no conoce y cómo una VLAN separa redes sobre los mismos equipos: eso último es solo una mención, el tramo no practica VLAN.",
       "tipo": "documento",
       "revisado": null
     },
@@ -173,6 +173,17 @@
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
       "por_que": "Clase 3. Leído: «Packet Generation» y «Packet Reception». Muestra que un equipo guarda lo que le dicen antes de mirar si era una respuesta. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "suplantacion-rfc",
+      "titulo": "RFC 6959: Source Address Validation Improvement (SAVI) Threat Scope",
+      "autor": "D. McPherson, F. Baker y J. Halpern",
+      "url": "https://www.rfc-editor.org/rfc/rfc6959.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §§3.2.1 y 4. Dice qué puede comparar un switch (la IP, la dirección Ethernet y el puerto) para descartar una dirección que no corresponde, también en los mensajes de ARP. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -469,7 +480,7 @@
       "url": "https://www.tcpdump.org/manpages/tcpdump.1.html",
       "licencia": "BSD de 4 cláusulas (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 1, 3 y 8. Leído: las opciones -r, -w, -n, -e, -x y -xx y el comienzo de «TCP Packets». Sirve para leer una captura guardada, ver sus bytes (-xx incluye la cabecera de Ethernet) y entender cada campo de una línea de TCP.",
+      "por_que": "Clases 1, 3 y 8. Leído: las opciones -r, -w, -n, -e, -p, -x y -xx y el comienzo de «TCP Packets». Sirve para leer una captura guardada, ver sus bytes (-xx incluye la cabecera de Ethernet) y entender cada campo de una línea de TCP.",
       "tipo": "documento",
       "revisado": null
     },
@@ -481,6 +492,39 @@
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
       "por_que": "Clases 3 y 6. Leído: los estados de una entrada. Permite distinguir un vecino que contestó de uno que nunca apareció.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-arp",
+      "titulo": "arp(7)",
+      "autor": "Proyecto man-pages de Linux",
+      "url": "https://man7.org/linux/man-pages/man7/arp.7.html",
+      "licencia": "Linux-man-pages-1-para (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: la descripción y las interfaces de /proc. Dice cuánto dura una entrada de la tabla de vecinos en Linux, que una entrada dudosa se confirma primero con ese equipo y después por broadcast, y cuántas veces se pregunta.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-ip-link",
+      "titulo": "ip-link(8)",
+      "autor": "Proyecto iproute2",
+      "url": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: las opciones del tipo bridge (stp_state, mcast_snooping), master y fdb_flush. Es cómo se arma un switch con Linux y se le conectan puertos.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-arpwatch",
+      "titulo": "arpwatch(8)",
+      "autor": "Laboratorio Nacional Lawrence Berkeley, manual de Debian",
+      "url": "https://manpages.debian.org/trixie/arpwatch/arpwatch.8.en.html",
+      "licencia": "BSD-4-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: la descripción y los mensajes de aviso. Vigila qué dirección Ethernet usa cada IP y avisa cuando cambia, sin decir por qué.",
       "tipo": "documento",
       "revisado": null
     },
@@ -678,7 +722,7 @@
       "url": "https://man7.org/linux/man-pages/man8/bridge.8.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: «bridge fdb» y «bridge fdb show». Muestra la tabla del switch: en qué puerto aprendió cada dirección. No es la tabla de vecinos, que es de cada equipo.",
+      "por_que": "Clase 3. Leído: «bridge fdb», «bridge fdb show» y «bridge fdb flush». Muestra la tabla del switch: en qué puerto aprendió cada dirección. No es la tabla de vecinos, que es de cada equipo.",
       "tipo": "documento",
       "revisado": null
     },
