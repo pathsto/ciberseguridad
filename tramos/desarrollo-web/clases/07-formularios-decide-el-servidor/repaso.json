@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una colonia de vacaciones tiene la tabla `grupos`, con `cupo INTEGER CHECK (cupo <= 30)`. Un programa en Python intenta agregar un grupo con cupo 45. ¿Qué queda en la tabla por ese intento?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un grupo con cupo 30, el máximo que admite",
+        "Ninguna fila nueva, y el programa recibe un error",
+        "Un grupo con cupo 45, marcado para revisar"
+      ],
+      "correcta": 1,
+      "explicacion": "Ninguna fila nueva. Como en la clase 8 de Datos y bases de datos, una restricción acepta la fila entera o la rechaza entera: no corrige el valor ni lo deja pendiente. El rechazo le llega al programa como un error, y es el programa quien tiene que hacer algo con eso. La primera opción es tentadora porque parece amable, pero la base no puede saber si quisieron decir 30. Hoy vas a ver qué lee una persona cuando el programa no hace nada."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En el formulario de una radio, el campo del tema es `<input id=\"tema\" type=\"text\">`. La etiqueta funciona, se puede escribir y el botón manda el formulario. ¿Qué recibe el servidor sobre el tema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el campo no tiene `name`",
+        "Lo que se escribió, con el nombre `tema`",
+        "Un texto vacío, con el nombre `tema`"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. Lo que viaja es el par del `name` y el valor, y este campo no tiene `name`: el navegador no lo manda. El `id` sirve para unir la etiqueta, como en la clase 2, y por eso todo parece andar. Tampoco llega un texto vacío: eso pasa cuando el campo tiene `name` y nadie escribió. La diferencia entre «llegó vacío» y «no llegó» va a importar hoy."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. `ficha = {\"nombre\": \"Raúl\", \"patio\": \"\"}`. Un programa hace `ficha.get(\"altura\", \"\")` y después `ficha[\"altura\"]`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los dos dan un texto vacío",
+        "Los dos se frenan, porque la clave no está",
+        "El primero da un texto vacío y el segundo se frena"
+      ],
+      "correcta": 2,
+      "explicacion": "El primero da `\"\"` y el segundo se frena con `KeyError`. `get` devuelve lo que pusiste después de la coma cuando la clave no está; los corchetes exigen que esté. Con `patio` los dos darían `\"\"`, porque la clave está y su valor es un texto vacío. Los datos de un formulario se leen igual que un diccionario, y puede faltar cualquiera."
+    }
+  ]
+}

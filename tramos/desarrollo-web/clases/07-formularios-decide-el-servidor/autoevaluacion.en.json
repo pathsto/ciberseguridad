@@ -1,0 +1,55 @@
+{
+  "original": "000000000000",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A library lends books for up to 5 days. On the page, `dias` (days) has `type=\"number\" min=\"1\" max=\"5\" required`. On the server, the function only checks that `dias` isn’t empty. In the table it says `dias INTEGER NOT NULL CHECK (dias BETWEEN 1 AND 30)`. A program sends `dias=12`. What happens?",
+      "opciones": [
+        "A 12-day loan is saved",
+        "The field’s `max` stops it",
+        "The table’s `CHECK` stops it"
+      ],
+      "explicacion": "It’s saved. The browser applies the `max`, and that program didn’t open the page. The server asks whether there’s something, and there is. The table accepts up to 30, so 12 looks fine to it. There are three rules about the same value and each says something different; the 5-day one is only on the page. Having a `CHECK` is reassuring, but you have to read what it compares. The rule of 5 goes in the server’s function."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A suggestions form rejects the ones that have `;`, `--` or an apostrophe, “to protect the database”. The program saves with `INSERT INTO sugerencias (texto) VALUES (?)`, with the text separately, and the page shows them with `{{ texto }}`. Two neighbours complained, because they can’t write “D'Elía”. What do you change?",
+      "opciones": [
+        "I replace the apostrophe with a space before saving",
+        "I remove that rule and leave a maximum length",
+        "I leave the rule and say which signs can’t be used"
+      ],
+      "explicacion": "I remove the rule and leave a maximum. The database is already protected by the `?`: the text arrives as data, with whatever signs it has, as in class 12 of Data and databases. The page is protected because the template escapes. The rule adds no protection and rejects real surnames. Replacing the apostrophe saves a name nobody wrote. Giving a warning is kinder, and people still can’t write their surname. Free text does need a length limit."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a club, the table has `apodo TEXT NOT NULL CHECK (length(apodo) <= 20)`, for the nickname. The server says: `if len(apodo.strip()) > 20:` answer 422 with the reason; if not, `guardar(apodo)`, which saves it. A nickname of 20 letters with three spaces at the end arrives. What does it answer?",
+      "opciones": [
+        "303, and it’s saved without the spaces",
+        "422, because it has 23 characters",
+        "500, and it isn’t saved"
+      ],
+      "explicacion": "500. The rule counts the text without spaces, 20, and lets it through. But `apodo` is what’s saved, and it still has 23, so the `CHECK` stops it. The server wasn’t expecting that error. It checked one value and saved another. The other two answers assume the same one was used in both places: the clean one in the first, the original in the second. With `apodo = apodo.strip()` at the beginning, it’s saved and answers 303."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a vegetable garden, `POST /pedidos` saves a row and answers 303 to `/pedidos` (orders); if something doesn’t meet a rule, it answers 422 and doesn’t save. No other address saves. This is the complete log of one afternoon, which began with the table empty:\n\n```text\n\"GET /pedidos/nuevo HTTP/1.1\" 200 -\n\"POST /pedidos HTTP/1.1\" 422 -\n\"POST /pedidos HTTP/1.1\" 303 -\n\"GET /pedidos HTTP/1.1\" 200 -\n\"GET /pedidos HTTP/1.1\" 200 -\n\"GET /pedidos/nuevo HTTP/1.1\" 200 -\n\"POST /pedidos HTTP/1.1\" 303 -\n\"GET /pedidos HTTP/1.1\" 200 -\n```\n\nHow many rows are there?",
+      "opciones": [
+        "Two",
+        "Three",
+        "One"
+      ],
+      "explicacion": "Two: one for each `POST` with 303. The 422 one didn’t save. The repeated `GET`s are reloads and don’t save either. It isn’t just one, even though both requests may be from the same person and say the same thing: the 303 keeps a reload from repeating the `POST`, and here there were two `POST`s. If you counted three, you added up every `POST` without looking at what each one got back."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In an animal shelter, the server reads the age with `edad = request.form[\"edad\"]` and then passes it through its rules, which answer 422 with the reason “Write the age in years”. A program sends the form without the field `edad`. What does it receive?",
+      "opciones": [
+        "422, with the reason about the age",
+        "400, with a page from Flask",
+        "500, because the shelter’s program stopped"
+      ],
+      "explicacion": "400, with Flask’s page. Square brackets demand that the field be there; if it isn’t, Flask stops the function there and answers on its own. The rules never run, so their reason doesn’t appear. It isn’t a 500: Flask treats that case as a problem with what was sent. With `request.form.get(\"edad\", \"\")` the missing field becomes an empty text, the rule looks at it and the 422 comes out with the reason."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A canteen takes orders with a form. `turno` (sitting) is Mediodía (midday) or Noche (evening). `raciones` (portions) goes from 1 to 6. `nota` (note) is optional and has up to 120 characters. The three fields arrive clean, in a dictionary `datos`; if one didn’t come, it’s `\"\"`. Write the function `revisar(datos)`, which returns the reasons by field. Then propose the five submissions you’d try first and what you expect from each. Lastly: someone tried only submissions that have to fail, and they all failed. Which mistake in the function might they not have seen?",
+      "respuesta_modelo": "```python\ndef revisar(datos):\n    errores = {}\n    if datos[\"turno\"] not in (\"Mediodía\", \"Noche\"):\n        errores[\"turno\"] = \"Elegí Mediodía o Noche.\"\n    if datos[\"raciones\"] not in (\"1\", \"2\", \"3\", \"4\", \"5\", \"6\"):\n        errores[\"raciones\"] = \"Pedí de 1 a 6 raciones.\"\n    if len(datos[\"nota\"]) > 120:\n        errores[\"nota\"] = \"Usá 120 caracteres o menos.\"\n    return errores\n```\n\nSubmissions: 1) Noche, 6 portions, no note: no error; it tests an edge and that the note is optional. 2) Noche, 7 portions: error in `raciones`. 3) “Merienda” (afternoon tea), 2 portions: error in `turno`. 4) Everything fine and a note of 121 characters: error in `nota`. 5) All three empty: errors in `turno` and in `raciones`, both together, and none in `nota`. Whoever tried only submissions that fail wouldn’t see a function that rejects everything. It would happen, for example, if `raciones` were compared with numbers and not with texts, or if the note were treated as required.",
+      "explicacion": "Checking `raciones` in another way is valid too, if “dos” (two), “0”, “7” and the empty text stay out without the function stopping: `int(datos[\"raciones\"])` on its own stops with “dos”. The submissions can be others. Check that there’s at least one that has to pass, one right on the edge and another just past it, and one with two errors at once. What’s most often forgotten is the note: optional doesn’t mean without rules, and it doesn’t get a reason when it’s empty either. A rule that says no to everything passes every rejection test."
+    }
+  }
+}
