@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una tabla guarda los rechazos de una puerta durante una semana. Alguien agrupa con `strftime('%H', momento)` y obtiene «09: 21 rechazos». ¿Qué cuenta ese 21?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los rechazos de 9 a 10 del día con más rechazos",
+        "Los rechazos de 9 a 10 de todos los días juntos",
+        "Los rechazos de las 9 en punto, sin los minutos"
+      ],
+      "correcta": 1,
+      "explicacion": "Los de todos los días juntos. `%H` deja solo la hora y pierde la fecha, como viste en la clase 5 de Datos y bases de datos. Si querés saber qué mañana fue la rara, hay que agrupar por `'%Y-%m-%d %H'`. El error común es leer «09» como un momento. Hoy vas a agrupar por hora otra vez, y la fecha tiene que estar."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "La columna `repite` está en `NULL` en casi todas las filas y en unas pocas guarda un `id`. Querés contar las que no lo tienen. ¿Qué da `SELECT COUNT(*) FROM eventos WHERE repite = NULL`?",
+      "tipo": "opcion",
+      "opciones": [
+        "La cantidad de filas sin `repite`",
+        "Un error, porque falta un valor",
+        "Cero, sin ningún aviso"
+      ],
+      "correcta": 2,
+      "explicacion": "Da cero. Comparar algo con `NULL` no da verdadero ni falso: da `NULL`, y `WHERE` deja pasar solo lo verdadero. Es lo de la clase 3 de Datos y bases de datos, y se escribe `repite IS NULL`. La primera opción es lo que se quiso preguntar. Lo peligroso es que la consulta corre igual, y un cero parece una respuesta."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. A las 10:00, la cuenta `turno` falló desde `10.6.0.8`. Hoy a la tarde esa dirección es de la notebook de Ema. ¿Qué te hace falta para decir desde qué equipo se intentó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Saber qué equipo tenía `10.6.0.8` a las 10:00",
+        "Preguntarle a Ema si a las 10:00 usó la cuenta `turno`",
+        "Buscar otros fallos de `10.6.0.8` durante la tarde"
+      ],
+      "correcta": 0,
+      "explicacion": "El préstamo de esa dirección a esa hora. Como en la clase 9 de Seguridad de redes y monitoreo, una dirección es de quien la tenía **entonces**, y a la tarde pudo cambiar de manos. Preguntarle a Ema ya supone que era su equipo. Los fallos de la tarde hablan de otro momento. Con los nombres de cuenta pasa lo mismo: hoy vas a unir por identidad, y cada nombre vale entre dos fechas."
+    }
+  ]
+}

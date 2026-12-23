@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. El agente de una pinturería usa `ejecutar_comando(texto)` para una sola cosa: leer el archivo del stock. ¿Qué cambio achica más lo que puede salir mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir en la descripción que es solo para leer el stock",
+        "Aceptar solo los textos que empiecen con el comando de lectura",
+        "Reemplazarla por `ver_stock(pintura)`, que lee ese archivo"
+      ],
+      "correcta": 2,
+      "explicacion": "Reemplazarla. Con `ver_stock`, el modelo elige una pintura y nada más. La descripción es texto que el modelo puede no seguir. Mirar cómo empieza parece un buen control, pero un comando que empieza bien puede leer otro archivo o seguir con otra orden: queda abierta, con un filtro que hay que acertar."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El agente de un gimnasio contesta en qué horario hay clases, y nada más. Tiene `ver_socios`, que solo lee y muestra nombres y teléfonos. ¿Se queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: su trabajo no la usa, y muestra datos de personas",
+        "Sí: una herramienta que no cambia nada no puede hacer daño",
+        "Sí, si en el prompt se le pide que no la use"
+      ],
+      "correcta": 0,
+      "explicacion": "No. Para decir un horario no hacen falta los teléfonos de nadie. El error más probable es el segundo: se piensa el daño como un cambio en la base, y mostrar datos también lo es. Si se sabe que no la tiene que usar, sacarla es más simple y más firme que pedírselo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En un consultorio, `ver_turnos(dia)` pasa a usar una conexión que solo puede leer. ¿Qué evita ese cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que muestre turnos que quien pregunta no tendría que ver",
+        "Que esa función cambie la base, aunque tenga un error",
+        "Que el modelo pida una herramienta que no le dieron"
+      ],
+      "correcta": 1,
+      "explicacion": "Que esa función cambie la base. Aunque alguien la modifique mal y escriba un `UPDATE`, la conexión lo rechaza. No decide quién puede ver qué: leer sigue permitido, con todos los turnos. Y el modelo puede pedir cualquier nombre. Son tres problemas distintos, y cada uno necesita su control."
+    }
+  ]
+}

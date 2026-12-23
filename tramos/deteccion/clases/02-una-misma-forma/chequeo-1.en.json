@@ -1,0 +1,32 @@
+{
+  "original": "d25dd03acbc6",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. The appointment log of a doctor’s office says: `usuario=agente-turnos accion=cambio objeto=\"turno 14\"`. Another log, the agent’s own, says that at that time it was working at Mora’s request. You’re normalizing the line from the **first** one. What goes in `en_nombre_de`?",
+      "opciones": [
+        "NULL: this line doesn’t say at whose request",
+        "Mora: the other log says so for that time",
+        "`agente-turnos`: it’s the account that made the change"
+      ],
+      "explicacion": "NULL. Each event holds what **its** line says. That Mora asked for it is very likely, and it can be shown later by joining the two logs. If you write it here, the appointment log seems to say something it never said, and nobody can review that join. The third option repeats the `actor`: who did it and at whose request are two questions."
+    },
+    "c1-2": {
+      "enunciado": "A file has two identical lines, 40 and 41. Which `id` always lets you get back to the exact line each event came from?",
+      "opciones": [
+        "The time, the machine and the user, joined in a single text",
+        "A number the database gives in order, as it loads",
+        "The name of the file and the line number"
+      ],
+      "explicacion": "File and line number: `registro.log:40` and `registro.log:41` are different even if the text is the same. The first option gives both the same `id`, and one is lost. The second tells them apart, but doesn’t say where to look; besides, if you run the load again, it gives them new numbers and they go in again. The limit of the chosen `id` is that the file must not be replaced by another with the same name."
+    },
+    "c1-3": {
+      "enunciado": "To save space, someone suggests deleting the source files and the `original` column: “everything is already in the other columns”. What is lost?",
+      "opciones": [
+        "Nothing important, if the load’s counts came out right",
+        "Being able to review what was interpreted and build the table again",
+        "The `id`, because the database computes it from `original`"
+      ],
+      "explicacion": "The way back is lost. The columns are one reading of the line. If the program misunderstood a result, without the original there’s nothing to notice it with or to correct it from. Counts that add up say how many lines went in, not whether they were read correctly. The `id` doesn’t come from the text: it comes from the file and the line number."
+    }
+  }
+}

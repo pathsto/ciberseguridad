@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un archivo histórico buscás si la cuenta `visitas` borró fichas del 1 al 5 de abril. La consulta da cero filas. La ficha de la fuente dice: «anota altas y cambios; los borrados no se anotan». De las 120 señales están las 120. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "No aparece ningún borrado de `visitas` del 1 al 5 de abril",
+        "No se puede ver: esta fuente no anota los borrados",
+        "No se puede saber: puede faltar una parte del registro"
+      ],
+      "correcta": 1,
+      "explicacion": "No se puede ver. Las 120 señales, 5 días por 24 horas, dicen que el registro funcionó. No dicen que guarde borrados, y la ficha avisa que no. Con cien borrados la consulta también daría cero. La primera opción es la trampa más fácil, porque trae fechas y suena completa. La tercera inventa un hueco que las señales descartan: el problema es otro."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Buscás ingresos de `invitado` en los equipos `sala` y `taller`, del 10 al 12 de mayo inclusive. La fuente anota cada ingreso y manda una señal por hora desde cada equipo. La consulta da cero filas y contás 138 señales. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribo que no aparece: 138 señales son más que las 72 horas del plazo",
+        "Busco qué señales faltan y separo esas horas y ese equipo en la respuesta",
+        "Descarto la búsqueda entera: con señales de menos no se puede decir nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Tendría que haber 2 equipos × 3 días × 24 horas = 144, y faltan 6. En esas horas no se puede saber, y en las demás no aparece. La primera cuenta las horas y se olvida de que son dos equipos. La tercera tira 138 horas de registro que sí contestan. La respuesta se parte, con las fechas de cada parte."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una consulta busca ingresos de la cuenta `Lucía` en marzo y da cero filas. La fuente anota ingresos y está completa. En febrero hubo un ingreso suyo, que viste en el registro. Corrés la misma consulta desde febrero y también da cero filas. ¿Qué aprendiste?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la consulta no reconoce esa cuenta: hay que corregirla",
+        "Que en marzo no entró: las dos búsquedas dan lo mismo",
+        "Que en febrero el registro estuvo incompleto unas horas"
+      ],
+      "correcta": 0,
+      "explicacion": "Que la consulta no encuentra ni lo que sabés que está. Puede estar mal escrito el nombre, por ejemplo `Lucía` donde el registro dice `lucia`, o sobrar una condición. Eso es una prueba de control, y falló. La segunda opción toma dos resultados malos por una confirmación. La tercera no puede ser la causa: ese ingreso de febrero lo viste en el registro."
+    }
+  ]
+}

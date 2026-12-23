@@ -1,0 +1,28 @@
+{
+  "original": "97f1a902dcce",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An AI agent has the account `agente-riego` and the task “adjust the irrigation in greenhouse 2, from 6:00 to 7:00”. The log shows an adjustment made with `agente-riego` in greenhouse 5, at 6:20. What is proven?",
+      "opciones": [
+        "That something the task didn’t name was touched with that account",
+        "That the agent misunderstood the request and went to the wrong greenhouse",
+        "That someone else got hold of the password for `agente-riego`"
+      ],
+      "explicacion": "Only the first: the account, the place and the time. The other two are possible causes, and so is the agent having read a text with someone else’s order. The row is the same in all three cases. Telling them apart takes something else, such as the log of what the agent’s program did. The most common mistake is choosing the cause that best rounds off the story."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. You were searching for night-time logins with the account `prensa`. There are none, and the log is complete. Looking at the rows you see that `prensa` logged in at midday three times from a machine it had never used. How do you write it down?",
+      "opciones": [
+        "I rewrite the hypothesis: “it logged in from a new machine”, and put “it appears”",
+        "I write “it does not appear” and don’t mention the machine, which wasn’t what I was looking for",
+        "I write “it does not appear” for the first and open another hypothesis with what I saw"
+      ],
+      "explicacion": "Both things, each under its own name. The first search answered: at night it does not appear. The machine is a new idea that came from looking, and to test it you have to say what you would see if it were nothing: for example, that `prensa` had its computer replaced. The first option erases the original question and passes the second one off as a success. The second hides a useful piece of data."
+    },
+    "c3-3": {
+      "enunciado": "Go back to the music school: they suspect that sheet music is being downloaded with the account of Quiroga, who is travelling from 5 to 15 June. The server records downloads and not openings on screen, and there is a log, with no gaps, from 1 to 10 June. Write the hypothesis, what you would see if it weren’t true and what can’t be answered.",
+      "respuesta_modelo": "Hypothesis: “Quiroga’s account downloaded sheet music from the server between 5 and 10 June”. If it weren’t true: no downloads by that account on those days. It can’t be answered whether someone looked at sheet music on screen, because that isn’t recorded, or what happened from 11 to 15 June, because there is no log. Ordinary explanation to rule out: that Quiroga downloaded it during the trip. You ask Quiroga.",
+      "explicacion": "The useful period is where the trip and the log overlap: from 5 to 10 June. From 1 to 4 June Quiroga was there, so a download then says nothing. The two limits are different: one is an action the source doesn’t keep, and the other, days that are missing. If your answer separates them and doesn’t name a culprit, it’s fine even if it uses other words."
+    }
+  }
+}

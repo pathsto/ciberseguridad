@@ -1,0 +1,32 @@
+{
+  "original": "80cb40ec6b8c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Someone narrows their computer’s window and a street market’s page adjusts well. Then they open it on their phone and see all of it, but tiny, as if from far away. What is missing, very probably?",
+      "opciones": [
+        "Larger letters in the style sheet",
+        "The `<meta name=\"viewport\">` in the `<head>`",
+        "A media query written for that phone"
+      ],
+      "explicacion": "The `viewport` is missing. Without it, the phone lays the page out at a computer’s width and shrinks it to make it fit. The styles for a narrow screen exist, because they worked in the window, but they are not used: the phone says it is wider. Making the letters larger covers up the symptom on that phone and makes them larger on the other screens too. Another media query would have the same problem as the ones already there."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A program checks a bicycle workshop’s page and says “6 images, 0 without `alt`”. The photo of a bent wheel has `alt=\"IMG_2041\"`. What can be said about that result?",
+      "opciones": [
+        "That it is true, and does not say whether the texts describe the photos",
+        "That it is false, because that photo is not described",
+        "That it is true, and so all six photos are properly described"
+      ],
+      "explicacion": "It is true: all six have an `alt`, and that is what it counted. It does not measure whether the text is any use. The second option blames the program for something it did not claim. The third makes it say more than it said, and it is the one that lets the mistake through. To know whether `IMG_2041` describes a bent wheel, someone has to look at the photo."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A library’s style sheet has `outline: none` and, in the same `:focus-visible` rule, a yellow background and a thick border. Does it pass the focus test?",
+      "opciones": [
+        "No: once the `outline` is removed, the focus can no longer be seen on the page",
+        "Yes: `Tab` gets to the same places",
+        "It depends on whether, with `Tab`, it can be seen on every element"
+      ],
+      "explicacion": "It depends on what you see when you go through it. `outline` is one way of marking the focus, not the only one: the background and the border may be enough. It has to be checked on every element, because a yellow background does not stand out on another yellow. The first option judges by one word in the code. The second answers a different question: getting there with the keyboard is not the same as seeing where you got to."
+    }
+  }
+}

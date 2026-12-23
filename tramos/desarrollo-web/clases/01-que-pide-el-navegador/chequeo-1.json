@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. La página de un club es un archivo que nombra una hoja de estilos, un script y dos fotos distintas, y tiene un enlace a otra página. Alguien la abre por primera vez y no toca nada. De lo que está escrito en ese archivo, ¿qué le pide el navegador al servidor para mostrarla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un pedido: el servidor manda la página con todo lo que ese archivo nombra",
+        "Cinco pedidos: el archivo, la hoja de estilos, el script y las dos fotos",
+        "Seis pedidos: los cinco anteriores y la otra página, por si la visitan"
+      ],
+      "correcta": 1,
+      "explicacion": "Cinco. El primero trae el archivo, y al leerlo el navegador descubre las otras cuatro cosas que necesita para mostrar la página. El error más común es pensar que llega todo junto: el servidor contesta lo que se le pide, y el primer pedido fue por un solo archivo. El enlace nombra otra página, pero para mostrar esta no hace falta: se pide cuando alguien lo sigue. Qué había que mirar: para qué sirve cada cosa que el archivo nombra."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En el registro de una primera visita, el pedido del logo aparece siempre después del de la página. ¿Por qué no puede ser al revés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el navegador se entera de que hay un logo al leer el HTML",
+        "Porque el servidor contesta primero los archivos más livianos",
+        "Porque las imágenes se piden cuando la página ya se terminó de mostrar"
+      ],
+      "correcta": 0,
+      "explicacion": "Porque antes de leer el HTML no sabe que el logo existe. Nadie más se lo dice: el servidor no avisa. El tamaño no decide nada, y además el servidor solo contesta lo que ya le pidieron. Lo último se parece, pero dice de más: el navegador puede pedir las imágenes mientras sigue armando la página. Lo único que hace falta es haber leído la línea que las nombra."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. La página de una panadería se ve bien, menos la foto. El HTML dice `<img src=\"Local.jpg\">`. En la carpeta del servidor, que distingue mayúsculas de minúsculas, el archivo se llama `local.jpg`. En el registro está `\"GET /Local.jpg HTTP/1.1\" 404`. ¿Qué arregla la foto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reiniciar el servidor, porque contestó con un error",
+        "Nombrar la foto también en la hoja de estilos",
+        "Hacer que el nombre del HTML y el del archivo sean iguales"
+      ],
+      "correcta": 2,
+      "explicacion": "Que los dos nombres coincidan. El pedido lleva el nombre tal como está escrito en el HTML, y el servidor busca ese. Reiniciarlo no cambia ningún nombre: contestó bien, porque `Local.jpg` no existe. La hoja de estilos sirve para el aspecto, y si nombrara `Local.jpg` daría el mismo 404. Qué había que mirar: la ruta del registro, letra por letra, contra el nombre del archivo."
+    }
+  ]
+}

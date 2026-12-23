@@ -1,5 +1,5 @@
 {
-  "original": "924203dc1563",
+  "original": "352f3ef713ff",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -20,6 +20,42 @@
     "python-http-server": {
       "titulo": "http.server — HTTP servers",
       "por_que": "Class 1. Read: “Command-line interface” and “Security considerations”. It is the server for the first practice. It warns that it is not for production and that, without --bind, it listens on every interface."
+    },
+    "mdn-cache-es": {
+      "titulo": "HTTP caching (in Spanish)",
+      "por_que": "Class 1. Read: “Caché heurística” (heuristic caching) and “Validación” (validation). It explains when the browser uses a copy without asking and what a 304 is."
+    },
+    "mdn-cache-en": {
+      "titulo": "HTTP caching",
+      "por_que": "Class 1. Read: “Heuristic caching”, “Validation” and “Reload and force reload”. It explains when the browser uses a copy without asking and what a 304 is."
+    },
+    "mdn-img-es": {
+      "titulo": "<img> HTML image embed element (in Spanish)",
+      "por_que": "Class 1. Read: “Notas de uso” (usage notes). It says what the alt text is for and that it is shown if the image cannot be loaded."
+    },
+    "mdn-form-en": {
+      "titulo": "<form> HTML form element",
+      "por_que": "Class 1. Read: the “method” attribute. It says where a form’s data goes with GET and with POST; the Spanish edition is older."
+    },
+    "html-icono": {
+      "titulo": "HTML Standard: Link type \"icon\"",
+      "por_que": "Class 1. Read: “Link type \"icon\"”. It says that, if the page declares no icon, the browser may request /favicon.ico."
+    },
+    "chrome-carpetas": {
+      "titulo": "Set up workspaces to save changes to source files",
+      "por_que": "Class 1. Read: “Generate metadata for a connection”. It explains what com.chrome.devtools.json is, an address that may appear in the log with Chrome’s tools open."
+    },
+    "chrome-red": {
+      "titulo": "Network features reference",
+      "por_que": "Class 1. Read: “Emulate a first-time visitor by disabling the browser cache”. It shows the checkbox for not using stored copies in Chrome."
+    },
+    "firefox-ajustes": {
+      "titulo": "Settings (Firefox DevTools)",
+      "por_que": "Class 1. Read: “Disable HTTP Cache”. It shows how to stop using stored copies in Firefox."
+    },
+    "safari-red": {
+      "titulo": "Network Tab (Web Inspector)",
+      "por_que": "Class 1. Read: “Ignore Cache”. It shows how to stop using stored copies in Safari."
     },
     "mdn-estructura-es": {
       "titulo": "Structuring documents (in Spanish)",
@@ -43,11 +79,67 @@
     },
     "mdn-label-en": {
       "titulo": "<label> HTML label element",
-      "por_que": "Class 2. Read: “Usage notes” and “Examples”. It explains what the person using the form gains when a label is tied to its field."
+      "por_que": "Classes 2 and 3. Read: “Usage notes” and “Examples”; class 3, what tapping a label does. It explains what the person using the form gains when a label is tied to its field."
     },
     "python-html-parser": {
       "titulo": "html.parser — Simple HTML and XHTML parser",
       "por_que": "Class 2. Read: “Example HTML Parser Application” and “HTMLParser Methods”. It is enough to write the program that checks the pages; it does not say whether HTML is valid."
+    },
+    "mdn-encabezados-es": {
+      "titulo": "Headings and paragraphs (in Spanish)",
+      "por_que": "Class 2. Read: the part on headings. It recommends a single h1 and not skipping levels; the size of the letters is a job for CSS."
+    },
+    "mdn-encabezados-en": {
+      "titulo": "Headings and paragraphs",
+      "por_que": "Class 2. Read: the part on headings. It recommends a single h1 and not skipping levels; the size of the letters is a job for CSS."
+    },
+    "mdn-accesibilidad-es": {
+      "titulo": "HTML: A good basis for accessibility (in Spanish)",
+      "por_que": "Class 2. Read: headings, controls that work with the keyboard, and tables. It says what a screen reader can do when the element is the right one."
+    },
+    "mdn-accesibilidad-en": {
+      "titulo": "HTML: A good basis for accessibility",
+      "por_que": "Class 2. Read: headings, controls that work with the keyboard, and tables. It says what a screen reader can do when the element is the right one."
+    },
+    "mdn-formulario-es": {
+      "titulo": "Your first form (in Spanish)",
+      "por_que": "Class 2. Read: the whole page. A short form with labels, and what name, method and action are for."
+    },
+    "mdn-formulario-en": {
+      "titulo": "Your first form",
+      "por_que": "Class 2. Read: the whole page. A short form with labels, and what name, method and action are for."
+    },
+    "mdn-teclado-es": {
+      "titulo": "Keyboard accessible (in Spanish)",
+      "por_que": "Class 2. Read: the whole page. Which elements receive the focus, in what order and why they have to show it."
+    },
+    "mdn-teclado-en": {
+      "titulo": "Keyboard accessible",
+      "por_que": "Class 2. Read: the whole page. Which elements receive the focus, in what order and why they have to show it."
+    },
+    "mdn-focus-visible-en": {
+      "titulo": ":focus-visible CSS pseudo-class",
+      "por_que": "Class 2. Read: “:focus vs :focus-visible” and “Accessibility”. It says that without a focus marker sighted people cannot navigate with the keyboard; the Spanish edition does not have that part."
+    },
+    "mdn-overflow-wrap-en": {
+      "titulo": "overflow-wrap CSS property",
+      "por_que": "Class 2. Read: “Values”. It explains what anywhere does with a word that does not fit. It has no Spanish edition."
+    },
+    "w3c-reflow": {
+      "titulo": "Understanding SC 1.4.10: Reflow",
+      "por_que": "Class 2. Read: “Intent” and the part on data tables. It explains the 320 pixels, the 400% and why a table may scroll inside its own box."
+    },
+    "w3c-color": {
+      "titulo": "Understanding SC 1.4.1: Use of Color",
+      "por_que": "Class 2. Read: “Intent” and the examples. Colour may accompany a piece of information, but not be the only way of giving it."
+    },
+    "apple-atajos-safari": {
+      "titulo": "Keyboard shortcuts and gestures in Safari on Mac",
+      "por_que": "Class 2. Read: the rows for Tab and Option-Tab. It says which settings decide whether the keyboard reaches links and buttons."
+    },
+    "mdn-herramientas-accesibilidad-en": {
+      "titulo": "Accessibility tooling and assistive technology",
+      "por_que": "Class 2. Read: “Testing source order” and the screen readers. It says how to turn off styles in each browser. It has no Spanish edition."
     },
     "progit-cambios-es": {
       "titulo": "Pro Git, 2nd edition, §2.2, “Recording Changes to the Repository” (in Spanish)",
@@ -68,6 +160,34 @@
     "git-revert": {
       "titulo": "git-revert, Git manual",
       "por_que": "Class 3. Read: “Description”. It makes clear that git revert records a new commit that undoes another one, without deleting it from the history."
+    },
+    "git-add": {
+      "titulo": "git-add, Git manual",
+      "por_que": "Class 3. Read: the “--patch” option. It explains how to choose, hunk by hunk, what goes into the next commit."
+    },
+    "git-restore": {
+      "titulo": "git-restore, Git manual",
+      "por_que": "Class 3. Read: “Description”. With --staged it takes a file out of the staging area without touching the folder."
+    },
+    "git-gitignore": {
+      "titulo": "gitignore, Git manual",
+      "por_que": "Class 3. Read: “Description” and “Notes”. It says it doesn’t affect files Git already tracks, and how to stop tracking them."
+    },
+    "google-descripciones": {
+      "titulo": "Google Engineering Practices: Writing good CL descriptions",
+      "por_que": "Class 3. Read: the beginning, “First Line”, “Body is Informative” and “Bad CL Descriptions”. It asks for a message that says what changes and why."
+    },
+    "github-datos-sensibles-es": {
+      "titulo": "Removing sensitive data from a repository (in Spanish)",
+      "por_que": "Class 3. Read: the sections before the procedure. It puts changing the secret first and tells what rewriting the history doesn’t solve."
+    },
+    "github-datos-sensibles-en": {
+      "titulo": "Removing sensitive data from a repository",
+      "por_que": "Class 3. Read: the sections before the procedure. It puts changing the secret first and tells what rewriting the history doesn’t solve."
+    },
+    "mdn-theme-color": {
+      "titulo": "theme-color, a value of name in <meta>",
+      "por_que": "Class 3. Read: the definition. It says it is a suggested color, which the browser can use in the page or in its own window."
     },
     "mdn-js-es": {
       "titulo": "JavaScript language overview (in Spanish)",
@@ -147,7 +267,7 @@
     },
     "rfc9110": {
       "titulo": "RFC 9110: HTTP Semantics",
-      "por_que": "Classes 1, 7, 10, 11 and 12. Read: §§9.2.1, 9.2.2, 15.4.4, 15.5.2, 15.5.4 and 15.5.21. It is the standard: which methods can be repeated and what 303, 401, 403 and 422 mean."
+      "por_que": "Classes 1, 7, 10, 11 and 12. Read: §§9.2.1, 9.2.2, 15.4.4, 15.4.5, 15.5.2, 15.5.4, 15.5.6, 15.5.21 and 15.6.2. It is the standard: which methods can be repeated and what 303, 304, 401, 403, 405, 422 and 501 mean."
     },
     "python-unittest-es": {
       "titulo": "unittest — Unit testing framework (in Spanish)",

@@ -1,0 +1,32 @@
+{
+  "original": "0a7d04012192",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A clock workshop wants a rule for the clocks that run slow. These arrived: “My clock loses time”, “Loses ten minutes a day”, “Since it got wet, it loses time” and “It loses time and it’s new: why?”. There’s also always some “My clock won’t start”. What would the rule rest on?",
+      "opciones": [
+        "On “loses”",
+        "On “clock”",
+        "On “minutes”"
+      ],
+      "explicacion": "On “loses”: it’s in all four forms and it isn’t in the message about the one that won’t start. The most likely mistake is “clock”, which looks like the subject. In a clock workshop anyone says it: it’s in just one of the four and also in the message that asks for something else. “Minutes” appears once. You have to look at both tests: that it’s in all the forms, and that it doesn’t fire where it shouldn’t."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Two programs handle the same 40 messages. The first answers 30 right, 6 wrong and leaves 4 unanswered. The second answers 28 right, none wrong, and leaves 12. Whatever is left unanswered is picked up by a person the same day. A report just says “30 against 28”. What does it hide?",
+      "opciones": [
+        "That the second takes longer to answer",
+        "That the first did six things it shouldn’t have",
+        "That both need the same amount of help"
+      ],
+      "explicacion": "That the first did six things it shouldn’t have, and nobody is looking at them. The unanswered ones reach a person the same day; the ones answered wrong pass as resolved. Whether six errors are acceptable depends on what they do, and to discuss it they have to be counted separately. The most likely mistake is the third one: 4 and 12 aren’t the same help, and besides, the six errors will need some too. About how long they take, the case says nothing."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a printing house, one rule sends to “Design” every message that says “logo”. Another sends to the manager every one that says “complaint”, and that always has to happen. This arrives: “Complaint: the logo came out crooked”, and it goes to Design. Which change fixes it?",
+      "opciones": [
+        "Remove the “logo” rule",
+        "Add “crooked” to the “logo” rule",
+        "Put the “complaint” rule before the “logo” one"
+      ],
+      "explicacion": "Put “complaint” first. The program returns the first rule that is met, so the one looked at earlier wins. The most likely mistake is the first one: it fixes this message and leaves unattended all the ones that mention a logo without complaining. Adding “crooked” changes nothing: the message already got in through “logo”, and it will keep going to Design."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "original": "5c861e05ff03",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A watch repair shop tries out a new agent. It answers “I added watch 88 to the waiting list”. In the messages there is a request for `agregar_espera`, to add to the waiting list, with the arguments `{\"reloj\": 88}` (watch 88), and a result `{\"posicion\": 4}`. The waiting list was copied before and after: it's identical, and watch 88 isn't there. Nobody else used it. Where should you look for the fault first?",
+      "opciones": [
+        "In the model's final sentence, which invented position 4",
+        "In the request, which must have named another watch",
+        "In the program or the tool, which record a result without the list changing"
+      ],
+      "explicacion": "In the program or in the tool. The result says there was a position 4, and the list didn't change: something answered without doing, for example a tool that forgets to save. The model wrote its sentence with that result in front of it, so it didn't invent it. The request names watch 88, the same one as in the sentence: the fault isn't there."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A program saves each conversation like this: it adds the model's answer, checks whether it's final and, if not, runs the tool. Someone proposes running first and adding the request only if the tool went well. What is lost?",
+      "opciones": [
+        "When the tool fails, there's no record of what was asked for",
+        "The model can no longer ask for two different tools in one task",
+        "The final answer arrives before the last result"
+      ],
+      "explicacion": "The trace of the request that failed is lost. That's exactly when it's needed: without it, the model doesn't receive what it had asked for, and whoever reviews it can't know what was attempted. The other two don't change: tasks with several tools work the same and the final answer is still the last one."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A moving company's agent was given `ver_camion`, to see a truck. The model asks for `reservar_camion`, to book one, which doesn't exist. The program answers with an error, and the model closes: “I have no way to book; talk to the office”. Which part of this is guaranteed by the program?",
+      "opciones": [
+        "That the model admits it can't book",
+        "That no booking was run",
+        "That the model won't ask for that tool again"
+      ],
+      "explicacion": "That nothing was booked: the program has no function with that name. What the model wrote was useful, but it depended on the model. With the same error it could have answered “Booked”. Nor does anything stop it from asking for it again: the program would answer with the error once more."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A model explains to someone how to water a cactus and adds, with complete confidence, that this species flowers in July. The fact is false, and nobody gave it any information about the plant. There are no tools and no program running anything. What does it have in common with an “I have created the task” that didn't happen?",
+      "opciones": [
+        "That in both cases the model wanted to hide a mistake",
+        "That in both cases a tool failed",
+        "That in both cases the sentence sounds right and nothing checked it"
+      ],
+      "explicacion": "That nothing checked it. In How AI models work you saw that a model can write something false with the same confidence as something true, because it continues the text in a likely way. “It flowers in July” is looked up in a source; “I have created the task”, in the database. The first option gives it an intention that no data shows. In the cactus case there are no tools that could fail."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, without help. A music school has an agent with `ver_sala`, to see a room, and `reservar_sala`, to book it. Its program does this on each turn: it calls the model with the list; if the answer is final, it returns it; if it's a request, it runs the function and adds to the list **only the result**, with its `id`. It never adds the request. Someone asks for room 3. The model asks for `ver_sala`, then `reservar_sala`, and closes. Which list of messages does the model receive in the third call? Was the booking made? What does the model lack to interpret what it receives? Write the fix and a test that tells the bad version from the good one. Is looking at the database enough to tell them apart?",
+      "respuesta_modelo": "In the third call it receives three messages: the person's, the result of `ver_sala` and that of `reservar_sala`. The booking was made, because the program ran the function. The model lacks its two requests: it receives results with an `id` that appears nowhere else and doesn't know what had been asked for or with which arguments. The fix is to add the model's answer to the list, with the role `modelo`, before checking whether it's final. A test: a fake model with three fixed answers, which returns the first, the second and the third according to how many times it has been called, and records how many messages it receives. The good version receives 1, 3 and 5; the bad one, 1, 2 and 3. Looking only at the database isn't enough: both leave the same booking.",
+      "explicacion": "The most common mistake is saying the booking wasn't made because the list is incomplete. They're two different things: running the function changes the database, and the list changes what the model receives. That's why both checks are needed. Notice the fake model in the test too: the one in the practice moves forward by counting its messages in the list. With this bad version it would always ask for the same thing until the cap, and it would also tell them apart."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A library wants to know whether its agent really renewed the 6 loans it says it renewed today. Before the run it copied nothing. For each loan, the database keeps the due date and who made the last change, with day and time. The agent has a user of its own, which nobody else uses. What is the best they can do?",
+      "opciones": [
+        "Look for the changes made by that user today and compare them with the 6",
+        "Count how many loans are due later than the rest",
+        "Accept the sentence as true, because there's no copy from before any more"
+      ],
+      "explicacion": "Look for the changes made by the agent's user. Without the copy from before, another fact is needed to separate what the agent did from what was already there, and the database has it: who and when. The late due dates may come from renewals made by people. The third gives up too soon: one piece of evidence being missing doesn't make the sentence true."
+    }
+  }
+}

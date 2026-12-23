@@ -1,0 +1,32 @@
+{
+  "original": "151b0f16f951",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At an animal shelter, three people know the password for the account `recepcion`. At 10:20 someone deleted a record with that account. According to the shift rota, Marta was on at that time. In the report, whom do you attribute the deletion to?",
+      "opciones": [
+        "To Marta, because it was her shift",
+        "To the account `recepcion`, without choosing a person",
+        "To all three people, because all three have the password"
+      ],
+      "explicacion": "To the account, and the event stays as doubtful. The shift says who was supposed to be there; it doesn’t say who used the password, and another person could have done it from another machine. Attributing it to all three turns one deletion into three. The rota is useful for knowing whom to ask first. Asking isn’t attributing: if another record turns up later that names the person, you fill it in."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a photo archive, a log entry says: actor `ordenador`, which is an AI agent; on behalf of, a permission that Bruno requested and that was in force; it deleted 40 photos. What can you write?",
+      "opciones": [
+        "“Bruno deleted 40 photos by means of the agent”",
+        "“The agent deleted 40 photos that Bruno asked it to delete”",
+        "“The agent deleted 40 photos with a permission requested by Bruno”"
+      ],
+      "explicacion": "The third uses both columns and adds nothing. The first erases whoever acted. The second looks very similar and adds something the log doesn’t bring: that Bruno asked for **that** deletion. He may have asked it to tidy the photos, and the agent understood something else or followed an instruction it read somewhere. To know, you have to see what task it was given."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a hardware store, the account `jose` was closed on 4 March. There is an event by `jose` on 6 March. What do you do with it?",
+      "opciones": [
+        "I leave it with no identity and find out why it appears after the closing",
+        "I join it with José, who was the only person who ever had that account",
+        "I take it off the list, because a closed account can’t act"
+      ],
+      "explicacion": "It stays with no identity, and it’s one of those most worth looking at. Either the closing date is wrong, or the account kept working and someone used it. Joining it with José hides both possibilities. Taking it out is worse: the control count no longer adds up and the only sign that the closing wasn’t carried out disappears. “No identity” doesn’t mean “not important”."
+    }
+  }
+}

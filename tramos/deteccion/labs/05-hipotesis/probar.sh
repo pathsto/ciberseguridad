@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Para quien mantiene la clase: resuelve la práctica de punta a punta en una carpeta temporal.
+set -euo pipefail
+cd "$(dirname "$0")"
+clase=$PWD/../../clases/05-de-sospecha-a-hipotesis
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export PYTHONDONTWRITEBYTECODE=1
+uname -sm
+python3 -c 'import sqlite3, sys; print("Python", sys.version.split()[0], "- SQLite", sqlite3.sqlite_version)'
+cp -R datos fichas armar.py consultar.py revisar.py probar.py preparar.sh check.sh "$tmp"
+cd "$tmp"
+python3 probar.py "$clase"

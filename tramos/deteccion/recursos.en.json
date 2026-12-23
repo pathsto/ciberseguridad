@@ -1,9 +1,9 @@
 {
-  "original": "d9746ad6d565",
+  "original": "17002f243918",
   "recursos": {
     "ncsc-registros": {
       "titulo": "Introduction to logging for security purposes",
-      "por_que": "Class 1. Read: steps A, B and D. It starts from the questions to answer, gives four questions for assessing each source and asks for a warning when a log stops arriving."
+      "por_que": "Classes 1, 5 and 8. Read: steps A, B and D. It starts from the questions to answer, gives four questions for assessing each source and asks for a warning when a log stops arriving."
     },
     "ncsc-fuentes": {
       "titulo": "Building a Security Operations Centre: “Log sources”",
@@ -24,6 +24,18 @@
     "ecs-evento": {
       "titulo": "Elastic Common Schema: “Event fields”",
       "por_que": "Class 2. Read: event.created, event.ingested, event.original and event.outcome. It tells the time of the event from the time it arrived and keeps the original line. The licence is that of the elastic/ecs repository. Nothing from Elastic needs to be installed."
+    },
+    "ecs-base": {
+      "titulo": "Elastic Common Schema: “Base fields”",
+      "por_que": "Class 2. Read: @timestamp. It says this is the time the event originated and what goes there when the source does not give one. The licence is that of the elastic/ecs repository."
+    },
+    "ecs-resultado": {
+      "titulo": "Elastic Common Schema: “ECS categorization field: event.outcome”",
+      "por_que": "Class 2. Read: the whole page. It defines failure, success and unknown, and asks for the field to be left empty when an outcome makes no sense. The licence is that of the elastic/ecs repository."
+    },
+    "python-csv-es": {
+      "titulo": "csv: CSV file reading and writing (Spanish edition)",
+      "por_que": "Class 2. Read: reader(), Dialect.quotechar and Dialect.strict. It explains how to read a field with a comma inside and how to detect a badly formed line. This is the Spanish edition, part of which is still in English. Link only."
     },
     "tiempo-rfc": {
       "titulo": "RFC 3339: Date and Time on the Internet: Timestamps",
@@ -53,13 +65,25 @@
       "titulo": "RFC 8693: OAuth 2.0 Token Exchange",
       "por_que": "Class 3. Read: §4.1. The act field names who acts and sub names the person they act for: that is where an agent’s two columns come from. Link only."
     },
+    "nist-controles": {
+      "titulo": "SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations",
+      "por_que": "Class 3. Read: controls IA-4, AC-2(9) and IA-2(5). It asks for account names not to be used again for a period, and explains the risk of shared accounts and how to lower it."
+    },
+    "sqlite-select": {
+      "titulo": "SQLite: SELECT",
+      "por_que": "Class 3. Read: §2.1. It says that a LEFT JOIN adds, with NULL, the rows on the left that found no match."
+    },
+    "sqlite-expresiones": {
+      "titulo": "SQLite: “SQL Language Expressions”",
+      "por_que": "Classes 3 and 6. Read: §§2, 6 and 10. It says that IS and IS NOT never give NULL, that BETWEEN includes both ends and that EXISTS asks whether there is any row."
+    },
     "sqlite-ventanas": {
       "titulo": "SQLite: “Window Functions”",
       "por_que": "Class 4. Read: §§2.2.1 and 2.2.2. It explains the difference between counting rows (ROWS) and counting by value (RANGE), which allows a ten-minute window, and what falls on the edge."
     },
     "sqlite-fechas": {
       "titulo": "SQLite: “Date And Time Functions”",
-      "por_que": "Class 4. Read: §§2 and 4. How to turn a time into seconds so it can be subtracted and compared."
+      "por_que": "Classes 4 and 6. Read: §§1, 2 and 4. How to turn a time into seconds so it can be subtracted and compared."
     },
     "sigma-correlacion": {
       "titulo": "Sigma Correlation Rules Specification",
@@ -67,7 +91,7 @@
     },
     "attack-cuentas": {
       "titulo": "ATT&CK T1078: Valid Accounts",
-      "por_que": "Class 5. Read: the description and “Detection Strategy”. It helps to describe the misuse of an account that exists, without practising it. Link only."
+      "por_que": "Classes 5 and 8. Read: the description and “Detection Strategy”. It helps to describe the misuse of an account that exists, without practising it. Link only."
     },
     "attack-deteccion": {
       "titulo": "ATT&CK DET0560: Detection of Valid Account Abuse Across Platforms",
@@ -91,7 +115,7 @@
     },
     "python-unittest-es": {
       "titulo": "unittest: unit testing framework (Spanish edition)",
-      "por_que": "Class 6. Read: the basic example and setUp(). It is enough to load test events into an empty database and check what the rule raises. This is the Spanish edition. Link only."
+      "por_que": "Class 6. Read: the basic example, setUp() and subTest(). It is enough to load test events into an empty database and check what the rule raises. This is the Spanish edition. Link only."
     },
     "ncsc-practicas": {
       "titulo": "Building a Security Operations Centre: “Detection practices”",
@@ -113,9 +137,17 @@
       "titulo": "Rule of three (statistics)",
       "por_que": "Class 7. Read: the introduction and “Derivation”. That is where “one in ten” comes from: with 30 tests and no failure, the 95% limit is about 3/30."
     },
+    "wiki-intervalo-proporcion": {
+      "titulo": "Binomial proportion confidence interval",
+      "por_que": "Class 7. Read: the introduction and “Clopper–Pearson interval”. It gives the range for a proportion by ruling out the values that would make the result odd."
+    },
+    "wiki-hipergeometrica": {
+      "titulo": "Hypergeometric distribution",
+      "por_que": "Class 7. Read: the introduction and the definitions. It is the sum for drawing without repeats from a known total, such as 40 alerts out of 400."
+    },
     "nist-medicion": {
       "titulo": "SP 800-55v1: Measurement Guide for Information Security, Volume 1",
-      "por_que": "Class 7. Read: §3.1.5. A measurement has uncertainty and it has to be stated."
+      "por_que": "Class 7. Read: §3.1.5. A careful measurement can still have errors, and a confidence interval helps to see them."
     },
     "attack-terminos": {
       "titulo": "ATT&CK: Terms of Use",

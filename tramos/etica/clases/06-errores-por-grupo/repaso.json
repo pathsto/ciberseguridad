@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «El programa no recibe el barrio de nadie. Por lo tanto, se equivoca igual en todos los barrios». ¿Qué le pasa a este argumento?",
+      "opciones": [
+        "La premisa es falsa: todo programa termina recibiendo el barrio",
+        "La premisa puede ser cierta y la conclusión no se sigue",
+        "Está completo: lo que no se recibe no puede influir"
+      ],
+      "correcta": 1,
+      "explicacion": "La conclusión no se sigue. Que no reciba el barrio puede ser cierto, y los errores pueden caer distinto igual: alcanza con que otra señal, como el tipo de conexión, cambie de un barrio a otro. El error más común es la tercera opción, que da por hecho lo que había que mostrar. La primera inventa algo que el caso no dice."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca recibió 200 solicitudes completas y otras incompletas. Rechazó 40 en total, y 10 de las rechazadas estaban completas. ¿Qué parte de las solicitudes completas se rechazó?",
+      "opciones": [
+        "El 25 %",
+        "El 20 %",
+        "El 5 %"
+      ],
+      "correcta": 2,
+      "explicacion": "El 5 %: 10 de 200. La pregunta es sobre las completas, así que se divide por todas las completas. El 25 % sale de 10 de 40, que contesta otra cosa: de las rechazadas, cuántas estaban completas. El 20 % divide todas las rechazadas por las completas y mezcla dos grupos. Antes de dividir, buscá qué viene después de «de»."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un informe dice: «En marzo hubo 30 reclamos de la zona norte y 10 de la zona sur. Al sistema no le gusta la zona norte». ¿Qué parte es un dato del informe, qué parte es una suposición y qué falta averiguar?",
+      "respuesta_modelo": "Los datos son los 30 y los 10 reclamos. Es una suposición que la diferencia venga del sistema, y más todavía que tenga una preferencia. Falta saber cuántas decisiones hubo en cada zona y cuántas de esas estaban mal.",
+      "explicacion": "Un número de reclamos no dice de cuántos casos salió. Si en la zona norte hubo diez veces más decisiones, 30 reclamos son proporcionalmente menos. También puede ser que en una zona la gente reclame más. Fijate si separaste lo contado de la explicación."
+    }
+  ]
+}

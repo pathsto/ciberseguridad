@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un club tiene 12 socios y una tabla de reservas. Querés la lista de los 12, con cuántas reservas hizo cada uno, también los que no hicieron ninguna. ¿Cómo la armás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un `JOIN` de socios con reservas, agrupado por socio",
+        "Un `LEFT JOIN` de socios con reservas, agrupado por socio",
+        "La tabla de reservas sola, agrupada por socio"
+      ],
+      "correcta": 1,
+      "explicacion": "El `LEFT JOIN` conserva a los 12 aunque no tengan pareja en reservas. El `JOIN` común y la tabla de reservas sola pierden a quienes no reservaron, y el resultado no avisa que faltan. Lo viste en la clase 4 de Datos y bases de datos. Hoy lo vas a usar con horas y equipos en lugar de socios."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un trigger anota cada cambio de la tabla `precios`: cuándo, qué rol y el valor anterior. Alguien pregunta quién miró los precios ayer. ¿Qué contesta ese registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los roles que cambiaron precios ayer, que también los miraron",
+        "Que nadie los miró, si ayer no hay ninguna línea",
+        "Nada sobre quién los miró: no anota las lecturas"
+      ],
+      "correcta": 2,
+      "explicacion": "Un registro de cambios no guarda las lecturas, como en la clase 15 de Datos y bases de datos. La primera opción contesta otra pregunta: quien cambió un precio pudo mirarlo, y faltan todos los que miraron sin cambiar. La segunda usa el silencio de un registro que nunca iba a hablar de eso."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una línea dice `2026-11-10T01:30:00Z`. La oficina está tres horas detrás de UTC. ¿Qué día y a qué hora fue para quien trabaja ahí?",
+      "tipo": "opcion",
+      "opciones": [
+        "El lunes 9 a las 22:30",
+        "El martes 10 a las 01:30",
+        "El martes 10 a las 04:30"
+      ],
+      "correcta": 0,
+      "explicacion": "La `Z` indica UTC: se restan tres horas y se cruza la medianoche, así que era el lunes 9 a las 22:30. La segunda opción lee la hora como si fuera local. La tercera suma en lugar de restar. Cuando una pregunta dice «el martes», hay que saber el martes de quién: hoy todas las horas van en UTC."
+    }
+  ]
+}

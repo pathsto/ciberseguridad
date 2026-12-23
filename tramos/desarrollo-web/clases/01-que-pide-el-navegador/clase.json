@@ -1,0 +1,197 @@
+{
+  "id": "desarrollo-web/01",
+  "titulo": "Qué pide el navegador para mostrar una página",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Reconocer las partes de un pedido y de una respuesta de HTTP y saber qué es un código, como en la clase 12 de Redes de datos. La primera lectura lo recuerda en dos frases.",
+    "Entrar en una carpeta desde la terminal, correr un programa y cerrarlo con Ctrl-C, como en Arquitectura de computadoras y sistemas operativos.",
+    "No hace falta saber HTML, CSS ni JavaScript: la clase explica las etiquetas que usa."
+  ],
+  "entender": [
+    "Por qué abrir una página genera varios pedidos, y por qué la lista del navegador y la del servidor pueden no coincidir.",
+    "Qué promete un método y qué no, y por qué un enlace no debería cambiar nada en el servidor."
+  ],
+  "construir": {
+    "que": "Dos tablas: los pedidos previstos y observados de una página que corre en tu computadora, con el motivo de cada diferencia, y doce acciones de una aplicación con su método y con lo que pasa si se repiten.",
+    "comprobar": "Escribí la lista de pedidos antes de abrir la página. Después buscá cada dirección del registro en los archivos del sitio: tenés que poder decir en cuál está escrita, o que no está en ninguno. `python3 laboratorio.py revisar` compara tus tablas con tu propio registro. Para probar que la entendiste, cambiale el nombre a la hoja de estilos: si predijiste solo un 404 y no que también desaparece otro pedido, falta mirar quién nombra a quién."
+  },
+  "objetivos": [
+    "Predecir, leyendo los archivos de una página, qué pedidos va a hacer el navegador en una primera visita.",
+    "Explicar cada diferencia entre los pedidos previstos, los del panel Red y los del registro del servidor.",
+    "Predecir qué se ve, qué código llega y qué sigue andando cuando falta un archivo.",
+    "Elegir GET o POST para una acción y decir qué pasa si el pedido se repite."
+  ],
+  "requiere": [
+    "redes/12"
+  ],
+  "minutos": 271,
+  "bibliografia": [
+    {
+      "ref": "mdn-http-es",
+      "grupo": "base",
+      "para_que": "En español. «Arquitectura de los sistemas basados en HTTP» es la primera lectura de la práctica: cómo arma una página el navegador."
+    },
+    {
+      "ref": "mdn-http-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y más al día. La sección se llama «Components of HTTP-based systems»."
+    },
+    {
+      "ref": "mdn-herramientas-en",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo abrir las herramientas de desarrollo en cada navegador y qué muestra el panel Red."
+    },
+    {
+      "ref": "python-http-server",
+      "grupo": "base",
+      "para_que": "En inglés. El servidor de la práctica: sus opciones y por qué no sirve para publicar un sitio."
+    },
+    {
+      "ref": "mdn-cache-es",
+      "grupo": "base",
+      "para_que": "En español. «Caché heurística» y «Validación»: cuándo el navegador usa una copia sin preguntar y qué es un 304."
+    },
+    {
+      "ref": "mdn-cache-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "html-icono",
+      "grupo": "base",
+      "para_que": "En inglés. La parte del estándar de HTML que le permite al navegador pedir `/favicon.ico` sin que nadie lo escriba."
+    },
+    {
+      "ref": "mdn-img-es",
+      "grupo": "base",
+      "para_que": "En español. Para qué sirve `alt` y cuándo se muestra."
+    },
+    {
+      "ref": "mdn-metodos-en",
+      "grupo": "base",
+      "para_que": "En inglés: la edición en español no trae la tabla. Qué métodos son seguros y cuáles, idempotentes."
+    },
+    {
+      "ref": "mdn-form-en",
+      "grupo": "base",
+      "para_que": "En inglés. El atributo `method` de un formulario: a dónde van los datos con GET y con POST."
+    },
+    {
+      "ref": "rfc9110",
+      "grupo": "base",
+      "para_que": "En inglés. La norma. Los §§9.2.1 y 9.2.2 para seguro e idempotente; el §15.4.5 para el 304, y los §§15.5.6 y 15.6.2 para el 405 y el 501."
+    },
+    {
+      "ref": "chrome-carpetas",
+      "grupo": "base",
+      "para_que": "En inglés. Qué es `com.chrome.devtools.json`, la dirección que Chrome puede pedir con sus herramientas abiertas."
+    },
+    {
+      "ref": "chrome-red",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo pedirle a Chrome que no use copias guardadas."
+    },
+    {
+      "ref": "firefox-ajustes",
+      "grupo": "base",
+      "para_que": "En inglés. Lo mismo, en Firefox."
+    },
+    {
+      "ref": "safari-red",
+      "grupo": "base",
+      "para_que": "En inglés. Lo mismo, en Safari."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La foto que uno ve y el otro no (8 min)",
+      "texto": "Caso ficticio. Sonia hizo la página de su panadería con un archivo de texto, otro de colores, un programa corto y una foto del local. El lunes la abrió en su computadora y se veía bien. El martes le cambió el nombre a la foto en el servidor, volvió a abrir la página y la foto seguía ahí, así que lo dejó. A la noche su hermano la abrió por primera vez en el teléfono: vio todo menos la foto, y le dijo que el servidor andaba mal. Además, junto a cada encargo Sonia puso un enlace que dice «Borrar»; el miércoles faltaban tres encargos y nadie los había tocado. ¿Cuántas cosas le pide el navegador al servidor para mostrar esa página, y cómo sabe cuáles? ¿Por qué ella ve la foto y él no? ¿Cómo pudieron borrarse los encargos? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una página son varios pedidos (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué se pide y qué no (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cuando las dos listas no coinciden (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿De dónde salió eso? (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "¿Se puede repetir? (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué promete el método (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/01-que-pide-el-navegador",
+      "verifica": "labs/01-que-pide-el-navegador/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Lo que pide la página de los arreglos (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate de qué lado mira: de lo que usó el navegador, de lo que llegó al servidor o de lo que promete el método. Después buscá una observación de la práctica que la ponga a prueba.",
+      "titulo": "La guía para mantener la página (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

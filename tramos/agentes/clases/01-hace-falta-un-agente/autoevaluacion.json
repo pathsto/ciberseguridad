@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un hospital de muñecas recibe fotos y una frase. Hoy una persona lee la frase y elige entre «pelo», «ojos» y «articulación». Quiere automatizarlo. Alguien juntó 100 frases con la respuesta correcta y escribió reglas mirándolas: aciertan 97. ¿Qué falta para saber si las reglas alcanzan?",
+      "tipo": "opcion",
+      "opciones": [
+        "Probarlas con frases que no se miraron al escribirlas",
+        "Escribir tres reglas más, una por cada error que quedó",
+        "Comparar las 97 con lo que contestaría un modelo"
+      ],
+      "correcta": 0,
+      "explicacion": "Probarlas con otras frases. Las reglas se escribieron mirando esas 100, así que el 97 dice cuánto se ajustan a ellas. El error más probable es el segundo: llega a 100 de 100 y no aporta ninguna información sobre la frase siguiente. Comparar con un modelo puede venir después, si las reglas no alcanzan, y también habría que hacerlo con frases nuevas."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una fábrica de campanas, un pedido entra con el código de la campana y hay que decir cuánto falta para terminarla. Un programa consulta el código, resta dos fechas y contesta. Proponen cambiarlo por un agente «porque usa una herramienta y tiene que decidir». ¿Qué dato apoyaría el cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lleguen diez veces más pedidos por día",
+        "Que en cada caso haya que averiguar cosas distintas",
+        "Que la gente prefiera recibir una respuesta más amable"
+      ],
+      "correcta": 1,
+      "explicacion": "Que cada caso obligue a averiguar cosas distintas, según lo que se va encontrando. Ahí el recorrido no se puede escribir. El error más probable es el primero: más pedidos es una razón para algo más barato y rápido, y eso es el programa. Una respuesta más amable se logra cambiando el texto, o a lo sumo con una llamada."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un coro usa un modelo que lee mensajes y contesta «viene» o «falta» para el ensayo. Si se equivoca, el director lo corrige en la planilla. Ahora quieren que la misma respuesta mande, sola, la baja definitiva a quien faltó tres veces; quien queda de baja pierde su lugar y entra otra persona. ¿Qué cambia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el modelo sigue leyendo los mismos mensajes",
+        "Hace falta un agente, porque ahora hay que contar faltas",
+        "La baja tiene que decidirla una persona"
+      ],
+      "correcta": 2,
+      "explicacion": "La baja la decide una persona. Leer el mensaje sigue siendo para una llamada, y contar tres faltas es para un programa. Lo que cambió es qué pasa si hay un error: antes se corregía en la planilla, y ahora alguien pierde un lugar que ya ocupó otra persona. El error más probable es el primero: mirar solo la tarea del modelo y no lo que se hace con su respuesta."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un modelo tiene que resumir la conversación entera de un socio con una biblioteca: son meses de mensajes. El programa manda todo en cada llamada, y desde hace poco el resumen no menciona los primeros mensajes. Nadie cambió el modelo ni el prompt. ¿Qué mirarías primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si el modelo se olvidó de lo que leyó en llamadas anteriores",
+        "Si lo que se manda todavía entra en la ventana de contexto",
+        "Si hace falta un agente que relea los mensajes viejos"
+      ],
+      "correcta": 1,
+      "explicacion": "Si entra en la ventana de contexto, el máximo de tokens, los pedazos de texto con los que trabaja un modelo, que puede recibir de una vez. La conversación fue creciendo, y si se pasa, algo queda afuera: lo cortan el programa o el servicio. Es la clase 13 de Cómo funcionan los modelos de IA. El error más probable es el primero: entre una llamada y otra el modelo no guarda la conversación, solo cuenta con lo que se le manda. Un agente es la solución más complicada, y antes hay que saber cuál es el problema."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una red de huertas quiere automatizar cuatro trabajos. **(a)** Avisar en la ficha de cada huerta que hoy toca regar, según un calendario cargado; una nota de más se borra. **(b)** Leer lo que escribe cada huerta sobre sus plantas y elegir una de cinco plagas conocidas; nadie encontró palabras que se repitan, con leer alcanza y el equipo corrige la ficha si está mal. **(c)** Averiguar por qué una huerta se quedó sin agua: se mira un sensor y, según lo que marque, se elige qué mirar después; los últimos ocho casos siguieron ocho recorridos, y todo termina en un pedido de arreglo que se puede cancelar. **(d)** Contestar si una huerta puede vender en la feria del pueblo vecino: nunca se habló del tema. Decí quién resuelve cada uno y qué dato lo decide. Después elegí uno, escribí un caso con su resultado correcto **antes** de automatizar nada, y decí qué dato te haría cambiar esa decisión.",
+      "respuesta_modelo": "(a) Reglas: decide una fecha que ya está cargada. (b) Una llamada a un modelo: no hay palabras fijas, con leer alcanza y se corrige. (c) Un agente: cada sensor decide el siguiente, los recorridos no se repiten y el pedido se cancela. (d) Una persona: nadie lo decidió, así que el dato no existe. Un caso para (c): «el tanque está lleno y la bomba no enciende; tiene que terminar en un pedido de arreglo de la bomba». Cambiaría la decisión sobre (c) si, al juntar más casos, casi todos siguieran dos o tres recorridos: ahí escribiría un programa.",
+      "explicacion": "La respuesta de referencia es reglas, una llamada, un agente y una persona. Las dos confusiones más probables son estas. En (b), elegir reglas porque hay solo cinco plagas: que las respuestas sean pocas no hace que los mensajes se parezcan. En (d), elegir un agente «para que averigüe»: no hay dónde. Tu dato para cambiar de decisión sirve si se puede averiguar y si toca una de las preguntas: palabras que se repiten, recorridos que se repiten, una norma nueva o un error que deja de poder deshacerse. «Que haya un modelo mejor» no alcanza, porque no dice qué cambiaría en el trabajo."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una revista prueba un modelo con 20 cartas de lectores. Un correo resume: «Contestó bien 15. Las otras 5 las contestó igual, y dio por ciertas cosas que la revista nunca dijo». Las respuestas se publican solas. ¿Qué cambio pedirías antes de seguir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasar a un agente, para que haga varios intentos",
+        "Que quede en borrador y alguien lo lea antes de publicar",
+        "Pedirle en el prompt que solo conteste cuando esté seguro"
+      ],
+      "correcta": 1,
+      "explicacion": "Que quede en borrador. Lo publicado ya lo leyó alguien, y hay 5 de 20 que afirman cosas falsas. Con un borrador, el error se corrige antes de salir. El error más probable es el tercero: pedírselo puede ayudar, pero un modelo puede sonar seguro y estar inventando, así que no garantiza nada. Un agente con más intentos seguiría publicando sin que nadie mire."
+    }
+  ]
+}

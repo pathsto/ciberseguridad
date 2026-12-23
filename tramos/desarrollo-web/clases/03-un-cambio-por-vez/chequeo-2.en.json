@@ -1,0 +1,32 @@
+{
+  "original": "6731ff6dde07",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In `contacto.html`, someone corrects a wrong phone number and changes the color of the heading. The color is a trial: people may not like it. What’s the best way to save it in the page’s history?",
+      "opciones": [
+        "Both things in one step, with a note that names each of them",
+        "Each thing in a different step, each one with its own note",
+        "Both in one step now, and another one later if they don’t like the color"
+      ],
+      "explicacion": "Separately: two commits. If they don’t like the color, that one is undone and the phone number stays right. Saved together, undoing the step brings back the wrong phone number. The note that names both things helps to find them, but it doesn’t let you undo just one. Fixing the color later is possible, by hand and searching for what the earlier one was. Being in the same file doesn’t tie them together: what matters is whether they’ll be undone together."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A community kitchen changes its name. It has to be changed on the home page, in the footer of the other four pages and on the menu: six files. How many commits?",
+      "opciones": [
+        "One",
+        "Two",
+        "Six"
+      ],
+      "explicacion": "One. The name is a single reason: if it goes back, it goes back in all six. With six commits there would be moments in the history with two names at once, and to undo it you’d have to find all six. Counting files misleads both ways: here there are many and one reason, and there may be just one with two."
+    },
+    "c2-3": {
+      "enunciado": "On the `prueba` branch you saved two commits that change `menu.txt`. You run `git switch main`, open `menu.txt` and they’re not there. What happened?",
+      "opciones": [
+        "They were lost: you had to merge the branch before leaving it",
+        "The editor kept an old version; you have to open it again",
+        "They’re on `prueba`, and `main` doesn’t have them until they’re merged"
+      ],
+      "explicacion": "They’re on `prueba`. When you change branches, Git arranges the files in the folder to match the branch you’re on. With `git switch prueba` they appear again, and with `git merge prueba` from `main` they come to be on both. The first option is scary and isn’t true: they’re in commits, and changing branches doesn’t touch them."
+    }
+  }
+}

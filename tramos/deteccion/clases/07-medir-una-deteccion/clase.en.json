@@ -1,0 +1,89 @@
+{
+  "original": "7311760549a3",
+  "titulo": "Measuring a detection: how often it is right and how much gets away",
+  "objetivos": [
+    "Tell a rule’s precision from its sensitivity by the number each one is divided by.",
+    "Work out what can be expected of a rule on an ordinary day from its test and the base rate.",
+    "Write a criterion before looking, draw a sample of alerts and give a range for the share that is useful.",
+    "Work out how much could be getting away with zero failures in the planted cases, and say which cases it holds for.",
+    "Write a rule’s measurement with what was measured, over how many cases, and what wasn’t measured."
+  ],
+  "saber_antes": [
+    "Work out how many alerts are true when what you’re looking for is rare, and read a 95% range, as in classes 5 and 13 of Probability and statistics. The class recalls both ideas.",
+    "Read a query with `WHERE`, `COUNT` and `NULL`, as in classes 2, 3 and 5 of Data and databases.",
+    "Complete three lines of a function in Python and use a terminal to run a command.",
+    "You don’t need to have done another class in this stage. The rule and the logs come ready-made, and what’s used from them is explained here."
+  ],
+  "entender": [
+    "Why a rule that got 98 out of every 100 alerts right in a test can get one in every 100 right on an ordinary day without having changed.",
+    "Why reviewing the alerts, even all of them, doesn’t say how many problems got away.",
+    "Why zero failures in 30 tests leaves room for about one in ten, and only in cases like the ones tested."
+  ],
+  "construir": {
+    "que": "A rule’s measurement: a criterion written before looking, 40 alerts drawn and decided, a range for the share that is useful, a ceiling for what gets away and the list of what wasn’t measured.",
+    "comprobar": "At the end the full list is opened, and it changes in every round. Your range usually contains the real number of useful alerts, and the ceiling, what got away at night. Compare the ceiling with everything that got away in the month too: if you can’t explain why it doesn’t hold there, you’re asking too much of the 30 cases."
+  },
+  "bibliografia": {
+    "sre-precision": {
+      "para_que": "Only “Alerting Considerations”. The definitions of precision and recall for an alert. It’s the reading for part 1 of the practice."
+    },
+    "wiki-precision-es": {
+      "para_que": "In Spanish: the introduction and “Concepto”. The same measures, with documents instead of alerts. It has a false sentence that you look for in the practice, where it’s translated."
+    },
+    "wiki-intervalo-proporcion": {
+      "para_que": "“Clopper–Pearson interval”, the method that rules out the values that would make the result odd. You can skip the formulas."
+    },
+    "wiki-hipergeometrica": {
+      "para_que": "The introduction. The sum for drawing a sample without repeats from a known total, which is the one `rango.py` does."
+    },
+    "wiki-regla-tres": {
+      "para_que": "The shortcut for when there was no failure at all, where it comes from and from how many cases it’s good."
+    },
+    "nist-medicion": {
+      "para_que": "§3.1.5. Why a careful measurement can still have errors, and how a confidence interval helps. It takes up less than a page."
+    },
+    "wiki-precision-en": {
+      "para_que": "Fuller than the Spanish edition. It adds how the two measures are combined into one and what’s lost by doing so."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Ninety out of ninety-two (10 min)",
+      "texto": "Fictional case. A chain of plant nurseries wants to use a rule that raises an alert when someone changes data without permission. It’s tested with 100 changes without permission and 100 normal ones: it raises an alert on 90 of the first and on 2 of the others. The person in charge says: “90 of 92 alerts are true. It’s right 98% of the time: let’s switch it on today.” On an ordinary day there are 20,000 changes and 4 are without permission. Without looking anything up: of every 100 alerts that day, how many do you think will be true, and why? And how would you find out about the changes without permission on which the rule raised no alert? Also write down what piece of data would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (5 min)"
+    },
+    "lectura": {
+      "titulo": "The same hit rate, another day"
+    },
+    "chequeo-1": {
+      "titulo": "Which number you divide by (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Forty to speak for four hundred"
+    },
+    "chequeo-2": {
+      "titulo": "Criterion, draw and range (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What raised no alert"
+    },
+    "chequeo-3": {
+      "titulo": "What can be written (5 min)"
+    },
+    "practica": {
+      "titulo": "One rule, forty alerts and thirty planted cases"
+    },
+    "error": {
+      "titulo": "The distributor’s report (20 min)",
+      "pista": "For each statement ask yourself which number you divide by and where the cases came from."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your measurement, corrected (20 min)"
+    }
+  }
+}

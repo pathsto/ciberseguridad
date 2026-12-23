@@ -1,0 +1,156 @@
+{
+  "id": "deteccion/06",
+  "titulo": "Escribir una regla y probar cuándo no tiene que avisar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una consulta SQL con `WHERE`, `AND` y una consulta adentro de otra, y saber que comparar con `NULL` no da verdadero ni falso, como en las clases 2 a 4 de Datos y bases de datos.",
+    "Leer un programa corto en Python y agregarle una función parecida a otra que ya está. `unittest` se explica acá.",
+    "Usar una terminal para correr un comando y editar un archivo de texto.",
+    "No hace falta haber hecho otra clase de este tramo: la hipótesis, los registros y lo que se usa de ellos vienen dados."
+  ],
+  "entender": [
+    "Por qué un caso que no tiene que avisar enseña más si cambia una sola cosa.",
+    "Por qué una excepción puede hacer callar a una regla cuando falta un dato.",
+    "Por qué unas pruebas que pasan dicen poco hasta que se las ve fallar con una regla rota."
+  ],
+  "construir": {
+    "que": "Una regla de detección en SQL y en Sigma, con ocho casos y una prueba escritos antes que ella, y la ficha que necesita quien reciba el aviso.",
+    "comprobar": "Tus pruebas tienen que pasar con tu regla y fallar con cada una de las cuatro versiones rotas del laboratorio. Si una versión rota las pasa todas, te falta un caso. Una sola prueba que avisa la pasa también una regla que avisa siempre."
+  },
+  "objetivos": [
+    "Separar una hipótesis en sus partes: qué hecho se busca, qué tuvo que pasar cerca, qué los une, en qué plazo y qué se exceptúa.",
+    "Escribir, antes que la regla, casos que avisan y casos parecidos que no, con el borde del plazo y un dato vacío.",
+    "Explicar por qué una excepción descarta los eventos sin actor, y corregirla.",
+    "Comprobar las pruebas con versiones rotas de la regla y agregar los casos que faltan.",
+    "Escribir la misma regla en Sigma y una ficha que diga qué no ve."
+  ],
+  "requiere": [
+    "datos/03",
+    "datos/04"
+  ],
+  "minutos": 302,
+  "bibliografia": [
+    {
+      "ref": "sigma-reglas",
+      "grupo": "base",
+      "para_que": "En inglés: «LogSource», «Detection» y «Special Field Values», la lectura de la parte 1 de la práctica. De ahí sale cómo se escribe una pieza y el aviso sobre `null`."
+    },
+    {
+      "ref": "sigma-correlacion",
+      "grupo": "base",
+      "para_que": "En inglés: «Grouping», «Time Selection» y «Ordered Temporal Proximity». Cómo se une una pieza con otra, con el dato que comparten y el plazo."
+    },
+    {
+      "ref": "sqlite-expresiones",
+      "grupo": "base",
+      "para_que": "En inglés, §§2, 6 y 10. Qué hacen `IS` e `IS NOT` con `NULL`, qué incluye `BETWEEN` y qué contesta `EXISTS`."
+    },
+    {
+      "ref": "sqlite-fechas",
+      "grupo": "base",
+      "para_que": "En inglés, §§1 y 4. Cómo `strftime('%s', …)` pasa una hora a segundos."
+    },
+    {
+      "ref": "ads-ficha",
+      "grupo": "base",
+      "para_que": "En inglés. De ahí salen las partes de la ficha. Pide además que otra persona apruebe la regla; acá no hace falta."
+    },
+    {
+      "ref": "python-unittest-es",
+      "grupo": "base",
+      "para_que": "En español: el ejemplo básico, `setUp()` y `subTest()`, que son lo que usa `test_regla.py`."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«La probé y anda» (8 min)",
+      "texto": "Caso ficticio. La Biblioteca Rodante Amancay quiere enterarse si alguien exporta la lista de socios poco después de usar permisos de administración en el mismo equipo. El servicio de copias lo hace todos los días y no tiene que avisar. Tomás escribe una regla y la prueba una vez: pide permisos, exporta la lista a los dos minutos y la regla avisa. «La probé y anda», dice. ¿Qué otras pruebas harías antes de confiar en ella, y qué tendría que pasar en cada una? ¿Y si el registro de una exportación no dice quién la hizo? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Primero los casos, después la regla",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos que señalan algo (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Una regla que otra persona pueda leer",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Leer una regla (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Probar también las pruebas",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que falta y lo que nadie vigila (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Una regla para la lista de socios",
+      "archivo": "practica.md",
+      "lab": "labs/06-probar-una-regla",
+      "verifica": "labs/06-probar-una-regla/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota sobre la regla de las recetas (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación, elegí un evento concreto y recorré la consulta renglón por renglón con él."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu regla, probada (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

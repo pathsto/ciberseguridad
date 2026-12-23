@@ -1,0 +1,28 @@
+{
+  "original": "350f6d088610",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a log there are two identical lines from 11:20:05, with different arrival times. The 11:00 signal is there only once, and so are the other lines from that hour. What do you do to count the events?",
+      "opciones": [
+        "Count two and carry on: each line is an event",
+        "Count one and note the other as doubtful",
+        "Delete the second: it was surely sent again"
+      ],
+      "explicacion": "Count one and note the other as doubtful. If the whole batch had been sent again, the signal and the other lines would be repeated too. With only one repeated you can’t know: they may be two events in the same second. Counting two states that with no proof, and deleting it states the opposite and loses the line as well."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. On Saturday at 20:00 you search for which accounts signed in to a laptop since 15:00. There are neither events nor signals. Which is the best answer for that moment?",
+      "opciones": [
+        "“No sign-ins since 15:00. Searched on Saturday at 20:00”",
+        "“No data since 15:00. Searched on Saturday at 20:00”",
+        "“No data since 15:00. The laptop is broken”"
+      ],
+      "explicacion": "The second: it says there is no data and when the search was made. If the late batch arrives on Sunday, nobody has to argue about who got it wrong. The first turns a lack of data into a lack of sign-ins. The third adds a cause the search doesn’t show: it may be the connection."
+    },
+    "c3-3": {
+      "enunciado": "Go back to the vet’s clinic case: four signals, at 00, 01, 02 and 03, no openings and an eight-second delay on the last line. What answer did you write, with what reason, and what doesn’t it show?",
+      "respuesta_modelo": "It can be answered: no openings of the cabinet were recorded between 00:00 and 04:00. The lock records each opening, all four signals are there and nothing is late. It doesn’t show that the cabinet wasn’t opened some other way, for example with a mechanical key, if it has one.",
+      "explicacion": "The question can be answered even though the count gives zero: zero, with all the signals, is the answer. If you wrote something else it doesn’t show, check that it’s something the log doesn’t record or that could have happened between two signals. “Data is missing” won’t do: all four hours are there."
+    }
+  }
+}

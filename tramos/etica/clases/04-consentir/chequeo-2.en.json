@@ -1,0 +1,28 @@
+{
+  "original": "78e7c834e071",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A skating rink’s request has a sentence nobody understands. You replace it with a clear one and touch nothing else. You go over it again and it is still not valid. What do you conclude?",
+      "opciones": [
+        "That the confusing sentence was not a flaw",
+        "That this request cannot be fixed",
+        "That there is at least one more flaw to look for"
+      ],
+      "explicacion": "That there is at least one more flaw to look for. The confusing sentence was a good reason: on its own it already made the request not valid. That it is still not valid shows it was not the only one. The first option throws away a correct reason. The second is too quick: you have not yet looked at what else is wrong."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A photo lab asks: “Can we keep a copy of your photos? ☐ Yes ☐ No.” Anyone who ticks “No” pays the same, and anyone who ticked “Yes” can ask later for the copy to be deleted. The request says nothing else. Is it valid? Say what decided the case and how you would check it.",
+      "respuesta_modelo": "It is not valid. Something missing decides it: what they want them for and who will see them. I check it by adding only that, for example “to show them in the shop window during March”. Now it is possible to choose, so that was the only thing wrong.",
+      "explicacion": "It is not valid, and what decided it is not a sentence: it is what is missing. It does not say what they want the photos for or who will see them. You check it by adding only that. Since the rest is fine (it is a single question, you can say no and you lose nothing), it becomes valid. The most likely mistake is to look for a bad sentence: there is none here."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A rule requires an elevator company to keep the name of whoever requests each repair. It always keeps it, whatever people say. Which text is right?",
+      "opciones": [
+        "“We keep your name because a rule requires it. It is not optional”",
+        "“May we keep your name? You can answer no”",
+        "“Tick here if you agree to us following the rule with your name”"
+      ],
+      "explicacion": "“We keep your name because a rule requires it. It is not optional”. The answer does not change what will happen, so there is nothing to choose and the right thing is to inform. The second text promises a “no” that nobody will respect. The third names the rule but still asks for acceptance: anyone who does not tick is recorded anyway. The notice should also add what the name is used for and who sees it."
+    }
+  }
+}

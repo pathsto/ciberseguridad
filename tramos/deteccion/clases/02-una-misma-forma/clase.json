@@ -1,0 +1,164 @@
+{
+  "id": "deteccion/02",
+  "titulo": "Pasar registros distintos a una misma forma sin perder el original",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Completar una función corta de Python con `if`, un bucle y un diccionario, como en el tramo Resolución de problemas y programación. Las excepciones se recuerdan acá.",
+    "Leer una consulta corta de SQL y saber qué es una clave primaria y qué hace `NULL` en un `WHERE`, como en el tramo Datos y bases de datos.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa.",
+    "No hace falta haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué una tabla normalizada es una interpretación, y qué hace falta para poder revisarla.",
+    "Qué diferencia hay entre un dato que falta, uno que no se entiende y una línea que no se puede leer.",
+    "Por qué que las cuentas den no prueba que las columnas estén bien."
+  ],
+  "construir": {
+    "que": "Un programa en Python que pasa un registro de texto, un CSV y un archivo con un JSON por línea a una sola tabla de SQLite, con los rechazados aparte y la vuelta a cada línea original.",
+    "comprobar": "Las líneas de cada archivo tienen que ser los eventos más los rechazados, y una segunda carga no tiene que agregar nada. El caso que descubre un lector mal hecho es un resultado que nadie previó: si queda como éxito, está mal aunque las cuentas den."
+  },
+  "objetivos": [
+    "Pasar a mano líneas de tres formatos a las mismas columnas, con la hora en UTC y NULL en lo que la línea no dice.",
+    "Decidir si una línea entra como evento, con un resultado desconocido, o va a rechazados con su motivo.",
+    "Completar un lector en Python que rechace una línea cortada sin detener la carga ni esconder un error propio.",
+    "Comprobar una carga con tres cuentas y nombrar un error que ninguna de las tres encuentra.",
+    "Explicar en una frase la diferencia entre la hora del hecho y la hora de llegada."
+  ],
+  "minutos": 292,
+  "bibliografia": [
+    {
+      "ref": "ecs-evento",
+      "grupo": "base",
+      "para_que": "En inglés. `event.created`, `event.ingested`, `event.original` y `event.outcome`: es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "ecs-base",
+      "grupo": "base",
+      "para_que": "En inglés. `@timestamp`: qué hora guarda y qué se pone cuando la fuente no la trae."
+    },
+    {
+      "ref": "ecs-resultado",
+      "grupo": "base",
+      "para_que": "En inglés. Los tres valores del resultado, y cuándo no corresponde ninguno."
+    },
+    {
+      "ref": "nist-registros",
+      "grupo": "base",
+      "para_que": "En inglés, §§2.3.1 y 3.2. Por qué cada registro nombra distinto la misma cosa y qué es normalizar. Es de 2006: sirve la idea, no las herramientas."
+    },
+    {
+      "ref": "owasp-registros",
+      "grupo": "base",
+      "para_que": "En inglés. «Event attributes»: cuándo, dónde, quién y qué. De ahí sale la lista de lo que tiene que decir un evento."
+    },
+    {
+      "ref": "tiempo-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §§4.4 y 5.1. Por qué una hora local sin zona no alcanza y cuándo las horas se ordenan como texto."
+    },
+    {
+      "ref": "python-csv-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes en inglés. Cómo se lee un campo entre comillas y qué hace `strict`."
+    },
+    {
+      "ref": "python-datetime-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano, con partes en inglés. Qué diferencia hay para Python entre una hora con zona y una sin zona: es lo que decide `a_utc`."
+    },
+    {
+      "ref": "otel-herramientas",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Qué puede anotar un agente cuando usa una herramienta, con los nombres de otro esquema público. Está en desarrollo y puede cambiar."
+    }
+  ],
+  "decision": { "paso": "chequeo-2", "pregunta": "c2-2" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Dos líneas y una pregunta (10 min)",
+      "texto": "Caso ficticio. La Biblioteca Rodante Amancay junta en una carpeta los registros de tres sistemas. Una línea dice `2026-11-10 08:05:40 ingreso irene.paz rechazado`. Otra, de otro sistema, dice `2026-11-10T11:05:12Z ingreso rocio.vera vencido`. Querés buscar en los tres registros con una sola consulta. Primero: ¿cuál de las dos pasó antes? ¿Qué necesitás saber para contestar? Segundo: en la tabla, el resultado puede ser «éxito» o «fallo». ¿Qué anotarías para `vencido`? Tercero: en el primer registro hay dos líneas exactamente iguales. ¿Borrarías una? Contestá sin buscar y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Tres líneas, las mismas columnas (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué dice la línea y qué sabés vos (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Lo que no se adivina (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Una hora y un resultado (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Nada se pierde y nada entra dos veces (9 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué prueban las cuentas (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Tres registros, una tabla (175 min)",
+      "archivo": "practica.md",
+      "lab": "labs/02-una-misma-forma",
+      "verifica": "labs/02-una-misma-forma/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "Las notas de quien cargó la tabla (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué mira exactamente la prueba o la regla que nombra. Después buscá un caso en que diera igual y la conclusión fuera falsa."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

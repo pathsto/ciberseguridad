@@ -1,0 +1,32 @@
+{
+  "original": "ae054d55fcbc",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A choir’s history has three commits: A raises the fee, B corrects the address and C adds a concert. They touch different lines. You undo A with `git revert` and save it. What’s left?",
+      "opciones": [
+        "Two commits, B and C: A is no longer in the history or in the file",
+        "Four commits, and the file with the old fee, B and C",
+        "One commit, and the file as it was before A, without B or C"
+      ],
+      "explicacion": "Four commits. `git revert` adds one with the opposite change to A’s. The fee goes back, and the address and the concert stay, because they’re in other commits. The third option confuses undoing a commit with going back to a moment: that would take away everything that came after. The first assumes that undoing erases."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. `fotos.zip` is in a commit from last week. Today someone lists it in `.gitignore`, saves `.gitignore` and does nothing else. Tomorrow they change `fotos.zip` and run `git add .`. What happens?",
+      "opciones": [
+        "`fotos.zip` ends up staged: Git was already tracking it",
+        "`fotos.zip` isn’t staged: `.gitignore` skips it",
+        "`fotos.zip` is deleted from the folder and from the history"
+      ],
+      "explicacion": "It ends up staged. `.gitignore` is about files Git doesn’t track yet, and this one was already there. To stop tracking it, `git rm --cached fotos.zip` and saving that change are still missing. The second option is what almost everyone expects, and that’s why the file goes in again without anyone noticing, except whoever looks at `git diff --staged` or `git status`. `.gitignore` never deletes anything."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A club’s second commit has a list with the email addresses of 60 members. Another person already has a copy of the repository. Today they take the file out with `git rm --cached` and save that. Who can read the list?",
+      "opciones": [
+        "Nobody: the last commit no longer has it",
+        "Only whoever has the loose file in their folder, outside Git",
+        "Whoever has the repository, by looking in the second commit"
+      ],
+      "explicacion": "Whoever has the repository. `git show`, with that commit’s number and the file name, shows it. The last commit doesn’t have it, but the earlier ones didn’t change. Unlike a password, this list can’t be swapped for another: what’s left is rewriting the history and coordinating with whoever has a copy. Even so, there’s no way to know whether the list has already gone further."
+    }
+  }
+}

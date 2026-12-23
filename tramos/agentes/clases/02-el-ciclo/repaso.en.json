@@ -1,0 +1,32 @@
+{
+  "original": "202c15944090",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a chat with a model, Omar writes that he is allergic to peanuts. Ten messages later he asks for a recipe. To save money, the program sends the model only that last message. What does the model have to go on to leave out peanuts?",
+      "opciones": [
+        "What it remembers from the chat, because it has already read the fact",
+        "Nothing of what Omar said about his allergy",
+        "The fact, if Omar is still in the same chat window"
+      ],
+      "explicacion": "Nothing. As in How AI models work, on each request the model receives a text, and it answers from that text. The fact didn't travel. The most likely mistake is the first: a chat looks like a memory, but it's the program that keeps it. That the window is still open is something Omar sees, not the model. Today you'll write the part that decides what is sent."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A program shows “Appointment saved”. You want to know whether the appointment is in the database. What checks it best?",
+      "opciones": [
+        "Running it again and seeing whether the message appears again",
+        "Reading in the code that the `INSERT` comes before the message",
+        "Looking for the appointment in the database from another connection"
+      ],
+      "explicacion": "Looking for it from another connection, as in class 12 of Data and databases. That way you see what was actually saved. The message is a text the program writes, and it appears all the same if the `COMMIT` is missing. Running it again repeats the message and may save another appointment. Reading the code tells you what should happen, not what happened. Today the one saying “saved” will be a model."
+    },
+    "rep-3": {
+      "enunciado": "In Python, `precios = {\"pan\": 3, \"leche\": 5}`: prices for bread and milk. Someone asks for `\"queso\"`, cheese. What should you write to answer “we don't have it” without the program stopping?",
+      "opciones": [
+        "`if \"queso\" in precios:` and use `precios[\"queso\"]` only inside it",
+        "`if precios[\"queso\"]:` and answer “we don't have it” in the `else`",
+        "`precios[\"queso\"]` directly, which gives `None` if it isn't there"
+      ],
+      "explicacion": "Ask first with `in`. `precios[\"queso\"]` stops with `KeyError` when the key isn't there, inside an `if` too: Python has to look up the value before deciding. What gives `None` is `precios.get(\"queso\")`, not the square brackets. Today the keys will be names of tools, and one that doesn't exist may arrive."
+    }
+  }
+}

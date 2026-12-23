@@ -117,7 +117,7 @@ Sin Python: **salidas A**.
    .venv/bin/python encapsular.py
    ```
 
-   Corrélo otra vez. ¿Qué cambia y qué queda igual?
+   Correlo otra vez. ¿Qué cambia y qué queda igual?
 3. **La predicción.** Ahora alguien cambia un byte del encapsulado. Escribí si esperás un error, qué secreto va a tener cada parte y qué va a pasar con el primer mensaje.
 
    ```sh
@@ -154,7 +154,7 @@ Volvés a los números chicos, porque así se ve la cuenta de cada parte. Esta p
 3. **`camino`.** Hoy entrega la clave tal como salió. Cambiala para que, en los dos sentidos, llegue la clave pública de la repetidora, la que corresponde a `NUMERO_REPETIDORA`. Antes de correr, predecí las mismas tres respuestas. Después explicá con quién acordó cada parte y si alguna podría notarlo mirando su propio secreto.
 4. **`misma_clave`.** Mirá el último bloque. Las huellas se ven distintas y el programa contesta `True`. ¿Por qué? Reemplazá ese `return True` por una comparación: `dictada` es la huella que se escuchó por teléfono y `recibida`, la clave pública que llegó. La función `huella` ya está escrita.
 5. **Probalo en los dos casos.** Con la sustitución puesta, ¿qué contesta? Volvé a poner `return clave` en `camino`, predecí y corré otra vez. Una comprobación que siempre dice lo mismo no comprueba nada. Al final dejá puesta la sustitución.
-6. Anotá qué esperás del verificador y corrélo:
+6. Anotá qué esperás del verificador y correlo:
 
    ```sh
    python3 comprobar.py

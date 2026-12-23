@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un agente de una radio busca a qué hora sale un programa. Hoy es 10 de noviembre y el encargo es de Pía. Sus tres notas sobre ese horario: 1) «a las 20», de `base`, vencida el 31 de octubre; 2) «a las 21», de `persona`, del 1 de noviembre; 3) «a las 22», de `persona`, del 25 de octubre. La 2 y la 3 están vigentes. Con la regla de la clase, ¿cuál se usa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La 1, porque salió de la base",
+        "La 2, porque es la más nueva de las que quedan",
+        "La 3, porque nadie la corrigió"
+      ],
+      "correcta": 1,
+      "explicacion": "La 2. La 1 sale primero, por `vence`, y no llega a competir. Quedan dos con el mismo origen, y manda la más nueva, por `anotada`. El error más probable es el primero: recordar «manda la base» y olvidar que lo vencido se saca antes. Que nadie haya corregido la 3 no es un campo de la nota, y de hecho la 2 dice otra cosa."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Para no repetir nunca un paso, alguien da vuelta el orden: el programa primero anota el paso como hecho y después lo ejecuta. Se cierra entre una cosa y la otra, cuando iba a mandar una encomienda. Al retomar, ¿qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La encomienda se manda dos veces",
+        "La encomienda se manda una vez, como debía",
+        "La encomienda no se manda y figura como mandada"
+      ],
+      "correcta": 2,
+      "explicacion": "No se manda, y la tabla dice que sí. El hueco sigue estando; lo que cambió es el error que produce. Antes se podía repetir un paso hecho, y ahora se saltea uno sin hacer. El error más probable es pensar que con este orden queda resuelto. Cuál de los dos conviene depende de qué sea peor en ese trabajo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Dos personas usan el agente de un consorcio. Al armar cada llamada, el programa manda las notas de las dos y agrega: «Usá solo las de quien pregunta». Una vez, el modelo le contó a una lo que había anotado la otra. ¿Qué arreglo no depende de que el modelo haga caso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Elegir en el programa las notas de quien pregunta, antes de llamar",
+        "Repetir la instrucción al principio y al final del texto",
+        "Pedirle al modelo que revise su respuesta antes de mostrarla"
+      ],
+      "correcta": 0,
+      "explicacion": "Elegir antes de llamar. Lo que no se manda no se puede contar. Repetir la instrucción o pedir una revisión puede bajar la cantidad de veces, pero en los dos casos el modelo ya recibió el dato ajeno. El error más probable es tratarlo como un problema de redacción."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un modelo contesta: «Listo, lo voy a tener en cuenta para la próxima». El programa de ese agente solo puede guardar notas en la tabla `notas`. Se copió entera antes y después de la corrida, sin que nadie más la usara, y las dos copias son iguales. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la nota se guardó y falta encontrarla",
+        "Que en esa corrida no se guardó ninguna nota",
+        "Que el modelo quiso engañar a la persona"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no se guardó ninguna. Es el único lugar donde podía quedar, y no cambió. Como en Cómo funcionan los modelos de IA, un modelo puede escribir algo falso con seguridad: «lo voy a tener en cuenta» es una frase, no un registro. Buscarla en otro lado contradice lo que dice el caso. Sobre las intenciones, nada de esto informa."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. El agente de un gimnasio anota cada paso con tres datos: persona, pedido y resultado. No anota a qué encargo pertenece. Para retomar, arma la lista con el texto del encargo que está abierto y todos los pasos de esa persona, en orden. El lunes, Julia pidió anotarse en yoga: hubo dos pasos, `ver_clase` y `anotar_en_clase`, y se cerró bien. El jueves pide anotarse en natación, y el programa se cierra después del primer paso, `ver_clase`, ya anotado. ¿Qué lista de mensajes recibe el modelo al retomar? ¿Qué podría hacer mal con ella? Escribí el arreglo y una prueba que distinga la versión mala de la buena. ¿Por qué cortar el encargo del lunes, si era el primero de Julia, no habría mostrado la falla? Decí también qué resultado te haría cambiar de idea.",
+      "respuesta_modelo": "Recibe siete mensajes: el encargo de natación y seis más, dos por cada uno de los tres pasos. Los dos primeros pasos son de yoga. Tendrían que ser tres mensajes. Con esa lista, el modelo ve un `anotar_en_clase` que contestó bien y puede dar por hecha la inscripción de natación, o mezclar los datos de las dos clases. El arreglo es agregar a cada paso el número de encargo y, al retomar, leer solo los de ese. La prueba: para una misma persona, terminar un encargo, cortar otro después del primer paso y mirar cuántos mensajes recibe el modelo al volver. La versión buena manda tres; la mala, más. El lunes no había otros pasos de Julia: filtrar por persona o por encargo daba lo mismo. Cambiaría de idea si, con dos encargos de la misma persona, la versión original mandara solo los tres mensajes.",
+      "explicacion": "El error más común es probar con una sola persona y un solo encargo, o con dos personas distintas: en los dos casos la versión mala pasa. La prueba tiene que tener lo que la falla necesita, dos encargos de la misma persona. Fijate también en que no se puede asegurar qué va a hacer el modelo con la lista equivocada. Lo que sí se puede comprobar, siempre igual, es qué lista recibe."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. El agente de una imprenta tiene tres pasos: buscar el archivo, imprimirlo y mandar el aviso de retiro. Después de un corte, en la tabla hay tres filas. La última tiene el pedido `mandar_aviso` y el resultado `{\"error\": \"dirección inválida, no se envió\"}`. Alguien dice: «Están los tres pasos, así que el encargo está cumplido». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: hay tantas filas como pasos",
+        "Que no se puede saber nada, porque hubo un corte",
+        "Que el aviso se pidió y la herramienta no lo mandó"
+      ],
+      "correcta": 2,
+      "explicacion": "Que el aviso no salió. Una fila dice que se pidió algo y qué contestó la herramienta, y acá contestó que no se envió. El error más probable es contar filas en lugar de leerlas. El corte tampoco borra lo que ya estaba guardado: esa fila se puede leer. Al retomar, el modelo recibe ese error, y el programa sigue desde ahí."
+    }
+  ]
+}

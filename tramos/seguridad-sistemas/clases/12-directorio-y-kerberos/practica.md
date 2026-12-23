@@ -49,7 +49,7 @@ Abrí el [RFC 4120](https://www.rfc-editor.org/rfc/rfc4120.html) y leé el §1.1
 
 ## 3. Dos tickets (20 min)
 
-1. `klist` muestra los tickets guardados. Predecí qué dice ahora y corrélo.
+1. `klist` muestra los tickets guardados. Predecí qué dice ahora y correlo.
 2. Pedí el ticket inicial: `kinit celia`, con la contraseña que mostró `crear.sh` (está en `trabajo/contrasenas.txt`). Mientras la escribís no se ve nada: es así. Si sale bien, no contesta nada.
 3. `klist` otra vez. `krbtgt/MAREAS.EXAMPLE` es el ticket inicial. Anotá `Expires`: la fecha va como mes/día/año.
 4. **Predecí:** vas a pedir el ticket de `planillas`. ¿Cuántos renglones va a mostrar `klist` después? ¿Te va a pedir la contraseña? ¿Cuándo va a vencer el nuevo?
@@ -101,7 +101,7 @@ Celia deja la estación. Tiene un ticket inicial y uno de `planillas`. Todavía 
    - El de otro servicio, con el ticket inicial que ya tenía: `python3 pedir.py boyas && python3 servicio.py boyas`.
    - Un ticket inicial nuevo: `kinit celia`.
 4. Buscá los tres en el registro: `bash kdc.sh registro`. ¿Cuál no dejó ningún renglón? ¿Por qué?
-5. **Hasta cuándo.** Los tickets de ocho horas son largos para esperar. Repetí con uno de un minuto. `+allow_tix` deshace la baja y `-l` pide una duración. Corrélos de a uno; el `kinit` te pide la contraseña:
+5. **Hasta cuándo.** Los tickets de ocho horas son largos para esperar. Repetí con uno de un minuto. `+allow_tix` deshace la baja y `-l` pide una duración. Correlos de a uno; el `kinit` te pide la contraseña:
 
    ```sh
    kadmin.local modify_principal +allow_tix celia

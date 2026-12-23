@@ -1,0 +1,32 @@
+{
+  "original": "484c00a7a1e7",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An ice cream shop changes the colours in its style sheet and saves it on the server. A customer who visited yesterday comes back today and sees the old colours. The log, which is complete, shows the request for the page and none for the style sheet. Where did the old colours come from?",
+      "opciones": [
+        "From the server, which keeps delivering the style sheet it read on starting",
+        "From the copy that the customer’s browser stored yesterday",
+        "From the HTML, which has the colours for when the style sheet is missing"
+      ],
+      "explicacion": "From the browser’s copy. If the server had delivered something, old or new, there would be a request in the log, and there isn’t. The first option is possible in other cases and is the most confusing one: there you’d see the request with a 200. The third doesn’t explain why they’re exactly yesterday’s colours. To confirm it, it’s enough to open the page without using copies and see whether they change."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The log shows `\"GET /logo.png HTTP/1.1\" 304`, and the logo is showing. What happened?",
+      "opciones": [
+        "The server didn’t find the logo and the browser showed another one",
+        "The server sent the browser to look for the logo at another address",
+        "The server said it hadn’t changed, and the browser used its copy"
+      ],
+      "explicacion": "It said it hadn’t changed. The browser asked with the date of its copy and the server answered 304, without sending the image again. If it hadn’t found it, the code would be 404. Numbers starting with 3 usually send you to another address, like 301, and that’s why the second option is tempting: 304 is different, it sends the browser to use what it already has."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. On a plant nursery’s page, the HTML names `vivero.css`, and that style sheet names `hojas.png` as the background. Someone deletes `vivero.css` from the server. What does the log of a first visit show?",
+      "opciones": [
+        "A 404 for `vivero.css` and no request for `hojas.png`",
+        "A 404 for `vivero.css` and another 404 for `hojas.png`",
+        "A 404 for the page, because one of its parts is missing"
+      ],
+      "explicacion": "Only the 404 for the style sheet. `hojas.png` is still on the server, but the browser would have found out it exists by reading `vivero.css`, which didn’t arrive: it never requests it. The second option assumes that whatever depends on a lost file is missing too. The third, that the page is a single thing: the request for the HTML has its own response, and it’s a 200. What to look at: which file each address is written in. In the greengrocer’s table: the logo, it already had it stored, confirmed by not using copies; the photo, it was requested and wasn’t there, confirmed by the 404; the favicon, nobody wrote it, confirmed by looking for it in the files."
+    }
+  }
+}

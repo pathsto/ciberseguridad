@@ -1,0 +1,28 @@
+{
+  "original": "5f442c9b19cb",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A rule raised 500 alerts in a month and there’s time to review 50. Which of these samples lets you speak about the 500?",
+      "opciones": [
+        "The 50 most serious, because they’re the ones that matter most",
+        "The 50 newest, because they show how it’s doing today",
+        "50 drawn at random from the 500, with the hard ones included"
+      ],
+      "explicacion": "The ones drawn at random. Reviewing the most serious may be the right thing for dealing with them, but it doesn’t say what share of the 500 is useful: they were chosen precisely for being different. The newest speak about the last few days. The third thing to watch is not swapping the hard ones for easier ones afterwards: that’s choosing too."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Out of 400 alerts, 40 were drawn and 10 were useful. The 95% range goes from 53 to 161 useful in the 400. Management says: “I reckon about 140 are useful”. What do you answer?",
+      "opciones": [
+        "That the sample doesn’t rule it out: 140 is inside the range",
+        "That they’re wrong: the sample gave 25%, that is, 100",
+        "That they’re right: the sample shows that there are 140"
+      ],
+      "explicacion": "The sample doesn’t rule it out, and it doesn’t prove it either. 100 is the best single-number estimate, not the real value. Everything inside the range is compatible with having drawn 10 in 40. If they said 250, then the sample would contradict it. The most common mistake is treating the sample’s 25% as if it were that of the 400."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. You’re on alert 25 of 40 and a case turns up that your criterion didn’t foresee: the permission exists, but it was signed by someone who no longer works there. What do you do with the criterion and with the 24 you’ve already decided?",
+      "respuesta_modelo": "I write down what to do with that case, for example “if whoever signed no longer works there, the permission isn’t valid”. Then I decide the 24 again with the new criterion, because one of them may have had the same thing and I didn’t look. I note that the criterion changed, when and why.",
+      "explicacion": "What matters is that all 40 end up decided with the same criterion. Carrying on with the new one only from 25 onwards mixes two measures. Keeping the old criterion to avoid redoing work doesn’t help either: you already know something is missing from it. Your rule for the permission can be the opposite one, as long as it’s written down and applied to all of them."
+    }
+  }
+}

@@ -140,7 +140,7 @@ Son unos 40 minutos más, que **no están** en los 180. **Este laboratorio todav
    sudo ip netns exec rd15-r1 tcpdump -n -i servicios tcp
    ```
 
-6. `sudo bash laboratorio.sh sin-reglas` vuelve a la prueba de control. `sudo bash laboratorio.sh borrar` borra todo: corrélo también si algo se cortó a la mitad.
+6. `sudo bash laboratorio.sh sin-reglas` vuelve a la prueba de control. `sudo bash laboratorio.sh borrar` borra todo: correlo también si algo se cortó a la mitad.
 
 Con esto se prueban cuatro pedidos de tu tabla, no la tabla entera. El DNS, el SSH y las otras filas necesitan un servidor que este laboratorio no levanta.
 
