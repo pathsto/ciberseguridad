@@ -1,0 +1,32 @@
+{
+  "original": "c195cea34ba0",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An agent asks the owner of a bookshop: “Shall I buy 20 notebooks at 900 each?”. The owner says yes. Before buying, the supplier raises the price and the agent prepares the purchase of the same 20 notebooks at 1,400. What should the program do?",
+      "opciones": [
+        "Ask again, with the new price",
+        "Buy: they’re the same notebooks and the same quantity",
+        "Buy and tell the owner afterwards that the price changed"
+      ],
+      "explicacion": "Ask again. The owner accepted a purchase at one price, and this is another. The most likely mistake is the second: it looks at the item and the quantity, and decides on the owner’s behalf that the price didn’t matter. Telling them afterwards reports what happened, when they can no longer say no. If it makes no difference to the owner, that can be settled beforehand: “up to 1,500 each”. Then the cap would be part of what’s shown and stored."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An action is shown at 15:00 and the confirmation lasts ten minutes from when it’s shown. The person says yes at 15:08. The agent resumes at 15:12, with the same action. What does the program do?",
+      "opciones": [
+        "Runs it: the yes came in time",
+        "Runs it: the yes lasts until 15:18",
+        "Doesn’t run it: it expired at 15:10"
+      ],
+      "explicacion": "It doesn’t run it. The time counts from when it was shown, and it’s looked at when running. The most likely mistake is the first: answering in time doesn’t stretch the deadline. The second counts it from the yes, which would be another rule. Counting from when it was shown is chosen because what gets old is what the person saw on the screen."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A program properly checks the arguments, the expiry and that it’s unused. For the answer, someone wrote: `if confirmacion[\"respuesta\"] == \"no\": frenar()` (`respuesta` is “answer” and `frenar` is “stop”). The answer is `None` until someone answers. What does it let through?",
+      "opciones": [
+        "An action the person rejected",
+        "An action nobody answered",
+        "Nothing: it’s the same as asking for a “si” (yes)"
+      ],
+      "explicacion": "It lets through the one nobody answered: `None` isn’t “no”, so it doesn’t stop it. Silence counts as a yes. The most likely mistake is the third, because with two possible answers both ways look the same. There’s a third one, which is the lack of an answer. You check for what’s needed in order to run, `!= \"si\"`, and everything else stops it."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un museo, el programa de visitas y su base de datos corren en la misma computadora, que administra el museo. Quien guía carga los grupos desde su propio celular. ¿Entre qué piezas pasa un límite de confianza?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entre el programa y la base, porque son dos piezas distintas",
+        "Entre quien guía y el programa, porque cambia quién controla",
+        "En ninguna: quien guía trabaja para el museo"
+      ],
+      "correcta": 1,
+      "explicacion": "Entre quien guía y el programa. El museo controla el programa y la base; no controla lo que alguien escribe desde su celular. El error más probable es el tercero: que una persona sea de confianza no quiere decir que lo que llega de su celular no haga falta comprobarlo. Dos piezas distintas no alcanzan para trazar un límite: tiene que cambiar quién controla o quién puede usarlas. Lo viste en la clase 10 de Introducción a la seguridad, y hoy lo vas a buscar en cada ruta."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la página de una veterinaria, un cliente abre la ficha de su gato y ve también el domicilio de otro cliente. Nada cambió. ¿Qué categoría de STRIDE describe ese hecho?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tampering",
+        "Spoofing",
+        "Information disclosure"
+      ],
+      "correcta": 2,
+      "explicacion": "Information disclosure: alguien conoció un dato que no le corresponde. No es Tampering, porque el dato quedó igual. No es Spoofing, porque entró con su propia cuenta. El error más probable es pensar que tiene que haber un ataque: una página que muestra de más también cuenta. Lo viste en la clase 11 de Introducción a la seguridad."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa pide una página y recibe un 403. ¿Qué se sabe del servidor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que recibió el pedido y contestó que no lo permite",
+        "Que está apagado o no se llega a él",
+        "Que la página no existe"
+      ],
+      "correcta": 0,
+      "explicacion": "Recibió el pedido y lo rechazó. Un código siempre lo escribe algún servidor, así que la conexión anduvo. El error más probable es el segundo, leer cualquier número de error como «está caído». Para decir que la página no existe está el 404. Lo viste en la clase 12 de Redes de datos, y hoy esos números van a ser la prueba de que una regla está puesta."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "original": "3fb4ce3433ae",
+  "titulo": "What keeps the organization running and who answers for each thing",
+  "saber_antes": [
+    "Tell an asset from its copies and draw what an access depends on, as in class 1 of Introduction to security and threat modelling.",
+    "Fill in a table by hand or in a spreadsheet. No programming or knowledge of law is needed."
+  ],
+  "entender": [
+    "Why a list of equipment does not show what an organization depends on to work.",
+    "What a list of invoices, of accounts or of people can show, and what it cannot.",
+    "What the difference is between paying for, using, fixing and answering for something."
+  ],
+  "construir": {
+    "que": "The inventory of a fictional school: what each thing is used for, what data it touches, what it depends on, what happens if it is missing and who answers for it.",
+    "comprobar": "Look up in your inventory each of the twelve invoices and the eight rows of accounts: they have to lead to a row or to a written reason. Then choose a day without mail and follow the rows: if you have to go back to the fact sheet to know what stops, a dependency is missing. A list of equipment with the same person responsible in every row does not pass these two tests."
+  },
+  "objetivos": [
+    "Follow a service’s dependencies until you reach suppliers and people.",
+    "Cross-check invoices, accounts and the organization chart, and give each item a row or a written reason for not having one.",
+    "Separate what the lists show from what you are assuming, and write down who to ask.",
+    "Assign to each row a person who can decide, also when the row is an agent.",
+    "Predict what stops if something is missing depending on the day, and check it with the dependencies."
+  ],
+  "bibliografia": {
+    "csf-pyme-es": {
+      "para_que": "In Spanish. The “Identificar” page, the fourth in the file: the sample table and the questions. It is the one read in the Spanish version of the practice."
+    },
+    "csf-pyme-en": {
+      "para_que": "The same guide, in English. The “Identify” page, the fourth in the file. It is the one read in the practice."
+    },
+    "csf-es": {
+      "para_que": "In Spanish. In Appendix A, ID.AM, pages 19 and 20: which inventories it asks for. In GV.RR-02, that responsibilities are established and communicated."
+    },
+    "csf-en": {
+      "para_que": "The original edition, in English. ID.AM is on page 18; the definition of asset in reading 1 comes from there."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The greengrocer that delivers (8 min)",
+      "texto": "Fictional case. A greengrocer does home deliveries. It receives orders in a messaging app, takes payment by bank transfer and delivers in a van. Write down everything it takes to deliver an order today. Next to each thing note what happens if it is missing at 8 in the morning and who should deal with it. Mark the one you find hardest to assign to a person and say why. Answer without looking anything up. Save your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "From what gets done to what is needed (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What is missing and what stops (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Three lists that do not match (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "A difference is a question (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Someone who answers (7 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who goes in the column (6 min)"
+    },
+    "practica": {
+      "titulo": "The school that did not know what it depended on (170 min)"
+    },
+    "error": {
+      "titulo": "The tool rental inventory (15 min)",
+      "pista": "Before accepting an “it is not possible”, look for another path in the sheet. Before accepting a “no customer data”, look at what it can read."
+    },
+    "final": {
+      "titulo": "New cases (20 min)"
+    },
+    "entrega": {
+      "titulo": "Your inventory, reviewed (20 min)"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club presta kayaks. Cuando hay viento, algunos se dan vuelta y hay que ir a buscar a la gente. ¿Cuál de estas decisiones deja de lado la actividad que trae el problema?",
+      "opciones": [
+        "Darle un chaleco a cada persona",
+        "No prestar kayaks los días de viento",
+        "Contratar un seguro para los kayaks"
+      ],
+      "correcta": 1,
+      "explicacion": "No prestar los días de viento. En la clase 3 de Introducción a la seguridad eso se llama evitar, y tiene un precio: esos días no se rema. El chaleco reduce el daño si alguien cae. El seguro paga una parte del costo. Las tres pueden ser buenas decisiones, pero solo una saca la actividad."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una academia de danza copia su lista de alumnos todos los días a las 20 y ya probó que la copia abre. Un martes a las 17 se borra la lista. ¿Qué se puede perder igual?",
+      "opciones": [
+        "Nada: la copia ya se probó",
+        "Lo que se cargó desde las 20 del lunes",
+        "Todo lo que se cargó esa semana"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo cargado entre las 20 del lunes y las 17 del martes. La copia funciona y aun así queda un daño posible: es el riesgo residual de la clase 3 de Introducción a la seguridad. La primera opción confunde una medida que anda con una que no deja nada pendiente. La tercera se olvida de que la copia es de todos los días."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un gimnasio te da un permiso escrito: «Podés probar la página de turnos del 3 al 7 de mayo. Firma: Rosa, encargada de sistemas». El 9 de mayo se te ocurre otra prueba sobre la misma página. ¿Qué hacés, y qué parte del permiso lo decide?",
+      "respuesta_modelo": "No la hago. El permiso terminaba el 7. Le pido a Rosa una extensión por escrito, con la prueba y las fechas nuevas, y espero la respuesta.",
+      "explicacion": "Lo decide la fecha, no la página ni quién firma. Es el criterio de la clase 4 de Introducción a la seguridad: un permiso vale para algo, por un tiempo y lo da quien puede darlo. En esta clase vas a mirar otra firma que también necesita alcance, autoridad y fecha."
+    }
+  ]
+}

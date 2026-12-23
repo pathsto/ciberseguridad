@@ -1,0 +1,20 @@
+{
+  "id": "criptografia/desafio-03",
+  "titulo": "Decidir qué copias y qué órdenes se aceptan, y con qué claves",
+  "version": "1.0.0",
+  "validacion": "agente",
+  "clases": [
+    "criptografia/09",
+    "criptografia/10",
+    "criptografia/11",
+    "criptografia/12"
+  ],
+  "objetivos": [
+    "Cifrar una copia solo para una clave pública comprobada por un camino aparte.",
+    "Decidir qué órdenes y qué copias se aceptan a partir de lo que mostró cada comprobación.",
+    "Corregir un programa que acepta de más y rechaza de más.",
+    "Decidir qué hacer con un certificado según lo que se comprobó, y decir qué no muestra un OK."
+  ],
+  "minutos": 150,
+  "estado": "publicada"
+}

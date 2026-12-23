@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un agente encarga una torta. Su programa manda el pedido, recibe un timeout, crea una clave nueva y lo manda otra vez. La panadería reconoce las claves que ya usó. ¿Cuántas tortas puede haber?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una, porque la panadería reconoce las claves",
+        "Ninguna, porque la primera clave quedó sin usar",
+        "Hasta dos, porque son dos claves"
+      ],
+      "correcta": 2,
+      "explicacion": "Hasta dos. Para la panadería, otra clave es otro pedido, aunque pida lo mismo. Reconocer claves ayuda solo si el programa manda la misma en cada intento. El error más probable es el primero: suponer que alcanza con que el otro lado las acepte. Hacen falta los dos lados."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un vivero, el programa usa como clave el nombre de la planta y la cantidad: `rosal-3`. El lunes una clienta pide 3 rosales y el jueves otra pide 3 rosales. El sistema de pedidos reconoce las claves y no las olvida. ¿Qué pasa el jueves?",
+      "tipo": "opcion",
+      "opciones": [
+        "Devuelve el pedido del lunes, y la segunda clienta se queda sin rosales",
+        "Se cargan los dos, porque son personas y días distintos",
+        "Rechaza el del jueves con un error que explica la repetición"
+      ],
+      "correcta": 0,
+      "explicacion": "Devuelve el del lunes. El sistema compara la clave, y es la misma: no mira quién pide ni qué día. Ni siquiera hay un error que avise. El error más probable es el segundo, porque para nosotros es evidente que son dos pedidos. Eso es lo que la clave tiene que decir: qué paso es, no qué se pide."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "La editorial de la lectura: encargó 200 libros, hubo timeout, y el programa vuelve después del fin de semana. La imprenta olvida las claves a las 24 horas, y en su página se ven todos los encargos tomados desde el año pasado. ¿Cuál es el primer paso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetir con la misma clave: para eso se guardó",
+        "Mirar en la página si el encargo del viernes está",
+        "Repetir con una clave nueva: la otra ya venció"
+      ],
+      "correcta": 1,
+      "explicacion": "Mirar en la página. La clave vencida ya no protege: si el viernes se imprimió, repetir hace 200 libros más, con cualquiera de las dos claves. El error más probable es el primero, porque la clave guardada parece alcanzar siempre. Alcanza mientras el otro lado la recuerde, y ese plazo está en su documentación."
+    }
+  ]
+}

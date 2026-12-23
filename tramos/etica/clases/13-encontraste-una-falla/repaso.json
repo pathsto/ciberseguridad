@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una nota dice: «Bruna puede revisar las luces del patio el jueves». El jueves, Bruna ve abierta la puerta del sótano y quiere revisar también esas luces. ¿Qué le contestás?",
+      "respuesta_modelo": "Que revise las del patio y no baje al sótano. La nota dice quién, qué y cuándo, y el sótano no figura. Que la puerta esté abierta no es un permiso. Puede avisar que la encontró así y pedir otro permiso.",
+      "explicacion": "Las del patio, sí; las del sótano, no. Coinciden la persona y el día, pero no el lugar. Una puerta abierta muestra que se puede entrar, no que alguien lo autorizó. El error más probable es dejarse llevar por lo parecido de la tarea. Lo que sí puede hacer Bruna es contarle a quien corresponde que la puerta estaba abierta."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una librería dice: «Nadie se quejó de la página nueva. Por lo tanto, la página no tiene fallas». ¿Qué le pasa a este argumento?",
+      "opciones": [
+        "La premisa es falsa: siempre hay alguien que se queja",
+        "La conclusión no se sigue: pudo haber fallas sin quejas",
+        "Está completo: una falla habría traído alguna queja"
+      ],
+      "correcta": 1,
+      "explicacion": "La conclusión no se sigue. Puede haber una falla que nadie vio, o que alguien vio y no contó. La tercera opción es el error más común, porque da por hecho lo que había que mostrar. La primera inventa algo que el caso no dice. Que no haya quejas es un dato sobre las quejas."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un correo dice: «A las 9 la impresora no andaba. Alguien la rompió anoche». ¿Qué cuenta como visto, qué supone y qué averiguarías primero?",
+      "respuesta_modelo": "Cuenta como visto que a las 9 no andaba. Supone que está rota, que lo hizo alguien y que fue anoche. Primero miraría si está enchufada y cuándo fue la última impresión.",
+      "explicacion": "Lo visto es que no andaba a las 9. «Rota», «alguien» y «anoche» son tres suposiciones distintas, y un cable suelto puede tirar las tres. En esta clase vas a escribir un aviso para otra persona, y ahí esa separación decide si le sirve o la hace perder tiempo."
+    }
+  ]
+}

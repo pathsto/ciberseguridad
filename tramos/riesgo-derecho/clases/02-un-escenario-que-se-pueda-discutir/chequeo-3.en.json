@@ -1,0 +1,28 @@
+{
+  "original": "b79bc764beef",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a radio station, lost recordings cost between 40 and 100 hours a year, and broadcast outages, between 70 and 180. Both figures come from complete records. Which costs more hours a year?",
+      "opciones": [
+        "The outages: their minimum and their maximum are greater",
+        "With this data we cannot tell",
+        "Both the same, because the ranges share a part"
+      ],
+      "explicacion": "We cannot tell: both can be between 70 and 100. A year with 95 hours of recordings and 75 of outages fits both ranges. The most likely mistake is the first one. Both ends being greater makes you think of the outages, and it is not enough to claim it: the outages’ minimum would have to be over 100. Overlapping does not mean a tie either. A longer or more detailed record, one that narrows either range, would decide it."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A theatre can withstand up to 200 hours of extra work from a single event. Misprinted posters cost 6 hours, 15 times a year. Losing the subscriber file would cost 450 hours, and it happens 0.1 times a year at similar theatres. Which statement holds up?",
+      "opciones": [
+        "The posters cost more a year, and the file can go over what the theatre can withstand",
+        "The file costs more a year, because 450 hours are far more than 6",
+        "The file is going to cost the theatre 45 hours next year"
+      ],
+      "explicacion": "Posters: 15 × 6 = 90 hours a year. File: 0.1 × 450 = 45. The posters cost more a year, and a single loss of the file goes over the 200 hours. Both things are true at once, which is why you need both orders. The most likely mistake is the third one: 45 is an average. Next year it is going to cost 0 or 450, almost never 45."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In a hostel’s matrix, two problems come out yellow. The owner says: “Then it doesn’t matter which one I start with.” What would you ask them to look at before deciding?",
+      "respuesta_modelo": "How many times a year each one happens, how many hours it costs each time, whether either goes over what the hostel can withstand and whether either can harm people.",
+      "explicacion": "A colour groups very different cases: in the reading, two problems in the same cell added up to 33 and 760 hours a year. You have to go back to the numbers, compare the worst case with the limit and write down separately the harm to people, which hours do not show. If after that the ranges overlap, you say so, and you choose by another criterion, in writing."
+    }
+  }
+}

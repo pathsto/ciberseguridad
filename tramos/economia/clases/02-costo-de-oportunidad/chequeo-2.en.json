@@ -1,0 +1,28 @@
+{
+  "original": "4977a29152da",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "At the astronomy club, which combination of two jobs fits in 10 hours and how much does it save? If the club chooses it, what is its opportunity cost?",
+      "respuesta_modelo": "Q and R: 5 plus 5 is 10 hours, and 52 plus 50 is 102 per year. Its opportunity cost is 66, what P saved, the best alternative left.",
+      "explicacion": "Q and R save 102 and leave out P, which saved 66. The job that wins under both quick rules isn’t in the best combination. If you don’t remember the numbers, the idea is enough: two jobs that yield a bit less fill the hours that P left empty."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A pottery school has 15 hours and three jobs that are done in full. M takes 10 hours and saves 130 per year; N takes 8 and saves 96; O takes 7 and saves 80. What’s the best thing to do?",
+      "opciones": [
+        "N and O",
+        "M",
+        "M and O"
+      ],
+      "explicacion": "N and O: 15 hours and 176 per year. M alone saves 130 and leaves 5 hours unused. If you chose M, you followed a quick rule: it’s the one that saves the most and also the one that yields the most per hour. M and O would save 210, but they take 17 hours and don’t fit: it’s better to add up the hours before the saving."
+    },
+    "c2-3": {
+      "enunciado": "Someone is putting together the list of combinations and finds that F and G together already go over the limit of hours. F, G and H together is still to be looked at. H is the one that saves the most of all. What should they do?",
+      "opciones": [
+        "Add it up anyway, because H can make up for it with its saving",
+        "Cross it out without adding it up, because it takes more hours than F and G",
+        "Cross it out, and also cross out every one that has H"
+      ],
+      "explicacion": "Cross it out without adding it up. If F and G don’t fit, with H they take even more hours. H’s saving doesn’t raise the limit, so the first option mixes up the two columns. The third crosses out too much: H alone, or H with just one of the others, may fit."
+    }
+  }
+}

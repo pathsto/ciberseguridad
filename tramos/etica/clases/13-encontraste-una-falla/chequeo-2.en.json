@@ -1,0 +1,28 @@
+{
+  "original": "2167a1a17417",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Someone publishes: “There’s a serious flaw in the reminders of this appointments program. I can’t say more yet”. Nobody was using it. There’s no fix, the reminders can’t be turned off and there’s no other measure. Who is that message useful to?",
+      "opciones": [
+        "Those who use the program: they can now protect themselves",
+        "Whoever wants to exploit it: they now know where to look",
+        "Nobody: without the details, the message says nothing"
+      ],
+      "explicacion": "Whoever wants to exploit it: they now know where to look. Those who use the program get worried and have nothing to do. The third option is the most common mistake: it seems that without details nothing was said, but the name of the feature narrows the search a lot. A warning is worth it when it brings a measure."
+    },
+    "c2-2": {
+      "enunciado": "In the case of the clubs and the courts, what could a club do with each of the two texts, and what made the second one worth it?",
+      "respuesta_modelo": "With the first, nothing specific. With the second, turn off online bookings and write them down on paper. Both tell an attacker to look at the bookings. The second was worth it because the flaw was already being used and it gave a measure.",
+      "explicacion": "Both name the feature, so both give a clue. The difference is in what the club receives. If you put that the second tells an attacker nothing, look at it again: it has a cost too, and it’s accepted because there’s something to do that same day."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The fix for a flaw came out and almost everyone installed it. Whoever found it wants to publish the steps. What do those who already installed the fix gain from those steps?",
+      "opciones": [
+        "They can check that it no longer happens on their device",
+        "Nothing: the steps are only useful to those who attack",
+        "They’re also protected against the next few flaws"
+      ],
+      "explicacion": "They can check that it no longer happens on their device. That’s why publishing the steps isn’t only a problem: defenders use them too. The second option forgets that group. The third promises something no fix gives."
+    }
+  }
+}

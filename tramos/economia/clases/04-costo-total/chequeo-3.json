@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "En la orquesta, M cuesta 1000 pesos más el mantenimiento, y N cuesta 1600 con todo incluido. Son 20 meses y cada hora vale 10 pesos. ¿Con cuántas horas de mantenimiento por mes empatan?",
+      "opciones": [
+        "3 horas",
+        "5 horas",
+        "8 horas"
+      ],
+      "correcta": 0,
+      "explicacion": "3 horas. Entre 1000 y 1600 hay 600, y cada hora mensual suma 10 por 20 meses, 200. 600 dividido 200 da 3. Con 3 horas, M cuesta 1600, igual que N. 8 sale de dividir 1600 y olvidar los 1000 que M cuesta igual. 5 sale de dividir esos 1000 en vez de la diferencia."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca pagó 400 pesos en marzo y 300 en septiembre. Un índice de precios inventado marca 100 en marzo y 150 en septiembre. ¿Cuánto gastó en total, en pesos de septiembre?",
+      "opciones": [
+        "600 pesos",
+        "700 pesos",
+        "900 pesos"
+      ],
+      "correcta": 2,
+      "explicacion": "900 pesos de septiembre. Los 400 de marzo se multiplican por 150 y se dividen por 100: 600. Los 300 ya están en pesos de septiembre. 600 es el total en pesos de marzo, porque los 300 de septiembre equivalen a 200. 700 suma pesos de dos fechas y no corresponde a ninguna."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Para la orquesta, alguien escribe: «Conviene N, es más barata». M pide 4 horas de mantenimiento por mes. Reescribí la frase con «mientras» y el plazo. Después decí qué harías si las 4 horas fueran una estimación que puede estar entre 2 y 5.",
+      "respuesta_modelo": "Para 20 meses conviene N, mientras M pida más de 3 horas de mantenimiento por mes. Hoy estimamos 4. Como podrían ser 2, y con 2 convendría M, antes de decidir mediría esas horas.",
+      "explicacion": "Con 4 horas, M cuesta 1800 contra 1600. El rango de 2 a 5 contiene al límite, 3: dentro de lo que no sabés entran las dos decisiones. Si el rango fuera de 4 a 6, la duda sobre las horas no cambiaría nada y se podría elegir sin medir más."
+    }
+  ]
+}

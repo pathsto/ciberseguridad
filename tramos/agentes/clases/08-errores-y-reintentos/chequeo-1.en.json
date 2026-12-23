@@ -1,0 +1,32 @@
+{
+  "original": "65366f2b8580",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An app asks a bank to transfer 500 pesos to Lucas. It waits ten seconds, no answer arrives and it stops waiting. What does the app know about the transfer?",
+      "opciones": [
+        "That it wasn't made, because the bank would have confirmed it",
+        "That it may or may not have been made: it has to find out",
+        "That it was made, because the request had already gone out"
+      ],
+      "explicacion": "That it may or may not have been made. Stopping waiting is something the app did, and it doesn't change what the bank did. The most likely mistake is the first: taking silence as a “no”. But the confirmation may have been lost on the way back. The third makes the opposite mistake: that the request went out doesn't prove that it arrived."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An agent asks to book a table at a restaurant. The restaurant answers: “We're closed on Tuesday”. The program sends the same request three more times. What should change?",
+      "opciones": [
+        "Nothing: insisting does no harm if nothing was booked",
+        "Wait longer between one attempt and the next",
+        "Not repeat it: the request has to be a different one"
+      ],
+      "explicacion": "Not repeat it. The answer says that it wasn't done and why: with the same request the outcome will be the same. It takes another day or another restaurant. Waiting longer helps when the failure goes away by itself, and the restaurant won't open on Tuesday because you wait. Insisting duplicated nothing, but it uses up attempts and delays the fix."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A warehouse tool moves boxes. It answers “internal error”, and its documentation doesn't explain what that means. The program had asked it to move box 12 to the shelf below wherever it is. How should that error be treated?",
+      "opciones": [
+        "Like a timeout: the box may have been moved",
+        "Like “busy”: wait and ask for it again",
+        "Like a rejection: the request is badly written"
+      ],
+      "explicacion": "Like a timeout. There was an answer, but it doesn't say whether the box was moved, and nobody promises it wasn't. If it was moved and you repeat, it goes down two shelves. The most likely mistake is the second: the word “error” sounds like “it wasn't done”. “Busy” allowed repeating because the desk promised it had done nothing, and here that promise is missing."
+    }
+  }
+}

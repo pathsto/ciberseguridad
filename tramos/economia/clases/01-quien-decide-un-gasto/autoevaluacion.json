@@ -1,0 +1,66 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un jardín botánico, la encargada de cada sector aprueba hasta 500 y el resto va a la dirección. Lo que se pide al mismo proveedor, para la misma necesidad y dentro de 30 días se suma. El 3 de junio, Senderos pide lámparas para un camino por 350. El 10 de junio pide, al mismo proveedor, sillas para su oficina por 300. ¿Cómo se aprueban?",
+      "opciones": [
+        "La dirección aprueba los dos, porque suman 650",
+        "La encargada de Senderos aprueba los dos, por separado",
+        "Vuelven los dos, para que se escriban en un solo pedido"
+      ],
+      "correcta": 1,
+      "explicacion": "La encargada, cada uno por separado. Coinciden el proveedor y el plazo, pero la necesidad es otra: iluminar un camino y amueblar una oficina. La regla suma cuando se cumplen las tres condiciones. Sumar todo lo que se le compra a un proveedor es el error opuesto al de no sumar nunca."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un pedido dice: «El detector de humo cuesta 300. Tenemos esa plata en la caja. Se lo compramos al mismo negocio de siempre, con un año de garantía». ¿Qué puntos de vista del modelo de los cinco casos toca y cuáles faltan? Escribí una pregunta por cada uno que falte.",
+      "respuesta_modelo": "Toca el financiero, porque la plata está, y el comercial, porque dice a quién y con qué garantía. Faltan tres. Estratégico: ¿para qué hace falta, qué pasa si seguimos igual? Económico: ¿qué otras opciones hay y cuál da más por lo que cuesta? De gestión: ¿quién lo instala y quién le cambia la pila?",
+      "explicacion": "El pedido suena completo porque trae precio, plata y proveedor. No dice para qué sirve, con qué se comparó ni quién se va a ocupar. El error más probable es dar por contestado el económico porque figura un precio: ese punto de vista pide comparar."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una imprenta, cada pedido lo aprueba quien está a cargo del sector que paga, hasta 700. Paga el sector que lo va a usar. Nadie aprueba lo que firmó: en ese caso decide la dirección. La jefa de Diseño firma un pedido de 300 por una mesa de corte para el Taller. La va a usar solo el Taller. ¿Quién lo aprueba?",
+      "opciones": [
+        "La jefa de Diseño, que lo pidió",
+        "La dirección, porque firmó una jefa",
+        "El jefe del Taller, que es quien paga"
+      ],
+      "correcta": 2,
+      "explicacion": "El jefe del Taller. La mesa la usa el Taller, así que sale de su presupuesto, y 300 no pasa de 700. La excepción habla de quien firmó **y** tendría que aprobar. La jefa de Diseño firmó, pero no le tocaba aprobar: la condición no se cumple."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una fundación, la dirección aprueba solo los días 1 y 15, y trata lo que llegó hasta el día anterior. Un pedido recibió su última opinión el 16 de junio y se aprobó el 1 de julio. Si la opinión hubiera llegado el 12 de junio, y nada más cambiara, ¿cuántos días antes se aprobaba?",
+      "opciones": [
+        "16 días antes",
+        "4 días antes",
+        "Ninguno: el día es fijo"
+      ],
+      "correcta": 0,
+      "explicacion": "16 días antes: entraba en la reunión del 15 de junio, y del 15 de junio al 1 de julio hay 16 días. Con un día fijo, adelantar un paso a veces no cambia nada y a veces cambia mucho. Depende de si alcanza una reunión anterior. Quien dice 4 mueve toda la cola lo mismo; quien dice «ninguno» no miró que había otra fecha."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un comedor compra por estas reglas: el monto es lo que se paga en los primeros doce meses; hasta 400 aprueba el sector que paga y más, la comisión; paga el sector que lo va a usar. Compras pide un agente que contesta los mensajes de sus proveedores. Es gratis tres meses y después cuesta 50 por mes. Rosa, de Cocina, va a tener que revisar todos los días lo que el agente prometió. Compras escribe: «Empieza gratis, lo apruebo yo». ¿Quién aprueba, y qué le falta al pedido?",
+      "respuesta_modelo": "La comisión: son nueve meses de 50, 450, y pasa de 400. Le falta decir cuántas horas le va a llevar a Rosa revisar, y preguntárselo a ella.",
+      "explicacion": "Los tres meses gratis no cambian que el monto mira doce. Si calculaste 600, contaste los tres primeros; si pusiste 0, miraste solo el comienzo. En los dos casos conviene escribir la cuenta: 12 − 3 = 9, y 9 × 50 = 450. Rosa no pidió el agente ni lo aprueba, y es quien va a tener una tarea nueva todos los días."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una empresa rige esta regla y siempre se cumple: «Si un pedido pasa de 900, opina Legales». Sobre un pedido de sillas, Legales no opinó. ¿Qué se sigue de eso?",
+      "opciones": [
+        "Que Legales se olvidó de opinar sobre las sillas",
+        "Que el pedido de sillas no pasa de 900",
+        "Nada: con esos datos no se sabe el monto"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no pasa de 900. Si pasara, Legales habría opinado, porque la regla se cumple siempre. Es la implicación de la clase 2 de Lógica: con la segunda parte falsa, la primera no puede ser cierta. En cambio, si Legales **sí** hubiera opinado, no se sabría el monto: puede opinar también sobre pedidos más chicos."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "original": "2bbd50d0d2eb",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A radio station has a spare server that it bought two years ago. It can’t be sold and it’s good for only one thing at a time. Keeping backups on it would save 60 hours per year; using it to test changes, 85; having it run the printers, 20. They want to use it for the backups. What is the opportunity cost?",
+      "opciones": [
+        "105 hours per year",
+        "85 hours per year",
+        "Zero: it’s already paid for"
+      ],
+      "explicacion": "85: the best of the other uses. What’s scarce doesn’t have to be hours of work; a machine that’s good for only one thing at a time is also a choice. 105 adds up two uses that couldn’t happen together. “It’s already paid for” is about the purchase, which nobody is going to undo, and doesn’t say what it’s best used for. With these numbers it’s better to use it to test changes: it saves 25 more."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An aquarium has 50 hours and three jobs that are done in full: V, 50 hours and a saving of 500 per year; W, 30 and 360; X, 20 and 230. Someone suggests “let’s start with the one that saves the most”. What do you choose? Say it in one sentence, with its opportunity cost.",
+      "respuesta_modelo": "We choose W and X, which save 590 per year. We give up V, the best alternative, which saved 500. Starting with the one that saves the most led to V and lost 90.",
+      "explicacion": "W and X take exactly 50 hours and save 590. Check whether your sentence names what is given up and its number. Here choosing by saving per hour also leads to W and X, but you know that after comparing the combinations, not before."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A theatre has 40 hours and three jobs that are done in full: the first takes 25 and saves 280 per year; the second, 15 and 150; the third, 20 and 190. It’s offered a program with no licence fee that needs 20 hours. From what saving per year is it worth it?",
+      "opciones": [
+        "More than 240",
+        "More than 215",
+        "More than 190"
+      ],
+      "explicacion": "More than 240. Without the program, the best is the first and the second: 40 hours and 430. With it 20 hours are left and the best is the third, 190. 430 minus 190 is 240. The option of 190 compares it with the job that takes the same hours. The one of 215 takes the average: 430 in 40 hours, times 20."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a parcel company someone writes: “The program is free and on Friday afternoon there’s nothing in the calendar. Installing it costs nothing”. Which two things would you find out before agreeing? With which answers would they be right?",
+      "respuesta_modelo": "What really gets done on Friday afternoons, even if it isn’t in the calendar, and which pending job would fit in those hours and how much it would give. They’d be right if nothing done in that time would be lost and there’s no pending job that fits.",
+      "explicacion": "An empty calendar doesn’t show that the hours have no other use. It may be when alerts are reviewed or questions are answered. You shouldn’t assume the opposite either: if you look and there’s nothing, the opportunity cost is zero. Asking whether the program needs hours after it’s installed is also a good question."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A bird observatory has hours for just one job. One saves 90 hours per year, for certain. The other depends on a permit that’s granted 1 time in 2: if it comes through, it saves 200; if not, nothing. They choose the certain one. How much do they give up, on average? Does that mean they chose badly?",
+      "respuesta_modelo": "They give up 100 hours per year on average: half of 200. It doesn’t mean they chose badly. With the other one, half the time they save nothing, and they may prefer a certain 90. They have to write down that they accept 10 fewer on average in exchange for not taking the risk.",
+      "explicacion": "The opportunity cost can be worked out with an expected value when the alternative is uncertain. The most common mistake is to write down 200, as if they already had the permit, or 0, as if it weren’t going to come through. The average doesn’t decide by itself: it says how much it costs to prefer what’s certain."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A full list gives two combinations at the top: one would save 510 hours per year and the other, 500. They’re estimates, and each one may be off by 60 either way. What’s the best thing to write?",
+      "opciones": [
+        "That the one with 510 wins, because the list compares them all",
+        "That it can’t be decided until there are exact numbers",
+        "That they’re almost tied, and what other reason is used to choose"
+      ],
+      "explicacion": "That they’re almost tied. The list doesn’t skip any combination, but it doesn’t improve the numbers it’s given: a difference of 10 doesn’t say much if each one may be off by 60. There’s no need to stop either. Both are good options, and you can choose for another reason, such as which is easier to undo, as long as it’s written down."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A team has hours for just one job and writes: “We choose moving the mail to another service, which saves 300 hours per year. We give up the inventory (120), the permissions (260) and the backups (210), so it costs us 590”. Did they choose well? What do you correct?",
+      "respuesta_modelo": "They chose well: 300 is more than any of the others. I correct the cost: it’s 260, what the permissions saved, the best alternative. As only one job fitted, the three could never have been done.",
+      "explicacion": "The choice is good and the calculation is wrong. If the cost were 590, moving the mail would look like a loss, and the same would happen with any other choice on the list. It’s useful as a sign: when every option looks bad, check whether you added up alternatives that couldn’t be done together."
+    }
+  }
+}
