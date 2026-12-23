@@ -1,0 +1,56 @@
+{
+  "original": "257f8097783f",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A delivery app shows each courier the customer's address and phone number while they're carrying the order. Everyone thinks that's fine. Three weeks later, the courier can still see them in their history, and there's no complaint or payment pending any more. What changed compared with the day of the delivery?",
+      "opciones": [
+        "The data: an address is more delicate as time goes by",
+        "The recipient: now someone sees it who didn't see it before",
+        "The condition: it was for delivering, and the delivery is over"
+      ],
+      "explicacion": "The address is the same and the same person sees it. What ended is the reason they were seeing it. It's the criterion of paragraph 7 of Article 4: when data is no longer needed for what it was asked for, it's removed. A good fix is for it to stop being visible when the order is closed."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A spreadsheet without names has neighbourhood and age, and its smallest group has four rows. A column with each person's occupation is added, without touching anything else, and the count is done again by neighbourhood, age and occupation. What can happen to the smallest group?",
+      "opciones": [
+        "It stays at four or gets smaller",
+        "It stays at four or gets bigger",
+        "It stays at four, because the rows are the same"
+      ],
+      "explicacion": "A new column can only split groups. If all four have the same occupation, the group stays the same; if not, it's divided. It never joins rows that were apart. That's why you have to count again after adding a column, even if the number of rows doesn't change."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A hairdresser's wants to send its customers a discount by message on their birthday. Today it asks for name, ID number, full date of birth, home address and phone number. Write the smallest request that's enough for that and justify each piece of data you take out or change. What can it no longer do?",
+      "respuesta_modelo": "I'd ask for the phone number, to send the message, and the day and month of the birthday, without the year. The name can stay if they want to greet each customer by name; it isn't needed to send the discount. The ID number and the home address go, because nothing in the sending uses them. It can no longer work out its customers' ages, and it doesn't need to for the discount.",
+      "explicacion": "You decide piece by piece, asking what can no longer be done without it. The easiest thing to miss is the date: you don't have to choose between asking for all of it or none. Taking out the day and month as well would be asking for less, and it wouldn't work, because nobody would know when to send the message."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a spreadsheet without names there's a group of five rows: four say “anxiety” and one says “asthma”. Someone knows that a colleague is in the spreadsheet and in that group, and knows nothing else. What can they conclude?",
+      "opciones": [
+        "That the colleague has anxiety, without any doubt",
+        "That the colleague most likely has anxiety",
+        "Nothing, because the colleague's row is mixed up with four others"
+      ],
+      "explicacion": "From what they know, any of the five rows could be the colleague's, and four say anxiety: four out of five. It isn't certainty, because theirs could be the one with asthma. It isn't “nothing” either: the spreadsheet left them with a strong suspicion. When you review the groups, it's worth looking also at the ones where almost all the rows are the same."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. Someone argues: “In this spreadsheet each combination of age and neighbourhood appears at least six times. Therefore, it can be handed over to anyone.” Suppose the count was done correctly. Does the conclusion follow? Show it with a case and say what should be reviewed.",
+      "respuesta_modelo": "It doesn't follow. A case that breaks it: in one of the groups, all six rows say that the person is behind on the rent, and an estate agent receives the spreadsheet. The count is still true and the data is in plain sight of someone it hadn't been collected for. You'd have to review what the sensitive column says in each group, who receives it, what the data was collected for and what people were told.",
+      "explicacion": "One case where the reason is true and the conclusion is false is enough. A case where a group has a single value works, and so does one where someone who shouldn't have it receives it. The fact that it doesn't follow doesn't prove that handing it over is wrong: it says that the count alone doesn't decide it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At the end of the year, a teacher notes that a pupil gets distressed when it's very noisy. The school wants to pass that note to next year's teacher. The family doesn't know. Write the best reason for passing it on and the best one for not doing so yet. Then decide, say which piece matters most and what fact would change your mind.",
+      "respuesta_modelo": "For: the new teacher does the same job and, knowing this, will look after him better from the first day. Against: the family doesn't know the note exists, and a written sentence can stick to him as a label. I decide to pass it on after telling the family. The piece that matters most to me is the condition. I'd change my mind if classes started tomorrow and there were a risk to the child: I'd pass it on now and tell the family the same day. It would also be defensible to pass it on now, because it serves the same purpose, or not to pass it on and let the family tell the teacher.",
+      "explicacion": "There isn't a single correct decision. Your answer is complete if both reasons use facts from the case, if it names a piece and if the fact that would change your mind would really change something. If one of the two reasons came out as a caricature, rewrite it the way someone who believes it would say it."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A hotel gives its waiters the list of guests with allergies, for dinner. An agency that sells excursions with lunch asks for the same list and promises to delete it the next day. The guests gave that information only to eat at the hotel. What's the best answer?",
+      "opciones": [
+        "Offer the excursion to the guests: whoever signs up tells the agency about their allergy",
+        "Give it the list: it's also for a meal, and the agency deletes it within a day",
+        "Give it the list without names, with each guest's room number and allergy"
+      ],
+      "explicacion": "The agency needs to know the allergies of the people who are going to eat with it, not everyone's. If each guest who signs up tells it, it receives what it needs and on a condition the person accepted. Deleting it soon improves one piece and leaves the rest as it was. The room number points to the person almost as much as the name does."
+    }
+  }
+}

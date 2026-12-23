@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La ferretería que presta herramientas llama por teléfono si no se las devuelven. Nunca va a la casa de nadie ni manda cartas. ¿Qué hace con el domicilio en su formulario?",
+      "opciones": [
+        "Lo pide: sirve por si alguien cambia de teléfono",
+        "Lo pide: así queda más claro quién es cada persona",
+        "Lo saca: nada de lo que hace depende de ese dato"
+      ],
+      "correcta": 2,
+      "explicacion": "La prueba es preguntar qué deja de poder hacerse sin el dato. Si no visita ni escribe, tener el domicilio no le resuelve un teléfono que cambió. Y para saber quién tiene la herramienta ya están el nombre y el teléfono. Si un día empezara a ir a buscarlas, la respuesta cambiaría."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club de barrio juntó correos para avisar quién ganaba una rifa. Terminó la rifa. Un socio que se presenta a concejal pide la lista para mandar su propaganda. ¿Qué le contestarías y con qué criterio?",
+      "respuesta_modelo": "No se la daría. Los correos se pidieron para avisar de la rifa, y la propaganda es otra finalidad, además de otro destinatario. Como la rifa terminó, tampoco hay motivo para guardar la lista: la borraría. Si alguien quisiera recibir propaganda, puede darle su correo al candidato por su cuenta.",
+      "explicacion": "El criterio es comparar el uso nuevo con aquel para el que se pidió el dato. El error más probable es discutir si el candidato es buena persona o si un correo es un dato importante. Nada de eso contesta la pregunta: la finalidad cambió igual."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una veterinaria quiere avisar por mensaje cuándo le toca la próxima vacuna a cada animal. ¿Qué pedido alcanza para eso y no trae datos de más?",
+      "opciones": [
+        "Teléfono de contacto y nombre del animal",
+        "Teléfono, nombre del animal y fecha de la vacuna",
+        "Teléfono, nombre del animal, fecha y domicilio"
+      ],
+      "correcta": 1,
+      "explicacion": "Pedir menos no es pedir lo mínimo posible, sino lo que alcanza. Sin la fecha no se sabe cuándo avisar, así que la lista más corta no cumple. Con el domicilio también se puede avisar, pero nada del aviso lo usa."
+    }
+  ]
+}

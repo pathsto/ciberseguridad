@@ -1,0 +1,28 @@
+{
+  "original": "9daa9384d30f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A warehouse reports: “The truck left on time. Therefore, the order arrived on time.” What does that argument take for granted, without saying so?",
+      "opciones": [
+        "That the order left the warehouse complete",
+        "That nothing delayed the truck on the way",
+        "That the customer signed when it arrived"
+      ],
+      "explicacion": "You check it by imagining that the premise is false: if something delayed the truck, leaving on time no longer supports that it arrived on time. An incomplete or unsigned order could still have arrived on time, so the argument doesn't need those two."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a bakery they say: “We took the sign off the door and that week fewer customers came. So people were coming in because of the sign.” Suppose both facts are true. Does the conclusion follow? Show it with a case.",
+      "respuesta_modelo": "It doesn't follow. A case that breaks it: that week the street was closed for roadworks. The sign was taken down, fewer customers came and the reason was something else. To get closer to an answer, you'd have to compare with another week without the sign and with the street open.",
+      "explicacion": "One thing coming after another doesn't show that the first caused it. The case has to leave the reasons true and make the conclusion false. It doesn't show that the sign is useless either: only that those reasons aren't enough."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Three newspapers publish that 9000 people attended a festival. All three copy the press release from the organisers. How many sources do you have for that figure?",
+      "opciones": [
+        "Three, because they are three different newspapers",
+        "Four: the three newspapers and the press release",
+        "One, because the figure has a single origin"
+      ],
+      "explicacion": "Repeating doesn't add evidence: if the press release got it wrong, the three newspapers get it wrong along with it. You'd need another source that counted separately, for example the tickets torn at the gate."
+    }
+  }
+}
