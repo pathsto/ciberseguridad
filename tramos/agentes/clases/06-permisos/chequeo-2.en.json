@@ -1,0 +1,32 @@
+{
+  "original": "fca6bfb6c8a5",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A paint shop's agent uses `ejecutar_comando(texto)`, “run a command”, for just one thing: reading the stock file. Which change does the most to shrink what can go wrong?",
+      "opciones": [
+        "Writing in the description that it's only for reading the stock",
+        "Accepting only texts that start with the command for reading",
+        "Replacing it with `ver_stock(pintura)`, which reads that file"
+      ],
+      "explicacion": "Replacing it. With `ver_stock`, the model chooses a paint and nothing else. The description is text the model may not follow. Looking at how it starts seems like a good check, but a command that starts well can read another file or go on with another order: it's still open-ended, with a filter you have to get right."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A gym's agent says at what time there are classes, and nothing else. It has `ver_socios`, which only reads and shows members' names and phone numbers. Does it stay?",
+      "opciones": [
+        "No: its job doesn't use it, and it shows people's data",
+        "Yes: a tool that changes nothing can't do anyone any harm",
+        "Yes, if the prompt asks it not to use it"
+      ],
+      "explicacion": "No. To give a class time, nobody's phone number is needed. The most likely mistake is the second: harm is thought of as a change in the database, and showing data is harm too. If you know it mustn't use it, taking it away is simpler and firmer than asking."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In a doctor's office, `ver_turnos(dia)`, which shows a day's appointments, starts using a connection that can only read. What does that change prevent?",
+      "opciones": [
+        "It showing appointments that whoever is asking shouldn't see",
+        "That function changing the database, even if it has a mistake",
+        "The model asking for a tool it wasn't given"
+      ],
+      "explicacion": "That function changing the database. Even if someone modifies it badly and writes an `UPDATE`, the connection rejects it. It doesn't decide who can see what: reading is still allowed, with all the appointments. And the model can ask for any name. They are three different problems, and each one needs its own check."
+    }
+  }
+}

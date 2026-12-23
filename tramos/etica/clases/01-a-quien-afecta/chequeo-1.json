@@ -1,0 +1,36 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una pizzería, un programa empieza a decidir en qué orden salen los pedidos. Ana pide por la aplicación y ahora recibe antes. Beto no la usa: reparte en bicicleta y ahora espera veinte minutos en la vereda. Carla compra en el mostrador, y sus pedidos salen igual que siempre. ¿A quiénes pondrías en la lista de personas afectadas?",
+      "opciones": [
+        "A Ana, porque es la que usa el programa",
+        "A Beto, porque es el que sale perdiendo",
+        "A Ana y a Beto, y a Carla no",
+        "A los tres, porque tratan con la pizzería"
+      ],
+      "correcta": 2,
+      "explicacion": "A Ana y a Beto. A los dos les cambia algo concreto: ella recibe antes y él espera más. La primera opción confunde usar con estar afectado. La segunda deja afuera a quien gana, y sin esa fila no se ve por qué alguien querría el programa. La cuarta suma a Carla, a la que el caso no le muestra ningún cambio."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una biblioteca, un programa les renueva el préstamo automáticamente a quienes tienen un libro. El informe dice: «Afecta a toda la comunidad». Nombrá a una persona que no recibe la renovación y a quien le cambie algo. Después decí qué le falta a la frase del informe.",
+      "respuesta_modelo": "Quien espera ese libro: ahora lo espera más tiempo. A la frase le falta decir a quién le cambia qué. Así como está, no se puede comprobar.",
+      "explicacion": "Quien espera aparece al preguntar «después»: ¿quién recibe lo que el sistema decide, o se queda esperándolo? También sirve quien atendía los pedidos de renovación, si decís qué le cambia. «Toda la comunidad» suena completo, pero no nombra a nadie ni dice qué le pasa."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un consultorio pone un programa que confirma los turnos. ¿Cuál de estas frases sirve para la columna «qué le cambia» de quien se atiende ahí?",
+      "opciones": [
+        "Le mejora mucho la experiencia",
+        "Queda más expuesto al sistema",
+        "Ya no llama para confirmar"
+      ],
+      "correcta": 2,
+      "explicacion": "«Ya no llama para confirmar» nombra algo que antes hacía y ahora no, y se puede comprobar. Las otras dos opinan, una a favor y otra en contra, sin decir qué pasó. Para arreglarlas, preguntá: ¿qué hace, recibe, paga o espera distinto?"
+    }
+  ]
+}

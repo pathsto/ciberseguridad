@@ -1,0 +1,32 @@
+{
+  "original": "7610b283577c",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "In the General category of the photo contest, what share of the original photos was flagged by mistake?",
+      "opciones": [
+        "25%",
+        "4%",
+        "5%"
+      ],
+      "explicacion": "5%. 9 right flags come with 3 mistakes, and there were 60 original photos: 3 out of 60. The 25% is 3 out of 12, the share of the flagged ones that was a mistake. The 4% is 3 out of 72: it divides by all the photos. In Youth it came to 20%, four times as much, with the same two requests met."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A program flags accounts in two groups. In both, it flags 90% of the stolen ones, and 60% of the flagged ones are stolen. In the East group, 30 out of every 100 accounts are stolen. In the West, 10 out of every 100. In which one does someone whose account is fine run a higher risk?",
+      "opciones": [
+        "In the East",
+        "In the West",
+        "The risk is the same"
+      ],
+      "explicacion": "In the East. Out of every 100 accounts, it finds 27 stolen ones and, with that precision, flags by mistake 18 of the 70 good ones: 26%. In the West it finds 9 and flags by mistake 6 of the 90 good ones: 7%. Choosing the West seems reasonable because it has more good accounts to be wrong about, but there are also fewer right flags there, and so fewer mistakes. “The same” assumes that evening out two proportions brings the third along, and with different base rates it doesn’t."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A team says: “Our program flags by mistake three times as often in one group as in the other. It can’t be avoided: it’s been proved that you can’t even everything out.” In both groups, 20 out of every 100 cases are what’s being looked for. What do you answer?",
+      "opciones": [
+        "It’s true: the same happens with any program that makes mistakes",
+        "That reason doesn’t work here: both groups have the same base rate",
+        "It’s true, unless the program stops receiving the group"
+      ],
+      "explicacion": "That reason doesn’t work here. The clash between the three proportions appears when the base rate changes from one group to the other, and here it’s the same. The difference may be hard to correct, but not for that reason. The first option forgets that condition. The third trusts in removing a piece of information: the difference can come in through another signal."
+    }
+  }
+}

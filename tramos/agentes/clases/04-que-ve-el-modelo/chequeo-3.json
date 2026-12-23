@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El control de una veterinaria busca en el contexto el nombre del animal y el tope. Da «bien» en los dos. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ese nombre está escrito en lo que se va a mandar",
+        "Que el modelo va a contestar sobre ese animal",
+        "Que en el contexto no falta nada de lo importante"
+      ],
+      "correcta": 0,
+      "explicacion": "Que está escrito, y nada más. Que el modelo lo use es otra cosa, y se mira en lo que contesta. Lo tercero es el error más probable: varios «bien» juntos parecen decir que todo está completo, pero hablan solo de lo que se preguntó."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una regla fija dice «No canceles turnos sin confirmar con la persona». Estaba en el contexto, y el modelo pidió cancelar uno sin haber confirmado. ¿Dónde se puede impedir la próxima vez?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el contexto, repitiendo la regla al principio y al final",
+        "En el control, agregando una pregunta que busque la regla",
+        "En el programa, que no ejecuta ese pedido si falta la confirmación"
+      ],
+      "correcta": 2,
+      "explicacion": "En el programa, que es el que ejecuta. Repetir la regla puede ayudar a que el modelo la siga, pero no lo garantiza. Buscarla con el control habría dado «bien»: la regla estaba. En el caso de la imprenta pasa algo parecido: el modelo recibe 200, el control no avisa porque nadie le preguntó por la cantidad vigente, y el arreglo es fijar el mensaje de los 300."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un fake model usa siempre la primera fecha que recibe. Con tu contexto pide la fecha correcta. ¿Qué te dice eso sobre un modelo de verdad?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que va a pedir la correcta si recibe el mismo contexto",
+        "Que la fecha correcta estaba disponible, no que la vaya a elegir",
+        "Que conviene poner siempre la fecha correcta en primer lugar"
+      ],
+      "correcta": 1,
+      "explicacion": "Que estaba disponible. El fake model eligió la primera porque esa es su regla, que escribió una persona. Otro con la regla «la última» habría elegido distinto con el mismo texto. La tercera saca un consejo general de una regla inventada: para eso habría que medir con el modelo que se va a usar."
+    }
+  ]
+}

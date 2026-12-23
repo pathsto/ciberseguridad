@@ -1,0 +1,32 @@
+{
+  "original": "2d92807dc297",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An assistant built on a language model helps to plan a trip. In the first message, Ciro writes that he is travelling with his dog. After a very long chat, it recommends a hotel that doesn't take dogs. What should be looked at first?",
+      "opciones": [
+        "Whether Ciro can still see the first message on the screen",
+        "Whether that first message was in what was sent to the model that time",
+        "Whether the model knows that there are hotels that don't take dogs"
+      ],
+      "explicacion": "What was sent in that call. If the first message was left out, the model didn't have the fact, and that is checked by looking at a text. The most likely mistake is the first: the screen shows the whole chat, but the program chooses what travels. The third may be true and doesn't explain why it didn't take Ciro's dog into account. If the message was there, only then do you have to think of another cause."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A program sends only the latest, with a cap of 40 words. The messages, from oldest to newest, take up 10, 15, 12, 9 and 14. How many messages does it send?",
+      "opciones": [
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "explicacion": "Three: 14, 9 and 12 add up to 35. The next one takes up 15 and would take the count to 50. Two comes from stopping too soon. Four comes from skipping the one of 15 because it doesn't fit and trying the one of 10, which doesn't fit either: it would be 45. This way stops at the first one that doesn't fit."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A hotel's agent sends only the latest. The context starts with the result `{\"libre\": false}`, which means not free, goes on with “There's no room. Shall I look for another date?” and ends with “Yes, a week later”. What is the model missing to go on?",
+      "opciones": [
+        "The date that had been searched for, which was in the request",
+        "The person's permission to search again",
+        "The fact of whether there was room the first time"
+      ],
+      "explicacion": "The date. “A week later” doesn't say later than when, and the request that named it was left out. The other two are there: the person said yes and the result says there was no room. The most likely mistake is to believe that, if the result arrived, everything is there: a result answers a question, and you also have to see which one it was."
+    }
+  }
+}

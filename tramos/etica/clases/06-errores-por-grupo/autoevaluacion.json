@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un programa marca inscripciones incompletas a un campamento. En la sede Norte había 30 incompletas y 70 completas: marcó 24 y 7. En la Sur, 60 incompletas y 40 completas: marcó 48 y 12. ¿A quién le tocó más riesgo de que le marcaran una inscripción completa?",
+      "opciones": [
+        "A la sede Norte: 7 de 31 contra 12 de 60",
+        "A la sede Sur: 12 de 40 contra 7 de 70",
+        "A las dos igual: 24 de 30 y 48 de 60"
+      ],
+      "correcta": 1,
+      "explicacion": "A la Sur: 30 % contra 10 %. La pregunta es sobre las inscripciones completas, así que se divide por las completas de cada sede. La primera opción divide por las marcadas, y ahí la Norte queda un poco peor (23 % contra 20 %): es una cuenta correcta que contesta otra pregunta. La tercera es la parte de las incompletas que encontró, 80 % en las dos."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un programa marca facturas dudosas de dos proveedores. En uno son dudosas 5 de cada 100 y en el otro, 25 de cada 100. Encuentra la mayoría y a veces marca una que está bien. La dirección pide que las tres proporciones queden iguales. ¿Qué le contestás?",
+      "opciones": [
+        "Que hay que juntar más facturas hasta que las tres coincidan",
+        "Que hay que sacar el nombre del proveedor y volver a medir",
+        "Que elija cuál no se iguala, sabiendo a quién perjudica"
+      ],
+      "correcta": 2,
+      "explicacion": "Que elija cuál no se iguala. Con tasas base distintas y un programa que encuentra casos y a veces se equivoca al marcar, las tres no pueden coincidir. Más facturas pueden bajar los errores, pero mientras quede alguno el choque sigue. Sacar el nombre no cambia la mezcla de cada proveedor. Lo que sí se puede hacer es decir quién pierde con cada opción."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un programa encuentra 9 de cada 10 cuentas robadas y marca por error 5 de cada 100 que están bien. Son robadas 2 de cada 1000. Alguien publica: «Si marcó tu cuenta, casi seguro la robaron». ¿Qué parte de las marcadas son robadas?",
+      "opciones": [
+        "Cerca de 3 de cada 100",
+        "Cerca de 90 de cada 100",
+        "Cerca de 95 de cada 100"
+      ],
+      "correcta": 0,
+      "explicacion": "Cerca de 3 de cada 100. En 10.000 cuentas hay 20 robadas y marca 18. De las otras 9980 marca 499. Son 18 de 517: 3,5 %. El 90 % es la parte de las robadas que encuentra, y el 95 %, la parte de las buenas que deja en paz. Cuando lo que se busca es raro, unos pocos errores cada 100 tapan a los aciertos."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una carrera popular usa un programa que marca inscripciones que parecen repetidas. La marcada se borra sin aviso, y quien se había anotado se entera al llegar. Una repetida que no se marca deja un número de corredor de más. Querés comparar el daño entre personas jóvenes y mayores. ¿Qué proporción mirás primero?",
+      "opciones": [
+        "De las repetidas, cuántas se marcaron",
+        "De las que estaban bien, cuántas se marcaron",
+        "De las marcadas, cuántas eran repetidas"
+      ],
+      "correcta": 1,
+      "explicacion": "De las que estaban bien, cuántas se marcaron. El daño grave es quedarse sin correr por un error, y le toca a quien se anotó bien. Que se escape una repetida cuesta un número de más. La tercera le sirve a la organización para saber cuánto creerle a la marca, pero puede dar igual en los dos grupos mientras el riesgo de cada persona es distinto. En las bicicletas de la clase pesaba más otra proporción, porque ahí lo grave era no detectar."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un informe trae las tablas de los 500 casos de un mes, bien contadas, y concluye: «El programa marcó por error el doble de solicitudes buenas hechas por teléfono que por la web: 20 % contra 10 %. Quien lo programó quiso perjudicar a quienes llaman». ¿Qué parte está apoyada en las tablas?",
+      "opciones": [
+        "Las dos: el doble es demasiado para ser casualidad",
+        "Ninguna: sin conocer la intención no se puede hablar de diferencia",
+        "La diferencia de ese mes, y la intención todavía no"
+      ],
+      "correcta": 2,
+      "explicacion": "La diferencia está medida y la intención no. Las tablas cuentan resultados. Que no sea casualidad tampoco probaría una intención: puede venir de una señal que funciona peor en las llamadas. La segunda opción comete el error contrario: la diferencia se puede medir y corregir sin saber qué quiso nadie. Es el mismo cuidado de Pensamiento crítico: separar lo que está probado de la explicación que uno le agrega."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una cooperativa de agua usa un programa que marca los medidores con posible pérdida. Al marcado lo visitan esa semana. Si hay una pérdida y no se marca, la factura sigue subiendo hasta la próxima revisión, seis meses después. En casas hubo 100 medidores, 10 con pérdida: marcó 9 de esos y 9 que estaban bien. En edificios hubo 100, 40 con pérdida: marcó 20 de esos y 6 que estaban bien. Todos se revisaron después. La cooperativa dice: «En edificios anda mejor, porque la marca acierta más». Calculá las tres proporciones por grupo, decí quién sale perjudicado, nombrá una causa posible y el dato que la pondría a prueba.",
+      "respuesta_modelo": "Casas: de los marcados, 9 de 18 tenían pérdida (50 %); de las pérdidas, marcó 9 de 10 (90 %); de los que estaban bien, marcó 9 de 90 (10 %). Edificios: 20 de 26 (77 %), 20 de 40 (50 %) y 6 de 60 (10 %). Es cierto que la marca acierta más en edificios, pero ahí se le escapa la mitad de las pérdidas. Salen perjudicadas las personas que viven en edificios: 20 pérdidas siguen seis meses, contra 1 en casas. Una visita de más cuesta poco al lado de eso. Una causa posible es que un medidor de edificio junta muchos departamentos y una pérdida se nota menos en el total. Compararía el tamaño de las pérdidas que se escaparon con el consumo total de cada edificio.",
+      "explicacion": "Las cuentas tienen una sola respuesta. La causa, no: vale otra si está escrita como posible y dijiste qué dato la podría descartar. Fijate en dos cosas. Primero, que «la marca acierta más» y «encuentra menos» pueden ser ciertas a la vez: acá hay más pérdidas en edificios, y eso sube la primera proporción. Segundo, que elegiste qué error pesa más por lo que le pasa a la gente, no por el porcentaje más alto."
+    }
+  ]
+}
