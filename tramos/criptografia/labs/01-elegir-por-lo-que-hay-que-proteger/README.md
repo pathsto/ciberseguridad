@@ -17,7 +17,7 @@ La práctica muestra los tres primeros para que los crees en tu carpeta. Si pref
 python3 revisar.py
 ```
 
-Dice qué funciona y qué falta. No mira tu tabla de pedidos ni tus predicciones: eso lo comparás vos con la solución de la práctica. Con Bash también podés usar `bash check.sh ruta/a/tu/carpeta`, que copia ahí `revisar.py` y lo corre.
+Dice qué funciona y qué falta. No mira tu tabla de pedidos, tus predicciones ni la quinta línea de `marca.py`: eso lo comparás vos con la solución de la práctica. Con Bash también podés usar `bash check.sh ruta/a/tu/carpeta`, que copia ahí `revisar.py` y lo corre.
 
 ## Si algo falla
 

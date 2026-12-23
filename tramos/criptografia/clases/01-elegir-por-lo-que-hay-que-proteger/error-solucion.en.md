@@ -1,5 +1,5 @@
 ---
-original: 4aaf66392431
+original: 583c2cbeac50
 ---
 # Solution: the guide for the cooperative
 
@@ -7,7 +7,7 @@ The wrong ones are **4**, **5** and **8**.
 
 ## The three wrong ones
 
-**4. The hash next to it doesn't detect someone who can write to the folder.** **Evidence:** computing a hash asks for no key. Whoever can change the weight can also write the new hash. **Minimal test:** `huella.py`, with `referencia = huella(cambiado)`: the last line gives `True` with a false weight. **What was needed:** asking against whom. Against a copying error, that same statement would be true; against someone in the folder, no. It needs a MAC, with a key those people don't have.
+**4. The hash next to it doesn't detect someone who can write to the folder.** **Evidence:** computing a hash asks for no key. Whoever can change the weight can also write the new hash. **Minimal test:** `huella.py`, with `referencia = huella(cambiado)`: the last line gives `True` with a false weight. **What was needed:** asking against whom. Against a copying error, that hash would be enough; against someone in the folder, no: it only shows if they forget to change it. It needs a MAC, with a key those people don't have.
 
 **5. Whoever can check a MAC can make one.** **Evidence:** the screens and the office have the same key, and both things are done with it. “Only for checking” is an intention, not a limit of the tool. **Minimal test:** the fifth line of `marca.py`: a mark made with the screen's key is accepted. **What was needed:** telling “someone who has the key made it” from “the office made it”. The screens being trusted is a good reason to use a MAC, but it isn't something the MAC proves. To show it, you'd need a signature.
 

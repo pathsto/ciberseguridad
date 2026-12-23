@@ -25,10 +25,10 @@ Contestá con tus palabras y anotá de qué sección sale cada respuesta:
 1. En el §4.1, ¿qué puede conocer alguien de afuera sin que por eso pueda descifrar? ¿Qué no puede tener?
 2. El §4.2 distingue *data integrity*, *identity authentication* y *source authentication*. ¿Qué pregunta contesta cada una?
 3. En el §4.2.1, ¿en qué situación acepta usar un hash solo? ¿Qué puede hacer un adversario en las demás?
-4. En el §4.2.2, A, B y C tienen la misma clave. ¿Qué puede comprobar cada uno y qué no? En ese párrafo hay una frase que, leída al pie de la letra, no cierra con el ejemplo. Encontrala y escribí qué tendría que decir.
+4. En el §4.2.2, A, B y C tienen la misma clave. ¿Qué puede comprobar cada uno y qué no? En el segundo párrafo, que empieza «If entity A sends», hay una frase que, leída al pie de la letra, no cierra con el ejemplo. Encontrala y escribí qué tendría que decir.
 5. En el §4.2.3, ¿quién puede firmar y quién puede comprobar?
 
-**Si el PDF no abre**, contestá 1, 2, 3 y 5 con las lecturas y anotá que no las cotejaste. La 4, en su primera parte.
+**Si el PDF no abre**, contestá 1, 3 y 5 con las lecturas, y de la 2, *data integrity* y *source authentication*. Anotá que no las cotejaste. La 4, en su primera parte.
 
 **Para retomar:** guardá las cinco respuestas.
 
@@ -39,7 +39,7 @@ La cooperativa de algas te pasa estos pedidos. Cada uno trae lo que dijeron y lo
 1. **El parte de mareas.** «Tiene que viajar pegado en un mensaje que solo acepta texto, y es un archivo de imagen.» El parte es público. Si llega mal, lo piden de nuevo.
 2. **La copia de la noche.** «Que nadie lea la copia.» Tiene los documentos y las cuentas de las socias. La guarda una empresa que alquila discos. La arma y la abre solamente Delia.
 3. **La tabla que se descarga.** «Que se note si la tabla de mareas cambió.» Las socias la bajan con muy mala señal y a veces llega cortada. Nadie gana nada con cambiarla. En el pizarrón de la oficina, donde solo escribe Delia, entra un renglón de 64 letras y números.
-4. **Los pesos.** «Que se note si un peso cambió.» La balanza guarda los pesos del día en una carpeta compartida, y a fin de mes Delia paga con eso. En esa carpeta puede escribir mucha gente. Los pesos no son secretos: se leen en voz alta. La balanza y la computadora de Delia pueden tener la misma clave.
+4. **Los pesos.** «Que se note si un peso cambió.» La balanza guarda los pesos del día en una carpeta compartida, y a fin de mes Delia paga con eso. En esa carpeta puede escribir mucha gente. La balanza no puede guardar nada en otro lado, y Delia abre los archivos recién a fin de mes: no hay dónde dejar antes una referencia a salvo. Los pesos no son secretos: se leen en voz alta. La balanza y la computadora de Delia pueden tener la misma clave.
 5. **El certificado del lote.** «Que cualquier comprador pueda comprobar que el certificado es nuestro.» Los compradores son decenas y no se conocen. Ninguno tiene que poder armar un certificado.
 6. **Los documentos para la contadora.** «Ya van en Base64 y no se entiende nada. ¿Los dejamos así?» Son documentos de las socias, y al correo de la contadora entra más gente de su estudio. Ella y Delia pueden acordar una clave en persona.
 7. **El método de la casa.** «El sobrino de Rufino inventó una forma de esconder las cuentas de las socias. No la conoce nadie, así que es segura.» Las cuentas están en una computadora que usan varias personas. Solo Delia tiene que poder leerlas.
@@ -83,7 +83,7 @@ Hasta ahora corriste Python en el navegador. Hoy lo vas a correr en tu computado
    ```
 
    `mkdir` crea la carpeta, `cd` entra y `pwd` dice en qué carpeta estás. Anotá esa ruta: ahí van todos los archivos de hoy.
-4. **Escribí tu primer archivo.** Con un editor de texto, creá `prueba.py` en esa carpeta, con un solo renglón:
+4. **Escribí tu primer archivo.** Con un editor de texto, creá `prueba.py` en esa carpeta. Sirve el Bloc de notas en Windows, TextEdit en macOS o el editor de texto que traiga tu Linux. Para ver la carpeta en una ventana, escribí en la terminal `explorer .` en Windows, `open .` en macOS o `xdg-open .` en Linux. El punto quiere decir «esta carpeta». Guardá ahí el archivo, con un solo renglón:
 
    ```python
    print("anda")
@@ -117,11 +117,12 @@ Hasta ahora corriste Python en el navegador. Hoy lo vas a correr en tu computado
 
 - *No such file or directory* o *can't open file*: la terminal está en otra carpeta o el archivo tiene otro nombre. Mirá con `pwd` y `ls`.
 - El archivo termina en `.txt` o en `.rtf`: guardalo de nuevo como texto sin formato y con el nombre completo entre comillas, `"prueba.py"`. En TextEdit, de macOS, primero elegí «Formato → Convertir en texto sin formato».
-- *SyntaxError*: el mensaje dice el renglón. Suele faltar una comilla o un paréntesis, ahí o en el renglón anterior.
+- *SyntaxError*: el mensaje dice el renglón. Suele faltar una comilla o un paréntesis, ahí o en el renglón anterior. Si nombra el carácter `“`, tu editor cambió las comillas: escribilas rectas, `"`.
+- *TypeError* con *NoneType*, en `marca.py`: falta completar `marca`.
 - *ModuleNotFoundError*: el nombre después de `import` está mal escrito.
 - *AttributeError* en un programa que copiaste bien: fijate si llamaste `base64.py`, `hashlib.py` o `hmac.py` a un archivo tuyo. Python busca primero en la carpeta del programa y encuentra el tuyo en lugar del módulo. Cambiale el nombre.
 
-**Para retomar:** guardá la carpeta `cripto01` y su ruta.
+**Para retomar:** guardá la carpeta `cripto01` y su ruta. Al abrir de nuevo la terminal, volvé con `cd` y esa ruta entre comillas.
 
 ## 4. Tres respuestas a prueba (40 min)
 
@@ -203,7 +204,7 @@ print("falso, con otra clave:", acepta(falso, marca(falso, otra_clave)))
 python3 revisar.py
 ```
 
-No mira tu tabla ni tus predicciones: eso lo comparás vos con la solución.
+No mira tu tabla, tus predicciones ni la quinta línea de `marca.py`: eso lo comparás vos con la solución.
 
 **Lo que no comprobaste.** La biblioteca estándar de Python no trae cifrado autenticado ni firmas, y no se escriben a mano. Tus respuestas a los pedidos 2, 5, 6, 7 y 9 quedan justificadas, pero sin probar. Anotalo así.
 

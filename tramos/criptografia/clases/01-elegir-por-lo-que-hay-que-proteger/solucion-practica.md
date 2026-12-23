@@ -32,6 +32,8 @@ Compará primero las razones y después el nombre de la herramienta. Si elegiste
 - **2 y 8** se piden como «que no se lea» y «cifren». Los turnos están a la vista de todos: cifrarlos no esconde nada que haga falta esconder. Si elegiste cifrado autenticado para el 8, también detecta el turno falso, con la misma cantidad de claves. Es válido, y agrega un secreto que nadie pidió. Si lo elegiste solo porque decía «cifren», falta la razón.
 - **4 y 10** hablan de pesos que no son. Un MAC protege lo que se anotó; si se anotó mal, protege el error.
 
+Hay otros. Por ejemplo, el 1 y el 6 usan Base64, y los separa si el dato es público.
+
 **Una respuesta para el pedido 7:**
 
 > Gracias por ocuparse de las cuentas: es verdad que hay que esconderlas. No conviene usar un método propio, aunque sea ingenioso. Si alguien lo descubre hay que inventar otro, y no tenemos cómo saber si resiste, porque no lo estudió nadie. Vamos a usar un cifrado autenticado conocido, con una biblioteca mantenida. Así lo único secreto es la clave, que guarda Delia y se puede cambiar.
@@ -55,7 +57,7 @@ print(base64.b64decode(texto).decode())
 
 Dice `Socia 14, documento 00.000.014`. No hizo falta nada más que el texto: cualquiera que entre al correo puede hacer lo mismo. Que «no se entienda nada» a simple vista no es una protección.
 
-**El pedido 4.** La línea que faltaba es `referencia = huella(cambiado)`. Sale `False` con la referencia vieja y `True` con la nueva. Delia paga de más en el segundo caso: el peso y su hash coinciden, y los dos son falsos. El hash funciona bien; lo que falla es dónde está la referencia. Si guardaras la referencia fuera del alcance de esa gente, el hash alcanzaría para notarlo. Con un archivo nuevo por día que Delia no ve antes, un MAC evita tener que llevar cada hash por otro lado.
+**El pedido 4.** La línea que faltaba es `referencia = huella(cambiado)`. Sale `False` con la referencia vieja y `True` con la nueva. Delia paga de más en el segundo caso: el peso y su hash coinciden, y los dos son falsos. El hash funciona bien; lo que falla es dónde está la referencia. Con una referencia fuera del alcance de esa gente, como el pizarrón del pedido 3, el hash alcanzaría. Acá no hay dónde dejarla antes de fin de mes, y por eso hace falta un MAC.
 
 **El pedido 8.** Las dos líneas:
 

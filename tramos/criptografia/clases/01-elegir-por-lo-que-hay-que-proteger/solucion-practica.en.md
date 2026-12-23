@@ -1,5 +1,5 @@
 ---
-original: 7725e36f7782
+original: e17ea6fd4982
 ---
 # A reference solution
 
@@ -35,6 +35,8 @@ Compare the reasons first and the tool's name afterwards. If you chose one that 
 - **2 and 8** are asked for as “nobody should read” and “encrypt”. The shifts are in plain view: encrypting them hides nothing that needs hiding. If you chose authenticated encryption for 8, it also detects the false shift, with the same number of keys. It's valid, and adds a secret nobody asked for. If you chose it only because it said “encrypt”, the reason is missing.
 - **4 and 10** talk about weights that aren't right. A MAC protects what was written down; if it was written down wrong, it protects the error.
 
+There are others. For example, 1 and 6 both use Base64, and what separates them is whether the data is public.
+
 **An answer for request 7:**
 
 > Thank you for looking after the accounts: it's true that they need hiding. It's better not to use a method of our own, however clever. If someone finds it out we have to invent another, and we have no way of knowing whether it holds, because nobody has studied it. We're going to use a known authenticated encryption, with a maintained library. That way the only secret is the key, which Delia keeps and which can be changed.
@@ -58,7 +60,7 @@ print(base64.b64decode(texto).decode())
 
 It says `Socia 14, documento 00.000.014`. Nothing was needed but the text: anyone who gets into the mailbox can do the same. That “you can't understand a thing” at a glance isn't protection.
 
-**Request 4.** The missing line is `referencia = huella(cambiado)`. It gives `False` with the old reference and `True` with the new one. Delia pays too much in the second case: the weight and its hash match, and both are false. The hash works fine; what fails is where the reference is. If you kept the reference out of those people's reach, the hash would be enough to notice. With a new file every day that Delia doesn't see beforehand, a MAC saves having to carry each hash by another route.
+**Request 4.** The missing line is `referencia = huella(cambiado)`. It gives `False` with the old reference and `True` with the new one. Delia pays too much in the second case: the weight and its hash match, and both are false. The hash works fine; what fails is where the reference is. With a reference out of those people's reach, like the board in request 3, the hash would be enough. Here there's nowhere to leave one before the end of the month, and that's why it takes a MAC.
 
 **Request 8.** The two lines:
 

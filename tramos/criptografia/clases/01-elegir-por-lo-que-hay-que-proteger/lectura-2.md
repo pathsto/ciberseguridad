@@ -8,7 +8,7 @@
 | **Hash** | Ninguna | Se nota un cambio, si el hash de referencia está a salvo | Lo calcula cualquiera, también quien cambió el dato |
 | **MAC** | Una, compartida | Se nota un cambio hecho sin la clave | No esconde nada, y no dice cuál de los que tienen la clave lo hizo |
 | **Cifrado autenticado** | Una, compartida | Lo mismo que un MAC, y además no se lee sin la clave | Tampoco dice cuál de ellos lo hizo |
-| **Firma** | Un par: una privada y una pública | Cualquiera comprueba, y solo quien tiene la privada firma | No esconde nada |
+| **Firma** | Un par: una privada y una pública | Se nota un cambio. Cualquiera comprueba, y solo quien tiene la privada firma | No esconde nada |
 
 - Un **hash** es un resultado corto que sale del contenido. Si el contenido cambia, el hash también, salvo una coincidencia que con uno bueno nadie sabe encontrar. En la práctica vas a usar uno que se llama SHA-256.
 - Un **MAC** (*message authentication code*, código de autenticación de mensaje) se parece a un hash, pero para calcularlo hace falta una clave. Quien recibe lo vuelve a calcular con la misma clave y compara.

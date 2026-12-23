@@ -4,7 +4,7 @@ Las equivocadas son la **4**, la **5** y la **8**.
 
 ## Las tres equivocadas
 
-**4. El hash al lado no detecta a quien puede escribir en la carpeta.** **Evidencia:** calcular un hash no pide ninguna clave. Quien puede cambiar el peso puede escribir también el hash nuevo. **Prueba mínima:** `huella.py`, con `referencia = huella(cambiado)`: el último renglón da `True` con un peso falso. **Qué hacía falta:** preguntar contra quién. Contra un error de copia, esa misma afirmación sería cierta; contra alguien de la carpeta, no. Hace falta un MAC, con una clave que esa gente no tenga.
+**4. El hash al lado no detecta a quien puede escribir en la carpeta.** **Evidencia:** calcular un hash no pide ninguna clave. Quien puede cambiar el peso puede escribir también el hash nuevo. **Prueba mínima:** `huella.py`, con `referencia = huella(cambiado)`: el último renglón da `True` con un peso falso. **Qué hacía falta:** preguntar contra quién. Contra un error de copia, ese hash alcanzaría; contra alguien de la carpeta, no: solo se nota si se olvida de cambiarlo. Hace falta un MAC, con una clave que esa gente no tenga.
 
 **5. Quien puede comprobar un MAC puede fabricarlo.** **Evidencia:** las pantallas y la oficina tienen la misma clave, y con ella se hacen las dos cosas. «Solo para comprobar» es una intención, no un límite de la herramienta. **Prueba mínima:** la quinta línea de `marca.py`: una marca hecha con la clave de la pantalla se acepta. **Qué hacía falta:** distinguir «lo hizo alguien que tiene la clave» de «lo hizo la oficina». Que se confíe en las pantallas es una buena razón para usar un MAC, pero no es algo que el MAC demuestre. Para demostrarlo haría falta una firma.
 

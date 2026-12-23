@@ -1,5 +1,5 @@
 ---
-original: f8305e14f44c
+original: 0ae41abe3d7d
 ---
 # Your revised decision
 
@@ -30,4 +30,4 @@ Then write down a real request you've heard, without anyone's name or data, and 
 - I did on my own… I looked up…
 - For each result I expected… I checked it with… I observed… I corrected… Still unproven is…
 - If I got help, I asked for… I discarded this suggestion because… I checked what I accepted this way… Don't include whole conversations or personal data.
-- If you want another look, give your table to your assistant with this request: “Read this table of requests and tools. For each row, tell me whether any detail in the request contradicts the chosen tool, and quote that detail. If you find none, say so. Don't give me a new table.” Check whatever it flags yourself. It's optional.
+- If you want another look, paste the ten requests from the practice and your table into your assistant, with this request: “Here are the ten requests and my table. For each row, tell me whether any detail in the request contradicts the chosen tool, and quote that detail word for word. A tool that does more than was asked isn't a contradiction if the row says what it adds. If you find none, say so. Don't give me a new table.” Check whatever it flags yourself. It's optional.

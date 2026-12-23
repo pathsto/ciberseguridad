@@ -1,5 +1,5 @@
 ---
-original: 72959310a9f1
+original: 4c6ace6cbb43
 ---
 # Three checks with Python
 
@@ -20,7 +20,7 @@ The practice shows the first three so that you create them in your folder. If yo
 python3 revisar.py
 ```
 
-It says what works and what's missing, in Spanish: `bien` is right and `falta` is missing. It doesn't look at your table of requests or your predictions: you compare those yourself with the practice's solution. With Bash you can also use `bash check.sh path/to/your/folder`, which copies `revisar.py` there and runs it.
+It says what works and what's missing, in Spanish: `bien` is right and `falta` is missing. It doesn't look at your table of requests, your predictions or the fifth line of `marca.py`: you compare those yourself with the practice's solution. With Bash you can also use `bash check.sh path/to/your/folder`, which copies `revisar.py` there and runs it.
 
 ## If something fails
 

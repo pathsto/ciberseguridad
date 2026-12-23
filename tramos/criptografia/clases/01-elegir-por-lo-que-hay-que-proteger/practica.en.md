@@ -1,5 +1,5 @@
 ---
-original: 7e8c6583c768
+original: e17eda552ff3
 ---
 # Ten requests and three checks
 
@@ -28,10 +28,10 @@ Answer in your own words and note which section each answer comes from:
 1. In §4.1, what can an outsider know without being able to decrypt because of it? What can't they have?
 2. §4.2 tells *data integrity*, *identity authentication* and *source authentication* apart. Which question does each one answer?
 3. In §4.2.1, in which situation does it accept using a hash alone? What can an adversary do in the others?
-4. In §4.2.2, A, B and C have the same key. What can each of them check, and what can't they? In that paragraph there's a sentence that, read literally, doesn't fit the example. Find it and write what it should say.
+4. In §4.2.2, A, B and C have the same key. What can each of them check, and what can't they? In the second paragraph, which starts “If entity A sends”, there's a sentence that, read literally, doesn't fit the example. Find it and write what it should say.
 5. In §4.2.3, who can sign and who can check?
 
-**If the PDF doesn't open**, answer 1, 2, 3 and 5 with the readings and note that you didn't check them against it. For 4, only its first part.
+**If the PDF doesn't open**, answer 1, 3 and 5 with the readings and, from 2, *data integrity* and *source authentication*. Note that you didn't check them against it. For 4, only its first part.
 
 **To pick up again:** save the five answers.
 
@@ -42,7 +42,7 @@ The seaweed cooperative passes you these requests. Each one has what they said a
 1. **The tide report.** “It has to travel pasted into a message that only accepts text, and it's an image file.” The report is public. If it arrives wrong, they ask for it again.
 2. **The nightly backup.** “Nobody should read the backup.” It has the members' documents and accounts. A company that rents out disks keeps it. Only Delia makes it and opens it.
 3. **The table people download.** “We should notice if the tide table changed.” The members download it with a very bad signal and sometimes it arrives cut short. Nobody gains anything by changing it. The office board, where only Delia writes, has room for a line of 64 letters and numbers.
-4. **The weights.** “We should notice if a weight changed.” The scale saves the day's weights in a shared folder, and at the end of the month Delia pays from that. Many people can write to that folder. The weights aren't secret: they're read out loud. The scale and Delia's computer can have the same key.
+4. **The weights.** “We should notice if a weight changed.” The scale saves the day's weights in a shared folder, and at the end of the month Delia pays from that. Many people can write to that folder. The scale can't save anything anywhere else, and Delia only opens the files at the end of the month: there's nowhere to leave a safe reference beforehand. The weights aren't secret: they're read out loud. The scale and Delia's computer can have the same key.
 5. **The batch certificate.** “Any buyer should be able to check that the certificate is ours.” There are dozens of buyers and they don't know each other. None of them should be able to make a certificate.
 6. **The documents for the accountant.** “They already go in Base64 and you can't understand a thing. Do we leave them like that?” They're members' documents, and more people from the accountant's firm get into that mailbox. The accountant and Delia can agree on a key in person.
 7. **The house method.** “Rufino's nephew invented a way to hide the members' accounts. Nobody knows it, so it's secure.” The accounts are on a computer several people use. Only Delia should be able to read them.
@@ -86,7 +86,7 @@ Until now you've run Python in the browser. Today you'll run it on your computer
    ```
 
    `mkdir` creates the folder, `cd` goes in and `pwd` says which folder you're in. Write that path down: all of today's files go there.
-4. **Write your first file.** With a text editor, create `prueba.py` in that folder, with a single line. It prints “anda”, Spanish for “it works”:
+4. **Write your first file.** With a text editor, create `prueba.py` in that folder. Notepad on Windows, TextEdit on macOS or whichever text editor your Linux has will do. To see the folder in a window, type `explorer .` on Windows, `open .` on macOS or `xdg-open .` on Linux in the terminal. The dot means “this folder”. Save the file there, with a single line. It prints “anda”, Spanish for “it works”:
 
    ```python
    print("anda")
@@ -122,11 +122,12 @@ Until now you've run Python in the browser. Today you'll run it on your computer
 
 - *No such file or directory* or *can't open file*: the terminal is in another folder or the file has another name. Look with `pwd` and `ls`.
 - The file ends in `.txt` or `.rtf`: save it again as plain text, with the full name in quotes, `"prueba.py"`. In TextEdit, on macOS, first choose “Format → Make Plain Text”.
-- *SyntaxError*: the message says which line. Usually a quote or a parenthesis is missing, there or on the line before.
+- *SyntaxError*: the message says which line. Usually a quote or a parenthesis is missing, there or on the line before. If it names the character `“`, your editor changed the quotes: type straight ones, `"`.
+- *TypeError* with *NoneType*, in `marca.py`: `marca` still has to be completed.
 - *ModuleNotFoundError*: the name after `import` is misspelled.
 - *AttributeError* in a program you copied correctly: check whether you named one of your files `base64.py`, `hashlib.py` or `hmac.py`. Python looks in the program's folder first and finds yours instead of the module. Rename it.
 
-**To pick up again:** save the `cripto01` folder and its path.
+**To pick up again:** save the `cripto01` folder and its path. When you open the terminal again, go back with `cd` and that path in quotes.
 
 ## 4. Three answers put to the test (40 min)
 
@@ -210,7 +211,7 @@ The comments ask for the HMAC of `texto`, with SHA-256 and `con_clave`, and for 
 python3 revisar.py
 ```
 
-It doesn't look at your table or your predictions: you compare those yourself with the solution.
+It doesn't look at your table, your predictions or the fifth line of `marca.py`: you compare those yourself with the solution.
 
 **What you didn't check.** Python's standard library has no authenticated encryption or signatures, and you don't write those by hand. Your answers to requests 2, 5, 6, 7 and 9 are justified, but not tested. Note it that way.
 

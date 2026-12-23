@@ -1,5 +1,5 @@
 ---
-original: 9453ae8f3ba9
+original: caafa70cee05
 ---
 # What each tool promises
 
@@ -11,7 +11,7 @@ original: 9453ae8f3ba9
 | **Hash** | None | A change shows, if the reference hash is safe | Anyone computes it, including whoever changed the data |
 | **MAC** | One, shared | A change made without the key shows | It hides nothing, and doesn't say which of those with the key made it |
 | **Authenticated encryption** | One, shared | The same as a MAC, and it can't be read without the key | It doesn't say which of them made it either |
-| **Signature** | A pair: one private and one public | Anyone can check, and only whoever has the private one signs | It hides nothing |
+| **Signature** | A pair: one private and one public | A change shows. Anyone can check, and only whoever has the private one signs | It hides nothing |
 
 - A **hash** is a short result computed from the content. If the content changes, so does the hash, except for a coincidence that, with a good one, nobody knows how to find. In the practice you'll use one called SHA-256.
 - A **MAC** (*message authentication code*) is like a hash, but you need a key to compute it. Whoever receives it computes it again with the same key and compares.
