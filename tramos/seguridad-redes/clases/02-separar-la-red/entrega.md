@@ -15,7 +15,7 @@ Escribí, con tus palabras y sin copiar la lectura, cómo se mide si una red est
 
 Dejá en limpio:
 
-- la cuenta desde `agente` en la red de hoy, con los dos caminos hasta `copias`;
+- la cuenta desde `agente` en la red de hoy, con los dos caminos más cortos hasta `copias`;
 - tu `plan.txt`, con la tarea que justifica cada regla;
 - la cuenta después, y por qué aceptás cada equipo que sigue al alcance;
 - qué alcanza `copias` en tu plan y quién llega a ella;

@@ -1,5 +1,5 @@
 ---
-original: d98ab6c49468
+original: fe6e0097ea4f
 ---
 # The edge, and what the table doesn’t see
 
@@ -12,7 +12,7 @@ Going from one VLAN to another takes something that joins them, almost always a 
 | What there is | What it stops |
 | --- | --- |
 | Three VLANs and a router that lets everything through between them | Nothing: the reach is that of a single network |
-| Three VLANs and a router that lets only the tasks through | Everything that isn’t a task |
+| Three VLANs and a router that lets only the tasks through | Whatever crosses from one VLAN to another without being a task. Inside each VLAN, nothing |
 
 The VLAN draws the edge. **The rule decides what crosses it.**
 

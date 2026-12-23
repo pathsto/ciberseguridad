@@ -1,5 +1,5 @@
 ---
-original: 638f31845368
+original: dd28fd25e5d2
 ---
 # Solution: how far the agent’s host gets
 
@@ -26,7 +26,7 @@ Desde agente se alcanzan 6 de los otros 7 equipos, con 3 zonas
   No se alcanzan: cabina
 ```
 
-- **The two paths.** `agente -> admin -> copias`: the first step is the same subnet, and the second, `admin`’s rule. `agente -> catalogo -> copias`: the first is a rule, and the second, the same subnet. If you cut one, the other remains. The program shows only the shortest paths; there’s a longer one through `archivo`.
+- **The two shortest paths.** `agente -> admin -> copias`: the first step is the same subnet, and the second, `admin`’s rule. `agente -> catalogo -> copias`: the first is a rule, and the second, the same subnet. If you cut one, the other remains. The program shows only the shortest ones. There are longer ones, such as `agente -> oficina -> catalogo -> copias`: if you found one of those, it counts too.
 - **With no rules at all** 3 can be reached: `oficina`, `impresora` and `admin`. No rule allowed them, so cancelling the rules changes nothing for them.
 - **From `cabina`** it’s 3: `archivo` by a rule and, through it, `catalogo` and `copias`, which share its subnet.
 - **Three subnets** says nothing about the reach. What defines it is who ended up with whom and what the rules let through.

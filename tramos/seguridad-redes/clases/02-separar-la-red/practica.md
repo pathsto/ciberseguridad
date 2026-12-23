@@ -69,7 +69,7 @@ Lo que no está permitido entre zonas, el router lo descarta.
    ```
 
    Si una fila no coincide, buscá si te faltó una regla, un equipo de la misma subred o un paso más.
-4. Hay dos caminos distintos de `agente` a `copias`. Escribilos. Si cortás uno solo, ¿qué pasa?
+4. Los dos caminos más cortos de `agente` a `copias` tienen dos pasos. Escribilos. Si cortás uno solo, ¿qué pasa?
 5. **La misma subred.** Hacé una copia de `redes/antes.txt` con el nombre `redes/mia.txt` y poné `#` al principio de cada línea que empieza con `permite`. Eso las anula. Predecí cuántos equipos se alcanzan ahora desde `agente`. Corré `recorrer` con `redes/mia.txt` y explicá el resultado en una frase.
 6. Predecí la cuenta desde `cabina` en la red de hoy, y comprobala.
 7. La fonoteca tiene tres subredes. ¿Qué te dijo ese número sobre lo que alcanza el agente?
@@ -110,7 +110,7 @@ La meta: que desde `agente` **no se alcance `copias`, ni directo ni pasando por 
 5. Corré `bash check.sh plan`, o `python alcance.py comprobar plan`. Cada línea con `REVISAR` es una tarea cortada o un camino hasta `copias`.
 
    Corregí **una cosa por vez**. Si aparece un camino, seguilo con el dedo y preguntate cuál de sus flechas es una tarea y cuál se puede dar vuelta. Si después de tres intentos sigue igual, volvé a «Quién abre la conexión», en la lectura 2.
-6. Cuando diga «Todo bien», compará tu lista con la línea que empieza con «Con estas tareas»: es lo mínimo que se puede alcanzar. Si tu plan alcanza más, decidí si lo achicás o por qué lo aceptás. Hay muchos planes que sirven.
+6. Cuando diga «Todo bien», compará tu lista con la línea que empieza con «Con estas tareas»: es lo mínimo que se puede alcanzar. Si tu plan alcanza más, decidí si lo achicás o por qué lo aceptás. Hay muchos planes que sirven. El programa no avisa si sobra una regla: comprobá que cada una tenga su tarea al lado.
 7. Repetí la cuenta desde `copias`:
 
    ```sh

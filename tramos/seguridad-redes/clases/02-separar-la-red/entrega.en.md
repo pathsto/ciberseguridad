@@ -1,5 +1,5 @@
 ---
-original: d8f6608952bf
+original: 84a2496defde
 ---
 # Your revised decision
 
@@ -18,7 +18,7 @@ Write, in your own words and without copying the reading, how to measure whether
 
 Write up neatly:
 
-- the count from `agente` in today’s network, with the two paths to `copias`;
+- the count from `agente` in today’s network, with the two shortest paths to `copias`;
 - your `plan.txt`, with the task that justifies each rule;
 - the count afterwards, and why you accept each host that’s still within reach;
 - what `copias` reaches in your plan and who gets to it;

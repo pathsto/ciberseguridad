@@ -23,7 +23,7 @@ Desde agente se alcanzan 6 de los otros 7 equipos, con 3 zonas
   No se alcanzan: cabina
 ```
 
-- **Los dos caminos.** `agente -> admin -> copias`: el primer paso es la misma subred, y el segundo, la regla de `admin`. `agente -> catalogo -> copias`: el primero es una regla, y el segundo, la misma subred. Si cortás uno, queda el otro. El programa muestra solo los caminos más cortos; hay otro más largo por `archivo`.
+- **Los dos caminos más cortos.** `agente -> admin -> copias`: el primer paso es la misma subred, y el segundo, la regla de `admin`. `agente -> catalogo -> copias`: el primero es una regla, y el segundo, la misma subred. Si cortás uno, queda el otro. El programa muestra solo los más cortos. Hay otros más largos, como `agente -> oficina -> catalogo -> copias`: si encontraste uno de esos, también vale.
 - **Sin ninguna regla** se alcanzan 3: `oficina`, `impresora` y `admin`. Ninguna regla los permitía, así que anularlas no cambia nada para ellos.
 - **Desde `cabina`** son 3: `archivo` por una regla y, pasando por él, `catalogo` y `copias`, que comparten su subred.
 - **Tres subredes** no dice nada sobre el alcance. Lo que lo define es quién quedó con quién y qué dejan pasar las reglas.

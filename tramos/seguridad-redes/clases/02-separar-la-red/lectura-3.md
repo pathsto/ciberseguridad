@@ -9,7 +9,7 @@ Para pasar de una VLAN a otra hace falta algo que las una, casi siempre un route
 | Lo que hay | Qué frena |
 | --- | --- |
 | Tres VLAN y un router que deja pasar todo entre ellas | Nada: el alcance es el de una sola red |
-| Tres VLAN y un router que deja pasar solo las tareas | Todo lo que no sea una tarea |
+| Tres VLAN y un router que deja pasar solo las tareas | Lo que cruza de una VLAN a otra sin ser una tarea. Dentro de cada VLAN, nada |
 
 La VLAN dibuja el borde. **La regla decide qué lo cruza.**
 

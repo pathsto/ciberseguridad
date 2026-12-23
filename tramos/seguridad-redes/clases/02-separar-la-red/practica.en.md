@@ -1,5 +1,5 @@
 ---
-original: 54d0838f5a48
+original: 0ce897348a9c
 ---
 # How far the agent’s host gets
 
@@ -72,7 +72,7 @@ Whatever isn’t allowed between zones, the router drops.
    ```
 
    If a row doesn’t match, look for whether you missed a rule, a host in the same subnet or one more step.
-4. There are two different paths from `agente` to `copias`. Write them down. If you cut only one, what happens?
+4. The two shortest paths from `agente` to `copias` have two steps. Write them down. If you cut only one, what happens?
 5. **The same subnet.** Make a copy of `redes/antes.txt` named `redes/mia.txt` and put `#` at the start of each line that begins with `permite`. That cancels them. Predict how many hosts can now be reached from `agente`. Run `recorrer` with `redes/mia.txt` and explain the result in one sentence.
 6. Predict the count from `cabina` in today’s network, and check it.
 7. The sound archive has three subnets. What did that number tell you about what the agent reaches?
@@ -113,7 +113,7 @@ The goal: that from `agente` **`copias` can’t be reached, either directly or t
 5. Run `bash check.sh plan`, or `python alcance.py comprobar plan`. Each line with `REVISAR` (look again) is a task that was cut off or a path to `copias`.
 
    Correct **one thing at a time**. If a path appears, follow it with your finger and ask yourself which of its arrows is a task and which one can be turned round. If after three tries it’s still the same, go back to “Who opens the connection,” in reading 2.
-6. When it says “Todo bien” (all good), compare your list with the line that begins “Con estas tareas” (with these tasks): it’s the minimum that can be reached. If your plan reaches more, decide whether you shrink it or why you accept it. There are many plans that work.
+6. When it says “Todo bien” (all good), compare your list with the line that begins “Con estas tareas” (with these tasks): it’s the minimum that can be reached. If your plan reaches more, decide whether you shrink it or why you accept it. There are many plans that work. The program doesn’t tell you if there’s a rule too many: check that each one has its task next to it.
 7. Repeat the count from `copias`:
 
    ```sh
