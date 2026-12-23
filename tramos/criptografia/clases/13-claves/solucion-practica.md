@@ -94,7 +94,7 @@ Las dos dan la misma suma. Mirar solo el resultado no muestra ninguna diferencia
 
 1. **Equivocado.** En la notebook estaba la clave de datos del 17 (D). Rehacer la ficha no la cambia, y no se volvió a cifrar ningún guion (E). Con esa clave se abren la caja de la notebook y la de hoy.
 2. **Correcto.** Rehacer las fichas no toca las cajas. Las huellas iguales no dicen, en cambio, que las 38 fichas nuevas abran.
-3. **Equivocado.** La copia de respaldo tiene todas las fichas con `m3` (C). Si se destruye `m3` y un día hay que restaurar ese disco, no se abre ningún guion. Es el más tentador, porque sobre la carpeta de hoy es cierto.
+3. **Equivocado.** La copia de respaldo tiene todas las fichas con `m3` (C). Si se destruye `m3` y un día se pierde la carpeta de hoy, con ese disco no se abre ningún guion. Las fichas de hoy también abren esas cajas mientras no se les cambie la clave de datos: guardar una copia de ellas en el disco es una salida, y hay que hacerla antes de destruir `m3`. Es el más tentador, porque sobre la carpeta de hoy es cierto.
 4. **Equivocado.** El registro muestra que la ventanilla le abrió el 17 y el 21 (G), y se le habían encargado el 5 y el 6 (F). No tener la clave no alcanza si le abren todo lo que pide.
 5. **Correcto.** Cada guion tiene su propia clave de datos y en la notebook no había ninguna maestra (D).
 

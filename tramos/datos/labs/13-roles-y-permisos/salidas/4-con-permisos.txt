@@ -1,0 +1,68 @@
+$ bash intentar.sh aplicacion "DELETE FROM pedidos WHERE id = 2"
+rol: aplicacion
+ERROR:  permission denied for table pedidos
+código: 42501
+
+$ bash intentar.sh aplicacion "UPDATE pedidos SET estado = 'aprobado' WHERE id = 2"
+rol: aplicacion
+UPDATE 1
+código: 00000
+
+$ bash intentar.sh lectura "SELECT * FROM socios_sin_telefono"
+rol: lectura
+ numero | nombre 
+--------+--------
+     11 | Amparo
+     12 | Ulises
+     13 | Greta
+(3 rows)
+
+código: 00000
+
+$ bash intentar.sh lectura "SELECT nombre, telefono FROM socios"
+rol: lectura
+ERROR:  permission denied for table socios
+código: 42501
+
+$ bash intentar.sh lectura "SELECT telefono FROM socios_sin_telefono"
+rol: lectura
+ERROR:  column "telefono" does not exist
+LINE 1: SELECT telefono FROM socios_sin_telefono
+               ^
+código: 42703
+
+$ bash intentar.sh agente "INSERT INTO pedidos (mapa, socio) VALUES (3, 13)"
+rol: agente
+INSERT 0 1
+código: 00000
+
+$ bash intentar.sh agente "INSERT INTO pedidos (mapa, socio, estado) VALUES (3, 13, 'aprobado')"
+rol: agente
+ERROR:  permission denied for table pedidos
+código: 42501
+
+$ bash intentar.sh agente "INSERT INTO pedidos (mapa, socio) VALUES (3, 99)"
+rol: agente
+ERROR:  insert or update on table "pedidos" violates foreign key constraint "pedidos_socio_fkey"
+DETAIL:  Key (socio)=(99) is not present in table "socios".
+código: 23503
+
+$ bash intentar.sh agente "UPDATE pedidos SET estado = 'aprobado' WHERE id = 2"
+rol: agente
+ERROR:  permission denied for table pedidos
+código: 42501
+
+$ bash intentar.sh agente "UPDATE pedidos SET estado = 'aprobado' WHERE id = 99"
+rol: agente
+ERROR:  permission denied for table pedidos
+código: 42501
+
+$ bash intentar.sh aplicacion "UPDATE pedidos SET estado = 'aprobado' WHERE id = 99"
+rol: aplicacion
+UPDATE 0
+código: 00000
+
+$ bash intentar.sh lectura "DROP TABLE mapas"
+rol: lectura
+ERROR:  must be owner of table mapas
+código: 42501

@@ -1,0 +1,154 @@
+{
+  "id": "criptografia/08",
+  "titulo": "Derivar claves: una para cada uso",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una función corta en Python, completarla y usar un diccionario, como en Resolución de problemas y programación. La terminal, `import`, bytes y excepciones se explican acá.",
+    "Reconocer qué queda expuesto cuando dos cuentas comparten una contraseña, como en la clase 5 de Introducción a la seguridad.",
+    "No hace falta más criptografía: qué es el cifrado autenticado, qué hace HMAC y para qué sirve una función lenta se recuerda en las lecturas."
+  ],
+  "entender": [
+    "Por qué una clave por uso limita el daño, y por qué el secreto del que salen sigue siendo un punto único.",
+    "Por qué dos claves pueden ser la misma sin que nada falle a la vista.",
+    "Por qué una clave de 32 bytes puede ser tan fácil de encontrar como un PIN."
+  ],
+  "construir": {
+    "que": "Una función en Python que deriva con HKDF una clave por planilla, desde un solo secreto, y una tabla que muestra qué abre cada cosa si se filtra.",
+    "comprobar": "Primero, tu uso de HKDF tiene que dar el resultado del primer caso del RFC 5869. Después, con la clave de la caldera filtrada, la planilla de pasajeros tiene que dar rechazo y la de la caldera tiene que abrir. Si solo probás que cada planilla abre con su clave, un programa que usa la misma para todo también pasa."
+  },
+  "objetivos": [
+    "Predecir qué se puede abrir si se filtra una clave derivada, y qué si se filtra el secreto, y comprobarlo.",
+    "Derivar con HKDF claves separadas y verificar el uso de la biblioteca contra un caso publicado.",
+    "Mostrar qué se pierde cuando dos usos comparten salt e info, y corregirlo.",
+    "Decidir si a un secreto le corresponde HKDF o una función lenta, según entre cuántos valores se eligió y quién lo eligió."
+  ],
+  "requiere": [
+    "intro-seguridad/05",
+    "intro-seguridad/14"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "hkdf-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3.2 y 4 son la lectura de la parte 1: para qué está el info y por qué HKDF no alcanza para una contraseña. El apéndice A.1 es el caso de la parte 2."
+    },
+    {
+      "ref": "claves-nist",
+      "grupo": "base",
+      "para_que": "En inglés. §5.2, una clave para un solo uso; §8.2.4, qué tiene que cumplir una derivación; y la tabla 4, de donde sale el corte de 128 bits."
+    },
+    {
+      "ref": "cryptography-kdf",
+      "grupo": "base",
+      "para_que": "En inglés. La parte de `HKDF`: los cuatro datos que recibe y la advertencia de no usarla para guardar contraseñas."
+    },
+    {
+      "ref": "cryptography-aead",
+      "grupo": "base",
+      "para_que": "En inglés. `AESGCM`, con la que se cifran las planillas, y cuándo aparece `InvalidTag`."
+    },
+    {
+      "ref": "contrasenas-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Argon2id»: los valores mínimos con los que `pin.py` mide la función lenta."
+    },
+    {
+      "ref": "claves-owasp",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «Key Usage» retoma la regla del NIST, y lo que sigue muestra qué más hay que decidir sobre una clave: dónde se guarda y qué se hace si se expone."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un tren turístico a vapor cifra dos planillas con la misma clave: la de pasajeros, con lo que cada persona necesita para viajar, y la de la caldera, con las reparaciones. El taller mecánico tiene que leer la de la caldera, así que le van a pasar la clave. ¿Qué va a poder leer el taller? ¿Y quien le robe la computadora al taller? Proponé un cambio que no obligue a guardar una clave más por cada planilla que se sume. Después, otra persona propone: «usemos como clave una contraseña que recordemos todos». ¿Qué cambia? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "«Una sola es más fácil de cuidar» (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una clave para cada uso (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué se filtró y qué abre (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué hace cada dato (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿La misma clave o claves distintas? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un secreto fuerte no es una contraseña (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Entre cuántos valores (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/08-derivar-claves",
+      "verifica": "labs/08-derivar-claves/check.sh",
+      "titulo": "Dos claves de un solo secreto (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué datos entran en la cuenta y cuáles cambiaron. Si habla de una prueba, pensá si daría distinto con una sola clave para todo.",
+      "titulo": "La guía para quien siga (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

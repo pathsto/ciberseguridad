@@ -1,0 +1,32 @@
+{
+  "original": "46da6e27660c",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a swap fair, a program shows the `ofertas` (offers) table on a screen and, when someone touches one, changes its `vista` (seen) column with `UPDATE ofertas SET vista = true WHERE id = 7`. What is the right privilege?",
+      "opciones": [
+        "`GRANT UPDATE ON ofertas TO pantalla;`, because to change a row you already have to be able to read it",
+        "`GRANT SELECT, UPDATE ON ofertas TO pantalla;`, because they’re two actions and they’re given separately",
+        "`GRANT ALL ON ofertas TO pantalla;`, because the program works with the whole table"
+      ],
+      "explicacion": "`SELECT` and `UPDATE`. The program shows the offers and also looks for number 7 by its `id`: both things read. The first option is right that changing that row requires reading it, and wrong that `UPDATE` already includes it: without `SELECT`, that same `UPDATE` fails. `ALL` adds `INSERT`, `DELETE` and `TRUNCATE`, which nobody asked for. Turn each verb of the need into an action and don’t add any."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. `inventario` is a new role, with no privileges on any table. It logs in to the database without trouble and asks for `SELECT * FROM estantes`, a table with 80 rows created by another role. What does it receive?",
+      "opciones": [
+        "The 80 rows: reading is the minimum, and what’s given separately is changing",
+        "Zero rows: the table is shown to it as empty until it’s given a privilege",
+        "An error: reading is a privilege too, and nobody gave it"
+      ],
+      "explicacion": "An error. On a new table, roles that are neither the owner nor superusers receive nothing, not even reading. The first option is the most common idea, and comes from systems where everyone sees and few change. The second would be worse than an error: it would make you believe there are no shelves. Here PostgreSQL tells you."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. On Monday, the owner ran `GRANT SELECT, INSERT, UPDATE ON turnos TO agente;`. On Tuesday they wanted to leave it only reading and ran `GRANT SELECT ON turnos TO agente;`. What can the agent do on Wednesday?",
+      "opciones": [
+        "Read, add and change",
+        "Only read",
+        "Nothing, until the contradiction is fixed"
+      ],
+      "explicacion": "All three things. `GRANT` adds, and the agent already had `SELECT`: Tuesday changed nothing. There’s no contradiction, because no `GRANT` says “and nothing else”. To leave it reading, what was needed was `REVOKE INSERT, UPDATE ON turnos FROM agente;`. The mistake is reading the last `GRANT` as if it were the complete list."
+    }
+  }
+}

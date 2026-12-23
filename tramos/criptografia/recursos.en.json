@@ -1,5 +1,5 @@
 {
-  "original": "08cc90522d21",
+  "original": "1008a8708f66",
   "recursos": {
     "nist-criptografia": {
       "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
@@ -127,7 +127,7 @@
     },
     "contrasenas-owasp": {
       "titulo": "Password Storage Cheat Sheet",
-      "por_que": "Class 7. Read: from the introduction to “PBKDF2”. It covers the salt, the cost, how to raise it when the person signs in again, and minimum values for Argon2id and scrypt. The values change: the ones in the class were checked on 23 December 2026."
+      "por_que": "Classes 7 and 8. Read: from the introduction to “PBKDF2”. It covers the salt, the cost, how to raise it when the person signs in again, and minimum values for Argon2id and scrypt. The values change: the ones in the classes were checked on 23 December 2026. Class 8 uses the Argon2id minimums."
     },
     "contrasenas-nist": {
       "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
@@ -155,7 +155,7 @@
     },
     "claves-nist": {
       "titulo": "SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General",
-      "por_que": "Classes 8 and 13. Read: the start of §5.2 (one key, one use), the start of §5.3.4 (the public key may go on verifying after the private one has stopped signing), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it)."
+      "por_que": "Classes 8 and 13. Read: the start of §5.2 (one key, one use), the start of §5.3.4 (the public key may go on verifying after the private one has stopped signing), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it). For class 8, also: §8.2.4 (deriving keys) and table 4 (128 bits as an acceptable strength). For class 13, also: §§5.3 to 5.3.3, §5.3.5 and §5.3.6, item 7 (what shortens a key's period and how long one that wraps others can last), and all of §5.5, with its recovery plan."
     },
     "dh-wiki-es": {
       "titulo": "Diffie–Hellman key exchange (Spanish edition)",
@@ -164,6 +164,10 @@
     "dh-wiki-en": {
       "titulo": "Diffie–Hellman key exchange",
       "por_que": "Class 9. Read: “General overview”, the start of “Cryptographic explanation” and the start of “Security and practical considerations”. It is the English page for the same demonstration."
+    },
+    "logaritmo-discreto-records": {
+      "titulo": "Discrete logarithm records",
+      "por_que": "Class 9. Read: the introduction and the start of “Integers modulo p”. It says that in December 2019 a discrete logarithm was solved with a 240-digit prime. It shows that the “200 or more” asked for by the Spanish page on Diffie–Hellman fell short."
     },
     "huellas-eff-es": {
       "titulo": "Verificación de claves",
@@ -199,11 +203,11 @@
     },
     "entorno-virtual-python-es": {
       "titulo": "venv: Creation of virtual environments (in Spanish)",
-      "por_que": "Classes 5 and 11. Partly read: the introduction and how to create and activate an environment on each system. Most of the Spanish edition is in English. It says what a virtual environment is and that it can be deleted and created again. Link only."
+      "por_que": "Classes 5, 11 and 13. Partly read: the introduction and how to create and activate an environment on each system. Most of the Spanish edition is in English. It says what a virtual environment is and that it can be deleted and created again. Link only."
     },
     "entorno-virtual-python-en": {
       "titulo": "venv: Creation of virtual environments",
-      "por_que": "Classes 5 and 11. The same page in English, complete. Partly read: the introduction and how to create and activate an environment. Link only."
+      "por_que": "Classes 5, 11 and 13. The same page in English, complete. Partly read: the introduction and how to create and activate an environment. Link only."
     },
     "evidencia-agentes-owasp": {
       "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
@@ -211,15 +215,19 @@
     },
     "x509-rfc": {
       "titulo": "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
-      "por_que": "Class 12. Read: the start of §3.3 and of §4.2.1.9. It says which certificates may sign others and how a revocation list works. Data networks 13 uses other sections of the same document. Link only."
+      "por_que": "Class 12. Read: §§3.3 and 4.2.1.9, the keyCertSign and cRLSign uses in §4.2.1.3 and the reasons in §5.3.1. It says which certificates may sign others and how a revocation list works. Data networks 13 uses other sections of the same document. Link only."
     },
     "man-verify": {
       "titulo": "openssl-verify (OpenSSL 3.5)",
-      "por_que": "Class 12. Partly read: the description and the revocation list options. Unlike the client in Data networks 13, it tries to show every fault in the chain. Link only."
+      "por_que": "Class 12. Partly read: the description, -trusted, -untrusted, the revocation list options and “Diagnostics”. Unlike the client in Data networks 13, it tries to show every fault in the chain. Link only."
     },
     "man-verificacion": {
       "titulo": "openssl-verification-options (OpenSSL 3.5)",
-      "por_que": "Class 12. Partly read: -crl_check, -crl_check_all, -partial_chain and -untrusted. It says that -crl_check gives an error if it cannot find a valid list; this was checked. Link only."
+      "por_que": "Class 12. Partly read: how the chain is built, -crl_check, -crl_check_all, -partial_chain, -trusted and -untrusted. It says that -crl_check gives an error if it cannot find a valid list; this was checked. Link only."
+    },
+    "openssl-cambios": {
+      "titulo": "OpenSSL CHANGES",
+      "por_que": "Class 12. Partly read: “Changes between 3.4 and 3.5.0”. It says since when OpenSSL has had ML-DSA and explains why the class uses P-384 for now. Link only."
     },
     "revocar-letsencrypt": {
       "titulo": "Revoking Certificates",
@@ -227,7 +235,7 @@
     },
     "claves-owasp": {
       "titulo": "Key Management Cheat Sheet",
-      "por_que": "Class 13. Read: from “Storage” to “Key Compromise and Recovery”. It explains that changing the master key does not change the data keys, and that a lost encryption key means lost data."
+      "por_que": "Classes 8 and 13. Read: “Key Usage” (one key, one use) and from “Storage” to “Zeroization and Destruction”. It explains that changing the master key does not change the data keys, and that a lost encryption key means lost data."
     },
     "secretos-owasp": {
       "titulo": "Secrets Management Cheat Sheet",
@@ -235,11 +243,11 @@
     },
     "transicion-nist": {
       "titulo": "IR 8547: Transition to Post-Quantum Cryptography Standards",
-      "por_que": "Class 14. Read: the definitions of “deprecated” and “disallowed”, and tables 2 and 4 with their text. It dates from October 2026: under NIST standards, quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. NIST later announced that it will publish a more aggressive timeline."
+      "por_que": "Classes 12 and 14. Read: the definitions of “deprecated” and “disallowed”, and tables 2 and 4 with their text. It dates from October 2026: under NIST standards, quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. NIST later announced that it will publish a more aggressive timeline."
     },
     "comunicado-nist": {
       "titulo": "NIST Statement on Implications of Recent Research on Cryptographic Security",
-      "por_que": "Class 14. Read in full: dated December 3, 2026. It asks for a faster move to post-quantum cryptography and announces that it will soon publish more aggressive deadlines, without giving dates. It does not say that any curve is broken. Check it again before publishing."
+      "por_que": "Classes 12 and 14. Read in full: dated December 3, 2026. It asks for a faster move to post-quantum cryptography and announces that it will soon publish more aggressive deadlines, without giving dates. It does not say that any curve is broken. Check it again before publishing."
     },
     "aviso-nsa": {
       "titulo": "Immediate Actions to Push Toward Post-Quantum (PP-26-4956)",

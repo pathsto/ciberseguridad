@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Tres puestos de una feria le mandan pedidos al mismo depósito. Los tres puestos y el depósito tienen la misma clave secreta, y con ella calculan un código que va al lado de cada pedido. Sin la clave no se puede calcular. Llega un pedido que dice «puesto 2», con el código correcto. ¿Qué sabe el depósito?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo mandó el puesto 2, porque el código cubre también esa parte",
+        "Que lo hizo alguien que tiene la clave, sin saber cuál de ellos",
+        "Que no lo mandó el puesto 2: cualquiera pudo escribir ese nombre"
+      ],
+      "correcta": 1,
+      "explicacion": "Que lo hizo alguien con la clave. Los puestos 1 y 3 pueden escribir «puesto 2» y calcular el código correcto de ese texto. La primera opción es el error más probable: es cierto que el código cubre el nombre, y eso muestra que nadie sin la clave lo cambió después; no muestra que fuera verdad al escribirlo. La tercera se pasa para el otro lado: que otro pudiera hacerlo no prueba que lo haya hecho. Con una clave distinta para cada puesto, los otros dos quedan descartados."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. La clave con la que un taller manda avisos a su proveedor apareció publicada en un foro. El proveedor propone aceptar la vieja y la nueva durante dos semanas, para que no se pierda ningún aviso. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien, si durante esas dos semanas revisa los avisos raros",
+        "Que está bien: el taller va a usar la nueva desde el primer día",
+        "Que no: deje de aceptar la vieja ahora, aunque se pierda algún aviso"
+      ],
+      "correcta": 2,
+      "explicacion": "Que deje de aceptar la vieja ahora. Quien la leyó en el foro puede fabricar avisos que pasan durante todo el tiempo en que el proveedor la acepte. Que el taller use la nueva no cambia eso: lo que importa es qué acepta quien recibe. Revisar los raros supone que un aviso falso se va a ver raro, y el MAC no va a ayudar a distinguirlo. Aceptar las dos por un rato sirve cuando el cambio es planeado y nadie copió la vieja."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un programa compara los MAC con `==`. Le hacen mil pruebas, con avisos buenos y malos, y contesta bien las mil. ¿Qué muestran esas pruebas sobre el uso de `==`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que acierta el resultado; no dicen nada sobre el tiempo que tarda",
+        "Que se puede dejar: si fuera un problema, alguna habría fallado",
+        "Que el tiempo tampoco da pistas, porque fueron muchas pruebas"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el resultado es correcto, y nada más. `==` y `compare_digest` contestan lo mismo, así que ninguna prueba que mire solo el resultado los distingue. El problema de `==` es otro: puede tardar distinto según dónde esté la primera diferencia. Nadie midió eso en las mil pruebas, y que sean muchas no lo agrega. Se resuelve leyendo el programa y usando `compare_digest`."
+    }
+  ]
+}

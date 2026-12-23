@@ -26,7 +26,7 @@ Las truferas y las cosechas son inventadas. **No uses este depósito para guarda
 | *compromise* | Que la clave ya no es confiable, por ejemplo porque alguien pudo copiarla |
 | *cryptoperiod* | El plazo durante el que se permite usar una clave |
 | *Data Encryption Key*, DEK | La clave de datos |
-| *Key Encryption Key*, KEK | La clave maestra |
+| *Key Encryption Key*, KEK | La clave maestra. El NIST la llama *key-wrapping key*; lo que ahí se llama *master key* es otra cosa: una clave para derivar otras |
 | *re-wrap* | Envolver otra vez |
 | *shall* | Algo obligatorio en la norma |
 
@@ -225,7 +225,7 @@ Sin instalar: **salidas C**.
 
 El encargo es sumar la cosecha de `ladera` y `umbria`. `agente.py` no usa ningún modelo: es un programa corto que hace lo que podría hacer un agente engañado. Lee un texto que le pide abrir otro archivo, y obedece.
 
-1. Abrí `agente.py` y leé la clase `Ventanilla`. Una **clase**, en Python, junta datos y funciones con un nombre. Buscá qué regla usa para decidir y qué anota.
+1. Abrí `agente.py` y leé la clase `Ventanilla`. Una **clase**, en Python, junta datos y funciones con un nombre. Adentro, `self` es la propia ventanilla: `self.registro` es su registro. Buscá qué regla usa para decidir y qué anota.
 2. **La predicción.** Para cada forma: ¿va a dar bien la suma?, ¿qué archivos va a leer?, ¿qué podrá abrir cuando el encargo termine? Después:
 
    ```sh

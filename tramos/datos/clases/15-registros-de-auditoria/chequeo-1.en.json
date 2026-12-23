@@ -1,0 +1,32 @@
+{
+  "original": "88ae1264aac7",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A log has these entries for the price of one item, in order: entry 8, from 100 to 120; entry 11, from 120 to 90; entry 15, from 90 to 130. Today the table says 130. What was the price just before entry 11?",
+      "opciones": [
+        "120, because it’s the earlier value that entry 11 stored",
+        "90, because it’s the value that entry 11 stores",
+        "100, because it’s the value there was before the changes"
+      ],
+      "explicacion": "120. It’s the “before” of entry 11, and also the “after” of entry 8: the two say the same, and that is the check. The second option takes what was left after the change. The third goes all the way to the start: 100 is what there was before entry 8. To avoid mixing them up, write out the whole chain: 100, 120, 90, 130."
+    },
+    "c1-2": {
+      "enunciado": "In the boarding service’s log, entry 2 says that `app` ran an `UPDATE` on tree 2 and that the watering went from 4 to 4. What can you state from that complete row, which also has `telefono_cambio` as true?",
+      "opciones": [
+        "That the trigger made a mistake: it shouldn’t record a change that doesn’t change the watering",
+        "That `app` changed that tree’s phone number, without knowing what it was or what it is now",
+        "That `app` changed that tree’s phone number, and that the earlier one is in another entry"
+      ],
+      "explicacion": "That the phone number changed, and nothing more about the numbers. The log stores only a yes or a no so as not to copy personal data. The current one can be seen in the table, with permission; the earlier one isn’t in any entry, only in a copy. The first option looks at a single column: the change did happen, but in another one. The trigger records each row that an `UPDATE` touches."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A library’s log says that the role `catalogo` changed a book’s location on Tuesday at 9:12. Which part of “when, where, who and what” is still the weakest if you want to talk to the person who did it?",
+      "opciones": [
+        "When: it doesn’t say how long the change took to make",
+        "What: without the reason for the change you don’t know what was done to the book",
+        "Who: a role is an account, and more than one person may use it"
+      ],
+      "explicacion": "Who. The role says which account was connected, not which person was there. If three people use `catalogo`, the log doesn’t tell them apart. When is well answered, with a day and a time. The reason would be useful, but it’s another question: what was done is clear, the location changed."
+    }
+  }
+}

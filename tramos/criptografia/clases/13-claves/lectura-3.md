@@ -31,7 +31,7 @@ Caso ficticio. La cooperativa quiere que un agente sume las cosechas del mes. Un
 | ¿Dónde queda la clave? | En el agente, y donde se guarde lo que él lee y escribe | Solo en la ventanilla |
 | ¿Quién decide qué se abre? | El agente | La ventanilla, si tiene reglas |
 | ¿Queda anotado? | Solo si el agente lo anota | Lo puede anotar la ventanilla |
-| ¿Cómo se le quita el acceso? | Cambiando la clave | Dejando de atenderlo |
+| ¿Cómo se le quita el acceso? | Cambiando todas las claves que pudo sacar, no solo la que se le dio | Dejando de atenderlo |
 
 La diferencia pesa más con un agente porque lee textos que escribió otra gente, y alguno puede traer una instrucción escondida. Si la sigue, va a usar todo lo que tenga a mano.
 

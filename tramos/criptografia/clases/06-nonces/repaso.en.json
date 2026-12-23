@@ -1,0 +1,32 @@
+{
+  "original": "aa94496b2f00",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A rowing club keeps its rota encrypted with AES-GCM, without associated data and always with the same key. Someone replaces today's file with last week's, whole, with its nonce and its tag. What happens when the club opens it?",
+      "opciones": [
+        "It opens, and shows last week's rota",
+        "It's rejected, because the tag belongs to another date",
+        "It's rejected, because whoever changed it doesn't have the key"
+      ],
+      "explicacion": "It opens. The tag checks that someone with the key encrypted those bytes and that they haven't changed. That's true: they're last week's, intact. The date wasn't part of the calculation, and copying a whole file doesn't need the key. As you saw in class 5, the fact that it opens doesn't say it's the latest one saved. Today you'll see what happens when the thing that's out of date is a counter."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a karting track this rule holds: “if two cars carry the same number, there was a mistake in the entry sheet”. Today no two cars had the same number. What can be concluded about the entry sheet?",
+      "opciones": [
+        "That it had no mistakes today, because no number was repeated",
+        "That it had a different mistake, which hasn't shown up yet",
+        "That there's no information: it may have had another mistake or none"
+      ],
+      "explicacion": "Nothing can be concluded about the sheet. The rule says what happens **if** a number repeats, and doesn't say that's the only possible mistake. As in class 2 of Logic, denying the condition doesn't let you deny the conclusion. Today it helps to read a test: not having seen repeats doesn't show that the way of choosing numbers is good."
+    },
+    "rep-3": {
+      "enunciado": "In Python, this program goes through a list:\n\n```python\nnumeros = [4, 9, 1, 9, 4]\nvistos = []\nrepetidos = 0\nfor numero in numeros:\n    if numero in vistos:\n        repetidos = repetidos + 1\n    vistos.append(numero)\nprint(repetidos)\n```\n\nWhat does it show?",
+      "opciones": [
+        "`1`",
+        "`2`",
+        "`4`"
+      ],
+      "explicacion": "It shows `2`. On reaching the second 9, 9 is already in `vistos` (seen): it counts one. On reaching the last 4, 4 is there too: it counts two. The 4 at the start doesn't count, because at that moment the list was empty. Whoever answers 4 counts all the numbers involved. Each number is compared with all the earlier ones, and one of today's calculations depends on that."
+    }
+  }
+}

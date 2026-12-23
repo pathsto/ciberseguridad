@@ -6,7 +6,8 @@
   "saber_antes": [
     "Usar cifrado autenticado con AES-GCM: qué son los datos asociados y qué dice un `InvalidTag`, como en la clase 5 de este tramo.",
     "Leer una función corta de Python, completarla y usar un diccionario, como en Resolución de problemas y programación. La terminal, `import`, los bytes y lo demás que use el programa se explican acá.",
-    "Saber que un hash permite comparar contenidos, como en la clase 2 de Introducción a la seguridad."
+    "Saber que un hash permite comparar contenidos, como en la clase 2 de Introducción a la seguridad.",
+    "Saber que de un secreto se derivan varias claves, y qué puede calcular quien tiene el secreto, como en la clase 8 de este tramo."
   ],
   "entender": [
     "Por qué el cifrado traslada el problema a la clave, y qué hay que decidir antes de usarla.",
@@ -24,7 +25,8 @@
     "Comparar dos formas de darle trabajo a un agente, con la clave o pidiendo la operación, y decir qué queda expuesto en cada una."
   ],
   "requiere": [
-    "criptografia/05"
+    "criptografia/05",
+    "criptografia/08"
   ],
   "minutos": 300,
   "bibliografia": [

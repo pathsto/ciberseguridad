@@ -1,5 +1,5 @@
 {
-  "original": "03532afa83d4",
+  "original": "0d3d619f835b",
   "titulo": "Keys: where they live, who uses them and how they are changed",
   "objetivos": [
     "Explain which keys open a file stored with envelope encryption, and what someone who copies each part can read.",
@@ -10,7 +10,8 @@
   "saber_antes": [
     "Use authenticated encryption with AES-GCM: what associated data is and what an `InvalidTag` says, as in class 5 of this stage.",
     "Read a short Python function, complete it and use a dictionary, as in Problem solving and programming. The terminal, `import`, bytes and whatever else the program uses are explained here.",
-    "Know that a hash lets you compare contents, as in class 2 of Introduction to security."
+    "Know that a hash lets you compare contents, as in class 2 of Introduction to security.",
+    "Know that several keys are derived from one secret, and what whoever has the secret can calculate, as in class 8 of this stage."
   ],
   "entender": [
     "Why encryption moves the problem to the key, and what has to be decided before using it.",

@@ -1,5 +1,5 @@
 {
-  "original": "f4a2063ec193",
+  "original": "9efc4b9f77af",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A theater stores each booking with AES-GCM and uses the show number as associated data. When opening a booking, the program gives `InvalidTag`. What is known?",
@@ -20,13 +20,13 @@
       "explicacion": "That that file changed. With SHA-256, the same content gives the same hash, and there's no known way to build other content that gives the same one. It holds because the list was out of reach of whoever could change the files: if it had been in the same folder, it could have been redone. It doesn't say who made the change or why. Today you'll use hashes for the opposite: showing that some files did **not** change."
     },
     "rep-3": {
-      "enunciado": "Fictional case. A cat shelter makes the key for each record with the SHA-256 of the record number, from 1 to 900. All the keys are 256 bits long and different. How many does someone who knows the method have to try?",
+      "enunciado": "Fictional case. A sheet music library uses HKDF to derive one key per collection from a single secret. The salt and the info values are written in a program that anyone can read. Someone copied **the secret**. The library keeps it, moves every info value from `v1` to `v2` and encrypts everything again. What can whoever has the copy open now, if they get hold of the new files?",
       "opciones": [
-        "2²⁵⁶, because that's the size of each key",
-        "900 for each bit of the key",
-        "900 at most"
+        "None: with another info value, the keys are different",
+        "Only those in one collection: each one has its own key",
+        "All of them: with the secret they can calculate the `v2` keys too"
       ],
-      "explicacion": "At most 900: one for each record number. The hash changes how the key looks and adds no possibilities. Looking at the length is the most common mistake. For each file to have a key that's truly its own, the bytes have to come from the system's randomness, as `os.urandom` or a library's key generation function does."
+      "explicacion": "All of them. The `v2` keys are different from the `v1` ones, but they come from the same secret, and the salt and the info values are in plain view: they do the same calculation as the library. Moving to `v2` would help if a derived key had leaked, because there's no way back from it to the secret. The second option also belongs to that other case. What was needed here was another secret, and encrypting again. Today you'll ask yourself the same question with other keys: what can be obtained from what was copied."
     }
   }
 }

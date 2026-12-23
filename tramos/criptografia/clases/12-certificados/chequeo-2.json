@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una organización le da a cada equipo una credencial firmada que vale un año. El martes roban un equipo. Ese mismo día, la organización lo anota en una lista de credenciales anuladas y la publica. El miércoles, quien lo robó muestra la credencial en un puesto de control. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "El puesto la rechaza: desde el martes, la firma dejó de pasar",
+        "El puesto la rechaza: una credencial anulada deja de servir en todos lados",
+        "El puesto la acepta, salvo que haya consultado la lista nueva"
+      ],
+      "correcta": 2,
+      "explicacion": "La acepta, salvo que haya consultado la lista nueva. La credencial es la misma de antes: los mismos datos, la misma firma, una fecha que no venció. Lo que cambió está en otro lado, en una lista. El error más probable es la segunda opción: «anulada» suena a algo que le pasa a la credencial, y es algo que tiene que saber quien la controla."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una pista de patinaje, un programa verifica certificados con `-crl_check`. Una mañana los rechaza a todos con el error `unable to get certificate CRL`. ¿Qué conclusión es la más firme?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la autoridad revocó todos los certificados",
+        "Que el programa no tiene la lista que necesita mirar",
+        "Que los certificados no llegan hasta la raíz"
+      ],
+      "correcta": 1,
+      "explicacion": "Que le falta la lista. El error habla de lo que el programa no encontró, no de los certificados: pueden estar todos en regla. Uno revocado diría `certificate revoked`, y para eso hay que tener la lista. El arreglo es conseguirla. Sacar `-crl_check` haría desaparecer el error y también el control."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una autoridad publica una lista por mes. Un museo baja cada lista apenas sale y siempre la consulta. Le preocupa que, si roban una clave, el aviso le llegue semanas después. ¿Qué cambio lo ayuda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la autoridad publique más seguido y el museo busque cada lista nueva",
+        "Que el museo compruebe dos veces la firma de la lista que tiene",
+        "Que la autoridad ponga en la lista el nombre de cada equipo"
+      ],
+      "correcta": 0,
+      "explicacion": "Publicar más seguido, y buscar cada lista nueva. El museo ya mira la lista y ya la baja apenas sale: lo que tarda es el plazo entre una y otra. Comprobar otra vez la firma da lo mismo, porque la lista vieja es verdadera. Y con el nombre o con el número de serie, un robo de hoy no está en una lista de hace tres semanas."
+    }
+  ]
+}

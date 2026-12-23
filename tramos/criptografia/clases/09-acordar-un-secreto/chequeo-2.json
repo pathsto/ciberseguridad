@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un sensor de una bodega va a acordar un secreto con la central, que ya publicó su clave de ML-KEM-768. ¿Qué manda el sensor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un encapsulado, que se abre con la clave privada de la central",
+        "Su propia clave pública, para que la central haga la misma cuenta",
+        "Una huella de la clave pública, para que la central la complete"
+      ],
+      "correcta": 0,
+      "explicacion": "Un encapsulado. El sensor usa la clave pública de la central, obtiene un secreto nuevo y manda ese secreto encapsulado. La segunda opción describe Diffie-Hellman, donde las dos partes publican. Es el error más probable, porque los dos sirven para lo mismo. Una huella sirve para comparar una clave y no lleva ningún secreto."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El encapsulado de un sensor llega a la central con un bit cambiado. `decapsulate` termina sin error. Después llega el primer mensaje del sensor, intacto y con cifrado autenticado. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Abre: si no hubo error, el secreto es el mismo",
+        "Se rechaza: la central obtuvo otro secreto",
+        "Abre, con alguna letra cambiada"
+      ],
+      "correcta": 1,
+      "explicacion": "Se rechaza. Con ML-KEM, un encapsulado alterado da otro secreto y ningún aviso: es el rechazo implícito. La diferencia aparece al usarlo. La primera opción toma la falta de error como una comprobación. La última pasa con algunas formas de cifrar que no comprueban nada; el cifrado autenticado entrega el texto o un rechazo. En la tabla de la lectura, la fila de 1087 bytes sí da error, porque el tamaño está mal."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un programa llama a `decapsulate` y, si no hay error, pinta un candado verde que dice «conectado con la central». ¿Qué cambio lo arregla mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Usar ML-KEM-1024, porque sus claves y sus encapsulados son más grandes",
+        "Llamar dos veces a `decapsulate` y pintar el candado si da lo mismo",
+        "Esperar a que abra un mensaje cifrado, y no afirmar con quién se conectó"
+      ],
+      "correcta": 2,
+      "explicacion": "Esperar a que un mensaje abra muestra que las dos partes tienen el mismo secreto. Y ni siquiera eso dice quién está del otro lado: de eso trata la próxima lectura. Un tamaño más grande no cambia que un encapsulado alterado no da error. Llamar dos veces con los mismos datos da dos veces lo mismo, también si está alterado."
+    }
+  ]
+}

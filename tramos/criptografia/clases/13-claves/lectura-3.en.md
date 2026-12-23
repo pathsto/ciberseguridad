@@ -1,5 +1,5 @@
 ---
-original: 355796af495d
+original: 7bcaec8283db
 ---
 # When a key is exposed, and when an agent uses it
 
@@ -34,7 +34,7 @@ Fictional case. The cooperative wants an agent to add up the month's harvests. A
 | Where does the key end up? | In the agent, and wherever what it reads and writes gets stored | Only in the service window |
 | Who decides what gets opened? | The agent | The service window, if it has rules |
 | Is it written down? | Only if the agent writes it down | The service window can write it down |
-| How is access taken away? | By changing the key | By no longer serving it |
+| How is access taken away? | By changing every key it could obtain, not just the one it was given | By no longer serving it |
 
 The difference weighs more with an agent because it reads texts that other people wrote, and one of them may carry a hidden instruction. If it follows it, it will use everything it has at hand.
 

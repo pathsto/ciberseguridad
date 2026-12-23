@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un registro tiene estas anotaciones del precio de un mismo artículo, en orden: la 8, de 100 a 120; la 11, de 120 a 90; la 15, de 90 a 130. Hoy la tabla dice 130. ¿Qué precio tenía justo antes de la anotación 11?",
+      "opciones": [
+        "120, porque es el valor anterior que guardó la 11",
+        "90, porque es el valor que guarda la anotación 11",
+        "100, porque es el valor que había antes de los cambios"
+      ],
+      "correcta": 0,
+      "explicacion": "120. Es el «antes» de la 11, y también el «después» de la 8: las dos dicen lo mismo, y ese es el control. La segunda opción toma lo que quedó después del cambio. La tercera se va hasta el principio: 100 es lo que había antes de la 8. Para no confundirte, escribí la cadena completa: 100, 120, 90, 130."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "En el registro de la guardería, la anotación 2 dice que `app` hizo un `UPDATE` en el árbol 2 y que el riego pasó de 4 a 4. ¿Qué podés afirmar con esa fila completa, que además tiene `telefono_cambio` en verdadero?",
+      "opciones": [
+        "Que hubo un error del trigger: no tendría que anotar un cambio que no cambia el riego",
+        "Que `app` cambió el teléfono de ese árbol, sin que se sepa cuál era ni cuál es ahora",
+        "Que `app` cambió el teléfono de ese árbol, y que el anterior está en otra anotación"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el teléfono cambió, y nada más sobre los números. El registro guarda solo un sí o un no para no copiar un dato personal. El de ahora se puede ver en la tabla, con permiso; el anterior no está en ninguna anotación, solo en una copia. La primera opción mira una sola columna: el cambio existió, pero en otra. El trigger anota cada fila que toca un `UPDATE`."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El registro de una biblioteca dice que el rol `catalogo` cambió la ubicación de un libro el martes a las 9:12. ¿Qué parte de «cuándo, dónde, quién y qué» sigue más floja si querés hablar con quien lo hizo?",
+      "opciones": [
+        "Cuándo: falta saber cuánto tiempo tardó en hacerse el cambio",
+        "Qué: sin el motivo del cambio no se sabe qué se hizo con el libro",
+        "Quién: un rol es una cuenta, y puede usarla más de una persona"
+      ],
+      "correcta": 2,
+      "explicacion": "Quién. El rol dice con qué cuenta se conectó, no qué persona estaba ahí. Si `catalogo` lo usan tres, el registro no los distingue. Cuándo está bien contestado, con día y hora. El motivo sería útil, pero es otra pregunta: qué se hizo está claro, cambió la ubicación."
+    }
+  ]
+}

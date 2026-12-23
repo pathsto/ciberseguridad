@@ -1,0 +1,59 @@
+=== Lectura 2: sin SECURITY DEFINER
+UPDATE arboles SET riego = 2 WHERE id = 3;
+ERROR:  permission denied for table cambios
+CONTEXT:  SQL statement "INSERT INTO public.cambios (rol, operacion, arbol,
+            nombre_antes, nombre_despues, riego_antes, riego_despues, telefono_cambio)
+        VALUES (session_user, TG_OP, OLD.id,
+            OLD.nombre, NEW.nombre, OLD.riego, NEW.riego,
+            OLD.telefono IS DISTINCT FROM NEW.telefono)"
+PL/pgSQL function public.anotar_cambio() line 9 at SQL statement
+SELECT id, riego FROM arboles WHERE id = 3;
+ id | riego 
+----+-------
+  3 |     3
+(1 row)
+
+=== Lectura 2: con permiso para agregar
+GRANT INSERT ON cambios TO app;
+GRANT
+UPDATE arboles SET riego = 2 WHERE id = 3;
+UPDATE 1
+INSERT INTO cambios (rol, operacion, arbol, riego_antes, riego_despues, telefono_cambio)
+VALUES ('agente', 'UPDATE', 3, 2, 12, false);
+INSERT 0 1
+SELECT id, rol, operacion, arbol, riego_antes, riego_despues FROM cambios ORDER BY id;
+ id |  rol   | operacion | arbol | riego_antes | riego_despues 
+----+--------+-----------+-------+-------------+---------------
+  1 | app    | UPDATE    |     3 |           3 |             2
+  2 | agente | UPDATE    |     3 |           2 |            12
+(2 rows)
+
+=== Lectura 2: SECURITY DEFINER con current_user
+UPDATE arboles SET riego = 2 WHERE id = 3;
+UPDATE 1
+SELECT id, rol, operacion, arbol, riego_antes, riego_despues FROM cambios ORDER BY id;
+ id |  rol  | operacion | arbol | riego_antes | riego_despues 
+----+-------+-----------+-------+-------------+---------------
+  1 | duena | UPDATE    |     3 |           3 |             2
+(1 row)
+
+=== Sin REVOKE: la función usada en otra tabla
+CREATE TEMP TABLE falsa (id integer, nombre text, riego integer, telefono text);
+CREATE TABLE
+CREATE TRIGGER falso AFTER INSERT ON falsa
+FOR EACH ROW EXECUTE FUNCTION anotar_cambio();
+CREATE TRIGGER
+INSERT INTO falsa VALUES (1, 'Olmo', 90, NULL);
+INSERT 0 1
+SELECT id, rol, operacion, arbol, riego_antes, riego_despues FROM cambios ORDER BY id;
+ id | rol | operacion | arbol | riego_antes | riego_despues 
+----+-----+-----------+-------+-------------+---------------
+  1 | app | INSERT    |     1 |        NULL |            90
+(1 row)
+
+SELECT id, riego FROM arboles WHERE id = 1;
+ id | riego 
+----+-------
+  1 |     2
+(1 row)
+

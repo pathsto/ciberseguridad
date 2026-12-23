@@ -1,5 +1,5 @@
 ---
-original: e4382a67e7a7
+original: b2cf2472df0b
 ---
 # A reference solution
 
@@ -97,7 +97,7 @@ Both give the same total. Looking only at the result shows no difference.
 
 1. **Wrong.** The laptop had the data key for script 17 (D). Redoing the card doesn't change it, and no script was encrypted again (E). That key opens the box on the laptop and today's.
 2. **Correct.** Redoing the cards doesn't touch the boxes. Equal fingerprints don't say, on the other hand, that the 38 new cards open.
-3. **Wrong.** The backup has all its cards with `m3` (C). If `m3` is destroyed and one day that disk has to be restored, no script opens. It's the most tempting one, because for today's folder it's true.
+3. **Wrong.** The backup has all its cards with `m3` (C). If `m3` is destroyed and one day today's folder is lost, no script opens from that disk. Today's cards also open those boxes as long as their data key isn't changed: keeping a copy of them on the disk is a way out, and it has to be done before destroying `m3`. It's the most tempting one, because for today's folder it's true.
 4. **Wrong.** The log shows that the service window opened 17 and 21 for it (G), and its errand was 5 and 6 (F). Not having the key isn't enough if everything it asks for gets opened.
 5. **Correct.** Each script has its own data key and there was no master key on the laptop (D).
 

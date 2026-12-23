@@ -26,15 +26,15 @@
     },
     {
       "id": "rep-3",
-      "enunciado": "Caso ficticio. Un refugio de gatos hace la clave de cada ficha con el SHA-256 del número de ficha, del 1 al 900. Todas las claves tienen 256 bits y son distintas. ¿Cuántas tiene que probar quien conoce el método?",
+      "enunciado": "Caso ficticio. Una biblioteca de partituras deriva con HKDF una clave por colección, a partir de un solo secreto. El salt y los info están escritos en un programa que cualquiera puede leer. Alguien copió **el secreto**. La biblioteca lo conserva, pasa todos los info de `v1` a `v2` y vuelve a cifrar todo. ¿Qué puede abrir ahora quien tiene la copia, si consigue los archivos nuevos?",
       "tipo": "opcion",
       "opciones": [
-        "2²⁵⁶, porque ese es el tamaño de cada clave",
-        "900 por cada bit de la clave",
-        "900 como mucho"
+        "Ninguno: con otro info, las claves son otras",
+        "Solo los de una colección: cada una tiene su propia clave",
+        "Todos: con el secreto calcula también las claves de `v2`"
       ],
       "correcta": 2,
-      "explicacion": "Como mucho 900: una por cada número de ficha. El hash cambia cómo se ve la clave y no agrega ninguna posibilidad. Mirar el largo es el error más común. Para que cada archivo tenga una clave propia de verdad, hay que pedirle los bytes al azar del sistema, como hace `os.urandom` o la función que genera claves de una biblioteca."
+      "explicacion": "Todos. Las claves de `v2` son distintas de las de `v1`, pero salen del mismo secreto, y el salt y los info están a la vista: hace la misma cuenta que la biblioteca. Pasar a `v2` serviría si se hubiera filtrado una clave derivada, porque de ella no se vuelve al secreto. La segunda opción también vale para ese otro caso. Acá hacía falta otro secreto y volver a cifrar. Hoy vas a hacerte la misma pregunta con otras claves: qué se puede sacar con lo que se copió."
     }
   ]
 }

@@ -1,5 +1,5 @@
 ---
-original: 2d713f4be680
+original: 9b73f0587b6a
 ---
 # A store that survives a key change
 
@@ -65,7 +65,7 @@ The truffle grounds and the harvests are made up. **Don't use this store to keep
 | *compromise* | That the key can no longer be trusted, for example because someone could have copied it |
 | *cryptoperiod* | The period during which a key is allowed to be used |
 | *Data Encryption Key*, DEK | The data key |
-| *Key Encryption Key*, KEK | The master key |
+| *Key Encryption Key*, KEK | The master key. NIST calls it a *key-wrapping key*; what it calls a *master key* is something else: a key for deriving others |
 | *re-wrap* | To wrap again |
 | *shall* | Something mandatory in the standard |
 
@@ -264,7 +264,7 @@ Without installing: **output C**.
 
 The errand is to add up the harvest of `ladera` and `umbria`. `agente.py` doesn't use any model: it's a short program that does what a deceived agent might do. It reads a text that asks it to open another file, and it obeys.
 
-1. Open `agente.py` and read the `Ventanilla` class. A **class**, in Python, groups data and functions under one name. Look for the rule it uses to decide and what it writes down.
+1. Open `agente.py` and read the `Ventanilla` class. A **class**, in Python, groups data and functions under one name. Inside it, `self` is the service window itself: `self.registro` is its log. Look for the rule it uses to decide and what it writes down.
 2. **The prediction.** For each way: will the total be right?, which files will it read?, what will it be able to open when the errand ends? Then:
 
    ```sh
