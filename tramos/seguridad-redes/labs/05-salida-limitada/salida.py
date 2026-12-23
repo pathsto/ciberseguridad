@@ -83,8 +83,7 @@ class Lista:
         self.dns = []       # (dirección, número de línea)
         for numero, linea, motivo in lineas(ruta):
             donde = f"{self.nombre}, línea {numero}"
-            clave, _, resto = linea.partition(" ")
-            resto = resto.strip()
+            clave, resto = (linea.split(None, 1) + [""])[:2]
             if clave.lower() == "permite":
                 nombre, puerto = destino_de(resto, donde)
                 if ip_de(nombre):

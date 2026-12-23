@@ -1,5 +1,5 @@
 ---
-original: b24a42028c08
+original: b151d0f9ea00
 ---
 # Solution: the egress list for the agent’s host
 
@@ -104,7 +104,7 @@ Pasan 2 de 6
 
 The last one is the mail service’s address, and it doesn’t go through: nothing goes directly, even if the destination is allowed by name. The other way round, a `proxy CONNECT` to an address is stopped by the proxy, because the list has names.
 
-The one to the unplanned port is stopped by the proxy. The outside DNS is stopped by the router. With no egress rules on the router, the second would get there: the proxy never finds out about what it isn’t asked for.
+The one to the unplanned port is stopped by the proxy. The outside DNS is stopped by the router. If the router let everything out, the second would get there: the proxy never finds out about what it isn’t asked for.
 
 **One answer to the question that matters:**
 

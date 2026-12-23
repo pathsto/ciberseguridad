@@ -1,5 +1,5 @@
 ---
-original: db441da8a263
+original: 2356a21e6c35
 ---
 # The note for the tram workshop
 
@@ -13,7 +13,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 2. The proxy’s log says which name and which port were asked for, and not what was sent inside the tunnel.
 > 3. With the proxy’s address set in every program, the router’s rule is no longer needed.
 > 4. `indices.costos.example` is in the list even though it doesn’t appear once in the week we looked at.
-> 5. `pegar.example` and the varnish photos share an address, and with names you can allow one and not the other.
+> 5. `pegar.example` and the varnish photos share an address, and with names the proxy can accept the request to one and reject the request to the other.
 > 6. A DNS over HTTPS request to an outside server, made through the proxy, is stopped by the list of names.
 > 7. No data can leave through the workshop’s DNS server, because it’s ours and it’s on the network.
 > 8. A week without rejections doesn’t prove that the list is complete.

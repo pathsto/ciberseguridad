@@ -18,7 +18,7 @@ Cada línea lleva al lado la tarea que la necesita. Si mañana la tarea no está
 
 Un comodín como `*.barnices.example` permite todos los nombres que terminan así. Si el proveedor tiene además un foro donde escribe cualquiera, también entra. Lo mismo con el puerto: permitir `precios.barnices.example` en el 8443 no pide permitirlo en el 443. La guía del NIST pide reglas tan específicas como se pueda, a partir de lo que necesitan las aplicaciones aprobadas.
 
-Lo exacto tiene un costo: si el proveedor cambia un nombre, la tarea se corta y alguien tiene que mirar por qué. Con un registro de rechazos se encuentra rápido.
+Lo exacto tiene un costo: si el proveedor cambia un nombre, la tarea se corta y alguien tiene que mirar por qué. Con un registro de rechazos se encuentra rápido. Si los nombres cambian sin aviso y el proveedor no ofrece uno fijo, un comodín puede aceptarse: con el motivo anotado y después de averiguar quién puede crear nombres ahí debajo.
 
 ## Por qué no alcanza la dirección
 

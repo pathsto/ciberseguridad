@@ -97,7 +97,7 @@ Pasan 2 de 6
 
 El último es la dirección del correo, y no pasa: directo no va nada, aunque el destino esté permitido por nombre. Al revés, un `proxy CONNECT` a una dirección lo frena el proxy, porque la lista tiene nombres.
 
-El del puerto no previsto lo frena el proxy. El DNS de afuera lo frena el router. Sin reglas de salida en el router, el segundo llegaría: el proxy no se entera de lo que no le piden.
+El del puerto no previsto lo frena el proxy. El DNS de afuera lo frena el router. Si el router dejara salir todo, el segundo llegaría: el proxy no se entera de lo que no le piden.
 
 **Una respuesta a la pregunta que importa:**
 

@@ -15,7 +15,7 @@ Las equivocadas son la **3**, la **7** y la **9**.
 - **1** es correcta: es lo que hace descartar por defecto. No dice que lo permitido sea inofensivo.
 - **2** es correcta: el proxy reenvía sin interpretar. Habla de lo mismo que la 3, el proxy, pero de lo que ve y no de a quién obliga.
 - **4** es correcta: es la tarea del 15. Cero apariciones en siete días no prueba que sobre.
-- **5** es correcta: las dos están en `203.0.113.40`, y el proxy decide por el nombre que le piden.
+- **5** es correcta: las dos están en `203.0.113.40`, y el proxy decide por el nombre que le piden. Lo que se hable adentro del túnel aceptado no lo ve.
 - **6** es correcta: ese pedido es un `CONNECT` a un nombre que no está. Hecho directo, lo frena el router.
 - **8** es correcta: en una semana puede no tocar una tarea mensual. Tampoco muestra si hay una línea de más.
 

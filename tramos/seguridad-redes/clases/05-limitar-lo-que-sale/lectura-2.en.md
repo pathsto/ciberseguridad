@@ -1,5 +1,5 @@
 ---
-original: 67e39d7a0bf1
+original: 0491df05a281
 ---
 # Where the list comes from
 
@@ -21,7 +21,7 @@ Each line carries next to it the task that needs it. If tomorrow the task is gon
 
 A wildcard such as `*.barnices.example` allows every name that ends that way. If the supplier also has a forum where anyone writes, that gets in too. The same goes for the port: allowing `precios.barnices.example` on 8443 doesn’t call for allowing it on 443. NIST’s guide asks for rules as specific as possible, based on what the approved applications need.
 
-Being exact has a cost: if the supplier changes a name, the task breaks and someone has to look into why. With a log of rejections, it’s found quickly.
+Being exact has a cost: if the supplier changes a name, the task breaks and someone has to look into why. With a log of rejections, it’s found quickly. If the names change without notice and the supplier offers no fixed one, a wildcard can be accepted: with the reason written down, and after finding out who can create names under it.
 
 ## Why the address isn’t enough
 

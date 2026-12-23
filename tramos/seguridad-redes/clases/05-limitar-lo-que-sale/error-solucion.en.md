@@ -1,5 +1,5 @@
 ---
-original: c8981cc1f1c6
+original: 6ba9f3ca0f9e
 ---
 # Solution: the note for the tram workshop
 
@@ -18,7 +18,7 @@ The wrong ones are **3**, **7** and **9**.
 - **1** is correct: that’s what dropping by default does. It doesn’t say that what’s allowed is harmless.
 - **2** is correct: the proxy forwards without interpreting. It talks about the same thing as 3, the proxy, but about what it sees and not about whom it forces.
 - **4** is correct: it’s the task for the 15th. Zero appearances in seven days don’t prove it’s unnecessary.
-- **5** is correct: both are at `203.0.113.40`, and the proxy decides by the name it’s asked for.
+- **5** is correct: both are at `203.0.113.40`, and the proxy decides by the name it’s asked for. It doesn’t see what is said inside the tunnel it accepted.
 - **6** is correct: that request is a `CONNECT` to a name that isn’t there. Made directly, the router stops it.
 - **8** is correct: in one week a monthly task may not be due. It doesn’t show whether there’s a line too many either.
 

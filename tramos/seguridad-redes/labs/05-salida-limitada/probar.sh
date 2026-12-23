@@ -63,6 +63,8 @@ DNS 192.168.50.3:53
 LISTA
 dice 'Aviso    línea 1'
 
+lista 0 'con tabuladores en lugar de espacios' <<< "$(tr -s ' ' '\t' <<< "$buena")"
+
 echo '== parte 3: listas que no sirven'
 lista 1 'falta la tarea mensual' <<< "$(grep -v indices <<< "$buena")"
 dice 'hay 1 pedido necesario que no pasa.'
@@ -87,6 +89,9 @@ lista 1 'vacía' <<< '# nada'
 echo '== parte 3: archivos mal escritos'
 lista 2 'una dirección en lugar del nombre' <<< 'permite 198.51.100.20 443'
 dice 'va el nombre del servicio'
+lista 2 'una dirección, con tabuladores' <<< $'permite\t198.51.100.20\t443'
+dice 'va el nombre del servicio'
+lista 2 'la palabra sola' <<< 'permite'
 lista 2 'una página en lugar del nombre' <<< 'permite https://api.modelo.example/ 443'
 lista 2 'sin puerto' <<< 'permite api.modelo.example'
 dice 'La forma es NOMBRE PUERTO'

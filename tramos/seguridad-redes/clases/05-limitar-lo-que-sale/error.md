@@ -10,7 +10,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 2. El registro del proxy dice a qué nombre y a qué puerto se pidió ir, y no qué se mandó adentro del túnel.
 > 3. Con la dirección del proxy puesta en cada programa, la regla del router queda de más.
 > 4. `indices.costos.example` está en la lista aunque no aparezca ni una vez en la semana que miramos.
-> 5. `pegar.example` y las fotos de los barnices comparten dirección, y con nombres se puede permitir una y no la otra.
+> 5. `pegar.example` y las fotos de los barnices comparten dirección, y con nombres el proxy puede aceptar el pedido a una y rechazar el pedido a la otra.
 > 6. Un pedido de DNS por HTTPS a un servidor de afuera, hecho por el proxy, lo frena la lista de nombres.
 > 7. Por el servidor de DNS del taller no puede salir un dato, porque es nuestro y está en la red.
 > 8. Una semana sin rechazos no prueba que la lista esté completa.

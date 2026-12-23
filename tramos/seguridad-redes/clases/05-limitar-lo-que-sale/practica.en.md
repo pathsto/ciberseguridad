@@ -1,5 +1,5 @@
 ---
-original: 0cee6d6e9bc6
+original: 2555c9102103
 ---
 # The egress list for the agent’s host
 
@@ -103,7 +103,7 @@ Someone proposes not using names: “let’s write down Monday’s addresses and
 
    `SE CORTA` (gets cut off) is something in your list that would stop working. `SE CUELA` (slips through) is something outside it that would go through.
 4. Write in three sentences why filtering by address fails here, with an example of each case.
-5. Among what’s allowed there are two addresses the router can use without that problem. Which ones and why?
+5. Among what’s allowed there are two addresses the router can use without that problem. They’re at the end of `tareas.txt`. Which are they, and why do they work?
 
 **To pick up again:** save the three sentences.
 
@@ -123,14 +123,14 @@ Someone proposes not using names: “let’s write down Monday’s addresses and
    python3 salida.py aplicar trabajo/lista.txt trabajo/pedidos.txt
    ```
 
-4. Among the requests, find one to a port that wasn’t planned and one to an outside DNS server. Who stops each one? What would happen with the second if the router had no egress rule at all?
+4. Among the requests, find one to a port that wasn’t planned and one to an outside DNS server. Who stops each one? What would happen with the second if the router only filtered what starts outside and let everything out?
 5. **The answer that matters.** With your list in place, could the workshop’s data leave through an allowed destination? Write between six and ten sentences:
    - a concrete path, with the destination and which data would leave;
    - what the proxy would see and what it wouldn’t;
    - two limits that aren’t the list, and which part of the path each one cuts;
    - something that would still be possible even with those two.
 
-   Check it yourself: did you name a destination in **your** list? Does each limit change what the host or the account can do, or does it only ask the agent to behave? Would someone reading it know what to configure?
+   Check it yourself: did you name a destination in **your** list? Does each limit change what the host or the account can do, or does it only ask the agent to behave? Did you say which data leaves and what the proxy doesn’t see? Is what you listed as still possible still open with both limits in place?
 
 **To pick up again:** save the round and your answer.
 
@@ -176,7 +176,7 @@ One difference from your list: in this configuration, ports and names are separa
 
 On paper and with **no help**. Don’t run anything until the end. Fictional case.
 
-A bell foundry has an `agente` host like the workshop’s, with the same router and a proxy. The agent reads messages, consults a model, writes down orders at `pedidos.campanas.example` and saves photos at `campanas.nube.example`. `nube.example` is a file service where anyone can open a space, and each space has its name: `SOMETHING.nube.example`. If the foundry’s DNS server doesn’t know a name, it asks outside for it. This is today’s list. The comments say “consult the model,” “write down orders” and “save photos at campanas.nube.example”:
+A bell foundry has an `agente` host like the workshop’s, with the same router and a proxy. These are all of the agent’s tasks: read the messages that arrive at `pedidos.campanas.example` and write down the orders there, consult a model at `api.modelo.example`, and save photos at `campanas.nube.example`. `nube.example` is a file service where anyone can open a space, and each space has its name: `SOMETHING.nube.example`. If the foundry’s DNS server doesn’t know a name, it asks outside for it. This is today’s list. The comments say “consult the model,” “write down orders” and “save photos at campanas.nube.example”:
 
 ```text
 dns 192.168.50.3
@@ -204,7 +204,7 @@ This is the report going around:
 2. “At 02:31 someone from outside was already controlling the host.”
 3. “What was uploaded at 02:40 was the plans for the bells.”
 4. “If, instead of names, `203.0.113.80` were allowed, the address of `campanas.nube.example`, the 02:40 request would have been stopped.”
-5. “The rejections at 02:31 and 02:32 didn’t cut off every way out: at 02:38 the agent reached the order book.”
+5. “The rejections at 02:31 and 02:32 didn’t cut off every way out: at 02:38 the `agente` host reached `pedidos.campanas.example`.”
 6. “With `campanas.nube.example` instead of the wildcard, data can no longer leave that host for a stranger.”
 
 Hand in:

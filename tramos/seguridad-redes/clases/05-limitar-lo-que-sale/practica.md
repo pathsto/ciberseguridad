@@ -100,7 +100,7 @@ Alguien propone no usar nombres: «anotemos las direcciones del lunes y listo».
 
    `SE CORTA` es algo de tu lista que dejaría de andar. `SE CUELA` es algo ajeno que pasaría.
 4. Escribí en tres frases por qué filtrar por dirección falla acá, con un ejemplo de cada caso.
-5. En la tabla de lo permitido hay dos direcciones que el router sí puede usar sin ese problema. ¿Cuáles y por qué?
+5. Entre lo permitido hay dos direcciones que el router sí puede usar sin ese problema. Están al final de `tareas.txt`. ¿Cuáles son y por qué sirven?
 
 **Para retomar:** guardá las tres frases.
 
@@ -120,14 +120,14 @@ Alguien propone no usar nombres: «anotemos las direcciones del lunes y listo».
    python3 salida.py aplicar trabajo/lista.txt trabajo/pedidos.txt
    ```
 
-4. Buscá, entre los pedidos, uno a un puerto no previsto y uno a un servidor de DNS de afuera. ¿Quién frena cada uno? ¿Qué pasaría con el segundo si en el router no hubiera ninguna regla de salida?
+4. Buscá, entre los pedidos, uno a un puerto no previsto y uno a un servidor de DNS de afuera. ¿Quién frena cada uno? ¿Qué pasaría con el segundo si el router solo filtrara lo que empieza afuera y dejara salir todo?
 5. **La respuesta que importa.** Con tu lista puesta, ¿podría salir un dato del taller por un destino permitido? Escribí entre seis y diez oraciones:
    - un camino concreto, con el destino y qué dato saldría;
    - qué vería el proxy y qué no;
    - dos límites que no son la lista, y qué parte del camino corta cada uno;
    - algo que siga siendo posible aun con esos dos.
 
-   Revisala vos: ¿nombraste un destino de **tu** lista?, ¿cada límite cambia lo que el equipo o la cuenta pueden hacer, o solo pide que el agente se porte bien?, ¿alguien que la lea sabría qué configurar?
+   Revisala vos: ¿nombraste un destino de **tu** lista?, ¿cada límite cambia lo que el equipo o la cuenta pueden hacer, o solo pide que el agente se porte bien?, ¿dijiste qué dato sale y qué no ve el proxy?, ¿lo que dejaste como todavía posible sigue abierto con los dos límites puestos?
 
 **Para retomar:** guardá la ronda y tu respuesta.
 
@@ -173,7 +173,7 @@ Una diferencia con tu lista: en esta configuración los puertos y los nombres va
 
 En papel y **sin ayuda**. No corras nada hasta el final. Caso ficticio.
 
-Una fundición de campanas tiene un equipo `agente` como el del taller, con el mismo router y un proxy. El agente lee mensajes, consulta un modelo, anota pedidos en `pedidos.campanas.example` y guarda fotos en `campanas.nube.example`. `nube.example` es un servicio de archivos donde cualquiera puede abrir un espacio, y cada espacio tiene su nombre: `ALGO.nube.example`. El servidor de DNS de la fundición, si no sabe un nombre, lo pregunta afuera. Esta es la lista de hoy:
+Una fundición de campanas tiene un equipo `agente` como el del taller, con el mismo router y un proxy. Estas son todas las tareas del agente: leer los mensajes que llegan a `pedidos.campanas.example` y anotar ahí los pedidos, consultar un modelo en `api.modelo.example` y guardar fotos en `campanas.nube.example`. `nube.example` es un servicio de archivos donde cualquiera puede abrir un espacio, y cada espacio tiene su nombre: `ALGO.nube.example`. El servidor de DNS de la fundición, si no sabe un nombre, lo pregunta afuera. Esta es la lista de hoy:
 
 ```text
 dns 192.168.50.3
@@ -201,7 +201,7 @@ Este es el informe que circula:
 2. «A las 02:31 alguien de afuera ya manejaba el equipo.»
 3. «Lo que subió a las 02:40 fueron los planos de las campanas.»
 4. «Si en lugar de nombres se permitiera `203.0.113.80`, la dirección de `campanas.nube.example`, el pedido de las 02:40 se habría frenado.»
-5. «Los rechazos de las 02:31 y las 02:32 no cortaron toda la salida: a las 02:38 el agente llegó al libro de pedidos.»
+5. «Los rechazos de las 02:31 y las 02:32 no cortaron toda la salida: a las 02:38 el equipo `agente` llegó a `pedidos.campanas.example`.»
 6. «Con `campanas.nube.example` en lugar del comodín, de ese equipo ya no puede salir un dato a un desconocido.»
 
 Entregá:
