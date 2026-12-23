@@ -11,7 +11,7 @@ El caso es ficticio. No uses datos de personas reales. Esto no es asesoramiento 
 Leé solo estas partes:
 
 - **[Reglamento (UE) 2024/1689](https://www.boe.es/buscar/doc.php?id=DOUE-L-2024-81079)**, en español: el artículo 14, apartado 4. Buscá en la página «puedan ser vigilados de manera efectiva»: es el comienzo del artículo.
-- **[The flaws of policies requiring human oversight of government algorithms](https://arxiv.org/abs/2109.05067)**, de Ben Green, en inglés: el §4.1, con sus tres partes. Abrí «View PDF»: está en las páginas 7 a 9 según el número impreso.
+- **[The flaws of policies requiring human oversight of government algorithms](https://arxiv.org/abs/2109.05067)**, de Ben Green, en inglés: el §4.1, con sus tres partes. Abrí «View PDF»: está en las páginas 7 y 8 según el número impreso. Terminá donde empieza el 4.2.
 - **[Moral Crumple Zones](https://estsjournal.org/index.php/ests/article/view/260)**, de Madeleine Clare Elish, en inglés: «Discussion», páginas 50 a 52, hasta «Robots on the Road». Habla de accidentes reales con muertes.
 
 | En los textos | Qué quiere decir |
@@ -108,7 +108,7 @@ Antes de leer, elegí las tres que te parecen más peligrosas y anotá por qué.
 > Las otras nueve estaban bien. En las 228 que no están en la lista no hubo ningún error grave.
 
 1. Para cada una de las tres, ¿qué le faltó a Rocío?
-2. Completá con «sí» o «no»: ¿**podría** haber notado el error y frenarlo si solo cambiaba una cosa? Todo lo demás de esa fila queda igual, también el tiempo que estuvo abierta, salvo en la primera columna.
+2. Completá con «sí» o «no»: ¿**podría** haber notado el error y frenarlo si solo cambiaba una cosa? Todo lo demás de esa fila queda igual, también el tiempo que estuvo abierta, salvo en la primera columna. Poné «sí» solo si con ese cambio se cumplen las tres condiciones en esa fila: la pantalla muestra el dato, estuvo abierta cuatro minutos o más y puede decir que no.
 
 | N.º | Solo le daban cuatro minutos | Solo le mostraban el dato | Solo podía rechazar |
 |---|---|---|---|

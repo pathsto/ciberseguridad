@@ -1,5 +1,5 @@
 ---
-original: e70743f5d75f
+original: 54f41170266f
 ---
 # Three destinations for each action
 
@@ -34,17 +34,5 @@ That is why it is not for actions where a single error is serious. And you have 
 ## Minutes are a budget
 
 Every review spends minutes, and waiting has a cost too: while a stolen account waits for permission to be blocked, it stays open. Requiring permission for everything seems the most careful choice, and it can leave the reviewer just as they were at the start, with no time for anything.
-
-**A case to complete.** Fictional case. A library uses an agent. Celeste has 60 minutes a day to review it and each review takes 3. This is her plan:
-
-| Action | Per day | Destination | Minutes |
-|---|---|---|---|
-| Change a book’s shelf in the catalog | 80 | Sample of 8 | 24 |
-| Send a letter about a debt | 10 | Waits for permission | 30 |
-| Withdraw a book: the recycler takes it that afternoon | 4 | Waits for permission | ___ |
-
-Complete the last cell and add up. Does it fit? If it does not, what would you change, and why that and not something else? Answer before going on.
-
-*To compare:* 4 × 3 = 12, and the total is 66: it does not fit. Shrinking the sample from 8 to 6 brings it down to 18 minutes and leaves exactly 60, with no margin. It is shrunk there because a misplaced book can be corrected; a recycled one cannot. Doing each review in less than 3 minutes is not valid: it would no longer be the same review.
 
 > **Source:** the three destinations, the sample calculation and the cases are our own. That oversight measures have to be proportionate to the risk and the context is stated in Article 14(3) of [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689), EUR-Lex.

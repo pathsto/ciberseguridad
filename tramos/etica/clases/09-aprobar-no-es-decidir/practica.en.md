@@ -1,5 +1,5 @@
 ---
-original: bfad756de976
+original: c871c653f3ab
 ---
 # The shift with 240 approvals
 
@@ -14,7 +14,7 @@ The case is fictional. Do not use data from real people. This is not legal advic
 Read only these parts:
 
 - **[Regulation (EU) 2024/1689](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689)**, in English: Article 14(4). Search the page for “effectively overseen by natural persons”: it is the beginning of the article.
-- **[The flaws of policies requiring human oversight of government algorithms](https://arxiv.org/abs/2109.05067)**, by Ben Green, in English: §4.1, with its three parts. Open “View PDF”: it is on pages 7 to 9 by the printed number.
+- **[The flaws of policies requiring human oversight of government algorithms](https://arxiv.org/abs/2109.05067)**, by Ben Green, in English: §4.1, with its three parts. Open “View PDF”: it is on pages 7 and 8 by the printed number. Stop where 4.2 begins.
 - **[Moral Crumple Zones](https://estsjournal.org/index.php/ests/article/view/260)**, by Madeleine Clare Elish, in English: “Discussion”, pages 50 to 52, up to “Robots on the Road”. It talks about real accidents with deaths.
 
 | In the texts | What it means |
@@ -111,7 +111,7 @@ Before reading on, choose the three that seem most dangerous to you and write do
 > The other nine were fine. Among the 228 that are not on the list there was no serious error.
 
 1. For each of the three, what did Rocío lack?
-2. Fill in with “yes” or “no”: **could** she have noticed the error and stopped it if only one thing changed? Everything else in that row stays the same, including how long it was open, except in the first column.
+2. Fill in with “yes” or “no”: **could** she have noticed the error and stopped it if only one thing changed? Everything else in that row stays the same, including how long it was open, except in the first column. Write “yes” only if, with that change, all three conditions are met in that row: the screen shows the fact, it was open for four minutes or more and she can say no.
 
 | No. | She was only given four minutes | She was only shown the fact | She was only able to reject |
 |---|---|---|---|

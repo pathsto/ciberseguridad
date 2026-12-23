@@ -21,15 +21,10 @@
     },
     {
       "id": "c2-3",
-      "tipo": "opcion",
-      "enunciado": "Caso ficticio. Irene tiene dos horas para revisar 30 propuestas de un agente. Bien hecha, cada revisión lleva cinco minutos: no entra. Diez de las 30 se corrigen sin daño si salen mal. ¿Qué arreglo entra en el tiempo y mantiene el freno donde hace falta?",
-      "opciones": [
-        "Dedicarle a cada una de las 30 cuatro minutos en vez de cinco",
-        "Que se hagan solas las que Irene no llegue a contestar",
-        "Mirar dos de esas diez por sorteo, y las otras 20 antes"
-      ],
-      "correcta": 2,
-      "explicacion": "Mirar dos de esas diez por sorteo, y las otras 20 antes. Son 22 revisiones de cinco minutos: 110, y hay 120. Con cuatro minutos la cuenta también cierra, pero ya no es la revisión que hacía falta. Si lo que no se contesta se hace solo, las que Irene no llega a mirar pasan sin freno, y pueden ser las más graves."
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una biblioteca usa un agente. Celeste tiene 60 minutos por día para revisarlo y cada revisión bien hecha lleva 3. Su plan: de los 80 libros que el agente cambia de estante en el catálogo, mira una muestra de 8. Las 10 cartas por deudas esperan su permiso. Las 4 bajas de libros también esperan: el reciclador se los lleva esa misma tarde. ¿Entra en los 60 minutos? Si no entra, ¿qué cambiarías, y por qué eso y no otra cosa?",
+      "respuesta_modelo": "No entra: 8 + 10 + 4 = 22 revisiones, y 22 × 3 = 66 minutos. Bajaría la muestra de 8 a 6: quedan 20 revisiones, 60 minutos justos, sin margen. Achico ahí porque un libro mal ubicado en el catálogo se corrige; uno reciclado, no.",
+      "explicacion": "No entra. La muestra lleva 24 minutos, las cartas 30 y las bajas 12: son 66. Achicar la muestra de 8 a 6 la baja a 18 minutos y deja 60 justos, sin margen. Se achica ahí porque un libro mal ubicado se corrige; uno reciclado, no. Otro cambio también vale si la cuenta cierra y dice qué riesgo acepta. El error más probable es hacer cada revisión en menos de 3 minutos: ya no sería la misma revisión."
     }
   ]
 }

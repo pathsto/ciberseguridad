@@ -32,16 +32,4 @@ Por eso no va en acciones donde un solo error es grave. Y hay que decidir antes 
 
 Cada revisión gasta minutos, y esperar también tiene un costo: mientras una cuenta robada espera el permiso para bloquearla, sigue abierta. Ponerle permiso a todo parece lo más prudente, y puede dejar a quien revisa igual que al principio, sin tiempo para nada.
 
-**Un caso para completar.** Caso ficticio. Una biblioteca usa un agente. Celeste tiene 60 minutos por día para revisarlo y cada revisión lleva 3. Este es su plan:
-
-| Acción | Por día | Destino | Minutos |
-|---|---|---|---|
-| Cambiar un libro de estante en el catálogo | 80 | Muestra de 8 | 24 |
-| Mandar una carta por una deuda | 10 | Espera un permiso | 30 |
-| Dar de baja un libro: el reciclador se lo lleva esa tarde | 4 | Espera un permiso | ___ |
-
-Completá la última celda y sumá. ¿Entra? Si no entra, ¿qué cambiarías y por qué eso y no otra cosa? Contestá antes de seguir.
-
-*Para cotejar:* 4 × 3 = 12, y el total es 66: no entra. Achicar la muestra de 8 a 6 baja a 18 minutos y deja 60 justos, sin margen. Se achica ahí porque un libro mal ubicado se corrige; uno reciclado, no. Hacer cada revisión en menos de 3 minutos no vale: ya no sería la misma revisión.
-
 > **Fuente:** los tres destinos, la cuenta de la muestra y los casos son propios. Que las medidas de supervisión tienen que ser proporcionales al riesgo y al contexto lo dice el artículo 14, apartado 3, del [Reglamento (UE) 2024/1689](https://www.boe.es/buscar/doc.php?id=DOUE-L-2024-81079), BOE.

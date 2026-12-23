@@ -1,5 +1,5 @@
 {
-  "original": "c36eefe074e3",
+  "original": "a4c92932d7d1",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. An agent helps in a ceramics factory. All three actions have a button to undo them. Which one had better wait for permission?",
@@ -16,13 +16,9 @@
       "explicacion": "In 1 out of every 10 draws (4 out of 40). You tell the owner what was looked at and what was not: four fine, 36 not looked at. The most likely mistake is to say “everything is fine”. A clean sample is a sign of how the agent is working, not a review of every price."
     },
     "c2-3": {
-      "enunciado": "Fictional case. Irene has two hours to review 30 proposals from an agent. Done properly, each review takes five minutes: it does not fit. Ten of the 30 can be corrected without harm if they turn out wrong. Which fix fits in the time and keeps the brake where it is needed?",
-      "opciones": [
-        "Spending four minutes instead of five on each one of the 30",
-        "Automatically doing the ones Irene does not get to answer",
-        "Looking at two of those ten by a draw, and at the other 20 beforehand"
-      ],
-      "explicacion": "Looking at two of those ten by a draw, and at the other 20 beforehand. That is 22 reviews of five minutes: 110, and there are 120. With four minutes the numbers also work out, but it is no longer the review that was needed. If whatever goes unanswered is done automatically, the ones Irene does not get to go through with no brake, and they may be the most serious ones."
+      "enunciado": "Fictional case. A library uses an agent. Celeste has 60 minutes a day to review it and each review done properly takes 3. Her plan: of the 80 books whose shelf the agent changes in the catalog, she looks at a sample of 8. The 10 letters about debts wait for her permission. The 4 book withdrawals wait too: the recycler takes them that same afternoon. Does it fit in the 60 minutes? If it does not, what would you change, and why that and not something else?",
+      "respuesta_modelo": "It does not fit: 8 + 10 + 4 = 22 reviews, and 22 × 3 = 66 minutes. I would bring the sample down from 8 to 6: that leaves 20 reviews, exactly 60 minutes, with no margin. I shrink it there because a book misplaced in the catalog can be corrected; a recycled one cannot.",
+      "explicacion": "It does not fit. The sample takes 24 minutes, the letters 30 and the withdrawals 12: that is 66. Shrinking the sample from 8 to 6 brings it down to 18 minutes and leaves exactly 60, with no margin. It is shrunk there because a misplaced book can be corrected; a recycled one cannot. Another change is also valid if the numbers work out and it says which risk it accepts. The most likely mistake is to do each review in less than 3 minutes: it would no longer be the same review."
     }
   }
 }

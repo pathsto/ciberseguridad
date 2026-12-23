@@ -10,7 +10,7 @@ En esta clase, un **agente** es un programa que decide pasos y propone o hace ca
 | **Tiempo** | Tiene lo que lleva mirar ese dato y decidir |
 | **Poder** | Puede decir que no, y entonces la acción no se hace |
 
-Si falta una, llamamos **firma** a esa aprobación (en inglés, *rubber stamp*): el nombre de la persona queda en el registro, pero el error pasaba igual.
+Si falta una, llamamos **firma** a esa aprobación (en inglés, *rubber stamp*): el nombre de la persona queda en el registro, pero esa aprobación no muestra que pudiera notar el error y frenarlo.
 
 Dos cuidados:
 

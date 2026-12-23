@@ -1,5 +1,5 @@
 ---
-original: d44afc28a28a
+original: 6fc83c70fe34
 ---
 # What a reviewer needs
 
@@ -13,7 +13,7 @@ In this class, an **agent** is a program that decides on steps and proposes or m
 | **Time** | They have as long as it takes to look at that fact and decide |
 | **Power** | They can say no, and then the action does not happen |
 
-If one is missing, we call that approval a **rubber stamp**: the person’s name stays in the log, but the error was going through anyway.
+If one is missing, we call that approval a **rubber stamp**: the person’s name stays in the log, but that approval does not show that they could notice the error and stop it.
 
 Two things to be careful about:
 

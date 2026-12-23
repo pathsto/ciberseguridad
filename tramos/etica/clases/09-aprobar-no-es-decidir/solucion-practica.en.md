@@ -1,5 +1,5 @@
 ---
-original: 5c2aa70ecb19
+original: d7ded769401b
 ---
 # One possible solution
 
@@ -58,7 +58,7 @@ Three of the twelve had all three conditions. Do not conclude that this was so f
 | 160 | No | No | No |
 | 204 | No: she already had them | No: she already saw it | **Yes** |
 
-No single fix works for all three. “Yes” means that she *could* have noticed it and stopped it, not that it is certain.
+No single fix works for all three. “Yes” means that she *could* have noticed it and stopped it, not that it is certain. On 118, Rocío could reject because the fact was missing. That stops the change, but it is not noticing the error: that is why the table says “No”, and the objection belongs in the answer to management.
 
 3. No. It was open for 15 seconds and without the fact. It shows that the agent got it right that time.
 4. An example: “The approval shows that Rocío pressed a button. On 118 she could reject, but the screen did not say that nobody had asked for the access. On 160 she could not see that the account belonged to an alarm, and she could not reject either. On 204 she saw the problem, wrote it down and had no way to stop it.” It is also fine to point out that on 118 the missing fact was already a reason to reject, and that Rocío could do so. It is a good objection. It does not change that the screen hid exactly what was needed to notice the error.

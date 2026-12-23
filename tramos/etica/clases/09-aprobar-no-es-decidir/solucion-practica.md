@@ -55,7 +55,7 @@ Tres de las doce tuvieron las tres condiciones. No concluyas que fue así en una
 | 160 | No | No | No |
 | 204 | No: ya los tuvo | No: ya lo vio | **Sí** |
 
-Ningún arreglo solo sirve para las tres. «Sí» quiere decir que *podría* haberlo notado y frenado, no que es seguro.
+Ningún arreglo solo sirve para las tres. «Sí» quiere decir que *podría* haberlo notado y frenado, no que es seguro. En la 118, Rocío podía rechazar porque faltaba el dato. Eso frena el cambio, pero no es notar el error: por eso la tabla dice «No», y la objeción va en la respuesta a la gerencia.
 
 3. No. Estuvo abierta 15 segundos y sin el dato. Muestra que el agente acertó esa vez.
 4. Un ejemplo: «La firma muestra que Rocío tocó un botón. En la 118 podía rechazar, pero la pantalla no decía que nadie había pedido el acceso. En la 160 no veía que la cuenta era de una alarma, y tampoco podía rechazar. En la 204 vio el problema, lo escribió y no tenía cómo frenarlo». También está bien señalar que en la 118 la falta del dato ya era un motivo para rechazar, y que Rocío podía hacerlo. Es una buena objeción. No cambia que la pantalla escondía justo lo que hacía falta para notar el error.
