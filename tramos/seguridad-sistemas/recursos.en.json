@@ -1,5 +1,5 @@
 {
-  "original": "325ae50a20cb",
+  "original": "beb8d4046016",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -187,7 +187,7 @@
     },
     "systemd-exec-man": {
       "titulo": "systemd.exec(5)",
-      "por_que": "Classes 6 and 10. Read: DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter and “Credentials”. It is the reference for each restriction and tells read-only from inaccessible. Link only."
+      "por_que": "Classes 6, 7 and 10. Read: AppArmorProfile, DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter and “Credentials”. It is the reference for each restriction and tells read-only from inaccessible. Link only."
     },
     "debian-systemd-es": {
       "titulo": "The Debian Administrator's Handbook, §9.1.1, “El sistema de inicio systemd” (Debian 11 edition, in Spanish)",
@@ -211,7 +211,7 @@
     },
     "capabilities-man": {
       "titulo": "capabilities(7)",
-      "por_que": "Classes 5 and 6. Read: the description and CAP_NET_BIND_SERVICE. Shows the parts root’s power is divided into. Class 5 only uses the beginning: a program can be lent one of those parts, without setuid. Link only."
+      "por_que": "Classes 5, 6 and 7. Read: the description, CAP_NET_BIND_SERVICE, CAP_DAC_OVERRIDE and CAP_DAC_READ_SEARCH. Shows the parts root’s power is divided into. Class 5 only uses the beginning: a program can be lent one of those parts, without setuid. Link only."
     },
     "debian-apparmor-es": {
       "titulo": "The Debian Administrator’s Handbook, §14.4, “Introduction to AppArmor” (Debian 11 edition, in Spanish)",
@@ -224,6 +224,18 @@
     "apparmor-man": {
       "titulo": "apparmor.d(5)",
       "por_que": "Class 7. Partly read: the profile format and the file rules. Useful for writing the profile by hand. Link only."
+    },
+    "apparmor-general-man": {
+      "titulo": "apparmor(7)",
+      "por_que": "Class 7. Read in full. It explains the two modes, how to read a log line, what deny does and which processes a profile reaches. Link only."
+    },
+    "apparmor-parser-man": {
+      "titulo": "apparmor_parser(8)",
+      "por_que": "Class 7. Read: loading, replacing and removing a profile. Link only."
+    },
+    "linux-apparmor": {
+      "titulo": "AppArmor, in the Linux administration guide",
+      "por_que": "Class 7. Read in full: it is a short page. It says that a profile restricts beyond ordinary Linux permissions, called DAC. Link only."
     },
     "windows-accesscheck": {
       "titulo": "How AccessCheck Works",

@@ -1,0 +1,32 @@
+{
+  "original": "d6ce37bcf831",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A profile in complain for the program that puts together a greenhouse’s catalogue. The log shows `ALLOWED`, `operation=\"open\"`, `name=\"/home/ema/contactos.csv\"`. The catalogue comes out complete. What do you do with that line?",
+      "opciones": [
+        "I add the rule: if the program opened it, it needs it",
+        "I find out why it opens it and, if the catalogue does not use it, I don’t add the rule and I test in enforce that it still comes out",
+        "Nothing: `ALLOWED` means the profile already permits it"
+      ],
+      "explicacion": "You have to find out whether the task uses it. The log says what the program did, not what it needs. The third option gets the word wrong: in complain, `ALLOWED` marks exactly what the profile does not permit and went through anyway. And the test in enforce is needed, because a program may stop when something fails."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. You ran a program once in complain. The log shows ten lines, all of them reads. The program also writes a file that your profile does not name. Which conclusion holds up?",
+      "opciones": [
+        "Writing needs no rule: otherwise there would be a line",
+        "The program never got to write",
+        "The message may be missing: I add what applies and run another round"
+      ],
+      "explicacion": "It may be missing. The kernel writes up to ten messages in a row and discards the rest, so exactly ten is a sign to be suspicious. Writing always needs its rule. To know whether it got to write you look at the file, not at the log. With fewer unpermitted reads, the next round has room for the message that was missing."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A profile in complain has the rule `deny /srv/club/cuotas/** r,`. The program tries to read a file in that folder. What happens?",
+      "opciones": [
+        "It does not read it, and no line is left",
+        "It reads it, and an `ALLOWED` line is left",
+        "It does not read it, and a `DENIED` line is left"
+      ],
+      "explicacion": "It does not read it and no line is left. `deny` stops in both modes and, without `audit` in front, gives no notice. The second option is what happens with what nobody named. It is worth remembering when something fails in complain and the log is empty."
+    }
+  }
+}
