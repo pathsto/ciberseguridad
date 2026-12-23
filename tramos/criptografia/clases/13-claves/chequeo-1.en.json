@@ -1,0 +1,32 @@
+{
+  "original": "48401c67ce99",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A rehearsal studio keeps its recordings encrypted on a server. Each one has its own data key, wrapped with a master key. Where is the best place for the master key?",
+      "opciones": [
+        "In the same folder, in a file with a name that doesn't draw attention",
+        "Written in the program that opens the recordings, so it travels with it",
+        "On another machine, reached only by the program that opens the recordings"
+      ],
+      "explicacion": "On another machine. That way, whoever copies the folder takes recordings and wrapped keys, and nothing to open them with. In the same folder, a single copy takes everything: hiding the name doesn't help against someone who already has every file to try. In the program, the key stays in every copy of the code, including the old versions. Another machine isn't a guarantee either: if someone controls the program that has permission, they can use it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An astronomy club uses the same two levels. A member needs to open **one** file, and only that one, on her own. What is she given, besides the box?",
+      "opciones": [
+        "The data key for that file",
+        "The master key, because without it the card doesn't open",
+        "The card for that file, which already carries the key"
+      ],
+      "explicacion": "The data key for that file: it opens that box and no other. The master key would work for that file too, and also for all of them. The card alone isn't enough, because the key it carries is wrapped. The price of giving out the data key is that she'll have it forever: if one day she no longer has permission, that file needs another one."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. During a move, the only machine that had the master key for an archive of letters is lost. The 2,000 boxes and their cards are intact, and there's no data key anywhere else. What can be read?",
+      "opciones": [
+        "Everything: each card carries the key to its box",
+        "Nothing",
+        "Only the letters whose cards say which master key was used"
+      ],
+      "explicacion": "Nothing. The cards carry the wrapped keys, and opening those takes the master key. The identifier says which one it was; it doesn't replace it. It's the other side of encryption: what someone who steals the folder can't read, its owner can't read without the key either. That's why the master key needs a copy, as closely guarded as the original and in another place."
+    }
+  }
+}

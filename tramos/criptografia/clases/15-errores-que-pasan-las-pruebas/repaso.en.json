@@ -1,0 +1,32 @@
+{
+  "original": "f6d2f13a0fca",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. An agent that runs a theater's lights receives a signed order. The message also brings the public key to check it with. The program uses that key and the signature passes. What is known?",
+      "opciones": [
+        "That the order was given by someone who works at that theater",
+        "That it was signed by whoever has the private key of that pair",
+        "That the order is new and hasn't been carried out before"
+      ],
+      "explicacion": "That it was signed by whoever has the private key that pairs with the one that came in the message. And anyone could have chosen that one. As in class 11, to know who it was you have to check with a key you already had, kept separately. It doesn't say it's new either: a repeated order carries the same signature, and it passes. It's today's first example of a check that comes out right and doesn't answer what was needed."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a library's accounts table, two people who don't know each other have exactly the same value stored in the password column. What does that tell you?",
+      "opciones": [
+        "That both chose the same one, and that a salt per account is missing",
+        "That the function that was used gives random results",
+        "That one of the two copied the other's record without anyone noticing"
+      ],
+      "explicacion": "That both chose the same password and it was stored without a different salt for each one. With a salt, as in class 7, two equal passwords leave different records. If the function gave random results, no sign-in could be checked. Someone having copied a record is possible, but it means assuming something nobody saw. Today you'll look at what comes out of a program to find out what it did inside."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A winery stores each month's inventory with AES-GCM, always with the same key and with no associated data. Someone without the key put March's file in the place of April's. What happens when it's opened?",
+      "opciones": [
+        "It's rejected, because someone moved the file",
+        "It opens and shows a text that can't be understood",
+        "It opens fine, and shows March's inventory"
+      ],
+      "explicacion": "It opens fine and shows March. Nobody changed a byte, and the key is the same: the file is authentic. AES-GCM doesn't know which month was wanted, because nobody told it. As in class 5, for it to be rejected the month has to be passed as associated data, taken from what you want to open. A text that can't be understood never appears with AES-GCM: it hands over the text or a rejection."
+    }
+  }
+}

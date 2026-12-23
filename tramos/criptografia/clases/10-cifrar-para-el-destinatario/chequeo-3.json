@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Volvé al archivo de cuentos orales. Las copias están enteras en el servidor. Las dos copias de la clave privada se quemaron con la oficina. Las grabadoras estaban de viaje y guardan los originales 30 días. ¿Qué se recupera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Todo: el servidor no estaba en la oficina y tiene cada noche",
+        "Lo de los últimos 30 días, desde las grabadoras",
+        "Todo, después de crear un par de claves nuevo para el servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo que sigue sin cifrar en las grabadoras. Las copias del servidor están enteras y no hay con qué abrirlas. El error más probable es el primero: tener la copia no es poder leerla. Un par nuevo no abre lo que se cifró para el viejo. El único cambio que lo habría evitado es guardar la segunda copia de la clave en otro edificio: no faltaban copias, faltaba distancia."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una farmacia de pueblo respalda con HPKE. El lunes alguien copia su clave privada y puede bajar las copias. El martes la farmacia lo descubre, crea un par nuevo y cambia la clave pública en la máquina que respalda. ¿Qué copias ya no puede abrir esa persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las que se hagan desde el martes, con la clave nueva",
+        "Todas, porque la clave que copió fue reemplazada",
+        "Las anteriores al lunes, porque se hicieron antes del robo"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo las que se hagan con la clave nueva. Las anteriores se cifraron para la clave que esa persona tiene, y no importa que sean de antes del robo: una clave no sabe de fechas. El error más probable es el segundo. Reemplazar una clave cambia lo que viene; las copias viejas hay que darlas por leídas."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un club náutico respalda todas las noches con HPKE. ¿Qué prueba muestra mejor que podría recuperar sus datos si se le rompe la computadora de la oficina?",
+      "tipo": "opcion",
+      "opciones": [
+        "El programa de respaldo terminó sin errores los últimos 90 días",
+        "El archivo con la segunda copia de la clave existe y mide 96 bytes",
+        "En otra computadora, la segunda copia de la clave abrió un respaldo igual al original"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera, porque es hacer la recuperación. Que el respaldo termine sin errores dice que se cifró, y eso anda igual aunque nadie tenga la clave privada. Que el archivo mida 96 bytes, los 64 y los 32 de las dos partes, no dice que sean las que corresponden. El error más probable es el primero: es lo que se mira todos los días."
+    }
+  ]
+}

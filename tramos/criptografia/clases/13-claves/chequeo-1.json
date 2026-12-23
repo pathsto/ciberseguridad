@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una sala de ensayo guarda sus grabaciones cifradas en un servidor. Cada una tiene su clave de datos, envuelta con una maestra. ¿Dónde conviene que esté la maestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la misma carpeta, en un archivo con un nombre que no llame la atención",
+        "Escrita en el programa que abre las grabaciones, así viaja con él",
+        "En otro equipo, al que solo llega el programa que abre las grabaciones"
+      ],
+      "correcta": 2,
+      "explicacion": "En otro equipo. Así, quien copia la carpeta se lleva grabaciones y claves envueltas, y nada con qué abrirlas. En la misma carpeta, una sola copia se lleva todo: esconder el nombre no ayuda a quien ya tiene todos los archivos para probar. En el programa, la clave queda en cada copia del código, también en las versiones viejas. Otro equipo tampoco es una garantía: si alguien controla el programa que tiene permiso, puede usarla."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un club de astronomía usa los mismos dos niveles. Una socia necesita abrir **un** archivo, y solo ese, por su cuenta. ¿Qué se le da, además de la caja?",
+      "tipo": "opcion",
+      "opciones": [
+        "La clave de datos de ese archivo",
+        "La maestra, porque sin ella la ficha no se abre",
+        "La ficha de ese archivo, que ya trae la clave"
+      ],
+      "correcta": 0,
+      "explicacion": "La clave de datos de ese archivo: abre esa caja y ninguna otra. La maestra también serviría para ese archivo, y además para todos. La ficha sola no alcanza, porque la clave que trae está envuelta. El precio de dar la clave de datos es que esa persona la va a tener para siempre: si un día deja de tener permiso, ese archivo necesita otra."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una mudanza se pierde el único equipo que tenía la maestra de un archivo de cartas. Están intactas las 2.000 cajas y sus fichas, y no hay ninguna clave de datos en otro lado. ¿Qué se puede leer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Todo: cada ficha trae la clave de su caja",
+        "Nada",
+        "Solo las cartas cuyas fichas dicen qué maestra se usó"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. Las fichas traen las claves envueltas, y para abrirlas hace falta la maestra. El identificador dice cuál era, no la reemplaza. Es la otra cara del cifrado: lo que no puede leer quien roba la carpeta tampoco lo puede leer su dueño sin la clave. Por eso la maestra necesita una copia, tan cuidada como el original y en otro lugar."
+    }
+  ]
+}

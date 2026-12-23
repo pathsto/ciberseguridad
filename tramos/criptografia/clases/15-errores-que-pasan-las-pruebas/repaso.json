@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. A un agente que maneja las luces de un teatro le llega una orden firmada. El mensaje trae también la clave pública para comprobarla. El programa usa esa clave y la firma pasa. ¿Qué se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la orden la dio alguien que trabaja en ese teatro",
+        "Que la firmó quien tiene la clave privada de ese par",
+        "Que la orden es nueva y no se cumplió antes"
+      ],
+      "correcta": 1,
+      "explicacion": "Que la firmó quien tiene la clave privada que hace par con la que vino en el mensaje. Y esa pudo elegirla cualquiera. Como en la clase 11, para saber quién fue hay que comprobar con una clave que ya tenías, guardada aparte. Tampoco dice que sea nueva: una orden repetida lleva la misma firma, y pasa. Es el primer ejemplo de hoy de un control que da bien y no contesta lo que hacía falta."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la tabla de cuentas de una biblioteca, dos personas que no se conocen tienen guardado exactamente el mismo valor en la columna de la contraseña. ¿Qué te dice eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las dos eligieron la misma, y que falta un salt por cuenta",
+        "Que la función que se usó da resultados al azar",
+        "Que una de las dos copió el registro de la otra sin que nadie lo notara"
+      ],
+      "correcta": 0,
+      "explicacion": "Que las dos eligieron la misma contraseña y se guardó sin un salt distinto para cada una. Con salt, como en la clase 7, dos contraseñas iguales dejan registros distintos. Si la función diera resultados al azar, no se podría comprobar ningún ingreso. Que alguien haya copiado un registro es posible, pero hace falta suponer algo que nadie vio. Hoy vas a mirar lo que sale de un programa para descubrir qué hizo adentro."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una bodega guarda con AES-GCM el inventario de cada mes, siempre con la misma clave y sin datos asociados. Alguien sin la clave puso el archivo de marzo en el lugar del de abril. ¿Qué pasa al abrirlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se rechaza, porque alguien movió el archivo",
+        "Abre y muestra un texto que no se entiende",
+        "Abre bien, y muestra el inventario de marzo"
+      ],
+      "correcta": 2,
+      "explicacion": "Abre bien y muestra marzo. Nadie cambió un byte, y la clave es la misma: el archivo es auténtico. AES-GCM no sabe qué mes se buscaba, porque nadie se lo dijo. Como en la clase 5, para que se rechace hay que pasar el mes como dato asociado, tomado de lo que se quiere abrir. Un texto que no se entiende no aparece nunca con AES-GCM: entrega el texto o un rechazo."
+    }
+  ]
+}
