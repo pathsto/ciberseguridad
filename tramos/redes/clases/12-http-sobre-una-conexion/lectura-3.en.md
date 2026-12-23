@@ -1,5 +1,5 @@
 ---
-original: 9fdc98a3ba9d
+original: a9dccb202b35
 ---
 # Was it the name, the connection or the server?
 
@@ -75,4 +75,4 @@ Before the check, write for each one which moment was reached, what you rule out
 - A 200 says how the request went, not that the whole response arrived.
 - First the name, then the connection, then the response. If a 4xx or a 5xx arrived, the network worked between you and whoever answered, which may be an intermediary.
 
-> **Source:** what the first digit tells you and what 400, 404, 500, 502 and 504 say, from §§15, 15.5 and 15.6 of [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html); intermediaries and `Via`, from its §§3.7 and 7.6.3. That a host refuses a connection to a closed port, from §3.5.2 of [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html). The exit codes and `time_connect`, from the [curl man page](https://curl.se/docs/manpage.html). That 502 is also used when the intermediary can’t manage to connect, from the [nginx 1.26.3 source code](https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http_upstream.c). All of that is only linked. The two responses are real output from the lab, placed side by side and without the body; the case and the tables are our own.
+> **Source:** what the first digit tells you and what 400, 404, 500, 502 and 504 say, from §§15, 15.5 and 15.6 of [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html); intermediaries and `Via`, from its §§3.7 and 7.6.3. That a host refuses a connection to a closed port, from §3.5.2 of [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html). The exit codes and `time_connect`, from the [curl man page](https://curl.se/docs/manpage.html). The text `Resolving timed out` was obtained in the lab with a maximum time of one millisecond, which runs out before DNS answers, not with a DNS server that was down. That 502 is also used when the intermediary can’t manage to connect, from the [nginx 1.26.3 source code](https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http_upstream.c). All of that is only linked. The two responses are real output from the lab, placed side by side and without the body; the case and the tables are our own.

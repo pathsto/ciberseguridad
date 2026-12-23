@@ -26,7 +26,7 @@ Llave de paso: 7800\n
 
 El tamaño está en **hexadecimal**, que cuenta de a dieciséis: después del 9 siguen `a` (10), `b` (11), `c` (12), `d` (13), `e` (14) y `f` (15). Con dos cifras, la primera vale dieciséis veces más: `14` es 1 × 16 + 4 = 20.
 
-| Tamaño escrito | Bytes | Trozo |
+| Tamaño escrito | Bytes | Chunk |
 | --- | --- | --- |
 | `c` | 12 | `Caño: 4200` y su fin de línea `\n`, de un byte |
 | `a` | 10 | `Codo: 950` y su fin de línea |
