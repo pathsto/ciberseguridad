@@ -1,5 +1,5 @@
 {
-  "original": "6df1f5230668",
+  "original": "1850d0dfc72d",
   "recursos": {
     "ss-inventario": {
       "titulo": "ss(8)",
@@ -144,6 +144,22 @@
     "dns-privacidad-rfc": {
       "titulo": "RFC 9076: DNS Privacy Considerations",
       "por_que": "Class 9. Read: §§4.2 and 6.1.4. Explains what a query reveals about who makes it and what the DNS server still sees even if it travels encrypted. Link only."
+    },
+    "mdn-dns-prefetch": {
+      "titulo": "Using dns-prefetch",
+      "por_que": "Class 9. Read: the introduction. Shows that a browser can ask for a name before anyone clicks the link. There is no Spanish version. Link only."
+    },
+    "chromium-nombres-al-azar": {
+      "titulo": "Chromium: intranet_redirect_detector.cc",
+      "por_que": "Class 9. Read: the description of the request and the loop that builds the names. Shows that the browser asks for three random names, 7 to 15 letters long, to find out whether the network redirects the ones that do not exist. Link only."
+    },
+    "cymru-huellas-dns": {
+      "titulo": "Malware Hash Registry: DNS API",
+      "por_que": "Class 9. Read in full. Shows a service that receives a file’s hash inside the queried name and answers 127.0.0.2 or NXDOMAIN. Link only: no practice queries it."
+    },
+    "mitre-dga": {
+      "titulo": "MITRE ATT&CK T1568.002: Domain Generation Algorithms",
+      "por_que": "Class 9. Read: the description and the detection. Explains why a malicious program asks for many generated names and that it pays to match the NXDOMAINs with the program asking. Link only."
     },
     "cifrado-efectos-rfc": {
       "titulo": "RFC 8404: Effects of Pervasive Encryption on Operators",

@@ -1,0 +1,95 @@
+{
+  "original": "06f35ad4fd05",
+  "titulo": "What name queries (DNS) do and do not prove",
+  "objetivos": [
+    "Match a DNS query with the DHCP leases and the flows to say which host asked, which address it received and whether it tried to connect afterwards.",
+    "Convert each log’s times to UTC before deciding whose an address was.",
+    "Write a timeline in which each step cites the record that supports it.",
+    "Explain a connection with no previous query with more than one cause, and name the piece of data that would separate them.",
+    "Propose an ordinary cause and a worrying one for a burst of names that don’t exist and for a series of long names."
+  ],
+  "saber_antes": [
+    "Explain what the resolver, the cache and the TTL do when a name is looked up, and what `NXDOMAIN` means, as in class 11 of Data networks.",
+    "Explain that DHCP lends an address for a period of time, as in class 10 of Data networks.",
+    "Recognize an address, a port and the two directions of a connection, as in classes 7 and 8 of Data networks.",
+    "You don’t need to have done another class in this stage. What you need about flows, sensors and UTC time is explained here."
+  ],
+  "entender": [
+    "Why a DNS query says what was asked, and not who it was or whether there was a connection afterwards.",
+    "Why the same IP address can lead to two different hosts depending on the time.",
+    "Why what’s missing from a query log doesn’t prove that nobody asked."
+  ],
+  "construir": {
+    "que": "A timeline that explains a warning with a record cited at each step, seven queries matched with their leases and their flows, and a table that compares causes for two odd series.",
+    "comprobar": "`check.sh` reviews the matches, the times in UTC and that no record is missing. Then look at whom you would have accused without converting the times to UTC or by looking at who has the address today: it has to be another host."
+  },
+  "bibliografia": {
+    "nist-dns-81r3": {
+      "para_que": "In English, §§2.1.3, 4.2.1, 4.2.2 and 4.2.4. Why the queries and the DHCP history are kept, which ports encrypted DNS uses and which patterns go with data taken out over DNS. §2.1.3 is the reading for part 1 of the practice."
+    },
+    "zeek-dns": {
+      "para_que": "In English. How to read a query log field by field, with a real example."
+    },
+    "dns-privacidad-rfc": {
+      "para_que": "In English, §§4.2 and 6.1.4. What the name someone queries says about them and what the server still sees even if the query travels encrypted."
+    },
+    "dhcp-seguridad-rfc": {
+      "para_que": "In English, §7. Why a lease doesn’t prove a host’s identity."
+    },
+    "connect-rfc": {
+      "para_que": "In English, §7.2. How a server tells apart several names that share its address."
+    },
+    "mdn-dns-prefetch": {
+      "para_que": "In English. Why a browser can ask for a name without connecting."
+    },
+    "chromium-nombres-al-azar": {
+      "para_que": "In English, source code. An ordinary cause of names that don’t exist: three random ones, on startup or when the computer’s address changes."
+    },
+    "cymru-huellas-dns": {
+      "para_que": "In English. An ordinary cause of long names: looking up a file’s hash. Shows what it answers when it knows it and when it doesn’t."
+    },
+    "mitre-dga": {
+      "para_que": "In English. The worrying cause of a burst of names that don’t exist, with known cases and how to detect it."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A tablet about to be wiped (10 min)",
+      "texto": "Fictional case. At a soda siphon works, a warning arrives at 16:00: the name `premio-sifones.example` was used in deceptive emails. The manager searches the log of name queries (DNS) and finds that at 8:20 there was a question for it from the address `10.7.1.34`. They check which host has that address and say: “It’s the sales tablet. It went to the site. I’m wiping it.” Which part is proven and which part is assumed? What would you look at before touching the tablet? Answer without looking anything up and explain why. Also write down what piece of data would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (5 min)"
+    },
+    "lectura": {
+      "titulo": "A question isn’t a visit"
+    },
+    "chequeo-1": {
+      "titulo": "From the question to the connection (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The address changes hands"
+    },
+    "chequeo-2": {
+      "titulo": "Whose it was and where it was going (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What’s missing and what’s left over"
+    },
+    "chequeo-3": {
+      "titulo": "When the log isn’t enough (5 min)"
+    },
+    "practica": {
+      "titulo": "One warning, three logs and a wrongly accused host"
+    },
+    "error": {
+      "titulo": "The soda siphon works report (20 min)",
+      "pista": "For each statement ask yourself which record shows it and what you’d have to see if it were false."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your report, corrected (20 min)"
+    }
+  }
+}

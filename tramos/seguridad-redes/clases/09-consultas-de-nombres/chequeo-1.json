@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una biblioteca, el servidor de nombres (DNS) anota lo que le preguntan. A las 15:10 dice que una computadora pidió la dirección de `rifas.example` y la recibió. ¿Qué queda probado con ese renglón solo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien escribió ese nombre en el navegador",
+        "Que desde esa computadora se abrió el sitio de rifas",
+        "Que desde esa computadora se preguntó por ese nombre"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo que se preguntó. Abrir el sitio es otro paso, que deja su rastro en otro registro: hay que buscar paquetes hacia la dirección recibida. Y no hace falta que nadie escriba nada: un navegador puede preguntar por los enlaces de una página antes de que los toquen, y cualquier otro programa también pregunta. El error más común es saltar de la pregunta a la visita, porque casi siempre van juntas."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. `10.9.1.33` pregunta por `tarimas.example` a las 16:00:05 UTC y recibe `192.0.2.140`. Los flujos hacia esa dirección son tres. ¿Cuál sirve para decir que ese equipo intentó conectarse después de preguntar?",
+      "tipo": "opcion",
+      "opciones": [
+        "16:00:06, de `10.9.1.33:40112` a `192.0.2.140:443`",
+        "16:00:07, de `10.9.1.35:51822` a `192.0.2.140:443`",
+        "15:42:30, de `10.9.1.33:40090` a `192.0.2.140:443`"
+      ],
+      "correcta": 0,
+      "explicacion": "El de las 16:00:06 cumple las tres condiciones: mismo equipo, posterior a la consulta y hacia la dirección recibida. El de `10.9.1.35` es de otro equipo, aunque sea casi a la misma hora. El de las 15:42 es anterior: esa conexión no salió de esta pregunta. Las tres condiciones se revisan siempre juntas, porque lo habitual es que falle una sola."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un equipo pregunta por `sorteo.example`, recibe una dirección y en los flujos no aparece nada hacia ella. Escribí una frase que se sostenga y nombrá un dato que podría cambiarla.",
+      "respuesta_modelo": "«Ese equipo preguntó por `sorteo.example` y recibió una dirección; el sensor no vio después una conexión suya hacia ella». La cambiaría saber que el sensor no miraba todo el tráfico de ese equipo, que perdió paquetes en ese rato o que el equipo también sale por otra red.",
+      "explicacion": "La frase se queda en lo que muestran los registros y dice quién miraba. «No entró al sitio» ya es más de lo que se sabe: el sensor ve lo que pasa por su lugar. Si tu frase dice qué se vio y desde dónde, está bien aunque use otras palabras."
+    }
+  ]
+}

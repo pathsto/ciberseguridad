@@ -78,7 +78,8 @@
     {
       "numero": 9,
       "titulo": "Qué prueban y qué no las consultas de nombres (DNS)",
-      "practica": "Se aprende a usar una consulta de DNS sin hacerle decir de más: preguntar por un nombre no prueba que hubo una conexión. Leer en inglés el §2.1.3 de la guía SP 800-81r3 del NIST. Con un registro de consultas, los préstamos de DHCP y los flujos de un día inventado, averiguar qué equipo preguntó, qué dirección recibió y si después se conectó. Cuidar la hora: esa dirección IP pudo ser de otro equipo a la mañana. Revisar una ráfaga de nombres que no existen y una serie de nombres largos, y proponer para cada una una causa común y una preocupante. Se comprueba con una línea de tiempo que cita el registro de cada paso y con un script que revisa los cruces. Anotar qué no se ve si la respuesta estaba en caché o si el equipo usó DNS cifrado con otro servidor. Depende de la clase 8."
+      "practica": "Se aprende a usar una consulta de DNS sin hacerle decir de más: preguntar por un nombre no prueba que hubo una conexión. Leer en inglés el §2.1.3 de la guía SP 800-81r3 del NIST. Con un registro de consultas, los préstamos de DHCP y los flujos de un día inventado, averiguar qué equipo preguntó, qué dirección recibió y si después se conectó. Cuidar la hora: esa dirección IP pudo ser de otro equipo a la mañana. Revisar una ráfaga de nombres que no existen y una serie de nombres largos, y proponer para cada una una causa común y una preocupante. Se comprueba con una línea de tiempo que cita el registro de cada paso y con un script que revisa los cruces. Anotar qué no se ve si la respuesta estaba en caché o si el equipo usó DNS cifrado con otro servidor. Depende de la clase 8.",
+      "carpeta": "09-consultas-de-nombres"
     },
     {
       "numero": 10,

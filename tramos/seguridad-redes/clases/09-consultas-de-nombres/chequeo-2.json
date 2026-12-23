@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un registro de consultas, en UTC, muestra a `10.5.0.18` a las 18:40:00. Los préstamos de esa dirección están en hora local, `-03:00`: `caja` la tuvo de 10:00 a 15:30, y `portero` de 15:50 a 21:00. ¿Qué equipo preguntó?",
+      "tipo": "opcion",
+      "opciones": [
+        "`portero`: las 18:40 caen entre las 15:50 y las 21:00",
+        "Ninguno de los dos: a esa hora nadie la tenía prestada",
+        "`caja`: las 18:40 UTC son las 15:40 en hora local"
+      ],
+      "correcta": 1,
+      "explicacion": "La conversión da las 15:40 locales, y a esa hora no hay préstamo: el de `caja` terminó a las 15:30 y el de `portero` empezó a las 15:50. La primera opción compara horas de zonas distintas. La tercera convierte bien y no mira si cae adentro. Un hueco es un dato: alguien pudo usar esa dirección escrita a mano, seguir con ella después de vencida, o faltar un renglón en los préstamos."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. `estafa.example` y `recetas.example` tienen la misma dirección, `198.51.100.70`. El equipo `cocina` preguntó solo por `recetas.example`, y un segundo después tiene un flujo hacia esa dirección, con vuelta. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entró a `estafa.example`: la dirección del flujo es la de ese sitio",
+        "No se sabe nada: una dirección compartida no permite decir nada",
+        "Se conectó a `198.51.100.70`, y encaja con su consulta por `recetas.example`"
+      ],
+      "correcta": 2,
+      "explicacion": "La conexión con la dirección está probada, y la consulta de un segundo antes la hace compatible con `recetas.example`. La primera opción elige el nombre que preocupa sin nada que lo acerque a ese equipo: es lo que pasa al buscar en los flujos la dirección de un aviso. La segunda se va al otro extremo y tira dos datos buenos. Cuál de los dos nombres pidió se confirma con otro registro, por ejemplo el del propio equipo."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Los préstamos de una red dicen que `10.5.0.60` fue de `deposito` todo el día. Un informe concluye: «Rita, que trabaja en el depósito, consultó este nombre». ¿Qué paso tiene un registro atrás y cuál no?",
+      "respuesta_modelo": "Que la dirección era de `deposito` tiene el préstamo, y que se consultó el nombre tiene el registro de consultas. Que lo hizo Rita no tiene nada: el préstamo identifica una placa de red, no a quien usaba el equipo ni al programa que preguntó. Para eso haría falta, por ejemplo, el registro de inicios de sesión de ese equipo.",
+      "explicacion": "La cadena llega hasta el equipo y ahí se corta. También suma preguntar si alguien más usa esa computadora o si un programa pregunta solo. Poner un nombre propio donde había una dirección es el salto que más daño hace, porque recae sobre una persona."
+    }
+  ]
+}
