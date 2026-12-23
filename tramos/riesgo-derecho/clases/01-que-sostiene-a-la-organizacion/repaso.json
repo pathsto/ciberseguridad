@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Para entrar a la agenda de un taller hace falta la contraseña y, además, un código. El código puede salir del teléfono del taller o de una hoja impresa que está en un cajón. Hoy se rompió el teléfono. La contraseña la saben. ¿Qué pasa?",
+      "opciones": [
+        "No pueden entrar: falta una de las dos cosas",
+        "Pueden entrar con la contraseña y la hoja",
+        "Pueden entrar solo con la contraseña"
+      ],
+      "correcta": 1,
+      "explicacion": "Pueden entrar con la contraseña y la hoja. Como en la clase 1 de Introducción a la seguridad, conviene separar «y» de «o»: hacen falta la contraseña **y** un código, y el código sale del teléfono **o** de la hoja. La primera opción trata al teléfono como la única vía. La tercera se olvida de que el código sigue siendo obligatorio."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un estudio de arquitectura usa un agente que resume los mensajes de una casilla. Puede leer la casilla y mandar correos. ¿Qué anotás en su fila del inventario?",
+      "opciones": [
+        "Que resume mensajes, que es para lo que se lo usa",
+        "Que puede leer la casilla, que es de donde saca los datos",
+        "Que resume, y que puede leer la casilla y mandar correos"
+      ],
+      "correcta": 2,
+      "explicacion": "Las tres cosas: para qué se usa y todo lo que puede hacer. En la clase 1 de Introducción a la seguridad la conexión de un asistente se registra como un activo, con lo que puede leer y las acciones que puede ejecutar. Las dos primeras opciones dicen algo cierto, pero esconden que puede mandar correos, un permiso que para resumir no hace falta."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Cuatro cuentas de una peluquería se recuperan con un enlace que llega al correo: agenda, tienda, redes y facturación. La agenda también se recupera con un código impreso. Hoy se perdió el acceso al correo y las otras cuatro contraseñas no se recuerdan. ¿Cuántas de esas cuatro cuentas no se pueden recuperar?",
+      "opciones": [
+        "Las cuatro",
+        "Tres",
+        "Ninguna"
+      ],
+      "correcta": 1,
+      "explicacion": "Tres: tienda, redes y facturación. La agenda tiene otra vía, el código impreso. Es la cuenta de la clase 3 de Introducción a la seguridad: seguir qué se pierde en cascada y no contar lo que todavía tiene un camino. «Las cuatro» sigue la flecha del correo y no mira si hay otra. «Ninguna» supone que las demás también tienen un código, y el caso no lo dice."
+    }
+  ]
+}
