@@ -180,7 +180,7 @@ Entran 1, 2, 4, 8, 9, 10, 11 y 12, que ocupan 91. Lo fijo y el 12 suman 49; con 
 
 El 1 y el 2 juntos son lo que más cuesta: el total está bien y el modelo no tenía con qué calcularlo. Acertar no prueba que tuviera el dato, y otra vez podría salir otro número.
 
-- **Otra lista:** `[1, 2, 7]`. Entran 1, 2, 7, 8, 9, 10, 11 y 12, que ocupan 95: justo el tope. El 4 ya no hace falta, porque el 12 cambió el monto. También sirve `[1, 2, 6]`: entran 1, 2, 5, 6, 9, 10, 11 y 12, que ocupan 93.
+- **Otra lista:** `[1, 2, 4, 7]`. Entran 1, 2, 4, 7, 9, 10, 11 y 12, que ocupan 95: justo el tope. El monto del 4 quedó viejo, pero «De 8» sigue haciendo falta para encargar. También sirve `[1, 2, 6]`: entran 1, 2, 5, 6, 9, 10, 11 y 12, que ocupan 93, y el pedido 5 dice de cuántas velocidades es. Con `[1, 2, 7]` entran 1, 2, 7, 8, 9, 10, 11 y 12, que también ocupan 95: alcanza para el total, pero no le llega qué cadena encargar.
 - **Una pregunta para el control:** ¿están en el contexto los precios de todos los repuestos por encargar? Habría avisado que falta 14.000. No podría avisar si el modelo suma mal.
 - **No se puede saber** de dónde sacó el modelo los 23.000, ni qué contestaría con los mismos mensajes otra vez.
 

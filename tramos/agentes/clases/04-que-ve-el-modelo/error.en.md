@@ -1,5 +1,5 @@
 ---
-original: 8a94c1c621cd
+original: afd5dd763331
 ---
 # The notes on the function that builds the context
 
@@ -10,13 +10,13 @@ For each statement, decide whether it is correct. For each one you mark as wrong
 > **Maintenance notes**
 >
 > 1. With `ultimo` and a cap of 145, the first message the model receives is a result without its request.
-> 2. If the four checks give `bien`, the day the person wants reaches the model.
+> 2. With any list of pinned messages, if the four checks give `bien`, the day the person wants reaches the model.
 > 3. The class summary names a machine, and the machine check gives `FALTA`.
 > 4. If you put a result in `FIJOS`, such as 6, its request, 5, goes in too, even though it isn't on the list: `con_fijos` chooses whole groups and not single messages.
 > 5. With `ultimo`, raising the cap from 145 to 149 adds no message, and raising it to 150 adds one.
 > 6. When the pinned messages don't fit in the cap, `con_fijos` removes the oldest ones until what is left fits.
 > 7. With the four checks at `bien`, `ultimo` can ask for the task for another machine.
-> 8. A message left out of one call is lost: it can no longer be sent in the next one, even if there is room.
+> 8. A message left out of one call is lost: it can no longer be sent in the next one.
 > 9. With the same pinned messages, if you raise the cap, `con_fijos` doesn't leave out any message that went in before.
 
 Whoever receives the function will follow the notes to the letter: whatever you don't correct, they will do.

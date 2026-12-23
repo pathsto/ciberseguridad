@@ -130,7 +130,7 @@ Abrí `contexto.py`. Lo que puede ser nuevo:
    python3 -c "import json, contexto; print(contexto.agrupar(json.load(open('conversacion.json', encoding='utf-8'))['mensajes']))"
    ```
 4. Escribí en `FIJOS` los números que elegiste, por ejemplo `FIJOS = [3, 9]`. Esos dos son de muestra: no sirven.
-5. **Paso 2.** En `con_fijos`, agregá a `elegidos` cada grupo que tenga algún número de `fijos`, y el último grupo de la conversación. Ninguno dos veces. Corré `python3 correr.py fijos`. ¿Entra algo que no elegiste?
+5. **Paso 2.** En `con_fijos`, agregá a `elegidos` cada grupo que tenga algún número de `fijos`, y el último grupo de la conversación. Ninguno dos veces. Corré `python3 correr.py fijos`. ¿Entra algo que no elegiste? El último grupo es lo que acaba de llegar: sin él, el modelo no sabría qué le piden ahora. También ocupa: si lo fijo entra justo, puede que con él se pase.
 6. **Paso 3.** Si `contar(tomar(mensajes, elegidos))` pasa el tope, cortá con `raise ValueError("lo fijo no entra en el tope")`. Probalo con un tope más chico, el segundo número:
 
    ```sh
@@ -155,7 +155,7 @@ Si te trabás, escribí primero en castellano qué tiene que pasar con un grupo,
    Para cada diferencia, anotá qué habías mirado y qué había que mirar.
 2. **Dos listas ajenas.** Cambiá `FIJOS` por `[2, 4]`, corré y completá la tabla para ese contexto. Hacé lo mismo con `[1, 2, 4, 8]`. ¿Qué dicen los cuatro controles en cada caso? ¿Qué día le llega al modelo con la segunda? Después volvé a poner los tuyos.
 3. **Los dos fake models.** Con tu versión, ¿qué equipo pide cada uno? Si no es el mismo, ¿cambió el contexto?
-4. **Una palabra más en el resumen.** En `conversacion.json`, adentro de `resumen`, cambiá «la impresora de Administración» por «la impresora E-7 de Administración». Predecí los cuatro controles y corré `python3 correr.py resumen`. ¿Quedó bien el contexto?
+4. **Una palabra más en el resumen.** En `conversacion.json`, adentro de `resumen`, cambiá «la impresora de Administración» por «la impresora E-7 de Administración». Predecí los cuatro controles y corré `python3 correr.py resumen`. ¿Quedó bien el contexto? Después deshacé el cambio.
 5. **El verificador.** Prueba tus funciones con otra conversación. Desde tu carpeta `contexto`, con la ruta del repositorio que descomprimiste:
 
    ```sh

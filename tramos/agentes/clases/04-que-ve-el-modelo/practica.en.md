@@ -1,5 +1,5 @@
 ---
-original: ddc9a414266d
+original: 522886f74a82
 ---
 # Twenty messages and a cap
 
@@ -135,7 +135,7 @@ The names mean: `mensajes`, messages; `tope`, cap; `resumen`, summary; `hasta`, 
    python3 -c "import json, contexto; print(contexto.agrupar(json.load(open('conversacion.json', encoding='utf-8'))['mensajes']))"
    ```
 4. In `FIJOS`, write the numbers you chose, for example `FIJOS = [3, 9]`. Those two are a sample: they're no good.
-5. **Step 2** (`Paso 2`). In `con_fijos` (with pinned messages), add to `elegidos` each group that has any number in `fijos`, and the last group of the conversation. None of them twice. Run `python3 correr.py fijos`. Does anything go in that you didn't choose?
+5. **Step 2** (`Paso 2`). In `con_fijos` (with pinned messages), add to `elegidos` each group that has any number in `fijos`, and the last group of the conversation. None of them twice. Run `python3 correr.py fijos`. Does anything go in that you didn't choose? The last group is what has just arrived: without it, the model wouldn't know what it's being asked now. It takes up room too: if what is pinned only just fits, it may go over with it.
 6. **Step 3** (`Paso 3`). If `contar(tomar(mensajes, elegidos))` goes over the cap, stop with `raise ValueError("lo fijo no entra en el tope")`, which says that what is pinned doesn't fit in the cap. Try it with a smaller cap, the second number:
 
    ```sh
@@ -160,7 +160,7 @@ If you get stuck, first write in plain words what has to happen with a group, lo
    For each difference, write down what you had looked at and what you should have looked at.
 2. **Two lists that aren't yours.** Change `FIJOS` to `[2, 4]`, run it and fill in the table for that context. Do the same with `[1, 2, 4, 8]`. What do the four checks say in each case? Which day reaches the model with the second one? (`jueves` is Thursday and `viernes`, Friday.) Then put yours back.
 3. **The two fake models.** With your version, which machine does each one ask for? If it isn't the same, did the context change?
-4. **One more word in the summary.** In `conversacion.json`, inside `resumen`, change «la impresora de Administración» to «la impresora E-7 de Administración». Predict the four checks and run `python3 correr.py resumen`. Is the context all right now?
+4. **One more word in the summary.** In `conversacion.json`, inside `resumen`, change «la impresora de Administración» to «la impresora E-7 de Administración». Predict the four checks and run `python3 correr.py resumen`. Is the context all right now? Then undo the change.
 5. **The checker.** It tests your functions with another conversation. From your `contexto` folder, with the path to the repository you unzipped:
 
    ```sh

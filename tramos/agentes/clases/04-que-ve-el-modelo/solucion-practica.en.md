@@ -1,5 +1,5 @@
 ---
-original: d2757fb0a8e8
+original: 8da06b2fd94e
 ---
 # A reference solution
 
@@ -187,7 +187,7 @@ Messages 1, 2, 4, 8, 9, 10, 11 and 12 go in, and they take up 91. The pinned one
 
 Points 1 and 2 together are the hardest part: the total is right and the model had nothing to work it out with. Getting it right doesn't prove that it had the fact, and another time a different number could come out.
 
-- **Another list:** `[1, 2, 7]`. Messages 1, 2, 7, 8, 9, 10, 11 and 12 go in, and they take up 95: exactly the cap. Message 4 is no longer needed, because 12 changed the amount. `[1, 2, 6]` works too: 1, 2, 5, 6, 9, 10, 11 and 12 go in, and they take up 93.
+- **Another list:** `[1, 2, 4, 7]`. Messages 1, 2, 4, 7, 9, 10, 11 and 12 go in, and they take up 95: exactly the cap. The amount in 4 is out of date, but the 8 speeds are still needed to place the order. `[1, 2, 6]` works too: 1, 2, 5, 6, 9, 10, 11 and 12 go in, they take up 93, and request 5 says how many speeds it is. With `[1, 2, 7]`, messages 1, 2, 7, 8, 9, 10, 11 and 12 go in, which also take up 95: that's enough for the total, but which chain to order doesn't reach the model.
 - **A question for the check:** are the prices of all the parts to be ordered in the context? It would have warned that 14,000 was missing. It couldn't warn if the model adds up wrongly.
 - **You can't know** where the model got the 23,000 from, or what it would answer with the same messages another time.
 
