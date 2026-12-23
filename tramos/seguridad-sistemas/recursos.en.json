@@ -1,9 +1,9 @@
 {
-  "original": "beb8d4046016",
+  "original": "37f7ead6bb55",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
-      "por_que": "Classes 1, 2, 5, 6, 7, 9, 11 and 15. Read: §§3.1 to 3.3, 6.2, 6.3.1 (R38 to R44), 6.3.2, 6.4.3, 6.5, 6.6, 7.2.1 and 7.2.3. It is the guide that covers almost the whole stage: it gives each recommendation with its reason and how demanding it is. Some auditd details are from versions older than the one in Debian 13."
+      "por_que": "Classes 1, 2, 5, 6, 7, 9, 11 and 15. Read: §§3.1 to 3.3, 6.2, 6.3.1 (R38 to R44), 6.3.2, 6.4.3, 6.5, 6.6, the beginning of 7, 7.2.1 and 7.2.3. It is the guide that covers almost the whole stage: it gives each recommendation with its reason and how demanding it is. Some auditd details are from versions older than the one in Debian 13."
     },
     "debian-cuentas-es": {
       "titulo": "The Debian Administrator’s Handbook, §8.4, “User and Group Databases” (Debian 11 edition, in Spanish)",
@@ -15,7 +15,7 @@
     },
     "usermod-man": {
       "titulo": "usermod(8)",
-      "por_que": "Class 1. Read: the -L and -e options. Says what has to be added to -L to close the whole account and not only the password. Link only."
+      "por_que": "Classes 1 and 2. Read: the -L and -e options. Says what has to be added to -L to close the whole account and not only the password. Link only."
     },
     "shadow-man": {
       "titulo": "shadow(5)",
