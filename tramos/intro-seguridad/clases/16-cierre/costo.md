@@ -1,10 +1,10 @@
-**Ayuda permitida:** Sin ayuda. Clases y apuntes cerrados hasta terminar los doce casos.
+**Ayuda permitida:** Sin ayuda. Clases y apuntes cerrados hasta terminar los diez casos.
 
 # Lo que más te costó
 
-## Doce casos sin rótulo (40 min)
+## Diez casos sin rótulo (34 min)
 
-Antes de cerrar el proyecto, vas a buscar qué parte del tramo no quedó firme. Los casos mezclan las clases 1 a 15. No dicen cuál toca: elegirla es parte del trabajo.
+Antes de cerrar el proyecto, vas a buscar qué parte del tramo no quedó firme. Los casos mezclan clases de todo el tramo. No dicen cuál toca: elegirla es parte del trabajo.
 
 **1. De memoria (4 min).** Anotá las dos cosas que más te costaron en el tramo. Si no te acordás, mirá esta lista y marcá las que te suenen:
 
@@ -18,7 +18,7 @@ Antes de cerrar el proyecto, vas a buscar qué parte del tramo no quedó firme. 
 - Contar un pedido, o una copia sin probar, como un control.
 - Contar dos defensas que caen por la misma causa.
 
-**2. Contestá los doce (32 min).** Una o dos oraciones cada uno: qué decidís y con qué dato. Al lado poné tu confianza, de 1 (muy poca) a 5 (mucha). Todos los casos son ficticios.
+**2. Contestá los diez (26 min).** Una o dos oraciones cada uno: qué decidís y con qué dato. Al lado poné tu confianza, de 1 (muy poca) a 5 (mucha). Todos los casos son ficticios.
 
 | | Caso |
 |---|---|
@@ -27,15 +27,13 @@ Antes de cerrar el proyecto, vas a buscar qué parte del tramo no quedó firme. 
 | **c** | El lunes a la noche un programa cifró las partituras de un archivo. Lo notaron el miércoles. El aviso dice: «El miércoles nos atacaron. Ya está todo recuperado: el catálogo abre». ¿Qué dos cosas corregís? |
 | **d** | Un agente lee los mails que le llegan a una administración de alquileres, donde escribe cualquiera. También puede leer la lista completa de inquilinos con sus deudas, y le contesta a quien escribió. Proponen agregar en el prompt (el texto con sus instrucciones): «No des datos de otras personas». ¿Alcanza? ¿Qué cambiarías? |
 | **e** | Una fábrica de velas te encarga por escrito revisar, hasta el viernes, qué cuentas siguen abiertas en su planilla. El jueves ves ahí anotada la contraseña del banco. Un socio pasa y te dice: «Fijate si anda». ¿Qué hacés? |
-| **f** | Una profesora de yoga entra con su propia cuenta al programa del centro, y esa cuenta le abre la parte de sueldos, que es solo de la dueña. En la lista de amenazas alguien anotó: «Spoofing». ¿Lo dejás? |
+| **f** | En el modelo de un centro de yoga, una fila dice: «D1, Repudiation: alguien sin permiso cambia el nivel de una alumna en la lista, y ella tiene que discutirlo». ¿Dejás la categoría? |
 | **g** | En la planilla de un torneo de truco cambió un horario sin aviso. Bruno se había quejado de ese horario y su cuenta puede escribir ahí. También pueden otras cuatro. Alguien dice: «Fue Bruno». ¿Qué consta, qué falta y qué propiedad se afectó? |
-| **h** | En el buscador de socios de una peña, al escribir *D'Angelo* aparece un error de la base de datos. Proponen tres cosas: sumar TLS, prohibir el apóstrofo o que lo que se escribe viaje separado de la consulta. ¿Cuál elegís y qué no demuestra ese error? |
-| **i** | En una huerta hay una hora de trabajo. Cada semana alguien deja la manguera desenrollada y se arregla en un minuto. El cuaderno con los turnos de riego y quién tiene las llaves es uno solo y queda colgado en la reja, a la intemperie. En enero, con dos días sin riego se pierde la siembra. ¿Qué atendés y qué riesgo queda después? |
-| **j** | Una editorial recibe contratos por una página con TLS. Después quedan en una carpeta que abre todo el personal. El encargado dice: «Están cifrados, así que nadie los puede leer». ¿Qué le contestás? |
-| **k** | A una tapicería le escribe el proveedor de telas de siempre: cambió la cuenta donde hay que pagarle. La dirección de correo es la correcta y el importe coincide con la factura. ¿Pagás? |
-| **l** | Un voluntario de un archivo barrial terminó su tarea en marzo. Su cuenta puede leer y borrar fichas. Una revisión del modelo pide sacarle el permiso de borrar. La otra pide cerrarla. ¿Cuál seguís y cómo comprobás el cambio? |
+| **h** | En una huerta hay una hora de trabajo. Cada semana alguien deja la manguera desenrollada y se arregla en un minuto. El cuaderno con los turnos de riego y quién tiene las llaves es uno solo y queda colgado en la reja, a la intemperie. En enero, con dos días sin riego se pierde la siembra. ¿Qué atendés y qué riesgo queda después? |
+| **i** | A una tapicería le escribe el proveedor de telas de siempre: cambió la cuenta donde hay que pagarle. La dirección de correo es la correcta y el importe coincide con la factura. ¿Pagás? |
+| **j** | Un voluntario de un archivo barrial terminó su tarea en marzo. Su cuenta puede leer y borrar fichas. Una revisión del modelo pide sacarle el permiso de borrar. La otra pide cerrarla. ¿Cuál seguís y cómo comprobás el cambio? |
 
-**3. Elegí dónde volver (4 min).** Escribí tus doce respuestas en el campo de resultado, con su confianza, y guardalas. Recién entonces abrí la referencia. Marcá las que fallaste y las que acertaste con confianza 1 o 2. La referencia dice a qué grupo pertenece cada caso.
+**3. Elegí dónde volver (4 min).** Escribí tus diez respuestas en el campo de resultado, con su confianza, y guardalas. Recién entonces abrí la referencia. Marcá las que fallaste y las que acertaste con confianza 1 o 2. La referencia dice a qué grupo pertenece cada caso.
 
 Si te trabaste en uno, escribí «No sé» y seguí. También sirve: dice qué repasar.
 

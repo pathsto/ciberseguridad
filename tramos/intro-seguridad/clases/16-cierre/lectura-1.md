@@ -2,16 +2,20 @@
 
 ## Seguir un hilo (10 min)
 
-Esta clase cierra el tramo. Vas a volver sobre lo que más te costó, terminar tu modelo de amenazas y ensayar el oral. Son unas seis horas y media. Conviene repartirlas en seis sesiones, en días distintos:
+Esta clase cierra el tramo. Vas a volver sobre lo que más te costó, terminar tu modelo de amenazas y ensayar el oral. Son unas seis horas. Conviene repartirlas en seis sesiones, en días distintos:
 
 | Sesión | Hasta dónde | Tiempo |
 |---|---|---|
-| 1 | Las tres lecturas y sus chequeos | 1 h 5 |
-| 2 | Lo que más te costó | 55 min |
-| 3 | El diagrama y las amenazas de tu proyecto | 1 h 25 |
-| 4 | El árbol, los controles y el informe | 1 h 20 |
+| 1 | La pregunta previa, el repaso y las tres lecturas con sus chequeos | 1 h 2 |
+| 2 | Lo que más te costó | 49 min |
+| 3 | El diagrama y las amenazas de tu proyecto | 1 h 17 |
+| 4 | El árbol, los controles y el informe | 1 h 8 |
 | 5 | El ensayo del oral y el error plantado | 1 h 10 |
-| 6 | Los casos nuevos y la entrega | 45 min |
+| 6 | Los casos nuevos y la entrega | 31 min |
+
+Si ya tenés terminado parte del proyecto, las sesiones 3 y 4 van a ser más cortas.
+
+Completar la clase no aprueba el tramo. Aparte van los desafíos publicados, la revisión del proyecto y el oral.
 
 Un modelo de amenazas se puede agrandar siempre. Por eso «no se me ocurre nada más» no sirve para saber si está terminado. Tampoco sirve contar filas. En este tramo usamos otra regla: **está terminado cuando otra persona puede seguir cada respuesta hasta una constancia, y lo que no se sabe está escrito**. Terminado no quiere decir que estén todas las amenazas. Eso no lo puede prometer nadie.
 

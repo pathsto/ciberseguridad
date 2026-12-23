@@ -89,7 +89,8 @@ L1 encierra lo del edificio. L2, dentro de L1, encierra P3, que se usa con la cu
 | E4 | Repudiation | Alguien da de alta un código y no se puede mostrar si fue la administradora o la empresa | Usan la misma cuenta |
 | D1 | Tampering | Alguien sin permiso agrega un código a la lista | En parte: la cuenta de un vecino no abre P3 |
 | P2 | Denial of service | Se corta la luz y nadie puede entrar | Sí: la llave de mano se usó en agosto. Depende de que esté el encargado |
-| P2 | Spoofing o Tampering, según cómo lo cuentes | Alguien abre con un aparato | No consta si este motor lo permite |
+| E1 | Spoofing | Alguien marca números hasta que uno abre | No consta un límite de intentos |
+| E1 o P2 | Spoofing o Tampering, según cómo lo cuentes | Alguien abre con un aparato | No consta si este motor lo permite |
 
 Hay otras. Valen si nombran un lugar, un hecho y lo que consta.
 

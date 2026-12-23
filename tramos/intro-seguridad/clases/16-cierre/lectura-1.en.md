@@ -1,20 +1,24 @@
 ---
-original: 774f73444669
+original: 593da8568e7f
 ---
 # When is it finished?
 
 ## Following a thread (10 min)
 
-This class closes the stage. You will go back over what you found hardest, finish your threat model and rehearse the oral. It takes about six and a half hours. It is best spread over six sessions, on different days:
+This class closes the stage. You will go back over what you found hardest, finish your threat model and rehearse the oral. It takes about six hours. It is best spread over six sessions, on different days:
 
 | Session | How far | Time |
 |---|---|---|
-| 1 | The three readings and their checks | 1 h 5 |
-| 2 | What you found hardest | 55 min |
-| 3 | Your project's diagram and threats | 1 h 25 |
-| 4 | The tree, the controls and the report | 1 h 20 |
+| 1 | The opening question, the review and the three readings with their checks | 1 h 2 |
+| 2 | What you found hardest | 49 min |
+| 3 | Your project's diagram and threats | 1 h 17 |
+| 4 | The tree, the controls and the report | 1 h 8 |
 | 5 | The oral rehearsal and the planted error | 1 h 10 |
-| 6 | The new cases and the submission | 45 min |
+| 6 | The new cases and the submission | 31 min |
+
+If you have already finished part of the project, sessions 3 and 4 will be shorter.
+
+Completing the class does not pass the stage. The published challenges, the project review and the oral are separate.
 
 A threat model can always grow. That is why “I can't think of anything else” does not tell you whether it is finished. Counting rows does not either. In this stage we use another rule: **it is finished when someone else can follow each answer back to a record, and what is not known is written down**. Finished does not mean that every threat is there. Nobody can promise that.
 

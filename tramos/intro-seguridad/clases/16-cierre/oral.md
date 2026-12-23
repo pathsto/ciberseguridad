@@ -10,11 +10,11 @@ Es un ensayo con un caso escrito para esta clase. No decide si aprobás. No abra
 
 | | **Con otra persona** | **Sin nadie** |
 |---|---|---|
-| Quién hace qué | Vos leés el caso y hablás. La otra persona mira el reloj, escucha y repregunta | Hablás en voz alta y te grabás, solo la voz. Si no podés grabarte, anotá una palabra por cada cosa que decís |
+| Quién hace qué | La otra persona te lee el caso, puede repetirlo, mira el reloj y repregunta. En el minuto 24 te lee el dato nuevo. Vos no mirás la página | Antes de empezar, tapá el final de la página. Leés el caso, hablás en voz alta y te grabás, solo la voz. Si no podés grabarte, anotá una palabra por cada cosa que decís |
 | Qué contesta si preguntás un dato | Lo que está en el caso. Si no está: «No consta» | Buscalo en el caso. Si no está, es «No consta» |
 | Repreguntas | Elige tres de la lista de abajo. No dice si vas bien o mal | Hacete las tres primeras, en voz alta |
 
-La otra persona no necesita saber de seguridad. Decile que tu grabación, si la hacés, es solo para vos. Si hablar en voz alta no es posible para vos, hacelo por escrito, con el mismo reloj.
+La otra persona no necesita saber de seguridad. Decile que tu grabación, si la hacés, es solo para vos. Si hablar en voz alta no es posible para vos, hacelo como te comunicás siempre (por escrito, con señas o con un lector de texto), con el mismo reloj y sin volver atrás a corregir. Si usás señas, grabate en video solo si querés, o anotá una palabra por cada cosa que decís.
 
 **Repreguntas:**
 
@@ -25,7 +25,7 @@ La otra persona no necesita saber de seguridad. Decile que tu grabación, si la 
 5. «¿Quién podría intentarlo?»
 6. «¿Cómo comprobarías que tu medida funciona?»
 
-**2. Hacé el oral (30 min).** Poné el reloj y seguí este orden: cinco minutos para leer y preguntar, diez para dibujar, seis para tres amenazas, tres para decir cuál va primero. **En el minuto 24 leé el dato nuevo**, que está al final de esta página. Usá los últimos seis minutos para decir qué cambia, contestar las repreguntas y cerrar con lo que no sabés.
+**2. Hacé el oral (30 min).** Poné el reloj y seguí este orden: cinco minutos para leer o escuchar y preguntar, diez para dibujar, seis para tres amenazas, tres para decir cuál va primero. **En el minuto 24 llega el dato nuevo**, que está al final de esta página. Usá los últimos seis minutos para decir qué cambia, contestar las repreguntas y cerrar con lo que no sabés.
 
 **Caso ficticio: el portón de Tres Aljibes.** Te lo cuenta una vecina del consejo del edificio:
 

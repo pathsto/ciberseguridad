@@ -24,14 +24,14 @@ Entre seis y diez piezas es una guía para este proyecto. Con cinco también val
 ```mermaid
 flowchart LR
   accTitle: Diagrama de flujo de datos de Cordel Azul
-  accDescr: Tres entidades externas, E1 Chofer, E2 Vecino y E3 Empleada, quedan afuera del límite L1, Programas de la papelería. Adentro están P1 Consulta, P2 Carga, P3 Mostrador, P4 Backup, D1 Paquetes y D2 Disco. Los flujos F1 a F12 están en la tabla que sigue.
+  accDescr: Tres entidades externas, E1 Chofer, E2 Vecino y E3 Empleada, quedan afuera del límite L1, Programas de la papelería. Adentro están P1 Consulta, P2 Carga, P3 Retiros, P4 Backup, D1 Paquetes y D2 Disco. Los flujos F1 a F12 están en la tabla que sigue.
   E1["E1 Chofer"]
   E2["E2 Vecino"]
   E3["E3 Empleada"]
   subgraph L1["L1 Programas de la papelería"]
     P1(["P1 Consulta"])
     P2(["P2 Carga · L3"])
-    P3(["P3 Mostrador · L2"])
+    P3(["P3 Retiros · L2"])
     P4(["P4 Backup"])
     D1[("D1 Paquetes")]
     D2[("D2 Disco")]
@@ -67,9 +67,9 @@ El dibujo a mano lleva también las cajas de L2 y L3. Acá están anotadas al la
 | F11 | D1 → P4 | Lista completa | R13 | — |
 | F12 | P4 → D2 | Lista completa | R13 | — |
 
-**Límites.** L1 encierra lo que la papelería controla: los cuatro programas, la lista y el disco (R14). L2 encierra P3, que se usa con la cuenta «mostrador». L3 encierra P2, que se usa con «envíos». D1 queda afuera de L2 y de L3, porque también la usa Consulta, abierta a cualquiera.
+**Límites.** L1 encierra lo que la papelería controla: los cuatro programas, la lista y el disco (R14). L2 encierra P3, que se usa con la cuenta «retiros». L3 encierra P2, que se usa con «envíos». D1 queda afuera de L2 y de L3, porque también la usa Consulta, abierta a cualquiera.
 
-**Preguntas abiertas.** Dónde se guardan las cuentas (R14). Si cambia la contraseña de «envíos» (R3). Qué se hace con la hoja al cierre (R10). Qué se hace si alguien perdió el código (R11). Quién más puede escribir en D1.
+**Preguntas abiertas.** Dónde se guardan las cuentas (R14). Si cambia la contraseña de «envíos» (R3). Qué se hace con la hoja al cierre (R10). Qué se hace si alguien perdió el código (R11). Quién más puede escribir en D1. Si lo que viaja hacia Consulta y Carga usa TLS: lo dijo la técnica y nadie lo probó (R15).
 
 **Seguir el código de retiro.** Nace en P2. Va a D1 (F2) y al vecino (F3). De D1 pasa a P3 (F9), a la hoja (F8), y al disco (F11 y F12). El vecino se lo dice a la empleada, y ella lo escribe (F7). Dos lugares sorprenden: **la hoja y el disco**.
 

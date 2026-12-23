@@ -1,5 +1,5 @@
 ---
-original: 9d9a1ee2da08
+original: dc2aa18c27e4
 ---
 **Help allowed:** None. Classes, notes and project closed. A blank sheet, a pencil and a clock.
 
@@ -13,11 +13,11 @@ It is a rehearsal with a case written for this class. It does not decide whether
 
 | | **With someone else** | **On your own** |
 |---|---|---|
-| Who does what | You read the case and speak. The other person watches the clock, listens and asks follow-ups | You speak out loud and record yourself, voice only. If you cannot record yourself, note one word for each thing you say |
+| Who does what | The other person reads you the case, can repeat it, watches the clock and asks follow-ups. At minute 24 they read you the new fact. You do not look at the page | Before you start, cover the end of the page. You read the case, speak out loud and record yourself, voice only. If you cannot record yourself, note one word for each thing you say |
 | What to answer if you ask for a fact | What is in the case. If it is not there: “Not on record” | Look for it in the case. If it is not there, it is “Not on record” |
 | Follow-up questions | They choose three from the list below. They do not say whether you are doing well or badly | Ask yourself the first three, out loud |
 
-The other person does not need to know about security. Tell them that your recording, if you make one, is just for you. If speaking out loud is not possible for you, do it in writing, with the same clock.
+The other person does not need to know about security. Tell them that your recording, if you make one, is just for you. If speaking out loud is not possible for you, do it the way you always communicate (in writing, in sign language or with a text reader), with the same clock and without going back to edit. If you sign, record yourself on video only if you want to, or note one word for each thing you say.
 
 **Follow-up questions:**
 
@@ -28,7 +28,7 @@ The other person does not need to know about security. Tell them that your recor
 5. “Who could try it?”
 6. “How would you check that your measure works?”
 
-**2. Do the oral (30 min).** Start the clock and follow this order: five minutes to read and ask, ten to draw, six for three threats, three to say which goes first. **At minute 24 read the new fact**, which is at the end of this page. Use the last six minutes to say what changes, answer the follow-up questions and close with what you do not know.
+**2. Do the oral (30 min).** Start the clock and follow this order: five minutes to read or listen and ask, ten to draw, six for three threats, three to say which goes first. **At minute 24 the new fact arrives**; it is at the end of this page. Use the last six minutes to say what changes, answer the follow-up questions and close with what you do not know.
 
 **Fictional case: the Tres Aljibes gate.** A neighbor on the building's committee tells you about it:
 

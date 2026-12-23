@@ -1,5 +1,5 @@
 ---
-original: 94e8fbee5a85
+original: 72343a872f60
 ---
 # Reference: the diagram
 
@@ -27,14 +27,14 @@ Between six and ten pieces is a guide for this project. Five is valid too, if it
 ```mermaid
 flowchart LR
   accTitle: Data flow diagram of Cordel Azul
-  accDescr: Three external entities, E1 Driver, E2 Neighbor and E3 Employee, are outside boundary L1, The shop's programs. Inside are P1 Lookup, P2 Loading, P3 Counter, P4 Backup, D1 Packages and D2 Disk. Flows F1 to F12 are in the table that follows.
+  accDescr: Three external entities, E1 Driver, E2 Neighbor and E3 Employee, are outside boundary L1, The shop's programs. Inside are P1 Lookup, P2 Loading, P3 Pickups, P4 Backup, D1 Packages and D2 Disk. Flows F1 to F12 are in the table that follows.
   E1["E1 Driver"]
   E2["E2 Neighbor"]
   E3["E3 Employee"]
   subgraph L1["L1 The shop's programs"]
     P1(["P1 Lookup"])
     P2(["P2 Loading · L3"])
-    P3(["P3 Counter · L2"])
+    P3(["P3 Pickups · L2"])
     P4(["P4 Backup"])
     D1[("D1 Packages")]
     D2[("D2 Disk")]
@@ -70,9 +70,9 @@ The hand drawing also has the boxes for L2 and L3. Here they are noted beside th
 | F11 | D1 → P4 | Full list | R13 | — |
 | F12 | P4 → D2 | Full list | R13 | — |
 
-**Boundaries.** L1 encloses what the shop controls: the four programs, the list and the disk (R14). L2 encloses P3, which is used with the “counter” account. L3 encloses P2, which is used with “deliveries”. D1 is outside L2 and L3, because Lookup, open to anyone, uses it too.
+**Boundaries.** L1 encloses what the shop controls: the four programs, the list and the disk (R14). L2 encloses P3, which is used with the “pickups” account. L3 encloses P2, which is used with “deliveries”. D1 is outside L2 and L3, because Lookup, open to anyone, uses it too.
 
-**Open questions.** Where the accounts are stored (R14). Whether the “deliveries” password changes (R3). What is done with the sheet at closing time (R10). What is done if someone lost the code (R11). Who else can write to D1.
+**Open questions.** Where the accounts are stored (R14). Whether the “deliveries” password changes (R3). What is done with the sheet at closing time (R10). What is done if someone lost the code (R11). Who else can write to D1. Whether what travels to Lookup and Loading uses TLS: the technician said so and nobody tested it (R15).
 
 **Following the pickup code.** It is born in P2. It goes to D1 (F2) and to the neighbor (F3). From D1 it goes to P3 (F9), to the sheet (F8), and to the disk (F11 and F12). The neighbor says it to the employee, and she types it (F7). Two places are surprising: **the sheet and the disk**.
 

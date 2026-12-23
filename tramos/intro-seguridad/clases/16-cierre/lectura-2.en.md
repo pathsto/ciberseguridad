@@ -1,5 +1,5 @@
 ---
-original: 150caec3bb6e
+original: 6d3f925bd347
 ---
 # What you take out before showing it
 
@@ -34,7 +34,9 @@ One detail on its own may say nothing. Three together do: “sells ice cream”,
 
 Look at **the file** too. A photo of your drawing can show what was on the table, and sometimes it stores the place where it was taken. The file name or a document's earlier versions can say what you deleted. The safest thing is to make a clean copy in a new file.
 
-**Keep two versions.** The full one stays with you and with whoever is responsible for the system. The one you show is also the one the two peers receive. Changing details in order to show it does not change the conclusions: if removing a line breaks a thread, put an equivalent invented one in its place and say so.
+And look at **who is publishing**. Your name next to “my aunt's shop” can point to the place. Do not say how you are connected to the system.
+
+**Keep two versions.** The full one stays with you and with whoever is responsible for the system. The one you show, with its list of records, is also the one the two peers receive. Changing details in order to show it does not change the conclusions: if removing a line breaks a thread, put an equivalent invented one in its place. Say that some details were changed, without saying what they were.
 
 What is published cannot always be undone: someone may have kept a copy. The review comes first.
 
@@ -49,4 +51,4 @@ What is published cannot always be undone: someone may have kept a copy. The rev
 
 For each one, write whether it stays, is changed or is removed, and why. Note whether there is anything to do before publishing. Keep the sheet: the check comes back to this case.
 
-> **Sources:** that the security plan is protected from people who should not see it comes from [SP 800-53 Rev. 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf), control PL-2, item e, by NIST, not subject to copyright in the US. It talks about organizations' security plans; carrying it over to a threat model is ours. That several pieces of data that do not identify anyone on their own can do so together, or with others from outside, is adapted from [De-Identification of Personal Information](https://nvlpubs.nist.gov/nistpubs/ir/2015/NIST.IR.8053.pdf), NISTIR 8053 (2015), section 3.4, by Simson L. Garfinkel, NIST. That a photo can store where it was taken, from [Why Metadata Matters](https://ssd.eff.org/module/why-metadata-matters), by EFF, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: summary, plus our own two questions, three options and cases.
+> **Sources:** that the security plan is protected from people who should not see it comes from [SP 800-53 Rev. 5](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf), control PL-2, item e, by NIST, not subject to copyright in the US. It talks about organizations' security plans; carrying it over to a threat model is ours. That several pieces of data that do not identify anyone on their own can do so together, or with others from outside, is adapted from [De-Identification of Personal Information](https://nvlpubs.nist.gov/nistpubs/ir/2015/NIST.IR.8053.pdf), NISTIR 8053 (2015), section 3.4, by Simson L. Garfinkel, a NIST work, not subject to copyright in the US. That the model should be stored so that those who need it can see it, from [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html), section “Review and Validation”, by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). That a photo can store where it was taken, from [Why Metadata Matters](https://ssd.eff.org/module/why-metadata-matters), by EFF, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: summary, plus our own two questions, three options, split into two versions and cases.

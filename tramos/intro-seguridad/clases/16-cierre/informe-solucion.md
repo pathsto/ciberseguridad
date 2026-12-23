@@ -11,6 +11,7 @@
 | ¿Evita prometer que están todas las amenazas? | Sacá esa frase |
 | ¿Dice qué ayuda hubo y cómo se comprobó? | Agregalo, también si fue ninguna |
 | ¿Se puede leer entero sin saber qué lugar o qué persona es? | Volvé a las dos preguntas |
+| ¿La lista de constancias va con el modelo? | Agregala: sin ella, los códigos no se pueden seguir |
 | ¿Dice si lo revisaron dos pares? | Agregá «sí», con qué cambió, o «falta» |
 
 ## El ejemplo completo: Cordel Azul
@@ -27,9 +28,9 @@
 >
 > **5. Qué ayuda usé.** Ninguna persona ni asistente. Usé el sistema preparado. Después de ver la referencia agregué la fila 9: no había notado que la hoja también ayuda.
 >
-> **Pendiente:** falta que lo revisen dos pares.
+> **Pendiente:** falta que lo revisen dos pares y que lo apruebe quien mantiene el camino.
 
-**El hilo.** M1 → hoja 1.1.1 → filas 5 y 2 → F8 → R9 y R10. Hacia adelante también cierra: R10 dice que la hoja está a la vista, F8 dice qué lleva, la fila 5 dice qué se pierde, la 2, para qué serviría, y M1 la guarda sin sacarla.
+**El hilo, para comprobar la decisión.** M1 → hoja 1.1.1 → filas 5 y 2 → F8 → R9 y R10. Hacia adelante también cierra: R10 dice que la hoja está a la vista, F8 dice qué lleva, la fila 5 dice qué se pierde, la 2, para qué serviría, y M1 la guarda sin sacarla.
 
 **Si este sistema existiera,** no saldría así. La fila 5 y la rama 1 cuentan una falla abierta. Primero se le avisa a la dueña y se guarda la hoja. Después habría que cambiar el rubro: una papelería que entrega paquetes con un código de seis cifras puede ser la única del barrio.
 

@@ -1,5 +1,5 @@
 ---
-original: 3af92498369a
+original: 5aa99307ed9b
 ---
 # Reference: the tree and the controls
 
@@ -44,7 +44,7 @@ flowchart LR
 | 1.1 Having the code | OR | Possible, through 1.1.1 |
 | 1.1.1 Reading it on the sheet | leaf | Possible (R9, R10) |
 | 1.1.2 Reading it in the email of who awaits it | leaf | Not on record |
-| 1.1.3 Guessing it by trying | leaf | Cut (R7): three attempts and a thirty-minute wait, over a million possible codes |
+| 1.1.3 Guessing it by trying | leaf | Cut while Pickups is in use (R7): after three wrong codes there is a thirty-minute wait. The code of any pending package works, so the more there are, the easier it is to hit one. On days when the sheet is used, no limit is on record |
 | 1.2 Saying the code is enough | leaf | Possible (R5) |
 | **2** Picking it up with no code | AND | Not on record |
 | 2.1 Knowing whose name it is under | leaf | Possible (R4) |
@@ -55,9 +55,11 @@ flowchart LR
 
 ### The controls
 
+There are six, so that you can compare. Three or four are enough for you.
+
 | | Control | What it changes | Moment | Attempt that fails, or warning that arrives | Keeps working |
 |---|---|---|---|---|---|
-| M1 | The sheet goes in a locked drawer, on the employees' side, and is torn up at closing time | 1.1.1, row 5 | Prevent | For two weeks, the owner looks several times a day from the customers' side: the sheet cannot be seen. At closing time, none is left whole | With Counter stopped on purpose and a test package, the handover is done using the sheet |
+| M1 | The sheet goes in a locked drawer, on the employees' side, and is torn up at closing time | 1.1.1, row 5 | Prevent | For two weeks, the owner looks several times a day from the customers' side: the sheet cannot be seen. At closing time, none is left whole | With Pickups stopped on purpose and a test package, the handover is done using the sheet |
 | M2 | No code, no handover. Whoever lost it looks for it in their email | 2.2 | Prevent | Someone the owner knows asks for a test package without the code: they do not get it | With the code, they do |
 | M3 | Lookup says whether the package arrived, without the name | 2.1, row 4 | Prevent | Look up the test package: no name appears | It says whether it arrived |
 | M4 | When “picked up” is marked, an email goes to whoever was waiting for it | Row 2 | Detect | When the test package is handed over, the email arrives | The handover is still marked |
@@ -66,16 +68,19 @@ flowchart LR
 
 In M6, the first test is not an attempt that fails: it shows that the response works without what would be lost. That is valid too for a control that responds.
 
+**M4 changes the diagram.** It adds a flow, P3 → E2, which crosses L1 and L2. Pickups also has to receive the email address. Ask the questions again there.
+
 **What falls together.** Also asking for the name, besides the code, looks like a second defense. But the sheet shows both: whoever reads it has everything. M1 and M2 share no cause. M4 and 1.1.2 do: if someone reads another person's email, they can see the warning too.
 
 **What goes first.** “I choose M1 before M3. The sheet is the only path that is fully on record: anyone shopping can see it, it has all the day's codes and nothing covers it. It can be fixed today, with a drawer. M3 touches a branch that still depends on a question. I would change my mind if I were told that the employees hand over without a code: then M2 would go alongside it. What is still unresolved is who can read another person's email, and what the shop does if someone complains.”
 
-**What state the root is in.** With M1 in place and tested, 1.1.1 is cut. 1.1 goes to “Not on record”, because of the email. So do branch 1 and the root. That is not “safe”. With M2 tested, branch 2 is cut, and what is still to be found out is a single thing: 1.1.2.
+**What state the root is in.** With M1 in place and tested, 1.1.1 is cut. 1.1 goes to “Not on record”, because of the email. So do branch 1 and the root. That is not “safe”. With M2 tested, branch 2 is cut. What is still to be found out is who can read the email (1.1.2) and how many codes can be tried on days when the sheet is used (1.1.3).
 
 **What is still empty.** Responding to a package that has already been taken: what is said to whoever complains, what is looked at and who decides. It is a good seventh proposal.
 
 ### Other answers
 
+- **1.1.3 as “Not on record”** is valid too, if you said that Monday's test does not cover handovers with the sheet or that many codes are valid at once. The root does not change: it is already possible through 1.1.1.
 - **Removing the sheet** cuts 1.1.1 and leaves row 9 with nothing. It is valid if you propose another way of handing over when the program fails.
 - **A sheet with no names or codes** does not work for what was done on Tuesday: there has to be something to compare.
 - **Starting with M2** can be defended: it costs little and closes a whole branch. You have to say that the path that is fully on record today stays open in the meantime.

@@ -1,5 +1,5 @@
 ---
-original: d98ec7526e45
+original: b322c2900c1d
 ---
 # Reference: the rehearsal
 
@@ -92,7 +92,8 @@ L1 encloses what belongs to the building. L2, inside L1, encloses P3, which is u
 | E4 | Repudiation | Someone adds a code and nobody can show whether it was the manager or the company | They use the same account |
 | D1 | Tampering | Someone without permission adds a code to the list | Partly: a neighbor's account does not open P3 |
 | P2 | Denial of service | The power goes out and nobody can get in | Yes: the hand key was used in August. It depends on the caretaker being there |
-| P2 | Spoofing or Tampering, depending on how you tell it | Someone opens it with a device | There is no record of whether this motor allows it |
+| E1 | Spoofing | Someone types numbers until one opens | No limit on attempts is on record |
+| E1 or P2 | Spoofing or Tampering, depending on how you tell it | Someone opens it with a device | There is no record of whether this motor allows it |
 
 There are others. They are valid if they name a place, a fact and what is on record.
 

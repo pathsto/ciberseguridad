@@ -1,5 +1,5 @@
 ---
-original: 4cd78311d37c
+original: 0f85b7d43092
 ---
 # Reference: the report
 
@@ -14,6 +14,7 @@ original: 4cd78311d37c
 | Does it avoid promising that every threat is there? | Take out that sentence |
 | Does it say what help there was and how it was checked? | Add it, even if there was none |
 | Can it be read in full without knowing which place or which person it is? | Go back to the two questions |
+| Does the list of records go with the model? | Add it: without it, the codes cannot be followed |
 | Does it say whether two peers reviewed it? | Add “yes”, with what changed, or “pending” |
 
 ## The full example: Cordel Azul
@@ -30,9 +31,9 @@ original: 4cd78311d37c
 >
 > **5. What help I used.** No person or assistant. I used the prepared system. After seeing the reference I added row 9: I had not noticed that the sheet also helps.
 >
-> **Pending:** still needs review by two peers.
+> **Pending:** still needs review by two peers and approval by whoever maintains the path.
 
-**The thread.** M1 → leaf 1.1.1 → rows 5 and 2 → F8 → R9 and R10. It also closes going forward: R10 says the sheet is in plain view, F8 says what it carries, row 5 says what is lost, row 2, what it could be used for, and M1 puts it away without removing it.
+**The thread, to check the decision.** M1 → leaf 1.1.1 → rows 5 and 2 → F8 → R9 and R10. It also closes going forward: R10 says the sheet is in plain view, F8 says what it carries, row 5 says what is lost, row 2, what it could be used for, and M1 puts it away without removing it.
 
 **If this system existed,** it would not go out like this. Row 5 and branch 1 describe an open fault. First the owner is told and the sheet is put away. Then the type of business would have to be changed: a stationery shop that hands over packages with a six-digit code may be the only one in the neighborhood.
 

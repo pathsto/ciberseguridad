@@ -19,7 +19,7 @@
   ],
   "construir": {
     "que": "El proyecto del tramo: el modelo de amenazas de un sistema cotidiano y su informe de verificación, en una versión que se puede mostrar.",
-    "comprobar": "Elegí la medida que pusiste primero y volvé hacia atrás: control, hoja del árbol, fila, flujo del diagrama y constancia. Si algún paso no nombra al anterior, ahí falta trabajo. Los dos pares y el oral quedan aparte."
+    "comprobar": "Elegí la medida que pusiste primero y volvé hacia atrás: control, hoja del árbol, fila, flujo del diagrama y constancia. Si algún paso no nombra al anterior, ahí falta trabajo. Los desafíos, la revisión del proyecto y el oral quedan aparte."
   },
   "requiere": [
     "intro-seguridad/01",
@@ -38,7 +38,7 @@
     "intro-seguridad/14",
     "intro-seguridad/15"
   ],
-  "minutos": 397,
+  "minutos": 357,
   "bibliografia": [
     {
       "ref": "manifiesto-modelado",
@@ -48,7 +48,7 @@
     {
       "ref": "modelado-owasp-hoja",
       "grupo": "base",
-      "para_que": "En inglés, sección «Review and Validation». Son las preguntas para revisar un modelo antes de darlo por terminado. Compará con los cinco controles de la clase."
+      "para_que": "En inglés, sección «Review and Validation». Son las preguntas para revisar un modelo antes de darlo por terminado. Compará con los cinco controles de la clase. Mirá también qué dice sobre quién puede ver el modelo."
     },
     {
       "ref": "controles-nist",
@@ -132,7 +132,7 @@
     {
       "id": "costo",
       "tipo": "practica",
-      "titulo": "Lo que más te costó: doce casos · 40 min",
+      "titulo": "Lo que más te costó: diez casos · 34 min",
       "archivo": "costo.md",
       "entrega": true,
       "solucion": "costo-solucion.md"
@@ -156,7 +156,7 @@
     {
       "id": "amenazas",
       "tipo": "practica",
-      "titulo": "Tu proyecto: las amenazas · 45 min",
+      "titulo": "Tu proyecto: las amenazas · 37 min",
       "archivo": "amenazas.md",
       "entrega": true,
       "solucion": "amenazas-solucion.md"
@@ -164,7 +164,7 @@
     {
       "id": "controles",
       "tipo": "practica",
-      "titulo": "Tu proyecto: el árbol y los controles · 50 min",
+      "titulo": "Tu proyecto: el árbol y los controles · 43 min",
       "archivo": "controles.md",
       "entrega": true,
       "solucion": "controles-solucion.md"
@@ -172,7 +172,7 @@
     {
       "id": "informe",
       "tipo": "practica",
-      "titulo": "Tu proyecto: el informe y la versión que se muestra · 30 min",
+      "titulo": "Tu proyecto: el informe y la versión que se muestra · 25 min",
       "archivo": "informe.md",
       "entrega": true,
       "solucion": "informe-solucion.md"
@@ -195,14 +195,14 @@
     {
       "id": "autoevaluacion",
       "tipo": "autoevaluacion",
-      "titulo": "Casos nuevos · 25 min",
+      "titulo": "Casos nuevos · 18 min",
       "archivo": "autoevaluacion.json",
       "sin_ia": true
     },
     {
       "id": "entrega",
       "tipo": "entrega",
-      "titulo": "Tu proyecto y lo que falta · 20 min",
+      "titulo": "Tu proyecto y lo que falta · 13 min",
       "plantilla": "entrega.md",
       "va_a": "progreso"
     }

@@ -1,5 +1,5 @@
 {
-  "original": "3cc1c32a8a10",
+  "original": "619191435522",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. Yesterday Lara published the model of her brother's bike shop, without the name. Today a neighbor comments: “That's the one on the bend, isn't it?” The model says that the back window does not latch. What does she do first?",
@@ -25,20 +25,15 @@
       "explicacion": "“The open list, before losing it. Today anyone who comes in can read it, and we know how to recover from a loss. I'd change if the entrance were always staffed.” It compares two options, uses both records and says what would make it change. The first one chooses the same thing, but would do for any place: it uses no fact about the hall. The last one relies on the news and does not see that the backup was already tested."
     },
     "final-4": {
-      "enunciado": "Fictional case. At a bus terminal they lend umbrellas. A person gives their name and phone number, and the employee types them into the Loans program, which saves them in a list. The program's screen faces the line of people. Write the pieces and the flows, one threat with its five pieces of information and one control with its two tests.",
-      "respuesta_modelo": "Pieces: E1 Person, E2 Employee, P1 Loans, D1 List. The person talks to the employee: it is noted beside the drawing. Flows: E2 → P1, name and phone number; P1 → E2, the screen with the loans; P1 → D1 and D1 → P1, the same data. Threat: on flow P1 → E2, Information disclosure, people in the line read names and phone numbers; no control is on record, it is on record that the screen faces the line; what is left to ask is whether it can be turned. Control: turning it. From the line no data can be read, and the employee can enter a loan.",
-      "explicacion": "Pieces: E1 Person, E2 Employee, P1 Loans, D1 List. The person talks to the employee: it is noted beside the drawing. Flows: E2 → P1, name and phone number; P1 → E2, the screen with the loans; P1 → D1 and D1 → P1, the same data. Threat: on flow P1 → E2, Information disclosure, people in the line read names and phone numbers; no control is on record, it is on record that the screen faces the line; what is left to ask is whether it can be turned. Control: turning it. From the line no data can be read, and the employee can enter a loan. Other threats are valid if they name a place and data that are there. The most likely mistake is to draw an arrow from the person to the list: nobody writes to a data store without a program in between."
-    },
-    "final-5": {
-      "enunciado": "You finished this class with the prepared system and rehearsed the oral on your own. Someone asks you what you know how to do. Which sentence is true?",
+      "enunciado": "You finished this class with the prepared system and rehearsed the oral on your own. Nobody else has read your model and you have not done the stage challenge yet. Someone asks you what you know how to do. Which sentence is true?",
       "opciones": [
-        "“I made the threat model of a fictional system. Review by two peers and the oral are still pending.”",
+        "“I made the threat model of a fictional system. The review, the challenge and the oral are still pending.”",
         "“I made the complete threat model of a stationery shop, with every threat and all its controls.”",
         "“I finished the security stage and can now review the systems of any shop that asks me to do it.”"
       ],
-      "explicacion": "“I made the threat model of a fictional system. Review by two peers and the oral are still pending.” It says what you did, on what and what is left. The second one keeps quiet about the system being fictional and promises every threat, which nobody can guarantee. The third jumps from an exercise to a job on other people's systems, which also takes permission and other things that were not practiced here."
+      "explicacion": "“I made the threat model of a fictional system. The review, the challenge and the oral are still pending.” It says what you did, on what and what is left. The second one keeps quiet about the system being fictional and promises every threat, which nobody can guarantee. The third jumps from an exercise to a job on other people's systems, which also takes permission and other things that were not practiced here."
     },
-    "final-6": {
+    "final-5": {
       "enunciado": "Fictional case. In October you finished the model of a guitar workshop. The branch “reading the customer list from outside” was cut, because the list only opened on the shop's computer. In December the owner turned on access from his home. Which parts of the model do you review, and in what order?",
       "respuesta_modelo": "First the diagram: there is a new flow that crosses a boundary. Then the list: the questions for that flow and for the process that receives it. Then the tree: the branch is no longer cut; it is “not on record” until it is known how people log in. Last, the controls with their tests and the date of the report.",
       "explicacion": "First the diagram: there is a new flow that crosses a boundary. Then the list: the questions for that flow and for the process that receives it. Then the tree: the branch is no longer cut; it is “not on record” until it is known how people log in. Last, the controls with their tests and the date of the report. The most likely mistake is to add a control and leave the tree as it was. October's record was true in October: “cut” holds as long as what supports it does not change."

@@ -1,5 +1,5 @@
 ---
-original: 8d6f5f353caf
+original: ca3130c8e62e
 ---
 **Help allowed:** Documentation. You can use your earlier work and the readings from classes 10 to 15. If you work with the prepared system, do not open the reference until you finish.
 
@@ -19,6 +19,10 @@ The stage project is the threat model of an everyday system: diagram, threats wi
 
 A system of the right size has between six and ten pieces. If yours is bigger, choose one part and say what you leave out. **Do not test anything on someone else's system**, nor on your own if it may affect other people. For the model, asking and looking at what you already use is enough.
 
+**The prepared system is for practice.** It has not yet been decided whether it counts as an approved project.
+
+If you have already finished the first three parts of your project, check them with the tables in the references and go on to the report.
+
 If you change routes halfway, you lose nothing: the four parts use the same steps.
 
 **2. Gather the records (10 min).**
@@ -34,11 +38,11 @@ If you change routes halfway, you lose nothing: the four parts use the same step
 | R2 | Loading saves the package in the list and adds a six-digit pickup code. It emails the number and the code to whoever is waiting for it. |
 | R3 | There is no record of whether the “deliveries” password is changed when a driver leaves the company. |
 | R4 | On the Lookup page, with no account, anyone types a package number and sees whether it has arrived and whose name it is under. The numbers are consecutive. |
-| R5 | To pick up, the neighbor says the code. The employee types it into the Counter program, which shows her the number and the name. She hands over the package and marks it “picked up”. Nothing else is asked for. |
-| R6 | Counter opens with the “counter” account, which the two employees share. For each handover, the day and time are kept. |
-| R7 | On Monday it was tested: after three wrong codes in a row, Counter accepts none for thirty minutes. |
-| R8 | On Thursday it was tested: with the “deliveries” account, Counter does not open. |
-| R9 | Every morning, Counter prints a sheet with the name, number and code of all the pending packages, in case it fails. On Tuesday it failed and six packages were handed over using the sheet. |
+| R5 | To pick up, the neighbor says the code. The employee types it into the Pickups program, which shows her the number and the name. She hands over the package and marks it “picked up”. Nothing else is asked for. |
+| R6 | Pickups opens with the “pickups” account, which the two employees share. For each handover, the day and time are kept. |
+| R7 | On Monday it was tested: after three wrong codes in a row, Pickups accepts none for thirty minutes. |
+| R8 | On Thursday it was tested: with the “deliveries” account, Pickups does not open. |
+| R9 | Every morning, Pickups prints a sheet with the name, number and code of all the pending packages, in case it fails. On Tuesday it failed and six packages were handed over using the sheet. |
 | R10 | The sheet stays on the counter all day, in view of anyone shopping. There is no record of what is done with it at closing time. |
 | R11 | There is no record of what the employees do if someone says they lost the code. |
 | R12 | The packages are in a locked room, and the employees have the key. Over the last two weeks someone looked several times a day: it was closed whenever no employee was fetching a package. |
@@ -59,6 +63,6 @@ Turn it into a table: flow, from → to, data, record and which boundary it cros
 
 **4. Check (5 min).** Choose the data that worries you most and follow it to every place where it ends up. Then go through the records: each one has to be in the drawing or beside it.
 
-Write the table, the boundaries and the questions in the result field. On route A, use the version that can be shown. Only then open the reference.
+Write the records, the table, the boundaries and the questions in the result field. On route A, use the version that can be shown, for the records too. Only then open the reference.
 
 **To pick up later:** keep the corrected table. The next part goes through it piece by piece.

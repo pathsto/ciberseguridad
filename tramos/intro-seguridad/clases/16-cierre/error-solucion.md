@@ -4,7 +4,7 @@
 
 | N.º | Qué lo refuta | Frase corregida | Decisión equivocada que evita |
 |---|---|---|---|
-| 2 | F: la raíz es un OR. B corta solo la rama 2. De la 1 y la 3 no consta (D, E) | La raíz queda en «No consta». La rama 2 está cortada | Dejar de preguntar por las contraseñas y por la empresa |
+| 2 | F: la raíz es un OR. B corta solo la rama 2. De la 1 y la 3 no consta (D, E) | La raíz queda en «No consta». La rama 2 está cortada | Dejar de preguntar por la clave de la computadora y por la empresa |
 | 5 | H: disfraces, solo de noche y la vieja estación, juntos, señalan un lugar | Sin el nombre, el local se puede reconocer igual. Hay que cambiar esos datos o usar un sistema ficticio | Publicar creyendo que nadie sabe de quién se habla |
 | 6 | La empresa es otra organización, y ninguna constancia dice que haya autorizado una prueba | Falta preguntarle a la empresa y pedirle constancia. No se prueba nada sin su permiso escrito | Probar un sistema ajeno |
 | 9 | La regla de la lista: una fila con control se queda | La fila sigue, con su control y la fecha de la prueba | Que nadie sepa qué volver a probar si el backup cambia |
@@ -18,4 +18,4 @@
 - **8.** Es lo contrario de la 6: ante la misma duda, pregunta en lugar de probar.
 - **10.** G permite decir lo primero. Lo segundo es un límite, y está bien dicho.
 
-**Si marcaste otra.** Si elegiste 3, quizá pensaste en los alquileres de ese mismo día. Es una buena pregunta para agregar, y la frase no promete que estén. Si elegiste 10, releela: no dice que falten amenazas, dice que la revisión no prueba que estén todas. Si dejaste pasar 2, la prueba del lunes te convenció: es buena, y es de una sola rama. Si dejaste pasar 6, viste una duda real y una forma de resolverla que no está permitida.
+**Si marcaste otra.** Si elegiste 3, quizá pensaste en los alquileres de ese mismo día. Es una buena pregunta para agregar, y la frase no promete que estén. Si elegiste 10, releela: no dice que falten amenazas, dice que la revisión no prueba que estén todas. Si dejaste pasar 2, la prueba del jueves te convenció: es buena, y es de una sola rama. Si dejaste pasar 6, viste una duda real y una forma de resolverla que no está permitida.

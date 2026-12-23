@@ -2,7 +2,9 @@
 
 ## Pensar en voz alta (10 min)
 
-El oral del tramo dura 30 minutos. Te cuentan un sistema que no viste. Dibujás su diagrama, encontrás tres amenazas y defendés cuál atenderías primero. No se espera un modelo completo. Se mira **cómo decidís y en qué te apoyás**. También te pueden pedir que expliques una parte de un desafío del tramo, con datos nuevos. Eso se practica volviendo a resolver el desafío; acá ensayás lo otro.
+El oral del tramo dura 30 minutos. Te cuentan un sistema que no viste. Dibujás su diagrama, encontrás tres amenazas y defendés cuál atenderías primero. No se espera un modelo completo. Se mira **cómo decidís y en qué te apoyás**.
+
+Además, el oral toma una parte de un desafío del tramo, con datos nuevos: explicás una decisión, decís qué cambiaría si cambia una condición y lo comprobás. Eso se practica volviendo a resolver el desafío; acá ensayás lo otro. El oral de práctica que está en la evaluación de las clases 1 a 7 es distinto: tiene cinco partes y dura unos 20 minutos.
 
 Para el ensayo de esta clase, repartí el tiempo así:
 
@@ -48,4 +50,4 @@ Poné un reloj en cuatro minutos. Decí en voz alta qué atenderías primero, co
 - Una prioridad se defiende comparando: daño, quién puede y qué consta.
 - Una repregunta pide razones. Lo que no sabés también se dice.
 
-> **Fuentes:** la consigna del oral es la del plan del tramo. El reparto del tiempo es para este ensayo, no una regla del examen. Las cuatro partes de una defensa y los casos son propios. Ensayar sin mirar los apuntes se apoya en [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf), del IES (2007), recomendación 5, en inglés; esa guía habla de pruebas de estudio, no de este oral.
+> **Fuentes:** la consigna del oral es la del plan del tramo. El reparto del tiempo es para este ensayo, no una regla del examen. Las cuatro partes de una defensa y los casos son propios. Ensayar sin mirar los apuntes se apoya en [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf), del IES (2007), recomendación 5, en inglés, de dominio público; esa guía habla de pruebas de estudio, no de este oral.

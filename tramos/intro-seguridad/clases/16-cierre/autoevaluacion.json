@@ -33,25 +33,18 @@
     },
     {
       "id": "final-4",
-      "tipo": "abierta",
-      "enunciado": "Caso ficticio. En una terminal prestan paraguas. Una persona da su nombre y su teléfono, y la empleada los escribe en el programa Préstamos, que los guarda en una lista. La pantalla del programa mira hacia la fila de gente. Escribí las piezas y los flujos, una amenaza con sus cinco datos y un control con sus dos pruebas.",
-      "respuesta_modelo": "Piezas: E1 Persona, E2 Empleada, P1 Préstamos, D1 Lista. La persona le habla a la empleada: se anota al lado. Flujos: E2 → P1, nombre y teléfono; P1 → E2, la pantalla con los préstamos; P1 → D1 y D1 → P1, los mismos datos. Amenaza: en el flujo P1 → E2, Information disclosure, quien hace la fila lee nombres y teléfonos; no consta un control, consta que la pantalla mira hacia la fila; falta preguntar si se puede girar. Control: girarla. Desde la fila no se lee ningún dato, y la empleada puede anotar un préstamo.",
-      "explicacion": "Piezas: E1 Persona, E2 Empleada, P1 Préstamos, D1 Lista. La persona le habla a la empleada: se anota al lado. Flujos: E2 → P1, nombre y teléfono; P1 → E2, la pantalla con los préstamos; P1 → D1 y D1 → P1, los mismos datos. Amenaza: en el flujo P1 → E2, Information disclosure, quien hace la fila lee nombres y teléfonos; no consta un control, consta que la pantalla mira hacia la fila; falta preguntar si se puede girar. Control: girarla. Desde la fila no se lee ningún dato, y la empleada puede anotar un préstamo. Valen otras amenazas si nombran un lugar y un dato que están ahí. El error más probable es dibujar una flecha de la persona a la lista: nadie escribe en un data store sin un programa en el medio."
-    },
-    {
-      "id": "final-5",
       "tipo": "opcion",
-      "enunciado": "Terminaste esta clase con el sistema preparado y ensayaste el oral sin nadie. Alguien te pregunta qué sabés hacer. ¿Qué frase es cierta?",
+      "enunciado": "Terminaste esta clase con el sistema preparado y ensayaste el oral sin nadie. Nadie más leyó tu modelo y todavía no hiciste el desafío del tramo. Alguien te pregunta qué sabés hacer. ¿Qué frase es cierta?",
       "opciones": [
-        "«Hice el modelo de amenazas de un sistema ficticio. Todavía falta que lo revisen dos pares y dar el oral.»",
+        "«Hice el modelo de amenazas de un sistema ficticio. Me faltan la revisión, el desafío y el oral.»",
         "«Hice el modelo de amenazas completo de una papelería, con todas las amenazas y todos sus controles.»",
         "«Terminé el tramo de seguridad y ya puedo revisar los sistemas de cualquier comercio que me lo pida.»"
       ],
       "correcta": 0,
-      "explicacion": "«Hice el modelo de amenazas de un sistema ficticio. Todavía falta que lo revisen dos pares y dar el oral.» Dice qué hiciste, sobre qué y qué falta. La segunda calla que el sistema era ficticio y promete todas las amenazas, que nadie puede asegurar. La tercera salta de un ejercicio a un trabajo sobre sistemas ajenos, que además pide permiso y otras cosas que acá no se practicaron."
+      "explicacion": "«Hice el modelo de amenazas de un sistema ficticio. Me faltan la revisión, el desafío y el oral.» Dice qué hiciste, sobre qué y qué falta. La segunda calla que el sistema era ficticio y promete todas las amenazas, que nadie puede asegurar. La tercera salta de un ejercicio a un trabajo sobre sistemas ajenos, que además pide permiso y otras cosas que acá no se practicaron."
     },
     {
-      "id": "final-6",
+      "id": "final-5",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. En octubre terminaste el modelo de un taller de guitarras. La rama «leer la lista de clientes desde afuera» quedó cortada, porque la lista solo se abría en la computadora del local. En diciembre el dueño activó el acceso desde su casa. ¿Qué partes del modelo revisás, y en qué orden?",
       "respuesta_modelo": "Primero el diagrama: hay un flujo nuevo que cruza un límite. Después la lista: las preguntas de ese flujo y del proceso que lo recibe. Después el árbol: la rama ya no está cortada; queda en «no consta» hasta saber cómo se entra. Al final, los controles con sus pruebas y la fecha del informe.",

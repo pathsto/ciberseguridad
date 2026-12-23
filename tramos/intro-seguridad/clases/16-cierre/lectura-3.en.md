@@ -1,11 +1,13 @@
 ---
-original: 498bf353ff43
+original: 487bb303dc67
 ---
 # Half an hour with a system you have not seen
 
 ## Thinking out loud (10 min)
 
-The stage oral lasts 30 minutes. Someone tells you about a system you have not seen. You draw its diagram, find three threats and defend which one you would address first. A complete model is not expected. What is looked at is **how you decide and what you rely on**. You may also be asked to explain part of one of the stage's challenges, with new data. You practice that by solving the challenge again; here you rehearse the rest.
+The stage oral lasts 30 minutes. Someone tells you about a system you have not seen. You draw its diagram, find three threats and defend which one you would address first. A complete model is not expected. What is looked at is **how you decide and what you rely on**.
+
+The oral also takes part of one of the stage's challenges, with new data: you explain a decision, say what would change if a condition changed and check it. You practice that by solving the challenge again; here you rehearse the rest. The practice oral in the assessment for classes 1 to 7 is different: it has five parts and lasts about 20 minutes.
 
 For this class's rehearsal, split the time like this:
 
@@ -51,4 +53,4 @@ Set a timer for four minutes. Say out loud what you would address first, with th
 - A priority is defended by comparing: harm, who can do it and what is on record.
 - A follow-up question asks for reasons. What you do not know gets said too.
 
-> **Sources:** the oral's instructions are the ones in the stage plan. The split of the time is for this rehearsal, not a rule of the exam. The four parts of a defense and the cases are our own. Rehearsing without looking at your notes is based on [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf), by the IES (2007), recommendation 5; that guide talks about study quizzes, not about this oral.
+> **Sources:** the oral's instructions are the ones in the stage plan. The split of the time is for this rehearsal, not a rule of the exam. The four parts of a defense and the cases are our own. Rehearsing without looking at your notes is based on [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf), by the IES (2007), recommendation 5, in the public domain; that guide talks about study quizzes, not about this oral.
