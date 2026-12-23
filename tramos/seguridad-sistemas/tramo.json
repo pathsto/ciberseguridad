@@ -104,6 +104,7 @@
     {
       "numero": 12,
       "titulo": "Una identidad para muchos equipos: directorio y Kerberos",
+      "carpeta": "12-directorio-y-kerberos",
       "practica": "Qué se aprende: explicar qué se gana y qué se arriesga al decidir la identidad en un solo lugar, y qué pasa con un acceso ya entregado cuando se da de baja a alguien. Leer §1.1 del RFC 4120 en inglés. En la máquina virtual, un script arma un reino de Kerberos de prueba con dos personas y dos servicios, accesible solo desde ella. Pedir un ticket con kinit, predecir con klist qué aparece al pedir el de un servicio y comprobar que ese servicio lo valida con su propia clave, sin recibir la contraseña. Impedir con kadmin.local que se le den tickets nuevos a una persona y comprobar por separado tres cosas: un kinit nuevo, el ticket de servicio que ya tenía y el pedido de otro servicio con el ticket inicial que ya tenía. Relacionar cada pieza con Active Directory en un esquema. Resultado: la secuencia de pedidos y la tabla de qué se corta al instante y qué recién al vencer. Usa la idea de cuenta vencida de la clase 1 y la recuerda."
     },
     {

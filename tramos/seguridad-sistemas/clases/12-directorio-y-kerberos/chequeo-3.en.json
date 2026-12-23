@@ -1,0 +1,32 @@
+{
+  "original": "008403808906",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Iara signed in at 9 to a map publisher’s system, and the system gave her a digital pass valid until 17. The programs read the pass and its time; they ask the system nothing and keep no other list. At 10 Iara’s account is closed. At 11 she opens one of those programs with the pass. What happens?",
+      "opciones": [
+        "She doesn’t get in: when the account is closed, the pass stops being valid",
+        "She gets in: the program looks at the pass, and the pass hasn’t changed",
+        "She doesn’t get in: the program asks her for the password again"
+      ],
+      "explicacion": "She gets in. The one deciding at 11 is the program, and the data it looks at is the time on the pass. Closing the account changed another piece of data, somewhere else. The most likely mistake is the first: it assumes a notice that the question doesn’t mention. To cut before 17, the program would have to look at something else, such as a list of its own. Dante’s case, from the reading, is the same: he can use `muelle` until 24:00, and a little longer because of the tolerance. In `chat`, as long as he stays connected, not even that time cuts him off. If you can’t wait, you have to change the key of both services, not accept the old one and close his `chat` session: everyone will have to ask for another ticket."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An initial ticket expires at 18:00 and isn’t renewed. At 17:50 Omar uses it to ask for a ticket for `boyas`. In that realm, service tickets last eight hours at most. When does the `boyas` one expire?",
+      "opciones": [
+        "At 1:50, eight hours after asking for it",
+        "At 17:55: late requests last five minutes",
+        "At 18:00, the same as the initial one"
+      ],
+      "explicacion": "At 18:00. A service ticket doesn’t expire later than the initial one it was requested with. The most likely mistake is the first, because eight hours is the maximum, not a promise: whatever comes first wins. The five minutes are something else, the usual tolerance between clocks."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At 10, **one** person’s access to `planillas` has to be cut right now. Nobody else should notice. `planillas` looks at its list on every request. Which change works?",
+      "opciones": [
+        "Taking that person off the `planillas` list",
+        "Changing the `planillas` key and not accepting the old one",
+        "Forbidding the KDC from issuing them new tickets"
+      ],
+      "explicacion": "Taking them off the list: the service looks at it on every request and it reaches only that person. Changing the key cuts them off too, and with them everyone who had a `planillas` ticket. Forbidding new tickets is needed anyway, for everything else, but it doesn’t touch the one they already have. In a real removal you do both: the list to cut now and the KDC so that they can’t sign in again."
+    }
+  }
+}
