@@ -41,6 +41,8 @@ VARIANTES = {
     "salt-al-azar": con(f"    return {LLAMADA.format(INFO).replace('salt=SALT', 'salt=os.urandom(32)')}\n"),
     "sin-secreto": con(f"    return {LLAMADA.format(INFO).replace('derive(secreto)', 'derive(uso.encode())')}\n"),
     "secreto-en-info": con(f"    return {LLAMADA.format('secreto + uso.encode()')}\n"),
+    "medio-secreto-en-info": con(f"    return {LLAMADA.format('secreto[:16] + uso.encode()')}\n"),
+    "medio-secreto-en-hexa": con(f"    return {LLAMADA.format('(secreto.hex()[:32] + uso).encode()')}\n"),
     "en-cadena": con(f"    clave = {DE_PASAJEROS}\n"
                      '    if uso == "caldera":\n        secreto = clave\n'
                      f"        clave = {DE_CALDERA}\n    return clave\n"),

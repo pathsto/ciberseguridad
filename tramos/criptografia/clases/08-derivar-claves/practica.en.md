@@ -1,5 +1,5 @@
 ---
-original: 225b383769e6
+original: 4fc969d01ed4
 ---
 # Two keys from a single secret
 
@@ -46,7 +46,7 @@ The sheets, the people and the secrets are made up. **Don't use a password of yo
 | `el secreto no está en info` | the secret isn't in info |
 | `Las dos claves son iguales. ¿Dónde usa derivar el dato «uso»?` | the two keys are equal. Where does `derivar` use the `uso` input? |
 | `Quien se lleva esa clave se lleva el secreto` | whoever takes that key takes the secret, and with it all the others |
-| `info va a la vista: no puede llevar el secreto` | info is in plain view: it can't carry the secret |
+| `info va a la vista: no puede llevar el secreto, ni una parte` | info is in plain view: it can't carry the secret, or any part of it |
 | `Cambia en cada llamada: mañana no podrías volver a abrir la planilla` | it changes on every call: tomorrow you couldn't open the sheet again |
 | `La clave no depende del secreto` | the key doesn't depend on the secret |
 | `No encuentro una llamada a HKDF que reciba el secreto y dé esa clave` | I can't find a call to HKDF that takes the secret and gives that key. There are other ways to separate keys, but this program can't check them |
@@ -153,6 +153,7 @@ Without installing: **output A**.
    | `.encode()` and `.decode()` | Turn text into bytes, and bytes into text |
    | `.hex()` and `bytes.fromhex(…)` | Show bytes in hexadecimal, and the other way round |
    | `try` and `except InvalidTag` | Tries something. If the library signals `InvalidTag`, it takes the other path. That signal is an **exception**: it stops the program, unless the code says what to do |
+   | `nonce` | A value AES-GCM asks for each time it encrypts and that isn't repeated with the same key. It isn't secret and is stored with the encrypted data |
    | `sys.argv` | The list of what you typed after `python` |
    | `f"… {uso}"` | Text that carries the value of a variable inside |
 
@@ -259,7 +260,7 @@ A salt works has twelve ponds, with twelve sensors in each. Each sensor sends it
 This is the report by Rufino, who installed the system:
 
 1. “The salt is the same for all the sensors and it's in plain view: it's the first thing to change.”
-2. “Because of the theft there's no need to change any other sensor's key.”
+2. “Because of the theft there's no need to change the keys of the sensors in the other 143 places.”
 3. “The new sensor already has its key, so the stolen one's is no longer any use.”
 4. “No two sensors have the same key.”
 5. “Whoever finds the drive would have to guess a 32-byte key.”

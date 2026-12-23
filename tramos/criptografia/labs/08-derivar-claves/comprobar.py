@@ -63,9 +63,12 @@ def revisar(derivar):
          "Hay otras maneras de separar claves, pero este programa no puede comprobarlas."),
     ]
     infos = {uso: {una["info"] for una in origen[uso]} for uso in USOS}
-    a_la_vista = not any(secreto in info or secreto.hex().encode() in info for info in infos["pasajeros"] | infos["caldera"])
+    # Tampoco puede haber una parte: busca cualquier trozo de 8 bytes, tal cual o en hexadecimal.
+    trozos = [secreto[i:i + 8] for i in range(25)]
+    a_la_vista = not any(trozo in info or trozo.hex().encode() in info
+                         for trozo in trozos for info in infos["pasajeros"] | infos["caldera"])
     pruebas.append(("el secreto no está en info", a_la_vista,
-                    "info va a la vista: no puede llevar el secreto."))
+                    "info va a la vista: no puede llevar el secreto, ni una parte."))
     aviso = None
     if una != otra and all(origen.values()) and infos["pasajeros"] & infos["caldera"]:
         aviso = ("Aviso: las claves están separadas, pero info es igual en las dos. "

@@ -73,6 +73,8 @@ practica() {
     rechaza salt-al-azar 'REVISAR mismo secreto y mismo uso'
     rechaza sin-secreto 'REVISAR otro secreto, otra clave'
     rechaza secreto-en-info 'REVISAR el secreto no está en info'
+    rechaza medio-secreto-en-info 'REVISAR el secreto no está en info'
+    rechaza medio-secreto-en-hexa 'REVISAR el secreto no está en info'
     rechaza en-cadena 'REVISAR cada clave sale del secreto'
     rechaza xor 'REVISAR cada clave sale del secreto'
     rechaza sin-return 'tiene que devolver 32 bytes'

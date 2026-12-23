@@ -1,5 +1,5 @@
 ---
-original: 9a80b8b25bb8
+original: 4c8e81c59948
 ---
 # Solution: two keys from a single secret
 
@@ -41,7 +41,7 @@ The text of the info can be another one, as long as it's different for each use 
 
 **Point 5.** Because whoever took something also has the program. If it were tried only as a key, `filtrar secreto` wouldn't open anything, and it would look as if losing the secret didn't matter.
 
-**The checker.** With that function it says `bien` six times and `Todo pasa.` It accepts other ways of separating, such as a different salt per use or splitting a longer output in two. They protect just as well, and it notes that the task asked for changing the info. If you separated the keys without HKDF, it marks `REVISAR` because it can't check it, not because it's wrong.
+**The checker.** With that function it says `bien` six times and `Todo pasa.` It accepts other ways of separating, such as a different salt per use or splitting a longer output in two. They protect just as well, and it notes that the task asked for changing the info. If you separated the keys without HKDF, it marks `REVISAR` because it can't check it. It may protect, like HMAC with the secret as its key, or protect nothing, like adding the name of the use to the secret: there, one key leads back to the secret, even if `filtrar` shows a rejection. Use HKDF, which is what the task asks for.
 
 **Point 7.** One key: the boiler one. They can have the program, the salt and the info. Not the secret.
 
@@ -79,8 +79,8 @@ No error appears. The two keys are equal, the sheets open and `filtrar caldera` 
 
 Points **1, 3, 4 and 5** are wrong. Point **2** is correct.
 
-1. **Wrong.** The salt isn't secret and can be reused (B). What separates the keys is the info. Changing the salt would mean loading 144 new keys and wouldn't fix any of the real problems.
-2. **Correct.** The sensor had its own key and nothing else (C). It doesn't lead to the secret, which is strong (A), or to any other key. And no other sensor shares that one: `pileta73` comes only from pond 7 with sensor 3.
+1. **Wrong.** The salt isn't secret and can be reused (B). What separates the keys is the info. Changing the salt would mean loading 144 new keys. It would also shut out the stolen key, and changing one key is enough for that. It wouldn't separate the two pairs that collide or fix the drive.
+2. **Correct.** The sensor had its own key and nothing else (C). It doesn't lead to the secret, which is strong (A), or to any other key. And no sensor in another place shares that one: `pileta73` comes only from pond 7 with sensor 3. The one put in the stolen one's place does share it: that's point 3.
 3. **Wrong.** The new sensor is in the same place, with the same info, the same salt and the same secret: it has **the same key** as the stolen one (B and D). Whoever has it can read the new one's measurements and send false ones that the office will accept.
 4. **Wrong.** Without a separator, two pairs get confused: pond 1 with sensor 11 and pond 11 with sensor 1 give `pileta111`; pond 1 with sensor 12 and pond 11 with sensor 2 give `pileta112`. Finding one is enough.
 5. **Wrong.** They have to guess the manager's password (E). The salt is on the drive and HKDF is fast. If they find it, they have the secret, and with it the keys of all the sensors.
@@ -90,7 +90,7 @@ Points **1, 3, 4 and 5** are wrong. Point **2** is correct.
 - **Sensor 3 of pond 7.** Someone already has that key. It's given an info with a version, such as `pileta=7;sensor=3;v=2`, the new key is loaded and the office stops accepting the old one. **Test:** a message encrypted with the stolen one's key is accepted today; afterwards it has to be rejected, and one from the new sensor has to open.
 - **The drive.** If it falls, everything falls. The copy is encrypted with a random 32-byte key kept somewhere else, or the password goes through Argon2id and the drive is kept locked away. **Test:** on a trial copy, with a made-up secret and a password that's on a short list, search for it: today it turns up right away. With the random key, the list gives nothing; with Argon2id, each attempt costs more and a password on the list turns up all the same.
 
-The order can be different if you justify it: the theft has already happened and affects one sensor; the drive is a risk that affects them all. The separators come third, because the ones sharing a key are two pairs of sensors that are still in their place. Choosing them among the first two can be defended if you explain what you leave for later. Changing the salt can't.
+The order can be different if you justify it: the theft has already happened and affects one sensor; the drive is a risk that affects them all. The separators come third, because the ones sharing a key are two pairs of sensors that are still in their place. Choosing them among the first two can be defended if you explain what you leave for later. Changing the salt because it's in plain view can't. Changing it to shut out the stolen key works, and costs 143 extra changes.
 
 **What would remain unprotected:** the measurements already read with the stolen key, a sensor that someone opens to get its key out and the office computer, which has the secret.
 

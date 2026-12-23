@@ -38,7 +38,7 @@ El texto del info puede ser otro, mientras sea distinto en cada uso y no lleve e
 
 **Punto 5.** Porque quien se llevó algo también tiene el programa. Si solo se probara como clave, `filtrar secreto` no abriría nada, y parecería que perder el secreto no importa.
 
-**El verificador.** Con esa función dice `bien` seis veces y `Todo pasa.` Acepta otras maneras de separar, como un salt distinto por uso o partir en dos una salida más larga. Protegen igual, y avisa que la consigna pedía cambiar el info. Si separaste las claves sin HKDF, marca «REVISAR» porque no lo puede comprobar, no porque esté mal.
+**El verificador.** Con esa función dice `bien` seis veces y `Todo pasa.` Acepta otras maneras de separar, como un salt distinto por uso o partir en dos una salida más larga. Protegen igual, y avisa que la consigna pedía cambiar el info. Si separaste las claves sin HKDF, marca «REVISAR» porque no lo puede comprobar. Puede proteger, como HMAC con el secreto de clave, o no proteger nada, como sumarle el nombre del uso al secreto: ahí de una clave se vuelve al secreto, aunque `filtrar` muestre un rechazo. Usá HKDF, que es lo que pide la consigna.
 
 **Punto 7.** Una clave: la de la caldera. El programa, el salt y el info los puede tener. El secreto, no.
 
@@ -76,8 +76,8 @@ Lo mostró `filtrar`. `tren.py` solo abre cada planilla con su clave, y eso sale
 
 Los puntos **1, 3, 4 y 5** están equivocados. El **2** es correcto.
 
-1. **Equivocado.** El salt no es secreto y se puede volver a usar (B). Lo que separa las claves es el info. Cambiar el salt obligaría a cargar 144 claves nuevas y no arreglaría ninguno de los problemas reales.
-2. **Correcto.** El sensor tenía su clave y nada más (C). De ella no se llega al secreto, que es fuerte (A), ni a otra clave. Y ningún otro sensor comparte esa: `pileta73` sale solo de la pileta 7 con el sensor 3.
+1. **Equivocado.** El salt no es secreto y se puede volver a usar (B). Lo que separa las claves es el info. Cambiar el salt obligaría a cargar 144 claves nuevas. De paso dejaría afuera la clave robada, y para eso alcanza con cambiar una. No separaría los dos pares que chocan ni arreglaría el pendrive.
+2. **Correcto.** El sensor tenía su clave y nada más (C). De ella no se llega al secreto, que es fuerte (A), ni a otra clave. Y ningún sensor de otro lugar comparte esa: `pileta73` sale solo de la pileta 7 con el sensor 3. El que pusieron en el lugar del robado sí la comparte: es el punto 3.
 3. **Equivocado.** El sensor nuevo está en el mismo lugar, con el mismo info, el mismo salt y el mismo secreto: tiene **la misma clave** que el robado (B y D). Quien lo tiene puede leer las mediciones del nuevo y mandar otras falsas que la oficina va a aceptar.
 4. **Equivocado.** Sin separador, dos pares se confunden: la pileta 1 con el sensor 11 y la pileta 11 con el sensor 1 dan `pileta111`; la pileta 1 con el sensor 12 y la pileta 11 con el sensor 2 dan `pileta112`. Con encontrar uno alcanza.
 5. **Equivocado.** Tiene que adivinar la contraseña de la encargada (E). El salt está en el pendrive y HKDF es rápida. Si la encuentra, tiene el secreto, y con él las claves de todos los sensores.
@@ -87,7 +87,7 @@ Los puntos **1, 3, 4 y 5** están equivocados. El **2** es correcto.
 - **El sensor 3 de la pileta 7.** Alguien ya tiene esa clave. Se le da un info con versión, como `pileta=7;sensor=3;v=2`, se carga la clave nueva y la oficina deja de aceptar la vieja. **Prueba:** un mensaje cifrado con la clave del robado hoy se acepta; después se tiene que rechazar, y uno del sensor nuevo tiene que abrir.
 - **El pendrive.** Si cae, cae todo. Se cifra la copia con una clave al azar de 32 bytes guardada en otro lugar, o se pasa la contraseña por Argon2id y se guarda el pendrive bajo llave. **Prueba:** en una copia de ensayo, con un secreto inventado y una contraseña que esté en una lista corta, buscarla: hoy aparece enseguida. Con la clave al azar, la lista no da nada; con Argon2id, el intento cuesta más y una contraseña de la lista aparece igual.
 
-El orden puede ser otro si lo justificás: el robo ya ocurrió y afecta a un sensor; el pendrive es un riesgo que los afecta a todos. Los separadores van tercero, porque los que comparten clave son dos pares de sensores que siguen en su lugar. Elegirlos entre los dos primeros se defiende si explicás qué dejás para después. Cambiar el salt, no.
+El orden puede ser otro si lo justificás: el robo ya ocurrió y afecta a un sensor; el pendrive es un riesgo que los afecta a todos. Los separadores van tercero, porque los que comparten clave son dos pares de sensores que siguen en su lugar. Elegirlos entre los dos primeros se defiende si explicás qué dejás para después. Cambiar el salt porque está a la vista, no. Cambiarlo para dejar afuera la clave robada funciona, y cuesta 143 cambios de más.
 
 **Qué quedaría sin proteger:** las mediciones que ya se leyeron con la clave robada, un sensor que alguien abra para sacarle la clave y la computadora de la oficina, que tiene el secreto.
 

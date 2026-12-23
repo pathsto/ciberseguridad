@@ -4,7 +4,7 @@ Las equivocadas son la **3**, la **6** y la **8**.
 
 ## Las tres equivocadas
 
-**3. Los mismos datos dan la misma clave.** HKDF no usa nada al azar. Derivar de nuevo devuelve la clave que ya se filtró. **Evidencia:** en el verificador, «mismo secreto y mismo uso, misma clave» da `bien` con la copia corregida. **Prueba mínima:** llamar dos veces a `derivar(secreto, "caldera")` y comparar: son iguales. **Qué hacía falta:** preguntarse qué dato cambió. Para tener otra clave hay que cambiar el info, por ejemplo de `v1` a `v2`, y volver a cifrar la planilla. Las copias que alguien se haya llevado siguen abriendo con la vieja.
+**3. Los mismos datos dan la misma clave.** HKDF no usa nada al azar. Derivar de nuevo devuelve la clave que ya se filtró. **Evidencia:** en el verificador, «mismo secreto y mismo uso, misma clave» da `bien` con la copia corregida. **Prueba mínima:** llamar dos veces a `derivar(secreto, "caldera")` y comparar: son iguales. **Qué hacía falta:** preguntarse qué dato cambió. Para tener otra clave alcanza con cambiar el info, por ejemplo de `v1` a `v2`. Después hay que volver a cifrar la planilla. Las copias que alguien se haya llevado siguen abriendo con la vieja.
 
 **6. HKDF no agrega valores posibles.** La clave mide 32 bytes, pero hay tantas como frases probables. **Evidencia:** el §4 del RFC 5869 dice que HKDF no puede aumentar la entropía. **Prueba mínima:** `pin.py` da una clave de 32 bytes y la encuentra en menos de un segundo, porque prueba PIN y no claves. Con una frase los valores son más, y la cuenta es la misma: se prueban frases. **Qué hacía falta:** mirar lo que entra, no el largo de lo que sale.
 

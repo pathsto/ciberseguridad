@@ -1,5 +1,5 @@
 {
-  "original": "b9cfcbc08c48",
+  "original": "cdad8e61eeff",
   "recursos": {
     "nist-criptografia": {
       "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
@@ -63,7 +63,7 @@
     },
     "contrasenas-owasp": {
       "titulo": "Password Storage Cheat Sheet",
-      "por_que": "Class 7. Read: from the introduction to “PBKDF2”. It covers the salt, the cost, how to raise it when the person signs in again, and minimum values for Argon2id and scrypt. The values change: check them when writing the class."
+      "por_que": "Classes 7 and 8. Read: from the introduction to “PBKDF2”. It covers the salt, the cost, how to raise it when the person signs in again, and minimum values for Argon2id and scrypt. The values change: check them when writing the class. Class 8 uses the Argon2id minimums."
     },
     "argon2-rfc": {
       "titulo": "RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
@@ -87,7 +87,7 @@
     },
     "claves-nist": {
       "titulo": "SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General",
-      "por_que": "Classes 8 and 13. Read: the start of §5.2 (one key, one use), the start of §5.3.4 (the public key may go on verifying after the private one has stopped signing), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it)."
+      "por_que": "Classes 8 and 13. Read: the start of §5.2 (one key, one use), the start of §5.3.4 (the public key may go on verifying after the private one has stopped signing), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it). For class 8, also: §8.2.4 (deriving keys) and table 4 (128 bits as an acceptable strength)."
     },
     "dh-wiki-es": {
       "titulo": "Diffie–Hellman key exchange (Spanish edition)",
@@ -159,7 +159,7 @@
     },
     "claves-owasp": {
       "titulo": "Key Management Cheat Sheet",
-      "por_que": "Class 13. Read: from “Storage” to “Key Compromise and Recovery”. It explains that changing the master key does not change the data keys, and that a lost encryption key means lost data."
+      "por_que": "Classes 8 and 13. Read: “Key Usage” (one key, one use) and from “Storage” to “Key Compromise and Recovery”. It explains that changing the master key does not change the data keys, and that a lost encryption key means lost data."
     },
     "secretos-owasp": {
       "titulo": "Secrets Management Cheat Sheet",

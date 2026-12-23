@@ -117,6 +117,7 @@ Sin instalar: **salidas A**.
    | `.encode()` y `.decode()` | Convierten un texto en bytes, y bytes en un texto |
    | `.hex()` y `bytes.fromhex(…)` | Muestran bytes en hexadecimal, y al revés |
    | `try` y `except InvalidTag` | Intenta algo. Si la biblioteca avisa `InvalidTag`, sigue por el otro camino. Ese aviso es una **excepción**: corta el programa, salvo que el código diga qué hacer |
+   | `nonce` | Un valor que AES-GCM pide en cada cifrado y que no se repite con la misma clave. No es secreto y se guarda junto a lo cifrado |
    | `sys.argv` | La lista de lo que escribiste después de `python` |
    | `f"… {uso}"` | Un texto que lleva adentro el valor de una variable |
 
@@ -223,7 +224,7 @@ Una salina tiene doce piletas, con doce sensores en cada una. Cada sensor manda 
 Este es el informe de Rufino, que instaló el sistema:
 
 1. «El salt es el mismo para todos los sensores y está a la vista: es lo primero que hay que cambiar.»
-2. «Por el robo no hace falta cambiar la clave de ningún otro sensor.»
+2. «Por el robo no hace falta cambiar la clave de los sensores que están en los otros 143 lugares.»
 3. «El sensor nuevo ya tiene su clave, así que la del robado no sirve más.»
 4. «No hay dos sensores con la misma clave.»
 5. «Quien encuentre el pendrive tendría que adivinar una clave de 32 bytes.»

@@ -1,5 +1,5 @@
 ---
-original: 2a17dabd7566
+original: 5079d625eab8
 ---
 # One secret, several keys
 
@@ -70,4 +70,4 @@ When you finish, delete the `.venv` folder. The library was in there and nothing
 
 ## Maintenance
 
-`bash probar.sh` installs the library with the same command in a temporary folder, does the practice from start to finish and repeats it with 48.0.1, the oldest version the class accepts. It also tests twelve copies solved badly or differently. It needs a network connection. `PYTHON=/path/to/python bash probar.sh` uses a Python that already has the library and installs nothing.
+`bash probar.sh` installs the library with the same command in a temporary folder, does the practice from start to finish and repeats it with 48.0.1, the oldest version the class accepts. It also tests fourteen copies solved badly or differently. It needs a network connection. `PYTHON=/path/to/python bash probar.sh` uses a Python that already has the library and installs nothing.
