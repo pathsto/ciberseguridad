@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una heladería, el lector de tarjetas se traba casi todos los días y se arregla en un minuto. El freezer nunca falló; si fallara un sábado, se perdería toda la mercadería. Alguien dice: «Lo del lector es más grave, porque pasa siempre». ¿Qué está mezclando y qué dirías de cada problema?",
+      "respuesta_modelo": "Mezcla cada cuánto pasa con cuánto daño hace. El lector es muy probable y de poco impacto. El freezer tiene mucho impacto y una probabilidad que no se sabe.",
+      "explicacion": "Son dos preguntas distintas, y acá apuntan a problemas distintos: el lector pasa seguido y cuesta poco; el freezer costaría mucho y no se sabe cada cuánto puede pasar. Que nunca haya fallado no permite escribir «baja» sin saber desde cuándo se usa ni cómo está. El error más probable es elegir uno con una sola de las dos preguntas. Hoy les vas a poner números a las dos."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un vivero, alguien revisa si se podría entrar en el sistema de pedidos con una contraseña vieja. Nadie probó ni quedó anotado si esa contraseña sigue activa. ¿Qué se puede escribir?",
+      "opciones": [
+        "Que está desactivada, porque nadie la usó",
+        "Que no consta, y a quién preguntarle",
+        "Que ya entraron, porque era posible"
+      ],
+      "correcta": 1,
+      "explicacion": "No consta: falta el dato, y se puede pedir. Es el estado que usaste con los árboles de ataque. El error más probable es el primero, que toma la falta de noticias como una buena noticia. El tercero convierte lo posible en algo que pasó. Hoy vas a usar la misma honestidad con los números: sin dato no se escribe cero."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una imprenta contrata una cobertura que le paga las horas extra si se rompe la guillotina. Al mes siguiente, la guillotina se rompe. ¿Qué cambió gracias a la cobertura?",
+      "opciones": [
+        "Que se rompa menos seguido",
+        "Que los trabajos salgan a tiempo",
+        "Quién paga una parte del costo"
+      ],
+      "correcta": 2,
+      "explicacion": "Cambió quién paga una parte. Compartir un costo no hace que el problema pase menos ni que el trabajo salga igual. El error más probable es el segundo: el dinero llega, y los trabajos siguen atrasados. Conviene preguntar siempre qué parte cambia: cuántas veces pasa, cuánto daño hace o quién lo paga."
+    }
+  ]
+}
