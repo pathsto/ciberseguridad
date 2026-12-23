@@ -1,8 +1,8 @@
 {
-  "original": "PENDIENTE",
+  "original": "e1a789762b75",
   "preguntas": {
     "vf-cue-01": {
-      "enunciado": "At a plant nursery, Dalia stopped working there. `passwd -S dalia` shows an `L`. That is enough to say she can no longer log in over SSH with her key.",
+      "enunciado": "At a plant nursery, Dalia stopped working there. `passwd -S dalia` shows an `L`. That is enough to say she can no longer log in with her SSH key.",
       "opciones": [
         "True",
         "False",
@@ -101,7 +101,7 @@
       "explicacion": "False. `command` sets the command and nothing else. Forwarding and the terminal are removed by `restrict`. Class 4."
     },
     "vf-seg-04": {
-      "enunciado": "An `sshd` file says `MaxAuthTries 3` on line 20 and `MaxAuthTries 6` on line 70, both outside a `Match` block. The value is 3.",
+      "enunciado": "An `sshd` file says `MaxAuthTries 3` on line 20 and `MaxAuthTries 6` on line 70, both outside a `Match` block. Nothing else sets that value. The value is 3.",
       "opciones": [
         "True",
         "False",
@@ -209,7 +209,7 @@
       "explicacion": "False. It is the other way round: it runs with its owner's permissions, whoever executes it. Class 5."
     },
     "vf-sud-08": {
-      "enunciado": "A service with `PrivateTmp=yes` saves a file in `/tmp`. Another account looks in `/tmp` and does not find it, even though the file exists.",
+      "enunciado": "A service with `PrivateTmp=yes` saves a file in `/tmp`. Another account, without `sudo`, looks in `/tmp` and does not find it, even though the file exists.",
       "opciones": [
         "True",
         "False",
@@ -371,7 +371,7 @@
       "explicacion": "False. That name is chosen by whoever writes. The ones the system adds start with an underscore, such as `_COMM` and `_UID`. Class 11."
     },
     "vf-reg-02": {
-      "enunciado": "Someone logs in with their account and runs a command with `sudo`. In the audit log, `uid` says `root` and `auid` still says their account.",
+      "enunciado": "Someone logs in with their account and runs a command with `sudo`. In the audit log, for the program that command started, `uid` says `root` and `auid` still says their account.",
       "opciones": [
         "True",
         "False",

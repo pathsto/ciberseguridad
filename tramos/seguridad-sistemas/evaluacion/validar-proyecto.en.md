@@ -1,5 +1,5 @@
 ---
-original: PENDIENTE
+original: cffee30411bf
 ---
 # Validate your project
 
@@ -90,7 +90,9 @@ HOW YOU CHECK IT
   folder or package they use without having created it first. A public key that each person brings from their
   own computer, or a secret typed in by hand when installing, counts if the instructions say so. The checking
   script must not change the machine: look for whether it creates, deletes, restarts or corrects anything. A
-  temporary file of its own is fine, and so is trying something forbidden to see it fail.
+  temporary file of its own is fine, and so is trying something forbidden to see it fail. If a row cannot be
+  checked that way, for example because it takes another person's key, it is enough for the script or the
+  report to say so.
 - Objective 5: look for an output for each row. A test done as root does not show what a person can do. For a
   row that fails, the error or the code has to be visible. For the account removal, look for each path that
   person had: password, SSH key, sudo and the permission of the agent acting on their behalf. Locking the

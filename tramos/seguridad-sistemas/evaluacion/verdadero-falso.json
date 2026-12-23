@@ -3,7 +3,7 @@
     {
       "id": "vf-cue-01",
       "tipo": "opcion",
-      "enunciado": "En un vivero, Dalia dejó de trabajar. `passwd -S dalia` muestra una `L`. Con eso alcanza para decir que ya no puede entrar por SSH con su clave.",
+      "enunciado": "En un vivero, Dalia dejó de trabajar. `passwd -S dalia` muestra una `L`. Con eso alcanza para decir que ya no puede entrar con su clave de SSH.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -135,7 +135,7 @@
     {
       "id": "vf-seg-04",
       "tipo": "opcion",
-      "enunciado": "Un archivo de `sshd` dice `MaxAuthTries 3` en el renglón 20 y `MaxAuthTries 6` en el 70, los dos fuera de un bloque `Match`. Vale 3.",
+      "enunciado": "Un archivo de `sshd` dice `MaxAuthTries 3` en el renglón 20 y `MaxAuthTries 6` en el 70, los dos fuera de un bloque `Match`. Nada más fija ese valor. Vale 3.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -279,7 +279,7 @@
     {
       "id": "vf-sud-08",
       "tipo": "opcion",
-      "enunciado": "Un servicio con `PrivateTmp=yes` guarda un archivo en `/tmp`. Otra cuenta mira `/tmp` y no lo encuentra, aunque el archivo exista.",
+      "enunciado": "Un servicio con `PrivateTmp=yes` guarda un archivo en `/tmp`. Otra cuenta, sin `sudo`, mira `/tmp` y no lo encuentra, aunque el archivo exista.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -495,7 +495,7 @@
     {
       "id": "vf-reg-02",
       "tipo": "opcion",
-      "enunciado": "Alguien entra con su cuenta y corre una orden con `sudo`. En auditoría, `uid` dice `root` y `auid` sigue diciendo su cuenta.",
+      "enunciado": "Alguien entra con su cuenta y corre una orden con `sudo`. En auditoría, en el programa que esa orden abrió, `uid` dice `root` y `auid` sigue diciendo su cuenta.",
       "opciones": [
         "Verdadero",
         "Falso",

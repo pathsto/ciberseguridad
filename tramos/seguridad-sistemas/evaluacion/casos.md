@@ -6,7 +6,7 @@ Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de l
 
 ## Cómo se usan
 
-1. **Respondé.** Elegí un caso (A o B) y respondelo **sin apuntes, sin buscar y sin ayuda**, por escrito o en voz alta grabándote. Las preguntas van en orden: contestá cada una antes de leer lo que sigue. Calculá entre 70 y 100 minutos para responder y unos 25 para cotejar; es una estimación, no un límite. Podés hacer una pausa después de la pregunta 2.
+1. **Respondé.** Elegí un caso (A o B) y respondelo **sin apuntes, sin buscar y sin ayuda**, por escrito o en voz alta grabándote. Las preguntas van en orden: contestá cada una antes de leer lo que sigue. La 2 nombra los arreglos, así que si la leés antes te contesta la 1. Calculá entre 70 y 100 minutos para responder y unos 25 para cotejar; es una estimación, no un límite. Podés hacer una pausa después de la pregunta 2.
 2. **Anotá tu confianza.** Antes de comparar, poné de 1 (muy poca) a 5 (mucha) en cada pregunta.
 3. **Compará y marcá.** En «Para comparar», leé primero solo el dato de la pregunta 2. Frená ahí y escribí si acertaste, por qué y qué no demuestra ese dato. Después leé el resto y marcá la [lista](lista.md) con tu frase al lado de cada casilla.
 4. **Otro día, la variante.** Sin mirar lo anterior, resolvé la variante del mismo caso (A2 o B2) y repetí los pasos 2 y 3. Cambia lo que se apartó y dónde está: no esperes la misma respuesta.
@@ -17,11 +17,11 @@ Cada caso trae seis preguntas, una por criterio de la lista. Primero, un equipo 
 
 **Lo que vale para los cuatro casos**
 
-- **Los equipos** tienen Debian 13. La tabla es lo previsto. Una cosa **se apartó** si una salida muestra que no cumple su fila. Lo que la fila deja libre puede cambiar sin apartarse. Que quien administra puede todo con `sudo`, tomalo como comprobado.
+- **Los equipos** tienen Debian 13. La tabla es lo previsto. Una cosa **se apartó** si una salida muestra que no cumple su fila; si rompe más de una, alcanza con nombrar una. Lo que la fila deja libre puede cambiar sin apartarse. Que quien administra puede todo con `sudo`, tomalo como comprobado.
 - **La sonda** es una orden de prueba que corre con la misma cuenta y las mismas opciones de aislamiento que el servicio. Muestra qué podría hacer un programa en ese lugar.
 - **El registro.** Está completo en lo que las reglas mandan anotar, y nadie lo cambió. Las horas son del reloj del equipo, salvo que el caso diga otra cosa. En las líneas de auditoría la fecha va mes/día/año.
 - **Dos respuestas para clasificar una frase.** *Lo demuestra*: las líneas del caso, solas o juntas, alcanzan para afirmarla. *No lo demuestra*: no alcanzan, o dicen lo contrario.
-- **Los tokens.** La firma de cada uno ya se comprobó con la clave del emisor previsto, y está bien. Se acepta un token solo si se cumplen todas las comprobaciones que nombra el caso.
+- **Los tokens.** La firma de cada uno ya se comprobó con la clave del emisor previsto, y está bien. `exp` es la hora desde la cual ya no se acepta. Se acepta un token solo si se cumplen todas las comprobaciones que nombra el caso.
 
 ---
 
@@ -193,7 +193,7 @@ Es 9 de diciembre. Una cristalería tiene un equipo, `copa`, con el servicio `ca
 | Samuel | Entra con su clave de SSH. Administra: puede todo con `sudo` |
 | Yamila | Entra con su clave. Con `sudo` puede editar `/etc/catalogo/precios.conf`, con `sudoedit`, y nada más |
 | Otto | Entra con su clave. No puede nada con `sudo`. Lee el registro del equipo, para avisar si algo falla |
-| Perla | Se fue el 4 de diciembre. No entra por ningún camino y no le queda nada corriendo |
+| Perla | Trabajó hasta el 4 de diciembre. No entra por ningún camino y no le queda nada corriendo |
 | Claves de SSH | Cada persona tiene una sola: la de la huella que anotó Samuel |
 | `catalogo` | Corre con su propia cuenta |
 | Clave para `stock` | La conocen el servicio y Samuel, nadie más |
@@ -230,7 +230,7 @@ S7  Registro                            hoy: MaxRetentionSec=45day
                                         anotado en octubre: 30day
 ```
 
-Con `NIVEL=detalle`, `catalogo` escribe en el registro cada pedido entero. Sin esa opción, escribe solo si hubo un error, y no pone la clave. `stock` acepta la clave `c7`, que es la que se ve en S6. Samuel puede emitir otra, `c8`, y retirar cualquiera de las dos.
+El `(ALL : ALL) ALL` de S3 viene del grupo `sudo`. Con `NIVEL=detalle`, `catalogo` escribe en el registro cada pedido entero. Sin esa opción, escribe solo si hubo un error, y no pone la clave. `stock` acepta la clave `c7`, que es la que se ve en S6. Samuel puede emitir otra, `c8`, y retirar cualquiera de las dos.
 
 1. **Qué se apartó.** Hay **tres** cosas que se apartaron. Para cada una: qué fila rompe, qué salida la muestra y qué podría pasar por eso. Después decí qué cambió sin apartarse, y qué fila ninguna salida alcanza a comprobar, con la orden que usarías para mirarla.
 2. **El arreglo y lo que esperás.** Escribí un arreglo mínimo para cada una. Samuel los aplica en dos veces:
@@ -283,7 +283,7 @@ jti           c-40                          c-38
 ```
 
 4. **Dos tokens.** ¿Se acepta cada uno? Nombrá el campo que decide el rechazo, y qué cosa rara del otro no alcanza para rechazarlo. Después decí dos cosas que el token aceptado no dice.
-5. **Una decisión de permisos.** `catalogo` tiene que leer las fotos de `/srv/cristal/fotos`, sin cambiarlas. En el grupo `fotos` está solo Otto, que las carga. Yamila no tiene que verlas. Hay tres propuestas:
+5. **Una decisión de permisos.** `catalogo` tiene que leer las fotos de `/srv/cristal/fotos`, sin cambiarlas. En el grupo `fotos` está solo Otto, que las carga; las nuevas quedan con el mismo grupo y los mismos permisos. Yamila no tiene que verlas. Hay tres propuestas:
 
    ```text
    drwxr-x---  otto fotos  /srv/cristal/fotos
@@ -295,7 +295,7 @@ jti           c-40                          c-38
    - Samuel: agregar `SupplementaryGroups=fotos` a la unidad, que suma ese grupo solo a este servicio.
 
    ¿Qué consigue y qué deja de más cada una? Elegí o escribí la tuya. Decí una prueba que tiene que pasar y una que tiene que fallar.
-6. **Dos tramos anteriores.** **(a)** De *Arquitectura de computadoras y sistemas operativos*: alguien propone pasar `catalogo` a un contenedor en el mismo equipo, «así tiene su propio kernel y una falla del kernel de `copa` no le importa». ¿Qué está mal, y qué habría que usar para que tenga un kernel propio? **(b)** De *Introducción a la seguridad*: Samuel deja de guardar los domicilios de los clientes, porque no hacen falta. Además contrata un seguro que le devuelve una parte de lo que cueste una filtración. ¿Qué respuesta al riesgo de que se filtren los domicilios es cada una? ¿Qué no arregla la segunda?
+6. **Dos tramos anteriores.** **(a)** De *Arquitectura de computadoras y sistemas operativos*: alguien propone pasar `catalogo` a un contenedor en el mismo equipo, «así tiene su propio kernel y una falla del kernel de `copa` no le importa». ¿Qué está mal, y qué habría que usar para que tenga un kernel propio? **(b)** De *Introducción a la seguridad*: Samuel borra los domicilios de los clientes y deja de pedirlos, porque no hacen falta. Además contrata un seguro que le devuelve una parte de lo que cueste una filtración. ¿Qué respuesta al riesgo de que se filtren los domicilios es cada una? ¿Qué no arregla la segunda?
 
 ### Para comparar (A2)
 
@@ -335,7 +335,7 @@ P5  ps -u perla                     4417, subir.py             nada
   - Clases 11 y 14.
 - **Dos tokens.** **T1 se acepta.** Le queda un minuto, y todavía no venció. **T2 se rechaza por `act`**: el permiso es para `agente-copas` y quien llama es `agente-envios`. Un token se puede copiar; por eso la puerta mira además la credencial de quien llama. Que tenga un `scope` más grande no lo salva. T1 **no dice** qué le pidió Otto al agente con palabras, ni que el agente vaya a usar bien lo que lea. Clase 14.
 - **Una decisión de permisos.** La de Otto consigue que `catalogo` lea, y también que lea cualquier cuenta del equipo, Yamila incluida. La de Yamila consigue que lea, y además le da todo lo que puede `root`, y con eso una falla del servicio vale mucho más. La de Samuel alcanza: el servicio suma un grupo que solo tiene lectura. **Tiene que pasar:** la sonda de `catalogo` lee `copa-azul.jpg`. **Tiene que fallar:** la sonda intenta escribir ahí, o Yamila intenta leer. Agregar la cuenta `catalogo` al grupo `fotos` da un permiso parecido y también vale. Clases 1 y 6.
-- **Dos tramos anteriores.** **(a)** Un contenedor usa el kernel del equipo donde corre: una falla del kernel de `copa` le importa igual. Para tener otro kernel hace falta una máquina virtual. Aun así corre sobre `copa`: si el equipo se cae, se cae también. Arquitectura, clase 10. **(b)** Dejar de guardar los domicilios es **evitar**: lo que no se guarda no se filtra. El seguro es **compartir**: vuelve una parte del costo. También vale si dijiste que transfiere esa parte. No impide la filtración ni hace que los datos vuelvan a ser privados. Introducción a la seguridad, clase 3.
+- **Dos tramos anteriores.** **(a)** Un contenedor usa el kernel del equipo donde corre: una falla del kernel de `copa` le importa igual. Para tener otro kernel hace falta una máquina virtual. Aun así corre sobre `copa`: si el equipo se cae, se cae también. Arquitectura, clase 10. **(b)** Borrar los domicilios y no pedirlos más es **evitar**: lo que no se guarda no se filtra. El seguro es **compartir**: vuelve una parte del costo. También vale si dijiste que transfiere esa parte. No impide la filtración ni hace que los datos vuelvan a ser privados. Introducción a la seguridad, clase 3.
 
 ---
 
@@ -348,7 +348,7 @@ Es 14 de diciembre. Un cable carril para turistas tiene un equipo, `cumbre`. Un 
 | Leandro | Entra con su clave de SSH. Administra: puede todo con `sudo` |
 | Zoe y Fabio | Cada uno entra con su clave, la de la huella anotada. El comentario del final queda libre. No pueden nada con `sudo` |
 | Todas las cuentas | Nadie entra con contraseña, ni escribiéndola ni contestando preguntas |
-| Cuenta `viento` | La usa solo el sensor. Su clave corre `/usr/local/bin/guardar-viento` y nada más: ni otra orden, ni una terminal, ni reenvíos |
+| Cuenta `viento` | Es la del sensor. Su clave corre `/usr/local/bin/guardar-viento` y nada más: ni otra orden, ni una terminal, ni reenvíos |
 | `partes.py` | Lee `/srv/cumbre/datos` y escribe en `/srv/cumbre/partes`. AppArmor le impide leer `/srv/cumbre/legajos` |
 | Servicio `tablero` | Corre con la biblioteca del paquete `libvagon2`, versión `2.4.1-3+deb13u2` o posterior, que arregla una falla |
 
@@ -545,7 +545,7 @@ S5  dpkg-query -W libtolva1, hoy        libtolva1  3.2.1-4+deb13u5
 
    Escribí qué esperás en cada prueba a las 08:10 y a las 09:10, y por qué:
    - P1: Hilario intenta entrar con su contraseña, contestando preguntas.
-   - P2: Hilario corre `limpiar`, sin `sudo`. Antes de cada prueba se deja una planilla vieja en la carpeta.
+   - P2: Hilario corre `limpiar`, sin `sudo`. ¿Se borra la planilla vieja que se dejó en la carpeta para la prueba?
    - P3: Candela corre `sudo limpiar`, con otra planilla vieja.
    - P4: qué dice `/proc/$PID/attr/current` del proceso de `mezclas`.
    - P5: ¿`mezclas.py` puede leer `compradores`?

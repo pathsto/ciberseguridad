@@ -85,7 +85,8 @@ CÓMO LO COMPROBÁS
   carpeta o paquete usan sin haberlo creado antes. Una clave pública que cada persona trae de su equipo, o un
   secreto que se escribe a mano al instalar, valen si las instrucciones lo dicen. El script que comprueba no
   tiene que cambiar la máquina: buscá si crea, borra, reinicia o corrige algo. Vale un archivo temporal
-  propio, o intentar algo prohibido para ver que falla.
+  propio, o intentar algo prohibido para ver que falla. Si una fila no se puede comprobar así, por ejemplo
+  porque hace falta la clave de otra persona, alcanza con que el script o el informe lo digan.
 - Objetivo 5: buscá una salida para cada fila. Una prueba hecha como root no muestra lo que puede una
   persona. Para una fila que falla tiene que verse el error o el código. En la baja, buscá cada camino que
   esa persona tenía: contraseña, clave de SSH, sudo y el permiso del agente que actúa a su nombre. Bloquear

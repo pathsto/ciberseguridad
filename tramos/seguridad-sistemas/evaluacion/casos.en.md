@@ -1,31 +1,31 @@
 ---
-original: PENDIENTE
+original: d69629a0fabf
 ---
 
 # Cases to validate yourself in Systems security and identity
 
-Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw from class 1 to 15. No case tells you which class applies. Choosing it is part of the work.
+Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw in classes 1 to 15. No case tells you which class applies. Choosing it is part of the work.
 
 **They are solved on paper.** You do not need to open a terminal, `sudo` or a virtual machine. The machines, the people and the outputs are made up: the outputs are cut down, and we wrote them for the case. The [README](README.md) says what we checked on a real Debian and what we did not. The addresses are reserved for documentation.
 
 ## How to use them
 
-1. **Answer.** Choose a case (A or B) and answer it **without notes, without searching and without help**, in writing or out loud while recording yourself. The questions go in order: answer each one before reading what follows. Allow between 70 and 100 minutes to answer and about 25 to compare; this is an estimate, not a limit. You can take a break after question 2.
-2. **Write down your confidence.** Before comparing, put from 1 (very little) to 5 (a lot) on each question.
+1. **Answer.** Choose a case (A or B) and answer it **without notes, without searching and without help**, in writing or out loud while recording yourself. The questions go in order: answer each one before reading what follows. Question 2 names the fixes, so reading it early answers question 1 for you. Allow between 70 and 100 minutes to answer and about 25 to compare; this is an estimate, not a limit. You can take a break after question 2.
+2. **Write down your confidence.** Before comparing, rate each question from 1 (very little) to 5 (a lot).
 3. **Compare and tick.** In “To compare”, first read only the fact for question 2. Stop there and write whether you were right, why, and what that fact does not show. Then read the rest and tick the [checklist](lista.md) with your sentence next to each box.
-4. **Another day, the variant.** Without looking at the earlier work, solve the variant of the same case (A2 or B2) and repeat steps 2 and 3. What drifted changes, and so does where it is: do not expect the same answer.
+4. **Another day, the variant.** Without looking at the earlier work, solve the variant of the same case (A2 or B2) and repeat steps 2 and 3. Different things drifted, and in different places: do not expect the same answer.
 
-If a criterion stays at “not yet”, the checklist says what to review and how to go on. The [examiner](examinador.md) is optional: a text to paste into your own assistant, which gives you a practice oral with new cases and does not decide whether you passed.
+If a criterion stays at “not yet”, the checklist says what to review and how to go on. The [examiner](examinador.md) is optional: a text to paste into your own assistant, which gives you a practice oral exam with new cases and does not decide whether you passed.
 
 Each case has six questions, one per criterion on the checklist. First, a machine that drifted from its access table. Then a log, two tokens, a decision about permissions and two questions from earlier stages. Anything you need that was not covered in the classes is explained in the case.
 
 **What holds for all four cases**
 
-- **The machines** run Debian 13. The table is what is planned. Something **drifted** if an output shows that it does not meet its row. Whatever the row leaves open can change without drifting. That whoever administers can do everything with `sudo`, take as checked.
+- **The machines** run Debian 13. The table is what is planned. Something **drifted** if an output shows that it does not meet its row; if it breaks more than one, naming one is enough. Whatever the row leaves open can change without drifting. Take it as checked that whoever administers can do everything with `sudo`.
 - **The probe** is a test command that runs with the same account and the same isolation options as the service. It shows what a program in that place could do.
 - **The log.** It is complete in whatever the rules ask to record, and nobody changed it. The times are from the machine's clock, unless the case says otherwise. In audit lines the date is month/day/year.
-- **Two answers to classify a sentence.** *It shows it*: the lines in the case, alone or together, are enough to state it. *It does not show it*: they are not enough, or they say the opposite.
-- **The tokens.** Each one's signature has already been checked with the expected issuer's key, and it is fine. A token is accepted only if every check the case names is met.
+- **Two labels for each sentence.** *It shows it*: the lines in the case, alone or together, are enough to state it. *It does not show it*: they are not enough, or they say the opposite.
+- **The tokens.** Each one's signature has already been checked with the expected issuer's key, and it is fine. `exp` is the time from which it is no longer accepted. A token is accepted only if every check the case names is met.
 
 ---
 
@@ -38,7 +38,7 @@ It is December 1. A factory that makes alfajores, filled biscuits, has a machine
 | Noelia | Logs in with her SSH key. Administers: can do everything with `sudo` |
 | Bastián | Logs in with his key. With `sudo` he can restart `pedidos.service` and nothing else |
 | Rufina | Logs in with her key. Can do nothing with `sudo` |
-| Edgar | Left on November 27. Does not get in by any path |
+| Edgar | Left on November 27. Has no way to log in |
 | All accounts | Nobody logs in with a password, whether by typing it or by answering prompts |
 | `pedidos` | Runs as its own account. Reads `/srv/alfajores` and does not write there. Writes to `/var/lib/pedidos`. Does not read `/srv/sueldos` (“salaries”) |
 | Key for `deposito` | `k5` works. `k4` is retired |
@@ -79,7 +79,7 @@ S7  Backup                              today: OnCalendar=*-*-* 03:40:00
 
 In `sshd`, whatever is not shown is as Debian ships it. In the `sudo` rule, `*` accepts any text, spaces included.
 
-1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row no output is enough to check, with the command you would use to look at it.
+1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it.
 2. **The fix and what you expect.** Write a minimal fix for each one. Noelia applies them in two goes:
    - **At 11:00** she runs `usermod -e 1 edgar`. In the `pedidos` unit she adds `InaccessiblePaths=/srv/sueldos` and runs `systemctl daemon-reload`. She restarts nothing and does not touch the `sudo` rule.
    - **At 12:00** she changes Bastián's rule to `/usr/bin/systemctl restart pedidos.service` and restarts `pedidos`.
@@ -117,7 +117,7 @@ R5  stat, run at 18:00
    - d) “At 16:20, Noelia asked with `sudo` to delete `octubre.csv`.”
    - e) “That afternoon nobody read `noviembre.csv`.”
 
-**The tokens.** Rufina signs in to the application `vales` (“vouchers”) with the account she has at the factory's provider. It is 10:20:00. `vales` checks the issuer, that `vales` is among the audiences, the expiry with no leeway at all and the nonce it made up for that attempt. It also trusts `turnos` (“shifts”), another application of the factory. Two identity tokens arrive, in two different attempts:
+**The tokens.** Rufina signs in to the application `vales` (“vouchers”) with the account she has at the factory's provider. It is 10:20:00. `vales` checks the issuer, that `vales` is among the audiences, the expiry with no leeway at all and the nonce it generated for that attempt. It also trusts `turnos` (“shifts”), another application of the factory. Two identity tokens arrive, in two different attempts:
 
 ```text
         T1                              T2
@@ -131,7 +131,7 @@ nonce   n-71-q8                         n-64-c2
 Each one's attempt had stored    n-71-q8 (T1)     n-72-w5 (T2)
 ```
 
-4. **Two tokens.** Is each one accepted? Name the field that decides the rejection, and which odd thing about the other is not enough to reject it. Then say two things the accepted token does not say.
+4. **Two tokens.** Is each one accepted? Name the field that decides the rejection, and say what looks odd about the other but is not enough to reject it. Then say two things the accepted token does not say.
 5. **A decision about permissions.** Rufina has to read `/var/lib/pedidos/errores.txt` (“errors”), without changing it. In that folder there is also `clientes.csv` (“customers”), which she must not read. Rufina is not in the group `pedidos`. The table will be updated with whatever is decided. There are three proposals:
 
    ```text
@@ -197,7 +197,7 @@ It is December 9. A glassware workshop has a machine, `copa`, with the service `
 | Samuel | Logs in with his SSH key. Administers: can do everything with `sudo` |
 | Yamila | Logs in with her key. With `sudo` she can edit `/etc/catalogo/precios.conf`, through `sudoedit`, and nothing else |
 | Otto | Logs in with his key. Can do nothing with `sudo`. Reads the machine's log, to report if something fails |
-| Perla | Left on December 4. Does not get in by any path and has nothing left running |
+| Perla | Worked there until December 4. Has no way to log in and has nothing left running |
 | SSH keys | Each person has only one: the one with the fingerprint Samuel noted |
 | `catalogo` | Runs as its own account |
 | Key for `stock` | The service and Samuel know it, nobody else |
@@ -234,9 +234,9 @@ S7  Log                                 today: MaxRetentionSec=45day
                                         noted in October: 30day
 ```
 
-With `NIVEL=detalle` (“level=detail”), `catalogo` writes each whole request to the log. Without that option, it writes only if there was an error, and does not include the key. `stock` accepts the key `c7`, which is the one seen in S6. Samuel can issue another, `c8`, and retire either of them.
+The `(ALL : ALL) ALL` in S3 comes from the group `sudo`. With `NIVEL=detalle` (“level=detail”), `catalogo` writes each whole request to the log. Without that option, it writes only if there was an error, and does not include the key. `stock` accepts the key `c7`, which is the one seen in S6. Samuel can issue another, `c8`, and retire either of them.
 
-1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row no output is enough to check, with the command you would use to look at it.
+1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it.
 2. **The fix and what you expect.** Write a minimal fix for each one. Samuel applies them in two goes:
    - **At 15:00** he removes Yamila from the group `sudo`. He removes `NIVEL=detalle` from the unit, runs `systemctl daemon-reload` and restarts `catalogo`.
    - **At 16:00** he issues `c8`, delivers it to `catalogo`, restarts it and retires `c7`. Then he stops Perla's processes.
@@ -288,8 +288,8 @@ exp           12:06:00                      12:15:00
 jti           c-40                          c-38
 ```
 
-4. **Two tokens.** Is each one accepted? Name the field that decides the rejection, and which odd thing about the other is not enough to reject it. Then say two things the accepted token does not say.
-5. **A decision about permissions.** `catalogo` has to read the photos in `/srv/cristal/fotos`, without changing them. Only Otto, who uploads them, is in the group `fotos`. Yamila does not have to see them. There are three proposals:
+4. **Two tokens.** Is each one accepted? Name the field that decides the rejection, and say what looks odd about the other but is not enough to reject it. Then say two things the accepted token does not say.
+5. **A decision about permissions.** `catalogo` has to read the photos in `/srv/cristal/fotos`, without changing them. Only Otto, who uploads them, is in the group `fotos`; new ones get the same group and the same permissions. Yamila does not have to see them. There are three proposals:
 
    ```text
    drwxr-x---  otto fotos  /srv/cristal/fotos
@@ -301,7 +301,7 @@ jti           c-40                          c-38
    - Samuel: add `SupplementaryGroups=fotos` to the unit, which adds that group only to this service.
 
    What does each one achieve and what does it leave too open? Choose one or write your own. Give one test that has to pass and one that has to fail.
-6. **Two earlier stages.** **(a)** From *Computer architecture and operating systems*: someone proposes moving `catalogo` to a container on the same machine, “so it has its own kernel and a flaw in `copa`'s kernel does not matter to it”. What is wrong, and what would have to be used for it to have a kernel of its own? **(b)** From *Introduction to security*: Samuel stops storing customers' home addresses, because they are not needed. He also takes out insurance that pays back part of what a leak costs. Which response to the risk of the addresses leaking is each one? What does the second one not fix?
+6. **Two earlier stages.** **(a)** From *Computer architecture and operating systems*: someone proposes moving `catalogo` to a container on the same machine, “so it has its own kernel and a flaw in `copa`'s kernel does not matter to it”. What is wrong, and what would have to be used for it to have a kernel of its own? **(b)** From *Introduction to security*: Samuel deletes the customers' home addresses and stops asking for them, because they are not needed. He also takes out insurance that pays back part of what a leak costs. Which response to the risk of the addresses leaking is each one? What does the second one not fix?
 
 ### To compare (A2)
 
@@ -341,7 +341,7 @@ Were you right? Explain the match or the difference, and what these facts do not
   - Classes 11 and 14.
 - **Two tokens.** **T1 is accepted.** It has one minute left, and it has not expired yet. **T2 is rejected because of `act`**: the permission is for `agente-copas` and the caller is `agente-envios`. A token can be copied; that is why the gate also looks at the caller's credential. Having a larger `scope` does not save it. T1 **does not say** what Otto asked the agent in words, or that the agent will make good use of what it reads. Class 14.
 - **A decision about permissions.** Otto's lets `catalogo` read, and also any account on the machine, Yamila included. Yamila's lets it read, and also gives it everything `root` can do, so a flaw in the service costs much more. Samuel's is enough: the service adds a group that has only read access. **It has to pass:** the `catalogo` probe reads `copa-azul.jpg`. **It has to fail:** the probe tries to write there, or Yamila tries to read. Adding the account `catalogo` to the group `fotos` gives a similar permission and also counts. Classes 1 and 6.
-- **Two earlier stages.** **(a)** A container uses the kernel of the machine it runs on: a flaw in `copa`'s kernel matters to it all the same. Having another kernel takes a virtual machine. Even then it runs on `copa`: if the machine goes down, so does it. Architecture, class 10. **(b)** No longer storing the addresses is **avoiding**: what is not stored does not leak. The insurance is **sharing**: part of the cost comes back. It also counts if you said it transfers that part. It does not prevent the leak or make the data private again. Introduction to security, class 3.
+- **Two earlier stages.** **(a)** A container uses the kernel of the machine it runs on: a flaw in `copa`'s kernel matters to it all the same. Having another kernel takes a virtual machine. Even then it runs on `copa`: if the machine goes down, so does it. Architecture, class 10. **(b)** Deleting the addresses and no longer asking for them is **avoiding**: what is not stored does not leak. The insurance is **sharing**: part of the cost comes back. It also counts if you said it transfers that part. It does not prevent the leak or make the data private again. Introduction to security, class 3.
 
 ---
 
@@ -354,7 +354,7 @@ It is December 14. A cable car for tourists has a machine, `cumbre`. A wind sens
 | Leandro | Logs in with his SSH key. Administers: can do everything with `sudo` |
 | Zoe and Fabio | Each logs in with their own key, the one with the noted fingerprint. The comment at the end is left open. They can do nothing with `sudo` |
 | All accounts | Nobody logs in with a password, whether by typing it or by answering prompts |
-| Account `viento` (“wind”) | Used only by the sensor. Its key runs `/usr/local/bin/guardar-viento` and nothing else: no other command, no terminal, no forwarding |
+| Account `viento` (“wind”) | It belongs to the sensor. Its key runs `/usr/local/bin/guardar-viento` and nothing else: no other command, no terminal, no forwarding |
 | `partes.py` | Reads `/srv/cumbre/datos` and writes to `/srv/cumbre/partes`. AppArmor keeps it from reading `/srv/cumbre/legajos` (“personnel files”) |
 | Service `tablero` | Runs with the library from the package `libvagon2`, version `2.4.1-3+deb13u2` or later, which fixes a flaw |
 
@@ -387,7 +387,7 @@ S5  /proc/$PID/maps for tablero, the library's line
 
 In `sshd`, whatever is not shown is as Debian ships it, which allows forwarding. `sshd` was restarted yesterday, with these same files. Zoe, Fabio and Leandro have a password set. The `partes` profile allows what the `partes.py` row says. If it cannot read a file in another folder, the program skips it and goes on.
 
-1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row no output is enough to check, with the command you would use to look at it.
+1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it.
 2. **The fix and what you expect.** Write a minimal fix for each one. Leandro applies them in two goes:
    - **At 10:00** he changes `10-visita.conf` to say `PasswordAuthentication no`. He does not reload `sshd`. In `viento`'s key he adds `restrict,` before `command=`.
    - **At 11:00** he runs `systemctl reload ssh` and puts the `partes` profile in enforce mode.
@@ -444,7 +444,7 @@ nonce   v-20-m7                          v-21-r4
 Each one's attempt had stored    v-20-m7 (T1)     v-21-r4 (T2)
 ```
 
-4. **Two tokens.** Is each one accepted? Name the field that decides the rejection, and which odd thing about the other is not enough to reject it. Then say two things the accepted token does not say.
+4. **Two tokens.** Is each one accepted? Name the field that decides the rejection, and say what looks odd about the other but is not enough to reject it. Then say two things the accepted token does not say.
 5. **A decision about permissions.** The ticket office uses a Windows machine. Zoe was seasonal staff and is now permanent: she has to be able to modify `precios.xlsx` (“prices”) and Windows does not let her. She was added to `Boleteria` (ticket office) and nobody remembered to take her out of `Temporada` (seasonal). There are other people who are in both groups, and they must **not** modify it. This is the file's permission, in the order in which Windows reads it:
 
    ```text
@@ -544,14 +544,14 @@ S5  dpkg-query -W libtolva1, today      libtolva1  3.2.1-4+deb13u5
 
 `limpiar` is a compiled program, not a script. In `sudo`, `""` at the end means “without arguments”. `mezclas.py` starts with `#!/usr/bin/python3` and is executable. The ordinary permissions on `compradores` let the account it runs as read it, and the profile allows everything else it needs. Mirta, Hilario and Candela have a password set.
 
-1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row no output is enough to check, with the command you would use to look at it.
+1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it.
 2. **The fix and what you expect.** Write a minimal fix for each one. Mirta applies them in two goes:
    - **At 08:00** she sets `KbdInteractiveAuthentication no` and runs `systemctl reload ssh`. In `mezclas.service` she changes the line to `ExecStart=/opt/almazara/mezclas.py` and runs `systemctl daemon-reload`. She does not restart the service.
    - **At 09:00** she restarts `mezclas` and runs `chmod u-s /usr/local/bin/limpiar`.
 
    Write what you expect in each test at 08:10 and at 09:10, and why:
    - P1: Hilario tries to log in with his password, by answering prompts.
-   - P2: Hilario runs `limpiar`, without `sudo`. Before each test an old spreadsheet is left in the folder.
+   - P2: Hilario runs `limpiar`, without `sudo`. Is the old spreadsheet left in the folder for the test deleted?
    - P3: Candela runs `sudo limpiar`, with another old spreadsheet.
    - P4: what `/proc/$PID/attr/current` says for the `mezclas` process.
    - P5: can `mezclas.py` read `compradores`?
@@ -592,14 +592,14 @@ exp           15:20:00                      15:25:00
 jti           m-21                          m-17
 ```
 
-4. **Two tokens.** Is each one accepted? Name the field that decides the rejection, and which odd thing about the other is not enough to reject it. Then say two things the accepted token does not say.
+4. **Two tokens.** Is each one accepted? Name the field that decides the rejection, and say what looks odd about the other but is not enough to reject it. Then say two things the accepted token does not say.
 5. **A decision about permissions.** The mill has a directory with Kerberos, with MIT's KDC. It is 11:00 and Hilario stops working there. He had signed in at 09:00: he has a TGT and a ticket for the service `planillas` (“spreadsheets”), and both expire at 19:00. He has to stop reading `planillas` **now**, and Candela and Mirta have to go on working with the tickets they already have. On each request `planillas` reads its own list of who may use it. There are three proposals:
    - Candela: `modify_principal -allow_tix hilario`, and nothing else.
    - Hilario: change the key of the service `planillas` and delete the old one, and nothing else.
    - Mirta: take Hilario off the `planillas` list and also run `modify_principal -allow_tix hilario`.
 
    What does each one achieve and what does it leave too open, or not closed? Choose one or write your own. Give one test that has to pass and one that has to fail.
-6. **Two earlier stages.** **(a)** From *Computer architecture and operating systems*: with the `s` already gone, Hilario runs `rm /srv/almazara/viejos/2025.csv`. The file is `-rw-rw-rw-` and belongs to `root`, and the folder, `drwxr-xr-x root root`. Can he delete it? Can he change what it says? Which permission decides each thing? **(b)** From *Introduction to security*, with STRIDE: someone finds out Hilario's password and logs in with it. Then, from that account, they get something to run as `root` thanks to the `s` on `limpiar`. Which category is each step, and why are they not the same?
+6. **Two earlier stages.** **(a)** From *Computer architecture and operating systems*: once the `s` has been removed, Hilario runs `rm /srv/almazara/viejos/2025.csv`. The file is `-rw-rw-rw-` and belongs to `root`, and the folder, `drwxr-xr-x root root`. Can he delete it? Can he change what it says? Which permission decides each thing? **(b)** From *Introduction to security*, with STRIDE: someone finds out Hilario's password and logs in with it. Then, from that account, they get something to run as `root` thanks to the `s` on `limpiar`. Which category is each step, and why are they not the same?
 
 ### To compare (B2)
 
