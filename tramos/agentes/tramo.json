@@ -45,6 +45,7 @@
     {
       "numero": 2,
       "titulo": "El ciclo: el modelo pide, el programa hace",
+      "carpeta": "02-el-ciclo",
       "practica": "Qué se aprende: seguir quién hace cada cosa en un agente. El modelo solo escribe qué herramienta quiere usar; el programa que lo rodea, el harness, la ejecuta y le devuelve el resultado. Leer «Entendiendo los Agentes de IA a través del Ciclo Pensamiento-Acción-Observación», del curso de agentes de Hugging Face, y el §2 del artículo de ReAct, en inglés. Completar en Python un bucle corto con un fake model, una función que devuelve respuestas ya escritas y no usa internet. Contesta de una de dos formas: un pedido de herramienta, con id, nombre y argumentos, o una respuesta final. Esa forma se repite en todo el tramo, y cada clase trae su propia copia del programa. Predecir los mensajes de una tarea de tres vueltas y compararlos. Después, probar un guion que contesta «ya creé la tarea» sin haberla pedido, y mirar la base: no cambió nada. Resultado: el bucle, la lista de mensajes con quién escribió cada uno y las dos pruebas. No necesita otra clase del tramo."
     },
     {
