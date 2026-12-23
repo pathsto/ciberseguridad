@@ -1,5 +1,5 @@
 ---
-original: 788f3398b61d
+original: 4de5f3a55cdd
 ---
 # Solution: the notes for the next page
 
@@ -9,7 +9,7 @@ The wrong ones are **2**, **6** and **7**.
 
 **2. The program checks that there is a `for`, not that it is the right one.** It looks at whether the `id` of each field is in some label. **Evidence:** `taller.html` gives “0 sin etiqueta” and clicking “Nombre” (name) activates the email field. **Smallest test:** in `nuevo.html`, swap the `for` values of `titulo` and `detalle`. The program has to say the same as before, and the first label has to activate the field further down. **What it took to notice:** asking what the program counts, not what the result is called.
 
-**6. Without the `viewport`, the phone may not use 320.** It lays the page out at a computer’s width, often 980 pixels, and shows it shrunk. The computer’s window does not do that, which is why the test passes there. **Evidence:** “The viewport meta tag”, in MDN, and the measurement below. **Smallest test:** remove that line, open the developer tools in phone mode at 320 wide and reload. You expect the whole page, tiny. **What it took:** noticing that it was tested on one device and claimed about another.
+**6. Without the `viewport`, the phone may not use 320.** It lays the page out at a computer’s width, often 980 pixels, and shows it shrunk. The computer’s window does not do that, which is why the test passes there. **Evidence:** “The viewport meta tag”, in MDN, and the measurement below. **Smallest test:** remove that line, open the developer tools in phone mode at 320 wide and reload. You expect the whole page, tiny: it fits, and you cannot read it without zooming in. **What it took:** noticing that it was tested on one device and claimed about another.
 
 Measured in Chrome, in phone mode at 320 pixels (*se arma con*, laid out at):
 

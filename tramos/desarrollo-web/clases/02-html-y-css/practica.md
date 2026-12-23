@@ -117,7 +117,7 @@ Escribilas a mano, sin copiar y pegar. Todavía no escribas `estilos.css`, pero 
    - **Sin estilos.** Comentá el renglón del `<link>`: `<!-- <link rel="stylesheet" href="estilos.css"> -->`. Recargá, leé la página y sacá el comentario.
    - **Teclado.** Recargá, hacé un clic en una zona vacía del comienzo y seguí solo con `Tab`. Anotá en orden cada elemento que recibe el foco.
    - **Etiquetas.** Tocá el texto de cada una y mirá qué campo queda activo.
-   - **320 píxeles.** En Chrome o Edge, abrí las herramientas de desarrollo con `F12` y tocá el ícono del teléfono; en Firefox, `Ctrl` + `Shift` + `M` (en Mac, `Cmd` + `Option` + `M`). Poné 320 de ancho e intentá desplazarte de costado.
+   - **320 píxeles.** En Chrome o Edge, abrí las herramientas de desarrollo con `F12` (en Mac, `Cmd` + `Option` + `I`) y tocá el ícono del teléfono; en Firefox, `Ctrl` + `Shift` + `M` (en Mac, `Cmd` + `Option` + `M`). Poné 320 de ancho e intentá desplazarte de costado.
 4. Si algo no pasa, corregilo y repetí las cuatro: una corrección puede romper otra prueba. La fila del repuesto suele ser la primera en fallar.
 5. Corré el verificador desde la carpeta `web02`, y anotá antes qué esperás que diga:
 
@@ -155,7 +155,7 @@ En papel. Caso ficticio. La cartelera de un cine club tiene un `<h1>`, un `<h2>`
 
 Quien coordina anotó: «A y B tocan el HTML, así que cambian el significado: se devuelven. C y D tocan solo el CSS: se aceptan». Entregá:
 
-- tu decisión sobre cada propuesta, con el motivo y la prueba que lo mostraría;
+- tu decisión sobre cada propuesta, con el motivo y la prueba que lo mostraría. Se devuelve la que, aun bien hecha, le quita algo a alguien; no la que vos harías de otra manera;
 - para las que devuelvas, cómo lograr lo que pedían sin perder nada;
 - qué parte de la nota es cierta y qué conclusión no se sigue;
 - qué no podés saber con lo que hay acá.

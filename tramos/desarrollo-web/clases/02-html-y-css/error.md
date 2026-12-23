@@ -11,9 +11,9 @@ Decidí si cada una es correcta. Para cada una que marques como equivocada, escr
 > 3. `revisar.py` puede marcar como faltante una etiqueta que está bien: le pasa con un campo escrito adentro de su `<label>`, sin `for`.
 > 4. Un `<div>` pintado como botón, sin nada más, no recibe el foco al recorrer la página con `Tab`; un `<button>` sí.
 > 5. Agregarle una `class` a una celda cambia el archivo HTML y no cambia qué es esa celda para un programa que lee la tabla.
-> 6. Si la página entra al angostar la ventana de la computadora a 320, también entra en un teléfono, esté o no el `<meta name="viewport">`.
+> 6. Si la página entra y se lee bien al angostar la ventana de la computadora a 320, en un teléfono de ese ancho se va a leer igual de bien, esté o no el `<meta name="viewport">`.
 > 7. `:focus { outline: none; }` saca solo un adorno: con `Tab` se llega a los mismos elementos, así que la prueba del teclado sigue pasando.
 > 8. Los arreglos cerrados se pueden pintar de gris, porque la columna Estado ya lo dice con una palabra y el color no es la única señal.
-> 9. Que el navegador no deje enviar el título vacío es una ayuda para quien completa el formulario; el servidor igual tiene que revisar lo que le llega.
+> 9. Que el navegador no deje enviar el título vacío es una ayuda para quien completa el formulario; el servidor igual tiene que revisar lo que le llega, porque no todo pasa por esa página.
 
 Con estas notas, alguien va a dar por buena una página sin volver a probarla.

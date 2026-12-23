@@ -6,7 +6,7 @@ Las equivocadas son la **2**, la **6** y la **7**.
 
 **2. El programa comprueba que haya un `for`, no que sea el correcto.** Mira si el `id` de cada campo está en alguna etiqueta. **Evidencia:** `taller.html` da «0 sin etiqueta» y, al tocar «Nombre», se activa el campo del correo. **Prueba mínima:** en `nuevo.html`, cruzar los `for` de `titulo` y `detalle`. El programa tiene que decir lo mismo que antes, y la primera etiqueta tiene que activar el campo de abajo. **Qué hacía falta para darse cuenta:** preguntarse qué cuenta el programa, no qué nombre tiene el resultado.
 
-**6. Sin el `viewport`, el teléfono puede no usar 320.** Arma la página en un ancho de computadora, muchas veces 980 píxeles, y la muestra achicada. La ventana de la computadora no hace eso, y por eso la prueba sale bien ahí. **Evidencia:** «La etiqueta meta viewport», en MDN, y la medición de abajo. **Prueba mínima:** sacar ese renglón, abrir las herramientas de desarrollo en modo teléfono con 320 de ancho y recargar. Se espera la página entera y diminuta. **Qué hacía falta:** notar que se probó en un aparato y se afirmó algo de otro.
+**6. Sin el `viewport`, el teléfono puede no usar 320.** Arma la página en un ancho de computadora, muchas veces 980 píxeles, y la muestra achicada. La ventana de la computadora no hace eso, y por eso la prueba sale bien ahí. **Evidencia:** «La etiqueta meta viewport», en MDN, y la medición de abajo. **Prueba mínima:** sacar ese renglón, abrir las herramientas de desarrollo en modo teléfono con 320 de ancho y recargar. Se espera la página entera y diminuta: entra, y no se puede leer sin agrandarla. **Qué hacía falta:** notar que se probó en un aparato y se afirmó algo de otro.
 
 Medido en Chrome, en modo teléfono de 320 píxeles:
 

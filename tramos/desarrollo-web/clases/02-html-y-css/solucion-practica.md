@@ -297,7 +297,7 @@ Sobre contarlos con otra regla: se podría buscar `outline: none`, y se marcarí
 | A | Se acepta | Una `class` no cambia qué es la fila. El fondo no informa nada: solo ayuda a seguir el renglón | Sin estilos se entiende igual |
 | B | Se devuelve | Un `<h4>` después de un `<h1>` dice que faltan dos niveles. Se eligió por el tamaño | Leer la lista de encabezados: pasa de 1 a 4 |
 | C | Se devuelve | Con los estilos puestos, que una función está agotada lo dice solo el color | Mirarla en grises, o preguntarse qué quiere decir el rojo sin nadie que lo explique |
-| D | Se acepta | Cambia el tamaño; sigue siendo un `<button>` | `Tab` llega y se ve, y a 320 entra |
+| D | Se acepta | Cambia el tamaño; sigue siendo un `<button>` | Que con `Tab` se llegue y se vea, y que a 320 entre: hay que medirlo |
 
 **Cómo lograr lo que pedían.** B: dejar los `<h2>` y achicarles la letra en el CSS. C: dejar la columna, o escribir «Agotadas» junto al nombre de la película, y sumarle el color.
 

@@ -1,5 +1,5 @@
 ---
-original: 6a0463505d4c
+original: c35a821460f5
 ---
 # The look, and what a program does not see
 
@@ -15,7 +15,7 @@ label {
 ```
 
 - `label` is the **selector**: it says which elements the rule applies to.
-- Between the braces go the declarations: a **property**, a colon, a **value** and a semicolon. `display: block` puts the label on a line of its own.
+- Between the braces go the declarations: a **property**, a colon, a **value** and a semicolon. `display: block` puts the label on a line of its own. `padding: 0.5rem` leaves space inside a box and `border-bottom: 1px solid #767676` draws a line under it: they are useful, for example, for the cells of a table.
 
 To choose only some elements you add a `class` attribute to them in the HTML, `<td class="arreglo">`, and in CSS you name it with a dot: `.arreglo` (Spanish for repair). The class does not change what the cell is. It is a name for finding it.
 

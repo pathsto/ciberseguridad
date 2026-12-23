@@ -1,5 +1,5 @@
 ---
-original: 4a0a2d56c356
+original: 6169b698836b
 ---
 # Solution: the two repair pages
 
@@ -300,7 +300,7 @@ On counting them with another rule: you could look for `outline: none`, and that
 | A | Accepted | A `class` does not change what the row is. The background gives no information: it only helps you follow the line | Without styles it makes just as much sense |
 | B | Sent back | An `<h4>` after an `<h1>` says that two levels are missing. It was chosen for its size | Read the list of headings: it goes from 1 to 4 |
 | C | Sent back | With the styles on, only the colour says that a showing is sold out | Look at it in greys, or ask yourself what red means with nobody there to explain it |
-| D | Accepted | It changes the size; it is still a `<button>` | `Tab` gets there and you can see it, and at 320 it fits |
+| D | Accepted | It changes the size; it is still a `<button>` | That `Tab` gets there and you can see it, and that it fits at 320: it has to be measured |
 
 **How to get what they wanted.** B: leave the `<h2>` elements and make their letters smaller in the CSS. C: keep the column, or write “Sold out” next to the name of the film, and add the colour to it.
 

@@ -12,7 +12,7 @@ label {
 ```
 
 - `label` es el **selector**: dice a qué elementos se aplica.
-- Entre llaves van las declaraciones: una **propiedad**, dos puntos, un **valor** y punto y coma. `display: block` pone a la etiqueta en su propio renglón.
+- Entre llaves van las declaraciones: una **propiedad**, dos puntos, un **valor** y punto y coma. `display: block` pone a la etiqueta en su propio renglón. `padding: 0.5rem` deja aire adentro de una caja y `border-bottom: 1px solid #767676` le dibuja una línea abajo: sirven, por ejemplo, para las celdas de una tabla.
 
 Para elegir solo algunos elementos se les agrega un atributo `class` en el HTML, `<td class="arreglo">`, y en CSS se lo nombra con un punto: `.arreglo`. La clase no cambia qué es la celda. Es un nombre para encontrarla.
 

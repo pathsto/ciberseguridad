@@ -1,5 +1,5 @@
 ---
-original: 9a4747e5f5b4
+original: 514fc3e08c86
 ---
 # The two repair pages
 
@@ -122,7 +122,7 @@ Write them by hand, without copying and pasting. Do not write `estilos.css` yet,
    - **No styles.** Comment out the `<link>` line: `<!-- <link rel="stylesheet" href="estilos.css"> -->`. Reload, read the page and remove the comment.
    - **Keyboard.** Reload, click once on an empty area at the start and go on with `Tab` alone. Write down, in order, each element that receives the focus.
    - **Labels.** Click the text of each one and look at which field becomes active.
-   - **320 pixels.** In Chrome or Edge, open the developer tools with `F12` and click the phone icon; in Firefox, `Ctrl` + `Shift` + `M` (on a Mac, `Cmd` + `Option` + `M`). Set a width of 320 and try to scroll sideways.
+   - **320 pixels.** In Chrome or Edge, open the developer tools with `F12` (on a Mac, `Cmd` + `Option` + `I`) and click the phone icon; in Firefox, `Ctrl` + `Shift` + `M` (on a Mac, `Cmd` + `Option` + `M`). Set a width of 320 and try to scroll sideways.
 4. If something does not pass, fix it and repeat all four: one fix may break another test. The spare part row is usually the first to fail.
 5. Run the checker from the `web02` folder, and write down first what you expect it to say:
 
@@ -160,7 +160,7 @@ On paper. Fictional case. A film club’s listings have an `<h1>`, an `<h2>` per
 
 The coordinator wrote: “A and B touch the HTML, so they change the meaning: they are sent back. C and D touch only the CSS: they are accepted”. Hand in:
 
-- your decision on each proposal, with the reason and the test that would show it;
+- your decision on each proposal, with the reason and the test that would show it. Send back the one that takes something away from someone even when it is done well, not the one you would do differently;
 - for the ones you send back, how to get what they wanted without losing anything;
 - which part of the note is true and which conclusion does not follow;
 - what you cannot know from what is here.
