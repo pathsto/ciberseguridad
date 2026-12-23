@@ -33,7 +33,7 @@ That cost that falls on others, and that no contract puts on whoever decides, is
 
 - **It doesn’t take bad intentions.** With what she pays, Rita calculated correctly. Asking her to “be more aware” may help, but her calculation stays the same.
 - **The existence of an externality isn’t enough to say that fixing is worth it.** If there were 3 shops, everyone together would lose 150 plus 300, that is 450. Fixing costs 600. The harm to the 3 exists, but preventing it that way costs more. You have to do the calculation.
-- **If someone already pays that cost to whoever suffers it, it isn’t an externality.** If the contract made Rita pay each shop’s 100, it would already be in her calculation.
+- **If whoever decides already pays that cost to whoever suffers it, it isn’t an externality.** If the contract made Rita pay each shop’s 100, it would already be in her calculation. If the shops’ insurance paid it, it wouldn’t: Rita’s calculation would stay the same.
 - **It can also be in someone’s favour.** If a person warns their neighbours about a fake email for free, the neighbours gain and don’t pay for it. That’s a positive externality, and whoever decides doesn’t see it in their calculation either.
 
 ## An example that isn’t invented

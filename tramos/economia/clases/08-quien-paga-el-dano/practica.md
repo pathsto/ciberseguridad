@@ -2,7 +2,7 @@
 
 # La falla y el minuto (142 min)
 
-**Caso ficticio.** Un proveedor vende un programa de stock a 30 ferreterías. Encontró una falla de seguridad: alguien sin permiso puede cambiar las cantidades. Tenés que mostrar por qué no la corrige, buscar qué lo haría cambiar y después aplicar lo mismo a un control de tu propia organización.
+**Caso ficticio.** Un proveedor vende un programa de stock a 30 ferreterías. Encontró una falla de seguridad: alguien sin permiso puede cambiar las cantidades. Tenés que mostrar por qué no la corrige, buscar qué lo haría cambiar y después aplicar lo mismo a un control interno de una empresa.
 
 Podés cortar al final de la parte 3 y seguir otro día. Guardá la ficha, tus cuentas y tus predicciones.
 
@@ -53,7 +53,7 @@ Suponé que, si no corrige, el proveedor tiene que pagarle una compensación a c
 4. Suponé que paga la de abajo y no corrige. ¿Cuánto pierden todos juntos? Compará con la tabla de la parte 2 y explicá la diferencia, o por qué no la hay.
 5. Con la compensación de arriba, un cliente no se entera y no reclama. ¿Qué hace el proveedor?
 6. Si la compensación fuera de 500, ¿cuántos clientes tienen que reclamar para que le convenga corregir?
-7. Ahora al revés, como en el ejemplo de CORE: los 30 clientes juntan plata y se la dan al proveedor **para que corrija**. ¿Cuánto tiene que poner cada uno, como mínimo? ¿Qué cambia respecto de la compensación? ¿Qué puede pasar si uno no quiere poner?
+7. Ahora al revés, como en el ejemplo de CORE, y **sin compensación**: los 30 clientes juntan plata y se la dan al proveedor **para que corrija**. ¿Cuánto tiene que poner cada uno, como mínimo? ¿Qué cambia respecto de la compensación? ¿Qué puede pasar si uno no quiere poner?
 
 **Para retomar:** guardá la tabla de la parte 2 y tus dos pruebas del punto 3.
 

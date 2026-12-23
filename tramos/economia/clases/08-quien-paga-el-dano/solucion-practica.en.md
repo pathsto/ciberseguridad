@@ -79,7 +79,7 @@ Compensation equal to the harm tells the two cases apart; this fine asks for the
 - **Security:** 10 hours. The others don’t show in its calculation.
 - **The whole company:** 1,467 plus 10, about 1,477 hours, to prevent 500. It isn’t worth it.
 
-**Point 3.** In none, as a separate line. They don’t show in Security’s; they’re spread across the salaries of every department, at less than 4 hours per person. It’s easy for nobody to complain: each person’s share is small and the total doesn’t show anywhere.
+**Point 3.** In Security’s, which is the one that decides. They don’t show as a separate line in any other either: they’re spread across the salaries of every department, at less than 4 hours per person. It’s easy for nobody to complain: each person’s share is small and the total doesn’t show anywhere.
 
 **Point 4.** 1 × 50 × 220 is 11,000 minutes, 183 hours. With the 10 for configuring, about **193** to prevent 400. **It’s worth it.** Asking the other 350 people too adds about 1,283 hours and prevents only 100 more.
 

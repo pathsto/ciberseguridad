@@ -5,7 +5,7 @@ original: 57d4e7201242
 
 # The flaw and the minute (142 min)
 
-**Fictional case.** A supplier sells a stock program to 30 hardware shops. It found a security flaw: someone without permission can change the quantities. You have to show why it doesn’t fix it, look for what would make it change and then apply the same to a control in your own organization.
+**Fictional case.** A supplier sells a stock program to 30 hardware shops. It found a security flaw: someone without permission can change the quantities. You have to show why it doesn’t fix it, look for what would make it change and then apply the same to a company’s internal control.
 
 You can stop at the end of part 3 and carry on another day. Save the fact sheet, your calculations and your predictions.
 
@@ -56,7 +56,7 @@ Suppose that, if it doesn’t fix the flaw, the supplier has to pay compensation
 4. Suppose it pays the one below and doesn’t fix. How much does everyone together lose? Compare it with the table in part 2 and explain the difference, or why there isn’t one.
 5. With the compensation above, one customer doesn’t find out and doesn’t claim. What does the supplier do?
 6. If the compensation were 500, how many customers have to claim for fixing to be worthwhile for the supplier?
-7. Now the other way round, as in CORE’s example: the 30 customers collect money and give it to the supplier **so that it fixes the flaw**. How much does each one have to put in, at least? What changes compared with the compensation? What can happen if one doesn’t want to pay?
+7. Now the other way round, as in CORE’s example, and **with no compensation**: the 30 customers collect money and give it to the supplier **so that it fixes the flaw**. How much does each one have to put in, at least? What changes compared with the compensation? What can happen if one doesn’t want to pay?
 
 **To pick it up again:** save the table from part 2 and your two tests from point 3.
 

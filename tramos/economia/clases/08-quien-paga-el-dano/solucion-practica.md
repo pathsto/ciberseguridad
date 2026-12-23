@@ -76,7 +76,7 @@ Una compensación igual al daño distingue los dos casos; esta multa pide lo mis
 - **Seguridad:** 10 horas. Las otras no figuran en su cuenta.
 - **Toda la empresa:** 1467 más 10, unas 1477 horas, para evitar 500. No conviene.
 
-**Punto 3.** En ninguno, como renglón aparte. En el de Seguridad no aparecen; están repartidas en los sueldos de todas las áreas, a menos de 4 horas por persona. Es fácil que nadie las reclame: a cada persona le toca poco y el total no figura en ningún lado.
+**Punto 3.** En el de Seguridad, que es quien decide. Tampoco figuran como renglón aparte en otro: están repartidas en los sueldos de todas las áreas, a menos de 4 horas por persona. Es fácil que nadie las reclame: a cada persona le toca poco y el total no figura en ningún lado.
 
 **Punto 4.** 1 × 50 × 220 da 11 000 minutos, 183 horas. Con las 10 de configurar, unas **193** para evitar 400. **Conviene.** Pedirla también a las otras 350 personas suma unas 1283 horas y evita solo 100 más.
 

@@ -30,7 +30,7 @@ Ese costo que cae sobre otros, y que ningún contrato pone a cargo de quien deci
 
 - **No hace falta mala intención.** Con lo que ella paga, Rita calculó bien. Pedirle que «tome conciencia» puede servir, pero su cuenta sigue igual.
 - **Que haya una externalidad no alcanza para decir que conviene arreglar.** Si los comercios fueran 3, todos juntos perderían 150 más 300, o sea 450. Arreglar cuesta 600. El daño a los 3 existe, pero evitarlo de esa forma cuesta más. Hay que hacer la cuenta.
-- **Si alguien ya le paga ese costo a quien lo sufre, no es una externalidad.** Si el contrato obligara a Rita a pagar los 100 de cada comercio, ya estarían en su cuenta.
+- **Si quien decide ya le paga ese costo a quien lo sufre, no es una externalidad.** Si el contrato obligara a Rita a pagar los 100 de cada comercio, ya estarían en su cuenta. Si los pagara un seguro de los comercios, no: la cuenta de Rita seguiría igual.
 - **También puede ser a favor.** Si alguien avisa gratis a sus vecinos de un correo falso, ellos ganan y no le pagan. Esa es una externalidad positiva, y quien decide tampoco la ve en su cuenta.
 
 ## Un ejemplo que no es inventado
