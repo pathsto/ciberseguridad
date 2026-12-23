@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una radio, las grabaciones perdidas cuestan entre 40 y 100 horas por año, y los cortes de transmisión, entre 70 y 180. Las dos cifras salen de registros completos. ¿Cuál cuesta más horas por año?",
+      "opciones": [
+        "Los cortes: su mínimo y su máximo son mayores",
+        "Con estos datos no se sabe",
+        "Las dos por igual, porque los rangos comparten una parte"
+      ],
+      "correcta": 1,
+      "explicacion": "No se sabe: entre 70 y 100 pueden estar las dos. Un año de 95 horas de grabaciones y 75 de cortes entra en los dos rangos. El error más probable es el primero. Que las dos puntas sean mayores hace pensar en los cortes, y no alcanza para afirmarlo: haría falta que el mínimo de los cortes pasara de 100. Pisarse tampoco quiere decir empatar. Lo decidiría un registro más largo o más fino, que achique alguno de los rangos."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un teatro aguanta hasta 200 horas de trabajo extra por un solo hecho. Los carteles mal impresos cuestan 6 horas, 15 veces por año. Perder el archivo de abonados costaría 450 horas, y pasa 0,1 veces por año en teatros parecidos. ¿Qué afirmación se sostiene?",
+      "opciones": [
+        "Los carteles cuestan más por año, y el archivo puede superar lo que el teatro aguanta",
+        "El archivo cuesta más por año, porque 450 horas son muchas más que 6",
+        "El archivo le va a costar 45 horas al teatro el año que viene"
+      ],
+      "correcta": 0,
+      "explicacion": "Carteles: 15 × 6 = 90 horas por año. Archivo: 0,1 × 450 = 45. Por año cuestan más los carteles, y una sola pérdida del archivo pasa las 200 horas. Las dos cosas son ciertas a la vez, y por eso hacen falta los dos órdenes. El error más probable es el tercero: 45 es un promedio. El año que viene va a costar 0 o 450, casi nunca 45."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En la matriz de un hostel, dos problemas salen amarillos. El dueño dice: «Entonces da lo mismo por cuál empiece». ¿Qué le pedirías que mire antes de decidir?",
+      "respuesta_modelo": "Cuántas veces por año pasa cada uno, cuántas horas cuesta cada vez, si alguno pasa lo que el hostel aguanta y si alguno puede dañar a personas.",
+      "explicacion": "Un color junta casos muy distintos: en la lectura, dos problemas de la misma casilla sumaban 33 y 760 horas por año. Hay que volver a los números, comparar el peor caso con el límite y anotar aparte el daño a las personas, que las horas no muestran. Si después de eso los rangos se pisan, se dice, y se elige con otro criterio escrito."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una clínica, Recepción pide un programa que confirma los turnos por mensaje. A Recepción le ahorra 6 horas por semana. A Enfermería, que va a tener que leer las respuestas, le suma 4. Las dos cuentas están bien hechas. Con estos datos, ¿qué podés afirmar?",
+      "opciones": [
+        "Que conviene, porque ahorra más horas de las que suma",
+        "Que Enfermería exagera, porque no fue quien lo pidió",
+        "Que a un área le ahorra trabajo y a otra le suma"
+      ],
+      "correcta": 2,
+      "explicacion": "Que a una le ahorra y a otra le suma. El error más probable es restar 6 − 4 y decir que conviene: las horas que se liberan en Recepción no atienden pacientes en Enfermería, y falta saber el precio y qué otras opciones hay. Tampoco hay que buscar a alguien que mienta: el caso dice que las dos cuentas están bien. Las áreas miran cosas distintas."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un club, la profesora de natación pide un cartel electrónico para la pileta. Los mensajes los va a escribir la portería todos los días. La plata sale de la cuota de socios, que maneja la tesorera. Si se traba, lo arregla Raúl. La comisión tiene que dar el visto bueno. Escribí los cinco roles. ¿A quién le preguntarías cuánto trabajo nuevo trae?",
+      "respuesta_modelo": "Pide la profesora, usa la portería, paga la tesorería, mantiene Raúl y aprueba la comisión. Le preguntaría primero a la portería, que lo va a usar todos los días, y también a Raúl.",
+      "explicacion": "Son cinco personas o grupos distintos. Lo que más se olvida es preguntarle a quien va a trabajar con lo comprado sin haberlo pedido. Si elegiste solo a Raúl, tenés parte: él aparece cuando se traba, y la portería, todos los días."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La tesorera de un teatro mira un pedido y dice: «La plata está, así que conviene». ¿Qué contesta el dato que da?",
+      "opciones": [
+        "Si es la mejor opción, pero no si se puede pagar",
+        "Si se puede pagar, pero no si es la mejor opción",
+        "Las dos cosas: si alcanza la plata, conviene"
+      ],
+      "correcta": 1,
+      "explicacion": "Que la plata esté contesta el punto de vista financiero: se puede pagar. Para saber si conviene hay que compararlo con otras opciones, y eso es el punto de vista económico. Puede haber plata de sobra para algo que da poco."
+    }
+  ]
+}

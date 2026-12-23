@@ -1,0 +1,28 @@
+{
+  "original": "0b17734200c5",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A club lends kayaks. When it is windy, some capsize and people have to be fetched. Which of these decisions gives up the activity that brings the problem?",
+      "opciones": [
+        "Give each person a life jacket",
+        "Do not lend kayaks on windy days",
+        "Take out insurance for the kayaks"
+      ],
+      "explicacion": "Not lending on windy days. In class 3 of Introduction to security that is called avoiding, and it has a price: nobody rows on those days. The life jacket reduces the harm if someone falls in. The insurance pays part of the cost. All three may be good decisions, but only one removes the activity."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A dance school copies its list of students every day at 20:00 and has already tested that the copy opens. One Tuesday at 17:00 the list is deleted. What can still be lost?",
+      "opciones": [
+        "Nothing: the copy was already tested",
+        "What was entered since 20:00 on Monday",
+        "Everything that was entered that week"
+      ],
+      "explicacion": "What was entered between 20:00 on Monday and 17:00 on Tuesday. The copy works and there is still possible harm: it is the residual risk from class 3 of Introduction to security. The first option confuses a measure that works with one that leaves nothing pending. The third forgets that the copy is made every day."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A gym gives you written permission: “You may test the bookings page from 3 to 7 May. Signed: Rosa, in charge of systems”. On 9 May you think of another test on the same page. What do you do, and which part of the permission decides it?",
+      "respuesta_modelo": "I do not do it. The permission ended on the 7th. I ask Rosa for an extension in writing, with the new test and dates, and wait for the answer.",
+      "explicacion": "The date decides it, not the page or who signs. It is the criterion from class 4 of Introduction to security: a permission covers something, for a time, and is given by someone who can give it. In this class you will look at another signature that also needs scope, authority and a date."
+    }
+  }
+}

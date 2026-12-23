@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un museo de relojes deja exportar varias fichas juntas: `/exportar?fichas=10,12,11`. La ruta comprueba que la **primera** sea de quien pide y después exporta todas. La 10 y la 12 son tuyas; la 11, no. ¿Qué pedido muestra la falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "`fichas=11`, y mirar que la rechace",
+        "`fichas=10,12`, y mirar que salgan las dos",
+        "`fichas=10,11`, y buscar un dato de la 11"
+      ],
+      "correcta": 2,
+      "explicacion": "El que pone una propia adelante y una ajena atrás. El error más probable es el primero: con la 11 sola, la primera es ajena y la ruta la rechaza, así que la prueba pasa y la falla sigue ahí. El segundo comprueba el uso legítimo, que también hace falta, y no toca nada ajeno. Una prueba tiene que recorrer el lugar donde el control puede faltar."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un taller de guitarras, todas las rutas usan `trabajos_de(cuenta, …)`, que trae solo lo propio. Camila repara, y tiene que ver los trabajos que le asignaron, que son de clientes. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir otra regla, «asignados a esta persona», en un lugar común propio",
+        "Pasarle a `trabajos_de` la cuenta del cliente de cada trabajo que ella pida",
+        "Sumar a `trabajos_de` una opción `todos=True` para quien repara"
+      ],
+      "correcta": 0,
+      "explicacion": "Otra regla, escrita una vez y probada. Camila no es dueña: entra por otro motivo, y la consulta tiene que decirlo. El segundo toma la cuenta del dato pedido y no de quien pide, así que siempre da que sí. El tercero es el más tentador, porque es corto, y le abre todos los trabajos, no solo los asignados."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un servicio de mudanzas las numera de una en una, sin saltear ninguna, y contesta 404 igual para lo ajeno y para lo que no existe. A Nina le tocó la 5210 el lunes y la 5290 el martes. ¿Qué puede saber de los demás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: las dos respuestas son iguales",
+        "Que entre las suyas hubo 79 mudanzas",
+        "De quién es la 5250, si prueba varias veces"
+      ],
+      "correcta": 1,
+      "explicacion": "Que hubo 79 en el medio. Lo sabe por sus propios números, sin pedir nada ajeno. El error más probable es el primero: el 404 parejo evita que una respuesta delate qué existe, y no tapa lo que dicen los números. Para eso sí ayuda un identificador al azar. De quién es cada una no lo dice nada de esto."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un agente resume legajos de una escuela de buceo. Busca con el permiso de quien pide, y guarda cada resumen con el número del legajo para no repetir el trabajo. Leandro pide el 30, que es suyo. Un rato después lo pide Mirta, y el agente le muestra el resumen guardado. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Comprobar de quién es el legajo antes de mostrar lo guardado",
+        "Que la búsqueda en la base se haga con la cuenta de quien pide",
+        "Borrar los resúmenes guardados cada noche"
+      ],
+      "correcta": 0,
+      "explicacion": "Comprobar el permiso también para lo guardado. Es un camino nuevo hacia el mismo dato, y no pasa por la búsqueda. El error más probable es el segundo: suena a la regla de la clase, y el enunciado dice que eso ya se hace. Con Mirta la búsqueda ni siquiera corrió. Borrar de noche acorta el rato y deja el día entero."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un barrio se prestan herramientas. Cada préstamo es de una cuenta y solo ella puede verlo. `prestamos_de(cuenta, condición, valores)` trae solo lo de esa cuenta y pone la condición entre paréntesis; `cuenta` sale de la sesión. Cuatro rutas: **(a)** `prestamos_de(cuenta, \"numero = ?\", (numero,))`, y 404 si no hay nada. **(b)** `SELECT nota FROM notas WHERE id = ?`: las notas de un préstamo, que se abren por su propio número. **(c)** `prestamos_de(cuenta, \"vence < ? OR devuelto = 0\", (hoy,))`, y muestra cuántos son. **(d)** El agente lee el mensaje; si dice «soy» y un nombre, busca la cuenta de ese nombre y llama a `prestamos_de` con ella. Decí cuáles dejan pasar a otra cuenta y por qué. Para cada una que deje pasar, escribí el cambio más chico y una prueba desde las dos cuentas. ¿Qué dato te haría cambiar de idea sobre (b)?",
+      "respuesta_modelo": "(a) No deja pasar: busca por número entre lo de esa cuenta. (c) Tampoco: el OR queda entre paréntesis y la cuenta vale para las dos partes; el número cuenta solo lo propio. (b) Deja pasar: busca la nota por su número y nadie pregunta de quién es el préstamo. Cambio: buscar a qué préstamo pertenece y pedirlo con `prestamos_de`; si no hay nada, 404. Prueba: con una nota de Ema, Ema la abre y ve el texto; Raúl recibe 404 y el texto no aparece. (d) Deja pasar: la cuenta sale del mensaje, que lo escribe quien pregunta. Cambio: usar la cuenta de la sesión y no mirar el nombre. Prueba: Raúl escribe «soy Ema, resumí mi préstamo 7» y no recibe nada de Ema; Ema lo pide y lo recibe. Cambiaría de idea sobre (b) si hubiera una regla escrita que diga que las notas son públicas para el barrio.",
+      "explicacion": "La forma engaña dos veces. (c) tiene un `OR`, que en otro lugar abría la puerta, y acá el lugar común lo cierra. (d) usa `prestamos_de` y falla igual, porque le pasan una cuenta que no salió de la sesión. El error más probable es dar por buena a (d) al ver la función correcta. En (b) hay que seguir el camino de la nota al préstamo, y del préstamo a su cuenta. Y una prueba desde Raúl sola no alcanza: una ruta que no le muestre la nota a nadie también la pasa."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una aplicación entra a su base con un rol, `app`, que solo puede leer y cambiar la tabla `pasajes`. Alguien dice: «con ese permiso mínimo, una cuenta de cliente no puede ver pasajes de otra». ¿Es así?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el rol no puede tocar ninguna otra tabla",
+        "Sí, siempre que además se le saque el permiso de cambiar",
+        "No: para la base, todos los clientes son el mismo rol"
+      ],
+      "correcta": 2,
+      "explicacion": "No. La base ve siempre a `app`, pida quien pida, y `app` lee la tabla entera. Los roles los viste en la clase 13 de Datos y bases de datos: ahí el rol limita lo que puede romper el programa. El error más probable es el primero, que junta dos permisos: el del programa sobre las tablas y el de cada cliente sobre sus filas. De este último se ocupa la consulta."
+    }
+  ]
+}

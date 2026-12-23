@@ -1,0 +1,83 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una imprenta cuenta las alertas de sus 20 turnos: 12 turnos con 0, 6 con 1, uno con 2 y uno con 12. Su límite es 3. ¿Qué escribís en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la carga promedio es de una por turno, un tercio del límite",
+        "Que un turno tuvo cuatro veces el límite, y los otros 19 lo cumplieron",
+        "Que la carga es alta, porque hubo 20 alertas en 20 turnos"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda cuenta lo que le pasó a cada persona. La primera es cierta y tranquiliza de más: 20 alertas en 20 turnos dan 1, y nadie leería ahí que alguien recibió 12 seguidas. La tercera usa el mismo total y concluye lo contrario, también sin mirar los turnos. El próximo paso es ese turno: cuántos casos distintos había en las 12."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un planetario, la regla «temperatura alta en la sala de equipos» suena cada 15 minutos mientras dura el calor. En el mes hubo dos episodios, con 18 y 22 alertas. Si la sala no se enfría en una hora, los equipos se apagan. ¿Qué decisión conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mirarla en horario, porque fueron solo dos episodios",
+        "Retirarla, porque 38 de las 40 alertas repiten lo mismo",
+        "Agruparla: que suene la primera de cada episodio"
+      ],
+      "correcta": 2,
+      "explicacion": "Agruparla. Hay algo para hacer y no puede esperar más de una hora, así que tiene que interrumpir. Lo que sobra son las repeticiones, no el aviso. En horario se vería con los equipos ya apagados. Retirarla confunde una regla que repite con una que no sirve. Conviene anotar el costo: con una sola alerta por episodio, no te enterás de que el calor sigue."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un archivo histórico revisa sus reglas. «Alguien desactivó los registros» no sonó en un año. Las otras reglas usan esos registros. ¿Qué hacés con ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarla interrumpir, y probar que suene",
+        "Retirarla: en un año no le avisó nada a nadie",
+        "Pasarla a horario, para que ocupe menos atención"
+      ],
+      "correcta": 0,
+      "explicacion": "Dejarla y probarla. Un año en silencio puede querer decir que nadie desactivó nada, o que la regla está rota: se distingue con una prueba. Si se la retira y pasa, las otras se quedan sin datos y tampoco avisan. Pasarla a horario no ahorra atención, porque no gastaba ninguna, y agrega demora justo donde esperar deja a todas las demás sin ver."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un turno de noche va de 21:00 a 9:00. Alguien agrupa con `GROUP BY date(hora)` y anuncia que el máximo de alertas en una noche fue 4. Hubo alertas a las 22:00, 22:30, 23:00 y 23:40 del día 7, y a las 00:20, 01:00 y 05:00 del día 8. ¿Cuántas tuvo esa noche?",
+      "tipo": "opcion",
+      "opciones": [
+        "3",
+        "4",
+        "7"
+      ],
+      "correcta": 2,
+      "explicacion": "Siete. `date(hora)` corta a la medianoche y reparte una sola noche en dos grupos, de 4 y de 3. El máximo que muestra es más bajo que el que vivió la persona, y la suma total no lo delata, porque sigue dando 7. Se arregla uniendo por la hora en que empieza y la hora en que termina cada turno."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En una cooperativa, `resguardo` borra archivos viejos los domingos de 4:00 a 5:00, con autorización. La regla «muchos borrados» suena siempre ahí, con unos 900. El mes pasado, un miércoles, sonó por 300 borrados de otra cuenta, y era un problema real. ¿Qué corrección calla lo autorizado y nada más?",
+      "tipo": "opcion",
+      "opciones": [
+        "Subir el umbral a 1.000 borrados para todas las cuentas",
+        "Exceptuar a `resguardo` los domingos de 4:00 a 5:00, con revisión",
+        "Exceptuar todos los borrados de los domingos, de cualquier cuenta"
+      ],
+      "correcta": 1,
+      "explicacion": "La excepción acotada. Lo permitido se reconoce por la cuenta, el día y la hora, no por la cantidad. Con un umbral de 1.000 se calla `resguardo` y también el caso real, que tuvo 300: lo grave era más chico que lo habitual. La tercera conserva el caso del miércoles, pero deja sin aviso a cualquiera que borre un domingo. Es el criterio de alcance de la clase 13 de Seguridad de redes y monitoreo."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un hotel dejó de publicar quién cierra más rápido, y ahora cada semana sortea 15 alertas cerradas y las vuelve a mirar. Encuentra 3 que se cerraron sin hacer nada y eran un problema. ¿Qué conviene hacer con ese 3?",
+      "tipo": "opcion",
+      "opciones": [
+        "Descontarle el error a quien cerró cada una de esas tres",
+        "Mirar qué carga había en esos turnos y qué decía cada aviso",
+        "Pedir que toda alerta quede abierta por lo menos diez minutos"
+      ],
+      "correcta": 1,
+      "explicacion": "Buscar qué hizo fácil el error: un turno con demasiadas alertas, un aviso que no explica nada, una regla que casi siempre suena por nada. Eso se puede cambiar. Si el 3 se convierte en castigo, la muestra pasa a ser otra medida que conviene maquillar, y dejan de aparecer errores. Los diez minutos obligatorios miden que el reloj corrió, no que alguien miró."
+    },
+    {
+      "id": "final-7",
+      "enunciado": "Caso ficticio. En un jardín de infantes, un asistente de IA escribió este plan: «Hubo 90 alertas en 30 turnos: 3 por turno, justo el límite, así que nadie estuvo sobrecargado. La regla de ingresos nocturnos sonó 12 veces y las 12 se cerraron sin acción: la retiro. La regla de disco lleno pasa a horario, porque puede esperar 48 horas. Volví a pasar el mes y ningún turno pasa el límite. Queda demostrado que el mes próximo va a andar bien». Los datos dicen: una noche tuvo 14 alertas; 2 de los 12 ingresos nocturnos eran de una cuenta robada, y ninguna otra regla los vio; la cola se mira de lunes a viernes a las 9:00, y la alerta de disco sonó un viernes a las 10:00. Corregí el plan: qué se sostiene, qué no, qué falta y cómo lo escribirías.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Se sostiene la cuenta, 90 en 30 turnos dan 3, y nada contradice que con esos cambios ningún turno del mes pase el límite. No se sostiene que nadie estuvo sobrecargado: una noche tuvo 14. Tampoco retirar la regla de ingresos: dos de esas alertas eran un problema real, nadie más lo vio, y «sin acción» cuenta cómo se cerraron. El disco tampoco puede ir a horario: del viernes a las 10:00 al lunes a las 9:00 hay 71 horas, y podía esperar 48. Y volver a pasar el mismo mes no demuestra nada sobre el próximo. Falta ver los casos reales y su demora, además de la carga, y poner responsable y fecha. Texto: «El promedio fue de 3 por turno y una noche tuvo 14. La regla de ingresos nocturnos sigue interrumpiendo, y buscamos qué tienen en común los otros 10 para exceptuarlos con alcance y fecha. La de disco también interrumpe, agrupada por causa. Volvimos a pasar el mes y lo repetimos con las alertas del próximo, el día que figura en cada decisión».",
+      "explicacion": "El plan cumple la única comprobación que miró, la carga, y falla en las otras dos: un caso real sin aviso y otro que llega tarde. Fijate en que todos los números del texto son correctos. Lo que falla es lo que se concluye de ellos. Tu versión puede ser otra: para el disco, por ejemplo, también sirve que la cola se mire los sábados. ¿Cuál de tus decisiones revisarías primero, y con qué dato?"
+    }
+  ]
+}

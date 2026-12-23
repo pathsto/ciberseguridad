@@ -128,7 +128,7 @@
       "url": "https://docs.python.org/es/3/library/sqlite3.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clases 2 a 6. Leído: el tutorial y los marcadores de posición. Es la forma de cargar y consultar la tabla desde Python sin pegar valores dentro del SQL. Solo enlace.",
+      "por_que": "Clase 4. Leído: el tutorial y los marcadores de posición. Es la forma de cargar y consultar la tabla desde Python sin pegar valores dentro del SQL. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -326,7 +326,7 @@
       "url": "https://www.ncsc.gov.uk/collection/building-a-security-operations-centre/detection/detection-practices",
       "licencia": "OGL-UK-3.0",
       "idioma": "en",
-      "por_que": "Clases 6, 8 y 11. Leído: la página completa. Trata las pruebas, las excepciones con plazo, la revisión de las reglas y por qué una regla que nunca avisó no es por eso inválida.",
+      "por_que": "Clases 8 y 11. Leído: la página completa. Trata las pruebas, las excepciones con plazo, la revisión de las reglas y por qué una regla que nunca avisó no es por eso inválida.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -447,7 +447,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9424.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: §§3.2.7, 5.1.1 y 5.2. Un indicador vence, puede ser compartido por usos legítimos y pierde valor sin su contexto. Solo enlace.",
+      "por_que": "Clase 9. Leído: §§3.2.7, 4.1.6, 5.1.1 y 5.2. Un indicador vence, puede ser compartido por usos legítimos y pierde valor sin su contexto. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -458,7 +458,29 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-150.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: §4.3. Qué se le pide a un indicador recibido: que sea oportuno, relevante, exacto, específico y que permita actuar.",
+      "por_que": "Clase 9. Leído: §4.3 y tabla 3-2. Qué se le pide a un indicador recibido: que sea oportuno, relevante, exacto, específico y que permita actuar. La tabla avisa qué puede contar de una organización un conjunto de indicadores de red.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "vt-funciona",
+      "titulo": "VirusTotal: «How it works»",
+      "autor": "VirusTotal",
+      "url": "https://docs.virustotal.com/docs/how-it-works",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la página completa. Dice que los informes se comparten con su comunidad pública y que el contenido de los archivos puede llegar a sus clientes pagos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dns-privacidad",
+      "titulo": "RFC 9076: DNS Privacy Considerations",
+      "autor": "T. Wicinski, ed.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9076.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: §§4.1 y 4.2. Los datos de una consulta de nombres pueden ser públicos y la consulta no: muestra quién pregunta y qué le interesa. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -485,13 +507,24 @@
       "revisado": null
     },
     {
+      "id": "python-orden-es",
+      "titulo": "Sorting techniques (edición en español)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/howto/sorting.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 10. Leído: «Estabilidad de ordenamiento y ordenamientos complejos». Dice que los elementos con la misma clave conservan el orden en que venían. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "alarmas-soc",
       "titulo": "99% False Positives: A Qualitative Study of SOC Analysts’ Perspectives on Security Alarms",
       "autor": "Bushra A. Alahmadi, Louise Axon e Ivan Martinovic",
       "url": "https://www.usenix.org/system/files/sec22-alahmadi.pdf",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 11 y 12. Leído: el resumen y §§5 y 6. Separa la regla que se equivocó de la que acertó sobre algo permitido. El «99 %» es lo que contó una persona entrevistada, no una medición general. Solo enlace.",
+      "por_que": "Clases 11 y 12. Leído: el resumen, la introducción y §§5 y 6. Separa la regla que se equivocó de la que acertó sobre algo permitido, y cuenta qué pasa donde se evalúa a la gente por los pedidos que cierra. El «99 %» es lo que contó una persona entrevistada, no una medición general. Solo enlace.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -535,7 +568,7 @@
       "url": "https://www.cia.gov/resources/csi/static/Psychology-of-Intelligence-Analysis.pdf",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: los ocho pasos y el desarrollo de los pasos 1 a 3. Propone una tabla de evidencia por explicación y buscar lo que descarta, no lo que confirma. Usa ejemplos militares; el método se aplica a una alerta. El libro avisa que puede tener derechos reservados y permite copias para fines educativos, no comerciales. Solo enlace.",
+      "por_que": "Clase 12. Leído: los ocho pasos y el desarrollo de los pasos 1 a 7. Propone una tabla de evidencia por explicación y buscar lo que descarta, no lo que confirma. Usa ejemplos militares; el método se aplica a una alerta. El libro avisa que puede tener derechos reservados y permite copias para fines educativos, no comerciales. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -547,6 +580,17 @@
       "licencia": "OGL-UK-3.0",
       "idioma": "en",
       "por_que": "Clases 12 y 14. Leído: la página completa. No toda alerta es un incidente; pide dejar registro de cada paso y caminos claros para escalar.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "inyeccion-ncsc",
+      "titulo": "Prompt injection is not SQL injection (it may be worse)",
+      "autor": "National Cyber Security Centre (Reino Unido)",
+      "url": "https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection",
+      "licencia": "OGL-UK-3.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: hasta «How can we build secure AI systems?». Explica que un modelo no separa con seguridad las instrucciones de los datos, y cómo un texto ajeno termina tratado como una orden.",
       "tipo": "articulo",
       "revisado": null
     },

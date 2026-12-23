@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En la página de una muestra de fotos, donde tendría que decir el autor no hay nada, y no aparece ningún error. La función termina con `return render_template(\"foto.html\", foto=foto)`, y `foto` es un diccionario con `titulo` y `autora`. En la plantilla dice `<p>De: {{ foto.autor }}</p>`. ¿Por qué queda vacío?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque falta pasarle `autora` a `render_template`",
+        "Porque el diccionario no tiene `autor`, y Jinja no escribe nada",
+        "Porque el navegador no entiende las llaves y las oculta"
+      ],
+      "correcta": 1,
+      "explicacion": "Porque el dato se llama `autora`. La plantilla pide algo que el diccionario no tiene y, en ese caso, Jinja deja el lugar vacío sin avisar. `autora` ya está: viaja adentro de `foto`. Las llaves no llegan al navegador; el servidor las reemplaza antes. Por eso conviene mirar la página después de cada cambio: un nombre mal escrito no siempre da un error."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Cuando no encuentra un trámite, la función de una mesa de entradas termina con `return render_template(\"no-esta.html\")`. La página dice «Ese trámite no existe». Un programa pide cada trámite y anota como perdidos los que dan 404. ¿Qué anota cuando le toca uno que no existe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo anota como perdido, porque la página dice que no existe",
+        "No lo anota, porque el servidor contesta 500",
+        "No lo anota, porque el servidor contesta 200"
+      ],
+      "correcta": 2,
+      "explicacion": "No lo anota: llega un 200. La función devolvió una página y nada más, y Flask no lee lo que dice. Un 500 sería si la función se frenara o no devolviera nada; acá devolvió una página. Para que el código diga lo mismo que el texto hace falta `abort(404)`, o devolver la página junto con su código. El error más común es creer que el código sale del contenido."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una plantilla tiene que mostrar una lista con cinco películas. Dice `{% for peli in pelis %}`, y adentro del bucle están `<ul>`, un `<li>` con el título y `</ul>`. Después, `{% endfor %}`. ¿Qué HTML llega?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cinco listas, con una película en cada una",
+        "Una lista con las cinco películas",
+        "Una lista con una sola película, la última"
+      ],
+      "correcta": 0,
+      "explicacion": "Cinco listas de una película. Se repite todo lo que está entre `for` y `endfor`, también `<ul>` y `</ul>`. En la pantalla puede parecer una sola lista, y por eso el error se descubre mirando el HTML. Para tener una lista con cinco, `<ul>` va antes del `for` y `</ul>`, después del `endfor`. La última opción confunde esto con una variable que se pisa en cada vuelta: la plantilla escribe en cada vuelta y no borra lo anterior."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "defc17928000",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. You are noting down the routes of a plant nursery’s site. This function shows a plant order: `return render_template(\"pedido.html\", pedido=buscar(numero))`. There is no check in sight. What do you do?",
+      "opciones": [
+        "I read `buscar` and what runs before each request, and only then fill in the row",
+        "I note that anyone sees any order: the check should be in the function",
+        "I ask someone who uses the site whether they have ever seen someone else’s order"
+      ],
+      "explicacion": "Read `buscar`. The rule may be in the query that fetches the data, or in a check shared by all the routes. The most likely mistake is the second: not seeing it in this fragment doesn’t prove it’s missing. The third isn’t enough either: nobody having seen it doesn’t show a rule."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. On a recipe site, each person can edit their own. The “gluten free” mark is set only by the reviewer. Someone edits **their own** recipe and also sends that mark. Which kind of rule has to hold it back?",
+      "opciones": [
+        "By function: they shouldn’t be able to use that route",
+        "By data: the recipe isn’t theirs",
+        "By field: they can edit the recipe, but not that part"
+      ],
+      "explicacion": "By field. They can use the route and the recipe is theirs: the other two rules let them through, and rightly so. What isn’t theirs to set is the mark. The most likely mistake is to stop at the second, because it’s the one most often mentioned: checking whose data it is doesn’t say which parts they can change."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An application’s README names nine routes. The program says it handles eleven. What can be stated about the other two?",
+      "opciones": [
+        "That someone hid them to get in later",
+        "That they can be requested, and that the README doesn’t mention them",
+        "That they are internal: without a link, nobody gets there"
+      ],
+      "explicacion": "That they can be requested and that the README doesn’t mention them. To know what they do and who should use them you have to read their code. The most likely mistake is the third: the application answers whoever sends the request, with or without a link. The first assumes an intention that no evidence shows; an old README is enough to explain it."
+    }
+  }
+}

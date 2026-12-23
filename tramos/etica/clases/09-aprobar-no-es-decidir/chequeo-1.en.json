@@ -1,0 +1,28 @@
+{
+  "original": "6a12f9dc7804",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a wholesaler, an agent proposes which orders to cancel and Marta approves them. An order that was already paid for was canceled by mistake. Which fact is enough to say that Marta could not notice that error?",
+      "opciones": [
+        "She took twenty seconds to approve it, much less than on others",
+        "That month she approved every proposal that came to her",
+        "The screen did not show payments, nor could she see them elsewhere"
+      ],
+      "explicacion": "The screen did not show payments, nor could she see them elsewhere. Without that fact, no amount of attention was enough. The twenty seconds may be too few or plenty: the case does not say how long reviewing an order takes. Having approved everything may mean that she was not looking or that the proposals were good. The most likely mistake is to look for the failure in Marta’s behavior before looking at what she had in front of her."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An agent proposes 90 labels for the pieces in a museum. Ciro approves them all in three hours. Reviewing one properly takes four minutes. How long did he have for each one, on average? How many hours would it take? How many complete reviews fit in the three hours?",
+      "respuesta_modelo": "He had two minutes per label: 180 ÷ 90. It would take six hours: 90 × 4 = 360 minutes. In three hours, 45 fit: 180 ÷ 4.",
+      "explicacion": "Two minutes per label (180 ÷ 90), six hours for all of them (90 × 4 = 360 minutes) and 45 complete reviews (180 ÷ 4). The most likely mistake is mixing hours and minutes: turn everything into minutes before you start. The calculation says that there was not enough time for all 90. It does not say which ones he reviewed."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A person approved 50 proposals from an agent and all 50 turned out fine. What can be stated?",
+      "opciones": [
+        "That they reviewed them, because no error got through",
+        "That those 50 were fine, and nothing about the review",
+        "That there is no need to review the next ones"
+      ],
+      "explicacion": "That those 50 were fine, and nothing about the review. If the agent got all 50 right, the result is the same with a careful review as with eyes closed. The third option goes from 50 cases to all those to come, without knowing whether they are alike or how much harm an error would do."
+    }
+  }
+}

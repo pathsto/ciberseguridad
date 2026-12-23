@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Volvé al centro cultural. Cine pidió cortinas por 180 el 2 de junio y, al mismo proveedor y para la misma sala, por 170 el 10 de junio. Hasta 300 aprueba el sector que paga; más, la comisión. ¿Quién aprueba y qué regla decide?",
+      "respuesta_modelo": "La comisión. Pasaron 8 días, el proveedor y la necesidad son los mismos: es una sola compra de 350, que pasa de 300. Decide la regla 3, la que suma, junto con la 1.",
+      "explicacion": "El error más probable es comparar 180 y 170 con el tope, cada uno por su lado. Primero se pregunta si es una sola compra. No hace falta decir que Cine la partió a propósito: el caso no lo cuenta, y la regla se aplica igual."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una editorial, Informática tiene que opinar antes de cada compra de programas, y su opinión no obliga. Sobre un corrector de textos opina en contra, por escrito. ¿Cómo sigue el pedido?",
+      "opciones": [
+        "Vuelve hasta que Informática esté de acuerdo",
+        "Queda rechazado, porque la opinión fue en contra",
+        "Quien aprueba decide, con esa opinión a la vista"
+      ],
+      "correcta": 2,
+      "explicacion": "Decide quien aprueba, y responde por su decisión. La regla pide que la opinión exista, y ya existe. El pedido volvería si faltara. Tratar una opinión en contra como un rechazo le da a quien opina un poder que la regla no le dio."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un hotel, cada sector aprueba hasta 500 y el resto va a la dirección. Hay una excepción: renovar lo mismo, con el mismo proveedor y sin aumento, lo aprueba el sector por cualquier monto. Lavandería renueva el alquiler de sus máquinas por 2000, igual que el año pasado y con el mismo proveedor. ¿Quién aprueba?",
+      "opciones": [
+        "Lavandería, por la excepción escrita",
+        "La dirección, porque 2000 pasa de 500",
+        "La dirección, si Lavandería la consulta"
+      ],
+      "correcta": 0,
+      "explicacion": "Lavandería. Se cumplen las tres condiciones de la excepción: lo mismo, mismo proveedor y sin aumento. El monto grande empuja a pensar en la dirección, y por eso conviene buscar excepciones antes de comparar con el tope."
+    }
+  ]
+}

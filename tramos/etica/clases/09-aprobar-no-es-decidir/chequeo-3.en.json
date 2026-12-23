@@ -1,0 +1,28 @@
+{
+  "original": "b20416e8ba13",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A supplier’s brochure says: “Our agent is safe because a person approves everything.” Which question puts that sentence to the test best?",
+      "opciones": [
+        "How many proposals has that person approved so far?",
+        "Do they stop the errors that are planted on purpose?",
+        "How many years of experience do they have in the job?"
+      ],
+      "explicacion": "Do they stop the errors that are planted on purpose? It is the only one that shows whether the review does what the brochure promises. A large number of approvals can be a large number of rubber stamps. Experience helps, but it does not say whether the person sees the fact, has time or can stop it."
+    },
+    "c3-2": {
+      "enunciado": "Someone says: “Article 14 of the European AI Act requires human oversight. Therefore, systems with oversight are safe.” What do you answer?",
+      "respuesta_modelo": "That it does not follow. The article says what the person who oversees has to be enabled to do, not that they will manage to do it. Green gathers studies in which it often is not achieved. Besides, it covers certain systems in the European Union, and that part does not apply yet.",
+      "explicacion": "It does not follow. A rule asking for something does not show that it is followed or that it works. To say that a system is safe you need other evidence: which errors that oversight stopped. The opposite mistake is common too: a lack of evidence does not show that asking for it is useless."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A press broke. The report says: “Human error: the operator saw the alarm and did not stop it.” The sheet adds that only the manufacturer could stop it, remotely. Which conclusion holds up?",
+      "opciones": [
+        "The operator saw the failure, so she could have prevented it",
+        "The manufacturer wanted the press to break",
+        "The operator could not stop it, although she saw it"
+      ],
+      "explicacion": "The operator could not stop it, although she saw it. She had the information and lacked the power. The first option confuses the two. The second invents an intention: the sheet says who could stop it, not why they did not. This does not assign all the responsibility either: it only rules out an explanation that does not add up."
+    }
+  }
+}

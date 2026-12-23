@@ -1,0 +1,57 @@
+{
+  "original": "0bc9183d90af",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A theatre sells tickets on a web page. When buying, each person downloads the ticket to their phone. At the door, a reader checks the ticket without using the internet, with a list that is loaded at 18:00. The show is at 21:00 and it is sold out. At 20:00 the page goes down. What happens to “letting the audience in” that night?",
+      "opciones": [
+        "It stops: the tickets came from that page",
+        "It continues in part: only those who arrived before the page went down get in",
+        "It continues as usual: the tickets and the list were already loaded"
+      ],
+      "explicacion": "It continues as usual. The page was needed earlier: at 20:00 there was nothing left to sell, the tickets were on the phones and the list was in the reader. The first option follows the arrow without looking at the time. The second puts a cut-off on the door that does not depend on the page. If the outage were at 17:00, the 18:00 list might not load, and the answer would change."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a magazine, Pablo asked to be paid back for a program that transcribes interviews. Nobody else knew it existed. The interviews may contain information that sources asked not to publish. What do you do first?",
+      "opciones": [
+        "Ask him to cancel it today and tell the whole team that no program is used without permission",
+        "Add a row and ask Pablo what he uploads, what the program keeps and who can get in",
+        "Move the payment to the magazine’s account, so that it is among the usual invoices"
+      ],
+      "explicacion": "The row and the questions. It is not yet known what was uploaded or whether an interview in progress depends on it, and Pablo is the one who can say. Cancelling it today may be tomorrow’s decision, but without knowing what was kept it does not solve the problem, and telling everyone off means the next tool will not come to light. Moving the payment tidies up the invoice and leaves the data as it was."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A campsite cross-checks two complete lists. The invoices include a booking program whose contact is `nico@`. Among the campsite’s mail accounts there is no `nico@`, and messages to addresses that are not on the list are rejected. What can be stated?",
+      "opciones": [
+        "That a notice from the supplier to that address reaches nobody",
+        "That the booking program is going to stop working",
+        "That Nico can no longer get into the booking program"
+      ],
+      "explicacion": "Only the first: it comes from putting the two lists together. Nothing says that the program is going to fail; the problem is that, if there is a notice, nobody finds out. And the lists do not show who can get into the program: Nico not having mail does not mean he has no account there. That is another question to find out."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A small museum has an agent that answers questions and can change the opening hours shown on the web page. Elsa, from Administration, took it on. A supplier maintains it. What gets published is decided by Fabio, from Communications. On Saturday the page showed the wrong hours, changed by the agent. Who should have been listed as the person responsible for that row?",
+      "opciones": [
+        "Elsa, who signed the contract",
+        "Fabio, who decides what gets published",
+        "The supplier, which maintains it",
+        "Nobody: the agent made the change"
+      ],
+      "explicacion": "Fabio. The row has whoever decides about what the agent does, and what it did was publish opening hours. Answering does not mean he was to blame: he is the one you ask and the one who can decide that the agent stops changing the hours. Elsa decides about the contract, and for that she is the right person. The last option leaves unanswered exactly what the inventory has to answer."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. “1. A mountain refuge takes bookings by radio. 2. The radio runs on a battery. 3. The battery is charged with a solar panel. 4. Inés is the only one who knows how to replace the panel. 5. With the battery full, the radio works for two days without the panel.” Today the panel broke, the battery is full and Inés is back in four days. What happens to bookings today, and what happens on the third day? Show the arrows.",
+      "respuesta_modelo": "Bookings → radio → battery → panel → Inés. Today they continue as usual: the battery is full (5). On the third day they stop: the battery has run out (5) and nobody else knows how to replace the panel (4). They come back when Inés replaces it.",
+      "explicacion": "If you answered that they stop today, you followed the arrows well and did not look at the time. If you got as far as the panel and stopped, you were one more “and what does that need?” short: the last dependency is a person. The inventory should say who decides that someone else learns how to do it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Someone writes this row: “Appointments spreadsheet. Used to give appointments. Data: none. Depends on: nothing. Person responsible: reception”. The spreadsheet is on the internet, has each customer’s name and phone number, and was created by Julia, from reception, with her personal account. Mateo decides how appointments are given. Correct the three columns that are wrong.",
+      "respuesta_modelo": "Data: each customer’s name and phone number. Depends on: internet, the service where the spreadsheet is and Julia’s personal account. Person responsible: Mateo, who decides how appointments are given; if the lists do not say it is already his, proposed.",
+      "explicacion": "“Nothing” is almost never true in that column: if that is what you got, ask where the thing is and who can get in. “Reception” is an area. And Julia created the spreadsheet, but that does not make her the one who decides: she has to be asked to move it to an account of the organization."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. At a plant nursery, two problems on the same day: the orders spreadsheet does not open, and another spreadsheet, the customer one, was left open for anyone to see. With what you saw in class 1 of Introduction to security, which property was lost in each case? And which of the two problems would you find by asking “what happens if it is missing”?",
+      "respuesta_modelo": "The orders one lost availability. The customer one, confidentiality: it is no longer limited to those who have permission, even if it is not known whether anyone read it. “What happens if it is missing” finds the first. The second needs the data column.",
+      "explicacion": "Following dependencies helps you know what stops the work. A spreadsheet left open to view stops nothing, and that is why it slips through. It is the reason the inventory has a column for what data each thing touches, as well as one for what happens if it is missing."
+    }
+  }
+}

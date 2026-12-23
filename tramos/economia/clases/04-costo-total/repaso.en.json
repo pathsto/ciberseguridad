@@ -1,0 +1,28 @@
+{
+  "original": "e85a0f84d7fc",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Each month there’s a 1 in 10 chance that a machine fails, and repairing it costs 300 pesos. A number has to go into the budget for 24 months. How much do you expect to spend on repairs, on average?",
+      "opciones": [
+        "300 pesos",
+        "720 pesos",
+        "7,200 pesos"
+      ],
+      "explicacion": "720 pesos. A tenth of 300 is 30 per month, and over 24 months that’s 720. 300 counts a single failure in the two years. 7,200 assumes it fails every month. 720 is an average: the actual spending will be 0, 300, 600 or some other multiple of 300."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Maintaining a program took 2, 3, 3, 4 and 28 hours in the last five months. You have to estimate how many hours it will need over the next twelve, assuming they’ll be similar to these five. Which calculation do you use?",
+      "opciones": [
+        "3 hours for 12 months: 36",
+        "28 hours for 12 months: 336",
+        "8 hours for 12 months: 96"
+      ],
+      "explicacion": "96 hours. To estimate a total you use the mean: 40 hours over 5 months is 8. The median, 3, describes an ordinary month, but it leaves out the 28-hour month, which also had to be worked. 336 treats the worst month as if they were all like that."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. To estimate how much work a program takes in a year, someone wrote down the hours for January, the only month when nobody updates it because the office is closed. What’s wrong with that measurement? Does it help to write down the three previous Januaries as well?",
+      "respuesta_modelo": "January doesn’t represent the other months: the work of updating is missing, so the estimate is too low. Adding other Januaries doesn’t fix it, because they have the same problem. You have to measure months when the office is working.",
+      "explicacion": "The answer has two parts: which way the measurement is off, which is downwards, and why more data of the same kind doesn’t correct it. Today you’ll decide with an estimate of hours per month, and the decision depends on it being measured well."
+    }
+  }
+}

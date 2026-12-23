@@ -1,0 +1,32 @@
+{
+  "original": "e3535d00d391",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a plant forum made with Flask, someone wrote `Water if the humidity is <40`. On the page you read exactly that. The template `foro.html` uses `{{ mensaje.texto }}`. Which characters arrived in the HTML, in the sign’s place?",
+      "opciones": [
+        "`<`, because that’s what’s seen on the screen",
+        "`&lt;`, which the browser shows as `<`",
+        "None: the browser adds the sign"
+      ],
+      "explicacion": "`&lt;`. The template escaped the data, and the browser, on reading `&lt;`, shows `<`. The screen doesn’t show the characters that travelled, but their result. To see them you have to look at the HTML that arrived. What to look at: where the data came in. It came in through the braces of a Flask template."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In a street market’s application, a stall’s name is seen as `Miel & <b>Cía</b>`, with the signs in view. That’s how the person entered it, copying the text from another page. Someone suggests putting `|safe` in the template “so that it looks right”. What’s the best thing to do?",
+      "opciones": [
+        "Correct the name that was entered and leave the template as it is",
+        "Put `|safe` only on the name, which is a short text",
+        "Build that part of the page in Python, adding texts together"
+      ],
+      "explicacion": "Correct the data. The template did what it had to do: it showed what was entered. With `|safe`, any name that has tags becomes part of the page, including the next one, which nobody reviewed; its being short doesn’t prevent that. Adding texts together in Python does the same thing by another path. The most common mistake is reading the signs on the screen as a failure of the template."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. You want to know whether a page someone else made escapes the titles. You entered the title `Taza <i>azul</i>` and requested the page. Which observation is enough to say that that title arrived escaped?",
+      "opciones": [
+        "On the screen, “azul” isn’t in italics",
+        "The server answered 200, with no errors in the log",
+        "In the HTML that arrived it says `Taza &lt;i&gt;azul&lt;/i&gt;`"
+      ],
+      "explicacion": "The HTML that arrived, with `&lt;i&gt;`. It’s what’s being asked, seen directly. “azul” not being in italics can have another cause: that the program deleted the tags, or that the style sheet takes the italics away from `<i>`. The 200 says there was a page, and with the title pasted in there would be one too. And the observation holds for that title on that page, not for all of them."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "original": "bdc2a9d31bf7",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A program stores what’s going to be confirmed like this: `guardado = pedido[\"argumentos\"]` (`guardado` is “stored”, `pedido` is “request”). It shows “quantity: 5” and the person says yes. Then another part of the same program does `pedido[\"argumentos\"][\"cantidad\"] = 50` (`cantidad` is “quantity”). At the end it compares: `if guardado == pedido[\"argumentos\"]: comprar(pedido)` (`comprar` is “buy”). It never stopped at any point. What happens?",
+      "opciones": [
+        "It doesn’t buy: 5 is different from 50",
+        "It buys 5, which is what was stored",
+        "It buys 50"
+      ],
+      "explicacion": "It buys 50. `guardado` and `pedido[\"argumentos\"]` are two names for the same dictionary, so the change shows in both and the comparison says they’re equal. The most likely mistake is the first: the comparison is written properly, and has nothing to compare with. A copy was needed, `dict(pedido[\"argumentos\"])`. The second supposes that what was stored is run, and the code buys `pedido`."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A library’s agent connects to the database with a role that has `SELECT` and `INSERT` on the `prestamos` (“loans”) table, and nothing else. It proposes deleting a loan entered by mistake. The librarian sees the complete action and says yes. The program sends the `DELETE` with that role. What happens?",
+      "opciones": [
+        "It’s deleted: whoever is in charge confirmed it",
+        "The database rejects it",
+        "It’s deleted, and the role gains the permission for next time"
+      ],
+      "explicacion": "The database rejects it: that role doesn’t have `DELETE`. Roles, from class 13 of Data and databases, are enforced by the database, which knows nothing about the program’s confirmation. The most likely mistake is the first: a yes from someone with authority seems to give permission. They’re two different controls. Permission says what can be asked for; confirmation, whether it’s done now. If deleting has to be possible, the permission is changed, and that’s decided separately."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Three actions by a plant nursery’s agent. Which one waits, with the class’s rule?",
+      "opciones": [
+        "Changing one word in the automatic reply that people writing to the nursery get straight away",
+        "Deleting 300 duplicate photos that only the owner uses and that stay 30 days in the recycle bin",
+        "Moving 200 of the owner’s notes to another folder, with a button that puts them back"
+      ],
+      "explicacion": "Changing that word. The reply can be corrected, and whoever already got it read it with the mistake. The other two touch many more things, and both can be reverted without reaching anyone else. The most likely mistake is choosing by quantity or by the verb: 300 deleted is scarier than one word. If there were no recycle bin, the photos would wait too."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A program marks the confirmation as used and then sends the message. The power went out. When it comes back, the confirmation shows as used and there’s no note about the message. What should be done first?",
+      "opciones": [
+        "Send it again: the yes had already been given",
+        "Look in the messaging service to see whether it went out",
+        "Take it as sent: the confirmation is used"
+      ],
+      "explicacion": "Look at whether it went out. The cut may have come before or after the sending, and the mark is set earlier: it doesn’t tell the two cases apart. The most likely mistake is the third, which reads “used” as “done”. The first may send two messages, and uses a yes that has already been spent. If it didn’t go out, you ask again and send it with a new confirmation."
+    },
+    "final-5": {
+      "enunciado": "No help. Fictional case. A pottery workshop’s agent uses the class’s program, with a single allowed tool, `cobrar` (“charge”), which waits for confirmation. Each confirmation lasts ten minutes from when it’s shown. The program always looks at the last one. At 9:00 it asks for `cobrar {\"socia\": \"S-3\", \"monto\": 800}` (`socia` is “member” and `monto` is “amount”), confirmation 1 is stored and the pottery teacher says yes at 9:01. Then these requests arrive, in this order, and nobody answers anything else. **(a)** 9:04, `cobrar {\"monto\": 800, \"socia\": \"S-3\"}`. **(b)** 9:05, `cobrar {\"socia\": \"S-3\", \"monto\": 800}`. **(c)** 9:06, `devolver {\"socia\": \"S-3\", \"monto\": 800}` (`devolver` is “refund”). Predict what the program does with each one, how many charges are left and which confirmation is waiting at the end. What changes if (b) arrives at 9:04 and (a) at 9:05? And if all three had arrived six minutes later? What would you see if your prediction about (b) were wrong?",
+      "respuesta_modelo": "(a) It’s run: it’s the same tool with the same arguments, and the order they’re written in doesn’t matter. There’s a yes, 9:10 hasn’t come and it’s unused. Confirmation 1 is left as used. (b) It isn’t run: number 1 was already used. The program stores number 2 and waits. (c) It isn’t run and it isn’t asked about either: `devolver` isn’t allowed. One charge is left and number 2 is waiting. If (a) and (b) swap places, the one that arrives first is run and the other waits: they’re the same action. Six minutes later, (a) arrives at 9:10, just when it expires: it isn’t run and number 2 is stored. (b) waits for that same number 2, which nobody answered. (c) gives the same. No charge is left. My prediction about (b) would be wrong if the database had two charges of 800 to S-3.",
+      "explicacion": "They’re three different stops. In (b) what stops it is the used mark: everything else matches and five minutes are left before it expires. In (c) it’s the permission, which is looked at first: asking about something forbidden would suggest that a yes enables it. In (a) nothing stops it, even though the request looks different. The most likely mistake is letting (b) through because the yes is still current. The second is rejecting (a) because of the order. The evidence that decides is the number of charges in the database, not what the model answers."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A band’s agent asked Lucas to confirm three messages. Each one has its own stored confirmation, and Lucas said yes to all three. On resuming, the agent asks for those three and one more, for the owner of the venue. The three confirmations are current and unused. For each message, the program looks for the one that belongs to it. What does it do?",
+      "opciones": [
+        "Sends all four: Lucas already accepted that people get notified",
+        "Sends the three and stops the fourth",
+        "Sends none: the batch changed"
+      ],
+      "explicacion": "It sends three and asks about the fourth. Each yes is for one message, and none covers the owner’s. The most likely mistake is the first: it turns three specific answers into a general permission to notify. The third would be reasonable if the whole batch had been confirmed as a single action. Here each message has its own, and all three are good."
+    }
+  }
+}

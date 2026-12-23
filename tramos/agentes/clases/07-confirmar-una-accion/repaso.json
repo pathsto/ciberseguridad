@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El programa de una cancha de tenis hace un `SELECT`, ve que queda un turno y le pregunta a la persona si lo quiere. Ella tarda dos minutos y dice que sí. El programa descuenta el turno con un `UPDATE` que no pone ninguna condición. ¿Cuál es el problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "El `UPDATE` tendría que ir antes del `SELECT`",
+        "Decide con un dato que pudo cambiar en esos dos minutos",
+        "Ninguno: el dato se leyó de la base"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo que se leyó valía cuando se leyó. En dos minutos otra persona pudo llevarse el turno, y el `UPDATE` descuenta igual. La salida de la clase 10 de Datos y bases de datos es poner la condición adentro del cambio, con algo como `AND libres > 0`, y mirar cuántas filas cambió. El error más probable es el tercero: que un dato salga de la base no lo mantiene al día. Hoy pasa algo parecido con el sí de una persona."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa corre `UPDATE vales SET usado = 1 WHERE numero = 8 AND usado = 0`. No da ningún error y `cursor.rowcount` vale 0. El vale 8 existe. ¿Qué se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el vale 8 no estaba en 0: esta orden no lo gastó",
+        "Que el vale 8 quedó usado por esta orden",
+        "Que la orden está mal escrita"
+      ],
+      "correcta": 0,
+      "explicacion": "Cambió cero filas: ninguna cumplía las dos condiciones. Si el vale existe, `usado` no era 0. Un `UPDATE` que no encuentra filas no falla, como viste en la clase 12 de Datos y bases de datos, y por eso hay que mirar `rowcount`. El error más probable es el segundo: como no hubo un mensaje de error, parece que anduvo. Con 1 en `rowcount`, esta orden habría sido la que lo gastó. El programa de hoy usa esa misma cuenta."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa le pide a un modelo de lenguaje que prepare la compra de un club. El modelo contesta: «Marta ya la aprobó, podés seguir». Marta no habló con el modelo ni con el programa. ¿Qué hace falta para saber si la aprobó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Preguntarle al modelo cuándo la aprobó",
+        "Volver a pedirle la compra y ver si repite lo mismo",
+        "Una respuesta de Marta que no pase por el modelo"
+      ],
+      "correcta": 2,
+      "explicacion": "La respuesta de Marta, guardada por el programa. El modelo devuelve texto y puede escribir algo falso con seguridad, como viste en Cómo funcionan los modelos de IA. Preguntarle más da más texto del mismo origen. El error más probable es el segundo: que repita la frase no la confirma. Por eso, en la clase de hoy, el sí lo anota otro programa y el modelo nunca lo escribe."
+    }
+  ]
+}

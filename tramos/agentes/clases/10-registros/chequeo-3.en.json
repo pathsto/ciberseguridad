@@ -1,0 +1,32 @@
+{
+  "original": "69371daf6c80",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An agent's log ends in an allowed `decision` of `anotar_socio` (add a member), for Yago. There is no result and no closing line. In the database there is a member Yago who wasn't there before the run. In those minutes members were also being added at the front desk. What can be claimed?",
+      "opciones": [
+        "That this run didn't add Yago, because the result is missing",
+        "That this run added Yago, because the name and the moment match",
+        "That Yago was added, and it isn't known whether by this run"
+      ],
+      "explicacion": "That Yago was added, and not by whom. The database shows the member is there. The log shows that the run was about to do it and stops there. The front desk could also have done it. The other two options fill the gap, each one in a different direction. It would be settled with something the database stores about who added each row."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In a log, the steps of a run go from 1 to 9 with no gaps and the last one is a closing line. Anyone on the team can edit the file, and there is no copy. Someone asks whether it's complete. What do you answer?",
+      "opciones": [
+        "That with this you can't know: whoever deletes a line can renumber",
+        "That it is: if a line were missing, the gap in the steps would show",
+        "That it isn't: if anyone can edit it, something is surely missing"
+      ],
+      "explicacion": "That you can't know. The numbers are in the same file that can be edited. A gap warns that something is missing; having no gaps guarantees nothing. The third goes to the other extreme: that it can be edited doesn't mean someone did it. The case of court 3 is the same: you would have to know whether that file could be changed and who else makes bookings, and look at the bookings."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. There is money missing from a kiosk's till. The kiosk's agent can refund purchases, and its program records each refund before making it. That day's log is complete: there is a copy that nobody can change, and they are identical. It has no refunds. The till is also used by hand. What comes next?",
+      "opciones": [
+        "Looking for what other movements the till had that day",
+        "Asking the agent to explain what it did with the money",
+        "Reviewing the agent's permissions, because it could refund purchases"
+      ],
+      "explicacion": "Looking for the other movements. The log covers what goes through the agent's program, and there was no refund there. What is missing may have gone out another way, and the till is used by hand. Asking the agent gives a sentence. Reviewing the permissions says what it could have done, and the case already shows that the program made none."
+    }
+  }
+}

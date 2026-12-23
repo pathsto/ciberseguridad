@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{% endblock %} · Taller de reparaciones</title>
+</head>
+<body>
+  {% if cuenta %}
+  <form method="post" action="/salir">
+    <p>Entraste como {{ cuenta.nombre }} ({{ cuenta.rol }}). <a href="/">Reparaciones</a> <button>Salir</button></p>
+  </form>
+  {% endif %}
+  <h1>{{ self.titulo() }}</h1>
+  {% if aviso %}<p role="alert">{{ aviso }}</p>{% endif %}
+  {% block cuerpo %}{% endblock %}
+</body>
+</html>

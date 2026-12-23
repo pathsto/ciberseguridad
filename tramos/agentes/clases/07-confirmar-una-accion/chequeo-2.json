@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un agente le pregunta a la dueña de una librería: «¿Compro 20 cuadernos a 900 cada uno?». Ella dice que sí. Antes de comprar, el proveedor sube el precio y el agente prepara la compra de los mismos 20 cuadernos a 1.400. ¿Qué conviene que haga el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a preguntar, con el precio nuevo",
+        "Comprar: son los mismos cuadernos y la misma cantidad",
+        "Comprar y avisarle después que cambió el precio"
+      ],
+      "correcta": 0,
+      "explicacion": "Volver a preguntar. Ella aceptó una compra con un precio, y esta es otra. El error más probable es el segundo: mira el artículo y la cantidad, y decide por ella que el precio no importaba. Avisar después cuenta lo que pasó, cuando ya no puede decir que no. Si a ella le diera lo mismo, puede fijarlo de antes: «hasta 1.500 cada uno». Entonces el tope sería parte de lo que se muestra y se guarda."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una acción se muestra a las 15:00 y la confirmación dura diez minutos desde que se muestra. La persona dice que sí a las 15:08. El agente retoma a las 15:12, con la misma acción. ¿Qué hace el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La ejecuta: el sí llegó a tiempo",
+        "La ejecuta: el sí dura hasta las 15:18",
+        "No la ejecuta: venció a las 15:10"
+      ],
+      "correcta": 2,
+      "explicacion": "No la ejecuta. El plazo corre desde que se mostró, y se mira en el momento de ejecutar. El error más probable es el primero: contestar a tiempo no estira el plazo. El segundo lo cuenta desde el sí, que sería otra regla. Se elige contar desde que se mostró porque lo que envejece es lo que la persona vio en la pantalla."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un programa comprueba bien los argumentos, el vencimiento y que no esté usada. Para la respuesta, alguien escribió: `if confirmacion[\"respuesta\"] == \"no\": frenar()`. La respuesta vale `None` hasta que alguien contesta. ¿Qué deja pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una acción que la persona rechazó",
+        "Una acción que nadie contestó",
+        "Nada: es lo mismo que pedir un «si»"
+      ],
+      "correcta": 1,
+      "explicacion": "Deja pasar la que nadie contestó: `None` no es «no», así que no frena. El silencio queda como un sí. El error más probable es el tercero, porque con dos respuestas posibles las dos formas parecen iguales. Hay una tercera, que es la falta de respuesta. Se pregunta por lo que hace falta para ejecutar, `!= \"si\"`, y todo lo demás frena."
+    }
+  ]
+}

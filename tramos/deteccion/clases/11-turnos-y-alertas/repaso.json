@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una regla avisa cuando alguien entra de noche al servidor de una editorial. Suena todas las noches por la cuenta `limpieza-datos`, que tiene permiso para esa tarea y ese horario. ¿Qué pasó en esos avisos?",
+      "tipo": "opcion",
+      "opciones": [
+        "La regla se equivocó: avisó por algo que no ocurrió",
+        "La regla acertó, y lo que vio está permitido",
+        "La regla está rota y conviene apagarla"
+      ],
+      "correcta": 1,
+      "explicacion": "Acertó: hubo un ingreso de noche. Lo que pasa es que está permitido. La diferencia importa porque el arreglo es otro: exceptuar esa cuenta, en ese equipo y a esa hora, con una fecha para revisarlo. Apagar la regla también calla el aviso, y calla además a cualquier otra persona que entre de noche. Lo viste en la clase 13 de Seguridad de redes y monitoreo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un club tiene 7 canchas y una tabla de reservas. El domingo hubo 12 reservas, y dos canchas no tuvieron ninguna. Una consulta empieza por las canchas, une las reservas con `LEFT JOIN`, agrupa por cancha y muestra `COUNT(*)`. ¿Qué número da para una cancha sin reservas?",
+      "tipo": "opcion",
+      "opciones": [
+        "0, porque no tiene reservas",
+        "1, porque queda una fila sin pareja",
+        "Ninguno, porque esa cancha no aparece"
+      ],
+      "correcta": 1,
+      "explicacion": "Da 1. `LEFT JOIN` conserva la cancha con las columnas de la reserva en `NULL`, y `COUNT(*)` cuenta filas, también esa. Para contar reservas va `COUNT(r.id)`, que saltea los `NULL` y da 0. La tercera opción es lo que pasa con un `JOIN` común. Son las clases 4 y 5 de Datos y bases de datos, y hoy un turno tranquilo depende de esto."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. A las 3 de la mañana llegan dos avisos a una bodega. Uno, de gravedad «alta», dice que en 20 días vence un certificado. El otro, de gravedad «baja», dice que una cuenta dada de baja está copiando archivos en este momento. ¿Cuál justifica despertar a alguien?",
+      "tipo": "opcion",
+      "opciones": [
+        "El primero, porque la herramienta le puso la gravedad más alta",
+        "Los dos, porque de noche no hay quien los compare",
+        "El segundo, porque sigue pasando y esperar puede empeorarlo"
+      ],
+      "correcta": 2,
+      "explicacion": "El segundo. La gravedad que pone la herramienta es un punto de partida. Lo que decide es qué hay en juego, qué muestra la evidencia y qué cambia si espera. Al certificado le quedan 20 días: a la mañana sigue siendo igual de fácil. Es el criterio de la clase 14 de Seguridad de redes y monitoreo. Allá lo usaste para un aviso; hoy lo vas a usar para una regla entera."
+    }
+  ]
+}
