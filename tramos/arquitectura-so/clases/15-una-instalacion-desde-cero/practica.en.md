@@ -1,5 +1,5 @@
 ---
-original: 8f94ae193818
+original: c90d0fcf48dd
 ---
 # The same setup, on another machine
 
@@ -9,7 +9,7 @@ original: 8f94ae193818
 
 **Where to work.** Write down which one you chose:
 
-- **In a folder:** any terminal with Bash, on Linux, on macOS or on Windows with [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). The second machine is a folder, `/tmp/otra`. All five parts can be done in full, without a virtual machine and without `sudo`.
+- **In a folder:** any terminal with Bash, on Linux, on macOS or on Windows with [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). The second machine is a folder, `/tmp/otra`. All five parts can be done in full, without a virtual machine and without `sudo`. Installing WSL needs administrator permissions; if you don’t have them, use the on-paper route.
 - **In a folder and on a second virtual machine:** the same, and at the end the “On the second virtual machine” section. It adds about 90 minutes, almost all of it installing Debian; it’s an estimate, not a measurement. You can leave it for another day.
 - **On paper:** you write the predictions, the scripts and the sheet by hand, and where it says “run” you compare with the outputs in the solution. Parts 4 and 5 bring their own records and are done entirely on paper. Write “predicted,” not “run.”
 

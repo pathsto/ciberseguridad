@@ -6,7 +6,7 @@
 
 **Dónde trabajar.** Anotá cuál elegiste:
 
-- **En una carpeta:** cualquier terminal con Bash, en Linux, en macOS o en Windows con [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). La segunda máquina es una carpeta, `/tmp/otra`. Se hacen los cinco tramos completos, sin máquina virtual y sin `sudo`.
+- **En una carpeta:** cualquier terminal con Bash, en Linux, en macOS o en Windows con [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). La segunda máquina es una carpeta, `/tmp/otra`. Se hacen los cinco tramos completos, sin máquina virtual y sin `sudo`. Instalar WSL pide permisos de administrador; si no los tenés, usá la vía en papel.
 - **En una carpeta y en una segunda máquina virtual:** lo mismo, y al final la parte «En la segunda máquina virtual». Suma unos 90 minutos, casi todos de instalar Debian; es una estimación, no una medición. Podés dejarla para otro día.
 - **En papel:** escribís las predicciones, los scripts y la hoja a mano, y donde dice «corré» comparás con las salidas de la solución. Los tramos 4 y 5 traen sus registros y se hacen enteros en papel. Anotá «predicho», no «ejecutado».
 
