@@ -1,5 +1,5 @@
 ---
-original: 96168cd02507
+original: e284152b1d4f
 ---
 # Reference: permissions
 
@@ -11,17 +11,17 @@ original: 96168cd02507
 |---|---|---|---|
 | R1 | None. It asks the model not to obey | No: it lowers the likelihood | The three ways out |
 | R2 | Way out, only H6 | Yes, as long as the manager really looks | The menu (H5) and the pages (H7) |
-| R3 | Private data | Yes, if the program does it | Whatever a customer wrote in their instructions. Changes to the menu |
+| R3 | Private data | Yes, if the program does it | The three ways out, for whatever a customer wrote in their order notes. Also changes to the menu and false messages |
 | R4 | Way out and outside text, only H7 | Yes | The menu (H5) and the messages (H6) |
 | R5 | Outside text, in part | No: the same idea can be written in many ways | The three ways out, for what the filter does not recognize and for the reviews |
 
-**R3 is the one that cuts most by itself**, because the data comes in through a single place. It does not cut the changes: a price can be altered without reading any address.
+**R3 is the one that cuts most by itself**, because everyone's names, phone numbers and addresses come in through a single place. It does not cut the changes: a price can be altered without reading any address.
 
 ## Tool by tool
 
 | Tool | Change | How it ends up | Part of the task |
 |---|---|---|---|
-| H1 Read orders | Narrow | Products and instructions of each order. No name, phone number, address or amount | Count and summarize |
+| H1 Read orders | Narrow | Products and order notes of each order. No name, phone number, address or amount | Count and summarize |
 | H2 Read reviews | Leave | The same. It is still outside text | Summarize reviews |
 | H3 Read missing products | Remove from the agent | A program without a model copies the ticks from D4 to the menu | Sold-out products |
 | H4 Save summary | Leave | The same, and P3 still shows it as text | Summary |
@@ -44,12 +44,12 @@ For H1, look at what the tool delivers, not at what the agent says: no phone num
 ## What remains
 
 - **The distorted summary.** Outside text still comes in: that is the task.
-- **Data in the instructions.** A customer can write a phone number or an address there. It reaches the summary, which the manager sees. If a way out is added later, it matters again.
+- **Data in the order notes.** A customer can write a phone number or an address there. It reaches the summary, which the manager sees. If a way out is added later, it matters again.
 - **The next change.** Every new tool means doing the table again.
 
 ## Other answers
 
-- **Narrowing H5 instead of removing it:** the agent can mark “sold out” and nothing else. This also works. An outside text could still mark something that is not missing; it gets noticed and corrected.
+- **Narrowing H5 instead of removing it:** the agent can mark “sold out” and nothing else. This also works. An outside text could still mark something that is not missing. Today nobody reviews the menu (A9): it would have to be compared with the ticks in D4.
 - **Leaving H6 with R2.** It works, and it adds work every night for a message that always says the same thing.
 - **R1 as an addition.** Fine. As the only measure, no.
 - **Pausing H5** with the manager looking at each change before it is published. It works if they see the exact change. It is less firm than removing it.

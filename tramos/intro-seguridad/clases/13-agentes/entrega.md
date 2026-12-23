@@ -21,7 +21,7 @@ Sumá la vía que usaste en el laboratorio con tu respuesta 4, el cambio que ele
 
 - Qué resolví por mi cuenta y qué consulté:
 - Qué predije en cada tramo (entradas, salidas, herramienta del chat, dato de Ombú) y qué encontré:
-- Qué control de mi tabla es un pedido al modelo y cuál rechaza la acción aunque el modelo la pida:
+- Qué medida que consideré es un pedido al modelo y cuál rechaza la acción aunque el modelo la pida:
 - Qué puede salir mal aun con mis cambios, y quién lo notaría:
 - Si usé la vía A, confirmo que trabajé solo en el laboratorio de PortSwigger. Si no, lo indico:
 - Si recibí ayuda externa, qué pedí, qué sugerencia descarté y por qué, y cómo comprobé lo que acepté. Si no recibí ayuda, lo indico.

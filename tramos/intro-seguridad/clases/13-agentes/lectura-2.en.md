@@ -1,5 +1,5 @@
 ---
-original: bd77d693e5b5
+original: 8364f3bed6ad
 ---
 # Three conditions together
 
@@ -10,7 +10,7 @@ In 2025, Simon Willison gave a name to the combination that makes it possible to
 | Condition | Question | At the Lupa optician's |
 |---|---|---|
 | **Outside text** | Does it read anything someone from outside could have written? | The emails |
-| **Private data** | Can it read anything that must not get out? | The records |
+| **Private data** | Can it read anything that must not get out? | The records and other people's complaints |
 | **Way out** | Can it make something reach the outside? | Replying to emails |
 
 It is an AND, like the ones in class 12: for an outside text to take data away through the agent, all three are needed. If you really remove one, that path is cut.
@@ -24,7 +24,7 @@ Each condition can be met by more than one tool, and one tool can meet two. That
 - **Write somewhere others can see:** a page, a menu, a public comment.
 - **Request an internet address that it writes itself.** The request reaches whoever runs that site, and the address can have a piece of data written in it.
 - **Leave a text that someone opens later.** If the screen automatically loads an image from the internet, it makes a request like the previous one. A link waits for someone to click.
-- **Reply to whoever wrote.** If that person sent the outside text, the reply goes straight to them.
+- **Reply to whoever wrote.** The reply goes to whoever sent the outside text, or to the address that person gave.
 
 ### Two can also be enough for harm
 

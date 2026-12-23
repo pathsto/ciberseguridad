@@ -1,5 +1,5 @@
 ---
-original: 4dee5ea7adfd
+original: 27ed7662a23d
 ---
 # Revised decision
 
@@ -7,7 +7,7 @@ original: 4dee5ea7adfd
 
 - In the initial question, for me the worst that could happen was… and I would have prevented it with…
 - Now the first thing I would change is… because it touches the condition…
-- The decision I changed and the record that made me change it (code, record or attempt) were… If I had already foreseen it, I explain what I went from assuming to checking.
+- The decision I changed and the evidence that made me change it (code, record or attempt) were… If I had already foreseen it, I explain what I went from assuming to checking.
 
 ## My review of La Hornalla (10 min)
 
@@ -24,7 +24,7 @@ Add the route you used in the lab with your answer 4, the change you chose for O
 
 - What I worked out by myself and what I looked up:
 - What I predicted in each part (entries, ways out, chat tool, Ombú fact) and what I found:
-- Which control in my table is a request to the model and which one rejects the action even if the model requests it:
+- Which measure I considered is a request to the model and which one rejects the action even if the model requests it:
 - What can go wrong even with my changes, and who would notice:
 - If I used route A, I confirm that I worked only in the PortSwigger lab. If not, I say so:
 - If I got outside help, what I asked for, which suggestion I discarded and why, and how I checked what I accepted. If I got no help, I say so.

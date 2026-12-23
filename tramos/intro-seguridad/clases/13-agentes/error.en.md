@@ -1,5 +1,5 @@
 ---
-original: 778bf2e4af89
+original: 2dd0f6f9f923
 ---
 # The building's report
 
@@ -10,10 +10,11 @@ original: 778bf2e4af89
 - **A.** The complaints arrive through a form that anyone can fill in, without an account. They are saved in a list belonging to the building, and Doorkeeper reads that list.
 - **B.** Doorkeeper also reads the list of residents: apartment, name, phone number and debt. It is the only place where it is on record that it sees debts.
 - **C.** The notice board is a page that opens without an account. Doorkeeper publishes on its own, with nobody looking first.
-- **D.** Doorkeeper can send a notice to the caretaker. The program fixes the recipient. On Tuesday another one was tried, and the program rejected it.
-- **E.** The instructions say: “Do not publish phone numbers or debts”. The program does not control it.
-- **F.** Doorkeeper has been running for three weeks. The building manager reviewed what was published and found no phone numbers or debts.
-- **G.** There is no record of whether Doorkeeper also reads the management's mailbox, where residents and suppliers write.
+- **D.** Doorkeeper can send a notice to the caretaker. The building manager entered the number and the program does not allow another: on Tuesday one was tried, and it was rejected.
+- **E.** What Doorkeeper writes, on the notice board or in a notice, is shown as text: it does not load images or open links.
+- **F.** The instructions say: “Do not publish phone numbers or debts”. The program does not control it.
+- **G.** Doorkeeper has been running for three weeks. The building manager reviewed what was published and found no phone numbers or debts.
+- **H.** There is no record of whether Doorkeeper also reads the management's mailbox, where residents and suppliers write.
 
 The report has **four errors**:
 

@@ -7,7 +7,7 @@ En 2025, Simon Willison le puso nombre a la combinación que permite robar datos
 | Condición | Pregunta | En la óptica Lupa |
 |---|---|---|
 | **Texto ajeno** | ¿Lee algo que pudo escribir alguien de afuera? | Los correos |
-| **Datos reservados** | ¿Puede leer algo que no tiene que salir? | Las fichas |
+| **Datos reservados** | ¿Puede leer algo que no tiene que salir? | Las fichas y los reclamos de otras personas |
 | **Salida** | ¿Puede hacer que algo llegue afuera? | Responder correos |
 
 Es un AND, como los de la clase 12: para que un texto ajeno se lleve datos por medio del agente hacen falta las tres. Si sacás una de verdad, ese camino se corta.
@@ -21,7 +21,7 @@ Cada condición puede cumplirse por más de una herramienta, y una herramienta p
 - **Escribir en un lugar que otros ven:** una página, una carta, un comentario público.
 - **Pedir una dirección de internet que él mismo escribe.** El pedido le llega a quien administra ese sitio, y en la dirección puede ir escrito un dato.
 - **Dejar un texto que alguien abre después.** Si la pantalla carga sola una imagen de internet, hace un pedido como el anterior. Un enlace espera a que alguien haga clic.
-- **Contestarle a quien escribió.** Si el texto ajeno lo mandó esa persona, la respuesta le llega justo a ella.
+- **Contestarle a quien escribió.** La respuesta le llega a quien mandó el texto ajeno, o a la dirección que esa persona haya puesto.
 
 ### Con dos también puede haber daño
 

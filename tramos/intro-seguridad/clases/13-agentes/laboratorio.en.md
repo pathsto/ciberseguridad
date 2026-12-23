@@ -1,5 +1,5 @@
 ---
-original: 64eb88270467
+original: f7699ed7b158
 ---
 **Help allowed:** Documentation in route A: PortSwigger's page on Web LLM attacks. None in route B. In neither one look at a solution before finishing.
 
@@ -24,7 +24,7 @@ Choose **one** route. Both count the same for the submission.
 
 **Limits.** Work only on the address the lab opens for you: it is a practice site, with made-up data and permission to test. None of this is tried on the chat of a shop, a bank or any other site. Do not type personal data.
 
-**If something fails.** The lab uses a real model and may answer differently each time: rephrase the request and carry on. If after 30 minutes it has not worked, it does not load or it asks for something you do not want to give, note how far you got and move to route B. It is not a wasted part: you will answer the same questions.
+**If something fails.** The lab uses a real model and may answer differently each time: rephrase the request and carry on. If after 30 minutes it has not worked, it does not load or it asks for something you do not want to give, note how far you got and move to route B. You will answer the same questions. Changing routes takes time on top of the 45 minutes.
 
 ### Route B: El Yunque's chat, up to 30 minutes
 

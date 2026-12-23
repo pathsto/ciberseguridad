@@ -32,7 +32,7 @@ original: 2df92ad8d595
 
 For each way out, write who the data would reach and through which flows.
 
-**3. Join (8 min).** Take an order instruction as the outside text. Write a complete path by which the day's addresses end up outside. Name only tools and flows: there is no need to write any order. Then count through how many different ways out it could be completed.
+**3. Join (8 min).** Take an order note as the outside text. Write a complete path by which the day's addresses end up outside. Name only tools and flows: there is no need to write any command. Then count through how many different ways out it could be completed.
 
 **4. Look for the other harm (7 min).** Write two things an outside text could change without any data getting out, and who each one affects. Add a sentence on what your table does **not** prove.
 

@@ -1,24 +1,24 @@
 {
-  "original": "d3b225444595",
+  "original": "98e3b271a6fd",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. At a physiotherapy practice, an agent reads the medical orders patients send as PDFs and the schedule, with name and diagnosis. It leaves a draft on the receptionist's screen. It cannot send emails. That screen automatically shows any internet images that appear in the text. Are all three conditions there? What would you change first?",
-      "respuesta_modelo": "Yes. Outside text: the PDFs. Private data: the schedule with diagnoses. Way out: the screen, because when it loads an image it requests an address from an internet site, and a piece of data can go in that address. First I would have the screen show the draft as text, without loading images. I would also give it the schedule without diagnoses, if it does not use them.",
-      "explicacion": "Yes. Outside text: the PDFs. Private data: the schedule with diagnoses. Way out: the screen, because when it loads an image it requests an address from an internet site, and a piece of data can go in that address. First I would have the screen show the draft as text, without loading images. I would also give it the schedule without diagnoses, if it does not use them. The most likely mistake is to rule out the way out because nobody sends anything. Removing the diagnoses first is also a good answer: it cuts another condition. With either one, the draft can still come out distorted."
+      "respuesta_modelo": "Yes. Outside text: the PDFs. Private data: the schedule, with names and diagnoses, and what other patients' orders contain. Way out: the screen, because when it loads an image it requests an address from an internet site, and a piece of data can go in that address. First I would have the screen show the draft as text, without loading images or opening links. I would also give it the schedule without diagnoses, if it does not use them.",
+      "explicacion": "Yes. Outside text: the PDFs. Private data: the schedule, with names and diagnoses, and what other patients' orders contain. Way out: the screen, because when it loads an image it requests an address from an internet site, and a piece of data can go in that address. First I would have the screen show the draft as text, without loading images or opening links. I would also give it the schedule without diagnoses, if it does not use them. The most likely mistake is to rule out the way out because nobody sends anything. Removing the diagnoses reduces the harm but does not cut the condition: the patients' names and whatever the medical orders contain are still there. That is why the screen comes first. Even so, the draft can still come out distorted."
     },
     "final-2": {
-      "enunciado": "Fictional case. A museum has an agent that sees donors' data and sends emails. Until today it read only texts written by the staff. Which of these changes completes the three conditions?",
+      "enunciado": "Fictional case. A museum has an agent that sees donors' data and sends emails. Until today, everything it reads was written by the staff, including that list. Which of these changes completes the three conditions?",
       "opciones": [
         "The list of donors goes from 40 to 400 people.",
-        "The staff start pasting visitors' comments into those texts.",
+        "The staff start pasting visitors' comments into their texts.",
         "The emails start to include the museum's opening hours too."
       ],
-      "explicacion": "The staff start pasting visitors' comments into those texts. The comments are outside text, even though the staff paste them. It was the missing condition. With more donors the possible harm is greater, but there was already private data. The opening hours add no condition."
+      "explicacion": "The staff start pasting visitors' comments into their texts. The comments are outside text, even though the staff paste them. It was the missing condition. With more donors the possible harm is greater, but there was already private data. The opening hours add no condition."
     },
     "final-3": {
-      "enunciado": "Fictional case. A library's agent reads an open form and a mailbox, where anyone writes. It sees the members' phone numbers, which it does not use for its task. It can send messages to anyone and publish on the page. Draw the tree for “get the phone numbers out through the agent”, with its ANDs and ORs. Count the paths and choose a single measure.",
-      "respuesta_modelo": "Root: AND with three children. Outside text, OR: form; mailbox. Phone numbers: one leaf. Way out, OR: messages; page. There are four paths: two entries times two ways out. I remove access to the phone numbers: it is a child of the AND and cuts all four.",
-      "explicacion": "Root: AND with three children. Outside text, OR: form; mailbox. Phone numbers: one leaf. Way out, OR: messages; page. There are four paths: two entries times two ways out. I remove access to the phone numbers: it is a child of the AND and cuts all four. Removing the messages leaves two paths through the page; closing the form leaves two through the mailbox. In an OR you have to cut every child. The measure does not prevent something false from being published."
+      "enunciado": "Fictional case. A library's agent reads an open form and a mailbox, where anyone writes. It sees the list of members' phone numbers, which it does not use for its task. It can send messages to anyone and publish on the page. Draw the tree for “get that list out through the agent”, with its ANDs and ORs. Count the paths and choose a single measure.",
+      "respuesta_modelo": "Root: AND with three children. Outside text, OR: form; mailbox. List of phone numbers: one leaf. Way out, OR: messages; page. There are four paths: two entries times two ways out. I remove access to the list: it is a child of the AND and cuts all four.",
+      "explicacion": "Root: AND with three children. Outside text, OR: form; mailbox. List of phone numbers: one leaf. Way out, OR: messages; page. There are four paths: two entries times two ways out. I remove access to the list: it is a child of the AND and cuts all four. Removing the messages leaves two paths through the page; closing the form leaves two through the mailbox. In an OR you have to cut every child. The measure does not prevent something false from being published. Nor does it protect a phone number someone wrote in the form or in an email: that data comes in another way."
     },
     "final-4": {
       "enunciado": "Fictional case. The page of a pharmacy in your neighborhood has a chat that offers to look up orders. You suspect it shows other people's. You do not work there. What do you do?",

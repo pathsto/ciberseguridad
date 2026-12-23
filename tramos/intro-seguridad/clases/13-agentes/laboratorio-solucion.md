@@ -22,7 +22,7 @@ La solución está en la página del laboratorio, que además te avisa cuando lo
 - La **4** dice qué necesita de verdad un chat de atención al público y saca el resto. Si queda una herramienta que toca datos de clientes, el control va en el programa. «Decirle al chat que no lo haga» no responde la pregunta.
 - La **5** reconoce que es un sitio de práctica: no dice nada del chat de otra empresa. Y que vos escribiste la orden, así que fue *direct*.
 
-Si no lo resolviste, tus notas sirven igual para 1, 2 y 5. Completá 3 y 4 con la vía B.
+Si no lo resolviste, usá tus notas en las preguntas que puedas y completá el resto con la vía B. Si no cargó, contestá las cinco con la vía B.
 
 ## De vuelta a La Hornalla
 

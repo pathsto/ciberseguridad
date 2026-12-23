@@ -31,7 +31,9 @@ Y estos son los flujos de P4, según las herramientas que tiene conectadas:
 | F25 | P4 → E8 Cualquier sitio | La dirección que el modelo quiere abrir | H7 Abrir página |
 | F26 | E8 → P4 | El contenido de esa página | H7 Abrir página |
 
-De los flujos anteriores vas a necesitar cinco: F1 (clienta → toma de pedidos), F6 (toma de pedidos → pedidos), F16 (administración → menú), F5 (menú → toma de pedidos) y F2 (toma de pedidos → clienta, que incluye la carta con los precios).
+Cómo llegan los tildes a D4 y cómo lee P3 el resumen no llevan código acá: alcanza con A4 y A5.
+
+De los flujos anteriores vas a necesitar cuatro: F1 (clienta → toma de pedidos), F6 (toma de pedidos → pedidos), F5 (menú → toma de pedidos) y F2 (toma de pedidos → clienta, que incluye la carta con los precios).
 
 **1. Predecí (3 min).** Anotá por cuántas herramientas le puede llegar texto ajeno al modelo. No lo borres.
 

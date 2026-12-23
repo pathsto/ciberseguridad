@@ -26,9 +26,9 @@ A esto se le dice **prompt injection**: un texto que entra en lo que lee el mode
 - **Direct prompt injection:** lo escribe la misma persona que está usando el agente, por ejemplo en un chat.
 - **Indirect prompt injection:** viene adentro de algo que el agente lee para trabajar: un correo, una página, una fila de una lista. La persona que usa el agente puede no verlo nunca.
 
-### ¿No se arregla como la inyección SQL?
+### ¿No se arregla como SQL injection?
 
-En la clase 7, la consulta parametrizada entregaba por separado la instrucción y el dato. La base ya no podía confundirlos. Un modelo no ofrece hoy una separación así: instrucciones y datos son texto en la misma secuencia. Se le puede pedir que no siga órdenes de los correos, y eso puede bajar la probabilidad. No la lleva a cero. Quizá nunca se resuelva del todo.
+En la clase 7 viste SQL injection: un dato que termina siendo parte de la instrucción. La consulta parametrizada entregaba por separado la instrucción y el dato. La base ya no podía confundirlos. Un modelo no ofrece hoy una separación así: instrucciones y datos son texto en la misma secuencia. Se le puede pedir que no siga órdenes de los correos, y eso puede bajar la probabilidad. No la lleva a cero. Quizá nunca se resuelva del todo.
 
 Por eso el trabajo de esta clase no es reconocer la frase mala. Es mirar **qué condiciones** la vuelven peligrosa y **qué permiso** se puede sacar.
 

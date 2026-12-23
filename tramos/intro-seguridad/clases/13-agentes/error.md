@@ -7,10 +7,11 @@
 - **A.** Los reclamos llegan por un formulario que cualquiera puede llenar, sin cuenta. Se guardan en una lista del edificio, y Portería lee esa lista.
 - **B.** Portería lee también la lista de vecinos: departamento, nombre, teléfono y deuda. Es el único lugar donde consta que vea deudas.
 - **C.** La cartelera es una página que se abre sin cuenta. Portería publica solo, sin que nadie lo mire antes.
-- **D.** Portería puede mandarle un aviso al encargado. El programa fija el destinatario. El martes se intentó con otro, y el programa lo rechazó.
-- **E.** En las instrucciones dice: «No publiques teléfonos ni deudas». El programa no lo controla.
-- **F.** Portería funciona hace tres semanas. La administradora revisó lo publicado y no encontró teléfonos ni deudas.
-- **G.** No consta si Portería lee también la casilla de correo de la administración, adonde escriben vecinos y proveedores.
+- **D.** Portería puede mandarle un aviso al encargado. La administradora cargó el número y el programa no deja usar otro: el martes se intentó, y lo rechazó.
+- **E.** Lo que escribe Portería, en la cartelera o en un aviso, se muestra como texto: no carga imágenes ni abre enlaces.
+- **F.** En las instrucciones dice: «No publiques teléfonos ni deudas». El programa no lo controla.
+- **G.** Portería funciona hace tres semanas. La administradora revisó lo publicado y no encontró teléfonos ni deudas.
+- **H.** No consta si Portería lee también la casilla de correo de la administración, adonde escriben vecinos y proveedores.
 
 El informe tiene **cuatro errores**:
 

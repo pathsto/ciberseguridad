@@ -1,5 +1,5 @@
 {
-  "original": "559af810a90a",
+  "original": "3a75888f7b84",
   "titulo": "Agents as a new attack surface: indirect prompt injection and the lethal trifecta",
   "objetivos": [
     "Mark on a diagram where text written by someone else reaches an agent, even when it comes from a list of your own",
@@ -10,7 +10,7 @@
     "Follow a piece of data through a flow diagram (class 10), tell who logged in apart from what they are allowed to do (classes 5 and 7) and read an AND and an OR (class 12)."
   ],
   "entender": [
-    "Why a language model can take as an order a text it only had to read, and why asking it not to is not a control.",
+    "Why a language model can take as a command a text it only had to read, and why asking it not to is not a control.",
     "Why it is better to limit what the agent can do than to trust it to recognize the trap."
   ],
   "construir": {
@@ -22,7 +22,7 @@
       "para_que": "The text that gave the lethal trifecta its name. Look for the three conditions and note which ways out it names that are not an email."
     },
     "inyeccion-owasp": {
-      "para_que": "“Indirect Prompt Injection” and points 4, 7 and 8 of the measures. Tell apart which ones lower the likelihood and which limit the harm."
+      "para_que": "“Indirect Prompt Injection” and points 3, 4, 6 and 8 of the measures. Tell apart which ones lower the likelihood and which limit the harm."
     },
     "agencia-owasp": {
       "para_que": "“Prevention and Mitigation Strategies”. Removing tools, narrowing them and controlling outside the model come from there."

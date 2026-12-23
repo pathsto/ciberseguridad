@@ -1,5 +1,5 @@
 ---
-original: 77891c2857f4
+original: b6aa71459401
 ---
 # Everything arrives as text
 
@@ -22,7 +22,7 @@ Let's trace what the model read:
 
 1. **I look for who wrote each part.** Row 3 is **outside text**: it was written, wholly or partly, by someone who cannot give the agent tasks.
 2. **I look for what separates them.** Nothing firm. The model receives all four parts in a single sequence. It has no mark that forces it to treat row 3 only as material to read.
-3. **I look at whose permissions were used.** Whoever sent the email could not open a record. The agent could. The order came from outside; the permission, from the optician's.
+3. **I look at whose permissions were used.** Whoever sent the email could not open a record. The agent could. The command came from outside; the permission, from the optician's.
 
 This is called **prompt injection**: a text that gets into what the model reads and changes what it does, in a way its owner did not want. The *prompt* is the text the model receives.
 
@@ -31,7 +31,7 @@ This is called **prompt injection**: a text that gets into what the model reads 
 
 ### Can't it be fixed like SQL injection?
 
-In class 7, the parameterized query delivered the instruction and the data separately. The database could no longer confuse them. Today a model offers no such separation: instructions and data are text in the same sequence. You can ask it not to follow orders found in emails, and that may lower the likelihood. It does not bring it to zero. It may never be fully solved.
+In class 7 you saw SQL injection: a piece of data that ends up being part of the instruction. The parameterized query delivered the instruction and the data separately. The database could no longer confuse them. Today a model offers no such separation: instructions and data are text in the same sequence. You can ask it not to follow commands found in emails, and that may lower the likelihood. It does not bring it to zero. It may never be fully solved.
 
 That is why the work in this class is not spotting the bad sentence. It is looking at **which conditions** make it dangerous and **which permission** can be removed.
 

@@ -29,7 +29,7 @@
       "tipo": "abierta",
       "enunciado": "Alguien que hizo la clase 7 propone: «Separemos la tarea y el correo en dos partes, como en una consulta parametrizada, y listo». ¿Qué parte de la idea sirve, y por qué no alcanza?",
       "respuesta_modelo": "Marcar qué parte es la tarea y qué parte es el correo puede ayudar a que el modelo haga menos caso. No alcanza porque el modelo recibe las dos en una sola secuencia de texto y nada lo obliga a respetar la marca. En la base de datos, el valor no puede volverse instrucción.",
-      "explicacion": "Marcar qué parte es la tarea y qué parte es el correo puede ayudar a que el modelo haga menos caso. No alcanza porque el modelo recibe las dos en una sola secuencia de texto y nada lo obliga a respetar la marca. En la base de datos, el valor no puede volverse instrucción. El error más probable es confiar en la comparación porque los nombres se parecen. La inyección SQL se corrige en el programa; acá hay que limitar además lo que el agente puede hacer."
+      "explicacion": "Marcar qué parte es la tarea y qué parte es el correo puede ayudar a que el modelo haga menos caso. No alcanza porque el modelo recibe las dos en una sola secuencia de texto y nada lo obliga a respetar la marca. En la base de datos, el valor no puede volverse instrucción. El error más probable es confiar en la comparación porque los nombres se parecen. SQL injection se corrige en el programa; acá hay que limitar además qué puede leer y qué puede hacer el agente."
     }
   ]
 }

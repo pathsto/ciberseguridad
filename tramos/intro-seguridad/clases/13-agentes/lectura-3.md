@@ -19,9 +19,9 @@ Las líneas en el prompt y los filtros de frases sirven como ayuda. Bajan la pro
 
 **Caso ficticio.** La cancha de pádel El Rebote recibe mensajes de cualquiera. Un agente los lee y contesta qué horarios hay libres. La reserva la anota el encargado. El agente tiene conectado:
 
-- **a.** Leer los mensajes que llegan.
+- **a.** Leer el mensaje que acaba de llegar. No ve los de otras personas.
 - **b.** Leer la agenda completa: horario, nombre y teléfono de quien reservó.
-- **c.** Responder. El programa pone el destinatario: siempre es quien escribió.
+- **c.** Responder en ese mismo chat. El programa no deja elegir otro destinatario.
 - **d.** Borrar y mover reservas.
 - **e.** Buscar en internet con las palabras que elija.
 

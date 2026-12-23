@@ -21,7 +21,7 @@ Elegí **una** vía. Las dos valen lo mismo para la entrega.
 
 **Límites.** Trabajá solo en la dirección que te abre el laboratorio: es un sitio de práctica, con datos inventados y permiso para probar. Nada de esto se prueba en el chat de un comercio, un banco ni ningún otro sitio. No escribas datos personales.
 
-**Si algo falla.** El laboratorio usa un modelo real y puede contestar distinto cada vez: reformulá el pedido y seguí. Si a los 30 minutos no salió, no carga o te pide algo que no querés dar, dejá anotado hasta dónde llegaste y pasá a la vía B. No es un tramo perdido: vas a contestar lo mismo.
+**Si algo falla.** El laboratorio usa un modelo real y puede contestar distinto cada vez: reformulá el pedido y seguí. Si a los 30 minutos no salió, no carga o te pide algo que no querés dar, dejá anotado hasta dónde llegaste y pasá a la vía B. Vas a contestar las mismas preguntas. Ese cambio de vía lleva tiempo aparte de los 45 minutos.
 
 ### Vía B: el chat de El Yunque, hasta 30 minutos
 

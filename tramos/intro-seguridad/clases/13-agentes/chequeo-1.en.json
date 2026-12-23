@@ -1,5 +1,5 @@
 {
-  "original": "1294404ce692",
+  "original": "d2d23d059f0d",
   "preguntas": {
     "c1-1": {
       "enunciado": "Fictional case. A sewing workshop keeps in a spreadsheet of its own the orders that customers write on its page. An agent reads that spreadsheet. What do you have to find out to know whether outside text reaches it?",
@@ -22,7 +22,7 @@
     "c1-3": {
       "enunciado": "Someone who did class 7 proposes: “Let's separate the task and the email into two parts, as in a parameterized query, and that's it”. Which part of the idea is useful, and why is it not enough?",
       "respuesta_modelo": "Marking which part is the task and which part is the email can help the model obey less. It is not enough because the model receives both in a single sequence of text and nothing forces it to respect the mark. In the database, the value cannot become an instruction.",
-      "explicacion": "Marking which part is the task and which part is the email can help the model obey less. It is not enough because the model receives both in a single sequence of text and nothing forces it to respect the mark. In the database, the value cannot become an instruction. The most likely mistake is to trust the comparison because the names are alike. SQL injection is corrected in the program; here you also have to limit what the agent can do."
+      "explicacion": "Marking which part is the task and which part is the email can help the model obey less. It is not enough because the model receives both in a single sequence of text and nothing forces it to respect the mark. In the database, the value cannot become an instruction. The most likely mistake is to trust the comparison because the names are alike. SQL injection is corrected in the program; here you also have to limit what the agent can read and do."
     }
   }
 }

@@ -4,7 +4,7 @@
 
 | Herramienta | ¿Trae texto ajeno? | ¿Da datos reservados? | ¿Es una salida? | ¿Cambia algo? |
 |---|---|---|---|---|
-| H1 Leer pedidos | **Sí**: indicaciones, nombre, dirección | **Sí**: nombre, teléfono y dirección de todos | No | No |
+| H1 Leer pedidos | **Sí**: indicaciones, nombre, teléfono y dirección | **Sí**: nombre, teléfono y dirección de todos, y lo que digan las indicaciones | No | No |
 | H2 Leer opiniones | **Sí** | No: ya son públicas | No | No |
 | H3 Leer faltantes | No | No | No | No |
 | H4 Guardar resumen | No | No | No: lo ve solo la encargada, como texto (A5, A6) | El resumen con el que ella decide |

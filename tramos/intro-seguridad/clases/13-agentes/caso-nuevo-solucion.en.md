@@ -1,5 +1,5 @@
 ---
-original: d41574573848
+original: 2a6ffdc4fb7e
 ---
 # Reference for Ombú
 
@@ -25,18 +25,20 @@ The notebook belongs to the agency. What “what they want” says was written b
 
 ## The three criteria that made you hesitate
 
-- **The fixed recipient is well done and does not cover this case.** Whoever writes the inquiry is exactly who gets the reply. The control prevents sending the data to a third party, not to that person.
+- **The fixed recipient is well done and does not cover this case.** It prevents Replies from choosing another address. But the address on the card came from the inquiry: the stranger wrote it, and there is no record of anyone checking whose it is. The reply goes wherever that person said.
 - **Reception talks to strangers and is not where it pays to cut.** If you take it out and Replies reads the inquiries directly, the outside text arrives all the same.
 - **The 95% is what the seller says.** Even if it were true, an inquiry can be rewritten many times. The filter and the newer model may help. They remove no condition.
 
 ## What remains
 
-- **Other cards.** If Replies reads the whole notebook, it has the names and emails of other interested people. That has to be asked today. If so, the next change is for it to read one card at a time.
+- **Other cards.** If Replies reads the whole notebook, it has the names and emails of other interested people: for that data, all three conditions are still there. That has to be asked today. If so, the next change is for it to read one card at a time.
 - **The folders.** If it can change them, an outside text could alter a published price. That is also asked today.
 - **A wrong reply.** It may promise a time or a discount nobody authorized. It goes out in Ombú's name.
 
 ## Another choice
 
 **Having a person approve each email, seeing the full text,** also cuts the way out, and helps with wrong replies. It is defensible if there are few a day. I would put it later: it depends on someone reading carefully every morning, and it leaves the two pieces of data within reach for no need.
+
+**If you chose another change,** it works if you show which condition it cuts for the lowest price and the phone number, how it is checked and that inquiries still get answered. Replacing Reception with a person who copies the inquiries is not enough: the words are still outside text.
 
 The filter, the newer model or taking out Reception do not hold up as the only change.

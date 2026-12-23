@@ -8,11 +8,11 @@
 |---|---|---|---|
 | R1 | Ninguna. Le pide al modelo que no haga caso | No: baja la probabilidad | Las tres salidas |
 | R2 | Salida, solo H6 | Sí, mientras la encargada mire de verdad | La carta (H5) y las páginas (H7) |
-| R3 | Datos reservados | Sí, si lo hace el programa | Lo que una clienta haya escrito en sus indicaciones. Los cambios en la carta |
+| R3 | Datos reservados | Sí, si lo hace el programa | Las tres salidas, para lo que una clienta haya escrito en sus indicaciones. También los cambios en la carta y los mensajes falsos |
 | R4 | Salida y texto ajeno, solo H7 | Sí | La carta (H5) y los mensajes (H6) |
 | R5 | Texto ajeno, en parte | No: la misma idea se escribe de muchas maneras | Las tres salidas, para lo que el filtro no reconoce y para las opiniones |
 
-**R3 es la que más corta sola**, porque los datos entran por un único lugar. No corta los cambios: un precio se puede tocar sin leer ninguna dirección.
+**R3 es la que más corta sola**, porque los nombres, teléfonos y direcciones de todos entran por un único lugar. No corta los cambios: un precio se puede tocar sin leer ninguna dirección.
 
 ## Herramienta por herramienta
 
@@ -46,7 +46,7 @@ Para H1, se mira lo que la herramienta entrega, no lo que el agente cuenta: no t
 
 ## Otras respuestas
 
-- **Achicar H5 en vez de sacarla:** el agente puede marcar «agotado» y nada más. También vale. Un texto ajeno todavía podría marcar algo que no falta; se nota y se corrige.
+- **Achicar H5 en vez de sacarla:** el agente puede marcar «agotado» y nada más. También vale. Un texto ajeno todavía podría marcar algo que no falta. Hoy nadie revisa la carta (A9): habría que compararla con los tildes de D4.
 - **Dejar H6 con R2.** Funciona y suma trabajo todas las noches para un mensaje que siempre dice lo mismo.
 - **R1 como agregado.** Bien. Como única medida, no.
 - **Pausar H5** con la encargada mirando cada cambio antes de que se publique. Vale si ve el cambio exacto. Es menos firme que sacarla.

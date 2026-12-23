@@ -24,7 +24,7 @@ flowchart LR
 |---|---|---|---|
 | Indicaciones | F19 | La clienta, sin cuenta: F1 → P1 → F6 → D1 → F19 | **Sí** |
 | Nombre, teléfono y dirección | F19 | La clienta, por el mismo camino | **Sí** |
-| Productos, importe, número | F19 | Los arma P1 con la carta | No, según lo que consta |
+| Productos, importe, número | F19 | Los arma P1 con la carta | No por sí solos. Mirá la fila del menú, abajo |
 | Resultado del pago | F19 | La empresa de pagos, por F4 | Viene de afuera. Son dos valores, aprobado o rechazado; Q3 sigue abierta |
 | Opiniones | F20 | Cualquiera | **Sí** |
 | Productos que faltan | F21 | El cocinero, con casilleros | No |
@@ -41,5 +41,5 @@ El encargo de la encargada también le llega como texto. No es ajeno: es quien p
 | Marcaste solo F20 y F26 | Miraste de dónde sale la flecha. F19 trae texto que nació en F1. |
 | Marcaste las indicaciones, pero no el nombre ni la dirección | También los escribe la clienta. Que el campo se llame «nombre» no impide escribir otra cosa. |
 | Marcaste F21 porque lo carga una persona | El cocinero es del equipo y solo tilda. Por ahí no entra una frase. |
-| Marcaste el menú | P4 lo escribe (F23). Ningún flujo dice que lo lea. |
+| Marcaste el menú | P4 no lo lee directo. Si pensaste que un nombre cambiado por F23 puede volver en los pedidos siguientes (F5, F6, F19), está bien visto: es texto guardado que se vuelve a leer. |
 | Marcaste el resultado del pago | Es prudente. Llega de otra organización. Con dos valores posibles no puede traer una orden escrita, si P1 comprueba que sea uno de los dos. Eso no consta. |

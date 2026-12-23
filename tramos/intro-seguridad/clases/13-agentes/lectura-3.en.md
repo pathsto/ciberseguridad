@@ -1,5 +1,5 @@
 ---
-original: 766670368da0
+original: 0f570492e122
 ---
 # Which permission goes
 
@@ -22,9 +22,9 @@ Lines in the prompt and phrase filters serve as help. They lower the likelihood 
 
 **Fictional case.** The El Rebote padel court gets messages from anyone. An agent reads them and answers which times are free. The manager writes down the booking. The agent has these connected:
 
-- **a.** Read the messages that arrive.
+- **a.** Read the message that has just arrived. It does not see other people's.
 - **b.** Read the full schedule: time, name and phone number of whoever booked.
-- **c.** Reply. The program sets the recipient: it is always whoever wrote.
+- **c.** Reply in that same chat. The program does not allow choosing another recipient.
 - **d.** Delete and move bookings.
 - **e.** Search the internet with whatever words it chooses.
 
@@ -34,7 +34,7 @@ Without help: mark which condition each tool meets. Decide which you remove, whi
 
 ## To take away
 
-- An agent reads orders and data in the same text. Look for who wrote each part, not where it is stored.
+- An agent reads commands and data in the same text. Look for who wrote each part, not where it is stored.
 - Outside text, private data and a way out: with all three, the data can leave. With outside text and an action, something can change.
 - Remove, narrow, fix or pause. The rule goes in the program, not in a request to the model.
 - No change solves it completely. Write down what remains.
