@@ -67,7 +67,7 @@ La copia del archivo se va: no hace falta para enterarse. Como Irene mira los lu
 
 ## 5. El dato nuevo
 
-1. Se quedaron sin motivo **la 2, la 3, la 4 y la 5**: lo que las sostenía era no saber por dónde había salido la agenda. **La 1 conserva el suyo**, porque lo de enero sigue siendo cierto. Que tenga motivo no la aprueba como estaba: guardar un año de dominios con nombre sigue siendo de más. Si anotaste que la 5 nunca tuvo motivo, también está bien: hoy tampoco lo tiene.
+1. Se quedaron sin motivo **la 2, la 3, la 4 y la 5**. La agenda salió del servicio, desde afuera de la red: ningún hecho muestra que haya pasado por la red de la cooperativa ni por los chats, que es donde miran. Cuidar la agenda sigue teniendo un motivo; mirar ahí, no. **La 1 conserva el suyo**: lo de enero pasó justo en los dominios que mira. Que tenga motivo no la aprueba como estaba: guardar un año de dominios con nombre sigue siendo de más. Si anotaste que la 5 nunca tuvo motivo, también está bien: hoy tampoco lo tiene.
 2. **Ninguna.** La 1, la 2 y la 3 miran la red de la cooperativa, y se entró desde afuera. La 4 y la 5 miran chats. La 3, además, no salta con 2 MB.
 3. **No.** Se sabe que se entró desde **afuera de la red**. Pudo ser alguien de la oficina desde su casa, alguien que ya no trabaja ahí o alguien que vio el papel. Tampoco se puede afirmar que fue alguien de adentro.
 4. Las que atacan lo que pasó: cambiar la contraseña y sacar el papel; darle una cuenta propia a cada persona de la oficina; prender el aviso de exportación. Avisar a los 1900 clientes también es una buena respuesta. Las cuentas propias dejan un registro de quién entra: también hay que decir qué se guarda y por cuánto tiempo.

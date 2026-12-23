@@ -1,5 +1,5 @@
 ---
-original: 3d2657893315
+original: 77ee55cf3af4
 ---
 # The schedule that got out
 
@@ -30,7 +30,7 @@ Answer in your own words and write down where each answer comes from:
 2. In the first example in §5.3, what is disproportionate? Write down three ways of making it smaller that the text suggests.
 3. In the second example, what is the person about to send the email told, and when?
 4. According to §6.4, what happens if misuse can be prevented?
-5. Footnote 17 of the opinion says that, in the Bărbulescu case, the monitoring was “limited and proportionate”. The judgment you read reaches something else. Look at the dates and explain why.
+5. Footnote 17 of the opinion says that, in the Bărbulescu case, the monitoring was “limited and proportionate”. The judgment reaches something else, as you saw in reading 1. Compare three dates and explain why: the opinion’s, on its cover; that of the decision the footnote cites, in square brackets; and the judgment’s, in reading 1.
 
 **If a page does not open**, try the other edition. If that does not open either, go on with the readings and write down what you could not check.
 
@@ -116,7 +116,7 @@ Read this only now:
 >
 > The eight people in the office use that account. The password has not changed in three years and is written on a piece of paper in the kitchen. The log does not say who it was.
 
-1. A measure **has lost its reason** if the only thing supporting it was that nobody knew how the schedule had got out. Which ones have lost their reason? Which one has not, and why?
+1. While nobody knew how the schedule had got out, it could have been anywhere: over the network or in the chats too. Here, a measure, just as Irene proposed it, **has lost its reason** if today no fact in the sheet or in the new information shows that what it is after has happened where the measure looks. That the schedule got out is not enough: it says what to look after, not where to look. That it might happen there one day is not enough either. Which ones have lost their reason? Which one has not, and why?
 2. Which of the five, just as Irene proposed them, would have shown that export if it had already been switched on?
 3. Someone says: “So it was an outsider.” Can that be stated?
 4. Which two things would you do this week with what is known now?
@@ -126,7 +126,7 @@ Read this only now:
 
 ## 6. Two reasons and a decision (13 min)
 
-The council has already approved blocking the domains on the list of fake pages. One thing is left to decide: when one is blocked, **do you store which computer it was and at what time, for two weeks, or do you store nothing?**
+The council has already approved blocking the domains on the list of fake pages. One thing is left to decide: when one is blocked, **do you store which one it was, which computer asked for it and at what time, for two weeks, or do you store nothing?**
 
 1. Write the best reason of Irene, who looks after the network, for storing it. Then the best reason of Gastón, who works in the office, for storing nothing. Three lines each, with the same care and with a line of the sheet in each one.
 2. Decide in six lines: how you would vote, the other person’s strongest reason and what you answer, what is lost with your decision and which fact would make you change.

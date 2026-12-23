@@ -1,5 +1,5 @@
 ---
-original: cf50d4c1356b
+original: b61a79c72862
 ---
 # One possible solution
 
@@ -70,7 +70,7 @@ The copy of the file goes: it is not needed to find out. Since Irene looks on Mo
 
 ## 5. The new fact
 
-1. **2, 3, 4 and 5** have lost their reason: what supported them was not knowing how the schedule had got out. **1 keeps its reason**, because what happened in January is still true. Having a reason does not approve it as it was: keeping a year of domains with names is still too much. If you wrote that 5 never had a reason, that is fine too: it does not have one today either.
+1. **2, 3, 4 and 5** have lost their reason. The schedule got out of the service, from outside the network: no fact shows that it went through the cooperative’s network or the chats, which is where they look. There is still a reason to look after the schedule, but not to look there. **1 keeps its reason**: what happened in January happened precisely in the domains it looks at. Having a reason does not approve it as it was: keeping a year of domains with names is still too much. If you wrote that 5 never had a reason, that is fine too: it does not have one today either.
 2. **None.** 1, 2 and 3 watch the cooperative’s network, and the person got in from outside it. 4 and 5 look at chats. 3, besides, does not go off at 2 MB.
 3. **No.** What is known is that someone got in from **outside the network**. It could have been someone from the office at home, someone who no longer works there or someone who saw the piece of paper. Nor can it be stated that it was an insider.
 4. The ones that deal with what happened: changing the password and taking the paper away; giving each person in the office their own account; switching on the export alert. Telling the 1900 customers is also a good answer. Individual accounts leave a log of who gets in: you also have to say what is stored and for how long.

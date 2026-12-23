@@ -27,7 +27,7 @@ Contestá con tus palabras y anotá de dónde sale cada respuesta:
 2. En el primer ejemplo del §5.3, ¿qué es lo desproporcionado? Anotá tres maneras de achicarlo que propone el texto.
 3. En el segundo ejemplo, ¿qué se le dice a quien está por mandar el correo, y cuándo?
 4. Según el §6.4, ¿qué pasa si el mal uso se puede prevenir?
-5. La nota 17 del dictamen dice que, en el caso Bărbulescu, el control fue «limitado y proporcional». La sentencia que leíste llega a otra cosa. Mirá las fechas y explicá por qué.
+5. La nota 17 del dictamen dice que, en el caso Bărbulescu, la vigilancia fue «limitada y proporcional». La sentencia llega a otra cosa, como viste en la lectura 1. Compará tres fechas y explicá por qué: la del dictamen, en su portada; la de la decisión que cita la nota, entre corchetes; y la de la sentencia, en la lectura 1.
 
 **Si una página no abre**, probá la otra edición. Si tampoco abre, seguí con las lecturas y anotá qué no pudiste cotejar.
 
@@ -113,7 +113,7 @@ Leé esto recién ahora:
 >
 > Las ocho personas de la oficina usan esa cuenta. La contraseña no cambia desde hace tres años y está escrita en un papel en la cocina. El registro no dice quién fue.
 
-1. Una medida **se quedó sin motivo** si lo único que la sostenía era que no se sabía por dónde había salido la agenda. ¿Cuáles se quedaron sin motivo? ¿Cuál no, y por qué?
+1. Mientras no se sabía por dónde había salido la agenda, podía ser por cualquier lado: también por la red o por los chats. Acá, una medida, tal como la propuso Irene, **se quedó sin motivo** si hoy ningún hecho de la ficha ni del dato nuevo muestra que lo que busca haya pasado donde la medida mira. Que la agenda salió no alcanza: dice qué cuidar, no dónde mirar. Que algún día podría pasar ahí, tampoco. ¿Cuáles se quedaron sin motivo? ¿Cuál no, y por qué?
 2. ¿Cuál de las cinco, tal como las propuso Irene, habría mostrado esa exportación si ya hubiera estado prendida?
 3. Alguien dice: «Entonces fue alguien de afuera». ¿Se puede afirmar?
 4. ¿Qué dos cosas harías esta semana con lo que se sabe ahora?
@@ -123,7 +123,7 @@ Leé esto recién ahora:
 
 ## 6. Dos razones y una decisión (13 min)
 
-El consejo ya aprobó bloquear los dominios de la lista de páginas falsas. Falta decidir: cuando se bloquea uno, **¿se guarda qué computadora fue y a qué hora, durante dos semanas, o no se guarda nada?**
+El consejo ya aprobó bloquear los dominios de la lista de páginas falsas. Falta decidir: cuando se bloquea uno, **¿se guarda cuál fue, qué computadora lo pidió y a qué hora, durante dos semanas, o no se guarda nada?**
 
 1. Escribí la mejor razón de Irene, que cuida la red, para guardarlo. Después, la mejor de Gastón, que trabaja en la oficina, para no guardar nada. Tres renglones cada una, con el mismo cuidado y con una línea de la ficha en cada una.
 2. Decidí en seis renglones: qué votarías, la razón más fuerte de la otra persona y qué le contestás, qué se pierde con tu decisión y qué dato te haría cambiar.
