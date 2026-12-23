@@ -66,10 +66,15 @@ jobs:
             aislado=(sudo --preserve-env=GITHUB_RUN_ID unshare --net -- sudo --preserve-env=GITHUB_RUN_ID -u "$(id -un)")
             "${aislado[@]}" bash -c '
               echo "usuario: $(id -un) ($(id -u))"
-              echo "interfaces de red:" $(tail -n +3 /proc/net/dev | cut -d: -f1)
+              interfaces=$(echo $(tail -n +3 /proc/net/dev | cut -d: -f1))
+              echo "interfaces de red: $interfaces"
+              if [[ $interfaces != lo ]]; then echo "::error::Tiene que haber solo lo."; exit 1; fi
               echo "variables:" $(compgen -e)
-              if (: < /dev/tcp/1.1.1.1/53) 2>/dev/null; then echo "::error::Hay red."; exit 1; fi
-              echo "sin salida a la red"
+              if [[ -z ${GITHUB_RUN_ID:-} ]]; then echo "::error::Falta GITHUB_RUN_ID."; exit 1; fi
+              # Solo vale el error de un espacio sin red: un puerto cerrado también falla, pero con red.
+              if error=$( (: < /dev/tcp/1.1.1.1/53) 2>&1); then echo "::error::Hay red."; exit 1; fi
+              if [[ $error != *"Network is unreachable"* ]]; then echo "::error::La prueba de red falló por otra causa: $error"; exit 1; fi
+              echo "sin salida a la red: ${error##*: }"
             '
             "${aislado[@]}" .github/probar-desafio.sh "$DESAFIO" "$MODO"
           else
