@@ -1,5 +1,5 @@
 ---
-original: 8f9409dcc051
+original: 4f817b61951f
 ---
 # A review, a diagnosis and a rehearsal
 
@@ -9,7 +9,7 @@ original: 8f9409dcc051
 
 **Where to work.** Write down which one you chose:
 
-- **In a folder:** any terminal with Bash, on Linux, on macOS or on Windows with [WSL](https://learn.microsoft.com/en-us/windows/wsl/install), where the scripts haven’t been tested yet. All five parts can be done in full, without `sudo` and without a virtual machine.
+- **In a folder:** any terminal with Bash, on Linux, on macOS or on Windows with [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). This class’s new scripts have only been tested on macOS: they still have to be tested on Linux and on WSL, with Bash 5 and the GNU tools. All five parts can be done in full, without `sudo` and without a virtual machine.
 - **On paper:** parts 2 and 3 are on paper for every route. In part 1, you compare with the solution. Part 4 has its own instance for paper. In part 5, you put together the list of files and the report by hand. Write “predicted,” not “run.”
 - **On your virtual machine:** part 4 has a separate section, for breaking and repairing the real server. It doesn’t replace the others.
 
@@ -267,7 +267,7 @@ fi
 
 # cambiar OLD NEW: replaces a text in the site’s file
 cambiar() {
-  nuevo="$(sed "s|$1|$2|" "$sitio")" && echo "$nuevo" > "$sitio"
+  grep -qF "$1" "$sitio" && nuevo="$(sed "s|$1|$2|" "$sitio")" && echo "$nuevo" > "$sitio"
 }
 echo "$numero" > "$nota" || exit 1
 case "$numero" in

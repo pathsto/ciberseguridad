@@ -6,7 +6,7 @@
 
 **Dónde trabajar.** Anotá cuál elegiste:
 
-- **En una carpeta:** cualquier terminal con Bash, en Linux, en macOS o en Windows con [WSL](https://learn.microsoft.com/en-us/windows/wsl/install), donde los scripts todavía no se probaron. Se hacen los cinco tramos completos, sin `sudo` y sin máquina virtual.
+- **En una carpeta:** cualquier terminal con Bash, en Linux, en macOS o en Windows con [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Los scripts nuevos de esta clase se probaron solo en macOS: falta probarlos en Linux y en WSL, con Bash 5 y las herramientas de GNU. Se hacen los cinco tramos completos, sin `sudo` y sin máquina virtual.
 - **En papel:** los tramos 2 y 3 son en papel para todas las vías. En el 1, comparás con la solución. El 4 trae su propia instancia para papel. En el 5, armás la lista de archivos y el informe a mano. Anotá «predicho», no «ejecutado».
 - **En tu máquina virtual:** el tramo 4 tiene una parte aparte, para romper y reparar el servidor de verdad. No reemplaza a las otras.
 
@@ -262,7 +262,7 @@ fi
 
 # cambiar VIEJO NUEVO: reemplaza un texto en el archivo del sitio
 cambiar() {
-  nuevo="$(sed "s|$1|$2|" "$sitio")" && echo "$nuevo" > "$sitio"
+  grep -qF "$1" "$sitio" && nuevo="$(sed "s|$1|$2|" "$sitio")" && echo "$nuevo" > "$sitio"
 }
 echo "$numero" > "$nota" || exit 1
 case "$numero" in
