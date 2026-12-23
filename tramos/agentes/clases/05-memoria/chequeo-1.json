@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un agente arma un pedido de diez pasos para un vivero. Después del sexto se corta la luz. Al volver, ¿de dónde conviene que el programa saque por cuál seguir?",
+      "tipo": "opcion",
+      "opciones": [
+        "De lo que conteste el modelo si se le pregunta por dónde iba",
+        "De lo que el propio programa anotó al terminar cada paso",
+        "De ningún lado: conviene empezar otra vez desde el primero"
+      ],
+      "correcta": 1,
+      "explicacion": "De lo que anotó el programa. El modelo solo ve lo que se le manda: si no recibe los pasos hechos, su respuesta es una suposición bien escrita. Ese es el error más probable, porque en la pantalla parecía que él llevaba la cuenta. Empezar de nuevo repite seis pasos, y alguno pudo comprar o avisar algo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El agente de un restaurante está tomando una reserva para Olga. ¿Cuál de estas cosas es una nota y no parte del estado del encargo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Olga prefiere una mesa lejos de la puerta, también otras veces",
+        "Se buscó una mesa para cuatro y contestó «mesa 9»",
+        "Se pidió reservar la mesa 9 y contestó «reservada»"
+      ],
+      "correcta": 0,
+      "explicacion": "La preferencia de Olga. Sirve para otras reservas, y sin ella esta se puede retomar igual. Las otras dos son pasos hechos con su resultado: si se pierden, el programa no sabe si la mesa 9 ya está tomada. La confusión más común es llamar memoria a todo; la prueba es preguntar qué se rompe si se pierde."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un programa lleva los pasos hechos en una lista de Python y no los guarda en ningún lado. Hace tres semanas que anda sin problemas. ¿Qué prueba muestra lo que le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correrlo veinte veces más, de principio a fin",
+        "Pedirle al modelo que resuma los pasos al terminar",
+        "Cerrarlo entre dos pasos y volver a abrirlo"
+      ],
+      "correcta": 2,
+      "explicacion": "Cerrarlo entre dos pasos. La lista vive mientras el programa corre, así que ninguna corrida completa la pone a prueba, sean veinte o mil. El resumen del modelo sale de esa misma lista, cuando todavía está. Si nunca se cortó, tres semanas sin problemas no dicen nada sobre el corte."
+    }
+  ]
+}
