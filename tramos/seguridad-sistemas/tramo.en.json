@@ -1,0 +1,112 @@
+{
+  "original": "6da3e437b2b8",
+  "titulo": "System security and identity",
+  "saber_antes": [
+    "Administer your own Linux virtual machine: install a program, read its log, write down a change and undo it, as in the Computer architecture and operating systems stage.",
+    "Predict what an account can read or write in a file and explain what a container separates, as in classes 9 and 10 of that stage.",
+    "Write a Bash script that looks at the current state before changing it, and read and modify a short Python program.",
+    "Tell authentication factors apart and recognise least privilege, as in classes 5 and 14 of Introduction to security."
+  ],
+  "entender": [
+    "Who can get into a machine and by which route, and which check accepts or rejects them.",
+    "How to give a person, a service or an agent only the permission their task needs, and how to test both sides: what they must be able to do and what they must not.",
+    "What a log proves about who acted, and what remains unknown.",
+    "What is cut off at once and what stays valid for a while when access is withdrawn."
+  ],
+  "construir": {
+    "que": "Your own Linux virtual machine, hardened for a fictional organization where three people, one service and one simulated agent work, with scripts that build it, a table of who can do what and another script that checks it again without changing anything.",
+    "comprobar": "Write the table before the configuration. Build everything on a clean virtual machine and test each row with the matching account, including the rows that have to fail. Then remove one person and withdraw the agent’s permission, and test every route again: password, SSH key, sudo and token. If you only locked the password, the key will still get in; if you test everything as root, you will not notice."
+  },
+  "objetivo": "Harden a machine of your own, give each person, service and agent only the access they need, and show with evidence who got in, what they were able to do and what changed.",
+  "contenidos": [
+    "Accounts: creating, changing and removing",
+    "Authentication: PAM, second factor, passkeys and SSH keys",
+    "Privileges: sudo, setuid and capabilities",
+    "Isolating services with systemd and AppArmor",
+    "Accounts, tokens and permissions in Windows",
+    "Updates and versions in use",
+    "Verified boot, disk encryption and secrets",
+    "System logs and auditing",
+    "Centralised and federated identity: Kerberos, OAuth and OpenID Connect",
+    "Identity of services and agents"
+  ],
+  "proyecto": "Your own Linux virtual machine, hardened for a fictional organization with three people, one service and one simulated agent. Each person signs in with their own account and key; one of them can do a single task with sudo. The service runs under its own account, isolated and with an invented secret that can be rotated. The agent uses nobody’s account: it acts with a short permission, on behalf of whoever asked, and the log shows both. It is built with scripts on a clean machine and does not touch anyone else’s equipment. Publish in a repository the table of who can do what, the scripts, the script that checks again and a verification report with the evidence for each row, for one removal and for one rotation, without keys, secrets or logs containing real data. If you got help, state what you asked for, what you discarded and why, and how you checked what you accepted. You validate it yourself. With your agent: open a new chat, paste this text and your work, and ask: “For each requirement tell me achieved or not yet, and quote the item in my work that shows it; if something is missing, give me a hint and do not write it for me; do not say you ran something if you did not”. Look up each quote in your work. Without an agent, tick this list only if you can point to where it is: the scripts are enough on a clean machine; each row was tested with its account; the forbidden rows failed; the removal closed every route; the old secret no longer works; the log tells the person from the agent; there is no real data.",
+  "evaluacion_sin_ia": "Without help, on an offline virtual machine of your own with the tools already installed: find and repair a machine that has drifted from its access table in more than one place, writing down before each change what you expect to observe. Then, out loud or in writing, read a new log and separate what it proves from what it does not, decide whether two tokens should be accepted, explain a permission decision and answer questions from two previous stages. You mark it yourself: you compare each prediction with what you observed and, when you finish, you test the whole table again, including the rows that have to fail.",
+  "clases": {
+    "1": {
+      "titulo": "Every account, with an owner and a reason",
+      "practica": "What you learn: to decide which accounts have to exist, and to tell a locked password from a closed account. Read §8.4.4 of The Debian Administrator’s Handbook and §6.2 of the ANSSI-BP-028 guide. With a fictional list of people and services, predict which accounts on the virtual machine are extra, missing or have nobody responsible, and compare with getent, passwd -S and chage -l. A script sets up a test account with a password and an SSH key, within your own machine only: lock its password, check that the key still gets in, expire the account and check that it no longer gets in by any route. Look for the files that would be left without an owner before deleting an account. Result: a table with account, person responsible, reason, state and the test for each one. It needs no other class in the stage."
+    },
+    "2": {
+      "titulo": "What the machine checks when someone signs in: PAM",
+      "practica": "What you learn: to follow, in order, the rules that accept or reject a sign-in on Linux, and to predict the result. Read required, requisite and sufficient in pam.d(5), and the parts of a hash in crypt(5). Create a practice PAM service that no system program uses and test it with pamtester and an invented account: right password, wrong password and expired account. Add pam_faillock, predict on which attempt it locks and how it is released, and swap two lines to see what gets through. The common-* files and those of login, sudo and sshd are not touched. Result: a table of cases with what you predicted, what you observed and the line that decided. It needs no other class in the stage; it recalls in one sentence what an expired account is."
+    },
+    "3": {
+      "titulo": "The second factor: codes and passkeys",
+      "practica": "What you learn: to decide what a temporary code proves and what a passkey proves, according to what the server checks. Read §§4.2 and 5.2 of RFC 6238 and “Verify the Authentication Response” in OWASP’s passkey guide. Compute TOTP codes with Python’s standard library and compare them with the values in the RFC’s Appendix B. Write the server’s check: accept the current step and the previous one, and reject a code that was already used. Then, with passkey responses generated for the class, decide which ones are accepted by looking at the challenge, the origin, user verification, the allowed algorithm and the signature (ES384), and explain why a code handed to a fake site still works while a signature made for another origin does not. Result: both checks run against known cases, including the ones that have to fail. It needs no phone, no accounts and no other class in the stage."
+    },
+    "4": {
+      "titulo": "Remote access with SSH keys",
+      "practica": "What you learn: to allow access with a key, limit what that key is good for, and close password access without locking yourself out. Read “AUTHORIZED_KEYS FILE FORMAT” in sshd(8) and §9.2.1 of The Debian Administrator’s Handbook. Start a practice sshd on 127.0.0.1, compare the server’s fingerprint before accepting it, and sign in with an ECDSA P-384 key protected by a passphrase. Choose the type by hand: in December 2026 NIST asked for the move to post-quantum cryptography to be sped up, and the class explains what changes for a signature and what changes for the encryption of the connection. Limit a second key with restrict, command and expiry-time, and check what it does and what it refuses. Turn off passwords with a session open and the way back prepared, look at what is in force with sshd -T, and test with a client that offers only a password. At the end, withdraw a key and check that it no longer gets in. Result: a table of who gets in, with what and to do what. It needs no other class in the stage."
+    },
+    "5": {
+      "titulo": "A borrowed permission: sudo and setuid",
+      "practica": "What you learn: to grant permission for one task and not for everything, and to recognise when a small rule hands over more than it says. Read recommendations R39 to R44 and R56 in the ANSSI-BP-028 guide. For a fictional task, restarting a service and correcting one of its files, write a sudo rule with the exact command and arguments and check it with visudo -cf before installing it. Predict and test both sides: what the person must be able to do and what they must not. Review on paper four rules already written (a wildcard, a negation, an editor and a file the person can change) and correct them, without trying them on any machine. List the machine’s setuid programs and justify each one with the package that installed it. Result: the rule, sudo -l and the tests on both sides. It needs no other class in the stage."
+    },
+    "6": {
+      "titulo": "A service that can do only what it needs",
+      "practica": "What you learn: to ask first whether a service is needed and, if it is, to give it its own account and shrink what it can reach. Read DynamicUser, CapabilityBoundingSet, NoNewPrivileges and ProtectSystem in systemd.exec(5). Go through the active services and disable a test one that nobody uses. Take a small Python service that runs as root, reads one folder and writes to another. Write down what it needs and move it to its own account, with a read-only file system, a separate /tmp and a single capability if it uses a port below 1024. Add one restriction at a time and test both sides: the service still answers, and it can no longer read or write anything else. Use systemd-analyze security to find what is missing, not as proof. Result: the unit file and the table of tests. It needs no other class in the stage."
+    },
+    "7": {
+      "titulo": "A rule the owner does not decide: AppArmor",
+      "practica": "What you learn: to tell the permission a file’s owner gives from the one the system imposes on a program, even when it runs as root. Read §14.4 of The Debian Administrator’s Handbook. Write by hand an AppArmor profile for a program of your own that reads a folder and writes a report. Load it in complain mode, collect from the kernel log what it would have blocked, and decide what to add and what not to. Switch it to enforce and check as root that the program does not open a file that root can open on its own. Copy the program to another path and explain why the profile does not follow it. Result: the profile, the state shown by aa-status and the tests in both modes. It builds on class 6 for comparison; if done on its own, it recalls in two sentences what systemd limits."
+    },
+    "8": {
+      "titulo": "Accounts and permissions in Windows",
+      "practica": "What you learn: to predict whether a Windows process can use a file from its token and the permission list. Read Microsoft’s “How AccessCheck Works” and “How User Account Control works”. With sample listings, labelled as such, of whoami /all and icacls, match each account with its SID, go through the list in order and decide six requests, one of them with no entry that is enough. Compare the standard token and the administrator token of the same person. Then write a Python function that applies the same rule and compare the six answers. Anyone with a Windows machine of their own can repeat one test in a new folder; it is not required. Result: the table of decisions with the entry that settled each one. It needs no other class in the stage; it compares this with file permissions and with sudo."
+    },
+    "9": {
+      "titulo": "Updating and checking which version is running",
+      "practica": "What you learn: to separate three questions: where the package comes from, whether the installed version has the fix, and whether the program that is running is already the new one. Read §6.6 of The Debian Administrator’s Handbook and, in Debian’s security FAQ, why an old version can be fixed. Alter a copy of the signed index, in a separate folder, and check that its signature no longer verifies. Pick an installed package and use Debian’s security tracker to decide whether a CVE affects it; the class includes a dated copy for anyone without a connection. Replace the file of a program of your own while it runs, find in /proc that the old one is still going, and restart it. Simulate with --dry-run what automatic updates would install. Result: the three answers, each with its evidence. It needs no other class in the stage."
+    },
+    "10": {
+      "titulo": "What stays protected when the machine is off: boot and disk",
+      "practica": "What you learn: to say what verified boot protects against, what an encrypted disk protects against and when neither is enough. Read §3.2 of NIST’s SP 800-111 guide and §§4.3 and 4.4 of ANSSI-BP-028. Create a LUKS container inside a file, never on a disk, and check what can be read when it is closed and when it is open. Back up the header, change the passphrase and find out whether the old passphrase still opens it with the old copy. Fill in a table with four situations (machine off, machine on, stolen disk and altered boot) and which defence acts in each one. Look at the Secure Boot state with mokutil; a virtual machine without it is a valid result. Result: the table and the container tests. It needs no other class in the stage."
+    },
+    "11": {
+      "titulo": "A service’s secret: delivering, rotating and withdrawing it",
+      "practica": "What you learn: to find where a secret leaks, deliver it only to the service that uses it and change it when it is exposed. Read “Configuring per-Service Credentials” in the systemd documentation and §2.7 of OWASP’s secrets guide. With an invented key, look for the places where it can be seen when it goes in the arguments, the environment, the unit, the log and the Git history. Deliver it with LoadCredential and repeat the search from another account. Issue a new key, make the service use it, withdraw the previous one and check that the old one is no longer accepted. Decide why deleting it from the file is not enough. Result: the table of places before and after, and the two rotation tests. It builds on class 6: it uses the same small service."
+    },
+    "12": {
+      "titulo": "Who did what: the system logs",
+      "practica": "What you learn: to reconstruct an action from the session to the change, and to say what the log does not prove. Read “TRUSTED JOURNAL FIELDS” in systemd.journal-fields(7) and auid in auditctl(8). Produce events of your own on the virtual machine: a failed sign-in, a successful one, a sudo and a change to a file watched by an auditd rule. Find them with journalctl and ausearch, and follow the auid, which keeps the account that started the session even when the process already belongs to root. Write a message that pretends to come from another program and find which fields it could not choose. Keep a copy outside the machine and decide what each copy is worth if whoever acted had root. Read two sample Windows events, 4624 and 4625, with the same criterion. Result: a timeline with the source of each fact and what is missing. It builds on class 5."
+    },
+    "13": {
+      "titulo": "One identity for many machines: directory and Kerberos",
+      "practica": "What you learn: to explain what is gained and what is risked when identity is decided in a single place, and what happens to access already granted when someone is removed. Read §1.1 of RFC 4120. On the virtual machine, a script builds a test Kerberos realm with two people and one service, reachable only from that machine. Ask for a ticket with kinit, predict with klist what appears when you ask for the service’s ticket, and check that the service validates it with its own key without receiving the password. Use kadmin.local to stop new tickets being issued to one person, and check separately a new request and the ticket they already had. Match each piece with Active Directory in a diagram. Result: the sequence of requests and the table of what is cut off at once and what only when it expires. It uses the idea of an expired account from class 1 and recalls it."
+    },
+    "14": {
+      "titulo": "Signing in with another account: federated identity",
+      "practica": "What you learn: to tell the token that says who signed in from the one that allows a resource to be used, and to decide whether an application should accept them. Read §3.1.3.7 of OpenID Connect Core 1.0 and §2.3 of RFC 9700. On paper, put in order the messages between the person, the application and the provider. A class program acts as the provider on your own machine and issues eight test tokens: expired, meant for another application, from another issuer, signed with another key, with the wrong nonce, an access token used as an identity token, and two valid ones. Decide each case before running anything, then write the check in Python with PyJWT, fixing the algorithm (ES384), the issuer and the audience. Result: the table of the eight cases with the field that decided, and the check that agrees with it. It needs no account with any provider and no other class in the stage; it explains the minimum about HTTP."
+    },
+    "15": {
+      "titulo": "The identity of a service and of an agent",
+      "practica": "What you learn: to give an agent an identity of its own and a borrowed permission, short and for one task, so that the log shows who asked and who acted. Read §§1.1 and 4.1 of RFC 8693 and tenets 01 to 04 of NIST’s design tenets for agent identity. A simulated agent, with no model, tries a fixed list of actions on invented files. Write the piece that sits between the agent and the files: it receives a token that names the person in sub and the agent in act, with an audience, permissions and an expiry, and accepts or rejects each action. Compare the log with that of an agent that uses the person’s account. Withdraw the permission halfway through the task and decide what the expiry cuts off and what requires a list of withdrawn tokens. Result: the table of actions, the log and the tests of what was rejected. It builds on classes 11 and 14."
+    },
+    "16": {
+      "titulo": "A machine you can check again",
+      "practica": "What you learn: to bring the stage’s decisions together into a baseline and find what has drifted from it. Reread §§3.1 to 3.3 of ANSSI-BP-028 and §14.3.4 of The Debian Administrator’s Handbook. Write a script that only looks: it compares accounts, sudo rules, SSH keys, services, versions and logs with what was decided, and for each difference it shows the expected and the observed. It has to say “I could not check this” when it lacks permission, not “this is fine”. Another class script changes several things in a copy of the virtual machine. Find them, separate the ones that break a decision from the ones that do not, repair, and run everything again. Finish with new cases from the whole stage and a rehearsal of the practical test without help. Result: the report before and after, and which differences the script did not see. It builds on all the previous classes."
+    }
+  },
+  "desafios": {
+    "1": {
+      "titulo": "Close the access nobody needs without shutting out those who do"
+    },
+    "2": {
+      "titulo": "Shrink what a service can do and check that it still works"
+    },
+    "3": {
+      "titulo": "Reconstruct who acted and decide which access to withdraw"
+    }
+  }
+}

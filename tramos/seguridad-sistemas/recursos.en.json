@@ -1,0 +1,301 @@
+{
+  "original": "2717a1a9e378",
+  "recursos": {
+    "anssi-linux": {
+      "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
+      "por_que": "Classes 1, 2, 5, 6, 7, 9, 10, 12 and 16. Read: §§3.1 to 3.3, 4.2 to 4.4, 5.1, 6.2, 6.3.1 (R38 to R44), 6.3.2, 6.4.3, 6.5, 6.6, 7.2.1 and 7.2.3. It is the guide that covers almost the whole stage: it gives each recommendation with its reason and how demanding it is. Some auditd details are from versions older than the one in Debian 13."
+    },
+    "debian-cuentas-es": {
+      "titulo": "The Debian Administrator’s Handbook, §8.4, “User and Group Databases” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 1. Read: §8.4.4 and the expiry fields in /etc/shadow. Shows that locking the password with passwd does not stop someone from getting in another way, for example with an SSH key. This card opens the Spanish edition."
+    },
+    "debian-cuentas-en": {
+      "titulo": "The Debian Administrator’s Handbook, §8.4, “User and Group Databases” (Debian 11 edition)",
+      "por_que": "Class 1. Read: §8.4.4 and the expiry fields in /etc/shadow. It is the English edition of the same section."
+    },
+    "usermod-man": {
+      "titulo": "usermod(8)",
+      "por_que": "Class 1. Read: the -L and -e options. Says what has to be added to -L to close the whole account and not only the password. Link only."
+    },
+    "shadow-man": {
+      "titulo": "shadow(5)",
+      "por_que": "Classes 1 and 2. Read: the password and expiry fields. Explains what an exclamation mark at the start of the password means and which date closes the account. Link only."
+    },
+    "pam-man": {
+      "titulo": "pam.d(5)",
+      "por_que": "Class 2. Read: the control values required, requisite, sufficient and optional. Lets you follow a list of rules line by line. Link only."
+    },
+    "pamtester-man": {
+      "titulo": "pamtester(1)",
+      "por_que": "Class 2. Read: the description and the operations. It is the program that tests a PAM service without touching the real sign-in. Link only."
+    },
+    "faillock-man": {
+      "titulo": "pam_faillock(8)",
+      "por_que": "Class 2. Read: the options and the examples. Shows where the lines that count failed attempts go and how an account is released. Link only."
+    },
+    "crypt-man": {
+      "titulo": "crypt(5)",
+      "por_que": "Class 2. Read: the general format and yescrypt. Lets you recognise the method, the parameters and the salt in an invented hash. Link only."
+    },
+    "owasp-contrasenas": {
+      "titulo": "Password Storage Cheat Sheet",
+      "por_que": "Class 2. Read: the introduction and “Background”. Explains why a slow, salted hash is stored and not the password."
+    },
+    "totp-rfc": {
+      "titulo": "RFC 6238: TOTP: Time-Based One-Time Password Algorithm",
+      "por_que": "Class 3. Read: §§4.2 and 5.2 and Appendix B. Defines the calculation, the window the server accepts and the rejection of a repeated code, and gives values to check your own program. Link only."
+    },
+    "owasp-passkeys": {
+      "titulo": "Passkey Security Cheat Sheet",
+      "por_que": "Class 3. Read: “Security Properties and Limits”, “Choose the RP ID Carefully”, “Use a Maintained Library”, “Retire P-256 and EdDSA Credentials” and “Verify the Authentication Response”. Gives the list of what the server checks. It asks for a maintained library to be used: the check in the class is for understanding, not for production. Its schedule for retiring P-256 and EdDSA is that project’s own policy."
+    },
+    "mdn-webauthn": {
+      "titulo": "Web Authentication API",
+      "por_que": "Class 3. Read: the general description of registration and sign-in. Shows what the site sends and what the browser returns."
+    },
+    "nist-autenticacion": {
+      "titulo": "Digital Identity Guidelines: Authentication and Authenticator Management, SP 800-63B-4",
+      "por_que": "Class 3. Read: §3.2.5. Says why a code typed by hand does not withstand a fake site and what ties a response to the real one."
+    },
+    "nist-poscuantica": {
+      "titulo": "NIST Statement on Implications of Recent Research on Cryptographic Security",
+      "por_que": "Classes 3, 4, 14 and 15. Read in full; it is dated 3 December 2026. It asks for the move to post-quantum cryptography to be sped up and announces a shorter retirement timeline. It names no curve and calls none broken. It has to be looked at again before each class is written."
+    },
+    "debian-ssh-es": {
+      "titulo": "The Debian Administrator’s Handbook, §9.2, “Remote Login” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 4. Read: §§9.2.1 and 9.2.1.1. Explains how a key is created, installed and withdrawn, and what the passphrase is for. It generates an RSA key; the class uses ECDSA P-384. This card opens the Spanish edition."
+    },
+    "debian-ssh-en": {
+      "titulo": "The Debian Administrator’s Handbook, §9.2, “Remote Login” (Debian 11 edition)",
+      "por_que": "Class 4. Read: §§9.2.1 and 9.2.1.1. It is the English edition of the same section."
+    },
+    "sshd-man": {
+      "titulo": "sshd(8)",
+      "por_que": "Class 4. Read: “AUTHORIZED_KEYS FILE FORMAT”. Defines restrict, command, from and expiry-time, which limit what a key is good for. Link only."
+    },
+    "sshd-config-man": {
+      "titulo": "sshd_config(5)",
+      "por_que": "Class 4. Read: PasswordAuthentication, KbdInteractiveAuthentication, UsePAM, AuthenticationMethods and ForceCommand. Shows why turning off a single option can leave passwords open. Link only."
+    },
+    "openssh-poscuantica": {
+      "titulo": "OpenSSH: Post-Quantum Cryptography",
+      "por_que": "Class 4. Read: “Background” and the questions about signatures. Separates the encryption of the connection, which someone can store today and open later, from the signature, which has to be changed in time. It predates NIST’s December 2026 statement. Link only."
+    },
+    "debian-sudo-es": {
+      "titulo": "The Debian Administrator’s Handbook, §8.9, “Other Configurations: Time Synchronization, Logs, Sharing Access…” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 5. Read: §8.9.4. Introduces sudo and a rule for a single task. This card opens the Spanish edition."
+    },
+    "debian-sudo-en": {
+      "titulo": "The Debian Administrator’s Handbook, §8.9, “Other Configurations: Time Synchronization, Logs, Sharing Access…” (Debian 11 edition)",
+      "por_que": "Class 5. Read: §8.9.4. It is the English edition of the same section."
+    },
+    "sudoers-man": {
+      "titulo": "sudoers(5)",
+      "por_que": "Class 5. Read: the order of the rules, wildcards and “Preventing shell escapes”. Says that the last matching rule wins and why a wildcard in the arguments covers more than it seems. Link only."
+    },
+    "visudo-man": {
+      "titulo": "visudo(8)",
+      "por_que": "Class 5. Read: the -c and -f options. Checks a rule before it is installed. Link only."
+    },
+    "systemd-exec-man": {
+      "titulo": "systemd.exec(5)",
+      "por_que": "Classes 6 and 11. Read: DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, SystemCallFilter and “Credentials”. It is the reference for each restriction. Link only."
+    },
+    "systemd-analyze-man": {
+      "titulo": "systemd-analyze(1)",
+      "por_que": "Class 6. Read: the security part. Makes clear that the score looks at the unit’s settings and does not say whether the program is secure. Link only."
+    },
+    "capabilities-man": {
+      "titulo": "capabilities(7)",
+      "por_que": "Class 6. Read: the description and CAP_NET_BIND_SERVICE. Shows the parts root’s power is divided into. Link only."
+    },
+    "debian-apparmor-es": {
+      "titulo": "The Debian Administrator’s Handbook, §14.4, “Introduction to AppArmor” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 7. Read: §§14.4.1 to 14.4.3. Explains that the profile is chosen by the program’s path and shows the two modes and a profile built step by step. This card opens the Spanish edition."
+    },
+    "debian-apparmor-en": {
+      "titulo": "The Debian Administrator’s Handbook, §14.4, “Introduction to AppArmor” (Debian 11 edition)",
+      "por_que": "Class 7. Read: §§14.4.1 to 14.4.3. It is the English edition of the same section."
+    },
+    "apparmor-man": {
+      "titulo": "apparmor.d(5)",
+      "por_que": "Class 7. Partly read: the profile format and the file rules. Useful for writing the profile by hand. Link only."
+    },
+    "windows-accesscheck": {
+      "titulo": "How AccessCheck Works",
+      "por_que": "Class 8. Read in full. Gives the rule the class turns into Python: the system goes through the list in order until everything is allowed, something is denied or the list ends."
+    },
+    "windows-orden-ace": {
+      "titulo": "Order of ACEs in a DACL",
+      "por_que": "Class 8. Read in full. Explains why explicit denials go first and where inherited entries end up."
+    },
+    "windows-sid": {
+      "titulo": "Security identifiers",
+      "por_que": "Class 8. Read: what a SID is, its parts and the well-known SIDs the class uses."
+    },
+    "windows-uac": {
+      "titulo": "How User Account Control works",
+      "por_que": "Class 8. Read: the sign-in process and the two tokens of an administrator account. Its licence could not be verified. Link only."
+    },
+    "windows-icacls": {
+      "titulo": "icacls",
+      "por_que": "Class 8. Read: the letters for permissions and inheritance. Useful for reading the sample listings."
+    },
+    "debian-autenticidad-es": {
+      "titulo": "The Debian Administrator’s Handbook, §6.6, “Checking Package Authenticity” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 9. Read: the whole section. Follows the chain from the index’s signature to each package’s hash. This card opens the Spanish edition."
+    },
+    "debian-autenticidad-en": {
+      "titulo": "The Debian Administrator’s Handbook, §6.6, “Checking Package Authenticity” (Debian 11 edition)",
+      "por_que": "Class 9. Read: the whole section. It is the English edition of the same section."
+    },
+    "debian-actualizar-es": {
+      "titulo": "The Debian Administrator’s Handbook, §6.8, “Keeping a System Up to Date” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 9. Read: the part on automatic upgrades. Shows unattended-upgrades and what is left to decide by hand. This card opens the Spanish edition."
+    },
+    "debian-actualizar-en": {
+      "titulo": "The Debian Administrator’s Handbook, §6.8, “Keeping a System Up to Date” (Debian 11 edition)",
+      "por_que": "Class 9. Read: the part on automatic upgrades. It is the English edition of the same section."
+    },
+    "debian-seguridad-faq": {
+      "titulo": "Debian security FAQ",
+      "por_que": "Class 9. Read: why the released version is corrected instead of bringing in a new one. Keeps you from calling a package vulnerable just because of its number. Link only."
+    },
+    "debian-rastreador": {
+      "titulo": "Debian Security Tracker",
+      "por_que": "Class 9. Read: the openssl page, as an example. Shows for each Debian release which CVE is open and in which package version it was fixed. Link only."
+    },
+    "needrestart-man": {
+      "titulo": "needrestart(1)",
+      "por_que": "Class 9. Read in full. Looks for programs still using old files after an update. Link only."
+    },
+    "unattended-man": {
+      "titulo": "unattended-upgrade(8)",
+      "por_que": "Class 9. Read: the options. --dry-run shows what it would do without installing anything. Link only."
+    },
+    "nist-discos": {
+      "titulo": "Guide to Storage Encryption Technologies for End User Devices, SP 800-111",
+      "por_que": "Class 10. Read: §3.2. Explains what encrypting the whole disk protects against and why it stops protecting once the machine has booted. It is from 2007: useful for the idea, not for the products."
+    },
+    "cryptsetup-faq": {
+      "titulo": "Cryptsetup Frequently Asked Questions",
+      "por_que": "Class 10. Read: items 1.2, 2.6, 6.1 and 6.2. Shows how to use a file as a container and warns that an old copy of the header keeps the old passphrases."
+    },
+    "debian-secure-boot": {
+      "titulo": "Debian Installation Guide, §3.6.4, “Secure boot”",
+      "por_que": "Class 10. Read: §3.6.4. Says which signature the firmware checks before starting Debian. This card opens the Spanish edition; the English one is at https://www.debian.org/releases/stable/amd64/ch03s06.en.html."
+    },
+    "mokutil-man": {
+      "titulo": "mokutil(1)",
+      "por_que": "Class 10. Read: --sb-state. Shows whether Secure Boot is on. Link only."
+    },
+    "systemd-credenciales": {
+      "titulo": "System and Service Credentials",
+      "por_que": "Class 11. Read: the introduction and “Configuring per-Service Credentials”. Explains why an environment variable leaks and how the service receives a file that other accounts cannot read."
+    },
+    "owasp-secretos": {
+      "titulo": "Secrets Management Cheat Sheet",
+      "por_que": "Class 11. Read: §§2.7, 5.1 and 9.2. Puts a secret’s life in order: creating, rotating, revoking and expiring it."
+    },
+    "journal-campos-man": {
+      "titulo": "systemd.journal-fields(7)",
+      "por_que": "Class 12. Read: “TRUSTED JOURNAL FIELDS”. Fields that start with an underscore are added by the system and the program cannot choose them. Link only."
+    },
+    "auditctl-man": {
+      "titulo": "auditctl(8)",
+      "por_que": "Class 12. Read: the rules on files and the auid field. Explains the login account that is kept after sudo. Link only."
+    },
+    "ausearch-man": {
+      "titulo": "ausearch(8)",
+      "por_que": "Class 12. Read: the options for searching by key, account and time. It is the program that queries the audit log. Link only."
+    },
+    "nist-registros": {
+      "titulo": "Guide to Computer Security Log Management, SP 800-92",
+      "por_que": "Class 12. Read: §§2.3.1 and 2.3.2. Brings together the problems of comparing logs: clocks, formats and copies someone may have changed. It is from 2006 and still useful for those questions."
+    },
+    "owasp-registros": {
+      "titulo": "Logging Cheat Sheet",
+      "por_que": "Class 12. Read: “Data to exclude”, “Protection” and “Attacks on Logs”. Says what must not end up in a log and how to protect it."
+    },
+    "windows-4624": {
+      "titulo": "4624(S): An account was successfully logged on",
+      "por_que": "Class 12. Read: the description of the fields. Useful for finding the logon type and the account in a sample event. Its licence could not be verified. Link only."
+    },
+    "windows-4625": {
+      "titulo": "4625(F): An account failed to log on",
+      "por_que": "Class 12. Read: the description of the fields. Useful for finding the reason for the rejection in a sample event. Its licence could not be verified. Link only."
+    },
+    "kerberos-rfc": {
+      "titulo": "RFC 4120: The Kerberos Network Authentication Service (V5)",
+      "por_que": "Class 13. Read: §§1.1 and 1.6. Describes the exchange of tickets and what it depends on: well-kept keys, clocks that roughly agree and passwords that cannot be guessed. Link only."
+    },
+    "mit-tickets": {
+      "titulo": "Ticket management",
+      "por_que": "Class 13. Read in full. Shows kinit, klist and kdestroy with their output."
+    },
+    "mit-kdc": {
+      "titulo": "Installing KDCs",
+      "por_que": "Class 13. Read: the creation of the realm and of the first accounts. Useful for writing the script; the class keeps everything inside the virtual machine."
+    },
+    "mit-kadmin": {
+      "titulo": "kadmin",
+      "por_que": "Class 13. Read: modify_principal and allow_tix. Stops new tickets being issued; what happens to those already delivered is checked in the practice."
+    },
+    "mit-kvno": {
+      "titulo": "kvno",
+      "por_que": "Class 13. Read in full. Asks for a service’s ticket and, with that service’s key, checks that it can be opened."
+    },
+    "oidc-core": {
+      "titulo": "OpenID Connect Core 1.0, §3.1.3.7, ID Token Validation",
+      "por_que": "Class 14. Read: §3.1.3.7. It is the list of what an application checks before accepting an identity token. Link only."
+    },
+    "oauth-seguridad-rfc": {
+      "titulo": "RFC 9700: Best Current Practice for OAuth 2.0 Security",
+      "por_que": "Classes 14 and 15. Read: §2.3. Asks for each access token to be limited to one audience and to what is needed. Link only."
+    },
+    "jwt-rfc": {
+      "titulo": "RFC 7519: JSON Web Token (JWT)",
+      "por_que": "Class 14. Read: §§4.1.3 and 4.1.4. Says what to do when the audience does not match and how the expiry is read. Link only."
+    },
+    "jwt-practicas-rfc": {
+      "titulo": "RFC 8725: JSON Web Token Best Current Practices",
+      "por_que": "Class 14. Read: §§3.8, 3.9 and 3.12. Explains why a token of one kind must not work in place of another. Link only."
+    },
+    "pyjwt-uso": {
+      "titulo": "PyJWT: Usage Examples",
+      "por_que": "Classes 14 and 15. Partly read: decode with the list of algorithms, and expiry with leeway. It has to be compared with the version in Debian 13."
+    },
+    "delegacion-rfc": {
+      "titulo": "RFC 8693: OAuth 2.0 Token Exchange",
+      "por_que": "Class 15. Read: §§1.1 and 4.1. Separates acting on someone’s behalf from passing as that person, and defines act. Link only."
+    },
+    "nist-agentes": {
+      "titulo": "Design Tenets for Agent Identity Management Systems",
+      "por_que": "Class 15. Read: tenets 01 to 08. The first four ask for a distinct identity, delegation that only narrows, least privilege and short-lived authorization that can be revoked. It is an initial proposal, not a standard."
+    },
+    "openid-agentes": {
+      "titulo": "Identity Management for Agentic AI",
+      "por_que": "Class 15. Read: §§2.8, 2.11 and 3.2. Shows why a log has to name both the person and the agent. It states no licence. Link only."
+    },
+    "owasp-agentes": {
+      "titulo": "AI Agent Security Cheat Sheet",
+      "por_que": "Class 15. Read: §1 and “Coding Agents: Pre-Execution Hooks”. Proposes permissions per tool and a check outside the model."
+    },
+    "owasp-agencia": {
+      "titulo": "LLM03:2026 Excessive Agency",
+      "por_que": "Class 15. Read: prevention measures 1 to 8. Helps decide which functions and permissions the agent does not need."
+    },
+    "spiffe-conceptos": {
+      "titulo": "SPIFFE Concepts",
+      "por_que": "Class 15. Read: SPIFFE ID, SVID and Workload API. Shows how a service receives an identity without storing a secret first. It is for reading: the practice does not install it. Link only."
+    },
+    "debian-supervision-es": {
+      "titulo": "The Debian Administrator’s Handbook, §14.3, “Supervision: Prevention, Detection, Deterrence” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 16. Read: §14.3.4. Compares files with those in the package and explains why a database kept on the same machine is not enough. This card opens the Spanish edition."
+    },
+    "debian-supervision-en": {
+      "titulo": "The Debian Administrator’s Handbook, §14.3, “Supervision: Prevention, Detection, Deterrence” (Debian 11 edition)",
+      "por_que": "Class 16. Read: §14.3.4. It is the English edition of the same section."
+    }
+  }
+}

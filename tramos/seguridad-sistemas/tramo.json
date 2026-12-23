@@ -1,0 +1,136 @@
+{
+  "id": "seguridad-sistemas",
+  "titulo": "Seguridad de sistemas e identidad",
+  "version": "0.1.0",
+  "saber_antes": [
+    "Administrar una máquina virtual Linux propia: instalar un programa, leer su registro, anotar un cambio y deshacerlo, como en el tramo Arquitectura de computadoras y sistemas operativos.",
+    "Predecir qué puede leer o escribir una cuenta en un archivo y explicar qué separa un contenedor, como en las clases 9 y 10 de ese tramo.",
+    "Escribir un script de Bash que mire el estado antes de cambiarlo y leer y modificar un programa corto en Python.",
+    "Distinguir factores de autenticación y privilegio mínimo, como en las clases 5 y 14 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Quién puede entrar a un equipo y por qué camino, y qué comprobación lo acepta o lo rechaza.",
+    "Cómo darle a una persona, a un servicio o a un agente solo el permiso que su tarea necesita, y cómo probar los dos lados: lo que tiene que poder y lo que no.",
+    "Qué demuestra un registro sobre quién actuó y qué queda sin saber.",
+    "Qué se corta al instante y qué sigue valiendo un rato cuando se retira un acceso."
+  ],
+  "construir": {
+    "que": "Una máquina virtual Linux propia, endurecida para una organización ficticia donde trabajan tres personas, un servicio y un agente simulado, con scripts que la arman, una tabla de quién puede hacer qué y otro script que la vuelve a comprobar sin cambiar nada.",
+    "comprobar": "Escribí la tabla antes que la configuración. Armá todo en una máquina virtual limpia y probá cada fila con la cuenta que corresponde, también las que tienen que fallar. Después dá de baja a una persona y retirá el permiso del agente, y probá otra vez cada camino: contraseña, clave de SSH, sudo y token. Si solo bloqueaste la contraseña, la clave va a seguir entrando; si probás todo como root, no te vas a dar cuenta."
+  },
+  "objetivo": "Endurecer un equipo propio, dar a cada persona, servicio y agente solo el acceso que necesita, y mostrar con evidencia quién entró, qué pudo hacer y qué cambió.",
+  "contenidos": [
+    "Cuentas: alta, cambio y baja",
+    "Autenticación: PAM, segundo factor, passkeys y claves de SSH",
+    "Privilegios: sudo, setuid y capabilities",
+    "Aislamiento de servicios con systemd y AppArmor",
+    "Cuentas, tokens y permisos en Windows",
+    "Actualizaciones y versiones en uso",
+    "Arranque verificado, cifrado de disco y secretos",
+    "Registros del sistema y auditoría",
+    "Identidad centralizada y federada: Kerberos, OAuth y OpenID Connect",
+    "Identidad de servicios y de agentes"
+  ],
+  "horas": 80,
+  "proyecto": "Una máquina virtual Linux propia, endurecida para una organización ficticia con tres personas, un servicio y un agente simulado. Cada persona entra con su cuenta y su clave; una puede hacer con sudo una sola tarea. El servicio corre con su propia cuenta, aislado y con un secreto inventado que se puede rotar. El agente no usa la cuenta de nadie: actúa con un permiso corto, a nombre de quien se lo pidió, y el registro muestra a los dos. Se arma con scripts en una máquina limpia y no toca equipos ajenos. Publicá en un repositorio la tabla de quién puede hacer qué, los scripts, el script que vuelve a comprobar y un informe de verificación con la evidencia de cada fila, de una baja y de una rotación, sin claves, secretos ni registros con datos reales. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo validás vos. Con tu agente: abrí un chat nuevo, pegá este texto y tu trabajo, y pedile: «Por cada requisito decime logrado o todavía no y citá el dato de mi trabajo que lo muestra; si falta algo, dame una pista y no lo escribas por mí; no digas que ejecutaste algo si no lo hiciste». Buscá cada cita en tu trabajo. Sin agente, marcá esta lista solo si podés señalar dónde está: los scripts alcanzan en una máquina limpia; cada fila se probó con su cuenta; las filas prohibidas fallaron; la baja cerró todos los caminos; el secreto viejo ya no sirve; el registro distingue a la persona del agente; no hay datos reales.",
+  "evaluacion_sin_ia": "Sin ayuda, en una máquina virtual propia sin conexión y con las herramientas ya instaladas: encontrar y reparar un equipo que se apartó en más de un punto de su tabla de accesos, y anotar antes de cada cambio qué esperás observar. Después, en voz alta o por escrito, leer un registro nuevo y separar lo que demuestra de lo que no, decidir si se aceptan dos tokens, explicar una decisión de permisos y contestar preguntas de dos tramos anteriores. Te corregís vos: comparás cada predicción con lo que observaste y, al terminar, volvés a probar la tabla completa, también las filas que tienen que fallar.",
+  "clases": [
+    {
+      "numero": 1,
+      "titulo": "Cada cuenta, con dueño y motivo",
+      "practica": "Qué se aprende: decidir qué cuentas tienen que existir y distinguir una contraseña bloqueada de una cuenta cerrada. Leer §8.4.4 de El manual del Administrador de Debian y §6.2 de la guía ANSSI-BP-028, en inglés. Con una lista ficticia de personas y servicios, predecir y comparar con getent, passwd -S y chage -l qué cuentas de la máquina virtual sobran, faltan o no tienen responsable. Un script deja una cuenta de prueba con contraseña y con una clave de SSH, solo en la propia máquina: bloquearle la contraseña, comprobar que la clave todavía entra, vencer la cuenta y comprobar que ya no entra por ningún camino. Buscar los archivos que quedarían sin dueño antes de borrar una cuenta. Resultado: una tabla con cuenta, responsable, motivo, estado y la prueba de cada uno. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 2,
+      "titulo": "Qué comprueba el equipo cuando alguien entra: PAM",
+      "practica": "Qué se aprende: seguir en orden las reglas que aceptan o rechazan un ingreso en Linux y predecir el resultado. Leer required, requisite y sufficient en pam.d(5), en inglés, y las partes de un hash en crypt(5). Crear un servicio de PAM de práctica que no usa ningún programa del sistema y probarlo con pamtester y una cuenta inventada: contraseña correcta, incorrecta y cuenta vencida. Agregar pam_faillock, predecir en qué intento se bloquea y cómo se libera, y cambiar el orden de dos líneas para ver qué deja pasar. No se tocan los archivos common-* ni los de login, sudo o sshd. Resultado: una tabla de casos con lo previsto, lo observado y la línea que decidió. No necesita otra clase del tramo; recuerda en una frase qué es una cuenta vencida."
+    },
+    {
+      "numero": 3,
+      "titulo": "El segundo factor: códigos y passkeys",
+      "practica": "Qué se aprende: decidir qué demuestra un código temporal y qué demuestra una passkey, según lo que comprueba el servidor. Leer los §§4.2 y 5.2 del RFC 6238 en inglés y «Verify the Authentication Response» en la guía de passkeys de OWASP. Calcular códigos TOTP con la biblioteca estándar de Python y compararlos con los valores del apéndice B del RFC. Escribir la comprobación del servidor: aceptar el paso actual y el anterior, y rechazar un código ya usado. Después, con respuestas de passkeys generadas para la clase, decidir cuáles se aceptan mirando el desafío, el origen, la verificación de la persona, el algoritmo permitido y la firma (ES384), y explicar por qué un código pasado a un sitio falso todavía sirve y la firma hecha para otro origen no. Resultado: las dos comprobaciones contra casos conocidos, también los que tienen que fallar. No necesita teléfono, cuentas ni otra clase del tramo."
+    },
+    {
+      "numero": 4,
+      "titulo": "Entrar a distancia con claves de SSH",
+      "practica": "Qué se aprende: permitir la entrada con una clave, limitar para qué sirve esa clave y cerrar la entrada con contraseña sin quedarse afuera. Leer «AUTHORIZED_KEYS FILE FORMAT» en sshd(8), en inglés, y §9.2.1 de El manual del Administrador de Debian. Levantar un sshd de práctica en 127.0.0.1, comparar la huella del servidor antes de aceptarla y entrar con una clave ECDSA P-384 protegida por frase. Elegir el tipo a mano: el NIST pidió en diciembre de 2026 apurar el paso a la criptografía poscuántica, y la clase explica qué cambia para una firma y qué para el cifrado de la conexión. Limitar una segunda clave con restrict, command y expiry-time, y comprobar qué hace y qué rechaza. Desactivar la contraseña con una sesión abierta y la vuelta atrás preparada, mirar con sshd -T qué quedó en vigencia y probar con un cliente que solo ofrece contraseña. Al final, retirar una clave y comprobar que no entra. Resultado: una tabla de quién entra, con qué y a hacer qué. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 5,
+      "titulo": "Un permiso prestado: sudo y setuid",
+      "practica": "Qué se aprende: dar permiso para una tarea y no para todo, y reconocer cuándo una regla chica entrega más de lo que dice. Leer en la guía ANSSI-BP-028, en inglés, las recomendaciones R39 a R44 y R56. Para una tarea ficticia, reiniciar un servicio y corregir un archivo suyo, escribir una regla de sudo con el comando y los argumentos exactos y revisarla con visudo -cf antes de instalarla. Predecir y probar los dos lados: lo que la persona tiene que poder y lo que no. Revisar en papel cuatro reglas ya escritas (un comodín, una negación, un editor y un archivo que la persona puede cambiar) y corregirlas, sin probarlas en ningún equipo. Listar los programas setuid de la máquina y justificar cada uno con el paquete que lo instaló. Resultado: la regla, sudo -l y las pruebas de los dos lados. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 6,
+      "titulo": "Un servicio que puede solo lo que necesita",
+      "practica": "Qué se aprende: preguntar primero si un servicio hace falta y, si hace falta, darle una cuenta propia y achicar lo que alcanza. Leer DynamicUser, CapabilityBoundingSet, NoNewPrivileges y ProtectSystem en systemd.exec(5), en inglés. Recorrer los servicios activos y desactivar uno de prueba que nadie usa. Tomar un servicio chico en Python que corre como root, lee una carpeta y escribe en otra. Anotar qué necesita y pasarlo a una cuenta propia, con el sistema de archivos en solo lectura, /tmp aparte y una sola capability si usa un puerto menor que 1024. Agregar una restricción por vez y probar los dos lados: el servicio sigue contestando y ya no puede leer ni escribir lo demás. Usar systemd-analyze security para encontrar qué falta, no como prueba. Resultado: el archivo de la unidad y la tabla de pruebas. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 7,
+      "titulo": "Una regla que no decide el dueño: AppArmor",
+      "practica": "Qué se aprende: distinguir el permiso que da el dueño de un archivo del que impone el sistema a un programa, también cuando corre como root. Leer §14.4 de El manual del Administrador de Debian. Escribir a mano un perfil de AppArmor para un programa propio que lee una carpeta y escribe un informe. Cargarlo en modo complain, juntar del registro del kernel lo que hubiera bloqueado y decidir qué agregar y qué no. Pasarlo a enforce y comprobar con root que el programa no abre un archivo que root sí puede abrir por su cuenta. Copiar el programa a otra ruta y explicar por qué el perfil no lo sigue. Resultado: el perfil, el estado que muestra aa-status y las pruebas en los dos modos. Se apoya en la clase 6 para comparar; si se hace sola, recuerda en dos frases qué limita systemd."
+    },
+    {
+      "numero": 8,
+      "titulo": "Cuentas y permisos en Windows",
+      "practica": "Qué se aprende: predecir si un proceso de Windows puede usar un archivo a partir de su token y de la lista de permisos. Leer «How AccessCheck Works» y «How User Account Control works» de Microsoft, en inglés. Con listados de ejemplo, marcados como tales, de whoami /all e icacls, relacionar cada cuenta con su SID, recorrer la lista en orden y decidir seis pedidos, uno de ellos sin ninguna entrada que alcance. Comparar el token común y el de administrador de la misma persona. Después escribir en Python una función que aplique la misma regla y contrastar las seis respuestas. Quien tenga un Windows propio puede repetir una prueba en una carpeta nueva; no hace falta. Resultado: la tabla de decisiones con la entrada que definió cada una. No necesita otra clase del tramo; la compara con los permisos y con sudo."
+    },
+    {
+      "numero": 9,
+      "titulo": "Actualizar y comprobar qué versión corre",
+      "practica": "Qué se aprende: separar tres preguntas: de dónde viene el paquete, si la versión instalada trae el arreglo y si el programa que está corriendo ya es el nuevo. Leer §6.6 de El manual del Administrador de Debian y, en las preguntas frecuentes de seguridad de Debian, por qué una versión vieja puede estar arreglada. Alterar una copia del índice firmado, en una carpeta aparte, y comprobar que la firma ya no verifica. Elegir un paquete instalado y decidir con el rastreador de seguridad de Debian si un CVE lo afecta; la clase trae una copia fechada para quien no tenga conexión. Reemplazar el archivo de un programa propio mientras corre, encontrar en /proc que sigue el anterior y reiniciarlo. Simular con --dry-run qué instalarían las actualizaciones automáticas. Resultado: las tres respuestas, cada una con su evidencia. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 10,
+      "titulo": "Qué queda protegido con el equipo apagado: arranque y disco",
+      "practica": "Qué se aprende: decir contra qué protege el arranque verificado, contra qué protege un disco cifrado y cuándo ninguno alcanza. Leer §3.2 de la guía SP 800-111 del NIST y los §§4.3 y 4.4 de ANSSI-BP-028, en inglés. Crear un contenedor LUKS dentro de un archivo, nunca sobre un disco, y comprobar qué se lee cerrado y qué se lee abierto. Hacer una copia de la cabecera, cambiar la frase y averiguar si la frase vieja todavía abre con la copia vieja. Completar una tabla con cuatro situaciones (equipo apagado, encendido, disco robado y arranque alterado) y qué defensa actúa en cada una. Mirar con mokutil el estado de Secure Boot; que la máquina virtual no lo tenga es un resultado válido. Resultado: la tabla y las pruebas del contenedor. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 11,
+      "titulo": "El secreto de un servicio: entregarlo, rotarlo y retirarlo",
+      "practica": "Qué se aprende: encontrar por dónde se filtra un secreto, entregárselo solo al servicio que lo usa y cambiarlo cuando se expone. Leer «Configuring per-Service Credentials» en la documentación de systemd y §2.7 de la guía de secretos de OWASP, en inglés. Con una clave inventada, buscar en qué lugares queda a la vista cuando va en los argumentos, en el entorno, en la unidad, en el registro y en el historial de Git. Entregarla con LoadCredential y repetir la búsqueda con otra cuenta. Emitir una clave nueva, hacer que el servicio la use, retirar la anterior y comprobar que la vieja ya no se acepta. Decidir por qué borrarla del archivo no alcanza. Resultado: la tabla de lugares antes y después, y las dos pruebas de la rotación. Se apoya en la clase 6: usa el mismo servicio chico."
+    },
+    {
+      "numero": 12,
+      "titulo": "Quién hizo qué: los registros del sistema",
+      "practica": "Qué se aprende: reconstruir una acción desde la sesión hasta el cambio y decir qué no demuestra el registro. Leer «TRUSTED JOURNAL FIELDS» en systemd.journal-fields(7) y auid en auditctl(8), en inglés. Generar hechos propios en la máquina virtual: un ingreso fallido, uno correcto, un sudo y un cambio en un archivo vigilado con una regla de auditd. Buscarlos con journalctl y ausearch, y seguir el auid, que conserva la cuenta que inició la sesión aunque el proceso ya sea de root. Escribir un mensaje que se hace pasar por otro programa y encontrar qué campos no pudo elegir. Guardar una copia fuera de la máquina y decidir qué valor tiene cada una si quien actuó tenía root. Leer dos eventos de Windows de ejemplo, 4624 y 4625, con el mismo criterio. Resultado: una línea de tiempo con la fuente de cada hecho y lo que falta. Se apoya en la clase 5."
+    },
+    {
+      "numero": 13,
+      "titulo": "Una identidad para muchos equipos: directorio y Kerberos",
+      "practica": "Qué se aprende: explicar qué se gana y qué se arriesga al decidir la identidad en un solo lugar, y qué pasa con un acceso ya entregado cuando se da de baja a alguien. Leer §1.1 del RFC 4120 en inglés. En la máquina virtual, un script arma un reino de Kerberos de prueba con dos personas y un servicio, accesible solo desde ella. Pedir un ticket con kinit, predecir con klist qué aparece al pedir el del servicio y comprobar que el servicio lo valida con su propia clave, sin recibir la contraseña. Impedir con kadmin.local que se le den tickets nuevos a una persona y comprobar por separado un pedido nuevo y el ticket que ya tenía. Relacionar cada pieza con Active Directory en un esquema. Resultado: la secuencia de pedidos y la tabla de qué se corta al instante y qué recién al vencer. Usa la idea de cuenta vencida de la clase 1 y la recuerda."
+    },
+    {
+      "numero": 14,
+      "titulo": "Entrar con otra cuenta: identidad federada",
+      "practica": "Qué se aprende: distinguir el token que dice quién entró del que permite usar un recurso, y decidir si una aplicación tiene que aceptarlos. Leer §3.1.3.7 de OpenID Connect Core 1.0 y §2.3 del RFC 9700, en inglés. En papel, ordenar los mensajes entre la persona, la aplicación y el proveedor. Un programa de la clase hace de proveedor en la propia máquina y emite ocho tokens de prueba: vencido, para otra aplicación, de otro emisor, firmado con otra clave, con el nonce equivocado, uno de acceso usado como si fuera de identidad y dos válidos. Decidir cada caso antes de correr nada y después escribir la comprobación en Python con PyJWT, fijando el algoritmo (ES384), el emisor y el destinatario. Resultado: la tabla de los ocho casos con el campo que decidió y la comprobación que coincide. No necesita cuentas en ningún proveedor ni otra clase del tramo; explica lo mínimo de HTTP."
+    },
+    {
+      "numero": 15,
+      "titulo": "La identidad de un servicio y la de un agente",
+      "practica": "Qué se aprende: dar a un agente una identidad propia y un permiso prestado, corto y para una tarea, de modo que el registro muestre quién lo pidió y quién lo hizo. Leer los §§1.1 y 4.1 del RFC 8693 y los principios 01 a 04 de diseño de identidad de agentes del NIST, en inglés. Un agente simulado, sin modelo, intenta una lista fija de acciones sobre archivos inventados. Escribir la pieza que está entre el agente y los archivos: recibe un token que nombra a la persona en sub y al agente en act, con destinatario, permisos y vencimiento, y acepta o rechaza cada acción. Comparar el registro con el de un agente que usa la cuenta de la persona. Retirar el permiso a mitad de la tarea y decidir qué corta el vencimiento y qué exige una lista de retirados. Resultado: la tabla de acciones, el registro y las pruebas de lo rechazado. Se apoya en las clases 11 y 14."
+    },
+    {
+      "numero": 16,
+      "titulo": "Un equipo que se puede volver a comprobar",
+      "practica": "Qué se aprende: juntar las decisiones del tramo en una línea de base y encontrar qué se apartó de ella. Releer §§3.1 a 3.3 de ANSSI-BP-028, en inglés, y §14.3.4 de El manual del Administrador de Debian. Escribir un script que solo mira: compara cuentas, reglas de sudo, claves de SSH, servicios, versiones y registros con lo decidido, y para cada diferencia muestra lo esperado y lo observado. Tiene que decir «no lo pude comprobar» cuando le falta permiso, no «está bien». Otro script de la clase cambia varias cosas en una copia de la máquina virtual. Encontrarlas, separar las que rompen una decisión de las que no, reparar y volver a correr todo. Cerrar con casos nuevos de todo el tramo y un ensayo de la práctica sin ayuda. Resultado: el informe antes y después, y qué diferencias no vio el script. Se apoya en todas las anteriores."
+    }
+  ],
+  "desafios": [
+    {
+      "numero": 1,
+      "titulo": "Cerrar los accesos que sobran sin dejar afuera a quien corresponde",
+      "clases": [1, 2, 3, 4, 5]
+    },
+    {
+      "numero": 2,
+      "titulo": "Achicar lo que puede un servicio y comprobar que sigue funcionando",
+      "clases": [6, 7, 8, 9, 10, 11]
+    },
+    {
+      "numero": 3,
+      "titulo": "Reconstruir quién actuó y decidir qué acceso retirar",
+      "clases": [12, 13, 14, 15]
+    }
+  ]
+}
