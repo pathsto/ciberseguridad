@@ -1,0 +1,139 @@
+{
+  "id": "deteccion/04",
+  "titulo": "Unir por tiempo: qué pasó cerca de qué",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Agrupar por cuenta y por hora con `GROUP BY` y `HAVING`, como en la clase 5 de Datos y bases de datos.",
+    "Reconocer un dato que falta y buscarlo con `IS NULL`, como en la clase 3 de Datos y bases de datos.",
+    "Correr un programa corto en Python desde una terminal, como en la clase 11 de Arquitectura de computadoras y sistemas operativos.",
+    "No hace falta haber hecho otra clase de este tramo. Lo que se necesita sobre identidades, líneas repetidas y señales está explicado acá."
+  ],
+  "entender": [
+    "Por qué agrupar por hora de reloj pierde secuencias reales y muestra otras que no cumplen el plazo.",
+    "Por qué un caso puede quedar dudoso aunque la consulta esté bien, y qué habría que averiguar.",
+    "Por qué la misma regla puede callar a una hora y avisar más tarde, y por qué «cerca» no quiere decir «a causa de»."
+  ],
+  "construir": {
+    "que": "Una regla en SQL que busca cinco ingresos fallidos y después uno correcto en diez minutos, con sus avisos y su lista de dudosos, y una versión que muestra qué se sabía a cada hora.",
+    "comprobar": "Resolvé primero veinte eventos a mano y compará. `check.sh` repite la cuenta con otros registros, distintos cada vez. Después cambiá `RANGE` por `ROWS`: tiene que aparecer un caso que tarda 601 segundos y no corresponde."
+  },
+  "objetivos": [
+    "Escribir una regla de tiempo con su plazo, su borde y su orden antes de mirar los datos.",
+    "Contar en SQL lo que pasó en los diez minutos anteriores a cada evento, por identidad.",
+    "Explicar con un caso qué pierde y qué agrega una agrupación por hora de reloj.",
+    "Separar los casos seguros de los dudosos cuando hay líneas repetidas o empates, y decir qué se sabía a una hora dada.",
+    "Elegir un plazo y dejar escrito qué queda afuera."
+  ],
+  "minutos": 312,
+  "bibliografia": [
+    {
+      "ref": "sqlite-ventanas",
+      "grupo": "base",
+      "para_que": "En inglés, dominio público. Los §§2.2.1 y 2.2.2 son la lectura de la parte 1 de la práctica: qué diferencia a `ROWS` de `RANGE` y qué entra en el borde."
+    },
+    {
+      "ref": "sqlite-fechas",
+      "grupo": "base",
+      "para_que": "En inglés, dominio público. Cómo pasar una hora a segundos para restarla y compararla."
+    },
+    {
+      "ref": "sigma-correlacion",
+      "grupo": "base",
+      "para_que": "En inglés, dominio público. Avisa qué se pierde con períodos fijos y muestra cómo se escribe la misma pregunta de la clase en un formato que usan muchas herramientas."
+    },
+    {
+      "ref": "python-sqlite-es",
+      "grupo": "profundizar",
+      "para_que": "En español. Cómo pasarle un valor a una consulta desde Python sin pegarlo en el texto, que es lo que hace el laboratorio con `:corte`."
+    }
+  ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "¿Piden lo mismo? (8 min)",
+      "texto": "Caso ficticio. La Biblioteca Rodante Amancay quiere un aviso cuando alguien prueba claves hasta acertar. Irene propone: «Cinco ingresos fallidos y uno correcto de la misma cuenta, en la misma hora: de 8 a 9, de 9 a 10». Tomás propone: «Cinco fallidos y después uno correcto, en diez minutos». ¿Piden lo mismo? Inventá un caso, con sus horas, que vea una propuesta y la otra no, y otro al revés. ¿Qué se le escapa a cada una? Contestá sin buscar nada y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "«Cerca» necesita un número",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "El plazo, el borde y el orden (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Una ventana que se mueve con cada evento",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué filas entran en la ventana (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo seguro, lo posible y lo que no llegó",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué se puede contestar, y cuándo (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Cinco fallos y un ingreso, en diez minutos",
+      "archivo": "practica.md",
+      "lab": "labs/04-unir-por-tiempo",
+      "verifica": "labs/04-unir-por-tiempo/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del 18 de noviembre (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Si una frase dice dos cosas, comprobalas por separado. Si da un motivo, comprobá el motivo además del resultado."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu regla, con lo que no ve (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
