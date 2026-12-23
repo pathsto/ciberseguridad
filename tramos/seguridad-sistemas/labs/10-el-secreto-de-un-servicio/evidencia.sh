@@ -157,7 +157,9 @@ visita systemctl cat turnos
 visita busctl --json=short get-property org.freedesktop.systemd1 /org/freedesktop/systemd1/unit/turnos_2eservice org.freedesktop.systemd1.Service SetCredential | tee /tmp/bus.txt
 python3 - "$nueva" <<'PY' || falla 'SetCredential no se vio por D-Bus'
 import json, sys
-print('el valor es la clave:', bytes(json.loads(open('/tmp/bus.txt').read().split('\n')[1])['data'][0][1]).decode() == sys.argv[1])
+valor = bytes(json.loads(open('/tmp/bus.txt').read().split('\n')[1])['data'][0][1]).decode()
+print('esos números son la clave:', valor == sys.argv[1])
+sys.exit(valor != sys.argv[1])
 PY
 bash check.sh > /tmp/r.txt && falla 'check aceptó SetCredential'; cat /tmp/r.txt
 cp /tmp/referencia.service trabajo/turnos.service
