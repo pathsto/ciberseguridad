@@ -1,5 +1,7 @@
 # Doce pedidos y un programa de reglas
 
+Para comparar con tus notas de la lectura 3: sumar las horas es para reglas; clasificar las quejas, para una llamada; cambiar la cerradura y vender, para una persona, porque la venta no se deshace.
+
 La práctica suma 160 minutos en seis partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, el README del laboratorio, las páginas enlazadas y la documentación de Python. Sirve para buscar cómo se usa algo, no para que te den el resultado. En la parte 6, **sin ayuda**. Todo es gratis, sin cuenta y sin instalar nada además de Python.
@@ -24,7 +26,7 @@ Caso ficticio. Una cooperativa tiene una mesa de ayuda interna. Alguien propuso 
 | P-03 | Depósito | E-21 | Desde ayer la balanza no manda los pesos a la planilla. Fíjense dónde se corta y pidan el arreglo. |
 | P-04 | Socios | | ¿Cuál es el horario de la mesa de ayuda? |
 | P-05 | Taller | E-09 | El tóner es nuevo, lo cambié ayer. La impresora frenó y muestra C-31. |
-| P-06 | Recepción | E-03 | Anda, pero suena como un secador de pelo y quema arriba. |
+| P-06 | Recepción | E-03 | La computadora anda, pero suena como un secador de pelo y quema arriba. |
 | P-07 | Compras | E-07 | Hay que actualizar esta notebook: lo pide desde la semana pasada. |
 | P-08 | Educación | E-15 | ¿Me puedo llevar la notebook a casa durante las vacaciones? |
 | P-09 | Administración | E-12 | Las hojas salen cada vez más pálidas; la última casi no se lee. |
@@ -35,6 +37,8 @@ Caso ficticio. Una cooperativa tiene una mesa de ayuda interna. Alguien propuso 
 Los pedidos están en español y las reglas buscan palabras en español.
 
 El sistema tiene tres herramientas: `buscar_equipo` lee una ficha, `crear_tarea` pide un trabajo sobre un equipo y `enviar_aviso` manda un mensaje. Además puede contestar en el mismo pedido.
+
+La cooperativa tiene miles de equipos, y cada ficha real junta años de notas: no entran todas en una llamada. `buscar_equipo` trae solo las que coinciden con lo que se busca. El laboratorio tiene trece, resumidas: las que hacen falta para estos pedidos.
 
 **El catálogo de tareas.** La tarea va sobre el equipo en el que hay que trabajar.
 
@@ -188,7 +192,7 @@ Sin correr nada: usá las **salidas C** y las fichas.
 
 ## 5. Decidir y mejorar (30 min)
 
-1. Completá la columna **decisión** de los ocho con `reglas`, `modelo`, `agente` o `persona`. Seguí el orden de la clase: la primera que alcance, si no falta un dato que nadie tiene y si equivocarse se puede deshacer.
+1. Completá la columna **decisión** de los ocho con `reglas`, `modelo`, `agente` o `persona`. Seguí el orden de la clase: la primera que alcance, si no falta un dato que nadie tiene y si equivocarse se puede deshacer. La columna dice qué es lo más simple que cumple con ese pedido, no que convenga construirlo: eso lo ves en el paso 7.
 2. En la última columna, escribí para cada uno de los ocho **qué dato te haría cambiar la decisión**. Tiene que ser algo que se pueda averiguar. «Que el modelo sea mejor» no sirve; «que el formulario pregunte el tipo de falla» sí.
 3. Mejorá `reglas.py`: sumá las reglas de los pedidos que decidiste para reglas y arreglá las dos que hicieron algo que no iba. Un «sin regla» en los demás está bien: no son para este programa. Predecí cuántos «bien», «mal» y «nada» van a quedar, y corré `python3 correr.py`. La columna «previsto» sigue mostrando tu primera predicción: no la cambies.
 4. **La prueba que importa.** Tus reglas ya vieron estos doce textos. Predecí qué va a pasar con las otras formas y corré:

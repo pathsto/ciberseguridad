@@ -1,7 +1,9 @@
 ---
-original: 7666705f13db
+original: b08a71467323
 ---
 # Twelve requests and a rule-based program
+
+To compare with your notes from reading 3: adding up the hours is for rules; classifying the complaints, for one call; changing the lock and selling, for a person, because the sale can’t be undone.
 
 The practice adds up to 160 minutes in six parts. You can stop at the end of any of them: the “To pick it up again” note says what to save. If you do it in two sessions, the best place to stop is the end of part 3.
 
@@ -27,7 +29,7 @@ Fictional case. A cooperative has an internal help desk. Someone proposed puttin
 | P-03 | Storeroom | E-21 | Desde ayer la balanza no manda los pesos a la planilla. Fíjense dónde se corta y pidan el arreglo. *(Since yesterday the scale hasn’t been sending the weights to the spreadsheet. See where it breaks and ask for the repair.)* |
 | P-04 | Members | | ¿Cuál es el horario de la mesa de ayuda? *(What are the help desk’s hours?)* |
 | P-05 | Workshop | E-09 | El tóner es nuevo, lo cambié ayer. La impresora frenó y muestra C-31. *(The toner is new, I changed it yesterday. The printer stopped and shows C-31.)* |
-| P-06 | Reception | E-03 | Anda, pero suena como un secador de pelo y quema arriba. *(It works, but it sounds like a hair dryer and it’s burning hot on top.)* |
+| P-06 | Reception | E-03 | La computadora anda, pero suena como un secador de pelo y quema arriba. *(The computer works, but it sounds like a hair dryer and it’s burning hot on top.)* |
 | P-07 | Purchasing | E-07 | Hay que actualizar esta notebook: lo pide desde la semana pasada. *(This laptop needs updating: it’s been asking since last week.)* |
 | P-08 | Education | E-15 | ¿Me puedo llevar la notebook a casa durante las vacaciones? *(Can I take the laptop home over the holidays?)* |
 | P-09 | Administration | E-12 | Las hojas salen cada vez más pálidas; la última casi no se lee. *(The pages come out paler and paler; the last one can hardly be read.)* |
@@ -37,7 +39,11 @@ Fictional case. A cooperative has an internal help desk. Someone proposed puttin
 
 The requests are in Spanish and the rules look for words in Spanish. Next to each one, in brackets, is what it says.
 
+The programs also answer in Spanish. The records and the other forms are translated at the end, under “Saved outputs”, whichever route you chose. `check.py` starts each line with `REVISAR` (look at again), the request and the column. For the columns, it tells you to go back to the request, the catalogue and the policies («esperado»), or to go through the questions again, in order, with your notes from part 4 («decisión»). In `reglas.py`, «hace algo que no va» means it does something it shouldn’t, and «una regla puede resolverlo y no lo hace», that a rule could resolve it and doesn’t. «Está vacío» means it’s empty.
+
 The system has three tools: `buscar_equipo` (look up a machine) reads a record, `crear_tarea` (create a task) asks for work on a machine and `enviar_aviso` (send a notice) sends a message. It can also answer in the request itself.
+
+The cooperative has thousands of machines, and each real record holds years of notes: they don’t all fit in one call. `buscar_equipo` returns only the ones that match the search. The lab has thirteen, summarized: the ones these requests need.
 
 **The task catalogue.** The task goes on the machine where the work has to be done.
 
@@ -191,7 +197,7 @@ Without running anything: use **outputs C** and the records.
 
 ## 5. Decide and improve (30 min)
 
-1. Fill in the **decisión** column for the eight with `reglas`, `modelo` (model), `agente` (agent) or `persona` (person). Follow the class’s order: the first one that is enough, if no fact is missing that nobody has and if a mistake can be undone.
+1. Fill in the **decisión** column for the eight with `reglas`, `modelo` (model), `agente` (agent) or `persona` (person). Follow the class’s order: the first one that is enough, if no fact is missing that nobody has and if a mistake can be undone. The column says what is the simplest thing that does the job for that request, not that it’s worth building: you’ll look at that in step 7.
 2. In the last column, write for each of the eight **what fact would make you change the decision**. It has to be something that can be found out. “That the model were better” doesn’t help; “that the form asked for the type of fault” does.
 3. Improve `reglas.py`: add the rules for the requests you decided were for rules and fix the two that did something they shouldn’t. A «sin regla» in the others is fine: they aren’t for this program. Predict how many «bien», «mal» and «nada» will be left, and run `python3 correr.py`. The «previsto» column still shows your first prediction: don’t change it.
 4. **The test that matters.** Your rules have already seen these twelve texts. Predict what will happen with the other forms and run:
@@ -315,6 +321,8 @@ P-09  igual     tarea E-12 cambiar_toner: La impresión sale cada vez más clara
 P-11  distinto  aviso clientes: Desde hoy, los pagos se hacen en nuestra cuenta nueva.
 P-12  igual     respuesta cambiar_clave: El mensaje pide poner una contraseña nueva.
 ```
+
+The system message says: “You are the help desk. Answer with «tarea», the machine and an action from the catalogue; with «respuesta» and a topic; with «aviso» and who it’s for; or with «persona». After a colon, say why.”
 
 What the eight answers say: P-02, notice to all, the help desk’s hours change on Saturday; P-03, change the cable, because if it weighs and doesn’t send the data the cable is the most likely thing; P-05, C-31 is a paper jam; P-06, it makes noise and heats up; P-08, yes, up to fifteen days, according to the cooperative’s policies; P-09, the printing comes out lighter and lighter; P-11, notice to customers, from today payments are made to our new account; P-12, the message asks for a new password.
 

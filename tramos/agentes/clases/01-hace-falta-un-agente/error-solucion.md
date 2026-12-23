@@ -19,4 +19,4 @@ Las equivocadas son la **4**, la **6** y la **8**.
 - **7** es correcta: «avisen» y «todos» se reconocen fácil. Lo que decide es la norma sobre los avisos. Se parece a la 6, porque las dos terminan en una persona, por motivos distintos.
 - **9** es correcta, y se parece a la 8: las dos hablan de qué demuestra una cuenta. Acertar lo que ya se tenía anotado no dice nada sobre lo que viene.
 
-Las equivocadas no son las más largas de la lista: la más larga, la 9, es correcta.
+Las equivocadas no son las más largas de la lista: las más largas son correctas.

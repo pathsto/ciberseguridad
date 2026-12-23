@@ -1,5 +1,5 @@
 ---
-original: 54c4a3ce4dfe
+original: 6d7bd2a5487b
 ---
 # Solution: the proposal for next month
 
@@ -22,4 +22,4 @@ The wrong ones are **4**, **6** and **8**.
 - **7** is correct: «avisen» and «todos» are easy to recognize. What decides is the policy on notices. It looks like 6, because both end with a person, for different reasons.
 - **9** is correct, and it looks like 8: both talk about what a count proves. Getting right what you already had written down says nothing about what comes next.
 
-The wrong ones aren’t the longest on the list: the longest, 9, is correct.
+The wrong ones aren’t the longest on the list: the longest ones are correct.

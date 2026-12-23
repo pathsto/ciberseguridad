@@ -1,5 +1,5 @@
 ---
-original: e4c466027443
+original: d8a66d3f94f4
 ---
 # A reference solution
 
@@ -70,6 +70,8 @@ The second step couldn’t be written beforehand: which machine to look up is st
 
 **E-21’s record in the message.** The model would know that the scale works and that it sends its data through the storeroom’s box. It wouldn’t know that this box was removed or that a socket has to be connected in another one. It’s missing two lookups, and the second comes from the first.
 
+**What about sending all the records together?** With the lab’s thirteen, a single call might be enough, and it would be simpler than an agent. The cooperative has thousands and they don’t fit: you have to choose which ones to read, and you only know that once you’ve read the previous one.
+
 ## 5. The rules
 
 One solution:
@@ -108,7 +110,7 @@ It gives 6 right, 0 wrong and 6 with no rule. Of the six with no rule, P-06 and 
 
 That the decision is “agent” means it’s the simplest thing that does the job, not that it’s worth building for a single request.
 
-**What this doesn’t prove:** that these proportions will be repeated. They’re twelve invented requests. Nor that a real model understands P-06 and P-09: it would have to be tested.
+**What this doesn’t prove:** that these proportions will be repeated. They’re twelve invented requests. Nor that a real model understands P-06 and P-09: it would have to be tested. And you saw no other forms of P-01, P-04, P-07 and P-10: their rules were right once each.
 
 ## 6. The observatory
 

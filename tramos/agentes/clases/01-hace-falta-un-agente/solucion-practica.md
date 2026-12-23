@@ -67,6 +67,8 @@ No se podía escribir el segundo paso antes: qué equipo buscar lo dice la prime
 
 **La ficha de E-21 en el mensaje.** El modelo sabría que la balanza anda y que manda los datos por la caja del depósito. No sabría que esa caja se retiró ni que falta conectar una toma en otra. Le faltan dos búsquedas, y la segunda sale de la primera.
 
+**¿Y mandar todas las fichas juntas?** Con las trece del laboratorio, una sola llamada podría alcanzar, y sería más simple que un agente. En la cooperativa son miles y no entran: hay que elegir cuáles leer, y eso se sabe recién al leer la anterior.
+
 ## 5. Las reglas
 
 Una solución:
@@ -105,7 +107,7 @@ Da 6 bien, 0 mal y 6 sin regla. De los seis sin regla, P-06 y P-09 son para un m
 
 Que la decisión sea «agente» quiere decir que es lo más simple que cumple, no que valga la pena construirlo para un solo pedido.
 
-**Lo que esto no demuestra:** que estas proporciones se repitan. Son doce pedidos inventados. Tampoco que un modelo de verdad entienda P-06 y P-09: habría que probarlo.
+**Lo que esto no demuestra:** que estas proporciones se repitan. Son doce pedidos inventados. Tampoco que un modelo de verdad entienda P-06 y P-09: habría que probarlo. Y de P-01, P-04, P-07 y P-10 no viste otras formas: sus reglas acertaron una vez cada una.
 
 ## 6. El observatorio
 
