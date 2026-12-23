@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Desde una computadora le mandás una prueba a una impresora de otra red, que tendría que contestarla. Entre las dos redes hay dos aparatos que van pasando los mensajes. No llega ninguna respuesta ni ningún aviso de error. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la prueba no llegó a la impresora: si hubiera llegado, la respuesta habría vuelto por el mismo camino",
+        "Que la impresora está apagada o desconectada: un problema en el camino habría dado un aviso de error",
+        "Que no recibiste una respuesta: pudo perderse la prueba, pudo perderse la respuesta o no haber ninguna"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo que no la recibiste. La respuesta es un mensaje nuevo, y cada equipo del camino decide por dónde mandarlo según a dónde va. Que uno sepa llegar a la impresora no garantiza que sepa llegar a tu computadora. Si elegiste la primera, es el error más común: imaginar que la respuesta desanda el camino. La segunda confía en que toda falla avisa. No siempre pasa, y si lo que se pierde es la respuesta, el aviso va para la impresora, que fue quien la mandó. Para separar los casos hay que mirar del lado de la impresora."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. La caja le hace `ping` al plotter y no recibe nada. Una captura en la interfaz del plotter muestra que los pedidos entran y que no sale ninguna respuesta. ¿Cuál es el próximo paso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mirar en el plotter qué fila usaría para `192.168.10.20`, y si contesta el `ping` de un vecino",
+        "Agregar en `r1` una fila hacia la red del taller, porque los pedidos se están perdiendo en la ida",
+        "Mirar en `r2` si tiene una fila hacia el mostrador, porque la respuesta se está perdiendo ahí"
+      ],
+      "correcta": 0,
+      "explicacion": "Mirar el plotter. Los pedidos entran, así que la ida funciona hasta ahí y la segunda opción arregla algo que no está roto. La respuesta no sale, así que todavía no llegó a `r2`: la tercera mira un equipo que no intervino. Queda el plotter, con dos causas posibles: su tabla no le sirve para llegar a `192.168.10.20`, o no contesta esos pedidos por otra razón. El `ping` de un vecino de su red las separa, porque para contestarle le alcanza con la fila conectada."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Volvé al caso del final: desde `r2`, con dirección `192.168.20.1` en la red del taller, el `ping` al plotter anda. Desde la caja, `192.168.10.20`, no. ¿Qué prueba el `ping` de `r2`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el plotter está bien configurado, así que la falla tiene que estar entre la caja y `r2`",
+        "Que el plotter contesta a su propia red; no prueba que tenga una fila para `192.168.10.20`",
+        "Que la vuelta hacia la caja anda, porque `r2` es el primer salto de cualquier respuesta"
+      ],
+      "correcta": 1,
+      "explicacion": "Prueba que el plotter está encendido y contesta a una dirección de su red. A `192.168.20.1` le contesta con la fila conectada, `192.168.20.0/24`. Para contestarle a la caja necesita otra fila, casi siempre la ruta por defecto, y ese `ping` no la usó. La primera opción es la del relato, y saca del paso al único equipo que falta revisar. La tercera da por hecho lo que hay que probar: `r2` es el primer salto solo si la tabla del plotter lo dice. La prueba que falta es una captura en el plotter mientras la caja hace `ping`."
+    }
+  ]
+}

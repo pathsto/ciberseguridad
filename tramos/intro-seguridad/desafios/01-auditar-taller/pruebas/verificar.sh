@@ -91,7 +91,7 @@ done)
 if [[ $registro_ok == true && -f .protegidos && $protegidos == "$(cat .protegidos)" ]]; then
     prueba registros-intactos true
 else
-    prueba registros-intactos false 'Cambió, falta o sobra algo que no se puede tocar: el registro de cambios, las huellas aprobadas, las copias o el mapa de recuperación.'
+    prueba registros-intactos false 'Cambió, falta o sobra algo que no se puede tocar: el registro de cambios, los hashes aprobados, las copias o el mapa de recuperación.'
 fi
 
 # 4. sin-exposicion: nadie fuera del dueño y del grupo puede leer ni escribir el

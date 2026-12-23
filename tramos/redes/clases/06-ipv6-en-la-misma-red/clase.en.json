@@ -1,0 +1,142 @@
+{
+  "original": "bfe99e816ca8",
+  "titulo": "IPv6 on the same network",
+  "objetivos": [
+    "Write an IPv6 address in its fixed form and decide whether two texts are the same address.",
+    "Predict how far a link-local and a global address reach, and when the interface is needed.",
+    "Explain where each address on an interface comes from and what can’t be deduced from it.",
+    "Find, in order, what stops working if IPv4 is removed and repair it with small changes.",
+    "Tell whether a machine can be named from outside from whether someone is let in."
+  ],
+  "saber_antes": [
+    "Explain what a network namespace separates, as in class 10 of Computer architecture and operating systems.",
+    "Say what a program that listens on an address and a port accepts, as in class 13 of Architecture.",
+    "Read an IPv4 address with its prefix, such as `192.168.10.20/24`, and know that a router joins two networks. ARP and the routing table are recalled in the second reading.",
+    "Say who receives the notice when a router discards a packet, as in class 5."
+  ],
+  "entender": [
+    "Why an interface has several IPv6 addresses at once, and why that isn’t a mistake.",
+    "Why the absence of NAT doesn’t say whether a machine is open or closed."
+  ],
+  "construir": {
+    "que": "The complete path of each request in two small networks, with and without IPv4: the name, the way there, the program and the way back, with the changes needed in order. One of them is set up with network namespaces on your own virtual machine or traced with a program that reads networks written as text.",
+    "comprobar": "Write the prediction before running anything. If a change didn’t make the request work, compare the symptom with the previous one: if it changed, the repair helped and the next fault showed up."
+  },
+  "bibliografia": {
+    "ipv6-direcciones-rfc": {
+      "para_que": "In English. §§2.1 to 2.3 to read and shorten an address, §2.5.6 for the link-local address, §2.7.1 for the group the question goes to and appendix A for the calculation with the MAC."
+    },
+    "ipv6-texto-rfc": {
+      "para_que": "In English. §4: the recommended form, step by step."
+    },
+    "ipv6-documentacion-rfc": {
+      "para_que": "In English. Where the class’s example addresses come from."
+    },
+    "ipv6-alcance-rfc": {
+      "para_que": "In English. §6: why the same link-local address can belong to different machines on two cables."
+    },
+    "ipv6-zona-rfc": {
+      "para_que": "In English. §1, with examples of the `%` on Linux and Windows."
+    },
+    "ipv6-vecinos-rfc": {
+      "para_que": "In English. §3 for the messages between neighbors and the router’s advertisement; §11.1 for what can’t be checked about whoever sends it."
+    },
+    "ipv6-autoconfig-rfc": {
+      "para_que": "In English. §4, which you read in part 1 of the practice: the steps to getting a global address."
+    },
+    "ipv6-final-estable-rfc": {
+      "para_que": "In English. §3, which you read in part 1 of the practice: what is recommended today for the final part."
+    },
+    "ipv6-final-opaca-rfc": {
+      "para_que": "In English. §5: what goes into the hash, and why it changes when you change networks."
+    },
+    "ipv6-temporales-rfc": {
+      "para_que": "In English. §§1 and 2, what temporary addresses are for."
+    },
+    "ipv6-anuncio-dns-rfc": {
+      "para_que": "In English. §1: the advertisement can also carry name servers."
+    },
+    "ipv6-sin-nat-rfc": {
+      "para_que": "In English. §2.2: which part of the protection credited to NAT really comes from a filter. §4.2, on searching through a `/64` network."
+    },
+    "dns-aaaa-rfc": {
+      "para_que": "In English. §§1 and 2.1: the AAAA record, and why it doesn’t matter which version it is queried over."
+    },
+    "ipv6-kernel": {
+      "para_que": "In English. `addr_gen_mode`, `use_tempaddr` and `accept_ra`: what Linux does if nobody changes anything."
+    },
+    "kernel-red": {
+      "para_que": "In English. `devconf_inherit_init_net`: which IPv6 settings a new namespace starts with."
+    },
+    "man-nm": {
+      "para_que": "In English. `addr-gen-mode`, to know what a computer that uses NetworkManager does."
+    },
+    "man-vecinos": {
+      "para_que": "In English. The states in the neighbor table."
+    },
+    "man-resolv": {
+      "para_que": "In English. The `nameserver` line, one of the places where an IPv4 address stays written down."
+    },
+    "man-netns": {
+      "para_que": "In English. How a named network namespace is created and deleted, for the lab."
+    },
+    "man-ip-link": {
+      "para_que": "In English. The `veth` type and `addrgenmode`, for the lab."
+    },
+    "man-radvd": {
+      "para_que": "In English. The configuration of the program that sends the advertisements in the lab."
+    },
+    "debian-ipv6-es": {
+      "para_que": "In Spanish, partly in English. IPv6 on a computer with Debian. One warning: it says the final part comes from the MAC, which is only one of the three ways in reading 3."
+    },
+    "debian-ipv6-en": {
+      "para_que": "In English. The same section, with the same warning."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“We already have IPv6” (10 min)",
+      "texto": "Fictional case. A print shop has the till in one network and the plotter, the printer for posters, in another. A supplier proposes removing IPv4 this weekend: “you already have IPv6, every computer shows an address that starts with `fe80:`.” The owner has a different doubt: they read that with IPv6 there is no NAT and fear that the computers will be left open to the internet. What does that address prove and what doesn’t it? What could stop working on Monday even though the machines have IPv6? If a machine has an address of its own that nobody translates, is that enough for someone outside to get into it? Answer without looking anything up and explain your reasoning. Also write down what would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "One address, a single form (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Write and compare (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Two addresses on the same interface (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "How far each one reaches (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Where each address comes from (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What an address says and what it doesn’t (5 min)"
+    },
+    "lectura-4": {
+      "titulo": "Without IPv4 and without NAT (7 min)"
+    },
+    "chequeo-4": {
+      "titulo": "What stayed on IPv4 (5 min)"
+    },
+    "practica": {
+      "titulo": "Where it comes from and how far it reaches (170 min)"
+    },
+    "error": {
+      "titulo": "The print shop’s notes, now with IPv6 (20 min)",
+      "pista": "For each statement, ask yourself which cable each machine is on and what the conclusion is about: the address, the machine that uses it or who can get in. Those are three different things."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

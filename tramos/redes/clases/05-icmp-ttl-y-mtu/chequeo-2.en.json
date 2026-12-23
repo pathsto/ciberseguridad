@@ -1,0 +1,32 @@
+{
+  "original": "7480f57dcac9",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "The narrowest link of an IPv4 path has MTU 1420. You send a `ping` with 1400 bytes of data and DF. Does it get through?",
+      "opciones": [
+        "Yes: 1400 is less than 1420, and the packet still has 20 bytes to spare",
+        "No: with the IP and ICMP headers it’s 1428 long, eight more than the MTU",
+        "No: with the Ethernet, IP and ICMP headers it’s 1442 long, which is more than the MTU"
+      ],
+      "explicacion": "It doesn’t get through: 1400 + 8 + 20 = 1428, and the link allows 1420. The first option compares the data with the MTU, which is the most common mistake: the MTU includes the IP and ICMP headers. The third reaches “no” with a wrong sum: the Ethernet header isn’t counted. Here it makes no difference, but with 1392 of data that sum gives 1434 and would say no, when the packet is exactly 1420 long and gets through."
+    },
+    "c2-2": {
+      "enunciado": "Two 1450-byte packets reach a router, and the next link allows 1400. One is IPv4 **without** DF. The other is IPv6. What does the router do?",
+      "opciones": [
+        "It splits both: neither carries the mark that forbids it",
+        "It discards both and sends notices: neither fits in the next link",
+        "It splits the IPv4 one; it discards the IPv6 one and sends a notice to whoever sent it"
+      ],
+      "explicacion": "It splits one and discards the other. In IPv4, without DF, the router can split. In IPv6 the router never splits, and that’s why there is no mark to forbid it: the first option reads that absence as permission. The second would be true if the IPv4 one carried DF. What you have to look at is the version first and the mark afterwards."
+    },
+    "c2-3": {
+      "enunciado": "A machine sends packets of 1500 with DF. The first router on the path reports that they don’t fit and that the MTU is 1400. The machine starts sending 1400. Two routers further on there is a link of 1300. What happens?",
+      "opciones": [
+        "Another notice arrives, from another router, with MTU 1300, and the machine shrinks again",
+        "They arrive fine: the number in the notice is the smallest on the whole path to the destination",
+        "They arrive split: after a first notice, the routers that follow are allowed to split"
+      ],
+      "explicacion": "Another notice arrives. The number each router gives is the MTU of **its** next link. It doesn’t know the ones further on. That’s why the size can be adjusted in several steps, and each step needs its notice to arrive. The second option asks the first router for something it doesn’t have. The third forgets that the packets still carry DF: as long as they do, nobody in the middle splits them."
+    }
+  }
+}

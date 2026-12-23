@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un vivero, alguien vacía la tabla de direcciones del switch desde su panel, sin apagarlo ni cortar ningún enlace. `mostrador` tenía en su tabla de vecinos a `riego`, y lo sigue teniendo. Enseguida le manda un paquete. ¿A qué puertos llega esa trama?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo al de `riego`: `mostrador` ya sabe su dirección Ethernet y la escribe en la trama",
+        "A ninguno: el switch perdió su tabla y espera a que `riego` se vuelva a presentar",
+        "A todos menos al de `mostrador`: el switch no sabe en qué puerto está esa dirección"
+      ],
+      "correcta": 2,
+      "explicacion": "A todos menos al de `mostrador`. La trama lleva bien escrita la dirección de `riego`, pero el switch acaba de perder la tabla que une esa dirección con un puerto. La primera opción toma el dato de una tabla como si estuviera en la otra: `mostrador` sabe **quién** es `riego`, no en qué puerto está. La segunda imagina que el switch retiene lo que no conoce. No hay ninguna pregunta de ARP: la tabla de vecinos de `mostrador` sigue igual."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una radio cambiaron la placa de red de la consola, que conserva su IP. `estudio`, que la usa todos los días, no puede llegar a ella. `archivo`, que nunca le había mandado nada, llega bien. Los sistemas de esa radio guardan cada vecino una hora, sin confirmarlo antes. ¿Qué explica las dos cosas?",
+      "tipo": "opcion",
+      "opciones": [
+        "El switch sigue teniendo la entrada de la placa vieja, y con ella manda mal lo que va a la consola",
+        "`estudio` sigue armando sus tramas con la dirección Ethernet de la placa vieja, que ya no está",
+        "La consola quedó en otra red al cambiar de placa, y `archivo` llega porque pasa por el router"
+      ],
+      "correcta": 1,
+      "explicacion": "`estudio` tiene la pareja vieja en su tabla de vecinos. Sus tramas van dirigidas a una placa que ya no existe, y nadie las toma. `archivo` no tenía nada guardado: preguntó, y le contestó la placa nueva. La primera opción no cuadra con `archivo`: para llegar a la placa nueva, la entrada de la vieja no molesta, porque son dos direcciones distintas. La tercera no cuadra con que la consola conserve su IP. Se arregla borrando esa entrada en `estudio`, o cuando pase la hora."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una biblioteca, un programa vigila qué dirección Ethernet usa cada IP. A la mañana avisa: la IP del router pasó a tener otra dirección Ethernet. Nadie contó que hubiera cambios. ¿Qué conviene hacer primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Comparar la dirección del aviso con la del router verdadero, mirada en el propio equipo",
+        "Descartar el aviso si internet sigue andando: con una dirección equivocada no habría salida",
+        "Dar por hecho un ataque y apagar el switch: el router no cambia de dirección solo"
+      ],
+      "correcta": 0,
+      "explicacion": "Comparar con el router verdadero. El aviso dice que la pareja cambió, no por qué: un router reemplazado y una respuesta falsa se ven igual. Si las dos direcciones coinciden, hubo un cambio que nadie anotó. Si no coinciden, otro equipo está contestando por el router, y ahí sí hay que ubicar en qué puerto está. La segunda opción tranquiliza sin motivo: quien se hace pasar por el router puede reenviar el tráfico, y todo sigue andando. La tercera corta el servicio antes de mirar un dato que está a mano."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En la tabla de un switch de oficina hay una dirección Ethernet en cada puerto, menos en el 8, que tiene cinco. Alguien dice que la tabla está mal. ¿Qué es lo más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que un equipo del puerto 8 tenga cinco IP, y el switch anote una línea por cada una",
+        "Que esas cinco entradas estén vencidas, y el switch las guarde hasta que se reinicie",
+        "Que en el puerto 8 haya otro switch, con cinco equipos que mandaron alguna trama"
+      ],
+      "correcta": 2,
+      "explicacion": "Otro switch. El principal anota el origen de cada trama y el puerto por el que entró: si cinco equipos hablan a través del mismo cable, los cinco quedan en ese puerto. La primera opción mezcla las tablas: el switch no mira IP. La segunda contradice para qué hay un plazo: las entradas vencidas se borran. Una línea por puerto es lo común cuando en cada uno hay un solo equipo, no una regla."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Desde `pc`, `curl http://192.168.5.9:8080/` falla enseguida: conexión rechazada. En `pc`, `ip neigh` muestra a `192.168.5.9` como `REACHABLE`. En ese servidor, `ss -ltn` muestra que el programa escucha en `127.0.0.1:8080`. ¿Dónde está la falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la red local: el switch no conoce al servidor, y por eso el pedido se rechaza",
+        "En el servidor: el programa acepta solo lo que va dirigido a `127.0.0.1`",
+        "En la tabla de vecinos de `pc`: hay que borrar la entrada para que vuelva a preguntar"
+      ],
+      "correcta": 1,
+      "explicacion": "En el servidor. `REACHABLE` dice que `pc` confirmó a ese vecino hace poco, y un rechazo inmediato quiere decir que alguien contestó. La red local hizo su parte. Lo que falta es del programa: como en la clase 13 de Arquitectura, si escucha en `127.0.0.1` acepta solo conexiones de la misma máquina. La primera opción falla dos veces: un switch no rechaza pedidos, y si no conoce un destino igual lo manda. La tercera arregla una entrada que está bien."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un museo, un switch de cuatro puertos une a `boleteria` (puerto 1, `10.7.0.10/24`), `pantalla` (puerto 2, `10.7.0.11/24`), `camara` (puerto 3, `10.7.0.12/24`) y `router` (puerto 4, `10.7.0.1/24`). `boleteria` tiene a `router` como default gateway. Todas las tablas están vacías. `boleteria` le manda un paquete a `203.0.113.9`. Un segundo después alguien vacía la tabla del switch, sin apagarlo ni cortar ningún enlace, y `boleteria` le manda enseguida otro paquete al mismo destino. Sin contar lo que conteste `203.0.113.9`, escribí en orden todas las tramas: quién la manda, a qué dirección Ethernet va, qué lleva adentro y por qué puertos sale. ¿Cuáles ve alguien que captura en `camara`? ¿Qué observación te haría cambiar de idea?",
+      "respuesta_modelo": "Son cuatro tramas. 1: `boleteria`, a broadcast, pregunta de ARP por `10.7.0.1`; sale por 2, 3 y 4. 2: `router`, a `boleteria`, la respuesta de ARP; sale por 1. 3: `boleteria`, a `router`, el primer paquete, con IP de destino `203.0.113.9`; sale por 4. Se vacía la tabla del switch. 4: `boleteria`, a `router`, el segundo paquete, con la misma IP de destino; sale por 2, 3 y 4, porque el switch ya no sabe dónde está `router`. No hay otra pregunta de ARP: la tabla de vecinos de `boleteria` sigue igual. En `camara` se ven la 1 y la 4. Me haría cambiar de idea ver en `camara` una segunda pregunta de ARP antes del segundo paquete: querría decir que `boleteria` también perdió su entrada.",
+      "explicacion": "Hay tres lugares donde es fácil equivocarse. Uno: preguntar por `203.0.113.9`. Está en otra red, así que se pregunta por el router, y esa IP aparece solo adentro del paquete. Dos: repetir la pregunta de ARP después de vaciar el switch. Se vació su tabla, no la de `boleteria`: son dos tablas distintas. Un reinicio sería otro caso: corta los enlaces, y Linux, por defecto, borra sus vecinos cuando eso pasa. Tres: decir que la cuarta trama es un broadcast porque sale por todos los puertos. Va dirigida al router; lo que pasa es que el switch no sabe dónde está. Por eso `camara` la recibe y no la usa."
+    }
+  ]
+}

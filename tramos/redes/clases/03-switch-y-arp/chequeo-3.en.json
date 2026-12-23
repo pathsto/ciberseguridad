@@ -1,0 +1,32 @@
+{
+  "original": "63f2d632359e",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the case at the end: `edicion` can’t print, it has the printer in `ip neigh` as `STALE`, and the switch doesn’t have it in its table. Is it true that without that entry the frames don’t reach it?",
+      "opciones": [
+        "It’s true: the switch has nowhere to send them. The entry has to be added or the switch restarted",
+        "No: `ip neigh` shows it, so the printer is replying and the program that prints is failing",
+        "No: without the entry, they go out on every port. What’s missing is a capture on the printer while `edicion` prints"
+      ],
+      "explicacion": "It isn’t true. What the switch doesn’t know goes out on every port, including the printer’s. Its absence is what you’d expect if the printer hasn’t sent anything for a while. The first option fixes something that isn’t broken. The second reads too much into it: `STALE` says that the pair was known earlier and hasn’t been confirmed for a while, not that the printer is replying now. The capture on the printer separates the two cases that remain: if the frame comes in, the problem is there or in the reply; if it doesn’t, it’s on the way."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. It’s known that the computer `recepcion` and the machine `caldera` talk to each other once an hour. On a third machine on the same switch, a capture shows a single frame every hour, from `recepcion` to `caldera`, and no ARP question. What best explains what is seen?",
+      "opciones": [
+        "The switch has already forgotten `caldera`, and `recepcion` still has it in its neighbor table",
+        "`recepcion` has already forgotten `caldera`, and so it sends the first frame to everyone",
+        "`caldera` doesn’t reply: if it did, the reply would show up in the capture too"
+      ],
+      "explicacion": "The switch’s entry expired and the one on `recepcion` didn’t. Without the entry, the switch sends the frame on every port and the third machine sees it. When `caldera` replies, the switch learns it and the rest goes only to its port. If `recepcion` had forgotten it, what you’d see is an ARP question, as a broadcast. The third option is the usual trap: the reply goes to `recepcion`, which the switch has just learned, and doesn’t go out on the third machine’s port, whether it exists or not."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. `proyector` is moved from one room to another. In each room there is a small switch, always on, plugged into the main one. `portatil` still has it in its neighbor table, and its frames get lost in the old room. Someone deletes that entry on `portatil`, and everything works. Why, if what was out of date was the switch table?",
+      "opciones": [
+        "Because when the entry is deleted on the machine, the switch deletes its own too: the two tables copy each other",
+        "Because `portatil` asks again with a broadcast, `proyector` replies and the switch learns it on the new port",
+        "Because moving changed the Ethernet address of `proyector`, and the one `portatil` had was no longer any use"
+      ],
+      "explicacion": "Because of the broadcast. The question goes out on every port, so it reaches the new room. `proyector` replies, and that reply is a frame with its source address: the switch moves it to the other port. The first option makes up a notice between two tables that don’t know about each other. The third confuses place with identity: the Ethernet address belongs to the card and travels with it. Any other frame from `proyector` would have worked just as well, and so would waiting for the switch’s entry to expire."
+    }
+  }
+}

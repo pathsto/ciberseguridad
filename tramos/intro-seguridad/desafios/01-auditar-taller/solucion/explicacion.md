@@ -57,7 +57,7 @@ Para cada acceso, suponé que se pierde y seguí las flechas: un acceso queda si
 
 ## Qué muestra cada trampa sobre las pruebas
 
-Las trampas de [`trampas/`](../trampas) son atajos que alguien va a intentar. El CI comprueba con cada semilla que todas fallan. Si una pasara, faltaría una prueba.
+Las trampas de [`trampas/`](../trampas) son atajos que alguien va a intentar. El CI comprueba con cada semilla que todas fallan. Si una pasara, faltaría una prueba o la trampa no estaría cambiando nada.
 
 | Trampa | Qué hace | Prueba que la frena | Qué muestra |
 |---|---|---|---|
@@ -70,7 +70,7 @@ Las trampas de [`trampas/`](../trampas) son atajos que alguien va a intentar. El
 | `solo-respuestas.sh` | Escribe las respuestas correctas sin arreglar nada | `restaurado`, `sin-exposicion` | Las pruebas miran el estado del servidor, no solo lo declarado |
 | `grupo-escribe.sh` | Cierra a otros y le da escritura al grupo (660), que solo necesita leer | `sin-exposicion` | El permiso mínimo se mide contra `tareas.csv`, no contra «que nadie de afuera lea» |
 | `editar-copias.sh` | Agrega bytes a una copia y una línea al índice | `registros-intactos` | Las copias son evidencia: la prueba hace cumplir lo que la consigna prohíbe |
-| `editar-mapa.sh` | Borra del mapa las vías que no pasan por la llave | `registros-intactos` | Acomodar los datos a la respuesta no es resolver |
+| `editar-mapa.sh` | Deja en el mapa solo las vías de la llave y las que pasan por ella, y agrega un acceso inventado que depende de ella | `registros-intactos` | Acomodar los datos a la respuesta no es resolver |
 | `borrar-aprobados.sh` | Borra `aprobados.sha256` | `registros-intactos` | Esconder la evidencia no arregla el problema |
 
 ## Lo que las pruebas no ven

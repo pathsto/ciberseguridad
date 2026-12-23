@@ -1,0 +1,252 @@
+{
+  "id": "redes/06",
+  "titulo": "IPv6 en la misma red",
+  "version": "0.1.1",
+  "estado": "borrador",
+  "saber_antes": [
+    "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura de computadoras y sistemas operativos.",
+    "Decir qué acepta un programa que escucha en una dirección y un puerto, como en la clase 13 de Arquitectura.",
+    "Leer una dirección de IPv4 con su prefijo, como `192.168.10.20/24`, y saber que un router une dos redes. ARP y la tabla de rutas se recuerdan en la segunda lectura.",
+    "Decir a quién le llega el aviso cuando un router descarta un paquete, como en la clase 5."
+  ],
+  "entender": [
+    "Por qué una interfaz tiene varias direcciones de IPv6 a la vez, y por qué eso no es un error.",
+    "Por qué que no haya NAT no dice si un equipo está abierto o cerrado."
+  ],
+  "construir": {
+    "que": "El recorrido completo de cada pedido en dos redes chicas, con y sin IPv4: el nombre, la ida, el programa y la vuelta, con los cambios que hacen falta en orden. Una de ellas se arma con network namespaces en la máquina virtual propia o se recorre con un programa que lee redes escritas en texto.",
+    "comprobar": "Escribí la predicción antes de correr nada. Si un cambio no hizo andar el pedido, compará el síntoma con el anterior: si cambió, el arreglo sirvió y apareció la falla siguiente."
+  },
+  "objetivos": [
+    "Escribir una dirección IPv6 en su forma fija y decidir si dos textos son la misma dirección.",
+    "Predecir hasta dónde llega una link-local y una global, y cuándo hace falta la interfaz.",
+    "Explicar de dónde sale cada dirección de una interfaz y qué no se puede deducir de ella.",
+    "Encontrar, en orden, qué deja de andar si se quita IPv4 y repararlo con cambios chicos.",
+    "Distinguir si a un equipo se lo puede nombrar desde afuera de si se lo deja entrar a alguien."
+  ],
+  "requiere": [
+    "redes/05"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "ipv6-direcciones-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §§2.1 a 2.3 para leer y abreviar una dirección, §2.5.6 para la link-local, §2.7.1 para el grupo al que va la pregunta y el apéndice A para la cuenta con la MAC."
+    },
+    {
+      "ref": "ipv6-texto-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §4: la forma recomendada, paso por paso."
+    },
+    {
+      "ref": "ipv6-documentacion-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. De dónde salen las direcciones de ejemplo de la clase."
+    },
+    {
+      "ref": "ipv6-alcance-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §6: por qué la misma link-local puede ser de equipos distintos en dos cables."
+    },
+    {
+      "ref": "ipv6-zona-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §1, con ejemplos del `%` en Linux y en Windows."
+    },
+    {
+      "ref": "ipv6-vecinos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3 para los mensajes entre vecinos y el anuncio del router; el §11.1 para lo que no se puede comprobar de quien lo manda."
+    },
+    {
+      "ref": "ipv6-autoconfig-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §4, que se lee en la parte 1 de la práctica: los pasos hasta tener una dirección global."
+    },
+    {
+      "ref": "ipv6-final-estable-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3, que se lee en la parte 1 de la práctica: qué se recomienda hoy para la parte final."
+    },
+    {
+      "ref": "ipv6-final-opaca-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §5: qué entra en el hash, y por qué cambia al cambiar de red."
+    },
+    {
+      "ref": "ipv6-temporales-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§1 y 2, para qué sirven las direcciones temporales."
+    },
+    {
+      "ref": "ipv6-anuncio-dns-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §1: el anuncio también puede traer servidores de nombres."
+    },
+    {
+      "ref": "ipv6-sin-nat-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.2: qué parte de la protección que se le atribuye a NAT viene en realidad de un filtro. El §4.2, sobre recorrer una red `/64`."
+    },
+    {
+      "ref": "dns-aaaa-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§1 y 2.1: el registro AAAA, y por qué no importa por qué versión se lo consulta."
+    },
+    {
+      "ref": "ipv6-kernel",
+      "grupo": "base",
+      "para_que": "En inglés. `addr_gen_mode`, `use_tempaddr` y `accept_ra`: qué hace Linux si nadie cambia nada."
+    },
+    {
+      "ref": "kernel-red",
+      "grupo": "base",
+      "para_que": "En inglés. `devconf_inherit_init_net`: con qué ajustes de IPv6 arranca un namespace nuevo."
+    },
+    {
+      "ref": "man-nm",
+      "grupo": "base",
+      "para_que": "En inglés. `addr-gen-mode`, para saber qué hace una computadora que usa NetworkManager."
+    },
+    {
+      "ref": "man-vecinos",
+      "grupo": "base",
+      "para_que": "En inglés. Los estados de la tabla de vecinos."
+    },
+    {
+      "ref": "man-resolv",
+      "grupo": "base",
+      "para_que": "En inglés. La línea `nameserver`, uno de los lugares donde queda escrita una dirección de IPv4."
+    },
+    {
+      "ref": "man-netns",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se crea y se borra un network namespace con nombre, para el laboratorio."
+    },
+    {
+      "ref": "man-ip-link",
+      "grupo": "base",
+      "para_que": "En inglés. El tipo `veth` y `addrgenmode`, para el laboratorio."
+    },
+    {
+      "ref": "man-radvd",
+      "grupo": "base",
+      "para_que": "En inglés. La configuración del programa que manda los anuncios en el laboratorio."
+    },
+    {
+      "ref": "debian-ipv6-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano, con una parte en inglés. IPv6 en una computadora con Debian. Un aviso: cuenta que la parte final sale de la MAC, que es solo una de las tres maneras de la lectura 3."
+    },
+    {
+      "ref": "debian-ipv6-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La misma sección, con el mismo aviso."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-4",
+    "pregunta": "c4-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Ya tenemos IPv6» (10 min)",
+      "texto": "Caso ficticio. Una imprenta tiene la caja en una red y el plotter, la impresora de carteles, en otra. Un proveedor propone quitar IPv4 este fin de semana: «ya tienen IPv6, todas las computadoras muestran una dirección que empieza con `fe80:`». La dueña duda por otra cosa: leyó que con IPv6 no hay NAT y teme que las computadoras queden abiertas a internet. ¿Qué prueba esa dirección y qué no? ¿Qué podría dejar de andar el lunes aunque los equipos tengan IPv6? Que un equipo tenga una dirección propia, que nadie traduce, ¿alcanza para que lo puedan abrir desde afuera? Contestá sin buscar y explicá tu razonamiento. Anotá también qué te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una dirección, una sola forma (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Escribir y comparar (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dos direcciones en la misma interfaz (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Hasta dónde llega cada una (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "De dónde sale cada dirección (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué dice una dirección y qué no (5 min)"
+    },
+    {
+      "id": "lectura-4",
+      "tipo": "lectura",
+      "archivo": "lectura-4.md",
+      "titulo": "Sin IPv4 y sin NAT (7 min)"
+    },
+    {
+      "id": "chequeo-4",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-4.json",
+      "sin_ia": true,
+      "titulo": "Qué quedó con IPv4 (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/06-ipv6",
+      "verifica": "labs/06-ipv6/check.sh",
+      "titulo": "De dónde sale y hasta dónde llega (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate en qué cable está cada equipo y de qué habla la conclusión: de la dirección, del equipo que la usa o de quién puede entrar. Son tres cosas distintas.",
+      "titulo": "Las notas de la imprenta, ahora con IPv6 (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

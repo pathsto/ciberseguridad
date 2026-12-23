@@ -1,0 +1,55 @@
+{
+  "original": "9e62a0897c68",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a museum, Dana sets up a projector from a laptop with `ping fe80::4d2:91ff%wlan0`, and it replies. Dana sends that same text to Leo, who is in another room, connected by cable to another of the museum’s networks. Nobody replies to Leo. What should Leo ask for?",
+      "opciones": [
+        "The name of Leo’s own interface, to replace `wlan0` with it and repeat the test from that room",
+        "A global address of the projector: the link-local one doesn’t leave the network Dana is on",
+        "The projector’s MAC, to build with it the link-local address it has on Leo’s network"
+      ],
+      "explicacion": "A global one. The projector’s link-local address is good on the cable or Wi-Fi it’s connected to, and Leo is on another network. The first option corrects something that really is wrong in the text received, because `wlan0` belongs to Dana’s laptop, but it isn’t enough: even with Leo’s own interface, the question goes out to a network where the projector isn’t. The third imagines that the address depends on who asks. What decides is which network each one is on."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A library changes its router. Since then IPv4 works, and over IPv6 the computers reply to each other with their `fe80:` addresses, but none has a global address or an IPv6 default route. What do you check first?",
+      "opciones": [
+        "Whether the new router sends advertisements with a prefix through that network’s interface",
+        "Whether the library’s name server has AAAA records for the sites",
+        "Whether the computers are discarding the ICMPv6 messages between neighbors"
+      ],
+      "explicacion": "The advertisements. The prefix for the global address and the default route arrive together in a router’s advertisement, and both are missing on every computer since that machine was changed. The second option would make names fail, not each computer’s own address. The third is a good suspicion in general, but here one fact rules it out: if they reply to each other over IPv6, they’re managing to find out the physical addresses."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. `reservas.club.test` has an A record and an AAAA one. From the server’s own network, `http://192.0.2.40:7000/` opens. `http://[2001:db8:c::40]:7000/` is rejected at once, and `ping` to that address gets a reply. On the server, `ss -Hltn` shows `0.0.0.0:7000` and no other line with that port. What change is needed?",
+      "opciones": [
+        "For the network’s router to advertise the prefix `2001:db8:c::/64`, so that the reply can come back",
+        "For the AAAA record to point to the server’s address, because now it leads to another machine",
+        "For the program to listen on an IPv6 address too, such as `[::]:7000`"
+      ],
+      "explicacion": "For it to listen on IPv6. `0.0.0.0` is every IPv4 address of the server, as you saw in class 13 of Architecture, and none of the IPv6 ones. An immediate rejection means that the request arrived and the answer came back: that rules out the first option. The second has no support: the test was done with the address, without using the name, and `ss` already explains the rejection. The brackets in the web address separate the address from the port, because both use colons."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a radio station, a panel accepts requests only from `2001:db8:7:0:52c4:9e0b:7d31:a806`, the address that the “what is my IP” site showed when Vera set it up. Today it rejects Vera’s computer. The computer is on the same network and shows two global addresses: `2001:db8:7:0:1f60:b2d9:c483:57ea` and `2001:db8:7:0:e93a:448f:206c:bd15`. The second is the same as last month. What happened?",
+      "opciones": [
+        "The station’s prefix changed, and every machine’s addresses changed with it",
+        "The temporary address was authorized, and since then the computer has renewed it",
+        "The computer’s network card was changed: the final part comes from the MAC"
+      ],
+      "explicacion": "The address a machine goes out with is usually the temporary one, and it’s the one that site saw. On renewal its final part changed; the stable one is still the same and was never the authorized one. The first option is ruled out by the first four groups, which didn’t change. So is the third: a new card would change an address made with the MAC, and none of these has `ff:fe` in the middle. Authorizing the stable one doesn’t fix everything either, because the computer would keep going out with the temporary one. It’s better for the panel to identify Vera in another way, or for that computer always to go out with a chosen address."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A school has a camera that listens on IPv4 and IPv6. Its router has rules for IPv4: replies to what started inside get through and what starts outside is stopped. For IPv6 there is no rule, and what has no rule gets through. They want nobody outside to be able to open the camera. Which change achieves it?",
+      "opciones": [
+        "Writing an equivalent rule for IPv6 that stops what starts outside towards the school’s network",
+        "Having the router swap the camera’s address for another outside one, always the same",
+        "Giving the camera a random final part, so that it can’t be worked out from its MAC from outside"
+      ],
+      "explicacion": "The rule for IPv6. The IPv4 ones don’t look at those packets, so today the camera is open that way even though it’s closed over IPv4. The second option adds a translation without a filter: whoever calls the new address reaches the camera all the same. The third is a good habit for privacy and doesn’t stop anyone who knows the address. After the change you have to test from outside, with the school’s permission and on that camera, over both versions. The rule has to let through the ICMPv6 messages IPv6 needs."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A cooperative is going to remove IPv4 on Friday. The office is `2001:db8:a::/64` and the warehouse, `2001:db8:b::/64`; they’re joined by a router that forwards IPv6 and advertises both prefixes. The warehouse scale has `2001:db8:b::20` set by hand and its program listens on `0.0.0.0:7000` and on `[::]:7000`. `balanza.coop.test` has an A record and no AAAA. The name server is in the office, with `192.168.4.53` and `2001:db8:a::53`, and the router’s advertisement gives it over IPv6. Someone writes: “From the warehouse I tested the scale’s `fe80:` address and it replies, so from the office, on Friday, `balanza.coop.test` will work.” Say whether the office’s request will work and at which step it breaks, what that evidence proves and what it doesn’t, what the smallest change is and which test you’d do on Thursday, before removing IPv4. Add what would change your mind.",
+      "respuesta_modelo": "It won’t work. The office reaches the name server, because the advertisement gives it over IPv6, and it answers. It breaks there: the name has only an A record, and without IPv4 there’s no way to get to that address. What comes next would be fine: the office and the scale have a default route from the advertisements, the router forwards and the program listens on IPv6. The test with the `fe80:` address shows that the scale is on and replies over IPv6 to a neighbor on its cable. It doesn’t go through the router, it doesn’t use the name and, if it was a `ping`, it doesn’t touch port 7000. The smallest change is an AAAA record for `balanza.coop.test` with `2001:db8:b::20`. On Thursday, from an office computer, I’d look up the name by asking the server at its IPv6 address, and I’d open port 7000 forcing the use of IPv6, for example with `curl -6`; better still, I’d remove IPv4 from that computer only and make the full request. Without forcing IPv6, the request may work over IPv4 and prove nothing. It would change my mind if looking up the name already brought an AAAA, or if the same request worked on a computer without IPv4.",
+      "explicacion": "You have to go through the four places where IPv4 can stay behind: the address written down, the name server, the name’s record and the program. Here three are fine and one isn’t. The most common mistake is taking the `fe80:` address as proof that “IPv6 works” in general: it holds for one cable and one neighbor. The other is testing on Thursday with the usual request: while there’s IPv4, it may work that way and hide the fault. Changing the office’s program to use `2001:db8:b::20` also works, but it leaves an address written down somewhere else, which is just what is hard to find now. If you proposed changing the router or the scale, look for what in the case said that something was missing there."
+    }
+  }
+}

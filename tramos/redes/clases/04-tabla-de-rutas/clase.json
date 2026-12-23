@@ -1,0 +1,162 @@
+{
+  "id": "redes/04",
+  "titulo": "De una red a otra: la tabla de rutas",
+  "version": "0.2.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura de computadoras y sistemas operativos.",
+    "Decir qué acepta un programa que escucha en una dirección y un puerto, como en la clase 13 de Arquitectura.",
+    "Leer un script de Bash y una función corta de Python antes de correrlos. Lo que hace falta de prefijos y de tramas se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Por qué la ruta que usa un paquete no se decide en un solo lugar, y qué puede salir mal en cada equipo del camino.",
+    "Por qué un `ping` sin respuesta no dice si se perdió el pedido o la respuesta, y qué observación los separa."
+  ],
+  "construir": {
+    "que": "La predicción completa, equipo por equipo, de la ida y la vuelta en cinco redes chicas, con la reparación más chica de cada falla. Una de ellas se arma con network namespaces en la máquina virtual propia o se recorre con un programa que lee tablas.",
+    "comprobar": "Escribí cada recorrido antes de comprobarlo. Si para explicar un silencio miraste solo la ida, o elegiste la primera fila que servía, hay un error: hacé la vuelta con el destino cambiado y buscá si otra fila más larga también incluye esa dirección."
+  },
+  "objetivos": [
+    "Elegir, entre varias filas que incluyen a un destino, la que usa un equipo, y explicar por qué.",
+    "Predecir la ida y la vuelta de un paquete equipo por equipo, y señalar dónde se corta.",
+    "Distinguir con una observación en el destino si falta la ida o la vuelta.",
+    "Reparar una ruta con el cambio más chico y comprobar cada viaje por separado."
+  ],
+  "requiere": [
+    "redes/03"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "sa-ip",
+      "grupo": "base",
+      "para_que": "En inglés. §3.3.4 para el envío salto a salto y §3.3.5 para los prefijos y la regla del más largo, que se busca en la parte 1 de la práctica."
+    },
+    {
+      "ref": "cidr-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §5.1, donde la regla del prefijo más largo y la ruta `0.0.0.0/0` están escritas como práctica recomendada."
+    },
+    {
+      "ref": "man-rutas",
+      "grupo": "base",
+      "para_que": "En inglés. `ip route get`, la métrica y qué error recibe un programa cuando no hay ruta."
+    },
+    {
+      "ref": "kernel-tcp",
+      "grupo": "base",
+      "para_que": "En inglés. `ip_forward` para IPv4, `conf/all/forwarding` para IPv6 y `rp_filter`: los ajustes que deciden si un equipo reenvía o descarta."
+    },
+    {
+      "ref": "icmp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. «Destination Unreachable Message»: qué puede avisar un router sin ruta, y a quién."
+    },
+    {
+      "ref": "man-netns",
+      "grupo": "base",
+      "para_que": "En inglés. Qué separa un network namespace y cómo se crea y se borra uno con nombre, para el laboratorio."
+    },
+    {
+      "ref": "man-veth",
+      "grupo": "base",
+      "para_que": "En inglés. El cable virtual con el que el laboratorio une dos namespaces."
+    },
+    {
+      "ref": "debian-red-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano. El capítulo 5 de la Referencia de Debian, para ver con qué comando se mira cada parte de la red sin cambiarla."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«El plotter está apagado» (10 min)",
+      "texto": "Caso ficticio. Una imprenta tiene la caja en una red y el plotter, la impresora de carteles, en otra. Dos routers unen las redes. Desde ayer la caja no puede mandarle trabajos. Alguien corre `ping` desde la caja, no recibe ninguna respuesta y concluye: «el plotter está apagado». El plotter está a diez cuadras. ¿Qué prueba ese silencio y qué no? ¿Qué otras cosas pudieron pasar para que desde la caja se vea igual? Antes de mandar a alguien, ¿qué mirarías, en qué equipo y por qué? Contestá sin buscar y explicá tu razonamiento. Anotá también qué observación te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una tabla y una regla (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué fila se usa (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cada equipo decide un solo tramo (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Un salto por vez (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "La vuelta se decide aparte (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué dice un silencio (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/04-tabla-de-rutas",
+      "verifica": "labs/04-tabla-de-rutas/check.sh",
+      "titulo": "Predecir la ida y la vuelta (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué equipo decide y qué destino está buscando en ese momento. Después fijate si la conclusión habla de esa decisión o de otra que nadie comprobó.",
+      "titulo": "Las notas de la imprenta (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (27 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

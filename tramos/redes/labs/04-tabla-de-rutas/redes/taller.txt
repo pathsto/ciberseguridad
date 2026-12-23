@@ -1,0 +1,11 @@
+# La misma red que arma laboratorio.sh, para trabajar sin máquina virtual.
+equipo caja
+  interfaz 192.168.10.20/24
+  ruta 0.0.0.0/0 via 192.168.10.1
+
+router r1
+  interfaz 192.168.10.1/24
+  interfaz 192.168.20.1/24
+
+equipo plotter
+  interfaz 192.168.20.30/24

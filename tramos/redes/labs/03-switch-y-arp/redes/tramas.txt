@@ -1,0 +1,21 @@
+# Caso ficticio: el estudio de fotografía, parte 2. Solo tramas, sin ARP.
+# Los puertos 3 y 5 llevan a un switch chico cada uno, siempre encendido.
+puertos 5
+vence switch 120
+equipo edicion puerto 1
+equipo impresora puerto 2
+equipo notebook puerto 3
+router router puerto 4
+
+trama edicion impresora
+trama impresora edicion
+trama edicion impresora
+trama notebook todos
+trama router notebook
+mover notebook 5
+trama edicion notebook
+trama notebook router
+trama edicion notebook
+esperar 200
+trama router impresora
+trama impresora router

@@ -1,0 +1,32 @@
+{
+  "original": "96991adfb1ec",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Between two offices, short messages always arrive. Large files start to be sent and stand still, without any error message. What can you support with that?",
+      "opciones": [
+        "That the path is fine: if short things arrive, long ones go the same way, and the fault is the program’s",
+        "That no machine on the path discards anything: if one did, an error message would have appeared",
+        "That the path works for short things; large ones may be lost at a machine whose notice didn’t arrive"
+      ],
+      "explicacion": "That it works for short things, and nothing else. A link in the middle may allow smaller packets than the ones being sent. The machine that discards them should send a notice, but that notice may not go out or may be lost. The first option is the most common reasoning: the same path treats two sizes differently. The second trusts that every fault gives notice. It isn’t proven that this is it: the program can also fail. You tell them apart by sending packets of a known size, without the program."
+    },
+    "c3-2": {
+      "enunciado": "A four-hop trace shows an address at 1, `* * *` at 2, an address at 3 and the destination at 4. What can be said about the machine at hop 2?",
+      "opciones": [
+        "That no notice from it came back; the probes that went further on did get through",
+        "That it’s down, and the probes for hops 3 and 4 had to go around it some other way",
+        "That it loses every packet it receives, and so it should be taken out of the path"
+      ],
+      "explicacion": "That its notices are missing. The probes with TTL 3 and 4 went further, so there was a path. The one at hop 2 may not send notices, or a filter may discard them. The second option is possible in theory, because two probes can take different paths, but nothing in the trace shows it: it states two things that weren’t seen. The third clashes with hops 3 and 4. The asterisk talks about an answer that wasn’t received, not about a machine."
+    },
+    "c3-3": {
+      "enunciado": "Go back to the case at the end. Over IPv4 and with DF, the `ping` with 1372 bytes of data gets a reply and with 1373 it doesn’t, without any notice. Someone proposes a change in the filters on the path. Which one attacks the cause of the silence?",
+      "opciones": [
+        "Letting through `ping` requests and replies, because they are what the path is measured with",
+        "Letting out and through the “doesn’t fit” notices, type 3 and code 4, towards whoever sent it",
+        "Letting through the TTL notices, type 11, to see at which hop it’s lost"
+      ],
+      "explicacion": "The “doesn’t fit” notices. 1372 + 28 = 1400: on some link the MTU is 1400, and the router before it should send a notice with that number. That is the missing notice. The first option changes nothing: `ping` already gets through, and gets a reply with 1372. The third helps you see the hops with `traceroute`, but a packet that is too large isn’t discarded because of the TTL. If that notice is allowed, the 1373 one **still doesn’t arrive**: what changes is that now whoever sends it knows what size to shrink to."
+    }
+  }
+}

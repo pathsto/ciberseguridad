@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un museo, Dana configura un proyector desde su notebook con `ping fe80::4d2:91ff%wlan0`, y contesta. Le manda ese mismo texto a Leo, que está en otra sala, conectado por cable a otra red del museo. A Leo no le contesta nadie. ¿Qué le conviene pedir a Leo?",
+      "tipo": "opcion",
+      "opciones": [
+        "El nombre de su propia interfaz, para cambiar `wlan0` por ese y repetir la prueba desde su sala",
+        "Una dirección global del proyector: la link-local no sale de la red en la que está Dana",
+        "La MAC del proyector, para armar con ella la link-local que le corresponde en la red de Leo"
+      ],
+      "correcta": 1,
+      "explicacion": "Una global. La link-local del proyector vale en el cable o Wi-Fi donde está enchufado, y Leo está en otra red. La primera opción corrige algo que de verdad está mal en el texto que recibió, porque `wlan0` es de la notebook de Dana, pero no alcanza: aunque ponga su interfaz, la pregunta sale a una red donde el proyector no está. La tercera imagina que la dirección depende de quién pregunta. El dato que decide es en qué red está cada uno."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una biblioteca cambia su router. Desde entonces IPv4 anda, y por IPv6 las computadoras se contestan entre ellas con sus `fe80:`, pero ninguna tiene una global ni ruta por defecto de IPv6. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si el router nuevo manda anuncios con un prefijo por la interfaz de esa red",
+        "Si el servidor de nombres de la biblioteca tiene registros AAAA para los sitios",
+        "Si las computadoras están descartando los mensajes ICMPv6 entre vecinas"
+      ],
+      "correcta": 0,
+      "explicacion": "Los anuncios. El prefijo de la global y la ruta por defecto llegan juntos en un anuncio del router, y faltan los dos en todas las computadoras desde que se cambió ese equipo. La segunda opción haría fallar nombres, no la dirección propia de cada computadora. La tercera es una buena sospecha en general, pero acá la descarta un dato: si se contestan entre ellas por IPv6, están pudiendo averiguar las direcciones físicas."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. `reservas.club.test` tiene un registro A y uno AAAA. Desde la misma red del servidor, `http://192.0.2.40:7000/` abre. `http://[2001:db8:c::40]:7000/` se rechaza enseguida, y el `ping` a esa dirección contesta. En el servidor, `ss -Hltn` muestra `0.0.0.0:7000` y ninguna otra línea con ese puerto. ¿Qué cambio hace falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el router de la red anuncie el prefijo `2001:db8:c::/64`, para que la respuesta pueda volver",
+        "Que el registro AAAA apunte a la dirección del servidor, porque ahora lleva a otro equipo",
+        "Que el programa escuche también en una dirección de IPv6, como `[::]:7000`"
+      ],
+      "correcta": 2,
+      "explicacion": "Que escuche en IPv6. `0.0.0.0` son todas las direcciones de IPv4 del servidor, como viste en la clase 13 de Arquitectura, y ninguna de IPv6. Un rechazo inmediato quiere decir que el pedido llegó y que la respuesta volvió: eso descarta la primera opción. La segunda no tiene apoyo: la prueba se hizo con la dirección, sin usar el nombre, y `ss` ya explica el rechazo. Los corchetes en la dirección web separan la dirección del puerto, porque los dos usan dos puntos."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una radio, un panel acepta pedidos solo desde `2001:db8:7:0:52c4:9e0b:7d31:a806`, la dirección que mostraba el sitio «cuál es mi IP» cuando Vera lo configuró. Hoy la rechaza. Su computadora está en la misma red y muestra dos globales: `2001:db8:7:0:1f60:b2d9:c483:57ea` y `2001:db8:7:0:e93a:448f:206c:bd15`. La segunda es la misma que el mes pasado. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "La radio cambió de prefijo, y las direcciones de todos los equipos cambiaron con él",
+        "Se autorizó la dirección temporal, y desde entonces la computadora la renovó",
+        "A la computadora le cambiaron la placa de red: de la MAC sale la parte final"
+      ],
+      "correcta": 1,
+      "explicacion": "La dirección con la que se sale suele ser la temporal, y es la que vio aquel sitio. Al renovarse cambió su parte final; la estable sigue igual y nunca fue la autorizada. La primera opción la descartan los cuatro primeros grupos, que no cambiaron. La tercera también: con una placa nueva cambiaría una dirección hecha con la MAC, y ninguna de estas tiene `ff:fe` en el medio. Autorizar la estable tampoco arregla todo, porque la computadora seguiría saliendo con la temporal. Conviene que el panel identifique a Vera de otra manera, o que esa computadora salga siempre con una dirección elegida."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una escuela tiene una cámara que escucha en IPv4 y en IPv6. En su router hay reglas para IPv4: pasan las respuestas a lo que empezó adentro y se frena lo que empieza afuera. Para IPv6 no hay ninguna regla, y lo que no tiene regla pasa. Se quiere que nadie de afuera abra la cámara. ¿Qué cambio lo logra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir para IPv6 una regla equivalente, que frene lo que empieza afuera hacia la red de la escuela",
+        "Hacer que el router cambie la dirección de la cámara por otra de afuera, siempre la misma",
+        "Ponerle a la cámara una parte final al azar, para que desde afuera no se pueda deducir de su MAC"
+      ],
+      "correcta": 0,
+      "explicacion": "La regla para IPv6. Las de IPv4 no miran esos paquetes, así que hoy la cámara está abierta por ese lado aunque por IPv4 esté cerrada. La segunda opción agrega una traducción sin filtro: quien llame a la dirección nueva llega igual a la cámara. La tercera es una buena costumbre por privacidad y no frena a nadie que conozca la dirección. Después del cambio hay que probar desde afuera, con permiso de la escuela y sobre esa cámara, por las dos versiones. La regla tiene que dejar pasar los mensajes ICMPv6 que IPv6 necesita."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una cooperativa va a quitar IPv4 el viernes. La oficina es `2001:db8:a::/64` y el depósito, `2001:db8:b::/64`; las une un router que reenvía IPv6 y anuncia los dos prefijos. La balanza del depósito tiene `2001:db8:b::20` puesta a mano y su programa escucha en `0.0.0.0:7000` y en `[::]:7000`. `balanza.coop.test` tiene un registro A y ningún AAAA. El servidor de nombres está en la oficina, con `192.168.4.53` y `2001:db8:a::53`, y el anuncio del router lo da por IPv6. Alguien escribe: «Desde el depósito probé la `fe80:` de la balanza y contesta, así que desde la oficina, el viernes, `balanza.coop.test` va a andar». Decí si el pedido de la oficina va a andar y en qué paso se corta, qué prueba esa evidencia y qué no, cuál es el cambio más chico y qué prueba harías el jueves, antes de quitar IPv4. Agregá qué te haría cambiar de idea.",
+      "respuesta_modelo": "No va a andar. La oficina llega al servidor de nombres, porque el anuncio lo da por IPv6, y le contesta. Se corta ahí: el nombre tiene solo un registro A, y sin IPv4 no hay cómo ir a esa dirección. Lo que sigue estaría bien: la oficina y la balanza tienen ruta por defecto por los anuncios, el router reenvía y el programa escucha en IPv6. La prueba con la `fe80:` muestra que la balanza está encendida y contesta por IPv6 a un vecino de su cable. No pasa por el router, no usa el nombre y, si fue un `ping`, no toca el puerto 7000. El cambio más chico es un registro AAAA de `balanza.coop.test` con `2001:db8:b::20`. El jueves, desde una computadora de la oficina, consultaría el nombre preguntándole al servidor por su dirección de IPv6, y abriría el puerto 7000 obligando a usar IPv6, por ejemplo con `curl -6`; mejor todavía, le quitaría IPv4 solo a esa computadora y haría el pedido completo. Sin obligar a usar IPv6, el pedido puede andar por IPv4 y no probar nada. Me haría cambiar de idea que la consulta del nombre ya trajera un AAAA, o que el mismo pedido anduviera en una computadora sin IPv4.",
+      "explicacion": "Hay que recorrer los cuatro lugares donde puede quedar IPv4: la dirección escrita, el servidor de nombres, el registro del nombre y el programa. Acá tres están bien y uno no. El error más común es tomar la `fe80:` como prueba de que «IPv6 anda» en general: vale para un cable y para un vecino. El otro es probar el jueves con el pedido de siempre: mientras haya IPv4, puede andar por ahí y esconder la falla. Vale también cambiar el programa de la oficina para que use `2001:db8:b::20`, pero deja una dirección escrita en otro lado, que es justo lo que ahora cuesta encontrar. Si propusiste cambiar el router o la balanza, buscá qué dato del enunciado decía que ahí faltaba algo."
+    }
+  ]
+}

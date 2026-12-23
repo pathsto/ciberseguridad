@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Desde `ventas`, el `ping` a `balanza`, que está en otra red, no tiene respuesta. Una captura en la interfaz de `balanza` muestra que los pedidos entran y que las respuestas salen. ¿Dónde seguís buscando?",
+      "tipo": "opcion",
+      "opciones": [
+        "En las tablas que usan `ventas` y los routers para llegar a `balanza`: por ahí pasó el pedido",
+        "En `balanza`: hay que ver si está encendida y si acepta contestar esos pedidos",
+        "En la fila que usó `balanza` para contestar, y en los routers que siguen desde ahí"
+      ],
+      "correcta": 2,
+      "explicacion": "En la vuelta. El pedido entró, así que la ida funcionó y la primera opción revisa algo que ya anduvo. La respuesta salió, así que `balanza` está encendida y contesta: la segunda también queda descartada. Falta el viaje de la respuesta, que es un paquete nuevo con otro destino: qué vecino eligió `balanza` y qué hacen los routers después. Es la idea de la clase 4 de este tramo: cada viaje se decide aparte. Hoy importa por otra razón: el aviso de una respuesta perdida va a `balanza`, no a `ventas`."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "En una trama de Ethernet, la cabecera IPv4 dice IHL 5 y longitud total 1400. ¿Cuántos bytes quedan después de la cabecera IP?",
+      "tipo": "opcion",
+      "opciones": [
+        "1380: el IHL cuenta grupos de 4 bytes, así que la cabecera mide 20, y la longitud total la incluye",
+        "1395: la cabecera mide 5, que es lo que dice el IHL, y la longitud total la incluye",
+        "1366: a la longitud total se le restan los 20 de IP y también los 14 de Ethernet"
+      ],
+      "correcta": 0,
+      "explicacion": "1380. El IHL dice 5, pero en grupos de 4 bytes: 5 × 4 = 20. La longitud total cuenta desde la cabecera IP hasta el último dato, así que 1400 − 20 = 1380. La segunda opción toma el 5 como bytes. La tercera resta la cabecera de Ethernet, que está afuera de esa cuenta: el campo es de IP y no sabe en qué trama viaja. Es la cuenta de la clase 1 de este tramo, y hoy la vas a usar para saber qué paquete entra en un enlace."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa de una biblioteca pública pide abrir `turnos.txt`. En `strace` se lee `openat(AT_FDCWD, \"turnos.txt\", O_RDONLY) = -1 ENOENT`. ¿Quién decidió que ese pedido fallara?",
+      "tipo": "opcion",
+      "opciones": [
+        "El programa, que buscó el nombre en la carpeta antes de pedirle nada al sistema",
+        "El kernel de esa máquina, que atendió la llamada y le devolvió un número de error",
+        "La biblioteca de C, que lee la carpeta por su cuenta y llama al kernel si lo encuentra"
+      ],
+      "correcta": 1,
+      "explicacion": "El kernel. `strace` muestra llamadas al sistema: el programa pidió abrir el archivo y el kernel contestó con un error, como en la clase 7 de Arquitectura. La primera y la tercera ponen la búsqueda en modo usuario, pero si fuera así no se vería esa llamada fallando. Hoy conviene tenerlo a mano: cuando un envío falla, a veces el error también es del kernel propio, y ningún equipo de la red dijo nada."
+    }
+  ]
+}

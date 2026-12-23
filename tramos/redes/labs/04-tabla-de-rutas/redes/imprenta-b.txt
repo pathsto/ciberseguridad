@@ -1,0 +1,17 @@
+# Caso ficticio: la imprenta, variante B de la parte 3.
+equipo caja
+  interfaz 192.168.10.20/24
+  ruta 0.0.0.0/0 via 192.168.10.1
+
+router r1
+  interfaz 192.168.10.1/24
+  interfaz 10.0.0.1/30
+
+router r2
+  interfaz 10.0.0.2/30
+  interfaz 192.168.20.1/24
+  ruta 192.168.10.0/24 via 10.0.0.1
+
+equipo plotter
+  interfaz 192.168.20.30/24
+  ruta 0.0.0.0/0 via 192.168.20.1

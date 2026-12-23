@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Alguien corre `curl http://127.0.0.1:8080/lista.txt > lista.txt`. No hubo conexión: el error aparece en la pantalla, y `lista.txt` queda vacío. ¿Por qué el error no está en el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque `>` guarda la salida normal, y `curl` escribe sus errores en la salida de errores",
+        "Porque `>` guarda solo lo que sale bien: si el comando falla, Bash borra lo que escribió",
+        "Porque `curl` avisa el error cuando termina, y para entonces el archivo ya está cerrado"
+      ],
+      "correcta": 0,
+      "explicacion": "Porque son dos salidas distintas. `>` redirige solo la salida normal, y ahí `curl` escribe el contenido de la página. Los errores los manda a la salida de errores, que sigue llegando a la pantalla. El archivo queda vacío porque Bash lo crea antes de que `curl` empiece, y después no llegó ningún contenido. Bash no borra nada cuando un comando falla, y el archivo sigue abierto hasta que el comando termina. Hoy importa si guardás lo que dio un pedido: un archivo vacío no es una respuesta vacía, y para conservar también el error hay que redirigirlo aparte, con `2>`."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un script corre `curl http://127.0.0.1:8080/lista.txt`, después `echo \"listo\"` y después `echo $?`. `curl` no se pudo conectar. ¿Qué número muestra la última línea?",
+      "tipo": "opcion",
+      "opciones": [
+        "El código con el que falló `curl`, porque `$?` guarda el último error del script",
+        "Un 0: `$?` tiene el código del comando anterior, que es el `echo \"listo\"`",
+        "Ninguno: cuando un comando falla, `$?` queda vacío hasta que otro sale bien"
+      ],
+      "correcta": 1,
+      "explicacion": "Un 0. `$?` guarda el código del último comando que terminó, haya fallado o no, y ese fue el `echo`. Para conservar el de `curl` hay que leerlo enseguida, por ejemplo con `resultado=$?`. La primera opción supone que Bash recuerda errores viejos, y no lo hace. Todo comando que termina deja un código, así que nunca queda vacío. Hoy vas a leer el código de `curl` inmediatamente después de cada pedido, porque cada número cuenta una falla distinta."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En Linux, un programa con un socket UDP conectado le pregunta la temperatura a dos sensores, cada uno en su equipo. Con el primero ve «rechazado» enseguida. Con el segundo, un timeout a los dos segundos. ¿Qué sabe de cada uno?",
+      "tipo": "opcion",
+      "opciones": [
+        "De los dos, que su programa está cerrado: ninguno contestó la pregunta",
+        "Del primero, que su equipo está apagado; del segundo, que recibió la pregunta y tarda",
+        "Del primero, que volvió un aviso de rechazo; del segundo, que en ese plazo no llegó nada"
+      ],
+      "correcta": 2,
+      "explicacion": "Volvió un aviso, o no llegó nada. Como en la clase 7 de este tramo, un rechazo es algo que alguien mandó: lo más común es el sistema de ese equipo, porque nadie usa el puerto, aunque también puede mandarlo un filtro. Un timeout no dice la causa: pudo perderse la pregunta o la respuesta, o el programa puede estar trabado. La primera opción trata igual a dos resultados distintos. La segunda es al revés: un equipo apagado no manda avisos, y del silencio no se sabe si la pregunta llegó. Hoy vas a separar lo mismo con conexiones TCP, donde `curl` le da un número a cada caso."
+    }
+  ]
+}

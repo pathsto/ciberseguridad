@@ -1,0 +1,32 @@
+{
+  "original": "79baca9f22f7",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "The till (`192.168.10.20`) sends a packet to the plotter (`192.168.20.30`) through `r1` (`192.168.10.1`). You look at the frame that leaves the till. Who are the frame and the packet inside it addressed to?",
+      "opciones": [
+        "The frame and the packet go to `r1`: it opens them and writes the plotter’s address again",
+        "The frame goes to `r1` and the packet goes to the plotter: it changes carrier, not destination",
+        "The frame and the packet go to the plotter: `r1` sees them go by and lets them carry on to the workshop"
+      ],
+      "explicacion": "The frame goes to `r1` and the packet, to the plotter. The frame is only good within one network: it carries the physical address of the neighbor that has to receive it. The packet carries the IP address of the final destination, and that’s what each router looks up in its table. If it said `r1`, as in the first option, `r1` would think it was for itself and no one would know it was going to the plotter. The third assumes that a frame crosses from one network to another: it doesn’t, `r1` builds a new one on the other side."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A machine joins two networks, with one interface in each. The tables of the three machines are complete for the way there and for the way back. From network A, the `ping` to that machine’s interface gets a reply; the `ping` to a machine in network B doesn’t. A capture shows that the requests enter the machine in the middle and don’t go out through the other interface. There are no filters. What do you check first?",
+      "opciones": [
+        "The default route of the machine in network A: if the requests don’t get out to the other network, it’s missing",
+        "The table of the machine in network B: if it can’t reply, the `ping` from network A stays silent",
+        "The `net.ipv4.ip_forward` setting of the machine in the middle: it may have the row and not forward others’ packets"
+      ],
+      "explicacion": "Forwarding. The requests enter the machine in the middle, so network A did its part. They don’t go out through the other interface, so network B hasn’t been involved yet. That leaves the one in the middle, and its table is complete: what’s missing is permission to pass on packets that aren’t for it. That it answers the `ping` to its own address doesn’t refute this, because it forwards nothing there. The second option would be a good one if the requests were going out towards B: it explains a silence, but not the one this capture shows."
+    },
+    "c2-3": {
+      "enunciado": "On the till, `ip route get 192.168.20.150` shows that the packet would go out via `192.168.10.1`, as you had predicted. What has been proven?",
+      "opciones": [
+        "That the till would hand the packet to `r1`; it says nothing about what `r1` would do with it",
+        "That there is a path to `192.168.20.150`, though it remains to test whether the reply comes back",
+        "That `r1` is on and answered the query, though the rest of the path remains to be tested"
+      ],
+      "explicacion": "Only the till’s decision. The command looks up the machine’s own table: it doesn’t send any packet and doesn’t ask anyone. In the case of the old link, this same result appears even though `r1` then sends the packet to an unplugged router. The second option is the most tempting, because “get” sounds like having arrived. The third assumes a query to `r1` that doesn’t exist: with `r1` off, the answer would be the same. To know what `r1` does you have to ask `r1`."
+    }
+  }
+}

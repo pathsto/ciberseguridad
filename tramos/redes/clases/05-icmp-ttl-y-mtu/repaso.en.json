@@ -1,0 +1,32 @@
+{
+  "original": "37e42bd51e81",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. From `ventas` (sales), the `ping` to `balanza` (a scale), which is in another network, gets no reply. A capture at `balanza`’s interface shows that the requests come in and that the replies go out. Where do you go on looking?",
+      "opciones": [
+        "In the tables `ventas` and the routers use to reach `balanza`: that’s the way the request went",
+        "At `balanza`: you have to see whether it’s on and whether it agrees to answer those requests",
+        "In the row `balanza` used to reply, and in the routers that follow from there"
+      ],
+      "explicacion": "On the way back. The request came in, so the way there worked and the first option checks something that already did. The reply went out, so `balanza` is on and replies: the second is ruled out too. What is left is the reply’s trip, which is a new packet with another destination: which neighbor `balanza` chose and what the routers do afterwards. It’s the idea of class 4 of this stage: each trip is decided separately. Today it matters for another reason: the notice about a lost reply goes to `balanza`, not to `ventas`."
+    },
+    "rep-2": {
+      "enunciado": "In an Ethernet frame, the IPv4 header says IHL 5 and total length 1400. How many bytes are left after the IP header?",
+      "opciones": [
+        "1380: the IHL counts groups of 4 bytes, so the header is 20 long, and the total length includes it",
+        "1395: the header is 5 long, which is what the IHL says, and the total length includes it",
+        "1366: from the total length you subtract the 20 of IP and also the 14 of Ethernet"
+      ],
+      "explicacion": "1380. The IHL says 5, but in groups of 4 bytes: 5 × 4 = 20. The total length counts from the IP header to the last data byte, so 1400 − 20 = 1380. The second option takes the 5 as bytes. The third subtracts the Ethernet header, which is outside that count: the field belongs to IP and doesn’t know which frame it travels in. It’s the sum from class 1 of this stage, and today you’re going to use it to know which packet fits in a link."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program at a public library asks to open `turnos.txt`. In `strace` you read `openat(AT_FDCWD, \"turnos.txt\", O_RDONLY) = -1 ENOENT`. Who decided that the request would fail?",
+      "opciones": [
+        "The program, which looked for the name in the folder before asking the system for anything",
+        "That machine’s kernel, which handled the call and returned an error number",
+        "The C library, which reads the folder on its own and calls the kernel if it finds it"
+      ],
+      "explicacion": "The kernel. `strace` shows system calls: the program asked to open the file and the kernel answered with an error, as in class 7 of Architecture. The first and the third put the search in user mode, but if that were so you wouldn’t see that call failing. It’s worth keeping in mind today: when sending fails, sometimes the error also comes from your own kernel, and no machine on the network said anything."
+    }
+  }
+}

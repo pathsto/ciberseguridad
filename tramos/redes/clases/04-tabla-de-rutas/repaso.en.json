@@ -1,0 +1,32 @@
+{
+  "original": "9d09e7d538a2",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a virtual machine with Linux, someone creates a new network namespace and runs `curl http://127.0.0.1:8080/` inside it. On the machine, outside the namespace, there is a server that answers on `127.0.0.1:8080`. What happens to that request?",
+      "opciones": [
+        "The server answers: `127.0.0.1` always names the whole machine, and there is a single kernel for everyone",
+        "It doesn’t reach the server: the namespace has its own network, and its `127.0.0.1` isn’t the one outside",
+        "The server answers if it’s run with `sudo`: a namespace limits permissions, and root has them all"
+      ],
+      "explicacion": "It doesn’t reach it. As in class 10 of Architecture, a network namespace is a separate copy of the network: it has its own interfaces, ports and routes. Its `127.0.0.1` is a different one, and there is no server there. The first option starts from something true, the shared kernel, but the network is exactly what the namespace separates. The third confuses permissions with view: root inside the namespace sees the same empty network. Today that’s used to simulate several machines on a single one: each with its own routing table."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a bakery, `mostrador` has the address `192.168.3.20` and its router is `192.168.3.1`. The order server, `192.168.8.5`, is on another network, behind that router. A capture shows `mostrador` asking over ARP who has `192.168.8.5`, and nobody answers. What do you check first?",
+      "opciones": [
+        "The server: if it doesn’t answer the question, it’s off or has another address",
+        "The router: it should have passed the question on to the server’s network",
+        "`mostrador`’s prefix: it looks for the server as if it were on its own network"
+      ],
+      "explicacion": "`mostrador`’s prefix. As in class 3 of this stage, a machine asks for the destination’s IP only if it believes it’s on its own network; if not, it asks for its router’s. With `/16` instead of `/24`, `192.168.8.5` looks to it like part of its network. The first option takes the silence as proof, but the server never heard the question. The second asks the router for something it doesn’t do: an ARP broadcast doesn’t cross to another network. Today you’re going to see where that decision is written down: in the routing table, the row for the connected network comes from the address with its prefix."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A web server listens on `127.0.0.1:8080` and answers fine when asked from the same machine. From another computer on the same network, the request to the machine’s address, port 8080, is refused at once. There is no filter. What explains the refusal?",
+      "opciones": [
+        "The program accepts only connections addressed to `127.0.0.1`, and the request came to another address",
+        "The other computer doesn’t know how to reach the machine, so the request got lost on the way",
+        "Port 8080 is reserved for local use, and from outside you have to ask through port 80"
+      ],
+      "explicacion": "The program listens only on `127.0.0.1`. As in class 13 of Architecture, a port goes together with an address: to accept requests from other computers it would have to listen on the network address or on all of them. The second option doesn’t fit the fact given in the question: if the request had been lost, there wouldn’t be an immediate refusal, there would be a wait. The third makes up a rule: 8080 is a number like any other. Today you’re going to separate exactly that: when the packet didn’t arrive, and when it did and the answer is something else."
+    }
+  }
+}

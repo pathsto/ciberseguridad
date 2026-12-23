@@ -41,6 +41,14 @@ done
 n=${3:-$(jq '.semillas_ci' "$json")}
 semillas=()
 for (( i = 1; i < n; i++ )); do semillas+=("ci-$i"); done
+# Las que alguna vez hicieron fallar un control se prueban siempre, sin repetir
+# ninguna y aunque a la última línea le falte el salto.
+regresion=$desafio/pruebas/semillas-de-regresion.txt
+if [[ -f $regresion ]]; then
+    while read -r s || [[ -n $s ]]; do
+        [[ -z $s || $s == '#'* || " ${semillas[*]-} " == *" $s "* ]] || semillas+=("$s")
+    done < "$regresion"
+fi
 # Una semilla que cambia en cada corrida, para encontrar casos que las fijas no cubren.
 semillas+=("corrida-${GITHUB_RUN_ID:-$(od -An -N4 -tx4 /dev/urandom | tr -d ' \n')}")
 
