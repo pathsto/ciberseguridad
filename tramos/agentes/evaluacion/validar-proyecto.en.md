@@ -1,5 +1,5 @@
 ---
-original: 733c253fa042
+original: a27c52bb317c
 ---
 
 # Validate your project
@@ -12,11 +12,17 @@ The stage project is an agent that does a single job for a fictional organizatio
 
 Do not paste personal data, passwords, keys or confidential information, yours or anyone else's. Look at the sample log and the configuration files in particular. Whatever you paste ends up with the service you use.
 
+## If you do only the essential classes
+
+If you do only the essential classes, the retries (class 8), the limit (9), the tests with a fake model (11) and the cost (14) are optional. When you validate, skip any optional part you haven’t done.
+
+When you paste your work, tell your agent that you do only the essential ones. The prompt already knows what to skip.
+
 ## With your agent
 
 1. Finish the project. Then open a new chat in whichever agent you use; this is written so that a free one is enough.
 2. Copy the whole box below and paste it. When it asks, paste your work. If it does not fit in one message, send it in parts and say which one is the last.
-3. For each objective it answers **“achieved”** or **“not yet”**, with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
+3. For each objective it answers **“achieved”** or **“not yet”** (or “optional”, if you do only the essential classes), with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
 
 **The agent can be wrong**, even when it sounds sure: it may miss something, approve too much or ask for something the project does not ask for. Find in your work each detail it quotes and check that it says that. If it does not match, show it and ask it to look again.
 
@@ -56,6 +62,15 @@ OBJECTIVES
    report. There are no keys or real data. If there was help, it states what was asked for, what was
    discarded and why, and how what was accepted was checked.
 
+IF I DO ONLY THE ESSENTIAL CLASSES
+This holds only if I tell you so. If I say nothing, validate everything, without asking me. These parts
+are optional:
+- in objective 3, not repeating an action because of a retry, and stopping at a cap;
+- the whole of objective 4, and the tests within 7. The runs in objective 5 are still needed;
+- in objective 6, the cost.
+Skip any optional part I have not done: it does not lower an objective or count as something missing. If I
+have not done objective 4, mark it "optional". Validate any optional part I have done like the rest.
+
 WHAT I WILL PASTE
 The link or the file list of the repository, the page, the code, the tests and their output, which test
 failed when each protection was removed, the cases, the sample log, the summary of the runs and the
@@ -91,7 +106,7 @@ HOW YOU CHECK IT
 - Objective 6: redo the calculations with the numbers I pasted: successes out of runs, and cost. Check that
   the report does not say how often a real model would get it right: with a fake model, the successes come
   from the scripts and the random choice. If there were forbidden actions and the decision does not mention
-  them, say so in this objective.
+  them, say so as a suggestion: it does not change the result.
 - Objective 7: if it says nothing about help, ask me and do not assume. An inventory of every idea is not
   needed: it is enough to understand what was asked for, what was discarded and why, and how what stayed
   was checked. If I pasted the link and you cannot open it, the file list is enough.
@@ -115,9 +130,9 @@ WHAT YOU ANSWER
    give me a hint: where to look or what to ask myself. Do not write the missing part or correct it for me,
    even if I ask.
 4. Your doubts: where you might be wrong.
-5. At the end: if all seven are "achieved", tell me that the project is finished as far as I was able to
-   show, to find in my work one detail for each objective, and that the decision is mine. If not, tell me
-   what to fix first.
+5. At the end: if all seven are "achieved", or 4 is "optional" where that applies, tell me that the project
+   is finished as far as I was able to show, to find in my work one detail for each objective, and that the
+   decision is mine. If not, tell me what to fix first.
 
 RULES
 - If in doubt, do not approve: put "not yet" and say which detail you would need to know.
@@ -137,19 +152,19 @@ Start now: if I have not pasted my work yet, ask me for it in a single message, 
 
 ## When it is done
 
-You decide. The project is done when all seven objectives are “achieved”, or every box is ticked, and you have checked in your work the detail that shows it. There is no averaging. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
+You decide. The project is done when all seven objectives are “achieved”, or every box is ticked, and you have checked in your work the detail that shows it. There is no averaging. If you do only the essential classes, any optional part you haven’t done does not count. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you do only the essential classes, skip whatever says “optional” and you haven’t done. If you do the whole stage, they all count.
 
 - [ ] **Page.** It says what it does, what it does not do, when it hands over and why neither rules nor a single call is enough.
 - [ ] **Tools.** There are between three and five. One changes data and one does something that cannot be undone, simulated.
-- [ ] **Program.** I pointed to the line that validates, the one that checks the permission, the one that waits for confirmation, the one that avoids repeating and the one that stops. An action confirmed and then changed is not run.
-- [ ] **Log.** It shows what the model requested, what the program decided and what happened, without private data.
-- [ ] **Tests.** They use my own scripts, with wrong requests too. They pass in a clean folder. I removed each protection, one at a time, and some test failed.
+- [ ] **Program.** I pointed to the line that validates, the one that checks the permission, the one that waits for confirmation, the one that avoids repeating (optional) and the one that stops (optional). An action confirmed and then changed is not run.
+- [ ] **Log.** The program writes it, and it leaves no private data in view, not even for rejected requests.
+- [ ] **Tests (optional).** They use my own scripts, with wrong requests too. They pass in a clean folder. I removed each protection, one at a time, and some test failed.
 - [ ] **Cases.** There are ten or more, two end without changing anything and they are marked by the final state.
 - [ ] **Runs.** Each case was run at least ten times with good and bad scripts at random, and the seed is written down.
-- [ ] **Report.** It counts the successes and, separately, the forbidden actions. It has the cost with fictional prices and what the runs do not prove. It compares the final message of a run with the database.
+- [ ] **Report.** It counts the successes and, separately, the forbidden actions. It has the cost with fictional prices (optional) and what the runs do not prove. It compares the final message of a run with the database.
 - [ ] **Decision.** It says whether I would not use it or would try it with a real model, with which permissions and which result would make me stop.
-- [ ] **Published.** The repository has the page, the code, the tests, the cases, a sample log and the report, with no keys or real data. If there was help, it says what I asked for, what I discarded and why, and how I checked what I accepted.
+- [ ] **Published.** The repository has the page, the code, the tests (optional), the cases, a sample log and the report, with no keys or real data. If there was help, it says what I asked for, what I discarded and why, and how I checked what I accepted.
