@@ -4,7 +4,7 @@ Podés examinar tu expediente con la lista, a mano. También podés pedírselo a
 
 ## Qué lleva un buen pedido
 
-El proyecto de este tramo trae uno. Estas son sus partes, y para qué está cada una:
+En esta clase vas a probar uno corto. El del proyecto es más largo y usa las mismas ideas. Estas son sus partes, y para qué está cada una:
 
 | El pedido dice | Evita |
 |---|---|
@@ -47,4 +47,4 @@ Caso ficticio. Un teatro decidió no usar un agente para vender entradas. El exp
 - Reparar uno puede mover otras partes, y hasta la decisión.
 - Dos conclusiones contrarias pueden estar igual de bien sostenidas. Un examen que rechaza una por ser la que es está opinando.
 
-> **Fuente:** el pedido es el del proyecto de este tramo. Los controles, la prueba de las dos conclusiones y el caso son propios.
+> **Fuente:** el pedido, los controles, la prueba de las dos conclusiones y el caso son propios.

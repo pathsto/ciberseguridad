@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Hacer un informe a mano lleva 200 horas al año. Con un programa llevaría 60, con todo incluido. El pedido dice: «Son 140 horas menos. Además, el equipo recupera 140 horas para otras cosas. En total, 280». ¿Cuántas horas ahorra el programa?",
+      "opciones": [
+        "280 horas",
+        "80 horas",
+        "140 horas"
+      ],
+      "correcta": 2,
+      "explicacion": "140: las horas que el equipo recupera son las mismas que deja de usar en el informe. Contarlas dos veces da 280, y es imposible ahorrar más que las 200 de hoy. 80 sale de restarle a 200 dos veces las 60 del programa, que ya están descontadas."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un pedido compara comprar un programa con seguir igual. A seguir igual le suma 1200 de un curso que ya se dio y se pagó. ¿Qué hacés con ese renglón? ¿Hacia qué opción empujaba?",
+      "respuesta_modelo": "Lo saco: ninguna opción devuelve esos 1200. Hacía parecer más caro seguir igual, así que empujaba hacia comprar.",
+      "explicacion": "Un costo que no depende de la decisión no puede estar en una sola opción. Si estuviera en las dos, la distancia entre ellas no cambiaría, pero los totales dirían que se va a gastar algo que ya se gastó. Lo más claro es sacarlo y contarlo aparte."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El pedido de un servicio trae cuatro renglones: instalarlo, el precio, las horas de revisar lo que hace y las de mantenerlo. Cada número es correcto y se sabe de dónde sale. ¿Qué renglón falta?",
+      "opciones": [
+        "Lo que se pagó el año pasado para probarlo",
+        "Lo que va a costar dejarlo cuando termine",
+        "Lo que valen las horas que va a liberar"
+      ],
+      "correcta": 1,
+      "explicacion": "Dejarlo: bajar los datos, avisar, volver a armar lo que quedó adentro. Puede ser cero, pero alguien tiene que haberlo averiguado. Lo que costó la prueba ya se gastó y no depende de la decisión. Las horas que libera ya se ven al comparar con las de seguir igual."
+    }
+  ]
+}

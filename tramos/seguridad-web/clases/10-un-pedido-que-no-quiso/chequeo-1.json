@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Iván tiene abierta la página de su club de ajedrez. En otra pestaña aprieta un botón de una página que no es del club, y su inscripción a un torneo queda cancelada. Nadie supo su contraseña ni leyó su cookie. ¿Cómo pudo pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "El botón mandó un pedido al club, y el navegador le agregó la cookie de Iván",
+        "La otra página leyó la pestaña del club y copió la sesión de Iván",
+        "El club cerró la sesión de Iván, y al volver a abrirla se perdió la inscripción"
+      ],
+      "correcta": 0,
+      "explicacion": "El botón mandó un pedido, y el navegador puso la cookie. El navegador decide mirando adónde va el pedido, no quién lo armó. Para el club llegó un pedido con la sesión de Iván. La segunda opción es la idea más común, y no hace falta: una página no puede leer la pestaña de otra, y acá nadie necesitó leer nada. La tercera inventa un paso que el caso no cuenta."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Para transferir puntos, una tienda pide la cuenta de destino, la cantidad y la contraseña de quien transfiere, que la persona escribe cada vez. Otra página arma ese formulario. ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: la cookie ya demuestra quién es la persona",
+        "La cuenta de destino, que la otra página no conoce",
+        "La contraseña, que la otra página no puede escribir"
+      ],
+      "correcta": 2,
+      "explicacion": "La contraseña. De las tres condiciones, falla la última: hay un dato que no se puede adivinar desde afuera. La cuenta de destino la elige quien arma la página: es la suya. Y la cookie llega, pero acá no alcanza. Pedir la contraseña en cada acción cansa, y por eso se guarda para las más delicadas. Para las demás hace falta otro dato que la persona no tenga que escribir."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una aplicación, `GET /fotos/borrar?id=5` borra una foto. La ruta comprueba que la foto sea de quien tiene la sesión. ¿Qué pasa si la dueña sigue un enlace a esa dirección que está en un foro ajeno, y la cookie viaja?",
+      "tipo": "opcion",
+      "opciones": [
+        "No se borra: la comprobación nota que el pedido vino de otra página",
+        "Se borra: la foto es suya, y eso es todo lo que se comprueba",
+        "No se borra: con un `GET` el servidor no puede cambiar datos"
+      ],
+      "correcta": 1,
+      "explicacion": "Se borra. La comprobación pregunta de quién es la foto, y la respuesta es correcta. No pregunta de dónde salió el pedido. La tercera opción confunde lo que un `GET` debería hacer con lo que este programa hace: el método es un acuerdo, y nada le impide al servidor romperlo. El permiso sobre cada dato hace falta, y no contesta esta pregunta."
+    }
+  ]
+}

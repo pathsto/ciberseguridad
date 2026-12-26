@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una tienda cambia la empresa que guarda sus pedidos. El programa, los precios y las personas siguen igual. Tiene una carpeta de seguridad con riesgos, reglas, plan y contratos. ¿Qué conviene hacer con ella?",
+      "opciones": [
+        "Reemplazar el nombre de la empresa en todos los lugares donde aparezca",
+        "Recorrerla entera, corregir lo que ya no es cierto y anotar qué sigue igual",
+        "Escribirla de nuevo, porque cambió algo importante"
+      ],
+      "correcta": 1,
+      "explicacion": "Recorrerla entera. Reemplazar el nombre deja mal lo que no la nombra: cuánto tarda en volver, quién la acepta como riesgo, en qué país quedan los datos. Escribirla de nuevo tira líneas que siguen siendo ciertas y agrega errores. El más tentador es el reemplazo, porque deja la carpeta prolija."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una heladería pagaba los sueldos el día 1 y ahora los paga el día 5. No cambió nada más. ¿Qué línea de su carpeta deja de ser cierta?",
+      "opciones": [
+        "«La planilla de sueldos se copia todos los días a la noche, y la copia se guarda en otra empresa»",
+        "«Por la planilla de sueldos responde Nadia»",
+        "«Si la planilla falta un día 1, no se puede esperar: hay que rehacerla a mano»"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El día en que la planilla no puede faltar ahora es el 5. Nada en ella decía «cambio de fecha», y por eso es fácil de pasar por alto. Las otras dos no dependen de qué día se paga: siguen igual, y conviene anotar que las miraste."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo chico acordó con su proveedor de entradas que avise «dentro de las 24 horas» si alguien lee datos sin permiso. El plan de avisos del museo promete: «Le contamos a cada visitante a más tardar dos días después de que el proveedor se entere». En el contrato renovado, el plazo del proveedor pasó a 72 horas. ¿Qué línea hay que mirar, y por qué?",
+      "respuesta_modelo": "La promesa de los dos días. El proveedor puede avisar al tercer día, y entonces el museo ya no llega. O se vuelve a negociar el plazo, o la promesa se cuenta desde que el museo se entera.",
+      "explicacion": "El cambio está en el contrato y lo que se rompe está en los avisos. Nadie tocó esa línea y dejó de poder cumplirse. Contar desde que se entera el museo es posible, si se dice que puede ser más tarde. Dejarla como está «porque nunca pasó» esconde el problema."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un pedido compara dos opciones y encontrás dos errores. Si corregís solo el primero, sigue ganando la misma opción. Si corregís solo el segundo, también. ¿Qué podés decir de la decisión?",
+      "opciones": [
+        "Que se mantiene: ninguno de los errores la cambia",
+        "Que cambia: dos errores ya son demasiados",
+        "Que falta corregir los dos juntos para saber"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta corregirlos juntos. Cada uno puede comerse una parte de la ventaja sin agotarla, y entre los dos, agotarla. También puede pasar que se compensen. La cantidad de errores no dice nada: importa cuánto mueven la distancia entre las opciones."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "En la fábrica de velas, ¿qué dieron las tres filas que completaste? ¿Cuál de las tres correcciones no cambia nunca la decisión?",
+      "respuesta_modelo": "Solo los manuales: 5000 y 6500, conviene comprar por 1500. La renovación y los manuales: 6800 y 6500, conviene a mano por 300. Las tres cosas: 7500 y 7200, a mano por 300. El informe de 700 no cambia nunca la decisión, porque está en las dos opciones.",
+      "explicacion": "La ventaja de comprar era 3000. La renovación le saca 1800 y los manuales, 1500: ninguna llega sola, pero juntas suman 3300. El informe sube los dos totales por igual. Hay que corregirlo porque el dinero hay que tenerlo, no porque cambie la elección."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un pedido le gana a seguir igual por 1500. En la cuenta figura que el servicio evita 4000 de pérdidas, y eso solo lo dice quien lo vende. ¿Qué hacés con los 4000?",
+      "opciones": [
+        "Pruebo también con 0 y muestro las dos cuentas",
+        "Los bajo a 2000, un punto medio razonable",
+        "Los dejo, porque nadie mostró que sean falsos"
+      ],
+      "correcta": 0,
+      "explicacion": "Con 4000 gana por 1500; con 0 pierde por 2500. La decisión depende entera de una frase del proveedor, y eso es lo que tiene que ver quien decide, junto con un pedido de prueba. Poner 2000 parece prudente, pero es otro número sin origen. Que nadie haya mostrado que es falso no lo hace cierto."
+    }
+  ]
+}

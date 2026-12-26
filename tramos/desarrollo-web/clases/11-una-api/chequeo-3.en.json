@@ -1,0 +1,32 @@
+{
+  "original": "9b47c4cb4d0a",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A button does this: `await fetch(\"/api/turnos/5\", { method: \"POST\" }); aviso.textContent = \"Turno confirmado\";` (“Appointment confirmed”). The API answers 403. What does the person see?",
+      "opciones": [
+        "Nothing: `fetch` stops the function with an error",
+        "“Turno confirmado”, though it wasn’t confirmed",
+        "The text of the error the API sent"
+      ],
+      "explicacion": "“Turno confirmado”. For `fetch`, a 403 is a response that arrived, so the program carries on to the next line. It only stops if none arrives. To know how it went you have to keep the response and look at `ok` or `status`. The error’s text arrived, but nobody read it. Anyone coming from `urllib` expects the opposite, because there a 403 does stop the program."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A books API changes `autor` to `autora_o_autor`. It’s used by a page, which does `celda.textContent = libro.autor`, and by a Python program, which only uses `libro[\"isbn\"]`. The API’s tests compare nothing but codes. Who finds out?",
+      "opciones": [
+        "Nobody gets an error: on the page, that cell is left empty",
+        "The Python program stops with `KeyError`",
+        "The tests fail, because the response changed"
+      ],
+      "explicacion": "Nobody gets an error. The page reads a name that’s no longer there, JavaScript gives `undefined` and the cell is left blank. The Python program reads `isbn`, which is still the same, so it doesn’t notice: whoever reads the field that changed breaks, not everyone. The tests pass, because the code is still 200. What was needed was one that looked at the names of the fields."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. `limpiar` does `datos[\"patente\"].strip()` (`patente` is a number plate) and it’s used by a car park’s form and by its API. The form has worked for a year. A program sends `{\"patente\": 1234}` to the API. What happens?",
+      "opciones": [
+        "“1234” is stored, because JSON turns values into text",
+        "The server answers 400, because the JSON is badly written",
+        "The server answers 500, because a number has no `strip`"
+      ],
+      "explicacion": "500. The JSON is well written, and `1234` arrives as a number. The function stops, and the server says the fault is its own. It hadn’t happened before because a form always sends text. The fix goes in the function they share: if it isn’t text, it’s a value that breaks a rule, and the page carries on the same. Something having worked for a year says it works with what it has received so far."
+    }
+  }
+}
