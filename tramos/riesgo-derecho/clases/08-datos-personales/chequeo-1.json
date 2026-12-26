@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una ferretería guarda el correo de cada cliente en un solo programa. Lo usa para avisar que llegó un pedido y para mandar ofertas. Quiere anotar en una tabla qué hace con los datos de las personas y cuándo los borra. ¿Cuántas filas necesita?",
+      "opciones": [
+        "Una: el dato es el mismo",
+        "Una: el programa es el mismo",
+        "Dos: los usos son distintos"
+      ],
+      "correcta": 2,
+      "explicacion": "Dos. El aviso del pedido termina cuando el cliente lo retira; las ofertas, cuando la persona deja de quererlas. Con una sola fila no se puede escribir cuándo se borra. El error más probable es contar programas, porque es lo que se ve en la pantalla. Un mismo programa puede servir para cinco usos, y un mismo uso puede pasar por tres programas."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un cine contrata a una empresa para que mande sus correos de estrenos. La empresa usa la lista que le da el cine y solo manda lo que el cine le encarga. En la columna «Quién decide», ¿quién va?",
+      "opciones": [
+        "El cine",
+        "La empresa de correos",
+        "Los dos, porque los dos tienen la lista"
+      ],
+      "correcta": 0,
+      "explicacion": "El cine: decide para qué se usa la lista. La empresa va en «Quién más los recibe» y trabaja por encargo. El error más probable es el tercero, porque tener los datos parece lo mismo que decidir sobre ellos. Si la empresa usara la lista para vender lo suyo, decidiría un uso propio y habría que mirarlo aparte."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "En la lectura quedó una fila por completar: el cobro de la cuota de la ludoteca. ¿Qué escribiste y dónde pusiste signos de pregunta?",
+      "respuesta_modelo": "Cobrar la cuota · nombre, importe y fecha · socios · decide la ludoteca · la recibe el contador · país: ? · se borra: ?. Las copias están en la planilla, en el correo enviado y en lo que guarda el contador.",
+      "explicacion": "Dos columnas quedan sin dato: el país y la fecha de borrado. El párrafo no dice dónde funciona el correo ni cuánto se guarda la planilla. El error más probable es escribir «Argentina» porque la ludoteca está ahí: los datos pueden estar en otro lado. También es fácil olvidar el correo enviado, que es una copia por mes."
+    }
+  ]
+}
