@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from ipaddress import ip_address
 from pathlib import Path
 
@@ -248,8 +249,7 @@ def interno(modo, salida):
 # --- Parte externa ---
 
 def pedir(copia, modo):
-    salida = copia.parent / "resultado.json"
-    salida.unlink(missing_ok=True)
+    salida = copia.parent / (modo.replace(":", "-") + ".json")
     try:
         proceso = subprocess.run(
             [sys.executable, "-I", str(Path(__file__).resolve()), "--interno", modo, str(salida)],
@@ -290,8 +290,13 @@ def main(carpeta):
         for archivo in carpeta.glob("*.py"):
             shutil.copy(archivo, copia)
 
+        # Cada pedido corre en su propio proceso, de a cuatro por vez.
+        modos = ["aplicacion", "pruebas:", "pruebas:ninguno"] + ["pruebas:" + hueco for hueco in HUECOS]
+        with ThreadPoolExecutor(4) as grupo:
+            dio = dict(zip(modos, grupo.map(lambda modo: pedir(copia, modo), modos)))
+
         print("== La aplicación")
-        renglones, motivo = pedir(copia, "aplicacion")
+        renglones, motivo = dio["aplicacion"]
         if renglones is None:
             decir(False, "no se pudo usar la aplicación:\n" + motivo)
         else:
@@ -299,7 +304,7 @@ def main(carpeta):
                 decir(bien, texto if bien else f"{texto}. Dio {detalle}")
 
         print("== Tus pruebas")
-        entera, motivo = pedir(copia, "pruebas:")
+        entera, motivo = dio["pruebas:"]
         if entera is None:
             decir(False, "no se pudieron correr:\n" + motivo)
         elif entera["malas"] or not entera["cuantas"]:
@@ -308,13 +313,13 @@ def main(carpeta):
             decir(True, f"con tu aplicación pasan las {entera['cuantas']}")
             if entera["salteadas"]:
                 print(f"aviso {entera['salteadas']} están marcadas para saltearse o para fallar")
-            correcta, motivo = pedir(copia, "pruebas:ninguno")
+            correcta, motivo = dio["pruebas:ninguno"]
             de_mas = set(correcta["malas"]) if correcta else set()
             if de_mas:
                 print("aviso estas fallan también con otra versión correcta, así que no cuentan:",
                       ", ".join(sorted(de_mas)))
             for hueco, texto in HUECOS.items():
-                rota, motivo = pedir(copia, "pruebas:" + hueco)
+                rota, motivo = dio["pruebas:" + hueco]
                 if rota is None:
                     decir(False, f"si la aplicación {texto}: no se pudieron correr\n{motivo}")
                 else:

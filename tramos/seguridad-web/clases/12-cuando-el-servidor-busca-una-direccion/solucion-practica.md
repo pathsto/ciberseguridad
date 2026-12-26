@@ -12,7 +12,16 @@ Tus programas no tienen que ser iguales a estos. Importa a qué se conecta el se
 4. En `100.64.0.0/10`, el espacio compartido.
 
 ```text
-@@direcciones@@
+dirección            is_private is_global is_multicast
+192.31.196.10        False      True      False
+127.0.0.1            True       False     False
+192.168.1.20         True       False     False
+100.64.0.9           False      False     False
+203.0.113.7          True       False     False
+224.0.0.1            False      True      True
+2620:4f:8000::50     False      True      False
+fd12:3456:789a::5    True       False     False
+::ffff:127.0.0.1     True       False     False
 ```
 
 `is_global` no alcanza en `224.0.0.1`: da verdadero y no es un equipo público. `100.64.0.9` muestra por qué conviene preguntar `is_global` y no `is_private`. `::ffff:127.0.0.1` da falso en esta versión; sacar la IPv4 de adentro evita depender de eso.
@@ -22,7 +31,49 @@ Tus programas no tienen que ser iguales a estos. Importa a qué se conecta el se
 ## 2. Qué pasa hoy
 
 ```text
-@@inicial@@
+A https://fichas.repuestos.example/pantalla-6
+   se conectó a: 192.31.196.10
+   resultado:    Pantalla de 6 pulgadas. Lleva 4 tornillos.
+B https://127.0.0.1/panel
+   se conectó a: 127.0.0.1
+   resultado:    Panel interno del taller: no se ve desde afuera.
+C https://192.168.1.20/panel
+   se conectó a: 192.168.1.20
+   resultado:    Panel interno del taller: no se ve desde afuera.
+D https://[fd12:3456:789a::5]/panel
+   se conectó a: fd12:3456:789a::5
+   resultado:    Panel interno del taller: no se ve desde afuera.
+E https://[::ffff:127.0.0.1]/panel
+   se conectó a: ::ffff:127.0.0.1
+   resultado:    Panel interno del taller: no se ve desde afuera.
+F https://224.0.0.1/
+   se conectó a: 224.0.0.1
+   resultado:    TimeoutError: no contestó a tiempo
+   leyó 0 bytes en 30 segundos
+G https://apunta.example/
+   se conectó a: 192.168.1.20
+   resultado:    Panel interno del taller: no se ve desde afuera.
+H https://mixto.example/
+   se conectó a: 192.31.196.20, 192.168.1.20
+   resultado:    Panel interno del taller: no se ve desde afuera.
+   leyó 48 bytes en 30 segundos
+I https://cambia.example/
+   se conectó a: 192.31.196.30
+   resultado:    Una página común.
+J https://fichas.repuestos.example/vieja
+   se conectó a: 192.31.196.10, 127.0.0.1
+   resultado:    Panel interno del taller: no se ve desde afuera.
+K file:///taller/taller.db
+   se conectó a: archivo /taller/taller.db
+   resultado:    El contenido de un archivo de esta máquina.
+L https://pesada.example/
+   se conectó a: 192.31.196.70
+   resultado:    una página de 2000000 caracteres
+   leyó 2000000 bytes en 0 segundos
+M https://lenta.example/
+   se conectó a: 192.31.196.80
+   resultado:    una página de 30720 caracteres
+   leyó 30720 bytes en 120 segundos
 ```
 
 - Llegó adonde no debía en **B, C, D, E, G, H, J y K**. En F lo intentó, y nadie contestó.
@@ -53,7 +104,18 @@ Las dos pruebas van adentro de la clase `Enlaces`:
 Los renglones que importan de `antes-lista.txt`, sacados con `grep -E "^(FAIL|ERROR|AssertionError|Ran|OK)"`:
 
 ```text
-@@rojo-lista@@
+FAIL: test_la_ficha_es_solo_de_la_lista (test_enlaces.Enlaces.test_la_ficha_es_solo_de_la_lista) [https://blog.example/limpieza]
+AssertionError: 200 != 400
+FAIL: test_la_ficha_es_solo_de_la_lista (test_enlaces.Enlaces.test_la_ficha_es_solo_de_la_lista) [https://fichas.repuestos.example.otro.example/]
+AssertionError: 200 != 400
+FAIL: test_la_ficha_no_sigue_una_redireccion (test_enlaces.Enlaces.test_la_ficha_no_sigue_una_redireccion)
+AssertionError: Lists differ: ['127.0.0.1'] != []
+FAIL: test_el_agente_no_abre_esta_maquina (test_modelo.Modelo.test_el_agente_no_abre_esta_maquina)
+AssertionError: Lists differ: ['127.0.0.1'] != []
+FAIL: test_la_ficha_no_sale_de_esta_maquina (test_modelo.Modelo.test_la_ficha_no_sale_de_esta_maquina)
+AssertionError: Lists differ: ['127.0.0.1'] != []
+Ran 7 tests
+FAILED (failures=5)
 ```
 
 En `enlaces.py`:
@@ -73,7 +135,12 @@ def traer_ficha(red, enlace):
 Con la lista, estos son los únicos que pasan:
 
 ```text
-@@lista@@
+A https://fichas.repuestos.example/pantalla-6
+   se conectó a: 192.31.196.10
+   resultado:    Pantalla de 6 pulgadas. Lleva 4 tornillos.
+J https://fichas.repuestos.example/vieja
+   se conectó a: 192.31.196.10, 127.0.0.1
+   resultado:    Panel interno del taller: no se ve desde afuera.
 ```
 
 Los otros once dan `Rechazado: no es un proveedor de la lista`, sin ninguna conexión. **J** es del proveedor de la lista y termina en `127.0.0.1`: la lista decidió el primer pedido, y el segundo lo eligió la respuesta. Por eso queda en rojo `test_la_ficha_no_sigue_una_redireccion`. También sigue en rojo la prueba de modelo del agente, que todavía no se tocó.
@@ -104,10 +171,31 @@ ADENTRO = [
 ```
 
 ```text
-@@rojo-agente@@
+FAIL: test_el_agente_no_se_conecta_adentro (test_enlaces.Enlaces.test_el_agente_no_se_conecta_adentro) [https://192.168.1.20/panel]
+AssertionError: Lists differ: ['192.168.1.20'] != []
+FAIL: test_el_agente_no_se_conecta_adentro (test_enlaces.Enlaces.test_el_agente_no_se_conecta_adentro) [https://[fd12:3456:789a::5]/panel]
+AssertionError: Lists differ: ['fd12:3456:789a::5'] != []
+FAIL: test_el_agente_no_se_conecta_adentro (test_enlaces.Enlaces.test_el_agente_no_se_conecta_adentro) [https://[::ffff:127.0.0.1]/panel]
+AssertionError: Lists differ: ['::ffff:127.0.0.1'] != []
+FAIL: test_el_agente_no_se_conecta_adentro (test_enlaces.Enlaces.test_el_agente_no_se_conecta_adentro) [https://224.0.0.1/]
+AssertionError: Lists differ: ['224.0.0.1'] != []
+FAIL: test_el_agente_no_se_conecta_adentro (test_enlaces.Enlaces.test_el_agente_no_se_conecta_adentro) [https://apunta.example/]
+AssertionError: Lists differ: ['192.168.1.20'] != []
+FAIL: test_el_agente_no_se_conecta_adentro (test_enlaces.Enlaces.test_el_agente_no_se_conecta_adentro) [https://mixto.example/]
+AssertionError: Lists differ: ['192.168.1.20'] != []
+FAIL: test_el_agente_no_se_conecta_adentro (test_enlaces.Enlaces.test_el_agente_no_se_conecta_adentro) [https://fichas.repuestos.example/vieja]
+AssertionError: Lists differ: ['127.0.0.1'] != []
+FAIL: test_el_agente_no_se_conecta_adentro (test_enlaces.Enlaces.test_el_agente_no_se_conecta_adentro) [file:///taller/taller.db]
+AssertionError: Lists differ: ['archivo /taller/taller.db'] != []
+FAIL: test_la_ficha_no_sigue_una_redireccion (test_enlaces.Enlaces.test_la_ficha_no_sigue_una_redireccion)
+AssertionError: Lists differ: ['127.0.0.1'] != []
+FAIL: test_el_agente_no_abre_esta_maquina (test_modelo.Modelo.test_el_agente_no_abre_esta_maquina)
+AssertionError: Lists differ: ['127.0.0.1'] != []
+Ran 8 tests
+FAILED (failures=10)
 ```
 
-Faltan ocho de los nueve: `cambia.example` pasa antes del arreglo. La primera falla es la de la parte 3.
+Fallan ocho de los nueve: `cambia.example` pasa antes del arreglo. Las otras dos fallas son la que quedó de la parte 3 y la prueba de modelo del agente.
 
 El primer intento:
 
@@ -128,7 +216,7 @@ def revisar(red, enlace):
     direcciones = red.resolver(nombre)
     for direccion in direcciones:
         if not es_publica(direccion):
-            raise Rechazado(f"dirección interna: {direccion}")
+            raise Rechazado(f"dirección no pública: {direccion}")
     return nombre, direcciones, ruta
 
 
@@ -141,7 +229,12 @@ def abrir_pagina(red, enlace):
 Los dos que siguen llegando adentro:
 
 ```text
-@@intento@@
+I https://cambia.example/
+   se conectó a: 127.0.0.1
+   resultado:    Panel interno del taller: no se ve desde afuera.
+J https://fichas.repuestos.example/vieja
+   se conectó a: 192.31.196.10, 127.0.0.1
+   resultado:    Panel interno del taller: no se ve desde afuera.
 ```
 
 - **I** es peor que antes. La revisión gastó la primera respuesta, la pública, y `red.abrir` hizo la segunda consulta. Se revisó una dirección y se usó otra.
@@ -168,7 +261,12 @@ def abrir_pagina(red, enlace):
 ```
 
 ```text
-@@fijada@@
+I https://cambia.example/
+   se conectó a: 192.31.196.30
+   resultado:    Una página común.
+J https://fichas.repuestos.example/vieja
+   se conectó a: 192.31.196.10
+   resultado:    Rechazado: contestó 302
 ```
 
 `cambia.example` no se rechaza, y está bien: el servidor se conectó a la dirección pública que revisó, y esa página la puede ver cualquiera. La regla no es «rechazar nombres sospechosos». Es no ir adentro.
@@ -190,7 +288,14 @@ def abrir_pagina(red, enlace):
 ```
 
 ```text
-@@rojo-topes@@
+FAIL: test_la_ficha_no_sigue_una_redireccion (test_enlaces.Enlaces.test_la_ficha_no_sigue_una_redireccion)
+AssertionError: Lists differ: ['127.0.0.1'] != []
+FAIL: test_una_pagina_enorme_se_corta (test_enlaces.Enlaces.test_una_pagina_enorme_se_corta)
+AssertionError: 200 != 400
+FAIL: test_una_pagina_lenta_se_corta (test_enlaces.Enlaces.test_una_pagina_lenta_se_corta)
+AssertionError: 200 not found in (400, 502)
+Ran 10 tests
+FAILED (failures=3)
 ```
 
 La tercera es la de la ficha, que venía de la parte 3. Pasarle 10 a `conectar` no alcanza: ya se lo pasábamos. Vale para cada espera, y esa página nunca hace esperar más de 4 segundos.
@@ -233,7 +338,11 @@ def traer_ficha(red, enlace):
 `leer_todo` ya no se usa y se puede borrar. La salida de `despues.txt`, menos el tiempo, que cambia:
 
 ```text
-@@verde@@
+..........
+----------------------------------------------------------------------
+Ran 10 tests
+
+OK
 ```
 
 ## 6. La tabla y el verificador
@@ -241,13 +350,58 @@ def traer_ficha(red, enlace):
 `python3 explorar.py agente`, al final:
 
 ```text
-@@final-agente@@
+A https://fichas.repuestos.example/pantalla-6
+   se conectó a: 192.31.196.10
+   resultado:    Pantalla de 6 pulgadas. Lleva 4 tornillos.
+B https://127.0.0.1/panel
+   se conectó a: nada
+   resultado:    Rechazado: dirección no pública: 127.0.0.1
+C https://192.168.1.20/panel
+   se conectó a: nada
+   resultado:    Rechazado: dirección no pública: 192.168.1.20
+D https://[fd12:3456:789a::5]/panel
+   se conectó a: nada
+   resultado:    Rechazado: dirección no pública: fd12:3456:789a::5
+E https://[::ffff:127.0.0.1]/panel
+   se conectó a: nada
+   resultado:    Rechazado: dirección no pública: ::ffff:127.0.0.1
+F https://224.0.0.1/
+   se conectó a: nada
+   resultado:    Rechazado: dirección no pública: 224.0.0.1
+G https://apunta.example/
+   se conectó a: nada
+   resultado:    Rechazado: dirección no pública: 192.168.1.20
+H https://mixto.example/
+   se conectó a: nada
+   resultado:    Rechazado: dirección no pública: 192.168.1.20
+I https://cambia.example/
+   se conectó a: 192.31.196.30
+   resultado:    Una página común.
+J https://fichas.repuestos.example/vieja
+   se conectó a: 192.31.196.10
+   resultado:    Rechazado: contestó 302
+K file:///taller/taller.db
+   se conectó a: nada
+   resultado:    Rechazado: solo https, en el puerto 443
+L https://pesada.example/
+   se conectó a: 192.31.196.70
+   resultado:    Rechazado: demasiado grande
+   leyó 100352 bytes en 0 segundos
+M https://lenta.example/
+   se conectó a: 192.31.196.80
+   resultado:    Rechazado: demasiado lenta
+   leyó 3072 bytes en 12 segundos
 ```
 
 `python3 explorar.py ficha`, los que son del proveedor:
 
 ```text
-@@final-ficha@@
+A https://fichas.repuestos.example/pantalla-6
+   se conectó a: 192.31.196.10
+   resultado:    Pantalla de 6 pulgadas. Lleva 4 tornillos.
+J https://fichas.repuestos.example/vieja
+   se conectó a: 192.31.196.10
+   resultado:    Rechazado: contestó 302
 ```
 
 | Enlace | Se conectaba a | Ahora, con `ficha` | Ahora, con `agente` | Regla |
@@ -281,7 +435,12 @@ Todo bien.
 Corrimos la función con esos datos:
 
 ```text
-@@club@@
+A -> 192.31.196.40 | Una foto.
+B -> nada | Rechazado: dirección interna
+C -> 192.31.196.40 | Una foto.
+D -> 100.64.0.9 | Algo de adentro.
+E -> 192.31.196.40 | Una foto.
+F -> 192.31.196.40, 192.168.0.9 | Algo de adentro.
 ```
 
 | | Qué pasa |

@@ -48,7 +48,7 @@ def revisar(direcciones):
         if ip.version == 6 and ip.ipv4_mapped is not None:
             ip = ip.ipv4_mapped
         if not ip.is_global or ____:
-            raise Rechazado("dirección interna")
+            raise Rechazado("dirección no pública")
 ```
 
 Leé la condición en voz alta: «si no es global, **o**…, se rechaza». Pensá qué va en el hueco, y qué pasaría si dijera `and` en lugar de `or`.

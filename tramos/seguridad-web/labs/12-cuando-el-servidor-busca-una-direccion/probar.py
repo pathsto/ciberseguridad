@@ -241,7 +241,7 @@ finally:
     proceso.wait(timeout=10)
 
 # Otras maneras correctas.
-FALLO = "        if not es_publica(direccion):\n            raise Rechazado(f\"dirección interna: {direccion}\")\n"
+FALLO = "        if not es_publica(direccion):\n            raise Rechazado(f\"dirección no pública: {direccion}\")\n"
 FILTRA = cambiar(cambiar(FINAL, "    for direccion in direcciones:\n" + FALLO,
                          "    direcciones = [d for d in direcciones if es_publica(d)]\n    if not direcciones:\n"
                          "        raise Rechazado(\"ninguna es pública\")\n"), "nombre not in PROVEEDORES",
@@ -313,7 +313,7 @@ def caso(datos):
     return nombre, *verificar(armar(f"caso{i}", enlaces, prueba))
 
 
-with ThreadPoolExecutor(4) as grupo:
+with ThreadPoolExecutor(3) as grupo:
     casos = list(ACEPTA.items()) + list(RECHAZA.items())
     for nombre, codigo, texto in grupo.map(caso, enumerate(casos)):
         bien = codigo == (0 if nombre in ACEPTA else 1)

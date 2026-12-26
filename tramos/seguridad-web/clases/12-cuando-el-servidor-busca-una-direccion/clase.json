@@ -16,7 +16,7 @@
   ],
   "construir": {
     "que": "Dos funciones que buscan enlaces ajenos, una con lista de destinos y otra sin ella, con sus pruebas y una tabla de trece enlaces con la dirección usada y la regla que decidió.",
-    "comprobar": "Con los enlaces de la práctica, antes del arreglo el servidor simulado se conecta adentro en ocho casos; después, en ninguno. El caso que descubre un trabajo mal hecho es `cambia.example`: con una revisión separada de la conexión, el servidor llega a `127.0.0.1`. Comprobá también que la ficha del proveedor y una página pública larga sigan llegando enteras."
+    "comprobar": "Con los enlaces de la práctica, antes del arreglo el servidor simulado llega adentro en ocho casos y lo intenta en uno más, el de multicast; después, en ninguno. El caso que descubre un trabajo mal hecho es `cambia.example`: con una revisión separada de la conexión, el servidor llega a `127.0.0.1`. Comprobá también que la ficha del proveedor y una página pública larga sigan llegando enteras."
   },
   "objetivos": [
     "Explicar qué puede alcanzar un servidor cuando otra persona elige la dirección, y separarlo de otras fallas.",

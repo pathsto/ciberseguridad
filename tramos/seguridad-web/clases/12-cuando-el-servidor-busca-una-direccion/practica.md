@@ -129,7 +129,7 @@ Las fichas son siempre de `fichas.repuestos.example`. Entonces hay lista.
 4. Cambiá `traer_ficha`: si el nombre no está en la lista, `raise Rechazado("...")`. Si está, seguí usando `red.abrir`. La página contesta 400 y no dice qué regla lo frenó.
 5. **Predicción.** De los trece enlaces, ¿cuáles siguen llegando adentro? Corré `python3 explorar.py ficha` y las pruebas.
 
-Te va a quedar una prueba en rojo. Está bien: es la que muestra qué no resuelve la lista. Se arregla en la parte 5.
+Te va a quedar en rojo una prueba de la ficha. Está bien: es la que muestra qué no resuelve la lista. Se arregla en la parte 5.
 
 **Para retomar:** guardá `enlaces.py`, tus pruebas y las dos salidas. Anotá cuál quedó en rojo y por qué.
 

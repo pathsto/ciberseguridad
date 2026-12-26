@@ -1,5 +1,5 @@
 {
-  "original": "96897a2b37be",
+  "original": "0c6207d7632d",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -276,6 +276,18 @@
     "url-python": {
       "titulo": "urllib.parse: URL parsing security",
       "por_que": "Class 12. Read: that section. It warns that splitting an address into parts is not the same as validating it. Link only."
+    },
+    "url-python-es": {
+      "titulo": "urllib.parse: URL parsing security (Spanish edition)",
+      "por_que": "Class 12. Read: that section. It warns that splitting an address into parts is not validating it. One paragraph is still in English. Link only."
+    },
+    "iana-ipv4": {
+      "titulo": "IANA IPv4 Special-Purpose Address Registry",
+      "por_que": "Class 12. Read: the table. For each special block it says whether it can be reached over the internet, in the “Globally Reachable” column."
+    },
+    "iana-ipv6": {
+      "titulo": "IANA IPv6 Special-Purpose Address Registry",
+      "por_que": "Class 12. Read: the rows for the blocks the practice uses, and the ones that translate from IPv6 to IPv4."
     },
     "secretos-owasp": {
       "titulo": "Secrets Management Cheat Sheet",

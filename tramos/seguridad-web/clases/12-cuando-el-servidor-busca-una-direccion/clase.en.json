@@ -1,0 +1,92 @@
+{
+  "original": "376387e753ef",
+  "titulo": "When the server fetches someone else’s address: server-side request forgery (SSRF)",
+  "objetivos": [
+    "Explain what a server can reach when someone else chooses the address, and tell it apart from other flaws.",
+    "Decide between a list of destinations and “only public addresses” depending on whether the destinations are known.",
+    "Write the check of every address of a name and connect to one of the checked ones.",
+    "Limit redirects, size and total time, and apply the same rules to an agent’s tool.",
+    "Write tests that look at what the server connected to, and say what a filter on the network adds."
+  ],
+  "saber_antes": [
+    "Tell a private address from a public one and recognise an IPv6 address, as in classes 2 and 6 of Data networks. The review recalls it.",
+    "Say what the DNS answers for a name and what an HTTP redirect is, as in classes 11 and 12 of Data networks.",
+    "Read and change a short Python program, with functions, lists, loops and exceptions, as in Problem solving and programming.",
+    "Open a terminal. What SSRF, Flask, `ipaddress` and the tests are is explained here."
+  ],
+  "entender": [
+    "Why a request made by the server gets to places that whoever wrote the link cannot reach.",
+    "Why you check the address that is about to be connected to, and not the text of the link or the name.",
+    "What each rule stops: the list, the address, the connection, redirects, the limits and the network."
+  ],
+  "construir": {
+    "que": "Two functions that fetch other people’s links, one with a list of destinations and one without, with their tests and a table of thirteen links with the address used and the rule that decided.",
+    "comprobar": "With the practice’s links, before the fix the simulated server gets inside in eight cases and tries to in one more, the multicast one; afterwards, in none. The case that exposes badly done work is `cambia.example`: with a check separate from the connection, the server gets to `127.0.0.1`. Check too that the supplier’s data sheet and a long public page still arrive whole."
+  },
+  "bibliografia": {
+    "ssrf-owasp": {
+      "para_que": "In English. “Case 1” and “Case 2” are the reading in part 1: with a list of destinations and without one."
+    },
+    "ssrf-mdn": {
+      "para_que": "In English. The flaw on one page: redirects, `file` and what is revealed even if the response is not shown."
+    },
+    "ipaddress-python": {
+      "para_que": "In English. `is_global`, `is_private`, `is_multicast` and `ipv4_mapped`, with what changed in Python 3.13. The Spanish version has the first two in English."
+    },
+    "url-python-es": {
+      "para_que": "In Spanish, with one part in English. “Análisis de seguridad de URL”: splitting an address is not validating it."
+    },
+    "url-python": {
+      "para_que": "In English. The same section."
+    },
+    "iana-ipv4": {
+      "para_que": "In English. The registry behind `is_global` and the practice’s IPv4 blocks: look at the “Globally Reachable” column."
+    },
+    "iana-ipv6": {
+      "para_que": "In English. The same for IPv6, with `::ffff:0:0/96` and `64:ff9b::/96`."
+    },
+    "agente-owasp": {
+      "para_que": "In English. §§1 and 2: permissions for an agent’s tools, and what it reads treated as someone else’s data."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The noticeboard that showed something else (8 min)",
+      "texto": "A fictional case. A neighbourhood club has a screen with news. Each committee pastes a link to an image, and a computer in the office fetches it and shows it. One day the page for the club’s cash box appeared on the screen, which can only be opened from the office. Whoever pasted that link was at home. How could it happen? Someone proposes rejecting links that say “cash”. Is that enough? Which rule would you set, and how would you check that it works without breaking the news? Answer without looking anything up and explain why. Keep the answer: you will revise it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Who makes the request (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "From where and to where (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "When the list cannot be written (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which address gets through (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "From the check to the connection (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What happens afterwards (6 min)"
+    },
+    "practica": {
+      "titulo": "What the workshop connects to (185 min)"
+    },
+    "error": {
+      "titulo": "Notes for the next function (17 min)",
+      "pista": "For each note, follow the request from when it leaves until it ends: who chose each destination, which way it goes and what is measured. If it proposes taking something out, ask yourself what it was looking at."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

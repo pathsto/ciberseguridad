@@ -1,0 +1,32 @@
+{
+  "original": "46b672f521fc",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A fictional case. A newspaper lets each reader paste the address of a photo. One of the newspaper’s computers goes and gets it and shows it. The aim is to stop anyone using that to see the newspaper’s internal pages. What should be checked?",
+      "opciones": [
+        "That words like “internal”, “admin” or “localhost” do not appear in the address",
+        "That whoever pastes it has an account and has signed in with their password",
+        "Which computer the newspaper’s machine is about to connect to, before it does so"
+      ],
+      "explicacion": "Which computer it is about to connect to. The request is made by the newspaper’s machine, which is inside its network, so what matters is where **it** can reach. The text does not say: an address with any old name can lead to an internal computer. Asking for an account helps to know who it was, and does not change where it connects. The most common mistake is to look for suspicious words in what was typed."
+    },
+    "c1-2": {
+      "enunciado": "A fictional case. An appointment system fetches the calendar of public holidays from a link. The only ones allowed are those from `feriados.example`. Which of these checks lets only those through?",
+      "opciones": [
+        "`\"feriados.example\" in enlace`",
+        "`urlsplit(enlace).hostname == \"feriados.example\"`",
+        "`urlsplit(enlace).hostname.endswith(\"feriados.example\")`"
+      ],
+      "explicacion": "Equality with the name. The first accepts any link (`enlace`) that has that text somewhere, for example after a `?`. The third looks at the name, and accepts `otrosferiados.example`, which belongs to someone else. The scheme still has to be checked. When you know the exact name, there is no reason to compare a part of it."
+    },
+    "c1-3": {
+      "enunciado": "A fictional case. A publisher’s server fetches a book’s cover from the link each author types. If it is not an image, it answers “it could not be done” and shows nothing else. Is there any problem left?",
+      "opciones": [
+        "Yes: the server makes the request anyway, and the time it takes may tell whether something was there",
+        "No: if the content is not shown, nobody can take advantage of the link",
+        "No, as long as the error message is friendly and has no technical details"
+      ],
+      "explicacion": "There is. The request was made, and it may have reached an internal computer. Whoever is watching can compare how long “it could not be done” takes with different links and draw conclusions. Besides, some requests have an effect even if nobody reads the response. Not showing details is right and worth doing. It does not decide where the server goes."
+    }
+  }
+}
