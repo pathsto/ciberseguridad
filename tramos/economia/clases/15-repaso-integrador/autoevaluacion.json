@@ -1,0 +1,82 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un pedido compara dos programas a 12 meses: el primero cuesta 9000 y el segundo, 12 000. Encontrás tres errores. Al primero le faltan 2000 de la salida. El segundo incluye 500 de una capacitación ya pagada, que no vuelve. A los dos les faltan 800 de instalación. ¿Cambia la decisión? ¿Qué hay que corregir igual?",
+      "respuesta_modelo": "No cambia: corregidos, el primero cuesta 11 800 y el segundo, 12 300. Sigue ganando el primero, por 500 en lugar de 3000. Hay que corregir los tres: el presupuesto necesario es 11 800, no 9000, y la ventaja ahora es chica.",
+      "explicacion": "La ventaja era 3000. La salida le saca 2000 y la capacitación, 500; los 800 suben los dos totales y no la mueven. Quedan 500. Tres errores pueden no cambiar la elección, y aun así importan: con 9000 aprobados faltarían 2800."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una revista entran 40 notas por día. Una persona corrige hasta 50, otra verifica datos de hasta 30 y otra publica hasta 100. Para publicar más notas por día, ofrecen tres cosas que cuestan lo mismo. ¿Cuál elegís?",
+      "opciones": [
+        "Un agente que corrige hasta 300 notas por día",
+        "Una ayuda para verificar 10 notas más por día",
+        "Un sistema que publica hasta 500 notas por día"
+      ],
+      "correcta": 1,
+      "explicacion": "La ayuda para verificar. Hoy salen 30 porque ahí se frena todo; con 10 más salen las 40 que entran. El agente multiplica por seis un paso que ya daba abasto: las notas se juntarían igual antes de verificar. Lo mismo pasa con publicar. El número más grande no está en el paso que decide."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una asociación recibe 6000 el 1 de enero y 6000 el 1 de julio. Empieza el año sin nada en la caja y paga 500 a fin de cada mes. Quiere comprar un equipo de 4000. Un plan paga los 4000 en marzo. Otro paga 2000 en marzo y 2000 en agosto. En el año gastan lo mismo. ¿Cuál no se puede cumplir, y en qué mes se ve?",
+      "respuesta_modelo": "El que paga los 4000 en marzo. A fin de marzo quedan 6000 menos 1500 menos 4000, 500. En abril queda 0 y en mayo faltan 500. El otro llega a fin de junio con 1000 y termina el año con 2000.",
+      "explicacion": "En el año entran 12 000 y salen 10 000, así que el total no avisa nada. El problema aparece mes por mes: la segunda parte llega en julio y la caja queda corta en mayo. Un gasto que entra en el año puede no entrar en un mes."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una sede puso una herramienta nueva y sus incidentes por trimestre bajaron de 20 a 14. Otra, sin la herramienta, bajó de 19 a 15. En los seis trimestres anteriores, sin que nadie tuviera la herramienta, la diferencia entre las dos sedes cambió entre 1 y 4 de un trimestre a otro. ¿Qué se puede afirmar?",
+      "opciones": [
+        "Con estos datos no se sabe si la herramienta ayudó",
+        "La herramienta evitó 6 incidentes en ese trimestre",
+        "La herramienta evitó 2 incidentes en ese trimestre"
+      ],
+      "correcta": 0,
+      "explicacion": "No se sabe. La otra sede bajó 4 sin herramienta, así que no son 6. Quedan 2 de diferencia, pero la distancia entre las sedes ya cambiaba sola entre 1 y 4: un 2 no se distingue de lo de siempre. Tampoco muestra que no sirva. Harían falta más trimestres."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un programa cuesta hoy 300 por mes y desde enero va a costar 420. Otro que hace lo mismo cuesta 320 por mes, y pasarse lleva 1500. El año pasado se gastaron 2000 en adaptar el actual, que no se recuperan. Se va a usar uno de los dos durante 24 meses desde enero. ¿Conviene cambiar? ¿En cuántos meses se recupera lo que cuesta pasarse?",
+      "respuesta_modelo": "Conviene cambiar. Desde enero se ahorran 100 por mes: los 1500 se recuperan en 15 meses. En 24 meses quedarse cuesta 10 080 y cambiar, 9180: 900 menos.",
+      "explicacion": "Se compara con lo que va a costar quedarse, 420, no con los 300 de hoy: con 300, el otro parece más caro. Los 2000 ya se gastaron en los dos casos; si los sumás a pasarse te da 35 meses y la decisión equivocada."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una organización pierde 8000 por año en promedio por incidentes. Una medida cuesta 2000 por año y evita la mitad. Otra cuesta 1500 y evita el 40 % de lo que haya, con o sin la primera. Un pedido dice: «Juntas evitan 7200 y cuestan 3500: ganamos 3700». ¿Cuánto evitan de verdad? Si ya está la primera, ¿vale la pena agregar la segunda?",
+      "respuesta_modelo": "Evitan 5600: la primera deja 4000 y la segunda evita el 40 % de eso, 1600. Agregarla cuesta 1500 y evita 1600: en promedio conviene por 100, casi nada. Las dos juntas ganan 2100, no 3700.",
+      "explicacion": "La segunda no puede evitar lo que la primera ya evitó: sumar 4000 y 3200 cuenta dos veces 1600. Con 100 de diferencia, la decisión depende de otras cosas: qué tan seguro es ese 40 % o si la organización puede pagar un año muy malo, que el promedio no muestra."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Seguridad pide un paso nuevo para entrar a los programas. Lleva 3 minutos por semana a 500 personas, 48 semanas por año. Le ahorra 400 horas por año al equipo de Seguridad. El pedido dice: «Costo: cero». Todas esas horas valen lo mismo y el paso no trae otro beneficio. ¿Conviene a toda la organización? ¿Quién tendría que opinar antes de aprobarlo?",
+      "respuesta_modelo": "No: cuesta 1200 horas por año para ahorrar 400. Tendrían que opinar las áreas donde trabajan esas 500 personas, que son las que ponen las horas y no figuran en el pedido.",
+      "explicacion": "500 por 3 por 48 son 72 000 minutos, 1200 horas. Para Seguridad el pedido es una ganancia; el costo cae sobre quienes no lo pidieron y no aparece en ninguna factura. Si el paso evitara además algún daño, habría que sumarlo antes de decidir: acá el caso dice que no."
+    },
+    {
+      "id": "final-8",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un proveedor dice que su agente reconoce el 95 % de las alertas graves. Antes de firmar, podés pedir una sola cosa. ¿Cuál dice más sobre cómo funcionaría en tu organización?",
+      "opciones": [
+        "Que tres clientes, elegidos por el proveedor, te cuenten cómo les fue con él",
+        "Que el proveedor ponga el 95 % por escrito, firmado, en la oferta que te manda",
+        "Que lo corra con 200 alertas tuyas, sin saber cuáles viste que eran graves"
+      ],
+      "correcta": 2,
+      "explicacion": "La prueba con tus alertas: ya sabés cuáles eran graves, así que podés contar cuántas reconoce, y a quien vende algo que no funciona le saldría mal. Conviene acordar antes con qué resultado lo descartás. Los clientes elegidos por el proveedor son los que quedaron conformes. El 95 % por escrito sigue siendo su palabra, si no dice qué pasa cuando no se cumple."
+    },
+    {
+      "id": "final-9",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un servicio de alertas cobra 2 por cada alerta cerrada. En seis meses, las cerradas pasaron de 300 a 900 por mes. El informe concluye: «Ahora la organización está tres veces mejor cuidada». ¿Qué muestra ese número y qué no? ¿Qué segunda medida pedirías?",
+      "respuesta_modelo": "Muestra que se cerraron tres veces más alertas y que se paga el triple. No muestra que haya menos daño: pueden haber llegado más, haberse partido en varias o haberse cerrado sin mirar. Pediría que alguien de la organización revise cada mes una muestra al azar de las cerradas y cuente cuántas se cerraron mal.",
+      "explicacion": "A quien cobra por cerrar le conviene cerrar, ayude o no. No prueba que lo haga mal: dice que esa medida sola no alcanza. Sirve cualquier segunda medida que empeore si se cierra sin mirar, como las reabiertas o las graves que se encontraron tarde, mientras no la complete solo quien cobra."
+    }
+  ]
+}

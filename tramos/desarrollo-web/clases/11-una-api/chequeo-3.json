@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un botón hace esto: `await fetch(\"/api/turnos/5\", { method: \"POST\" }); aviso.textContent = \"Turno confirmado\";`. La API contesta 403. ¿Qué ve la persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: `fetch` corta la función con un error",
+        "«Turno confirmado», aunque no se confirmó",
+        "El texto del error que mandó la API"
+      ],
+      "correcta": 1,
+      "explicacion": "«Turno confirmado». Para `fetch`, un 403 es una respuesta que llegó, así que el programa sigue en el renglón siguiente. Solo corta si no llega ninguna. Para saber cómo salió hay que guardar la respuesta y mirar `ok` o `status`. El texto del error llegó, pero nadie lo leyó. Quien viene de `urllib` espera lo contrario, porque ahí un 403 sí corta."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una API de libros cambia `autor` por `autora_o_autor`. La usan una página, que hace `celda.textContent = libro.autor`, y un programa en Python, que solo usa `libro[\"isbn\"]`. Las pruebas de la API comparan nada más que códigos. ¿Quién se entera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nadie recibe un error: en la página, esa celda queda vacía",
+        "El programa en Python se corta con `KeyError`",
+        "Las pruebas fallan, porque la respuesta cambió"
+      ],
+      "correcta": 0,
+      "explicacion": "Nadie recibe un error. La página lee un nombre que ya no está, JavaScript da `undefined` y la celda queda en blanco. El programa en Python lee `isbn`, que sigue igual, así que no lo nota: se rompe quien lee el campo que cambió, no todos. Las pruebas pasan, porque el código sigue siendo 200. Hacía falta una que mirara los nombres de los campos."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. `limpiar` hace `datos[\"patente\"].strip()` y la usan el formulario de un garaje y su API. El formulario anda hace un año. Un programa manda `{\"patente\": 1234}` a la API. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se guarda «1234», porque JSON convierte los valores en texto",
+        "El servidor contesta 400, porque el JSON está mal escrito",
+        "El servidor contesta 500, porque un número no tiene `strip`"
+      ],
+      "correcta": 2,
+      "explicacion": "500. El JSON está bien escrito, y `1234` llega como número. La función se frena, y el servidor dice que la falla es suya. No había pasado antes porque un formulario manda siempre texto. El arreglo va en la función que comparten: si no es un texto, es un dato que no cumple una regla, y la página sigue igual. Que algo ande hace un año dice que anda con lo que recibió hasta ahora."
+    }
+  ]
+}

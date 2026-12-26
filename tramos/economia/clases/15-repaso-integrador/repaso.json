@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un equipo tiene 30 horas libres este trimestre. Puede instalar un programa que no se paga, que lleva las 30 y ahorraría 90 en el año, o arreglar un formulario, que también lleva las 30 y ahorraría 140. Alguien dice: «El programa es gratis, así que todo lo que ahorre es ganancia». ¿Qué le contestás?",
+      "respuesta_modelo": "Que cuesta lo que se deja de hacer con esas 30 horas: el arreglo del formulario, que ahorraría 140. Con el programa se ahorran 90 y se abandonan 140. Conviene el formulario.",
+      "explicacion": "Que no haya que pagar no quiere decir que no cueste. Las horas alcanzan para una sola cosa y la otra se pierde: 140 contra 90. Si contestaste que el programa deja 60 a favor, 90 menos 30, la cuenta está bien, pero falta compararla con el otro uso de las mismas horas."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un cambio ahorra 10 horas por mes, sin contar lo que lleva mantenerlo. Hacerlo pide 48 horas y se usaría 12 meses. ¿Hasta cuántas horas de mantenimiento por mes se recuperan esas 48?",
+      "opciones": [
+        "Hasta 10 horas",
+        "Hasta 6 horas",
+        "Hasta 4 horas"
+      ],
+      "correcta": 1,
+      "explicacion": "Hasta 6. Para recuperar 48 horas en 12 meses hay que ahorrar 4 por mes, y de las 10 quedan 6 para mantenerlo. Con 10 de mantenimiento no se ahorra nada. 4 es lo que hay que ahorrar, no lo que se puede gastar."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Cada mes hay un 2 % de probabilidad de que falle un equipo, sin importar lo que pasó antes. ¿Qué tan probable es que no falle ninguna vez en 24 meses? Escribí la cuenta. Después decí si «lo más probable es que no falle» es lo mismo que «no va a fallar».",
+      "respuesta_modelo": "0,98 elevado a 24: cerca del 62 %. No es lo mismo: queda un 38 % de probabilidad de que falle al menos una vez.",
+      "explicacion": "Cada mes sin fallas tiene un 98 % de probabilidad, y hacen falta los 24 seguidos: se multiplica 0,98 por sí mismo 24 veces. Sumar 24 veces 2 % da 48 %, que es la cantidad de fallas que se espera en promedio, 0,48, y no la probabilidad de que haya alguna."
+    }
+  ]
+}

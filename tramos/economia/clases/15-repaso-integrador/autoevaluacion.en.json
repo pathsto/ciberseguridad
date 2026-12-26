@@ -1,0 +1,62 @@
+{
+  "original": "33db39fa1f3a",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A request compares two programs over 12 months: the first costs 9,000 and the second, 12,000. You find three mistakes. The first is missing 2,000 for the exit. The second includes 500 for training that’s already paid for and doesn’t come back. Both are missing 800 for installation. Does the decision change? What has to be corrected anyway?",
+      "respuesta_modelo": "It doesn’t change: once corrected, the first costs 11,800 and the second, 12,300. The first still wins, by 500 instead of 3,000. All three have to be corrected: the budget needed is 11,800, not 9,000, and the advantage is now small.",
+      "explicacion": "The advantage was 3,000. The exit takes away 2,000 and the training, 500; the 800 raises both totals and doesn’t move it. That leaves 500. Three mistakes may not change the choice, and they still matter: with 9,000 approved, 2,800 would be missing."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a magazine, 40 articles come in per day. One person edits up to 50, another checks the facts of up to 30 and another publishes up to 100. To publish more articles per day, they’re offered three things that cost the same. Which do you choose?",
+      "opciones": [
+        "An agent that edits up to 300 articles per day",
+        "Some help to check 10 more articles per day",
+        "A system that publishes up to 500 articles per day"
+      ],
+      "explicacion": "The help with checking. Today 30 come out because that’s where everything slows down; with 10 more, the 40 that come in come out. The agent multiplies by six a step that was already keeping up: the articles would pile up before checking just the same. The same goes for publishing. The biggest number isn’t in the step that decides."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An association receives 6,000 on 1 January and 6,000 on 1 July. It starts the year with nothing in the till and pays 500 at the end of each month. It wants to buy a piece of equipment for 4,000. One plan pays the 4,000 in March. Another pays 2,000 in March and 2,000 in August. They spend the same over the year. Which one can’t be carried out, and in which month does it show?",
+      "respuesta_modelo": "The one that pays the 4,000 in March. At the end of March there’s 6,000 minus 1,500 minus 4,000, 500. In April it’s 0 and in May it’s 500 short. The other reaches the end of June with 1,000 and ends the year with 2,000.",
+      "explicacion": "Over the year 12,000 comes in and 10,000 goes out, so the total gives no warning. The problem shows month by month: the second part arrives in July and the till runs short in May. Spending that fits in the year may not fit in a month."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. One site put in a new tool and its incidents per quarter went down from 20 to 14. Another, without the tool, went down from 19 to 15. In the six previous quarters, when nobody had the tool, the difference between the two sites changed by between 1 and 4 from one quarter to the next. What can be stated?",
+      "opciones": [
+        "With this data, we can’t tell whether the tool helped",
+        "The tool prevented 6 incidents in that quarter",
+        "The tool prevented 2 incidents in that quarter"
+      ],
+      "explicacion": "We can’t tell. The other site went down by 4 without the tool, so it isn’t 6. That leaves a difference of 2, but the gap between the sites already changed by itself by between 1 and 4: a 2 can’t be told apart from the usual. It doesn’t show that the tool is useless either. More quarters would be needed."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A program costs 300 per month today and from January it’ll cost 420. Another that does the same costs 320 per month, and switching takes 1,500. Last year 2,000 was spent on adapting the current one, which can’t be recovered. One of the two will be used for 24 months from January. Is it worth switching? How many months does it take to recover what switching costs?",
+      "respuesta_modelo": "It’s worth switching. From January you save 100 per month: the 1,500 is recovered in 15 months. Over 24 months staying costs 10,080 and switching, 9,180: 900 less.",
+      "explicacion": "You compare with what staying is going to cost, 420, not with today’s 300: with 300, the other one looks more expensive. The 2,000 is already spent in both cases; if you add it to switching you get 35 months and the wrong decision."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An organisation loses 8,000 a year on average to incidents. One measure costs 2,000 a year and avoids half. Another costs 1,500 and avoids 40% of whatever there is, with or without the first. A request says: “Together they avoid 7,200 and cost 3,500: we gain 3,700”. How much do they really avoid? If the first is already in place, is it worth adding the second?",
+      "respuesta_modelo": "They avoid 5,600: the first leaves 4,000 and the second avoids 40% of that, 1,600. Adding it costs 1,500 and avoids 1,600: on average it’s worth it by 100, almost nothing. The two together gain 2,100, not 3,700.",
+      "explicacion": "The second can’t avoid what the first has already avoided: adding 4,000 and 3,200 counts 1,600 twice. With a difference of 100, the decision depends on other things: how certain that 40% is, or whether the organisation can pay for a very bad year, which the average doesn’t show."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. Security asks for a new step to get into the programs. It takes 3 minutes per week for 500 people, 48 weeks per year. It saves the Security team 400 hours a year. The request says: “Cost: zero”. All those hours are worth the same and the step brings no other benefit. Is it worth it for the whole organisation? Who should have a say before it’s approved?",
+      "respuesta_modelo": "No: it costs 1,200 hours a year to save 400. The areas where those 500 people work should have a say, because they put in the hours and aren’t in the request.",
+      "explicacion": "500 times 3 times 48 is 72,000 minutes, 1,200 hours. For Security the request is a gain; the cost falls on people who didn’t ask for it and doesn’t appear on any invoice. If the step also avoided some harm, it would have to be added before deciding: here the case says it doesn’t."
+    },
+    "final-8": {
+      "enunciado": "Fictional case. A provider says its agent recognises 95% of serious alerts. Before signing, you can ask for only one thing. Which says most about how it would work in your organisation?",
+      "opciones": [
+        "That three clients, chosen by the provider, tell you how it went for them",
+        "That the provider puts the 95% in writing, signed, in the offer it sends you",
+        "That it runs on 200 alerts of yours, without knowing which you found serious"
+      ],
+      "explicacion": "The test with your alerts: you already know which were serious, so you can count how many it recognises, and it would go badly for anyone selling something that doesn’t work. It’s worth agreeing beforehand which result would rule it out. The clients the provider chooses are the ones who were satisfied. The 95% in writing is still its word, if it doesn’t say what happens when it isn’t met."
+    },
+    "final-9": {
+      "enunciado": "Fictional case. An alert service charges 2 for each alert closed. In six months, the closed ones went from 300 to 900 per month. The report concludes: “Now the organisation is three times better protected”. What does that number show and what doesn’t it? Which second measure would you ask for?",
+      "respuesta_modelo": "It shows that three times more alerts were closed and that three times as much is paid. It doesn’t show that there’s less harm: more may have arrived, they may have been split into several, or they may have been closed without looking. I’d ask for someone in the organisation to review a random sample of the closed ones each month and count how many were closed wrongly.",
+      "explicacion": "Whoever charges for closing gains by closing, whether it helps or not. It doesn’t prove they’re doing it badly: it says that measure isn’t enough on its own. Any second measure that gets worse if alerts are closed without looking will do, such as the reopened ones or the serious ones found late, as long as it isn’t filled in only by whoever charges."
+    }
+  }
+}

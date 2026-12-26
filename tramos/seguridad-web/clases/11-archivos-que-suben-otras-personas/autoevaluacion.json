@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un museo recibe colecciones de fotos en un `.zip`, que es un archivo con otros adentro. Guarda el `.zip` con un nombre al azar, en una carpeta privada. Después lo abre y escribe cada foto con el nombre que trae adentro. ¿Qué falta para que ninguna foto tape a otra ni caiga fuera de la carpeta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el nombre del archivo que llegó ya no se usa",
+        "Elegir también el nombre de cada foto de adentro",
+        "Comprobar la firma del `.zip` antes de abrirlo"
+      ],
+      "correcta": 1,
+      "explicacion": "Los nombres de adentro también los escribió quien armó el `.zip`, y uno puede traer `../`. El error más probable es el primero: la regla se cumplió con el archivo de afuera y no con los otros. La firma del `.zip` dice cómo empieza y no cómo se llaman las fotos. Comprobar la ruta resuelta de cada una evita que caiga afuera, pero no que una tape a otra con el mismo nombre."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un sitio de recetas acepta fotos de hasta 5 MB y un total de 100 MB por cuenta. Una cuenta sube 200.000 archivos permitidos de 100 bytes: unos 20 MB. El servidor queda lentísimo. ¿Qué límite faltaba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno más bajo por archivo",
+        "Uno más bajo en el total de bytes de cada cuenta",
+        "Uno de cantidad de archivos por cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "La cantidad. El error más probable es el segundo, porque suena a cupo: con un total de 50 MB, esos 20 seguían entrando. Cada archivo ocupa además un lugar en la carpeta y una fila en la base, pese lo que pese. Por eso el cupo se cuenta en bytes y en archivos."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una inmobiliaria arregló su sitio: los archivos **nuevos** van a una carpeta privada y se entregan a la cuenta dueña. No tocó nada más. ¿Qué pasa con un contrato subido el año pasado a la carpeta pública?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo sigue recibiendo quien tenga la dirección, sin entrar",
+        "Queda protegido, porque la ruta nueva comprueba la cuenta",
+        "Deja de verse, porque cambió la carpeta"
+      ],
+      "correcta": 0,
+      "explicacion": "Sigue ahí. El arreglo cambió lo que entra desde ahora, y la carpeta pública se entrega igual que antes. El error más probable es el segundo: la ruta nueva comprueba, pero la dirección vieja no pasa por ella. Hay que mover lo anterior y revisarlo con la regla nueva."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una aplicación acepta `.png` y `.pdf`, y mira extensión y firma. Querés una prueba que falle si alguien borra **solo** la parte que mira la firma. ¿Qué subís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un texto llamado `notas.txt`",
+        "Una página HTML llamada `frente.html`",
+        "Una página HTML llamada `frente.png`"
+      ],
+      "correcta": 2,
+      "explicacion": "La página llamada `frente.png`: la extensión está en la lista y solo la firma la puede frenar. El error más probable es el segundo, porque el contenido es el mismo. Pero `.html` no está en la lista, y la prueba seguiría pasando sin la firma. Con `notas.txt` pasa igual."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un refugio de animales deja que cada familia suba fotos y certificados de su mascota. La aplicación hace esto: **(a)** comprueba que la mascota sea de la familia antes de leer el archivo; **(b)** acepta `.jpg` y `.pdf`, si el tipo declarado es `image/jpeg` o `application/pdf`; **(c)** guarda en una carpeta privada con el nombre `mascota-` más el número de mascota más la extensión, por ejemplo `mascota-12.jpg`; **(d)** al devolver, comprueba la familia, manda el tipo según la extensión y `nosniff`, muestra las fotos y descarga los PDF. Decí qué partes están bien y cuáles no, y por qué. Para cada una que esté mal, escribí el cambio más chico y una prueba. ¿Qué no podrías afirmar de los archivos aunque todo quede arreglado?",
+      "respuesta_modelo": "(a) Bien: el permiso va primero. (d) Bien: mira de quién es, el tipo lo decide el servidor, manda `nosniff` y descarga lo que no es una foto. (b) Mal: el nombre y el tipo declarado los escribe quien sube, y el contenido no lo mira nadie. Cambio: comprobar que empiece con la firma de esa extensión. Prueba: subir un texto llamado `foto.jpg` que dice ser `image/jpeg`; esperar 415 y que en la carpeta no aparezca nada; después subir una foto verdadera y recibirla igual. (c) Mal: el nombre lo elige el servidor, pero se repite. La segunda foto de la mascota 12 tapa a la primera. Cambio: un nombre distinto por archivo, por ejemplo al azar. Prueba: subir dos fotos distintas de la misma mascota y pedir las dos; cada una tiene que volver como se mandó. Aunque quede arreglado, no podría afirmar que los archivos sean sanos: la firma muestra cómo empiezan.",
+      "explicacion": "(c) es la que más engaña: cumple con «elige el servidor» y con la carpeta privada, y pierde fotos igual, porque el nombre no es único. En (b) hay dos comprobaciones y ninguna mira el contenido. Si además propusiste límites de tamaño y de cantidad, está bien: el caso no los nombra. Si en (c) propusiste avisar antes de reemplazar, sirve si la familia puede conservar las dos."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un taller de encuadernación contesta 403 si pedís un archivo ajeno y 404 si no existe. Los números van de uno en uno. ¿Qué puede averiguar alguien con su propia cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "El contenido de los archivos de otras cuentas",
+        "Qué números existen, sin poder abrirlos",
+        "De quién es cada archivo"
+      ],
+      "correcta": 1,
+      "explicacion": "Qué números existen: el 403 lo dice. El contenido no llega y el dueño tampoco. Es la decisión de la clase 3 de este tramo: contestar 404 en los dos casos lo evita, y en algunos sistemas saber que algo existe no importa. El error más probable es el primero, que confunde «existe» con «lo puedo ver»."
+    }
+  ]
+}

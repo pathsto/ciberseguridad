@@ -1,0 +1,187 @@
+{
+  "id": "desarrollo-web/11",
+  "titulo": "Una API: el mismo servicio para un programa",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir una función en Python, usar listas y diccionarios, atrapar un error con `try` y `except` y leer el final de un mensaje de error, como en Programación.",
+    "Escribir una ruta en Flask, con su método y un número en la dirección, y distinguir un 404 de un 405, como en la clase 5.",
+    "Leer una función corta de JavaScript, responder a un clic y cambiar un texto con `textContent`, como en la clase 4.",
+    "Consultar dos tablas con `JOIN` y pasar valores con `?`, como en Datos y bases de datos.",
+    "No hace falta haber hecho sesiones, permisos ni pruebas en esta aplicación: la clase lo recuerda en pocas frases y la práctica trae las páginas hechas."
+  ],
+  "entender": [
+    "Qué se le promete a un programa que usa la aplicación, y qué lo rompe aunque el código de respuesta siga siendo 200.",
+    "Cómo sabe el servidor quién pide, si es una página o un programa, y por qué las dos entradas usan las mismas reglas y los mismos permisos."
+  ],
+  "construir": {
+    "que": "Una API de cuatro operaciones para una aplicación que ya tiene páginas, con su contrato escrito y una prueba por caso. Y dos clientes: un botón de la página y un agente simulado con cuenta y token propios.",
+    "comprobar": "Escribí el contrato antes que el código y corré `python -m unittest`: cada renglón es un pedido con el código que prometiste. Después rompé la API a propósito, por ejemplo devolviendo la fila entera de la base: si ninguna prueba falla, falta una. `python ../laboratorio.py revisar` lo prueba con otras personas y otros arreglos. El botón se comprueba en el navegador, también sin sesión y con el servidor cerrado: si solo lo probás cuando todo sale bien, no vas a ver que dice «Listo» de más."
+  },
+  "objetivos": [
+    "Escribir el contrato de una API: qué recibe, qué devuelve y con qué código falla cada operación.",
+    "Distinguir 400, 401, 403, 404, 415 y 422 según qué falló y en qué orden se pregunta.",
+    "Implementar las operaciones con las mismas funciones de reglas y de permisos que usan las páginas.",
+    "Hacer que una página y un programa muestren la verdad cuando la API rechaza un pedido o no contesta.",
+    "Predecir qué cliente se rompe con un cambio en la respuesta, y escribir una prueba que lo avise."
+  ],
+  "requiere": [
+    "desarrollo-web/04",
+    "desarrollo-web/05",
+    "datos/12"
+  ],
+  "minutos": 331,
+  "bibliografia": [
+    {
+      "ref": "flask-errores",
+      "grupo": "base",
+      "para_que": "En inglés: no hay edición en español. «Returning API Errors as JSON» es la lectura de la práctica; «Generic Exception Handlers» muestra cómo pasar todos los errores a JSON sin perder las cabeceras."
+    },
+    {
+      "ref": "owasp-rest",
+      "grupo": "base",
+      "para_que": "En inglés. «Validate content types» y la tabla de «HTTP Return Code»: qué código devolver en cada falla."
+    },
+    {
+      "ref": "mdn-fetch-es",
+      "grupo": "base",
+      "para_que": "En español, una edición más vieja que la inglesa. «Comprobando que la petición es satisfactoria» y «Enviando datos JSON»."
+    },
+    {
+      "ref": "mdn-fetch-en",
+      "grupo": "base",
+      "para_que": "En inglés, más completa. «Checking response status», «Setting a body» e «Including credentials»: qué tipo se manda si no se dice nada y cuándo va la cookie."
+    },
+    {
+      "ref": "rfc9110",
+      "grupo": "base",
+      "para_que": "En inglés. La norma: §§15.3.2, 15.5.1, 15.5.2, 15.5.4, 15.5.5, 15.5.16 y 15.5.21, uno por cada código de la clase."
+    },
+    {
+      "ref": "rfc6750",
+      "grupo": "base",
+      "para_que": "En inglés. §§2.1 y 3: cómo se manda un token con `Bearer` y qué trae `WWW-Authenticate`."
+    },
+    {
+      "ref": "rfc8259",
+      "grupo": "base",
+      "para_que": "En inglés. Qué es JSON y qué tipos de dato puede llevar."
+    },
+    {
+      "ref": "flask-api",
+      "grupo": "base",
+      "para_que": "En inglés. `get_json`: cuándo contesta 415 y cuándo 400."
+    },
+    {
+      "ref": "mdn-cookies-en",
+      "grupo": "base",
+      "para_que": "En inglés, más al día que la edición en español. Qué impide `HttpOnly`."
+    },
+    {
+      "ref": "python-urllib-error",
+      "grupo": "base",
+      "para_que": "En inglés. `HTTPError` es un error y también una respuesta: trae el código y el cuerpo."
+    },
+    {
+      "ref": "python-urllib-request",
+      "grupo": "profundizar",
+      "para_que": "En inglés. `urlopen`, `timeout` y `Request`, para escribir otros clientes sin instalar nada."
+    },
+    {
+      "ref": "owasp-autorizacion",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «Validate the Permissions on Every Request»: por qué cada pedido se pregunta de nuevo, venga de donde venga."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El cartel de la terminal (8 min)",
+      "texto": "Caso ficticio. Una terminal de ómnibus tiene una página con las salidas del día. Quien trabaja en la boletería entra con su cuenta y ve, además, el teléfono de cada chofer. Ahora quieren dos cosas: un botón en esa página, para marcar una demora sin recargarla, y un cartel en el andén, manejado por un programa, que muestre las salidas. Alguien propone: «Que el programa pida la misma página y busque los datos en el HTML. Y que el programa y el botón usen una misma clave, escrita en el JavaScript de la página, así no hay que hacer dos entradas». Un mes después, en la base, la columna `anden` pasa a llamarse `plataforma`. ¿Qué le darías al programa del cartel para que lea las salidas, y qué no le darías? ¿Cómo tendría que saber el servidor quién pide, en el botón y en el cartel? ¿A quién puede romper el cambio de nombre, y cómo se enteraría? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un contrato antes que el código (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué se promete? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Quién pide, y qué puede (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿401, 403 o 404? (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Del otro lado: dos clientes (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Quién se entera? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/11-una-api",
+      "verifica": "labs/11-una-api/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Una API para los arreglos (220 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate por dónde entra el pedido, quién decide la respuesta y qué mira exactamente la prueba. Después buscá en la práctica un pedido que la ponga a prueba.",
+      "titulo": "La guía para quien use la API (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

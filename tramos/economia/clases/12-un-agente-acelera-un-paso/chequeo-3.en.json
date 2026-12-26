@@ -1,0 +1,28 @@
+{
+  "original": "3b0a29cfc25c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Which sentence does Generative AI at Work let you write?",
+      "opciones": [
+        "With the assistant, each person resolved 15% more cases per hour",
+        "In that job, cases per hour rose by 15% on average",
+        "A support team that uses AI can spend 15% less"
+      ],
+      "explicacion": "The one about the average in that job. The first turns an average into something that happened to each person: those with more experience gained little and lost a little quality. The third jumps from time to spending, which the abstract doesn’t mention."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In a study with a random draw, the tasks with AI took 6% less time, with an interval from 14% less to 3% more. Many people chose not to submit the tasks where AI helps them most. What can be said?",
+      "opciones": [
+        "That AI doesn’t change the time, because the interval includes zero",
+        "That it saves 6%, because it’s the estimate from a study with a random draw",
+        "That it may save more than what’s seen, and that how much isn’t known"
+      ],
+      "explicacion": "That it may save more and how much isn’t known. The tasks missing are precisely the ones where it would help most, so the estimate probably falls short. The interval including zero doesn’t prove there’s no effect: it doesn’t rule out 14% less either. And the draw doesn’t fix what never went into the draw."
+    },
+    "c3-3": {
+      "enunciado": "An article published today says: “It’s been proven that AI makes people who program 19% slower”. Where does the number come from? Write a sentence that can be supported and say why the article’s can’t.",
+      "respuesta_modelo": "It comes from METR’s first study. You can say: “In early 2025, 16 experienced people took 19% longer in their projects when they could use AI”. The article’s doesn’t hold because it goes from those people and tools to all of them, and because METR warned that it believes that result no longer reflects the current effect.",
+      "explicacion": "The number is right and the sentence isn’t. It’s missing who, when and with which tools. Turning it around and saying it’s now proven that it speeds things up isn’t valid either: the same team says its new data is very weak evidence of how much."
+    }
+  }
+}
