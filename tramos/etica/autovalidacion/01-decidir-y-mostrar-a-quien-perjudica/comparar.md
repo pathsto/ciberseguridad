@@ -92,7 +92,7 @@ También puede sostenerse B, porque deja 10 de esos pedidos sin lugar y hoy son 
 - [ ] dice a quién perjudica, con un número y contra qué lo comparás;
 - [ ] está la razón en contra, y le contestás;
 - [ ] el hecho que te haría cambiar se puede averiguar, y dice a qué opción pasarías;
-- [ ] en la parte 5, corregiste algo y usaste un número de la tabla nueva.
+- [ ] en la parte 5, dijiste por qué no cambian los números de la parte 2, corregiste algo y contestaste si tu decisión se sostiene, con un número de la tabla nueva.
 
 ## Cómo seguir
 

@@ -1,5 +1,5 @@
 ---
-original: 09fd566ec83a
+original: 6994376e518b
 ---
 
 Act as the **validator** of an ethics exercise: reconstructing an automatic decision that went wrong and dividing up the responsibility. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which sentence or calculation in my work shows it. Do not give me the answer: if something is missing, name it and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -12,7 +12,7 @@ Fictional case, with made-up numbers. A flower market rents stalls to 400 people
 2. Transfers are entered in the system automatically. Receipts from the window are entered by hand, on Mondays at 8:00.
 3. The rules say: “Anyone who has not paid loses their stall.” They call that cancelling a stall. A stall cancelled on a Friday can be given to someone else from Saturday at 6:00.
 4. In January, Perla, the administrator, put the agent to work. Every Friday at 9:00 it looks for rents with no payment entered and proposes the cancellations. At 12:00 it carries them out, including the ones nobody answered.
-5. The agent’s guide says: “It does not tell a missing payment from one that has not been entered yet. If payments are entered with a delay, switch on the option *Wait for the next update*.” Perla read the guide. She is the only one who can change the options.
+5. The agent’s guide says: “It does not tell a missing payment from one that has not been entered yet. If payments are entered with a delay, switch on the option *Wait for the next update*.” Perla read the guide before putting it to work. She is the only one who can change the options.
 6. Before, this work was done by Ramón, 20 hours a week, and Vilma, 3 hours, on Fridays from 9:00 to 12:00. If a payment did not appear, they called the window.
 7. Perla calculated that the agent freed up those 23 hours. She moved Ramón to another section. Vilma is still there on Fridays from 9:00 to 12:00, now to review what the agent proposes.
 8. Reviewing a proposal properly takes 6 minutes: you have to call the window, which is open from Monday to Friday from 9:00 to 18:00, and ask about the receipt. In an ordinary week there are 90 proposals.

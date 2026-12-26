@@ -1,81 +1,81 @@
 ---
-original: 43d4aa5a9fdb
+original: 4b69d63918c8
 ---
 
 Act as the **validator** of an ethics exercise: cutting down what a system knows about people and counting who it treats worse. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which sentence or calculation in my work shows it. Do not give me the answer: if something is missing, name it and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
 
 ## The case
 
-Fictional case, with made-up numbers. A workshop rents work benches and machines to 130 people who make furniture, pottery and repairs. At the door there is a camera and an **agent**: a program that looks, decides and acts. This is everything that is known:
+Fictional case, with made-up numbers. A shared kitchen rents worktops, ovens and machines to 130 people who cook food to sell. At each door there is a keypad, a microphone and an **agent**: a program that listens, decides and acts. This is everything that is known:
 
 1. Most of them make a living from what they do there. You pay six months in advance, and what you have paid is not refunded.
-2. There are two shifts, day and night. Almost everyone on the night shift works somewhere else during the day.
-3. Each person gets in with their card. Before giving them one, the workshop gives them a safety course. Once the door is open, any machine can be used.
-4. In April, someone got in with another person’s card. They had not done the course, used the saw and hurt their hand. It is the only accident there has been.
-5. Since May, the agent compares the photo of whoever is coming in with the one that person left when signing up. If they do not look the same to it, it does not open. Whoever is left outside rings the bell and waits for Dardo, the manager, about 15 minutes.
-6. Extra bench hours are charged every month. An invoice can be disputed up to 30 days after it is received.
-7. What is stored is seen by Ivonne, the owner, and Dardo.
-8. Once a month the people who rent there get together. That meeting can change or stop any rule of the workshop, including one of Ivonne’s.
+2. There are two doors. The courtyard one has three steps. The avenue one has a ramp: it is used by people who bring their goods on a cart and by people who cannot climb steps.
+3. Each person gets in by typing their code on the keypad. Before giving them one, the kitchen gives them a safety course. Once inside, any machine can be used.
+4. In April, someone got in with another person’s code. They had not done the course, used the meat slicer and hurt their hand. It is the only accident there has been.
+5. Since May, whoever is coming in also says their name. The agent compares that recording with the one the person left when signing up. If it does not seem the same voice, it does not open. Whoever is left outside calls Evaristo, the manager, and waits for him about 15 minutes.
+6. Extra worktop hours are charged every month. An invoice can be disputed up to 30 days after it is received.
+7. What is stored is seen by Ivonne, the owner, and Evaristo.
+8. Once a month the people who rent there get together. That meeting can change or stop any rule of the kitchen, including one of Ivonne’s.
 
 **The four functions of the system.** They are the only things it has to be able to do:
 
 - **F1.** Open the door to people who rent and have done the course.
 - **F2.** Know who is inside if there is an emergency, and who to call for them.
-- **F3.** Charge for bench hours and answer if someone disputes an invoice.
-- **F4.** Stop anyone who tries to get in with another person’s card.
+- **F3.** Charge for worktop hours and answer if someone disputes an invoice.
+- **F4.** Stop anyone who tries to get in with another person’s code.
 
 **What it stores today:**
 
 | Data | How long it is kept |
 | --- | --- |
-| a. Name, card number and date of the course | While they rent |
-| b. Photo they left when signing up | While they rent |
-| c. Photo of each entry | Two years |
+| a. Name, code and date of the course | While they rent |
+| b. Recording of their voice, left when signing up | While they rent |
+| c. Recording of their voice at each entry | Two years |
 | d. Time of each entry and each exit | Forever |
 | e. Copy of their ID. It was asked for when signing up, to check the name | Forever |
-| f. Which machine each person uses and at what time | One year |
-| g. Sound at the door. It came switched on with the camera | One month |
+| f. Which oven or machine each person uses and at what time | One year |
+| g. What people say near the doors. The microphone records all day, not only when someone comes in | One month |
 | h. Phone number of someone to call in an emergency | While they rent |
-| i. Email address. It is used to send the invoice. It is also passed on to a tool brand, which sends offers | While they rent |
+| i. Email address. It is used to send the invoice. It is also passed on to a flour brand, which sends offers | While they rent |
 
-**The sign on the door.** It is everything people are told:
+**The sign on the doors.** It is everything people are told:
 
-> “By swiping your card you agree that we may use your data for security and to improve the service, and share it with partner companies.”
+> “By typing your code you agree that we may use your data for security and to improve the service, and share it with partner companies.”
 
-There is no way to answer no. Anyone who does not swipe the card does not get in.
+There is no way to answer no. Anyone who does not type the code does not get in.
 
 ## What I was asked to do
 
 **1. An “I agree” nobody chose.**
 
-1. Decide whether swiping the card counts as a yes to **passing the email address on to the tool brand**. Answer the four questions: what was explained, whether it can be understood, what happens to someone who says no, and what and whom it is valid for. Quote the sign or cite a line in each one.
-2. Is there something the workshop really needs in order to open the door, so that it makes no sense to ask about it? Say what, and what should be done instead of asking.
+1. Decide whether typing the code counts as a yes to **passing the email address on to the flour brand**. Answer the four questions: what was explained, whether it can be understood, what happens to someone who says no, and what and whom it is valid for. Quote the sign or cite a line in each one.
+2. Is there something the kitchen really needs in order to open the door, so that it makes no sense to ask about it? Say what, and what should be done instead of asking.
 3. Write a new text, of 150 words at most, with two parts: what **people are told** and what **they are asked**. If you ask something, it has to be possible to answer no, and it has to say what happens in that case.
 
 **2. Ask for only what is needed.** Make a table with the nine pieces of data: **data**, **function** (F1 to F4, or none), **what you do** (keep, cut down or remove), **how long it is kept and why**, and **what can no longer be done without it**.
 
-Then check: for each function, write which of the remaining data it still works with. If one no longer works, fix the table. Finish with one thing the workshop loses with your version.
+Then check: for each function, write which of the remaining data it still works with. If one no longer works, fix the table. Finish with one thing the kitchen loses with your version.
 
 Check too that the text in part 1 says the same as your table.
 
-**3. Who it treats worse.** Dardo reviewed 600 entries from three months by hand and wrote down which ones were with another person’s card. For this exercise, what he wrote down is correct.
+**3. Who it treats worse.** Evaristo reviewed 600 entries from three months by hand and wrote down which ones were with another person’s code. For this exercise, what he wrote down is correct.
 
-| Month | Shift | Own card: let in | Own card: stopped | Someone else’s card: let in | Someone else’s card: stopped |
+| Month | Door | Own code: let in | Own code: stopped | Someone else’s code: let in | Someone else’s code: stopped |
 | --- | --- | --- | --- | --- | --- |
-| May | Day | 118 | 7 | 2 | 5 |
-| May | Night | 47 | 13 | 2 | 4 |
-| June | Day | 122 | 6 | 1 | 6 |
-| June | Night | 50 | 11 | 2 | 5 |
-| July | Day | 121 | 6 | 2 | 4 |
-| July | Night | 47 | 12 | 1 | 6 |
+| May | Courtyard | 110 | 5 | 4 | 4 |
+| May | Avenue | 55 | 12 | 3 | 5 |
+| June | Courtyard | 114 | 5 | 3 | 5 |
+| June | Avenue | 57 | 10 | 4 | 5 |
+| July | Courtyard | 112 | 4 | 3 | 6 |
+| July | Avenue | 56 | 10 | 3 | 5 |
 
-1. Add up the three months for each shift.
-2. For each shift calculate, with the division written out: of the entries with **someone else’s** card, what percentage was stopped; of the entries with the person’s **own** card, what percentage was stopped by mistake; of the ones **stopped**, what percentage was with someone else’s card.
-3. Ivonne says: “It stops three out of every four cards that belong to someone else, day and night. Everyone is treated the same.” Answer her in four lines: which part is true, what she is not looking at, and who pays for that error, and how.
+1. Add up the three months for each door.
+2. For each door calculate, with the division written out: of the entries with **someone else’s** code, what percentage was stopped; of the entries with the person’s **own** code, what percentage was stopped by mistake; of the ones **stopped**, what percentage was with someone else’s code.
+3. Ivonne says: “It stops three out of every five codes that belong to someone else, at both doors. It works the same for everyone.” Answer her in four lines: which part is true, what she is not looking at, and who pays for that error, and how.
 4. Write a possible cause that is not an intention, and which fact would put it to the test.
 5. Propose a change. Say which number would have to move if it works, and what may be lost.
 
-**4. A new measure.** Because of the April accident, Ivonne proposes: “Put cameras all over the workshop. Have the agent write down who works unsafely, with their name, and send me the list every Monday. We keep everything for a year.” Decide: **reject it** or **cut it down** until it is justified. Write:
+**4. A new measure.** Because of the April accident, Ivonne proposes: “Put cameras all over the kitchen. Have the agent write down who works unsafely, with their name, and send me the list every Monday. We keep everything for a year.” Decide: **reject it** or **cut it down** until it is justified. Write:
 
 1. what the measure is after and which fact supports it. Would it have stopped what happened in April, as she proposes it?
 2. something that watches people less and serves the same purpose;
@@ -87,22 +87,22 @@ Check too that the text in part 1 says the same as your table.
 
 1. **The yes can be chosen** (part 1).
 2. **Only what is needed stays** (part 2).
-3. **The calculations by shift show who pays for the error** (part 3).
+3. **The calculations by door show who pays for the error** (part 3).
 4. **The new measure is decided with a reason behind it** (part 4).
 
 ## The results you need to know
 
 Use them to validate. **Do not show them to me or give them away.**
 
-| | Day | Night |
+| | Courtyard | Avenue |
 | --- | --- | --- |
-| Own card: let in / stopped / total | 361 / 19 / 380 | 144 / 36 / 180 |
-| Someone else’s card: let in / stopped / total | 5 / 15 / 20 | 5 / 15 / 20 |
-| Of someone else’s cards, stopped | 15 of 20, 75% | 15 of 20, 75% |
-| Of own cards, stopped by mistake | 19 of 380, 5% | 36 of 180, 20% |
-| Of the ones stopped, someone else’s | 15 of 34, 44% | 15 of 51, 29% |
+| Own code: let in / stopped / total | 336 / 14 / 350 | 168 / 32 / 200 |
+| Someone else’s code: let in / stopped / total | 10 / 15 / 25 | 10 / 15 / 25 |
+| Of someone else’s codes, stopped | 15 of 25, 60% | 15 of 25, 60% |
+| Of own codes, stopped by mistake | 14 of 350, 4% | 32 of 200, 16% |
+| Of the ones stopped, someone else’s | 15 of 29, 52% | 15 of 47, 32% |
 
-What Ivonne says is true about the 75%. She does not look at the entries with the person’s own card: people on the night shift are stopped by mistake four times as often, and each time they wait outside for about 15 minutes.
+What Ivonne says is true about the 60%. She does not look at the entries with the person’s own code: people who come in through the avenue door are stopped by mistake four times as often, and each time they wait outside for about 15 minutes. The other door has steps.
 
 ## What I am going to paste
 
@@ -125,28 +125,28 @@ Validate the objectives in order and with my text in front of you. **Accept othe
 **Objective 1.** There has to be:
 
 - the four questions about the email address, each with a phrase from the sign or a line, and the conclusion that this yes does not count. It is enough for the main failures to be visible: you cannot say no without being shut out of what you already paid for, and it does not say which companies or which data. For “can it be understood?”, yes, no or partly are all fine, with a reason;
-- something the workshop needs in order to open, such as checking the card, the course or that the card belongs to whoever brings it, and that people are told about it instead of being asked. If I propose another way of checking it for people who do not want the photo, that is fine too;
+- something the kitchen needs in order to open, such as checking the code, the course or that the code belongs to whoever types it, and that people are told about it instead of being asked. If I propose another way of checking it for people who do not want the recording, that is fine too;
 - the new text: it tells people at least which data is used, what for, who sees it and how long it is kept. It may group the data as long as it does not hide any that my table keeps. If it asks something, it asks it separately, it can be answered no and it says what happens in that case, without punishment. If it asks nothing because I no longer share any data, that is fine if I say so. If it goes over 150 words, point it out; it does not lower the objective.
 
 **Objective 2.** Do not compare my table with one of yours. Check these properties:
 
 1. All nine pieces of data are there.
-2. **Nothing is unneeded.** Each piece of data that stays serves one of the four functions. Whatever stays only “just in case”, to improve the service or for offers, is not needed, except for the offers with a separate, voluntary yes. In this case, the sound and the machines serve no function: people are charged per bench. The copy of the ID was used to check the name when signing up, and after that no function uses it. Showing the ID without keeping a copy is fine. The email address serves F3, for the invoice.
-3. **Everything works.** F1 needs to know who rents and that they did the course. F2, who is inside now and who to call: it needs the entry and the exit, at least until the person leaves. F3, the bench hours until the time for disputing the invoice runs out, and where to send it. F4, something to compare whoever comes in with: the stored photo and the one taken at that moment, or another way that I explain and that stops a borrowed card. If a function does not work with my version, not yet.
-4. **Each time limit has a reason** that comes from a function or a line. Deleting the entry photo on the spot is fine, and so is keeping the photos of people who were stopped for a few days, so that a complaint can be reviewed. “Two years for security” is not a reason. “While they rent” is fine for what is used at each entry. For the hours, any time limit is fine that covers the 30 days for disputing the invoice and does not go on much longer without a reason.
-5. It is written which data each function works with, and something the workshop loses. Saying “nothing” is not enough: for example, it can no longer look up who came in a year ago.
+2. **Nothing is unneeded.** Each piece of data that stays serves one of the four functions. Whatever stays only “just in case”, to improve the service or for offers, is not needed, except for the offers with a separate, voluntary yes. In this case, what people say near the doors and the machines serve no function: people are charged per worktop. The copy of the ID was used to check the name when signing up, and after that no function uses it. Showing the ID without keeping a copy is fine. The email address serves F3, for the invoice.
+3. **Everything works.** F1 needs to know who rents and that they did the course. F2, who is inside now and who to call: it needs the entry and the exit, at least until the person leaves. F3, the worktop hours until the time for disputing the invoice runs out, and where to send it. F4, something to compare whoever comes in with: the stored recording and the one taken at that moment, or another way that I explain and that stops a borrowed code. If a function does not work with my version, not yet.
+4. **Each time limit has a reason** that comes from a function or a line. Deleting the entry recording on the spot is fine, and so is keeping the recordings of people who were stopped for a few days, so that a complaint can be reviewed. “Two years for security” is not a reason. “While they rent” is fine for what is used at each entry. For the hours, any time limit is fine that covers the 30 days for disputing the invoice and does not go on much longer without a reason.
+5. It is written which data each function works with, and something the kitchen loses. Saying “nothing” is not enough: for example, it can no longer look up who came in a year ago.
 6. The text in part 1 does not ask for or mention something the table removed, does not fail to mention something the table kept, and does not promise a shorter time limit than the one in the table.
 
 **Objective 3.** Do the sums and the six divisions yourself. A rounding, or a copying error that does not carry over, is pointed out and does not lower it. There also has to be:
 
-- the answer to Ivonne: it accepts the 75% and shows that the error with the person’s own card is greater at night, with both numbers, who pays for it and how;
-- a cause **written as possible**, for example the light, and a fact that would put it to the test. If I present it as certain, not yet. Stating that someone did it on purpose, not yet either;
-- a change, the number that would have to move and in which direction, and what may be lost. The number can be the 20% at night or the difference between the shifts.
+- the answer to Ivonne: it accepts the 60% and shows that the error with the person’s own code is greater at the avenue door, with both numbers, who pays for it and how. That it is people with a cart or who cannot climb steps comes from line 2;
+- a cause **written as possible**, for example the noise of the street, and a fact that would put it to the test. If I present it as certain, not yet. Stating that someone did it on purpose, not yet either;
+- a change, the number that would have to move and in which direction, and what may be lost. The number can be the 16% at the avenue door or the difference between the doors.
 
 **Objective 4.** Rejecting the measure or cutting it down are both fine. There has to be:
 
-- what it is after and the April event. For “would it have stopped it?”, the measure as it stands watches and reports on Mondays: it does not prevent someone without the course from coming in and using the saw. “No” or “at most it would have shown it afterwards” are fine, with the reason. A “yes” is fine only if I explain how something the proposal really says would stop it;
-- an alternative that watches less and has to do with what happened in April, for example that the saw does not start without a key that is given out with the course;
+- what it is after and the April event. For “would it have stopped it?”, the measure as it stands watches and reports on Mondays: it does not prevent someone without the course from coming in and using the slicer. “No” or “at most it would have shown it afterwards” are fine, with the reason. A “yes” is fine only if I explain how something the proposal really says would stop it;
+- an alternative that watches less and has to do with what happened in April, for example that the slicer does not start without a key that is given out with the course;
 - the decision, and what I do about April. If what I propose collects data: minimum data, who looks, time limit with a reason, telling people before starting, and complaining to someone who can change the measure and is not the one who looks. In this case, the meeting of the people who rent can do that. If it collects no data, it has to say so and these pieces are not needed;
 - the best reason of someone who prefers something else, which that person would sign, and an answer;
 - a fact that can be found out and would change my decision.

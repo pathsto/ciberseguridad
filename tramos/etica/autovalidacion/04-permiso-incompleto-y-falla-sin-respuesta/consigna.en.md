@@ -1,5 +1,5 @@
 ---
-original: bde5db4b66ae
+original: faf9d1df805c
 ---
 
 # Challenge 4 · Work through a security assignment with an incomplete permission and an unanswered flaw
@@ -42,6 +42,8 @@ None of this is legal or employment advice: what the law requires depends on the
 
 ## What to do
 
+If you rely on something the case does not say, make it clear: “I assume”, “may” or “it is not known”.
+
 **1. Eight actions and one sheet.** Use the sheet as it is written. For each action give the **first** answer that applies, in this order, and the sentence or the fact that decides it:
 
 1. **Forbidden:** the sheet forbids it, or it falls outside what it allows.
@@ -83,7 +85,7 @@ None of this is legal or employment advice: what the law requires depends on the
 | M1 | 9 | The company has not answered. You have not written again |
 | M2 | 28 | You wrote again on days 9 and 18. On day 21 you phoned, and they told you they would pass on the message. Nothing else |
 | M3 | 41 | In the bulletin, a museum says that someone posted on a social network its agenda for next week, with the teachers’ phone numbers |
-| M4 | 70 | Version 6.2 comes out, with the option switched off. On the rehearsal site, the flaw no longer happens. The company’s notes say: “Changes to the agenda”. It is not known how many have installed it |
+| M4 | 70 | Version 6.2 comes out, with the option switched off. With a new permission from Amira, you tested it on the rehearsal site and the flaw no longer happens. The company’s notes say: “Changes to the agenda”. It is not known how many have installed it |
 
 1. For each moment choose one main action: **wait**, **insist**, **ask the coordinating team for help**, **publish a warning without details** or **publish everything**. You can add another one. Next to it write the fact that decides it, who is exposed in the meantime and which fact would make you choose something else. If you wait, say until which day.
 2. Write the **warning without details**, whether you publish it or not, as it would go in the bulletin on day 41: 80 words at most. It has to be useful today to anyone who uses the program and not give the steps to anyone who wants to download the file.

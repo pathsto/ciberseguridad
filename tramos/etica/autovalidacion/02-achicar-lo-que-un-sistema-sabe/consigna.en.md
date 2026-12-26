@@ -1,92 +1,94 @@
 ---
-original: c278c973d20c
+original: 0ceade64ae62
 ---
 
 # Challenge 2 · Cut down what a system knows about people and check who it treats worse
 
 It covers classes 4 to 7 and can be solved with what you have seen up to class 7.
 
-The door of a craft workshop knows too much about the people who come in, and it leaves some of them outside more than others. You decide which data is not needed without breaking what has to work, count the errors of each shift and answer a proposal to watch people more. You validate your work with an agent or with the list for comparing. You do not need to wait for anyone.
+A shared kitchen knows too much about the people who come in, and it leaves some of them outside more than others. You decide which data is not needed without breaking what has to work, count the errors of each door and answer a proposal to watch people more. You validate your work with an agent or with the list for comparing. You do not need to wait for anyone.
 
 - **Help allowed: your classes.** You can reread classes 4 to 7. The assistant comes in only to validate.
 - **Where you do it.** On paper, with a calculator. To validate with an agent you will have to turn your work into text.
-- **How long it takes.** About two and a half hours. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
+- **How long it takes.** Between two and a half and three hours. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
 - **It does not block anything.** You can go on to class 8 or to the project even if you have not finished it.
 
 ## The case
 
-Fictional case, with made-up numbers. A workshop rents work benches and machines to 130 people who make furniture, pottery and repairs. At the door there is a camera and an **agent**: a program that looks, decides and acts. This is everything that is known:
+Fictional case, with made-up numbers. A shared kitchen rents worktops, ovens and machines to 130 people who cook food to sell. At each door there is a keypad, a microphone and an **agent**: a program that listens, decides and acts. This is everything that is known:
 
 1. Most of them make a living from what they do there. You pay six months in advance, and what you have paid is not refunded.
-2. There are two shifts, day and night. Almost everyone on the night shift works somewhere else during the day.
-3. Each person gets in with their card. Before giving them one, the workshop gives them a safety course. Once the door is open, any machine can be used.
-4. In April, someone got in with another person’s card. They had not done the course, used the saw and hurt their hand. It is the only accident there has been.
-5. Since May, the agent compares the photo of whoever is coming in with the one that person left when signing up. If they do not look the same to it, it does not open. Whoever is left outside rings the bell and waits for Dardo, the manager, about 15 minutes.
-6. Extra bench hours are charged every month. An invoice can be disputed up to 30 days after it is received.
-7. What is stored is seen by Ivonne, the owner, and Dardo.
-8. Once a month the people who rent there get together. That meeting can change or stop any rule of the workshop, including one of Ivonne’s.
+2. There are two doors. The courtyard one has three steps. The avenue one has a ramp: it is used by people who bring their goods on a cart and by people who cannot climb steps.
+3. Each person gets in by typing their code on the keypad. Before giving them one, the kitchen gives them a safety course. Once inside, any machine can be used.
+4. In April, someone got in with another person’s code. They had not done the course, used the meat slicer and hurt their hand. It is the only accident there has been.
+5. Since May, whoever is coming in also says their name. The agent compares that recording with the one the person left when signing up. If it does not seem the same voice, it does not open. Whoever is left outside calls Evaristo, the manager, and waits for him about 15 minutes.
+6. Extra worktop hours are charged every month. An invoice can be disputed up to 30 days after it is received.
+7. What is stored is seen by Ivonne, the owner, and Evaristo.
+8. Once a month the people who rent there get together. That meeting can change or stop any rule of the kitchen, including one of Ivonne’s.
 
 **The four functions of the system.** They are the only things it has to be able to do:
 
 - **F1.** Open the door to people who rent and have done the course.
 - **F2.** Know who is inside if there is an emergency, and who to call for them.
-- **F3.** Charge for bench hours and answer if someone disputes an invoice.
-- **F4.** Stop anyone who tries to get in with another person’s card.
+- **F3.** Charge for worktop hours and answer if someone disputes an invoice.
+- **F4.** Stop anyone who tries to get in with another person’s code.
 
 **What it stores today:**
 
 | Data | How long it is kept |
 | --- | --- |
-| a. Name, card number and date of the course | While they rent |
-| b. Photo they left when signing up | While they rent |
-| c. Photo of each entry | Two years |
+| a. Name, code and date of the course | While they rent |
+| b. Recording of their voice, left when signing up | While they rent |
+| c. Recording of their voice at each entry | Two years |
 | d. Time of each entry and each exit | Forever |
 | e. Copy of their ID. It was asked for when signing up, to check the name | Forever |
-| f. Which machine each person uses and at what time | One year |
-| g. Sound at the door. It came switched on with the camera | One month |
+| f. Which oven or machine each person uses and at what time | One year |
+| g. What people say near the doors. The microphone records all day, not only when someone comes in | One month |
 | h. Phone number of someone to call in an emergency | While they rent |
-| i. Email address. It is used to send the invoice. It is also passed on to a tool brand, which sends offers | While they rent |
+| i. Email address. It is used to send the invoice. It is also passed on to a flour brand, which sends offers | While they rent |
 
-**The sign on the door.** It is everything people are told:
+**The sign on the doors.** It is everything people are told:
 
-> “By swiping your card you agree that we may use your data for security and to improve the service, and share it with partner companies.”
+> “By typing your code you agree that we may use your data for security and to improve the service, and share it with partner companies.”
 
-There is no way to answer no. Anyone who does not swipe the card does not get in.
+There is no way to answer no. Anyone who does not type the code does not get in.
 
 None of this is legal advice: what the law requires depends on the place, and we do not look at it here.
 
 ## What to do
 
+If you rely on something the case does not say, make it clear: “I assume”, “may” or “it is not known”.
+
 **1. An “I agree” nobody chose.**
 
-1. Decide whether swiping the card counts as a yes to **passing the email address on to the tool brand**. Answer the four questions: what was explained, whether it can be understood, what happens to someone who says no, and what and whom it is valid for. Quote the sign or cite a line in each one.
-2. Is there something the workshop really needs in order to open the door, so that it makes no sense to ask about it? Say what, and what should be done instead of asking.
+1. Decide whether typing the code counts as a yes to **passing the email address on to the flour brand**. Answer the four questions: what was explained, whether it can be understood, what happens to someone who says no, and what and whom it is valid for. Quote the sign or cite a line in each one.
+2. Is there something the kitchen really needs in order to open the door, so that it makes no sense to ask about it? Say what, and what should be done instead of asking.
 3. Write a new text, of 150 words at most, with two parts: what **people are told** and what **they are asked**. If you ask something, it has to be possible to answer no, and it has to say what happens in that case.
 
 **2. Ask for only what is needed.** Make a table with the nine pieces of data: **data**, **function** (F1 to F4, or none), **what you do** (keep, cut down or remove), **how long it is kept and why**, and **what can no longer be done without it**.
 
-Then check: for each function, write which of the remaining data it still works with. If one no longer works, fix the table. Finish with one thing the workshop loses with your version.
+Then check: for each function, write which of the remaining data it still works with. If one no longer works, fix the table. Finish with one thing the kitchen loses with your version.
 
 Check too that the text in part 1 says the same as your table.
 
-**3. Who it treats worse.** Dardo reviewed 600 entries from three months by hand and wrote down which ones were with another person’s card. For this exercise, what he wrote down is correct.
+**3. Who it treats worse.** Evaristo reviewed 600 entries from three months by hand and wrote down which ones were with another person’s code. For this exercise, what he wrote down is correct.
 
-| Month | Shift | Own card: let in | Own card: stopped | Someone else’s card: let in | Someone else’s card: stopped |
+| Month | Door | Own code: let in | Own code: stopped | Someone else’s code: let in | Someone else’s code: stopped |
 | --- | --- | --- | --- | --- | --- |
-| May | Day | 118 | 7 | 2 | 5 |
-| May | Night | 47 | 13 | 2 | 4 |
-| June | Day | 122 | 6 | 1 | 6 |
-| June | Night | 50 | 11 | 2 | 5 |
-| July | Day | 121 | 6 | 2 | 4 |
-| July | Night | 47 | 12 | 1 | 6 |
+| May | Courtyard | 110 | 5 | 4 | 4 |
+| May | Avenue | 55 | 12 | 3 | 5 |
+| June | Courtyard | 114 | 5 | 3 | 5 |
+| June | Avenue | 57 | 10 | 4 | 5 |
+| July | Courtyard | 112 | 4 | 3 | 6 |
+| July | Avenue | 56 | 10 | 3 | 5 |
 
-1. Add up the three months for each shift.
-2. For each shift calculate, with the division written out: of the entries with **someone else’s** card, what percentage was stopped; of the entries with the person’s **own** card, what percentage was stopped by mistake; of the ones **stopped**, what percentage was with someone else’s card.
-3. Ivonne says: “It stops three out of every four cards that belong to someone else, day and night. Everyone is treated the same.” Answer her in four lines: which part is true, what she is not looking at, and who pays for that error, and how.
+1. Add up the three months for each door.
+2. For each door calculate, with the division written out: of the entries with **someone else’s** code, what percentage was stopped; of the entries with the person’s **own** code, what percentage was stopped by mistake; of the ones **stopped**, what percentage was with someone else’s code.
+3. Ivonne says: “It stops three out of every five codes that belong to someone else, at both doors. It works the same for everyone.” Answer her in four lines: which part is true, what she is not looking at, and who pays for that error, and how.
 4. Write a possible cause that is not an intention, and which fact would put it to the test.
 5. Propose a change. Say which number would have to move if it works, and what may be lost.
 
-**4. A new measure.** Because of the April accident, Ivonne proposes: “Put cameras all over the workshop. Have the agent write down who works unsafely, with their name, and send me the list every Monday. We keep everything for a year.” Decide: **reject it** or **cut it down** until it is justified. Write:
+**4. A new measure.** Because of the April accident, Ivonne proposes: “Put cameras all over the kitchen. Have the agent write down who works unsafely, with their name, and send me the list every Monday. We keep everything for a year.” Decide: **reject it** or **cut it down** until it is justified. Write:
 
 1. what the measure is after and which fact supports it. Would it have stopped what happened in April, as she proposes it?
 2. something that watches people less and serves the same purpose;
@@ -98,7 +100,7 @@ Check too that the text in part 1 says the same as your table.
 
 1. **The yes can be chosen.** You explain why today’s does not count, and your text separates what people are told from what they are asked.
 2. **Only what is needed stays.** Each piece of data you keep serves a function, has a time limit with its reason, and the four functions still work.
-3. **The calculations by shift show who pays for the error.**
+3. **The calculations by door show who pays for the error.**
 4. **The new measure is decided with a reason behind it,** with limits if it collects data, and with the best reason against.
 
 Several tables, texts and decisions work.

@@ -1,5 +1,5 @@
 ---
-original: 467c59cf2579
+original: d179adc143ae
 ---
 
 # To compare · Decide about a system and show who it harms
@@ -96,7 +96,7 @@ B can also hold, because it leaves 10 of those requests without a seat and today
 - [ ] it says who it harms, with a number and what you compare it with;
 - [ ] the reason against it is there, and you answer it;
 - [ ] the fact that would make you change can be found out, and it says which option you would move to;
-- [ ] in part 5, you corrected something and used a number from the new table.
+- [ ] in part 5, you said why the numbers in part 2 do not change, you corrected something and you answered whether your decision holds, with a number from the new table.
 
 ## What comes next
 

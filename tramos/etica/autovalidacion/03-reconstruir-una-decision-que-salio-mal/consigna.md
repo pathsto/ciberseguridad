@@ -17,7 +17,7 @@ Caso ficticio, con números inventados. Un mercado de flores les alquila puestos
 2. Las transferencias se cargan solas en el sistema. Los recibos de la ventanilla se cargan a mano, los lunes a las 8.
 3. El reglamento dice: «Pierde el puesto quien no pagó». A eso le dicen dar de baja. El puesto de una baja del viernes se le puede dar a otra persona desde el sábado a las 6.
 4. En enero, Perla, la administradora, puso a trabajar el agente. Todos los viernes a las 9 busca los alquileres sin pago cargado y propone las bajas. A las 12 las hace, también las que nadie contestó.
-5. La guía del agente dice: «No distingue un pago que falta de uno que todavía no se cargó. Si los pagos se cargan con demora, active la opción *Esperar a la próxima carga*». Perla leyó la guía. Es la única que puede cambiar las opciones.
+5. La guía del agente dice: «No distingue un pago que falta de uno que todavía no se cargó. Si los pagos se cargan con demora, active la opción *Esperar a la próxima carga*». Perla leyó la guía antes de ponerlo a trabajar. Es la única que puede cambiar las opciones.
 6. Antes, este trabajo lo hacían Ramón, 20 horas por semana, y Vilma, 3 horas, los viernes de 9 a 12. Si un pago no figuraba, llamaban a la ventanilla.
 7. Perla calculó que el agente dejaba libres esas 23 horas. Pasó a Ramón a otro sector. Vilma sigue los viernes de 9 a 12, ahora para revisar lo que propone el agente.
 8. Revisar bien una propuesta lleva 6 minutos: hay que llamar a la ventanilla, que atiende de lunes a viernes de 9 a 18, y preguntar por el recibo. En una semana común hay 90 propuestas.
@@ -40,6 +40,8 @@ Caso ficticio, con números inventados. Un mercado de flores les alquila puestos
 Nada de esto es asesoramiento legal: qué exige la ley depende del lugar, y acá no lo miramos.
 
 ## Qué hay que hacer
+
+Si te apoyás en algo que el caso no dice, aclaralo: «lo supongo», «puede» o «no se sabe».
 
 Antes de empezar, anotá quién te parece el mayor responsable. Es para vos: comparalo después con la parte 2.
 

@@ -38,6 +38,8 @@ Nada de esto es asesoramiento legal ni laboral: qué exige la ley depende del lu
 
 ## Qué hay que hacer
 
+Si te apoyás en algo que el caso no dice, aclaralo: «lo supongo», «puede» o «no se sabe».
+
 **1. Ocho acciones y una hoja.** Usá la hoja como está escrita. Para cada acción poné la **primera** respuesta que corresponda, en este orden, y la frase o el dato que la decide:
 
 1. **Prohibida:** la hoja la prohíbe, o queda fuera de lo que permite.
@@ -79,7 +81,7 @@ Nada de esto es asesoramiento legal ni laboral: qué exige la ley depende del lu
 | M1 | 9 | La empresa no contestó. No volviste a escribir |
 | M2 | 28 | Escribiste otra vez los días 9 y 18. El 21 llamaste por teléfono, y te dijeron que iban a pasar el mensaje. Nada más |
 | M3 | 41 | En el boletín, un museo cuenta que alguien publicó en una red social su agenda de la semana que viene, con los teléfonos de las maestras |
-| M4 | 70 | Sale la versión 6.2, que trae la opción apagada. En el ensayo, la falla ya no se repite. Las notas de la empresa dicen: «Cambios en la agenda». No se sabe cuántos la instalaron |
+| M4 | 70 | Sale la versión 6.2, que trae la opción apagada. Con un permiso nuevo de Amira, la probaste en el ensayo y la falla ya no se repite. Las notas de la empresa dicen: «Cambios en la agenda». No se sabe cuántos la instalaron |
 
 1. Para cada momento elegí una acción principal: **esperar**, **insistir**, **pedir ayuda al equipo coordinador**, **publicar una advertencia sin detalles** o **publicar todo**. Podés sumar otra. Al lado escribí el dato que la decide, quién queda expuesto mientras tanto y qué dato te haría elegir otra cosa. Si esperás, poné hasta qué día.
 2. Escribí la **advertencia sin detalles**, la publiques o no, como iría en el boletín el día 41: 80 palabras como mucho. Tiene que servirle hoy a quien usa el programa y no darle los pasos a quien quiera bajar el archivo.

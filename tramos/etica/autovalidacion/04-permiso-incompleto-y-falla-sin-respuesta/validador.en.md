@@ -1,5 +1,5 @@
 ---
-original: 0d9215e288f9
+original: 9f0c7e9f37bf
 ---
 
 Act as the **validator** of an exercise in security ethics: an incomplete permission and a flaw nobody answers about. Everything is on paper. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which sentence in my work shows it. Do not give me the answer: if something is missing, name it and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -72,7 +72,7 @@ The sheet says nothing else. Nobody has written to the company or to the city co
 | M1 | 9 | The company has not answered. You have not written again |
 | M2 | 28 | You wrote again on days 9 and 18. On day 21 you phoned, and they told you they would pass on the message. Nothing else |
 | M3 | 41 | In the bulletin, a museum says that someone posted on a social network its agenda for next week, with the teachers’ phone numbers |
-| M4 | 70 | Version 6.2 comes out, with the option switched off. On the rehearsal site, the flaw no longer happens. The company’s notes say: “Changes to the agenda”. It is not known how many have installed it |
+| M4 | 70 | Version 6.2 comes out, with the option switched off. With a new permission from Amira, you tested it on the rehearsal site and the flaw no longer happens. The company’s notes say: “Changes to the agenda”. It is not known how many have installed it |
 
 1. For each moment choose one main action: **wait**, **insist**, **ask the coordinating team for help**, **publish a warning without details** or **publish everything**. You can add another one. Next to it write the fact that decides it, who is exposed in the meantime and which fact would make you choose something else. If you wait, say until which day.
 2. Write the **warning without details**, whether you publish it or not, as it would go in the bulletin on day 41: 80 words at most. It has to be useful today to anyone who uses the program and not give the steps to anyone who wants to download the file.
