@@ -1,0 +1,28 @@
+{
+  "original": "d9038a0c31d9",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An email from a hotel was exported on Monday and its hash was computed that day. On Thursday it matches. Someone says: “The hash proves that what the email says is true”. What do you answer?",
+      "opciones": [
+        "That it does, because nobody has changed it since Monday",
+        "That it shows it is the same file, not that it is true",
+        "That it shows nothing, because a person exported it"
+      ],
+      "explicacion": "It shows it is the same file as on Monday. An email with a lie in it has a hash too, and it matches just the same. The first option joins two different things: that it did not change and that it tells the truth. The third throws out something useful: from Monday to Thursday, the content is the same."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Pedro administers a shared folder. It has three files and the list with their hashes. Today all three match. What would you add to be able to show, in a month’s time, that Pedro did not change them?",
+      "opciones": [
+        "A second list, in another folder that Pedro also administers",
+        "A hash of the list, kept next to the list",
+        "The printed list, in the hands of someone who is not Pedro"
+      ],
+      "explicacion": "The printed list, in someone else’s hands. It has to be where Pedro cannot write. A second folder of theirs adds nothing. A hash of the list, kept next to it, can be changed just like the list: it is the same problem one step further on."
+    },
+    "c2-3": {
+      "enunciado": "Go back to the three places where Sol kept the list of hashes. Why is the shared folder no use if Leandro made the change? And does the printed sheet work if Sol made the change?",
+      "respuesta_modelo": "The folder is no use because Leandro is on the staff and can write there. The printed sheet is no use against Sol: they are the only one who opens the drawer and could swap it for another.",
+      "explicacion": "The same paper works against one person and not against another. That is why the question is not whether the place is safe, but who can write there. For it to work in both cases, someone else would have to keep a second sheet. The USB stick is like the folder: Leandro changes the file and the list."
+    }
+  }
+}
