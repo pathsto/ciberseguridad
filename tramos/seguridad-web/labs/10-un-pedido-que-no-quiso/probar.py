@@ -131,6 +131,7 @@ TODO = {"taller/cuenta.py": cuenta_post, "taller/templates/cuenta.html": pagina,
 
 
 def unittest(carpeta):
+    """Lo que escriben las pruebas. Si fallan, trae la carpeta temporal, que se llama al azar."""
     return re.sub(r"^(Ran \d+ tests?) in .*$", r"\1",
                   correr(carpeta, "-m", "unittest", "discover", "-s", "pruebas"), flags=re.M)
 
@@ -141,12 +142,12 @@ def renglones(salida):
 
 # --- Las salidas publicadas ---
 como_viene = armar("como-viene")
-pedir("OK" in unittest(como_viene), "como viene, el control pasa")
+pedir("OK" in unittest(como_viene).splitlines(), "como viene, el control pasa")
 rojo = renglones(unittest(armar("rojo-get", pruebas=[T_GET])))
 print("\n--- parte 3, antes del arreglo\n" + rojo)
 pedir(rojo.count("FAIL: ") == 2, "parte 3: fallan las dos")
 con_post = armar("con-post", arreglos=POST, pruebas=[T_GET])
-pedir("OK" in unittest(con_post), "parte 3: con el arreglo pasan")
+pedir("OK" in unittest(con_post).splitlines(), "parte 3: con el arreglo pasan")
 mostrar("sin-defensas", correr(con_post, "quien_pasa.py"))
 rojo = renglones(unittest(armar("rojo-origen", arreglos=POST, pruebas=[T_GET, T_ORIGEN])))
 print("\n--- parte 4, antes del arreglo\n" + rojo)
@@ -155,7 +156,7 @@ regla_mdn = armar("regla-mdn", [ORIGEN_MDN], [T_GET, T_ORIGEN], POST)
 mostrar("rojo-mdn", renglones(unittest(regla_mdn)))
 mostrar("regla-mdn", correr(regla_mdn, "quien_pasa.py"))
 solo_origen = armar("solo-origen", [ORIGEN], [T_GET, T_ORIGEN], POST)
-pedir("OK" in unittest(solo_origen), "parte 4: con la regla del taller pasan")
+pedir("OK" in unittest(solo_origen).splitlines(), "parte 4: con la regla del taller pasan")
 mostrar("solo-origen", correr(solo_origen, "quien_pasa.py"))
 rojo = renglones(unittest(armar("rojo-token", [ORIGEN], TRES, POST)))
 print("\n--- parte 5, antes del arreglo\n" + rojo)
