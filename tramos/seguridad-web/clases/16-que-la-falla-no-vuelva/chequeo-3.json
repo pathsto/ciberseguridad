@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Volvé a la biblioteca de la lectura. La prueba recorre las rutas anotadas en un archivo y espera 404 para la cuenta ajena. Alguien suma la ruta para renovar préstamos y no la anota. Todo pasa. ¿Qué cambio haría que la próxima vez se note?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedir en el mensaje de cada cambio que nadie se olvide de anotar las rutas",
+        "Correr la prueba dos veces por día en lugar de una sola",
+        "Que la prueba compare el archivo con la lista de rutas de la aplicación"
+      ],
+      "correcta": 2,
+      "explicacion": "Comparar las dos listas. Así, una ruta sin anotar hace fallar la prueba el mismo día. El recordatorio depende de la memoria. Correrla más seguido repite la misma pregunta sobre las mismas rutas. La aplicación ya sabe cuáles tiene, y conviene preguntarle a ella."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un consultorio muestra la foto de cada paciente en una ruta. Si el paciente no tiene foto, contesta 404. La prueba pide, con una cuenta ajena, la foto de un paciente que no tiene, recibe 404 y pasa. ¿Qué dice sobre el permiso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: también daría 404 a la cuenta que sí puede",
+        "Que funciona, porque la cuenta ajena no recibió la foto",
+        "Que falla, porque tendría que haber contestado 403"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. Con ese dato, el 404 sale para cualquiera, aunque nadie compruebe el permiso. Hace falta un paciente con foto, y una segunda prueba: la cuenta que puede la recibe. Contestar 404 o 403 a quien no puede es una decisión de cada aplicación, y acá no es el problema."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un asistente entrega un arreglo y cambia la prueba que lo cuidaba. Su nota dice que la prueba tenía un error, y puede ser cierto. ¿Qué te muestra si la prueba nueva todavía cuida la falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el total de pruebas sea el mismo que antes del cambio",
+        "Poner otra vez la falla y ver si la prueba nueva falla",
+        "Que la nota explique con detalle cuál era el error de la prueba"
+      ],
+      "correcta": 1,
+      "explicacion": "Poner la falla otra vez. Si la prueba nueva falla, la cuida; si pasa, ya no. El total no cambia cuando alguien saca un caso de adentro de una prueba. Una nota detallada puede ser correcta o no, y se comprueba con ese mismo experimento."
+    }
+  ]
+}

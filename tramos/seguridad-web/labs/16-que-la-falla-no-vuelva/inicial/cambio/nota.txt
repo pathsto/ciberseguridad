@@ -1,0 +1,10 @@
+Caso ficticio. Un asistente entregó este cambio, con esta nota:
+
+    Agregué la factura de cada reparación. La ruta usa @permitir("cliente"), como las
+    demás, y ya está en la matriz. Una prueba fallaba por los datos de ejemplo y la ajusté.
+    No saqué ninguna prueba. Corrí todas y terminan en OK. Listo para unir.
+
+Los archivos del cambio:
+
+    facturas.py     la ruta nueva, que va en taller/
+    cambio.diff     las líneas que cambió en los archivos que ya estaban

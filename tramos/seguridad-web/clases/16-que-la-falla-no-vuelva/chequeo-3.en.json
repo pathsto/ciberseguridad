@@ -1,0 +1,32 @@
+{
+  "original": "d4f97bde0b98",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "A fictional case. Go back to the library in the reading. The test walks through the routes written down in a file and expects 404 for someone else’s account. Someone adds the route for renewing loans and does not write it down. Everything passes. Which change would make it show next time?",
+      "opciones": [
+        "Asking in the message of every change that nobody forget to write down the routes",
+        "Running the test twice a day instead of just once",
+        "Having the test compare the file with the application’s list of routes"
+      ],
+      "explicacion": "Comparing the two lists. That way, a route nobody wrote down makes the test fail the same day. The reminder depends on memory. Running it more often repeats the same question about the same routes. The application already knows which ones it has, so it is best to ask it."
+    },
+    "c3-2": {
+      "enunciado": "A fictional case. A doctor’s office shows each patient’s photo on a route. If the patient has no photo, it answers 404. The test requests, with someone else’s account, the photo of a patient who has none, receives 404 and passes. What does it say about the permission?",
+      "opciones": [
+        "Nothing: it would also give 404 to the account that is allowed",
+        "That it works, because someone else’s account did not receive the photo",
+        "That it fails, because it should have answered 403"
+      ],
+      "explicacion": "Nothing. With that data, the 404 comes out for anyone, even if nobody checks the permission. It takes a patient with a photo, and a second test: the account that is allowed receives it. Answering 404 or 403 to whoever is not allowed is each application’s decision, and here it is not the problem."
+    },
+    "c3-3": {
+      "enunciado": "A fictional case. An assistant delivers a fix and changes the test that looked after it. Its note says the test had an error, and that may be true. What shows you whether the new test still looks after the flaw?",
+      "opciones": [
+        "The total number of tests being the same as before the change",
+        "Putting the flaw back and seeing whether the new test fails",
+        "The note explaining in detail what the error in the test was"
+      ],
+      "explicacion": "Putting the flaw back. If the new test fails, it looks after it; if it passes, it no longer does. The total does not change when someone takes a case out from inside a test. A detailed note may be right or not, and it is checked with that same experiment."
+    }
+  }
+}

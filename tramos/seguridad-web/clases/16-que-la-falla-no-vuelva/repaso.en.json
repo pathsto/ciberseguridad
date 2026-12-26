@@ -1,0 +1,32 @@
+{
+  "original": "bd251cca4303",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "A fictional case. A clinic shows each appointment at `/turnos/481`. Someone proposes using long random codes, such as `/turnos/k7Qx…`, instead of asking whose appointment it is. What does that change achieve?",
+      "opciones": [
+        "It replaces the permission: a code that cannot be guessed already says whose it is",
+        "It makes guessing harder, and whoever has the code still sees the appointment",
+        "It makes things worse, because a long code takes longer to look up in the database"
+      ],
+      "explicacion": "It makes it harder to guess, and nothing more. A code shows up in the history, in a forwarded email or in a screenshot, and whoever has it gets in. The permission answers another question: whether that account may see that piece of data. Both can be used; the one that cannot be missing is the permission, on the server and on every request. Today you will look for the routes where it is missing."
+    },
+    "rep-2": {
+      "enunciado": "A fictional case. Someone fixes a search that pasted the surname into the query, and then writes a test with `D'Ávila`. The test passes. What is missing to know that the test looks after the fix?",
+      "opciones": [
+        "Adding other surnames with an apostrophe until there is a long list",
+        "Running it several times, in case one of them gives a different result",
+        "Seeing it fail with the earlier code, without the fix in place"
+      ],
+      "explicacion": "Seeing it fail without the fix. If it also passes with the old code, it is looking at something else: for example, it requests a page that does not use that search. More surnames or more runs repeat the same doubt. In this class every test starts that way: red first, for the reason you expected."
+    },
+    "rep-3": {
+      "enunciado": "A fictional case. A bakery adds a security header to its site. The test requests the home page, finds the header and passes. What is known about the error pages and the orders page?",
+      "opciones": [
+        "Nothing yet: the test looked at a single response",
+        "That they have it, because they come from the same server",
+        "That they do not have it, because the test does not name them"
+      ],
+      "explicacion": "Nothing yet. Depending on where it is added, the header may go out in every response or only in that one. Coming from the same server is not enough, and the test not naming them does not say it is missing either. You have to request them. Today you will write a test that walks through every route, so as not to rely on just one."
+    }
+  }
+}

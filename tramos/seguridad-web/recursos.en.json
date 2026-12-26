@@ -1,5 +1,5 @@
 {
-  "original": "a0642762c19a",
+  "original": "bbe6bf1992de",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -235,7 +235,7 @@
     },
     "flask-api": {
       "titulo": "API (Flask)",
-      "por_que": "Class 7. Read: after_request in Flask and in Blueprint, and handle_exception. It says which responses each one reaches. Link only."
+      "por_que": "Classes 7 and 16. Read: after_request in Flask and in Blueprint, handle_exception and url_map. It says which responses the first two reach and where the list of routes is. Link only."
     },
     "ingreso-owasp": {
       "titulo": "Authentication Cheat Sheet",
@@ -487,7 +487,11 @@
     },
     "ast-python": {
       "titulo": "ast: Abstract Syntax Trees",
-      "por_que": "Class 16. Read: NodeVisitor. It is the tool the practice’s searcher uses to walk through the code. Link only."
+      "por_que": "Class 16. Read: the description of the nodes, “ast Helpers” (parse and walk) and NodeVisitor. It is the tool the practice’s searcher uses to walk through the code. Link only."
+    },
+    "ssdf-nist": {
+      "titulo": "SP 800-218: Secure Software Development Framework (SSDF) Version 1.1",
+      "por_que": "Class 16. Read: practices PW.8.2 and RV.3.3 in table 1. It recommends adding tests for flaws already reported and looking for similar ones to remove the whole class. Link only."
     }
   }
 }
