@@ -1,5 +1,5 @@
 {
-  "original": "0737f6357bba",
+  "original": "8236766a032a",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -539,15 +539,15 @@
     },
     "sqlite-alter": {
       "titulo": "SQLite: ALTER TABLE",
-      "por_que": "Class 15. Read: “ALTER TABLE ADD COLUMN” and “Making Other Kinds Of Table Schema Changes”. It says which columns can be added to a table with rows and what to do for the other changes."
+      "por_que": "Classes 15 and 16. Read: “ALTER TABLE ADD COLUMN” and “Making Other Kinds Of Table Schema Changes”. It says which columns can be added to a table with rows and what to do for the other changes."
     },
     "sqlite-pragma": {
       "titulo": "SQLite: PRAGMA",
-      "por_que": "Classes 6 and 15. Read: foreign_keys and user_version. The first is turned on in each connection; the second stores a number SQLite does not use and serves to record the version of the database."
+      "por_que": "Classes 6, 15 and 16. Read: foreign_keys and user_version. The first is turned on in each connection; the second stores a number SQLite does not use and serves to record the version of the database."
     },
     "sqlite-vacuum": {
       "titulo": "SQLite: VACUUM",
-      "por_que": "Class 15. Read: “VACUUM with an INTO clause”. It explains how to take a copy of a database in use before changing it."
+      "por_que": "Classes 15 and 16. Read: “VACUUM with an INTO clause”. It explains how to take a copy of a database in use before changing it."
     },
     "google-cambios-chicos": {
       "titulo": "Google Engineering Practices: Small CLs",
@@ -556,6 +556,14 @@
     "google-revision": {
       "titulo": "Google Engineering Practices: What to look for in a code review",
       "por_que": "Classes 8 and 16. Read: “Tests”, “Every Line” and “Context”. It asks whether the tests really fail when the code is broken."
+    },
+    "google-estandar": {
+      "titulo": "Google Engineering Practices: The Standard of Code Review",
+      "por_que": "Class 16. Read: the beginning and “Principles”. It says there is no perfect code and that a change goes in if it improves the whole."
+    },
+    "git-apply": {
+      "titulo": "git-apply, Git manual",
+      "por_que": "Class 16. Read: “Description”. It explains that it applies a patch to the files and does not make a commit."
     }
   }
 }

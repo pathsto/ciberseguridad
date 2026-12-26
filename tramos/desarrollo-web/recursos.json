@@ -1481,7 +1481,7 @@
       "url": "https://www.sqlite.org/lang_altertable.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 15. Leído: «ALTER TABLE ADD COLUMN» y «Making Other Kinds Of Table Schema Changes». Dice qué columnas se pueden agregar a una tabla con filas y qué hacer con los demás cambios.",
+      "por_que": "Clases 15 y 16. Leído: «ALTER TABLE ADD COLUMN» y «Making Other Kinds Of Table Schema Changes». Dice qué columnas se pueden agregar a una tabla con filas y qué hacer con los demás cambios.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1492,7 +1492,7 @@
       "url": "https://www.sqlite.org/pragma.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clases 6 y 15. Leído: foreign_keys y user_version. El primero se activa en cada conexión; el segundo guarda un número que SQLite no usa y sirve para anotar la versión de la base.",
+      "por_que": "Clases 6, 15 y 16. Leído: foreign_keys y user_version. El primero se activa en cada conexión; el segundo guarda un número que SQLite no usa y sirve para anotar la versión de la base.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1503,7 +1503,7 @@
       "url": "https://www.sqlite.org/lang_vacuum.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 15. Leído: «VACUUM with an INTO clause». Explica cómo sacar una copia de una base en uso antes de cambiarla.",
+      "por_que": "Clases 15 y 16. Leído: «VACUUM with an INTO clause». Explica cómo sacar una copia de una base en uso antes de cambiarla.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1527,6 +1527,28 @@
       "idioma": "en",
       "por_que": "Clases 8 y 16. Leído: «Tests», «Every Line» y «Context». Pregunta si las pruebas fallan de verdad cuando el código se rompe.",
       "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "google-estandar",
+      "titulo": "Google Engineering Practices: The Standard of Code Review",
+      "autor": "Google",
+      "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+      "licencia": "CC-BY-3.0",
+      "idioma": "en",
+      "por_que": "Clase 16. Leído: el comienzo y «Principles». Dice que no hay código perfecto y que un cambio entra si mejora el conjunto.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "git-apply",
+      "titulo": "git-apply, manual de Git",
+      "autor": "Proyecto Git",
+      "url": "https://git-scm.com/docs/git-apply",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 16. Leído: «Description». Explica que aplica un parche a los archivos y no hace un commit.",
+      "tipo": "documento",
       "revisado": null
     }
   ]
