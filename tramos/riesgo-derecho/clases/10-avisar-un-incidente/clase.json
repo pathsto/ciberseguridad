@@ -1,0 +1,195 @@
+{
+  "id": "riesgo-derecho/10",
+  "titulo": "Avisar un incidente: a quién, cuándo y con qué",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Separar lo que muestra un registro de lo que alguien cuenta, como en la clase 5 de este tramo. Aparece en el repaso.",
+    "Comparar un pedido con lo que dice un texto, como en la clase 4 de Introducción a la seguridad y modelado de amenazas.",
+    "Sumar horas y días en un calendario. No hace falta saber derecho."
+  ],
+  "entender": [
+    "Por qué el mismo incidente tiene un plazo en un país y otro, o ninguno, en otro.",
+    "Por qué una sospecha obliga a investigar enseguida y una confirmación pone en marcha el plazo.",
+    "Por qué conviene avisar con datos incompletos, y cómo decir lo que falta sin tapar un hueco."
+  ],
+  "construir": {
+    "que": "Una carpeta de avisos para una academia ficticia: la tabla de a quién se avisa y cuándo en España, Chile y Argentina, un borrador para la autoridad y otro para las personas.",
+    "comprobar": "Señalá en cada borrador la frase que contesta cada punto del artículo 33, apartado 3, del reglamento europeo. Después tapá el nombre del país en la tabla: si con lo que queda no se nota de cuál es, copiaste el mismo plazo en los tres. Por último, buscá una frase tranquilizadora y preguntate qué registro la muestra."
+  },
+  "objetivos": [
+    "Decidir, con los artículos a la vista, qué norma alcanza a una organización y cuál no, y si regía el día del hecho.",
+    "Calcular cuándo termina un plazo y justificar desde qué hecho se cuenta.",
+    "Escribir un aviso a la autoridad que separe lo que se sabe, lo que no y cuándo se completa.",
+    "Escribir un aviso a las personas con qué pueden hacer, atado a los datos que se vieron.",
+    "Revisar qué avisos siguen cuando cambia un hecho."
+  ],
+  "minutos": 272,
+  "bibliografia": [
+    {
+      "ref": "rgpd-es",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 3, 33 y 34: a quién alcanza, qué se avisa a la autoridad y qué a las personas."
+    },
+    {
+      "ref": "rgpd-en",
+      "grupo": "base",
+      "para_que": "El mismo reglamento en inglés, con los mismos números de artículo."
+    },
+    {
+      "ref": "cepd-avisos",
+      "grupo": "base",
+      "para_que": "En inglés. En II.A.2, los párrafos 31 a 34, y el 44: sospecha, confirmación y aviso de un encargado. El 78, para cuando los datos estaban cifrados."
+    },
+    {
+      "ref": "aepd-brechas",
+      "grupo": "base",
+      "para_que": "En español. La sección IV.B: desde cuándo se cuentan las 72 horas y que incluyen fines de semana y feriados."
+    },
+    {
+      "ref": "plazos-ue-es",
+      "grupo": "base",
+      "para_que": "En español. El artículo 3: cómo se cuenta un plazo en horas en la Unión Europea."
+    },
+    {
+      "ref": "plazos-ue-en",
+      "grupo": "base",
+      "para_que": "El mismo reglamento de plazos en inglés."
+    },
+    {
+      "ref": "cl-21663",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 4, 9 y 27: a quién alcanza, en qué plazos y qué incidente cuenta."
+    },
+    {
+      "ref": "cl-19628",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 11 y 23, que son los que alcanzan a la academia en Chile."
+    },
+    {
+      "ref": "cl-21719",
+      "grupo": "base",
+      "para_que": "En español. El artículo primero transitorio, con la fecha, y el 14 sexies, el deber de avisar que todavía no regía."
+    },
+    {
+      "ref": "ley-25326",
+      "grupo": "base",
+      "para_que": "En español. El artículo 9: qué medidas pide. Buscá si fija un plazo para avisar."
+    },
+    {
+      "ref": "aaip-126",
+      "grupo": "base",
+      "para_que": "En español. El anexo II, punto 6, letra o): cómo pesa haber colaborado ante un incidente."
+    },
+    {
+      "ref": "aaip-47",
+      "grupo": "profundizar",
+      "para_que": "En español. El anexo I, punto G: recomienda tener preparado cómo se detecta y se escala un incidente."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Puede que alguien haya entrado» (8 min)",
+      "texto": "Caso ficticio. Son las nueve de la noche de un viernes. Una veterinaria recibe un mensaje de la empresa que le guarda los turnos y los datos de sus clientes: «Puede que alguien haya entrado al sistema. Estamos mirando». ¿Qué harías primero? ¿A quién le avisarías, y cuándo? Escribí el primer mensaje que mandarías, con lo que se sabe a esa hora. Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "¿A quién alcanza la norma?",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Le toca o no le toca? (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Desde cuándo corre el reloj",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Contar y no esperar (7 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Escribir cuando faltan datos",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué frase va (6 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Un incidente, tres lugares",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "avisos",
+      "tipo": "practica",
+      "titulo": "Los dos avisos",
+      "archivo": "avisos.md",
+      "entrega": true,
+      "solucion": "avisos-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "«Somos ocho»",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de los ferris (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, anotá de qué artículo habla. Después fijate a quién nombra ese artículo, desde cuándo rige y qué hecho hace falta."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu carpeta de avisos (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
