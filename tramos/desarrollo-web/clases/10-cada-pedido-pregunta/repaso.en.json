@@ -1,0 +1,32 @@
+{
+  "original": "b49c28894c72",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a page, a button uses JavaScript to delete a workshop’s row from the table on view. The page’s program sends no request to the server. Another person opens the same page from home. What do they see?",
+      "opciones": [
+        "The table without that row, because the button deleted it",
+        "The table with that row, because the server never found out",
+        "A 404 in place of the row"
+      ],
+      "explicacion": "The complete table. JavaScript changed the copy that had already arrived at one browser, and nothing else. The server builds each person’s page with the data it has, and nobody asked it to change them. It’s the idea of class 4 in this stage: what changes in the browser isn’t stored. Today it comes back from the other side: taking something off the page doesn’t change what the server accepts either."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. The only route of a Flask application is `@app.get(\"/turnos/<int:numero>\")`; a `turno` is an appointment. `POST /turnos/8` arrives. Appointment 8 exists. Who answers, and with which code?",
+      "opciones": [
+        "The function, with 200, because the appointment exists",
+        "The function, with 404, because there’s nothing to save",
+        "Flask, with 405, because the route doesn’t accept that method"
+      ],
+      "explicacion": "Flask, with 405. The address matches, the method doesn’t, and the function never gets to run. It’s from class 5 in this stage. The most common mistake is to think about appointment 8: nobody looked for it. Today it matters to know what gets answered before a function runs, because you’re going to write a check that acts at that moment."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A query fetches a store’s orders (`pedidos`): `con.execute(\"SELECT * FROM pedidos WHERE cliente_id = \" + cliente)`, and `cliente`, the customer, arrives in the address. Someone changes it to `con.execute(\"SELECT * FROM pedidos WHERE cliente_id = ?\", (cliente,))`. What has been solved?",
+      "opciones": [
+        "That the value isn’t read as part of the query",
+        "That each customer sees only their own orders",
+        "Both things, because now it filters by customer"
+      ],
+      "explicacion": "The first one. With the `?`, the value arrives separately and can’t change the query, as in class 12 of Data and databases. The second is still open: `cliente` comes from the address, and anyone who types another number gets another person’s orders. The query filters, but by a piece of data chosen by whoever is asking. Today that number will come from the session, and the question “may they?” will be asked on the server."
+    }
+  }
+}
