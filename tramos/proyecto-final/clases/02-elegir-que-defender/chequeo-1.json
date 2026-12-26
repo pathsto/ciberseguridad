@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una biblioteca de barrio tiene poco tiempo para cuidar sus sistemas y pide una lista de lo que puede salir mal. ¿Cuál de estas líneas sirve mejor para decidir qué hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un ataque grave deja a la biblioteca sin sistemas por mucho tiempo",
+        "Los datos de los socios no están lo bastante protegidos",
+        "Nadie controla la copia: si falla el disco, se pierde el mes"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera dice qué lo hace posible, qué pasaría y qué se pierde. Con eso se puede buscar evidencia, estimar un rango y pensar una medida. Las otras dos pueden ser ciertas, pero no dicen por dónde pasaría ni qué arreglar. El error más común es elegir la que suena más grave."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un club, un escenario dice: «Cualquier socio puede ver la dirección de otro». Como evidencia, alguien anotó: «Nunca nos pasó nada». ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un pedido con la cuenta de un socio que muestre la dirección de otro",
+        "Un caso en el que alguien haya usado mal una dirección",
+        "La opinión de quien programó el sistema"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta mostrar que hoy es posible: una prueba con una cuenta propia, en la copia. Un caso real serviría para estimar cada cuánto pasa, y no hace falta para saber que la puerta está abierta. La opinión de quien lo programó dice qué quiso hacer. Y «nunca nos pasó» habla del pasado, si es que alguien miraba."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un comedor escribió cinco escenarios: roban la lista de proveedores, alguien adivina la clave, engañan al agente con un correo, copian los menús y entran por la red. ¿Qué conviene sumar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Otro ataque, más difícil de detectar que esos cinco",
+        "Un olvido o una rotura que frene el trabajo",
+        "Una lista de las marcas de los equipos"
+      ],
+      "correcta": 1,
+      "explicacion": "Los cinco tienen a alguien que quiere hacer daño. Falta lo que pasa solo: una copia que dejó de hacerse, un disco que se rompe, la única persona que sabe algo y se enferma. Otro ataque más mira de nuevo el mismo lado. Las marcas son un dato del inventario, no un escenario."
+    }
+  ]
+}

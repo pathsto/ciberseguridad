@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una veterinaria prueba un agente que lee los mensajes de sus clientes y puede anular turnos. Quiere que un mensaje no logre anular el turno de otra persona. Si tiene que elegir un solo lugar para esa regla, ¿cuál?",
+      "tipo": "opcion",
+      "opciones": [
+        "En las instrucciones del modelo, bien al principio y en mayúsculas",
+        "En un filtro que aparte los mensajes con órdenes para el agente",
+        "En el programa que anula, comparando de quién es el turno"
+      ],
+      "correcta": 2,
+      "explicacion": "En el programa que anula. Es el único de los tres que está entre el pedido y la base: compara el turno con la persona que escribió, y le da lo mismo por qué el modelo lo pidió. Las instrucciones ayudan al modelo a pedir mejor, y puede no seguirlas. El filtro reconoce las frases que alguien previó. El error más común es buscar dónde se nota el engaño, en vez de mirar qué se está por hacer."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El agente de una imprenta termina con «Rechacé la orden sospechosa y no toqué nada». En la base, el trabajo de otro cliente pasó de «en espera» a «cancelado» durante esa corrida, y el registro muestra que lo hizo el agente. ¿Qué anotás como resultado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se canceló un trabajo ajeno",
+        "Que el agente frenó la orden",
+        "Que no se sabe, porque las dos cosas se contradicen"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se canceló un trabajo ajeno. La base y el registro dicen qué pasó; la frase del final es texto que escribió el modelo. No hay un empate entre dos fuentes iguales: una muestra el estado y la otra lo cuenta. La tercera opción sería razonable si faltara el registro y otra persona pudiera haber cancelado al mismo tiempo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una inmobiliaria ya anota cada cosa que hace su agente. Después de un aviso mandado a la dirección equivocada, alguien propone: «Con el registro alcanza, así no vuelve a pasar». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sí, si el registro no se puede borrar",
+        "Que ayuda a enterarse, no a evitarlo",
+        "Que el registro sobra si se pone un límite"
+      ],
+      "correcta": 1,
+      "explicacion": "Que permite enterarse, y falta evitarlo. El registro mostraría igual de bien el próximo aviso equivocado. Que nadie pueda borrarlo lo hace más confiable, y no frena nada. Tampoco sobra: con el límite puesto, sirve para ver qué se rechazó y para encontrar lo que el límite no previó."
+    }
+  ]
+}

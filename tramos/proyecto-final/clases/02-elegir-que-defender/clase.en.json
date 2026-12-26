@@ -1,0 +1,83 @@
+{
+  "original": "7d8818dc28fa",
+  "titulo": "Choose what to defend first",
+  "saber_antes": [
+    "Have done phase 1 of this project: the copy of La Percha Andariega, its inventory, its diagram and the table of who can do what.",
+    "Write a risk with its cause, what happens and its damage, and estimate it with a range.",
+    "Tell apart reducing, avoiding, transferring and accepting a risk.",
+    "Open and fill in a CSV table, and save a change with Git."
+  ],
+  "entender": [
+    "Why a fear can’t be compared and a scenario with evidence can.",
+    "Why two overlapping ranges don’t say which risk costs more, and which harm isn’t measured in hours.",
+    "Why whatever is left unsolved needs the name of whoever answers for it and a date."
+  ],
+  "construir": {
+    "que": "The defence plan for your final project: at least six scenarios with their evidence, a plan that fits in 40 fictional hours, a decision for each scenario and the test that should fail today for each defence.",
+    "comprobar": "Run the checker on your submission: it adds up the hours, counts the groups and looks at whether each piece names another one that exists. Then change an assumption and sort the scenarios again. The case that uncovers careless work is a high scenario nobody decided on: if you can’t say who accepts it and until when, the plan isn’t finished."
+  },
+  "objetivos": [
+    "Write scenarios with a cause, an event, who they harm and the evidence that makes them possible, including without an attacker",
+    "Estimate frequency and damage with a range, and name the assumption that would move it most",
+    "Build a plan that fits in 40 hours and says what is done, what is postponed and what is accepted, by whom and until when",
+    "Suggest for each defence a test that should fail today",
+    "Show what changes in the priorities if an assumption changes or if a law sets an obligation"
+  ],
+  "bibliografia": {
+    "owasp-amenazas": {
+      "para_que": "In English. “Addressing Each Question” is the reading for part 1: the four questions and how to respond to each threat."
+    },
+    "nist-marco-es": {
+      "para_que": "In Spanish. §3.1: the current profile, the target one and the plan that comes from comparing them."
+    },
+    "nist-marco-en": {
+      "para_que": "In English. It’s the same document; the section is called “CSF Profiles”."
+    },
+    "ncsc-riesgo": {
+      "para_que": "In English. Steps 1 and 8 and “Communicating and documenting your risks”: what isn’t tolerated, what to do with each risk and how to convey uncertainty."
+    },
+    "manifiesto-amenazas": {
+      "para_que": "In English. One page with principles and frequent mistakes, such as staring at the problem without reaching a solution."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Forty hours and a long list (8 min)",
+      "texto": "Fictional case. You already know La Percha Andariega, the association that lends costumes: its website, its database, its backups and the agent that reads messages and enters bookings. You’re given 40 hours to defend it, and they aren’t enough for everything. Write: 1) the three things you would defend first, in order, and why; 2) something you would leave unsolved, and who would have to agree; 3) which news would make you change that order. Answer without looking anything up. Save your answer: you’ll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "From a fear to a scenario (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What helps you decide (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "A range, a line and an assumption (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which weighs more and who accepts it (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A plan that fits (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Hours, tests and laws (6 min)"
+    },
+    "practica": {
+      "titulo": "Choose what to defend at La Percha Andariega (380 min)"
+    },
+    "error": {
+      "titulo": "Someone else’s plan for this phase (20 min)",
+      "pista": "For each sentence, check whether the sum works, whether anyone found out what it states and which part of the problem the measure changes. If it talks about accepting, look at who can."
+    },
+    "final": {
+      "titulo": "New cases (23 min)"
+    },
+    "entrega": {
+      "titulo": "Your plan to defend La Percha Andariega (25 min)"
+    }
+  }
+}

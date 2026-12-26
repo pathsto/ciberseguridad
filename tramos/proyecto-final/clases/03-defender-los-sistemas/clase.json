@@ -1,0 +1,167 @@
+{
+  "id": "proyecto-final/03",
+  "titulo": "Defender los sistemas sin cortar el trabajo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Haber armado la copia de La Percha Andariega y corrido su uso normal, como en la etapa 1 de este proyecto.",
+    "Leer y cambiar una función corta de Python, y guardar un cambio con Git.",
+    "Reconocer una consulta armada pegando texto y un texto mostrado sin escape, y saber cómo se corrige cada uno.",
+    "Saber qué es una cookie de sesión, un secreto y un hash con sal."
+  ],
+  "entender": [
+    "Por qué una prueba que nunca se vio fallar no demuestra que la defensa sirva.",
+    "Por qué la defensa va donde nace el problema, y qué puede cortar negar por defecto.",
+    "Por qué un secreto que se vio se cambia, y por qué una copia se restaura antes de confiar en ella."
+  ],
+  "construir": {
+    "que": "Tu copia defendida: seis defensas de cuatro grupos o más, cada una con su prueba, su commit y su decisión de media página, y una copia de la base restaurada y comparada.",
+    "comprobar": "Pasá el verificador: corre tus pruebas en una versión inicial, donde tienen que fallar, y en tu copia, donde tienen que pasar, y después las diez tareas. Luego sacá una defensa a mano y mirá si falla su prueba. El caso que descubre un trabajo flojo es una prueba que falla por otro motivo, por ejemplo porque el pedido ya estaba aceptado."
+  },
+  "objetivos": [
+    "Escribir una prueba, verla fallar por el motivo esperado y verla pasar después del cambio",
+    "Poner cada defensa en el lugar por el que pasan todos los caminos, y mostrar que lo necesario sigue andando",
+    "Reemplazar un secreto que quedó a la vista, sin guardar el nuevo en Git",
+    "Restaurar una copia en una carpeta vacía y comparar sus datos con los de la base",
+    "Registrar cada decisión con opciones, elección, consecuencia y cómo se confirma, y separar lo que quedó sin comprobar"
+  ],
+  "minutos": 616,
+  "bibliografia": [
+    {
+      "ref": "nist-inicio-es",
+      "grupo": "base",
+      "para_que": "En español. «Proteger» es la lectura de la parte 1."
+    },
+    {
+      "ref": "nist-inicio-en",
+      "grupo": "base",
+      "para_que": "En inglés. Es la misma guía; la página se llama «Protect»."
+    },
+    {
+      "ref": "python-unittest-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. «Ejemplo sencillo»: la forma de una prueba."
+    },
+    {
+      "ref": "madr-plantilla",
+      "grupo": "base",
+      "para_que": "En inglés. De ahí salen las cuatro partes de cada decisión."
+    },
+    {
+      "ref": "owasp-autorizacion",
+      "grupo": "base",
+      "para_que": "En inglés. «Deny by Default» y «Validate the Permissions on Every Request», para la lectura 2."
+    },
+    {
+      "ref": "owasp-secretos",
+      "grupo": "base",
+      "para_que": "En inglés. §9.2: qué hacer con un secreto que quedó a la vista."
+    },
+    {
+      "ref": "owasp-claves",
+      "grupo": "base",
+      "para_que": "En inglés. La parte de scrypt, si elegís cambiar cómo se guardan las claves de las cuentas."
+    },
+    {
+      "ref": "sqlite-wal",
+      "grupo": "base",
+      "para_que": "En inglés. §4: qué guarda el archivo que termina en -wal y qué se pierde sin él."
+    },
+    {
+      "ref": "owasp-contenedores",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Las reglas 1, 2, 3, 5a, 8 y 12, para la parte optativa."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Una tarde para arreglarlo (8 min)",
+      "texto": "Caso ficticio. En la web de una asociación, un grupo puede ver los préstamos de otro. Tenés una copia del código para probar, permiso para cambiarla y una tarde. Escribí: 1) qué harías primero y qué después; 2) cómo le mostrarías a la coordinadora, que no lee código, que quedó arreglado; 3) cómo sabrías que no rompiste ninguna tarea de las demás personas. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una prueba que primero falla (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué ve una prueba (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Arreglar donde nace (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Dónde va el cambio (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que queda escrito (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Secretos, copias y lo que falta (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/03-defender-los-sistemas",
+      "verifica": "labs/03-defender-los-sistemas/check.sh",
+      "titulo": "Defender La Percha Andariega (490 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "Una entrega ajena de esta etapa (20 min)",
+      "pista": "Para cada frase, buscá qué se miró y qué no. Si habla de una prueba, por qué falló antes. Si habla de una tarea, con qué cuenta se hizo."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu tercera entrega del proyecto (25 min)"
+    }
+  ]
+}

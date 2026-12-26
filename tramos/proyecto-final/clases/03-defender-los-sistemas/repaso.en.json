@@ -1,0 +1,32 @@
+{
+  "original": "78b1394f246f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a club’s website, a member’s account doesn’t show the “Delete booking” button. You have to note whether that account can delete bookings. The website is a test copy of yours. What do you do?",
+      "opciones": [
+        "You note that it can’t, and save a screenshot of the page as evidence of it",
+        "You send the delete request with that account and look at the database",
+        "You search the logs for whether it ever deleted one"
+      ],
+      "explicacion": "You send the request and look at the database. A missing button says what the page shows, not what the server does when the request arrives anyway. The logs tell what happened, and never having deleted one doesn’t say it can’t. In this phase each test does exactly that: it sends the request with the wrong account and looks at how the data ended up."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An agreement authorises you to change a copy of a library’s website, on your computer. It was signed by the director, who is the one who authorises the work. Your fix works well there, and the technician asks you: “put it on the real one today, I’ve got the password”. What is missing?",
+      "opciones": [
+        "For the director to authorise that change on the real system",
+        "For the technician to give you the password through a secure channel and then change it",
+        "For the fix to have a test that passes"
+      ],
+      "explicacion": "The authorisation is missing. The agreement names your copy, and the real system is a different scope. The password solves how to get in, and a test that passes shows the fix works on your copy: neither says you may touch the other one. In this project everything you change is on your copy."
+    },
+    "rep-3": {
+      "enunciado": "Instead of each password, a website stores a slow hash calculated with a random value that is different for each account, the salt. Somebody types their password to sign in. How does the website know whether it’s the right one?",
+      "opciones": [
+        "It decrypts what is stored using that account’s salt and compares the two passwords",
+        "It looks in the database for an account with the same hash",
+        "It calculates the hash of what they typed, with that account’s salt, and compares"
+      ],
+      "explicacion": "It calculates again and compares. A hash isn’t decrypted: there’s no way back, and that’s why whoever takes the database doesn’t have the passwords in view. The salt isn’t a key, it only makes two identical passwords give different results. That’s also why searching the whole database for “the same hash” is no use. If you choose to change how La Percha stores its passwords, this is the calculation you’ll write."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un taller tiene 10 horas. Hay una medida de 9 horas que responde a un escenario alto y tres medidas de 3 horas que responden a otros tres, también altos. ¿Qué hay que mirar antes de elegir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuál medida se usa más en otras organizaciones",
+        "Qué queda abierto con cada opción y quién lo acepta",
+        "Cuántas medidas entran: conviene la opción que hace más"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dos opciones entran, y cada una deja algo alto sin resolver. Hay que comparar lo que queda abierto y llevárselo a quien responde. Contar medidas no alcanza: tres arreglos pueden pesar menos que uno. Lo que hacen otras organizaciones da ideas, y no dice qué te pasa a vos."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una medida dice: «Que cada vendedor cambie solo sus ventas». ¿Cuál es una prueba que tendría que fallar hoy, si el problema existe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un vendedor pide cambiar la venta de otro, y el sistema lo rechaza",
+        "Un vendedor cambia una venta suya, y el cambio se guarda",
+        "El encargado lee el código y confirma que hay un control"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera espera un rechazo. Si el problema existe, hoy el cambio se acepta y la prueba falla; con la medida puesta, pasa. La segunda comprueba que lo necesario siga andando: hace falta, pero hoy ya pasa, así que no muestra el problema. Leer el código puede ayudar a encontrarlo, y no es una prueba que se pueda repetir después del cambio."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Buscaste media hora en la ley de protección de datos de tu país y no encontraste ningún plazo para avisar. La ley dice que los detalles van en un reglamento, que no abriste. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no hay plazo para avisar en tu país",
+        "Que el plazo es de 72 horas, como en otros lugares",
+        "Qué leíste, y que falta mirar el reglamento"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo que leíste y lo que falta. «No lo encontré en la ley» no permite decir que no existe: la propia ley manda a otro texto. Copiar el plazo de otro país es inventarle una obligación al tuyo. Con lo que escribís, alguien puede seguir desde ahí."
+    }
+  ]
+}
