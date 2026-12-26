@@ -1,5 +1,5 @@
 ---
-original: 502c79ce02ef
+original: c201af328c6b
 ---
 # An API for the repairs
 
@@ -206,6 +206,119 @@ Hand in:
 
 ## Saved outputs
 
-@@SALIDAS@@
+They’re for anyone who can’t install the lab. They came from the CI test, run on 26 December 2026 on Ubuntu 24.04 with Python 3.12.3, Flask 3.1.3 and Chrome 158 without a window. Don’t look at them before writing your prediction. `[…]` marks what changes in each run, such as a password or a time, and the lines that were taken out.
+
+**A. Part 1. `crear-base`:**
+
+```text
+vera    […]
+omar    […]
+taller  […]
+agente  token-agente.txt
+```
+
+**B. Part 2. `test_contrato`, with the solution’s 18 cases and without the API.** The last line:
+
+```text
+FAILED (failures=15)
+```
+
+**C. Part 4. `pedir.py`, without the token and with the token.** The error says “A valid session or token is missing”:
+
+```text
+GET /api/arreglos -> 401 UNAUTHORIZED
+Content-Type: application/json
+WWW-Authenticate: Bearer realm="arreglos"
+
+{"error": "Falta una sesión o un token válidos."}
+```
+
+```text
+GET /api/arreglos -> 200 OK
+Content-Type: application/json
+
+{"arreglos":[{"id":3,"titulo":"Baldosa floja","detalle":"","sector":"Terraza","estado":"en_curso","creado_en":"2026-12-05 11:40:00"},{"id":2,"titulo":"Canilla que gotea","detalle":"La del fondo.","sector":"Patio","estado":"nuevo","creado_en":"2026-12-02 18:25:00"},{"id":1,"titulo":"Luz quemada en la escalera","detalle":"Entre el primer piso y el segundo.","sector":"Escalera","estado":"cerrado","creado_en":"2026-11-30 09:10:00"}]}
+```
+
+**D. Part 4. Case 9, with the rules as they came.** The cause and what the test says:
+
+```text
+AttributeError: 'int' object has no attribute 'strip'
+AssertionError: '500' != '422'
+```
+
+**E. Part 4. `python pedir.py POST /api/arreglos --token --json nuevo.json`, with the API finished:**
+
+```text
+POST /api/arreglos -> 201 CREATED
+Content-Type: application/json
+Location: /api/arreglos/5
+
+{"id":5,"titulo":"Persiana trabada","detalle":"","sector":"Lavadero","estado":"nuevo","creado_en":"[…]"}
+```
+
+**F. Part 5. What the server logged when the button was pressed:** as it came, corrected, and after signing out in another tab:
+
+```text
+"POST /api/arreglos/2/estado HTTP/1.1" 415 -
+"POST /api/arreglos/2/estado HTTP/1.1" 200 -
+"POST /api/arreglos/2/estado HTTP/1.1" 401 -
+```
+
+With the button as it came, the message said “Listo.” (done) and the status on the page was still `nuevo`.
+
+**G. Part 6. The agent as it came, against the finished API.** The last line:
+
+```text
+urllib.error.HTTPError: HTTP Error 401: UNAUTHORIZED
+```
+
+**H. Part 6. The agent with the token, without catching the error:**
+
+```text
+listar 200
+cargar 201
+[…]
+urllib.error.HTTPError: HTTP Error 403: FORBIDDEN
+```
+
+**I. Part 6. The finished agent, run after the previous one.** The error says “Your account can’t do that”:
+
+```text
+listar 200
+ya estaba: 4
+cambiar 403 Tu cuenta no puede hacer eso.
+```
+
+**J. What the server logged in G, H and I:**
+
+```text
+"GET /api/arreglos HTTP/1.1" 401 -
+"GET /api/arreglos HTTP/1.1" 200 -
+"POST /api/arreglos HTTP/1.1" 201 -
+"POST /api/arreglos/4/estado HTTP/1.1" 403 -
+"GET /api/arreglos HTTP/1.1" 200 -
+"POST /api/arreglos/4/estado HTTP/1.1" 403 -
+```
+
+**K. Part 6. The agent’s last line with each change.** `prioridad` is added:
+
+```text
+cambiar 403 Tu cuenta no puede hacer eso.
+```
+
+`titulo` is renamed `nombre`:
+
+```text
+KeyError: 'titulo'
+```
+
+`estado` is renamed `situacion`:
+
+```text
+cambiar 403 Tu cuenta no puede hacer eso.
+```
+
+With all three changes, `test_contrato` ended in `OK` and `test_api`, in `FAILED`. With the two changes of name, the button’s message said “Listo.”.
 
 > **Source:** the documentation of [Flask](https://flask.palletsprojects.com/en/stable/errorhandling/), by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt); [REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch), by MDN contributors, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), are linked. The lab and the cases are our own.

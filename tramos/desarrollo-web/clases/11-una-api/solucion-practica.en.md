@@ -1,9 +1,9 @@
 ---
-original: 3d5a75ef31ef
+original: fe12c9066a49
 ---
 # A reference solution
 
-There are many correct solutions. Compare what each request gets, not the lines. The outputs are from the lab’s test, run in CI on 23 December 2026 with Python 3.12.3, Flask 3.1.3 and Chrome without a window.
+There are many correct solutions. Compare what each request gets, not the lines. The outputs are from the lab’s test, run in CI on 26 December 2026 with Python 3.12.3, Flask 3.1.3 and Chrome without a window.
 
 ## 1. Read and prepare
 

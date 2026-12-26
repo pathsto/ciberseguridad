@@ -201,6 +201,119 @@ Entregá:
 
 ## Salidas guardadas
 
-@@SALIDAS@@
+Son para quien no puede instalar el laboratorio. Salieron de la prueba del CI, corrida el 26 de diciembre de 2026 en Ubuntu 24.04 con Python 3.12.3, Flask 3.1.3 y Chrome 158 sin ventana. No las mires antes de escribir tu predicción. `[…]` marca lo que cambia en cada corrida, como una contraseña o una hora, y los renglones que se sacaron.
+
+**A. Parte 1. `crear-base`:**
+
+```text
+vera    […]
+omar    […]
+taller  […]
+agente  token-agente.txt
+```
+
+**B. Parte 2. `test_contrato`, con los 18 casos de la solución y sin la API.** El último renglón:
+
+```text
+FAILED (failures=15)
+```
+
+**C. Parte 4. `pedir.py`, sin el token y con el token:**
+
+```text
+GET /api/arreglos -> 401 UNAUTHORIZED
+Content-Type: application/json
+WWW-Authenticate: Bearer realm="arreglos"
+
+{"error": "Falta una sesión o un token válidos."}
+```
+
+```text
+GET /api/arreglos -> 200 OK
+Content-Type: application/json
+
+{"arreglos":[{"id":3,"titulo":"Baldosa floja","detalle":"","sector":"Terraza","estado":"en_curso","creado_en":"2026-12-05 11:40:00"},{"id":2,"titulo":"Canilla que gotea","detalle":"La del fondo.","sector":"Patio","estado":"nuevo","creado_en":"2026-12-02 18:25:00"},{"id":1,"titulo":"Luz quemada en la escalera","detalle":"Entre el primer piso y el segundo.","sector":"Escalera","estado":"cerrado","creado_en":"2026-11-30 09:10:00"}]}
+```
+
+**D. Parte 4. El caso 9, con las reglas como vinieron.** La causa y lo que dice la prueba:
+
+```text
+AttributeError: 'int' object has no attribute 'strip'
+AssertionError: '500' != '422'
+```
+
+**E. Parte 4. `python pedir.py POST /api/arreglos --token --json nuevo.json`, con la API terminada:**
+
+```text
+POST /api/arreglos -> 201 CREATED
+Content-Type: application/json
+Location: /api/arreglos/5
+
+{"id":5,"titulo":"Persiana trabada","detalle":"","sector":"Lavadero","estado":"nuevo","creado_en":"[…]"}
+```
+
+**F. Parte 5. Lo que anotó el servidor al apretar el botón:** como venía, corregido, y después de salir en otra pestaña:
+
+```text
+"POST /api/arreglos/2/estado HTTP/1.1" 415 -
+"POST /api/arreglos/2/estado HTTP/1.1" 200 -
+"POST /api/arreglos/2/estado HTTP/1.1" 401 -
+```
+
+Con el botón como venía, el aviso dijo «Listo.» y el estado de la página siguió en `nuevo`.
+
+**G. Parte 6. El agente como vino, contra la API terminada.** El último renglón:
+
+```text
+urllib.error.HTTPError: HTTP Error 401: UNAUTHORIZED
+```
+
+**H. Parte 6. El agente con el token, sin atrapar el error:**
+
+```text
+listar 200
+cargar 201
+[…]
+urllib.error.HTTPError: HTTP Error 403: FORBIDDEN
+```
+
+**I. Parte 6. El agente terminado, corrido después del anterior:**
+
+```text
+listar 200
+ya estaba: 4
+cambiar 403 Tu cuenta no puede hacer eso.
+```
+
+**J. Lo que anotó el servidor en G, H e I:**
+
+```text
+"GET /api/arreglos HTTP/1.1" 401 -
+"GET /api/arreglos HTTP/1.1" 200 -
+"POST /api/arreglos HTTP/1.1" 201 -
+"POST /api/arreglos/4/estado HTTP/1.1" 403 -
+"GET /api/arreglos HTTP/1.1" 200 -
+"POST /api/arreglos/4/estado HTTP/1.1" 403 -
+```
+
+**K. Parte 6. El último renglón del agente con cada cambio.** Se agrega `prioridad`:
+
+```text
+cambiar 403 Tu cuenta no puede hacer eso.
+```
+
+`titulo` pasa a llamarse `nombre`:
+
+```text
+KeyError: 'titulo'
+```
+
+`estado` pasa a llamarse `situacion`:
+
+```text
+cambiar 403 Tu cuenta no puede hacer eso.
+```
+
+Con los tres cambios, `test_contrato` terminó en `OK` y `test_api`, en `FAILED`. Con los dos cambios de nombre, el aviso del botón dijo «Listo.».
 
 > **Fuente:** la documentación de [Flask](https://flask.palletsprojects.com/en/stable/errorhandling/), de Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt); [REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es), y [Uso de Fetch](https://developer.mozilla.org/es/docs/Web/API/Fetch_API/Using_Fetch), de los colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es), se enlazan. El laboratorio y los casos son propios.

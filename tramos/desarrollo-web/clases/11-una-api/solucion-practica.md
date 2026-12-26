@@ -1,6 +1,6 @@
 # Una resolución de referencia
 
-Hay muchas soluciones correctas. Compará qué contesta cada pedido, no los renglones. Las salidas son de la prueba del laboratorio, corrida en el CI el 23 de diciembre de 2026 con Python 3.12.3, Flask 3.1.3 y Chrome sin ventana.
+Hay muchas soluciones correctas. Compará qué contesta cada pedido, no los renglones. Las salidas son de la prueba del laboratorio, corrida en el CI el 26 de diciembre de 2026 con Python 3.12.3, Flask 3.1.3 y Chrome sin ventana.
 
 ## 1. Leer y preparar
 
