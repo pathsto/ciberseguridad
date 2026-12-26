@@ -123,6 +123,7 @@
     {
       "numero": 16,
       "titulo": "Que la falla no vuelva",
+      "carpeta": "16-que-la-falla-no-vuelva",
       "practica": "Qué se aprende: buscar todos los lugares donde se repite una causa y dejar pruebas que avisen si vuelve. Leer «Create Unit and Integration Test Cases for Authorization Logic» en la guía de autorización de OWASP y «Preparing to automate the authorization matrix» en la de pruebas de autorización, en inglés. Partir de un aviso sobre una sola ruta: reproducirlo con una prueba, arreglarlo y buscar la misma causa en el resto con la lista de rutas y un buscador chico escrito con ast. Anotar qué marcó de más y qué no puede ver. Convertir la prueba en una que recorra todas las rutas, para que incluya las que se agreguen. Revisar un cambio entregado por un asistente que hace pasar la prueba porque la debilitó, y explicar cómo se nota. Un solo comando corre todo. Después, un script pone al azar varias fallas del tramo en una copia, sin mostrarlas: encontrarlas, arreglar tres y comparar al final. El mismo script guarda para la evaluación un grupo de fallas que no salen en la clase y un registro nuevo. Resultado: el buscador, las pruebas y un informe con lo encontrado, lo que faltó y lo que las pruebas no cubren. Se apoya en todo el tramo; cada caso recuerda la idea que usa."
     }
   ],

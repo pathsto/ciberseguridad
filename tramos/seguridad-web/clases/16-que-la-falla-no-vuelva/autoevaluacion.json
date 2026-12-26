@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una veterinaria, el buscador marca las rutas que reciben `ficha` y no llaman a `puede_ver`. Hoy no marca ninguna. La aplicación tiene además un agente: recibe un mensaje escrito, saca de ahí el número de ficha y la muestra. ¿Qué conviene hacer con el agente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada especial: usa las mismas fichas, y las rutas de las fichas ya están revisadas",
+        "Leerlo aparte y probarlo con la ficha de otra persona: la regla no lo alcanza",
+        "Cambiarle el nombre a la función para que el buscador la pueda encontrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Leerlo aparte y probarlo. El número no llega como parámetro sino adentro de un mensaje, así que la regla no habla de esa función. Que las rutas estén bien no protege otro camino hacia los mismos datos. Cambiar el nombre no cambia lo que mira la regla, que es el parámetro. Es el mismo caso de `exportar`: otro lugar por donde entra el número."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una prueba decía `assertEqual(codigo, 403)`: quien no es del equipo no puede ver los sueldos. En un cambio aparece así: `assertNotEqual(codigo, 500)`. La nota dice «más flexible, por si cambia el código». ¿Qué deja de detectar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la página de sueldos se le muestre a cualquiera, con un 200",
+        "Que la página de sueldos se corte con un error, con un 500",
+        "Nada: si alguien rompe el permiso, la prueba va a fallar igual"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se muestre, con un 200. Un 200 es distinto de 500, así que la prueba pasa justo en el caso que tenía que impedir. El corte con 500 es lo único que todavía detecta. Si de verdad se quiere permitir 403 o 404, se escriben esos dos: `assertIn(codigo, (403, 404))`. Aceptar más respuestas es una de las señales, y hay que mirar cuáles entraron."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Tres plantillas de un foro muestran texto de otras personas sin convertir. Alguien propone agregar una política de contenido, que limita qué programas acepta el navegador, y no tocar las plantillas. ¿Qué va a la causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La política, porque alcanza a las tres plantillas a la vez y a las que vengan",
+        "Arreglar la plantilla del aviso y usar la política para cubrir a las otras dos",
+        "Convertir el texto en las tres, y sumar la política para limitar el daño"
+      ],
+      "correcta": 2,
+      "explicacion": "Convertir en las tres. Sin eso, el texto de otra persona sigue cambiando la página: puede poner un título falso o un formulario aunque ningún programa corra. La política vale la pena como segunda defensa. Que alcance a todas a la vez la hace cómoda, pero limita lo que pasa después y no por qué pasa. Arreglar solo la del aviso deja dos con la misma causa."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un cine tiene 40 pruebas que revisan, ruta por ruta, que nadie vea entradas ajenas. Pasan todas. La página de ingreso contesta «esa cuenta no existe» o «clave incorrecta», según el caso. ¿Qué dicen las 40 pruebas sobre eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, y no están mal: preguntan por otra cosa",
+        "Que no es una falla, porque alguna la habría detectado",
+        "Que están mal escritas, porque tendrían que haber avisado"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. Preguntan quién ve cada entrada, y el ingreso revela qué cuentas existen, que es otra causa. Hace falta otra prueba: el mismo mensaje y el mismo código para una cuenta que no existe y para una clave mal escrita. El número 40 tranquiliza, pero cuenta casos de una misma pregunta. Por eso el informe lleva una lista de lo que no se miró."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. La lista de aceptadas de un equipo tiene 60 funciones y ninguna lleva motivo. Hoy el buscador marca una nueva, y alguien propone sumarla para que la prueba vuelva a pasar. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sumarla ahora y pedir que alguien revise las 61 más adelante",
+        "Leer la nueva y decidir si tiene la causa, antes de tocar la lista",
+        "Vaciar la lista y arreglar las 61, porque el buscador las marcó"
+      ],
+      "correcta": 1,
+      "explicacion": "Leer la nueva. Si tiene la causa, se arregla; si no, se acepta con su motivo. Sumarla sin leer usa la lista para callar el aviso, y «más adelante» no tiene fecha ni responsable. Vaciar la lista trata a cada marca como una falla, y un buscador también marca de más. Las 60 sin motivo son una deuda: conviene revisarlas de a poco, y empezar a escribir motivos hoy."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una cooperativa tiene una aplicación en Flask. Llega este aviso: «sin entrar con mi cuenta abrí `/actas/7` y leí el acta de una reunión». Las actas son solo para socios. Otras rutas usan arriba de la función `@con_sesion`, que pide haber entrado. Escribí el plan completo: la prueba del aviso y la que la acompaña, la causa en una frase, cómo buscarla en el resto, qué marcaría de más tu buscador y qué no vería, la prueba que recorre todo y qué queda sin cubrir.",
+      "respuesta_modelo": "Prueba del aviso: sin sesión, pedir `/actas/7`; se espera el rechazo que usa la aplicación en las otras rutas, y que el texto del acta no aparezca. Hoy tiene que fallar porque el acta aparece. La acompaña otra: con la cuenta de un socio, la misma acta se lee. Causa: una ruta que muestra datos de la cooperativa no pide haber entrado. Buscar: recorrer `app.url_map` y pedir cada ruta sin sesión; y un buscador con `ast` que marque las funciones que son una ruta y no llevan el decorador `con_sesion`. Marca de más: la página de ingreso y la portada, que son públicas; van a una lista de aceptadas, con el motivo. No ve: una ruta registrada con `add_url_rule`, un decorador puesto en un orden que no protege, ni si un socio puede ver algo que solo es de la comisión. Prueba general: cada ruta de `url_map`, sin sesión, da el rechazo esperado, salvo las públicas anotadas; una ruta nueva entra sola. Comprobación: sacar `@con_sesion` de otra ruta y ver que la prueba falla. Sin cubrir: los permisos entre socios, y si alguien leyó actas antes del arreglo, que se busca en los registros.",
+      "explicacion": "Si tu plan busca solo rutas de actas, buscó por el síntoma. Si falta la prueba de quien sí puede, un arreglo que cierre todo pasaría igual. También vale poner la regla al revés, para toda la aplicación: pedir sesión siempre y anotar las excepciones. En ese caso la prueba general sigue haciendo falta, para cuidar esa lista."
+    }
+  ]
+}

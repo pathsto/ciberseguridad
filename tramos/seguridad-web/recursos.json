@@ -645,7 +645,7 @@
       "url": "https://flask.palletsprojects.com/en/stable/api/",
       "licencia": "BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: after_request en Flask y en Blueprint, y handle_exception. Dice a qué respuestas llega cada una. Solo enlace.",
+      "por_que": "Clases 7 y 16. Leído: after_request en Flask y en Blueprint, handle_exception y url_map. Dice a qué respuestas llegan las dos primeras y dónde está la lista de rutas. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1096,7 +1096,18 @@
       "url": "https://docs.python.org/3/library/ast.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 16. Leído: NodeVisitor. Es la herramienta con que el buscador de la práctica recorre el código. Solo enlace.",
+      "por_que": "Clase 16. Leído: la descripción de los nodos, «ast Helpers» (parse y walk) y NodeVisitor. Es la herramienta con que el buscador de la práctica recorre el código. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ssdf-nist",
+      "titulo": "SP 800-218: Secure Software Development Framework (SSDF) Version 1.1",
+      "autor": "Murugiah Souppaya, Karen Scarfone y Donna Dodson, NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 16. Leído: las prácticas PW.8.2 y RV.3.3 de la tabla 1. Recomienda sumar pruebas de las fallas ya informadas y buscar otras parecidas para eliminar la clase entera. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     }

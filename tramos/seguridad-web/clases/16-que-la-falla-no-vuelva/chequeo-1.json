@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En la página de un gimnasio, una persona vio un recibo ajeno cambiando un número en la dirección. El equipo ya corrigió esa página. ¿Qué conviene hacer después?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscar qué otras páginas muestran algo sin comprobar de quién es",
+        "Revisar una por una las otras páginas del sitio que muestran recibos",
+        "Dar el caso por cerrado y estar atentos a que llegue otro aviso"
+      ],
+      "correcta": 0,
+      "explicacion": "Buscar la misma causa: páginas que muestran algo sin comprobar de quién es. Puede estar en los recibos, en las rutinas o en los datos de la cuenta. Mirar solo los recibos busca por el tema del aviso, que es el síntoma, y deja afuera el resto. Esperar otro aviso deja la tarea a quien se cruce con la falla, y esa persona puede no avisar."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Escribís una prueba para un aviso. Al correrla dice `ERROR` y, en el último renglón, `KeyError: 'fecha'`, en la línea de la prueba que arma los datos del pedido. ¿Qué mostró sobre el aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el aviso era cierto: la prueba salió en rojo antes del arreglo",
+        "Nada todavía: se cortó antes de hacer el pedido",
+        "Que la causa del aviso es una fecha que falta en la aplicación"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada todavía. La prueba se cortó al armar sus propios datos, así que no llegó a pedir ni a comparar. El rojo que sirve es un `FAIL` con la diferencia que cuenta el aviso. La tercera opción lee el mensaje sin mirar en qué línea ocurrió: es una línea de la prueba, no de la aplicación."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En la página de una biblioteca, una reseña escrita con etiquetas HTML aparecía en negrita: el texto de una persona se ponía en la página sin convertir. ¿Cuál de estos hallazgos tiene la misma causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los títulos de la portada salen en negrita, como pide la plantilla del sitio",
+        "Un libro que está prestado figura como disponible hasta el día siguiente",
+        "El correo semanal, en HTML, pega la última reseña tal como llegó"
+      ],
+      "correcta": 2,
+      "explicacion": "El correo. Otra vez, un texto ajeno se pone en un documento HTML sin convertir, aunque nadie haya visto una negrita ahí. Los títulos tienen el mismo aspecto que el aviso y otra causa: esa negrita la escribió el sitio. El libro es un error de otra clase. El parecido que importa es cómo se produce, no cómo se ve."
+    }
+  ]
+}

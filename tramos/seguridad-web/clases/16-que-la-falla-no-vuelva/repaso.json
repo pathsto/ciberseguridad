@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una clínica muestra cada turno en `/turnos/481`. Alguien propone usar códigos largos al azar, como `/turnos/k7Qx…`, en lugar de preguntar de quién es el turno. ¿Qué logra ese cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reemplaza el permiso: un código que no se puede adivinar ya dice de quién es",
+        "Hace más difícil adivinar, y quien tenga el código sigue viendo el turno",
+        "Empeora las cosas, porque un código largo tarda más en buscarse en la base"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo hace más difícil de adivinar, y nada más. Un código aparece en el historial, en un correo reenviado o en una captura, y quien lo tenga entra. El permiso contesta otra pregunta: si esa cuenta puede ver ese dato. Se pueden usar las dos cosas; la que no puede faltar es el permiso, en el servidor y en cada pedido. Hoy vas a buscar las rutas donde falta."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Alguien arregla una búsqueda que pegaba el apellido en la consulta, y después escribe una prueba con `D'Ávila`. La prueba pasa. ¿Qué le falta para saber que esa prueba cuida el arreglo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Agregar otros apellidos con apóstrofo hasta llegar a una lista larga",
+        "Correrla varias veces, por si una de ellas da un resultado distinto",
+        "Verla fallar con el código de antes, sin el arreglo puesto"
+      ],
+      "correcta": 2,
+      "explicacion": "Verla fallar sin el arreglo. Si con el código viejo también pasa, está mirando otra cosa: por ejemplo, pide una página que no usa esa búsqueda. Más apellidos o más corridas repiten la misma duda. En esta clase todas las pruebas empiezan así: primero en rojo, por el motivo que esperabas."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una panadería agrega una cabecera de seguridad a su sitio. La prueba pide la portada, encuentra la cabecera y pasa. ¿Qué se sabe de las páginas de error y de la de pedidos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada todavía: la prueba miró una sola respuesta",
+        "Que la tienen, porque salen del mismo servidor",
+        "Que no la tienen, porque la prueba no las nombra"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada todavía. Según dónde se agregue, la cabecera puede salir en todas las respuestas o solo en esa. Que venga del mismo servidor no alcanza, y que la prueba no las nombre tampoco dice que falte. Hay que pedirlas. Hoy vas a escribir una prueba que recorre todas las rutas, para no confiar en una sola."
+    }
+  ]
+}

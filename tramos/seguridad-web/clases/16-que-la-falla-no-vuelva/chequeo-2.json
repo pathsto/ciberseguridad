@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un programa tiene una función con este comentario: `# Falta llamar a revisar_edad()`. Adentro no la llama. Dos personas buscan las funciones que no llaman a `revisar_edad`: una busca ese texto en el archivo y la otra usa `ast` y busca un `Call` con ese nombre. ¿Qué pasa con esta función?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las dos la encuentran, porque el nombre está escrito ahí",
+        "La del texto la da por buena; la de `ast` la señala",
+        "La de `ast` se corta, porque la función nombrada no está"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo la de `ast` la señala. Para la búsqueda de texto, el nombre aparece y parece que está llamada. En el árbol los comentarios no están, y no hay ningún `Call` con ese nombre. `ast` no se corta: lee la forma del programa y no comprueba que las funciones existan."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un buscador señala las llamadas a `open` cuyo nombre de archivo no es un texto fijo. Lo probaste con un ejemplo malo y lo marcó. En el programa de una inmobiliaria no marca nada. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ese programa no abre archivos con un nombre que venga de afuera",
+        "Que el buscador está roto, porque en un programa real algo tiene que haber",
+        "Que en lo que leyó no hay una llamada con esa forma"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no hay una llamada con esa forma en lo que leyó. El programa puede abrir archivos de otra manera, por ejemplo con `Path(nombre).read_text()`, y el buscador no lo mira. La primera opción pasa de «no vi esta forma» a «no existe la falla». La segunda tampoco se sostiene: ya lo viste marcar un ejemplo malo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. El buscador de un equipo marca nueve funciones. Leíste una y está bien: comprueba el permiso de otra manera. ¿Qué hacés con ese renglón para que el buscador siga siendo útil?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anotarla como aceptada, con el motivo, y que siga avisando del resto",
+        "Cambiar la regla para que no marque funciones de ese archivo",
+        "Borrarla del informe, porque ya sabés que ahí no hay nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Aceptarla con su motivo. El resto sigue a la vista y otra persona puede discutir la razón. Dejar afuera el archivo entero calla también las funciones que se agreguen mañana. Borrarla del informe la hace volver en la próxima corrida, y quien la mire empieza de cero."
+    }
+  ]
+}

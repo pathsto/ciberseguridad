@@ -1,0 +1,32 @@
+{
+  "original": "f31d384db467",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "A fictional case. A program has a function with this comment: `# Falta llamar a revisar_edad()` (still need to call it). Inside, it does not call it. Two people look for the functions that do not call `revisar_edad`: one searches for that text in the file and the other uses `ast` and looks for a `Call` with that name. What happens with this function?",
+      "opciones": [
+        "Both find it, because the name is written there",
+        "The text one takes it as fine; the `ast` one points it out",
+        "The `ast` one breaks off, because the named function is not there"
+      ],
+      "explicacion": "Only the `ast` one points it out. For the text search, the name appears and it looks as if it were called. Comments are not in the tree, and there is no `Call` with that name. `ast` does not break off: it reads the shape of the program and does not check that the functions exist."
+    },
+    "c2-2": {
+      "enunciado": "A fictional case. A searcher points out calls to `open` whose file name is not a fixed text. You tried it with a bad example and it flagged it. In an estate agency’s program it flags nothing. What can you state?",
+      "opciones": [
+        "That this program does not open files with a name that comes from outside",
+        "That the searcher is broken, because a real program must have something",
+        "That in what it read there is no call with that shape"
+      ],
+      "explicacion": "That there is no call with that shape in what it read. The program may open files another way, for example with `Path(nombre).read_text()`, and the searcher does not look at that. The first option goes from “I did not see this shape” to “the flaw does not exist”. The second does not hold either: you already saw it flag a bad example."
+    },
+    "c2-3": {
+      "enunciado": "A fictional case. A team’s searcher flags nine functions. You read one and it is fine: it checks the permission another way. What do you do with that line so the searcher stays useful?",
+      "opciones": [
+        "Write it down as accepted, with the reason, and let it keep warning about the rest",
+        "Change the rule so that it does not flag functions in that file",
+        "Delete it from the report, because you already know there is nothing there"
+      ],
+      "explicacion": "Accept it with its reason. The rest stays in view and someone else can argue with the reason. Leaving out the whole file also silences the functions added tomorrow. Deleting it from the report brings it back in the next run, and whoever looks at it starts from scratch."
+    }
+  }
+}
