@@ -1,5 +1,5 @@
 ---
-original: c5754c948414
+original: 38efb120f4f5
 ---
 # To compare · Make reliable an agent that remembers wrongly, does too much or repeats itself
 
@@ -115,7 +115,7 @@ def hacer(pedido, corrida, paso, sistema, libreta, esperar):
         if intento < 3:
             esperar(ESPERAS[intento])
     if duda:
-        return {"derivar": f"I asked for {nombre} and no answer came. It is not known whether it was done."}
+        return {"derivar": f"I asked for {nombre} and it was left in doubt. It is not known whether it was done."}
     return {"derivar": f"I asked for {nombre} four times and it was busy. It was not done."}
 ```
 

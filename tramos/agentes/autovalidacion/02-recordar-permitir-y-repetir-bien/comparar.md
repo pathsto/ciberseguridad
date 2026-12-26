@@ -112,7 +112,7 @@ def hacer(pedido, corrida, paso, sistema, libreta, esperar):
         if intento < 3:
             esperar(ESPERAS[intento])
     if duda:
-        return {"derivar": f"Pedí {nombre} y no llegó respuesta. No se sabe si se hizo."}
+        return {"derivar": f"Pedí {nombre} y quedó en duda. No se sabe si se hizo."}
     return {"derivar": f"Pedí {nombre} cuatro veces y estaba ocupado. No se hizo."}
 ```
 
