@@ -1,0 +1,46 @@
+{
+  "original": "a339a8128420",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A radio station moves its application to another computer. The file with the data is called `radio.db`; the new configuration says `radios.db`. The server starts fine, and the page gives a 500 with `no such table: programas`. What explains the three things?",
+      "opciones": [
+        "The tables were lost when the file was moved",
+        "The program opened `radios.db`, which didn’t exist, and SQLite created it empty",
+        "The page’s query has the table’s name misspelled"
+      ],
+      "explicacion": "Another file was opened. `sqlite3.connect` creates the missing one without a warning, which is why the start says nothing and the error arrives with the first query. `radio.db` is still intact. Running the command that creates the tables there would make the 500 disappear, and the page would show an empty database: it would look as if everything had been lost. First you have to look at which file is opened."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In the book club, `conexion()` turns on foreign keys. The page rejects a comment on a book that doesn’t exist. One night a separate program runs, which imports comments from a spreadsheet with its own `sqlite3.connect`. In the morning there are three comments on books that don’t exist. Where is the fault?",
+      "opciones": [
+        "In the program that imports: its connection didn’t turn on foreign keys",
+        "In `conexion()`: it should have turned them on for the whole file",
+        "In the schema: `REFERENCES` isn’t enough for imported comments"
+      ],
+      "explicacion": "In the program that imports. Each connection asks for that check for itself, and the page’s can’t ask for it on behalf of the others: there’s no way to leave it turned on in the file. The schema is fine, because the same rule stopped the page. Besides adding the line to the importer, you have to look for what already went in: turning the keys on later doesn’t check it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Mora made an application for a library, with the members in `biblioteca.db`. Mora is going to keep the project in Git and wants whoever clones it to be able to get it running. What should go in the commit?",
+      "opciones": [
+        "`biblioteca.db`, so that whoever clones it already has the tables",
+        "`biblioteca.db` now, and take it out in the next commit",
+        "`esquema.sql`, with `biblioteca.db` in `.gitignore`"
+      ],
+      "explicacion": "The schema, and the database ignored. With `esquema.sql` and the command that runs it, whoever clones builds their own database, empty. The `.db` file brings the tables, but also the members. Taking it out in the next commit doesn’t delete it from the history: as in class 3, the earlier commit still has it. The order matters: first you ignore it and then you commit, because `.gitignore` doesn’t act on what is already tracked."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A hairdresser’s appointment page shows “Day: martes” and, next to “With:”, nothing. The template writes `{{ turno.dia }}` and `{{ turno.atiende }}`. The function asks for `SELECT id, dia FROM turnos WHERE id = ?` and answers 404 if there’s no row. In the database, that appointment has `atiende` filled in. Why does it come out blank?",
+      "opciones": [
+        "The appointment isn’t there, and the template wrote nothing",
+        "The query didn’t bring that column",
+        "The connection was closed before reaching the template"
+      ],
+      "explicacion": "The query didn’t bring it. The row has `id` and `dia`, and nothing else; the template asks for `atiende`, doesn’t find it and writes nothing, without a warning. If the appointment were missing, there would be a 404, and the day wouldn’t be seen either. If the connection had been closed too early, the query would fail and no page would come out; once read, the row doesn’t need it. It’s corrected by adding the column to the `SELECT`."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A chess club publishes its games. *Partidas* are the games, and `blancas` is who played white. `conexion()` and `cerrar()` are well made and registered. This is the rest of the program:\n\n```python\ndef leer_todas(ruta):\n    con = sqlite3.connect(ruta)\n    con.row_factory = sqlite3.Row\n    filas = con.execute(\"SELECT id, blancas FROM partidas ORDER BY id DESC\").fetchall()\n    con.close()\n    return filas\n\n\ndef create_app(config):\n    app = Flask(__name__)\n    app.config.update(config)\n    app.teardown_appcontext(cerrar)\n    partidas = leer_todas(app.config[\"DATABASE\"])\n\n    @app.get(\"/partidas\")\n    def ver_partidas():\n        return render_template(\"partidas.html\", partidas=partidas)\n\n    @app.get(\"/partidas/<int:numero>\")\n    def ver_partida(numero):\n        fila = conexion().execute(\n            \"SELECT id, blancas FROM partidas WHERE id = ?\", (numero,)\n        ).fetchone()\n        if fila is None:\n            abort(404)\n        return render_template(\"partida.html\", partida=fila)\n\n    return app\n```\n\nThe server started at 9, with 30 games. At 10, another program adds number 31 and commits. At 10:05 someone requests `/partidas` and `/partidas/31`. Predict what they see on each one and why. Someone suggests restarting the server every hour: say what it fixes and what it doesn’t. Write the change you’d make, which test would show it and which evidence would make you change your mind.",
+      "respuesta_modelo": "At 10:05, `/partidas` shows 30 and 31 isn’t there: the function uses the list `create_app` read once, at 9. `/partidas/31` gives 200 and shows it, because that function queries the database in each request and the change is committed. Restarting makes the list be read again and 31 appear, but the next game is missing again until the next restart. It doesn’t fix the cause. I’d change `ver_partidas` so that it makes the query itself, with `conexion()` and the same `ORDER BY`, and I’d delete `leer_todas` and the line that calls it. The test: with the server running, request the list, add a game from another connection, commit and request it again without restarting. Before the change it doesn’t appear; afterwards, it does. What would make me change my mind is 31 not being seen at `/partidas/31` either: there I’d look at whether it was committed and whether it’s the same file.",
+      "explicacion": "The two pages are about the same data and don’t match, and that’s the clue: one reads on starting and the other in each request. The data are in a database and the list still gets old, because what is shown is a copy in memory. If you said 31 is missing from both, check when each query runs. If you said it’s seen on both, look at who calls `leer_todas` and how many times. The restart is misleading: it makes the symptom disappear, and that’s why it looks like a fix. And if in your change you left `leer_todas` inside `ver_partidas`, the list is brought up to date, but it opens a second way of connecting, without the foreign keys or the rest of what `conexion()` sets up."
+    }
+  }
+}

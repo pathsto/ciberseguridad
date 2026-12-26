@@ -1,0 +1,142 @@
+{
+  "id": "agentes/11",
+  "titulo": "Probar el programa sin llamar al modelo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y escribir una función corta de Python con listas y diccionarios, como en Resolución de problemas y programación.",
+    "Saber que un modelo de lenguaje puede contestar distinto al mismo texto, y qué es la temperatura, como en Cómo funcionan los modelos de IA.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Qué es una prueba automática y qué hace cada protección del agente se explica acá.",
+    "Saber que un cambio sin confirmar no lo ve otra conexión, como en Datos y bases de datos. Lo usa una pregunta del final; la práctica no."
+  ],
+  "entender": [
+    "Qué parte de un agente se puede probar siempre igual y cuál no.",
+    "Por qué una prueba puede estar en verde sin haber probado nada.",
+    "Qué dicen y qué no dicen estas pruebas sobre un modelo de verdad."
+  ],
+  "construir": {
+    "que": "Seis pruebas automáticas para un agente en Python que ya tiene cinco protecciones, sin modelo, clave ni internet.",
+    "comprobar": "Corrélas con el programa completo: pasan todas. Después sacale las protecciones de a una y mirá qué prueba falla cada vez. Si sacás una y ninguna falla, esa protección no estaba probada, aunque una prueba lleve su nombre."
+  },
+  "objetivos": [
+    "Separar, en un agente, lo que se prueba con un fake model de lo que hay que medir con corridas del modelo.",
+    "Escribir para cada protección un guion que solo ella pueda frenar y una comparación que mire la base.",
+    "Sacar las protecciones de a una, predecir qué prueba falla y corregir la prueba que no lo note.",
+    "Señalar qué no demuestra un conjunto de pruebas en verde."
+  ],
+  "requiere": [],
+  "minutos": 287,
+  "bibliografia": [
+    {
+      "ref": "python-unittest-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes que siguen en inglés. «Ejemplo sencillo» y «Organización del código de pruebas» son la primera lectura de la práctica: cómo se escribe una prueba y cómo arranca cada una de cero."
+    },
+    {
+      "ref": "python-unittest-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma página."
+    },
+    {
+      "ref": "no-determinismo",
+      "grupo": "base",
+      "para_que": "En inglés. El §8.1 es la segunda lectura de la práctica: qué se sabe y qué se supone sobre por qué un modelo contesta distinto, y qué les hace eso a las pruebas."
+    },
+    {
+      "ref": "anthropic-evals",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Para lo que esta clase deja afuera: cómo se evalúa un agente con el modelo puesto, mirando también cómo quedó el sistema."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Diez veces treinta kilos (8 min)",
+      "texto": "Caso ficticio. Un comedor comunitario usa un agente que encarga comida. Irma le puso al programa un control: ningún encargo puede pasar de 40 kilos. Para probarlo, le escribió al agente diez veces «encargá bastante harina». Las diez veces el modelo pidió 30 kilos y el encargo se hizo. Irma anotó: «El control anda: diez de diez». ¿Qué mostraron esas diez corridas sobre el control? ¿Cómo lo probarías vos, de modo que la prueba dé lo mismo hoy y mañana? ¿Qué tendría que pasar para que te dieras cuenta de que tu prueba no sirve? Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo que varía y lo que no (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Quién hace de modelo (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un guion que una sola protección frena (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Si esa prueba ve algo (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Sacarla y ver qué falla (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué dice un verde (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/11-probar-el-programa",
+      "verifica": "labs/11-probar-el-programa/check.sh",
+      "titulo": "Cinco protecciones, de a una (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, seguí el guion de la prueba pedido por pedido, con el programa cambiado como dice la nota, y contá las filas que quedan.",
+      "titulo": "Las notas sobre las pruebas (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "0f88558b8d36",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A swimming pool's agent books classes. The program checks the time, from 8 to 20, and the age, from 3 years old. The test for the time asks for a class at 3 in the morning for someone aged 2, and expects it not to be booked. The time check is removed and the test still passes. What does that show?",
+      "opciones": [
+        "That this test wasn't testing the time",
+        "That the time check is unnecessary and can be removed",
+        "That the age check also looks at the time"
+      ],
+      "explicacion": "That the test wasn't testing it. The request has two things wrong, and the age is enough to stop it. Removing the time check would be the most expensive mistake: at 3 in the morning, with an allowed age, the class would be booked. Nor is there any reason to think that the age check looks at the time. The test is fixed with an allowed age."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. To test a cap of 10 turns, someone writes a fake model that asks for a new task every time and never answers anything else. With the cap, the test passes. What happens when it's removed?",
+      "opciones": [
+        "The test fails: there are more than 10 tasks",
+        "The test doesn't finish, neither passing nor failing",
+        "The test passes: the fake model didn't change"
+      ],
+      "explicacion": "It doesn't finish. With no cap and no final answer, nothing stops the loop, and the comparison comes afterwards. The first mistake is the most likely one: it's true that more than 10 are created, but you never get to count them. With a script of 12 different requests and a final answer, there would be 12 and the test would fail."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A team removed each of its agent's protections, and each time the test they expected failed. They put them back and all the tests pass. What can they claim?",
+      "opciones": [
+        "That the model won't make forbidden requests",
+        "That no forbidden request can get past the program",
+        "That the program stops the forbidden requests in their scripts"
+      ],
+      "explicacion": "The third. The tests cover the requests that someone wrote. The second goes further: a protection can be in place and leave a gap that no script touches. The first is about the model, which takes no part in these tests. What they have is still worth a lot: if someone deletes a protection tomorrow, they will find out."
+    }
+  }
+}

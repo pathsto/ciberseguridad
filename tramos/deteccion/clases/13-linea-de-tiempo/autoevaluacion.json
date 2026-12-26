@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un puerto deportivo, el reloj del portón marcaba de más 90 segundos (±3) hasta que lo pusieron en hora, cuando marcaba las 12:00:00. Desde ahí marca de más 0 (±1). El portón anotó «abre» a las 12:20:10. El reloj del surtidor atrasa 30 segundos (±4) y anotó «empieza la carga» a las 12:19:20. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Primero se abrió el portón, 70 segundos antes de la carga",
+        "Primero empezó la carga, 20 segundos antes de que se abriera el portón",
+        "Primero empezó la carga, 50 segundos antes de que se abriera el portón"
+      ],
+      "correcta": 1,
+      "explicacion": "El portón ya estaba en hora: 12:20:10 ±1. El surtidor atrasa, así que se suman 30: 12:19:50 ±4. Están a 20 segundos y los márgenes suman 5. La primera opción le resta al portón los 90 de antes del ajuste, que ya no valían. La última compara las horas marcadas, sin corregir la del surtidor. Dos cosas decidían: qué error valía a esa hora y para qué lado se corrige."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una computadora de un archivo de mapas escribe dos registros: `ingresos` y `copias`. Su reloj tiene un margen de ±6 segundos y ese día nadie lo tocó. `ingresos` anota que `lía` entró a las 16:40:02; `copias` anota que se copió un mapa a las 16:40:05. ¿Se sabe el orden?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: son dos fuentes, y los márgenes suman 12",
+        "Sí: primero el ingreso",
+        "No: tres segundos es menos que el margen del reloj"
+      ],
+      "correcta": 1,
+      "explicacion": "Primero el ingreso. Son dos archivos y un solo reloj, así que las dos horas llevan el mismo error. La primera opción cuenta fuentes en lugar de relojes. La tercera usa el margen, que sirve para decir a qué hora fue cada cosa y no para comparar dos marcas del mismo reloj. Y ojo con el paso siguiente: que `lía` haya entrado antes no dice que copió el mapa."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una regla avisa si alguien falla cinco veces y después entra, todo en 600 segundos, con el borde adentro. El primer fallo lo anotó la puerta, a las 10:00:00 ±5, y el ingreso correcto, la computadora, a las 10:09:58 ±5. Las horas ya están corregidas, son dos relojes distintos y los otros cuatro fallos están en el medio. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Avisa: 598 segundos es menos que 600",
+        "No avisa: con los márgenes pudo tardar 608",
+        "Dudoso: pudo tardar entre 588 y 608"
+      ],
+      "correcta": 2,
+      "explicacion": "Dudoso. La distancia es 598 y puede fallar por la suma de los márgenes, 10 para cada lado. Una parte de ese rango cumple el plazo y otra no. Es la idea de la clase 4, donde lo que hacía dudar era una línea repetida: si el resultado depende de algo que no se sabe, va a la lista de dudosos. El orden acá sí se sabe; lo que no se sabe es si entró en el plazo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una feria del libro se investiga quién sacó una lista de precios de `stand-4`. De `stand-7`, que tiene la misma lista, el registro de copias está completo y no muestra ninguna. De `stand-9`, que también la tiene, no llegó el registro. ¿Cómo quedan `stand-7` y `stand-9`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`stand-7`, fuera; `stand-9`, quizás",
+        "Los dos quizás, porque tienen la misma lista",
+        "Los dos fuera, porque ningún evento los muestra"
+      ],
+      "correcta": 0,
+      "explicacion": "Ningún evento muestra a ninguno de los dos, y la diferencia está en el hueco. En `stand-7` se podía ver y no hay nada: fuera. En `stand-9` no se podía ver: quizás, con «falta su registro de copias» al lado. Poner los dos en «quizás» hace perder tiempo con uno que ya se contestó. Poner los dos fuera usa como prueba un registro que nadie leyó. Es la diferencia de la clase 1 entre «no hubo» y «no hay datos»."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En un camping, con las horas corregidas, el generador se apagó a las 23:10:00 ±2 y a las 23:10:20 ±3 se borró una reserva. ¿Qué frase se sostiene con los dos registros, sin agregar nada?",
+      "tipo": "opcion",
+      "opciones": [
+        "La reserva se borró al apagarse el generador",
+        "El apagón fue primero y pudo provocar el borrado",
+        "La reserva se borró unos 20 segundos después del apagón"
+      ],
+      "correcta": 2,
+      "explicacion": "El orden está asegurado, porque 20 es más que 5, así que «después» se puede escribir, citando los dos registros. La primera, con «al apagarse», presenta las dos cosas como una sola. La segunda empieza bien y agrega una explicación posible: va en «se deduce», y con un motivo, que acá nadie dio. Un orden seguro es necesario para hablar de una causa y no alcanza."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un laboratorio de fotografía desapareció una carpeta. El martes, el informe decía que no había ninguna copia. El jueves, un agente leyó los registros y escribió: «10:31:00, Ema entra al laboratorio. 10:31:04, la cuenta `equipo` borra la carpeta. Ema entró y la borró. La carpeta se había copiado antes a un disco, a las 10:30:20. Corregí el informe del martes». Los datos: el reloj de la puerta marca de más 0 segundos, con ±5; el de la computadora, 0 segundos, con ±2. La copia la anotó la misma computadora, y esa línea llegó el jueves. La cuenta `equipo` la usan cinco personas. Reescribí el texto: qué se sostiene, qué no, qué falta y qué tendría que haber quedado escrito del martes.",
+      "respuesta_modelo": "Se sostiene que la copia fue antes que el borrado: son 44 segundos en el mismo reloj. También que la copia fue antes de que entrara Ema: 40 segundos entre dos relojes, con márgenes que suman 7. No se sostiene que Ema entrara antes del borrado: están a 4 segundos y los márgenes suman 7, así que no se sabe. Tampoco que lo haya hecho ella: el registro nombra una cuenta que usan cinco personas. Falta saber quién más estaba adentro. Y el informe del martes no se pisa: tiene que quedar qué decía. Texto: «10:30:20 ±2, la cuenta `equipo` copia la carpeta a un disco. 10:31:00 ±5, Ema entra al laboratorio. 10:31:04 ±2, la cuenta `equipo` borra la carpeta. No se sabe si Ema entró antes o después del borrado, ni quién usó la cuenta. El martes se creía que no había ninguna copia; cambió por la línea de las 10:30:20, que llegó el jueves».",
+      "explicacion": "Se mezclan cuatro cosas. El orden entre la puerta y la computadora está en duda, y el de las dos líneas de la computadora no. De la cuenta a la persona hay un salto. Y corregir un informe sin decir qué decía antes borra lo que se sabía el martes. La copia agrega algo que conviene mirar: si se hizo antes de que Ema entrara, alguien ya estaba usando la cuenta. Tu versión puede ser otra: fijate que no afirme el orden de esos 4 segundos, que no nombre a una persona como hecho y que diga desde cuándo se sabe lo de la copia."
+    }
+  ]
+}

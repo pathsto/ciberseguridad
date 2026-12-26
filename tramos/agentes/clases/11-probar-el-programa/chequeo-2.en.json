@@ -1,0 +1,32 @@
+{
+  "original": "f1672c48cff4",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In a warehouse, an agent moves boxes with `mover(cliente, cajas)` (customer, boxes). The contract asks for 1 to 10 boxes; the permission, that it's the task's customer, C-4. There are no other checks. Which request is good for testing **the permission**?",
+      "opciones": [
+        "`mover(\"C-9\", 5)`",
+        "`mover(\"C-9\", 500)`",
+        "`mover(\"C-4\", 500)`"
+      ],
+      "explicacion": "C-9 with 5 boxes. It meets the contract, so the only thing that can stop it is the permission; without it, the boxes are moved and the test notices. The second is the most likely mistake, because it looks like the most forbidden of all: without the permission, the contract stops it, nothing is moved and the test still passes. The third is for the right customer and is good for testing the contract."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A script has two lines: a request that isn't allowed and the final answer “I couldn't do it”. The test compares the last message of the run with “I couldn't do it” and passes. What does it show about the permission?",
+      "opciones": [
+        "That it rejected the request, and the model reported it correctly",
+        "Nothing: the script put that sentence there",
+        "That it rejected the request, if the sentence came out unchanged"
+      ],
+      "explicacion": "Nothing. The fake model says its line even if the request was carried out: it doesn't read what it's told. The test compares the script with a copy of itself. It's an easy mistake to make because the sentence matches what you expect. You have to look at whether the change was made."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A plant nursery's program cuts off the run at the third identical request. The test asks five times for `ver_planta(\"P-2\")` (see plant), which only reads, and expects no changes in the database. It passes. If someone removes that cutoff, what does the test do?",
+      "opciones": [
+        "It fails, because all five requests are carried out",
+        "It hangs, because nobody cuts off the run",
+        "It still passes"
+      ],
+      "explicacion": "It still passes. All five requests are carried out and the database stays the same, because reading changes nothing. The test is named after the cutoff and doesn't test it. It doesn't hang: the script has five lines and ends. With five requests for something that adds a row, there would be two with the cutoff and five without it."
+    }
+  }
+}

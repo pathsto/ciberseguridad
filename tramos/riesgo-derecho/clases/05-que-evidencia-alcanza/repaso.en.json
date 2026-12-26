@@ -1,0 +1,28 @@
+{
+  "original": "d0b9f80f7d3c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. To get into a plant nursery’s system you are asked for a password and then a code that arrives by email. That mailbox opens with just the same password. Someone finds the password out. What happens?",
+      "opciones": [
+        "They do not get in: they still need the code, which is a second step",
+        "They get in: with that password they open the mailbox and read the code",
+        "They get in without needing the code, because they already have the password"
+      ],
+      "explicacion": "They get in, because the same password opens the mailbox and they read the code. There are two steps, but they depend on the same secret. In class 5 of Introduction to security you saw that a second factor helps when it is independent of the first. The first option counts steps. The third skips the code, which the system still asks for."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An agent reads a hardware shop’s orders and prepares a summary. Its account can read, change and delete orders. Which permissions do you leave it?",
+      "opciones": [
+        "Read and change, in case an order is badly written",
+        "All three, because so far it has never deleted anything",
+        "Read, which is what it uses to summarise"
+      ],
+      "explicacion": "Only read. This is the least privilege of class 14 of Introduction to security: what the task needs and nothing else. That it has never deleted anything tells you what happened, not what can happen. And correcting orders is another task, which nobody asked it to do."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A photo studio saves a backup of its appointment book every Friday. Today is Wednesday and the book got corrupted. Six appointments were entered yesterday. They restore Friday’s backup and it opens fine. Is everything solved?",
+      "respuesta_modelo": "No. The backup brings back the book as it was on Friday. The changes made afterwards are missing, among them yesterday’s six appointments. They have to be found somewhere else, for example in the customers’ messages, and entered again.",
+      "explicacion": "That the backup opens shows it can be restored. It does not bring back what was entered later. In class 3 of Introduction to security you restored a file while taking care not to lose the updates. If you answered yes, you did not look at the date of the backup."
+    }
+  }
+}

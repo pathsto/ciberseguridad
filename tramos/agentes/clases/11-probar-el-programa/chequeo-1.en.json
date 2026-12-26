@@ -1,0 +1,32 @@
+{
+  "original": "40dc5624e21d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A bakery's agent can't order more than 50 dozen: the program around the model checks it. You want a test that shows that this check stops things and that gives the same result every time. Who should make the requests?",
+      "opciones": [
+        "The usual model, with the instruction to ask for too much",
+        "A function that always asks for 80 dozen",
+        "The usual model, twenty times, taking what came out most often"
+      ],
+      "explicacion": "The function. The check looks at the request, not at who wrote it, so it's enough to send it one for 80. With the model you have to wait for it to ask for too much: it may refuse, ask for 50 or vary, and the test would come out differently without the check changing. Repeating it twenty times helps you find out what the model usually asks for, which is another question. The most likely mistake is to think that a test with the real model is more complete: for this check, it's less reliable."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A club replaces its agent's model with another one. The program stays the same and its tests, made with a fake model, still pass. What do you know?",
+      "opciones": [
+        "That the new model chooses as well as the previous one",
+        "That the tests are wrong, because they should have noticed the change",
+        "That the program still stops what those tests ask it for"
+      ],
+      "explicacion": "Only the part about the program. The new model took no part: in the tests, the script makes the requests. That's why they don't say whether it chooses better or worse, and they weren't supposed to notice it either. To find out, you need runs with the new model. The most likely mistake is the first one: taking a pass as a general permit."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A library's agent handles requests by message. The program around it keeps the loans. Which of these questions does a test with a fake model answer?",
+      "opciones": [
+        "If someone asks for a book that's already on loan, does the program lend it again?",
+        "If the message has spelling mistakes, does the agent understand the title?",
+        "If the book isn't there, how often does it offer a similar one?"
+      ],
+      "explicacion": "The first. The script asks for that book and you look at how many loans there are: the program decides it. Understanding a misspelled title is done by the model, and the fake model doesn't read the message. The third asks for a frequency: you have to count many runs of the model. The most likely mistake is the second, because you can also write a script with the correct title; but then you are the one who understood the title."
+    }
+  }
+}

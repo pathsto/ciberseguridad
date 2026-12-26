@@ -1,0 +1,101 @@
+{
+  "original": "35022cb8d0cc",
+  "titulo": "Headers that set limits on the browser",
+  "objetivos": [
+    "Explain what each header limits and what it does not, and tell it apart from fixing the cause.",
+    "Write a policy with a new nonce per response and use report-only mode to decide what to adapt.",
+    "Adapt your own scripts to the policy without approving other people’s.",
+    "Check with tests that the headers are in normal, 404 and 500 responses, and that the nonce changes.",
+    "Decide on paper when to turn on HSTS and for how long."
+  ],
+  "saber_antes": [
+    "Read an HTTP response: status code, headers and body, as in class 12 of Data networks.",
+    "Say why a random value cannot be guessed and one built from the time can, as in class 2 of Applied cryptography.",
+    "Read and complete a short Python program, with functions and dictionaries, as in Problem solving and programming.",
+    "Recognise a tag and an attribute on a page, and open a terminal. What XSS is, Flask and the browser’s tools are explained here."
+  ],
+  "entender": [
+    "What each security header limits, what it lets through and why none of them fixes an XSS flaw.",
+    "Why a new policy is sent in report-only first, and what is adapted before enforcing it.",
+    "Why a header has to be in every response, including the error ones."
+  ],
+  "construir": {
+    "que": "A security policy with a nonce and three other defences for a Flask application, with the tests that go through its responses and a table of what each one limits.",
+    "comprobar": "With the flaw in place, the two comments with code change the title; with the policy enforced, they do not, and the step, the counter, the button and the cost keep working. The case that exposes badly done work is a 404 or 500 response without headers, or a nonce that is repeated: your tests have to fail in both. Check too that the comment with `<strong>` keeps coming out in bold until you fix the cause."
+  },
+  "bibliografia": {
+    "csp-owasp": {
+      "para_que": "In English. “Strict CSP” is the reading for part 1. “Policy Delivery” explains report-only mode."
+    },
+    "cabeceras-owasp": {
+      "para_que": "In English. “X-Content-Type-Options” and “Referrer-Policy”, for part 1; “Strict-Transport-Security”, for part 6."
+    },
+    "csp-mdn": {
+      "para_que": "In English. How the browser compares the nonce and which inline code it blocks. The Spanish version is older and does not cover nonces."
+    },
+    "marcos-mdn": {
+      "para_que": "In English. `frame-ancestors`: who can show the page in a frame, and why `default-src` does not replace it."
+    },
+    "nosniff-mdn": {
+      "para_que": "In English. What the browser does with the declared type."
+    },
+    "referrer-mdn": {
+      "para_que": "In English. What each value sends, and which ones leave `Origin` as `null`."
+    },
+    "hsts-mdn-es": {
+      "para_que": "In Spanish, with one sentence in English. What the browser remembers, and that it ignores the header if it arrives over HTTP."
+    },
+    "hsts-mdn-en": {
+      "para_que": "In English. The more complete version: IP addresses, subdomains and how to turn it off."
+    },
+    "hsts-owasp": {
+      "para_que": "In English. A short period to begin with, and the consequences of `preload`."
+    },
+    "flask-api": {
+      "para_que": "In English. `after_request`: which responses it reaches when it is registered on the application or on a blueprint."
+    },
+    "flask-seguridad": {
+      "para_que": "In English. “Security Headers”: the same headers, seen from Flask."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The review that changed the page (8 min)",
+      "texto": "Fictional case. A book club publishes on its site the reviews that anyone sends, just as they arrive. One review brought code, and the browsers of those who read it ran it. At the meeting, someone proposes: “There is a rule the server sends to the browser, so that it runs only our code. We put it on the front page and that’s that”. What else could a review like that do, apart from running code? Is that rule enough? What could stop working on the site the day they add it? Finally, on which pages would you put it and how would you check that it is there? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A second barrier (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What it stops and what gets through (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Warn first, block later (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What gets adapted (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Other headers, and every response (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "How far each one reaches (6 min)"
+    },
+    "practica": {
+      "titulo": "A policy for the workshop (180 min)"
+    },
+    "error": {
+      "titulo": "The notes of whoever enforced the policy (17 min)",
+      "pista": "For each note, read the policy word by word and ask yourself who decides: the server, which sends it, or the browser, which applies it. If it is about a value, ask yourself when it was made up."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}
