@@ -1,0 +1,32 @@
+{
+  "original": "5bfb5628d39d",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a community kitchen, the person in charge of purchasing gives you their password and tells you: “test whatever you like in the kitchen’s system”. The kitchen is run by a committee, and its bylaws say only the committee approves work on the systems. What do you have?",
+      "opciones": [
+        "A way in, and no authorisation yet",
+        "An authorisation, but only for what the purchasing account sees",
+        "An authorisation, because someone from the kitchen gave it to you"
+      ],
+      "explicacion": "You have a way in. The bylaws say who approves, and it isn’t the person in charge of purchasing. The second option sounds prudent because it narrows the scope, but it starts from the same mistake: that person can’t authorise even that. Before testing, the request goes to the committee, with what will be done and until when."
+    },
+    "c3-2": {
+      "enunciado": "Which of these conditions for stopping can anyone doing the work recognise in the same way?",
+      "opciones": [
+        "“Stop if the risk becomes unacceptable and tell the coordinator”",
+        "“Stop at any odd behaviour from the system and write it down”",
+        "“Stop if one of the ten tasks no longer passes and tell the coordinator”"
+      ],
+      "explicacion": "The one with the ten tasks: you run them, and they pass or they don’t. “Unacceptable” and “odd” ask for an opinion, and two people may answer differently just when there’s a rush. The first has something good, which is saying who to tell; it lacks a fact that triggers it."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Your agreement covers a plant nursery’s website. While reviewing it you see that the photos come from another company’s server, contracted by the nursery, and that the address has a number that’s easy to change. What do you do?",
+      "opciones": [
+        "You try a couple of numbers: the photos are the nursery’s",
+        "You write down the dependency and test nothing on that server",
+        "You don’t write it down, because it’s outside the agreement"
+      ],
+      "explicacion": "You write it down and don’t test it. The server is another company’s and the nursery can’t authorise tests there, even if the photos are its own. Leaving it out of the tests doesn’t erase it from the map: the nursery depends on it and is better off knowing. If more has to be known, you ask that company."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "9411af082b0e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A rowing club asks you to get to know its system and tell them how it is. You haven’t yet talked about what you may change. In the list of accounts there’s “mlopez”, which nobody on the team mentioned to you. What do you do today?",
+      "opciones": [
+        "You block it: if someone needs it, they’ll say so",
+        "You write it down, with where you saw it, and ask what uses it",
+        "You change its password, which can be undone"
+      ],
+      "explicacion": "You write it down and ask. Today’s request is to get to know the system, and nobody authorised you to change it. Besides, you don’t know what depends on that account: it may belong to someone who left, or be the one a program uses every night. Blocking it and changing the password are possible fixes later on, with permission and knowing who they affect. The most common mistake is to confuse “it looks dangerous” with “it’s mine to decide”. That something can be undone doesn’t authorise it either."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A doctor’s practice uses an appointments program that runs on another company’s servers. Whoever builds the inventory leaves it out: “it isn’t ours, we can’t touch it”. What do you answer?",
+      "opciones": [
+        "That it goes in, and you note who controls it",
+        "That it’s fine: the inventory lists what the practice can fix",
+        "That it goes in only if it stores the practice’s passwords"
+      ],
+      "explicacion": "It goes in. The inventory lists what the work depends on, and without appointments the practice can’t see patients. That another company runs it is something to write down, because it changes what can be done when it fails. The second option confuses two questions: what I depend on and what I can change. The third looks at one kind of data only: patients’ names and times matter too."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A bakery’s eight normal-use tasks pass today. Someone writes in the report: “The system is well configured, because the eight tasks passed”. Which part holds?",
+      "opciones": [
+        "All of it: if something were wrong, some task would fail",
+        "None of it: without looking at the code nothing can be claimed",
+        "That those eight tasks worked in this run"
+      ],
+      "explicacion": "What holds is that those eight tasks worked. They test what has to work, and not what should be forbidden: an account with too many permissions does every task well. The first option is the most usual trap. The second goes too far the other way: having seen something work is evidence, though limited."
+    }
+  }
+}

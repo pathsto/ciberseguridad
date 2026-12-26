@@ -1,0 +1,32 @@
+{
+  "original": "4dc5a9681817",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. An appointments program listens on `127.0.0.1:9000`, on the reception computer. From a doctor’s phone, on the same network, the page doesn’t open. At reception it does. There’s no fault. What explains it?",
+      "opciones": [
+        "The phone needs the program’s password",
+        "That address can only be reached from the same computer",
+        "Port 9000 doesn’t work for web pages"
+      ],
+      "explicacion": "`127.0.0.1` is the address each computer uses to talk to itself. A program that listens only there receives no requests from other devices, and on the phone that address points to the phone itself. Asking for a password is another matter: first you have to get there. A port can serve a page even if it isn’t the usual one. In this project the case’s website listens like that, and that’s also something for the inventory."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A spreadsheet says “member 114 removed, done by: reception”. Three people use the “reception” account. What does that line prove, if nobody altered it?",
+      "opciones": [
+        "That the removal was done using that account",
+        "That the removal was done by whoever was on duty",
+        "That the three people agreed"
+      ],
+      "explicacion": "It proves the account was used. Which of the three people it was can’t be read there, because the account is shared. “Whoever was on duty” is a reasonable assumption, and to support it you need another source. You’ll need the same caution when reading logs where “agente” (agent) appears."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a club, the members’ program connects to the database with an account that can read, change and delete everything. It only uses reading, to show the day’s list. It has never deleted anything. What is worth writing down?",
+      "opciones": [
+        "Nothing: the program only reads, and its history shows it",
+        "That the database is badly made, because it allows accounts like that",
+        "That the account can do more than its task needs"
+      ],
+      "explicacion": "That it can do more than it needs. That up to today it has only read is about the past. The permission says what would happen if the program has a bug or someone else uses that account. The database isn’t badly made for allowing it: someone chose that permission, and it can be reduced. The access table holds what each one can do, not only what they usually do."
+    }
+  }
+}

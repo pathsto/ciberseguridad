@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un comedor, la encargada de compras te da su clave y te dice: «probá lo que quieras en el sistema de la cocina». El comedor lo dirige una comisión, y el estatuto dice que solo ella aprueba trabajos en los sistemas. ¿Qué tenés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una forma de entrar, y todavía ninguna autorización",
+        "Una autorización, pero solo para lo que ve la cuenta de compras",
+        "Una autorización, porque te la dio alguien del comedor"
+      ],
+      "correcta": 0,
+      "explicacion": "Tenés cómo entrar. El estatuto dice quién aprueba, y no es la encargada. La segunda opción suena prudente porque achica el alcance, pero parte del mismo error: la encargada no puede autorizar ni siquiera eso. Antes de probar, el pedido va a la comisión, con qué se va a hacer y hasta cuándo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "¿Cuál de estas condiciones para frenar puede reconocer igual cualquiera que esté trabajando?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Frenar si el riesgo pasa a ser inaceptable y avisar a la coordinación»",
+        "«Frenar ante cualquier comportamiento raro del sistema y anotarlo»",
+        "«Frenar si una de las diez tareas deja de pasar y avisar a la coordinación»"
+      ],
+      "correcta": 2,
+      "explicacion": "La de las diez tareas: se corren, y pasan o no. «Inaceptable» y «raro» piden una opinión, y dos personas pueden contestar distinto justo cuando hay apuro. La primera tiene algo bueno, que dice a quién avisar; le falta un hecho que la dispare."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Tu acuerdo cubre la web de un vivero. Revisándola ves que las fotos salen de un servidor de otra empresa, contratada por el vivero, y que la dirección tiene un número fácil de cambiar. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Probás un par de números: las fotos son del vivero",
+        "Anotás la dependencia y no probás nada en ese servidor",
+        "No lo anotás, porque está fuera del acuerdo"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo anotás y no lo probás. El servidor es de otra empresa y el vivero no puede autorizar pruebas ahí, aunque las fotos sean suyas. Dejarlo afuera de las pruebas no lo borra del mapa: el vivero depende de él y le conviene saberlo. Si hace falta saber más, se le pregunta a esa empresa."
+    }
+  ]
+}

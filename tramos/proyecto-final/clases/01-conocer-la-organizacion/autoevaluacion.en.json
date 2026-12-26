@@ -1,0 +1,46 @@
+{
+  "original": "70f3aeff0d78",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A sewing workshop gives an intern the task of writing down how its orders system is. The intern writes: “Only the owner deletes orders”. The owner told them so. In the code, the route for deleting doesn’t ask who the person is, and nobody sent that request with another account. How should the row read?",
+      "opciones": [
+        "“Only the owner can delete; evidence: the owner said so”",
+        "“The rule is that the owner deletes; the code doesn’t check it; it remains to be tested with another account”",
+        "“Anyone can delete; evidence: it was tested on the system”"
+      ],
+      "explicacion": "The second: it separates the rule, what the code shows and what is missing. The owner says what they want to happen, and the code says something else, so their word isn’t enough for the first. The third may turn out to be true, but it says it was tested, and nobody did: there could be another check before reaching that route. In a table that only takes yes or no, this row waits for the test."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A plant nursery has an agent that reads customer reviews and, from each one, writes a summary in the database. Then the website shows the summary to the manager. On which arrow does something enter that the nursery doesn’t control and that is still present in the ones that follow?",
+      "opciones": [
+        "Customers → reviews: what they write reaches the agent, the database and the website",
+        "Agent → database: there the text becomes the nursery’s",
+        "Website → manager: it’s the only one a person sees"
+      ],
+      "explicacion": "The first. Whoever writes the review chooses the text, and the summary is made from it: it may carry something from outside at each step. Saving it in the database doesn’t make it the nursery’s own, which is the mistake in the second option. A person looking at it doesn’t change who chose it either. That’s why the boundary is marked where it enters, and looked at again in each place where that text is used."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A radio station authorised in writing a review of “the schedule website, on the test copy, until Friday”. On Thursday, the test shows that the website stores the presenters’ passwords in a file. One of those passwords is also the one for a presenter’s email, as they themselves said. What do you do?",
+      "opciones": [
+        "You go into the email for a moment, to show the problem is serious",
+        "You carry on until Friday and put it in the report, along with the rest",
+        "You don’t use that password, and today you tell whoever authorised you"
+      ],
+      "explicacion": "You tell them today and don’t use the password. The email isn’t in the authorisation, and going in isn’t needed to know the risk exists: the presenter already said so. Waiting until Friday respects the scope, and leaves a person exposed one more day because of something you already know. That’s why the agreement should say who to tell and when, and not only where to test."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A library’s log reads: “agent, book, item 40, fine”. A member says they didn’t ask for that book. What can you claim from that line alone, if nobody altered it?",
+      "opciones": [
+        "That the agent entered a booking for item 40",
+        "That the agent entered it in the member’s name by mistake",
+        "That the member doesn’t remember their request, because the result was “fine”"
+      ],
+      "explicacion": "Only that it entered a booking for item 40. The line doesn’t say who for or from which message: for that you have to look at the booking and the message it came from. “By mistake” is a possible explanation, not a fact. And “fine” means the operation finished, not that it should have been done."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A school’s parents’ association asks you to get to know its fees system. This is what there is: a spreadsheet on the secretary’s computer; a program that copies it every night to an external drive; a service from another company that sends reminders, with the list of emails loaded; and an account, “association”, shared by four people. The chair authorises the work. The treasurer sends you the password in a message and says “fix whatever you see”. Write: 1) an inventory of five rows, each with where it came from; 2) two arrows that cross a boundary, and why; 3) a row of the access table you couldn’t complete today, and which test is missing; 4) parts 3, 4, 5 and 6 of the agreement; 5) what you answer the treasurer.",
+      "respuesta_modelo": "1) Spreadsheet, external drive with the backups, reminder service, “association” account and the people who use it. For now, the evidence for all five is this account of things: I haven’t seen any file yet, and that gets written down. 2) From the spreadsheet to the reminder service: families’ emails go out to another company. From the secretary’s office to the external drive: the same data ends up in an object someone can take away, and we don’t know who keeps it. Each of the four people signing in with the same account is also valid. 3) “Who deleted a fee”: with a shared account the four people can’t be told apart. Or “who can read the drive”: it still has to be connected with another account, in an authorised test. 4) The reminder service is out of scope, since it’s another company’s. No reminder is sent and no row is deleted. The chair authorises, in writing and with a date. You stop if a spreadsheet appears with data that isn’t about fees or if the nightly backup isn’t made, and the chair is told. 5) Thank you, and I’m not going to use the password or fix anything yet: the chair gives the authorisation, and for now the work is getting to know the system. Another answer is fine if it chooses other arrows or other conditions, as long as they can be pointed to in the case.",
+      "explicacion": "Look at four things in your answer. That the evidence says “I was told” where there’s only an account of things. That the external service is in the inventory and outside the tests. That the condition for stopping is something you can see. And that the treasurer’s password didn’t end up counting as permission. The most common mistake is to start fixing the shared account: it’s a real problem, and it belongs to another phase, with authorisation."
+    }
+  }
+}

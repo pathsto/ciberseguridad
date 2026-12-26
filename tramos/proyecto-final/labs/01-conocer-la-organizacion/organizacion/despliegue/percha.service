@@ -1,0 +1,12 @@
+[Unit]
+Description=Web de préstamos de La Percha Andariega
+After=network.target
+
+[Service]
+WorkingDirectory=/srv/percha
+ExecStart=/usr/bin/python3 /srv/percha/web/servir.py
+User=root
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

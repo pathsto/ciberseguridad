@@ -1,0 +1,5 @@
+table inet percha {
+    chain entrada {
+        type filter hook input priority 0; policy accept;
+    }
+}

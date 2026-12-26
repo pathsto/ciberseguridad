@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "En la ludoteca, el programa lee un correo ajeno y escribe en la planilla el nombre del juego que encontró ahí. ¿Por qué conviene marcar un límite en la flecha del programa a la planilla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque la planilla es un archivo y el programa no",
+        "Porque todo lo que escribe un programa cruza un límite",
+        "Porque el nombre del juego lo eligió quien mandó el correo"
+      ],
+      "correcta": 2,
+      "explicacion": "Porque el dato lo eligió otra persona. El programa es de la ludoteca, pero lleva algo de afuera, y si nadie lo miró en el camino llega a la planilla tal como lo escribieron. La primera opción mira la forma de las cajas, que no cuenta. La segunda marcaría todo, y entonces el dibujo no ayuda a decidir dónde comprobar. Si el programa escribiera solo la hora a la que corrió, esa flecha no traería nada ajeno."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En la web de una biblioteca, el botón «Dar de baja» aparece solo en la cuenta de la directora. Tomaste nota de eso mirando las dos pantallas. ¿Qué podés escribir en la tabla de accesos sobre la cuenta de un socio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no puede dar de baja, porque no tiene el botón",
+        "Todavía nada sobre dar de baja: falta mandar ese pedido con su cuenta",
+        "Que puede dar de baja, porque esconder un botón nunca alcanza"
+      ],
+      "correcta": 1,
+      "explicacion": "Todavía nada. Viste dos pantallas, y quien decide es el servidor. Falta mandar el pedido con la cuenta del socio, en tu copia, y mirar qué queda en la base. La primera opción confunde la pantalla con el permiso. La tercera también se adelanta: el servidor puede estar comprobándolo bien, además de esconder el botón."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En tu copia mandás, con la cuenta de un vecino, el pedido para aprobar una reserva del salón. La respuesta es 303 y te lleva a la lista. ¿Qué evidencia falta para escribir «puede aprobar»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ver en la base si esa reserva quedó aprobada, y a nombre de quién",
+        "Ninguna: un 303 es una respuesta sin error",
+        "Repetir el pedido hasta que dé 200"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta mirar la base. Un 303 solo manda a otra página: un programa puede contestarlo después de aprobar y también después de no hacer nada. La fila de la reserva, y quién figura en el registro, dicen qué pasó. Esperar un 200 no ayuda: ese número habla de la respuesta, no del cambio."
+    }
+  ]
+}
