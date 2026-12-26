@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "En el club de astronomía, el plan dice: «Gael recupera el catálogo en 2 horas. El límite es 5». Gael se va y entra Ruth, que nunca lo hizo. ¿Alcanza con escribir «Ruth» donde decía «Gael»?",
+      "opciones": [
+        "Sí: el límite sigue siendo 5 horas, y 2 entran de sobra",
+        "No: falta saber si Ruth puede y cuánto tarda ella",
+        "No: hay que subir el límite, porque Ruth va a tardar más"
+      ],
+      "correcta": 1,
+      "explicacion": "No alcanza. Cambiaron la persona y también el dato que dependía de ella. Ruth necesita la clave, y probarlo una vez para tener un tiempo propio. Subir el límite pone el arreglo antes que el daño: el límite dice cuánto aguanta el club, no cuánto tarda Ruth."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una biblioteca, alguien pierde el teléfono con el que entra a los sistemas. La carpeta tiene un trámite para eso. Lo siguen paso por paso y en media hora la persona vuelve a entrar. ¿Qué marca le ponés a ese trámite?",
+      "opciones": [
+        "Se usa",
+        "Cambia",
+        "Queda igual, sin más"
+      ],
+      "correcta": 0,
+      "explicacion": "Se usa. Había algo escrito, se siguió y alcanzó. Marcar «cambia» lleva a reescribir algo que anduvo. «Queda igual, sin más» pierde un dato útil: ese trámite ya se probó de verdad, y conviene anotar la fecha."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una casa de té revisa su carpeta solo cuando pasa algo: entra alguien, cambia un proveedor, falla un sistema. Hace un año que no pasa nada, y nadie la abrió. Nombrá una línea que igual puede haber dejado de valer. ¿Qué le agregarías a su manera de revisar?",
+      "respuesta_modelo": "Una aceptación con fecha de vencimiento, por ejemplo. También un plazo de borrado que ya llegó o una norma que empezó a regir. Le agregaría una revisión con fecha fija, además de la de los hechos.",
+      "explicacion": "Hay líneas que se vencen solas: no pasa nada y dejan de valer. Una revisión que espera un hecho no las encuentra. Reemplazar los hechos por la fecha tampoco alcanza: si se va una persona clave en enero, no se puede esperar hasta junio. Hacen falta las dos."
+    }
+  ]
+}

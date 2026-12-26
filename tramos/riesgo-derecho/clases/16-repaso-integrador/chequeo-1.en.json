@@ -1,0 +1,28 @@
+{
+  "original": "dbe48b07814a",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A shop changes the company that stores its orders. The program, the prices and the people stay the same. It has a security folder with risks, rules, a plan and contracts. What is the best thing to do with it?",
+      "opciones": [
+        "Replace the company’s name everywhere it appears",
+        "Go through all of it, correct what is no longer true and note what stays the same",
+        "Write it again, because something important changed"
+      ],
+      "explicacion": "Go through all of it. Replacing the name leaves wrong whatever does not name the company: how long it takes to come back, who accepts it as a risk, which country the data is in. Writing it again throws away lines that are still true and adds mistakes. Replacing is the most tempting one, because it leaves the folder tidy."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An ice cream shop used to pay salaries on the 1st and now pays them on the 5th. Nothing else changed. Which line of its folder is no longer true?",
+      "opciones": [
+        "“The salary sheet is backed up every night, and the backup is kept at another company”",
+        "“Nadia answers for the salary sheet”",
+        "“If the sheet is missing on the 1st, it cannot wait: it has to be redone by hand”"
+      ],
+      "explicacion": "The third. The day the sheet cannot be missing is now the 5th. Nothing in it said “change of date”, which is why it is easy to miss. The other two do not depend on the day of payment: they stay the same, and it is worth noting that you looked at them."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A small museum agreed with its ticket supplier that it would give notice “within 24 hours” if someone reads data without permission. The museum’s notice plan promises: “We tell each visitor no later than two days after the supplier finds out”. In the renewed contract, the supplier’s time limit became 72 hours. Which line has to be looked at, and why?",
+      "respuesta_modelo": "The promise of two days. The supplier may give notice on the third day, and by then the museum is already late. Either the time limit is renegotiated, or the promise is counted from when the museum finds out.",
+      "explicacion": "The change is in the contract and what breaks is in the notices. Nobody touched that line and it can no longer be kept. Counting from when the museum finds out is possible, as long as it says that this may be later. Leaving it as it is “because it has never happened” hides the problem."
+    }
+  }
+}
