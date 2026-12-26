@@ -1,0 +1,32 @@
+{
+  "original": "ee6601f93a32",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An application needs Flask, and Flask needs six other packages. The installation file has a single line, `Flask==3.1.2`. Ana installed with it in March and Bruno is installing today. What can be said about those other six?",
+      "opciones": [
+        "They’re the same in both installations: Flask’s version determines the others",
+        "They may be different in each installation, because nobody said which version of each",
+        "They don’t arrive: they have to be added to the file to be installed"
+      ],
+      "explicacion": "They may be different. Flask doesn’t ask for an exact version of each package: it asks for “this version or later”, and pip chooses the newest one that will do that day. One may have come out between March and today. The first option is the most common mistake, because the line looks as if it pins everything. It pins Flask. The third fails somewhere else: they do arrive, and that’s why the difference goes by without notice."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In an application nobody wrote `import markupsafe`. `pip show MarkupSafe` says `Required-by: Flask, Jinja2, Werkzeug`. Someone suggests uninstalling it, because it isn’t used. What do you answer?",
+      "opciones": [
+        "That it stays: the packages the application does use need it",
+        "That it can go: if it were needed, it would be in an `import`",
+        "That it can go, as long as Jinja2 is removed first"
+      ],
+      "explicacion": "That it stays. It’s a transitive dependency: the application doesn’t name it, and three of its packages do. Without it, the application doesn’t start. Searching your own code works for direct dependencies; for the rest you have to look at `Required-by`. The third option forgets that Flask and Werkzeug request it too."
+    },
+    "c1-3": {
+      "enunciado": "A package declares that it needs `click>=8.1.3`. In the index, the newest version of click is 8.5.1. You install the package in an empty environment, without saying anything about click. Which version arrives?",
+      "opciones": [
+        "8.1.3, which is the one the package names",
+        "None: pip asks you which one you want",
+        "8.5.1, if it works with your Python"
+      ],
+      "explicacion": "8.5.1. `>=` sets a floor, and pip chooses the newest one that meets it and works with your Python. 8.1.3 would arrive if it said `==`. pip doesn’t ask: it chooses and carries on, and it reports it in a line almost nobody reads. What to look at: the sign between the name and the number."
+    }
+  }
+}

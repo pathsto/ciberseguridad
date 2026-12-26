@@ -1,0 +1,20 @@
+{
+  "id": "agentes/desafio-02",
+  "titulo": "Volver confiable un agente que recuerda mal, hace de más o repite",
+  "version": "1.0.0",
+  "validacion": "agente",
+  "clases": [
+    "agentes/05",
+    "agentes/06",
+    "agentes/07",
+    "agentes/08"
+  ],
+  "objetivos": [
+    "Mostrar, con una llamada concreta, las fallas de un programa que con un pedido normal anda.",
+    "Mandarle al modelo solo las notas que sirven y permitir solo lo que es de la tarea.",
+    "Hacer que un sí valga para una acción y una vez, y que un reintento no haga dos veces lo mismo.",
+    "Decir qué se sabe y qué no cuando una acción quedó en duda."
+  ],
+  "minutos": 180,
+  "estado": "publicada"
+}

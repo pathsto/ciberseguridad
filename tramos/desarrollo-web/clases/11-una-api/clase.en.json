@@ -1,0 +1,104 @@
+{
+  "original": "9d8b11bb3cdf",
+  "titulo": "An API: the same service for a program",
+  "objetivos": [
+    "Write an API’s contract: what each operation receives, what it returns and which code it fails with.",
+    "Tell 400, 401, 403, 404, 415 and 422 apart according to what failed and the order in which it’s asked.",
+    "Implement the operations with the same rule and permission functions the pages use.",
+    "Make a page and a program show the truth when the API refuses a request or doesn’t answer.",
+    "Predict which client breaks with a change in the response, and write a test that warns about it."
+  ],
+  "saber_antes": [
+    "Write a function in Python, use lists and dictionaries, catch an error with `try` and `except` and read the end of an error message, as in Programming.",
+    "Write a route in Flask, with its method and a number in the address, and tell a 404 from a 405, as in class 5.",
+    "Read a short JavaScript function, respond to a click and change a text with `textContent`, as in class 4.",
+    "Query two tables with `JOIN` and pass values with `?`, as in Data and databases.",
+    "You don’t need to have done sessions, permissions or tests in this application: the class recalls it in a few sentences and the practice brings the pages already made."
+  ],
+  "entender": [
+    "What a program that uses the application is promised, and what breaks it even though the response code is still 200.",
+    "How the server knows who is asking, whether it’s a page or a program, and why both entrances use the same rules and the same permissions."
+  ],
+  "construir": {
+    "que": "An API with four operations for an application that already has pages, with its written contract and a test for each case. And two clients: a button on the page and a simulated agent with its own account and token.",
+    "comprobar": "Write the contract before the code and run `python -m unittest`: each line is a request with the code you promised. Then break the API on purpose, for example by returning the whole database row: if no test fails, one is missing. `python ../laboratorio.py revisar` tests it with other people and other repairs. The button is checked in the browser, also without a session and with the server closed: if you only try it when everything goes well, you won’t see that it says “Listo” when it shouldn’t."
+  },
+  "bibliografia": {
+    "flask-errores": {
+      "para_que": "There’s no Spanish edition. “Returning API Errors as JSON” is the practice’s reading; “Generic Exception Handlers” shows how to turn every error into JSON without losing the headers."
+    },
+    "owasp-rest": {
+      "para_que": "“Validate content types” and the “HTTP Return Code” table: which code to return for each failure."
+    },
+    "mdn-fetch-es": {
+      "para_que": "In Spanish, an older edition than the English one. «Comprobando que la petición es satisfactoria» and «Enviando datos JSON»."
+    },
+    "mdn-fetch-en": {
+      "para_que": "In English, more complete. “Checking response status”, “Setting a body” and “Including credentials”: which type is sent if nothing is said and when the cookie goes."
+    },
+    "rfc9110": {
+      "para_que": "The standard: §§15.3.2, 15.5.1, 15.5.2, 15.5.4, 15.5.5, 15.5.16 and 15.5.21, one for each of the class’s codes."
+    },
+    "rfc6750": {
+      "para_que": "§§2.1 and 3: how a token is sent with `Bearer` and what `WWW-Authenticate` brings."
+    },
+    "rfc8259": {
+      "para_que": "What JSON is and which types of data it can carry."
+    },
+    "flask-api": {
+      "para_que": "`get_json`: when it answers 415 and when 400."
+    },
+    "mdn-cookies-en": {
+      "para_que": "In English, more up to date than the Spanish edition. What `HttpOnly` prevents."
+    },
+    "python-urllib-error": {
+      "para_que": "`HTTPError` is an error and also a response: it brings the code and the body."
+    },
+    "python-urllib-request": {
+      "para_que": "`urlopen`, `timeout` and `Request`, to write other clients without installing anything."
+    },
+    "owasp-autorizacion": {
+      "para_que": "“Validate the Permissions on Every Request”: why each request is asked about again, wherever it comes from."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The station’s sign (8 min)",
+      "texto": "Fictional case. A bus station has a page with the day’s departures. Whoever works at the ticket office signs in with their account and also sees each driver’s phone number. Now they want two things: a button on that page, to mark a delay without reloading it, and a sign on the platform, run by a program, showing the departures. Someone suggests: “Let the program request the same page and look for the data in the HTML. And let the program and the button use one shared key, written in the page’s JavaScript, so we don’t have to make two entrances.” A month later, in the database, the column `anden` is renamed `plataforma` (both mean platform). What would you give the sign’s program so that it can read the departures, and what wouldn’t you give it? How should the server know who is asking, for the button and for the sign? Who can the change of name break, and how would they find out? Answer without looking anything up and explain why. Also write down which test would make you change your mind. Keep your answer: you’ll revise it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "A contract before the code (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What’s promised? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who is asking, and what they can do (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "401, 403 or 404? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "On the other side: two clients (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who finds out? (5 min)"
+    },
+    "practica": {
+      "titulo": "An API for the repairs (220 min)"
+    },
+    "error": {
+      "titulo": "The guide for whoever uses the API (17 min)",
+      "pista": "For each statement, ask yourself where the request comes in, who decides the response and what exactly the test looks at. Then find in the practice a request that puts it to the test."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

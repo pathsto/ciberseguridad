@@ -1,0 +1,23 @@
+The oyster farm's papers. Fictional case. All times are in UTC.
+"From" is included and "until" is not. An empty "until" (-) means it is still valid.
+
+INVENTORY, up to date until September 9, 2027
+id  machine  owner     importance   from                  until                 written down
+N1  piletas  Evaristo  high         2027-03-01T00:00:00Z  -                     2027-03-01
+N2  ventas   Casilda   high         2027-03-01T00:00:00Z  2027-09-07T12:00:00Z  2027-03-01
+N3  ventas   Wanda     high         2027-09-07T12:00:00Z  -                     2027-09-07
+N4  oficina  Casilda   medium       2027-03-01T00:00:00Z  -                     2027-03-01
+
+PLANNED CHANGES, from September 6 to 9, 2027. They are all here.
+id  machine  what                                              account   when                          written down
+C1  ventas   load the price list of the day                    vendedor  every day, 08:55 to 09:10     2027-09-01
+C2  oficina  sign-in by whoever is on call                     wanda     every day, 22:00 to 22:30     2027-09-01
+C3  oficina  send the backup to 198.51.100.70                  respaldo  every day, 00:45 to 01:30     2027-09-01
+C4  oficina  tidy up old folders                               evaristo  September 8, 02:30 to 04:00   2027-09-06
+C5  piletas  change the filter: pump 2 is left switched off    evaristo  September 8, 10:00 to 11:00   2027-09-07
+
+FLAGGED ADDRESSES. "Own": only the attacker uses it. "Shared": many sites use it.
+id  address       use         from                  expires               written down
+L1  192.0.2.80    shared      2027-08-20T00:00:00Z  2027-10-20T00:00:00Z  2027-08-21
+L2  203.0.113.20  own         2027-06-01T00:00:00Z  2027-08-31T00:00:00Z  2027-06-02
+L3  203.0.113.55  own         2027-09-05T00:00:00Z  2027-10-05T00:00:00Z  2027-09-08, at 15:00

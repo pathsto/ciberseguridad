@@ -1,0 +1,32 @@
+{
+  "original": "2607da36785c",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A fictional case. A list says that a program needs the package `sellos`, version `1.2.0`. It is installed on two computers, each from a different server. Both end up with `sellos 1.2.0`. What can be said for certain?",
+      "opciones": [
+        "That both run the same code, because the version is the same",
+        "That both have a package that claims to have that name and that version",
+        "That both have the newest version, because it was installed today"
+      ],
+      "explicacion": "That it claims to. The name and the number are written by whoever builds the package, and two files with different content can carry the same ones. The most common mistake is the first: the version looks like a description of the content and is a label. To know whether the code is the same you have to compare the files, for example with their hash."
+    },
+    "c1-2": {
+      "enunciado": "A fictional case. A file has five packages pinned with `==`. Four have `--hash`. The fifth is an indirect dependency and was left without a hash. What does pip do, with no other options?",
+      "opciones": [
+        "It installs all five and shows a warning about the fifth",
+        "It installs the four that have a hash and leaves the fifth out",
+        "It installs none, and says which one has no hash"
+      ],
+      "explicacion": "None. As soon as one line has a hash, pip demands it on all of them. An unchecked package runs with the same permissions as the others, so checking four out of five would leave the door open. It is easy to forget the fifth, because the program does not name it: you have to look at what gets installed, not only at what gets imported."
+    },
+    "c1-3": {
+      "enunciado": "A fictional case. A package has had a calculation error since it was published. The team wrote down its hash on the first day and installs it again today: it matches. What does that match say?",
+      "opciones": [
+        "That it is the same file as on the first day, with the same error",
+        "That the package is fine: if it had an error, it would not match",
+        "That nobody has yet found any flaw in that package"
+      ],
+      "explicacion": "That it is the same file. The hash compares content, not quality: it looks after a good package just as well as one with an error. Asking it to say whether the code is right is the most common mistake with this tool. It knows nothing about published advisories either; those have to be looked up, and that is the third reading."
+    }
+  }
+}

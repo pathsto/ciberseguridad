@@ -1,0 +1,32 @@
+{
+  "original": "01bbbb1702c1",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A list has seven packages with `==`. Dana adds the hash to one, the one that worries them most, and installs the list in an empty environment. What happens?",
+      "opciones": [
+        "All seven are installed, and pip checks the one with a hash",
+        "Only the one with a hash is installed",
+        "None is installed"
+      ],
+      "explicacion": "None. A single hash turns on the check for the whole list, and six are missing theirs: pip ends with an error. The first option is what Dana expected, and it sounds reasonable. pip rules it out because other code could come in through any of the other six. You fix it by adding the ones that are missing, not by removing the one that’s there."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Tomás downloads a package, calculates the hash of what was downloaded and writes it down. Unknown to Tomás, that file had already been changed along the way. A week later Tomás installs on another computer with that same file and that list. What does pip do?",
+      "opciones": [
+        "It rejects it: the hash isn’t the original package’s",
+        "It accepts it: the file is the same one Tomás wrote down",
+        "It accepts it, and warns that it isn’t in the index"
+      ],
+      "explicacion": "It accepts it. pip compares the file with what was written down, and they’re the same. It doesn’t know that what was written down came from a changed file. The first option assumes the hash points to the “original”; it points to the file it was calculated from. To notice, Tomás had to compare that hash with one from another source, for example the one the index publishes, before writing it down."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A list with hashes was put together on Linux and works. On a Windows laptop with the same Python, pip stops at MarkupSafe: the hash doesn’t match. The other packages go through. What’s the best thing to do?",
+      "opciones": [
+        "Add the hash of the file for Windows, the one the index publishes",
+        "Remove the hashes from the list: they can’t be used on Windows",
+        "Replace the hash with the one pip shows in the error"
+      ],
+      "explicacion": "Add the Windows one. MarkupSafe publishes one file for each system, and the list has only the Linux one. Stopping is what pip has to do: it doesn’t recognize the file. Removing the hashes leaves every package unchecked. Replacing it with the one in the error has two problems: Linux stops working, and the file that has just arrived is accepted without comparing it with anything."
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "original": "fb2c5a25ae39",
+  "titulo": "Keeping evidence without altering it or keeping too much",
+  "saber_antes": [
+    "Compare a request with a written permission, as in class 4 of Introduction to security and threat modelling. It comes up in the review.",
+    "Copy and paste a command into a terminal. The class explains each command, and anyone who cannot use a terminal does that part by reading the outputs. No programming or knowledge of law is needed."
+  ],
+  "entender": [
+    "Why a matching hash only talks about the time since it was computed.",
+    "Why a list of hashes stops working against anyone who can write to it.",
+    "Why collecting everything “just in case” is not more prudent, and what to do when something is needed and it is not yours to decide."
+  ],
+  "construir": {
+    "que": "The evidence folder of a fictional case: five files with their copy, a custody sheet with its handovers and ten decisions about what to collect.",
+    "comprobar": "Compute the five hashes again and compare them with your sheet. Then change one letter in the copy: if the comparison still says everything matches, you are comparing the wrong file. On the sheet, cover a handover in the middle and read it in order: whoever hands over will not be whoever received. If you do not notice, you are looking at each row separately."
+  },
+  "objetivos": [
+    "Preserve an original, work on a copy and check with a hash that the two are the same.",
+    "Fill in a custody sheet with the time, the time zone and each change of hands, and find the handover that is missing.",
+    "Say since when a hash talks and against whom a list works depending on where it is kept.",
+    "Decide whether something is not collected, needs an authorisation or is collected, starting from the questions of the case.",
+    "Set who has access to each thing kept, when it is deleted and who deletes it."
+  ],
+  "bibliografia": {
+    "rfc-3227": {
+      "para_que": "In English, sections 2 and 4. What to write down, how to respect privacy and how to record each change of hands."
+    },
+    "nist-80086": {
+      "para_que": "In English, §3.1.2. Three steps to acquire the data and check that the copy is the same. At the end of §4.2.2, where to keep the list of hashes."
+    },
+    "get-filehash-es": {
+      "para_que": "In Spanish. The Windows command, and why the file’s name does not change the hash."
+    },
+    "get-filehash-en": {
+      "para_que": "The same page, in English."
+    },
+    "coreutils-sha2": {
+      "para_que": "In English. The Linux command that computes and compares the hashes."
+    },
+    "shasum-perl": {
+      "para_que": "In English. The equivalent macOS command and its options."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Everything on a USB stick (8 min)",
+      "texto": "Fictional case. At a vet’s practice, on Monday five of Saturday’s appointments turned out to have been changed. Today is Tuesday. The owner wants to keep what is needed to explain it, because there may be a complaint in two months. Someone proposes copying the whole reception computer to a USB stick and leaving it in a drawer. What would you keep and what not? How would you show, in two months’ time, that what was kept has not changed? Answer without looking anything up and save your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (7 min)"
+    },
+    "lectura": {
+      "titulo": "Being able to show it did not change"
+    },
+    "chequeo-1": {
+      "titulo": "The original, the time and the hands (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "What a hash shows and what it does not"
+    },
+    "chequeo-2": {
+      "titulo": "Since when and against whom (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Not taking too much"
+    },
+    "chequeo-3": {
+      "titulo": "What is needed and who decides (7 min)"
+    },
+    "practica": {
+      "titulo": "The folder and the custody sheet"
+    },
+    "diez-cosas": {
+      "titulo": "Ten things someone proposes to collect"
+    },
+    "caso-nuevo": {
+      "titulo": "The notice with another date"
+    },
+    "error": {
+      "titulo": "The bicycle report (20 min)",
+      "pista": "For each statement, note from which moment to which moment it talks about and what it is compared against. Then look for the point that covers exactly that."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your evidence folder (18 min)"
+    }
+  }
+}

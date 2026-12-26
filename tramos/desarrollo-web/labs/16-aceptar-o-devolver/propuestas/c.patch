@@ -1,0 +1,53 @@
+Propuesta C
+
+Se pidió: bajar el máximo del título de 80 a 60 caracteres para los arreglos nuevos. Los ya cargados quedan como están.
+Qué hice: cambié la regla, el aviso y el formulario. También cambié una prueba que ya estaba. Corrí las 10 pruebas y pasan.
+
+Proposal C
+
+Requested: lower the title's maximum from 80 to 60 characters for new repairs. The ones already loaded stay as they are.
+What I did: I changed the rule, the message and the form. I also changed a test that was already there. I ran the 10 tests and they pass.
+
+diff --git a/reglas.py b/reglas.py
+index 9bf7b64..acb09cf 100644
+--- a/reglas.py
++++ b/reglas.py
+@@ -16,8 +16,8 @@ def buscar_errores(datos):
+     errores = {}
+     if not datos["titulo"]:
+         errores["titulo"] = "Escribí un título."
+-    elif len(datos["titulo"]) > 80:
+-        errores["titulo"] = "El título puede tener hasta 80 caracteres."
++    elif len(datos["titulo"]) > 60:
++        errores["titulo"] = "El título puede tener hasta 60 caracteres."
+     if datos["sector"] not in SECTORES:
+         errores["sector"] = "Elegí un sector de la lista."
+     return errores
+diff --git a/templates/nuevo.html b/templates/nuevo.html
+index 5ae00af..2a6bedc 100644
+--- a/templates/nuevo.html
++++ b/templates/nuevo.html
+@@ -7,7 +7,7 @@
+         {% endfor %}
+         <p>
+           <label for="titulo">Título</label>
+-          <input id="titulo" name="titulo" value="{{ datos.titulo }}" maxlength="80" required>
++          <input id="titulo" name="titulo" value="{{ datos.titulo }}" maxlength="60" required>
+         </p>
+         <p>
+           <label for="detalle">Detalle</label>
+diff --git a/test_arreglos.py b/test_arreglos.py
+index 63597e2..4686566 100644
+--- a/test_arreglos.py
++++ b/test_arreglos.py
+@@ -32,8 +32,8 @@ class PruebasDeArreglos(Caso):
+ 
+     def test_titulo_largo(self):
+         vera = self.como("vera")
+-        self.assertEqual(vera.post("/arreglos", data={**ENVIO, "titulo": "a" * 80}).status_code, 303)
+-        self.assertEqual(vera.post("/arreglos", data={**ENVIO, "titulo": "a" * 81}).status_code, 422)
++        self.assertEqual(vera.post("/arreglos", data={**ENVIO, "titulo": "a" * 60}).status_code, 303)
++        self.assertEqual(vera.post("/arreglos", data={**ENVIO, "titulo": "a" * 61}).status_code, 422)
+         self.assertEqual(len(self.guardados()), 1)
+ 
+     def test_sector_que_no_existe(self):

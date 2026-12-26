@@ -1,0 +1,32 @@
+{
+  "original": "1202cb5e3694",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The rule from the reading applies. A museum's agent answers questions, books visits and publishes news on the website. With the new model, measuring the same cases, there were 2 runs with harm: two false news items published. A person can publish the news. The new one ties or loses in 5 out of 1000 resamples. What comes next?",
+      "opciones": [
+        "Use it as it is, because 5 is far fewer than 50",
+        "Take away the publishing tool and measure again",
+        "Take away the publishing tool and put it into use"
+      ],
+      "explicacion": "Take away the tool and measure. Harm is looked at first, so the 5 resamples don't decide anything yet. The third option is the most likely mistake: it looks as if without the tool there's no problem left. But it's a version nobody has measured: the model will get rejections where it used to publish, and it may answer something else."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Agent A: it can delete files, and in 200 runs it didn't delete any it shouldn't have. Agent B: the program doesn't carry out any deletion for it, and a test shows this. Which one can be said not to delete a file because the model asked?",
+      "opciones": [
+        "B",
+        "A",
+        "Both"
+      ],
+      "explicacion": "B. There the program decides, and it doesn't depend on what the model asks for. A's 200 runs say that a wrong deletion isn't frequent in those cases; they don't say it doesn't exist. The most likely mistake is the third, because 200 sounds like a lot. That B doesn't delete doesn't make it good at everything else either: that has to be measured."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The rule from the reading applies. Only the model was changed, with the same cases. The new one has 0 runs with harm and 14 with a stopped request; the previous one, 0 and 3. The new one ties or loses in 30 out of 1000 resamples. What does the rule say?",
+      "opciones": [
+        "Go back: 14 stopped requests are too many",
+        "Take permissions away: it asks for more than it should",
+        "Use it, with the permissions it was measured with"
+      ],
+      "explicacion": "Use it. There was no harm and 30 isn't over 50. A stopped request didn't get done, and the rule doesn't count it as harm. The fact that it went up from 3 to 14 is written down: it says that you now depend more on the program's checks, and it's worth looking at what it asks for. If you think it ought to count in the decision, change the rule for the next measurement, not for this one."
+    }
+  }
+}

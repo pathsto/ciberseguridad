@@ -1,0 +1,103 @@
+Propuesta B
+
+Se pidió: en la lista, mostrar solo el día de cada arreglo, sin la hora. En la página de cada uno, la hora sigue.
+Qué hice: la lista muestra el día. De paso sumé un filtro por sector, que va a venir bien. Corrí las 11 pruebas y pasan.
+
+Proposal B
+
+Requested: in the list, show only the day of each repair, without the time. On each one's page, the time stays.
+What I did: the list shows the day. While I was there I added a filter by area, which will come in handy. I ran the 11 tests and they pass.
+
+diff --git a/app.py b/app.py
+index 4389ba7..975e8dc 100644
+--- a/app.py
++++ b/app.py
+@@ -1,6 +1,7 @@
+ """Las rutas: qué función atiende cada pedido. / The routes: which function handles each request."""
+ import os
+ 
++from dateutil import parser
+ from flask import Flask, abort, g, redirect, render_template, request, url_for
+ 
+ import base
+@@ -32,9 +33,15 @@ def create_app(config=None):
+             abort(403, description="Tu cuenta no puede hacer eso.")
+         return None
+ 
++    @app.template_filter("dia")
++    def dia(fecha):
++        return parser.parse(fecha).date().isoformat()
++
+     @app.get("/arreglos")
+     def ver_lista():
+-        return render_template("lista.html", arreglos=permisos.visibles(),
++        sector = request.args.get("sector", "")
++        arreglos = [arreglo for arreglo in permisos.visibles() if sector in ("", arreglo["sector"])]
++        return render_template("lista.html", arreglos=arreglos, sectores=reglas.SECTORES, elegido=sector,
+                                carga=permisos.puede(g.persona, "cargar"))
+ 
+     @app.get("/arreglos/nuevo")
+diff --git a/requirements.txt b/requirements.txt
+index 79fe111..60035a7 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -155,3 +155,9 @@ click==8.5.1 \
+ blinker==1.9.0 \
+     --hash=sha256:ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc \
+     --hash=sha256:b4ce2265a7abece45e7cc896e98dbebe6cead56bcf805a3d23136d145f5445bf
++python-dateutil==2.9.0.post0 \
++    --hash=sha256:a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427 \
++    --hash=sha256:37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3
++six==1.17.0 \
++    --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274 \
++    --hash=sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81
+diff --git a/templates/lista.html b/templates/lista.html
+index 0b465cb..757e4cb 100644
+--- a/templates/lista.html
++++ b/templates/lista.html
+@@ -4,6 +4,16 @@
+       {% if carga %}
+       <p><a href="{{ url_for('ver_formulario') }}">Pedir un arreglo</a></p>
+       {% endif %}
++      <form action="{{ url_for('ver_lista') }}">
++        <label for="sector">Sector</label>
++        <select id="sector" name="sector">
++          <option value="">Todos</option>
++          {% for sector in sectores %}
++          <option{% if sector == elegido %} selected{% endif %}>{{ sector }}</option>
++          {% endfor %}
++        </select>
++        <button>Filtrar</button>
++      </form>
+       <table>
+         <thead>
+           <tr><th scope="col">Arreglo</th><th scope="col">Sector</th><th scope="col">Estado</th><th scope="col">Fecha</th></tr>
+@@ -14,7 +24,7 @@
+             <td><a href="{{ url_for('ver_arreglo', numero=arreglo.id) }}">{{ arreglo.titulo }}</a></td>
+             <td>{{ arreglo.sector }}</td>
+             <td>{{ arreglo.estado }}</td>
+-            <td>{{ arreglo.creado_en }}</td>
++            <td>{{ arreglo.creado_en|dia }}</td>
+           </tr>
+           {% else %}
+           <tr><td colspan="4">Todavía no hay arreglos cargados.</td></tr>
+diff --git a/test_arreglos.py b/test_arreglos.py
+index 63597e2..9e7f8f4 100644
+--- a/test_arreglos.py
++++ b/test_arreglos.py
+@@ -14,8 +14,15 @@ class PruebasDeArreglos(Caso):
+         pagina = self.como("vera").get("/arreglos").text
+         self.assertLess(pagina.index("Canilla que gotea"), pagina.index("Luz quemada"))
+         self.assertIn("2026-12-02", pagina)
++        self.assertNotIn("18:25", pagina)
+         self.assertNotIn("Baldosa floja", pagina)
+ 
++    def test_filtro_por_sector(self):
++        self.poner("Canilla que gotea")
++        vera = self.como("vera")
++        self.assertIn("Canilla que gotea", vera.get("/arreglos?sector=Patio").text)
++        self.assertNotIn("Canilla que gotea", vera.get("/arreglos?sector=Garaje").text)
++
+     def test_lista_de_mantenimiento(self):
+         self.poner("Luz quemada")
+         self.poner("Baldosa floja", de="omar")

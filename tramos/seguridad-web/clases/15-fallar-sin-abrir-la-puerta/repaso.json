@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un club pasa 10 pelotas del depósito a la cancha con dos cambios en la base: resta en un lugar y suma en el otro. Los dos van entre `BEGIN` y `COMMIT`. El programa se cierra de golpe después de la resta. Al volver a abrir la base, ¿qué se ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Diez pelotas menos en el depósito, porque la resta ya había corrido",
+        "Lo mismo que había antes de empezar, en los dos lugares",
+        "El pase completo, porque la base termina sola lo que faltaba"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo de antes. Los cambios de una transacción quedan cuando llega el `COMMIT`, y no llegó. La primera opción describe lo que pasa sin transacción: haber corrido un cambio no es haberlo guardado. La base tampoco completa lo que falta, porque no sabe qué venía después. Hoy vas a ver qué hacer con esto cuando el que falla es un paso y el programa sigue andando."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un servicio de catering guarda en una tabla de auditoría quién cambió cada menú, cuándo, y el valor anterior y el nuevo. Alguien pregunta por qué cambiaron el postre del lunes. ¿Qué se puede contestar con esa tabla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quién lo cambió, cuándo y qué decía antes; el motivo no está",
+        "El motivo, porque se deduce de comparar el valor anterior con el nuevo",
+        "Nada, porque una tabla de auditoría solo sirve para encontrar ataques"
+      ],
+      "correcta": 0,
+      "explicacion": "Quién, cuándo y qué decía. El motivo no es ninguno de esos campos. Comparar los dos valores puede sugerir una explicación, y sigue siendo una suposición. La tercera opción achica de más: sirve para cualquier pregunta que sus campos puedan contestar. Hoy vas a decidir qué campos lleva un registro."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Una aplicación web contesta tres pedidos con los códigos 403, 404 y 500. ¿Cuál dice que falló el programa del servidor?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 403",
+        "El 404",
+        "El 500"
+      ],
+      "correcta": 2,
+      "explicacion": "El 500. El 403 dice que el servidor entendió el pedido y no lo permite, y el 404, que no encuentra lo que se pidió o no quiere decir si existe. Esos dos son respuestas que alguien previó. Un 500 suele salir cuando nadie previó lo que pasó, y de eso trata esta clase."
+    }
+  ]
+}

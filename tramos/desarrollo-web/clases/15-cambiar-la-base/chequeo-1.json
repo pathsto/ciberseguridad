@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un club tiene una tabla `socios` vacía en la computadora de quien programa y otra con 800 filas en la del club. La migración agrega `telefono TEXT NOT NULL`, sin valor por defecto. En la primera computadora termina bien. ¿Qué pasa en la del club?",
+      "tipo": "opcion",
+      "opciones": [
+        "Termina bien, y las 800 quedan con el teléfono en `NULL`",
+        "Falla, y la tabla sigue como estaba",
+        "Termina bien, y las 800 quedan con un texto vacío"
+      ],
+      "correcta": 1,
+      "explicacion": "Falla: `Cannot add a NOT NULL column with default value NULL`. La columna prohíbe que falte el dato, y hay 800 filas que no lo tienen. En la tabla vacía no había ninguna en falta, y por eso pasó. SQLite no inventa un texto vacío ni deja un `NULL` donde está prohibido. El error probable es confiar en la prueba: había que mirar con qué datos se hizo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una biblioteca suma a sus 2000 libros la columna `estado_tapa TEXT NOT NULL DEFAULT 'buena'`. Nadie revisó las tapas. La migración termina sin errores. ¿Cuál es el problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno: las filas viejas no tienen valor hasta que alguien las edite",
+        "La base va a rechazar los libros nuevos que no digan el estado de la tapa",
+        "La base afirma que 2000 tapas están buenas, y nadie lo sabe"
+      ],
+      "correcta": 2,
+      "explicacion": "La base afirma algo que nadie comprobó. Al leerlas, las 2000 filas viejas contestan `buena`, igual que un libro que alguien sí miró. Un valor como `sin revisar` no inventa nada. La primera opción confunde este caso con una columna sin `DEFAULT`. La segunda, con una columna `NOT NULL` sin valor por defecto. Terminar sin errores dice que la base aceptó el cambio, no que lo que quedó sea cierto."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Alguien abre la base de un taller, escribe a mano `PRAGMA user_version = 2` y se va. La migración 2, que agrega la columna `color`, no corrió nunca. Mañana la corren, y mira el número antes de empezar. ¿Qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, y `color` sigue sin estar",
+        "Agrega `color`, porque ve que falta",
+        "Falla, porque el número y la tabla no coinciden"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. El programa pregunta por el número, y el número dice que ese cambio ya está. SQLite no lo compara con las tablas: lo guarda y lo devuelve. Por eso el número solo sirve si cambia junto con la columna, y nunca por separado. Si respondiste que falla o que se da cuenta, le estabas pidiendo a la base un control que nadie escribió."
+    }
+  ]
+}

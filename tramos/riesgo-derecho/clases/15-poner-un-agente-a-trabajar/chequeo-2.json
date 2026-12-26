@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "En la lectura, el agente de la imprenta también contesta si llegó un currículum. ¿Por qué ese uso no figura en el punto 4 del anexo III, si es el mismo agente?",
+      "respuesta_modelo": "Porque en ese uso no elige, no filtra ni evalúa a nadie: da la fecha en que se recibió.",
+      "explicacion": "El anexo describe para qué se usa el sistema. Decir una fecha no cambia quién consigue el trabajo. El error más probable es contestar «porque es el mismo agente y ya se clasificó»: se clasifica cada uso. Si mañana ese mensaje agrega «tu perfil no alcanza», el uso cambió y hay que mirar de nuevo."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un conservatorio de España usa un agente, vendido por otra empresa con su marca, que contesta mensajes y se presenta como «Hugo, de secretaría». Es noviembre de 2026. Según el artículo 50, apartado 1, ¿quién tiene que lograr que se sepa que es una IA?",
+      "opciones": [
+        "La empresa que lo vende: es el proveedor",
+        "El conservatorio: es quien lo puso a contestar",
+        "Nadie todavía: esa parte empieza en diciembre de 2027"
+      ],
+      "correcta": 0,
+      "explicacion": "La empresa. El apartado 1 nombra a los proveedores y se aplica desde el 2 de agosto de 2026. La fecha de diciembre de 2027 es la de los usos de alto riesgo del anexo III. El conservatorio no aparece en ese apartado, y tiene algo para hacer igual: cambiar esa presentación hoy."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una óptica de España busca en el anexo III el uso que le da a su agente, que recuerda turnos. No aparece. ¿Qué escribe en la ficha?",
+      "opciones": [
+        "«Uso sin riesgo: no hay reglas que mirar»",
+        "«No figura en el anexo III, mirado el 3 de noviembre»",
+        "«Alto riesgo, por las dudas: hay datos de salud»"
+      ],
+      "correcta": 1,
+      "explicacion": "Que esa lista no lo nombra, y qué día se miró. La primera convierte una lista en todas las leyes: la de datos personales, por ejemplo, puede alcanzarlo. La tercera quiere ser prudente y anota algo que el texto no dice. Si preocupan los datos de salud, eso va en la línea de los datos y se mira la norma que habla de ellos."
+    }
+  ]
+}

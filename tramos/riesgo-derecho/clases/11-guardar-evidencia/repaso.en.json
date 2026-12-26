@@ -1,0 +1,28 @@
+{
+  "original": "8f97f398d272",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A print shop gives Rita written permission to review the March invoices. While looking at them, Rita notices something odd that could come from February. What do they do?",
+      "opciones": [
+        "Look at February too, because it is useful for the same review",
+        "Note down what they saw and ask for the permission to be extended",
+        "Stop reviewing March until someone answers them"
+      ],
+      "explicacion": "Note it down and ask for it to be extended. In class 4 of Introduction to security you compared a request with a written permission: the permission says March, and February being useful does not add it. The first option confuses “useful” with “allowed”. The third stops too much, because March is still authorised."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a dentist’s list of appointments, someone changed “Tuesday” to “Thursday”. Nobody from outside read it and the list opens. What was lost?",
+      "opciones": [
+        "The confidentiality of the list",
+        "The availability of the list",
+        "The integrity of the list"
+      ],
+      "explicacion": "Integrity: the data is no longer what it should be. You saw it in class 1 of Introduction to security. Confidentiality is lost when someone who should not reads it, and availability, when it cannot be used. Here the list opens fine, and that is why the change is hard to notice."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A choir keeps its list of members in a file. Someone ruined it, and there is a backup. What do you look at before putting it in the place of the ruined list?",
+      "respuesta_modelo": "I open the backup separately, without overwriting anything. I check that it opens, what day it is from and what was entered after that day. Only then do I use it, and I keep the ruined list in case we need to see what happened.",
+      "explicacion": "In class 3 of Introduction to security you tested a backup separately before using it. The most common mistake is copying it over straight away: if it was out of date or does not open either, you have lost both. Keeping the ruined list ties in with this class."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "e002f54161e6",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A fictional case. In a warehouse, a program opens the door if the person is on a list. Today the file with the list is damaged and cannot be read. What should the program do when someone wants to come in?",
+      "opciones": [
+        "Open and record who came through, to review it once the list is fixed",
+        "Not open, and record that it could not read the list",
+        "Ask the person whether they have permission and record what they answer"
+      ],
+      "explicacion": "Not open, and record it. The program does not know whether that person has permission, and the list is there precisely so as not to open to just anyone. Recording it gets someone to fix it. Opening and reviewing later lets in people who should not come in, and the log arrives too late. Asking the person replaces the check with whatever they say. The most common mistake is to think there are only two answers, yes and no: “I could not find out” is the third, and it has to be decided beforehand."
+    },
+    "c1-2": {
+      "enunciado": "A fictional case. A function starts with `permitido = True` (allowed). Then, inside a `try`, it does `permitido = consultar(cuenta)`, which looks up the account. The `except Exception` only records the error, and the last line is `return permitido`. `consultar` raises an exception. What does the function return?",
+      "opciones": [
+        "`False`, because the exception was caught and recorded",
+        "Nothing, because an exception cuts the function short before the `return`",
+        "`True`, because the assignment never got done"
+      ],
+      "explicacion": "`True`. The exception cuts in before the result is stored, so `permitido` keeps the value from the start. The `except` catches it and the function goes on to the `return`. Recording the error is right and does not change the answer. The code does not need to say `return True` to open: you have to follow the path of the exception."
+    },
+    "c1-3": {
+      "enunciado": "A fictional case. A page builds a list of 200 appointments and calls `puede_ver` for each one. Someone takes the `try` out of that function: if a permission cannot be read, the exception carries on and the page gives a 500. Today there is one appointment with a damaged permission. What happens?",
+      "opciones": [
+        "Nobody sees someone else’s appointment, and nobody can open the list",
+        "Everyone sees the damaged appointment, because there is no `except` to deny any more",
+        "Each person sees their appointments, and only the damaged one is missing"
+      ],
+      "explicacion": "Nobody sees too much and nobody sees the list. The exception cuts the whole request short: it is fail closed, at a high cost for a single piece of data. The second option confuses not catching with allowing. The third is what you get by catching the exception in `puede_ver` and answering no for that appointment."
+    }
+  }
+}

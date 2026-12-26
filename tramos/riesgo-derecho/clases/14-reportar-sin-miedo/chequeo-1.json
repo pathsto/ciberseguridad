@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una lavandería se avisaban unos nueve errores por mes. En marzo, la dueña empezó a leer en voz alta el nombre de quien había avisado cada uno. En abril hubo un solo aviso. Ella dice: «Funcionó: hay menos errores». ¿Qué se puede decir con esos datos?",
+      "opciones": [
+        "Que hay menos errores, porque ahora todo el mundo pone más cuidado",
+        "Que hay los mismos errores que antes, pero la gente los esconde",
+        "Que hay menos avisos, y no se sabe si también hay menos errores"
+      ],
+      "correcta": 2,
+      "explicacion": "Que hay menos avisos. La cuenta es de avisos, no de errores, y las dos historias dan el mismo número: menos errores, o los mismos y nadie los cuenta. La segunda opción tienta después de leer lo que hizo la dueña, y es una buena sospecha. Pero para afirmarla haría falta encontrar un error que nadie avisó. El número solo no elige."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un taller de encuadernación, Irina corta mal unas tapas a las 8:00. Lo ve a las 11:30, cuando las va a pegar, y lo cuenta a las 11:45. Querés saber si en ese taller la gente cuenta los errores rápido. ¿Qué demora anotás?",
+      "opciones": [
+        "15 minutos",
+        "3 horas y media",
+        "3 horas y 45 minutos"
+      ],
+      "correcta": 0,
+      "explicacion": "15 minutos: de las 11:30, cuando lo vio, a las 11:45. Las tres horas y media anteriores también importan, pero contestan otra pregunta: cuánto tarda el taller en descubrir un corte malo. Si las sumás, parece que Irina se calló toda la mañana."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una bicicletería, los avisos de herramientas rotas tardaban 5, 10 y 15 minutos. El lunes, el dueño retó en público a quien rompió una. Ese mismo día cambió el número al que se avisa, y no lo dijo. Los tres avisos siguientes tardaron 40, 60 y 90 minutos. ¿Qué podés afirmar, qué no y qué preguntarías?",
+      "respuesta_modelo": "Puedo afirmar que los tres avisos posteriores al lunes tardaron más que los tres anteriores: la mediana pasó de 10 a 60 minutos. No puedo afirmar que fue por el reto, porque ese día también cambió el número. Le preguntaría a cada persona qué hizo en ese rato: si buscaba el número o si dudaba en avisar.",
+      "explicacion": "Las dos cosas empezaron el mismo día, así que mirar más la tabla no las separa. Lo que las separa es lo que hizo cada persona. Igual se pueden arreglar las dos hoy: pasar el número nuevo y dejar de retar en público."
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "seguridad-web/13",
+  "titulo": "Secretos que no viajan con el código",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un commit y la historia de un repositorio de Git, como en la clase 3 de Desarrollo de software y web. La primera lectura lo recuerda y explica cada comando de búsqueda.",
+    "Leer y cambiar un programa corto en Python, con funciones, listas, diccionarios e `if`, como en Resolución de problemas y programación.",
+    "Correr comandos en una terminal y moverse entre carpetas con `cd`, como en Arquitectura de computadoras y sistemas operativos.",
+    "Flask, las pruebas y las expresiones regulares que hacen falta se explican acá. No necesitás otra clase del tramo."
+  ],
+  "entender": [
+    "Por qué se pregunta quién pudo ver una clave, y no solo dónde está guardada.",
+    "Por qué revocar va antes que limpiar, y qué deja sin resolver borrar un archivo o reescribir la historia.",
+    "Qué dice y qué no dice un detector que no encuentra nada."
+  ],
+  "construir": {
+    "que": "Un detector chico, medido con ejemplos, y una aplicación en Flask que no trae claves en el código, en el navegador ni en el registro, y que no arranca si le falta una. Más una tabla con cada clave, dónde estaba, quién pudo verla, su revocación y su prueba.",
+    "comprobar": "Cada clave escapada tiene que ser rechazada por el servicio simulado, también la que ya no estaba en ningún archivo de hoy. El caso que descubre un trabajo mal hecho es sacar `turnos.js` o la página de error del recorrido: una clave puesta ahí pasaría sin que ninguna prueba se entere. Comprobá también que avisar, consultar un repuesto y ver los horarios siga andando."
+  },
+  "objetivos": [
+    "Buscar una clave en los archivos de hoy, en la historia de Git y en lo que Git ignora, y decir quién pudo verla en cada lugar.",
+    "Medir un detector: cuántos renglones marca de más y cuántos secretos se le escapan.",
+    "Responder a una fuga en orden: revocar, comprobar el rechazo, reemplazar y recién después limpiar.",
+    "Explicar por qué borrar el archivo o reescribir la historia no alcanza si alguien ya tiene una copia.",
+    "Hacer que una aplicación no arranque sin su clave o con la del ejemplo, y probar que ninguna respuesta trae un secreto."
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "secretos-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. §8.1 y §9.2 son la primera lectura de la práctica: cómo se detecta una clave y en qué orden se responde."
+    },
+    {
+      "ref": "historial-github-es",
+      "grupo": "base",
+      "para_que": "En castellano, con algunas frases mal traducidas. Dónde sigue una clave después de reescribir la historia, y para qué datos se recomienda hacerlo."
+    },
+    {
+      "ref": "historial-github-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma página, para cuando la traducción no se entiende."
+    },
+    {
+      "ref": "git-log",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `-S` y `-G`, y en qué se diferencian."
+    },
+    {
+      "ref": "git-grep",
+      "grupo": "base",
+      "para_que": "En inglés. `--untracked` y `--no-exclude-standard`, para buscar también en lo que Git ignora."
+    },
+    {
+      "ref": "gitignore-git",
+      "grupo": "base",
+      "para_que": "En inglés. La nota que aclara que un archivo ya guardado no se saca con `.gitignore`."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo hacerle pedidos a la aplicación sin abrir un puerto."
+    },
+    {
+      "ref": "fetch-mdn-es",
+      "grupo": "base",
+      "para_que": "En castellano. Qué manda `fetch`. Sobre las cookies está desactualizada: dice que no van por defecto y después aclara que eso cambió. Para ese punto usá la versión en inglés."
+    },
+    {
+      "ref": "fetch-mdn-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma guía, más actualizada."
+    },
+    {
+      "ref": "asvs-owasp",
+      "grupo": "profundizar",
+      "para_que": "En inglés. V13.3 lista qué se le pide a una aplicación más grande: un gestor de secretos, permisos mínimos y vencimientos."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una cooperativa alquila bicicletas. Su página muestra un mapa y, para eso, usa un servicio que cobra por cada consulta. El mes pasado llegó una factura diez veces más alta de lo normal. Alguien revisó el código y encontró la clave del servicio escrita ahí. La borró, guardó los cambios y avisó: «Ya está, y además el código es privado». Una semana después, la factura sigue subiendo. ¿Quiénes pudieron tener esa clave? ¿Por qué pudo seguir subiendo? ¿Qué harías primero y cómo sabrías que funcionó? ¿Qué no podrías averiguar? Contestá sin buscar y explicá por qué. Guardá la respuesta: la vas a revisar al final.",
+      "titulo": "La factura que siguió subiendo (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dónde quedó y quién pudo verla (10 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Tres búsquedas (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un detector encuentra formas (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que marca y lo que no (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Primero que deje de servir (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué va primero (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/13-secretos-que-no-viajan",
+      "verifica": "labs/13-secretos-que-no-viajan/check.sh",
+      "titulo": "Cuatro claves escapadas (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, separá lo que se miró de lo que se concluye. ¿Quién más podía leer ese lugar? ¿Qué recorre esa prueba y qué queda afuera?",
+      "titulo": "El informe de cierre (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El salón de una peña admite 25 personas. El servidor, al arrancar, muestra la configuración que devolvió `leer` y que le pasa a la aplicación: `{\"CUPO\": 25}`. La página acepta la reserva número 26. ¿Dónde buscás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la terminal: la variable no debe estar puesta",
+        "En la función que acepta reservas: quizás no usa ese valor",
+        "En `leer`: quizás devuelve el 25 como texto"
+      ],
+      "correcta": 1,
+      "explicacion": "En quien acepta las reservas. El servidor que está andando mostró el número 25: no es un texto, y es el cupo que hacía falta. Aunque la variable faltara y 25 fuera el valor por defecto, eso no explicaría la 26. Falta mirar el otro extremo: si la función compara con `CUPO` o con un número escrito hace meses. La prueba que faltaba es la del efecto: cargar 25 y ver que la siguiente se rechaza."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Rita quiere saber si su servidor solo atiende a programas de su propia computadora. Escucha en el puerto 8060. ¿Qué prueba puede mostrarle que NO es así?",
+      "tipo": "opcion",
+      "opciones": [
+        "Abrir `http://127.0.0.1:8060` en su navegador y ver que la página carga",
+        "Pedir `/estado` a `127.0.0.1` y ver que contesta 200",
+        "Conectarse al 8060 por la otra dirección, la que su computadora tiene en la red"
+      ],
+      "correcta": 2,
+      "explicacion": "Conectarse por la otra dirección. Si contesta, el servidor escucha también ahí, y otra computadora de la red podría llegar, si nada en el medio lo impide. Las otras dos pruebas dan lo mismo en los dos casos: con `127.0.0.1` y con `0.0.0.0`, su navegador y `/estado` andan igual. Una prueba sirve si su resultado cambia cuando la respuesta cambia."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. El programa de una mercería lee `precios.csv`. En la carpeta de siempre anda, y `git status` no muestra nada pendiente. En un clon nuevo falla: ese archivo no está. ¿Qué explica las tres cosas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una regla de `.gitignore` lo alcanza, y los commits no lo tienen",
+        "`git clone` trae solo los archivos de código",
+        "Alguien lo borró de la carpeta y guardó ese cambio en el último commit"
+      ],
+      "correcta": 0,
+      "explicacion": "Está ignorado. Por eso `git status` no lo nombra, y por eso no viaja. Sin la regla, aparecería como archivo sin registrar. `git clone` trae cualquier archivo que esté en los commits, sea código o no. Y si lo hubieran borrado de la carpeta, tampoco andaría en la de siempre. Un `git status` limpio no dice que no falte nada: dice que no hay nada pendiente entre lo que Git mira."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. La aplicación de un centro de reciclado lee tres datos del entorno. Solo uno va a tener un valor por defecto. ¿Cuál?",
+      "tipo": "opcion",
+      "opciones": [
+        "La casilla de correo que recibe los reclamos",
+        "Cuántas filas muestra cada página de la lista",
+        "La carpeta en la que se guarda la copia de cada noche"
+      ],
+      "correcta": 1,
+      "explicacion": "Las filas por página. Si 20 no era lo que se quería, se ve en la pantalla y no se pierde nada. Con los otros dos, el error es callado: los reclamos llegan a una casilla que nadie lee, y las copias quedan en una carpeta que nadie mira hasta el día en que hacen falta. No importa cuál se cambia más seguido ni cuál es más fácil de escribir, sino quién se entera si el valor no era ese."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un centro cultural usa el mismo programa en dos salas, Norte y Sur. Así lee la configuración:\n\n```python\ndef leer(entorno):\n    return {\n        \"DATABASE\": entorno.get(\"SALA_DATABASE\", \"sala.db\"),\n        \"PUERTO\": int(entorno.get(\"SALA_PUERTO\", \"8070\")),\n    }\n```\n\nUn comando crea las tablas en esa base, si faltan, y otro levanta el servidor. En una terminal, para Norte, alguien pone `SALA_DATABASE=/datos/norte.db` y `SALA_PUERTO=8071`. En otra, para Sur, escribe `SALA_DATABSE=/datos/sur.db` y `SALA_PUERTO=8072`. En las dos usa `export`, está en la misma carpeta, crea la base y levanta el servidor. Predecí qué base usa cada una, si aparece algún error y qué muestra Sur al abrirla. Después decí qué prueba te lo mostraría, qué cambio harías en el código y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "Norte usa `/datos/norte.db`, en el 8071. Sur atiende en el 8072 y usa `sala.db`, en la carpeta desde la que se corrieron los comandos: el nombre está mal escrito, `SALA_DATABASE` no está y vale el valor por defecto. No aparece ningún error. El comando creó las tablas en `sala.db`, y Sur muestra una lista vacía, igual que si todo estuviera bien. La prueba: cargar algo en Sur y buscar `/datos/sur.db`; no existe, y en la carpeta apareció `sala.db`. Cambiaría `leer` para que, sin `SALA_DATABASE`, termine con un mensaje que la nombre, y exigiría una ruta completa. También haría que el servidor muestre al arrancar qué base usa. Después del cambio, con el mismo error de escritura, Sur no arranca. Me haría cambiar de idea encontrar `/datos/sur.db` con lo que cargué: ahí la variable estaría bien puesta en esa terminal, por ejemplo desde antes.",
+      "explicacion": "El dato está en una sola letra, y el programa no tiene cómo saber que `SALA_DATABSE` quiso ser otra cosa: para él, falta una variable optativa. Si dijiste que Sur falla, buscá qué línea fallaría: ninguna. Si dijiste que las dos salas comparten la base, mirá que Norte sí recibió la suya. Compartirían `sala.db` dos salas con el mismo error. Lo engañoso es la lista vacía, que es justo lo que se espera de una instalación nueva. Si tu cambio fue corregir la letra, Sur queda bien hoy, y el próximo error de escritura vuelve a pasar sin aviso. Revisar los nombres que empiezan con `SALA_` y no se conocen también vale, y suma a lo anterior."
+    }
+  ]
+}

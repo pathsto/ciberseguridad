@@ -1,0 +1,92 @@
+{
+  "original": "f93ad68fe282",
+  "titulo": "An agent speeds up one step: what happens to the rest",
+  "saber_antes": [
+    "Divide, work out a percentage and read a table. You don’t need to have done any other class in this stage.",
+    "Read an interval as the range of values compatible with the data, as in classes 9 to 15 of Probability and statistics. The class recalls it in one sentence.",
+    "Helpful, but not required: copying a formula in a spreadsheet. Everything can also be done with paper and a calculator."
+  ],
+  "entender": [
+    "Why speeding up a step may not finish more work, and where the queue moves to.",
+    "Why reviewing what an agent does can lead to finishing less than before.",
+    "Why “each one costs less” and “less is spent” are different sentences.",
+    "Why a study about a task doesn’t say what will happen with a whole process or with spending."
+  ],
+  "construir": {
+    "que": "The path of a four-step process before and after an agent, with the queue day by day, the threshold of review minutes and three changes compared by what they gain and what they risk.",
+    "comprobar": "Day by day, yesterday’s queue plus what comes in today equals what goes out today plus the queue that is left. To know whether your method catches a mistake, try it first with 10 requests per day, one step that can do 4 and another that can do 3: after ten days 30 have to have come out, with 60 waiting at the first and 10 at the second. If you get 40 finished, you looked at only one step."
+  },
+  "objetivos": [
+    "Work out how much a process with several steps finishes per day and say which one holds it back.",
+    "Follow a queue day by day and check that each row adds up.",
+    "Find from how many minutes of review less gets finished than before the agent.",
+    "Compare three ways of holding back a queue by what they gain and what they risk.",
+    "Say what a study about AI and work lets you claim, and what it doesn’t."
+  ],
+  "bibliografia": {
+    "cuello-es": {
+      "para_que": "In Spanish, the first meaning: why the slowest step decides how much is produced. It’s a few lines."
+    },
+    "cuello-en": {
+      "para_que": "In English, the beginning: the same idea, with the consequences of the queue."
+    },
+    "genai-at-work": {
+      "para_que": "In English, the abstract: how much one step of the work changed for 5,172 people, and who it helped least."
+    },
+    "metr-2025": {
+      "para_que": "In English, the abstract: 16 people believed they were faster and took longer. It always goes with the next two."
+    },
+    "metr-2025-nota": {
+      "para_que": "In English. The page of the same study, with the note where METR says it believes it no longer reflects the current effect."
+    },
+    "metr-2026": {
+      "para_que": "In English. Why the new experiment doesn’t give a reliable number. It’s the longest reading in part 1."
+    },
+    "nber-codigo": {
+      "para_que": "In English, the abstract: how much of the work that’s sped up reaches the end, in programming."
+    },
+    "humlum-empleo": {
+      "para_que": "In English, the abstract: what happened to earnings and hours in Denmark. Useful for not jumping from “faster” to “lower wages”."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Ten times faster (7 min)",
+      "texto": "Fictional case. A library answers complaints by email. One person drafts each reply and another reviews it before it’s sent. An agent is going to draft ten times faster. The director says: “So we’ll answer ten times more complaints and spend less”. What do you think will happen? Which three questions would you ask before agreeing, and what answer to each one would make you change your mind? Answer without looking anything up and keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (6 min)"
+    },
+    "lectura": {
+      "titulo": "The step in charge"
+    },
+    "chequeo-1": {
+      "titulo": "How many come out (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Reviewing takes time too"
+    },
+    "chequeo-2": {
+      "titulo": "Minutes and spending (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What each study measured"
+    },
+    "chequeo-3": {
+      "titulo": "Which sentence holds (7 min)"
+    },
+    "practica": {
+      "titulo": "Ninety requests per day"
+    },
+    "error": {
+      "titulo": "The botanic garden’s note (20 min)",
+      "pista": "Go through the four steps every time a number changes. Look at what each sentence compares with: before the agent or now, each card or the whole day."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "The process before and after (17 min)"
+    }
+  }
+}

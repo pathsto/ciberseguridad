@@ -1,0 +1,32 @@
+{
+  "original": "c062d7bb3a31",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An events hall’s program sends a bakery, over the Internet, an order for twenty cakes. The connection opens, the program waits five seconds, gets no response and gives up. What is known about the cakes?",
+      "opciones": [
+        "That they were not ordered: a notice would have arrived",
+        "That they were ordered: the connection opened",
+        "Neither one nor the other"
+      ],
+      "explicacion": "Neither. The program knows it did not receive the response, and nothing more. The order may have been lost, may have stopped before being stored, or may have been stored and the notice lost. The other two options fill in the story with what one expects to happen. What comes next depends on it: whoever believes they were not ordered asks for twenty more."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A program adds donations through an API that honours `Idempotency-Key`. On starting it makes up a key and leaves it in a variable. It sends the donation, the server stores it, and the response does not arrive. At that moment the power goes out. The program starts again, makes up its key and sends the same donation. How many are there?",
+      "opciones": [
+        "One: the content is the same",
+        "One, and the second gets a 422",
+        "Two"
+      ],
+      "explicacion": "Two. The key lived in memory and went with the program. The second one is different, and for the server it is another operation. That the content is the same does not stop it: two people may donate the same amount. The 422 is for the same key with different content, exactly the opposite. The key had to be written to a file before sending."
+    },
+    "c3-3": {
+      "enunciado": "A server looks for the key with a `SELECT` and, if it is not there, runs the `INSERT` and commits. The table has no constraint on the key. Two requests with the same key arrive at once: both run the `SELECT` before either runs its `INSERT`. What is left?",
+      "opciones": [
+        "Two rows",
+        "One row: the database rejects the repeated one",
+        "One row: the program had already looked"
+      ],
+      "explicacion": "Two rows. Neither `SELECT` found anything, because there was nothing yet, and both programs went on. The database does not reject what nobody forbade. Looking first tells you how the table was at that instant, not how it will be when you store. With UNIQUE, the second `INSERT` fails and the program finds out."
+    }
+  }
+}

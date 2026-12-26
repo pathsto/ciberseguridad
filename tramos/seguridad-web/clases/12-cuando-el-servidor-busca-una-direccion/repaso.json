@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una biblioteca, la impresora tiene la dirección `192.168.0.40`. Alguien, desde su casa, escribe esa dirección en el navegador. ¿A dónde va ese pedido?",
+      "tipo": "opcion",
+      "opciones": [
+        "A la impresora de la biblioteca, si está encendida y la dirección está bien escrita",
+        "A la red de su casa, donde esa dirección puede ser de otro equipo o de ninguno",
+        "A un servidor de internet, que lo reenvía a la biblioteca que tenga esa dirección"
+      ],
+      "correcta": 1,
+      "explicacion": "A la red de su casa. `192.168.0.0/16` es un bloque privado: miles de redes usan las mismas direcciones, y no se llega a ellas por internet. Lo que significa una dirección privada depende de **desde dónde** sale el pedido. Es lo que hoy cambia todo: si el pedido sale de un servidor que está en la biblioteca, la misma dirección es la impresora."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa pregunta al DNS por `radio.example` y recibe `192.0.2.8`. Un rato después pregunta otra vez y recibe `192.0.2.77`. Nadie tocó el programa. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la segunda respuesta es falsa, porque un nombre tiene una sola dirección",
+        "Que el programa preguntó mal alguna de las dos veces",
+        "Que las respuestas de un nombre pueden cambiar; con esto no se sabe por qué cambió"
+      ],
+      "correcta": 2,
+      "explicacion": "Que pueden cambiar. Un nombre puede tener varias direcciones, y quien lo administra puede cambiarlas cuando quiera. Cuánto dura una respuesta guardada lo dice su TTL. Para saber por qué cambió haría falta más información. Hoy importa por esto: si un programa pregunta dos veces, no puede dar por hecho que le contestaron lo mismo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El formulario de un vivero solo ofrece tres ciudades en una lista desplegable. El servidor guarda lo que llega. ¿Puede guardarse una cuarta ciudad?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: quien arma el pedido puede mandar otro valor, y el servidor no lo comprueba",
+        "No: el navegador solo puede mandar una de las opciones que ofrece la lista",
+        "Solo si alguien cambia el archivo del formulario en el servidor"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. La lista desplegable ordena la pantalla de quien la usa bien. Un pedido se puede armar sin esa pantalla, con cualquier valor. Lo que decide es la comprobación en el servidor. Hoy el valor que llega es una dirección, y comprobarla lleva más pasos que mirar si está en una lista de ciudades."
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "recursos": [
+    {
+      "id": "ncsc-adoptar",
+      "titulo": "Thinking carefully before adopting agentic AI",
+      "autor": "National Cyber Security Centre (Reino Unido)",
+      "url": "https://www.ncsc.gov.uk/sites/default/files/2026-06/Thinking-carefully-before-adopting-agentic-AI.pdf",
+      "licencia": "OGL-UK-3.0",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: completo; se asigna «Approach adoption very carefully». Pide pensar primero si hace falta IA o alcanza algo de menor riesgo, y empezar con tareas acotadas.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ncsc-riesgo-agentes",
+      "titulo": "Managing the cyber risk of agentic AI",
+      "autor": "National Cyber Security Centre (Reino Unido)",
+      "url": "https://www.ncsc.gov.uk/sites/default/files/2026-08/Managing-the-cyber-risk-of-agentic-AI_0.pdf",
+      "licencia": "OGL-UK-3.0",
+      "idioma": "en",
+      "por_que": "Clases 1 y 7. Leído: completo; se asignan «Set the right level of oversight» y «Emergency shutdown». Compara grados de supervisión y trata cómo frenar a un agente.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ncsc-incidentes",
+      "titulo": "Building a Security Operations Centre: «Incidents»",
+      "autor": "National Cyber Security Centre (Reino Unido)",
+      "url": "https://www.ncsc.gov.uk/collection/building-a-security-operations-centre/incidents",
+      "licencia": "OGL-UK-3.0",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: «Triage quality» y «Exercises». Trata cómo cuidar la calidad de la primera revisión de una alerta.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "guia-agentes-asd",
+      "titulo": "Careful adoption of agentic AI services",
+      "autor": "Australian Signals Directorate y organismos de Estados Unidos, Canadá, Nueva Zelanda y el Reino Unido",
+      "url": "https://web.archive.org/web/20261126112406/https://www.cyber.gov.au/business-government/secure-design/artificial-intelligence/careful-adoption-of-agentic-ai-services",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clases 2, 8 y 13. Leído: supervisión, responsabilidad, despliegue gradual y operación segura. El enlace es a una copia de Internet Archive de noviembre de 2026.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-evidencia",
+      "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
+      "autor": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: preguntas 1, 4 y 5. Ordena qué se le pregunta a la evidencia de lo que hizo un agente.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "watchtower",
+      "titulo": "Poisoning the Watchtower: Prompt Injection Attacks Against LLM-Augmented Security Operations Through Adversarial Log Content",
+      "autor": "Rohan Pandey y Archit Bhujang",
+      "url": "https://arxiv.org/abs/2605.24421",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §§1 a 3, 5.4, 5.5, 6.3 y 6.4. Mide textos hostiles dentro de registros que lee un modelo. Sus números son de un solo modelo.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "patrones-agentes",
+      "titulo": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "autor": "Beurer-Kellner y otros",
+      "url": "https://arxiv.org/abs/2506.08837",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: comienzo del §3, patrón Dual LLM y §5. Propone limitar lo que el agente puede hacer después de leer texto ajeno.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "owasp-inyeccion",
+      "titulo": "LLM01:2026 Prompt Injection",
+      "autor": "OWASP",
+      "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 3, para profundizar. Leído: descripción y medidas. Distingue la inyección directa de la que llega dentro de un documento o un registro.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "alert-bench-juez",
+      "titulo": "From Investigation Failures to Reliable SOC Agents: Understanding and Improving LLM-Based Alert Triage",
+      "autor": "Tsegai, Kantchelian, Yao y Gao",
+      "url": "https://arxiv.org/abs/2610.10608",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: resumen, hallazgos sobre la revisión propia, §V.A y conclusión. Pide más evidencia para descartar una alerta que para escalarla.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "alert-bench",
+      "titulo": "Benchmarking LLM Agents for SOC Alert Triage: Performance and Failure Modes",
+      "autor": "Tsegai y Gao",
+      "url": "https://arxiv.org/abs/2612.08243",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clases 5, 10, 11 y 12. Leído: §§3.3, 4, 5.1 a 5.4 y 6. Compara configuraciones por tipo de error, trata las búsquedas vacías y muestra que gastar más tokens no dio mejores decisiones.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "wiki-mcnemar",
+      "titulo": "McNemar's test",
+      "autor": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/McNemar%27s_test",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: «Definition». Explica por qué, al comparar dos formas de decidir sobre los mismos casos, importan los casos en que difieren.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "nist-incidentes",
+      "titulo": "SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+      "autor": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: RS.MA-03, RS.MA-04, RS.MI-01 e ID.IM-02. Trata qué se gana y qué se pierde con una contención, y la automática junto a la que elige una persona.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-agentes",
+      "titulo": "AI Agent Security Cheat Sheet",
+      "autor": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clases 6 y 12. Leído: §§2, 4, 5, 6 y 9. Clasifica las acciones por su impacto, pide atar la aprobación a la acción exacta y poner topes de tokens y de costo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aepd-agentica",
+      "titulo": "Inteligencia artificial agéntica desde la perspectiva de protección de datos",
+      "autor": "Agencia Española de Protección de Datos",
+      "url": "https://www.aepd.es/guias/orientaciones-ia-agentica.pdf",
+      "licencia": "licencia sin comprobar (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 6, para profundizar en español. Leído: puntos de control para la intervención humana, reversibilidad y supervisión humana efectiva. Licencia sin comprobar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sre-automatizacion",
+      "titulo": "Site Reliability Engineering, capítulo 7: «The Evolution of Automation at Google»",
+      "autor": "Google",
+      "url": "https://sre.google/sre-book/automation-at-google/",
+      "licencia": "CC-BY-NC-ND-4.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clases 6 y 13, para profundizar. Leído: «Reliability Is the Fundamental Feature» y «Automation: Enabling Failure at Scale». Cuenta un caso donde una lista vacía se tomó como «todos».",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "owasp-top10-agentes",
+      "titulo": "OWASP Top 10 for Agentic Applications 2026",
+      "autor": "OWASP",
+      "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: ASI08, ASI09 y ASI10; se asignan las medidas 4 y 7 de ASI10, sobre frenar a un agente y volver a ponerlo en marcha.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "omision",
+      "titulo": "The AI Sedition Acts: Sabotage-by-Omission in LLM Briefing Pipelines",
+      "autor": "Talasila, Supasanya, Andelman, Chinthukumar y Matlin",
+      "url": "https://arxiv.org/abs/2612.13127",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: §1, §§4.2 a 4.4 y limitaciones. Muestra resúmenes con hechos ciertos donde desaparece la relación que importa, en un escenario militar ficticio.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "python-sqlite-es",
+      "titulo": "sqlite3 — Interfaz DB-API 2.0 para bases de datos SQLite",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/sqlite3.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 10. Leído: `set_authorizer` y «Como trabajar con URIs SQLite», para abrir la base en solo lectura.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-sqlite-en",
+      "titulo": "sqlite3 — DB-API 2.0 interface for SQLite databases",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/sqlite3.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 10, en inglés. Leído: `set_authorizer` y «How to work with SQLite URIs».",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-autorizador",
+      "titulo": "Compile-Time Authorization Callbacks",
+      "autor": "SQLite",
+      "url": "https://www.sqlite.org/c3ref/set_authorizer.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 10, para profundizar. Leído: completo. Explica en qué momento SQLite pregunta si una consulta está permitida.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "errores-correlacionados",
+      "titulo": "Correlated Errors in Large Language Models",
+      "autor": "Kim, Garg, Peng y Garg",
+      "url": "https://arxiv.org/abs/2506.07962",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: resumen, §§3.2, 4 y 6. Mide cuánto coinciden los modelos cuando se equivocan. Son tareas distintas de las de este tramo.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "sre-guardia",
+      "titulo": "Site Reliability Engineering, capítulo 11: «Being On-Call»",
+      "autor": "Google",
+      "url": "https://sre.google/sre-book/being-on-call/",
+      "licencia": "CC-BY-NC-ND-4.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: «A Treacherous Enemy: Operational Underload». Trata cómo se pierde la práctica cuando hay poco trabajo de guardia.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "budzyn-colonoscopia",
+      "titulo": "Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study",
+      "autor": "Budzyń y otros",
+      "url": "https://doi.org/10.1016/S2468-1253(25)00133-5",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: solo el resumen. Encontró menos detección sin IA después de haberla usado. Es observacional y no es de seguridad.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "pedersen-colonoscopia",
+      "titulo": "Learning and deskilling effects of artificial intelligence in colonoscopy among endoscopists with different levels of experience",
+      "autor": "Pedersen y otros",
+      "url": "https://doi.org/10.1055/a-2858-7084",
+      "licencia": "CC-BY",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: solo el resumen. Siguió a 13 especialistas y no observó pérdida de habilidad. Se lee junto con el de Budzyń. No es de seguridad.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "wiki-ironias",
+      "titulo": "Ironies of Automation",
+      "autor": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ironies_of_Automation",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 13, para profundizar. Leído: completo. Resume un artículo de 1983 sobre qué trabajo le queda a la persona cuando se automatiza lo demás.",
+      "tipo": "articulo",
+      "revisado": null
+    }
+  ]
+}

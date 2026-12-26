@@ -1,0 +1,145 @@
+{
+  "id": "economia/15",
+  "titulo": "Repaso integrador: un pedido de gasto que resiste preguntas",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir una fórmula en una hoja de cálculo que use el valor de otra celda. También se puede hacer todo con calculadora.",
+    "Calcular un porcentaje, pasar minutos a horas y sacar un promedio con probabilidades: 3 % de 10 000 son 300.",
+    "Ayudan las ideas de las clases anteriores del tramo, como comparar con seguir igual o dejar afuera lo ya gastado. Las que hacen falta se recuerdan acá."
+  ],
+  "entender": [
+    "Por qué una suma correcta puede llevar a una recomendación equivocada.",
+    "Por qué varios errores, corregidos de a uno, pueden no cambiar nada y juntos dar vuelta la decisión.",
+    "Por qué un cambio que toca a todas las opciones no pesa igual en todas.",
+    "Qué tiene que traer una recomendación para que alguien que no está de acuerdo pueda discutirla."
+  ],
+  "construir": {
+    "que": "El pedido de un agente que atiende alertas, corregido: las seis fallas con su frase o su celda, la hoja con los totales nuevos y una recomendación de cinco líneas con su rango.",
+    "comprobar": "Rehacé cada total por otro camino: lo que se gasta una sola vez, más 24 veces lo que cuesta un mes. Tiene que dar lo mismo que la hoja. Para detectar un error, poné los 6000 ya gastados en las tres opciones: la distancia entre ellas no se tiene que mover. Después poné en la hoja cada valor de empate: las dos opciones tienen que costar lo mismo."
+  },
+  "objetivos": [
+    "Encontrar en un pedido de gasto los renglones que sobran, los que se repiten, los que faltan y los que nadie comprobó.",
+    "Decidir si un conjunto de errores cambia la decisión o solo el número.",
+    "Predecir hacia dónde mueve la conclusión un dato nuevo y comprobarlo en la hoja.",
+    "Elegir qué idea del tramo resuelve un caso que no dice cuál usar.",
+    "Escribir una recomendación en cinco líneas, con su rango, lo que no se sabe y el valor que la cambiaría."
+  ],
+  "minutos": 308,
+  "bibliografia": [
+    {
+      "ref": "green-book-2026",
+      "grupo": "base",
+      "para_que": "En inglés. «Presentation of results», el capítulo 9: cómo mostrar opciones, riesgos y lo que no se sabe a quien decide. También «Sunk costs» y «Sensitivity analysis and switching values». Está escrito para el gasto público británico."
+    },
+    {
+      "ref": "sensibilidad-es",
+      "grupo": "base",
+      "para_que": "En español, «Uno a la vez (OAT)»: por qué mover un dato por vez no muestra lo que pasa cuando cambian varios."
+    },
+    {
+      "ref": "sensibilidad-en",
+      "grupo": "base",
+      "para_que": "En inglés, «One-at-a-time (OAT)»: la misma explicación."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Lo aprobamos igual» (8 min)",
+      "texto": "Caso ficticio. Una empresa que muda pianos quiere un agente que conteste consultas. El pedido dice: «Cuesta 9000 y evita gastar 14 000: ganamos 5000». Revisás y encontrás que faltan 3000 de costo. Quien lo escribió contesta: «Está bien, ganamos 2000 en lugar de 5000. Lo aprobamos igual». ¿Aceptás? Escribí tres preguntas que harías antes de contestar, y cuál va primero. Después decí qué tendrías que encontrar para que la respuesta fuera no. Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (7 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Cuatro preguntas para cada número",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Sobra, se repite o falta (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "¿Cambia la decisión o solo el número?",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "De a uno y todos juntos (7 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Una recomendación que se puede discutir",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Las cinco líneas (10 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "El pedido del agente",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/15-repaso-integrador",
+      "verifica": "labs/15-repaso-integrador/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota de la editorial (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Rehacé cada número desde la tabla. Preguntate cuánta ventaja hay, qué la mueve y si la frase habla de un promedio o de lo que pasa en un año."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos de todo el tramo (36 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "ensayo",
+      "tipo": "practica",
+      "titulo": "Cinco líneas, otro día",
+      "archivo": "ensayo.md",
+      "entrega": true,
+      "solucion": "ensayo-solucion.md"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu pedido corregido y lo que lo cambió (16 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

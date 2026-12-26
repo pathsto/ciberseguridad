@@ -1,0 +1,32 @@
+{
+  "original": "e2234d41d13b",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A migration adds the `peso` (weight) column and raises the version from 4 to 5, without a transaction. The process dies between the two changes. Someone runs it again. What happens?",
+      "opciones": [
+        "It stops: the column is already there",
+        "It ends well: it raises the number, which was what was missing",
+        "It does nothing: the database is already at version 5"
+      ],
+      "explicacion": "It stops with `duplicate column name: peso`. The number was left at 4, so the program believes everything is missing and starts with the `ALTER`. It doesn’t go on from where it was cut: it has no way of knowing where that was. The third option looks at a number that never got to change. With both changes in a transaction, the cut undoes them both and the second run works."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In Python, with the `sqlite3` module as it comes today, a program does `with con:` and inside it an `ALTER TABLE` that adds the `aviso` (notice) column. The next line stops with an error, and the `with` ends because of that error. Is the column there?",
+      "opciones": [
+        "No: the `with` undoes what was done inside it",
+        "Yes: there was no transaction to undo",
+        "No: an `ALTER TABLE` is saved only when the connection is closed"
+      ],
+      "explicacion": "Yes. `with con:` undoes the transaction that is open, and nobody opened one here: Python opens it only before `INSERT`, `UPDATE`, `DELETE` or `REPLACE`. The `ALTER` was saved as soon as it finished. The first option is what the shape of the code suggests, and it would be true if there were a `BEGIN` first. You had to ask yourself who opens the transaction, not only who closes it."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A migration copies the database with `VACUUM INTO 'antes.db'`, always with that name, and then makes its changes in a transaction. It was cut before the `COMMIT`, with the copy already finished. Someone runs it again. What should be expected?",
+      "opciones": [
+        "That it copies over it: the first attempt’s copy is no longer any use",
+        "That it skips the copy, because there already is one, and goes on with the changes",
+        "That it stops when copying, without changing the database"
+      ],
+      "explicacion": "That it stops, with `output file already exists`. The copy was made before the transaction, so the cut didn’t undo it, and `VACUUM INTO` doesn’t write over a file with data. The other two could be done, but someone would have to program them, and the second would leave a copy older than what’s there now. With another name on each attempt, the problem doesn’t appear."
+    }
+  }
+}

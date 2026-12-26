@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un cine de barrio vende entradas por una API. El programa de la boletería dice «timeout» a las 18:00:05. En el registro del servidor hay un renglón de las 18:00:02: `INFO | entrada guardada | entrada=512 | cuenta=boleteria`. No hay ninguna falla en toda la tarde. ¿Qué conclusión sostienen esos dos datos?",
+      "tipo": "opcion",
+      "opciones": [
+        "La boletería recibió la entrada 512, porque no hay fallas anotadas",
+        "Se guardó una entrada de la boletería; falta unirla con ese pedido",
+        "El pedido de la boletería no se guardó, y por eso el programa cortó"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. La hora y la cuenta coinciden, y es la mejor pista, pero la boletería pudo mandar dos pedidos seguidos. Lo que los une sin dudas es la clave de la operación, si el servidor la anota. Que no haya fallas dice que el programa no se frenó, no que la respuesta llegó. Y el timeout solo cuenta lo que pasó del lado de la boletería."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un comedor escolar pide 10 bolsas de arroz a la API de su proveedor, con clave `c-31`. Timeout. Mientras tanto, la cocinera avisa que hacen falta 12. El programa manda 12 con la clave `c-31` y recibe 422. El proveedor deja repetir con la misma clave y tiene una operación para cambiar la cantidad de un pedido. ¿Qué conviene hacer ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetir las 10 con `c-31` y, con el número que llegue, cambiar la cantidad",
+        "Mandar 12 con una clave nueva",
+        "Mandar 12 con `c-31` hasta que las acepte"
+      ],
+      "correcta": 0,
+      "explicacion": "Repetir la original. La misma clave con el mismo contenido contesta qué quedó, sin crear otro pedido, y ahí hay un número para cambiar. Mandar 12 con una clave nueva es lo tentador, porque funciona: pero el 422 dice que `c-31` ya se usó con otro contenido, así que el comedor recibiría 22. Insistir con 12 y `c-31` da siempre el mismo rechazo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. La aplicación de una radio ya tiene la columna `clave_operacion` y datos cargados. Para que los reintentos no dupliquen, alguien agrega `UNIQUE (creado_por, clave_operacion)` en `esquema.sql`, que usa `CREATE TABLE IF NOT EXISTS`. Corre `crear-base`, que contesta «Listo.», y reinicia el servidor. El programa atiende bien el rechazo de la base, pero los reintentos siguen duplicando. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "UNIQUE no funciona con dos columnas",
+        "La tabla ya existía y quedó como estaba",
+        "Hay que activar UNIQUE en cada conexión"
+      ],
+      "correcta": 1,
+      "explicacion": "La tabla no cambió. Como en la clase 6, `IF NOT EXISTS` mira solo el nombre: si la tabla está, no hace nada y no avisa. La restricción quedó en el archivo, no en la base. Lo que se activa en cada conexión son las claves foráneas, no UNIQUE. Se comprueba mirando la base, con dos filas iguales en una copia: si entran, no está. Para sumarla a una tabla con datos hace falta una migración."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Desde un cambio de ayer, cada vez que alguien escribe mal una dirección en el sitio de un vivero, ve «Algo falló» con un número de caso, y el registro suma un renglón con nivel `ERROR` y `NotFound`. Antes veía un 404 común. ¿Qué cambio lo explica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se registró una función para `InternalServerError`",
+        "Se activó el modo debug",
+        "Se registró una función para `Exception` que no separa los errores HTTP"
+      ],
+      "correcta": 2,
+      "explicacion": "La función para `Exception`. En Flask, un 404 también es una excepción, y esa función se lleva todo lo que nadie más atiende. La de `InternalServerError` recibe solo lo que terminaría en 500. Con el modo debug, una dirección mal escrita sigue dando un 404 común: el depurador aparece cuando el programa se frena. El daño no es solo el código equivocado: un registro lleno de direcciones mal escritas esconde las fallas de verdad."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El programa de recepción de un consultorio carga turnos con `POST /api/turnos` y corta a los 3 segundos. El servidor respeta `Idempotency-Key`: guarda, confirma, anota y contesta. Esto dice el programa de recepción:\n\n```text\n09:00:00 envío turno de Pía, clave a1\n09:00:03 timeout\n09:00:04 envío turno de Pía, clave b7\n09:00:05 201, turno 32\n09:10:00 envío turno de Teo, clave c4\n09:10:01 500, caso 5e20bd91\n```\n\nY esto, el registro del servidor, completo desde las 8:\n\n```text\n09:00:02 INFO turno guardado turno=31 cuenta=recepcion clave=a1\n09:00:05 INFO turno guardado turno=32 cuenta=recepcion clave=b7\n09:10:01 INFO turno guardado turno=33 cuenta=recepcion clave=c4\n09:10:01 ERROR falla caso=5e20bd91 cuenta=recepcion ruta=/api/turnos\n         KeyError: 'sala', en la función que arma la respuesta\n```\n\nDecí cuántos turnos tiene Pía y por qué. Decí qué sabés del turno de Teo y qué mirarías. Escribí el cambio que harías en cada programa, una prueba que lo muestre y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "Pía tiene dos, el 31 y el 32. El 31 se guardó a las 09:00:02. El programa cortó a las 09:00:03 sin la respuesta y repitió con otra clave, `b7`: para el servidor fue otra operación. Teo tiene uno, el 33: se guardó, y el programa se frenó después, al armar la respuesta. No sé si la primera respuesta de Pía se perdió o llegó tarde: ninguno de los dos registros lo dice. Miraría en la base las filas 31, 32 y 33, y cancelaría una de las dos de Pía recién después de ver que son del mismo turno. En recepción, guardaría la clave antes del primer envío y la repetiría hasta tener una respuesta que cierre la operación. En el servidor, corregiría el `KeyError`; después, repetir con `c4` devuelve el 33. Una prueba: perder a propósito la primera respuesta, volver a correr el programa y contar una sola fila. Otra: pedir un turno como el de Teo y recibir 201. Me haría cambiar de idea que el 31 fuera de otra persona, o que la base no tuviera el 33.",
+      "explicacion": "Hay dos situaciones distintas con el mismo aire de «falló». En la de Pía, el servidor hizo bien su parte las dos veces: el error está en quien inventó otra clave para el mismo turno. Si culpaste a la restricción UNIQUE, fijate que nunca vio dos claves iguales. En la de Teo, la pista es que el renglón «turno guardado» está, y va antes que la falla: un 500 no quiere decir «no se guardó». Si propusiste mandarlo con una clave nueva, terminaría con dos, como Pía. Y si propusiste repetir con `c4` sin corregir nada más, fijate qué función se frenó: también arma la respuesta del reintento."
+    }
+  ]
+}
