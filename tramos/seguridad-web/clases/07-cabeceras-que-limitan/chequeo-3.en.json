@@ -1,0 +1,32 @@
+{
+  "original": "17f6c002357b",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a Flask application, the appointment routes are in a blueprint, and its `after_request` adds the security headers. Which of these responses goes out without them?",
+      "opciones": [
+        "The one for an appointment that was saved correctly",
+        "The one for an appointment where the program failed and answered 500",
+        "The one for an address that does not exist in the application"
+      ],
+      "explicacion": "The one for the address that does not exist. It belongs to no group of routes, so nobody calls the appointments’ function. The failure does bring them: the request reached a route in the group, and Flask calls that function with the 500 response too. It is easy to look at whether the response went well or badly, and what decides is what the function was registered on. With `app.after_request` all three bring them."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A page sends `Content-Security-Policy: default-src 'none'; script-src 'nonce-…'; base-uri 'none'`, and no other header about frames. Can another site show it in an `<iframe>`?",
+      "opciones": [
+        "No: `default-src 'none'` counts for everything that is not named",
+        "Yes: that policy says nothing about who shows it",
+        "No: without the nonce, the other site cannot load it"
+      ],
+      "explicacion": "Yes. `default-src` fills in for the directives that say what the page can **load**, such as scripts or images. Who can **show** it is said by `frame-ancestors`, and if it is missing there is no limit. The nonce does not come into it either: it is for the scripts inside. The first option is the most tempting, because `'none'` sounds as if it closes everything. You have to write `frame-ancestors 'none'`."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A site lets people upload text notes. By mistake, the server returns them with `Content-Type: text/html`, and every response carries `X-Content-Type-Options: nosniff`. One note contains `<h1>Sale</h1>`. How does the browser show it?",
+      "opciones": [
+        "As a page, with “Sale” as a heading: it respects the declared type",
+        "As text, with the tags in sight: nosniff does not allow HTML to be read",
+        "It does not show it: nosniff blocks whatever does not match its content"
+      ],
+      "explicacion": "As a page. `nosniff` asks the browser to use the declared type and not guess another. Here the declared one is `text/html`, and that is the one that is wrong. With `text/plain`, the same header would make it appear as text. The blocking exists for scripts and stylesheets that arrive with another type, not for a page that is opened. The header upholds what the server says: if it says something wrong, that too."
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller hizo cuatro arreglos esta semana, de 10, 20, 30 y 100 minutos. La semana que viene llegan los mismos cuatro, pero no va a hacer el de 100. Cada arreglo sigue llevando lo mismo. ¿Qué pasa con la duración promedio?",
+      "opciones": [
+        "Sigue en 40 minutos, porque nadie trabaja más rápido",
+        "Baja de 40 a 20 minutos, aunque nadie trabaje más rápido",
+        "Baja de 40 a 30 minutos, porque queda un arreglo menos"
+      ],
+      "correcta": 1,
+      "explicacion": "Baja de 40 a 20. Antes, 160 minutos entre 4 arreglos; ahora, 60 entre 3. Cada arreglo tarda lo mismo: lo que cambió es cuáles entran en la cuenta. La primera opción confunde el promedio con la velocidad de cada arreglo. En la tercera se cambió una sola parte de la cuenta: también hay que sacar los 100 minutos."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un museo, Compras quiere un programa que cuesta 40 menos por mes. Informática se opone: con ese programa tendría 6 horas más de trabajo por mes. Alguien pregunta quién de los dos hizo mal la cuenta. ¿Qué le contestás?",
+      "respuesta_modelo": "Puede que ninguno. Compras mira la plata que sale y ese número baja. Informática mira sus horas y ese número sube. Falta juntar los dos para decidir.",
+      "explicacion": "Dos áreas pueden ver el mismo gasto de forma opuesta y tener razón las dos, porque cada una mira otra parte. Es la idea de la clase 1 de este tramo. Si elegiste a una de las dos, fijate qué dato de la otra quedaba afuera. Hoy vas a ver qué pasa cuando además se premia a cada una por su parte."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Tenés 60 minutos y tres tareas que se hacen enteras. Una lleva 40 minutos y evita perder 70. Las otras llevan 30 cada una: una evita 50 y la otra, 45. ¿Qué hacés, y qué queda sin evitar?",
+      "respuesta_modelo": "Hago las dos de 30: 60 minutos, y evito 95. Queda sin evitar 70. Si hacía la de 40, evitaba 70, sobraban 20 minutos que no servían para nada y quedaban sin evitar 95.",
+      "explicacion": "Las dos de 30 evitan 95, más que los 70 de la tarea que más evita sola. Hay que comparar combinaciones que entren, no tareas sueltas. Escribir lo que queda sin hacer es parte de la respuesta: en esta clase lo vas a contar en todas las jornadas."
+    }
+  ]
+}

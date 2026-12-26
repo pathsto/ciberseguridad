@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En la aplicación de una ferretería, el botón «Anular venta» se muestra solo a quien es encargado. Una cuenta de cajero anuló una venta con un pedido a la misma dirección que usa el botón. ¿Qué conviene cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar la dirección por una larga y al azar, que un cajero no conozca",
+        "Que el servidor mire el rol de la cuenta cada vez que llega ese pedido",
+        "Sacar también del HTML el formulario, para que no quede nada a la vista"
+      ],
+      "correcta": 1,
+      "explicacion": "Que lo mire el servidor. El pedido llegó con una cuenta de cajero y nadie preguntó si un cajero puede anular. Una dirección difícil de adivinar demora a quien no la tiene, pero la conoce cualquiera que haya sido encargado, y queda en historiales y mensajes. El formulario ya no se le mostraba, y la venta se anuló igual. El error más común es mejorar el escondite en lugar de poner la pregunta donde llega el pedido."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un consultorio, un médico puede escribir en las historias de sus pacientes. Para probar la celda «recepción no puede escribir en una historia», alguien pide con una cuenta de recepción la historia 9999, que no existe, y recibe `404`. ¿Qué queda probado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que recepción no puede escribir: el servidor rechazó el pedido",
+        "Nada sobre ese permiso: también un médico recibiría `404` con la 9999",
+        "Que falta entrar con una cuenta, porque el servidor no la reconoció"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada sobre ese permiso. La historia no existe, y esa razón alcanza para rechazar a cualquiera. Hay que repetir el pedido con una historia que exista y que un médico sí pueda escribir: ahí la única diferencia es el rol. La primera opción mira que hubo un rechazo y no por qué. Si faltara entrar, el código sería `401`."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Las reglas de un vivero dicen: «los pedidos los arma quien vende; el dueño además puede borrarlos». Nadie escribió quién puede exportar la lista de clientes. ¿Qué va en esa fila de la matriz?",
+      "tipo": "opcion",
+      "opciones": [
+        "«No» para todos, y se le pregunta al vivero quién lo necesita",
+        "«Sí» para el dueño, porque el dueño ya puede borrar pedidos",
+        "Lo que haga hoy la aplicación, porque nadie se quejó"
+      ],
+      "correcta": 0,
+      "explicacion": "«No» para todos hasta que alguien decida. La segunda opción parece razonable, y puede ser lo que el vivero conteste. Pero es una suposición tuya sobre otra función: borrar pedidos no dice nada de los datos de los clientes. Copiar lo que hace la aplicación convierte una posible falla en regla. Escribir el «no» deja la pregunta a la vista; adivinar un «sí» la tapa."
+    }
+  ]
+}

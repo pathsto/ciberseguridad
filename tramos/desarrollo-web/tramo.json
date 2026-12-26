@@ -71,6 +71,7 @@
     {
       "numero": 6,
       "titulo": "De la base de datos a la página",
+      "carpeta": "06-de-la-base-a-la-pagina",
       "practica": "Qué se aprende: hacer que la página muestre lo que está guardado, y que siga ahí cuando el servidor se reinicia. Leer «Connect to the Database» y «Create the Tables» en el tutorial de Flask, en inglés. Reemplazar la lista de Python por una base SQLite con tres tablas dadas (personas, arreglos y sesiones), abrir una conexión por pedido HTTP, activar en cada una las claves foráneas y cerrarla al terminar. Escribir las consultas de la lista, con un orden explícito, y del detalle, con parámetros. Comprobar cinco casos: la base vacía muestra un aviso y no una página rota; un arreglo que no existe da 404; un cambio hecho desde otra conexión aparece al recargar; al reiniciar el servidor los datos siguen; correr dos veces el comando que crea la base no borra nada. El ejemplo del tutorial sí borra las tablas: encontrar la línea y decidir qué hacer en su lugar. Resultado: las dos páginas con datos guardados y la tabla de casos. Se apoya en la clase 5 y en Datos y bases de datos 12."
     },
     {
@@ -81,16 +82,19 @@
     {
       "numero": 8,
       "titulo": "Pruebas que fallan cuando tienen que fallar",
+      "carpeta": "08-pruebas-que-fallan",
       "practica": "Qué se aprende: escribir pruebas que avisen cuando un cambio rompe algo, y comprobar que avisan. Leer «Organización del código de pruebas» en la documentación de unittest y «Sending Requests with the Test Client» en la de Flask, en inglés; Flask usa pytest y la clase muestra la misma idea con unittest, que viene con Python. Escribir pruebas para tres comportamientos: la lista, un envío válido y uno rechazado. Cada una arma su propia base temporal y mira lo que quedó guardado, no solo el código de respuesta. Después, aplicar de a uno seis cambios que trae la clase, cada uno en una copia: cinco rompen algo y uno solo cambia un nombre interno. Predecir qué prueba falla con cada uno. Si uno de los que rompen pasa todas las pruebas, encontrar qué comportamiento quedó sin mirar y escribir la que falta; si ninguno pasa, quitar una comprobación propia y ver cuál se escapa. Comprobar que la base de trabajo no cambió. Resultado: las pruebas y una tabla de cambios, con la prueba que cada uno hizo fallar. Se apoya en la clase 7."
     },
     {
       "numero": 9,
       "titulo": "Sesiones: recordar quién entró",
+      "carpeta": "09-sesiones",
       "practica": "Qué se aprende: reconocer a la misma persona entre un pedido y otro, y hacer que salir valga también en el servidor. Leer «Cookies Secure y HttpOnly» en la guía de cookies de MDN, y «Server-Side Session Token Storage» y «Logout Button» en la hoja de sesiones de OWASP, en inglés. Crear dos cuentas inventadas con un comando que pide la contraseña y guarda su hash con la función de Werkzeug. Al entrar, generar un token nuevo con secrets, mandarlo en una cookie con HttpOnly y SameSite=Lax y guardar en la base su SHA-256, la persona y el vencimiento. Salir es un POST que borra esa fila. Escribir la prueba de la salida con una cuenta propia: el mismo token entra antes de salir y no entra después. Quitar un momento la línea que borra la fila y ver que esa prueba falla. Probar también una sesión vencida, y que el mensaje sea el mismo si falla la cuenta o la contraseña. Queda anotado lo que falta antes de abrirla a otros: HTTPS y una defensa completa contra CSRF. Partir de una sesión que no se puede cortar y arreglarla es de Seguridad web 9. Resultado: la entrada, la salida y la tabla de casos. Se apoya en las clases 7 y 8, y recuerda por qué no se guarda la contraseña."
     },
     {
       "numero": 10,
       "titulo": "Cada pedido pregunta quién puede",
+      "carpeta": "10-cada-pedido-pregunta",
       "practica": "Qué se aprende: decidir en el servidor, en cada pedido, si esa persona puede hacer eso con ese dato. Leer «Deny by Default» y «Validate the Permissions on Every Request» en la hoja de autorización de OWASP, en inglés, y §15.5.4 del RFC 9110, sobre el código 403. Escribir primero la tabla: quien pidió un arreglo ve los suyos, quien repara ve todo y cambia el estado, y nadie más. Convertirla en una sola función que recibe persona, acción y arreglo y que niega lo que no está previsto. Como una ruta nueva puede olvidarse de llamarla, sumar un control que corre antes de cada pedido, con before_request de Flask: mira una lista de rutas, cada una con su acción o marcada como pública, y niega la que no figura. Generar las pruebas desde la tabla, también las filas que tienen que fallar, y correrlas con cuentas inventadas en la propia aplicación. Ocultar un botón y pedir la misma dirección con un programa, para ver que ocultarlo no alcanza. Sumar una ruta nueva que no esté en la lista ni llame a la función, predecir qué responde sin el control y con él, y comprobar que con él queda cerrada. Responder 404 si la persona no puede ver ese arreglo, para no revelar que existe, y 403 si lo ve pero no puede cambiarlo. Resultado: la tabla, la función y las pruebas de los dos lados. Se apoya en la clase 9 y usa las pruebas de la 8."
     },
     {

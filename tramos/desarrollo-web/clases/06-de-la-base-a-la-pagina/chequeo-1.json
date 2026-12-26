@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. La página de un gimnasio guarda las reservas del día en una lista de Python, dentro del programa del servidor. A las 11 hay doce. Se corta la luz, vuelve, y el servidor arranca solo. ¿Qué tendría que haber hecho el programa para que las doce sigan ahí?",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardar cada reserva fuera de su memoria, por ejemplo en un archivo, en el momento en que llegaba",
+        "Leer la lista completa al arrancar, antes de atender el primer pedido",
+        "Dejar la lista en una variable global, para que no se pierda entre un pedido y otro"
+      ],
+      "correcta": 0,
+      "explicacion": "Guardarlas afuera, y en el momento. La memoria de un programa termina con él, y un corte no avisa: guardar al cerrar habría llegado tarde. Leer al arrancar solo sirve si antes alguien escribió algo para leer. La variable global es la respuesta tentadora, porque sí hace que la lista dure entre pedidos, pero sigue siendo memoria del mismo programa. Qué había que mirar: dónde está el dato cuando el programa no está corriendo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "En una aplicación armada como la del coro, atender `GET /inicio` hace que tres funciones llamen a `conexion()`. Llegan dos pedidos a esa dirección, uno después del otro. ¿Cuántas conexiones se abren en total?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una",
+        "Dos",
+        "Seis"
+      ],
+      "correcta": 1,
+      "explicacion": "Dos: una por pedido. Dentro del mismo pedido, la primera función la abre y la deja en `g`; las otras dos la encuentran ahí. Al terminar, Flask llama a `cerrar` y tira ese `g`. El segundo pedido empieza con otro, vacío. Seis serían si `conexion()` no mirara `g` antes de abrir. Una sola, si quedara guardada para siempre, que es justo lo que `g` no hace."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una aplicación como la del coro activa las claves foráneas en su comando `crear-base`, justo antes de crear las tablas. `conexion()` no las menciona, y en esa computadora SQLite las trae desactivadas. Más tarde, una página guarda un préstamo de una partitura que no existe. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La base lo rechaza, porque se activaron al crear las tablas",
+        "La base lo rechaza, si el servidor se reinició después de crearlas",
+        "Entra"
+      ],
+      "correcta": 2,
+      "explicacion": "Entra. La conexión que usó el comando ya se cerró, y con ella se fue la activación. La página trabaja con otra, abierta para ese pedido, que nadie preparó. Reiniciar no cambia nada, porque el archivo no guarda ese dato. El error más común es pensar que se activa la base; se activa la conexión. Por eso la línea va en la función que las abre todas."
+    }
+  ]
+}

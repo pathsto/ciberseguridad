@@ -1,0 +1,28 @@
+{
+  "original": "2eb43dfe2ff2",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Rita spends 600 if she updates and loses 150 if she doesn’t. The fine for not updating is 700 and it’s charged to 1 in 2. If she decides by what it costs her on average, what does she do?",
+      "opciones": [
+        "She doesn’t update: on average it costs her 500",
+        "She updates: not doing it costs her 850",
+        "She doesn’t update: on average it costs her 350"
+      ],
+      "explicacion": "She doesn’t update: 150 plus half of 700 is 500, less than 600. The 850 calculation treats the fine as certain, which would be right if everyone were checked. The 350 one forgets the 150 she loses anyway. Everyone together still loses 950. For her to update, the fine would have to go above 900 or checks would have to be more frequent."
+    },
+    "c2-2": {
+      "enunciado": "With the notice, each of the 8 shops spends 70 and doesn’t lose the 100. Rita still loses 150. How much does everyone together lose? Did the notice help if Rita didn’t update?",
+      "respuesta_modelo": "150 plus 560 is 710. It helped: before, they lost 950. It isn’t the best outcome, because updating costs 600.",
+      "explicacion": "It’s 710. A notice can lower the harm without moving the calculation of whoever decides. That’s why it’s worth looking at two separate things: whether the decision changed and whether the total went down. If you answered that it didn’t help, you looked only at the first."
+    },
+    "c2-3": {
+      "enunciado": "Rita doesn’t update and pays 40 to each of the 8 shops. Without that payment, everyone together lost 950. How much do they lose now?",
+      "opciones": [
+        "1,270, because the payments are added",
+        "950, because the payment changes hands",
+        "630, because the shops recover part of it"
+      ],
+      "explicacion": "950. The 320 comes out of Rita’s pocket and goes to the shops. She now loses 470 and they lose 480: the sum is the same. The first option counts the payment as new harm. The third writes down what the shops receive and forgets who paid it."
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "original": "b22ee7657307",
+  "titulo": "What a security measure is worth",
+  "saber_antes": [
+    "Work out an average with probabilities: multiply each value by its probability and add up.",
+    "Write a formula in a spreadsheet and copy it to other rows, or run a short Python program. If you can’t, the class comes with the output ready-made.",
+    "It helps, but you don’t need it, to have simulated a risk with draws: the class recalls what that is and comes with the sheet and the program already built."
+  ],
+  "entender": [
+    "Why two measures that each avoid half don’t avoid everything when they’re put together.",
+    "Why the same average can hide a year that closes an organization down.",
+    "Why insurance can cost more than doing nothing and still be worth it, and when it’s no use."
+  ],
+  "construir": {
+    "que": "A table that compares doing nothing, two measures, both together and an insurance policy, with the total for the average year and the probability of a very bad year, and two decisions with their reasons.",
+    "comprobar": "In the options without insurance, the loss left plus the loss avoided always has to give the loss from doing nothing. The saving from both measures together has to be smaller than the sum of the two savings: if it’s the same, the table counted the same benefit twice. In the sheet, the check values in part 4 have to give 140,000, 40,000, 70,000 and 20,000."
+  },
+  "objetivos": [
+    "Work out the average loss a measure avoids and the one it still leaves, and compare it with its cost.",
+    "Combine two measures without counting the same benefit twice.",
+    "Find how much a measure has to reduce a risk to pay for itself.",
+    "Compare options by the probability of a very bad year, and recognise when a draw isn’t enough to rank them.",
+    "Decide between measures and insurance according to what the organization can stand and what each option depends on."
+  ],
+  "bibliografia": {
+    "green-book-2026": {
+      "para_que": "In English. “Expressing uncertainty in quantitative terms”: the average with probabilities, the range and rare results with extreme costs. It’s written for British public spending."
+    },
+    "sre-riesgo": {
+      "para_que": "In English. The first section called “Cost”: a short calculation that compares what an improvement costs with what it gives."
+    },
+    "ncsc-seguros": {
+      "para_que": "In English. “Inclusions and exclusions” and “Common policy exclusions”: what may go unpaid. It describes insurance in the United Kingdom."
+    },
+    "nist-8286a": {
+      "para_que": "In English. §2.3.2.4 explains what simulating a risk is for and shows a histogram."
+    },
+    "python-random-es": {
+      "para_que": "In Spanish, with parts in English. What random and the seed do, if you used the program and want to change it."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "With both, nothing (8 min)",
+      "texto": "Fictional case. An animal shelter loses 6,000 pesos a year on average to incidents: many years nothing, the odd one 50,000. A measure costing 1,200 a year halves the number of incidents. Another, also costing 1,200, halves what each one costs. One person says: “Let’s put in both and we won’t lose anything any more”. Another suggests insurance, and gets the answer: “In the average year it costs more than doing nothing, so it isn’t worth it”. What would you say to each of them? What do you still need to know about the shelter to decide? Answer without looking anything up and keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (6 min)"
+    },
+    "lectura": {
+      "titulo": "What it avoids and what it still leaves"
+    },
+    "chequeo-1": {
+      "titulo": "What it’s worth (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Two measures don’t add up"
+    },
+    "chequeo-2": {
+      "titulo": "What’s left with both (7 min)"
+    },
+    "lectura-3": {
+      "titulo": "The very bad year"
+    },
+    "chequeo-3": {
+      "titulo": "Who can stand it (8 min)"
+    },
+    "practica": {
+      "titulo": "Five options for the same risk"
+    },
+    "error": {
+      "titulo": "The theatre’s note (20 min)",
+      "pista": "Look at whether the sentence is about the loss left or the total, and whether it’s about one incident or a whole year."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your table and your two decisions (18 min)"
+    }
+  }
+}

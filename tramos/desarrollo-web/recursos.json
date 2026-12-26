@@ -755,7 +755,7 @@
       "url": "https://docs.python.org/es/3/tutorial/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clases 5 y 13. Leído: §§12.1 a 12.3. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
+      "por_que": "Clases 5, 6, 8 y 13. Leído: §§12.1 a 12.3; las clases 6 y 8 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -766,7 +766,7 @@
       "url": "https://docs.python.org/3/tutorial/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 5 y 13. Leído: §§12.1 a 12.3. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
+      "por_que": "Clases 5, 6, 8 y 13. Leído: §§12.1 a 12.3; las clases 6 y 8 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -810,7 +810,7 @@
       "url": "https://jinja.palletsprojects.com/en/stable/templates/",
       "licencia": "BSD-3-Clause",
       "idioma": "en",
-      "por_que": "Clase 5. Leído: «Variables», «HTML Escaping» y «For». Dice qué pasa con un nombre que no existe, cómo se repite una parte y qué hace |safe.",
+      "por_que": "Clases 5 y 6. Leído: «Variables», «HTML Escaping» y «For». Dice qué pasa con un nombre que no existe, cómo se repite una parte, qué muestra else si no hubo elementos y qué hace |safe.",
       "tipo": "documento",
       "revisado": null
     },
@@ -914,6 +914,72 @@
       "revisado": null
     },
     {
+      "id": "flask-contexto",
+      "titulo": "Flask: The Application Context",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/appcontext/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la página completa. Dice qué es g, que se vacía al terminar cada pedido y cómo cerrar lo que se dejó ahí.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-sqlite",
+      "titulo": "Flask: Using SQLite 3 with Flask",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/patterns/sqlite3/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la página completa. Muestra otra forma de atar la conexión al pedido y una función que acorta las consultas.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-claves",
+      "titulo": "SQLite Foreign Key Support",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/foreignkeys.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §2. Las claves foráneas vienen desactivadas y se activan en cada conexión; avisa que ese valor podría cambiar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-select",
+      "titulo": "SQLite: SELECT",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_select.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §4, «The ORDER BY clause». Sin ORDER BY, el orden de las filas no está definido.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-create",
+      "titulo": "SQLite: CREATE TABLE",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_createtable.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §2, la parte sobre IF NOT EXISTS. Si ya hay una tabla con ese nombre, la instrucción no hace nada y no da error.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-isolation",
+      "titulo": "Isolation In SQLite",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/isolation.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la página completa. Una conexión no ve los cambios de otra hasta que se confirman.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "python-sqlite-es",
       "titulo": "sqlite3 — DB-API 2.0 interfaz para bases de datos SQLite",
       "autor": "Python Software Foundation",
@@ -1008,7 +1074,7 @@
       "url": "https://docs.python.org/es/3/library/unittest.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 8. Leído: «Ejemplo sencillo», «Organización del código de pruebas» y «Distinguiendo iteraciones de tests empleando subtests». Viene con Python: no hay que instalar nada más para probar.",
+      "por_que": "Clase 8. Leído: «Ejemplo sencillo», «Descubrimiento de pruebas», «Organización del código de pruebas» y «Distinguiendo iteraciones de tests empleando subtests». Viene con Python: no hay que instalar nada más para probar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1019,7 +1085,7 @@
       "url": "https://docs.python.org/3/library/unittest.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: «Basic example», «Organizing test code» y «Distinguishing test iterations using subtests». Viene con Python: no hay que instalar nada más para probar.",
+      "por_que": "Clase 8. Leído: «Basic example», «Test Discovery», «Organizing test code» y «Distinguishing test iterations using subtests». Viene con Python: no hay que instalar nada más para probar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1031,6 +1097,28 @@
       "licencia": "BSD-3-Clause",
       "idioma": "en",
       "por_que": "Clase 8. Leído: «Sending Requests with the Test Client», «Form Data» y «JSON Data». El cliente de pruebas sirve igual con unittest; los ejemplos de la página usan pytest.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-tempfile-es",
+      "titulo": "tempfile — Generate temporary files and directories (edición en español)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/tempfile.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 8. Leído: TemporaryDirectory. Crea una carpeta que se borra al terminar; con ella cada prueba arma su propia base.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-tempfile-en",
+      "titulo": "tempfile — Generate temporary files and directories",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/tempfile.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: TemporaryDirectory. Crea una carpeta que se borra al terminar; con ella cada prueba arma su propia base.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1090,6 +1178,83 @@
       "revisado": null
     },
     {
+      "id": "mdn-set-cookie",
+      "titulo": "Set-Cookie header",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Attributes». Dice cuándo viaja una cookie Lax y que HttpOnly no impide que viaje en los pedidos que hace JavaScript. La edición en español no explica los valores de SameSite.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-autenticacion",
+      "titulo": "Authentication Cheat Sheet",
+      "autor": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Authentication and Error Messages». Pide el mismo mensaje si falla la cuenta o la contraseña, y explica por qué el tiempo de respuesta también lo puede contar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-claves",
+      "titulo": "Password Storage Cheat Sheet",
+      "autor": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Introduction», «Salting» y «scrypt». Explica por qué el hash de una contraseña es lento y lleva un valor al azar, y da el costo mínimo que recomienda.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-csrf",
+      "titulo": "Cross-Site Request Forgery Prevention Cheat Sheet",
+      "autor": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Limitations of SameSite». Dice qué deja pasar SameSite y por qué es una capa más, no la defensa completa. Seguridad web la trabaja.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-secrets-es",
+      "titulo": "secrets — Genera números aleatorios seguros para trabajar con secretos",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/secrets.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 9. Leído: «Generando tokens» y «¿Cuántos bytes deben tener los tokens?». Tiene partes sin traducir. Dice qué devuelve token_urlsafe y cuántos bytes al azar alcanzan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-secrets-en",
+      "titulo": "secrets — Generate secure random numbers for managing secrets",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/secrets.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Generating tokens» y «How many bytes should tokens use?». Dice qué devuelve token_urlsafe y cuántos bytes al azar alcanzan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "werkzeug-pruebas",
+      "titulo": "Werkzeug: Testing WSGI Applications",
+      "autor": "Pallets",
+      "url": "https://werkzeug.palletsprojects.com/en/stable/test/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la clase Client. Dice que use_cookies guarda las cookies de una respuesta y las manda en los pedidos siguientes.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "owasp-autorizacion",
       "titulo": "Authorization Cheat Sheet",
       "autor": "OWASP",
@@ -1109,6 +1274,17 @@
       "idioma": "en",
       "por_que": "Clase 10. Leído: before_request y preprocess_request. Si la función que corre antes del pedido devuelve algo, el pedido no llega a la ruta.",
       "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-403-en",
+      "titulo": "403 Forbidden",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 10. Leída completa. Dice en qué se diferencia del 401 y que se puede contestar 404 para no mostrar que algo existe. La edición en español no trae eso último.",
+      "tipo": "articulo",
       "revisado": null
     },
     {
@@ -1261,7 +1437,7 @@
       "url": "https://flask.palletsprojects.com/en/stable/config/",
       "licencia": "BSD-3-Clause",
       "idioma": "en",
-      "por_que": "Clases 7 y 14. Leído: MAX_CONTENT_LENGTH y las opciones de cookies, «Configuring from Environment Variables» y «Configuration Best Practices». Muestra cómo leer la configuración desde afuera del código.",
+      "por_que": "Clases 7, 8 y 14. Leído: TESTING, MAX_CONTENT_LENGTH y las opciones de cookies, «Configuring from Environment Variables» y «Configuration Best Practices». Muestra cómo leer la configuración desde afuera del código.",
       "tipo": "documento",
       "revisado": null
     },

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. El reloj de una máquina puede estar corrido hasta cinco segundos para cualquier lado. Nadie lo tocó en todo el día. La máquina anotó A a las 10:00:01 y B a las 10:00:03. ¿Se puede decir cuál fue primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "No, porque están a dos segundos y el reloj puede fallar por cinco",
+        "Sí, A: las dos horas llevan el mismo error",
+        "Recién cuando se averigüe cuánto está corrido el reloj"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí, A. Si el reloj adelanta cuatro segundos, adelanta cuatro en las dos horas, y se corren juntas. Lo que no se sabe es a qué hora fue cada una. La primera opción sería buena si A y B fueran de dos máquinas distintas. La tercera pide un dato útil para comparar con otro equipo, que para este orden no hace falta."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Dos relojes distintos. Con las horas ya corregidas, una puerta se abrió a las 15:00:10 ±4 y una alarma sonó a las 15:00:18 ±4. ¿Qué corresponde anotar sobre el orden?",
+      "tipo": "opcion",
+      "opciones": [
+        "Primero la puerta, porque ocho segundos es más que cuatro",
+        "Primero la puerta, porque los márgenes no llegan a cruzarse",
+        "En duda, porque los márgenes se tocan a las 15:00:14"
+      ],
+      "correcta": 2,
+      "explicacion": "En duda. La puerta llega hasta las 15:00:14 y la alarma empieza ahí: la distancia, 8, es igual a la suma, 4 + 4. Pudieron pasar a la vez. La primera opción compara con un solo margen, y los dos relojes pueden fallar. La segunda ve bien que no se cruzan y se olvida de que se tocan. Con un segundo más de distancia, el orden se sabría."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Tres relojes distintos, todos con ±5 y con las horas ya corregidas: A a las 08:00:00, B a las 08:00:08 y C a las 08:00:16. ¿Qué órdenes se saben?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo el de A y C",
+        "Ninguno, porque B está en duda con los otros dos",
+        "Los tres, porque la lista ya está en orden"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo el de A y C: están a 16 segundos y los márgenes suman 10. A con B y B con C están a 8, así que quedan en duda. La segunda opción arrastra la duda de un par a otro, y cada par se mira solo. La tercera confunde ordenar una lista con saber el orden: una planilla ordena cualquier cosa que le des."
+    }
+  ]
+}

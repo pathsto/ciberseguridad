@@ -1,0 +1,56 @@
+{
+  "original": "ef7440f8743b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A shipyard pays a company for each rule it adds to the firewall. Nobody at the shipyard can read the rules. What should you expect?",
+      "opciones": [
+        "That what used to fit in one rule turns up spread over several",
+        "That there are fewer rules, because writing each one takes work",
+        "That the shipyard ends up better protected, because there are more rules"
+      ],
+      "explicacion": "That they turn up spread out. Payment is per rule, and nobody can check whether each one was needed: splitting one into four gets paid four times. The second looks at the work and forgets the payment. The third confuses the measure with what is wanted: four rules can let through the same as one. It helps to pay for something that can be tested from outside, for example which connections are closed."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. You have 90 minutes and four cases that are handled in full: W, 10 minutes and 5 of harm; X, 20 and 30; Y, 50 and 40; Z, 70 and 280. What does someone rewarded by number of cases do? What does someone rewarded by harm avoided do? What does each one leave?",
+      "respuesta_modelo": "By number: W, X and Y, 80 minutes and 75 of harm avoided. They leave Z, with 280. By harm: Z and X, 90 minutes and 310. They leave W and Y, with 45.",
+      "explicacion": "Both use almost all the time. One closes three cases and leaves 280; the other closes two and leaves 45. You can check the second day without listing everything: Z and X are the ones that avoid the most per minute (4 and 1.5) and they fill exactly the 90. In both cases, what is avoided plus what is left gives 355."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A winery rewards the areas where the most people finish the course on fake emails. Almost everyone finishes. The suspicion is that many click through the screens without reading. Which second measure would show it?",
+      "opciones": [
+        "How many people finish the course before the deadline",
+        "How many areas got every single person to finish it",
+        "How many recognise a new fake email one month later"
+      ],
+      "explicacion": "Recognising an email they haven’t seen. Someone who clicked through without reading finishes the course all the same, but doesn’t learn to recognise one, and that’s where it shows. The other two count again how many people finish, by date or by area: clicking through without reading improves them too."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a help desk, the bonus for the number of cases closed started in May, and nobody knew about it before. The complete record shows that 9 out of every 10 cases closed were short in February, in March, in April and also in May. What can be stated?",
+      "opciones": [
+        "That the bonus made people choose the short cases in May",
+        "That this proportion didn’t start with the bonus, because it was already there in February",
+        "That the bonus doesn’t push anyone, because nothing changed in May"
+      ],
+      "explicacion": "That it didn’t start with the bonus. Something that was already happening in February can’t have been caused by a rule nobody knew about until May. Another explanation is needed: maybe almost all the cases that come in are short. The third goes too far: the bonus may still push, for example towards keeping it that way even if longer cases come in. Predicting from the measure is useful, but afterwards you have to look at the dates."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a tool hire company, Sales is rewarded for new customer accounts. Security, for there not being a single fake account. Sales asks for fewer checks and Security asks for more. Propose a measure that suits both, a way to look good under it without helping and something that shows it.",
+      "respuesta_modelo": "They both share one measure: new accounts that after 60 days still belong to a real customer, with an agreed limit of fake accounts per month. The way to game it: not recording an account as fake. What shows it is a sample of accounts reviewed by someone with no bonus.",
+      "explicacion": "Your measure may be a different one. Look at three things: that it suits both areas for it to improve, that the number isn’t written down by whoever gets paid for it and that the second measure gets worse with your way of gaming it. If you proposed zero fake accounts for both, look at what pays off then: opening no accounts at all. An agreed limit, like the one in the error budget, leaves room to work."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Tadeo has two hours left. They can close four cases that avoid 10 each, or a single one that avoids 300. Tadeo is paid per case closed. What suits Tadeo? How much does that choice cost whoever delegates? Who pays that cost?",
+      "respuesta_modelo": "The four cases suit Tadeo: they get paid for four instead of one. To whoever delegates, that choice costs the 300 that the best alternative would have avoided. They get 40, so they lose 260. Whoever delegates pays it, not Tadeo.",
+      "explicacion": "The cost of using those two hours on the four cases is what the best alternative gave, 300, as in class 2 of this stage. What’s new is that this cost doesn’t show up in what Tadeo is paid. As long as one person decides and another pays, the rule has to bring the two calculations closer: for example, by having the payment look at harm and not at the number."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. An observatory counts every week how many updates it has pending. There’s no reward or punishment, nobody is compared with anybody and the number is used to ask for help when it grows. Someone read about Goodhart’s law and asks to stop counting them. What do you answer?",
+      "opciones": [
+        "That they’re right: everything that gets counted stops being useful before long",
+        "That the law is about measures used as targets, and today this one isn’t",
+        "That whoever has the fewest should be rewarded, so that the number matters"
+      ],
+      "explicacion": "That today it isn’t a target. The law doesn’t say that measuring ruins things: it says what happens when the number becomes the goal. The first takes it too far and leaves the observatory without knowing when to ask for help. The third creates exactly the problem: with a reward it would pay off, for example, not to record some pending ones. If one day it starts being rewarded, the four questions have to be asked again."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "1013461fa845",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a pool hall, the `turnos` account is deleting bookings right now, one per minute, and nobody knows why. The alert’s card lets whoever is on duty suspend accounts or reinstall machines. What do you do first?",
+      "opciones": [
+        "Reinstall the machine the deletions come from, to be on the safe side",
+        "Suspend the `turnos` account, and note how it’s activated again",
+        "Keep looking at the logs until you know who’s using the account"
+      ],
+      "explicacion": "Suspend the account. It stops what’s going on and is undone by activating it. As in class 14 of Network security and monitoring, at the start you know little, so it’s best to take a first step you can reverse. Reinstalling also wipes the logs that explain what happened. Knowing who it was matters, but in the meantime a booking is lost every minute. Today you’ll also decide who gets called."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. You check whether the `barra` computer connected to the outside on Monday from 9 to 12. The search gives zero. Each machine sends a signal every hour to that log, and from `barra` only the one for 9 is there. What can you write?",
+      "opciones": [
+        "There were no connections from `barra` between 9 and 12",
+        "`barra` was switched off from 10 until 12",
+        "There’s no data for `barra` from 10 on: it isn’t known"
+      ],
+      "explicacion": "There’s no data from 10 on. It’s the idea from this stage’s first class: if the signal is there and there are no events, none was recorded; if the signal is missing, you can’t say. That it was switched off is one possible explanation, and so is a failure in sending. In a note, that difference decides what the next person is going to check."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In an ice cream shop, three people share the `caja` account. The log says that `caja` cancelled a sale at 18:10. What can be stated?",
+      "opciones": [
+        "That it was cancelled with the `caja` account; it doesn’t say who did it",
+        "That whoever was on the till at 18:10 cancelled it",
+        "That someone from outside used the password, because it’s shared"
+      ],
+      "explicacion": "Only that it was done with that account. A log records the account, and here one account is three people. The rota helps you know who to ask, but it doesn’t prove who pressed the button. The third option makes up a fact. Today one case starts with an account like that, and what decides it is something else: how long nobody has been able to answer."
+    }
+  }
+}

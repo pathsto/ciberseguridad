@@ -1,0 +1,32 @@
+{
+  "original": "7342f0c552b9",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A page shows its visitors’ opinions just as they arrive, with their tags. To avoid problems, the team tells the browser to run only the scripts that the server marked as its own. The browser complies. What is left unresolved?",
+      "opciones": [
+        "Nothing: if no code runs, an opinion is now just text",
+        "That an opinion can still change what the page shows",
+        "That the site’s own scripts also stop running"
+      ],
+      "explicacion": "That an opinion can change what is seen. With its tags it can add a heading, a link or a false notice, and none of that is a script. The site’s own keep working, because they are marked. The most common mistake is thinking that code is the only dangerous thing. The page still mixes what the site wrote with what someone else wrote, and that is fixed when it is built."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A forum sends a policy with a nonce. To save work, the program makes up a random value every midnight and uses it all day. At 10 in the morning, someone copies the nonce from the page source and posts a message with a `<script>` that carries it. The forum does not escape messages. What happens?",
+      "opciones": [
+        "It runs for whoever opens that message until midnight",
+        "It does not run: the browser notices that this nonce was already used",
+        "It does not run: a message’s nonce does not count like the page’s"
+      ],
+      "explicacion": "It runs. The browser compares two texts, the one in the header and the one in the tag, and that day they are equal. It does not keep track of which ones it has seen, nor does it know which tag came in a message. Being random is not enough: it also has to be new in each response. That way, the value someone copies no longer works for the next one."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A site shows comments without escaping and sends an enforced policy with `script-src` and a new nonce per response. Two comments arrive: `<b onmouseover=\"document.title='x'\">Hello</b>` and `<a href=\"https://otro.example\">Pay here</a>`. What does each one do?",
+      "opciones": [
+        "Neither does anything, because both bring someone else’s tags",
+        "The first changes the title, because it does not use `<script>`; the second is a link",
+        "The first does not run its code; the second is a link that works"
+      ],
+      "explicacion": "The first is left in bold and its code does not run: `script-src` also stops what is written in an attribute, which cannot carry a nonce. The second has no code, so it appears like any other link on the site, and leads somewhere else. Whoever chooses the second option believes that the policy looks only at `<script>` tags. The fix for both is the same: escape the comment."
+    }
+  }
+}

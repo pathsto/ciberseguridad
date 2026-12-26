@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La nota de la imprenta de mapas se escribe a las 19:00. Los 14 planos borrados están en la papelera del servidor, que se vacía sola a las 23:00. Quien sigue el caso entra mañana a las 9:00, y a la noche queda alguien de guardia que puede copiarlos. ¿Qué hora de revisión sirve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mañana a las 9:00, con la primera persona que llega",
+        "Hoy a las 21:30, con la persona que está de guardia",
+        "Hoy a las 23:15, para ver si la papelera se vació"
+      ],
+      "correcta": 1,
+      "explicacion": "Hoy a las 21:30. Manda el primer plazo que vence, las 23:00, y hay que llegar con tiempo para copiar. A las 9:00 los planos ya no están; a las 23:15, tampoco. Poner la revisión cuando le queda cómodo a quien sigue es el error más común. El próximo paso de esa nota es copiar los 14 planos, y lo hace quien está de guardia."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En tus apuntes dice: «A las 15:20 el agente leyó un correo de afuera. A las 15:21 borró 30 fichas. El correo le dio la orden». Las dos horas están en el registro; el texto del correo no se guardó. ¿Cómo pasa a la nota?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las tres oraciones en «se sabe», con las dos líneas citadas",
+        "Las tres en «no se sabe», porque falta el texto del correo",
+        "Las dos primeras en «se sabe» y la tercera en «no se sabe»"
+      ],
+      "correcta": 2,
+      "explicacion": "Dos hechos y una sospecha. Que pasaron con un minuto de diferencia está en el registro. Que una cosa causó la otra, no: el texto que lo mostraría falta. Mandar todo a «se sabe» hace que nadie lo revise. Mandar todo a «no se sabe» esconde dos hechos firmes. En «no se sabe» conviene decir también dónde podría estar ese texto."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Terminás una nota y enseguida contestás ocho preguntas sobre el caso, con los registros abiertos. Las ocho salen bien. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que conocés el caso; de la nota, todavía no dice nada",
+        "Que la nota tiene todo lo que hace falta para seguir",
+        "Que la nota sirve, si las ocho respuestas son correctas"
+      ],
+      "correcta": 0,
+      "explicacion": "Que vos conocés el caso. Pudiste contestar con los registros o de memoria, y la nota no hizo falta. Para probar la nota hay que cerrar todo lo demás y buscar cada respuesta en ella. Es lo que vas a hacer en la práctica: un programa se fija si lo que contestaste está escrito ahí."
+    }
+  ]
+}

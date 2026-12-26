@@ -1,5 +1,5 @@
 ---
-original: 0c4681c27b77
+original: 3345c6921c8d
 ---
 # One solution to compare with
 
@@ -57,7 +57,7 @@ Rule **10** touches every moment: there is no way to ask for an exception and ev
 > *Who:* Nora, Raúl or Celia, with their own account. *What they do:* review the refund the agent proposed and approve or reject it. *When:* before it is paid, and within two working days. *Record:* the platform keeps who approved it. *Does not show:* how carefully they looked at it, or whether the deadline was met. *If they cannot:* the refund stays pending. Nobody from another area approves it.
 >
 > **6. Report a problem.**
-> *Who:* anyone who lost a device, opened something that seemed strange or saw data where it did not belong. *What they do:* call the landline; outside working hours, they leave a message. Whoever answers writes it down in the Support mailbox. *When:* as soon as they notice. *Record:* the day and time of the call. *Does not show:* what nobody reported. *If they cannot:* they ask someone else at the school to call. Reporting is not sanctioned, not even if the person made a mistake.
+> *Who:* anyone who notices something that may be a security problem: for example, they lost a device, opened something that seemed strange or saw data where it did not belong. *What they do:* call the landline; outside working hours, they leave a message. Whoever answers writes it down in the Support mailbox. *When:* as soon as they notice. *Record:* the day and time of the call. *Does not show:* what nobody reported. *If they cannot:* they ask someone else at the school to call. Reporting is not sanctioned, not even if the person made a mistake.
 >
 > **Exceptions.** They are requested from Elvira by email: which rule, why, until when and what is done in the meantime. Elvira answers by email and writes them down in a list. They last 30 days at most; without a date they are not valid. When they expire, the rule comes back, and to carry on you have to ask for another. If Elvira asks for one, Nora decides. **These do not allow exceptions:** logging in with the password alone, sending a group’s list to a personal email address or to a link anyone can open, entering students’ data into the exercise assistant, and paying a refund without Administration’s approval.
 >

@@ -1,0 +1,81 @@
+{
+  "original": "105a0de932a5",
+  "titulo": "Handing over and escalating: a case that does not depend on who started it",
+  "objetivos": [
+    "Write criteria for escalating that two people apply in the same way, before seeing the cases.",
+    "Decide in a case whether to escalate, by which criterion and to whom.",
+    "Recognize when to stop something before calling, and what that pause leaves unresolved.",
+    "Write a note that separates what is known, with its line, from what is assumed.",
+    "Test a note by answering with it alone."
+  ],
+  "saber_antes": [
+    "Read a short SQL query and know the difference between counting rows and counting distinct values, as in Data and databases. The queries come written.",
+    "Use the terminal to go into a folder and run a program, and edit a text file.",
+    "You don’t need to have done another class in this stage. What the hourly signal, an agent’s permission and a cited line are is explained here."
+  ],
+  "entender": [
+    "Why the criteria for calling someone are written before you have the case in front of you.",
+    "Why a note that’s complete for whoever wrote it may be no use to whoever receives it, and how that’s tested."
+  ],
+  "construir": {
+    "que": "Four criteria for escalating, the decision on six cases and a handover note with which someone else can carry on an open investigation.",
+    "comprobar": "Close the logs and your working notes, and answer eight questions with only the note and the lines it cites. A program compares each answer with the logs and looks for it in the note: if you wrote it from memory, it tells you it was missing."
+  },
+  "bibliografia": {
+    "sre-incidentes": {
+      "para_que": "“Clear, Live Handoff” and “When to Declare an Incident”. It’s the reading for part 1 of the practice."
+    },
+    "nist-incidentes": {
+      "para_que": "DE.AE-08, RS.MA-04 and RS.AN-06. When an incident is declared, what it is to add resources or take it up to management, and why what’s done is recorded."
+    },
+    "guardia-gravedad": {
+      "para_que": "Where what to do when you hesitate between two levels comes from. They’re one company’s levels: use them to compare."
+    },
+    "ncsc-incidentes": {
+      "para_que": "“The blurry line between alerts and incidents”. It asks for clear escalation paths and more than one contact per system."
+    },
+    "guardia-cultura": {
+      "para_que": "“Escalating Beyond Your Team”. What to do when the case moves to another team that uses other words and other tools."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Seven in the evening (10 min)",
+      "texto": "Fictional case. You’re on alerts at a library. At 17:30 you saw that someone had changed the titles of fourteen books with an account that three people share. Nothing was lost: it can be put back. It’s 19:00, you’ve tested several explanations and don’t know who it was or why. Your shift ends at 20:00 and tomorrow someone else carries on. The director and the person who maintains the machines have phones, and they asked to be called “if it’s important”. Do you call anyone? Who, and which fact makes you decide? Which five things would you leave written for whoever carries on tomorrow? Answer without looking anything up and explain why. Keep your answer: you’ll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "When a case stops being yours alone"
+    },
+    "chequeo-1": {
+      "titulo": "Do you call? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What you do while you call"
+    },
+    "chequeo-2": {
+      "titulo": "Stopping and telling (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "A note someone can follow"
+    },
+    "chequeo-3": {
+      "titulo": "Deadlines, suspicions and tests (5 min)"
+    },
+    "practica": {
+      "titulo": "From six alerts to one note"
+    },
+    "error": {
+      "titulo": "The summary for the meeting (20 min)",
+      "pista": "For each statement, look for which criterion or which log supports it, and whether that log is enough."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your criteria and a note that holds up (20 min)"
+    }
+  }
+}

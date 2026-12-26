@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un museo probó dos diseños con las mismas consultas, y los dos cumplieron 10. El primero gastó 100 créditos en modelo y 20 minutos de revisión. El segundo, 160 créditos y 5 minutos. El minuto cuesta 8. ¿Cuál tiene menor costo por tarea cumplida?",
+      "tipo": "opcion",
+      "opciones": [
+        "El primero: 10 créditos contra 16",
+        "El segundo: 20 créditos contra 26",
+        "Ninguno: 10 tareas contra 10"
+      ],
+      "correcta": 1,
+      "explicacion": "El segundo. El primero cuesta 100 + 160 = 260, que son 26 por tarea; el segundo, 160 + 40 = 200, que son 20. El error más probable es 10 contra 16, que reparte solo la factura del modelo y olvida la revisión. Que hayan cumplido la misma cantidad hace que se divida por lo mismo, no que cuesten lo mismo."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un agente resuelve una tarea en siete vueltas y siempre manda todo lo anterior. Alguien recorta a la mitad lo que devuelve cada herramienta, y la tarea se sigue resolviendo en las mismas siete. ¿En qué llamada se ahorra más?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la última",
+        "En la primera",
+        "En todas igual"
+      ],
+      "correcta": 0,
+      "explicacion": "En la última, porque es la que lleva más resultados juntos, y todos vienen recortados. La primera no cambia: todavía no hay ningún resultado que mandar. El error más probable es pensar que se ahorra lo mismo en todas, como si cada resultado viajara una sola vez."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una cooperativa le pidió a su agente la misma cantidad de tareas en marzo y en abril. En marzo gastó 900 créditos, revisión incluida, y cumplió 90. En abril cambió el diseño: gastó 600 y cumplió 40. El informe dice: «Bajamos el costo un tercio». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es una mejora: el gasto pasó de 900 a 600 créditos",
+        "Que falta saber el precio por token de cada mes",
+        "Que cada tarea cumplida pasó de 10 a 15 créditos"
+      ],
+      "correcta": 2,
+      "explicacion": "Que cada tarea cumplida cuesta más: 900 ÷ 90 = 10 y 600 ÷ 40 = 15. El gasto total bajó, eso es cierto, pero se compró menos de la mitad de lo que se buscaba. El error más probable es el primero: 900 y 600 son el gasto, no lo que costó cada resultado. El precio por token ya está adentro del gasto, así que no hace falta para esta cuenta."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un taller probó el diseño A en marzo, con 30 pedidos: 12 créditos por tarea cumplida. Probó el B en abril, con otros 30: 9 créditos. En abril casi todos los pedidos fueron cambios de horario, que se resuelven en dos vueltas. ¿Qué conviene hacer antes de elegir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Elegir el B, que ya mostró el menor costo por tarea",
+        "Correr los dos con los mismos pedidos y comparar",
+        "Repetir solo el B, para confirmar que da 9"
+      ],
+      "correcta": 1,
+      "explicacion": "Correr los dos con los mismos pedidos. Como en la clase 16 de Cómo funcionan los modelos de IA, para comparar dos modelos cada caso va con las respuestas de los dos. Acá los pedidos de abril eran más fáciles, y la diferencia puede venir de ahí. El error más probable es mirar que las cantidades coinciden, 30 y 30, y no qué se pidió. Repetir el B dice si el 9 se sostiene, pero no cuánto habría gastado el A con esos pedidos."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. El agente de una veterinaria tiene dos versiones. La Larga manda siempre todo lo anterior: la primera llamada lleva 1.000 tokens de entrada, cada vuelta agrega 500 y resuelve en 6 vueltas. La Corta manda solo lo último: siempre 1.500 tokens, pero pierde datos, los vuelve a pedir y usa 9 vueltas. En las dos, el modelo escribe 100 tokens por vuelta. Cada 1.000 tokens, la entrada cuesta 2 créditos y la salida, 10. Se probaron las mismas 20 tareas, y todas usaron esas vueltas: la Larga cumplió 18 y la Corta, 12. Revisar cada tarea lleva un minuto, que cuesta 5 créditos. Calculá para cada versión el gasto en modelo de una tarea y el costo por tarea cumplida. Alguien dice: «La Corta es más barata, porque ninguna llamada crece». ¿Qué le contestás? Decí también cuántas tareas tendría que cumplir la Corta, con esas nueve vueltas, para costar menos que la Larga.",
+      "respuesta_modelo": "Larga: las entradas son 1.000, 1.500, 2.000, 2.500, 3.000 y 3.500, que suman 13.500 tokens, 27 créditos. La salida son 600 tokens, 6 créditos. Una tarea cuesta 33. Las veinte, 660, más 100 de revisión: 760. Dividido 18, unos 42,2 por tarea cumplida. Corta: 9 × 1.500 = 13.500 tokens, los mismos 27 créditos, y 900 de salida, 9 créditos. Una tarea cuesta 36. Las veinte, 720, más 100: 820. Dividido 12, unos 68,3. Es cierto que en la Corta ninguna llamada crece y que cada una cuesta menos en promedio, 4 créditos contra 5,50. Pero hace más llamadas, así que cada tarea le sale más cara, y además falla más. Para costar menos tendría que cumplir las 20: 820 ÷ 20 = 41. Con 19 da unos 43,2, todavía más que 42,2.",
+      "explicacion": "El error más común es quedarse con el costo por llamada, que acá favorece a la Corta. Otro es dividir por 20 en las dos y perder de vista las que fallaron. Fijate en que la entrada total es la misma, 13.500 tokens: no crecer por llamada no alcanza si hacen falta más llamadas. Con otros números podría convenir recortar. Lo que decide es la cuenta completa, con las tareas cumplidas abajo."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Dos diseños atendieron las mismas 20 tareas. El Azul cumplió 19 y el Verde, 16. El Verde cuesta un poco menos por tarea cumplida, con la revisión incluida. Las que fallan las hace después una persona, y tarda 15 minutos en cada una. Esos minutos no están en la cuenta. ¿A cuál favorece haberlos dejado afuera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Al Verde, que tiene más tareas para rehacer",
+        "Al Azul, que tiene menos tareas para rehacer",
+        "A ninguno: el minuto vale lo mismo para los dos"
+      ],
+      "correcta": 0,
+      "explicacion": "Al Verde. Dejó cuatro tareas, 60 minutos que no se ven; el Azul dejó una, 15 minutos. El error más probable es el tercero: el precio del minuto es igual, pero la cantidad no. Al sumarlos, el Verde puede dejar de ser el más barato. Por eso conviene escribir qué quedó afuera y para qué lado inclina la cuenta."
+    }
+  ]
+}
