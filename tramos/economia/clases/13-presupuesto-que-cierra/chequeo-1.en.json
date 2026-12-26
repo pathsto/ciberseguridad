@@ -1,0 +1,28 @@
+{
+  "original": "aba159167792",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A team receives 600 in January and 600 in July. It has no savings and no credit. It wants to pay 50 per month all year and, in May, 400 just once. Does it fit in its budget?",
+      "opciones": [
+        "Yes: over the year it receives 1,200 and spends 1,000",
+        "No: in May it’s 50 short",
+        "Yes, if it spends less from July on"
+      ],
+      "explicacion": "No. By May, 5 times 50 and the 400 have gone out: 650, and only 600 has come in. The first option does the sum for the year correctly, but that sum doesn’t say in which month the money is there. The third fixes the second half, when the May bill is already overdue."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Two requests cost 1,200 each this year. The first is paid just once. The second starts in September and costs 300 per month. If both stay in use, which one leaves more money free next year?",
+      "opciones": [
+        "Neither: they both cost 1,200",
+        "The first, by 1,200",
+        "The first, by 3,600"
+      ],
+      "explicacion": "The first, by 3,600: 12 times 300. This year the second runs for four months and that’s why it costs the same. The second option assumes that next year will cost the same as this one. To know what is already committed, multiply the monthly payment by twelve."
+    },
+    "c1-3": {
+      "enunciado": "At the jam factory, May ends at −50 and June at −100. Someone suggests: “We have 200 in reserve. Let’s use it and be done”. What’s the problem with that? Suggest another way out and check June and July.",
+      "respuesta_modelo": "The reserve would be down to 100 until July, and if something breaks it may not be enough. Another way out is to buy the machine in July: June ends at 400 and July at 1,050. The spending over the year is the same.",
+      "explicacion": "With the reserve the sum works, but the money is no longer there for what it was set aside for. Moving the payment to July costs nothing if the machine can wait: 500 minus 50 in May and 50 in June is 400, and in July 400 plus 1,200 minus 550 is 1,050. Another way out, such as paying in two parts, is fine if you show that June comes to zero or more."
+    }
+  }
+}

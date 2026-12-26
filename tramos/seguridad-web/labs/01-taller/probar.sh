@@ -11,18 +11,20 @@ falla() { echo "FALLA: $*" >&2; exit 1; }
 
 # pedir TEXTO... -- ARGUMENTOS: la salida de pedir.py tiene que traer cada texto.
 # Un texto que empieza con ! no tiene que estar.
+# La hora del registro cambia en cada corrida y no se mira: a las 18:42 traería un 18.
 pedir() {
     local textos=()
     while [[ $1 != -- ]]; do textos+=("$1"); shift; done
     shift
     echo "\$ python pedir.py $*"
     "$python" -B pedir.py "$@" | tee salida
+    sed 's/"cuando": "[^"]*"/"cuando": ""/' salida > sin-hora
     local t
     for t in "${textos[@]}"; do
         if [[ $t == !* ]]; then
-            if grep -qF -- "${t#!}" salida; then falla "pedir.py $*: no tenía que decir ${t#!}"; fi
+            if grep -qF -- "${t#!}" sin-hora; then falla "pedir.py $*: no tenía que decir ${t#!}"; fi
         else
-            grep -qF -- "$t" salida || falla "pedir.py $*: tenía que decir $t"
+            grep -qF -- "$t" sin-hora || falla "pedir.py $*: tenía que decir $t"
         fi
     done
 }
