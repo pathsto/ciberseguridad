@@ -14,7 +14,7 @@ Las piezas para comprobar por tu cuenta lo que aprendiste en el tramo. Ninguna p
 
 ## Qué cubre y qué validás aparte
 
-Cubre las clases 1 a 16. Cuando se escribió, la 15 y la 16 todavía no estaban en el sitio. Los casos se resuelven con las clases 1 a 14 y los dos tramos anteriores que nombran. En el examen, el último criterio pregunta por la 15 y la 16: si todavía no están cuando llegás, sus afirmaciones se apoyan en ideas de las clases 2, 3, 6, 11 y 13.
+Cubre las clases 1 a 16. Cuando se escribió, la 16 todavía no estaba en el sitio. Los casos se resuelven con las clases 1 a 14 y los dos tramos anteriores que nombran. En el examen, el último criterio pregunta por la 15 y la 16: si la 16 todavía no está cuando llegás, sus afirmaciones se apoyan en ideas de las clases 6, 11 y 13.
 
 **Nadie más tiene que aprobarte.** La regla de más abajo dice si podés seguir, y la cumplís por tu cuenta. El proyecto y la evaluación final de [`tramo.json`](../tramo.json) también los validás vos:
 

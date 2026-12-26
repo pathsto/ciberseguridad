@@ -1,5 +1,5 @@
 ---
-original: 739be964150b
+original: 83eeaa44805d
 ---
 
 # Agent design and verification assessment
@@ -18,7 +18,7 @@ The pieces to check on your own what you learned in the stage. None requires a p
 
 ## What it covers and what you validate separately
 
-It covers classes 1 to 16. When it was written, 15 and 16 were not on the site yet. The cases can be solved with classes 1 to 14 and the two earlier stages they name. In the test, the last criterion asks about 15 and 16: if they are not there yet when you arrive, its statements rest on ideas from classes 2, 3, 6, 11 and 13.
+It covers classes 1 to 16. When it was written, 16 was not on the site yet. The cases can be solved with classes 1 to 14 and the two earlier stages they name. In the test, the last criterion asks about 15 and 16: if 16 is not there yet when you arrive, its statements rest on ideas from classes 6, 11 and 13.
 
 **Nobody else has to pass you.** The rule further down says whether you can move on, and you meet it on your own. You also validate the project and the final assessment in [`tramo.json`](../tramo.json) yourself:
 
