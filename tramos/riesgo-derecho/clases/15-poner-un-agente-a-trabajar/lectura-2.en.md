@@ -1,5 +1,5 @@
 ---
-original: 9ac8fc693112
+original: e4984edfe1ae
 ---
 # The law looks at the use, not the agent
 
@@ -25,6 +25,8 @@ We are going to use one law: the European Union’s **Artificial Intelligence Ac
 | Is there a way out? | A system in the annex can be left out if it does not really influence the decision. If it profiles people, it is never left out. Here it scores and discards | Article 6(3) |
 | Since when? | 2 December 2027 | Article 113(c)(i) |
 | What falls to the print shop? | What is in the list below | Article 26 |
+
+*Profiling* is using a person’s data, automatically, to evaluate what they are like or what they will do: for example, their performance at work.
 
 **Article 26** speaks to whoever uses a high-risk system. Among other things, they have to:
 

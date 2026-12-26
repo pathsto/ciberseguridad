@@ -1,5 +1,5 @@
 {
-  "original": "cb523485d242",
+  "original": "a64594a5b933",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A radio station’s sheet says: “Stops it: Abril or Teo, with the button on the panel. Tried by both on 10 November”. On 20 November the panel was changed. Today is 1 December and nobody has tried it again. What do you note on that line?",
@@ -35,7 +35,7 @@
     },
     "final-5": {
       "enunciado": "Fictional case. A bicycle workshop wants an agent to answer enquiries and order spare parts. It has always ordered between 5 and 20 parts. There are two people: Pilar, Monday to Friday, and Gael, on Saturdays. The purchasing account and the messaging one have separate passwords. Write the cap and the line “how it is stopped”. Then invent an incident that makes your first version fail.",
-      "respuesta_modelo": "Cap: 25 parts per order; for more, Pilar orders by hand. Stop: Pilar Monday to Friday and Gael on Saturdays, both with both passwords; at night and on Sundays, paused. It is tried on Saturday with both of them. Incident: one Friday at 22:00 it orders 20 parts ten times. The cap per order does not stop it: I add 40 per day.",
+      "respuesta_modelo": "Cap: 25 parts per order; for more, Pilar orders by hand. Stop: Pilar Monday to Friday and Gael on Saturdays, both with both passwords; at night and on Sundays, paused. It is tried with each of them on a day they work: Pilar on Friday and Gael on Saturday. Incident: one Friday at 11:00 it orders 20 parts ten times. The cap per order does not stop it: I add 40 per day.",
       "explicacion": "There are other good sheets. Yours has to cut off both accounts, cover every hour the agent works and have a number that lets an order for 20 through. The incident works if it finds a real gap. Many small orders is one of the most common: the cap per order is respected and the total shoots up."
     },
     "final-6": {

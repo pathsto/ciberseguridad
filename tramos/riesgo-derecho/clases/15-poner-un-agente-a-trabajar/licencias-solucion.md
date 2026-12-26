@@ -25,7 +25,7 @@ Las palabras pueden cambiar. Lo que no cambia es qué se puede señalar.
 
 **Obligan hoy:** el contrato, a las dos partes, y el Código, que es ley en Argentina: rige, aunque falte saber si estos artículos alcanzan al caso. La Ley Modelo **no obliga por sí sola**: haría falta una ley argentina que la adopte. Sirve para ordenar las preguntas.
 
-**Los tres artículos hablan de daños**, no de cumplir un contrato. En este incidente casi no hacen falta. Pesan más en otros, por ejemplo si una respuesta del agente le muestra a alguien los datos de otra persona.
+**Los tres artículos hablan de reparar daños.** Un incumplimiento también puede causar un daño, pero ninguno de los tres dice si el pedido vale ni cuánto se paga por él. En este incidente casi no hacen falta. Pesan más en otros, por ejemplo si una respuesta del agente le muestra a alguien los datos de otra persona.
 
 ## 3. Dos frases
 

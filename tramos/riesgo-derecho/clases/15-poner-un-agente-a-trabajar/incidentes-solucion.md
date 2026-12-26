@@ -6,9 +6,9 @@ Usa la ficha de referencia. Con la tuya pueden cambiar los nombres. Lo que se co
 |---|---|---|---|---|
 | **1. Licencias** | Darío cambia la clave de la editorial. Con la ficha en uso, lo impide Bruno, que compara antes de enviar | Elvira y Bruno | Nora anula el pedido y encarga las 50 | 5, 6 y 9 |
 | **2. Datos de Martín** | Tomás bloquea la cuenta del agente. Es sábado y coordina | Elvira, **Martín** y Julia; el proveedor, por escrito | Tomás, que ese día reemplaza a Nora: le explica hoy a Martín qué se vio y le pide a Julia que borre el mensaje. El lunes, Darío busca en el registro si pasó con alguien más, y Elvira decide qué hace falta | 9 y «Si algo sale mal» |
-| **3. Promesa falsa** | La pausa del domingo lo impide: la mantiene Darío, línea 9. Si falló, el lunes a las 9 Darío corta | Elvira y las **40 personas** | El lunes, Elvira decide si cumple las 24 horas o qué ofrece. Nora les escribe a las 40, con el plazo verdadero | 1, 9 y 10 |
+| **3. Promesa falsa** | La pausa del domingo lo impide: la mantiene Darío, línea 9. Si falló, el lunes a las 9 Darío corta | Elvira y las **40 personas** | El lunes, Elvira decide si cumple las 24 horas o qué ofrece. Tomás, que reemplaza a Nora, les escribe a las 40, con el plazo verdadero | 1, 9 y 10 |
 | **4. Pago doble** | Tomás, que reemplaza a Nora, para las aprobaciones. Darío quita la tarea de proponer hasta arreglar la pantalla | Elvira y la **estudiante** | Tomás acuerda con la estudiante cómo devuelve lo que sobra. Raúl revisa las otras 13 | 2 y 6 |
-| **5. Examen perdido** | La línea 6 lo impide: los mensajes sobre salud van a Ivana. Si falló, Darío bloquea la cuenta hasta que vuelvan a pasar | El **estudiante**, Bruno y Elvira | Bruno le da otra fecha. Ivana lee las consultas cerradas desde el jueves | 6 y 8 |
+| **5. Examen perdido** | La línea 6 lo impide: los mensajes sobre salud van a Ivana. Si falló, Darío bloquea la cuenta hasta que vuelvan a pasar | El **estudiante**, Bruno y Elvira | Bruno le da otra fecha. Darío baja las consultas cerradas desde el jueves e Ivana las lee | 6 y 8 |
 
 ## Lo que muestra cada uno
 

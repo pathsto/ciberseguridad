@@ -1,5 +1,5 @@
 ---
-original: 4334927e8990
+original: 2a36a4a2e0c8
 ---
 **Help allowed: documentation** in part 1: the linked texts, the readings and a translator. In parts 2 and 3, **no help**: only your notes, the readings and this page. Paper is enough. Everything is free and needs no account.
 
@@ -76,7 +76,7 @@ Before checking, note which of the ten lines you think will fail first.
 
 **Check your sheet:**
 
-- [ ] Where a person is needed, there is a name, and another in case they are away. No line says “the agent”, “the system” or a department.
+- [ ] Whoever stops it, whoever approves and whoever makes it good has a name, and another in case they are away. No line says “the agent”, “the system” or a department.
 - [ ] Whoever stops it is there at that time and has the permission.
 - [ ] The cap is a number and an order for 70 has a way through.
 - [ ] The agent does not see health needs.

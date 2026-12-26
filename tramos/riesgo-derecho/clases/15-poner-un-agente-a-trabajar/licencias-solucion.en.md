@@ -1,5 +1,5 @@
 ---
-original: d110a7e7d676
+original: 168b47c840ae
 ---
 # Solution: five hundred instead of fifty
 
@@ -28,7 +28,7 @@ The words can change. What does not change is what you can point to.
 
 **Binding today:** the contract, on both parties, and the Code, which is law in Argentina: it is in force, even though it remains to be known whether these articles reach the case. The Model Law **does not bind on its own**: an Argentine law adopting it would be needed. It is useful for putting the questions in order.
 
-**The three articles speak of harm**, not of performing a contract. In this incident they are hardly needed. They weigh more in others, for example if one of the agent’s answers shows someone another person’s data.
+**The three articles speak of making good harm.** Failing to perform can also cause harm, but none of the three says whether the order is valid or how much is paid for it. In this incident they are hardly needed. They weigh more in others, for example if one of the agent’s answers shows someone another person’s data.
 
 ## 3. Two sentences
 

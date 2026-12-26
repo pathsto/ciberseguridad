@@ -47,7 +47,7 @@
       "id": "final-5",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un taller de bicicletas quiere un agente que responda consultas y encargue repuestos. Siempre pidió entre 5 y 20 piezas. Hay dos personas: Pilar, de lunes a viernes, y Gael, los sábados. La cuenta de compras y la de mensajes tienen claves separadas. Escribí el tope y la línea «cómo se frena». Después inventá un incidente que haga fallar tu primera versión.",
-      "respuesta_modelo": "Tope: 25 piezas por pedido; más, lo encarga Pilar a mano. Freno: Pilar de lunes a viernes y Gael los sábados, los dos con las dos claves; de noche y los domingos, en pausa. Se prueba el sábado con los dos. Incidente: un viernes a las 22 pide diez veces 20 piezas. El tope por pedido no lo frena: agrego 40 por día.",
+      "respuesta_modelo": "Tope: 25 piezas por pedido; más, lo encarga Pilar a mano. Freno: Pilar de lunes a viernes y Gael los sábados, los dos con las dos claves; de noche y los domingos, en pausa. Se prueba con cada uno en su día: Pilar el viernes y Gael el sábado. Incidente: un viernes a las 11 pide diez veces 20 piezas. El tope por pedido no lo frena: agrego 40 por día.",
       "explicacion": "Hay otras fichas buenas. La tuya tiene que cortar las dos cuentas, cubrir cada hora en que el agente trabaja y tener un número que deje pasar un pedido de 20. El incidente sirve si encuentra un hueco de verdad. Muchos pedidos chicos es uno de los más comunes: el tope por pedido se respeta y el total se dispara."
     },
     {

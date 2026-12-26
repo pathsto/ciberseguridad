@@ -30,7 +30,7 @@ El club le pidió un informe a un asistente. Suena seguro y tiene **cuatro error
 5. El registro no muestra por qué el agente encargó treinta.
 6. El martes a las 11:05, alguien del club tenía cómo pausar el agente.
 7. El artículo 1753 dice que el club responde por su agente.
-8. Según el artículo 10, haber usado un sistema automatizado no libra, por ese solo motivo, de las consecuencias de incumplir una norma.
+8. Según el artículo 10, salvo que la ley diga otra cosa, haber usado un sistema automatizado no libra, por ese solo motivo, de las consecuencias de incumplir una norma.
 9. El contrato no habla de cantidades equivocadas, así que permite devolver los remos que sobran.
 10. Marta puede dar otro permiso para que el lunes y el martes haya quien frene.
 

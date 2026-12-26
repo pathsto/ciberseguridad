@@ -1,5 +1,5 @@
 ---
-original: 9b1d3870f78b
+original: f90f3e148bbe
 ---
 # Solution: the school’s agent sheet
 
@@ -37,20 +37,20 @@ There are others. Yours is valid if it meets the six points on the list.
 > **The school’s enquiries agent.** Prepared on 16 December 2026. Signed by Elvira.
 >
 > 1. **Task.** Answers enquiries about courses, times and payments. Proposes refunds. Prepares licence orders. Does not promise refunds or deadlines.
-> 2. **Person responsible.** Nora; if she is away, Tomás. *Proposal: two of the three tasks belong to Administration. Elvira appoints them and gives them the authority to stop it without asking her.*
+> 2. **Person responsible.** Nora; if she is away, Tomás. *Proposal: two of the three tasks belong to Administration. Elvira appoints them and gives them the authority to stop it without asking her. Tomás also stands in for Bruno to check the orders, and for Darío to download the log, with access Darío gives him beforehand.*
 > 3. **Data.** Name, course and payments of whoever writes. *Proposal: Darío removes the health needs this week.*
 > 4. **Permissions.** Read that data, answer from the mailbox, create refund proposals and draft orders. It does not send orders.
 > 5. **Cap.** 80 licences per order. *Proposal: the largest was 70.* Bruno places a larger one by hand, with Nora’s approval.
 > 6. **Waits for a person.** Every refund: Raúl or Celia. Every licence order: Bruno compares the quantity with the student list. Complaints and messages about health: Ivana answers them; if she is away, Tomás.
 > 7. **Supplier.** Gives notice within 24 hours if someone without permission read messages. Answers within two working days. Does not promise notice of changes: Elvira asks for that clause in writing before 23 December.
 > 8. **Log.** Answers and orders, 90 days. Every Monday Darío downloads ten answers at random and all the orders; Nora reads them.
-> 9. **How it is stopped.** *Proposal: the agent works only during office hours; Darío schedules the pause.* Monday to Friday Darío stops it, with both cuts. On Saturday, whoever is coordinating: beforehand, Darío gives Nora and Tomás a way to cut off the orders to the publisher too. Test: Monday 21 December at 10, the three of them, with a clock.
+> 9. **How it is stopped.** *Proposal: the agent works only during office hours; Darío schedules the pause.* Monday to Friday Darío stops it; if he is away, Nora or Tomás. On Saturday, whoever is coordinating. Beforehand, Darío gives Nora and Tomás a way to make both cuts on any day. Test: Friday 18 December at 10, the three of them, with a clock.
 > 10. **Changes.** Nora sends the same twenty test messages every Monday and before changing permissions or instructions. If something answers differently and nobody asked for it, it is stopped and questions are asked.
 >
-> **If something goes wrong.** Stops it: Darío; on Saturday, whoever is coordinating. Told: Elvira and the person harmed. Makes it good: Nora, for the school; whatever costs money is decided by Elvira.
+> **If something goes wrong.** Stops it: Darío; if he is away, Nora or Tomás; on Saturday, whoever is coordinating. Told: Elvira and the person harmed. Makes it good: Nora, for the school; whatever costs money is decided by Elvira.
 >
 > **What is left.** Between one Monday and the next, a change can happen without anyone noticing. Elvira accepts it until 31 January or until the contract includes the notice.
 
 **What most often slips by** is the second cut: blocking the account does not stop the orders. After that, nights and Sundays. Having someone on call with a phone is also valid, or having the agent do only part of the work at night: in both cases you have to name who stops it at that hour, and with which cut.
 
-**A list of names proves nothing yet.** Until 21 December, line 9 is written. That day it will be known whether it works and how long it takes.
+**A list of names proves nothing yet.** Until 18 December, line 9 is written. That day it will be known whether it works and how long it takes.

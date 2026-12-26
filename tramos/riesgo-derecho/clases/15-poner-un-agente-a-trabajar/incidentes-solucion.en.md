@@ -1,5 +1,5 @@
 ---
-original: 01c58be54204
+original: 8cbb319454e4
 ---
 # Solution: five incidents against one sheet
 
@@ -9,9 +9,9 @@ It uses the reference sheet. With yours, the names may change. What is compared 
 |---|---|---|---|---|
 | **1. Licences** | Darío changes the publisher’s password. With the sheet in use, Bruno prevents it, because he compares before sending | Elvira and Bruno | Nora cancels the order and orders the 50 | 5, 6 and 9 |
 | **2. Martín’s data** | Tomás blocks the agent’s account. It is Saturday and he is coordinating | Elvira, **Martín** and Julia; the supplier, in writing | Tomás, who stands in for Nora that day: today he explains to Martín what was seen and asks Julia to delete the message. On Monday, Darío checks the log for whether it happened with anyone else, and Elvira decides what else is needed | 9 and “If something goes wrong” |
-| **3. False promise** | The Sunday pause prevents it: Darío maintains it, line 9. If it failed, Darío cuts it off on Monday at 9 | Elvira and the **40 people** | On Monday, Elvira decides whether to honour the 24 hours or what to offer. Nora writes to the 40, with the true time | 1, 9 and 10 |
+| **3. False promise** | The Sunday pause prevents it: Darío maintains it, line 9. If it failed, Darío cuts it off on Monday at 9 | Elvira and the **40 people** | On Monday, Elvira decides whether to honour the 24 hours or what to offer. Tomás, who stands in for Nora, writes to the 40, with the true time | 1, 9 and 10 |
 | **4. Double payment** | Tomás, who stands in for Nora, halts the approvals. Darío removes the task of proposing until the screen is fixed | Elvira and the **student** | Tomás agrees with the student how she returns the excess. Raúl reviews the other 13 | 2 and 6 |
-| **5. Missed exam** | Line 6 prevents it: messages about health go to Ivana. If it failed, Darío blocks the account until they go through again | The **student**, Bruno and Elvira | Bruno gives him another date. Ivana reads the enquiries closed since Thursday | 6 and 8 |
+| **5. Missed exam** | Line 6 prevents it: messages about health go to Ivana. If it failed, Darío blocks the account until they go through again | The **student**, Bruno and Elvira | Bruno gives him another date. Darío downloads the enquiries closed since Thursday and Ivana reads them | 6 and 8 |
 
 ## What each one shows
 

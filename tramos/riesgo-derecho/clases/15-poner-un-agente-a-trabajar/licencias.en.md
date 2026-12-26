@@ -1,5 +1,5 @@
 ---
-original: 77cb9787f12b
+original: 6f0f79878ab4
 ---
 **Help allowed:** no help. Your notes, the readings and this page.
 

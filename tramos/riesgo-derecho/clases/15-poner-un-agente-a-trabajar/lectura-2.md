@@ -23,6 +23,8 @@ Vamos a usar una norma: el **Reglamento de Inteligencia Artificial** de la Unió
 | ¿Desde cuándo? | 2 de diciembre de 2027 | Artículo 113, letra c), inciso i) |
 | ¿Qué le toca a la imprenta? | Lo de la lista que sigue | Artículo 26 |
 
+*Elaborar perfiles* es usar datos de una persona, de forma automática, para evaluar cómo es o qué hará: por ejemplo, su rendimiento en el trabajo.
+
 El **artículo 26** le habla a quien usa un sistema de alto riesgo. Entre otras cosas, tiene que:
 
 - encargarle la supervisión a personas con **competencia, formación y autoridad** (apartado 2; la edición en inglés suma el apoyo que necesiten);

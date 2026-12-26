@@ -73,7 +73,7 @@ Antes de comprobar, anotá cuál de las diez líneas creés que va a fallar prim
 
 **Comprobá tu ficha:**
 
-- [ ] Donde hace falta una persona, hay un nombre, y otro por si falta. Ninguna línea dice «el agente», «el sistema» o un área.
+- [ ] Quien frena, quien aprueba y quien repara tiene un nombre, y otro por si falta. Ninguna línea dice «el agente», «el sistema» o un área.
 - [ ] Quien frena está en ese horario y tiene el permiso.
 - [ ] El tope es un número y el pedido de 70 tiene un camino.
 - [ ] El agente no ve las necesidades de salud.

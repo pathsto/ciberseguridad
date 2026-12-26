@@ -6,7 +6,7 @@ Texto consolidado al 27 de julio de 2026, consultado el **26 de diciembre de 202
 
 | | A. Contesta consultas | B. Propone devoluciones | C. Decide quién entra |
 |---|---|---|---|
-| ¿Figura en el punto 3? | No: contestar no es admitir, evaluar ni vigilar un examen | No | **Sí, letra a)**: decide la admisión |
+| ¿Figura en el punto 3? | No: contestar no es admitir, evaluar ni vigilar un examen | No | **Sí, letra a)**: decide la admisión. También se puede defender la **c)** |
 | Otra regla | **Artículo 50, apartado 1** | Ninguna de las que leímos lo nombra | **Artículo 26** |
 | ¿A quién le habla? | Al **proveedor**: la empresa que lo ofrece con su marca | — | A la **academia**, que lo usa. El proveedor tiene otras, que no leímos |
 | ¿Desde cuándo? | **2 de agosto de 2026**: ya se aplica | — | **2 de diciembre de 2027**: en marzo de 2028 ya se aplicaría |
@@ -17,7 +17,7 @@ Texto consolidado al 27 de julio de 2026, consultado el **26 de diciembre de 202
 
 **Sobre B.** Ninguno de los ocho puntos del anexo III nombra devolverle la cuota a un estudiante. El punto 5 habla de prestaciones públicas, crédito, seguros y emergencias. Se anota «no figura en el anexo III, mirado tal día». No se anota «sin riesgo» ni «sin reglas».
 
-**Sobre C.** Que la academia sea un «centro educativo o de formación profesional» parece razonable, y es una **interpretación**: el punto dice «a todos los niveles» y no define la palabra. Hay algo más para preguntar. El agente se contrató para contestar consultas. El artículo 25, apartado 1, letra c), dice que quien le cambia la finalidad a un sistema y lo vuelve de alto riesgo pasa a ser tratado **como proveedor**, con más obligaciones. ¿Este plan es ese caso?
+**Sobre C.** Que la academia sea un «centro educativo o de formación profesional» parece razonable, y es una **interpretación**: el punto dice «a todos los niveles» y no define la palabra. Si anotaste la letra c), también vale con su razón: habla de evaluar a qué nivel de educación puede acceder una persona, también dentro de un centro, y acá se entra a un curso. Con cualquiera de las dos, el artículo y la fecha son los mismos. Hay algo más para preguntar. El agente se contrató para contestar consultas. El artículo 25, apartado 1, letra c), dice que quien le cambia la finalidad a un sistema y lo vuelve de alto riesgo pasa a ser tratado **como proveedor**, con más obligaciones. ¿Este plan es ese caso?
 
 Si esperabas que A tuviera más obligaciones porque habla con más gente, es un error común: el anexo mira **para qué** se usa, no cuánto.
 

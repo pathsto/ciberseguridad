@@ -17,7 +17,7 @@ El registro no muestra por qué el agente puso 500.
 **El contrato con la editorial, completo**
 
 > 1. Los pedidos hechos con la clave del Cliente se atribuyen al Cliente.
-> 2. El Cliente puede anular un pedido entero, sin costo, dentro de las 48 horas corridas de hecho, si no se activó ninguna licencia. Lo hace por correo quien coordina su Administración.
+> 2. El Cliente puede anular un pedido entero, sin costo, dentro de las 48 horas corridas desde que lo hizo, si no se activó ninguna licencia. Lo hace por correo quien coordina su Administración.
 > 3. Pasado ese plazo, el Cliente paga todas las licencias pedidas.
 
 ## 1. Lo primero (8 min)

@@ -1,5 +1,5 @@
 ---
-original: 34e61aa2a51f
+original: eb7b082f27f0
 ---
 # “The agent” is not an answer
 
@@ -36,7 +36,7 @@ The answers come from a page written beforehand: the **agent’s sheet**. It has
 | Line | Not useful | Useful |
 |---|---|---|
 | **1. Task** | “Help with bookings” | Answers questions on times and prices, and records bookings. Does not change prices or promise refunds |
-| **2. Person responsible** | “IT” | Olga, manager. If she is away, Rubén |
+| **2. Person responsible** | “IT” | Olga, manager. If she is away, Rubén. Both work Thursday to Sunday, from 16 to 24 |
 | **3. Data** | “What it needs” | Name, phone number and chosen showing. It does not see payments |
 | **4. Permissions** | “Those of its account” | Read the programme; create and delete bookings; answer messages |
 | **5. Cap** | “A reasonable amount” | 8 seats per booking and 60 bookings per day |

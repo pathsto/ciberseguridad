@@ -1,5 +1,5 @@
 ---
-original: c73e9d844df4
+original: 3b677841de58
 ---
 # Your tested sheet
 
@@ -13,7 +13,7 @@ Copy your answer to the opening question without changing it. Then answer:
 
 ## Present your work (8 min)
 
-Leave a clean copy of:
+Gather, without copying again what is already easy to read:
 
 - the school’s **sheet B**, with its ten lines and its two boxes;
 - the table of the three uses, with the article and the date for each one;

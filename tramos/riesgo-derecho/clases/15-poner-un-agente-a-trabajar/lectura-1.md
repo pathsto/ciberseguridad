@@ -33,7 +33,7 @@ Las respuestas salen de una hoja que se escribe antes: la **ficha del agente**. 
 | Línea | No sirve | Sirve |
 |---|---|---|
 | **1. Tarea** | «Ayudar con las reservas» | Contesta horarios y precios, y anota reservas. No cambia precios ni promete devoluciones |
-| **2. Responsable** | «Sistemas» | Olga, encargada. Si falta, Rubén |
+| **2. Responsable** | «Sistemas» | Olga, encargada. Si falta, Rubén. Los dos trabajan de jueves a domingo, de 16 a 24 |
 | **3. Datos** | «Los necesarios» | Nombre, teléfono y función elegida. No ve los pagos |
 | **4. Permisos** | «Los de su cuenta» | Leer la cartelera; crear y borrar reservas; contestar mensajes |
 | **5. Tope** | «Una cantidad razonable» | 8 butacas por reserva y 60 reservas por día |

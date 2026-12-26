@@ -1,5 +1,5 @@
 ---
-original: b4e35e047426
+original: e744ee699ae8
 ---
 **Help allowed:** no help. Everything you need is on this page.
 
@@ -33,7 +33,7 @@ The club asked an assistant for a report. It sounds confident and has **four err
 5. The log does not show why the agent ordered thirty.
 6. On Tuesday at 11:05, someone at the club had a way to pause the agent.
 7. Article 1753 says that the club answers for its agent.
-8. According to article 10, having used an automated system does not free anyone, for that reason alone, from the consequences of failing to comply with a law.
+8. According to article 10, unless the law says otherwise, having used an automated system does not free anyone, for that reason alone, from the consequences of failing to comply with a law.
 9. The contract does not mention wrong quantities, so it allows the extra oars to be returned.
 10. Marta can give another permission so that on Mondays and Tuesdays there is someone to stop it.
 

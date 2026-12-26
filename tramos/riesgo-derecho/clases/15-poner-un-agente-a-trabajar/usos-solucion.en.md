@@ -1,5 +1,5 @@
 ---
-original: 4659ed0bbe36
+original: d3be8c881548
 ---
 # Solution: three uses, three answers
 
@@ -9,7 +9,7 @@ Text consolidated as of 27 July 2026, accessed on **26 December 2026**. It is no
 
 | | A. Answers enquiries | B. Proposes refunds | C. Decides who gets in |
 |---|---|---|---|
-| Is it listed in point 3? | No: answering is not admitting, assessing or monitoring an exam | No | **Yes, letter (a)**: it decides admission |
+| Is it listed in point 3? | No: answering is not admitting, assessing or monitoring an exam | No | **Yes, letter (a)**: it decides admission. Letter **(c)** can be defended too |
 | Another rule | **Article 50(1)** | None of those we read names it | **Article 26** |
 | Who does it speak to? | The **provider**: the company that offers it under its brand | — | The **school**, which uses it. The provider has others, which we did not read |
 | Since when? | **2 August 2026**: it already applies | — | **2 December 2027**: in March 2028 it would already apply |
@@ -20,7 +20,7 @@ Text consolidated as of 27 July 2026, accessed on **26 December 2026**. It is no
 
 **On B.** None of the eight points of Annex III names giving a student their fee back. Point 5 speaks of public benefits, credit, insurance and emergencies. You note “not listed in Annex III, looked at on such a day”. You do not note “no risk” or “no rules”.
 
-**On C.** That the school is an “educational and vocational training institution” seems reasonable, and it is an **interpretation**: the point says “at all levels” and does not define the word. There is something else to ask. The agent was hired to answer enquiries. Article 25(1)(c) says that whoever changes the intended purpose of a system and makes it high-risk comes to be treated **as a provider**, with more obligations. Is this plan that case?
+**On C.** That the school is an “educational and vocational training institution” seems reasonable, and it is an **interpretation**: the point says “at all levels” and does not define the word. If you noted letter (c), that is valid too, with its reason: it speaks of assessing the level of education a person can access, also within an institution, and here people get into a course. With either one, the article and the date are the same. There is something else to ask. The agent was hired to answer enquiries. Article 25(1)(c) says that whoever changes the intended purpose of a system and makes it high-risk comes to be treated **as a provider**, with more obligations. Is this plan that case?
 
 If you expected A to have more obligations because it talks to more people, that is a common mistake: the annex looks at **what** it is used for, not how much.
 

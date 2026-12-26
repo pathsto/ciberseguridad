@@ -10,7 +10,7 @@ Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 
 ## Presentá tu trabajo (8 min)
 
-Dejá en limpio:
+Juntá, sin volver a copiar lo que ya se lee bien:
 
 - la **ficha B** de la academia, con sus diez líneas y sus dos recuadros;
 - la tabla de los tres usos, con el artículo y la fecha de cada uno;
