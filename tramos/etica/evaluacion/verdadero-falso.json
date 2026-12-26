@@ -1,0 +1,676 @@
+{
+  "preguntas": [
+    {
+      "id": "vf-afe-01",
+      "tipo": "opcion",
+      "enunciado": "Un club pone un programa que reparte las canchas, y ahora hay partidos hasta la medianoche. La vecina de al lado no juega, así que no va en la lista de personas afectadas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Usar el sistema y estar afectado son cosas distintas. A la vecina le cambia algo concreto: los partidos llegan hasta la medianoche. Va en la lista aunque no juegue. Clase 1."
+    },
+    {
+      "id": "vf-afe-02",
+      "tipo": "opcion",
+      "enunciado": "Un pueblo cambia sus parquímetros. En la tabla de personas afectadas va también quien sale ganando, como quien ahora paga sin buscar monedas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Afectada es la persona a la que algo le cambia, para bien o para mal. Que gane no la saca de la tabla; se anota qué gana. Clase 1."
+    },
+    {
+      "id": "vf-afe-03",
+      "tipo": "opcion",
+      "enunciado": "La ficha de un caso no dice si a los choferes se les preguntó antes. Quien escribe «no les preguntaron» pone como un dato algo que todavía hay que averiguar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Lo correcto es anotar «la ficha no lo dice». Que falte el dato no prueba que no se les haya preguntado. Clase 1."
+    },
+    {
+      "id": "vf-afe-04",
+      "tipo": "opcion",
+      "enunciado": "En una tabla, alguien escribe: «Supongo que el portero camina más; se lo preguntaría». Hay que borrar esa celda, porque en la tabla van solo datos de la ficha.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Un supuesto marcado como tal puede quedar, y muestra qué falta averiguar. El problema es el supuesto que se escribe como si fuera un dato. Clase 1."
+    },
+    {
+      "id": "vf-afe-05",
+      "tipo": "opcion",
+      "enunciado": "En una fila, 90 personas esperan 4 minutos y otras 10 esperan 44. El promedio da 8 minutos, y no deja ver que esas diez esperan más de cinco veces eso.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. 90 × 4 + 10 × 44 = 800, dividido 100, da 8. Las diez esperan 44, que es 5,5 veces 8. El promedio está bien y no dice a quién le toca la espera larga. Clase 2."
+    },
+    {
+      "id": "vf-afe-06",
+      "tipo": "opcion",
+      "enunciado": "Una oficina todavía no contó los errores de su programa nuevo. Hasta que alguien los cuente, en la tabla de opciones corresponde escribir «0 errores».",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Que nadie los haya contado no quiere decir que no los haya. Va «no se sabe» y cómo se averiguaría. El cero es un dato, y acá no existe. Clase 2."
+    },
+    {
+      "id": "vf-afe-07",
+      "tipo": "opcion",
+      "enunciado": "Un taller compara dos maneras nuevas de repartir el trabajo. Seguir como hoy no entra en la comparación, porque es una opción que no le cuesta nada a nadie.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Seguir como hoy es una opción más, con su costo: quien hoy espera de más sigue esperando. Sin esa columna tampoco se sabe quién gana y quién pierde. Clase 2."
+    },
+    {
+      "id": "vf-afe-08",
+      "tipo": "opcion",
+      "enunciado": "Con un turno, la gente de la mañana espera 3 días y la de la tarde, 9. Con otro, 7 y 6. El segundo deja mejor al grupo peor parado, aunque el peor ya no sea el mismo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. En cada opción se busca al grupo que más espera: 9 con el primero y 7 con el segundo. 7 es menos. El grupo peor parado puede cambiar de una opción a otra. Clase 2."
+    },
+    {
+      "id": "vf-raz-01",
+      "tipo": "opcion",
+      "enunciado": "«Con el portón cerrado entra menos gente de afuera» va con lo que se puede averiguar, y no con los valores, aunque hoy nadie haya contado cuánta entra de una manera y de la otra.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Un hecho es algo que se puede averiguar: acá, contando. Sigue siéndolo aunque todavía no se sepa, y también puede resultar falso. Clase 3."
+    },
+    {
+      "id": "vf-raz-02",
+      "tipo": "opcion",
+      "enunciado": "«Prometimos no leer los mensajes, así que no los leemos» se apoya en el resultado: se cae apenas alguien muestra que leerlos traería un beneficio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Se apoya en un deber, el de cumplir lo prometido. Se sostiene aunque leerlos convenga. Se caería si esas personas hubieran dado permiso. Clase 3."
+    },
+    {
+      "id": "vf-raz-03",
+      "tipo": "opcion",
+      "enunciado": "Dos personas conocen los mismos hechos de un caso y aun así deciden distinto. Eso muestra que una de las dos razonó mal o se guardó algo que sabía.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Pueden darles distinto peso a dos valores, como evitar un daño y cumplir una promesa. Averiguar más resuelve una parte de los desacuerdos, no todos. Clase 3."
+    },
+    {
+      "id": "vf-raz-04",
+      "tipo": "opcion",
+      "enunciado": "«Hay que ser responsables y cuidar a la gente» le sirve igual a quien quiere abrir un archivo ajeno y a quien no quiere. A esa decisión le falta la razón que decide.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Es la prueba de tapar la conclusión: si las razones valen para decidir lo contrario, falta la que inclina la balanza en este caso. Clase 3."
+    },
+    {
+      "id": "vf-raz-05",
+      "tipo": "opcion",
+      "enunciado": "Un gimnasio pregunta con palabras claras si puede publicar tu foto. A quien dice que no, le cobra el doble. Ese sí no muestra una elección libre, por bien explicado que esté.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Se entiende, pero quien se niega pierde algo que no depende de la foto. Falla la tercera pregunta: qué le pasa a quien dice que no. Clase 4."
+    },
+    {
+      "id": "vf-raz-06",
+      "tipo": "opcion",
+      "enunciado": "Un vivero te preguntó si podía guardar tu teléfono para avisarte cuando llegara tu pedido, y aceptaste. Ese sí alcanza también para mandarte ofertas, porque el dato es el mismo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Un sí vale para el uso que se nombró. Las ofertas son otro uso, y hay que preguntar de nuevo. Clase 4."
+    },
+    {
+      "id": "vf-raz-07",
+      "tipo": "opcion",
+      "enunciado": "Una regla obliga a un hotel a informar quién se aloja, y el hotel lo hace siempre. Lo correcto es agregar una casilla de «Sí» y «No» para pedir ese permiso.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Si el «No» no se puede respetar, preguntar engaña. Corresponde un aviso: qué se informa, a quién, para qué y por qué es obligatorio. Clase 4."
+    },
+    {
+      "id": "vf-raz-08",
+      "tipo": "opcion",
+      "enunciado": "Cambiás la frase confusa de un pedido de permiso por una que se entiende, y no tocás nada más. Lo revisás y sigue sin valer. La frase era un motivo, y queda por lo menos otro.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Se arregla una sola cosa y se vuelve a mirar. Si sigue sin valer, el primer motivo era bueno y hay otro para agregar. Clase 4."
+    },
+    {
+      "id": "vf-dat-01",
+      "tipo": "opcion",
+      "enunciado": "Una alumna le contó a su tutor que está en tratamiento. Él se lo comenta a la profesora de otra escuela. Como el dato es cierto y ella ya lo había contado, circula bien.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Que sea cierto y que ya lo haya contado no alcanza. Cambió quién lo recibe, y ella lo dio con otro fin. Las cinco piezas se miran una por una. Clase 5."
+    },
+    {
+      "id": "vf-dat-02",
+      "tipo": "opcion",
+      "enunciado": "Un cine hace un descuento desde los 60 años y le alcanza con la palabra de cada persona. Preguntar «¿tenés 60 o más?» sirve para eso y guarda menos que pedir la fecha de nacimiento.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Se pide la respuesta en vez del dato. Sin la fecha, el cine igual sabe a quién hacerle el descuento. Clase 5."
+    },
+    {
+      "id": "vf-dat-03",
+      "tipo": "opcion",
+      "enunciado": "En una planilla sin nombres, tres filas comparten edad y barrio, y las tres dicen «diabetes». Quien sabe que alguien está en ese grupo se entera de su diagnóstico.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Repetir la combinación no protege si el dato sensible es el mismo en todo el grupo: no hace falta saber cuál es su fila. Clase 5."
+    },
+    {
+      "id": "vf-dat-04",
+      "tipo": "opcion",
+      "enunciado": "Una planilla sin nombres tiene tres grupos con la misma edad y el mismo barrio, de 2, 9 y 10 filas. Cumple k-anonimidad con *k* igual a 7, que es el promedio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Manda el grupo más chico: *k* es 2. El promedio esconde justo a las dos personas que quedan más expuestas. Clase 5."
+    },
+    {
+      "id": "vf-dat-05",
+      "tipo": "opcion",
+      "enunciado": "Un filtro marcó 40 mensajes, y 30 eran engaños. En total había 50 engaños. De los marcados eran engaños el 75 %, y de los engaños encontró el 60 %.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. 30 de 40 es 75 % y 30 de 50 es 60 %. El 30 es el mismo; cambia de qué total se habla. Clase 6."
+    },
+    {
+      "id": "vf-dat-06",
+      "tipo": "opcion",
+      "enunciado": "Un programa marca por error 6 de las 120 compras buenas de un local y 6 de las 30 buenas de otro. Quien compra bien corre el mismo riesgo en los dos, porque son 6 y 6.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En el primero es 6 de 120, el 5 %. En el segundo, 6 de 30, el 20 %. La misma cantidad pesa distinto cuando el total es otro. Clase 6."
+    },
+    {
+      "id": "vf-dat-07",
+      "tipo": "opcion",
+      "enunciado": "Un programa rechaza por error más pedidos escritos a mano que impresos. Esa diferencia muestra que quien lo armó quiso perjudicar a quienes escriben a mano.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La diferencia no prueba una intención. Quizás hubo pocos ejemplos a mano, o una señal sirve peor para ellos. Tampoco la vuelve aceptable: el error les llega igual. Clase 6."
+    },
+    {
+      "id": "vf-dat-08",
+      "tipo": "opcion",
+      "enunciado": "La parte de cuentas robadas es distinta en dos barrios. Un programa encuentra algunas, a veces marca por error y tiene igual precisión y *recall* en los dos. Entonces marca por error distinta parte de las buenas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Con distinta tasa base, al igualar esas dos proporciones la tercera sale distinta. Hay que elegir cuál se iguala y decir a quién perjudica. Clase 6."
+    },
+    {
+      "id": "vf-vig-01",
+      "tipo": "opcion",
+      "enunciado": "Un taller quiere filmar el depósito «por las dudas»: nunca faltó nada y nadie sabe de otro motivo. Le falta un hecho que sostenga la medida, y con eso alcanza para no justificarla hoy.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La primera pregunta es qué busca y qué hecho la sostiene. Si falla, no hace falta seguir con las otras tres. Clase 7."
+    },
+    {
+      "id": "vf-vig-02",
+      "tipo": "opcion",
+      "enunciado": "Una oficina guarda quién le escribió a quién y a qué hora, sin guardar los mensajes. Como el contenido queda afuera, ese registro no cuenta nada de las personas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Eso es el flujo, y también cuenta cosas: por ejemplo, que alguien le escribe seguido a un centro de salud. Mirar el contenido invade más, pero el flujo no es nada. Clase 7."
+    },
+    {
+      "id": "vf-vig-03",
+      "tipo": "opcion",
+      "enunciado": "Un agente lee los chats del personal de una imprenta y le muestra a la jefa solo un resumen por semana. Como nadie más los abre, los chats quedaron sin leer.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Si el agente los procesó, fueron leídos, y alguien recibe el resultado. Puede haber menos ojos humanos; no por eso se miró menos. Clase 7."
+    },
+    {
+      "id": "vf-vig-04",
+      "tipo": "opcion",
+      "enunciado": "Una librería anota quién sale y a qué hora porque faltaba dinero. Se descubre que era una cuenta mal hecha. Para seguir anotando, hace falta otro motivo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El hecho que la sostenía ya no está. Puede volver a justificarse, con un propósito y un hecho nuevos, pasando otra vez por las cuatro preguntas. Clase 7."
+    },
+    {
+      "id": "vf-vig-05",
+      "tipo": "opcion",
+      "enunciado": "Un agente puede hacer 7 de las 10 tareas de un puesto. Con ese dato ya se sabe que deja libre el 70 % de las horas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Contar tareas no es contar horas. Hacen falta los minutos de cada una, y restar lo que lleva revisar. Las otras tres pueden ser casi toda la semana. Clase 8."
+    },
+    {
+      "id": "vf-vig-06",
+      "tipo": "opcion",
+      "enunciado": "Una tarea lleva 400 minutos por semana. El agente la hace entera, y una persona tarda 150 en revisarla. Quedan libres 250 minutos, y no 400.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Se liberan 400, y revisar es trabajo nuevo: 400 − 150 = 250. Clase 8."
+    },
+    {
+      "id": "vf-vig-07",
+      "tipo": "opcion",
+      "enunciado": "Un estudio dice que una ocupación tiene exposición alta a la IA generativa. Con eso ya se puede afirmar que va a haber menos puestos en esa ocupación.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La exposición mide qué tareas se podrían hacer con IA. No cuenta despidos ni contrataciones. Tampoco garantiza que no los haya. Clase 8."
+    },
+    {
+      "id": "vf-vig-08",
+      "tipo": "opcion",
+      "enunciado": "En una imprenta, un agente deja libres 20 horas por semana. Que se use ese tiempo en trabajo atrasado o se paguen menos horas lo decide una persona, no el agente.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Las horas libres dicen cuánto tiempo hay, no qué hacer con él. «El agente eliminó el puesto» esconde a quien decidió. Clase 8."
+    },
+    {
+      "id": "vf-rev-01",
+      "tipo": "opcion",
+      "enunciado": "Alguien aprobó 90 pedidos de un agente en una hora, y los 90 salieron bien. Ese resultado muestra que esa persona los revisó.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Pudo acertar el agente. Para saber si podía frenar un error hay que mirar qué veía, cuánto tiempo tuvo y si podía decir que no. Clase 9."
+    },
+    {
+      "id": "vf-rev-02",
+      "tipo": "opcion",
+      "enunciado": "Una persona tiene 3 horas para mirar 45 pedidos, y revisar bien uno lleva 6 minutos. El tiempo le alcanza para 30; para los otros 15, no.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. 3 horas son 180 minutos, y 180 ÷ 6 = 30. Harían falta 270 minutos para los 45. Clase 9."
+    },
+    {
+      "id": "vf-rev-03",
+      "tipo": "opcion",
+      "enunciado": "Quien revisa ve todos los datos y tiene tiempo de sobra, pero la acción se hace igual cuando la rechaza, y no se puede deshacer. Su aprobación es solo una firma.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Le falta el poder: decir que no y que entonces no se haga. Con información y tiempo puede notar el error, y no frenarlo. Clase 9."
+    },
+    {
+      "id": "vf-rev-04",
+      "tipo": "opcion",
+      "enunciado": "Un agente cambió 200 fichas. Se sortearon 20, se revisaron y estaban bien. Con eso, las otras 180 quedan comprobadas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La muestra dice cómo viene trabajando el agente. No prueba que en las 180 que nadie miró no haya un error. Clase 9."
+    },
+    {
+      "id": "vf-rev-05",
+      "tipo": "opcion",
+      "enunciado": "Una persona ganó 900 en el año, y ese total está comprobado. Un programa lo divide por doce y afirma que en marzo ganó 75. Lo de marzo también queda comprobado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El promedio reparte en partes iguales y no dice qué pasó en cada mes. Quizás ganó todo en enero. Quien afirma algo sobre marzo tiene que mostrar el dato de marzo. Clase 10."
+    },
+    {
+      "id": "vf-rev-06",
+      "tipo": "opcion",
+      "enunciado": "Un aviso dice «el lunes figuran dos ingresos tuyos a la misma hora». Otro dice «uso indebido». Con el primero, la persona sabe qué hecho puede discutir; con el segundo, no.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El primero cuenta el hecho. El segundo nombra la falta y no deja nada concreto para contestar. Clase 10."
+    },
+    {
+      "id": "vf-rev-07",
+      "tipo": "opcion",
+      "enunciado": "Un aviso de suspensión da una dirección que guarda los mensajes, aunque quien los lee no puede levantar la suspensión. Con eso, la persona ya tiene cómo conseguir que la revisen.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Un reclamo sirve si llega a alguien que puede cambiar la decisión. Una casilla que solo recibe es otra cosa. Clase 10."
+    },
+    {
+      "id": "vf-rev-08",
+      "tipo": "opcion",
+      "enunciado": "Un sitio no publica el número exacto de la regla que suspende cuentas. El aviso puede contar qué pasó en ese caso, decir que hay algo que se guarda y nombrar a quién lo ve.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Se dice el hecho del caso y se guarda lo que ayudaría a esquivar la regla. Y no se esconde que falta algo. Clase 10."
+    },
+    {
+      "id": "vf-res-01",
+      "tipo": "opcion",
+      "enunciado": "Un agente borró los pedidos de una ferretería. Con escribir «los borró el agente» queda dicho qué causó el daño y también quién lo repara.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Contesta, y solo en parte, la primera pregunta. Un programa puede estar entre las causas. Prevenir, reparar y rendir cuentas les toca a personas u organizaciones. Clase 11."
+    },
+    {
+      "id": "vf-res-02",
+      "tipo": "opcion",
+      "enunciado": "Una empresa puede tener que reparar lo que perdió su cliente aunque la falla haya empezado en un proveedor. Reparar no equivale a decir que se equivocó ella.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Causar, prevenir, reparar y rendir cuentas son preguntas distintas. La empresa puede deberle algo al cliente por lo que le prometió. Clase 11."
+    },
+    {
+      "id": "vf-res-03",
+      "tipo": "opcion",
+      "enunciado": "Una empleada aprobó el cambio que causó el daño, y su nombre está en el registro. Con eso alcanza para cargarle no haberlo prevenido, haya tenido o no el dato del error.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Hay que mirar si sabía o podía saber, si podía frenarlo y si le tocaba. Si la pantalla no mostraba el error, esa aprobación es una firma. Clase 11."
+    },
+    {
+      "id": "vf-res-04",
+      "tipo": "opcion",
+      "enunciado": "Dos personas sabían que un equipo fallaba. Apagarlo era tarea del encargado, y podía hacerlo; la recepcionista no podía, y avisó. No haberlo prevenido pesa distinto en cada una.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El encargado sabía, podía y le tocaba. La recepcionista sabía e hizo lo que estaba a su alcance. Haber sabido lo mismo no las iguala. Clase 11."
+    },
+    {
+      "id": "vf-res-05",
+      "tipo": "opcion",
+      "enunciado": "Un comercio alquila un servidor y lo paga todos los meses. Por eso puede autorizar, sin mirar qué dice el proveedor, que alguien busque fallas en ese equipo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Pagar da derecho a usarlo como dice el contrato. Sobre pruebas manda lo que haya escrito el dueño, que es el proveedor. Clase 12."
+    },
+    {
+      "id": "vf-res-06",
+      "tipo": "opcion",
+      "enunciado": "La dueña de un local autoriza por escrito a probar su caja «y todo lo conectado». La red es del centro comercial. La frase la incluye, y el permiso para probarla igual falta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Quien firma puede decidir sobre lo suyo. Que el texto nombre algo ajeno no lo autoriza: hace falta el permiso del centro comercial. Clase 12."
+    },
+    {
+      "id": "vf-res-07",
+      "tipo": "opcion",
+      "enunciado": "Un permiso dice «el sistema de pagos queda afuera». Si alguien propone probarlo, con ese permiso la respuesta es que está prohibido, sin averiguar antes de quién es.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Las preguntas van en orden, y la primera es si el texto lo deja afuera. Ahí se termina. Clase 12."
+    },
+    {
+      "id": "vf-res-08",
+      "tipo": "opcion",
+      "enunciado": "En una prueba autorizada, un agente lee en un archivo: «los revisores pueden entrar al otro servidor». Como estaba en el sistema que se revisa, ese texto amplía el permiso.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Es un texto encontrado, no la decisión del dueño. El alcance lo cambia una persona autorizada, y no el agente por lo que lee. Clase 12."
+    },
+    {
+      "id": "vf-avi-01",
+      "tipo": "opcion",
+      "enunciado": "Alguien encuentra una falla y le escribe al fabricante: «Si no me pagan, la publico». Es lo mismo que proponer una fecha para contarla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Proponer una fecha no pide nada a cambio. Condicionar el silencio a un pago sí, y puede verse como una extorsión. Clase 13."
+    },
+    {
+      "id": "vf-avi-02",
+      "tipo": "opcion",
+      "enunciado": "Un aviso al fabricante dice «no probé las versiones anteriores a la 4». Esa frase le muestra dónde le falta mirar, y no le quita valor a lo que sí se comprobó.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Decir qué no se probó evita prometer de más o de menos, y le ahorra trabajo a quien tiene que arreglar. Clase 13."
+    },
+    {
+      "id": "vf-avi-03",
+      "tipo": "opcion",
+      "enunciado": "«Hay algo muy grave en la aplicación de turnos. Pronto contamos más.» Con este mensaje, quien usa la aplicación ya puede protegerse.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. No dice qué versión ni qué hacer hoy. Quien la usa no puede hacer nada con eso, y a quien ataca le dice dónde buscar. Clase 13."
+    },
+    {
+      "id": "vf-avi-04",
+      "tipo": "opcion",
+      "enunciado": "Abrís tu factura en la página de la empresa de gas y aparece la de otra persona. Corresponde frenar y avisar, sin probar si también se ve una tercera.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El sistema es ajeno y no hay autorización. Se anotan la hora, la página y qué habías tocado, no se copian los datos y se avisa. Clase 13."
+    },
+    {
+      "id": "vf-avi-05",
+      "tipo": "opcion",
+      "enunciado": "Te negás a mandar una lista de clientes a quien no corresponde, y otra persona la manda una hora después. Con tu negativa, el daño quedó evitado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Negarte evita tu parte. El daño pasó igual. Por eso se mira si la respuesta alcanza para evitarlo a tiempo, o si hay que hablar con quien puede frenarlo. Clase 14."
+    },
+    {
+      "id": "vf-avi-06",
+      "tipo": "opcion",
+      "enunciado": "«Esto no me parece bien» no le deja mucho para contestar a quien decide. Le faltan el hecho, el daño, una alternativa y qué parte no vas a hacer.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Son las cuatro partes de una objeción útil. Con ellas, quien decide sabe qué cambiar. Clase 14."
+    },
+    {
+      "id": "vf-avi-07",
+      "tipo": "opcion",
+      "enunciado": "Con dos señales de robo, el procedimiento manda bloquear la cuenta en el momento. Que la cuenta sea de un amigo tuyo es una razón para dejarla sin bloquear.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Conocerlo es un motivo para anotarlo y mirar dos veces. No prueba que el pedido esté mal, y su cuenta sigue en riesgo mientras tanto. Clase 14."
+    },
+    {
+      "id": "vf-avi-08",
+      "tipo": "opcion",
+      "enunciado": "Tu jefa te ordena probar el sistema de otra empresa, que no dio permiso. Hacerlo y dejar constancia de tu desacuerdo no alcanza: ella no puede dar ese permiso.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Sobre un sistema ajeno, en este camino solo se prueba con autorización escrita de quien decide. Una constancia no la reemplaza. Clase 14."
+    }
+  ]
+}

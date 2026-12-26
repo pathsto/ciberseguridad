@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un hotel, un agente confirma reservas durante la noche. Hay que escribir quién lo frena si empieza a confirmar habitaciones que no existen. ¿A quién anotás?",
+      "opciones": [
+        "A la directora, que decide todo y trabaja de día",
+        "A la empresa que lo hizo, que es quien mejor lo conoce",
+        "A quien atiende de noche, con permiso para pausarlo"
+      ],
+      "correcta": 2,
+      "explicacion": "A quien está de noche y puede cortarlo. La directora responde por el hotel, y a las tres de la mañana no lo frena. La empresa sirve para encontrar la causa, si contesta a esa hora, y eso no está dicho. El error más probable es elegir a quien más manda o a quien más sabe. Falta una cosa más: que quien atiende haya probado el corte."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El agente de una casa de té encarga hebras. El pedido normal más grande es de 12 kilos. ¿Cuál de estas líneas es un tope?",
+      "opciones": [
+        "El programa no envía pedidos de más de 15 kilos",
+        "El agente tiene la instrucción de no pedir de más",
+        "El agente pide 12 kilos, que es lo que se usa"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: hay un número y un programa que no lo pasa. La segunda es un pedido escrito al agente, que puede no seguirlo. La tercera describe lo que pasa siempre, y no impide un pedido de 120. Un tope se elige mirando el caso normal más grande y dejando un margen chico."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El agente de una tintorería les avisó a 25 personas que su ropa estaba lista, y no lo estaba. La encargada escribe: «Se corrigió el agente. Caso cerrado». ¿Qué preguntas quedaron sin contestar?",
+      "respuesta_modelo": "A quién se avisó: no dice si las 25 personas saben que el aviso era falso. Y quién repara: no dice quién les responde ni qué hace por quien viajó de gusto. Tampoco dice quién lo corrigió.",
+      "explicacion": "Corregir sirve para que no se repita. No arregla lo que ya pasó. Faltan un nombre que hable con las 25 personas y algo concreto para quien perdió el viaje. El error más probable es dar por resuelto el daño porque se resolvió la causa."
+    }
+  ]
+}

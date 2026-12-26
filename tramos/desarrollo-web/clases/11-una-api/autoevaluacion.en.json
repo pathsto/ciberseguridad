@@ -1,0 +1,46 @@
+{
+  "original": "40ad4b0abc2a",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. The contract of a plant nursery’s API uses the class’s codes and follows its same order: who is asking, whether they can view, whether they can do it, and only then the body. The account `riego` (watering) can view plants, but not add them. With its token it sends `POST /api/plantas` and the body `{\"nombre\": \"Malvón`, cut short. Which code applies according to the contract?",
+      "opciones": [
+        "400, because the JSON can’t be read",
+        "403, because that account can’t add",
+        "422, because the name is incomplete"
+      ],
+      "explicacion": "403. The body really is wrong, and that’s why 400 is tempting. But the contract asks about the permission first: correcting the JSON is no use to `riego`, because it won’t be allowed anyway. With an account that can add, the same body would give 400. 422 is for what’s read fine and breaks a rule, and this can’t be read. In an API that looked at the body first, 400 would be the expected one: that’s why the order is written down."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A club publishes its tournaments through an API, and the contract doesn’t say whether new fields may appear. An outside program reads `torneo[\"fecha\"]` and nothing else. Another one checks that each tournament has exactly three fields and, if not, stops. The club adds the field `cancha` (court) and changes nothing else. Who does it break?",
+      "opciones": [
+        "Both, because the response is no longer the same",
+        "Neither, because adding a field never breaks anyone",
+        "Only the second, which demands a number of fields"
+      ],
+      "explicacion": "Only the second. The first reads `fecha`, which is still there, and doesn’t notice `cancha`. The second stops on finding four fields. Adding is usually safe because most clients ignore what they don’t know, but nobody guarantees it. The second did nothing forbidden: the contract gave no warning. One sentence, “other fields may appear”, would have told its author not to count."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a radio station’s API, the function that deletes a song does this: it looks for the song, deletes it from the database, commits the change and only then asks about the permission; if the account can’t, it answers 403. The only test sends a token without permission and checks that 403 arrives. Today it passes. What can be stated?",
+      "opciones": [
+        "The test passes and a token without permission still deletes",
+        "A token without permission can’t delete: the 403 proves it",
+        "The test should fail, because the song was deleted"
+      ],
+      "explicacion": "The test passes and the song is deleted. The code says what the server answered, not what it did before answering. The test compares only that, so it has no reason to fail. The question has to be moved to the beginning and the test needs a second look: request the song afterwards and see that it’s still there. The same test, with that line, would have failed before the fix."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A library’s page requests `/api/prestamos` (loans) with `fetch` and shows each title with `celda.innerHTML = prestamo.titulo`. The API returns JSON with `Content-Type: application/json`. Someone entered the title `Flores <b>raras</b>`. What’s seen in the cell?",
+      "opciones": [
+        "`Flores <b>raras</b>`, because JSON carries text and not HTML",
+        "“Flores raras”, with “raras” highlighted",
+        "Nothing: `respuesta.json()` fails because of the `<` and `>` signs"
+      ],
+      "explicacion": "“raras” highlighted, almost always in bold. The JSON carried the text properly, with its signs: they aren’t special there. What changes is where it’s put. `innerHTML` asks the browser to read it as HTML, and part of the data becomes a tag. With `textContent`, as in class 4, the signs are seen. Data coming from your own API doesn’t make it trustworthy: a person wrote it. And on this path there was no template to escape it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A residents’ association has an API for the parcels that arrive at the porter’s desk. It’s used by the page, with the cookie of whoever signed in, and by the courier company’s program, with its token. Residents see their parcels and can mark them as collected. The courier company can record a parcel, and nothing else. This is the code for that part (`paquete` is a parcel, `depto` the flat and `detalle` the detail):\n\n```python\n@app.post(\"/api/paquetes\")\ndef api_anotar():\n    datos = request.get_json(force=True)\n    numero = guardar_paquete(datos[\"depto\"], datos[\"detalle\"])\n    return jsonify(dict(buscar_paquete(numero)))\n```\n\n`force=True` makes any body be read as JSON, whatever `Content-Type` says. An earlier check answers 401 if it doesn’t know who is asking, and nothing else. `buscar_paquete` brings the parcel together with the name and phone number of whoever lives in that flat. The contract uses the class’s codes, and says that `depto` is a whole number that exists in the building and `detalle`, a text.\n\nPredict what it answers today to: a correct request from the courier company; the same body, sent as `text/plain`; a request without `depto`; and a correct request from a resident. Say what you would change, what each one would get afterwards and which two things you would check that can’t be seen in the response code. What observation would make you change your mind?",
+      "respuesta_modelo": "Today: the correct request gives 200 and sends the courier company the name and phone number of whoever lives there. As `text/plain`, it also gives 200, because of `force=True`. Without `depto`, 500: `datos[\"depto\"]` gives `KeyError`. The resident’s gives 200 and records a parcel, although the contract doesn’t allow it. I would change: asking first about the permission to record; using `get_json()` without `force`; checking that it’s an object and that `depto` and `detalle` follow the rules, with the same function the page uses if it records parcels too; answering 201, and returning only the contract’s fields. Afterwards: 201; 415; 422, and 403. What can’t be seen in the code: that the response doesn’t bring the name or the phone number, and that after the 403 and the 422 there isn’t a new parcel in the database. I would change my mind if I saw, for example, that `buscar_paquete` doesn’t bring the phone number, or that there’s another check that already asks about the permission.",
+      "explicacion": "Three of the four requests get 200 today, and only one should go well. That one also has a problem: it shows a company the data of whoever lives there. If you said that without `depto` it gives 400, look at where it would come from: `get_json` answers 400 when the JSON can’t be read, and this one can; what stops is the program, and that’s 500. If you built the response by removing the name and the phone number one by one, today it’s the same, but a new column would go out by itself. And if you checked the permissions only with the 403 code, you still need to look at the database: the function could store first and ask afterwards."
+    }
+  }
+}

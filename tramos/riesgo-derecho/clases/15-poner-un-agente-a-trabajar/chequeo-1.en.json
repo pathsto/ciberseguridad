@@ -1,0 +1,28 @@
+{
+  "original": "62e934eaafc4",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a hotel, an agent confirms bookings during the night. You have to write down who stops it if it starts confirming rooms that do not exist. Who do you put?",
+      "opciones": [
+        "The director, who decides everything and works by day",
+        "The company that made it, which knows it best",
+        "Whoever is on the night desk, with permission to pause it"
+      ],
+      "explicacion": "Whoever is there at night and can cut it off. The director answers for the hotel, and at three in the morning she does not stop it. The company is useful for finding the cause, if it answers at that hour, and we are not told that. The most likely mistake is to choose whoever has most authority or knows most. One more thing is missing: that whoever is on the desk has tried the cut."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A tea shop’s agent orders loose tea. The largest normal order is 12 kilos. Which of these lines is a cap?",
+      "opciones": [
+        "The program does not send orders of more than 15 kilos",
+        "The agent is instructed not to order too much",
+        "The agent orders 12 kilos, which is what is used"
+      ],
+      "explicacion": "The first: there is a number and a program that does not go past it. The second is a request written to the agent, which may not follow it. The third describes what always happens, and does not prevent an order for 120. A cap is chosen by looking at the largest normal case and leaving a small margin."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A dry cleaner’s agent told 25 people that their clothes were ready, and they were not. The manager writes: “The agent has been corrected. Case closed”. Which questions were left unanswered?",
+      "respuesta_modelo": "Who was told: it does not say whether the 25 people know the notice was false. And who makes it good: it does not say who answers them or what is done for whoever made the trip for nothing. Nor does it say who corrected it.",
+      "explicacion": "Correcting it helps so that it does not happen again. It does not fix what has already happened. What is missing is a name to speak to the 25 people and something concrete for whoever wasted the trip. The most likely mistake is to treat the harm as solved because the cause was."
+    }
+  }
+}

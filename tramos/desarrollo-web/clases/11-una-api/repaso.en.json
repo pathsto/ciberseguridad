@@ -1,0 +1,32 @@
+{
+  "original": "f2a155c345d6",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a workshop’s page, a button puts “Terminado” (finished) next to a bicycle with `estado.textContent = \"Terminado\"`. It makes no request. The next morning, someone else opens the page. What do they see?",
+      "opciones": [
+        "“Terminado”, because the page stayed changed",
+        "Whatever the server sent, without that change",
+        "An error, because the server and the page don’t match"
+      ],
+      "explicacion": "What the server sent. As in class 4, JavaScript changes the copy that browser has, and nothing else. Nobody told the server, so for it the bicycle is still the same, and there’s nothing to compare or to give an error. For the change to stay, the server has to be asked. Today a button will do that without changing pages."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A Flask application has a single route: `@app.get(\"/libros/<int:numero>\")`, which calls `abort(404)` if the book isn’t there. A program sends `POST /libros/7`, and book 7 is there. Which code does it receive?",
+      "opciones": [
+        "405, because the address exists and doesn’t accept `POST`",
+        "404, because no route handles that request",
+        "200, because the book is there"
+      ],
+      "explicacion": "405. The address has the form of the route, but the method isn’t the one it accepts. Flask answers without calling the function, so nobody got to look for the book. 404 is for when no route has that form, or when the function doesn’t find the data. Today a single address will accept `GET` and `POST`, with a function for each."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A kiosk keeps its sales in SQLite. A program does the `INSERT` of a sale and closes without calling `commit()`. There were no errors. Afterwards, another program queries the table. Does it find that sale?",
+      "opciones": [
+        "Yes, because the `INSERT` gave no error",
+        "Yes, but only if it queries on the same day",
+        "No, because the change wasn’t committed"
+      ],
+      "explicacion": "No. As in Data and databases, with `sqlite3` an `INSERT` opens a transaction, and what’s inside only stays once `commit()` is called. If the program closes before that, it’s discarded. There having been no error says that the statement was accepted, not that it was stored. Today you’ll check in the database what a response code only suggests."
+    }
+  }
+}
