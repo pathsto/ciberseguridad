@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un vivero, `cantidad` llega de un formulario y la función dice `if datos[\"cantidad\"] not in (1, 2, 3): errores[\"cantidad\"] = \"De 1 a 3.\"`. Alguien pide 2 desde la página. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se acepta: 2 está entre los tres",
+        "Se rechaza, y también se rechazarían 1 y 3",
+        "Se acepta, y además se aceptaría 9"
+      ],
+      "correcta": 1,
+      "explicacion": "Se rechaza siempre. De un formulario llegan textos: `\"2\"` no es igual a `2`, así que ninguna cantidad está en esa lista. Se corrige comparando con `(\"1\", \"2\", \"3\")`. La primera opción es lo que se lee a simple vista. Por eso una regla se prueba con un caso que tiene que pasar y no solo con los que tienen que fallar: rechazar todo también frena los errores."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una escuela de música ofrece Piano y Violín. Hace un mes alguien logró anotarse en «Batería», y desde entonces el servidor dice `if datos[\"curso\"] == \"Batería\": errores[\"curso\"] = \"Ese curso no existe.\"`. ¿Qué dirías de esa regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alcanza: el único valor que llegó mal ya no pasa",
+        "Alcanza si además se saca «Batería» de la página",
+        "No alcanza: «Canto» entraría; hay que comparar con los dos que existen"
+      ],
+      "correcta": 2,
+      "explicacion": "No alcanza. Prohíbe un valor y acepta todos los demás, también los que nadie imaginó. `if datos[\"curso\"] not in (\"Piano\", \"Violín\")` dice qué se acepta y el resto queda afuera solo. La página nunca ofreció Batería, así que ahí no hay nada que sacar. El criterio: si para que la regla siga sirviendo hay que agregarle un valor cada vez que algo sale mal, está escrita al revés."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En un campeonato, el servidor hace `if len(nombre.strip()) > 0: guardar(nombre)`. Llega `\"  Ona  \"`. ¿Qué queda guardado?",
+      "tipo": "opcion",
+      "opciones": [
+        "`\"  Ona  \"`, con los espacios",
+        "`\"Ona\"`, sin los espacios",
+        "Nada, porque los espacios no se aceptan"
+      ],
+      "correcta": 0,
+      "explicacion": "`\"  Ona  \"`. `strip()` no cambia `nombre`: devuelve otro texto, y ese solo se usó para contar. Se revisó uno y se guardó el otro. Acá molesta al buscar a Ona y no encontrarla; con un máximo de largo, puede hacer que algo pase la regla y falle en la base. Se arregla limpiando primero, `nombre = nombre.strip()`, y usando ese valor para revisar y para guardar."
+    }
+  ]
+}

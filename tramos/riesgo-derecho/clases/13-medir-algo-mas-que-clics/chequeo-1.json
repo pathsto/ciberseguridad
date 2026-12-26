@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una distribuidora manda mensajes de prueba a su personal. Después de un curso, quienes lo hicieron pasan de 24 clics cada 100 personas a 9. ¿Qué dato ayuda más a saber si fue por el curso?",
+      "opciones": [
+        "Cuántas personas aprobaron el examen que cerraba el curso",
+        "Cuántas dicen que ahora miran los mensajes con más cuidado",
+        "Cuántos clics hubo antes y después entre quienes no lo hicieron"
+      ],
+      "correcta": 2,
+      "explicacion": "Los clics de quienes no hicieron el curso, antes y después. Si ahí también bajaron de 24 a 10, casi toda la baja pasó sin curso. El examen muestra qué contestaron ese día. Lo que cada persona dice de sí misma es un dato útil, y no muestra qué hizo ni por qué. El error más común es buscar más pruebas de que el curso gustó o se entendió, y no preguntar qué habría pasado sin él."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un hospedaje, 80 personas se reparten por sorteo: 40 hacen un curso y 40 no. Antes, 16 de cada grupo tenían la contraseña en un papel a la vista. Después, 6 con curso y 8 sin curso. ¿Qué parte de la baja del grupo con curso se ve también sin curso?",
+      "opciones": [
+        "8 de 10",
+        "2 de 10",
+        "6 de 8"
+      ],
+      "correcta": 0,
+      "explicacion": "8 de 10. Con curso bajó 16 − 6 = 10. Sin curso bajó 16 − 8 = 8. O sea que 8 de esos 10 papeles menos también aparecen sin curso. El 2 de 10 es lo que queda, la parte que podría venir del curso. El 6 de 8 compara las cantidades finales y no las bajas."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Dos grupos, armados por sorteo, reciben los mismos dos mensajes de prueba. El segundo mensaje es mucho más fácil de descubrir que el primero. Alguien dice: «Entonces estos datos no sirven para nada». ¿Qué le contestás?",
+      "respuesta_modelo": "Que no sirven para comparar el antes con el después, porque el mensaje cambió. Sí sirven para comparar un grupo con el otro en cada envío: los dos recibieron lo mismo.",
+      "explicacion": "El mensaje fácil baja los clics en los dos grupos de manera parecida, y por eso no explica bien una diferencia entre ellos. Tiene un costo: si casi nadie cae, quedan pocos clics para comparar. Si contestaste que sirven sin aclarar para qué, falta separar las dos comparaciones."
+    }
+  ]
+}

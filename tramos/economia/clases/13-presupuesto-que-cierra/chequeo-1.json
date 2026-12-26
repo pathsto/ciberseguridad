@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un equipo recibe 600 en enero y 600 en julio. No tiene ahorros ni crédito. Quiere pagar 50 por mes todo el año y, en mayo, 400 una sola vez. ¿Entra en su presupuesto?",
+      "opciones": [
+        "Sí: en el año recibe 1200 y gasta 1000",
+        "No: en mayo le faltan 50",
+        "Sí, si desde julio gasta menos"
+      ],
+      "correcta": 1,
+      "explicacion": "No. Hasta mayo salen 5 veces 50 y los 400: 650, y solo entraron 600. La primera opción hace bien la cuenta del año, pero esa cuenta no dice en qué mes está la plata. La tercera arregla la segunda mitad, cuando la factura de mayo ya venció."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Dos pedidos cuestan 1200 cada uno este año. El primero se paga una sola vez. El segundo empieza en septiembre y cuesta 300 por mes. Si los dos siguen en uso, ¿cuál deja más plata libre el año que viene?",
+      "opciones": [
+        "Ninguno: los dos cuestan 1200",
+        "El primero, por 1200",
+        "El primero, por 3600"
+      ],
+      "correcta": 2,
+      "explicacion": "El primero, por 3600: 12 veces 300. Este año el segundo corre cuatro meses y por eso cuesta lo mismo. La segunda opción supone que el año que viene va a costar igual que este. Para saber qué queda comprometido, multiplicá el pago mensual por doce."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "En la fábrica de mermeladas, mayo termina en −50 y junio, en −100. Alguien propone: «Tenemos 200 de reserva. Usémoslos y listo». ¿Qué problema tiene? Proponé otra salida y comprobá junio y julio.",
+      "respuesta_modelo": "La reserva quedaría en 100 hasta julio, y si se rompe algo puede no alcanzar. Otra salida es comprar el equipo en julio: junio termina en 400 y julio, en 1050. En el año se gasta lo mismo.",
+      "explicacion": "Con la reserva la cuenta cierra, pero deja de haber plata para lo que se la apartó. Mover el pago a julio no cuesta nada si el equipo puede esperar: 500 menos 50 de mayo y 50 de junio son 400, y en julio 400 más 1200 menos 550 son 1050. Vale otra salida, como pagar en dos partes, si mostrás que junio da cero o más."
+    }
+  ]
+}
