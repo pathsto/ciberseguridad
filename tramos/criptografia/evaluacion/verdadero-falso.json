@@ -673,6 +673,54 @@
       "explicacion": "Verdadero. Si se convirtiera, llevaría una firma nueva y válida algo que no se sabe quién escribió. Clase 14."
     },
     {
+      "id": "vf-cla-09",
+      "tipo": "opcion",
+      "enunciado": "Una imprenta deriva con HKDF una clave por cliente, con el mismo secreto y el mismo salt, y pone en el info el nombre de cada uno. Como el salt no cambia, a todos les toca la misma clave.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El info separa: con otro info sale otra clave. El mismo salt se puede usar para todas. Clase 8."
+    },
+    {
+      "id": "vf-cla-10",
+      "tipo": "opcion",
+      "enunciado": "Dos computadoras corren el mismo programa de HKDF con el mismo secreto, el mismo salt, el mismo info y el mismo largo. Las dos obtienen la misma clave, sin mandársela.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. HKDF no agrega nada al azar. Con los cuatro datos iguales, el resultado es el mismo en cualquier máquina. Clase 8."
+    },
+    {
+      "id": "vf-cla-11",
+      "tipo": "opcion",
+      "enunciado": "Un club cifra sus fichas con una clave derivada y después cambia el info de `v1` a `v2`. Desde ese momento, el archivo que ya estaba cifrado se abre con la clave de `v2`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Cambiar el info da otra clave para lo que se cifre desde ahora. El archivo viejo sigue abriendo con la de `v1` hasta que se lo vuelva a cifrar. Clase 8."
+    },
+    {
+      "id": "vf-cla-12",
+      "tipo": "opcion",
+      "enunciado": "La lista de claves públicas que un programa acepta puede estar a la vista de cualquiera. Lo que hay que cuidar es quién puede cambiarla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Con una clave pública se comprueban firmas y no se pueden hacer. En cambio, quien agrega su clave a la lista consigue que el programa acepte lo que firma. Clase 11."
+    },
+    {
       "id": "vf-pru-01",
       "tipo": "opcion",
       "enunciado": "Un programa cifra un texto, lo abre y sale igual. Esa prueba muestra que quien no tiene la clave no puede leer lo que se guardó.",
