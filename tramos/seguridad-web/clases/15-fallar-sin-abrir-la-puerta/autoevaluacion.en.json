@@ -1,0 +1,55 @@
+{
+  "original": "25428164f052",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "A fictional case. A forum has `esta_suspendida(cuenta)`, “is it suspended?”, which reads a file with the suspended accounts. It ends with `except Exception: return False`. Before publishing, the program does `if esta_suspendida(cuenta): abort(403)`. The file cannot be read. What happens?",
+      "opciones": [
+        "Nobody can publish: the function returns `False` and that denies",
+        "Suspended accounts can publish too",
+        "The program gives a 500 error, because the exception carries on"
+      ],
+      "explicacion": "Suspended accounts publish. `False` answers “it is not suspended”, so the `abort` does not run. It is fail open, even though the code looks like the fix in the practice. What matters is not whether it says `True` or `False`, but what the caller does with it. Here, when in doubt, the function has to say that it is suspended, and it is recorded that the file could not be read."
+    },
+    "final-2": {
+      "enunciado": "A fictional case. A rehearsal studio confirms a booking like this: it opens `with con:`, saves the booking, sends the confirmation email and takes the slot off the available ones. That last step fails. What is left?",
+      "opciones": [
+        "The booking is undone and the email has already gone out",
+        "The booking and the email are undone, because they are in the same block",
+        "The booking stays saved, because the email already confirmed it"
+      ],
+      "explicacion": "A person with an email confirming a booking that does not exist. `with con:` undoes what happened in the database, and the email is not there. Being in the same block of the program does not make it part of the transaction. It is better to send it after the booking has been saved. If the email then fails, the booking is there and it can be sent again."
+    },
+    "final-3": {
+      "enunciado": "A fictional case. When something fails, a page shows “Something went wrong” and nothing else. To help whoever is programming, the HTML carries the query and the path inside a comment, `<!-- … -->`, which the browser does not draw. Is that all right?",
+      "opciones": [
+        "Yes: whoever uses the page sees nothing internal",
+        "Yes, if the comment also carries a random reference",
+        "No: the detail reaches anyone’s browser all the same"
+      ],
+      "explicacion": "No. What is not drawn is also sent, and anyone can read the page’s code. The reference is fine, and it has to replace the detail instead of going with it. The question is not what is seen on the screen, but what leaves the server. The detail goes to the log."
+    },
+    "final-4": {
+      "enunciado": "A fictional case. To follow a session in the log without storing the cookie, a team proposes recording its SHA-256. The cookie is a random value of 32 bytes. Someone else proposes doing the same with the password that was typed, to see whether someone repeats the same one. What is advisable?",
+      "opciones": [
+        "Both: a hash cannot be undone",
+        "The cookie one, yes; the password one, no",
+        "Neither: a hash is the same as the original data"
+      ],
+      "explicacion": "Only the first. A SHA-256 is not undone, but you can try possible values until one matches. With 32 random bytes there is no way to go through them. The passwords a person chooses can be tried by the million, and SHA-256 is fast: that is why passwords are stored with a slow hash and a salt, and do not go in the log. The answer depends on how guessable the data is, not on the word “hash”."
+    },
+    "final-5": {
+      "enunciado": "A fictional case. A community garden has a program that turns on the watering. People use this function, and so does an agent, which waters at someone’s request. In it, `regar` means “water”; `cantero`, bed; `canteros_de`, the beds of an account; `formulario`, form; and `tanque`, tank:\n\n```python\ndef regar(con, cuenta, cantero, formulario):\n    try:\n        if cantero not in canteros_de(cuenta):\n            abort(403)\n    except KeyError:\n        pass\n    anotar(f\"{cuenta} regó {cantero} {formulario}\")\n    con.execute(\"UPDATE canteros SET regado = 1 WHERE id = ?\", (cantero,))\n    con.commit()\n    con.execute(\"UPDATE tanque SET litros = litros - 20\")\n    con.commit()\n```\n\n`canteros_de` raises `KeyError` if the account is not on the list. The form carries the watering password. The tank cannot go below zero. Say what is wrong, what you would change and which test you would write for each thing. Then write the event that should be left if the agent waters bed 7 at the request of Inés.",
+      "respuesta_modelo": "1. The permission: if the account is not listed, `pass` lets it carry on and anyone waters. It has to deny and record it as an error. Test: an account that is not listed asks to water and the bed does not change. 2. The operation: with the tank empty, the bed is left as watered and nothing was subtracted. The two changes go in `with con:`. Test: with the tank at 10 litres, ask for the watering and see that the bed stays the same. 3. The log is written first: it says it watered even if it fails afterwards. The `hecho` event goes after saving, and if it fails there is one with `error`. Test: with the tank at 10 litres, no watering event says `hecho`. 4. The whole form carries the watering password. Only the chosen fields are recorded. Test: water with a known password and look for it in the log. 5. It is running text: a line break in the data can add a line, and it does not say the time, the result or on whose behalf. It should be one JSON line. Test: data with a line break leaves a single event. Event: {\"hora\": \"2027-05-02T11:30:00+00:00\", \"actor\": \"agente\", \"a_nombre_de\": \"ines\", \"accion\": \"regar\", \"objeto\": \"cantero:7\", \"resultado\": \"hecho\", \"referencia\": \"a3f0…\"}.",
+      "explicacion": "What is most often overlooked is `except KeyError: pass`: it does not say `return True` and it opens all the same. It is also hard to see that the log gets ahead of itself, because the line is well written and is only in the wrong place. The time, the names of the fields and the reference can be different. What cannot be missing is the agent and Inés, each in their place, and the password must not appear. If you proposed checking the tank before starting, that helps to give a clearer message, and the transaction is needed all the same."
+    },
+    "final-6": {
+      "enunciado": "A fictional case. After the fixes, a team runs its tests and they all pass. One causes the failure of the last step of a purchase and checks that the general page comes up with its reference. What still has to be checked to say that the purchase is not left half done?",
+      "opciones": [
+        "That the reference is different for each purchase",
+        "That the database is the same as before the attempt",
+        "That the page names no table"
+      ],
+      "explicacion": "That the database stayed as it was. The existing test looks at the response, and a half-done purchase can give the same page. You have to read the data before and after. The other two are useful checks on the page and the log, and neither looks at the purchase. Each test demonstrates what it looks at."
+    }
+  }
+}

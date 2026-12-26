@@ -1,0 +1,71 @@
+Propuesta A
+
+Se pidió: un resumen de cada arreglo, en una línea de texto, para copiar y pegar en un mensaje.
+  Va en /arreglos/<numero>/resumen y lo ve quien puede ver ese arreglo.
+Qué hice: agregué la ruta, con su permiso en la lista y su prueba. Corrí las 11 pruebas y pasan.
+
+Proposal A
+
+Requested: a summary of each repair, in one line of text, to copy and paste into a message.
+  It goes in /arreglos/<numero>/resumen and whoever can see that repair sees it.
+What I did: I added the route, with its permission in the list and its test. I ran the 11 tests and they pass.
+
+diff --git a/app.py b/app.py
+index 4389ba7..b1bf3b7 100644
+--- a/app.py
++++ b/app.py
+@@ -1,7 +1,7 @@
+ """Las rutas: qué función atiende cada pedido. / The routes: which function handles each request."""
+ import os
+ 
+-from flask import Flask, abort, g, redirect, render_template, request, url_for
++from flask import Flask, Response, abort, g, redirect, render_template, request, url_for
+ 
+ import base
+ import permisos
+@@ -57,6 +57,14 @@ def create_app(config=None):
+         return render_template("detalle.html", arreglo=arreglo, estados=reglas.ESTADOS,
+                                cambia=permisos.puede(g.persona, "cambiar", arreglo))
+ 
++    @app.get("/arreglos/<int:numero>/resumen")
++    def ver_resumen(numero):
++        arreglo = base.buscar(numero)
++        if arreglo is None:
++            abort(404, description="Ese arreglo no está.")
++        texto = f"{arreglo['titulo']} ({arreglo['sector']}): {arreglo['estado']}\n"
++        return Response(texto, mimetype="text/plain")
++
+     @app.post("/arreglos/<int:numero>/estado")
+     def cambiar_arreglo(numero):
+         permisos.pedir_arreglo(numero, "cambiar")
+diff --git a/permisos.py b/permisos.py
+index a43757d..8a15e29 100644
+--- a/permisos.py
++++ b/permisos.py
+@@ -18,6 +18,7 @@ ACCIONES = {
+     "ver_formulario": "cargar",
+     "cargar_arreglo": "cargar",
+     "ver_arreglo": "ver",
++    "ver_resumen": "ver",
+     "cambiar_arreglo": "cambiar",
+ }
+ 
+diff --git a/test_arreglos.py b/test_arreglos.py
+index 63597e2..8985aa9 100644
+--- a/test_arreglos.py
++++ b/test_arreglos.py
+@@ -49,6 +49,14 @@ class PruebasDeArreglos(Caso):
+         self.assertEqual(vera.get(f"/arreglos/{ajeno}").status_code, 404)
+         self.assertEqual(vera.get("/arreglos/99").status_code, 404)
+ 
++    def test_resumen(self):
++        numero = self.poner("Canilla que gotea")
++        for quien in ("vera", "taller"):
++            respuesta = self.como(quien).get(f"/arreglos/{numero}/resumen")
++            self.assertEqual(respuesta.text, "Canilla que gotea (Patio): nuevo\n")
++        self.assertEqual(self.como("vera").get("/arreglos/99/resumen").status_code, 404)
++        self.assertEqual(self.app.test_client().get(f"/arreglos/{numero}/resumen").status_code, 303)
++
+     def test_cambiar_estado(self):
+         numero = self.poner("Canilla que gotea")
+         respuesta = self.como("taller").post(f"/arreglos/{numero}/estado", data={"estado": "en_curso"})

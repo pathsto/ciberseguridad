@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una lista tiene siete paquetes con `==`. Dana le agrega el hash a uno, el que más le preocupa, y la instala en un entorno vacío. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se instalan los siete, y pip comprueba el que tiene hash",
+        "Se instala solo el que tiene hash",
+        "No se instala ninguno"
+      ],
+      "correcta": 2,
+      "explicacion": "Ninguno. Un solo hash activa la comprobación para toda la lista, y a seis les falta el suyo: pip termina con error. La primera opción es la que Dana esperaba, y suena razonable. pip la descarta porque por cualquiera de los otros seis podría entrar otro código. Se arregla sumando los que faltan, no sacando el que está."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Tomás baja un paquete, calcula el hash de lo que bajó y lo anota. Sin que lo sepa, ese archivo ya había sido cambiado en el camino. A la semana instala en otra computadora con ese mismo archivo y esa lista. ¿Qué hace pip?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo rechaza: el hash no es el del paquete original",
+        "Lo acepta: el archivo es el mismo que Tomás anotó",
+        "Lo acepta, y avisa que no figura en el índice"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo acepta. pip compara el archivo con lo anotado, y son iguales. No sabe que lo anotado salió de un archivo cambiado. La primera opción supone que el hash apunta al «original»; apunta al archivo del que se calculó. Para notarlo, Tomás tenía que comparar su hash con uno de otra fuente, por ejemplo el que publica el índice, antes de anotarlo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una lista con hashes se armó en Linux y anda. En una notebook con Windows y el mismo Python, pip frena en MarkupSafe: el hash no coincide. Los otros paquetes pasan. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sumar el hash del archivo para Windows, el que publica el índice",
+        "Sacar los hashes de la lista: en Windows no se pueden usar",
+        "Reemplazar el hash por el que muestra pip en el error"
+      ],
+      "correcta": 0,
+      "explicacion": "Sumar el de Windows. MarkupSafe publica un archivo para cada sistema, y la lista tiene solo el de Linux. Que frene es lo que tiene que hacer: no reconoce el archivo. Sacar los hashes deja a todos sin control. Reemplazarlo por el que muestra el error tiene dos problemas: Linux deja de andar, y se acepta el archivo recién llegado sin compararlo con nada."
+    }
+  ]
+}

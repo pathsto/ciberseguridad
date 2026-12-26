@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Volvé al club de remo. Tadeo agregó la columna en `esquema.sql`, borró su base, la creó de nuevo y todo anda. El club tiene dos años de préstamos. ¿Qué falta para que su cambio pueda entrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una prueba que devuelva el bote dos veces",
+        "Un paso que lleve la base con datos a la versión nueva",
+        "Una fecha de devolución para los préstamos viejos"
+      ],
+      "correcta": 1,
+      "explicacion": "El paso para la base que ya tiene datos. En la de Tadeo anduvo porque la borró, y el club no puede hacer eso. Editar `esquema.sql` no cambia una tabla que ya existe: la página buscaría una columna que no está. La prueba de las dos veces también convendría, pero sin la migración el cambio ni siquiera anda ahí. Y ponerles fecha a los viejos sería inventarla."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una biblioteca agrega `devuelto_en` a sus préstamos. De 400 que ya se devolvieron no se sabe cuándo. Quieren calcular cuánto dura un préstamo, en promedio. ¿Qué conviene poner en esos 400?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: quedan en `NULL`, y el promedio se hace con los que tienen fecha",
+        "La fecha en que se corrió la migración, que es la primera que se conoce",
+        "La fecha en que salieron, para que el cálculo no se frene"
+      ],
+      "correcta": 0,
+      "explicacion": "`NULL`. La fecha de hoy los haría durar meses, y la de salida, cero días: en los dos casos el promedio saldría mal sin que nada lo avise. Con `NULL`, el cálculo dice sobre cuántos se hizo. `avg` en SQL no cuenta los `NULL`. No se frena; lo que hay que decidir es qué se muestra cuando el dato falta."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Escribiste una prueba para «guardar otra vez no cambia la fecha»: cierra un caso, lo vuelve a cerrar enseguida y compara las dos fechas, que se guardan con segundos. Pasa. Rompés la regla a propósito y sigue pasando. ¿Qué cambiarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "La regla: si la prueba pasa, romperla no tenía efecto",
+        "El código, para que guarde la fecha con más detalle",
+        "La prueba: que parta de un caso cerrado con una fecha vieja"
+      ],
+      "correcta": 2,
+      "explicacion": "La prueba. Los dos guardados caen en el mismo segundo, así que la fecha sale igual con la regla o sin ella. Con una fecha vieja puesta en la base, cualquier cambio se ve. Guardar más detalle cambia la aplicación para acomodar una prueba, y nadie lo pidió. Lo que te avisó fue haber roto la regla: sin ese paso, la habrías dado por buena."
+    }
+  ]
+}

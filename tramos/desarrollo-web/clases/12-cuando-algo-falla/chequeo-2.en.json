@@ -1,0 +1,32 @@
+{
+  "original": "67b21db22009",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A gym’s application logs every header of each request except `Cookie` and `Authorization`, which it masks. Months later, another program starts sending its access key in a new header, `X-Clave-Socio`. Nobody touches the logging. What happens to that key?",
+      "opciones": [
+        "It is not stored: the headers with secrets are masked",
+        "It is stored only for requests that fail",
+        "It is stored on every request"
+      ],
+      "explicacion": "It is stored on every request. The rule says what to remove, and that header is not on the list. Nobody made a mistake that day: the rule already let through everything it did not know. If the application chose which fields it logs, the new header would stay out without anyone doing anything. What to look at: what happens to whatever nobody foresaw."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A film club finds that for a month its log stored the passwords from the sign-in form. It fixes the program at 10 and restarts it. What is left to do?",
+      "opciones": [
+        "Delete them from the file and its copies, and have those people change them",
+        "Nothing: after the restart, the program no longer shows them",
+        "Move the file to a folder that fewer people can read"
+      ],
+      "explicacion": "Delete what was written and change those passwords. The fix applies to the lines still to come; last month’s are still in the file. Moving it narrows who can read it from now on, but says nothing about who already read it or about the copies. A password that was in plain view is treated as known."
+    },
+    "c2-3": {
+      "enunciado": "An application writes each event with `json.dumps(…)` and a line break at the end, like the one in the reading. Someone signs up with a name that has a line break in the middle, followed by `ERROR falla`. That name goes into the log. How many lines does that event add?",
+      "opciones": [
+        "Two, and the second looks like a failure",
+        "One",
+        "None: JSON does not allow line breaks"
+      ],
+      "explicacion": "One. `json.dumps` writes the break as two characters, `\\n`, and the line stays whole. JSON allows that value: what changes is how it is written. With a plain-text log, the first option would happen, and whoever read it would look for a failure that never took place."
+    }
+  }
+}

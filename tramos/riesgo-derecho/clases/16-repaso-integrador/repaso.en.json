@@ -1,0 +1,32 @@
+{
+  "original": "abea33ef81b0",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a fair, the coordinator can accept risks of up to 20 hours for a single event. Rows with the same cause are added up. They signed two separately: 12 hours, because if the generator breaks the lights go out, and 11 hours, because if the generator breaks the food is ruined. Are they valid?",
+      "opciones": [
+        "Yes, both: each one is below 20",
+        "Only the 12-hour one is valid, as it is the largest",
+        "No: they have the same cause and together they come to 23"
+      ],
+      "explicacion": "They are not valid. One broken generator brings both things on the same day: 12 + 11 = 23, more than 20. It is the criterion from class 3 of this stage. The most likely mistake is to compare each row with the limit, because they are written separately."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A radio station backs up its archive at 8:00, 12:00 and 16:00. It decided that it can lose up to 4 hours of recordings, at any time of day. It also records at night. Do its backups comply?",
+      "opciones": [
+        "No: between 16:00 and 8:00 there are 16 hours",
+        "Yes: there is a backup every 4 hours",
+        "It depends on how long it takes to restore them"
+      ],
+      "explicacion": "They do not comply. At night up to 16 hours can be lost. In class 6 of this stage you look at the longest gap between two backups, not the one that repeats most. How long it takes to restore is the other clock: it says how long the station is down, not how much it loses."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An invented law, published in May 2026, says at the end: “It is in force from 1 January 2027, except for article 8, which is in force from 1 July 2027”. It is March 2027. What do you write in the sheet for article 8?",
+      "opciones": [
+        "That it is in force from 1 January 2027",
+        "That it is not in force yet, and the sentence that says so",
+        "That it is in force from May 2026, when it was published"
+      ],
+      "explicacion": "That it is not in force yet, with the sentence next to it. In March the law is in force, but that article starts in July. It is the question “since when?” from class 7 of this stage. The most likely mistake is to stop at the first half of the sentence. Publication is another date."
+    }
+  }
+}

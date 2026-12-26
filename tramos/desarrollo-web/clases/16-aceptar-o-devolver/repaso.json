@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un club arma su base con un archivo que dice `CREATE TABLE IF NOT EXISTS socios (…)`. Hoy alguien le agrega la columna `correo` a ese archivo y vuelve a correrlo sobre la base que usan, que tiene 200 socios. Contesta que terminó bien. ¿Cómo quedó la tabla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con la columna nueva, vacía en los 200",
+        "Igual que antes, sin la columna",
+        "Con la columna nueva y sin los 200"
+      ],
+      "correcta": 1,
+      "explicacion": "Igual que antes. Como en la clase 6, `IF NOT EXISTS` mira si hay una tabla con ese nombre y, si la hay, no hace nada: ni agrega la columna ni borra filas. «Terminó bien» quiere decir que no hubo un error. Hoy vas a agregar una columna a una base con datos, y ese archivo no es el lugar."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En el último commit de un repositorio entraron juntos una corrección que hace falta y un cambio de colores que nadie quiere. ¿Qué se complica por haberlos juntado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver atrás los colores sin perder la corrección",
+        "Ver en la historia quién hizo el commit y cuándo",
+        "Seguir trabajando, hasta que alguien los separe"
+      ],
+      "correcta": 0,
+      "explicacion": "Volver atrás uno solo. Como en la clase 3, `git revert` deshace un commit entero: si trae dos motivos, deshace los dos. Quién y cuándo se ven igual, y se puede seguir trabajando. Hoy vas a repartir un cambio tuyo en commits, y conviene pensar qué querrías poder deshacer por separado."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una aplicación con Flask, `/fichas/<int:numero>` busca la ficha y, si no la encuentra, contesta 404. Llega un pedido a `/fichas/35`. La ficha 35 está en la base y es de otra persona. La función no hace nada más que buscar y mostrar. ¿Qué contesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "404, porque para quien pide es como si no estuviera",
+        "Un error 500, porque los datos no coinciden",
+        "La ficha, con un 200"
+      ],
+      "correcta": 2,
+      "explicacion": "La ficha. Como en la clase 5, la ruta lleva el número a la función, y la función hace lo que dice su código: buscar y mostrar. Que sea de otra persona no cambia nada si nadie lo pregunta. El 404 sería la respuesta buena, pero alguien la tiene que escribir. Hoy vas a leer código ajeno: conviene mirar lo que hace y no lo que uno supone que hace."
+    }
+  ]
+}

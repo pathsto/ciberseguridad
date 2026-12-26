@@ -1,5 +1,5 @@
 ---
-original: 6520ac673a55
+original: 006cc0928745
 ---
 # Ask for an examination, not an opinion
 
@@ -7,7 +7,7 @@ You can examine your file with the checklist, by hand. You can also ask your age
 
 ## What a good request contains
 
-This stage's project comes with one. These are its parts, and what each is there for:
+In this class you will test a short one. The project's is longer and uses the same ideas. These are its parts, and what each is there for:
 
 | The request says | It avoids |
 |---|---|
@@ -50,4 +50,4 @@ Does that “not yet” count? Think about it before you go on: it comes back in
 - Repairing one can move other parts, and even the decision.
 - Two opposite conclusions can be equally well supported. An examination that rejects one for being the one it is, is giving its opinion.
 
-> **Source:** the request is the one in this stage's project. The controls, the test of the two conclusions and the case are our own.
+> **Source:** the request, the controls, the test of the two conclusions and the case are our own.

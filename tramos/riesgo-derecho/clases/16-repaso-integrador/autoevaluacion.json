@@ -1,0 +1,75 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un vivero paga una factura grande solo si la aprueban dos personas. Llega un correo desde la dirección de siempre del proveedor, con otra cuenta bancaria. Las dos leen el correo, les parece bien y aprueban. Era falso. ¿Qué cambio frena el próximo, aunque también parezca verdadero?",
+      "opciones": [
+        "Que lo apruebe además una tercera persona, después de leer el correo",
+        "Que nadie cambie una cuenta sin llamar al número que ya estaba en el contrato",
+        "Que las dos hagan un curso para reconocer correos falsos"
+      ],
+      "correcta": 1,
+      "explicacion": "Llamar al número que ya estaba. Las dos aprobaciones miraban lo mismo, el correo, y una tercera miraría lo mismo otra vez. El curso ayuda y depende de que alguien se dé cuenta, justo lo que falló. La llamada trae un dato que no salió del mensaje."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una ley inventada dice en su artículo 2: «Obliga a las empresas que distribuyen agua potable». Y en el 6: «Informarán todo incidente en 6 horas». Una lavandería de cinco personas arma su carpeta. ¿Qué escribe en la fila «plazo que fija esa ley»?",
+      "opciones": [
+        "6 horas: es una lavandería y usa mucha agua",
+        "6 horas: ante la duda, conviene tomar siempre el plazo más corto",
+        "Que esa ley no la alcanza, con el artículo 2 al lado"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no la alcanza. El 6 da el plazo y el 2 dice para quién. Usar agua no es distribuirla. Elegir el plazo más corto parece prudente, y pone como obligación legal algo que no lo es. Si la lavandería quiere avisar rápido, puede decidirlo, y se anota como decisión propia. Queda buscar qué norma sí la alcanza."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El lunes se copió un registro para averiguar un error. El miércoles se calculó el hash de la copia, un número que cambia si el archivo cambia, y se guardó donde solo entra otra persona. El viernes se vuelve a calcular y da igual. ¿Qué muestra?",
+      "opciones": [
+        "Que la copia no cambió desde el miércoles",
+        "Que la copia no cambió desde el lunes",
+        "Que lo que dice el registro sobre el error es cierto"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no cambió desde el miércoles. Entre el lunes y el miércoles no había nada con qué comparar. El error más probable es contar desde la copia. Y un archivo puede estar intacto y decir algo equivocado: el hash compara archivos, no hechos."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una radio alquila su sistema de transmisión. El contrato dice que quien termina avisa con 20 días. En un ensayo, pasar a otra empresa llevó 35 días. La radio tolera un día sin transmitir. Hoy no pasó nada: el proveedor sigue y nadie avisó. ¿Hay algo que arreglar? Mostrá la cuenta y proponé un cambio.",
+      "respuesta_modelo": "Sí. Si el proveedor avisa que termina, quedan 35 − 20 = 15 días sin transmitir, y la radio tolera uno. Pediría un aviso de al menos 34 días, por ejemplo 45, o dejaría preparada otra empresa hasta que el cambio lleve 21 días o menos.",
+      "explicacion": "El contrato y el plan se leen bien por separado y no cierran juntos. Que hoy funcione no lo arregla. Comparar los 20 días con el día que tolera no sirve: hay que restar el aviso de lo que lleva el cambio. Cualquier propuesta vale si la cuenta nueva da un día o menos."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una inmobiliaria, un agente leía la agenda de visitas y sugería horarios. Marina aceptó el riesgo hasta mayo, «porque solo lee». Hoy le dieron permiso para cancelar visitas. Marina dice: «Mi firma vale hasta mayo». ¿Tiene razón? Decí qué falta resolver antes de que use el permiso nuevo.",
+      "respuesta_modelo": "No. Aceptó un agente que solo lee, y ese ya no es el caso. Falta estimar el riesgo nuevo y que lo acepte quien pueda; poner un tope de cancelaciones, quién lo frena y quién lo reemplaza; un registro de lo que cancela; y quién avisa y repara si cancela mal una visita.",
+      "explicacion": "La fecha no es lo único que limita una aceptación: también vale solo para lo que describía. El error más probable es mirar el calendario. Si solo escribiste «que Marina firme de nuevo», falta lo que cambia de verdad: el agente ahora hace algo que afecta a otras personas, y alguien tiene que poder pararlo."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una panadería se contaban unos seis errores por mes. En marzo nombraron delante de todos a quien contó uno. En abril y en mayo se contó uno por mes. La dueña dice: «Mejoramos: hay menos errores». ¿Qué muestran esos números y qué no? ¿Qué harías?",
+      "respuesta_modelo": "Muestran que se cuentan menos errores. No muestran que haya menos: puede ser que la gente se calle desde marzo. Compararía con algo que no dependa de contarlo, como los pedidos devueltos, y cambiaría la respuesta a quien avisa: agradecer, no nombrar y arreglar el proceso.",
+      "explicacion": "El número de avisos mezcla dos cosas: cuánto pasa y cuánto se cuenta. Tampoco se puede asegurar que callen por lo de marzo: es una explicación posible, y pudo cambiar otra cosa. Por eso hace falta un segundo dato. Igual conviene arreglar el trato ya, porque cuesta poco y ayuda en los dos casos."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un estudio de tatuajes suma a su formulario de turnos la fecha de nacimiento. «Para saludar en los cumpleaños, por si algún día lo hacemos». Su carpeta tiene: (1) contrato con la empresa del formulario, que guarda «los datos del turno»; (2) registro de datos: nombre y teléfono, para dar turnos, hasta 6 meses después; (3) plan si se cae el formulario: turnos en papel. ¿Qué líneas cambian? ¿Qué preguntarías antes?",
+      "respuesta_modelo": "Cambia la 2: entra un dato nuevo, y no tiene para qué ni hasta cuándo. La 1 hay que mirarla: la fecha de nacimiento quizá no sea un dato del turno. La 3 queda igual: se siguen anotando turnos en papel. Antes preguntaría si de verdad hace falta. Si es «por si algún día», no se pide.",
+      "explicacion": "El cambio más seguro puede ser no hacerlo: un dato que no se junta no se filtra ni hay que borrarlo. Si contestaste que alcanza con sumar la fecha al registro, la fila queda completa y el motivo sigue sin existir. Otra respuesta vale si aparece un uso real, como comprobar la mayoría de edad; entonces hay que escribirlo."
+    },
+    {
+      "id": "final-8",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una tienda de telas muda su oficina a la vuelta de la esquina. Los sistemas están en internet, y las personas y los proveedores son los mismos. Su carpeta dice: (1) por el programa de ventas responde Ana; (2) el plan está impreso en la oficina y en la casa de Ana; (3) internet de la oficina: contrato a nombre de la tienda, en la dirección actual; (4) si se cae el programa, vuelve en 3 horas, y Ana lo recupera desde su casa. Marcá cada línea.",
+      "respuesta_modelo": "La 1 queda igual: responde la misma persona. La 2 cambia poco: la hoja tiene que estar en la oficina nueva; la de la casa de Ana sigue. La 3 cambia: hay que pasar el servicio a la dirección nueva. La 4 queda igual: se hace desde la casa de Ana, y el programa no se mudó.",
+      "explicacion": "En la 2 también vale «queda igual» si decís que la hoja se lleva en la mudanza y quién lo comprueba. Lo que no vale es marcar las cuatro como «cambia» porque una mudanza parece grande, ni las cuatro como «igual» porque los sistemas están en internet. Cada marca sale de su línea."
+    }
+  ]
+}

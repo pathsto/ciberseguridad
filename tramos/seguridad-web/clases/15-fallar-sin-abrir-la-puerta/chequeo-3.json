@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un registro guarda, de cada cambio, la hora, la acción, el objeto y `\"actor\": \"agente\"`. El agente trabaja para doce personas. Una factura cambió y nadie la reconoce. ¿Qué campo habría que haber anotado para saber quién le pidió el cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "La versión del programa del agente",
+        "A nombre de quién actuaba",
+        "El tiempo que tardó en hacerlo"
+      ],
+      "correcta": 1,
+      "explicacion": "A nombre de quién. Con `actor` se sabe que lo ejecutó el agente, y ahí termina lo que ese registro puede decir: son doce candidatos. La versión y la duración pueden servir para otra cosa, por ejemplo para buscar un error del programa. Ojo con la salida fácil de poner solo a la persona: parecería que lo hizo ella."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un registro en JSON tiene este evento: `{\"actor\": null, \"accion\": \"ingresar\", \"objeto\": \"cuenta:pablo\", \"resultado\": \"negado\"}`. Hay otros nueve iguales en el mismo minuto. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que Pablo se olvidó la clave y probó diez veces",
+        "Que alguien robó la clave de Pablo",
+        "Que se probó diez veces entrar con la cuenta `pablo`, y no se pudo"
+      ],
+      "correcta": 2,
+      "explicacion": "Eso y no más. El campo que nombra a Pablo es `objeto`, la cuenta que se intentó usar. `actor` está en `null` porque nadie llegó a identificarse. Pudo ser Pablo o cualquiera que sepa el nombre de su cuenta, y hasta más de una persona. Que la clave esté robada tampoco sale de acá: las diez veces se negó. El error más común es leer el nombre escrito como si dijera quién lo escribió."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. El formulario de una inmobiliaria se anota entero en el registro. Un equipo reemplaza por asteriscos el campo `clave`. Meses después agregan el campo `numero_de_tarjeta`. ¿Qué habría evitado que termine en el registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el registro acepte solo una lista fija de campos",
+        "Que alguien borre los renglones viejos todos los meses",
+        "Que el registro use JSON en lugar de texto corrido"
+      ],
+      "correcta": 0,
+      "explicacion": "Una lista fija de lo que entra. Lo nuevo queda afuera hasta que alguien decida lo contrario. Tapar un campo por su nombre sirve para los que ya se conocían. Borrar lo viejo acorta el tiempo que queda guardado, y mientras tanto está. JSON evita que un dato rompa el renglón, y guarda una tarjeta con la misma facilidad que cualquier otra cosa."
+    }
+  ]
+}

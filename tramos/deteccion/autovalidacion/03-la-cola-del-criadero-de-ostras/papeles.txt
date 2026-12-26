@@ -1,0 +1,23 @@
+Papeles del criadero. Caso ficticio. Todas las horas están en UTC.
+"Desde" entra y "hasta" no. Un "hasta" vacío (-) quiere decir que sigue vigente.
+
+INVENTARIO, al día hasta el 9 de septiembre de 2027
+id  equipo   dueño     importancia  desde                 hasta                 anotado
+N1  piletas  Evaristo  alta         2027-03-01T00:00:00Z  -                     2027-03-01
+N2  ventas   Casilda   alta         2027-03-01T00:00:00Z  2027-09-07T12:00:00Z  2027-03-01
+N3  ventas   Wanda     alta         2027-09-07T12:00:00Z  -                     2027-09-07
+N4  oficina  Casilda   media        2027-03-01T00:00:00Z  -                     2027-03-01
+
+CAMBIOS PREVISTOS, del 6 al 9 de septiembre de 2027. Están todos.
+id  equipo   qué                                               cuenta    cuándo                        anotado
+C1  ventas   cargar la lista de precios del día                vendedor  todos los días, 08:55 a 09:10  2027-09-01
+C2  oficina  ingreso de la guardia                             wanda     todos los días, 22:00 a 22:30  2027-09-01
+C3  oficina  mandar la copia a 198.51.100.70                   respaldo  todos los días, 00:45 a 01:30  2027-09-01
+C4  oficina  ordenar carpetas viejas                           evaristo  8 de septiembre, 02:30 a 04:00 2027-09-06
+C5  piletas  cambiar el filtro: la bomba 2 queda apagada       evaristo  8 de septiembre, 10:00 a 11:00 2027-09-07
+
+DIRECCIONES SEÑALADAS. "Propia": la usa solo quien ataca. "Compartida": la usan muchos sitios.
+id  dirección     uso         desde                 vence                 anotado
+L1  192.0.2.80    compartida  2027-08-20T00:00:00Z  2027-10-20T00:00:00Z  2027-08-21
+L2  203.0.113.20  propia      2027-06-01T00:00:00Z  2027-08-31T00:00:00Z  2027-06-02
+L3  203.0.113.55  propia      2027-09-05T00:00:00Z  2027-10-05T00:00:00Z  2027-09-08, a las 15:00

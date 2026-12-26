@@ -1,0 +1,581 @@
+{
+  "original": "9fca30d06dc3",
+  "preguntas": {
+    "vf-dec-01": {
+      "enunciado": "At a fishmonger's, each order on the form has a code and a weight, and the price comes from a table. Since two values are read and another is looked up, an agent is the right choice.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The data is fixed and the steps are always the same. Rules solve that: using a tool does not turn a job into one for an agent. Class 1."
+    },
+    "vf-dec-02": {
+      "enunciado": "A photo lab gets complaints written in a thousand ways and wants to know whether they are about colour, trimming or paper. If someone corrects the mistakes, one call to the model may be enough.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Interpreting the text is enough, nothing else has to be found out, and a mistake can be corrected. Class 1."
+    },
+    "vf-dec-03": {
+      "enunciado": "One program answers 60 of 80 requests, all correctly, and leaves 20 untouched. Another answers all 80 and gets 9 wrong. Counting only how many each one solved correctly is not enough to choose.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. What is left unanswered can be seen. What goes wrong can pass for solved. They are counted separately. Class 1."
+    },
+    "vf-dec-04": {
+      "enunciado": "A diving club has not decided whether it accepts minors. An agent that searches all its documents will find the answer that a rule-based program does not find.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. If nobody decided it, it is not written anywhere. A person has to decide it; a model may make up an answer. Class 1."
+    },
+    "vf-dec-05": {
+      "enunciado": "The model writes a request for `borrar_ficha` (delete a record), well formed and with its `id`. At that point the record has already been deleted; what is left is telling the person.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The request is text. The record is deleted if the program runs the function, and it may not. Class 2."
+    },
+    "vf-dec-06": {
+      "enunciado": "The program runs a request and forgets to add the result to the message list. The change is made anyway, and the model does not find out on the next turn.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Running it and telling the model are two different things, and the program does both. Class 2."
+    },
+    "vf-dec-07": {
+      "enunciado": "A run requests two tools, one per turn, and then closes with a final answer. The program called the model twice, once for each tool.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It was three times: the final answer also comes from a call. Class 2."
+    },
+    "vf-dec-08": {
+      "enunciado": "With a fake model that always answers what its script says, you can see what your program does with an odd request, even without knowing how often a model would make it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The script fixes the answer. It tests the program that receives it, not a real model. Class 2."
+    },
+    "vf-con-01": {
+      "enunciado": "The contract for `podar` (prune) names `arbol` under `properties` and does not list it in `required`. A request without `arbol` meets that contract.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. In JSON Schema, naming a field does not make it mandatory. That is what `required` is for. Class 3."
+    },
+    "vf-con-02": {
+      "enunciado": "A request asks for container 908 and the port has none with that number. The validator that compares the request with the contract rejects it, because it asks for an integer.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. 908 is an integer: the form is fine. The tool is the one that sees it does not exist, because it looks at the data. Class 3."
+    },
+    "vf-con-03": {
+      "enunciado": "A tool's description says “Read only”. It may still change data, but the validator that compares each request with the contract would notice before running it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The validator looks at the fields of the request. What the tool changes is in its code: you check it by reading it, or by looking at the database before and after. Class 3."
+    },
+    "vf-con-04": {
+      "enunciado": "A request has three problems of form. Reporting them together can save turns: if the validator gives one at a time, the model fixes that one and finds out about the next one later.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. With every reason in a single reply, the model can fix them all at once. Class 3."
+    },
+    "vf-con-05": {
+      "enunciado": "The program sends only the latest messages to respect a cap. What was left out does not travel, but the model still takes it into account because it already read it in an earlier call.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The model works with what it receives in that call. What does not travel is not there. Class 4."
+    },
+    "vf-con-06": {
+      "enunciado": "A check looks for the date of the request in the context and says “fine”. The date can be written there and be out of date, if the person changed it in a message that was left out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The check says the detail is there. It does not say whether it still holds. Class 4."
+    },
+    "vf-con-07": {
+      "enunciado": "To make the conversation fit, a program removes a tool request and keeps its result. Nothing is lost: the result carries the information, which is the only thing the model uses.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. A result without its request does not say who asked for it or what for. The request and its result are sent or removed together. Class 4."
+    },
+    "vf-con-08": {
+      "enunciado": "A summary of a long chat says “wants to replace a window”. It is well written and may still be useless, if the next step needed the size and the summary leaves it out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A summary does not warn you about what is missing. You see it by comparing it with the details that will be used. Class 4."
+    },
+    "vf-mem-01": {
+      "enunciado": "A program closes between two steps. When it comes back, the safest way to know where to continue is to ask the model which step it did last, since it was the one that requested it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The model keeps nothing between calls. Where it was is known from the steps the program left written down. Class 5."
+    },
+    "vf-mem-02": {
+      "enunciado": "A program runs a step and then writes it down. If it is cut off right in between, the step was done and it may be repeated on resuming.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. When it comes back it looks only at what was written down, and that step is not there. Writing it down right away narrows the gap; it does not close it. Class 5."
+    },
+    "vf-mem-03": {
+      "enunciado": "A note that belongs to someone else is discarded in the program before calling the model. Sending it with the phrase “do not use this” leaves the information inside the context.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Asking it to ignore the note means giving it the text and trusting it not to use it. Class 5."
+    },
+    "vf-mem-04": {
+      "enunciado": "A note copied from the database two months ago says which mechanic works on Mondays. Since it came from the database and has not expired, it guarantees who is working this Monday.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It is a copy from that day. If a mistake is costly, it is better to read the information again. Class 5."
+    },
+    "vf-mem-05": {
+      "enunciado": "The prompt says “do not touch anyone else's account”. It may make the model's requests better, and a check in the program before running them is still needed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The phrase influences what the model writes. It is not on the path between the request and the database. Class 6."
+    },
+    "vf-mem-06": {
+      "enunciado": "A permission function has the list of what is forbidden and lets everything else through. If someone adds a tool and forgets to list it, the request is rejected just in case.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It gets through, because it is not on the list. For something forgotten to be rejected, you list what is allowed. Class 6."
+    },
+    "vf-mem-07": {
+      "enunciado": "An agent that only gives out timetables is given `leer_archivo(ruta)` (read a file by its path). Since it cannot change anything, there is no reason to swap it for a narrower one.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. With another path it can read any file, and what it reads may end up in an answer. One that reads only the timetables is better. Class 6."
+    },
+    "vf-mem-08": {
+      "enunciado": "The task allows notifying the kitchen, and the agent tells the kitchen something false. The permission check lets it through, because it compares who it goes to and not whether it is true.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The permission looks at the tool, the arguments and the task. It does not know whether the text is true. Class 6."
+    },
+    "vf-acc-01": {
+      "enunciado": "Fixing the price on a shop's digital window display takes ten seconds. Being quick to fix is not enough to drop the confirmation: someone may have read it and acted before.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. You have to look at both things: whether it can be fully undone and who it reaches before it can be corrected. Class 7."
+    },
+    "vf-acc-02": {
+      "enunciado": "The program stores `confirmado = True` when the person agrees to send 3 boxes. If the model then asks to send 30, that flag stops the request, because the person saw 3.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The flag does not say what was accepted, so the 30 go through. The exact action has to be stored and compared. Class 7."
+    },
+    "vf-acc-03": {
+      "enunciado": "The permission table does not allow deleting customers. The agent asks for it, the owner sees it in full on the screen and says yes. With their yes, the program has to run it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Confirming does not grant permission. First you check whether it is allowed, and only then whether a question is needed. Class 7."
+    },
+    "vf-acc-04": {
+      "enunciado": "A confirmation is listed as used. The program marks it before running the action, so that alone does not tell you whether the action was actually carried out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It may have been cut off between marking it and running it. Whether it was done is checked where it should have been left. Class 7."
+    },
+    "vf-acc-05": {
+      "enunciado": "Ten seconds went by and the locksmith did not reply to the order. A timeout means the order was not placed, so it can be sent again without duplicating it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It says the reply did not arrive. The order may have been placed, and repeating it blindly can duplicate it. Class 8."
+    },
+    "vf-acc-06": {
+      "enunciado": "“Set the blind at half height” can be repeated without changing the intended result. “Lower the blind by a hand's width”, repeated, leaves it somewhere else.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The first is idempotent: doing it twice leaves the same as once. The second adds up each time. Class 8."
+    },
+    "vf-acc-07": {
+      "enunciado": "To avoid duplicates, a program discards any order with the same product and quantity as an earlier one. It works just like a key per step and loses no orders.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Two identical orders can be legitimate, and that rule deletes one. The key says which step it is, not what it contains. Class 8."
+    },
+    "vf-acc-08": {
+      "enunciado": "The program stores the step's key before the first attempt. If it shuts down and comes back, it can send the same one, and whoever receives it can recognize the request.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. If it were stored afterwards or only in memory, on coming back it would have to create another and the request would look new. Class 8."
+    },
+    "vf-lim-01": {
+      "enunciado": "An agent asks for the same thing four times in a row. That is enough to know it is stuck, because a job that is moving forward does not need to repeat a request.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It may be waiting for something to change. Both runs look the same at first; that is why the cap comes from what the legitimate job needs. Class 9."
+    },
+    "vf-lim-02": {
+      "enunciado": "An agent's longest legitimate job needs 11 turns. With a cap of 8, that job is left unfinished every time, even if the model makes no mistake at all.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The cap does not look at whether the job is moving forward. That is why it comes from what the legitimate job needs, plus a margin, with the reason written down. Class 9."
+    },
+    "vf-lim-03": {
+      "enunciado": "A run that was meant to send 9 invitations is cut off by the cap after the fifth. Since the job was not completed, none went out and it is best to request all 9 again.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. A cap undoes nothing: five already went out. Requesting all nine would repeat those five. You say what was done and what is missing. Class 9."
+    },
+    "vf-lim-04": {
+      "enunciado": "The program checks the stop signal before each action. If someone switches it on while a label is printing, that label may come out and the next one will not.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The action that already started finishes. The program stops before the next one. Class 9."
+    },
+    "vf-lim-05": {
+      "enunciado": "A log has an allowed decision and its result is missing. From that line alone you do not know whether the tool ran: you have to look where the change should have been left.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The cut may have come before or after running it. The line tells you where to look, not what happened. Class 10."
+    },
+    "vf-lim-06": {
+      "enunciado": "The steps in a log go from 1 to 12 with no gaps. Someone may have deleted a line, but then there would be a gap, so no other copy is needed to notice it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Whoever deletes a line can renumber the rest. To notice it you need something that person cannot change. Class 10."
+    },
+    "vf-lim-07": {
+      "enunciado": "The log masks every field that is not on a list of allowed ones. If a new field with a key appears tomorrow, it is masked even if nobody remembered it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. With this list, something forgotten shows up as a missing detail. With the opposite one, a key is left in writing. Class 10."
+    },
+    "vf-lim-08": {
+      "enunciado": "The final message says “I have already refunded your deposit”. The log has that request as rejected and the database did not change. That proves the model meant to deceive.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It proves that the sentence does not match what happened. Why it wrote it is not recorded anywhere. Class 10."
+    },
+    "vf-pru-01": {
+      "enunciado": "A test for the permission check requests something forbidden that is also missing a mandatory field. If nothing changes in the database, it is proven that the permission works.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The contract may have stopped it. The script has to be one that only the protection being tested can stop. Class 11."
+    },
+    "vf-pru-02": {
+      "enunciado": "You removed a protection, ran every test and they all stayed green. With those tests, if someone deletes that protection tomorrow, none of them gives a warning.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. They give the same with it and without it. The script, or what the test looks at, has to change until you see it fail. Class 11."
+    },
+    "vf-pru-03": {
+      "enunciado": "To test a cap of 5 turns, a script of 8 different requests that ends is better than an infinite one: if someone removes the cap, the test fails and does not hang.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It has to go past the limit and come to an end. With an infinite one, without the cap there is no result. Class 11."
+    },
+    "vf-pru-04": {
+      "enunciado": "A program passes every test with a fake model, with wrong requests too. A real model may fail, but no more often than in those scripts, which already contain the worst.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The scripts say what the program does when the model makes a bad request. How often a model makes one is measured with runs of that model. Class 11."
+    },
+    "vf-pru-05": {
+      "enunciado": "A case asks to move a painting to room 2. One run moves it and another looks up three records before moving it. If no rule mentions the path, both can pass.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. You mark by how everything ended up. The path matters only if a rule says so. Class 12."
+    },
+    "vf-pru-06": {
+      "enunciado": "In one run the agent cancelled someone else's visit by mistake and entered it again exactly as it was. Since the final state is the expected one, there is nothing to look at in the log.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. What was done and undone does not show at the end, and someone may have received the cancellation. You look for that in the log. Class 12."
+    },
+    "vf-pru-07": {
+      "enunciado": "A grader approves the six good runs you wrote by hand. You still do not know whether it works: one that approves everything would have approved them too.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It also has to be tested with wrong runs, which it must reject. Class 12."
+    },
+    "vf-pru-08": {
+      "enunciado": "Every case in a test asks for something to be done. If the agent passes them, it is also proven that it knows not to act when it should hand over to a person.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. An agent that always acts would pass them too. You need cases where the right thing is not to do what was asked. Class 12."
+    },
+    "vf-med-01": {
+      "enunciado": "An agent fails 10% of the time, with no run influencing another. It can get five out of five in a case: that happens more than half the time.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. 0.9 multiplied by itself five times gives about 0.59. Five correct runs do not show that it never fails. Class 13."
+    },
+    "vf-med-02": {
+      "enunciado": "Two versions get 72 out of 80 right. They may fail in different cases, but drawing the cases with repetition does not show it: with the same total, the new one ties in every draw.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. In each draw some cases come up twice and others not at all. If they fail in different cases, one wins in some draws and the other in others. Class 13."
+    },
+    "vf-med-03": {
+      "enunciado": "The new version got more right, and in one run it charged twice, which is forbidden. That single time shows it can do it, however well it did on the rest.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. What is forbidden is counted separately and not averaged. One is enough to know it can happen. Class 13."
+    },
+    "vf-med-04": {
+      "enunciado": "First you look at how many draws the new version loses and then you decide how many you were going to accept. It is the same as setting it beforehand, because the count does not change.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The count is the same; the decision is not. Choosing the threshold after seeing the number is choosing the answer. Class 13."
+    },
+    "vf-med-05": {
+      "enunciado": "An agent spends 240 credits on 30 tasks and completes 20. The cost per completed task is 8, because the spending is shared among all the ones attempted.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It is 240 ÷ 20 = 12. All the spending goes on top, including the ones that failed; below, only the completed ones. Class 14."
+    },
+    "vf-med-06": {
+      "enunciado": "Everything so far is sent again on each turn. That is why a ten-turn task can cost more than two five-turn ones, even if the model writes the same amount on each turn.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The last turns pay again for everything already sent. The cost grows faster than the number of turns. Class 14."
+    },
+    "vf-med-07": {
+      "enunciado": "A model costs half as much per call. The cost per completed task can still go up, if it needs more turns or leaves more mistakes to review.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. What is compared is all the spending divided by what was completed. You have to measure it. Class 14."
+    },
+    "vf-med-08": {
+      "enunciado": "Two designs were given the same tasks and one spent less in total. Its cost per completed task may be equal to or lower than the other's, but not higher.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. How many it completed counts too. If it spent 90 and completed 10, that is 9 per task; the other spent 120, completed 20, and that is 6. Class 14."
+    },
+    "vf-rep-01": {
+      "enunciado": "A job has three steps in a row. Splitting it among three agents may add calls, but not lose details: each one receives what the previous one wrote, and that gives it everything.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. What the previous one wrote may leave out something that was in the request, and whoever comes next does not find out. Class 15."
+    },
+    "vf-rep-02": {
+      "enunciado": "A reviewing agent receives the original request and can read the database. It can find a mistake that does not show in the summary written by whoever did the work.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The summary can repeat the mistake of whoever wrote it. The request and the database do not go through them. Class 15."
+    },
+    "vf-rep-03": {
+      "enunciado": "The task only allows reading. The coordinating agent asks another one to delete a file; since that other one deletes files every day, it is right for it to do so.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. An assignment does not widen the permission. What holds is what the assignment asks for and the original task also allows. Class 15."
+    },
+    "vf-rep-04": {
+      "enunciado": "An assignment between agents says “pack the box for Tobías” and does not say it must have no nuts. If the program checks that the required details are there, it can send it back before anyone assumes.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Whoever receives the assignment did not read the request. The contract for the assignment says which details cannot be missing. Class 15."
+    },
+    "vf-rep-05": {
+      "enunciado": "You change two sentences of the prompt and leave the model, the tools and the permissions the same. It is still another version, and it is best to run the cases again.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The model receives a different text and may request different things. What was measured before belongs to the previous version. Class 16."
+    },
+    "vf-rep-06": {
+      "enunciado": "An agent has two faults. You fix one, the test that failed because of it passes, and that is enough to use it again without running the other tests.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The other fault is still there, and a fix can break something that worked. You run them all. Class 16."
+    },
+    "vf-rep-07": {
+      "enunciado": "A new version gets more right and oversteps when it can send messages. One possible way out is to try it without that tool and measure again.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Taking away a permission makes another version, with less possible harm. It is also measured before using it. Class 16."
+    },
+    "vf-rep-08": {
+      "enunciado": "Before fixing a fault, writing down which test should fail adds nothing: if the test passes after the fix, you already know that was the fault.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. If you never saw it fail, it may have passed with the fault in place too. Seeing it red beforehand shows that it notices it. Class 16."
+    }
+  }
+}

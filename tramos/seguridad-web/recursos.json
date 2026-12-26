@@ -249,7 +249,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 3, 5, 12 y 15. Leído: §§1 a 4. Trata las herramientas de un agente con el permiso mínimo y sus entradas como datos ajenos.",
+      "por_que": "Clases 3, 5, 12 y 15. Leído: §§1 a 4 y 6. Trata las herramientas de un agente con el permiso mínimo y sus entradas como datos ajenos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -936,6 +936,39 @@
       "revisado": null
     },
     {
+      "id": "disposicion-mdn",
+      "titulo": "Content-Disposition header",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 11. Leída entera. Explica attachment, que descarga en lugar de mostrar, y cómo viaja un archivo en un formulario.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "disposicion-mdn-es",
+      "titulo": "Content-Disposition",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Headers/Content-Disposition",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 11. Leída entera. La misma cabecera, en español.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "firmas-whatwg",
+      "titulo": "MIME Sniffing Standard",
+      "autor": "WHATWG",
+      "url": "https://mimesniff.spec.whatwg.org/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leídas las tablas de imágenes y de archivos que un navegador reconoce por sus primeros bytes. Trae los de PNG, JPEG y PDF.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "ssrf-owasp",
       "titulo": "Server-Side Request Forgery Prevention Cheat Sheet",
       "autor": "Equipo de OWASP Cheat Sheet Series",
@@ -980,6 +1013,39 @@
       "revisado": null
     },
     {
+      "id": "url-python-es",
+      "titulo": "urllib.parse: Análisis de seguridad de URL",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/urllib.parse.html#url-parsing-security",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 12. Leído: esa sección. Avisa que separar una dirección en partes no es validarla. Un párrafo sigue en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "iana-ipv4",
+      "titulo": "IANA IPv4 Special-Purpose Address Registry",
+      "autor": "IANA",
+      "url": "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml",
+      "licencia": "CC0-1.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: la tabla. Dice de cada bloque especial si se llega a él por internet, en la columna «Globally Reachable».",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "iana-ipv6",
+      "titulo": "IANA IPv6 Special-Purpose Address Registry",
+      "autor": "IANA",
+      "url": "https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml",
+      "licencia": "CC0-1.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: las filas de los bloques que usa la práctica, y los que traducen de IPv6 a IPv4.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "secretos-owasp",
       "titulo": "Secrets Management Cheat Sheet",
       "autor": "Equipo de OWASP Cheat Sheet Series",
@@ -1019,7 +1085,51 @@
       "url": "https://git-scm.com/docs/git-log",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: la opción -S. Encuentra los commits que agregaron o quitaron un texto. Solo enlace.",
+      "por_que": "Clase 13. Leído: las opciones -S y -G. Encuentran los commits que agregaron o quitaron un texto. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "git-grep",
+      "titulo": "git-grep",
+      "autor": "Proyecto Git",
+      "url": "https://git-scm.com/docs/git-grep",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: --untracked y --no-exclude-standard. Dice qué archivos mira la búsqueda y cómo sumar los que Git ignora. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "gitignore-git",
+      "titulo": "gitignore: notas",
+      "autor": "Proyecto Git",
+      "url": "https://git-scm.com/docs/gitignore#_notes",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: «NOTES». Aclara que sirve para archivos que Git todavía no sigue, y qué hacer con los demás. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "fetch-mdn-es",
+      "titulo": "Uso de Fetch",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/API/Fetch_API/Using_Fetch",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 13. Leído: lo que dice sobre credenciales. Abre con la regla vieja, que las cookies no van por defecto, y aclara que desde 2017 el valor por defecto es `same-origin`.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "fetch-mdn-en",
+      "titulo": "Using the Fetch API",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: «Including credentials». Es la misma guía en inglés, más actualizada.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1068,6 +1178,39 @@
       "revisado": null
     },
     {
+      "id": "wheel-pypa",
+      "titulo": "Binary distribution format",
+      "autor": "Python Packaging Authority",
+      "url": "https://packaging.python.org/en/latest/specifications/binary-distribution-format/",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: «File contents» y «The .dist-info directory». Dice qué lleva un wheel, que RECORD viaja adentro y que el instalador tiene que compararlo. pip no lo compara.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "evaluar-openssf",
+      "titulo": "Concise Guide for Evaluating Open Source Software",
+      "autor": "Open Source Security Foundation (OpenSSF)",
+      "url": "https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la guía entera. Ordena qué mirar antes de sumar un paquete: si hace falta, si es el auténtico y quién lo mantiene.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "paquetes-inventados",
+      "titulo": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs",
+      "autor": "Joseph Spracklen, Raveen Wijewickrama, A H M Nazmus Sakib, Anindya Maiti, Bimal Viswanath y Murtuza Jadliwala",
+      "url": "https://arxiv.org/abs/2406.10279",
+      "licencia": "CC-BY-NC-SA-4.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: el resumen. Mide cuántos de los paquetes que nombran 16 modelos al escribir código no existen. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "errores-top10",
       "titulo": "A10:2025 Mishandling of Exceptional Conditions",
       "autor": "OWASP Top 10",
@@ -1108,6 +1251,72 @@
       "licencia": "CC-BY-SA-4.0",
       "idioma": "es",
       "por_que": "Clase 15. Leída entera. Lista en español sobre qué registrar y cómo cuidar el registro.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-errores",
+      "titulo": "Handling Application Errors (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/errorhandling/",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: «Registering», «Generic Exception Handlers» y «Unhandled Exceptions». Muestra cómo se escribe una sola función para lo que nadie atrapó, sin tapar los 403 y los 404. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-debug",
+      "titulo": "Debugging Application Errors (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/debugging/",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: «In Production» y «The Built-In Debugger». Advierte que el modo debug deja ejecutar código desde el navegador. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite3-transaccion-es",
+      "titulo": "sqlite3: Como usar la conexión con un administrador de contexto",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/sqlite3.html#how-to-use-the-connection-context-manager",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 15. Leído: esa sección. Dice cuándo `with con:` confirma, cuándo revierte y que la excepción sigue. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite3-transaccion-en",
+      "titulo": "sqlite3: How to use the connection context manager",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: esa sección. Es la misma página en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "json-python-es",
+      "titulo": "json: codificador y decodificador de JSON",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/json.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 15. Leído: `dumps`, `loads` y `ensure_ascii`. Dice qué caracteres se escriben escapados; una parte de la página está en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "json-python-en",
+      "titulo": "json: JSON encoder and decoder",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/json.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: `dumps`, `loads` y `ensure_ascii`. Es la misma página en inglés. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

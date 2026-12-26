@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. La agenda de una pileta está en dos computadoras, en un archivo `turnos.txt`. Calculás el hash SHA-256 de cada uno y dan distinto. ¿Qué sabés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien cambió uno de los dos sin permiso",
+        "Que el contenido no es igual, aunque no sepas en qué ni por qué",
+        "Que uno de los dos archivos está dañado"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no son iguales, y nada más. Un hash, como el de la clase 13 de Arquitectura de computadoras y sistemas operativos, se calcula con el contenido: si da distinto, algo cambió. No dice qué, quién ni si estuvo bien. Un turno anotado a tiempo en una sola computadora da el mismo resultado que un archivo dañado. Las otras dos opciones le agregan una causa que el hash no tiene. Hoy vas a usar esa comparación con archivos que bajás de internet."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Estás en la rama `folleto` de un repositorio. Cambiás `horarios.txt`, lo preparás y hacés el commit. Después corrés `git switch main` y abrís el archivo. ¿Qué ves?",
+      "tipo": "opcion",
+      "opciones": [
+        "El archivo sin tu cambio, que sigue guardado en `folleto`",
+        "El archivo con tu cambio, porque ya está en un commit",
+        "Un aviso de Git: hay que unir las ramas antes de cambiar"
+      ],
+      "correcta": 0,
+      "explicacion": "El archivo sin tu cambio. Como en la clase 3, el commit quedó en `folleto`, y al cambiar de rama Git acomoda los archivos a la que elegiste. No se perdió nada: vuelve con `git switch folleto`, o llega a `main` cuando la unas. Git se niega a cambiar de rama solo si así se perdería algo sin guardar. Guardá una duda para hoy: ¿qué pasa con lo que Git no registra?"
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Ayer creaste un entorno virtual, lo activaste, instalaste Flask y la aplicación anduvo. Hoy abrís otra terminal en la misma carpeta, corrés `python app.py` y dice `No module named 'flask'`. ¿Qué es lo primero que probás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Instalar Flask otra vez, porque al cerrar la terminal se borró",
+        "Crear otro entorno, porque cada uno sirve para una sola sesión",
+        "Activar el entorno en esta terminal y volver a correrlo"
+      ],
+      "correcta": 2,
+      "explicacion": "Activarlo. El entorno es una carpeta, y Flask sigue ahí. Activar vale solo para la terminal donde se hace; en otra, `python` es el del sistema, que no lo tiene. Instalar de nuevo es la respuesta tentadora, porque a veces hace desaparecer el error, pero deja el paquete en otro Python. Hoy vas a usar tres entornos, y vas a tener que saber en cuál estás."
+    }
+  ]
+}

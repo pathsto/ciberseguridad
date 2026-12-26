@@ -1,0 +1,32 @@
+{
+  "original": "f3725ca26e18",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the rowing club. Tadeo added the column in `esquema.sql`, deleted the database, created it again and everything works. The club has two years of loans. What’s missing for the change to go in?",
+      "opciones": [
+        "A test that returns the boat twice",
+        "A step that takes the database with data to the new version",
+        "A return date for the old loans"
+      ],
+      "explicacion": "The step for the database that already has data. It worked on Tadeo’s because that one was deleted, and the club can’t do that. Editing `esquema.sql` doesn’t change a table that already exists: the page would look for a column that isn’t there. The test with two returns would be good to have too, but without the migration the change doesn’t even work there. And giving the old ones a date would be making it up."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A library adds `devuelto_en` (returned at) to its loans. For 400 that were already returned, nobody knows when. The library wants to work out how long a loan lasts, on average. What’s best to put in those 400?",
+      "opciones": [
+        "Nothing: they stay `NULL`, and the average uses the ones with a date",
+        "The date the migration was run, which is the first one known",
+        "The date they went out, so that the calculation doesn’t stop"
+      ],
+      "explicacion": "`NULL`. Today’s date would make them last months, and the date they went out, zero days: in both cases the average would come out wrong with nothing to warn of it. With `NULL`, the calculation can say how many loans it covers. `avg` in SQL doesn’t count `NULL` values. It doesn’t stop; what has to be decided is what’s shown when the piece of data is missing."
+    },
+    "c3-3": {
+      "enunciado": "You wrote a test for “saving again doesn’t change the date”: it closes a case, closes it again straight away and compares the two dates, which are stored to the second. It passes. You break the rule on purpose and it still passes. What would you change?",
+      "opciones": [
+        "The rule: if the test passes, breaking it had no effect",
+        "The code, so that it stores the date in more detail",
+        "The test: have it start from a case closed with an old date"
+      ],
+      "explicacion": "The test. Both saves fall within the same second, so the date comes out the same with the rule or without it. With an old date set in the database, any change shows. Storing more detail changes the application to suit a test, and nobody requested it. What warned you was having broken the rule: without that step, you’d have taken the test as good."
+    }
+  }
+}

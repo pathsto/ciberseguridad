@@ -1,0 +1,32 @@
+{
+  "original": "d5c32177307a",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "A fictional case. A team adds hashes to its file. To get them, it runs `pip hash` on the packages from the internal server, which nobody has reviewed for months and is exactly what they want to check. What do they achieve?",
+      "opciones": [
+        "Noticing the changes from today on, and approving unseen the ones that already happened",
+        "Noticing any change, including those made during these months",
+        "Nothing: a hash computed by the team itself is no use as a reference"
+      ],
+      "explicacion": "From today on. The hash is written down from what is there now; if a package was already changed, it becomes the approved one. The third option goes too far: writing something down today is useful tomorrow. The other part is missing, which is deciding why those files are trusted: for example, comparing them with the ones each project publishes."
+    },
+    "c2-2": {
+      "enunciado": "A fictional case. Rita changed `sellos==1.2.0` to `sellos==1.3.0` and touched nothing else. When installing, pip says the hashes do not match and shows `Expected` and `Got`. What is the best thing to do?",
+      "opciones": [
+        "Report an attack, because that message means the package was changed",
+        "Copy the `Got` value into the file, which is what the message suggests",
+        "Look up the hash of 1.3.0 where the project publishes it, and compare it with `Got`"
+      ],
+      "explicacion": "Look it up and compare. Rita changed the version and left the earlier one’s hash, so the message was to be expected and does not prove an attack. That does not authorise copying `Got` either, which is the hash of what arrived, whatever that is. If it matches the one the project publishes, that is the value to use. The message says two things are different; you find the cause."
+    },
+    "c2-3": {
+      "enunciado": "A fictional case. On a computer, a package was installed before there were hashes. Today they are added to the file and the installation is repeated in the same environment. pip answers `Requirement already satisfied` and finishes without an error. What was checked?",
+      "opciones": [
+        "That what is installed has the content the hashes say",
+        "That a package with that name and that version is installed",
+        "That the package was downloaded again and is the same as before"
+      ],
+      "explicacion": "Only the name and the version. pip saw there was already one and did not look for the file, so it had nothing to compare. The most common mistake is reading “finished without an error” as “reviewed it”. To check the content you have to install in a new environment, or ask pip to reinstall."
+    }
+  }
+}

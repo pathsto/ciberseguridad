@@ -1,0 +1,105 @@
+{
+  "original": "03676c96cc60",
+  "recursos": {
+    "ncsc-adoptar": {
+      "titulo": "Thinking carefully before adopting agentic AI",
+      "por_que": "Class 1. Read: all of it; “Approach adoption very carefully” is assigned. It asks you to think first whether AI is needed or something lower-risk is enough, and to start with bounded tasks."
+    },
+    "ncsc-riesgo-agentes": {
+      "titulo": "Managing the cyber risk of agentic AI",
+      "por_que": "Classes 1 and 7. Read: all of it; “Set the right level of oversight” and “Emergency shutdown” are assigned. It compares degrees of oversight and covers how to stop an agent."
+    },
+    "ncsc-incidentes": {
+      "titulo": "Building a Security Operations Centre: «Incidents»",
+      "por_que": "Class 4. Read: “Triage quality” and “Exercises”. It covers how to look after the quality of the first review of an alert."
+    },
+    "guia-agentes-asd": {
+      "titulo": "Careful adoption of agentic AI services",
+      "por_que": "Classes 2, 8 and 13. Read: oversight, accountability, progressive deployment and secure operation. The link is to an Internet Archive copy from November 2026."
+    },
+    "owasp-evidencia": {
+      "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
+      "por_que": "Class 2. Read: questions 1, 4 and 5. It sets out what to ask of the evidence of what an agent did."
+    },
+    "watchtower": {
+      "titulo": "Poisoning the Watchtower: Prompt Injection Attacks Against LLM-Augmented Security Operations Through Adversarial Log Content",
+      "por_que": "Class 3. Read: §§1 to 3, 5.4, 5.5, 6.3 and 6.4. It measures hostile text inside logs a model reads. Its numbers come from a single model."
+    },
+    "patrones-agentes": {
+      "titulo": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "por_que": "Class 3. Read: start of §3, the Dual LLM pattern and §5. It proposes limiting what the agent can do after reading outside text."
+    },
+    "owasp-inyeccion": {
+      "titulo": "LLM01:2026 Prompt Injection",
+      "por_que": "Class 3, to go deeper. Read: description and mitigations. It tells direct injection from the kind that arrives inside a document or a log."
+    },
+    "alert-bench-juez": {
+      "titulo": "From Investigation Failures to Reliable SOC Agents: Understanding and Improving LLM-Based Alert Triage",
+      "por_que": "Class 4. Read: abstract, findings on self-review, §V.A and conclusion. It asks for more evidence to dismiss an alert than to escalate it."
+    },
+    "alert-bench": {
+      "titulo": "Benchmarking LLM Agents for SOC Alert Triage: Performance and Failure Modes",
+      "por_que": "Classes 5, 10, 11 and 12. Read: §§3.3, 4, 5.1 to 5.4 and 6. It compares configurations by type of error, covers empty searches and shows that spending more tokens did not give better decisions."
+    },
+    "wiki-mcnemar": {
+      "titulo": "McNemar's test",
+      "por_que": "Class 5. Read: “Definition”. It explains why, when comparing two ways of deciding on the same cases, the cases where they differ are the ones that matter."
+    },
+    "nist-incidentes": {
+      "titulo": "SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+      "por_que": "Class 6. Read: RS.MA-03, RS.MA-04, RS.MI-01 and ID.IM-02. It covers what is gained and lost with a containment, and the automatic kind alongside the kind a person chooses."
+    },
+    "owasp-agentes": {
+      "titulo": "AI Agent Security Cheat Sheet",
+      "por_que": "Classes 6 and 12. Read: §§2, 4, 5, 6 and 9. It classifies actions by impact, and asks for approval to be tied to the exact action and for token and cost limits."
+    },
+    "aepd-agentica": {
+      "titulo": "Inteligencia artificial agéntica desde la perspectiva de protección de datos",
+      "por_que": "Class 6, to go deeper in Spanish. Read: control points for human intervention, reversibility and effective human oversight. Licence not checked."
+    },
+    "sre-automatizacion": {
+      "titulo": "Site Reliability Engineering, capítulo 7: «The Evolution of Automation at Google»",
+      "por_que": "Classes 6 and 13, to go deeper. Read: “Reliability Is the Fundamental Feature” and “Automation: Enabling Failure at Scale”. It tells of a case where an empty list was taken as “everything”."
+    },
+    "owasp-top10-agentes": {
+      "titulo": "OWASP Top 10 for Agentic Applications 2026",
+      "por_que": "Class 7. Read: ASI08, ASI09 and ASI10; measures 4 and 7 of ASI10 are assigned, on stopping an agent and putting it back to work."
+    },
+    "omision": {
+      "titulo": "The AI Sedition Acts: Sabotage-by-Omission in LLM Briefing Pipelines",
+      "por_que": "Class 9. Read: §1, §§4.2 to 4.4 and limitations. It shows summaries with true facts where the relationship that matters disappears, in a fictional military scenario."
+    },
+    "python-sqlite-es": {
+      "titulo": "sqlite3 — Interfaz DB-API 2.0 para bases de datos SQLite",
+      "por_que": "Class 10, in Spanish. Read: `set_authorizer` and the section on SQLite URIs, for opening the database read-only."
+    },
+    "python-sqlite-en": {
+      "titulo": "sqlite3 — DB-API 2.0 interface for SQLite databases",
+      "por_que": "Class 10. Read: `set_authorizer` and “How to work with SQLite URIs”."
+    },
+    "sqlite-autorizador": {
+      "titulo": "Compile-Time Authorization Callbacks",
+      "por_que": "Class 10, to go deeper. Read: all of it. It explains at what point SQLite asks whether a query is allowed."
+    },
+    "errores-correlacionados": {
+      "titulo": "Correlated Errors in Large Language Models",
+      "por_que": "Class 11. Read: abstract, §§3.2, 4 and 6. It measures how often models agree when they are wrong. The tasks are different from the ones in this stage."
+    },
+    "sre-guardia": {
+      "titulo": "Site Reliability Engineering, capítulo 11: «Being On-Call»",
+      "por_que": "Class 13. Read: “A Treacherous Enemy: Operational Underload”. It covers how practice is lost when there is little on-call work."
+    },
+    "budzyn-colonoscopia": {
+      "titulo": "Endoscopist deskilling risk after exposure to artificial intelligence in colonoscopy: a multicentre, observational study",
+      "por_que": "Class 13. Read: the abstract only. It found less detection without AI after AI had been used. It is observational and not about security."
+    },
+    "pedersen-colonoscopia": {
+      "titulo": "Learning and deskilling effects of artificial intelligence in colonoscopy among endoscopists with different levels of experience",
+      "por_que": "Class 13. Read: the abstract only. It followed 13 specialists and observed no loss of skill. It is read together with Budzyń’s. It is not about security."
+    },
+    "wiki-ironias": {
+      "titulo": "Ironies of Automation",
+      "por_que": "Class 13, to go deeper. Read: all of it. It summarizes a 1983 paper on what work is left to the person when the rest is automated."
+    }
+  }
+}
