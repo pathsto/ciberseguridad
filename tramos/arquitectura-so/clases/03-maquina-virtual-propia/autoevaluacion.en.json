@@ -1,5 +1,5 @@
 {
-  "original": "a5d284ed48ab",
+  "original": "ff16b0e5681e",
   "preguntas": {
     "final-1": {
       "enunciado": "Here’s a fictional case. A classmate has a Mac with an Apple processor, which is Arm64, and downloaded the Debian image for amd64. It doesn’t work in VirtualBox, but with QEMU, another program, it runs, though quite a bit slower. Why can QEMU do it when VirtualBox can’t?",
@@ -11,7 +11,7 @@
       "explicacion": "QEMU emulates and VirtualBox doesn’t. VirtualBox uses limited direct execution: the guest’s instructions run directly on the real CPU, and an Arm CPU doesn’t understand x86 instructions. That’s why its manual asks for an Arm system on an Arm host. An emulator, on the other hand, reads each x86 instruction and uses Arm instructions to do what that instruction would do: it works, but each guest instruction costs several on the real CPU, which is why it’s much slower. It’s true that QEMU shows the guest an x86 CPU, but it’s emulated: Arm CPU instructions make it up, not a separate circuit running alongside. In VirtualBox, too, a virtual CPU isn’t a separate circuit: it’s time on the real CPU, with the same architecture. And virtualization extensions raise the hypervisor’s privilege; they don’t change which instructions the CPU understands."
     },
     "final-2": {
-      "enunciado": "Optional, for anyone who did class 2 of this stage. Here’s a fictional case. Two virtual machines run on the same core of the host. A program in the first one reads a piece of data at real address 184 over and over, and one in the second reads another piece of data at real address 254. They take turns many times. The cache is the 10-line one from class 2, which uses the real address and picks the line by the last digit. What happens to those reads?",
+      "enunciado": "Optional, for anyone who did class 2 of this stage. If you haven’t done it, choose any option and move on: it does not count as a mistake. Here’s a fictional case. Two virtual machines run on the same core of the host. A program in the first one reads a piece of data at real address 184 over and over, and one in the second reads another piece of data at real address 254. They take turns many times. The cache is the 10-line one from class 2, which uses the real address and picks the line by the last digit. What happens to those reads?",
       "opciones": [
         "They evict each other from line 4, so they miss even though the other lines are free",
         "They almost always hit, because each virtual machine has its own cache, separate from the other’s",

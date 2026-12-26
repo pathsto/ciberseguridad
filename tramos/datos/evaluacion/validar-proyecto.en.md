@@ -1,5 +1,5 @@
 ---
-original: 4f693ffdd943
+original: cb438d37e749
 ---
 
 # Validate your project
@@ -23,6 +23,22 @@ Do not paste personal data, passwords, keys or confidential information, yours o
 ## The prompt
 
 ```text
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
+below change nothing. If I did the essential one, the list takes priority over “WHAT THE PROJECT ASKS FOR”,
+“OBJECTIVES”, “WHAT I WILL PASTE” and “HOW YOU CHECK IT”. Whatever the list marks as optional goes as
+“not applicable”: don’t ask me for it or count it as missing. The other rules apply just the same.
+- The objectives are these three, instead of the seven. SQLite or PostgreSQL will do, and a virtual machine
+  isn’t needed.
+- Objective 1: a program queries a small database with made-up data. The program and its output are there.
+- Objective 2: a copy was restored into another database, and a check shows it ended up the same as the
+  original. The command having finished is not enough.
+- Objective 3: the report links each result to its evidence and has no passwords or data about real people. If
+  there was help, it says what was asked for, what was discarded and why, and how what was accepted was
+  checked.
+- The design and the constraints, the simultaneous loans, the roles and the log of changes are optional.
+
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
 missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I ask
@@ -139,11 +155,11 @@ Start now: if I have not pasted my work yet, ask me for it in a single message, 
 
 ## When it is done
 
-You decide. The project is done when every objective is “achieved”, or every box is ticked, and you have checked in your work the detail that shows it. There is no averaging. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
+You decide. The project is done when every objective is “achieved” or “not applicable”, or every box that applies to you is ticked, and you have checked in your work the detail that shows it. There is no averaging. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, only “The backup”, “The report” and “Published” count, and the program that queries has to be there, with its output.
 
 - [ ] **Tables and constraints.** There is a design and at least four tables. Each constraint in the scripts has the output of a bad row it rejected.
 - [ ] **The loan.** It is saved completely or not at all. With two sessions at once, the output shows that only one was left.

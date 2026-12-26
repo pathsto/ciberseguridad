@@ -14,7 +14,7 @@
     },
     {
       "id": "rep-2",
-      "enunciado": "Caso ficticio. En una panadería, `mostrador` tiene la dirección `192.168.3.20` y su router es `192.168.3.1`. El servidor de pedidos, `192.168.8.5`, está en otra red, detrás de ese router. Una captura muestra que `mostrador` pregunta por ARP quién tiene `192.168.8.5`, y nadie contesta. ¿Qué revisás primero?",
+      "enunciado": "Caso ficticio. En una panadería, `mostrador` tiene la dirección `192.168.3.20` y su router es `192.168.3.1`. El servidor de pedidos, `192.168.8.5`, está en otra red, detrás de ese router. Una captura muestra que `mostrador` pregunta por ARP, el mensaje con el que un equipo averigua la dirección física de otro de su red, quién tiene `192.168.8.5`, y nadie contesta. ¿Qué revisás primero?",
       "tipo": "opcion",
       "opciones": [
         "El servidor: si no contesta la pregunta, está apagado o tiene otra dirección",

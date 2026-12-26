@@ -1,5 +1,5 @@
 {
-  "original": "8f2b3c8ce5be",
+  "original": "8b9128442067",
   "preguntas": {
     "final-1": {
       "enunciado": "Here’s a fictional case, with the model of pages of 10. In North, the virtual machine from class 3, two copies of a program are running: processes 3105 and 3106. Both their tables, built by North’s Linux, put their page 0, the instructions page, in guest frame 3. The hypervisor’s table for North puts guest frame 3 in real frame 21. What real address does virtual address 04 of process 3106 go to?",
@@ -25,7 +25,7 @@
       "explicacion": "You have to keep two times apart. `user` is the CPU the process used, and it doesn’t change: each copy does the same calculation. `real` is what passed on the clock, and it grows because four processes that only calculate share 2 CPUs: at each moment two are running and two are ready. If the copies had more work, `user` would grow, not only `real`. With two copies nobody has to take turns, and each should go back to about 10 s. And there’s one more level, the one from class 3: the hypervisor shares the real CPUs among virtual machines, so if the host is busy `real` can grow even more. An answer that only looks at `real` confuses waiting for the CPU with doing more work."
     },
     "final-4": {
-      "enunciado": "Optional, for anyone who did class 1 of this stage. Here’s a fictional case, on the Little Man Computer from class 1. The operating system interrupts a program right after it executed the instruction in mailbox 04, to give another one its turn. To resume it later without errors, what does it have to save about the interrupted program, besides its mailboxes?",
+      "enunciado": "Optional, for anyone who did class 1 of this stage. If you haven’t done it, choose any option and move on: it does not count as a mistake. Here’s a fictional case, on the Little Man Computer from class 1. The operating system interrupts a program right after it executed the instruction in mailbox 04, to give another one its turn. To resume it later without errors, what does it have to save about the interrupted program, besides its mailboxes?",
       "opciones": [
         "Nothing else: the registers can be recalculated when it resumes, by reading the mailboxes",
         "The number 04, to run the last instruction again when it resumes",

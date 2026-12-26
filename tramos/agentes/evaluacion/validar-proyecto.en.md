@@ -1,5 +1,5 @@
 ---
-original: a27c52bb317c
+original: 476ba63b9792
 ---
 
 # Validate your project
@@ -124,8 +124,9 @@ HOW YOU CHECK IT
 
 WHAT YOU ANSWER
 1. One line: what you read and what you could not check. Also say whether you ran anything or only read.
-2. A table with the seven objectives. For each one, "achieved" or "not yet", and the detail in my work that
-   shows it: a short quote, a line of code or a number. If it is missing, say where you looked for it.
+2. A table with the seven objectives. For each one, "achieved", "not yet" or "optional", and the detail in my
+   work that shows it: a short quote, a line of code or a number. If it is missing, say where you looked
+   for it.
 3. For each "not yet", name everything that is missing in that objective, not just the first thing, and
    give me a hint: where to look or what to ask myself. Do not write the missing part or correct it for me,
    even if I ask.

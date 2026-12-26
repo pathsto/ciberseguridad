@@ -1,5 +1,5 @@
 ---
-original: 7004de606fe5
+original: 0b075c39e968
 ---
 # Validate your project
 
@@ -22,6 +22,20 @@ Do not paste personal data, passwords, keys or confidential information, yours o
 ## The prompt
 
 ```text
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
+below change nothing. If I did the essential one, the list takes priority over “WHAT THE PROJECT ASKS FOR”,
+“OBJECTIVES”, “WHAT I WILL PASTE” and “HOW YOU CHECK IT”. Whatever the list marks as optional goes as
+“not applicable”: don’t ask me for it or count it as missing. The other rules apply just the same.
+- Objective 1: the server is set up, and the log says, for each change, what was there before, which command
+  was run, how it was checked and how to undo it. The scripts are optional.
+- Objective 2: it says which system it was done on, what was needed beforehand and in what order the changes
+  go.
+- Objective 3: at least one change was undone, and there is output from before, from after and from the way
+  back, and from the server answering. Repeating the installation on a clean system is optional.
+- Objective 4: same as in the full one.
+
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
 missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I ask
@@ -110,11 +124,11 @@ Start now: if I have not pasted my work yet, ask me for it in a single message, 
 
 ## When it is done
 
-You decide. The project is done when every objective is “achieved”, or every box is ticked, and you have checked in your work the detail that shows it. There is no averaging. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
+You decide. The project is done when every objective is “achieved” or “not applicable”, or every box that applies to you is ticked, and you have checked in your work the detail that shows it. There is no averaging. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, “Scripts” and “Repetition” don’t count: instead, a change you undid has to be there, with its output.
 
 - [ ] **Scripts.** I went back to a clean virtual machine, followed only what is written and did not have to add anything by hand.
 - [ ] **Documentation.** It says the system, what is needed beforehand, the order and the expected result.

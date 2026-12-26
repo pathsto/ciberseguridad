@@ -1,5 +1,5 @@
 {
-  "original": "57aaf0153bef",
+  "original": "e4309015e73e",
   "preguntas": {
     "rep-1": {
       "enunciado": "Here’s a fictional case, with a decimal model: pages of 10, the first digit of the virtual address is the page and the second is the place inside the page, which doesn’t change in the translation. Frame 0 starts at physical address 0, frame 1 at 10, and so on. A program’s page table puts its page 6 in frame 14. Which physical address does its virtual address 63 go to?",
@@ -20,7 +20,7 @@
       "explicacion": "It’s thrashing. What the programs use at the same time doesn’t fit in memory: the operating system evicts a page, soon it’s needed, there’s a page fault, the system brings it from the disk and evicts another, and it spends more time moving pages than running programs. The CPU doesn’t read data from the disk in the middle of an instruction: the whole page is copied to a frame. And the disk isn’t free “extra memory”: every page needed from there has to be waited for. In this class you’ll see how a virtual machine with too much memory can push the host into this."
     },
     "rep-3": {
-      "enunciado": "Optional, for anyone who did class 1 of this stage. Here’s a fictional case. In the Little Man Computer, mailboxes 00 to 03 hold INP, OUT, HLT and OUT. The number 7 comes in. How many times is 7 shown?",
+      "enunciado": "Optional, for anyone who did class 1 of this stage. If you haven’t done it, choose any option and move on: it does not count as a mistake. Here’s a fictional case. In the Little Man Computer, mailboxes 00 to 03 hold INP, OUT, HLT and OUT. The number 7 comes in. How many times is 7 shown?",
       "opciones": [
         "Once",
         "Twice",

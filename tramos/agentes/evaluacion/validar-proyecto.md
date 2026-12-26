@@ -119,8 +119,9 @@ CÓMO LO COMPROBÁS
 
 QUÉ ME CONTESTÁS
 1. Una línea: qué leíste y qué no pudiste comprobar. Decí también si ejecutaste algo o solo leíste.
-2. Una tabla con los siete objetivos. En cada uno, «logrado» o «todavía no», y el dato de mi trabajo que lo
-   muestra: una cita corta, una línea de código o un número. Si falta, decí en qué parte lo buscaste.
+2. Una tabla con los siete objetivos. En cada uno, «logrado», «todavía no» u «optativo», y el dato de mi trabajo
+   que lo muestra: una cita corta, una línea de código o un número. Si falta, decí en qué parte lo
+   buscaste.
 3. Por cada «todavía no», nombrá todo lo que falta en ese objetivo, no solo lo primero, y dame una pista:
    dónde mirar o qué preguntarme. No escribas la parte que falta ni me la corrijas, aunque te lo pida.
 4. Tus dudas: dónde podrías haberte equivocado.

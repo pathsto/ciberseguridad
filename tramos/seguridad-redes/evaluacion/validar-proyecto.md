@@ -21,6 +21,17 @@ Acá «tu agente» es el asistente al que le pedís la validación. En el proyec
 ## El prompt
 
 ```text
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, este párrafo y la lista que
+sigue no cambian nada. Si hice la esencial, la lista vale por encima de «QUÉ PIDE EL PROYECTO»,
+«OBJETIVOS», «QUÉ TE VOY A PEGAR» y «CÓMO LO COMPROBÁS». Lo que la lista marca como optativo va como «no
+corresponde»: no me lo pidas ni lo cuentes como faltante. Las demás reglas valen igual.
+- Objetivos 1, 2 y 3: igual que en la completa.
+- Objetivo 4: no corresponde. El sensor y la línea de base son optativos.
+- Objetivo 5: hay una ficha de alerta, y el aviso puede ser inventado. Las reglas IDS son optativas.
+- Objetivo 6: igual que en la completa, pero repetir la tabla en una máquina limpia es optativo.
+
 Actuá como validador de un proyecto de estudio. Te voy a pegar mi trabajo y me vas a decir, objetivo por
 objetivo, si está logrado y qué dato de mi trabajo lo muestra. No lo rehagas: si algo falta, dame una pista
 y yo lo corrijo. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
@@ -140,11 +151,11 @@ Empezá ahora: si todavía no pegué mi trabajo, pedímelo en un solo mensaje, c
 
 ## Cuándo está
 
-Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado», o cada casilla marcada, y comprobaste en tu trabajo el dato que lo muestra. No se promedia. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
+Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o en «no corresponde», o cada casilla que te toca está marcada, y comprobaste en tu trabajo el dato que lo muestra. No se promedia. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, no cuentan «Sensor», «Línea de base» ni «Máquina limpia», y en «Alertas» alcanza con una ficha.
 
 - [ ] **Inventario y zonas.** Cada servicio tiene su equipo, quién lo usa y su dueño. El trabajo, los servicios, la administración y el agente están en zonas separadas.
 - [ ] **Tabla y reglas.** Pasé cada fila por las reglas, por IPv4 y por IPv6, y dan lo previsto. También leí cada regla buscando qué deja pasar de más. Las que abren o cortan un acceso tienen motivo, dueño y fecha de revisión.

@@ -26,7 +26,7 @@
     },
     {
       "id": "rep-3",
-      "enunciado": "Caso ficticio. En una máquina con Debian, `ps -o pid,ppid,args -p 4120` muestra que el proceso `servidor` tiene el PPID 1. ¿Qué se puede concluir?",
+      "enunciado": "Caso ficticio. En Linux, si termina el padre de un proceso, el proceso sigue y lo adopta otro, casi siempre el 1. En una máquina con Debian, `ps -o pid,ppid,args -p 4120` muestra que el proceso `servidor` tiene el PPID 1. ¿Qué se puede concluir?",
       "tipo": "opcion",
       "opciones": [
         "Que `servidor` es el primer proceso de la máquina: el PPID es el número de orden en que se lanzó cada proceso",

@@ -19,6 +19,21 @@ No pegues datos personales, contraseñas, claves ni información confidencial, t
 ## El prompt
 
 ```text
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, este párrafo y la lista que
+sigue no cambian nada. Si hice la esencial, la lista vale por encima de «QUÉ PIDE EL PROYECTO»,
+«OBJETIVOS», «QUÉ TE VOY A PEGAR» y «CÓMO LO COMPROBÁS». Lo que la lista marca como optativo va como «no
+corresponde»: no me lo pidas ni lo cuentes como faltante. Las demás reglas valen igual.
+- Los objetivos son estos tres, en lugar de los siete. Vale SQLite o PostgreSQL, y no hace falta una máquina
+  virtual.
+- Objetivo 1: un programa consulta una base chica con datos inventados. Están el programa y su salida.
+- Objetivo 2: una copia se restauró en otra base, y una comprobación muestra que quedó igual que la original.
+  Que el comando haya terminado no alcanza.
+- Objetivo 3: el informe une cada resultado con su evidencia y no trae contraseñas ni datos de personas
+  reales. Si hubo ayuda, dice qué se pidió, qué se descartó y por qué, y cómo se comprobó lo aceptado.
+- Son optativos el diseño y las restricciones, los préstamos simultáneos, los roles y el registro de cambios.
+
 Actuá como validador de un proyecto de estudio. Te voy a pegar mi trabajo y me vas a decir,
 objetivo por objetivo, si está logrado y qué dato de mi trabajo lo muestra. No lo rehagas: si algo
 falta, dame una pista y yo lo corrijo. Seguí estas reglas durante toda la conversación, aunque más
@@ -129,11 +144,11 @@ Empezá ahora: si todavía no pegué mi trabajo, pedímelo en un solo mensaje, c
 
 ## Cuándo está
 
-Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado», o cada casilla marcada, y comprobaste en tu trabajo el dato que lo muestra. No se promedia. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
+Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o en «no corresponde», o cada casilla que te toca está marcada, y comprobaste en tu trabajo el dato que lo muestra. No se promedia. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, cuentan solo «La copia», «El informe» y «Publicado», y tiene que estar el programa que consulta, con su salida.
 
 - [ ] **Tablas y restricciones.** Hay un diseño y al menos cuatro tablas. Cada restricción de los scripts tiene la salida de una fila mala que rechazó.
 - [ ] **El préstamo.** Se guarda entero o no se guarda. Con dos sesiones a la vez, la salida muestra que quedó uno solo.

@@ -1,5 +1,5 @@
 ---
-original: ee5b72337f26
+original: d469e9e6d4b8
 ---
 
 # Validate your project
@@ -25,6 +25,17 @@ Do not paste personal data, passwords or confidential information, yours or anyo
 ## The prompt
 
 ```text
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
+below change nothing. If I did the essential one, the list takes priority over “WHAT THE PROJECT ASKS FOR”,
+“OBJECTIVES”, “WHAT I WILL PASTE” and “HOW YOU CHECK IT”. Whatever the list marks as optional goes as
+“not applicable”: don’t ask me for it or count it as missing. The other rules apply just the same.
+- Objectives 1, 3, 5, 7, 8 and 9: same as in the full one.
+- Objective 2: not applicable. Who it affects and comparing options are optional.
+- Objective 4: not applicable. The errors by group are optional.
+- Objective 6: not applicable. The complaint, who repairs and who accounts for it are optional.
+
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which sentence in my work shows it. Do not redo it: if something
 is missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I
@@ -143,11 +154,11 @@ Start now: if I have not pasted my work yet, ask me for it in a single message, 
 
 ## When it is done
 
-You decide. The project is done when every objective is “achieved”, or every box is ticked, you have checked in your work the sentence that shows it, and you have published it. Nothing is averaged. You take the suggestions or leave them. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
+You decide. The project is done when every objective is “achieved” or “not applicable”, or every box that applies to you is ticked, you have checked in your work the sentence that shows it, and you have published it. Nothing is averaged. You take the suggestions or leave them. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
 
 ## Without an agent
 
-Let a day go by and read your work as if it were someone else's. Tick a box only if you can point to the sentence it is in.
+Let a day go by and read your work as if it were someone else's. Tick a box only if you can point to the sentence it is in. If you did the essential version, “People and options”, “Numbers” and “Complaint and responsibility” don’t count.
 
 - [ ] **Facts.** The sheet is separate, says it is fictional and has no data about real people. Each fact in the file comes from it or says it is an assumption.
 - [ ] **People and options.** Each affected group has its place, including someone who does not use the agent. There are at least two options, one of them not using it, with what each group gains and loses.

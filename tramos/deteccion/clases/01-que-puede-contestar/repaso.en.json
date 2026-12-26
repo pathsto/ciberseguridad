@@ -1,5 +1,5 @@
 {
-  "original": "d0dcf70b5a1d",
+  "original": "ace978ae7bff",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A club has 12 members and a table of bookings. You want the list of all 12, with how many bookings each made, including those who made none. How do you build it?",
@@ -11,7 +11,7 @@
       "explicacion": "The `LEFT JOIN` keeps all 12 even if they have no match in bookings. The plain `JOIN` and the bookings table on its own lose those who made no booking, and the result doesn’t warn you that they’re missing. You saw it in class 4 of Data and databases. Today you’ll use it with hours and machines instead of members."
     },
     "rep-2": {
-      "enunciado": "Fictional case. A trigger records each change to the `precios` (prices) table: when, which role and the previous value. Someone asks who looked at the prices yesterday. What does that log answer?",
+      "enunciado": "Fictional case. A trigger, a rule the database runs on its own, records each change to the `precios` (prices) table: when, which role and the previous value. Someone asks who looked at the prices yesterday. What does that log answer?",
       "opciones": [
         "The roles that changed prices yesterday, who also looked at them",
         "That nobody looked at them, if there’s no line from yesterday",

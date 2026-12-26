@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "rep-1",
-      "enunciado": "Caso ficticio. Una veterinaria guarda en una tabla el SHA-256 de cada contraseña, sin salt. Alguien propone usar el mismo SHA-256 para guardar unos códigos de 32 bytes al azar que genera la aplicación. ¿En cuál de los dos usos alcanza?",
+      "enunciado": "Caso ficticio. Una veterinaria guarda en una tabla el SHA-256 de cada contraseña, sin salt, un texto al azar distinto para cada una. Alguien propone usar el mismo SHA-256 para guardar unos códigos de 32 bytes al azar que genera la aplicación. ¿En cuál de los dos usos alcanza?",
       "tipo": "opcion",
       "opciones": [
         "En los dos: del hash no se puede volver al texto original",

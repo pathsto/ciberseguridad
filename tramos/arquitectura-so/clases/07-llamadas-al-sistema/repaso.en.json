@@ -1,8 +1,8 @@
 {
-  "original": "695d9818adb3",
+  "original": "a48035c4135f",
   "preguntas": {
     "rep-1": {
-      "enunciado": "Optional, for anyone who did class 6 of this stage. Fictional case. On Linux, a script with PID 4120 launches `./indexador` in the background and ends right away. `indexador` has PID 4127 and works with two threads. What does `ps -o pid,ppid,nlwp -p 4127` show afterwards?",
+      "enunciado": "Optional, for anyone who did class 6 of this stage. If you haven’t done it, choose any option and move on: it does not count as a mistake. Fictional case. On Linux, a script with PID 4120 launches `./indexador` in the background and ends right away. `indexador` has PID 4127 and works with two threads. What does `ps -o pid,ppid,nlwp -p 4127` show afterwards?",
       "explicacion": "The same process goes on, with its two threads and another parent. No system ends the children when the parent ends. On Linux, an orphan is adopted by `init`, PID 1, or by the nearest *subreaper*, so the `PPID` changes. Whoever picks `4120` is applying the Windows rule, where `ParentProcessId` keeps the creator’s number even if it no longer exists: on Linux, `PPID` says who the parent is now. And the threads belong to `indexador`, not to the script: another process ended, so `NLWP` stays at 2. In this class you’ll see how the shell creates a process from the inside, with the `clone` and `execve` system calls.",
       "opciones": [
         "Nothing: when the script ends, the kernel also ends the processes it created",
@@ -11,7 +11,7 @@
       ]
     },
     "rep-2": {
-      "enunciado": "Optional, for anyone who did class 5 of this stage. Fictional case, with the `x86.py` simulator from class 5 and `looping-race-nolock.s`. Two threads, each with `bx=2` (it adds twice), and a thread switch every 4 instructions (`-i 4`). Address 2000 starts at 0. What does it end at?",
+      "enunciado": "Optional, for anyone who did class 5 of this stage. If you haven’t done it, choose any option and move on: it does not count as a mistake. Fictional case, with the `x86.py` simulator from class 5 and `looping-race-nolock.s`. Two threads, each with `bx=2` (it adds twice), and a thread switch every 4 instructions (`-i 4`). Address 2000 starts at 0. What does it end at?",
       "explicacion": "It ends at 3 and it should be 4. In the first loop nothing is lost: thread 0 loads, adds and stores 1 before the switch, and thread 1 loads that 1 and stores 2. But the loop has six instructions, not three, so the cuts keep shifting: in the second loop, thread 0 loads 2 and adds, the switch comes, thread 1 loads the same 2 and adds, and then each one stores its 3. One addition is lost. That “load, add and store” fits in four instructions isn’t enough: what matters is where each cut falls. You can check it with `python3 x86.py -p looping-race-nolock.s -t 2 -a bx=2 -M 2000 -i 4 -c`.",
       "opciones": [
         "At 3: in the second loop both threads load 2 before either one stores, and both store 3",
