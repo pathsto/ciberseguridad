@@ -1,0 +1,27 @@
+{% extends "marco.html" %}
+{% block titulo %}Pedir un arreglo{% endblock %}
+{% block contenido %}
+      <form method="post" action="{{ url_for('cargar_arreglo') }}">
+        {% for error in errores.values() %}
+        <p role="alert">{{ error }}</p>
+        {% endfor %}
+        <p>
+          <label for="titulo">Título</label>
+          <input id="titulo" name="titulo" value="{{ datos.titulo }}" maxlength="80" required>
+        </p>
+        <p>
+          <label for="detalle">Detalle</label>
+          <textarea id="detalle" name="detalle">{{ datos.detalle }}</textarea>
+        </p>
+        <p>
+          <label for="sector">Sector</label>
+          <select id="sector" name="sector">
+            {% for sector in sectores %}
+            <option{% if sector == datos.sector %} selected{% endif %}>{{ sector }}</option>
+            {% endfor %}
+          </select>
+        </p>
+        <button>Pedir</button>
+      </form>
+      <p><a href="{{ url_for('ver_lista') }}">Volver a la lista</a></p>
+{% endblock %}

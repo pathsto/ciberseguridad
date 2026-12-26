@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un programa anota los turnos de una cancha y guarda los datos en un archivo. Al instalarlo en otra computadora, alguien se olvida de indicarle cuál. ¿Qué conviene que haga el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Crear un archivo nuevo en su carpeta, para poder arrancar igual",
+        "No arrancar, y decir qué dato falta",
+        "Arrancar, y mostrar un error a quien quiera anotar un turno"
+      ],
+      "correcta": 1,
+      "explicacion": "No arrancar. El error le llega a quien está instalando, que puede corregirlo en el momento. Con la tercera opción le llega a quien quería un turno, que no puede hacer nada. La primera parece la más cómoda y es la más cara: todo anda, los turnos se guardan en un lugar que nadie eligió, y puede pasar una semana hasta que alguien los busque en el otro. Qué había que mirar: quién se entera, y cuándo."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. La aplicación de un coro tiene una sola prueba para su cookie: pide `Secure` en la configuración, entra y comprueba que `Set-Cookie` lo lleve. ¿Qué error dejaría pasar esa prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la cookie lleve `Secure` siempre, diga lo que diga la configuración",
+        "Que la cookie no lleve `Secure` nunca",
+        "Ninguno: comprueba la cabecera, que es el efecto"
+      ],
+      "correcta": 0,
+      "explicacion": "Que lo lleve siempre. La prueba pide `Secure` y lo encuentra, y no puede saber si salió de la configuración o de un valor fijo. Si no lo llevara nunca, fallaría. Mirar la cabecera está bien, y es mejor que mirar el diccionario, pero falta la otra mitad: apagarlo y ver que desaparece. Para saber si algo obedece a un valor hay que probar los dos."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. La configuración de una biblioteca dice `BIBLIO_DATABASE=libros.db`. El lunes, el programa se arranca desde `/srv/biblio` y se cargan 40 libros. El martes se arranca desde `/home/ana`, y la lista aparece vacía. Al arrancar, el programa crea las tablas si faltan. ¿Dónde están los 40?",
+      "tipo": "opcion",
+      "opciones": [
+        "En ningún lado: se borraron al crear las tablas",
+        "En los dos archivos, porque la configuración es la misma",
+        "En `/srv/biblio/libros.db`, sin cambios"
+      ],
+      "correcta": 2,
+      "explicacion": "En el archivo del lunes. `libros.db` no dice en qué carpeta: se busca en la que se arrancó el programa. El martes se creó otro en `/home/ana`, con tablas vacías. Nadie borró nada, aunque lo parezca. La configuración es la misma y nombra dos archivos distintos: por eso conviene exigir la ruta completa."
+    }
+  ]
+}

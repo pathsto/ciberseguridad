@@ -1,0 +1,32 @@
+{
+  "original": "b3cbd93e319c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "It is the copy shop from the reading. It checks the link, connects properly and rejects redirects. Then the program that builds the PDF downloads the images the page names. Is there any destination left that someone else chooses?",
+      "opciones": [
+        "No: the page has already passed the check, and the images are part of it",
+        "Yes: each image is another address, written by whoever made the page",
+        "Only if the images are very large or take a long time to download"
+      ],
+      "explicacion": "There is one for each image. The page is public, and inside it can say that an image is at `https://192.168.0.9/`. The second program goes and gets it from the same server, without any check. You fix it by not letting it out to the network, or by having it download everything with the checked function. The question is the same every time something connects: who wrote that destination?"
+    },
+    "c3-2": {
+      "enunciado": "A fictional case. A program resolves the name, checks the addresses, waits for someone else to approve the link and only then opens it with an ordinary client. What should be changed?",
+      "opciones": [
+        "When opening it, resolve and check again, and connect to the address from that query",
+        "Make the approval faster, so that the answer does not have time to change",
+        "Keep the first answer and reject the link if the second one is different"
+      ],
+      "explicacion": "Resolve, check and connect at the same moment, with a single answer. A quicker approval shortens the time and does not remove it. Comparing two answers rejects sites that change address for ordinary reasons, and the client then makes one more query, which nobody compared. What gets approved is the link; what gets checked is the address that is going to be used."
+    },
+    "c3-3": {
+      "enunciado": "A fictional case. A team puts a filter on the router: the web server cannot reach the internal network. The function that opens links checks nothing. What is left?",
+      "opciones": [
+        "Nothing: if the router stops it, the function can do no harm",
+        "The same flaw and the same reach as before the filter was added",
+        "Whatever is on the machine itself, because that request does not go through the router"
+      ],
+      "explicacion": "The machine itself is left. A request to `127.0.0.1` does not leave, so the router does not see it. The filter helps, and a lot: the internal computers are no longer within reach even if the function fails. The second option goes wrong on that side. The cause is still in the function, and that is where it gets fixed."
+    }
+  }
+}

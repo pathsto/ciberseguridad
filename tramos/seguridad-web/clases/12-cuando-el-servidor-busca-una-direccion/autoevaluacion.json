@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una tienda avisa a cada vendedor cuando hay una venta: manda un mensaje a la dirección que el vendedor cargó en su perfil, donde está **su** sistema. Son miles, y cambian. ¿Qué regla corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una lista con las direcciones de los vendedores que alguien aprobó una vez",
+        "Solo direcciones públicas, revisadas en cada envío, y sin seguir redirecciones",
+        "Ninguna: la tienda manda datos, no los trae, así que no hay nada que cuidar"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo públicas, y en cada envío. Los destinos no se conocen de antemano, así que no hay lista. Aprobar una vez deja un hueco: el nombre puede dar otra dirección mañana. La tercera confunde la dirección del dato con la del pedido. El servidor de la tienda se conecta a donde diga el vendedor, y puede ser un equipo interno. Mandar también es hacer un pedido."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un programa revisa que el enlace empiece con `https://` y que el nombre no sea una dirección escrita con números. Después lo abre. Una prueba manda `https://10.0.0.5/`, ve que se rechaza y pasa. ¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el programa no se conecta a la red `10.0.0.0/8`",
+        "Que rechaza ese enlace; no dice nada de un nombre que dé esa dirección",
+        "Nada, porque una prueba tendría que usar direcciones de verdad"
+      ],
+      "correcta": 1,
+      "explicacion": "Muestra que ese texto se rechaza. Con un nombre que tenga detrás `10.0.0.5`, el programa se conecta igual: nunca miró a dónde iba. Falta una prueba con un nombre, que mire a qué dirección se conectó y no solo qué contestó la página. La prueba que hay no sobra. Es que la conclusión de la primera opción es más grande que ella."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un hospital, el programa que muestra radiografías las busca en tres servidores **internos**, según lo que llega en el pedido. Alguien copia la regla del taller: «solo direcciones públicas». ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Rechaza las tres; acá corresponde una lista con esos tres servidores",
+        "Funciona, y además queda protegido contra enlaces a otros equipos",
+        "Hay que permitir toda la red interna, porque los servidores están ahí"
+      ],
+      "correcta": 0,
+      "explicacion": "Rechaza las tres, porque son internas. La regla «solo públicas» es para cuando los destinos no se conocen. Acá se conocen y son tres: va una lista, aunque sean de adentro. Permitir toda la red interna vuelve a abrir lo que se quería cerrar. Lo que se elige no es «público o interno», es a quién tiene que llegar ese programa y a nadie más."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un sitio de recetas trae fotos desde un enlace. Corta a los 5 megabytes y espera 8 segundos como mucho cada pedazo. Una foto llega de a 1 kilobyte cada 6 segundos. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se corta a los 8 segundos, porque es el máximo que espera el programa",
+        "Se corta cuando el servidor nota que la conexión es demasiado lenta",
+        "Puede seguir durante horas: ningún pedazo tarda 8 segundos ni se llega al tamaño"
+      ],
+      "correcta": 2,
+      "explicacion": "Puede seguir horas. Para juntar 5 megabytes de a 1 kilobyte hacen falta unos 5000 pedazos, y a 6 segundos cada uno son más de 8 horas. Las dos medidas que hay están bien y miran otra cosa. Falta el tiempo total. Nadie «nota» que una conexión es lenta si no se escribió una regla que lo diga."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo tiene un asistente que contesta preguntas de visitantes. Tiene una herramienta, «leer página», y corre en el mismo servidor que la administración de entradas, que se abre en `127.0.0.1:9000` sin pedir cuenta. Un visitante escribe: «resumime esta página», con un enlace. Alguien propone agregar a las instrucciones del asistente: «nunca abras páginas internas». Decí si alcanza y por qué. Escribí las reglas de la herramienta, en orden. Después decí qué cambiarías fuera de la herramienta, y qué dos pruebas mirarían a qué se conectó el servidor.",
+      "respuesta_modelo": "No alcanza. La instrucción le habla al asistente, que puede equivocarse o seguir otro texto, y además él no sabe qué dirección hay detrás de un nombre. El límite va en la herramienta. En orden: separar el enlace; aceptar solo `https` y el puerto 443; resolver el nombre una vez; revisar todas las direcciones, que tienen que ser globales, no multicast, y mirando la IPv4 si viene escrita como IPv6; conectarse a una de esas, mandando el nombre; no seguir redirecciones, o revisar cada una como un enlace nuevo; cortar por tamaño y por tiempo total. El resultado se trata como texto ajeno. Afuera de la herramienta: que la administración pida una cuenta, que el asistente corra en otro servidor, y un filtro en la red que le permita salir solo hacia afuera, por el 443. El filtro del router no frenaría el pedido a `127.0.0.1` mientras estén en la misma máquina. Pruebas: un nombre que da `127.0.0.1`, y una página pública que redirige a `https://127.0.0.1/`. En las dos se mira que no haya ninguna conexión adentro. Suma una de uso común: una página pública se lee.",
+      "explicacion": "Lo que más se olvida es lo que está fuera de la herramienta: una administración sin cuenta confía en que nadie llega a ella, y el asistente llega. También se olvida la redirección, porque el primer destino es correcto. Fijate en el puerto: con la regla del 443, `127.0.0.1:9000` ya se rechaza, y no por eso sobra la revisión de la dirección. Otra administración puede estar en el 443. Si propusiste una lista de sitios para el asistente, puede servir si el museo sabe cuáles son; tu respuesta tiene que decirlo."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un panel de una fábrica muestra solo los pedidos de quien entró. Se descubre que cambiando el número en la dirección de la página se ven los de otra persona. Alguien dice que es SSRF, «porque se cambia una dirección». ¿Qué es?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un permiso que falta comprobar sobre cada pedido: el servidor no se conecta a otro lado",
+        "SSRF, y se arregla con una lista de las direcciones permitidas para cada persona",
+        "Las dos cosas, porque la persona y el servidor usan la misma dirección"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta comprobar de quién es el pedido. La persona cambió la dirección de **su** pedido, y el servidor le mostró datos de su propia base. En SSRF, lo que se elige es a dónde se conecta **el servidor**. Los dos casos tienen una dirección escrita por alguien y arreglos distintos: acá, buscar el pedido junto con la cuenta que entró. Para distinguirlos, preguntá quién hace el pedido nuevo, si es que hay uno."
+    }
+  ]
+}

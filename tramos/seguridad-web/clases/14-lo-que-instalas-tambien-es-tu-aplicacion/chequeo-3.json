@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un aviso crítico afecta a un paquete desde la versión 4.2.0 hasta la 4.9.1. Un programa tiene instalada la 4.11.0, y usa la función del aviso con datos que escribe el público. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Atenderlo primero: es crítico, y el programa usa esa función",
+        "Anotar que la 4.11.0 está fuera del rango, y seguir con otro",
+        "Volver a la 4.2.0, que es la más cercana al número instalado"
+      ],
+      "correcta": 1,
+      "explicacion": "Anotarlo y seguir. Por partes, 11 es mayor que 9, así que 4.11.0 viene después de 4.9.1 y no está en el rango. Las otras dos preguntas, si se llega a la función y con qué datos, importan cuando la versión está afectada. La gravedad empuja a empezar por ese aviso, y por eso conviene preguntar primero por la versión. Volver a la 4.2.0 metería la falla en el programa."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un aviso afecta a la función `girar` de un paquete, en la versión instalada. El programa no la llama en ningún lado, y tampoco los otros paquetes. Hay una versión corregida. ¿Qué decisión se sostiene mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Descartar el aviso, porque una función que nadie llama no puede hacer daño nunca",
+        "Dejar todo lo demás y actualizar en el momento, porque la versión está afectada",
+        "Anotar qué se miró, actualizar con los próximos cambios y revisarlo si alguien la usa"
+      ],
+      "correcta": 2,
+      "explicacion": "Anotar y planificar. No llegar a la función baja la urgencia hoy, y no la baja para siempre: el código cambia. Descartarlo pierde el motivo, y nadie va a volver a mirar. Actualizar en el momento no está mal si no hay nada más urgente. Pero dejar todo lo demás gasta en este aviso el tiempo de otro al que sí se llega."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un asistente sugiere un paquete para calcular el promedio de una lista de números. Existe, tiene cinco años, lo mantienen varias personas y es el que se buscaba. ¿Qué pregunta falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si hace falta: Python ya trae cómo calcularlo",
+        "Si existe, porque un asistente puede inventar nombres",
+        "Si tiene muchas descargas, porque eso prueba que es seguro"
+      ],
+      "correcta": 0,
+      "explicacion": "Si hace falta. Python lo calcula con `sum` y `len`, o con el módulo `statistics`. Cada paquete que se suma es código que corre con tus permisos y que alguien tiene que mantener al día. Que exista ya está en el caso. Las descargas dicen que mucha gente lo usa; no prueban que sea seguro."
+    }
+  ]
+}

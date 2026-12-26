@@ -110,30 +110,35 @@
       "numero": 11,
       "titulo": "Archivos que suben otras personas",
       "nivel": "profundizar",
+      "carpeta": "11-archivos-que-suben-otras-personas",
       "practica": "Qué se aprende: recibir, guardar y devolver un archivo ajeno sin confiar en su nombre ni en lo que dice ser. Leer «File Upload Protection» en la guía de archivos subidos de OWASP y «Validate the Resolved Path» en la de rutas de archivos, en inglés. Un script genera archivos inofensivos: un texto llamado .png, un nombre con «../», una página HTML que dice ser foto, dos archivos con el mismo nombre y uno demasiado grande. Predecir dónde termina cada uno y con qué tipo vuelve. Arreglar por partes: permiso para subir, tamaño máximo y cupo por cuenta, tipos permitidos mirando extensión y primeros bytes, nombre elegido por el servidor y carpeta fuera de los archivos públicos. Al devolverlo, comprobar de quién es la reparación y mandar el tipo decidido por el servidor, nosniff y descarga cuando no es una imagen permitida. Explicar qué queda sin resolver: los primeros bytes no prueban que el resto del archivo sea sano. Resultado: una tabla de archivos con lo previsto, lo observado y la regla que decidió, y una foto legítima que sigue funcionando. Se apoya en las clases 3 y 6; si se hace sola, las recuerda en dos frases."
     },
     {
       "numero": 12,
       "titulo": "Cuando el servidor busca una dirección ajena: server-side request forgery (SSRF)",
       "nivel": "profundizar",
+      "carpeta": "12-cuando-el-servidor-busca-una-direccion",
       "practica": "Qué se aprende: decidir a qué direcciones puede conectarse el servidor cuando la dirección la escribe otra persona. Leer «Case 1» y «Case 2» en la guía de SSRF de OWASP, en inglés, e is_global en la documentación de ipaddress de Python. La función trae la ficha de un repuesto desde un enlace. No se usa internet: la clase incluye una resolución de nombres y una conexión simuladas que anotan a qué dirección se habría conectado. Predecir el resultado de una lista de enlaces: uno permitido, el propio equipo, una red privada, IPv6, una IPv4 escrita como IPv6, multicast, un nombre que apunta adentro, un nombre que cambia entre la comprobación y la conexión, una redirección hacia adentro y otro esquema. Arreglar primero con una lista de destinos permitidos. Para el caso en que no se puede tener esa lista: revisar todas las direcciones del nombre, conectarse a la que se revisó, no seguir redirecciones y limitar tamaño y tiempo. Aplicar la misma función a la herramienta «abrir página» del agente. Resultado: la tabla de enlaces con la dirección usada y la regla que decidió. No necesita otra clase del tramo; explica qué límite agrega la red."
     },
     {
       "numero": 13,
       "titulo": "Secretos que no viajan con el código",
       "nivel": "esencial",
+      "carpeta": "13-secretos-que-no-viajan",
       "practica": "Qué se aprende: encontrar una clave que se escapó, saber hasta dónde llegó y hacer que deje de servir. Leer §8.1 y §9.2 de la guía de manejo de secretos de OWASP, en inglés, y la guía de GitHub sobre quitar datos confidenciales de un repositorio. Un script crea en tu equipo un repositorio con cuatro claves inventadas: en el código, en un archivo borrado en un commit anterior, en el JavaScript que recibe el navegador y en un registro. Buscarlas con git grep y con git log -S, que necesita un texto conocido, como el prefijo que comparten. El registro no está en Git: buscarlo con git grep --untracked --no-exclude-standard. Anotar en cada caso quién pudo verlas. Escribir un detector chico y contar qué encuentra de más y qué se le escapa. Ordenar la respuesta: primero revocar la clave en el servicio simulado y comprobar que ya no sirve; después limpiar. Explicar por qué borrar el archivo o reescribir el historial no alcanza si alguien ya lo copió. Hacer que la aplicación no arranque si falta la clave o si sigue la del ejemplo. Una prueba recorre las respuestas y comprueba que ninguna trae un secreto. Resultado: una tabla con clave, dónde estaba, quién pudo verla, revocación y prueba. No necesita otra clase del tramo."
     },
     {
       "numero": 14,
       "titulo": "Lo que instalás también es tu aplicación: dependencias",
       "nivel": "esencial",
+      "carpeta": "14-lo-que-instalas-tambien-es-tu-aplicacion",
       "practica": "Qué se aprende: ver qué deja pasar una versión fijada sin hash, cerrarlo y decidir qué aviso de seguridad atender primero. Leer «Hash-checking Mode» en la documentación de pip y «Prioritizing which issues to handle first» en la guía de dependencias vulnerables de OWASP, en inglés. La práctica trae una carpeta con paquetes chicos inventados y pip la usa sin conexión, con --no-index y --find-links. La aplicación de esta práctica es un programa chico que usa solo esos paquetes, no Flask; se entregan como wheel, para que pip no tenga que construirlos. La práctica trae el inventario hecho y las versiones fijadas, pero sin hashes: esa es la falla. Cómo se arma ese archivo es de Desarrollo de software y web 13. Instalar en un entorno virtual un paquete cambiado que conserva nombre y versión, ver que pip lo acepta y ver que lo rechaza con --require-hashes. Leer tres avisos ficticios y decidir: uno afecta una función que la aplicación usa, otro una que no llama y otro una versión distinta. Actualizar el que corresponde y correr las pruebas de la aplicación. Escribir qué se mira antes de aceptar un paquete que sugirió un asistente: que exista, que sea el que se buscaba, quién lo mantiene y si hace falta. pip-audit es optativo y necesita conexión. Resultado: la instalación del paquete cambiado antes y después del arreglo, el archivo con hashes y una decisión justificada por aviso. No necesita otra clase del tramo."
     },
     {
       "numero": 15,
       "titulo": "Fallar sin abrir la puerta ni contar de más: errores y registros",
       "nivel": "profundizar",
+      "carpeta": "15-fallar-sin-abrir-la-puerta",
       "practica": "Qué se aprende: que un error no dé permiso ni muestre datos internos, y que el registro alcance para saber qué pasó. Leer «How to prevent» en A10 de OWASP Top 10:2025, y «Which events to log» y «Data to exclude» en la guía de registros de OWASP, en inglés. Provocar tres fallas: la comprobación de permiso lanza una excepción y deja pasar, una operación queda por la mitad y una página de error muestra la consulta y la ruta de un archivo. Arreglar: ante la duda se niega, se deshace la operación entera y la persona ve un mensaje general con una referencia. Escribir los eventos como una línea JSON con hora UTC, quién actuó, a nombre de quién, acción, objeto, resultado y referencia, sin contraseñas, cookies ni tokens. Probar un nombre de usuario con un salto de línea y comprobar que no inventa un evento. Con un registro nuevo, contestar tres preguntas y marcar cuál no se puede contestar y qué campo falta. Resultado: las pruebas de las tres fallas y las respuestas con el campo que las sostiene. No necesita otra clase del tramo; recuerda qué es una transacción."
     },
     {

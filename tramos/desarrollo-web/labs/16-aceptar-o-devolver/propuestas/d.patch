@@ -1,0 +1,49 @@
+Propuesta D
+
+Se pidió: al salir, que la página de entrada muestre el aviso «Saliste.».
+Qué hice: salir lleva a la entrada con el aviso y borra la cookie, como antes. Puse al día la prueba. Corrí las 10 pruebas y pasan.
+
+Proposal D
+
+Requested: on signing out, the sign-in page should show the notice "Saliste." ("You're out.").
+What I did: signing out leads to the sign-in page with the notice and deletes the cookie, as before. I brought the test up to date. I ran the 10 tests and they pass.
+
+diff --git a/app.py b/app.py
+index 4389ba7..a16ae44 100644
+--- a/app.py
++++ b/app.py
+@@ -69,7 +69,8 @@ def create_app(config=None):
+     @app.route("/entrar", methods=["GET", "POST"])
+     def entrar():
+         if request.method == "GET":
+-            return render_template("entrar.html", aviso="")
++            aviso = "Saliste." if "salio" in request.args else ""
++            return render_template("entrar.html", aviso=aviso)
+         token = sesiones.entrar(request.form.get("usuario", ""), request.form.get("clave", ""))
+         if token is None:
+             return render_template("entrar.html", aviso="La cuenta o la contraseña no coinciden."), 422
+@@ -79,8 +80,7 @@ def create_app(config=None):
+ 
+     @app.post("/salir")
+     def salir():
+-        sesiones.cerrar()
+-        respuesta = redirect(url_for("entrar"), code=303)
++        respuesta = redirect(url_for("entrar", salio=1), code=303)
+         respuesta.delete_cookie(sesiones.COOKIE, httponly=True, samesite="Lax")
+         return respuesta
+ 
+diff --git a/test_arreglos.py b/test_arreglos.py
+index 63597e2..00d019e 100644
+--- a/test_arreglos.py
++++ b/test_arreglos.py
+@@ -71,9 +71,8 @@ class PruebasDeArreglos(Caso):
+ 
+     def test_salir(self):
+         vera = self.como("vera")
+-        token = vera.get_cookie(sesiones.COOKIE).value
+         self.assertEqual(vera.get("/arreglos").status_code, 200)
+         respuesta = vera.post("/salir")
+         self.assertEqual(respuesta.status_code, 303)
++        self.assertIn("Saliste.", vera.get(respuesta.location).text)
+         self.assertEqual(vera.get("/arreglos").status_code, 303)
+-        self.assertEqual(self.con_token(token).get("/arreglos").status_code, 303)

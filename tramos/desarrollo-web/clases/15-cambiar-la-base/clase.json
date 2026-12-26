@@ -1,0 +1,171 @@
+{
+  "id": "desarrollo-web/15",
+  "titulo": "Cambiar la base sin perder lo que ya hay",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Crear una tabla con restricciones, consultarla y cambiarla en SQL, y pasar valores con `?` desde Python, como en las clases 2, 6, 8 y 12 de Datos y bases de datos.",
+    "Saber qué hacen `BEGIN`, `COMMIT` y `ROLLBACK`, como en la clase 9 de Datos y bases de datos. La clase lo recuerda en una frase.",
+    "Saber que una copia es una foto de un momento y que se prueba restaurándola, como en la clase 14 de Datos y bases de datos.",
+    "Reconocer una ruta de Flask que lee de una base y muestra una página, como en la clase 6 de este tramo."
+  ],
+  "entender": [
+    "Por qué la columna nueva y el número de versión tienen que cambiar juntos, y quién abre esa transacción.",
+    "Por qué volver al código anterior y volver a la copia no cuestan lo mismo."
+  ],
+  "construir": {
+    "que": "Una migración numerada que agrega una columna a una tabla con cientos de filas: hace una copia, cambia todo o nada, se puede cortar y volver a correr. Y el plan de vuelta, con lo que se pierde en cada camino.",
+    "comprobar": "Escribí lo que esperás en cada cuenta antes de probarla. Cortá la migración a la mitad: no tienen que quedar ni la columna ni el número. Reintentala y corréla una vez más: la última no tiene que dejar ni otra copia. `python3 ../laboratorio.py revisar` repite todo con otras bases. Para probar que la entendiste, sacá el `BEGIN` y volvé a cortar: si no sabías de antes qué iba a quedar, falta algo."
+  },
+  "objetivos": [
+    "Agregar una columna a una tabla con filas y predecir qué valor queda en las que ya estaban.",
+    "Escribir una migración numerada que copia primero y cambia la columna y la versión en una sola transacción.",
+    "Comprobar que un corte no deja nada a medias y que repetirla no hace nada.",
+    "Probar el código viejo y el nuevo con las dos bases, y decidir el orden de los pasos.",
+    "Escribir un plan de vuelta que diga, con números, qué se pierde al volver a la copia."
+  ],
+  "requiere": [
+    "desarrollo-web/06",
+    "datos/09",
+    "datos/14"
+  ],
+  "minutos": 287,
+  "bibliografia": [
+    {
+      "ref": "sqlite-alter",
+      "grupo": "base",
+      "para_que": "En inglés: no hay edición en español. «ALTER TABLE ADD COLUMN» y «Making Other Kinds Of Table Schema Changes» son la lectura de la práctica."
+    },
+    {
+      "ref": "sqlite-pragma",
+      "grupo": "base",
+      "para_que": "En inglés. `user_version`: el número que SQLite guarda y no usa."
+    },
+    {
+      "ref": "sqlite-vacuum",
+      "grupo": "base",
+      "para_que": "En inglés. «VACUUM with an INTO clause»: una copia de un momento, en un archivo nuevo."
+    },
+    {
+      "ref": "sqlite-insert",
+      "grupo": "base",
+      "para_que": "En inglés. Qué recibe una columna que la carga no nombra."
+    },
+    {
+      "ref": "python-sqlite-es",
+      "grupo": "base",
+      "para_que": "En español, con partes sin traducir. «Control transaccional»: cuándo abre Python una transacción y qué hace `executescript`."
+    },
+    {
+      "ref": "python-sqlite-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. El cliente que le pide una página a la aplicación sin levantar un servidor."
+    },
+    {
+      "ref": "python-venv-es",
+      "grupo": "base",
+      "para_que": "En español, con algunos párrafos sin traducir. §12.2: crear y activar un entorno virtual en cada sistema."
+    },
+    {
+      "ref": "python-venv-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Los esmaltes del taller (8 min)",
+      "texto": "Caso ficticio. Un taller de cerámica anota sus piezas en una página, que las guarda en una base de datos. Ya hay 400. Quieren anotar también el esmalte de cada una. El lunes, alguien copia la base, le agrega la columna «esmalte» y pone en marcha una página nueva que lo muestra. El jueves, con 25 piezas más cargadas, descubren que la página nueva muestra los esmaltes en el renglón equivocado. En la base están bien. Alguien dice: «Por suerte hay copia: volvamos a la del lunes». ¿Qué tendría que decir la base sobre el esmalte de las 400 piezas que ya estaban? ¿Qué pasa si vuelven a la copia? ¿Qué harías vos, y en qué orden? Y si el lunes la computadora se hubiera apagado en medio del cambio, ¿qué te gustaría encontrar al prenderla? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una columna más en una tabla con filas (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué dicen las filas viejas? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Todo o nada, con su número y su copia (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Si se corta (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Dos códigos, dos bases y una vuelta (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿A qué se vuelve? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/15-cambiar-la-base",
+      "verifica": "labs/15-cambiar-la-base/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "La prioridad de cada arreglo (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate quién lo hace o lo garantiza: la base, la transacción, tu programa o la página. Después buscá en la práctica un paso que la ponga a prueba.",
+      "titulo": "Las notas de la migración (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

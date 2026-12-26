@@ -1,0 +1,121 @@
+---
+original: 1ffe57405100
+---
+
+# Checklist for Ethics, society and work
+
+This is the stage's rubric, written as boxes you can observe. Use it after answering a [case](casos.md) or the [examiner](examinador.md):
+
+- **With a case:** from what you wrote or recorded.
+- **With the examiner:** from your own sentences, copied from the chat. You tick the boxes yourself.
+
+**How to tick.**
+
+1. Before comparing, write down your confidence from 1 (very little) to 5 (a lot) in each criterion.
+2. Tick a box only if you can copy, next to it and on your own sheet, **the sentence or calculation of yours that shows it**. A box without a sentence does not count. Neither does something said in general, without using the case.
+3. **Your decision being a different one does not untick anything.** “To compare” gives examples, not the expected answer. What matters is whether your part is there and whether it can be examined.
+4. If the sentence states a fact or a calculation that the fact sheet contradicts, it does not tick the box, however well written it is. Neither does an assumption written as if it were a fact. Correcting it helps you learn; to tick it, show it again in another case.
+5. After ticking, compare with your confidence: where did you think you knew more than you showed?
+
+Style, length and fluency add nothing.
+
+**Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” one is ticked too, done without anyone asking. If any “Achieved” box is missing, it stays at **not yet**.
+
+**All six criteria are essential.** All six have to be achieved or outstanding in a new case **and** in its variant, on another day. The full rule, with the true or false test, is in the [assessment rule](README.md). There is no grade or average: a criterion at “not yet” is not offset by another at outstanding.
+
+## 1. See who is affected · essential
+
+Achieved:
+
+- [ ] I named at least four people or groups, and one is neither someone who speaks in the case nor a group in its numbers.
+- [ ] For each one I said something concrete that changes for them, with the fact from the case that shows it.
+- [ ] For at least two I said whether they could have a say, or that the case does not say.
+- [ ] I marked an assumption of mine and something the case does not say.
+
+Outstanding:
+
+- [ ] I said how I would find out something the case does not say, and what it would change in my answer.
+
+## 2. Compare options · essential
+
+Achieved:
+
+- [ ] I compared not using the agent with another option, and said what each group gains and loses with each one.
+- [ ] I did the calculations by group, and said which total each one is out of.
+- [ ] I pointed out what a sentence in the case that rests on a number leaves out.
+- [ ] I said how serious the harm is for the group that comes out worst, and whether it can be undone.
+
+Outstanding:
+
+- [ ] I added an option nobody in the case names, and said who pays for it.
+
+## 3. Decide and support the decision · essential
+
+Achieved:
+
+- [ ] I wrote the decision in one sentence that can be carried out, and said who it harms.
+- [ ] Each reason has a fact from the case, and one says why what I chose weighs more here.
+- [ ] I wrote the best reason against as someone who defends it would sign it, and I answered it.
+- [ ] I covered the conclusion and read my reasons: someone who decided the opposite could not use all of them.
+
+Outstanding:
+
+- [ ] I said which part of the disagreement is settled by finding something out, and which part would stay the same.
+
+## 4. Set limits that work · essential
+
+Achieved:
+
+- [ ] I said what the agent can do alone, what waits for a person and what it is not given.
+- [ ] I said who can give each permission, and which one is missing or what the case does not say about it.
+- [ ] I named a piece of data that is not needed, and what can no longer be done without it.
+- [ ] I said whether the review in the case can stop an error, looking at the information, the time (with the calculation) and the power of the reviewer.
+
+Outstanding:
+
+- [ ] I said what would force the agent to be stopped, or when the limit is looked at again.
+
+## 5. Say who answers for it · essential
+
+Achieved:
+
+- [ ] I answered separately what caused the harm, who had to prevent it, who repairs it and who accounts for it.
+- [ ] For whoever had to prevent it, I said what they knew or could have known, what they could do and what their job was, with facts from the case.
+- [ ] I said who should not be charged with it, and what they were not able to know or do.
+- [ ] The notice I wrote says what was decided and on what data, and leads to someone who can change it, with a deadline and what happens in the meantime.
+
+Outstanding:
+
+- [ ] I tested the notice with a person who cannot use the most convenient channel, and said where it breaks or why it gets there.
+
+## 6. Change with the facts, and know when to refuse · essential
+
+Achieved:
+
+- [ ] Before reading “To compare”, I wrote two facts that can be found out, and which part of my answer would change with each one.
+- [ ] With the new fact, I said what changes and what does not; or why nothing changes.
+- [ ] I said something the new fact does not prove.
+- [ ] I answered the request: which part I will not do, which harm I avoid and why something less drastic is not enough.
+
+Outstanding:
+
+- [ ] I said which fact would make me do it, or what someone who refuses is risking.
+
+## What to review if a criterion stayed at “not yet”
+
+| Criterion | Stage classes |
+|---|---|
+| 1. See who is affected | 1, who is left off the list; 4, who was able to say no |
+| 2. Compare options | 2, one row per group; 6, which total each proportion is out of; 8, what is done with the hours |
+| 3. Decide and support the decision | 3, the best version of the other position; 7, when a reason is enough |
+| 4. Set limits that work | 5, the data that is not needed; 9, information, time and power; 12, who can give a permission |
+| 5. Say who answers for it | 10, the notice; 11, the four questions |
+| 6. Change with the facts, and know when to refuse | 7, a reason expires; 13, reporting a flaw; 14, the least drastic response that is enough |
+
+The cases do not ask you to count combinations in a spreadsheet without names, read what a study about work counted or decide when a flaw is published. The true or false test looks at that, with its minimum per criterion.
+
+## Where it comes from
+
+- The six criteria come from the [stage plan](../tramo.json). Its goal asks you to decide with reasons, limits and responsible parties that someone else can examine, and to know when to ask for permission, report or refuse. Its assessment without help asks you to say who is affected, compare options, decide, set limits, say who answers for it and correct with a new fact.
+- The three levels and the rule of grading only what was shown are those of the challenge rubrics ([the Paths To challenge guide](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 5).
+- Asking for the sentence that proves each box and writing down your confidence before comparing responds to a risk: a checklist of your own without evidence can give false confidence. It is the rule of the validation kit in the same guide, section 10.

@@ -755,7 +755,7 @@
       "url": "https://docs.python.org/es/3/tutorial/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clases 5, 6, 8 y 13. Leído: §§12.1 a 12.3; las clases 6 y 8 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
+      "por_que": "Clases 5, 6, 8, 13 y 15. Leído: §§12.1 a 12.3; las clases 6, 8 y 15 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -766,7 +766,7 @@
       "url": "https://docs.python.org/3/tutorial/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 5, 6, 8 y 13. Leído: §§12.1 a 12.3; las clases 6 y 8 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
+      "por_que": "Clases 5, 6, 8, 13 y 15. Leído: §§12.1 a 12.3; las clases 6, 8 y 15 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -811,6 +811,28 @@
       "licencia": "BSD-3-Clause",
       "idioma": "en",
       "por_que": "Clases 5 y 6. Leído: «Variables», «HTML Escaping» y «For». Dice qué pasa con un nombre que no existe, cómo se repite una parte, qué muestra else si no hubo elementos y qué hace |safe.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "jinja-api",
+      "titulo": "Jinja: API",
+      "autor": "Pallets",
+      "url": "https://jinja.palletsprojects.com/en/stable/api/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: «Autoescaping». Dice que Jinja no reemplaza los signos de HTML por defecto y cómo pedirlo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-plantillas",
+      "titulo": "Flask: Templates",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/templating/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: «Jinja Setup». Dice en qué plantillas activa Flask ese reemplazo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -964,7 +986,7 @@
       "url": "https://www.sqlite.org/lang_createtable.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: §2, la parte sobre IF NOT EXISTS. Si ya hay una tabla con ese nombre, la instrucción no hace nada y no da error.",
+      "por_que": "Clases 6 y 12. Leído: §2, la parte sobre IF NOT EXISTS, y §3.6, sobre UNIQUE. Si ya hay una tabla con ese nombre, la instrucción no hace nada y no da error. UNIQUE toma cada NULL como distinto de los demás.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1118,7 +1140,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 1, 7, 10, 11 y 12. Leído: §§9.2.1, 9.2.2, 15.4.4, 15.4.5, 15.5.2, 15.5.4, 15.5.6, 15.5.21 y 15.6.2. Es la norma: qué métodos se pueden repetir y qué significan 303, 304, 401, 403, 405, 422 y 501.",
+      "por_que": "Clases 1, 7, 10, 11 y 12. Leído: §§9.2.1, 9.2.2, 15.3.2, 15.4.4, 15.4.5, 15.5.1, 15.5.2, 15.5.4 a 15.5.6, 15.5.16, 15.5.21 y 15.6.2. Es la norma: qué métodos se pueden repetir y qué significan 201, 303, 304, 400, 401, 403, 404, 405, 415, 422 y 501.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1151,7 +1173,7 @@
       "url": "https://flask.palletsprojects.com/en/stable/testing/",
       "licencia": "BSD-3-Clause",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: «Sending Requests with the Test Client», «Form Data» y «JSON Data». El cliente de pruebas sirve igual con unittest; los ejemplos de la página usan pytest.",
+      "por_que": "Clases 8 y 15. Leído: «Sending Requests with the Test Client», «Form Data» y «JSON Data». El cliente de pruebas sirve igual con unittest; los ejemplos de la página usan pytest.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1195,7 +1217,7 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
       "licencia": "CC-BY-SA-2.5",
       "idioma": "en",
-      "por_que": "Clases 9 y 14. Leído: «Security» y «Controlling third-party cookies with SameSite». Explica qué limita cada atributo de una cookie. Avisa que Safari no acepta Secure en localhost sin HTTPS.",
+      "por_que": "Clases 9, 11 y 14. Leído: «Security» y «Controlling third-party cookies with SameSite». Explica qué limita cada atributo de una cookie. Avisa que Safari no acepta Secure en localhost sin HTTPS.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1316,7 +1338,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: «Deny by Default», «Validate the Permissions on Every Request» y «Create Unit and Integration Test Cases for Authorization Logic». Es la regla de la clase: negar lo no previsto y preguntar siempre en el servidor.",
+      "por_que": "Clases 10 y 11. Leído: «Deny by Default», «Validate the Permissions on Every Request» y «Create Unit and Integration Test Cases for Authorization Logic». Es la regla de esas clases: negar lo no previsto y preguntar siempre en el servidor.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1327,7 +1349,7 @@
       "url": "https://flask.palletsprojects.com/en/stable/api/",
       "licencia": "BSD-3-Clause",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: before_request y preprocess_request. Si la función que corre antes del pedido devuelve algo, el pedido no llega a la ruta.",
+      "por_que": "Clases 10 y 11. Leído: before_request y preprocess_request, y get_json. Si la función que corre antes del pedido devuelve algo, el pedido no llega a la ruta; get_json contesta 415 o 400 por su cuenta.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1371,7 +1393,7 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch",
       "licencia": "CC-BY-SA-2.5",
       "idioma": "en",
-      "por_que": "Clase 11. Leído: «Checking response status» y «Setting a body». Aclara que fetch no da error por un 404 o un 500: hay que mirar la respuesta.",
+      "por_que": "Clase 11. Leído: «Checking response status», «Setting a body» e «Including credentials». Aclara que fetch no da error por un 404 o un 500: hay que mirar la respuesta.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1387,13 +1409,57 @@
       "revisado": null
     },
     {
+      "id": "rfc6750",
+      "titulo": "RFC 6750: The OAuth 2.0 Authorization Framework: Bearer Token Usage",
+      "autor": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc6750.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: §§2.1 y 3. Es la norma de `Bearer`: cómo se manda el token en Authorization y qué lleva WWW-Authenticate en un 401.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "rfc8259",
+      "titulo": "RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format",
+      "autor": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: §1. Dice qué tipos de dato puede llevar un JSON: por eso un valor puede no ser texto.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-urllib-error",
+      "titulo": "urllib.error — Exception classes raised by urllib.request",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/urllib.error.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: HTTPError. Aclara que ese error también sirve como respuesta: trae el código y el cuerpo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "flask-errores",
       "titulo": "Flask: Handling Application Errors",
       "autor": "Pallets",
       "url": "https://flask.palletsprojects.com/en/stable/errorhandling/",
       "licencia": "BSD-3-Clause",
       "idioma": "en",
-      "por_que": "Clases 5, 11 y 12. Leído: «Error Handlers», «Unhandled Exceptions» y «Returning API Errors as JSON». Muestra cómo separar lo que ve la persona de lo que queda en el registro.",
+      "por_que": "Clases 5, 11 y 12. Leído: «Error Handlers», «Generic Exception Handlers», «Unhandled Exceptions» y «Returning API Errors as JSON». Muestra cómo separar lo que ve la persona de lo que queda en el registro.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-registro",
+      "titulo": "Flask: Logging",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/logging/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: la página completa. Muestra el registro que Flask ya trae, cómo configurarlo y cómo mandar por correo los errores.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1464,6 +1530,39 @@
       "revisado": null
     },
     {
+      "id": "pip-show",
+      "titulo": "pip show",
+      "autor": "Python Packaging Authority",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_show/",
+      "licencia": "MIT",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: «Description» y «Examples». Muestra qué pide cada paquete instalado y quién lo pide a él.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pip-descargar",
+      "titulo": "pip download",
+      "autor": "Python Packaging Authority",
+      "url": "https://pip.pypa.io/en/stable/cli/pip_download/",
+      "licencia": "MIT",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: «Options», en --dest, --only-binary, --no-index y --find-links. Sirve para guardar los paquetes en una carpeta y usarla sin el índice.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-enteros-en",
+      "titulo": "Python Built-in Types: Integer string conversion length limitation",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/builtins/stdtypes.html#integer-string-conversion-length-limitation",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: «Integer string conversion length limitation». Explica de dónde sale el máximo de 4300 cifras.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "flask-cambios",
       "titulo": "Flask: Changes",
       "autor": "Pallets",
@@ -1481,7 +1580,7 @@
       "url": "https://werkzeug.palletsprojects.com/en/stable/changes/",
       "licencia": "BSD-3-Clause",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: la versión 3.1.9. Werkzeug llega con Flask y tiene sus propias notas de cambios.",
+      "por_que": "Clase 13. Leído: las versiones 3.1.0 y 3.1.9. Werkzeug llega con Flask y tiene sus propias notas de cambios.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1492,7 +1591,7 @@
       "url": "https://flask.palletsprojects.com/en/stable/config/",
       "licencia": "BSD-3-Clause",
       "idioma": "en",
-      "por_que": "Clases 7, 8 y 14. Leído: TESTING, MAX_CONTENT_LENGTH y las opciones de cookies, «Configuring from Environment Variables» y «Configuration Best Practices». Muestra cómo leer la configuración desde afuera del código.",
+      "por_que": "Clases 7, 8, 13 y 14. Leído: TESTING, MAX_CONTENT_LENGTH y las opciones de cookies, «Configuring from Environment Variables» y «Configuration Best Practices». Muestra cómo leer la configuración desde afuera del código.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1530,13 +1629,90 @@
       "revisado": null
     },
     {
+      "id": "waitress-argumentos",
+      "titulo": "Waitress: Arguments to waitress.serve",
+      "autor": "Pylons Project",
+      "url": "https://docs.pylonsproject.org/projects/waitress/en/stable/arguments.html",
+      "licencia": "ZPL-2.1 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: «host», «port», «listen» y «expose_tracebacks». Dice que, sin host, escucha en todas las direcciones de la máquina. No hay edición en español.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-503-es",
+      "titulo": "503 Servicio No Disponible",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status/503",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 14. Leído: la página completa. Dice cuándo un servidor contesta que ahora no puede atender. Es más corta que la edición en inglés.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "mdn-503-en",
+      "titulo": "503 Service Unavailable",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la página completa. Dice cuándo un servidor contesta que ahora no puede atender.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "rfc6265",
+      "titulo": "RFC 6265: HTTP State Management Mechanism",
+      "autor": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc6265.html",
+      "licencia": "IETF Trust (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: §8.5. Dice que las cookies no se separan por puerto: explica qué pasa con dos instancias en el mismo navegador.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "git-clone",
+      "titulo": "git-clone, manual de Git",
+      "autor": "Proyecto Git",
+      "url": "https://git-scm.com/docs/git-clone",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: «Description» y la opción «--local». Dice qué copia un clon, también cuando el origen es otra carpeta de la misma máquina.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-os-es",
+      "titulo": "os — Interfaces misceláneas del sistema operativo",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/os.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 14. Leído: os.environ. Tiene partes sin traducir. Dice cuándo se leen las variables de entorno: al arrancar Python.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-os-en",
+      "titulo": "os — Miscellaneous operating system interfaces",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/os.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: os.environ. Dice cuándo se leen las variables de entorno: al arrancar Python.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "sqlite-alter",
       "titulo": "SQLite: ALTER TABLE",
       "autor": "Proyecto SQLite",
       "url": "https://www.sqlite.org/lang_altertable.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 15. Leído: «ALTER TABLE ADD COLUMN» y «Making Other Kinds Of Table Schema Changes». Dice qué columnas se pueden agregar a una tabla con filas y qué hacer con los demás cambios.",
+      "por_que": "Clases 15 y 16. Leído: «ALTER TABLE ADD COLUMN» y «Making Other Kinds Of Table Schema Changes». Dice qué columnas se pueden agregar a una tabla con filas y qué hacer con los demás cambios.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1547,7 +1723,7 @@
       "url": "https://www.sqlite.org/pragma.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clases 6 y 15. Leído: foreign_keys y user_version. El primero se activa en cada conexión; el segundo guarda un número que SQLite no usa y sirve para anotar la versión de la base.",
+      "por_que": "Clases 6, 15 y 16. Leído: foreign_keys y user_version. El primero se activa en cada conexión; el segundo guarda un número que SQLite no usa y sirve para anotar la versión de la base.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1558,7 +1734,18 @@
       "url": "https://www.sqlite.org/lang_vacuum.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 15. Leído: «VACUUM with an INTO clause». Explica cómo sacar una copia de una base en uso antes de cambiarla.",
+      "por_que": "Clases 15 y 16. Leído: «VACUUM with an INTO clause». Explica cómo sacar una copia de una base en uso antes de cambiarla.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-insert",
+      "titulo": "SQLite: INSERT",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_insert.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: la forma con VALUES. Una columna que la carga no nombra recibe su valor por defecto, o NULL si no tiene; por eso el código viejo puede seguir cargando.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1582,6 +1769,28 @@
       "idioma": "en",
       "por_que": "Clases 8 y 16. Leído: «Tests», «Every Line» y «Context». Pregunta si las pruebas fallan de verdad cuando el código se rompe.",
       "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "google-estandar",
+      "titulo": "Google Engineering Practices: The Standard of Code Review",
+      "autor": "Google",
+      "url": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+      "licencia": "CC-BY-3.0",
+      "idioma": "en",
+      "por_que": "Clase 16. Leído: el comienzo y «Principles». Dice que no hay código perfecto y que un cambio entra si mejora el conjunto.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "git-apply",
+      "titulo": "git-apply, manual de Git",
+      "autor": "Proyecto Git",
+      "url": "https://git-scm.com/docs/git-apply",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 16. Leído: «Description». Explica que aplica un parche a los archivos y no hace un commit.",
+      "tipo": "documento",
       "revisado": null
     }
   ]

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Es el centro de copiado de la lectura. Revisa el enlace, se conecta bien y rechaza las redirecciones. Después, el programa que arma el PDF baja las imágenes que nombra la página. ¿Queda algún destino que elija otra persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: la página ya pasó la revisión, y las imágenes son parte de ella",
+        "Sí: cada imagen es otra dirección, escrita por quien hizo la página",
+        "Solo si las imágenes son muy grandes o tardan mucho en bajar"
+      ],
+      "correcta": 1,
+      "explicacion": "Queda uno por cada imagen. La página es pública, y adentro puede decir que una imagen está en `https://192.168.0.9/`. El segundo programa la va a buscar desde el mismo servidor, sin ninguna revisión. Se arregla no dejándolo salir a la red, o haciendo que baje todo con la función revisada. La pregunta es la misma cada vez que algo se conecta: ¿quién escribió ese destino?"
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un programa resuelve el nombre, revisa las direcciones, espera a que otra persona apruebe el enlace y recién entonces lo abre con un cliente común. ¿Qué conviene cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Al abrirlo, resolver y revisar de nuevo, y conectarse a la dirección de esa consulta",
+        "Hacer que la aprobación sea más rápida, así la respuesta no llega a cambiar",
+        "Guardar la primera respuesta y rechazar el enlace si la segunda es distinta"
+      ],
+      "correcta": 0,
+      "explicacion": "Resolver, revisar y conectarse en el mismo momento, con una sola respuesta. Que la aprobación tarde menos achica el tiempo y no lo elimina. Comparar dos respuestas rechaza sitios que cambian de dirección por motivos comunes, y el cliente hace después una consulta más, que nadie comparó. Lo que se aprueba es el enlace; lo que se revisa es la dirección que se va a usar."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un equipo pone un filtro en el router: el servidor web no puede llegar a la red interna. La función que abre enlaces no revisa nada. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: si el router lo frena, la función no puede hacer daño",
+        "La misma falla y el mismo alcance que antes de poner el filtro",
+        "Lo que haya en la propia máquina, porque ese pedido no pasa por el router"
+      ],
+      "correcta": 2,
+      "explicacion": "Queda la propia máquina. Un pedido a `127.0.0.1` no sale, así que el router no lo ve. El filtro sirve, y mucho: los equipos internos dejaron de estar al alcance aunque la función falle. La segunda opción se equivoca para ese lado. La causa sigue en la función, y se arregla ahí."
+    }
+  ]
+}

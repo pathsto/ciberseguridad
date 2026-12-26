@@ -1,0 +1,193 @@
+{
+  "id": "riesgo-derecho/16",
+  "titulo": "Repaso integrador: un cambio que obliga a revisar todo",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Seguir de qué depende un servicio y nombrar a alguien que pueda decidir sobre cada cosa, como en la clase 1 de este tramo.",
+    "Reconocer si una aceptación de riesgo vale: quién la firma, por cuánto y hasta cuándo, como en las clases 2 y 3.",
+    "Decir qué dato muestra que una regla se cumple, como en las clases 4 y 5, y sumar las horas de un plan, como en la 6.",
+    "Sacar de un artículo a quién obliga y desde cuándo, como en la clase 7. Lo que usa de datos, contratos, avisos, evidencia, engaños y agentes se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Por qué un cambio chico puede dejar mal una línea que nadie relacionaba con él.",
+    "Por qué «queda igual» también necesita una razón escrita.",
+    "Qué diferencia hay entre arreglar lo que pasa y arreglar lo que está escrito."
+  ],
+  "construir": {
+    "que": "La carpeta de riesgo de una academia ficticia, con sus seis fallas reparadas, y la lista de lo que cambió después de una novedad elegida con un dado.",
+    "comprobar": "Tomá una línea que marcaste «queda igual», agregale adelante «desde ese día» y leela con la novedad en la mano. Si suena falsa, falta un cambio. Después buscá en la lista un arreglo que solo cambió una fecha, un nombre o un límite: si no podés decir qué pasa distinto desde entonces, la falla sigue ahí."
+  },
+  "objetivos": [
+    "Encontrar en una carpeta de riesgo las líneas que no cierran con la fecha, con otra línea o con una norma",
+    "Reparar cada falla cambiando lo que pasa, y comprobar que el arreglo no rompa otra parte",
+    "Seguir una novedad por las nueve partes y decidir cuál cambia, cuál se usa y cuál queda igual, con la línea que lo muestra",
+    "Registrar cada cambio de modo que otra persona entienda por qué se hizo",
+    "Resolver casos que mezclan temas del tramo sin que nadie diga cuál corresponde"
+  ],
+  "requiere": [
+    "riesgo-derecho/01",
+    "riesgo-derecho/02",
+    "riesgo-derecho/03",
+    "riesgo-derecho/04",
+    "riesgo-derecho/05",
+    "riesgo-derecho/06",
+    "riesgo-derecho/07",
+    "riesgo-derecho/08",
+    "riesgo-derecho/09",
+    "riesgo-derecho/10"
+  ],
+  "minutos": 321,
+  "bibliografia": [
+    {
+      "ref": "csf-pyme-es",
+      "grupo": "base",
+      "para_que": "En español. «Gobernar», la página 3 del archivo. Es la que se lee en la primera parte de la práctica, con la carpeta al lado."
+    },
+    {
+      "ref": "csf-pyme-en",
+      "grupo": "base",
+      "para_que": "La misma guía, en inglés. «Govern», la página 3 del archivo."
+    },
+    {
+      "ref": "csf-es",
+      "grupo": "base",
+      "para_que": "En español. ID.RA-07, en el apéndice A, página 20: los cambios se evalúan, se registran y se siguen."
+    },
+    {
+      "ref": "csf-en",
+      "grupo": "base",
+      "para_que": "El mismo marco, en inglés, con los mismos códigos."
+    },
+    {
+      "ref": "cl-21663",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 4 y 9: a quién alcanza la ley y a quién le corre el plazo de 3 horas."
+    },
+    {
+      "ref": "cl-19628",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 11 y 23: cuidar los datos y reparar el daño."
+    },
+    {
+      "ref": "cl-21719",
+      "grupo": "base",
+      "para_que": "En español. El artículo primero transitorio y el 14 sexies: qué deber se agrega y desde cuándo."
+    },
+    {
+      "ref": "rgpd-es",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 3, 28, 33, 34 y 44, para el caso de la sede en España."
+    },
+    {
+      "ref": "rgpd-en",
+      "grupo": "profundizar",
+      "para_que": "El mismo reglamento, en inglés, con los mismos números de artículo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un cine de barrio vende entradas por internet. Tiene una carpeta con sus papeles de seguridad: la lista de sistemas, los riesgos aceptados, las reglas, el plan por si algo se cae, qué datos guarda, los contratos, a quién avisar, los trámites de pago. Mañana cambia la empresa que le vende las entradas. Escribí: 1) qué papeles hay que tocar; 2) cuáles no; 3) cómo te asegurás de no olvidarte de ninguno. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "El cine cambia de empresa (7 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una carpeta donde todo se toca (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué línea dejó de ser cierta? (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cambia, se usa o queda igual (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Poner la marca (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Reparar sin tapar (7 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Repara o tapa? (6 min)"
+    },
+    {
+      "id": "fallas",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Seis fallas en una carpeta prolija (90 min)"
+    },
+    {
+      "id": "dado",
+      "tipo": "practica",
+      "archivo": "dado.md",
+      "entrega": true,
+      "solucion": "dado-solucion.md",
+      "titulo": "Un dado sobre la carpeta (60 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Dos frases se pueden parecer y ser cierta una sola. Antes de aceptar un «porque», buscá la línea que prueba lo que viene antes.",
+      "titulo": "La mudanza del programa de turnos (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (30 min)"
+    },
+    {
+      "id": "ensayo",
+      "tipo": "practica",
+      "archivo": "ensayo.md",
+      "entrega": true,
+      "solucion": "ensayo-solucion.md",
+      "titulo": "Ensayo de la evaluación (50 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu carpeta revisada (18 min)"
+    }
+  ]
+}

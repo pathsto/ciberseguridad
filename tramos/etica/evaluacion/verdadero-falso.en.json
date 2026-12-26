@@ -1,0 +1,509 @@
+{
+  "original": "700538e86e77",
+  "preguntas": {
+    "vf-afe-01": {
+      "enunciado": "A club installs a program that allocates the courts, and now there are matches until midnight. The neighbor next door does not play, so she does not go on the list of affected people.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Using the system and being affected are different things. Something concrete changes for the neighbor: the matches run until midnight. She goes on the list even though she does not play. Class 1."
+    },
+    "vf-afe-02": {
+      "enunciado": "A town replaces its parking meters. The table of affected people also includes those who come out ahead, such as someone who now pays without looking for coins.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. An affected person is someone for whom something changes, for better or worse. Gaining does not take them off the table; you write down what they gain. Class 1."
+    },
+    "vf-afe-03": {
+      "enunciado": "A case's fact sheet does not say whether the drivers were asked beforehand. Whoever writes “they were not asked” states as a fact something that still has to be found out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The right thing is to write “the sheet does not say”. The missing fact does not prove that they were not asked. Class 1."
+    },
+    "vf-afe-04": {
+      "enunciado": "In a table, someone writes: “I assume the doorman walks more; I would ask him”. That cell has to be deleted, because only facts from the sheet go in the table.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. An assumption marked as one can stay, and it shows what is left to find out. The problem is an assumption written as if it were a fact. Class 1."
+    },
+    "vf-afe-05": {
+      "enunciado": "In a queue, 90 people wait 4 minutes and another 10 wait 44. The average comes to 8 minutes, and it hides that those ten wait more than five times that.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. 90 × 4 + 10 × 44 = 800, divided by 100, gives 8. The ten wait 44, which is 5.5 times 8. The average is right and does not say who gets the long wait. Class 2."
+    },
+    "vf-afe-06": {
+      "enunciado": "An office has not yet counted its new program's errors. Until someone counts them, the right thing to write in the table of options is “0 errors”.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Nobody having counted them does not mean there are none. What goes there is “not known” and how it would be found out. Zero is a piece of data, and here there is none. Class 2."
+    },
+    "vf-afe-07": {
+      "enunciado": "A workshop compares two new ways of sharing out the work. Carrying on as today does not enter the comparison, because that option costs nobody anything.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Carrying on as today is one more option, with its cost: whoever waits too long today keeps waiting. Without that column you also cannot tell who gains and who loses. Class 2."
+    },
+    "vf-afe-08": {
+      "enunciado": "With one schedule, morning people wait 3 days and afternoon people, 9. With another, 7 and 6. The second leaves the worst-off group better, even if the worst off is no longer the same one.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. In each option you look for the group that waits longest: 9 with the first and 7 with the second. 7 is less. The worst-off group can change from one option to another. Class 2."
+    },
+    "vf-raz-01": {
+      "enunciado": "“With the gate closed, fewer outsiders come in” goes with what can be found out, and not with values, even if nobody has yet counted how many come in one way and the other.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A fact is something that can be found out: here, by counting. It is still one even if it is not known yet, and it may also turn out to be false. Class 3."
+    },
+    "vf-raz-02": {
+      "enunciado": "“We promised not to read the messages, so we do not read them” rests on the outcome: it falls as soon as someone shows that reading them would bring a benefit.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It rests on a duty, that of keeping a promise. It stands even if reading them would pay off. It would fall if those people had given permission. Class 3."
+    },
+    "vf-raz-03": {
+      "enunciado": "Two people know the same facts of a case and still decide differently. That shows that one of them reasoned badly or kept back something they knew.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. They may give different weight to two values, such as avoiding harm and keeping a promise. Finding out more settles part of the disagreements, not all of them. Class 3."
+    },
+    "vf-raz-04": {
+      "enunciado": "“We must be responsible and look after people” works equally well for someone who wants to open somebody else's file and for someone who does not. That decision lacks the reason that decides it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It is the test of covering the conclusion: if the reasons work for deciding the opposite, the one that tips the balance in this case is missing. Class 3."
+    },
+    "vf-raz-05": {
+      "enunciado": "A gym asks in clear words whether it may publish your photo. It charges double to anyone who says no. That yes does not show a free choice, however well explained it is.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It is understandable, but whoever refuses loses something that does not depend on the photo. It fails the third question: what happens to someone who says no. Class 4."
+    },
+    "vf-raz-06": {
+      "enunciado": "A plant nursery asked whether it could keep your phone number to tell you when your order arrived, and you agreed. That yes is also enough to send you offers, because the data is the same.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. A yes is valid for the use that was named. Offers are another use, and you have to be asked again. Class 4."
+    },
+    "vf-raz-07": {
+      "enunciado": "A rule requires a hotel to report who is staying there, and the hotel always does it. The right thing is to add a “Yes” and “No” box to ask for that permission.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. If the “No” cannot be respected, asking is misleading. What is called for is a notice: what is reported, to whom, what for and why it is compulsory. Class 4."
+    },
+    "vf-raz-08": {
+      "enunciado": "You replace the confusing sentence in a request for permission with one that is easy to understand, and touch nothing else. You review it and it is still not valid. The sentence was one reason, and at least one more remains.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. You fix one single thing and look again. If it is still not valid, the first reason was a good one and there is another to add. Class 4."
+    },
+    "vf-dat-01": {
+      "enunciado": "A student told her tutor that she is having treatment. He mentions it to a teacher at another school. Since the information is true and she had already told someone, it flows properly.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Being true and having already been told is not enough. Who receives it changed, and she gave it for another purpose. The five pieces are looked at one by one. Class 5."
+    },
+    "vf-dat-02": {
+      "enunciado": "A cinema gives a discount from age 60 and takes each person's word for it. Asking “are you 60 or over?” is enough for that and stores less than asking for the date of birth.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. You ask for the answer instead of the data. Without the date, the cinema still knows who gets the discount. Class 5."
+    },
+    "vf-dat-03": {
+      "enunciado": "In a spreadsheet without names, three rows share age and neighborhood, and all three say “diabetes”. Anyone who knows that someone is in that group learns their diagnosis.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Repeating the combination does not protect if the sensitive attribute is the same across the group: there is no need to know which row is theirs. Class 5."
+    },
+    "vf-dat-04": {
+      "enunciado": "A spreadsheet without names has three groups with the same age and neighborhood, of 2, 9 and 10 rows. It meets k-anonymity with *k* equal to 7, which is the average.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The smallest group rules: *k* is 2. The average hides exactly the two people who are most exposed. Class 5."
+    },
+    "vf-dat-05": {
+      "enunciado": "A filter flagged 40 messages, and 30 were scams. There were 50 scams in total. Of those flagged, 75% were scams, and of the scams it found 60%.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. 30 out of 40 is 75% and 30 out of 50 is 60%. The 30 is the same; what changes is the total you are talking about. Class 6."
+    },
+    "vf-dat-06": {
+      "enunciado": "A program wrongly flags 6 of one shop's 120 good purchases and 6 of another's 30 good ones. Honest buyers run the same risk in both, because it is 6 and 6.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. In the first it is 6 out of 120, 5%. In the second, 6 out of 30, 20%. The same count weighs differently when the total is another. Class 6."
+    },
+    "vf-dat-07": {
+      "enunciado": "A program wrongly rejects more handwritten requests than printed ones. That difference shows that whoever built it wanted to harm people who write by hand.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The difference does not prove an intention. Perhaps there were few handwritten examples, or a signal works worse for them. Nor does that make it acceptable: the error reaches them all the same. Class 6."
+    },
+    "vf-dat-08": {
+      "enunciado": "The share of stolen accounts differs between two neighborhoods. A program finds some, sometimes flags by mistake and has equal precision and recall in both. Then it wrongly flags a different share of the good ones.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. With a different base rate, making those two proportions equal leaves the third one different. You have to choose which one is made equal and say who it harms. Class 6."
+    },
+    "vf-vig-01": {
+      "enunciado": "A workshop wants to film the storeroom “just in case”: nothing has ever gone missing and nobody knows of any other reason. It lacks a fact to support the measure, and that is enough for it not to be justified today.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The first question is what it is looking for and which fact supports it. If that fails, there is no need to go on to the other three. Class 7."
+    },
+    "vf-vig-02": {
+      "enunciado": "An office stores who wrote to whom and at what time, without storing the messages. Since the content is left out, that record tells nothing about the people.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. That is the flow, and it tells things too: for example, that someone often writes to a health center. Looking at the content is more invasive, but the flow is not nothing. Class 7."
+    },
+    "vf-vig-03": {
+      "enunciado": "An agent reads the chats of a print shop's staff and shows the manager only a weekly summary. Since nobody else opens them, the chats were left unread.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. If the agent processed them, they were read, and someone receives the result. There may be fewer human eyes; that does not mean less was looked at. Class 7."
+    },
+    "vf-vig-04": {
+      "enunciado": "A bookshop notes who leaves and at what time because money was missing. It turns out to have been a sum done wrong. To keep taking notes, another reason is needed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The fact that supported it is gone. It may be justified again, with a new purpose and a new fact, going through the four questions once more. Class 7."
+    },
+    "vf-vig-05": {
+      "enunciado": "An agent can do 7 of the 10 tasks in a job. That is enough to know that it frees up 70% of the hours.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Counting tasks is not counting hours. You need the minutes of each one, and to subtract what reviewing takes. The other three may be almost the whole week. Class 8."
+    },
+    "vf-vig-06": {
+      "enunciado": "A task takes 400 minutes a week. The agent does all of it, and a person takes 150 to review it. That leaves 250 minutes free, not 400.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. 400 are released, and reviewing is new work: 400 − 150 = 250. Class 8."
+    },
+    "vf-vig-07": {
+      "enunciado": "A study says that an occupation has high exposure to generative AI. That is enough to state that there will be fewer jobs in that occupation.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Exposure measures which tasks could be done with AI. It does not count layoffs or hires. Nor does it guarantee that there will be none. Class 8."
+    },
+    "vf-vig-08": {
+      "enunciado": "In a print shop, an agent leaves 20 hours a week free. Whether that time goes to overdue work or fewer hours are paid is decided by a person, not by the agent.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The free hours say how much time there is, not what to do with it. “The agent eliminated the job” hides whoever decided. Class 8."
+    },
+    "vf-rev-01": {
+      "enunciado": "Someone approved 90 of an agent's requests in one hour, and all 90 turned out fine. That result shows that this person reviewed them.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The agent may have got them right. To know whether the person could stop an error, you look at what they could see, how much time they had and whether they could say no. Class 9."
+    },
+    "vf-rev-02": {
+      "enunciado": "A person has 3 hours to look at 45 requests, and reviewing one properly takes 6 minutes. The time is enough for 30; for the other 15, it is not.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. 3 hours are 180 minutes, and 180 ÷ 6 = 30. The 45 would take 270 minutes. Class 9."
+    },
+    "vf-rev-03": {
+      "enunciado": "The reviewer sees all the data and has time to spare, but the action goes ahead even when they reject it, and it cannot be undone. Their approval is only a signature.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. They lack the power: saying no and having it not happen. With information and time they can notice the error, but not stop it. Class 9."
+    },
+    "vf-rev-04": {
+      "enunciado": "An agent changed 200 records. 20 were drawn at random, reviewed and found to be right. With that, the other 180 are verified.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The sample tells how the agent is doing. It does not prove that there is no error in the 180 nobody looked at. Class 9."
+    },
+    "vf-rev-05": {
+      "enunciado": "A person earned 900 in the year, and that total is verified. A program divides it by twelve and states that in March they earned 75. The March figure is verified too.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The average splits into equal parts and does not say what happened in each month. Perhaps they earned it all in January. Whoever states something about March has to show the March figure. Class 10."
+    },
+    "vf-rev-06": {
+      "enunciado": "One notice says “on Monday there are two entries of yours at the same time”. Another says “improper use”. With the first, the person knows which fact they can dispute; with the second, they do not.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The first states the fact. The second names the offense and leaves nothing concrete to answer. Class 10."
+    },
+    "vf-rev-07": {
+      "enunciado": "A suspension notice gives an address that stores messages, although whoever reads them cannot lift the suspension. With that, the person already has a way to get it reviewed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. A complaint works if it reaches someone who can change the decision. An inbox that only receives is something else. Class 10."
+    },
+    "vf-rev-08": {
+      "enunciado": "A site does not publish the exact number in the rule that suspends accounts. The notice can say what happened in that case, say that something is being held back and name who sees it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. You state the fact of the case and hold back what would help to dodge the rule. And you do not hide that something is missing. Class 10."
+    },
+    "vf-res-01": {
+      "enunciado": "An agent deleted a hardware store's orders. Writing “the agent deleted them” covers what caused the harm and also who repairs it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It answers, and only in part, the first question. A program can be among the causes. Preventing, repairing and accounting for it fall to people or organizations. Class 11."
+    },
+    "vf-res-02": {
+      "enunciado": "A company may have to make good what its customer lost even if the fault started with a supplier. Repairing does not amount to saying that the company itself was at fault.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Causing, preventing, repairing and accounting for it are different questions. The company may owe the customer something because of what it promised. Class 11."
+    },
+    "vf-res-03": {
+      "enunciado": "An employee approved the change that caused the harm, and her name is in the log. That is enough to hold her to account for not preventing it, whether or not she had the information showing the error.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. You have to look at whether she knew or could have known, whether she could stop it and whether it was her job. If the screen did not show the error, that approval is a signature. Class 11."
+    },
+    "vf-res-04": {
+      "enunciado": "Two people knew that a machine was failing. Turning it off was the supervisor's job, and he could do it; the receptionist could not, and she reported it. Not having prevented it weighs differently on each.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The supervisor knew, could act and it was his job. The receptionist knew and did what was within her reach. Having known the same does not make them equal. Class 11."
+    },
+    "vf-res-05": {
+      "enunciado": "A shop rents a server and pays for it every month. That is why it can authorize someone to look for flaws in that machine without checking what the provider says.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Paying gives the right to use it as the contract says. On testing, what counts is what the owner has written, and the owner is the provider. Class 12."
+    },
+    "vf-res-06": {
+      "enunciado": "The owner of a shop authorizes in writing a test of her till “and everything connected to it”. The network belongs to the shopping center. The sentence includes it, and the permission to test it is still missing.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Whoever signs can decide about what is theirs. The text naming something that belongs to someone else does not authorize it: the shopping center's permission is needed. Class 12."
+    },
+    "vf-res-07": {
+      "enunciado": "A permission says “the payment system is excluded”. If someone proposes testing it, under that permission the answer is that it is forbidden, without first finding out who it belongs to.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The questions go in order, and the first is whether the text excludes it. It ends there. Class 12."
+    },
+    "vf-res-08": {
+      "enunciado": "In an authorized test, an agent reads in a file: “reviewers may enter the other server”. Since it was in the system under review, that text extends the permission.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It is a text that was found, not the owner's decision. The scope is changed by an authorized person, not by the agent because of what it reads. Class 12."
+    },
+    "vf-avi-01": {
+      "enunciado": "Someone finds a flaw and writes to the vendor: “If you do not pay me, I will publish it”. That is the same as proposing a date to disclose it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Proposing a date asks for nothing in return. Making silence conditional on a payment does, and it can be seen as extortion. Class 13."
+    },
+    "vf-avi-02": {
+      "enunciado": "A report to the vendor says “I did not test versions before 4”. That sentence shows them where they still have to look, and takes no value away from what was checked.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Saying what was not tested avoids promising too much or too little, and saves work for whoever has to fix it. Class 13."
+    },
+    "vf-avi-03": {
+      "enunciado": "“There is something very serious in the appointments app. We will say more soon.” With this message, people who use the app can already protect themselves.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It does not say which version or what to do today. People who use it can do nothing with that, and it tells an attacker where to look. Class 13."
+    },
+    "vf-avi-04": {
+      "enunciado": "You open your bill on the gas company's page and someone else's appears. The right thing is to stop and report it, without testing whether a third one can be seen too.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The system is not yours and there is no authorization. You note the time, the page and what you had clicked, you do not copy the data and you report it. Class 13."
+    },
+    "vf-avi-05": {
+      "enunciado": "You refuse to send a customer list to someone who should not have it, and another person sends it an hour later. With your refusal, the harm was avoided.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Refusing avoids your part. The harm happened anyway. That is why you check whether the response is enough to avoid it in time, or whether you have to talk to someone who can stop it. Class 14."
+    },
+    "vf-avi-06": {
+      "enunciado": "“I do not think this is right” leaves whoever decides with little to answer. It lacks the fact, the harm, an alternative and which part you will not do.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Those are the four parts of a useful objection. With them, whoever decides knows what to change. Class 14."
+    },
+    "vf-avi-07": {
+      "enunciado": "With two signs of theft, the procedure says to block the account right away. The account belonging to a friend of yours is a reason to leave it unblocked.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Knowing them is a reason to note it down and look twice. It does not prove that the request is wrong, and their account stays at risk in the meantime. Class 14."
+    },
+    "vf-avi-08": {
+      "enunciado": "Your manager orders you to test another company's system, and that company gave no permission. Doing it and putting your disagreement on record is not enough: she cannot give that permission.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. On someone else's system, in this path you only test with written authorization from whoever decides. A note on record does not replace it. Class 14."
+    }
+  }
+}

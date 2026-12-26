@@ -1,0 +1,32 @@
+{
+  "original": "5ff72e2fcba4",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A SQLite program opens a transaction, subtracts 6 tickets from Friday’s show and dies before adding them to Saturday’s. Nobody wrote `COMMIT` or `ROLLBACK`. What’s in the database when someone opens it again?",
+      "opciones": [
+        "The subtraction alone, because it had already run",
+        "The same as before starting",
+        "Nothing readable, until someone repairs the file"
+      ],
+      "explicacion": "The same as before starting. As in class 9 of Data and databases, running isn’t saving: until the `COMMIT`, nothing stays. SQLite undoes what was pending when someone opens the database again, with the file ending in `-journal` if needed. The likely mistake is thinking that the first statement had already stayed, which is what would happen without a transaction. Today what gets cut halfway is a change to the table itself."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A print shop copies its database with `VACUUM INTO` at 8. At 11, four jobs are added and the date of another is corrected. At 12 the file breaks, and they restore the 8 o’clock copy. There are the same jobs as at 8. What’s missing?",
+      "opciones": [
+        "The four jobs and the corrected date",
+        "The four jobs: the correction was in a row the copy already had",
+        "Nothing: the copy is consistent"
+      ],
+      "explicacion": "Both things. A copy is a snapshot, as in class 14 of Data and databases. It has the row with the corrected date, but with the old date. Being consistent means that it doesn’t mix moments, not that it’s up to date. The most common mistake is counting rows and taking for granted that what’s there is the same. Today you’ll have to say with numbers what’s lost by going back to a copy."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In `esquema.sql`, the `turnos` (appointments) table says `CREATE TABLE IF NOT EXISTS`. Someone adds the `sala` (room) column there and runs again the command that creates the database, which already had appointments. The command answers “Done.”. What happened?",
+      "opciones": [
+        "The table gained `sala`, empty in the old appointments",
+        "The table was created again, with `sala` and without the appointments",
+        "Nothing: the table is still as it was"
+      ],
+      "explicacion": "Nothing. `IF NOT EXISTS` looks only at the name, as in class 6: there’s already a `turnos` table, so the statement finishes without doing anything and without an error. The first option is what one would like to happen, and that needs another statement, today’s. The second would happen with a `DROP TABLE` first. “Done” says that the command finished, not that the database ended up like the file."
+    }
+  }
+}

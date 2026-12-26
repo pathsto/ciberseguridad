@@ -1,0 +1,32 @@
+{
+  "original": "c1526cf8f3bb",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A print shop receives `volante.png`. It says it’s `image/png` and its content starts with `%PDF-`. The print shop uses the rule from the reading. What does it decide?",
+      "opciones": [
+        "It gets in as a PDF, because that format is on the list too",
+        "It gets in as a PNG, because the name and the type match",
+        "It doesn’t get in, because the extension and the signature don’t match"
+      ],
+      "explicacion": "It doesn’t get in. The rule looks for the signature **of that extension**, and `.png` has a different one. The most likely mistake is the second one: there are two clues that match, and both were written by whoever uploads. The first would be another rule, one that ignores the name."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A route reads the whole file and then checks whether the person could upload it. If they couldn’t, it answers 403 and saves nothing. What changes if permission is checked first?",
+      "opciones": [
+        "No memory is spent on what’s rejected anyway",
+        "The rejected file is kept from staying on the disk",
+        "It becomes possible to know whether the declared type is true"
+      ],
+      "explicacion": "It stops reading what was going to be rejected anyway. The most likely mistake is the second one: the question says that route already saves nothing when it rejects. The order matters because of what the server does before saying no."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A test uploads a text called `foto.png` and checks that the response is 415. It passes. Which of these faults could still be there?",
+      "opciones": [
+        "The route accepts any content ending in `.png`",
+        "The route saves the file and then answers 415",
+        "The route answers 201 to texts"
+      ],
+      "explicacion": "Saving and then rejecting. The test looks at the response and not at the disk. The other two would give 201 with that file, and the test would fail. The most likely mistake is the first one, because it sounds like the usual fault: that’s precisely the one this test does see."
+    }
+  }
+}

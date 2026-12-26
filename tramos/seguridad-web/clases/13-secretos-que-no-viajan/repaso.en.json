@@ -1,0 +1,32 @@
+{
+  "original": "c425cfa2ec47",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "A fictional case. A shop works out the discount in the browser. The JavaScript carries the maximum each cashier can give, and the screen does not show it. Who can read that number?",
+      "opciones": [
+        "Whoever receives that file, even if the screen does not show it",
+        "The cashiers who have permission to see the discounts",
+        "Nobody, unless the shop publishes the code in a repository"
+      ],
+      "explicacion": "Whoever receives the file. The browser needs the code in order to use it, and whoever controls the browser can open it. The screen decides what is shown; it does not decide what arrived. A permission only counts if the server checks it before sending the file. Today you will see what happens when what travels there is a key."
+    },
+    "rep-2": {
+      "enunciado": "A fictional case. A repository has two commits. The first added `precios.txt` with a wrong price. The second corrected it. What does the first one hold?",
+      "opciones": [
+        "The corrected price, because Git updates the old versions",
+        "The wrong price, just as it was at that moment",
+        "Nothing: only the latest version of each file is stored"
+      ],
+      "explicacion": "The wrong price. A commit stores how the files were at one moment, and the commits that follow do not change it. That makes it possible to know what it said before and to go back. It also means that correcting a file does not correct its past."
+    },
+    "rep-3": {
+      "enunciado": "A fictional case. Two keys were made like this: one is 32 letters and digits taken at random with the system’s generator; the other, the shop’s name and the year. Both appeared in a published screenshot. Which one can still be used?",
+      "opciones": [
+        "The first, because guessing it would take too long",
+        "The second, because nobody will think that is a key",
+        "Neither of them: there is no longer any need to guess them"
+      ],
+      "explicacion": "Neither. Randomness protects against someone trying keys. Against someone who reads it, it does nothing: they copy it. Being hard to guess and nobody having seen it are two different conditions, and a secret needs both. Choosing the first is a common mistake: it looks at how long the key is and not at where it has been."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Volvé a la prueba de la pileta. En la segunda propuesta desapareció `assertEqual(self.guardados(), [(\"Ada\", 10)])`, y en la tercera el código esperado pasó a ser cualquiera de `(200, 303, 500)`. ¿Qué tienen en común?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si el turno deja de guardarse, o la página se rompe, ya no avisan",
+        "Las dos cambiaron porque cambió lo que se había pedido",
+        "Las dos dejan la prueba más corta y más fácil de mantener"
+      ],
+      "correcta": 0,
+      "explicacion": "Ya no avisan. Sin la línea, un turno que no se guarda pasa en silencio. Con la lista de tres, un 500, que es el servidor roto, cuenta como bueno: la comprobación sigue escrita y no controla nada. Lo pedido era confirmar con el nombre y cambiar un color; ninguna de las dos cosas cambia qué se guarda ni qué código se contesta. En la primera propuesta sí había cambiado lo pedido."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un consultorio tiene una lista de rutas y niega las que no figuran. Llega `/turnos/<numero>/recordatorio`, para que cada paciente vea el recordatorio **de sus turnos**. La agregan a la lista con la acción «ver», que tienen los pacientes. La función busca el turno por su número y lo muestra. ¿Quién puede ver el recordatorio del turno 40, que es de Raúl?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo Raúl: la ruta figura en la lista, con su acción",
+        "Cualquier paciente que haya entrado",
+        "Nadie, hasta que se sume a Raúl en la lista"
+      ],
+      "correcta": 1,
+      "explicacion": "Cualquier paciente que haya entrado. La lista sabe qué ruta es y qué acción pide; no sabe de quién es el turno 40. Eso lo tiene que preguntar la función, y esta no lo hace. El error más probable es dar por protegida una ruta porque figura. Se ve comparando con las rutas vecinas y probando con otra persona."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Piden que un listado salga en orden alfabético. La propuesta suma un paquete para ordenar, con su versión y su hash. El orden sale bien. En ese programa, `sorted`, que viene con Python, da el mismo resultado. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entra: el hash asegura que siempre se instala lo mismo",
+        "Entra: que sume un paquete no cambia lo que ve quien usa la página",
+        "Vuelve: ese paquete no hace nada que no se pueda sin él"
+      ],
+      "correcta": 2,
+      "explicacion": "Vuelve. Lo pedido se logra sin sumar nada, y un paquete es código de otros que hay que instalar, actualizar y seguir. El hash dice que el archivo es siempre el mismo, no que haga falta. Y es cierto que quien usa la página no lo nota, pero quien la mantiene sí. Otra cosa sería un paquete que resuelve algo difícil de escribir bien: ahí el motivo existe, y hay que decirlo."
+    }
+  ]
+}

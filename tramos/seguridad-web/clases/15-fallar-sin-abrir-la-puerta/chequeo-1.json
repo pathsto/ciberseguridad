@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un depósito, un programa abre la puerta si la persona figura en una lista. Hoy el archivo con la lista está dañado y no se puede leer. ¿Qué conviene que haga el programa cuando alguien quiere entrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Abrir y anotar quién pasó, para revisarlo cuando se arregle la lista",
+        "No abrir y anotar que no pudo leer la lista",
+        "Preguntarle a la persona si tiene permiso y anotar lo que contesta"
+      ],
+      "correcta": 1,
+      "explicacion": "No abrir y anotarlo. El programa no sabe si esa persona tiene permiso, y la lista está justamente para no abrirle a cualquiera. Anotarlo hace que alguien la arregle. Abrir y revisar después deja entrar a quien no debía, y el registro llega tarde. Preguntarle a la persona reemplaza la comprobación por lo que ella diga. El error más común es pensar que hay solo dos respuestas, sí y no: «no pude saber» es la tercera, y hay que decidirla antes."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una función empieza con `permitido = True`. Después, dentro de un `try`, hace `permitido = consultar(cuenta)`. El `except Exception` solo anota el error, y la última línea es `return permitido`. `consultar` lanza una excepción. ¿Qué devuelve la función?",
+      "tipo": "opcion",
+      "opciones": [
+        "`False`, porque la excepción se atrapó y quedó anotada",
+        "Nada, porque una excepción corta la función antes del `return`",
+        "`True`, porque la asignación no llegó a hacerse"
+      ],
+      "correcta": 2,
+      "explicacion": "`True`. La excepción corta antes de guardar el resultado, así que `permitido` conserva el valor del comienzo. El `except` la atrapa y la función sigue hasta el `return`. Anotar el error está bien y no cambia la respuesta. No hace falta que el código diga `return True` para que abra: hay que seguir el camino de la excepción."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una página arma una lista de 200 turnos y llama a `puede_ver` por cada uno. Alguien le saca el `try` a esa función: si un permiso no se puede leer, la excepción sigue de largo y la página da 500. Hoy hay un turno con el permiso dañado. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nadie ve un turno ajeno, y nadie puede abrir la lista",
+        "Todos ven el turno dañado, porque ya no hay un `except` que niegue",
+        "Cada persona ve sus turnos, y solo falta el dañado"
+      ],
+      "correcta": 0,
+      "explicacion": "Nadie ve de más y nadie ve la lista. La excepción corta el pedido entero: es fail closed, con un costo grande para un solo dato. La segunda opción confunde no atrapar con permitir. La tercera es lo que se logra atrapando la excepción en `puede_ver` y contestando que no para ese turno."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "original": "57bdab128322",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A plant nursery pays a large invoice only if two people approve it. An email arrives from the supplier’s usual address, with a different bank account. Both people read the email, it seems fine and they approve. It was fake. Which change stops the next one, even if it also looks genuine?",
+      "opciones": [
+        "A third person also approves it, after reading the email",
+        "Nobody changes an account without calling the number that was already in the contract",
+        "Both people take a course on recognising fake emails"
+      ],
+      "explicacion": "Calling the number that was already there. Both approvals looked at the same thing, the email, and a third one would look at the same thing again. The course helps, and it relies on someone noticing, which is exactly what failed. The call brings in something that did not come from the message."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An invented law says in its article 2: “It binds companies that distribute drinking water”. And in article 6: “They shall report every incident within 6 hours”. A laundry with five people is putting its folder together. What does it write in the row “time limit set by that law”?",
+      "opciones": [
+        "6 hours: it is a laundry and uses a lot of water",
+        "6 hours: when in doubt, it is best to take the shortest time limit",
+        "That this law does not reach it, with article 2 next to it"
+      ],
+      "explicacion": "That it does not reach it. Article 6 gives the time limit and article 2 says for whom. Using water is not distributing it. Choosing the shortest limit seems prudent, and it records as a legal duty something that is not one. If the laundry wants to give notice quickly it can decide to, and that is noted as its own decision. It still has to look for the law that does reach it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. On Monday a log was copied to look into an error. On Wednesday the hash of the copy was calculated, a number that changes if the file changes, and it was stored where only another person has access. On Friday it is calculated again and it matches. What does that show?",
+      "opciones": [
+        "That the copy has not changed since Wednesday",
+        "That the copy has not changed since Monday",
+        "That what the log says about the error is true"
+      ],
+      "explicacion": "That it has not changed since Wednesday. Between Monday and Wednesday there was nothing to compare with. The most likely mistake is to count from when the copy was made. And a file can be intact and say something wrong: the hash compares files, not facts."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A radio station rents its broadcasting system. The contract says that whoever ends it gives 20 days’ notice. In a rehearsal, moving to another company took 35 days. The station can cope with one day off the air. Today nothing has happened: the supplier carries on and nobody gave notice. Is there anything to fix? Show the sum and propose a change.",
+      "respuesta_modelo": "Yes. If the supplier gives notice that it is ending the contract, there are 35 − 20 = 15 days off the air, and the station can cope with one. I would ask for at least 34 days’ notice, for example 45, or have another company ready until the move takes 21 days or less.",
+      "explicacion": "The contract and the plan read well separately and do not fit together. The fact that it works today does not fix it. Comparing the 20 days with the one day it can cope with does not help: you have to subtract the notice from what the move takes. Any proposal is valid if the new sum gives one day or less."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At an estate agency, an agent read the visits diary and suggested times. Marina accepted the risk until May, “because it only reads”. Today it was given permission to cancel visits. Marina says: “My signature is valid until May”. Is she right? Say what has to be settled before it uses the new permission.",
+      "respuesta_modelo": "No. She accepted an agent that only reads, and that is no longer the case. What is missing: estimating the new risk and having it accepted by someone who can; setting a cap on cancellations, who stops the agent and who stands in for them; a log of what it cancels; and who gives notice and puts things right if it cancels a visit by mistake.",
+      "explicacion": "The date is not the only thing that limits an acceptance: it is also valid only for what it described. The most likely mistake is to look at the calendar. If you only wrote “Marina should sign again”, you left out what really changes: the agent now does something that affects other people, and someone has to be able to stop it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a bakery, about six mistakes a month used to be reported. In March, a person who had reported one was named in front of everyone. In April and May, one a month was reported. The owner says: “We have improved: there are fewer mistakes”. What do those numbers show and what do they not show? What would you do?",
+      "respuesta_modelo": "They show that fewer mistakes are reported. They do not show that there are fewer: people may have been keeping quiet since March. I would compare with something that does not depend on reporting, such as returned orders, and I would change the response to whoever reports: thank them, do not name them and fix the process.",
+      "explicacion": "The number of reports mixes two things: how much happens and how much is told. Nor can we be sure that people keep quiet because of March: it is one possible explanation, and something else may have changed. That is why a second figure is needed. It is still worth fixing how people are treated right away, because it costs little and helps either way."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A tattoo studio adds date of birth to its booking form. “To send birthday greetings, in case we ever do it”. Its folder has: (1) a contract with the form company, which stores “booking data”; (2) a data record: name and phone number, to make bookings, until 6 months afterwards; (3) a plan if the form goes down: bookings on paper. Which lines change? What would you ask first?",
+      "respuesta_modelo": "Line 2 changes: a new piece of data comes in, with no purpose and no end date. Line 1 has to be looked at: date of birth may not be booking data. Line 3 stays the same: bookings are still written on paper. First I would ask whether it is really needed. If it is “in case we ever do it”, it is not asked for.",
+      "explicacion": "The safest change may be not to make it: data that is not collected cannot leak and does not have to be deleted. If you answered that adding the date to the record is enough, the row is complete and the reason still does not exist. Another answer is valid if a real use comes up, such as checking that someone is of age; then it has to be written down."
+    },
+    "final-8": {
+      "enunciado": "Fictional case. A fabric shop moves its office around the corner. The systems are on the internet, and the people and suppliers are the same. Its folder says: (1) Ana answers for the sales program; (2) the plan is printed at the office and at Ana’s home; (3) office internet: contract in the shop’s name, at the current address; (4) if the program goes down, it is back in 3 hours, and Ana recovers it from her home. Mark each line.",
+      "respuesta_modelo": "Line 1 stays the same: the same person answers. Line 2 changes a little: the sheet has to be at the new office; the one at Ana’s home stays. Line 3 changes: the service has to be moved to the new address. Line 4 stays the same: it is done from Ana’s home, and the program did not move.",
+      "explicacion": "For line 2, “it stays the same” is also valid if you say that the sheet travels with the move and who checks it. What is not valid is marking all four as “changes” because a move seems big, or all four as “the same” because the systems are on the internet. Each mark comes from its line."
+    }
+  }
+}

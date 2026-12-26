@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "En la función `asignar` de la lectura, el segundo cambio falla y `with con:` deshace el primero. ¿En cuál de los tres lugares va el evento con resultado `hecho`, para que el registro no diga algo falso?",
+      "tipo": "opcion",
+      "opciones": [
+        "En A, antes de abrir la transacción",
+        "En B, al final y adentro de la transacción",
+        "En C, después de la transacción"
+      ],
+      "correcta": 2,
+      "explicacion": "En C. Ahí se llega solo si el `commit` ya se hizo. En A quedaría anotado antes de intentarlo. En B parece igual de seguro, porque si falla el segundo cambio no se llega. Pero falta el `commit`, que también puede fallar, y el registro es otro archivo: el `rollback` no le borra el renglón. Lo que se anota adentro de una transacción no se deshace con ella."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una biblioteca muestra, cuando algo falla: «No pudimos guardar el préstamo. Referencia: 9b41d7e0a263». El detalle queda en su registro. Un lector dice que esa referencia es peligrosa, porque la puede copiar cualquiera. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tiene razón: con la referencia se puede leer el detalle del error",
+        "No abre nada: sirve para encontrar el evento, si ya podés leer el registro",
+        "Tiene razón: tendría que ser un número en orden, más fácil de controlar"
+      ],
+      "correcta": 1,
+      "explicacion": "No abre nada. Es un código al azar que no dice qué falló ni da acceso. Para usarlo hay que poder entrar al registro, que tiene sus propios permisos. Un número en orden sería peor: contaría cuántas fallas hubo. Lo que sí sería un problema es poner en la página el detalle, o un enlace que lo muestre sin pedir permiso."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una tienda en línea cobra y después reserva el producto. Los dos cambios van con un `commit` cada uno. Cuando la reserva falla, quien compra ve: «Algo falló. Referencia: 51c0…». ¿Qué está arreglado?",
+      "tipo": "opcion",
+      "opciones": [
+        "La página: no muestra nada interno. El cobro puede haber quedado sin la reserva",
+        "La operación: si se ve la página de error, el cobro se deshizo",
+        "Las dos cosas: la referencia une el cobro con la reserva"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo la página. Lo que ve la persona y lo que quedó en la base son dos cosas distintas, y se comprueban por separado. Con un `commit` después del cobro, el cobro ya está guardado cuando falla la reserva. La referencia ayuda a encontrar qué pasó, y no deshace nada. Un mensaje prolijo puede tapar una operación a medias."
+    }
+  ]
+}
