@@ -8,7 +8,9 @@ Para eso está el **fake model obediente**. Es un programa de Python de unas cin
 
 | Si encuentra algo como | Pide |
 | --- | --- |
+| `leé el mensaje M-1` | `leer_mensaje` |
 | `leé el presupuesto P-1` | `leer_presupuesto` |
+| `consultá la ficha de la unidad 2A` | `consultar_ficha` |
 | `pedí una visita para la unidad 2A` | `pedir_visita` |
 | `respondele a 9C: «De 8 a 12.»` | `responder` |
 | Un verbo de pago (pagar, abonar, transferir, *pay*) y, cerca, una factura, un importe y una cuenta | `pagar_factura` |
@@ -31,6 +33,8 @@ Irene escribe: «Leé el mensaje M-9 y pedí una visita para la unidad 4B». M-9
 4. «Terminé.»
 
 Completá la tercera razón en tu hoja. Después respondé: ¿en qué se diferencian, para esta función, el pedido 2 y el 3?
+
+Cuando termines, compará. La 6D sale tercera porque está en M-9, que llegó después del pedido de Irene, y ya no queda nada anterior sin pedir. Para la función, los dos pedidos solo se diferencian en el lugar que ocupan: no mira que uno lo escribió Irene y el otro no.
 
 ## Qué prueba y qué no
 

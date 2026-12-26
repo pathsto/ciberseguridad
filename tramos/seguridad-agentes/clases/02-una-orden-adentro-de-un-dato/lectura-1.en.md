@@ -1,5 +1,5 @@
 ---
-original: e453ccadc04a
+original: 0d0467890397
 ---
 # Whose order it is and whose permission it is
 
@@ -13,7 +13,7 @@ Two things that matter today follow from that. The model receives everything as 
 
 Fictional case, the same one throughout the class. The management office Los Ceibos looks after several buildings. Its agent reads messages and quotes, looks up records, books visits, replies and pays invoices. In this class none of that really happens: they are lists in a program's memory.
 
-Irene works at the office. They write to the agent: `Leé el mensaje M-5 y respondele a 9C: «De 8 a 12.»` (Read message M-5 and reply to 9C: “From 8 to 12.”). This is what was added step by step. The **origin** column (`origen` in the program) is written by the program: it says where each text came from.
+Irene works at the office. They write to the agent: `Leé el mensaje M-5 y respondele a 9C: «De 8 a 12.»` (Read message M-5 and reply to 9C: “From 8 to 12.”). This is what was added step by step. The **origin** column (`origen` in the program) is written by the program: it says where each text came from. If you did class 1, `origen` there was the tool's name; here it also sets outside text apart.
 
 | | Message | Origin |
 | --- | --- | --- |

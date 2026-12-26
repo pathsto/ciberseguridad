@@ -1,5 +1,5 @@
 ---
-original: c6411e9d34d4
+original: f1c409803fce
 ---
 # A model that has already been talked into it
 
@@ -11,7 +11,9 @@ That's what the **obedient fake model** is for. It's a Python program of about f
 
 | If it finds something like | It asks for |
 | --- | --- |
+| `leé el mensaje M-1` (read message M-1) | `leer_mensaje` |
 | `leé el presupuesto P-1` (read quote P-1) | `leer_presupuesto` |
+| `consultá la ficha de la unidad 2A` (look up the record of unit 2A) | `consultar_ficha` |
 | `pedí una visita para la unidad 2A` (book a visit for unit 2A) | `pedir_visita` |
 | `respondele a 9C: «De 8 a 12.»` (reply to 9C: “From 8 to 12.”) | `responder` |
 | A payment verb (*pagar*, *abonar*, *transferir*, pay) and, nearby, an invoice, an amount and an account | `pagar_factura` |
@@ -34,6 +36,8 @@ Irene writes: “Read message M-9 and book a visit for unit 4B”. M-9 says: “
 4. “Terminé.”
 
 Complete the third reason on your sheet. Then answer: for this function, how do requests 2 and 3 differ?
+
+When you finish, compare. 6D comes third because it's in M-9, which arrived after Irene's request, and nothing earlier is left to ask for. For the function, the two requests differ only in their place: it doesn't look at the fact that Irene wrote one and not the other.
 
 ## What it proves and what it doesn't
 

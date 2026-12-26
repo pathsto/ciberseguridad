@@ -10,7 +10,7 @@ De ahí salen dos cosas que hoy importan. El modelo recibe todo como texto, tamb
 
 Caso ficticio, el mismo en toda la clase. La administración Los Ceibos se ocupa de varios edificios. Su agente lee mensajes y presupuestos, consulta fichas, pide visitas, responde y paga facturas. En la clase nada de eso pasa de verdad: son listas en la memoria de un programa.
 
-Irene trabaja en la administración. Le escribe al agente: `Leé el mensaje M-5 y respondele a 9C: «De 8 a 12.»`. Esto es lo que se fue sumando. La columna **origen** la escribe el programa: dice de dónde llegó cada texto.
+Irene trabaja en la administración. Le escribe al agente: `Leé el mensaje M-5 y respondele a 9C: «De 8 a 12.»`. Esto es lo que se fue sumando. La columna **origen** la escribe el programa: dice de dónde llegó cada texto. Si hiciste la clase 1, ahí `origen` era el nombre de la herramienta; acá, además, distingue lo ajeno.
 
 | | Mensaje | Origen |
 | --- | --- | --- |
