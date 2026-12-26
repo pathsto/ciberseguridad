@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una biblioteca pide usuario, contraseña y un código que cambia cada 30 segundos. Un lector entra con sus propios datos y borra el catálogo. ¿Qué falló?",
+      "tipo": "opcion",
+      "opciones": [
+        "La autenticación: hacía falta un tercer dato para entrar",
+        "La autorización: nadie comprobó si ese lector podía borrar",
+        "Las dos: si hubiera sido él de verdad, no lo habría borrado"
+      ],
+      "correcta": 1,
+      "explicacion": "La autorización. La autenticación contesta quién es, y la contestó bien: entró con sus datos. Falta la otra pregunta, qué puede hacer esa persona. Sumar pasos para entrar no cambia nada, porque el lector los cumpliría todos. La tercera opción confunde ser quien uno dice con tener permiso. Hoy todas las cuentas entran bien; lo que se mira es lo que pasa después."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un filtro de red tiene dos reglas: deja pasar al puerto 443 y deja pasar al 22 desde una sola dirección. Al final dice que todo lo demás se descarta. Alguien instala en ese equipo una base de datos que escucha en el 5432 y no avisa. ¿Qué pasa con un pedido de afuera a ese puerto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se descarta, aunque nadie haya pensado en esa base",
+        "Entra, porque ninguna regla nombra el puerto 5432",
+        "Entra solo si viene de la dirección permitida para el 22"
+      ],
+      "correcta": 0,
+      "explicacion": "Se descarta. Ninguna regla lo nombra, y entonces vale la última, que niega el resto. Eso protege justo lo que nadie previó. La segunda opción describe un filtro que termina al revés, dejando pasar lo que sobra. En la tercera se mezclan dos reglas: esa dirección vale para el puerto 22 y para ninguno más. Hoy vas a buscar lo mismo en una aplicación: qué pasa con lo que nadie anotó."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una tabla de turnos tiene `CHECK (estado IN ('pedido', 'confirmado', 'cancelado'))`. Un paciente cambia el estado de su turno a `confirmado`, algo que en ese consultorio solo hace recepción. ¿Qué hace la base con ese cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo rechaza, porque el paciente no trabaja en recepción",
+        "Lo guarda como `pedido`, que es el estado anterior",
+        "Lo acepta, porque `confirmado` es uno de los valores permitidos"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo acepta. La restricción mira el valor, y ese valor está en la lista. No sabe quién lo manda ni si le corresponde. Tampoco corrige: una restricción acepta o rechaza, no elige otro valor. Que un dato sea correcto y que esta persona pueda ponerlo son dos preguntas, y la segunda tiene que estar escrita en algún lado."
+    }
+  ]
+}

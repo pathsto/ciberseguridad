@@ -1,0 +1,32 @@
+{
+  "original": "3b248d50312d",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Per completed task, design A spends 30 credits on the model and 4 minutes of review. B spends 50 credits and 2 minutes. From which price of the minute is B better?",
+      "opciones": [
+        "Above 10 credits",
+        "Above 5 credits",
+        "At none: B always spends more on the model"
+      ],
+      "explicacion": "Above 10. B spends 20 credits more on the model and saves 2 minutes: 20 ÷ 2 = 10, and there they tie at 70. The most likely mistake is 5, which comes from dividing 20 by A's 4 minutes instead of by the difference. The third looks at only one part of the cost."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Before testing, a club wrote: “It has to complete at least 9 out of 10 tasks”. Of the three designs, the one with the lowest cost per completed task completed 6 out of 10. What should be done?",
+      "opciones": [
+        "Choose it anyway: that cost already counts the ones that failed",
+        "Lower the condition to 6, now that it's known what is possible",
+        "Leave it out and compare the ones that meet the condition"
+      ],
+      "explicacion": "Leave it out. The condition says how well it has to work to be useful; the cost decides among the useful ones. The most likely mistake is the first: it's true that the cost counts the ones that failed, but it doesn't say that leaving four tasks out of ten undone is acceptable. Changing the condition after seeing the result makes it useless."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A team changes its agent's model for a smaller one. Spending on the model drops by 40%. Someone proposes leaving it like that because “we're already saving”. What still has to be looked at?",
+      "opciones": [
+        "Whether the small model's price will keep dropping",
+        "How many tasks it completes now and how long reviewing them takes",
+        "Nothing: the same task is done with less spending"
+      ],
+      "explicacion": "How many it completes and how long reviewing them takes. If it fails more or leaves more to look at, the cost per completed task can go up even though the bill goes down. The most likely mistake is the third, which takes for granted exactly what has to be measured: that the same tasks get done. What happens to the price later doesn't say whether it's worth it today."
+    }
+  }
+}

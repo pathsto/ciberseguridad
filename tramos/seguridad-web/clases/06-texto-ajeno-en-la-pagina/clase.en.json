@@ -1,0 +1,116 @@
+{
+  "original": "e08e2dfe451a",
+  "titulo": "Someone else’s text on the page: cross-site scripting (XSS)",
+  "objetivos": [
+    "Recognize where on the page someone else’s text lands and predict whether it can run there.",
+    "Choose the safe output for each place: escaping, quotes, a list of allowed schemes, `tojson` or `textContent`.",
+    "Write tests that compare what is read with what was written, and say what is left to look at in the browser.",
+    "Treat the text an agent writes with the same care as anyone else’s.",
+    "Explain with two examples why deleting words from a text does not fix the cause."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python program, with functions, dictionaries, `if` and `try`, as in Problem solving and programming and in class 12 of Data and databases.",
+    "Read an HTTP request and response: method, path, headers and body, as in class 12 of Data networks.",
+    "Say why data is not pasted into the text of a query, as in class 12 of Data and databases. The review recalls it.",
+    "Open a terminal, move between folders and run a program. What is needed of HTML, JavaScript, Flask and tests is explained here."
+  ],
+  "entender": [
+    "Why someone else’s text can run in the reader’s browser, and what it can do there.",
+    "Why escaping is enough between two tags and not in a link or inside a `<script>`.",
+    "What a test that reads the HTML sees and what has to be looked at in a browser."
+  ],
+  "construir": {
+    "que": "A Flask page that shows someone else’s text in five places without it running, with the table of each place, its fix, its test and what was observed in the browser.",
+    "comprobar": "Run the tests before fixing: the ones for the title, the surname, the photo, the device and the summary have to fail. After the fix they all pass, and in the browser none of the five variants changes the tab. The case that exposes badly done work is `Cambiar <b>vidrio</b> & marco`: it has to read in full, signs included. Put `innerHTML` back and see whether any test notices."
+  },
+  "bibliografia": {
+    "xss-owasp": {
+      "para_que": "In English. “Output Encoding” and “Safe Sinks” are the reading for part 1: which output goes in each place on the page."
+    },
+    "flask-seguridad": {
+      "para_que": "In English. “Cross-Site Scripting (XSS)”: what Jinja escapes and the two cases that are left to you."
+    },
+    "salida-owasp-es": {
+      "para_que": "In Spanish. A short list: encode just before delivering, and according to who receives it."
+    },
+    "xss-mdn": {
+      "para_que": "In English. What code running in a page can do, and the contexts of a document."
+    },
+    "flask-plantillas": {
+      "para_que": "In English. In which templates Flask escapes on its own and what `safe` does."
+    },
+    "jinja-plantillas": {
+      "para_que": "In English. The `tojson` filter and where it can be used."
+    },
+    "innerhtml-mdn-es": {
+      "para_que": "In Spanish. Why a `<script>` added this way does not run and other forms do."
+    },
+    "innerhtml-mdn-en": {
+      "para_que": "In English. The same page, with its security section."
+    },
+    "textcontent-mdn-es": {
+      "para_que": "In Spanish. How it differs from `innerHTML`."
+    },
+    "textcontent-mdn-en": {
+      "para_que": "In English. The same comparison."
+    },
+    "esquema-javascript-mdn": {
+      "para_que": "In English. When a `javascript:` address runs and what `void` is for."
+    },
+    "url-python": {
+      "para_que": "In English. `urlsplit`, and the warning that splitting an address does not check it."
+    },
+    "script-whatwg": {
+      "para_que": "In English. The recommendation to escape `</script` inside a script."
+    },
+    "salida-modelos-owasp": {
+      "para_que": "In English. Why what a model writes is treated as someone else’s text."
+    },
+    "flask-pruebas": {
+      "para_que": "In English. What the test client does. It uses pytest; here we use unittest."
+    },
+    "csp-mdn": {
+      "para_que": "In English. The second barrier the class mentions: which programs a page can run."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The book that turned everything bold (8 min)",
+      "texto": "Fictional case. A neighbourhood library has a page where anyone can recommend a book. The title the person writes appears in a heading, inside a field for copying it and in a summary put together by an assistant. They can also leave a link. One day somebody writes `Cocina <b>fácil` (easy cooking) and, from there down, the whole page looks bold. What happened? What else could a text like that do, and to whom: to whoever wrote it, to the library or to whoever is looking? Somebody suggests deleting the `<` sign from everything that is saved. Is that enough for the four places? What would be lost? Lastly, how would you check that it was fixed? Answer without looking anything up and explain why. Keep your answer: you will go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring with you (6 min)"
+    },
+    "lectura": {
+      "titulo": "Text that is read as a page (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Where it runs and what gets escaped (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "The place decides (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Quotes, schemes and lists (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the browser adds, and what fixes nothing (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What can be concluded (6 min)"
+    },
+    "practica": {
+      "titulo": "Someone else’s text in five places (165 min)"
+    },
+    "error": {
+      "titulo": "The notes on the five places (17 min)",
+      "pista": "For each note, follow the text to where it is shown. Ask yourself who reads it there and, if it talks about a test, which part of that route it saw."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revised (15 min)"
+    }
+  }
+}

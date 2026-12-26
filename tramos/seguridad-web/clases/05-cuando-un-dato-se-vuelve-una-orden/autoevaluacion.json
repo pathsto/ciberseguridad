@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un programa en Python busca en unas notas con `re.search(texto, nota)`. `re.search` lee su primer argumento como una **expresión regular**: un modelo de texto donde el punto quiere decir «cualquier carácter». Alguien busca el precio `3.50` y aparece también una nota que dice `3150`. ¿Qué arreglo va a la causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Avisar en la página que no se busque con puntos",
+        "Sacar del resultado las notas que no tengan un punto",
+        "Buscar el texto como texto: `texto in nota`"
+      ],
+      "correcta": 2,
+      "explicacion": "Buscarlo como texto. `re.search` es un intérprete, y el dato se estaba leyendo como un modelo. `in` no interpreta nada: compara carácter por carácter. Las otras dos dejan el dato donde estaba. La segunda, además, deja pasar una nota que diga «cuesta 3150. Avisar». No hace falta que haya una base ni un shell: alcanza con que alguien lea el dato como algo más que un dato."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un sitio de alquileres deja ordenar por cualquier columna que exista en la tabla: antes de pegar la palabra, comprueba que esté en la lista de columnas que le da la base. La tabla tiene `precio_minimo`, el precio más bajo que aceptaría cada dueño, que la página no muestra. ¿Qué pasa si alguien ordena por ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "El orden revela algo de esos precios, aunque la consulta no cambie de otra manera",
+        "Nada: la palabra está en una lista, así que no hay ningún problema",
+        "La base lo impide, porque esa columna no está entre las que se muestran"
+      ],
+      "correcta": 0,
+      "explicacion": "Revela algo. Se ve qué propiedad acepta menos que otra, aunque no aparezca el número. La comprobación evita que se pegue cualquier texto, y eso está bien. Pero la lista tiene que decir qué ofrece la página, no qué existe. La base no lo impide: se puede ordenar por una columna que no se muestra. Una lista copiada de la tabla crece sola cada vez que alguien agrega una columna."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un comercio carga todas las noches el archivo de precios de un proveedor, con parámetros. A la mañana, otro programa lee los nombres de esa tabla y los pega en una consulta para buscar las ventas. Quien lo escribió dice: «esos nombres salen de nuestra base». ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien, porque la carga de la noche usa parámetros",
+        "Que los escribió el proveedor, y van como parámetro en la consulta de la mañana",
+        "Que hay que limpiar el archivo antes de cargarlo, y con eso alcanza"
+      ],
+      "correcta": 1,
+      "explicacion": "Los escribió el proveedor. Pasar por la base no cambia de quién son, y la carga bien hecha solo asegura que quedaron tal cual. La orden se arma a la mañana, y ahí se separa. Limpiar el archivo cambia nombres correctos, como `Lámpara 6\"`, y no arregla lo ya cargado. Tampoco hace falta mala intención: con un apóstrofo, esa consulta falla."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un programa convierte fotos con `subprocess.run([\"convertidor\", nombre], check=True)`. Una prueba manda `foto; touch marca.txt`, comprueba que no aparezca `marca.txt` y pasa. ¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el nombre no puede cambiar lo que hace el programa que convierte",
+        "Que ese nombre no hizo correr otra orden; no dice nada de uno que empiece con guion",
+        "Nada, porque sin `shell=True` esa prueba no tiene ningún sentido"
+      ],
+      "correcta": 1,
+      "explicacion": "Muestra eso y no más. No hay shell que lea el `;`, y la prueba lo confirma. Para el otro lector, el convertidor, hace falta otra prueba, con un nombre que empiece con guion. La tercera opción exagera: la prueba avisa si mañana alguien agrega `shell=True`. Un nombre de cada prueba cuida a un lector distinto."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una cancha de pádel tiene una página de turnos. Una función hace `\"SELECT dia, hora FROM turnos WHERE socio = ? AND cancha = '\" + cancha + \"' ORDER BY \" + orden`. Otra lee de la base el apodo que cada socio eligió y hace `subprocess.run(f\"imprimir --copias 1 {apodo}\", shell=True)`. El programa `imprimir` acepta `--`. Armá la tabla: dato, quién lo lee, orden que se podría formar con un texto inofensivo, arreglo y prueba. Después decí qué prueba del uso común sumarías, y qué no probaría tu tabla.",
+      "respuesta_modelo": "Cancha: la lee la base. Con `x' OR '1'='1` queda `socio = ? AND cancha = 'x' OR '1'='1'` y vuelven turnos de otros. Arreglo: parámetro. Prueba: con ese texto no vuelve ningún turno. Orden: la lee la base. Con `dia LIMIT 1` vuelve un solo turno. Arreglo: elegir de una lista con `dia` y `hora`; no puede ser un parámetro. Prueba: con ese texto se rechaza, o sale en el orden que se eligió por defecto con todos los turnos. Apodo, primer lector: el shell. Con `$(touch marca.txt)` se crea un archivo. Arreglo: una lista de argumentos y sin shell. Prueba: no aparece el archivo y se imprime el apodo tal cual. Apodo, segundo lector: `imprimir`. Con `--copias=9` cambia la cantidad. Arreglo: `--` antes del apodo. Prueba: sale una copia con ese texto. Que el apodo venga de la base no cambia nada: lo escribió un socio. Uso común: un apodo como `D'Artagnan` o `La 10\"` se imprime igual, y ordenar por hora ordena. No prueba otras funciones, ni que alguien ya lo haya usado.",
+      "explicacion": "Lo que más se olvida es que el apodo tiene dos lectores y necesita dos arreglos, cada uno con su prueba. También se olvida que un apodo guardado sigue siendo ajeno. Si pusiste el orden como parámetro, fijate qué haría: no da error y no ordena. Por eso una de las pruebas tiene que mirar que la lista siga saliendo ordenada."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una función pega un texto ajeno en una consulta. Un equipo propone cambiar la cuenta con la que entra el programa por otra que solo puede leer la tabla `turnos`, y no tocar la función. ¿Qué queda después del cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "La falla queda: menos daño posible, pero se pueden leer turnos ajenos",
+        "Ninguna falla: si la cuenta no puede escribir, el texto no puede cambiar la consulta",
+        "La misma falla y el mismo daño posible: el cambio no sirve para nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda la falla, con menos alcance. La cuenta ya no deja escribir ni leer otras tablas, y eso vale la pena. La consulta se sigue pudiendo cambiar, y los turnos de todos están en la tabla que sí se puede leer. Limitar permisos y separar el dato contestan preguntas distintas: cuánto se puede perder y por qué se pierde. Conviene hacer las dos cosas."
+    }
+  ]
+}

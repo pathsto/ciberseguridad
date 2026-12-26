@@ -265,6 +265,17 @@
       "revisado": null
     },
     {
+      "id": "flask-before-request",
+      "titulo": "API: before_request y request.endpoint (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: before_request, request.endpoint y request.url_rule. Dice que una función registrada así corre antes de cada pedido y puede cortarlo, y cómo saber qué ruta coincidió. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "inyeccion-owasp",
       "titulo": "Injection Prevention Cheat Sheet",
       "autor": "Equipo de OWASP Cheat Sheet Series",
@@ -305,6 +316,83 @@
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 5. Leído: esa sección. Es la misma página en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sql-owasp",
+      "titulo": "SQL Injection Prevention Cheat Sheet",
+      "autor": "Equipo de OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: «Introduction» y «Primary Defenses». Dice qué partes de una consulta no aceptan parámetros, cómo elegirlas de una lista propia y que lo ya guardado se trata igual.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite3-python-es",
+      "titulo": "sqlite3: Cómo usar marcadores de posición para vincular valores en consultas SQL",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 5. Leído: esa sección. Muestra una consulta armada pegando texto y la misma con marcadores. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite3-python-en",
+      "titulo": "sqlite3: How to use placeholders to bind values in SQL queries",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: esa sección. Es la misma página en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "argparse-python-es",
+      "titulo": "argparse: Argumentos conteniendo -",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/argparse.html#arguments-containing",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 5. Leído: esa sección. Dice cuándo un argumento que empieza con guion se toma como opción y qué hace `--`. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "argparse-python-en",
+      "titulo": "argparse: Arguments containing -",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/argparse.html#arguments-containing",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: esa sección. Es la misma página en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sql-portswigger",
+      "titulo": "SQL injection: Second-order SQL injection",
+      "autor": "PortSwigger",
+      "url": "https://portswigger.net/web-security/sql-injection",
+      "licencia": "Sin licencia abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: solo «Second-order SQL injection». Explica por qué un dato guardado con cuidado puede volverse una orden después. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "inyeccion-top10",
+      "titulo": "A05:2025 Injection",
+      "autor": "OWASP",
+      "url": "https://top10.owasp.org/2025/A05_2025-Injection/",
+      "licencia": "CC-BY-3.0",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: «Description» y «How to prevent». Reúne los intérpretes donde aparece la misma falla y recomienda leer el código además de probar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -364,6 +452,94 @@
       "revisado": null
     },
     {
+      "id": "xss-mdn",
+      "titulo": "Cross-site scripting (XSS)",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «Overview», «Anatomy of an XSS attack» y «Output encoding», con sus contextos. Explica qué puede hacer el código que corre en una página y por qué cada lugar necesita otra codificación.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "innerhtml-mdn-es",
+      "titulo": "Element: innerHTML",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/API/Element/innerHTML",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 6. Leído: las consideraciones de seguridad. Dice que un <script> agregado así no se ejecuta y que hay otras formas de ejecutar código.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "innerhtml-mdn-en",
+      "titulo": "Element: innerHTML property",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «Security considerations», en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "textcontent-mdn-es",
+      "titulo": "Node: textContent",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/API/Node/textContent",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 6. Leído: «Diferencias con innerHTML». Dice que el texto no se procesa como HTML.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "textcontent-mdn-en",
+      "titulo": "Node: textContent property",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «Differences from innerHTML», en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "esquema-javascript-mdn",
+      "titulo": "javascript: URLs",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/javascript",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la descripción y los ejemplos con href. Explica cuándo se ejecuta una dirección con ese esquema y para qué sirve void.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-plantillas",
+      "titulo": "Templates (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/templating/",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «Jinja Setup» y «Controlling Autoescaping». Dice en qué plantillas escapa Flask por su cuenta y qué hace el filtro safe. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "script-whatwg",
+      "titulo": "HTML Standard, «Restrictions for contents of script elements»",
+      "autor": "WHATWG",
+      "url": "https://html.spec.whatwg.org/multipage/scripting.html#restrictions-for-contents-of-script-elements",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: el primer párrafo de esa sección. Recomienda escapar «</script» dentro de los textos de un script.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "csp-owasp",
       "titulo": "Content Security Policy Cheat Sheet",
       "autor": "Equipo de OWASP Cheat Sheet Series",
@@ -381,7 +557,7 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
       "licencia": "CC-BY-SA-2.5",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: las partes sobre nonces, scripts en línea, protección contra marcos y prueba de una política. Amplía cómo aplica la política el navegador.",
+      "por_que": "Clases 6 y 7. Leído: las partes sobre nonces, scripts en línea, protección contra marcos y prueba de una política. Amplía cómo aplica la política el navegador; la clase 6 la nombra como segunda barrera.",
       "tipo": "documento",
       "revisado": null
     },
@@ -480,7 +656,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: «Authentication and Error Messages» y «Login Throttling». Compara respuestas que revelan si una cuenta existe y formas de limitar intentos.",
+      "por_que": "Clase 8. Leído: «Authentication and Error Messages», «Protect Against Automated Attacks» y «Login Throttling». Compara respuestas que revelan si una cuenta existe y formas de limitar intentos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -502,7 +678,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: «Forgot Password Request», «URL Tokens» y las notas sobre la cabecera Host. Da las condiciones de un enlace de recuperación.",
+      "por_que": "Clase 8. Leído: «Forgot Password Request», «User Resets Password», «URL Tokens» y las notas sobre la cabecera Host. Da las condiciones de un enlace de recuperación.",
       "tipo": "documento",
       "revisado": null
     },
@@ -514,6 +690,61 @@
       "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 8. Leído: §3.2.2. Fija un máximo de intentos fallidos seguidos y propone esperas crecientes. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "secrets-python-es",
+      "titulo": "secrets: Genera números aleatorios seguros para trabajar con secretos",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/secrets.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 8. Leído: «Generando tokens» y «¿Cuántos bytes deben tener los tokens?». Da la función que arma el token del enlace y su tamaño. En español, con partes en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "secrets-python-en",
+      "titulo": "secrets: Generate secure random numbers for managing secrets",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/secrets.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: «Generating tokens» y «How many bytes should tokens use?». Es la misma documentación en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "host-mdn-es",
+      "titulo": "Host",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Headers/Host",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 8. Leída entera. Es una cabecera del pedido: dice a qué servidor se le habla, y la manda quien pide.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "host-mdn-en",
+      "titulo": "Host header",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Host",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 8. Leída entera. Es la misma página en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mock-python",
+      "titulo": "unittest.mock: mock object library",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/unittest.mock.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: wraps, call_count y «Where to patch». Es lo que usa la práctica para contar cuántas veces se calcula un hash sin cambiar su resultado. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -536,6 +767,39 @@
       "licencia": "BSD-3-Clause (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 9. Leído: esa sección. Avisa que la cookie de sesión de Flask está firmada, pero su contenido se puede leer. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-config",
+      "titulo": "Configuration Handling (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/config/",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: SECRET_KEY, las opciones que empiezan con SESSION_COOKIE y PERMANENT_SESSION_LIFETIME. Dice qué atributos trae la cookie de sesión si no se cambia nada y que una firma se acepta hasta 31 días. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "guia-cookies-mdn-es",
+      "titulo": "HTTP cookies",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Cookies",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 9. Leído: para qué se usan, cookies de sesión, Secure y HttpOnly, y SameSite. No trata los prefijos del nombre y algunas partes son más viejas que las de la página en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "guia-cookies-mdn-en",
+      "titulo": "Using HTTP cookies",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: para qué se usan, su duración, la sección de seguridad y los prefijos. Recomienda renovar la cookie de sesión cuando la persona ingresa.",
       "tipo": "documento",
       "revisado": null
     },
@@ -678,7 +942,7 @@
       "url": "https://docs.python.org/3/library/urllib.parse.html#url-parsing-security",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: esa sección. Avisa que separar una dirección en partes no es validarla. Solo enlace.",
+      "por_que": "Clases 6 y 12. Leído: esa sección y, para la clase 6, urlsplit. Avisa que separar una dirección en partes no es validarla. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

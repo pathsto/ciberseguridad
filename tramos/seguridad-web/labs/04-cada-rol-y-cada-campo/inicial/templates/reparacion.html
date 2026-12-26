@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es">
+<title>Reparación {{ r.numero }}</title>
+<h1>{{ r.titulo }}</h1>
+<p>{{ r.detalle }}</p>
+<p>Estado: {{ r.estado }}. Costo: {{ r.costo }}.</p>
+{% if session.rol == "coordinacion" %}
+<form method="post" action="/reparaciones/{{ r.numero }}/asignar">
+  <label>Número de quien la repara <input name="tecnico" required></label>
+  <button>Asignar</button>
+</form>
+{% endif %}
+</html>

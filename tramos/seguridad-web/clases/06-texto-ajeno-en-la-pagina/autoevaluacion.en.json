@@ -1,0 +1,64 @@
+{
+  "original": "dba8e360044f",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A library stores authors. `O'Brien <junior>` goes into an SQL query and also into an `<h2>` in a Flask template. Where does each precaution go?",
+      "opciones": [
+        "HTML escaping on saving, which works for both uses",
+        "A parameter in the query and escaping on the page",
+        "A rule that rejects `'` and `<` when the author is loaded"
+      ],
+      "explicacion": "One precaution in each use. The query and the page read the same text with different rules: for one the apostrophe matters, for the other the `<`. Escaping for HTML on saving leaves a changed name in the database, and it is not a query’s protection. Rejecting those signs leaves O'Brien out. It is the same cause in two places: data that can be read as part of something else."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A job board shows each company’s site in a link, with quotes, escaped and only if the scheme is `https`. Somebody loads `https://ingreso-falso.example`, a fake sign-in site. The link appears. What do you say?",
+      "opciones": [
+        "That the list worked: it prevents running code, and says nothing about the destination",
+        "That the list failed: it had to stop a deceptive address",
+        "That the site can be trusted, because it passed the list and uses `https`"
+      ],
+      "explicacion": "The list worked. Its job is that touching the link runs nothing on this page, and it does that. Which site it leads to is another question. `https` says that the connection is protected, not that there is somebody honest on the other side. If fake sites are a worry, another measure is needed, such as reviewing companies before publishing them. It is worth writing down what each defence covers, so as not to ask of it what it does not give."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. This is the only test of a page that shows nicknames: it loads `<script>x</script>` as a nickname and checks that `<script>x` is not in the HTML. It passes. Then somebody changes the page, which now deletes the word `script` and shows the rest unescaped. What happens to the test?",
+      "opciones": [
+        "It fails, because the nickname is no longer shown escaped",
+        "It still passes, and that is fine: no script reaches the page",
+        "It still passes: it was better to check that the nickname reads in full"
+      ],
+      "explicacion": "It still passes and gives no warning. It looks for a text to be missing, and that text is missing both if it was escaped and if it was half deleted. An image with `onerror` does not carry that word and would come out whole. A test that compared what is read with what was written would have failed, because the nickname was changed. Saying what you expect to see rules out every way of getting it wrong at once, including showing an empty page."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a vet’s, whoever brings an animal writes a note, and reception reads it on a screen that shows every record. It has been checked that each client account sees only its own records. The note comes out unescaped. Somebody says: “it is a minor risk, because whoever writes the note cannot see anything that is not theirs”. What do you answer?",
+      "opciones": [
+        "That it is so: the permission of whoever writes limits what their note can do",
+        "That the note runs on the reception screen, with what reception can see",
+        "That it depends on whether whoever writes knows reception’s password"
+      ],
+      "explicacion": "That it runs at reception. Each account’s permission is well checked and works for the requests that account makes. But a program placed in the note is run by reception’s browser, with that session: it needs no password, because reception has already signed in. To measure the risk you have to look at who reads. Here the reader is the one who sees the most, and it is best fixed first."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A community radio station receives song requests. The page shows: the name of whoever asks, in an `<h2>`; the message, in the `value` of a field; a link to the song; and `const PEDIDO = ...`, with the name and the message, for a program that builds a sign. Also, one of the station’s assistants writes an introduction from what it reads in the message, and another program adds it once the page is already open. For each of the five places, write which output goes there and with what text you would check that it is right. Say which ones you can check with the test client and which ones need a browser. Add an ordinary message that has to look the same. What would all that not prove?",
+      "respuesta_modelo": "Name in the `<h2>`: escaping, without `safe`; it is tested with `<script>document.title = 'cambiado'</script>`, and the `h2` has to say exactly that. Message in `value`: quotes and escaping; it is tested with `hola onfocus=document.title='cambiado'`, and the field has the whole message and no other attribute. Link: a list with `https` and `http`, as well as quotes and escaping; it is tested with `javascript:void(document.title = 'cambiado')` and another scheme, and there must not be a link there. `PEDIDO`: `tojson` on a dictionary; it is tested with a message that has `</script>`, and the data arrives unchanged with no extra scripts. Introduction: `textContent`; it is tested with `<img src=x onerror=\"document.title = 'cambiado'\">`. The first four are checked with the client; the introduction needs the browser, where the tab must not change and the text has to read in full. Ordinary message: `Can you play \"Moon & sun\" for D'Ávila? <3`. It would not prove other pages that use the same texts, that the linked song is a good one, what the sign program does with `PEDIDO`, or whatever is added later.",
+      "explicacion": "What is most often forgotten is that the same message lands in two places, the field and `PEDIDO`, and needs a different output in each. Second comes the introduction: one of the station’s assistants writes it, but from someone else’s message. If for the last place you proposed adding the introduction on the server, with Jinja’s escaping, that works too, and then the client is enough. If you proposed deleting words from the message, go back to part 5 of the practice."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A site shows reviews with `textContent`. It adds an assistant that translates them, and inserts the translation with `innerHTML`, “because it comes from our own service”. What do you do?",
+      "opciones": [
+        "You ask the assistant, in its instructions, never to write HTML",
+        "You leave it like that: the original review is already shown as text",
+        "You add the translation with `textContent` too"
+      ],
+      "explicacion": "The translation goes the same way as the review. The assistant may leave the tags as they were, and then what somebody wrote reaches `innerHTML` by another route. Taking care of the original does not take care of the copy. Asking it not to write HTML may help, but does not guarantee it, and the page does not check it. The output is chosen by the place, and that part is decided by the program."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A page shows the status of a delivery in `<li class={{ estado }}>` and a note from the buyer in `<li title={{ nota }}>`. The server picks `estado` from three fixed words. There is time to fix one of the two lines today. Which one, and why?",
+      "opciones": [
+        "The one with the note: there, someone else’s text can add attributes",
+        "The one with the status: it is on every delivery and the note only on some",
+        "Either: both are missing their quotes equally"
+      ],
+      "explicacion": "The one with the note. Both are missing quotes, but today only one receives a text that the application did not write. A note with two words already adds an attribute. The status comes from three words of our own, so nobody outside can change it. It is still worth adding the quotes to both when possible: if tomorrow the status comes from somewhere else, nobody will remember this line."
+    }
+  }
+}
