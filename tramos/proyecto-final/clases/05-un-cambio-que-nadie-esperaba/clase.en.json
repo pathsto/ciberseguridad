@@ -1,0 +1,71 @@
+{
+  "original": "4037640ee26d",
+  "titulo": "A change nobody expected",
+  "saber_antes": [
+    "Have the project folder with what you submitted in phases 1 to 4: the paperwork, the defences with their tests and the agent’s limits.",
+    "Write a short Python test that fails on one version and passes on another, with the support from phase 3.",
+    "Save a commit, see what changed since another one and recover a file.",
+    "Know that accepting a risk needs a name and a date."
+  ],
+  "entender": [
+    "Why news can leave work nobody touched with nothing to rest on, and where that support was written.",
+    "Why a test can keep passing and no longer tell you anything.",
+    "When waiting is a decision, and what doesn’t come back when you go back."
+  ],
+  "construir": {
+    "que": "The response to a piece of news picked at random: the assumptions that fell with the place where they were, two options compared, the smallest change that is enough within 8 fictional hours and the way back, rehearsed.",
+    "comprobar": "Run everything before, after and on the way back, and compare the three summaries. The case that uncovers careless work is the test of something that gets rejected: if it passes because everything is now rejected, it isn’t testing anything."
+  },
+  "objetivos": [
+    "Save the state of a piece of work and open news that changes a fact it depended on",
+    "Name the fallen assumptions from four phases and the file where each one was",
+    "Tell the tests that still say something from those that merely keep passing",
+    "Compare two options, one of them waiting, with their hours and what stays open",
+    "Make the smallest change, run everything again and rehearse the way back"
+  ],
+  "bibliografia": {
+    "nist-cambios": {
+      "para_que": "In English. Sections 2.3.9 and 3.3.2, and the start of 3.3.3 up to the list of five steps, for part 1."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The door that had already been tested (8 min)",
+      "texto": "Fictional case. A nursery school has a door that opens with a card. Whoever installed it made five tests, and all five pass: for example, that a family can’t get in after 18:00. Today some news arrives: from tomorrow, a cleaning company will come in at 20:00. There’s half a day to prepare. Write: 1) what you check first, and where; 2) a test that will keep passing and could reassure you for no reason; 3) what you do tomorrow at 20:00 if what you changed doesn’t work. Answer without looking anything up. Save your answer: you’ll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A change reaches further than the part that changed (7 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What was taken for granted (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "A test that passes and no longer tells you anything (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Passing isn’t enough (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Choose, change little and be able to go back (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Waiting and going back (6 min)"
+    },
+    "practica": {
+      "titulo": "News at La Percha Andariega (465 min)"
+    },
+    "error": {
+      "titulo": "The library’s submission (20 min)",
+      "pista": "For each sentence, look for the fact that supports it. Notice what each test looks at, until when a rehearsal is valid and who receives each warning."
+    },
+    "final": {
+      "titulo": "New cases (23 min)"
+    },
+    "entrega": {
+      "titulo": "Your phase 5 submission (25 min)"
+    }
+  }
+}

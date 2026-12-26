@@ -1,0 +1,32 @@
+{
+  "original": "af7736ca9db6",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A workshop decides not to replace, for now, a program that stopped getting fixes. Which of these notes is a decision to wait that can be reviewed?",
+      "opciones": [
+        "“Pilar looks at it on 1 June, or earlier if a flaw appears”",
+        "“We carry on as we are: it’s never given us any trouble”",
+        "“We’ll replace it when there’s time and a budget”"
+      ],
+      "explicacion": "The first one: it says who, until when and which signal brings it forward. “It’s never given us any trouble” is about the past, and what changed is who will fix whatever appears. “When there’s time” never expires. Waiting may be the best choice in all three; the difference is whether anybody will remember."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a museum, on Tuesday the account of somebody who left was removed and an error on the website was corrected. On Thursday they restore Monday’s whole folder, because the correction went wrong. What has to be looked at again?",
+      "opciones": [
+        "Only the website, which is what they wanted to undo",
+        "The removed account, which came back with the folder",
+        "Nothing: on Monday everything was working well"
+      ],
+      "explicacion": "The account. Monday’s folder brings back that day’s complete state, including what had been removed on purpose. On Monday everything worked, and that person could sign in. The removal has to be repeated, and tested to see that they can’t get in. If the data changes are in a saved program, it means running it again."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A community kitchen is going to give a volunteer access. A change in the program limits what the volunteer can see, and an account is also created. In which order is it undone if something goes wrong?",
+      "opciones": [
+        "It makes no difference, if both are undone in the end",
+        "The program first, then the account",
+        "The account first, then the program"
+      ],
+      "explicacion": "The account first. While it exists, the only thing limiting it is the program: if that goes back first, there’s a while in which the volunteer sees everything. The end is the same in both orders, and the time in between isn’t. To set it up, the order is the opposite: first the limit and then the account."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En el plan de un club se lee: «Si se cae el sistema de turnos, anotamos en papel. Pasa poco, así que lo aceptamos». ¿Qué le falta a esa línea para ser una decisión que alguien pueda revisar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una medida que evite que el sistema se caiga",
+        "El costo exacto en pesos de cada caída",
+        "Quién lo acepta y hasta cuándo"
+      ],
+      "correcta": 2,
+      "explicacion": "Quién y hasta cuándo, como en las decisiones de la etapa 2. Sin un nombre, nadie lo vuelve a mirar; sin una fecha, vale para siempre. Una medida cambiaría la decisión: ya no sería aceptar. Un costo ayuda, y alcanza con un rango. Hoy esa línea importa más: una noticia puede vencer una aceptación antes de su fecha."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una clínica veterinaria, alguien corrige un permiso y escribe una prueba. La corre en el sistema corregido y pasa. ¿Qué falta para saber que la prueba mira ese permiso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correrla en el sistema de antes y ver que falla",
+        "Correrla varias veces y ver que siempre pasa",
+        "Correrla con todas las cuentas del equipo"
+      ],
+      "correcta": 0,
+      "explicacion": "Correrla donde el problema todavía está. Si ahí también pasa, está mirando otra cosa. Repetirla en el sistema corregido da el mismo dato muchas veces. Probar más cuentas puede servir después, y tampoco dice si la prueba sabe fallar. En esta etapa la pregunta vuelve al revés: una prueba que sabía fallar puede dejar de saberlo cuando cambia algo de afuera."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una ferretería prueba el programa que ejecuta lo que pide su agente. Usa veinte pedidos escritos a mano, con un fake model que los repite. Los veinte terminan bien. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo pide bien en veinte de veinte",
+        "Qué hace el programa con esos veinte pedidos",
+        "Que ningún pedido puede salir mal"
+      ],
+      "correcta": 1,
+      "explicacion": "Qué hizo el programa con esos veinte. Ningún modelo participó: el fake model repite lo escrito. Y veinte pedidos no son todos los posibles. Hay algo más que se fijó sin querer: la forma en que vienen escritos. Si el modelo de verdad empieza a pedir de otra manera, los veinte siguen pasando."
+    }
+  ]
+}

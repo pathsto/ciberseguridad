@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una panadería calcula el pan del día con un programa que recibe la temperatura de un servicio de afuera. El servicio avisa que desde mañana la manda en grados Fahrenheit. El dato conserva el nombre y sigue siendo un número. ¿Qué es lo más peligroso del cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el programa se corte con un error",
+        "Que calcule mal sin ningún error",
+        "Que el servicio conteste más lento"
+      ],
+      "correcta": 1,
+      "explicacion": "Que calcule mal y nadie se entere. Un día de 20 grados llega como 68, y para el programa es un número como cualquier otro. Un corte sería molesto y se vería en el momento. De la velocidad, el aviso no dice nada. Por eso ante una noticia se busca qué se daba por cierto, y no solo qué se rompe."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una biblioteca, el inventario dice «Las altas de socios: responde Marta». Marta se jubila mañana. En ningún documento figura la palabra «supuesto». ¿Qué anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no hay ningún supuesto escrito sobre esto",
+        "Que hay que rehacer el inventario completo",
+        "Que la fila daba por cierto que Marta sigue ahí"
+      ],
+      "correcta": 2,
+      "explicacion": "La fila lo daba por cierto sin decirlo. Un nombre, una fecha o una cantidad en un papel suelen esconder uno. Es cierto que la palabra no aparece, y por eso se busca por lo que la fila necesita para servir. Rehacer todo borra las filas que siguen bien: se cambia esa, y las otras donde figure Marta."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un gimnasio cambia la empresa que imprime los carnets. Al revisar el sistema de turnos, alguien anota: «Sigue: no tiene nada que ver». ¿Qué le falta a la fila?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un dato que lo muestre, como que ningún turno lee el carnet",
+        "Nada: si no tiene que ver, no hace falta escribirlo",
+        "Correr todas las pruebas de turnos antes de anotarla"
+      ],
+      "correcta": 0,
+      "explicacion": "El dato que lo muestra. «No tiene nada que ver» es una impresión, y otra persona no la puede comprobar. «El programa de turnos no lee el carnet» sí: se abre el programa y se mira. No escribir la fila deja la duda de si alguien se fijó. Correr las pruebas suma, pero si ninguna mira el carnet, tampoco contestan."
+    }
+  ]
+}

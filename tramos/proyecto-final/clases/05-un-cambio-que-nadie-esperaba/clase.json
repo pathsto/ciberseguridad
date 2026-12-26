@@ -1,0 +1,127 @@
+{
+  "id": "proyecto-final/05",
+  "titulo": "Un cambio que nadie esperaba",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Tener la carpeta del proyecto con lo que entregaste en las etapas 1 a 4: los papeles, las defensas con sus pruebas y los límites del agente.",
+    "Escribir una prueba corta en Python que falla en una versión y pasa en otra, con el apoyo de la etapa 3.",
+    "Guardar un commit, ver qué cambió desde otro y recuperar un archivo.",
+    "Saber que aceptar un riesgo necesita un nombre y una fecha."
+  ],
+  "entender": [
+    "Por qué una noticia puede dejar sin apoyo un trabajo que nadie tocó, y dónde estaba escrito ese apoyo.",
+    "Por qué una prueba puede seguir pasando y ya no decir nada.",
+    "Cuándo esperar es una decisión, y qué no vuelve cuando se vuelve atrás."
+  ],
+  "construir": {
+    "que": "La respuesta a una noticia elegida al azar: los supuestos que cayeron con el lugar donde estaban, dos opciones comparadas, el cambio más chico que alcanza en 8 horas ficticias y la vuelta atrás ensayada.",
+    "comprobar": "Corré todo antes, después y en la vuelta, y compará los tres resúmenes. El caso que descubre un trabajo flojo es la prueba de algo que se rechaza: si pasa porque ahora se rechaza todo, no está probando nada."
+  },
+  "objetivos": [
+    "Guardar el estado de un trabajo y abrir una noticia que cambia un hecho del que dependía",
+    "Nombrar los supuestos caídos de cuatro etapas y el archivo donde estaba cada uno",
+    "Distinguir las pruebas que siguen diciendo algo de las que solo siguen pasando",
+    "Comparar dos opciones, una de ellas esperar, con sus horas y lo que queda abierto",
+    "Hacer el cambio mínimo, volver a correr todo y ensayar la vuelta atrás"
+  ],
+  "minutos": 587,
+  "bibliografia": [
+    {
+      "ref": "nist-cambios",
+      "grupo": "base",
+      "para_que": "En inglés. Secciones 2.3.9 y 3.3.2, y el comienzo de la 3.3.3 hasta la lista de cinco pasos, para la parte 1."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La puerta que ya estaba probada (8 min)",
+      "texto": "Caso ficticio. Una guardería tiene una puerta que se abre con tarjeta. Quien la instaló hizo cinco pruebas, y las cinco pasan: por ejemplo, que una familia no entra después de las 18. Hoy llega una noticia: desde mañana, una empresa de limpieza va a entrar a las 20. Hay medio día para prepararlo. Escribí: 1) qué revisás primero, y dónde; 2) una prueba que va a seguir pasando y te podría dejar tranquilo sin motivo; 3) qué hacés mañana a las 20 si lo que cambiaste no anda. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un cambio llega más lejos que la pieza que cambió (7 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué se daba por cierto (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Una prueba que pasa y ya no dice nada (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Pasar no alcanza (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Elegir, cambiar poco y poder volver (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Esperar y volver atrás (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/05-un-cambio-que-nadie-esperaba",
+      "verifica": "labs/05-un-cambio-que-nadie-esperaba/check.sh",
+      "titulo": "Una noticia en La Percha Andariega (465 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "La entrega de la biblioteca (20 min)",
+      "pista": "Para cada frase, buscá qué dato la sostiene. Fijate qué mira cada prueba, hasta cuándo vale lo que se ensayó y a quién le llega cada aviso."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (23 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu entrega de la etapa 5 (25 min)"
+    }
+  ]
+}

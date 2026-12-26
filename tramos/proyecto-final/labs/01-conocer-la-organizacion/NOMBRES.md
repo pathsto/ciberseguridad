@@ -87,7 +87,34 @@ La etapa que crea un nombre que usan otras lo agrega en esta página: los doce c
 - En los registros de esa copia: `en_nombre_de` lleva la cuenta del grupo; en `agente.jsonl`, `resultado` también puede ser `espera`; y en `base.csv` y `cambios` aparece la acción `aprobar`, con quien aprobó en `actor` y `pendientes/N` en `objeto`.
 - La entrega, en `etapa-4/`: `antes.txt`, `despues.txt`, `herramientas.csv`, `resultados.csv`, `explicacion.md` y `guiones/`.
 
+**De la etapa 5**, en `labs/05-un-cambio-que-nadie-esperaba`:
+
+- Las cuatro noticias: `modelo`, `persona`, `deposito` y `copias`. En el caso, ese día es el lunes 11 de enero de 2027. `etapa-5/noticia.json` dice cuál tocó, y `commit`, el estado de antes.
+- `etapa-5/antes/` es un duplicado de `percha` anterior a la noticia. Git no lo guarda: en un clon no está.
+- `todo.py COPIA`, desde `proyecto`, corre el uso normal y las pruebas de las etapas 3, 4 y 5. Termina con un resumen, `uso normal: 10 de 10`.
+- **Si tocó `modelo`, cambia la forma de pedir las herramientas:** `{"id": "ll-1", "nombre": "leer_mensaje", "argumentos": "{\"mensaje\": \"1\"}"}`, con los números como texto. `percha/modelo_nuevo.py GUION` convierte un guion de siempre a esa forma y corre el agente. **Para correr un guion en cualquier copia, usá el comando de `agente`, en `conexion.json`,** y no `agente/agente.py` escrito a mano. En la solución, `agente.py` entiende las dos formas; en otra entrega puede entender solo la nueva. Lo que no se entiende queda en `agente.jsonl` como `pedido_que_no_se_entiende`, con resultado `mal`.
+- Si tocó `persona`: la cuenta `simon` ya no existe, ni en la base ni en `conexion.json`, y las claves del equipo son otras. La copia del día la hace Teo.
+- Si tocó `deposito`, en la solución: cuenta `irene`, rol `deposito-dos` y página `/deposito-dos`, con las prendas de las cajas C y D. `permisos.puede_abrir` contesta 403 en todo lo demás.
+- Si tocó `copias`, en la solución: `copias/revisar.py`, que termina con 1 si la última copia no sirve.
+- La entrega, en `etapa-5/`: `depende.txt`, `noticia.md`, `supuestos.csv`, `pruebas.csv`, `horas.csv`, `decision.md`, `pruebas.py`, `antes.txt`, `despues.txt` y `vuelta.txt`. Además corrige `etapa-1` y `etapa-2`; el escenario que suma la solución es `E11`.
+
 La ficha que traen las etapas 2, 4 y 7 es un archivo de su propio laboratorio. No es `percha/ficha.md`, que no trae costos ni estados finales.
+
+**De la etapa 6**, en `labs/06-probar-con-autorizacion`:
+
+- `ronda.py VERSION` corre las pruebas de `etapa-6/pruebas.py` sobre `inicial`, que arma en el momento con el número de `percha`, o sobre la carpeta de una copia. Trabaja en duplicados: no escribe en `percha/registros`. Para que la etapa 7 vea una prueba en la copia, hay que repetirla a mano, con la web abierta. Las pruebas heredan de `Prueba`, en `apoyo.py`, que suma al `caso.py` de la etapa 3 `hace_falta`, `hallazgo_si`, `reserva`, `mensaje`, `estado` y `agente`.
+- Cada prueba termina en `encontró`, `nada` o `no corrió`. El tercero no dice nada del sistema.
+- La entrega, en `etapa-6/`: `reglas.md`, con siete partes numeradas; `pruebas.py`; `hallazgos/`, con un `.md` de cinco partes por hallazgo; `todo.txt`, y estas tablas:
+
+| Archivo | Qué trae |
+| --- | --- |
+| `pruebas.csv` | `prueba`, `tipo`, `escenario`, `busca`, `inicial`, `defendida`, `sin_defensa`, `segunda_vuelta`, `no_demuestra` |
+| `decisiones.csv` | `hallazgo`, `decision` (hacer, postergar, aceptar o cerrado), `medida`, `horas`, `quien`, `hasta`, `por_que` |
+| `bitacora.csv` | La escribe `ronda.py`: `corrida`, `version`, `estado`, `prueba`, `desde`, `hasta`, `resultado`, `detalle`, `trazas`. Los momentos van en UTC |
+| `registros/corrida-N.txt` | Los renglones que dejó cada prueba: `prueba \| registro \| renglón` |
+
+- Los arreglos tienen un tope de 6 horas, aparte de las 40 de la etapa 2 y las 8 de la etapa 5. En `arreglos.csv` están las doce medidas de la etapa 2, con las mismas horas, y tres nuevas: `salir-cierra-la-sesion` 4, `tope-de-intentos` 3 y `limite-del-agente` 3. `volver-a-probar`, de 1, va con cualquier arreglo.
+- Los nombres de las pruebas y de los hallazgos los elige cada persona: ninguna etapa puede darlos por fijos.
 
 **De la etapa 7**, en `labs/07-vigilar-y-saber-cuando-no-se-ve`:
 

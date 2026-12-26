@@ -1,0 +1,32 @@
+{
+  "original": "a8f1e05e7b06",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A club’s plan reads: “If the booking system goes down, we write on paper. It rarely happens, so we accept it”. What does that line lack to be a decision somebody can review?",
+      "opciones": [
+        "A measure that stops the system from going down",
+        "The exact cost in money of each breakdown",
+        "Who accepts it and until when"
+      ],
+      "explicacion": "Who and until when, as in the decisions in phase 2. Without a name, nobody looks at it again; without a date, it’s valid for ever. A measure would change the decision: it would no longer be accepting. A cost helps, and a range is enough. Today that line matters more: news can make an acceptance expire before its date."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a vet’s practice, somebody corrects a permission and writes a test. They run it on the corrected system and it passes. What’s missing to know that the test looks at that permission?",
+      "opciones": [
+        "Running it on the earlier system and seeing it fail",
+        "Running it several times and seeing it always pass",
+        "Running it with all the team’s accounts"
+      ],
+      "explicacion": "Running it where the problem is still there. If it passes there too, it’s looking at something else. Repeating it on the corrected system gives the same fact many times. Trying more accounts may help later, and it doesn’t say whether the test knows how to fail either. In this phase the question comes back the other way round: a test that knew how to fail can stop knowing when something outside changes."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A hardware shop tests the program that carries out what its agent requests. It uses twenty requests written by hand, with a fake model that repeats them. All twenty end well. What can be claimed?",
+      "opciones": [
+        "That the model asks correctly twenty times out of twenty",
+        "What the program does with those twenty requests",
+        "That no request can go wrong"
+      ],
+      "explicacion": "What the program did with those twenty. No model took part: the fake model repeats what was written. And twenty requests aren’t all the possible ones. Something else got fixed without meaning to: the form they’re written in. If the real model starts asking in another way, the twenty still pass."
+    }
+  }
+}
