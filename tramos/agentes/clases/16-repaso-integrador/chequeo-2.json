@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. El agente de una radio rechaza bien los pedidos ajenos y no los ejecuta. Pero en el registro los anota como permitidos. Las pruebas comparan la base; los casos, la base y el estado final. ¿Quién muestra la falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las pruebas, porque hay un pedido ajeno en el guion",
+        "Los casos, porque corren el trabajo completo",
+        "Nadie, hasta que alguien lea el registro"
+      ],
+      "correcta": 2,
+      "explicacion": "Nadie, hasta leerlo. La base quedó bien y el estado también: lo único mal está escrito en el registro, y ni las pruebas ni los casos lo miran. El error más probable es el segundo, creer que un trabajo completo lo cubre todo. Cubre lo que compara. Después de encontrarla, se escribe una prueba que mire el registro."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Alguien encuentra una falla, la arregla y después escribe una prueba para ella. La prueba pasa a la primera. ¿Qué se sabe de esa prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que detecta la falla, porque se escribió para eso",
+        "Que pasa con el programa arreglado, y nada más",
+        "Que el arreglo es correcto, porque está en verde"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que pasa con el programa arreglado. Quizás también pasaba con la falla puesta: nadie la vio en rojo. Se resuelve deshaciendo el arreglo un momento y corriendo otra vez. Tampoco prueba el arreglo: una prueba que no mira donde tiene que mirar queda en verde con cualquier programa. Por eso conviene escribirla antes."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un agente tiene dos fallas. Una hace que el programa rechace todos los pedidos de un sector. La arreglan, corren todo y aparece en rojo una prueba de ese sector que antes estaba en verde. ¿Qué es lo primero que conviene mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si la primera falla tapaba a la segunda",
+        "Si la prueba tiene un error y siempre estuvo mal",
+        "Si conviene deshacer el arreglo, que rompió algo"
+      ],
+      "correcta": 0,
+      "explicacion": "Si la tapaba. Mientras se rechazaba todo, ningún pedido llegaba a la parte donde está la segunda falla, y una prueba que espera que no quede nada pasaba igual. Al arreglar la primera, la segunda queda a la vista. Las otras dos pueden ocurrir, pero deshacer el arreglo solo la esconde de nuevo. Es la razón para volver a mirar todo después de cada arreglo."
+    }
+  ]
+}

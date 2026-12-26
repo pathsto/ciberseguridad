@@ -1,0 +1,28 @@
+{
+  "original": "4f9b255008e3",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A publishing house receives an email from its printer’s usual address. It asks for the next payment to go to another account and gives a phone number “to confirm”. How do you confirm?",
+      "opciones": [
+        "I reply to that email, because the address is the usual one",
+        "I call the phone number in the email and ask about the change",
+        "I call the phone number that is in the signed contract"
+      ],
+      "explicacion": "The number in the contract. In class 8 of Introduction to security you saw the independent channel: a contact that the message itself did not choose. If someone got into the printer’s mailbox, they also read the replies and could also have written that phone number."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A vet’s practice has this rule: every day it opens, the till is closed with two signatures. You are shown the November closing sheet: 24 closings, all 24 with two signatures. What is missing to know whether it was always followed, and where do you get it from?",
+      "respuesta_modelo": "The list of days it opened in November is missing, taken from somewhere else, such as appointments or sales. Then you look for the closing of each of those days.",
+      "explicacion": "A day without a closing leaves no line on the sheet. That is why the list of cases cannot come from the same control that is being reviewed. If you answered “nothing, it is 24 out of 24”, you counted the closings that were done and not the ones that were missing. In this class the same question comes back: out of how many?"
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A removals company’s rule says: “Staff will be very careful with strange emails”. What is it missing for someone to be able to follow it and for it to show?",
+      "opciones": [
+        "What to do with one, who to tell and what gets written down",
+        "What penalty applies to anyone who was not careful enough",
+        "Everyone’s signature, so that nobody says they did not know"
+      ],
+      "explicacion": "What to do, who to tell and what gets written down. “Being careful” does not say what to do on a Tuesday at ten, and leaves nothing to look at afterwards. A penalty punishes something nobody defined. The signature shows that they read it, not that it can be followed. A course on that rule would have the same problem."
+    }
+  }
+}

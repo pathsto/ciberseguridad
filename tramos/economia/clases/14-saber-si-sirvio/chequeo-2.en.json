@@ -1,0 +1,28 @@
+{
+  "original": "1f714924ffd5",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. With a new tool, the gap between two sites fell by 5: the change was −5. In the six previous quarters, without the tool, the changes had been −3, +6, −2, −4 and +3. What can be concluded?",
+      "opciones": [
+        "That the tool brought it down by 5, because no earlier fall got that far",
+        "That the tool is no use, because there was a larger change before",
+        "That we can’t tell, because without the tool it had already changed by 6"
+      ],
+      "explicacion": "We can’t tell. The +6 change counts even though it’s in the other direction: it shows how much that gap moves by itself. Looking only at the falls is picking the data. And not standing out doesn’t prove that the tool is no use: it may have brought it down by 5 and not be visible yet."
+    },
+    "c2-2": {
+      "enunciado": "Write down what you filled in about the pools and the fake emails: the missing changes, the conclusion and how many quarters are needed on each side.",
+      "respuesta_modelo": "The missing ones were +6, −5, −3 and −3: with the talk, Centro is 3 below Parque, and the gap changed by −3. Before, it had already changed by 6, so we can’t tell. With four quarters, 6 divided by 2 is 3, which isn’t less than 3. Five are needed: 6 divided by 2.24 is 2.7.",
+      "explicacion": "In order: +6 in quarter 3, −5 in quarter 4 and, in quarter 5, −3 in both columns. If you answered four, notice that the change has to be larger than what moves by itself, and there they’re equal. The five are on each side: you also need five earlier ones to average."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Each year, a basement has a 30% probability of flooding, whatever happens in the other years. A sensor that shuts off the water was installed and in two years it hasn’t flooded. What does that say about the sensor?",
+      "opciones": [
+        "That it works, because it prevented at least one flood",
+        "Very little, because without a sensor it happened almost half the time",
+        "That it wasn’t needed, because the basement didn’t flood anyway"
+      ],
+      "explicacion": "Very little: 0.7 times 0.7 is 0.49. Without a sensor, two dry years happened 49 times out of 100. The first option counts as prevented a flood that perhaps wasn’t going to come. The third goes too far the other way: at 30% per year, the risk existed. It’s better to test the sensor with a bucket of water."
+    }
+  }
+}

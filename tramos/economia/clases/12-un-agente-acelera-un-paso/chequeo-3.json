@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "¿Qué frase permite escribir Generative AI at Work?",
+      "opciones": [
+        "Con el asistente, cada persona resolvió un 15 % más de casos por hora",
+        "En ese trabajo, los casos por hora subieron un 15 % en promedio",
+        "Un equipo de atención que use IA puede gastar un 15 % menos"
+      ],
+      "correcta": 1,
+      "explicacion": "La del promedio en ese trabajo. La primera convierte un promedio en algo que le pasó a cada persona: quienes tenían más experiencia ganaron poco y perdieron un poco de calidad. La tercera salta del tiempo al gasto, que el resumen no menciona."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un estudio con sorteo, las tareas con IA llevaron un 6 % menos de tiempo, con un intervalo de 14 % menos a 3 % más. Mucha gente no quiso anotar las tareas donde la IA más la ayuda. ¿Qué se puede decir?",
+      "opciones": [
+        "Que la IA no cambia el tiempo, porque el intervalo incluye el cero",
+        "Que ahorra un 6 %, porque es la estimación de un estudio con sorteo",
+        "Que puede ahorrar más de lo que se ve, y que no se sabe cuánto"
+      ],
+      "correcta": 2,
+      "explicacion": "Que puede ahorrar más y no se sabe cuánto. Faltan justo las tareas donde más ayudaría, así que la estimación probablemente queda corta. Que el intervalo incluya el cero no prueba que no haya efecto: tampoco descarta 14 % menos. Y el sorteo no corrige lo que nunca entró en el sorteo."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Un artículo publicado hoy dice: «Está demostrado que la IA hace un 19 % más lentos a quienes programan». ¿De dónde sale el número? Escribí una frase que sí se pueda sostener y decí por qué la del artículo no.",
+      "respuesta_modelo": "Sale del primer estudio de METR. Se puede decir: «A comienzos de 2025, 16 personas con experiencia tardaron un 19 % más en sus proyectos cuando podían usar IA». La del artículo no se sostiene porque pasa de esas personas y herramientas a todas, y porque METR avisó que cree que ese resultado ya no refleja el efecto actual.",
+      "explicacion": "El número es correcto y la frase no. Le faltan quiénes, cuándo y con qué herramientas. Tampoco vale darlo vuelta y decir que ahora está probado que acelera: el mismo equipo dice que sus datos nuevos son una evidencia muy débil sobre cuánto."
+    }
+  ]
+}
