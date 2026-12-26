@@ -1,0 +1,32 @@
+{
+  "original": "000000000000",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A rowing club shows “Something failed. Case 7be2019c”. Its log has one line for each failure, with the time, the path, the account and the full error. Today there were forty failures on the same path. Someone calls, does not remember their account or the time, and reads out the case. What is missing to find theirs?",
+      "opciones": [
+        "For the page to show the error too",
+        "For the line to carry that case",
+        "For cases to be 1, 2, 3 and not random letters"
+      ],
+      "explicacion": "For the log to have it. The number works because it is on both sides; if it is only on the page, it is decoration. Showing the error would give that person something they cannot use, and anyone else details of the program. Numbering in order does not help if the line does not carry the number either. What to look at: which piece of data takes you from the screen to the log."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a museum shop, the function that handles every 500 shows “Nothing was stored. Try again”. What is wrong with that message?",
+      "opciones": [
+        "It does not say which error it was",
+        "The advice is unnecessary: the browser repeats any 500 by itself",
+        "That function does not know whether anything was stored"
+      ],
+      "explicacion": "It does not know. It handles any failure, and the program may have stopped after storing the purchase. Whoever follows the advice may buy twice. Not saying which error it was is right: that goes in the log. And the browser does not repeat a purchase because a 500 arrived. The message has to say how to find out, for example by looking at “My purchases”."
+    },
+    "c1-3": {
+      "enunciado": "In the library’s function, someone changes the last line to `return render_template(\"falla.html\", caso=caso)`. What does a program that made the request and looks only at the code receive?",
+      "opciones": [
+        "A 200: it would think it worked",
+        "A 500: the function is registered for that error",
+        "No code: it is missing from the response"
+      ],
+      "explicacion": "A 200. What a Flask function returns goes out with 200 unless you say otherwise, even when it handles an error. The person would read “Something failed”, but a program would take it as done. The second option is the tempting one: registering the function says when it is called, not which code goes out."
+    }
+  }
+}

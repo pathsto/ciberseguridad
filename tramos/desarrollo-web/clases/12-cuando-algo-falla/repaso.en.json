@@ -1,0 +1,32 @@
+{
+  "original": "000000000000",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A computer in a video library sends a file over TCP and the acknowledgement of one segment does not arrive. The timeout expires and it sends the segment again. It turns out the first one had arrived. How many times is that piece in the file?",
+      "opciones": [
+        "Once",
+        "Twice",
+        "There is no way to know: it depends on which arrived first"
+      ],
+      "explicacion": "Once. As in class 9 of Computer networks, the receiver recognises the number and discards the copy. That is why TCP can repeat without knowing what happened. Look at what makes it possible: each segment carries a number, and it is the same in both sends. Today you will see a request that is repeated and carries none."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a music school’s database, the table `instrumentos` has the column `serie TEXT UNIQUE`. There is already a violin with no serial number, stored as NULL. Someone adds a flute, also with no number. In SQLite, what happens?",
+      "opciones": [
+        "It is rejected: there is already a NULL in that column",
+        "It goes in, and the violin loses its place",
+        "It goes in, and both stay"
+      ],
+      "explicacion": "Both stay. As in class 8 of Data and databases, SQLite treats each NULL as different from the others, so UNIQUE does not compare them. It rejects two equal serial numbers, not two missing ones. The most common mistake is to read NULL as one more value. Today a column like this will have many rows with no value, and that is fine."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a plant nursery’s application, a function runs the `INSERT` of a sale, then `commit()` and then builds the page. It stops with an error while building the page, and the buyer sees a 500. Is the sale in the database?",
+      "opciones": [
+        "No: a 500 undoes what that request did",
+        "Yes",
+        "Only until the connection is closed"
+      ],
+      "explicacion": "Yes. As in class 6, `commit()` is what decides: once committed, the row stays, whatever happens to the page. The 500 says that the program failed, not at which point. If the error had come before `commit()`, the sale would not be there. Someone looking only at the screen cannot tell the two apart."
+    }
+  }
+}

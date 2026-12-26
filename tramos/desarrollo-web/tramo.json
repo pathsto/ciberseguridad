@@ -102,6 +102,7 @@
     {
       "numero": 12,
       "titulo": "Cuando algo falla: el aviso, el registro y el reintento",
+      "carpeta": "12-cuando-algo-falla",
       "practica": "Qué se aprende: dar a cada quien lo que necesita cuando algo falla, y no confundir «no me llegó la respuesta» con «no se hizo». Leer «Unhandled Exceptions» en la documentación de errores de Flask, «Data to exclude» en la hoja de OWASP sobre registros y §9.2.2 del RFC 9110, todo en inglés. Provocar un error en la propia aplicación: la persona ve un mensaje claro con un número de caso y ningún detalle interno; el registro tiene ese número, la ruta, la cuenta y el error completo, sin contraseñas, cookies ni tokens. Después, una opción de práctica hace que el servidor guarde un arreglo y tarde en contestar, y el agente simulado corta por timeout. Predecir cuántas filas hay y buscarlo en el registro. Reintentar y ver el duplicado. Corregirlo con una clave por operación que viaja en la cabecera Idempotency-Key y una restricción UNIQUE por cuenta y clave: el reintento devuelve el mismo arreglo, y la misma clave con otro contenido se rechaza con 422, como indica la página de MDN sobre esa cabecera. Resultado: la línea del registro que explica cada falla y las pruebas del reintento. Se apoya en la clase 11."
     },
     {

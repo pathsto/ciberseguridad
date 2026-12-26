@@ -1,0 +1,46 @@
+{
+  "original": "000000000000",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A neighbourhood cinema sells tickets through an API. The box office program says “timeout” at 18:00:05. The server’s log has a line at 18:00:02: `INFO | entrada guardada | entrada=512 | cuenta=boleteria` (ticket stored). There are no failures all afternoon. Which conclusion do those two facts support?",
+      "opciones": [
+        "The box office received ticket 512, because there are no failures logged",
+        "A box office ticket was stored; it still has to be linked to that request",
+        "The box office’s request was not stored, and that is why the program gave up"
+      ],
+      "explicacion": "The second. The time and the account match, and it is the best clue, but the box office may have sent two requests in a row. What joins them beyond doubt is the operation’s key, if the server logs it. That there are no failures says the program did not stop, not that the response arrived. And the timeout only tells what happened on the box office’s side."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A school canteen orders 10 bags of rice from its supplier’s API, with key `c-31`. Timeout. Meanwhile, the cook says 12 are needed. The program sends 12 with key `c-31` and gets 422. The supplier lets you repeat with the same key and has an operation for changing an order’s quantity. What should be done now?",
+      "opciones": [
+        "Repeat the 10 with `c-31` and, with the number that arrives, change the quantity",
+        "Send 12 with a new key",
+        "Send 12 with `c-31` until it accepts them"
+      ],
+      "explicacion": "Repeat the original. The same key with the same content answers what was left, without creating another order, and then there is a number to change. Sending 12 with a new key is the tempting one, because it works: but the 422 says that `c-31` was already used with other content, so the canteen would get 22. Insisting with 12 and `c-31` always gives the same rejection."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A radio station’s application already has the column `clave_operacion` and data loaded. So that retries do not duplicate, someone adds `UNIQUE (creado_por, clave_operacion)` to `esquema.sql`, which uses `CREATE TABLE IF NOT EXISTS`. They run `crear-base`, which answers “Listo.” (done), and restart the server. The program handles the database’s rejection properly, but retries still duplicate. Why?",
+      "opciones": [
+        "UNIQUE does not work with two columns",
+        "The table already existed and stayed as it was",
+        "UNIQUE has to be turned on in each connection"
+      ],
+      "explicacion": "The table did not change. As in class 6, `IF NOT EXISTS` looks only at the name: if the table is there, it does nothing and does not say so. The constraint stayed in the file, not in the database. What gets turned on in each connection is foreign keys, not UNIQUE. You check it by looking at the database, with two equal rows in a copy: if they go in, it is not there. Adding it to a table with data takes a migration."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Since a change made yesterday, every time someone mistypes an address on a plant nursery’s site, they see “Something failed” with a case number, and the log gains a line with level `ERROR` and `NotFound`. Before, they saw an ordinary 404. Which change explains it?",
+      "opciones": [
+        "A function was registered for `InternalServerError`",
+        "Debug mode was turned on",
+        "A function was registered for `Exception` that does not separate HTTP errors"
+      ],
+      "explicacion": "The function for `Exception`. In Flask a 404 is an exception too, and that function takes everything nobody else handles. The one for `InternalServerError` gets only what would end in a 500. Debug mode would show its debugger, not this page. The harm is not only the wrong code: a log full of mistyped addresses hides the real failures."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A clinic’s reception program adds appointments with `POST /api/turnos` and gives up after 3 seconds. The server honours `Idempotency-Key`: it stores, commits, logs and answers. This is what the reception program says:\n\n```text\n09:00:00 sending Pía’s appointment, key a1\n09:00:03 timeout\n09:00:04 sending Pía’s appointment, key b7\n09:00:05 201, appointment 32\n09:10:00 sending Teo’s appointment, key c4\n09:10:01 500, case 5e20bd91\n```\n\nAnd this is the server’s log, complete since 8:\n\n```text\n09:00:02 INFO appointment stored turno=31 cuenta=recepcion clave=a1\n09:00:05 INFO appointment stored turno=32 cuenta=recepcion clave=b7\n09:10:01 INFO appointment stored turno=33 cuenta=recepcion clave=c4\n09:10:01 ERROR failure caso=5e20bd91 cuenta=recepcion ruta=/api/turnos\n         KeyError: 'sala', in the function that builds the response\n```\n\nSay how many appointments Pía has and why. Say what you know about Teo’s appointment and what you would look at. Write the change you would make in each program, a test that shows it and what evidence would make you change your mind.",
+      "respuesta_modelo": "Pía has two, 31 and 32. Number 31 was stored at 09:00:02. The program gave up at 09:00:03 without the response and repeated with another key, `b7`: for the server it was another operation. Teo has one, 33: it was stored, and the program stopped afterwards, while building the response. I do not know whether Pía’s first response was lost or arrived late: neither of the two logs says so. I would look at rows 31, 32 and 33 in the database, and cancel one of Pía’s two only after seeing that they are for the same appointment. In reception, I would store the key before the first send and repeat it until there is a response that closes the operation. On the server, I would fix the `KeyError`; after that, repeating with `c4` returns 33. One test: lose the first response on purpose, run the program again and count a single row. Another: request an appointment like Teo’s and get 201. What would change my mind is 31 belonging to someone else, or the database not having 33.",
+      "explicacion": "There are two different situations with the same look of “it failed”. In Pía’s, the server did its part properly both times: the mistake is in whoever made up another key for the same appointment. If you blamed the UNIQUE constraint, notice that it never saw two equal keys. In Teo’s, the clue is that the “appointment stored” line is there, and it comes before the failure: a 500 does not mean “it was not stored”. If you proposed sending it with a new key, he would end up with two, like Pía. And if you proposed repeating with `c4` without fixing anything else, look at which function stopped: it also builds the retry’s response."
+    }
+  }
+}

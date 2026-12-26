@@ -964,7 +964,7 @@
       "url": "https://www.sqlite.org/lang_createtable.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: §2, la parte sobre IF NOT EXISTS. Si ya hay una tabla con ese nombre, la instrucción no hace nada y no da error.",
+      "por_que": "Clases 6 y 12. Leído: §2, la parte sobre IF NOT EXISTS, y §3.6, sobre UNIQUE. Si ya hay una tabla con ese nombre, la instrucción no hace nada y no da error. UNIQUE toma cada NULL como distinto de los demás.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1229,6 +1229,17 @@
       "licencia": "BSD-3-Clause",
       "idioma": "en",
       "por_que": "Clases 5, 11 y 12. Leído: «Error Handlers», «Unhandled Exceptions» y «Returning API Errors as JSON». Muestra cómo separar lo que ve la persona de lo que queda en el registro.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-registro",
+      "titulo": "Flask: Logging",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/logging/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: la página completa. Muestra el registro que Flask ya trae, cómo configurarlo y cómo mandar por correo los errores.",
       "tipo": "documento",
       "revisado": null
     },

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un club de remo muestra «Algo falló. Caso 7be2019c». En su registro hay un renglón por cada falla, con la hora, la ruta, la cuenta y el error completo. Hoy hubo cuarenta fallas en la misma ruta. Alguien llama, no recuerda su cuenta ni la hora, y dicta el caso. ¿Qué falta para encontrar la suya?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la página muestre también el error",
+        "Que el renglón lleve ese caso",
+        "Que los casos sean 1, 2, 3 y no letras al azar"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el registro lo tenga. El número sirve porque está en los dos lados; si está solo en la página, es un adorno. Mostrar el error le daría a esa persona algo que no puede usar, y a cualquiera, detalles del programa. Numerar en orden no ayuda si el renglón tampoco lleva el número. Qué había que mirar: con qué dato vas de la pantalla al registro."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En la tienda de un museo, la función que atiende todos los 500 muestra «No se guardó nada. Probá otra vez». ¿Qué problema tiene ese mensaje?",
+      "tipo": "opcion",
+      "opciones": [
+        "No dice qué error fue",
+        "Sobra el consejo: el navegador repite solo cualquier 500",
+        "Esa función no sabe si se guardó"
+      ],
+      "correcta": 2,
+      "explicacion": "No lo sabe. Atiende cualquier falla, y el programa pudo frenarse después de guardar la compra. Quien le haga caso puede comprar dos veces. Callar qué error fue está bien: va en el registro. Y el navegador no repite una compra porque llegó un 500. El mensaje tiene que decir cómo averiguarlo, por ejemplo mirando «Mis compras»."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "En la función de la biblioteca, alguien cambia la última línea por `return render_template(\"falla.html\", caso=caso)`. ¿Qué recibe un programa que hizo el pedido y mira solo el código?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un 200: creería que anduvo",
+        "Un 500: la función está registrada para ese error",
+        "Ningún código: falta en la respuesta"
+      ],
+      "correcta": 0,
+      "explicacion": "Un 200. Lo que devuelve una función de Flask sale con 200 si no se dice otra cosa, también cuando atiende un error. La persona leería «Algo falló», pero un programa lo daría por hecho. La segunda opción es la tentadora: registrar la función dice cuándo se la llama, no qué código sale."
+    }
+  ]
+}
