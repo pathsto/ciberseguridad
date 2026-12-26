@@ -107,11 +107,13 @@
     {
       "numero": 12,
       "titulo": "Cuando algo falla: el aviso, el registro y el reintento",
+      "carpeta": "12-cuando-algo-falla",
       "practica": "Qué se aprende: dar a cada quien lo que necesita cuando algo falla, y no confundir «no me llegó la respuesta» con «no se hizo». Leer «Unhandled Exceptions» en la documentación de errores de Flask, «Data to exclude» en la hoja de OWASP sobre registros y §9.2.2 del RFC 9110, todo en inglés. Provocar un error en la propia aplicación: la persona ve un mensaje claro con un número de caso y ningún detalle interno; el registro tiene ese número, la ruta, la cuenta y el error completo, sin contraseñas, cookies ni tokens. Después, una opción de práctica hace que el servidor guarde un arreglo y tarde en contestar, y el agente simulado corta por timeout. Predecir cuántas filas hay y buscarlo en el registro. Reintentar y ver el duplicado. Corregirlo con una clave por operación que viaja en la cabecera Idempotency-Key y una restricción UNIQUE por cuenta y clave: el reintento devuelve el mismo arreglo, y la misma clave con otro contenido se rechaza con 422, como indica la página de MDN sobre esa cabecera. Resultado: la línea del registro que explica cada falla y las pruebas del reintento. Se apoya en la clase 11."
     },
     {
       "numero": 13,
       "titulo": "Dependencias: saber qué se instala y cambiarlo sin sorpresas",
+      "carpeta": "13-dependencias",
       "practica": "Qué se aprende: instalar siempre lo mismo, saber qué trajo cada paquete y decidir una actualización con pruebas. Leer «Repeatable Installs» y «Hash-checking Mode» en la documentación de pip, en inglés. Contar cuántos paquetes aparecen al pedir solo Flask y decir por qué está cada uno. La práctica empieza con versiones anteriores, a propósito. Fijarlas con ==, sumar sus hashes, guardar los paquetes en una carpeta y repetir la instalación, sin conexión, en un entorno vacío. Quitar el hash de un solo paquete, predecir qué hace pip y comprobarlo. Escribir qué asegura el hash, que el archivo es el mismo, y qué no: que el paquete sea bueno. Después, pasar Flask y Werkzeug a una versión más nueva: leer sus notas de cambios, señalar qué puede tocar a la aplicación, actualizar en una rama, correr las pruebas y guardar el cambio en un solo commit. Instalar un paquete alterado y decidir qué aviso de seguridad se atiende primero es de Seguridad web 14. Resultado: el archivo de dependencias, la tabla de paquetes y el motivo de la actualización, con sus pruebas. Se apoya en las clases 3 y 8. Si no podés descargar los paquetes, la instalación se sigue con salidas guardadas."
     },
     {
@@ -122,6 +124,7 @@
     {
       "numero": 15,
       "titulo": "Cambiar la base sin perder lo que ya hay",
+      "carpeta": "15-cambiar-la-base",
       "practica": "Qué se aprende: cambiar las tablas de una aplicación que ya tiene datos, con un camino de vuelta probado. Leer «ALTER TABLE ADD COLUMN» y «Making Other Kinds Of Table Schema Changes» en la documentación de SQLite, y user_version en la de PRAGMA, en inglés. La aplicación necesita la prioridad de cada arreglo y ya tiene cientos de filas inventadas. Escribir una migración numerada: hace una copia con VACUUM INTO, abre una transacción, agrega la columna y sube user_version. Predecir qué valor queda en las filas viejas y qué pasa si la columna es NOT NULL y no tiene un valor por defecto. Empezar por una base de práctica sin migrar: cortar la migración a la mitad y comprobar que no quedaron ni la columna ni el número nuevo. Volver a correrla completa; la copia lleva otro nombre en cada intento, porque VACUUM INTO no escribe sobre un archivo con datos. Correrla una vez más y ver que no hace nada, ni siquiera otra copia. Probar el código viejo con la base nueva y el nuevo con la base vieja, y elegir el orden de los pasos. Volver a la copia y contar qué arreglos, cargados después, se pierden. Resultado: la migración, las cuentas de filas antes y después y el plan de vuelta. Se apoya en las clases 8 y 14 y en Datos y bases de datos 9 y 14."
     },
     {

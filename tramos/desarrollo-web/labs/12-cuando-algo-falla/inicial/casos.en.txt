@@ -1,0 +1,8 @@
+# idioma: en
+# How many “Revisar los matafuegos” repairs the database holds at each moment.
+# Fill in “expected” BEFORE you test and “observed” afterwards. Both are numbers.
+# case | moment | expected | observed
+1 | no key: the agent gave up on a timeout | |
+2 | no key: you ran it again | |
+3 | with a key, in a new database: the agent gave up on a timeout | |
+4 | with a key: you ran it again | |

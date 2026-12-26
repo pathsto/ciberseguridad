@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una migración agrega la columna `peso` y sube la versión de 4 a 5, sin transacción. El proceso muere entre los dos cambios. Alguien la vuelve a correr. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se frena: la columna ya está",
+        "Termina bien: sube el número, que era lo que faltaba",
+        "No hace nada: la base ya está en la versión 5"
+      ],
+      "correcta": 0,
+      "explicacion": "Se frena con `duplicate column name: peso`. El número quedó en 4, así que el programa cree que falta todo y empieza por el `ALTER`. No sigue desde donde se cortó: no tiene cómo saber dónde fue. La tercera opción mira un número que no llegó a cambiar. Con los dos cambios en una transacción, el corte los deshace a los dos y la segunda corrida anda."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En Python, con el módulo `sqlite3` como viene hoy, un programa hace `with con:` y adentro un `ALTER TABLE` que agrega la columna `aviso`. La línea siguiente se frena con un error, y el `with` termina por ese error. ¿Está la columna?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: el `with` deshace lo que se hizo adentro",
+        "Sí: no había ninguna transacción para deshacer",
+        "No: un `ALTER TABLE` se guarda recién al cerrar la conexión"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. `with con:` deshace la transacción que esté abierta, y acá no la abrió nadie: Python la abre solo antes de `INSERT`, `UPDATE`, `DELETE` o `REPLACE`. El `ALTER` se guardó apenas terminó. La primera opción es la que hace pensar la forma del código, y sería cierta si antes hubiera un `BEGIN`. Había que preguntarse quién abre la transacción, no solo quién la cierra."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una migración copia la base con `VACUUM INTO 'antes.db'`, siempre con ese nombre, y después hace sus cambios en una transacción. Se cortó antes del `COMMIT`, con la copia ya terminada. Alguien la corre de nuevo. ¿Qué hay que esperar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que copie encima: la copia del primer intento ya no sirve",
+        "Que saltee la copia, porque ya hay una, y siga con los cambios",
+        "Que se frene al copiar, sin cambiar la base"
+      ],
+      "correcta": 2,
+      "explicacion": "Que se frene, con `output file already exists`. La copia se hizo antes de la transacción, así que el corte no la deshizo, y `VACUUM INTO` no escribe sobre un archivo con datos. Las otras dos podrían hacerse, pero alguien tendría que programarlo, y la segunda dejaría una copia más vieja que lo que hay ahora. Con otro nombre en cada intento, el problema no aparece."
+    }
+  ]
+}

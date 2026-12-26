@@ -1,0 +1,189 @@
+{
+  "id": "desarrollo-web/13",
+  "titulo": "Dependencias: saber qué se instala y cambiarlo sin sorpresas",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y cambiar un programa corto en Python, y usar la terminal para entrar en una carpeta y correr un comando, como en Programación y en Arquitectura de computadoras y sistemas operativos.",
+    "Reconocer el método, la ruta y el código de un pedido HTTP, como en la clase 12 de Redes de datos.",
+    "Ayuda haber hecho un commit y una rama en Git, como en la clase 3. La práctica da cada orden y dice qué hace.",
+    "No hace falta haber usado Flask ni pip, ni haber escrito pruebas: la aplicación y sus pruebas vienen hechas."
+  ],
+  "entender": [
+    "Por qué dos personas con la misma lista de una línea pueden terminar con programas distintos.",
+    "Qué asegura un hash al instalar un paquete, cuándo se comprueba y qué no dice."
+  ],
+  "construir": {
+    "que": "La lista de dependencias de una aplicación chica, con siete versiones fijadas y sus hashes, que se instala sin conexión en un entorno vacío; una tabla que dice por qué está cada paquete; y una actualización de dos de ellos, en un solo commit, con su motivo y sus pruebas.",
+    "comprobar": "Instalá tu lista en un entorno vacío, sin consultar el índice, y compará `pip freeze` con lo que querías repetir. Después quitá un hash y volvé a probar: si pip no frena, no estaba comprobando. Para la actualización, corré `mirar.py` antes y después: cada diferencia tiene que tener su línea en las notas de cambios. `python ../laboratorio.py revisar` le pregunta a pip por tus dos listas y corre las pruebas con el código de tu commit."
+  },
+  "objetivos": [
+    "Distinguir las dependencias directas de las transitivas y decir qué paquete pidió cada una.",
+    "Fijar todas las versiones con sus hashes y repetir la instalación, sin conexión, en un entorno vacío.",
+    "Predecir qué hace pip cuando falta un hash, cuando no coincide y cuando el paquete ya está instalado.",
+    "Decidir qué líneas de unas notas de cambios alcanzan a una aplicación y nombrar el pedido que lo muestra.",
+    "Actualizar dos paquetes en una rama, corregir lo que las pruebas muestran y guardarlo en un solo commit con su motivo."
+  ],
+  "requiere": [
+    "redes/12"
+  ],
+  "minutos": 314,
+  "bibliografia": [
+    {
+      "ref": "pip-repetible",
+      "grupo": "base",
+      "para_que": "En inglés: no hay edición en español. Fijar versiones, sumar hashes y guardar los paquetes. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "pip-hashes",
+      "grupo": "base",
+      "para_que": "En inglés. «Hash-checking Mode» y «Additional restrictions»: por qué un hash obliga a todos. Se lee en la parte 1."
+    },
+    {
+      "ref": "pip-show",
+      "grupo": "base",
+      "para_que": "En inglés. Qué muestra de cada paquete instalado, con `Requires` y `Required-by`."
+    },
+    {
+      "ref": "pip-descargar",
+      "grupo": "base",
+      "para_que": "En inglés. `--only-binary`, `--no-index` y `--find-links`: bajar a una carpeta y usarla sin el índice."
+    },
+    {
+      "ref": "flask-instalar",
+      "grupo": "base",
+      "para_que": "En inglés. «Dependencies»: para qué está cada paquete que llega con Flask."
+    },
+    {
+      "ref": "flask-cambios",
+      "grupo": "base",
+      "para_que": "En inglés. «Version 3.1.3», para la práctica, y «Version 3.1.0», para la parte 6."
+    },
+    {
+      "ref": "werkzeug-cambios",
+      "grupo": "base",
+      "para_que": "En inglés. «Version 3.1.9», de donde salen las líneas que se clasifican, y «Version 3.1.0», para la parte 6."
+    },
+    {
+      "ref": "flask-config",
+      "grupo": "base",
+      "para_que": "En inglés. MAX_CONTENT_LENGTH y MAX_FORM_MEMORY_SIZE: qué limita cada una y cuánto vale si nadie la cambia."
+    },
+    {
+      "ref": "python-enteros-en",
+      "grupo": "base",
+      "para_que": "En inglés: en la edición en español, esa sección está sin traducir. El máximo de 4300 cifras al convertir un texto en un número entero."
+    },
+    {
+      "ref": "python-venv-es",
+      "grupo": "base",
+      "para_que": "En español, con algunos párrafos sin traducir. §12.2: crear y activar un entorno virtual en cada sistema."
+    },
+    {
+      "ref": "python-venv-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "progit-ramas-es",
+      "grupo": "profundizar",
+      "para_que": "Crear una rama y unirla, con más detalle. Usa `git checkout`, la orden anterior a `git switch`."
+    },
+    {
+      "ref": "progit-ramas-en",
+      "grupo": "profundizar",
+      "para_que": "La edición en inglés del mismo capítulo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La computadora nueva (8 min)",
+      "texto": "Caso ficticio. Una biblioteca de herramientas presta taladros y escaleras con una aplicación hecha en Python. En el archivo que dice qué hay que instalar figura un solo paquete, con su versión exacta. En febrero lo instalaron en la computadora del mostrador y todo anda. En agosto compran otra, instalan con el mismo archivo, y ahí una página da un error. El código es idéntico en las dos. Tres personas proponen algo. Una: «Copiemos la carpeta de paquetes de la computadora vieja». Otra: «Anotemos la versión de todo lo que se instaló, no solo de lo que pedimos». La tercera: «Comprobemos que cada archivo sea el mismo que bajamos en febrero». ¿Por qué pueden no tener lo mismo, si el archivo es el mismo? ¿Qué problema resuelve cada propuesta y cuál no? ¿Qué le pedirías a quien instale la próxima? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Pedir uno y recibir varios (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Quién eligió esa versión? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "El mismo archivo, otra vez (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que el hash dice y lo que no (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cambiar de versión con un motivo (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Esa línea te alcanza? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/13-dependencias",
+      "verifica": "labs/13-dependencias/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "De una línea a siete paquetes (200 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué archivo compara pip y en qué momento. Si la afirmación habla de una versión nueva, buscá el pedido que la pondría a prueba.",
+      "titulo": "La guía de las dependencias (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}
