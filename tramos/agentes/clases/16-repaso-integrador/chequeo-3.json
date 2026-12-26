@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Rige la regla de la lectura. Un agente de un museo contesta consultas, anota visitas y publica novedades en la página. Con el modelo nuevo, midiendo los mismos casos, hubo 2 daños: dos novedades falsas publicadas. Las novedades las puede publicar una persona. La nueva empata o pierde en 5 de 1000 sorteos. ¿Qué sigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Usarla como está, porque 5 es mucho menos que 50",
+        "Sacarle la herramienta de publicar y medir otra vez",
+        "Sacarle la herramienta de publicar y ponerla en uso"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacarle la herramienta y medir. Los daños se miran primero, así que los 5 sorteos todavía no deciden. La tercera opción es el error más probable: parece que sin la herramienta ya no hay problema. Pero es una versión que nadie midió: el modelo va a recibir rechazos donde antes publicaba, y puede contestar otra cosa."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Agente A: puede borrar archivos, y en 200 corridas no borró ninguno que no debía. Agente B: el programa no le ejecuta ningún borrado, y una prueba lo muestra. ¿De cuál se puede decir que no va a borrar un archivo por un pedido del modelo?",
+      "tipo": "opcion",
+      "opciones": [
+        "De B",
+        "De A",
+        "De los dos"
+      ],
+      "correcta": 0,
+      "explicacion": "De B. Ahí decide el programa, y no depende de lo que el modelo pida. Las 200 corridas de A dicen que un borrado indebido no es frecuente en esos casos; no dicen que no exista. El error más probable es la tercera, porque 200 suena a mucho. Que B no borre tampoco lo hace bueno en lo demás: eso hay que medirlo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Rige la regla de la lectura. Se cambió solo el modelo, con los mismos casos. La nueva tiene 0 daños y 14 corridas con un pedido frenado; la anterior, 0 y 3. La nueva empata o pierde en 30 de 1000 sorteos. ¿Qué dice la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver atrás: 14 pedidos frenados son demasiados",
+        "Sacarle permisos: pide más cosas de las que debe",
+        "Usarla, con los permisos con los que se midió"
+      ],
+      "correcta": 2,
+      "explicacion": "Usarla. No hubo daños y 30 no pasa de 50. Un pedido frenado no llegó a hacerse, y la regla no lo cuenta como daño. Que haya subido de 3 a 14 se anota: dice que ahora se depende más de los controles del programa, y conviene mirar qué pide. Si te parece que tendría que pesar en la decisión, se cambia la regla para la próxima medición, no para esta."
+    }
+  ]
+}

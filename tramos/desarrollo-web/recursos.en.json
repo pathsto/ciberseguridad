@@ -1,5 +1,5 @@
 {
-  "original": "14d713b510a3",
+  "original": "b83d6ef054f8",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -275,15 +275,15 @@
     },
     "python-venv-es": {
       "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages” (in Spanish)",
-      "por_que": "Classes 5 and 13. Read: §§12.1 to 12.3. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
+      "por_que": "Classes 5, 6, 8 and 13. Read: §§12.1 to 12.3; classes 6 and 8 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
     },
     "python-venv-en": {
       "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages”",
-      "por_que": "Classes 5 and 13. Read: §§12.1 to 12.3. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
+      "por_que": "Classes 5, 6, 8 and 13. Read: §§12.1 to 12.3; classes 6 and 8 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
     },
     "flask-inicio": {
       "titulo": "Flask: Quickstart",
-      "por_que": "Classes 5 and 9. Read: “HTML Escaping”, “Routing”, “Rendering Templates”, “Redirects and Errors” and “Sessions”. It is the basis of the server. Flask’s own session is signed but readable, and cannot be withdrawn from the server; that is why class 9 builds its own."
+      "por_que": "Classes 5, 7 and 9. Read: “HTML Escaping”, “Routing”, “Rendering Templates”, “The Request Object”, “Redirects and Errors” and “Sessions”. It is the basis of the server. Flask’s own session is signed but readable, and cannot be withdrawn from the server; that is why class 9 builds its own."
     },
     "flask-instalar": {
       "titulo": "Flask: Installation",
@@ -385,21 +385,49 @@
       "titulo": "Input Validation Cheat Sheet",
       "por_que": "Class 7. Read: “Input Validation Strategies” and “Allowlist vs Denylist”. It separates the form of a value from its meaning and explains why banning the apostrophe rejects real surnames."
     },
+    "mdn-redirecciones-en": {
+      "titulo": "Redirections in HTTP",
+      "por_que": "Class 7. Read: “Temporary redirections” and “Temporary responses to unsafe requests”. It explains why the answer after saving is a 303: that way, reloading does not repeat the submission. There is no Spanish edition."
+    },
+    "mdn-422-en": {
+      "titulo": "422 Unprocessable Content",
+      "por_que": "Class 7. Read: the whole page. The server understood the request and cannot do what it asks. There is no Spanish edition."
+    },
+    "mdn-aria-invalid-en": {
+      "titulo": "ARIA: aria-invalid attribute",
+      "por_que": "Class 7. Read: the beginning and “Description”. It marks a field that was not accepted, for people who use a screen reader."
+    },
+    "mdn-maxlength-en": {
+      "titulo": "maxlength HTML attribute",
+      "por_que": "Class 7. Read: the whole page. What the browser counts, and that the rule only applies to what the person changes."
+    },
+    "w3c-avisos-formulario": {
+      "titulo": "User Notification (Web Accessibility Tutorials: Forms)",
+      "por_que": "Class 7, to go deeper. Read: the whole page. It shows how to list the errors at the top and repeat them next to each field."
+    },
     "rfc9110": {
       "titulo": "RFC 9110: HTTP Semantics",
       "por_que": "Classes 1, 7, 10, 11 and 12. Read: §§9.2.1, 9.2.2, 15.4.4, 15.4.5, 15.5.2, 15.5.4, 15.5.6, 15.5.21 and 15.6.2. It is the standard: which methods can be repeated and what 303, 304, 401, 403, 405, 422 and 501 mean."
     },
     "python-unittest-es": {
       "titulo": "unittest — Unit testing framework (in Spanish)",
-      "por_que": "Class 8. Read: the Spanish edition’s basic example, and its parts on organizing test code and on subtests. It comes with Python: there is nothing else to install in order to test."
+      "por_que": "Class 8. Read: the Spanish edition’s basic example, and its parts on test discovery, on organizing test code and on subtests. It comes with Python: there is nothing else to install in order to test."
     },
     "python-unittest-en": {
       "titulo": "unittest — Unit testing framework",
-      "por_que": "Class 8. Read: “Basic example”, “Organizing test code” and “Distinguishing test iterations using subtests”. It comes with Python: there is nothing else to install in order to test."
+      "por_que": "Class 8. Read: “Basic example”, “Test Discovery”, “Organizing test code” and “Distinguishing test iterations using subtests”. It comes with Python: there is nothing else to install in order to test."
     },
     "flask-pruebas": {
       "titulo": "Flask: Testing Flask Applications",
       "por_que": "Class 8. Read: “Sending Requests with the Test Client”, “Form Data” and “JSON Data”. The test client works just the same with unittest; the examples on the page use pytest."
+    },
+    "python-tempfile-es": {
+      "titulo": "tempfile — Generate temporary files and directories (Spanish edition)",
+      "por_que": "Class 8. Read: TemporaryDirectory. It creates a folder that gets deleted at the end; with it each test builds its own database."
+    },
+    "python-tempfile-en": {
+      "titulo": "tempfile — Generate temporary files and directories",
+      "por_que": "Class 8. Read: TemporaryDirectory. It creates a folder that gets deleted at the end; with it each test builds its own database."
     },
     "mdn-cookies-es": {
       "titulo": "Using HTTP cookies (in Spanish)",
@@ -420,6 +448,34 @@
     "flask-seguridad": {
       "titulo": "Flask: Security Considerations",
       "por_que": "Classes 9 and 14. Read: “Cross-Site Scripting (XSS)”, “Cross-Site Request Forgery (CSRF)” and “Set-Cookie options”. It makes clear what Flask does not solve for you; Web security works on it."
+    },
+    "mdn-set-cookie": {
+      "titulo": "Set-Cookie header",
+      "por_que": "Class 9. Read: “Attributes”. It says when a Lax cookie travels and that HttpOnly doesn’t stop it from travelling in the requests JavaScript makes. The Spanish edition doesn’t explain the values of SameSite."
+    },
+    "owasp-autenticacion": {
+      "titulo": "Authentication Cheat Sheet",
+      "por_que": "Class 9. Read: “Authentication and Error Messages”. It asks for the same message whether the account or the password is wrong, and explains why the response time can give it away too."
+    },
+    "owasp-claves": {
+      "titulo": "Password Storage Cheat Sheet",
+      "por_que": "Class 9. Read: “Introduction”, “Salting” and “scrypt”. It explains why a password’s hash is slow and carries a random value, and gives the minimum cost it recommends."
+    },
+    "owasp-csrf": {
+      "titulo": "Cross-Site Request Forgery Prevention Cheat Sheet",
+      "por_que": "Class 9. Read: “Limitations of SameSite”. It says what SameSite lets through and why it’s one more layer, not the full defence. Web security works on it."
+    },
+    "python-secrets-es": {
+      "titulo": "secrets — Generate secure random numbers for managing secrets (in Spanish)",
+      "por_que": "Class 9. Read: “Generating tokens” and “How many bytes should tokens use?”. Some parts aren’t translated. It says what token_urlsafe returns and how many random bytes are enough."
+    },
+    "python-secrets-en": {
+      "titulo": "secrets — Generate secure random numbers for managing secrets",
+      "por_que": "Class 9. Read: “Generating tokens” and “How many bytes should tokens use?”. It says what token_urlsafe returns and how many random bytes are enough."
+    },
+    "werkzeug-pruebas": {
+      "titulo": "Werkzeug: Testing WSGI Applications",
+      "por_que": "Class 9. Read: the Client class. It says that use_cookies keeps the cookies from a response and sends them in the following requests."
     },
     "owasp-autorizacion": {
       "titulo": "Authorization Cheat Sheet",
@@ -487,7 +543,7 @@
     },
     "flask-config": {
       "titulo": "Flask: Configuration Handling",
-      "por_que": "Classes 7 and 14. Read: MAX_CONTENT_LENGTH and the cookie options, “Configuring from Environment Variables” and “Configuration Best Practices”. It shows how to read the configuration from outside the code."
+      "por_que": "Classes 7, 8 and 14. Read: TESTING, MAX_CONTENT_LENGTH and the cookie options, “Configuring from Environment Variables” and “Configuration Best Practices”. It shows how to read the configuration from outside the code."
     },
     "doce-config-es": {
       "titulo": "The Twelve-Factor App, III. Config (in Spanish)",

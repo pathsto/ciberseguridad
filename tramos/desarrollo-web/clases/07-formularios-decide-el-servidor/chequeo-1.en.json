@@ -1,0 +1,32 @@
+{
+  "original": "cfb92b8e2f43",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club’s page lets you choose among four workshops, in a drop-down list. One day a registration for “Buceo” (diving) turns up saved, and that was never one of the four. The page offers only the four, and nobody wrote into the database by hand. What must have happened for it to be saved?",
+      "opciones": [
+        "The browser failed and sent an option that wasn’t there",
+        "The server saved what arrived without comparing it with the list",
+        "Someone used the password of whoever administers the server"
+      ],
+      "explicacion": "The server saved it without comparing. The drop-down list limits what’s chosen on that page, and any program can write to the server, with any text. We don’t know who sent it or with what, and there’s no need to: every path goes through the function that saves. No browser had to fail, and nobody needed a password to send a form. The most common mistake is looking for the problem in the page, which was fine."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A museum saves its visits without checking anything on the server. The table has `nombre TEXT NOT NULL` and no other rule. A program sends a visit **without** the field `nombre` (name), and the server reads it with `request.form.get(\"nombre\")`. What does the program receive?",
+      "opciones": [
+        "A 500, and no row is left",
+        "A 200, and a row with the empty name is left",
+        "A 422, with the reason"
+      ],
+      "explicacion": "A 500, with no row. `get` gives `None`, the database receives it as `NULL` and `NOT NULL` rejects it. The museum’s program wasn’t expecting that error and Flask answers that the server failed. The row with the empty name would have been left if the field had arrived as `nombre=`: an empty text isn’t `NULL`. And a 422 doesn’t appear by itself: someone has to write the check and choose that code."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At the same museum, the page’s `nombre` field has `required`. Someone presses the space bar three times in that field and presses “Reservar” (book). Who stops it?",
+      "opciones": [
+        "The browser, because of `required`",
+        "The database, because of `NOT NULL`",
+        "Nobody: it’s saved"
+      ],
+      "explicacion": "Nobody. For `required`, the field isn’t empty: it has three characters. The server looks at nothing. For `NOT NULL`, three spaces are a value. Each barrier did its own job well and none asked whether there was a name. If you answered the browser, that’s what we all expect from “required”: that’s why that question has to be asked on the server, after removing the spaces."
+    }
+  }
+}

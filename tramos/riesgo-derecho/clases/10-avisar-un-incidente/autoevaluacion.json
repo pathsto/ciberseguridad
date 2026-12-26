@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una empresa de sueldos guarda datos por cuenta de una panadería en España. El martes a las 12:00 le escribe: «Ayer alguien sin permiso leyó los sueldos y documentos de tus 30 empleados. Adjuntamos el registro que lo muestra». La panadería lo lee en ese momento. Según las directrices, ¿desde cuándo tiene constancia, en principio?",
+      "opciones": [
+        "Desde el martes a las 12:00",
+        "Desde que termine su propia investigación",
+        "Desde el lunes, cuando pasó"
+      ],
+      "correcta": 0,
+      "explicacion": "Desde el martes a las 12:00. Quien avisa es la encargada de los datos y ya no habla de una sospecha: trae el hecho y la prueba. La panadería puede seguir investigando, pero el reloj corre. El lunes no sabía nada. Comparalo con un mensaje que diga «algo pudo pasar»: ahí hay lugar para una investigación corta."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una empresa chilena de diez personas administra los servidores de otras empresas. El 3 de diciembre de 2026 alguien entra en un sistema con datos de miles de personas. La Ley 21.663 pide avisar en 3 horas y su artículo 4 nombra, entre otros, los «servicios de tecnología de la información gestionados por terceros». ¿Qué hacés primero con ese plazo?",
+      "opciones": [
+        "Lo descarto: es una empresa muy chica",
+        "Lo tomo en serio: su actividad está en la lista",
+        "Lo descarto: el plazo es para sus clientes"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo tomás en serio y empezás a preparar la alerta. La ley mira la actividad, y esta figura. Además, el artículo 27 cuenta como significativo un incidente que afecta sistemas con datos personales. El tamaño no está en ese artículo. Los clientes tendrán que ver qué norma les toca a ellos, según lo que hacen."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Estás escribiendo un aviso. El proveedor te dijo por teléfono: «Quedate tranquilo, no salió nada». Le pediste el registro y todavía no llegó. ¿Qué ponés?",
+      "opciones": [
+        "«No salió ningún dato»",
+        "Nada: lo que alguien dice por teléfono, sin un registro, no cuenta como dato",
+        "«El proveedor dice que no salió nada. Pedimos el registro y todavía no lo vimos»"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Cuenta quién lo dijo y qué falta para comprobarlo. La primera convierte un relato en un hecho tuyo. La segunda deja afuera algo que quien lee querría saber: un relato no prueba, pero dice dónde mirar."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una librería en España pierde un teléfono de trabajo con datos de clientes. Está bien cifrado, la clave no salió y hay copia de todo. La librería concluye que es improbable que haya un riesgo para las personas. ¿Qué le queda por hacer con ese hecho?",
+      "opciones": [
+        "Avisar igual a cada cliente, porque siempre es obligatorio",
+        "Anotar qué pasó y por qué decidió no avisar",
+        "Nada, porque sin riesgo no hubo incidente"
+      ],
+      "correcta": 1,
+      "explicacion": "Anotarlo, con sus efectos, las medidas y la razón de la decisión. El artículo 33, apartado 5, lo pide para cualquier violación de la seguridad, también la que no se avisa. Perder el teléfono fue un incidente aunque nadie pueda leerlo. Y avisar a cada persona no es obligatorio siempre: depende de un alto riesgo. Si mañana aparece que la clave salió, hay que volver a decidir."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club de Argentina tiene un convenio con una empresa que manda a sus empleados a nadar. El convenio dice: «Cada parte avisa a la otra dentro de las 48 horas corridas desde que confirma que alguien sin permiso vio datos de los empleados». El jueves 10 de diciembre de 2026 a las 14:00 el club lo confirma. El encargado dice: «La Ley 25.326 no fija un plazo, lo vemos en febrero». ¿Qué le contestás?",
+      "respuesta_modelo": "Que la ley no fije un plazo es cierto, pero el convenio sí. Las 48 horas terminan el sábado 12 a las 14:00, y conviene avisar hoy. Esperar a febrero tampoco cuida a los empleados: hay que decidir si se les avisa y si se informa a la agencia. Falta averiguar si otra norma pide algo más.",
+      "explicacion": "El plazo salió de un contrato, no de una ley. Por eso, cuando una norma calla, se sigue buscando. Si contestaste 72 horas, trajiste el plazo europeo. Si diste el lunes 14, salteaste el fin de semana, y el convenio dice horas corridas."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El jueves a la noche alguien sin permiso leyó las compras de 90 personas en la boletería de un teatro. Lo confirmaron el viernes a las 9:00 y a las 9:30 cerraron la entrada. Cada compra tiene nombre, correo y función elegida. No hay contraseñas ni datos de pago. El registro no anota si se copió. El contacto es `sala@teatro.example`. El teatro decidió avisarles. Escribí el mensaje en cinco frases como máximo.",
+      "respuesta_modelo": "El jueves a la noche, alguien sin permiso leyó tu compra en nuestra boletería: tu nombre, tu correo y la función que elegiste. No se vieron contraseñas ni datos de pago, y no sabemos si copió los datos. Hoy a las 9:30 cerramos la entrada que usó. Si te escriben sobre esa función para pedirte un pago o más datos, no contestes: preguntanos. Escribinos a sala@teatro.example.",
+      "explicacion": "Revisá tu mensaje: qué pasó, qué datos, qué puede pasar, qué se hizo, qué puede hacer la persona y a quién le pregunta. Las dos fallas más comunes son callar que no se sabe si hubo copia y dar un consejo que no tiene que ver con los datos, como cambiar la contraseña."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una empresa en España confirma que alguien leyó documentos y cuentas bancarias de 200 clientes. La directora, que es quien puede aceptar riesgos en la empresa, firma: «Aceptamos el riesgo de no avisar a la autoridad, hasta el 30 de junio». Tiene firma, razón y fecha, como en la clase 3. ¿Alcanza?",
+      "respuesta_modelo": "No. Una aceptación sirve para convivir con un riesgo que la empresa puede decidir. Avisar, cuando no es improbable que haya un riesgo para las personas, es un deber que fija el artículo 33, y una firma de adentro no lo quita. Además, el daño lo sufren otras personas. Hay que avisar sin demora.",
+      "explicacion": "Se mezclan dos temas. De la clase 3 viene quién puede aceptar y qué escribir. De esta, que un deber legal no está entre las cosas que la empresa puede aceptar por su cuenta. Si la firma te convenció, fijate a quién le toca el daño y qué dice la norma."
+    }
+  ]
+}

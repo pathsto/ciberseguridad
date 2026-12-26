@@ -29,7 +29,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.spa.pdf",
       "licencia": "Traducción oficial del NIST (solo enlace)",
       "idioma": "es",
-      "por_que": "Clases 1, 3, 4 y 9. Leído en el apéndice A: ID.AM, GV.RM, ID.RA-04 a 07, GV.PO, GV.RR y GV.SC. Es una lista de resultados: dice qué conseguir, no cómo.",
+      "por_que": "Clases 1, 3, 4, 9 y 12. Leído en el apéndice A: ID.AM, GV.RM, ID.RA-04 a 07, GV.PO, GV.RR, GV.SC y PR.AA-05. Es una lista de resultados: dice qué conseguir, no cómo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -40,7 +40,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 1, 3, 4 y 9. Es la edición original, con los mismos códigos en el apéndice A.",
+      "por_que": "Clases 1, 3, 4, 9 y 12. Es la edición original, con los mismos códigos en el apéndice A.",
       "tipo": "documento",
       "revisado": null
     },
@@ -205,7 +205,7 @@
       "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202434",
       "licencia": "licencia sin comprobar (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 10. Leído: el artículo 4, a quién alcanza, y el 9, con plazos de 3 horas, 72 horas y 15 días. Hay que leer los dos juntos: el plazo no vale para cualquier organización. Consultada el 23 de diciembre de 2026.",
+      "por_que": "Clase 10. Leído: el artículo 4, a quién alcanza, el 9, con plazos de 3 horas, 72 horas y 15 días, y el 27, sobre qué incidente es significativo. Hay que leer el 4 y el 9 juntos: el plazo no vale para cualquier organización. Consultada el 23 de diciembre de 2026.",
       "tipo": "documento",
       "revisado": null
     },
@@ -381,7 +381,51 @@
       "url": "https://www.edpb.europa.eu/system/files/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf",
       "licencia": "licencia sin comprobar (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: en II.A.2, los párrafos 31 a 34, sobre cuándo se considera que la organización ya sabe, y el 44, sobre el aviso de un encargado. Explican por qué una sospecha y una confirmación no son lo mismo.",
+      "por_que": "Clase 10. Leído: en II.A.2, los párrafos 31 a 34, sobre cuándo se considera que la organización ya sabe, y el 44, sobre el aviso de un encargado; también del 76 al 78, sobre datos cifrados, y del 87 al 92, sobre cómo avisar a las personas. Explican por qué una sospecha y una confirmación no son lo mismo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aepd-brechas",
+      "titulo": "Guía para la notificación de brechas de datos personales",
+      "autor": "Agencia Española de Protección de Datos",
+      "url": "https://www.aepd.es/guias/guia-brechas-seguridad.pdf",
+      "licencia": "CC-BY-NC-ND-4.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 10. Leído: la sección IV, apartados B y C, sobre desde cuándo se cuentan las 72 horas, que incluyen fines de semana y feriados, y a qué autoridad se avisa. Es la versión de junio de 2021. Consultada el 23 de diciembre de 2026.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "plazos-ue-es",
+      "titulo": "Reglamento (CEE, Euratom) 1182/71, normas aplicables a los plazos, fechas y términos",
+      "autor": "Unión Europea · EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:31971R1182",
+      "licencia": "CC-BY-4.0",
+      "idioma": "es",
+      "por_que": "Clase 10. Leído: el artículo 3. La hora en que ocurre el hecho no se cuenta, y un plazo de dos días o más incluye al menos dos días hábiles. Consultada el 23 de diciembre de 2026.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "plazos-ue-en",
+      "titulo": "Reglamento (CEE, Euratom) 1182/71, normas aplicables a los plazos, fechas y términos (en inglés)",
+      "autor": "Unión Europea · EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:31971R1182",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 10. Es la edición oficial en inglés. Leído: el artículo 3. Consultada el 23 de diciembre de 2026.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aaip-126",
+      "titulo": "Resolución 126/2024: clasificación de infracciones y graduación de sanciones",
+      "autor": "Agencia de Acceso a la Información Pública · Argentina.gob.ar",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-126-2024-399750/actualizacion",
+      "licencia": "CC-BY-4.0",
+      "idioma": "es",
+      "por_que": "Clase 10. Leído: el anexo II, punto 6. Ante un incidente cuenta como atenuante haber colaborado y las medidas que se puedan demostrar. Ese punto no fija un plazo para avisar. Consultada el 23 de diciembre de 2026.",
       "tipo": "documento",
       "revisado": null
     },
@@ -414,7 +458,7 @@
       "url": "https://www.ncsc.gov.uk/guidance/phishing",
       "licencia": "OGL-UK-3.0",
       "idioma": "en",
-      "por_que": "Clases 12 y 13. Leído: «The problems with phishing simulations», la capa 2 y el comienzo de la 3. Propone trámites que resistan un pedido falso y explica por qué castigar un clic empeora las cosas.",
+      "por_que": "Clases 12 y 13. Leído: la introducción, «The problems with phishing simulations» y las capas 2 y 3. Propone trámites que resistan un pedido falso y explica por qué castigar un clic empeora las cosas.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -436,7 +480,7 @@
       "url": "https://www.sysnet.ucsd.edu/~voelker/pubs/phishtrain-oakland25.pdf",
       "licencia": "sin-licencia-abierta (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: el resumen, la introducción, la tabla 1 de §3.2, §5.2 y el comienzo de §6.2. Con un grupo de control, la diferencia fue muy chica, y el mensaje elegido cambió los clics de 1,8 % a 30,8 %. Es una sola organización de salud.",
+      "por_que": "Clase 13. Leído: el resumen, la introducción y §§3.1, 3.2, 5, 6.2 y 7, con sus límites. Con un grupo de control, la diferencia fue muy chica, y el mensaje elegido cambió los clics de 1,8 % a 30,8 %. Es una sola organización de salud.",
       "tipo": "documento",
       "revisado": null
     },
@@ -447,7 +491,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-50r1.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: el comienzo de §2.4.1, que separa meta, objetivo y resultado, y pide medir cambios de conducta y no solo asistencia.",
+      "por_que": "Clase 13. Leído: §2.4.1, que separa meta, objetivo y resultado, y pide medir cambios de conducta y no solo asistencia.",
       "tipo": "documento",
       "revisado": null
     },

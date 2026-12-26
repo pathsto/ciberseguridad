@@ -1,0 +1,52 @@
+{
+  "original": "2752c90777f7",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. All 90 people at a cooperative took a course. In March’s test message, 40% clicked. In May’s, a different message, 12%. The report says: “The course prevented 28 points of clicks”. What do these data support?",
+      "opciones": [
+        "That clicks went down 28 points, without knowing why",
+        "That the course lowered clicks, though perhaps by less than 28 points",
+        "That the course had nothing to do with the drop"
+      ],
+      "explicacion": "That they went down, without knowing why. There is nobody without the course to compare with, and the message changed as well. The second option looks prudent because it makes the number smaller, but it still treats the cause as certain. So does the third: with these data the course cannot be ruled out."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At an estate agency, about 14 strange messages a month used to be reported. In June a list was published with the names of those who had clicked. In July there were 3 reports. What can be said about July?",
+      "opciones": [
+        "That fewer strange messages arrived than before",
+        "That less was reported, and the reason has to be found out",
+        "That people now recognize them and do not need to report"
+      ],
+      "explicacion": "That less was reported. A missing report is not a message that did not arrive. The NCSC warns that people who are afraid for their jobs do not report their mistakes: the list of names is one possible explanation, and it has to be checked. The other two read silence as good news."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A catering company wants to know whether its staff report in time when a strange message arrives. It can look at only one thing a month. Which one do you choose?",
+      "opciones": [
+        "How many people finished the course on strange messages",
+        "What mark they got in the quiz on how to report",
+        "How long passed between each message arriving and its first report"
+      ],
+      "explicacion": "The time between the message and the report: it is exactly what it wants to know, measured in real cases. Finishing the course shows attendance. The mark shows that they know how to report, not that they do. Watch out for one limit: messages that nobody reported do not appear in that count, so it is worth looking for them some other way."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A chain of pharmacies compares, by drawing lots, 15,000 people with a two-hour course and 15,000 without it. With the course, 9 in every 100 click; without it, 10 in every 100. A difference like that would come out by chance very rarely. The director concludes: “It is not chance, so the course is very good”. What do you answer?",
+      "respuesta_modelo": "That it is reasonable to think the course helped, but that it helped little: 1 point. With so many people even a small difference can be told apart. It remains to decide whether 1 click fewer per 100 people is worth two hours from each of them, and 9 in every 100 still fall for it.",
+      "explicacion": "They are two different questions: whether the difference can be told apart from chance and whether it is big. If you answered that it is not known whether it is chance, that was true for the network of language schools, with 100 people per group. Here the data say something else. Something similar happened in the real study you read."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A delivery company gives a 40-minute talk: “What to do if you lose your work phone”. The process is to call the control room from any phone, give the device number and write down the code they give you. Turn it into a ten-minute rehearsal: write the outcome, the situation, what is seen at the end and what you do if it does not work.",
+      "respuesta_modelo": "Outcome: by the end, the person can tell the control room that they lost the device and write down the code. Situation: “You are out on the street and cannot find your work phone”. At the end you see a piece of paper with the right device number and the code the control room gave. If it does not work, what was missing is noted, for example that nobody knows the control room’s number by heart, and it is corrected.",
+      "explicacion": "Look at two things in yours. That the outcome does not say “know” or “understand”. And that the rehearsal does not take for granted what you will not have out on the street: if the control room’s number is saved in the phone that was lost, the rehearsal has to show that. The control room has to know it is a rehearsal."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a photo lab this process was rehearsed: before deleting a client’s file, permission is asked for and written down. Three months later, the permission sheet has 11 entries, all 11 complete. Someone writes: “The rehearsal worked: 11 out of 11”. What is that conclusion missing? Give two different things.",
+      "respuesta_modelo": "The list of files deleted in those three months is missing, taken from the system: a deletion without permission does not appear on the sheet. And it is missing how things were before the rehearsal, or what happened with those who did not do it: even if it were 11 out of 11, perhaps it was already done that way.",
+      "explicacion": "Two topics come together. One is about reviewing controls: the list of cases comes from somewhere other than the control. The other is from this class: even if it is followed, it is not known whether that was because of the rehearsal. If you put only one, look at which of the two questions you missed: “out of how many?” or “compared with what?”."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A radio production company got clicks down to only 3 in every 100 people. It receives hundreds of messages a week. The boss says: “With 3 in 100 we are covered”. Use the three moments from class 14 of Introduction to security, prevent, detect and respond, to show them what is missing. Do not propose more courses.",
+      "respuesta_modelo": "With many messages, 3 in every 100 is enough for someone to fall for one. Prevent: make a click not be enough, for example with a second factor or least privilege. Detect: a simple way to report and someone who looks at the reports. Respond: being able to lock the account, delete the message from the other mailboxes and restore a backup.",
+      "explicacion": "Other measures are valid if each one acts at its moment and does not depend on someone noticing the deception. It is the idea of defence in depth. If all of yours prevent the click, they are at the same moment: ask yourself what happens one minute after someone falls for it."
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "original": "f31c1969e95b",
+  "titulo": "Depending on a supplier and being able to leave",
+  "saber_antes": [
+    "Multiply, divide and write a simple formula in a spreadsheet, or do the same calculation on paper. You don’t need to have done any other class in this stage.",
+    "Open a terminal and run a Python program that’s already written, as in Programming. If you can’t, the class brings the outputs so you can carry on anyway."
+  ],
+  "entender": [
+    "Why a supplier you don’t pay can stop several of your services.",
+    "Why a contract that lets you go whenever you like isn’t enough to be able to leave.",
+    "Why an export can pass every check and not bring an important piece of data."
+  ],
+  "construir": {
+    "que": "The map of eight services with what stops if each supplier fails, the decision about a price rise with the month from which it’s worth leaving, and a rehearsed exit: 200 invented records that go from JSON to CSV, with the list of what didn’t come.",
+    "comprobar": "Put the month of the tie into the calculation: both options have to add up to the same, and one month later it has to be worth leaving. In the rehearsal, the number of records and the sum of the fees have to match the supplier’s screen. To know what those checks don’t see, swap two different fees in a copy: the number and the sum are still right, and the comparison record by record has to flag both."
+  },
+  "objetivos": [
+    "Draw what each service relies on and count what stops if a supplier fails, following the chain to the end.",
+    "Calculate from which month it’s worth switching supplier, and check it with the month of the tie.",
+    "Distinguish what a contract ties from what the technical side ties.",
+    "Decide which dependencies are accepted and write what would make you review each one.",
+    "Rehearse an exit and separate what didn’t come into what can be worked out and what’s lost."
+  ],
+  "bibliografia": {
+    "govuk-dependencia": {
+      "para_que": "In English. It’s the reading for part 1 of the practice: the two types of lock-in, and how much value justifies something being hard to move."
+    },
+    "dependencia-es": {
+      "para_que": "In Spanish, the introduction: the same definition as the next entry."
+    },
+    "dependencia-en": {
+      "para_que": "In English, the introduction: the definition of vendor lock-in that reading 2 summarises."
+    },
+    "punto-unico-es": {
+      "para_que": "In Spanish. What a single point of failure is, the name reading 1 uses."
+    },
+    "punto-unico-en": {
+      "para_que": "In English, the start and the example of a company with a single machine."
+    },
+    "excel-ceros-es": {
+      "para_que": "In Spanish. The same page as the next entry."
+    },
+    "excel-ceros-en": {
+      "para_que": "In English. Why a number like 0001 can change when a CSV is opened with a spreadsheet, and how to avoid it."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A price rise at the pool (8 min)",
+      "texto": "Fictional case. A neighbourhood swimming pool has used a program for bookings and fees for four years. The supplier announces that from next month it will charge 40% more. Someone says: “The contract is month to month, so we leave and that’s that”. What could tie the pool even if the contract doesn’t? What would you find out to know how much leaving costs? How would you check that it can really leave, before giving notice? Answer without looking anything up and keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (6 min)"
+    },
+    "lectura": {
+      "titulo": "What rests on something else"
+    },
+    "chequeo-1": {
+      "titulo": "What stops (7 min)"
+    },
+    "lectura-2": {
+      "titulo": "How much leaving costs"
+    },
+    "chequeo-2": {
+      "titulo": "Staying or leaving (7 min)"
+    },
+    "lectura-3": {
+      "titulo": "Which ones to accept, and how to rehearse leaving"
+    },
+    "chequeo-3": {
+      "titulo": "What the rehearsal showed (7 min)"
+    },
+    "practica": {
+      "titulo": "Eight services and a way out"
+    },
+    "error": {
+      "titulo": "The refuge’s report (20 min)",
+      "pista": "In each statement, look at who needs whom, which amount changes depending on what’s chosen and which two things were compared."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "The map, the decision and the way out (17 min)"
+    }
+  }
+}
