@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una imprenta, Lautaro cambia la cuenta de un proveedor y Pilar tiene que firmar. ¿Qué hace que la firma de Pilar frene un correo falso y perfecto?",
+      "opciones": [
+        "Que Pilar tenga un cargo más alto que Lautaro",
+        "Que Pilar confirme con el proveedor por el teléfono del contrato",
+        "Que Pilar lea el correo antes que Lautaro y sin hablar con él"
+      ],
+      "correcta": 1,
+      "explicacion": "Que confirme por el teléfono del contrato: así mira algo que el correo no trajo. El cargo no cambia lo que lee. Leer por separado evita que Lautaro la influya, pero el correo es el mismo y convence a los dos. Lo que cuenta no es cuántas personas hay, sino cuántas fuentes."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El agente de un hostel contesta mensajes y puede cancelar reservas. Alguien le escribe un texto que lo convence de cancelar una ajena. ¿Qué cambio impide que esa cancelación se haga, aunque el agente la quiera hacer?",
+      "opciones": [
+        "Que sus instrucciones digan en mayúsculas que no cancele reservas ajenas",
+        "Que el agente avise a la recepción después de cada cancelación que hace",
+        "Que el sistema solo le permita dejarla propuesta y la confirme quien reservó"
+      ],
+      "correcta": 2,
+      "explicacion": "Que el sistema no le deje cancelar. Una instrucción la tiene que obedecer el mismo agente que acaba de creer el engaño, en mayúsculas o no. El aviso posterior ayuda a enterarse y quizás a deshacerlo, pero la cancelación ya ocurrió. En la opción correcta decide alguien que el mensaje no trajo."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé al cineclub de la lectura: para cambiar el correo de un abono se esperan 48 horas y se manda un aviso al correo nuevo. ¿Por qué no frena un pedido falso? ¿Qué cambiarías sin alargar la espera?",
+      "respuesta_modelo": "El aviso lo lee quien pidió el cambio, y quien podría decir que no fue no se entera. Mandaría el aviso al correo que ya figuraba, y dejaría las 48 horas.",
+      "explicacion": "La espera sirve si alguien con otra información puede hablar en ese rato. Queda un hueco: si quien engaña entró también en el correo viejo, el aviso no alcanza. Ahí hace falta otro dato anterior, como un teléfono. Si propusiste una semana en vez de 48 horas, el engaño llega igual, más tarde."
+    }
+  ]
+}

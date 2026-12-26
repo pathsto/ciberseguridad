@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "En el planetario hay 3000, P es obligatorio y R no sirve sin S. ¿Cuánto cuestan P, R y S juntos y cuántas horas dan, de mínimo a máximo? Con el criterio del mayor mínimo, ¿qué combinación elegís?",
+      "respuesta_modelo": "Cuestan 900 más 850 más 700, 2450, y dan de 150 a 230 horas. Elijo P, R y S: le ganan a P, Q y S, que dan 140 como mínimo.",
+      "explicacion": "Son 2450 y de 150 a 230 horas. Entre las que cumplen es la de mayor mínimo. También ganaría por el máximo, 230 contra 190: acá los dos criterios coinciden. Sobran 550, y ningún otro pedido entra con eso."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "En el planetario alguien propone P, Q y R: «Cuestan 2950, entran en los 3000 y dan por lo menos 210 horas». ¿Qué le contestás?",
+      "opciones": [
+        "Que tiene razón: es la que más horas da",
+        "Que no se puede: a R le falta S",
+        "Que no se puede: pasa del tope"
+      ],
+      "correcta": 1,
+      "explicacion": "No se puede: R no sirve sin S, así que sus 100 horas no van a llegar. La suma de costos está bien y entra en el tope. Por eso conviene revisar las condiciones antes de sumar horas: con las horas a la vista, cuesta más descartarla. Sumar S tampoco lo arregla, porque da 3650."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un equipo escribió que iba a elegir por el mayor mínimo. Quedan dos combinaciones: una da de 300 a 340 horas y la otra, de 260 a 420. ¿Qué hace?",
+      "opciones": [
+        "Elige la primera y avisa que por el máximo ganaría la otra",
+        "Elige la segunda, porque puede llegar a 420",
+        "Elige la segunda, porque su punto medio es más alto"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: 300 contra 260. Las otras dos cambian el criterio después de ver los números, y así siempre se puede hacer ganar a la que gusta. El punto medio es otro criterio razonable, 340 contra 320, si se elige antes. Decir que la otra ganaría por el máximo le deja a quien lee un dato que importa."
+    }
+  ]
+}

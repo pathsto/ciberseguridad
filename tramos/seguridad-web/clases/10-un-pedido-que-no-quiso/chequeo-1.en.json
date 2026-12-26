@@ -1,0 +1,32 @@
+{
+  "original": "53300d238d43",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Iván has their chess club’s page open. In another tab they press a button on a page that isn’t the club’s, and their entry to a tournament is cancelled. Nobody learned their password or read their cookie. How could it have happened?",
+      "opciones": [
+        "The button sent a request to the club, and the browser added Iván’s cookie to it",
+        "The other page read the club’s tab and copied Iván’s session",
+        "The club closed Iván’s session, and on opening it again the entry was lost"
+      ],
+      "explicacion": "The button sent a request, and the browser put the cookie in. The browser decides by looking at where the request is going, not at who built it. What reached the club was a request with Iván’s session. The second option is the most common idea, and it isn’t needed: one page can’t read another’s tab, and here nobody needed to read anything. The third invents a step the case doesn’t mention."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. To transfer points, a shop asks for the destination account, the amount and the password of whoever is transferring, which the person types each time. Another page builds that form. What is it missing?",
+      "opciones": [
+        "Nothing: the cookie already proves who the person is",
+        "The destination account, which the other page doesn’t know",
+        "The password, which the other page can’t fill in"
+      ],
+      "explicacion": "The password. Of the three conditions, the last one fails: there’s an item that can’t be guessed from outside. The destination account is chosen by whoever builds the page: it’s their own. And the cookie arrives, but here it isn’t enough. Asking for the password at every action is tiring, so it’s kept for the most sensitive ones. For the rest, another item is needed that the person doesn’t have to type."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In an application, `GET /fotos/borrar?id=5` deletes a photo. The route checks that the photo belongs to whoever has the session. What happens if the owner follows a link to that address on somebody else’s forum, and the cookie travels?",
+      "opciones": [
+        "It isn’t deleted: the check notices that the request came from another page",
+        "It’s deleted: the photo is theirs, and that’s all that is checked",
+        "It isn’t deleted: with a `GET` the server can’t change data"
+      ],
+      "explicacion": "It’s deleted. The check asks whose photo it is, and the answer is correct. It doesn’t ask where the request came from. The third option confuses what a `GET` should do with what this program does: the method is an agreement, and nothing stops the server from breaking it. Permission over each item is needed, and it doesn’t answer this question."
+    }
+  }
+}
