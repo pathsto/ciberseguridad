@@ -1,11 +1,11 @@
 ---
-original: ac657c29d1eb
+original: 4fcdbcb9be0a
 ---
 # A reference solution
 
 The output is from the lab, run on macOS with Python 3.12.8 and cryptography 51.0.1. If yours says something else, yours stands: write it down and look for the cause.
 
-## 1. Read the standard
+## 1. Read the standard (optional)
 
 1. The key K, the nonce N, the text P and the associated data A. The secret one is K, and the text is what you want to keep secret. A is authenticated and not encrypted: *“authenticated, but not encrypted”*. The nonce isn't encrypted either: it can be in plain view. If you marked it, that's fine.
 2. The text P or FAIL: *“either a plaintext value P or a special symbol FAIL”*. There's no third one.
@@ -25,10 +25,12 @@ The output is from the lab, run on macOS with Python 3.12.8 and cryptography 51.
 
 The last one doesn't leave a number: `1010` is 10, and there's no digit for 10. That byte is the `:` sign.
 
+**The other masks (optional):**
+
 - From `0100` to `0200`: place 7. From `0001` to `0010` the last two bits change, worth 2 and 1: mask **3**.
 - From `0100` to `9100`: place 6. From `0000` to `1001`, mask **9**.
 
-They needed the place of the digit and what it said. They didn't need the key, or the nonce, or to read the rest.
+**What they needed.** The place of the digit and what it said. They didn't need the key, or the nonce, or to read the rest.
 
 **What this doesn't prove:** that AES is broken or that the text can be read. It shows that CTR on its own doesn't detect changes.
 

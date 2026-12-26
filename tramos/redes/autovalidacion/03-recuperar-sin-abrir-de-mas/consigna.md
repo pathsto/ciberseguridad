@@ -2,6 +2,8 @@
 
 Cubre las clases 10 a 14 y se resuelve con lo visto hasta la 14.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La falla de DHCP y la pregunta 4a usan la clase 10, para profundizar: podés saltearlas. Hacé todo lo demás. Validá con «esencial».
+
 Un servicio se mudó y dejó de abrir. Recibís la configuración que recibió un equipo, las respuestas del DNS, las reglas del router y lo que presentó el servidor. Buscás todas las fallas, escribís las reglas y los arreglos, y predecís qué se va a ver. Lo validás con un agente o con la página para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las clases 1 a 14, los manuales de los comandos y una calculadora. El asistente entra recién para validar.
@@ -155,8 +157,8 @@ Un solo texto con las cuatro partes. Las reglas van con la sintaxis de `nft` de 
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado.**
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá el tuyo, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar las cuatro partes.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá el tuyo, sin datos personales.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar las cuatro partes.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede leer mal un número en hexadecimal, saltearse una regla o aprobar de más. No le creas sin mirar:
 
@@ -176,7 +178,7 @@ Es optativo. El laboratorio de la clase 14 arma una red con un router propio, do
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

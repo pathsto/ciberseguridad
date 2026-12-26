@@ -1,10 +1,12 @@
 ---
-original: 4c39cba2466d
+original: a2218bd8d881
 ---
 
 # Challenge 3 · Shrink a queue of alerts without losing the cases that matter
 
 It covers classes 9 to 11 and can be solved with what you have seen up to class 11.
+
+**If you did only the essential classes, there is a shorter version.** Part 1 uses class 9, and parts 3 and 4 use class 11. They are to go deeper: you can skip them. Do part 2, taking the facts about the machine and the changes from the papers in the case. Validate with “essential”.
 
 At an oyster farm, 26 alerts went off in three days, and whoever handles them no longer looks at them. You add context to them, group them into cases, put them in order and decide what each rule does so that nobody gets more than two per shift. Then you check that the four cases that mattered were not lost. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
 
@@ -99,8 +101,8 @@ A single text with the four parts. For part 3, the six rows of `decisiones.csv` 
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **The agent can be wrong**, even when it sounds sure: it can miscount a shift, prefer its own order or approve too much. Do not believe it without looking:
 
@@ -117,7 +119,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the context, the cases, one possi
 
 ## When it is complete
 
-You decide. It is complete when **all four objectives are “achieved”** and you have checked one specific fact of each. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is complete when **all four objectives are “achieved”** and you have checked one specific fact of each. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

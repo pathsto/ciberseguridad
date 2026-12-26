@@ -2,6 +2,17 @@ Actuá como **validador** de un ejercicio sobre agentes: contratos de herramient
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde te habla de «vos», soy yo.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivo 1: optativo. Es la parte 1.
+- Objetivos 2 y 4: igual que en la completa.
+- Objetivo 3: solo `validar` y `atender`. `armar_contexto`, los `fijos` y los números que quedan son optativos. `atender` puede mandar siempre todos los mensajes: no pruebes el tope ni qué mensajes manda.
+- Qué te voy a pegar: la parte 2, `validar` y `atender`, y la parte 4.
+
 ## El caso
 
 Caso ficticio. Una asociación hace andar los tres coches del Tranvía de los Aromos: el `naranja`, el `verde` y el `azul`. Los grupos escriben para anotar un paseo. Quieren un agente que mire qué lugares hay y anote.

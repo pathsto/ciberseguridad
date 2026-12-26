@@ -156,7 +156,7 @@ Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o e
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, no cuentan «Copia», «Claves» ni «Registros viejos». En «Orden» no hace falta el hash de los datos, y en «Tabla» alcanza con un caso que se acepta y los rechazos por vencida, usada y dirigida a otro.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, no cuentan «Copia», «Claves» ni «Registros viejos». En «Orden» no hace falta el hash de los datos, y en «Tabla» alcanza con un caso que se acepta y los rechazos por vencida, usada y dirigida a otro. En «Biblioteca» cuentan solo las firmas: cifrar y calcular hashes es optativo.
 
 - [ ] **Copia.** Con todo lo que tiene el agente no se puede abrir una copia. El registro firmado lleva adentro el hash de la copia cifrada, el número, la fecha y el destinatario.
 - [ ] **Biblioteca.** Cifrar, firmar y calcular hashes sale de una biblioteca mantenida. No hay ningún algoritmo propio.

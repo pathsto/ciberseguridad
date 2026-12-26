@@ -1,5 +1,5 @@
 {
-  "original": "aa94496b2f00",
+  "original": "f84ba316902a",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A rowing club keeps its rota encrypted with AES-GCM, without associated data and always with the same key. Someone replaces today's file with last week's, whole, with its nonce and its tag. What happens when the club opens it?",
@@ -17,7 +17,7 @@
         "That it had a different mistake, which hasn't shown up yet",
         "That there's no information: it may have had another mistake or none"
       ],
-      "explicacion": "Nothing can be concluded about the sheet. The rule says what happens **if** a number repeats, and doesn't say that's the only possible mistake. As in class 2 of Logic, denying the condition doesn't let you deny the conclusion. Today it helps to read a test: not having seen repeats doesn't show that the way of choosing numbers is good."
+      "explicacion": "Nothing can be concluded about the sheet. The rule says what happens **if** a number repeats, and doesn't say that's the only possible mistake. Denying the condition doesn't let you deny the conclusion. Today it helps to read a test: not having seen repeats doesn't show that the way of choosing numbers is good."
     },
     "rep-3": {
       "enunciado": "In Python, this program goes through a list:\n\n```python\nnumeros = [4, 9, 1, 9, 4]\nvistos = []\nrepetidos = 0\nfor numero in numeros:\n    if numero in vistos:\n        repetidos = repetidos + 1\n    vistos.append(numero)\nprint(repetidos)\n```\n\nWhat does it show?",

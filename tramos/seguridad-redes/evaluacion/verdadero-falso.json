@@ -577,6 +577,30 @@
       "explicacion": "Verdadero. Para frenar hay que estar en línea, en el medio del camino. Con una copia, el original ya siguió. Clase 12."
     },
     {
+      "id": "vf-lin-09",
+      "tipo": "opcion",
+      "enunciado": "La misma regla de Suricata avisa en dos equipos, con el mismo número de gravedad. Uno de los avisos puede pedir atención ahora y el otro esperar hasta mañana.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El número lo puso quien escribió la regla, que no sabe qué guarda cada equipo. Para decidir se mira qué hay en juego, qué muestran otros registros y qué cambia si espera. Clase 14."
+    },
+    {
+      "id": "vf-lin-10",
+      "tipo": "opcion",
+      "enunciado": "En Suricata, una regla avisa con gravedad 2 y otra, con gravedad 3. Según esos números, la de 3 es la más grave.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En Suricata, el 1 es la gravedad más alta: 2 es más grave que 3. Igual, ese orden es solo un punto de partida. Clase 14."
+    },
+    {
       "id": "vf-ale-01",
       "tipo": "opcion",
       "enunciado": "De 5.000 conexiones, 5 son un problema. Una regla detecta las 5 y se equivoca en el 1 % de las demás. Da más avisos inútiles que útiles.",

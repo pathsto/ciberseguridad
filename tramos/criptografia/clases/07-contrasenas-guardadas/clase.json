@@ -1,7 +1,7 @@
 {
   "id": "criptografia/07",
   "titulo": "Contraseñas: guardar lo que no se puede leer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
     "Escribir y probar una función corta en Python que use un diccionario y un `if`, como en Resolución de problemas y programación.",
@@ -27,12 +27,12 @@
   "requiere": [
     "intro-seguridad/05"
   ],
-  "minutos": 295,
+  "minutos": 270,
   "bibliografia": [
     {
       "ref": "contrasenas-owasp",
       "grupo": "base",
-      "para_que": "En inglés. «Salting», «Using Work Factors» y «Argon2id» son la lectura de la parte 1. De ahí salen los valores mínimos."
+      "para_que": "En inglés. «Salting», «Using Work Factors» y «Argon2id» son la lectura de la parte 1, que es optativa. De ahí salen los valores mínimos."
     },
     {
       "ref": "recuperacion-nist",
@@ -146,7 +146,7 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/07-contrasenas-guardadas",
       "verifica": "labs/07-contrasenas-guardadas/check.sh",
-      "titulo": "Tres cuentas para reservar el horno (185 min)"
+      "titulo": "Tres cuentas para reservar el horno (160 min)"
     },
     {
       "id": "error",

@@ -1,10 +1,12 @@
 ---
-original: 0ceade64ae62
+original: 9caee4ebd55a
 ---
 
 # Challenge 2 · Cut down what a system knows about people and check who it treats worse
 
 It covers classes 4 to 7 and can be solved with what you have seen up to class 7.
+
+**The essential classes are enough.** Classes 4, 5 and 6 help, but they are to go deeper: you do not need them.
 
 A shared kitchen knows too much about the people who come in, and it leaves some of them outside more than others. You decide which data is not needed without breaking what has to work, count the errors of each door and answer a proposal to watch people more. You validate your work with an agent or with the list for comparing. You do not need to wait for anyone.
 

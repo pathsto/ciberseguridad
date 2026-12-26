@@ -1,9 +1,10 @@
 {
-  "original": "7be9717c1ee2",
+  "original": "4e496736303d",
   "titulo": "Nonces: only once with each key",
   "objetivos": [
     "Recover a message of your own from another known one and the two ciphertexts, and explain why it was possible without the key.",
-    "Predict how many messages go by until a nonce chosen at random repeats, and check it by counting.",
+    "Predict how many messages go by until a nonce chosen at random repeats.",
+    "Optional: check that prediction by counting.",
     "Decide whether a design repeats nonces after a restart, after restoring a copy or with two machines, and fix it.",
     "Say what has to be changed when a nonce has already repeated, and what remains in doubt."
   ],
@@ -22,7 +23,7 @@
   },
   "bibliografia": {
     "aead-rfc": {
-      "para_que": "In English. §3.1 says how not to repeat nonces with several machines and with restarts, and §5.1.1, what is lost in GCM when one repeats. They're read in part 1 of the practice."
+      "para_que": "In English. §3.1 says how not to repeat nonces with several machines and with restarts, and §5.1.1, what is lost in GCM when one repeats. It's an optional reading in part 1 of the practice."
     },
     "gcm-nist": {
       "para_que": "In English. §8.3 sets the limit of uses per key with random nonces. Appendix A explains why repeating allows forgery; it has some mathematics that isn't needed here."
@@ -64,7 +65,7 @@
       "titulo": "Power cuts, copies and machines (6 min)"
     },
     "practica": {
-      "titulo": "Read a message without the key, and review how nonces are chosen (175 min)"
+      "titulo": "Read a message without the key, and review how nonces are chosen (117 min)"
     },
     "error": {
       "titulo": "The guide for the new stations (18 min)",

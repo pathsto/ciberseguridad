@@ -1,5 +1,5 @@
 ---
-original: 63716a7fe06c
+original: adada1863e16
 ---
 # Two numbers in view and two kept back
 
@@ -36,7 +36,7 @@ So small numbers **protect nothing**. What protects is size: raising to a power 
 
 ## Careful with the test
 
-In the practice you'll try every value and measure how long it takes. Each digit added to p multiplies the values to try by ten.
+In an optional part of the practice you can try every value and measure how long it takes. Each digit added to p multiplies the values to try by ten.
 
 That shows a small number is no good. It **doesn't** show what size is enough, because there are much better methods than trying one by one. In 2019 the case of a 240-digit prime was solved, a size nobody can go through by trying. That's why considerably more digits are asked for: Wikipedia's page in English speaks of about 600.
 

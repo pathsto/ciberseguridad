@@ -8,7 +8,7 @@ Las salidas son del laboratorio, corrido por su `probar.sh` en Ubuntu 24.04 con 
 
 **Lo que esto no demuestra:** que alguien haya mirado si el certificado sigue en pie. Tampoco que quien lo muestra tenga su clave privada.
 
-## 2. Las lecturas
+## 2. Las lecturas (optativa)
 
 **§4.2.1.9.**
 
@@ -67,7 +67,7 @@ El reloj robado entra en la 1, la 2 y la 5.
 
 **Lo que esto no demuestra:** que cada mesa reciba la lista. Acá se la diste vos.
 
-## 5. El programa
+## 5. El programa (optativa)
 
 Como se entrega, falla en cinco: el revocado, la lista de `norte` que falta, la vencida, la intermedia revocada y la lista de la raíz que falta.
 

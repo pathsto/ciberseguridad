@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Con autorización, alguien probó en la web de un club si una cuenta puede cambiar la cuota de otra. Mandó tres pedidos de formas distintas y los tres se rechazaron. ¿Qué puede escribir en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que una cuenta no puede cambiar la cuota de otra",
+        "Que esas tres formas se rechazaron, con esa versión",
+        "Que la prueba no sirvió, porque no encontró nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Que esas tres formas se rechazaron. Es un resultado y vale: dice qué se intentó, dónde y con qué versión. «No puede» pasa de tres intentos a todos los posibles. Tampoco es una prueba perdida: repetirla después de un cambio muestra si algo se rompió. Hoy la misma diferencia aparece con las reglas: que no haya avisos no dice que no haya pasado nada."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El agente de una biblioteca tiene tres límites y nueve guiones que pasan. Para ver si sirven, alguien saca el límite sobre los préstamos ajenos y los nueve guiones siguen pasando. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir un guion que pida un préstamo ajeno y mirar la base",
+        "Dejarlo afuera: los guiones muestran que sobraba",
+        "Volver a correr los nueve, por si el modelo cambió de idea"
+      ],
+      "correcta": 0,
+      "explicacion": "Escribir el guion que falta. Si nada falla al sacar un límite, puede ser que ninguna prueba lo mire o que otra defensa lo cubra. Un guion que pida justo eso separa las dos cosas. «Sobraba» elige una explicación sin comprobarla. Repetir no agrega nada: los guiones traen los pedidos escritos. Vas a hacer algo parecido con tus reglas: darles un caso que tienen que ver y mirar si avisan."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un registro se lee: «10:14, cuenta `mostrador`, abrir la ficha de Elena, bien». La cuenta `mostrador` la usan dos personas. Nadie alteró el registro. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que una de esas dos personas abrió la ficha de Elena",
+        "Que Elena pidió que miraran su ficha en el mostrador",
+        "Que con la cuenta `mostrador` se abrió esa ficha a las 10:14"
+      ],
+      "correcta": 2,
+      "explicacion": "Que se abrió con esa cuenta y a esa hora. La primera opción parece segura y da un paso de más: alguien más pudo usar la clave o encontrar la sesión abierta. Para saber quién fue hace falta otra fuente. Las fichas que escribas hoy tienen que decir lo mismo de cada aviso: qué muestra y qué no."
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 Cubre las clases 1 a 5 y se resuelve con lo visto hasta la 5.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 2, 3 y 4 usan las clases 3 y 5, para profundizar: podés saltearlas. Hacé la 1, la de las dos tramas. Validá con «esencial».
+
 Recibís el plano de dos redes, sus tablas y lo que mostró cada prueba. Buscás todas las fallas, escribís cómo se reparan y predecís qué se va a ver después de cada arreglo. Lo validás con un agente o con la página para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las clases 1 a 5, los manuales de los comandos y una calculadora. El asistente entra recién para validar.
@@ -135,8 +137,8 @@ Un solo texto con las cuatro partes. No hace falta escribir comandos exactos: «
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado.**
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá el tuyo, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar las cuatro partes.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá el tuyo, sin datos personales.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar las cuatro partes.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede hacer mal una cuenta de prefijos, saltearse un equipo del camino o aprobar de más. No le creas sin mirar:
 
@@ -156,7 +158,7 @@ Es optativo. El laboratorio de la clase 4 arma redes separadas dentro de una má
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

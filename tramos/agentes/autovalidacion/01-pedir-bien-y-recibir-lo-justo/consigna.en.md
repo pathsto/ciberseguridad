@@ -1,9 +1,11 @@
 ---
-original: ff241de1c4b3
+original: cef8670805d8
 ---
 # Challenge 1 · Build an agent that asks properly and receives only what it needs
 
 It covers classes 1 to 4 and is solved with what you have seen up to class 4.
+
+**If you did only the essential classes, there is a shorter version.** Part 1 uses class 1, and `armar_contexto` uses class 4. They are to go deeper: you can skip them. Do part 2, `validar` and `atender` in part 3, and part 4. `atender` can always send all the messages. Validate with “essential”.
 
 An association wants an agent that books tram rides. You decide which jobs need an agent, write the contracts of its two tools and program what surrounds it: the loop, the validation and what the model receives on each turn. You validate your work with an agent or with the solution to compare. There is no need to wait for anyone.
 
@@ -192,8 +194,8 @@ A single text with the four numbered parts. In part 3, paste your three function
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. **Do it when your work is finished:** the results are in there.
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific fact from your work. If something is missing, it gives you a hint, not the solution. Fix it and paste your whole work again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact from your work. If something is missing, it gives you a hint, not the solution. Fix it and paste your whole work again.
 
 **The agent can be wrong**, even when it sounds sure: it can say it ran something it did not run, make up a requirement or approve too easily. Do not believe it without looking:
 
@@ -211,7 +213,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the answers, a program that meets
 
 ## When it is done
 
-You decide. It is done when **the four objectives are “achieved”** and, for each one, you have the specific fact that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is done when **the four objectives are “achieved”** and, for each one, you have the specific fact that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

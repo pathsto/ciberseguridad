@@ -1,9 +1,10 @@
 {
-  "original": "577845cad51f",
+  "original": "2bde4f3dbfc6",
   "titulo": "Deriving keys: one for each use",
   "objetivos": [
     "Predict what can be opened if a derived key leaks, and what if the secret leaks, and check it.",
-    "Derive separate keys with HKDF and verify your use of the library against a published case.",
+    "Derive with HKDF a separate key for each use, from a single secret.",
+    "Optional: verify your use of the library against a published case.",
     "Show what's lost when two uses share salt and info, and fix it.",
     "Decide whether a secret calls for HKDF or a slow function, according to how many values it was chosen from and who chose it."
   ],
@@ -19,11 +20,11 @@
   ],
   "construir": {
     "que": "A Python function that uses HKDF to derive one key per sheet, from a single secret, and a table that shows what each thing opens if it leaks.",
-    "comprobar": "First, your use of HKDF has to give the result of the first case in RFC 5869. Then, with the boiler key leaked, the passenger sheet has to be rejected and the boiler one has to open. If you only test that each sheet opens with its own key, a program that uses the same one for everything passes too."
+    "comprobar": "With the boiler key leaked, the passenger sheet has to be rejected and the boiler one has to open. If you only test that each sheet opens with its own key, a program that uses the same one for everything passes too. If you do part 2, which is optional, your use of HKDF also has to give the result of the first case in RFC 5869."
   },
   "bibliografia": {
     "hkdf-rfc": {
-      "para_que": "In English. §§3.2 and 4 are the reading for part 1: what the info is for and why HKDF isn't enough for a password. Appendix A.1 is the case in part 2."
+      "para_que": "In English. §§3.2 and 4 are the optional reading in part 1: what the info is for and why HKDF isn't enough for a password. Appendix A.1 is the case in part 2, which is optional too."
     },
     "claves-nist": {
       "para_que": "In English. §5.2, one key for only one use; §8.2.4, what a derivation has to satisfy; and table 4, where the 128-bit cutoff comes from."
@@ -68,7 +69,7 @@
       "titulo": "From how many values (6 min)"
     },
     "practica": {
-      "titulo": "Two keys from a single secret (185 min)"
+      "titulo": "Two keys from a single secret (140 min)"
     },
     "error": {
       "titulo": "The guide for whoever comes next (17 min)",

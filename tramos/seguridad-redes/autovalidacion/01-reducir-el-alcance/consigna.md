@@ -2,6 +2,8 @@
 
 Cubre las clases 1 a 5 y se resuelve con lo visto hasta la 5.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 2, la del anuncio, usa la clase 3, para profundizar: podés saltearla. Hacé las otras cuatro. Validá con «esencial».
+
 Una fábrica chica tiene un equipo donde trabaja un agente de IA, y desde ahí se llega a casi todo. Averiguás qué hay en la red, contás hasta dónde se llega hoy y armás un plan que alcanza menos y deja andar todas las tareas. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y el manual [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html), en inglés. El asistente entra recién para validar.
@@ -128,8 +130,8 @@ Un solo texto con las cinco partes.
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cinco partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cinco partes, sin datos personales.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede saltearse una regla, contar mal un camino o aprobar de más. No le creas sin mirar:
 
@@ -150,7 +152,7 @@ Si tenés la máquina virtual de Redes de datos, podés armar ahí tu plan y cor
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

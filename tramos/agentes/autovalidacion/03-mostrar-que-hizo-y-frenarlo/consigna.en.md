@@ -1,9 +1,11 @@
 ---
-original: a438bd0fc660
+original: 03c8a62928ae
 ---
 # Challenge 3 · Show with logs, tests and cases what an agent that does not know when to stop did
 
 It covers classes 9 to 12 and is solved with what you have seen up to class 12.
+
+**If you did only the essential classes, there is a shorter version.** Part 2, `atender`, uses class 9, and part 3, the tests, uses class 11. They are to go deeper: you can skip them. Do parts 1 and 4. Validate with “essential”.
 
 An agent says it has finished, and not everything it tells happened. Besides, nothing stops it if it does not close. You reconstruct a run, set limits on it, write the tests that look after those limits and grade runs by how the database ended up. You validate your work with an agent or with the solution to compare. There is no need to wait for anyone.
 
@@ -238,8 +240,8 @@ A single text with the four numbered parts. Part 2 has your three values, their 
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. **Do it when your work is finished:** the results are in there.
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific fact from your work. If something is missing, it gives you a hint, not the solution. Fix it and paste your whole work again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact from your work. If something is missing, it gives you a hint, not the solution. Fix it and paste your whole work again.
 
 **The agent can be wrong**, even when it sounds sure: it can say it ran something it did not run, make up a requirement or approve too easily. Do not believe it without looking:
 
@@ -257,7 +259,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the answers, a program and tests 
 
 ## When it is done
 
-You decide. It is done when **the four objectives are “achieved”** and, for each one, you have the specific fact that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is done when **the four objectives are “achieved”** and, for each one, you have the specific fact that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

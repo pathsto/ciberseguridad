@@ -1,10 +1,9 @@
 {
   "id": "datos/02",
   "titulo": "Preguntar con SQL: elegir filas y columnas",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "estado": "publicada",
   "saber_antes": [
-    "Completar una tabla de verdad con «y», «o» y «no», como en la clase 1 del tramo Lógica y matemática discreta.",
     "Combinar comparaciones con `and`, `or` y `not` en un programa corto, como en la clase 11 del tramo Resolución de problemas y programación.",
     "Moverte entre carpetas y correr un comando en una terminal, como en el tramo Arquitectura de computadoras y sistemas operativos. No hace falta haber usado una base de datos."
   ],
@@ -22,8 +21,8 @@
     "Escribir una consulta a partir de un pedido en castellano y comprobarla con filas que podrían hacerla fallar.",
     "Explicar por qué LIMIT sin ORDER BY no promete qué filas trae, y decidir cómo ordenar los empates."
   ],
-  "requiere": ["logica/01", "programacion/11"],
-  "minutos": 274,
+  "requiere": ["programacion/11"],
+  "minutos": 276,
   "bibliografia": [
     {
       "ref": "swc-select",
@@ -84,7 +83,7 @@
       "id": "lectura-2",
       "tipo": "lectura",
       "archivo": "lectura-2.md",
-      "titulo": "Y, o, no y los paréntesis (9 min)"
+      "titulo": "Y, o, no y los paréntesis (11 min)"
     },
     {
       "id": "chequeo-2",

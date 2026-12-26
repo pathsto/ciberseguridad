@@ -1,9 +1,9 @@
 ---
-original: d7fec0eb8c1f
+original: 90c918ec2f80
 ---
 # Agree on a secret, recover it and catch the relay
 
-The practice adds up to 175 minutes in five parts. You can stop at the end of any of them. If you do it in two sessions, the best place to stop is the end of part 3, before going back to the small numbers.
+The essential part of the practice adds up to 138 minutes in five parts. There are also two **optional** sections, at the end of parts 1 and 2, which add 37. You can do the rest of the class in full without them. You can stop at the end of any of them. If you do it in two sessions, the best place to stop is the end of part 3, before going back to the small numbers.
 
 **Help allowed: documentation** in parts 1 to 4: the class texts, the lab's README and the linked pages. It's for looking up how something is used, not for being given the result. In part 5, **no help**. Everything is free and needs no account.
 
@@ -65,16 +65,9 @@ And these are the checker's:
 | `Tiene que devolver False aunque la diferencia…` | it has to return False even if the difference is in a single character; does it compare the full fingerprint? |
 | `La función se cortó con …` | the function stopped with this error |
 
-## 1. Read and do the calculation by hand (40 min)
+## 1. Do the calculation by hand (25 min)
 
-**The reading (15 min).** In Wikipedia's [Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange), read “General overview,” “Cryptographic explanation” and the start of “Security and practical considerations,” up to where “Denial-of-service attack” begins. The formulas in “Cryptographic explanation” are the same calculation as in the first reading. In the third section, the paragraphs on groups and generators can be skipped: go to the ones about Mallory. Answer:
-
-1. Which numbers travel in view and which are never sent?
-2. What would someone who only listens have to find out to calculate the secret?
-3. What can someone who gets in the middle do, and what is the exchange missing to prevent it?
-4. The Spanish edition of the page says p has to have “200 or more digits.” The English page asks for at least 600, or 2048 bits, which is more or less the same. Another page, [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), says under “Integers modulo p” that in December 2019 a case with a 240-digit prime was solved. Which of the two sizes wouldn't you use, and what fact do you justify it with? The pages may change: if one of them now says something else, answer with the sizes given here, which are those of December 23, 2026.
-
-**The calculation (25 min).** With pencil and paper; an ordinary calculator will do. Use p = 37 and g = 2.
+With pencil and paper; an ordinary calculator will do. Use p = 37 and g = 2.
 
 1. The base keeps 7 and the boat keeps 10. Calculate what each one sends.
 2. Calculate the secret twice: as the base and as the boat. For a large power, multiply a little at a time and take the remainder at each step. For example, 25² = 625, and 625 mod 37 = 33.
@@ -82,27 +75,49 @@ And these are the checker's:
 4. Now **you're the one listening**. In another exchange, also with p = 37 and g = 2, the base sent 31 and the boat sent 23. Make a list of the remainders of 2¹, 2², 2³… until you find a kept number, and use it to calculate the secret.
 5. How many values did you try? How many would you have had to try in the worst case?
 
-**To pick up later:** keep your answers, the two secrets and the list.
+**To pick up later:** keep the two secrets and the list.
 
-## 2. Let the computer try (30 min)
+### Optional: read about Diffie-Hellman (15 min)
 
-1. **Get the lab.** The **terminal** is the program where you type commands: it's called Terminal on Linux and Mac, and PowerShell on Windows. Type a command, press Enter and wait for it to finish. With `git`:
+**This part is optional.** If you skip it, you don't compare the class's explanation with another one. The first and third readings already cover what you need: go to part 2.
 
-   ```sh
-   git clone --depth 1 https://github.com/pathsto/ciberseguridad
-   cd ciberseguridad/tramos/criptografia/labs/09-secreto-a-la-vista
-   ```
+In Wikipedia's [Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange), read “General overview,” “Cryptographic explanation” and the start of “Security and practical considerations,” up to where “Denial-of-service attack” begins. The formulas in “Cryptographic explanation” are the same calculation as in the first reading. In the third section, the paragraphs on groups and generators can be skipped: go to the ones about Mallory. Answer:
 
-   `git clone` downloads the repository and `cd` goes into a folder. Without `git`, download the [ZIP](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip), unzip it and use `cd` to go into that same lab folder.
-2. **Check your calculation.** `python3` is the program that runs Python; on Windows type `py`. After it come the file and four numbers: p, g, the one the base keeps and the one the boat keeps.
+1. Which numbers travel in view and which are never sent?
+2. What would someone who only listens have to find out to calculate the secret?
+3. What can someone who gets in the middle do, and what is the exchange missing to prevent it?
+4. The Spanish edition of the page says p has to have “200 or more digits.” The English page asks for at least 600, or 2048 bits, which is more or less the same. Another page, [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), says under “Integers modulo p” that in December 2019 a case with a 240-digit prime was solved. Which of the two sizes wouldn't you use, and what fact do you justify it with? The pages may change: if one of them now says something else, answer with the sizes given here, which are those of December 23, 2026.
+
+**To pick up later:** keep your four answers.
+
+## 2. Get the lab (8 min)
+
+**Get the lab.** The **terminal** is the program where you type commands: it's called Terminal on Linux and Mac, and PowerShell on Windows. Type a command, press Enter and wait for it to finish. With `git`:
+
+```sh
+git clone --depth 1 https://github.com/pathsto/ciberseguridad
+cd ciberseguridad/tramos/criptografia/labs/09-secreto-a-la-vista
+```
+
+`git clone` downloads the repository and `cd` goes into a folder. Without `git`, download the [ZIP](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip), unzip it and use `cd` to go into that same lab folder.
+
+In the practice, `python3` is the program that runs Python. On Windows, type `py` instead.
+
+**To pick up later:** write down the path of that folder.
+
+### Optional: let the computer try (22 min)
+
+**This part is optional.** If you skip it, you don't measure how long your machine takes to try all the values. In part 1 you already tried them by hand, and the first reading says what that test shows and what it doesn't: go to part 3.
+
+1. **Check your calculation.** After `python3` come the file and four numbers: p, g, the one the base keeps and the one the boat keeps.
 
    ```sh
    python3 numeros.py 37 2 7 10
    ```
 
    Repeat it with the two numbers of the exchange you listened to: the one you found and the one that's missing. How do you get the missing one? It's in your list, if you continue it a little further.
-3. Open `numeros.py` with a text editor. `pow(g, numero, p)` raises g to that number and takes the remainder on dividing by p. `sys.argv` is the list of what you typed after `python3`, and `import` loads a module, which is code already written that your program can use.
-4. **The prediction.** `adivinar.py` sets up a random exchange and does what you did with the list. Look at the function `buscar`: what data does it receive? Is either of the kept numbers there? Before running it, write how many values will have to be tried, at most, if p has 4, 6 and 8 digits.
+2. Open `numeros.py` with a text editor. `pow(g, numero, p)` raises g to that number and takes the remainder on dividing by p. `sys.argv` is the list of what you typed after `python3`, and `import` loads a module, which is code already written that your program can use.
+3. **The prediction.** `adivinar.py` sets up a random exchange and does what you did with the list. Look at the function `buscar`: what data does it receive? Is either of the kept numbers there? Before running it, write how many values will have to be tried, at most, if p has 4, 6 and 8 digits.
 
    ```sh
    python3 adivinar.py 4
@@ -111,8 +126,8 @@ And these are the checker's:
    ```
 
    Run the last one three times. Why does the attempt on which it turns up change so much?
-5. Divide attempts by seconds in the 8-digit run: that's your speed. At that speed, how long would it take to go through all the values if p had 30 digits? A 1 followed by 30 zeros is a good approximation.
-6. Someone reads your calculation and says: “Done, we'll use 30 digits.” What do you answer?
+4. Divide attempts by seconds in the 8-digit run: that's your speed. At that speed, how long would it take to go through all the values if p had 30 digits? A 1 followed by 30 zeros is a good approximation.
+5. Someone reads your calculation and says: “Done, we'll use 30 digits.” What do you answer?
 
 Without Python: **output A**.
 
@@ -191,8 +206,8 @@ You go back to the small numbers, because they let you see each party's calculat
    cp camino.py trabajo/
    ```
 
-   `mkdir` creates a folder and `cp` copies a file. Open `trabajo/camino.py`. You'll touch only the three marked functions. What's inside a function starts with four spaces.
-2. **`acordar`.** Replace `return None` with the calculation you did by hand: the secret, from your own number and the key that arrived. `P` is the prime. Predict what the three questions in the second block will say and run:
+   `mkdir` creates a folder and `cp` copies a file. Open `trabajo/camino.py` with a text editor. You'll touch only the three marked functions. What's inside a function starts with four spaces.
+2. **`acordar`.** Replace `return None` with the calculation you did by hand: the secret, from your own number and the key that arrived. `P` is the prime. In Python, `pow(a, b, P)` raises a to the power b and takes the remainder on dividing by P. Predict what the three questions in the second block will say and run:
 
    ```sh
    python3 trabajo/camino.py
@@ -388,4 +403,4 @@ Por teléfono, el barco dicta la huella de su clave: 3d45 8bec e7f7 e861
   ¿misma clave? False
 ```
 
-> **Source:** the questions in part 1 are answered with [Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange), [Intercambio de claves de Diffie-Hellman](https://es.wikipedia.org/wiki/Diffie-Hellman), in Spanish, and [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), by Wikipedia contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The use of ML-KEM in Python, from [ML-KEM key encapsulation](https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mlkem/), in the cryptography library's documentation, which is link only. The lab and the cases are our own.
+> **Source:** the questions in the optional reading in part 1 are answered with [Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange), [Intercambio de claves de Diffie-Hellman](https://es.wikipedia.org/wiki/Diffie-Hellman), in Spanish, and [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), by Wikipedia contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The use of ML-KEM in Python, from [ML-KEM key encapsulation](https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mlkem/), in the cryptography library's documentation, which is link only. The lab and the cases are our own.

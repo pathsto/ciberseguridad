@@ -1,5 +1,5 @@
 ---
-original: 7b9e8ea991ac
+original: 34bb09478ee5
 ---
 
 # Cases to validate yourself in Systems security and identity
@@ -385,7 +385,7 @@ S5  /proc/$PID/maps for tablero, the library's line
     /usr/lib/x86_64-linux-gnu/libvagon.so.2.4.1
 ```
 
-In `sshd`, whatever is not shown is as Debian ships it, which allows forwarding. `sshd` was restarted yesterday, with these same files. Zoe, Fabio and Leandro have a password set. The `partes` profile allows what the `partes.py` row says. If it cannot read a file in another folder, the program skips it and goes on.
+In `sshd`, whatever is not shown is as Debian ships it, which allows forwarding. `sshd` was restarted yesterday, with these same files. Zoe, Fabio and Leandro have a password set. The `partes` profile allows what the `partes.py` row says. If it cannot read a file in another folder, the program skips it and goes on. An AppArmor profile is the list of what a program can do: in **enforce**, whatever is not on the list is denied; in **complain**, it is logged and gets through.
 
 1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it. Also write a minimal fix for each one. **Do it before reading on: question 2 names them.**
 2. **The fix and what you expect.** Leandro applies the fixes in two goes:
@@ -542,7 +542,7 @@ S5  dpkg-query -W libtolva1, today      libtolva1  3.2.1-4+deb13u5
     noted in November                   libtolva1  3.2.1-4+deb13u4
 ```
 
-`limpiar` is a compiled program, not a script. In `sudo`, `""` at the end means “without arguments”. `mezclas.py` starts with `#!/usr/bin/python3` and is executable. The ordinary permissions on `compradores` let the account it runs as read it, and the profile allows everything else it needs. Mirta, Hilario and Candela have a password set.
+`limpiar` is a compiled program, not a script. In `sudo`, `""` at the end means “without arguments”. `mezclas.py` starts with `#!/usr/bin/python3` and is executable. The ordinary permissions on `compradores` let the account it runs as read it, and the profile allows everything else it needs. An AppArmor profile is the list of what a program can do: in **enforce**, whatever is not on the list is denied. It applies when the path named in its first line is executed; `unconfined` is a process with no profile. Mirta, Hilario and Candela have a password set.
 
 1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it. Also write a minimal fix for each one. **Do it before reading on: question 2 names them.**
 2. **The fix and what you expect.** Mirta applies the fixes in two goes:
@@ -593,7 +593,11 @@ jti           m-21                          m-17
 ```
 
 4. **Two tokens.** Is each one accepted? Name the field that decides the rejection, and say what looks odd about the other but is not enough to reject it. Then say two things the accepted token does not say.
-5. **A decision about permissions.** The mill has a directory with Kerberos, with MIT's KDC. It is 11:00 and Hilario stops working there. He had signed in at 09:00: he has a TGT and a ticket for the service `planillas` (“spreadsheets”), and both expire at 19:00. He has to stop reading `planillas` **now**, and Candela and Mirta have to go on working with the tickets they already have. On each request `planillas` reads its own list of who may use it. There are three proposals:
+5. **A decision about permissions.** The mill has a directory with Kerberos, with MIT's KDC. It is 11:00 and Hilario stops working there. He had signed in at 09:00: he has a TGT and a ticket for the service `planillas` (“spreadsheets”), and both expire at 19:00. He has to stop reading `planillas` **now**, and Candela and Mirta have to go on working with the tickets they already have. On each request `planillas` reads its own list of who may use it.
+
+   In Kerberos, the **KDC** issues the tickets. The **TGT** is used to ask for others without typing the password again, and each service opens the tickets it receives with its own key, without asking the KDC. `-allow_tix` tells the KDC not to give that account a new TGT.
+
+   There are three proposals:
    - Candela: `modify_principal -allow_tix hilario`, and nothing else.
    - Hilario: change the key of the service `planillas` and delete the old one, and nothing else.
    - Mirta: take Hilario off the `planillas` list and also run `modify_principal -allow_tix hilario`.

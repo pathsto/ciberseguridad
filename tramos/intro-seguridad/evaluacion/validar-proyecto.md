@@ -2,11 +2,11 @@
 
 El proyecto del tramo es el modelo de amenazas completo de un sistema cotidiano que elegís vos, con diagrama, amenazas por STRIDE, árbol de ataque y controles propuestos, publicado con su informe de verificación.
 
-**Nadie más tiene que aprobarlo.** Lo validás vos, con tu agente (el asistente de IA que uses) o con la lista del final, y decidís vos si está. Los objetivos salen del [plan del tramo](../tramo.json) y de los cinco controles de la clase 16.
+**Nadie más tiene que aprobarlo.** Lo validás vos, con tu agente (el asistente de IA que uses) o con la lista del final, y decidís vos si está. Los objetivos salen del [plan del tramo](../tramo.json). La clase 16, para profundizar, los practica con cinco controles; no hace falta haberla hecho.
 
 ## Antes de pegar nada
 
-No pegues datos personales, contraseñas, claves ni información confidencial, tuya ni de nadie. Si el sistema existe, usá la versión que se puede mostrar, la de la clase 16: sin nombres, direcciones ni fallas que sigan abiertas. Un sistema ficticio vale igual. Lo que pegás queda en manos del servicio que uses.
+No pegues datos personales, contraseñas, claves ni información confidencial, tuya ni de nadie. Si el sistema existe, usá una versión que se pueda mostrar: sin nombres, direcciones ni fallas que sigan abiertas. Un sistema ficticio vale igual. Lo que pegás queda en manos del servicio que uses.
 
 ## Con tu agente
 

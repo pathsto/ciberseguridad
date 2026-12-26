@@ -1,5 +1,15 @@
 Actuá como **validador** de un ejercicio de redes. Voy a pegarte mi trabajo, con cuatro partes, y me vas a decir, objetivo por objetivo, si está logrado y con qué dato lo sabés. No me des la solución: si algo falla, mostrame dónde y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivo 1: igual que en la completa.
+- Objetivos 2, 3 y 4: optativos. Son las fallas, la reparación y la predicción.
+- Qué te voy a pegar: solo la parte 1.
+
 ## El caso
 
 Es ficticio y los datos son inventados. Una mapoteca manda mapas de `mesa` a dos equipos del depósito, `indice` y `planos`.

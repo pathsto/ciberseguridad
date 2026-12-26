@@ -1,10 +1,21 @@
 ---
-original: 102d19d391f2
+original: f6fb68a995aa
 ---
 
 Act as the **validator** of an exercise about agents: comparing versions with simulated runs, costs and splitting the work. I am going to paste my work and you are going to tell me, objective by objective, whether it is achieved and which specific fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
 
 What follows, up to “The four objectives”, is the assignment I received. Where it says “you”, that is me.
+
+## Which version I did
+
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is blank, ask me which one I did and wait. If I did the full one, the rest of this section changes nothing. If I did the essential one, the list below overrides the objectives, the parts I will paste and what you answer. Whatever the list marks as optional goes as **“not applicable”**: do not ask me for it or count it as missing, and for the last line look only at the rest. The other rules still apply.
+
+- Objectives 1 and 3: same as in the full version.
+- Objective 2: optional. It is the part about cost.
+- Objective 4: same as in the full version, without cost. Do not ask me for it to defend the decision.
+- What I will paste: parts 1, 3 and 4.
 
 ## The case
 

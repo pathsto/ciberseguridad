@@ -2,6 +2,8 @@
 
 Cubre las clases 1 a 5 y se resuelve con lo visto hasta la 5.
 
+**Alcanza con las clases esenciales.** La 1 ayuda, pero es para profundizar: no hace falta.
+
 Recibís cuatro tablas chicas y cuatro preguntas. Escribís las consultas, mostrás con una cuenta que no se perdió ni se repitió nada y corregís la conclusión de otra persona. Validás tu trabajo con un agente o con los resultados para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la [documentación de SQLite](https://www.sqlite.org/lang_select.html), en inglés. El asistente entra recién para validar.

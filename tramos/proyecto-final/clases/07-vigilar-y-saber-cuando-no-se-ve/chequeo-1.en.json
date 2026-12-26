@@ -1,0 +1,32 @@
+{
+  "original": "324074ff0953",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In a workshop, an agent charges for repairs and the till logs each payment. A rule compares the two logs. At 15:00 the agent logged “charged for repair 40” and in the till there’s no payment for 40. The till usually has several lines an hour, and today it has none between 14:00 and 17:00. What should the rule answer?",
+      "opciones": [
+        "That the agent said it charged for something it didn’t",
+        "That it can’t be known whether that payment was made",
+        "That there’s nothing odd, because the till shows no errors"
+      ],
+      "explicacion": "That it can’t be known. The payment may not exist, or it may exist and its line be missing, as all the lines from those hours are. What you see is the same in both cases. The first option is the most common mistake: it takes a missing line as proof that something didn’t happen. The third stays silent exactly when it couldn’t look. What you had to look at is whether the till was logging at that time."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A union wants a rule for this scenario: “someone takes the complete list of members”. The trace is a line that says `bajar lista` (download list), with the account and the time. The permitted case that looks like it still has to be chosen. Which one demands most from the rule?",
+      "opciones": [
+        "The treasurer downloads the complete list at the end of each month",
+        "A member opens their own record from their phone",
+        "Someone tries to download the list and doesn’t have permission"
+      ],
+      "explicacion": "The treasurer: she leaves the same line as the problem. If the rule only looks at `bajar lista`, it will alert about her, and that’s where you decide whether another piece of data separates her, such as the account or the day. Their own record leaves a different trace, so any rule lets it through and it teaches nothing. The rejected attempt may be of interest, but it isn’t a permitted activity."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a campsite, the agent logs what it asks for and a person approves the cancellations, sometimes the next day. Only then does the database change. A rule alerts about each change by the agent in the database that has no request of its own logged in the minute before. What will happen?",
+      "opciones": [
+        "It will miss the changes made with no request at all",
+        "It will work well if the clocks of the two logs agree",
+        "It will alert about cancellations a person approved"
+      ],
+      "explicacion": "It will alert about what was approved. The change comes hours after the request, and in the minute before there’s nothing. It’s fixed by looking for the request’s trace id and not the time. Matching clocks don’t help: the delay is real. It does see the changes with no request at all, because they have nothing in the minute before either. The trouble is that they’ll come mixed in with the others."
+    }
+  }
+}

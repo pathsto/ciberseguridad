@@ -1,10 +1,12 @@
 ---
-original: 692012f283eb
+original: a5de2fd5e0ab
 ---
 
 # Challenge 3 · Control file permissions and isolation with Bash and PowerShell scripts
 
 It covers classes 8 to 12 and can be solved with what you have seen up to class 12.
+
+**If you did only the essential classes, there is a shorter version.** Part 3, the PowerShell one, uses class 12, to go deeper: you can skip it. Do the other three. Validate with “essential”.
 
 Two scripts say everything is fine and they checked almost nothing. First you decide on paper what each account can do. Then you fix the scripts, close what was left open and give a container only what it needs. At the end you validate your work with an agent or with the solution for comparison. You do not have to wait for anyone.
 
@@ -207,8 +209,8 @@ A single text with the four parts numbered and the two full scripts, each in its
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button, which keeps the scripts as they are. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished.**
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your four parts, without personal data. If your output shows your user name, change it.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific detail from your work. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data. If your output shows your user name, change it.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific detail from your work. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
 
 **The agent can be wrong**, even when it sounds sure: it can misread a permission, say a script works without having run it or approve too much. Do not believe it without looking:
 
@@ -224,7 +226,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the ten accesses with their rule,
 
 ## When it is complete
 
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific detail that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific detail that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

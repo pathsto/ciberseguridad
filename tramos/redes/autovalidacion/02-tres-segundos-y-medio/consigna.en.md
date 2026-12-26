@@ -1,10 +1,12 @@
 ---
-original: 82c38975df40
+original: 96f4cfcf2ad9
 ---
 
 # Challenge 2 · Use a capture, over IPv4 or IPv6, to explain why a connection fails or is slow
 
 It covers classes 6 to 9 and can be solved with what you have seen up to class 9.
+
+**If you did only the essential classes, there is a shorter version.** Parts 1, 2 and 3 use class 9, and the IPv6 attempt, class 6. They are to go deeper: you can skip them. From part 4 do two fixes: the connections that pile up and the notice that `molinete` does not receive. Validate with “essential”.
 
 You get a capture, the logs of two programs and six statements from a report. You fill in the missing numbers, split the delay among its causes and decide which statements hold up. You validate it with an agent or with the page for comparison. You do not have to wait for anyone.
 
@@ -146,8 +148,8 @@ A single text with the four parts. You do not need to write code or commands: sa
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished.**
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste yours, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste the four parts again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste yours, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste the four parts again.
 
 **The agent can be wrong**, even when it sounds sure: it can subtract two times incorrectly, read a cause that the capture does not show or approve too much. Do not believe it without looking:
 
@@ -163,7 +165,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the calculations, the six stateme
 
 ## When it is complete
 
-You decide. It is complete when **all four objectives are “achieved”** and you have checked one fact for each. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is complete when **all four objectives are “achieved”** and you have checked one fact for each. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

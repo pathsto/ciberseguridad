@@ -2,7 +2,7 @@
 
 Las salidas son del laboratorio, corrido el 23 de diciembre de 2026 en macOS con Python 3.12.8 y cryptography 51.0.1. Las de `contar.py` son al azar: las tuyas van a ser otras.
 
-## 1. Leer las normas
+## 1. Leer las normas (optativa)
 
 1. Distintos para una misma clave: «*for any fixed value of the key*». Con otra clave se puede volver a usar un nonce.
 2. Un formato con un campo distinto para cada equipo: «*a field that is distinct for each one of the devices*».
@@ -38,13 +38,13 @@ El verificador termina en «Todo pasa».
 | `nuevo.txt` | Nada: signos sueltos | Las secuencias son distintas y no se cancelan. Tampoco hay `00` al principio |
 | `gcm.txt` | `puesto 6: cambio el nido, ahora esta en el p` | AES-GCM cifra con una variante de CTR. El tag no esconde nada |
 
-Con tus avisos, el secreto se lee entero si el conocido es igual de largo o más largo. Una letra con acento ocupa dos bytes. Con `avisos.py gcm`, si el conocido es más largo, al final pueden aparecer signos sueltos: son los tags, que no tienen un texto que recuperar.
+**Con tus avisos (optativa),** el secreto se lee entero si el conocido es igual de largo o más largo. Una letra con acento ocupa dos bytes. Con `avisos.py gcm`, si el conocido es más largo, al final pueden aparecer signos sueltos: son los tags, que no tienen un texto que recuperar.
 
 La oficina no recibe ningún error. Podría enterarse si guarda los nonces recibidos y busca repetidos. Eso avisa tarde: los avisos ya salieron.
 
 **Lo que esto no demuestra:** que se pueda leer un aviso con un nonce que no se repitió, ni que AES esté roto. Tampoco vimos la falsificación en AES-GCM: eso lo sabemos por las normas.
 
-## 3. Contar hasta la primera repetición
+## 3. Contar hasta la primera repetición (optativa)
 
 La cuenta es 1,25 x 256 = 320. Si tu primera predicción fue la mitad de 65.536, es lo más común: es pensar en que se repita **uno dado**, no en una pareja cualquiera.
 

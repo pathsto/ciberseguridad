@@ -1,5 +1,15 @@
 Actuá como **validador** de un ejercicio sobre permisos de archivos, contenedores y scripts de Bash y PowerShell. Voy a pegarte mi trabajo y me vas a decir, objetivo por objetivo, si está logrado y con qué dato concreto lo sabés. No me des la solución: si algo falla, mostrame dónde y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivos 1, 2 y 4: igual que en la completa.
+- Objetivo 3: optativo. Es la función de PowerShell.
+- Qué te voy a pegar: las partes 1, 2 y 4.
+
 ## El caso
 
 Es ficticio. Una murga guarda sus cosas en `/srv/murga`, en un servidor Linux. Hay tres cuentas:

@@ -1,5 +1,5 @@
 {
-  "original": "cc8aaf016287",
+  "original": "e87e0d4a8bda",
   "preguntas": {
     "vf-tra-01": {
       "enunciado": "The total length of an IPv4 packet says 640. With 20 bytes of IP header and 32 of TCP, the data is 574 bytes, because the 14 of Ethernet are subtracted too.",
@@ -145,6 +145,24 @@
       ],
       "explicacion": "False. It is enough. The default route, `0.0.0.0/0`, includes any destination, and is used if no other row includes it. Without it, the router would discard the packet. Class 4."
     },
+    "vf-loc-09": {
+      "enunciado": "A computer's requests to a server go through one router, and the replies come back through another. That alone doesn't show a fault.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Each machine chooses by the destination address, with its own table. The way back has another destination and is decided separately from the way there. Class 4."
+    },
+    "vf-loc-10": {
+      "enunciado": "A computer is connected only to `172.20.5.0/24`. To reach `172.20.9.0/24`, its route has to give as the next hop `172.20.9.1`, which is in the destination network.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The next hop has to be in a network the machine is already connected to, such as a router in `172.20.5.0/24`. It has no way to deliver a frame to `172.20.9.1`. Class 4."
+    },
     "vf-icm-01": {
       "enunciado": "In a trace, hop 4 does not answer and hops 5 and 6 do. That shows that the router at hop 4 is discarding the traffic that goes through it.",
       "opciones": [
@@ -216,6 +234,42 @@
         "I don't know"
       ],
       "explicacion": "False. The A record gives an IPv4 address, and that machine has no way to use it. It would need the name to have an AAAA and the server to answer over IPv6. Class 6."
+    },
+    "vf-icm-09": {
+      "enunciado": "A Linux router forwards IPv4 packets between two networks well. That tells you that it also forwards IPv6 ones.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. They are two different settings and two different routing tables. The one for IPv4 may be on and the one for IPv6 off. Class 4."
+    },
+    "vf-icm-10": {
+      "enunciado": "In IPv6, a machine sends a message to find out a neighbor's physical address. The router doesn't pass that message on to its other networks.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Neighbor messages don't cross routers: whoever sends them is on the same cable. That is why, on the router, they are allowed in `input` and not in `forward`. Class 14."
+    },
+    "vf-icm-11": {
+      "enunciado": "In an nftables `table inet`, the rule `ip daddr 10.9.0.0/16 drop` also discards the IPv6 packets that go to those same machines.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The table sees both versions, but only an IPv4 packet meets the condition `ip daddr`. An IPv6 one goes on to the next rule or to the policy. Class 14."
+    },
+    "vf-icm-12": {
+      "enunciado": "A Linux filter has an IPv6 connection on record. A distant router reports by ICMPv6 that a packet of that connection doesn't fit on a link. For the filter, the report is `related`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The report isn't part of the connection, but it names it. That is why `established` has to be allowed and `related` too. Class 14."
     },
     "vf-tcp-01": {
       "enunciado": "A client opens two TCP connections to port 443 on the same server. The source port tells them apart, because it is different in each one.",
@@ -361,6 +415,24 @@
       ],
       "explicacion": "True. `502` comes from whoever acts as an intermediary when it did not get a valid response from the server it passed the request to. Class 12."
     },
+    "vf-con-09": {
+      "enunciado": "A client sends a `GET` and receives a response with status code `204`. The response ends at the blank line, even if no header gives a length.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. With a 204 there is no body. It is the first thing to ask to know where a response ends, before looking for a length. Class 12."
+    },
+    "vf-con-10": {
+      "enunciado": "An HTTP/1.1 request has neither `Content-Length` nor `Transfer-Encoding`. The server has to wait for the client to close the connection to know whether the body is missing.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. A request with neither of them has no body: it ends at the blank line. Ending with the close is only for some responses. Class 12."
+    },
     "vf-nom-01": {
       "enunciado": "A machine received its address an hour ago, with an eight-hour lease. The DHCP server is switched off. The machine can keep using that address until the lease expires.",
       "opciones": [
@@ -432,6 +504,24 @@
         "I don't know"
       ],
       "explicacion": "False. Those who stored it received the one-day TTL and go by that. For it to help, it has to be lowered beforehand, waiting for the old one to expire. Class 11."
+    },
+    "vf-nom-09": {
+      "enunciado": "A record has a TTL of one hour. A resolver that stored it asks for it again after ten minutes. That doesn't contradict the TTL.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The TTL is a maximum. The resolver can drop the copy earlier, for example if it restarts. Class 11."
+    },
+    "vf-nom-10": {
+      "enunciado": "A DNS server answers `REFUSED` for a name in a zone it doesn't serve. That answer shows that the name doesn't exist.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. `REFUSED` says that the server won't answer that query, and it says nothing about the name. `NXDOMAIN` is what says that it doesn't exist. Class 11."
     },
     "vf-fil-01": {
       "enunciado": "The browser accepts a site's certificate. That proves that whoever runs it is honest and that the page can be used with confidence.",

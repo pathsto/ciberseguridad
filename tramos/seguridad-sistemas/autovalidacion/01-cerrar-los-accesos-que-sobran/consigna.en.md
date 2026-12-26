@@ -1,10 +1,12 @@
 ---
-original: 792bb7e6d258
+original: 14bf6d223e85
 ---
 
 # Challenge 1 · Close the access nobody needs without shutting out those who do
 
 It covers classes 1 to 5 and can be solved with what you have seen up to class 5.
+
+**If you did only the essential classes, there is a shorter version.** The box office uses PAM, from class 2, to go deeper: in part 2 you can skip a, b, c, d and k. Do everything else. Validate with “essential”.
 
 A circus school has a machine that lets in more people than it should. You compare what was decided with what is there, decide ten logins, and write how it has to end up and in which order to change it. If you close too much, someone cannot work or the nightly backup is lost. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
 
@@ -199,8 +201,8 @@ A single text with the four numbered parts.
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific fact from your work. If something is missing, it names everything that is missing and gives you a hint, not the solution. Fix it and paste your whole work again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact from your work. If something is missing, it names everything that is missing and gives you a hint, not the solution. Fix it and paste your whole work again.
 
 **The agent can be wrong**, even when it sounds sure: it can misread a rule, make up a requirement or approve too much. Do not believe it without looking:
 
@@ -218,7 +220,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the answers, a final state that m
 
 ## When it is complete
 
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

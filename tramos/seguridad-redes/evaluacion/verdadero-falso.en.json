@@ -1,5 +1,5 @@
 {
-  "original": "83f977e451dd",
+  "original": "718013d2cacc",
   "preguntas": {
     "vf-inv-01": {
       "enunciado": "On a server, `ss -ltunp` shows `0.0.0.0:8081` with the program column empty. So no program is listening on that port.",
@@ -432,6 +432,24 @@
         "I don't know"
       ],
       "explicacion": "True. To stop it you have to be inline, in the middle of the path. With a copy, the original has already gone on. Class 12."
+    },
+    "vf-lin-09": {
+      "enunciado": "The same Suricata rule raises an alert on two machines, with the same severity number. One of the alerts may need attention now and the other may wait until tomorrow.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The number was set by whoever wrote the rule, who doesn't know what each machine holds. To decide, you look at what is at stake, what other logs show and what changes if it waits. Class 14."
+    },
+    "vf-lin-10": {
+      "enunciado": "In Suricata, one rule raises an alert with severity 2 and another with severity 3. Going by those numbers, the one with 3 is the more serious.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. In Suricata, 1 is the highest severity: 2 is more serious than 3. Even so, that order is only a starting point. Class 14."
     },
     "vf-ale-01": {
       "enunciado": "Out of 5,000 connections, 5 are a problem. A rule detects all 5 and is wrong on 1 % of the rest. It raises more useless alerts than useful ones.",

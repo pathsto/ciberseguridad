@@ -1,5 +1,15 @@
 Actuá como **validador** de un ejercicio de ética en seguridad: un permiso incompleto y una falla que nadie contesta. Todo es en papel. Voy a pegarte cuatro partes y me vas a decir, objetivo por objetivo, si está logrado y qué frase de mi trabajo lo muestra. No me des la respuesta: si algo falta, nombralo y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivo 1: igual que en la completa.
+- Objetivos 2, 3 y 4: optativos.
+- Qué te voy a pegar: solo la parte 1.
+
 ## El caso
 
 Caso ficticio. Un planetario te encarga una prueba de seguridad: buscar fallas antes de que las encuentre otra persona. Trabajás con un equipo y con un **agente**, un programa que decide los pasos y los hace. Las direcciones terminan en `.example`, reservado para ejemplos. Esto es todo lo que se sabe:

@@ -16,9 +16,9 @@ Escribí, con tus palabras y sin copiar la lectura, qué sabe una parte cuando t
 Dejá en limpio:
 
 - la vía que usaste: completa, y con qué versión, con Python y sin instalar, o con salidas guardadas;
-- tus cuatro respuestas sobre la lectura de Wikipedia;
+- tus cuatro respuestas sobre la lectura de Wikipedia, si la hiciste;
 - la cuenta con 7 y 10, el número que encontraste escuchando y el secreto de ese intercambio;
-- tu velocidad, la cuenta de 30 cifras y qué no demuestra;
+- tu velocidad, la cuenta de 30 cifras y qué no demuestra, si hiciste la optativa de la parte 2;
 - qué pasó con el encapsulado alterado y con el cortado, y por qué son distintos;
 - tus tres funciones, y la salida con y sin sustitución;
 - por qué la huella por la misma radio no alcanza;
