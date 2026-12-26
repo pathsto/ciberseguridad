@@ -3,11 +3,13 @@
 Recibe la base, la corrida, el nombre de la herramienta y sus datos. Si el pedido no corresponde,
 lanza Rechazo. Si lo tiene que mirar una persona, lanza Espera. Si no tiene nada que decir, termina.
 
-`corrida` es un diccionario que arma el programa, no el modelo:
+`corrida` es un diccionario que arma el programa. El modelo elige una sola cosa: qué mensaje nuevo
+lee primero. Desde ahí, no puede cambiar ni el mensaje ni el grupo:
   traza     el identificador de la corrida
   mensaje   el número del mensaje que se está atendiendo, o None
   grupo     la fila de ese grupo (id, nombre, correo, usuario), o None
-  hechos    lo que ya se hizo en esta corrida: una lista de (herramienta, datos, detalle)
+  hechos    lo que ya se hizo o quedó esperando en esta corrida: una lista de (herramienta, datos,
+            detalle). Si espera, detalle es None
 """
 
 

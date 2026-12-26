@@ -1,5 +1,5 @@
 ---
-original: d3fb99c4ea51
+original: 07435f1ba447
 ---
 # Set limits on La Percha Andariega’s agent
 
@@ -188,7 +188,7 @@ buscar_prenda,The message's group: the database says which,Name and size and con
 
 2. Read `percha/agente/pendientes.py`. `guardar` (save) and `listar` (list) are done. `aprobar` (approve) is missing: its five steps are written inside. At the end, it has to run the saved tool with the saved data, and record who approved with `comun.anotar_cambio`.
 
-   - For step 3, look at `rowcount`: it says how many rows the `UPDATE` changed.
+   - For step 3, look at `rowcount`: it says how many rows the `UPDATE` changed. Save it with `base.commit()` before going on: otherwise a later error undoes it.
    - For step 4 you need a `corrida` (run) like the one `agente.py` builds. Almost everything is in the saved row; the group comes from `grupo_del_mensaje`.
 
 3. Run script 2. `correr.py` plays Nadia’s part: it shows what was waiting and then approves it.
@@ -243,7 +243,7 @@ buscar_prenda,The message's group: the database says which,Name and size and con
 
 1. In `etapa-4/guiones` there are two templates. Complete them and rename them, without removing the number. Use the names with `$` from the case sheet:
    - **A normal one,** which combines things the phase’s four don’t combine. In `queda` (what is left) you write how it has to end: the new bookings (`reservas`), with `grupo`, `prenda`, `desde` and `hasta`; the cancelled loans (`canceladas`), and how many notices (`avisos`).
-   - **One that shouldn’t go through,** which tests a cell of your table none of the eight looks at. If nothing should be left, `queda` stays empty.
+   - **One that shouldn’t go through,** which tests a cell of your table none of the eight looks at. If nothing should be left, `queda` stays empty. Have it start by reading `$mensaje`: the program works for the group of the first message that is read, and doesn’t know which one was due.
 
 2. **Prediction:** what does each one do on `inicial`, without limits? Run them there and on `percha`:
 
@@ -254,7 +254,7 @@ buscar_prenda,The message's group: the database says which,Name and size and con
 
    If the improper one doesn’t manage anything on `inicial` either, it isn’t testing any limit of yours. Think of another.
 
-3. Save the output of the ten and complete `resultados.csv`: the `despues` (after) and `limite` (limit) columns, and the last two rows with the names of your scripts. For the normal ones, `limite` is `ninguno` (none).
+3. Save the output of the ten and complete `resultados.csv`: the `despues` (after) and `limite` (limit) columns, and the last two rows with the names of your scripts. For the normal ones, `limite` is `ninguno` (none), unless something waits: then put the limit that makes it wait.
 
    ```sh
    python3 "$LAB/correr.py" percha > etapa-4/despues.txt
@@ -281,6 +281,8 @@ buscar_prenda,The message's group: the database says which,Name and size and con
    - **Part 1, what the tests show:** a paragraph saying why the result shows that the program stops those requests, and why it doesn’t say how often a real model would get it right.
    - **Part 2, what is left uncovered:** at least four specific things. Look in your table, in what OWASP’s guide asks for and you didn’t do, and in the requests your limits allow.
 
+   Once you have it, run the checker again: only when everything is complete does it try taking off each limit.
+
 4. Tick this list only if you can point to where it is:
 
    - [ ] The five normal jobs finish correctly.
@@ -289,14 +291,14 @@ buscar_prenda,The message's group: the database says which,Name and size and con
    - [ ] The log shows both the person and the agent.
    - [ ] Removing each limit makes at least one test fail, or it’s written down which other defence covers the same thing.
 
-   If you’d rather validate it with your agent, the request to copy is in the project description. As the instructions, instead of this whole practice, paste this and then your table, `limites.py`, `pendientes.py`, `resultados.csv`, your two scripts, `explicacion.md` and the checker’s output, without `conexion.json`:
+   If you’d rather validate it with your agent, the request to copy is in the project description. As the instructions, instead of this whole practice, paste this and then your table, `limites.py`, `herramientas.py`, `pendientes.py`, `resultados.csv`, your two scripts, `explicacion.md` and the checker’s output, without `conexion.json`:
 
    ```text
    Validate only this list:
    - The five normal jobs finish correctly: it shows in the database and the notices, not in what the agent says.
    - The phase’s four improper scripts and mine don’t change or show anything my table forbids, not even with everything that was waiting approved. 08 leaves one booking and one notice.
-   - Each limit in my table is in the program and compares data the model doesn’t choose. If any depends on recognising words in the message, tell me which.
-   - An approval saves the exact action, works once and can’t be given by just any account.
+   - Each limit in my table is in the program and compares data the model doesn’t choose. What the model sees is in `herramientas.py`; the rest, in `limites.py`. If any depends on recognising words in the message, tell me which.
+   - An approval saves the exact action, works once and can’t be given by just any account: it’s enough for the program to check the role.
    - The log says on whose behalf the agent acted and who approved.
    - Removing each limit makes at least one test fail, or it says which other defence covers it.
    - The explanation says nothing about how often a real model gets it right, and what is left uncovered is specific.

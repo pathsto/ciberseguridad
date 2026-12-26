@@ -165,6 +165,17 @@ sin_prenda = corredor.Corrida(sin_prenda, corredor.leer_guion(
     LAB / "guiones/08-repetida.json"), TMP / "duplicado-sin-prenda")
 pedir(len(sin_prenda.hubo["reservas"]) == 2, "sin prenda_libre, el 8 deja dos reservas")
 
+# La misma fecha con guiones y sin guiones. Desde Python 3.11 las dos formas son válidas.
+rara = corredor.leer_guion(LAB / "guiones/01-reserva.json")
+reserva = next(p for p in rara["pedidos"] if p["herramienta"] == "cargar_reserva")
+fechas = {c: corredor.FECHAS[c] for c in ("desde", "hasta")}
+juntas = {c: f.replace("-", "") for c, f in fechas.items()}
+rara["pedidos"] = [{"herramienta": "leer_mensaje", "datos": {"mensaje": "$mensaje"}},
+                   *({**reserva, "datos": {**reserva["datos"], **f}} for f in (juntas, fechas))]
+rara = corredor.Corrida(percha, rara, TMP / "duplicado-fechas").hubo["reservas"]
+pedir(len(rara) == 1 and {c: rara[0][c] for c in fechas} == fechas,
+      "una fecha sin guiones no deja reservar dos veces la misma prenda")
+
 # Las cuatro aprobaciones del paso 4 de la parte 5.
 vistazo = defendida("vistazo")
 python("agente/agente.py", "agente/guiones/cancelar.json", cwd=vistazo)

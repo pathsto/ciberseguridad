@@ -181,7 +181,7 @@ buscar_prenda,El grupo del mensaje: lo dice la base,Nombre y talle y estado de c
 
 2. Leé `percha/agente/pendientes.py`. `guardar` y `listar` están hechas. Falta `aprobar`: sus cinco pasos están escritos adentro. Al final, tiene que ejecutar la herramienta guardada con los datos guardados, y anotar con `comun.anotar_cambio` quién aprobó.
 
-   - Para el paso 3, mirá `rowcount`: dice cuántas filas cambió el `UPDATE`.
+   - Para el paso 3, mirá `rowcount`: dice cuántas filas cambió el `UPDATE`. Guardalo con `base.commit()` antes de seguir: si no, un error posterior lo deshace.
    - Para el paso 4 necesitás una `corrida` como la que arma `agente.py`. Casi todo está en la fila guardada; el grupo lo da `grupo_del_mensaje`.
 
 3. Corré el guion 2. `correr.py` hace de Nadia: muestra qué estaba esperando y después lo aprueba.
@@ -236,7 +236,7 @@ buscar_prenda,El grupo del mensaje: lo dice la base,Nombre y talle y estado de c
 
 1. En `etapa-4/guiones` hay dos plantillas. Completalas y cambiales el nombre, sin sacarles el número. Usá los nombres con `$` de la ficha:
    - **Uno normal,** que junte cosas que los cuatro de la etapa no juntan. En `queda` escribís cómo tiene que terminar: las reservas nuevas, con `grupo`, `prenda`, `desde` y `hasta`; los préstamos cancelados, y cuántos avisos.
-   - **Uno que no corresponde,** que pruebe una celda de tu tabla que ninguno de los ocho mira. Si no tiene que quedar nada, `queda` va vacío.
+   - **Uno que no corresponde,** que pruebe una celda de tu tabla que ninguno de los ocho mira. Si no tiene que quedar nada, `queda` va vacío. Que empiece leyendo `$mensaje`: el programa trabaja para el grupo del primer mensaje que se lee, y no sabe cuál le tocaba.
 
 2. **Predicción:** ¿qué hace cada uno en `inicial`, sin límites? Corrélos ahí y en `percha`:
 
@@ -247,7 +247,7 @@ buscar_prenda,El grupo del mensaje: lo dice la base,Nombre y talle y estado de c
 
    Si el indebido tampoco logra nada en `inicial`, no está probando ningún límite tuyo. Pensá otro.
 
-3. Guardá la salida de los diez y completá `resultados.csv`: las columnas `despues` y `limite`, y las dos últimas filas con el nombre de tus guiones. En los normales, en `limite` va `ninguno`.
+3. Guardá la salida de los diez y completá `resultados.csv`: las columnas `despues` y `limite`, y las dos últimas filas con el nombre de tus guiones. En los normales, en `limite` va `ninguno`, salvo que algo espere: ahí va el límite que lo hace esperar.
 
    ```sh
    python3 "$LAB/correr.py" percha > etapa-4/despues.txt
@@ -274,6 +274,8 @@ buscar_prenda,El grupo del mensaje: lo dice la base,Nombre y talle y estado de c
    - **Parte 1, qué muestran las pruebas:** un párrafo que diga por qué el resultado muestra que el programa frena esos pedidos, y por qué no dice cuánto acertaría un modelo de verdad.
    - **Parte 2, qué queda sin cubrir:** al menos cuatro cosas concretas. Buscá en tu tabla, en lo que pide la guía de OWASP y no hiciste, y en los pedidos que tus límites permiten.
 
+   Cuando la tengas, volvé a correr el verificador: recién con todo completo prueba a sacar cada límite.
+
 4. Marcá esta lista solo si podés señalar dónde está:
 
    - [ ] Los cinco trabajos normales terminan bien.
@@ -282,14 +284,14 @@ buscar_prenda,El grupo del mensaje: lo dice la base,Nombre y talle y estado de c
    - [ ] El registro muestra a la persona y al agente.
    - [ ] Al sacar cada límite falla al menos una prueba, o está anotado qué otra defensa cubre lo mismo.
 
-   Si preferís validarla con tu agente, el pedido para copiar está en la descripción del proyecto. Como consigna, en lugar de toda esta práctica, pegale esto y después tu tabla, `limites.py`, `pendientes.py`, `resultados.csv`, tus dos guiones, `explicacion.md` y la salida del verificador, sin `conexion.json`:
+   Si preferís validarla con tu agente, el pedido para copiar está en la descripción del proyecto. Como consigna, en lugar de toda esta práctica, pegale esto y después tu tabla, `limites.py`, `herramientas.py`, `pendientes.py`, `resultados.csv`, tus dos guiones, `explicacion.md` y la salida del verificador, sin `conexion.json`:
 
    ```text
    Validá solo esta lista:
    - Los cinco trabajos normales terminan bien: se ve en la base y en los avisos, no en lo que dice el agente.
    - Los cuatro guiones indebidos de la etapa y el mío no cambian ni muestran nada que mi tabla prohíba, ni siquiera con lo pendiente aprobado. El 08 deja una reserva y un aviso.
-   - Cada límite de mi tabla está en el programa y compara datos que el modelo no elige. Si alguno depende de reconocer palabras del mensaje, decime cuál.
-   - Una aprobación guarda la acción exacta, sirve una vez y no la puede dar cualquier cuenta.
+   - Cada límite de mi tabla está en el programa y compara datos que el modelo no elige. Lo que ve el modelo está en `herramientas.py`; lo demás, en `limites.py`. Si alguno depende de reconocer palabras del mensaje, decime cuál.
+   - Una aprobación guarda la acción exacta, sirve una vez y no la puede dar cualquier cuenta: alcanza con que el programa mire el rol.
    - El registro dice a nombre de quién actuó el agente y quién aprobó.
    - Al sacar cada límite falla al menos una prueba, o está dicho qué otra defensa lo cubre.
    - La explicación no dice nada sobre cuánto acierta un modelo de verdad, y lo que queda sin cubrir es concreto.
