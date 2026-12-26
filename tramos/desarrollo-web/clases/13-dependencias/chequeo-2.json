@@ -29,7 +29,7 @@
       "enunciado": "Caso ficticio. Una lista con hashes se armó en Linux y anda. En una notebook con Windows y el mismo Python, pip frena en MarkupSafe: el hash no coincide. Los otros paquetes pasan. ¿Qué conviene hacer?",
       "tipo": "opcion",
       "opciones": [
-        "Buscar qué archivo le toca a Windows y sumar su hash, el que publica el índice",
+        "Sumar el hash del archivo para Windows, el que publica el índice",
         "Sacar los hashes de la lista: en Windows no se pueden usar",
         "Reemplazar el hash por el que muestra pip en el error"
       ],

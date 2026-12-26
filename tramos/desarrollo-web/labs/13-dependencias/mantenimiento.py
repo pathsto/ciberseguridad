@@ -241,7 +241,7 @@ print(c.post('/arreglos', data={'titulo': 'a', 'sector': 'Patio', 'detalle': 'a'
 def textos():
     """Cada salida publicada está en la corrida, y cada orden de la práctica se corrió."""
     reales = [linea.rstrip() for salida in SALIDAS.values() for linea in salida.splitlines()]
-    propias = {"cd trabajo", "python3 laboratorio.py preparar", "python ../laboratorio.py revisar", "python3 -m venv venv-1", "py -m venv venv-1",
+    propias = {"cd trabajo", "python3 laboratorio.py preparar", "python3 laboratorio.py preparar en", "python ../laboratorio.py revisar", "python3 -m venv venv-1", "py -m venv venv-1",
                "source venv-1/bin/activate", "venv-1\\Scripts\\activate"}
     for archivo in sorted(CLASE.glob("*.md")):
         texto = archivo.read_text(encoding="utf-8")
@@ -259,7 +259,10 @@ def textos():
             exigir(True, f"{archivo.name}: {total} líneas de salida comparadas")
         if archivo.name.startswith("practica"):
             ordenes = {linea.strip() for bloque in re.findall(r"^ *```sh\n(.*?)^ *```", texto, re.S | re.M) for linea in bloque.splitlines()}
-            exigir(not ordenes - ORDENES - propias, f"{archivo.name}: {len(ordenes)} órdenes, todas corridas {ordenes - ORDENES - propias or ''}")
+            def sin_mensaje(textos):  # el mensaje del commit cambia con el idioma
+                return {re.sub(r'-m "[^"]*"', '-m "…"', texto) for texto in textos}
+            faltan = sin_mensaje(ordenes) - sin_mensaje(ORDENES) - propias
+            exigir(not faltan, f"{archivo.name}: {len(ordenes)} órdenes, todas corridas {faltan or ''}")
 
 
 # --- El revisor, con respuestas válidas e inválidas

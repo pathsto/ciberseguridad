@@ -6,7 +6,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 
 > **Guía de las dependencias de los arreglos**
 >
-> 1. Con `Flask==3.1.2` como única línea, la versión de Werkzeug quedaba sin fijar.
+> 1. Con `Flask==3.1.2` solo, la versión de Werkzeug quedaba sin fijar.
 > 2. Con las siete versiones fijadas y sin hashes, pip confiaba en el archivo que le daba el índice.
 > 3. Si a un paquete le falta el hash, pip instala los demás y avisa cuál quedó afuera.
 > 4. MarkupSafe puede llevar varios hashes: tiene un archivo para cada sistema y versión de Python.
