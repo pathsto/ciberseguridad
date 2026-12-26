@@ -1,0 +1,15 @@
+{% extends "marco.html" %}
+{% block titulo %}Pedir un arreglo{% endblock %}
+{% block principal %}
+      <h1>Pedir un arreglo</h1>
+      {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+      <form method="post" action="/arreglos">
+        <label for="titulo">Título</label>
+        <input id="titulo" name="titulo" maxlength="80" value="{{ datos.titulo }}" required>
+        <label for="detalle">Detalle</label>
+        <textarea id="detalle" name="detalle" maxlength="500" required>{{ datos.detalle }}</textarea>
+        <label for="sector">Sector</label>
+        <input id="sector" name="sector" maxlength="40" value="{{ datos.sector }}" required>
+        <button>Guardar</button>
+      </form>
+{% endblock %}

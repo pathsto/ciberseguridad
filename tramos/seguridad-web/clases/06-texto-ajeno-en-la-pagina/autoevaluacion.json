@@ -1,0 +1,83 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una biblioteca guarda autores. `O'Brien <hija>` va a una consulta SQL y también a un `<h2>` en una plantilla de Flask. ¿Dónde va cada cuidado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un escape de HTML al guardar, que sirve para los dos usos",
+        "Un parámetro en la consulta y el escape en la página",
+        "Una regla que rechace `'` y `<` cuando se carga el autor"
+      ],
+      "correcta": 1,
+      "explicacion": "Un cuidado en cada uso. La consulta y la página leen el mismo texto con reglas distintas: para una importa el apóstrofo, para la otra el `<`. Escapar para HTML al guardar deja en la base un nombre cambiado, y no es la protección de una consulta. Rechazar esos signos deja afuera a O'Brien. Es la misma causa en dos lugares: un dato que se puede leer como parte de otra cosa."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una bolsa de trabajo muestra el sitio de cada empresa en un enlace, con comillas, escapado y solo si el esquema es `https`. Alguien carga `https://ingreso-falso.example`. El enlace aparece. ¿Qué decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la lista funcionó: impide ejecutar código, y del destino no dice nada",
+        "Que la lista falló: tenía que frenar una dirección engañosa",
+        "Que el sitio es de confianza, porque pasó la lista y usa `https`"
+      ],
+      "correcta": 0,
+      "explicacion": "La lista funcionó. Su trabajo es que tocar el enlace no ejecute nada en esta página, y eso lo cumple. A qué sitio lleva es otra pregunta. `https` dice que la conexión va protegida, no que del otro lado haya alguien honesto. Si preocupan los sitios falsos, hace falta otra medida, como revisar las empresas antes de publicarlas. Conviene escribir qué cubre cada defensa, para no pedirle lo que no da."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Esta es la única prueba de una página que muestra apodos: carga `<script>x</script>` como apodo y comprueba que `<script>x` no esté en el HTML. Pasa. Después alguien cambia la página, que ahora borra la palabra `script` y muestra el resto sin escapar. ¿Qué pasa con la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falla, porque el apodo ya no se muestra escapado",
+        "Sigue pasando, y está bien: ningún script llega a la página",
+        "Sigue pasando: convenía comprobar que el apodo se lea entero"
+      ],
+      "correcta": 2,
+      "explicacion": "Sigue pasando y no avisa. Busca que falte un texto, y ese texto falta tanto si se escapó como si se borró a medias. Una imagen con `onerror` no lleva esa palabra y saldría entera. Una prueba que comparara lo que se lee con lo que se escribió habría fallado, porque el apodo quedó cambiado. Decir qué se espera ver descarta de una vez todas las maneras de hacerlo mal, también mostrar la página vacía."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una veterinaria, quien lleva un animal escribe una nota, y en recepción la leen en una pantalla que muestra todas las fichas. Está comprobado que cada cuenta de cliente ve solo sus fichas. La nota sale sin escapar. Alguien dice: «es un riesgo menor, porque quien escribe la nota no puede ver nada ajeno». ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es así: el permiso de quien escribe limita lo que puede hacer su nota",
+        "Que la nota corre en la pantalla de recepción, con lo que recepción puede ver",
+        "Que depende de si quien escribe conoce la clave de recepción"
+      ],
+      "correcta": 1,
+      "explicacion": "Que corre en recepción. El permiso de cada cuenta está bien comprobado y sirve para los pedidos que hace esa cuenta. Pero un programa metido en la nota lo ejecuta el navegador de recepción, con esa sesión: no necesita ninguna clave, porque recepción ya entró. Para medir el riesgo hay que mirar quién lee. Acá lee quien más ve, y conviene arreglarlo primero."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una radio comunitaria recibe pedidos de canciones. La página muestra: el nombre de quien pide, en un `<h2>`; el mensaje, en el `value` de un campo; un enlace a la canción; y `const PEDIDO = ...`, con el nombre y el mensaje, para un programa que arma un cartel. Además, un asistente de la radio escribe una presentación con lo que lee en el mensaje, y otro programa la agrega cuando la página ya está abierta. Para cada uno de los cinco lugares, escribí qué salida va y con qué texto comprobarías que está bien. Decí cuáles podés comprobar con el cliente de prueba y cuáles necesitan un navegador. Sumá un mensaje común que tenga que verse igual. ¿Qué no probaría todo eso?",
+      "respuesta_modelo": "Nombre en el `<h2>`: escape, sin `safe`; se prueba con `<script>document.title = 'cambiado'</script>`, y el `h2` tiene que decir eso mismo. Mensaje en `value`: comillas y escape; se prueba con `hola onfocus=document.title='cambiado'`, y el campo tiene el mensaje entero y ningún atributo más. Enlace: lista con `https` y `http`, además de comillas y escape; se prueba con `javascript:void(document.title = 'cambiado')` y otro esquema, y no tiene que haber un enlace ahí. `PEDIDO`: `tojson` sobre un diccionario; se prueba con un mensaje que tenga `</script>`, y el dato llega igual sin scripts de más. Presentación: `textContent`; se prueba con `<img src=x onerror=\"document.title = 'cambiado'\">`. Las cuatro primeras se comprueban con el cliente; la presentación necesita el navegador, donde la pestaña no tiene que cambiar y el texto se tiene que leer entero. Mensaje común: `¿Pasan \"Luna & sol\" para D'Ávila? <3`. No probaría otras páginas que usen los mismos textos, que la canción enlazada sea buena, qué hace el programa del cartel con `PEDIDO`, ni lo que se agregue después.",
+      "explicacion": "Lo que más se olvida es que el mismo mensaje cae en dos lugares, el campo y `PEDIDO`, y necesita una salida distinta en cada uno. Lo segundo es la presentación: la escribe un asistente de la radio, pero a partir de un mensaje ajeno. Si para el último lugar propusiste agregar la presentación en el servidor, con el escape de Jinja, también vale, y entonces alcanza con el cliente. Si propusiste borrar palabras del mensaje, volvé a la parte 5 de la práctica."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un sitio muestra reseñas con `textContent`. Suma un asistente que las traduce, y agrega la traducción con `innerHTML`, «porque viene de nuestro propio servicio». ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Le pedís al asistente, en sus instrucciones, que nunca escriba HTML",
+        "Lo dejás así: la reseña original ya se muestra como texto",
+        "Agregás también la traducción con `textContent`"
+      ],
+      "correcta": 2,
+      "explicacion": "La traducción va igual que la reseña. El asistente puede dejar las etiquetas como estaban, y entonces lo que alguien escribió llega a `innerHTML` por otro camino. Cuidar la original no cuida la copia. Pedirle que no escriba HTML puede ayudar, pero no lo garantiza, y la página no lo comprueba. La salida se elige por el lugar, y esa parte sí la decide el programa."
+    },
+    {
+      "id": "final-7",
+      "enunciado": "Caso ficticio. Una página muestra el estado de un envío en `<li class={{ estado }}>` y una nota de quien compra en `<li title={{ nota }}>`. El servidor elige `estado` entre tres palabras fijas. Hay tiempo para arreglar una de las dos líneas hoy. ¿Cuál, y por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "La de la nota: ahí un texto ajeno puede agregar atributos",
+        "La del estado: se ve en todos los envíos y la nota, en algunos",
+        "Cualquiera: a las dos les faltan las comillas por igual"
+      ],
+      "correcta": 0,
+      "explicacion": "La de la nota. A las dos les faltan comillas, pero hoy solo una recibe un texto que la aplicación no escribió. Una nota con dos palabras ya agrega un atributo. El estado sale de tres palabras propias, así que nadie de afuera puede cambiarlo. Igual conviene poner las comillas en las dos cuando se pueda: si mañana el estado sale de otro lado, nadie se va a acordar de esta línea."
+    }
+  ]
+}

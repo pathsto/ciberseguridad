@@ -1,0 +1,28 @@
+{
+  "original": "b59ae4a61071",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the printing shop: at most one incident a year, with a 5% probability, costing 80,000. It closes if it pays more than 40,000 for incidents in a year. Which option leaves the lowest probability of closing?",
+      "opciones": [
+        "A: a measure costing 1,000 that halves the probability",
+        "B: insurance costing 3,500, with an excess of 20,000 and a limit of 100,000",
+        "C: insurance costing 2,000, with an excess of 10,000 and a limit of 30,000"
+      ],
+      "explicacion": "B. If there’s an incident, the insurance pays 60,000 and the printing shop, 20,000: it doesn’t close, as long as the insurance pays. With A, in 2.5% of years there’s a full incident and it closes. C has the lower excess, but pays at most 30,000: that leaves 50,000, and the probability of closing is still 5%."
+    },
+    "c3-2": {
+      "enunciado": "The same printing shop, but now it can pay 80,000 in a year without trouble. It wants to spend as little as possible over many years. What’s best for it?",
+      "opciones": [
+        "A",
+        "B",
+        "Doing nothing"
+      ],
+      "explicacion": "A: it costs 1,000 and leaves 2,000, 3,000 in total. Doing nothing is 4,000. B costs 3,500 and leaves 1,000: 4,500. The same risk and the same prices give another decision, because what the printing shop can stand has changed."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A thousand years are simulated. With measure P, 21 years go over an amount that matters. With Q, 18. When the simulation is repeated, P gives 17, 25, 20 and 23. Someone concludes: “Q protects more”. Does that hold up?",
+      "respuesta_modelo": "No. The difference is 3 years, and P alone moved between 17 and 25 when repeated. With those draws they aren’t ranked.",
+      "explicacion": "It hasn’t been proved that they protect equally either: only that this simulation isn’t enough to tell them apart. To choose, you can look at the cost plus average loss, which is worked out without draws."
+    }
+  }
+}

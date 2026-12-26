@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una editorial, quien escribe no puede cambiar el campo `pagado` de su nota. La aplicación guarda todo lo que llega, menos los campos de una lista: `pagado` y `autor`. Alguien agrega la columna `tapa`, que decide solo dirección, y no toca la lista. ¿Qué pasa si una autora manda `tapa=sí` junto con su texto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se guarda: lo que no está prohibido pasa, y nadie prohibió `tapa`",
+        "Se rechaza, porque `tapa` no aparece en el formulario de la autora",
+        "No se guarda, porque una columna nueva empieza cerrada"
+      ],
+      "correcta": 0,
+      "explicacion": "Se guarda. Una lista de prohibidos solo frena lo que alguien recordó anotar. Que el formulario no lo muestre no impide que llegue. Y una columna no empieza cerrada por sí sola: depende de cómo esté escrita la lista. Con una de permitidos, `tapa` habría quedado afuera sin que nadie pensara en ella."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un gimnasio, `/socios/7/congelar` cambia la columna `estado` y solo la puede usar administración. Los socios corrigen sus datos en `/mis-datos`, que guarda todos los campos que llegan. Alguien arregla `/congelar` y prueba con una cuenta de socio: `403`. ¿Un socio puede congelar su cuota?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: la única ruta que congela ahora contesta `403`",
+        "No, salvo que consiga una cuenta de administración",
+        "Sí: `/mis-datos` guarda también `estado`, si llega"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. La prueba está bien hecha y muestra que `/congelar` está cerrada. No muestra que esa sea la única forma de cambiar la columna. `/mis-datos` guarda lo que llega, y `estado` puede llegar. Lo que se protege es el dato, y conviene buscar todas las rutas que lo escriben. Las otras dos opciones miran el nombre de la función y no lo que se guarda."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un formulario deja cambiar `telefono`. La aplicación ignora los demás campos y contesta `200`. Una prueba manda `telefono` y `descuento=100` juntos, y comprueba que el código sea `200`. ¿Qué le falta para cuidar que `descuento` no se cambie?",
+      "tipo": "opcion",
+      "opciones": [
+        "Esperar `403`: un campo que no está permitido siempre tiene que dar error",
+        "Leer `descuento` en la base antes y después, y comparar",
+        "Mandar `descuento` solo, sin el teléfono, y esperar `200` otra vez"
+      ],
+      "correcta": 1,
+      "explicacion": "Mirar la base. La respuesta sería `200` tanto si `descuento` se guardó como si se ignoró, así que el código no distingue. Rechazar con error es una decisión posible, y esta aplicación tomó la otra, que también es segura si de verdad no guarda. Mandarlo solo repite el problema: otra vez se mira un código que no cuenta qué pasó con el dato."
+    }
+  ]
+}

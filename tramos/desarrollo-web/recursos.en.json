@@ -1,5 +1,5 @@
 {
-  "original": "ae33c7958399",
+  "original": "faf27c157f57",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -275,11 +275,11 @@
     },
     "python-venv-es": {
       "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages” (in Spanish)",
-      "por_que": "Classes 5 and 13. Read: §§12.1 to 12.3. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
+      "por_que": "Classes 5, 6, 8 and 13. Read: §§12.1 to 12.3; classes 6 and 8 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
     },
     "python-venv-en": {
       "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages”",
-      "por_que": "Classes 5 and 13. Read: §§12.1 to 12.3. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
+      "por_que": "Classes 5, 6, 8 and 13. Read: §§12.1 to 12.3; classes 6 and 8 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
     },
     "flask-inicio": {
       "titulo": "Flask: Quickstart",
@@ -391,15 +391,23 @@
     },
     "python-unittest-es": {
       "titulo": "unittest — Unit testing framework (in Spanish)",
-      "por_que": "Class 8. Read: the Spanish edition’s basic example, and its parts on organizing test code and on subtests. It comes with Python: there is nothing else to install in order to test."
+      "por_que": "Class 8. Read: the Spanish edition’s basic example, and its parts on test discovery, on organizing test code and on subtests. It comes with Python: there is nothing else to install in order to test."
     },
     "python-unittest-en": {
       "titulo": "unittest — Unit testing framework",
-      "por_que": "Class 8. Read: “Basic example”, “Organizing test code” and “Distinguishing test iterations using subtests”. It comes with Python: there is nothing else to install in order to test."
+      "por_que": "Class 8. Read: “Basic example”, “Test Discovery”, “Organizing test code” and “Distinguishing test iterations using subtests”. It comes with Python: there is nothing else to install in order to test."
     },
     "flask-pruebas": {
       "titulo": "Flask: Testing Flask Applications",
       "por_que": "Class 8. Read: “Sending Requests with the Test Client”, “Form Data” and “JSON Data”. The test client works just the same with unittest; the examples on the page use pytest."
+    },
+    "python-tempfile-es": {
+      "titulo": "tempfile — Generate temporary files and directories (Spanish edition)",
+      "por_que": "Class 8. Read: TemporaryDirectory. It creates a folder that gets deleted at the end; with it each test builds its own database."
+    },
+    "python-tempfile-en": {
+      "titulo": "tempfile — Generate temporary files and directories",
+      "por_que": "Class 8. Read: TemporaryDirectory. It creates a folder that gets deleted at the end; with it each test builds its own database."
     },
     "mdn-cookies-es": {
       "titulo": "Using HTTP cookies (in Spanish)",
@@ -421,6 +429,34 @@
       "titulo": "Flask: Security Considerations",
       "por_que": "Classes 9 and 14. Read: “Cross-Site Scripting (XSS)”, “Cross-Site Request Forgery (CSRF)” and “Set-Cookie options”. It makes clear what Flask does not solve for you; Web security works on it."
     },
+    "mdn-set-cookie": {
+      "titulo": "Set-Cookie header",
+      "por_que": "Class 9. Read: “Attributes”. It says when a Lax cookie travels and that HttpOnly doesn’t stop it from travelling in the requests JavaScript makes. The Spanish edition doesn’t explain the values of SameSite."
+    },
+    "owasp-autenticacion": {
+      "titulo": "Authentication Cheat Sheet",
+      "por_que": "Class 9. Read: “Authentication and Error Messages”. It asks for the same message whether the account or the password is wrong, and explains why the response time can give it away too."
+    },
+    "owasp-claves": {
+      "titulo": "Password Storage Cheat Sheet",
+      "por_que": "Class 9. Read: “Introduction”, “Salting” and “scrypt”. It explains why a password’s hash is slow and carries a random value, and gives the minimum cost it recommends."
+    },
+    "owasp-csrf": {
+      "titulo": "Cross-Site Request Forgery Prevention Cheat Sheet",
+      "por_que": "Class 9. Read: “Limitations of SameSite”. It says what SameSite lets through and why it’s one more layer, not the full defence. Web security works on it."
+    },
+    "python-secrets-es": {
+      "titulo": "secrets — Generate secure random numbers for managing secrets (in Spanish)",
+      "por_que": "Class 9. Read: “Generating tokens” and “How many bytes should tokens use?”. Some parts aren’t translated. It says what token_urlsafe returns and how many random bytes are enough."
+    },
+    "python-secrets-en": {
+      "titulo": "secrets — Generate secure random numbers for managing secrets",
+      "por_que": "Class 9. Read: “Generating tokens” and “How many bytes should tokens use?”. It says what token_urlsafe returns and how many random bytes are enough."
+    },
+    "werkzeug-pruebas": {
+      "titulo": "Werkzeug: Testing WSGI Applications",
+      "por_que": "Class 9. Read: the Client class. It says that use_cookies keeps the cookies from a response and sends them in the following requests."
+    },
     "owasp-autorizacion": {
       "titulo": "Authorization Cheat Sheet",
       "por_que": "Class 10. Read: “Deny by Default”, “Validate the Permissions on Every Request” and “Create Unit and Integration Test Cases for Authorization Logic”. It is the rule of the class: deny what was not provided for and always ask on the server."
@@ -428,6 +464,10 @@
     "flask-api": {
       "titulo": "Flask: API",
       "por_que": "Class 10. Read: before_request and preprocess_request. If the function that runs before the request returns something, the request never reaches the route."
+    },
+    "mdn-403-en": {
+      "titulo": "403 Forbidden",
+      "por_que": "Class 10. Read in full. It says how it differs from the 401 and that a 404 can be answered so as not to show that something exists. The Spanish edition doesn’t include that last part."
     },
     "owasp-rest": {
       "titulo": "REST Security Cheat Sheet",
@@ -483,7 +523,7 @@
     },
     "flask-config": {
       "titulo": "Flask: Configuration Handling",
-      "por_que": "Classes 7 and 14. Read: MAX_CONTENT_LENGTH and the cookie options, “Configuring from Environment Variables” and “Configuration Best Practices”. It shows how to read the configuration from outside the code."
+      "por_que": "Classes 7, 8 and 14. Read: TESTING, MAX_CONTENT_LENGTH and the cookie options, “Configuring from Environment Variables” and “Configuration Best Practices”. It shows how to read the configuration from outside the code."
     },
     "doce-config-es": {
       "titulo": "The Twelve-Factor App, III. Config (in Spanish)",
