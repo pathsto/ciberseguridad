@@ -1,0 +1,160 @@
+{
+  "id": "economia/12",
+  "titulo": "Un agente acelera un paso: qué pasa con el resto",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Dividir, calcular un porcentaje y leer una tabla. No hace falta haber hecho otra clase de este tramo.",
+    "Leer un intervalo como el rango de valores compatibles con los datos, como en las clases 9 a 15 de Probabilidad y estadística. La clase lo recuerda en una frase.",
+    "Ayuda, pero no hace falta: copiar una fórmula en una hoja de cálculo. También se puede hacer todo con papel y calculadora."
+  ],
+  "entender": [
+    "Por qué acelerar un paso puede no terminar más trabajo, y a dónde se muda la cola.",
+    "Por qué revisar lo que hace un agente puede llevar a terminar menos que antes.",
+    "Por qué «cada uno cuesta menos» y «se gasta menos» son frases distintas.",
+    "Por qué un estudio sobre una tarea no dice qué va a pasar con un proceso entero ni con el gasto."
+  ],
+  "construir": {
+    "que": "El recorrido de un proceso de cuatro pasos antes y después de un agente, con la cola día por día, el límite de minutos de revisión y tres cambios comparados por lo que ganan y lo que arriesgan.",
+    "comprobar": "Día por día, la cola de ayer más lo que entra hoy es igual a lo que sale hoy más la cola que queda. Para saber si tu método detecta un error, probalo antes con 10 pedidos por día, un paso que puede con 4 y otro que puede con 3: a los diez días tienen que haber salido 30, con 60 esperando en el primero y 10 en el segundo. Si te da 40 terminados, miraste un solo paso."
+  },
+  "objetivos": [
+    "Calcular cuánto termina por día un proceso de varios pasos y decir cuál lo frena.",
+    "Seguir una cola día por día y comprobar que cada renglón cierre.",
+    "Encontrar desde cuántos minutos de revisión se termina menos que antes del agente.",
+    "Comparar tres maneras de frenar una cola por lo que ganan y lo que arriesgan.",
+    "Decir qué permite afirmar un estudio sobre IA y trabajo, y qué no."
+  ],
+  "minutos": 254,
+  "bibliografia": [
+    {
+      "ref": "cuello-es",
+      "grupo": "base",
+      "para_que": "En español, la primera acepción: por qué el paso más lento decide cuánto se produce. Son pocas líneas."
+    },
+    {
+      "ref": "cuello-en",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: la misma idea, con las consecuencias de la cola."
+    },
+    {
+      "ref": "genai-at-work",
+      "grupo": "base",
+      "para_que": "En inglés, el resumen: cuánto cambió un paso del trabajo en 5172 personas, y a quiénes ayudó menos."
+    },
+    {
+      "ref": "metr-2025",
+      "grupo": "base",
+      "para_que": "En inglés, el resumen: 16 personas creyeron ir más rápido y tardaron más. Va siempre con los dos siguientes."
+    },
+    {
+      "ref": "metr-2025-nota",
+      "grupo": "base",
+      "para_que": "En inglés. La página del mismo estudio, con la nota donde METR dice que cree que ya no refleja el efecto actual."
+    },
+    {
+      "ref": "metr-2026",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué el experimento nuevo no da un número confiable. Es la lectura más larga de la parte 1."
+    },
+    {
+      "ref": "nber-codigo",
+      "grupo": "base",
+      "para_que": "En inglés, el resumen: cuánto del trabajo que se acelera llega hasta el final, en programación."
+    },
+    {
+      "ref": "humlum-empleo",
+      "grupo": "profundizar",
+      "para_que": "En inglés, el resumen: qué pasó con los ingresos y las horas en Dinamarca. Sirve para no saltar de «más rápido» a «menos sueldos»."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Diez veces más rápido (7 min)",
+      "texto": "Caso ficticio. Una biblioteca contesta reclamos por correo. Una persona redacta cada respuesta y otra la revisa antes de enviarla. Un agente va a redactar diez veces más rápido. La directora dice: «Entonces vamos a contestar diez veces más reclamos y a gastar menos». ¿Qué creés que va a pasar? ¿Qué tres preguntas le harías antes de darle la razón, y qué respuesta a cada una te haría cambiar de opinión? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "El paso que manda",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Cuántos salen (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Revisar también lleva tiempo",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Minutos y gasto (6 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué midió cada estudio",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué frase se sostiene (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Noventa pedidos por día",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota del jardín botánico (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Recorré los cuatro pasos cada vez que cambia un número. Fijate contra qué compara cada frase: lo de antes del agente o lo de ahora, cada ficha o el día entero."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "El proceso antes y después (17 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "riesgo-derecho/13",
+  "titulo": "Capacitación que sirve: medir algo más que clics",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Confirmar un pedido por un contacto que el mensaje no eligió y distinguir prevenir, detectar y responder, como en las clases 8 y 14 de Introducción a la seguridad y modelado de amenazas. Aparecen en el repaso y al final.",
+    "Restar, sacar un porcentaje y completar una tabla, a mano o con calculadora. No hace falta saber estadística ni programar."
+  ],
+  "entender": [
+    "Por qué un número que mejora después de un curso no muestra, por sí solo, que haya sido por el curso.",
+    "Por qué una diferencia chica entre dos grupos puede salir del azar, y por qué eso tampoco prueba que el curso no sirva.",
+    "Qué muestran la asistencia, un cuestionario, un ensayo y el registro del trabajo real, y qué no muestra cada uno."
+  ],
+  "construir": {
+    "que": "Un informe corto sobre el curso de una red ficticia, con su tabla y tres frases que los datos sostienen, y la hoja de un ensayo de diez minutos para confirmar un cambio de cuenta.",
+    "comprobar": "En la tabla, los dos grupos tienen que sumar los totales de cada campaña. Si alguna de tus frases dice que el curso bajó los clics 22 puntos, miraste un solo grupo. El ensayo se hace con reloj: tiene que entrar en diez minutos y dejar escrito el número del contrato. Si quedó el del pedido, el ensayo encontró un problema."
+  },
+  "objetivos": [
+    "Calcular qué parte de una mejora se ve también en quienes no hicieron el curso.",
+    "Comprobar con repartos al azar si una diferencia chica alcanza para decir algo, y escribir «no se sabe» cuando corresponde.",
+    "Escribir frases que los datos sostienen y decir qué no permite concluir un estudio.",
+    "Diseñar un ensayo de diez minutos con un resultado que se pueda ver, hacerlo con reloj y corregirlo."
+  ],
+  "minutos": 287,
+  "bibliografia": [
+    {
+      "ref": "phishing-ucsd",
+      "grupo": "base",
+      "para_que": "En inglés, §§3.2, 5.2, 6.2 y los límites de §7. Un experimento con sorteo: cuánto pesó el mensaje y cuánto la capacitación."
+    },
+    {
+      "ref": "ncsc-phishing",
+      "grupo": "base",
+      "para_que": "En inglés, «The problems with phishing simulations». Qué se pierde si solo se cuentan clics, y por qué conviene contar avisos."
+    },
+    {
+      "ref": "nist-80050",
+      "grupo": "base",
+      "para_que": "En inglés, §2.4.1, páginas 21 y 22. La diferencia entre meta, objetivo y resultado, y por qué no alcanza con medir que se cumplió."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "El curso de la ferretería (8 min)",
+      "texto": "Caso ficticio. Una cadena de ferreterías probó un curso sobre contraseñas en una de sus sedes. Quien lo vende muestra este resultado: «Antes, 40 de cada 100 personas tenían la contraseña anotada en un papel a la vista. Después, 10». Te preguntan si conviene comprarlo para todas las sedes. ¿Qué te convence y qué no? ¿Qué otra cosa pudo hacer bajar ese número? ¿Qué pedirías antes de decidir? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (7 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Bajó, pero ¿comparado con qué?",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Con curso y sin curso (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Una diferencia chica",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué se puede decir (7 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Practicar lo que hay que hacer",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Un resultado que se vea (6 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "campanas",
+      "tipo": "practica",
+      "titulo": "El informe de la red de academias",
+      "archivo": "campanas.md",
+      "entrega": true,
+      "solucion": "campanas-solucion.md"
+    },
+    {
+      "id": "ensayo",
+      "tipo": "practica",
+      "titulo": "Una charla de una hora, en diez minutos",
+      "archivo": "ensayo.md",
+      "entrega": true,
+      "solucion": "ensayo-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "La charla del cine",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de los micros (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Separá las afirmaciones que cuentan qué pasó de las que dicen por qué. En las segundas, buscá con qué se comparó."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu informe y tu ensayo (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

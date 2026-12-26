@@ -1,0 +1,28 @@
+{
+  "original": "087d45cde2bf",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Making a report by hand takes 200 hours a year. With a program it would take 60, everything included. The request says: “That’s 140 hours fewer. On top of that, the team gets back 140 hours for other things. In total, 280”. How many hours does the program save?",
+      "opciones": [
+        "280 hours",
+        "80 hours",
+        "140 hours"
+      ],
+      "explicacion": "140: the hours the team gets back are the same ones it stops using on the report. Counting them twice gives 280, and it’s impossible to save more than today’s 200. 80 comes from subtracting the program’s 60 from 200 twice, when they’ve already been taken off."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A request compares buying a program with carrying on as now. To carrying on as now it adds 1,200 for a course that has already been given and paid for. What do you do with that row? Which option was it pushing towards?",
+      "respuesta_modelo": "I take it out: no option gives those 1,200 back. It made carrying on as now look more expensive, so it was pushing towards buying.",
+      "explicacion": "A cost that doesn’t depend on the decision can’t be in only one option. If it were in both, the gap between them wouldn’t change, but the totals would say that something already spent is going to be spent. The clearest thing is to take it out and report it separately."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The request for a service has four rows: installing it, the price, the hours to review what it does and the ones to maintain it. Each number is right and it’s known where it comes from. Which row is missing?",
+      "opciones": [
+        "What was paid last year to try it out",
+        "What it’ll cost to leave it when it ends",
+        "What the hours it will free are worth"
+      ],
+      "explicacion": "Leaving it: downloading the data, giving notice, rebuilding what stayed inside. It may be zero, but someone has to have found that out. What the trial cost is already spent and doesn’t depend on the decision. The hours it frees already show up when you compare with those of carrying on as now."
+    }
+  }
+}
