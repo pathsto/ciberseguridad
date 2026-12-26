@@ -1,5 +1,5 @@
 ---
-original: 000000000000
+original: b1fe836dab39
 ---
 # A failure that explains itself and a retry that doesn’t duplicate
 
@@ -242,4 +242,138 @@ Hand in:
 
 ## Saved output
 
-SALIDAS
+This is real output from this lab, run by its `probar.sh` on December 26, 2026, on Ubuntu 24.04. `[…]` marks what was cut or changes on each run: times, keys, case numbers. Look at it only after predicting.
+
+**A. Part 1, the database**, with `python -m flask --app app crear-base`:
+
+```text
+vera    […]
+taller  […]
+agente  token-agente.txt
+```
+
+**B. Part 2, what Vera receives** when opening repair 3, before your changes:
+
+```text
+<!doctype html>
+<html lang=en>
+<title>500 Internal Server Error</title>
+<h1>Internal Server Error</h1>
+<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+```
+
+**C. Part 2, the server’s terminal** at that moment, last lines only:
+
+```text
+ValueError: time data '2026-12-05 11:40' does not match format '%Y-%m-%d %H:%M:%S'
+127.0.0.1 - - […] "GET /arreglos/3 HTTP/1.1" 500 -
+```
+
+**D. Part 2, the agent**, with `python agente.py`:
+
+```text
+cargar 201 4
+```
+
+**E. Part 2, the log as it comes**, with `python buscar.py`. The real token was there in full; it’s covered here:
+
+```text
+[…] | INFO | entrada rechazada | metodo=POST | cabeceras={[…]} | formulario={'usuario': 'vera', 'clave': 'prueba-123'}
+[…] | INFO | arreglo guardado | arreglo=4 | metodo=POST | cabeceras={[…] 'Authorization': 'Bearer […]', […]} | formulario={}
+```
+
+**F. Part 2, the log** with the solution, after repeating the same steps:
+
+```text
+[…] | INFO | entrada rechazada | metodo=POST | ruta=/entrar | cuenta=None
+[…] | ERROR | falla | metodo=GET | ruta=/arreglos/3 | cuenta=vera | caso=[…]
+[…] | INFO | arreglo guardado | metodo=POST | ruta=/api/arreglos | cuenta=agente | arreglo=4
+```
+
+**G. Part 2, the case**, with `python buscar.py NUMBER`:
+
+```text
+hora: […]
+nivel: ERROR
+suceso: falla
+metodo: GET
+ruta: /arreglos/3
+cuenta: vera
+caso: […]
+error: Traceback (most recent call last):
+[…]
+  File "app.py", line 22, in fecha_corta
+    return datetime.strptime(creado_en, "%Y-%m-%d %H:%M:%S").strftime("%d/%m/%Y")
+[…]
+ValueError: time data '2026-12-05 11:40' does not match format '%Y-%m-%d %H:%M:%S'
+```
+
+**H. Part 3, the agent** with the delayed server:
+
+```text
+cargar: sin respuesta / no answer: timed out
+```
+
+**I. Part 3, the database and the log** after that run, with `python filas.py` and `python buscar.py`:
+
+```text
+1 | Luz quemada en la escalera | persona 1 | clave: sin columna / no column
+2 | Canilla que gotea | persona 1 | clave: sin columna / no column
+3 | Baldosa floja | persona 1 | clave: sin columna / no column
+4 | Revisar los matafuegos | persona 3 | clave: sin columna / no column
+```
+
+```text
+[…] | INFO | arreglo guardado | metodo=POST | ruta=/api/arreglos | cuenta=agente | arreglo=4
+```
+
+**J. Part 3, the database** after the second run:
+
+```text
+1 | Luz quemada en la escalera | persona 1 | clave: sin columna / no column
+2 | Canilla que gotea | persona 1 | clave: sin columna / no column
+3 | Baldosa floja | persona 1 | clave: sin columna / no column
+4 | Revisar los matafuegos | persona 3 | clave: sin columna / no column
+5 | Revisar los matafuegos | persona 3 | clave: sin columna / no column
+```
+
+**K. Part 3, the server’s terminal**, after both:
+
+```text
+127.0.0.1 - - […] "POST /api/arreglos HTTP/1.1" 201 -
+127.0.0.1 - - […] "POST /api/arreglos HTTP/1.1" 201 -
+```
+
+**L. Part 4, the agent with a key**, the first time and the second:
+
+```text
+cargar: queda pendiente / still pending: timed out
+```
+
+```text
+cargar 201 4
+```
+
+**M. Part 4, the database and the log** after both runs:
+
+```text
+1 | Luz quemada en la escalera | persona 1 | clave: None
+2 | Canilla que gotea | persona 1 | clave: None
+3 | Baldosa floja | persona 1 | clave: None
+4 | Revisar los matafuegos | persona 3 | clave: […]
+```
+
+```text
+[…] | INFO | arreglo guardado | metodo=POST | ruta=/api/arreglos | cuenta=agente | arreglo=4 | clave=[…]
+[…] | INFO | reintento reconocido | metodo=POST | ruta=/api/arreglos | cuenta=agente | arreglo=4 | clave=[…]
+```
+
+**N. The agent with the server stopped**, which also leaves the operation pending. The error number changes with the system:
+
+```text
+cargar: queda pendiente / still pending: <urlopen error [Errno 111] Connection refused>
+```
+
+**O. Part 5, without the UNIQUE constraint:** `test_mismo_pedido` and `test_otro_contenido` fail; the other two pass.
+
+> **Source:** linked and read in part 1: [Handling Application Errors](https://flask.palletsprojects.com/en/stable/errorhandling/), by Flask, from Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt); the [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en), and [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2), which is only linked. The contract in part 4 follows [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Idempotency-Key), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.en), with changes. Virtual environments, from the [Python tutorial](https://docs.python.org/3/tutorial/venv.html), which is only linked. The lab and the cases are our own.

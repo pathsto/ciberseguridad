@@ -119,7 +119,8 @@ VALIDAS = {
          "        )\n        if not hecho.rowcount:\n            raise sqlite3.IntegrityError\n"
          "        numero = hecho.lastrowid\n        base.commit()\n")],
     "un índice único": [(esquema, "TEXT,\n" + UNICA + ");", "TEXT\n);\nCREATE UNIQUE INDEX una_vez ON arreglos (creado_por, clave_operacion);")],
-    "200 en el reintento": [(api, "jsonify(publicar(buscar_arreglo(numero))), 201", "jsonify(publicar(buscar_arreglo(numero))), 201 if nuevo else 200")],
+    "200 en el reintento": [(api, "jsonify(publicar(buscar_arreglo(numero))), 201", "jsonify(publicar(buscar_arreglo(numero))), 201 if nuevo else 200"),
+                            (pruebas, "(201, 201))", "(201, 200))")],
     "anotar con más campos": [(registro, '"ruta": request.path,', '"ruta": request.path, "agente_http": request.user_agent.string,')],
     "la cuenta con otro nombre": [(registro, '"cuenta": persona', '"usuario": persona')],
     "caso con uuid": [(fallas, "import secrets", "import uuid"), (fallas, "secrets.token_hex(4)", "str(uuid.uuid4())")],
@@ -196,7 +197,8 @@ def variantes():
                 salida = correr(carpeta, AQUI / "laboratorio.py", "revisar")
             motivo = [renglon for renglon in salida.stdout.splitlines() if renglon.startswith("falta")]
             if salida.returncode != sale or "Traceback" in salida.stdout or bool(motivo) != bool(sale):
-                falla(f"«{nombre}»: salió con {salida.returncode}\n{salida.stdout}")
+                MAL.append(nombre)
+                print(f"^^^ NO ES LO ESPERADO en «{nombre}»: salió con {salida.returncode}\n{salida.stdout}")
             print("rechaza" if sale else "acepta ", nombre, *motivo, sep=" | ", flush=True)
     # Un registro con renglones de antes del arreglo.
     with tempfile.TemporaryDirectory() as tmp:
@@ -424,4 +426,4 @@ if __name__ == "__main__":
         for parte in {"variantes": [variantes], "salidas": [huerta, salidas]}[orden_pedida]:
             parte()
         if MAL:
-            falla("hay salidas publicadas que no son las de esta corrida: " + ", ".join(dict.fromkeys(MAL)))
+            falla("no es lo esperado: " + ", ".join(dict.fromkeys(MAL)))

@@ -1,5 +1,5 @@
 ---
-original: 000000000000
+original: ec3781502b30
 ---
 # A reference solution
 
