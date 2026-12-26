@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una página ordena una lista con `con.execute(\"SELECT nombre FROM cursos ORDER BY ?\", (columna,))`. No da error, y la lista sale siempre igual, se elija lo que se elija. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La base compara todas las filas con el mismo texto, y no ordena por la columna",
+        "Falta poner el `?` entre comillas, para que la base lo tome como un nombre",
+        "La tabla no tiene esa columna, y la base usa la primera que encuentra"
+      ],
+      "correcta": 0,
+      "explicacion": "Un parámetro es un valor. La base ordena por el texto que llegó, que es el mismo para todas las filas, y entonces ninguna va antes que otra. Entre comillas, `'?'` sería también un texto fijo, y además sobraría un valor. La tercera opción inventa algo que la base no hace. El nombre de la columna se elige de una lista escrita en el programa."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un club deja guardar «mi búsqueda favorita». La guarda con parámetros y, cuando alguien la abre, pega ese texto en una consulta. Hay 400 búsquedas guardadas. ¿Dónde va el arreglo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Donde se guarda: se borran los apóstrofos antes del `INSERT`",
+        "En las 400 guardadas: se revisan a mano y se borran las sospechosas",
+        "Donde se abre: el texto guardado pasa a ir como parámetro"
+      ],
+      "correcta": 2,
+      "explicacion": "Donde se abre, que es donde se arma la orden. Ahí sirve para las 400 que ya están y para las que vengan. Limpiar al guardar no toca las anteriores y arruina búsquedas correctas, como `d'oro`. Revisarlas a mano puede servir para saber si alguien ya lo aprovechó. No cierra la falla: la siguiente que se guarde vuelve a entrar en la consulta."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una función recibe `direccion`, que tiene que ser `sube` o `baja`, y hace esto: `sentido = {\"sube\": \"ASC\", \"baja\": \"DESC\"}.get(direccion, \"ASC\")`. Después pega `sentido` en el `ORDER BY`. ¿Queda algo ajeno en la consulta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: `sentido` se pega con un `+`, así que hay que pasarlo como parámetro",
+        "No: a la consulta llega `ASC` o `DESC`, los dos escritos en el programa",
+        "Sí: con una palabra desconocida, `get` devuelve lo que se mandó"
+      ],
+      "correcta": 1,
+      "explicacion": "No queda nada ajeno. `get` busca la palabra y, si no está, devuelve `ASC`, no lo que llegó. Lo que se manda sirve para elegir y nunca se pega. `ASC` no puede ir como parámetro, porque es parte de la orden. Conviene mirar de dónde sale el texto que se pega, no si hay un `+`."
+    }
+  ]
+}

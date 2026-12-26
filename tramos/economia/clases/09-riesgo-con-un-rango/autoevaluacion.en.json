@@ -1,0 +1,52 @@
+{
+  "original": "d61acfa8f62a",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A delivery company has 500 phones. In a year, each one has a 10% probability of breaking, and one breaking changes nothing for the others. Replacing it costs 200. The total cost for the year has to be estimated. Which number do you use?",
+      "opciones": [
+        "The average per phone, 20, times 500: 10,000",
+        "The 95th percentile per phone, 200, times 500: 100,000",
+        "The median per phone, 0, times 500: nothing"
+      ],
+      "explicacion": "Here the average is the right number: there are many small, separate cases, and the total will end up close to 10,000. 100,000 assumes they all break in the same year. The median is correct for one phone, which most likely won’t break, but it doesn’t work for adding up. The average misleads when a few cases decide the result, not always."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Out of a thousand simulated years, 620 lose nothing, 310 lose 2,000, 50 lose 20,000 and 20 lose 80,000. Work out the average, the median, the 95th percentile (place 950) and the probability of losing more than 50,000. Which would you tell first to an organisation that couldn’t pay 50,000?",
+      "respuesta_modelo": "Average, 3,220. Median, 0. 95th percentile, 20,000. More than 50,000: 20 out of a thousand, 2 out of every 100 years. I’d tell them that last one first.",
+      "explicacion": "The losses add up to 620,000, 1,000,000 and 1,600,000: 3,220,000 over a thousand years. Up to place 930, 2,000 or less is lost; from 931 to 980, 20,000, and that’s where 950 falls. The other three numbers don’t warn that there are years of 80,000."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A model assumes a 2% probability of an incident per month, one per month at most. Then a complete record of the last 24 months turns up: there were incidents in 5. Nothing has changed in the organisation since then. What do you do with the model?",
+      "opciones": [
+        "I leave it: with a low probability, sometimes several come up in a row",
+        "I simulate more years, so the result is firmer",
+        "I review the probability: at 2%, half an incident was expected in 24 months"
+      ],
+      "explicacion": "24 times 0.02 is 0.48. With that probability, reaching 5 or more happens about once in ten thousand times: chance isn’t enough to explain it. Five out of 24 is 21% of the months, and with so little data it has its own range too. Simulating more years at 2% repeats the same assumption."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In 8 out of every 100 years, a foundation loses more than it can pay. It happening one year doesn’t change the next. What’s the probability of it happening at least once in 5 years? Someone answered 8%, because “that’s the probability per year”. What do you tell them?",
+      "respuesta_modelo": "About 34%: not happening in any of them is 0.92 to the power of 5, 0.659, and 1 minus that is 0.341. The 8% holds for a single year.",
+      "explicacion": "First you work out that it never happens. Adding 8 five times gives 40% and overshoots, because it counts twice the cases where it happens more than once. A probability always comes with its period: per month, per year or in five years."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A company paid 5,000 for a study that narrows down the probability of an incident. There’s 2,000 left to pay to finish it. It’s already known to be between 2 and 5% per month, and the measure they have in mind is worth it with any value in that range. Someone says: “With 5,000 put in, we have to finish it”. What’s best?",
+      "respuesta_modelo": "Not finishing it, if it’s only for that decision. The 5,000 has already been spent and doesn’t come back with either option. The 2,000 left would buy a figure that doesn’t change what they’re going to do.",
+      "explicacion": "There are two questions. What’s already spent doesn’t decide. And finding something out is worth it when the answer can change the decision, not when it only narrows a range. If the figure were needed for something else, such as choosing an insurance policy, that would have to be counted."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. With the monthly probability one person estimated, a simulation of a thousand years gave 800 with no losses and 40 over 20,000. Which sentence can go in the report?",
+      "opciones": [
+        "“Next year we’re going to lose between 0 and 20,000”",
+        "“If the estimate is correct, about 4 out of every 100 years go over 20,000”",
+        "“There’s 80% certainty that the estimate is correct”"
+      ],
+      "explicacion": "40 out of a thousand is 4 out of every 100, and the sentence says what it depends on. The first promises something the same data contradicts: it can go over 20,000. The third mixes up two things: 80% is the share of years with no losses inside the model, and nothing in the simulation measures whether the estimate is good."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A theatre wrote: “We lose 5,295 per year to incidents”. It simulated a thousand years at 1% per month and a thousand at 3%. At 1%, 883 end with no losses, the average is 1,873 and 21 go over 25,000. At 3%, 694, 5,295 and 71. The technical director estimated the probability; the costs come from three invoices. Rewrite it in two sentences.",
+      "respuesta_modelo": "“Between 7 and 9 out of every 10 years end with no losses; between 2 and 7 out of every 100 go over 25,000, and the average in the long run is between 1,900 and 5,300 per year. It comes from a probability of 1 to 3% per month estimated by the technical director and from only three invoices; we don’t know whether an incident can cost quite a lot more than those.”",
+      "explicacion": "The ordinary year, the bad year with its frequency, the range, where it comes from and what isn’t known all have to be there. If you only wrote “between 1,873 and 5,295”, you gave the range of the average: what’s missing is that most years lose nothing. And “5,295” promises an accuracy that three invoices don’t give."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "original": "41520689a3f8",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "A fictional case. A Python program searches some notes with `re.search(texto, nota)`. `re.search` reads its first argument as a **regular expression**: a text pattern where the dot means “any character”. Someone searches for the price `3.50` and a note that says `3150` also appears. Which fix goes to the cause?",
+      "opciones": [
+        "Warn on the page not to search with dots",
+        "Take out of the result the notes that have no dot",
+        "Search for the text as text: `texto in nota`"
+      ],
+      "explicacion": "Search for it as text. `re.search` is an interpreter, and the data was being read as a pattern. `in` interprets nothing: it compares character by character. The other two leave the data where it was. The second one, moreover, lets through a note that says “cuesta 3150. Avisar”. There does not have to be a database or a shell: it is enough for someone to read the data as something more than data."
+    },
+    "final-2": {
+      "enunciado": "A fictional case. A rental site lets you sort by any column that exists in the table: before pasting the word, it checks that it is in the list of columns the database gives it. The table has `precio_minimo`, the lowest price each owner would accept, which the page does not show. What happens if someone sorts by it?",
+      "opciones": [
+        "The order reveals something about those prices, even if the query does not change in any other way",
+        "Nothing: the word is on a list, so there is no problem",
+        "The database prevents it, because that column is not among those shown"
+      ],
+      "explicacion": "It reveals something. You can see which property accepts less than another, even if the number does not appear. The check stops any old text from being pasted, and that is good. But the list has to say what the page offers, not what exists. The database does not prevent it: you can sort by a column that is not shown. A list copied from the table grows by itself every time someone adds a column."
+    },
+    "final-3": {
+      "enunciado": "A fictional case. Every night a shop loads a supplier’s price file, with parameters. In the morning, another program reads the names from that table and pastes them into a query to look up the sales. Whoever wrote it says: “those names come from our own database”. What do you answer?",
+      "opciones": [
+        "That it is fine, because the nightly load uses parameters",
+        "That the supplier wrote them, and they go as a parameter in the morning’s query",
+        "That the file has to be cleaned before loading, and that is enough"
+      ],
+      "explicacion": "The supplier wrote them. Going through the database does not change whose they are, and a well-made load only ensures that they were kept as they came. The command is built in the morning, and that is where you separate. Cleaning the file changes correct names, such as `Lámpara 6\"`, and does not fix what is already loaded. Nor does it take bad intentions: with an apostrophe, that query fails."
+    },
+    "final-4": {
+      "enunciado": "A fictional case. A program converts photos with `subprocess.run([\"convertidor\", nombre], check=True)`. A test sends `foto; touch marca.txt`, checks that `marca.txt` does not appear, and passes. What does it show?",
+      "opciones": [
+        "That the name cannot change what the converting program does",
+        "That this name did not run another command; it says nothing about one starting with a hyphen",
+        "Nothing, because without `shell=True` that test makes no sense at all"
+      ],
+      "explicacion": "It shows that and no more. There is no shell to read the `;`, and the test confirms it. For the other reader, the converter, another test is needed, with a name starting with a hyphen. The third option exaggerates: the test warns you if tomorrow someone adds `shell=True`. Each test’s name looks after a different reader."
+    },
+    "final-5": {
+      "enunciado": "A fictional case. A padel court has a bookings page. One function does `\"SELECT dia, hora FROM turnos WHERE socio = ? AND cancha = '\" + cancha + \"' ORDER BY \" + orden`. Another reads from the database the nickname (`apodo`) each member chose and does `subprocess.run(f\"imprimir --copias 1 {apodo}\", shell=True)`. The program `imprimir` accepts `--`. Build the table: data, who reads it, command it could form with a harmless text, fix and test. Then say which test of ordinary use you would add, and what your table would not prove.",
+      "respuesta_modelo": "Court (`cancha`): the database reads it. With `x' OR '1'='1` it becomes `socio = ? AND cancha = 'x' OR '1'='1'` and other people’s bookings come back. Fix: a parameter. Test: with that text no booking comes back. Order: the database reads it. With `dia LIMIT 1` a single booking comes back. Fix: choose from a list with `dia` and `hora`; it cannot be a parameter. Test: with that text it is rejected, or it comes out in the default order you chose with every booking. Nickname, first reader: the shell. With `$(touch marca.txt)` a file is created. Fix: a list of arguments and no shell. Test: the file does not appear and the nickname is printed as it is. Nickname, second reader: `imprimir`. With `--copias=9` the number changes. Fix: `--` before the nickname. Test: one copy comes out with that text. The nickname coming from the database changes nothing: a member wrote it. Ordinary use: a nickname such as `D'Artagnan` or `La 10\"` still prints the same, and sorting by time sorts. It does not prove anything about other functions, or that nobody has already used it.",
+      "explicacion": "What is most often forgotten is that the nickname has two readers and needs two fixes, each with its test. It is also forgotten that a stored nickname is still someone else’s. If you made the order a parameter, look at what it would do: it gives no error and does not sort. That is why one of the tests has to check that the list still comes out sorted."
+    },
+    "final-6": {
+      "enunciado": "A fictional case. A function pastes someone else’s text into a query. A team proposes changing the account the program uses for another that can only read the `turnos` table, and not touching the function. What is left after the change?",
+      "opciones": [
+        "The flaw remains: less possible damage, but other people’s bookings can be read",
+        "No flaw: if the account cannot write, the text cannot change the query",
+        "The same flaw and the same possible damage: the change is no use at all"
+      ],
+      "explicacion": "The flaw remains, with less reach. The account no longer allows writing or reading other tables, and that is worth having. The query can still be changed, and everyone’s bookings are in the table that can be read. Limiting permissions and separating the data answer different questions: how much can be lost and why it is lost. It is best to do both."
+    }
+  }
+}

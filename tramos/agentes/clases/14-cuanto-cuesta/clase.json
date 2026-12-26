@@ -1,0 +1,141 @@
+{
+  "id": "agentes/14",
+  "titulo": "Cuánto cuesta una tarea bien hecha",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con listas, diccionarios, `for` e `if`, como en Resolución de problemas y programación.",
+    "Saber que un modelo parte el texto en tokens y contesta a partir de lo que recibe en cada llamada, como en Cómo funcionan los modelos de IA. La primera lectura lo recuerda.",
+    "Dividir y multiplicar con decimales, con calculadora. Abrir una terminal, moverte entre carpetas y correr un programa."
+  ],
+  "entender": [
+    "Qué pasa con el costo al sumar vueltas, cuando cada llamada vuelve a mandar todo lo anterior.",
+    "Qué se suma y por qué se divide en el costo por tarea cumplida, y qué se esconde si se sacan las que fallaron o la revisión.",
+    "Cómo encontrar el valor que cambia una elección y qué dejó afuera la cuenta."
+  ],
+  "construir": {
+    "que": "Un programa en Python que lee los registros de tres diseños de un agente y calcula cuánto cuesta cada tarea cumplida, con el tiempo de quien revisa. Trae precios y registros inventados: corre en tu computadora, sin clave ni internet.",
+    "comprobar": "Hacé primero a mano una tarea de cuatro vueltas y comparala, renglón por renglón. Después corré la tabla sin las tareas que fallaron: si el diseño que más falla pasa a ser el más barato, sabés qué error evita tu cuenta."
+  },
+  "objetivos": [
+    "Calcular a mano el costo de una tarea en la que cada llamada vuelve a mandar todo lo anterior, y predecir qué pasa al duplicar las vueltas.",
+    "Completar un programa que calcule el costo por tarea cumplida, con las que fallaron y los minutos de revisión.",
+    "Elegir entre tres diseños con condiciones escritas antes de mirar los resultados.",
+    "Encontrar el precio del minuto que cambia la elección y señalar qué dejó afuera la cuenta."
+  ],
+  "requiere": [],
+  "minutos": 284,
+  "bibliografia": [
+    {
+      "ref": "ms-produccion-es",
+      "grupo": "base",
+      "para_que": "En castellano, con traducción automática. «Gestión de costos» es la primera lectura de la práctica: tres maneras de gastar menos, para después medir si alcanzan."
+    },
+    {
+      "ref": "ms-produccion-en",
+      "grupo": "base",
+      "para_que": "En inglés. El original de esa lección."
+    },
+    {
+      "ref": "agentes-que-importan",
+      "grupo": "base",
+      "para_que": "En inglés. El §2 es la segunda lectura: por qué los aciertos y el costo se miran juntos."
+    },
+    {
+      "ref": "atajo-agent-evals",
+      "grupo": "profundizar",
+      "para_que": "En castellano y en inglés. El bloque 9 vuelve sobre el costo por tarea cumplida con otro caso, una tienda ficticia."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Dos asistentes para una librería (8 min)",
+      "texto": "Caso ficticio. Una librería prueba dos asistentes que anotan encargos de libros. Cada consulta al modelo del primero cuesta poco; cada consulta al del segundo, cinco veces más. Los dos hacen varias consultas por encargo, y en cada una vuelven a mandar toda la conversación anterior. Una persona de la librería mira después cómo quedó cada encargo. Primero: con el mismo asistente, un encargo llevó cuatro consultas y otro, ocho. ¿Cuánto creés que cuesta el segundo comparado con el primero, y por qué? Después: ¿qué tendrías que saber de los dos asistentes para decidir cuál conviene? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cada vuelta paga lo anterior (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Sumar llamadas (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dividir por lo que quedó hecho (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué va arriba y qué va abajo (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué daría vuelta la elección (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Condiciones y valores que cambian (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/14-cuanto-cuesta",
+      "verifica": "labs/14-cuanto-cuesta/check.sh",
+      "titulo": "Tres diseños y una cuenta (165 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate de qué columna sale y si habla de una suma, de una división o de cada tarea por separado.",
+      "titulo": "El informe para la cooperativa (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

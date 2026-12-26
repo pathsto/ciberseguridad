@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un agente anota pedidos de una rotisería y otro los revisa. Al que revisa hoy le llega el mensaje de la persona y la frase «Anoté 3 empanadas para las 13». ¿Qué le agregás para que pueda notar un pedido mal anotado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lea la frase dos veces y explique por qué la aprueba",
+        "Permiso para anotar pedidos, así corrige lo que encuentre mal",
+        "Una herramienta para ver los pedidos anotados, sin cambiarlos"
+      ],
+      "correcta": 2,
+      "explicacion": "Ver los pedidos anotados. La frase cuenta lo que el primero cree que hizo; el pedido anotado muestra lo que quedó. Leerla dos veces da más texto sobre la misma información. La segunda opción suena práctica, pero lo convierte en otro que hace, y a él nadie lo revisa; además, sin ver lo anotado no sabría qué corregir."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Con los mismos casos, un armado con revisión cumple 8 de 10, igual que antes. Las 2 que fallaban calladas ahora quedan avisadas. ¿Qué cambió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alguien se entera de las 2 que quedaron mal, y puede corregirlas",
+        "Nada, porque el armado sigue cumpliendo los mismos 8 casos",
+        "Se corrigieron las 2, porque quien revisa no las aprobó"
+      ],
+      "correcta": 0,
+      "explicacion": "Alguien se entera. Los aciertos son los mismos y las 2 siguen mal, así que la tercera opción se adelanta: no aprobar no es corregir. La segunda mira solo una columna. Si el cambio vale lo que cuesta depende de qué pasa cuando un error queda callado, y eso no lo dice la tabla."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Quien hace entiende «el próximo viernes» como el 6. La persona quería decir el 13. Quien revisa puede ver la agenda, y también entiende el 6. ¿Qué va a pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "No aprueba, porque la agenda muestra que el 13 está vacío",
+        "Aprueba: en la agenda está el 6, que es lo que espera ver",
+        "No aprueba, porque ve la agenda y no la frase del otro"
+      ],
+      "correcta": 1,
+      "explicacion": "Aprueba. Mira el lugar correcto y compara con la misma lectura equivocada. El error más probable es el tercero: ver la agenda permite notar lo que se anotó distinto de lo que se entendió, no lo que los dos entendieron mal. Ayudaría un dato que no haya que interpretar, por ejemplo que la persona elija la fecha en un calendario."
+    }
+  ]
+}
