@@ -1,5 +1,5 @@
 ---
-original: 327a62ad0587
+original: 0564c0753e1b
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Ethics, society and work**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 14. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -41,7 +41,7 @@ Each criterion ends up at one of three levels:
    - a table with two groups and four numbers per group: correctly flagged, wrongly flagged, not flagged that should have been, and not flagged that were fine;
    - who owns the system and who signed the permission;
    - which data the agent uses, with one piece that is not needed;
-   - who reviews, what they see, how many cases and how many minutes;
+   - who reviews, what they see, how many cases reach them, how many minutes it takes to look at one properly and how much time they have;
    - what notice the affected person receives;
    - a fact that shows what someone knew before a harm;
    - sentences from two or three people in the case, one of them with a correct calculation and a conclusion that does not follow from it.

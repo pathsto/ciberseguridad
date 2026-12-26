@@ -37,7 +37,7 @@ Cada criterio queda en uno de tres niveles:
    - una tabla con dos grupos y cuatro números por grupo: marcados bien, marcados por error, no marcados que correspondía marcar y no marcados que estaban bien;
    - de quién es el sistema y quién firmó el permiso;
    - qué datos usa el agente, con uno que sobra;
-   - quién revisa, qué ve, cuántos casos y cuántos minutos;
+   - quién revisa, qué ve, cuántos casos le llegan, cuántos minutos lleva mirar bien uno y cuánto tiempo tiene;
    - qué aviso recibe la persona afectada;
    - un hecho que muestre qué sabía alguien antes de un daño;
    - frases de dos o tres personas del caso, una de ellas con una cuenta correcta y una conclusión que no sale de ahí.
