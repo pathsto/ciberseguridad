@@ -32,96 +32,112 @@
     {
       "numero": 1,
       "titulo": "Qué se protege: confidencialidad, integridad, disponibilidad y activos",
+      "nivel": "esencial",
       "practica": "Inventariar activos con un perfil ficticio o nombres genéricos y auditar los archivos de un taller ficticio en el laboratorio",
       "carpeta": "01-que-se-protege"
     },
     {
       "numero": 2,
       "titulo": "Pensamiento adversarial: quién ataca y por qué",
+      "nivel": "esencial",
       "practica": "Auditar copias de una imprenta ficticia y contrastar dos hipótesis de autoría. General Skills de picoCTF queda como referencia opcional.",
       "carpeta": "02-pensamiento-adversarial"
     },
     {
       "numero": 3,
       "titulo": "Riesgo: probabilidad, impacto y qué hacer con cada riesgo",
+      "nivel": "esencial",
       "practica": "Matriz de riesgo de un comercio de barrio",
       "carpeta": "03-riesgo"
     },
     {
       "numero": 4,
       "titulo": "Ley y ética desde el día uno: artículo 153 bis y autorización escrita",
+      "nivel": "esencial",
       "practica": "Redactar una autorización de prueba ficticia y aceptar el código de conducta",
       "carpeta": "04-ley-etica"
     },
     {
       "numero": 5,
       "titulo": "Contraseñas, autenticación y robo de credenciales",
+      "nivel": "esencial",
       "practica": "Auditar cómo se protegen y recuperan cuentas ficticias con documentos locales y justificar qué queda por comprobar",
       "carpeta": "05-autenticacion"
     },
     {
       "numero": 6,
       "titulo": "Redes en una clase: qué viaja y para qué sirve TLS",
+      "nivel": "esencial",
       "practica": "Examinar tráfico sintético propio con Wireshark o su tabla equivalente y justificar qué puede ver cada observador",
       "carpeta": "06-redes-tls"
     },
     {
       "numero": 7,
       "titulo": "Ataques web comunes, a nivel intuitivo",
+      "nivel": "esencial",
       "practica": "Decidir permisos y comparar cómo se consultan y muestran datos en una tienda ficticia, sin conexión o en papel. OWASP Juice Shop queda como referencia opcional.",
       "carpeta": "07-ataques-web"
     },
     {
       "numero": 8,
       "titulo": "Ingeniería social y phishing",
+      "nivel": "esencial",
       "practica": "Analizar correos de phishing públicos y escribir cómo se detectan",
       "carpeta": "08-phishing"
     },
     {
       "numero": 9,
       "titulo": "Malware y ransomware: cómo entran y qué hacen",
+      "nivel": "esencial",
       "practica": "Línea de tiempo de un incidente público a partir de su informe",
       "carpeta": "09-malware"
     },
     {
       "numero": 10,
       "titulo": "Modelado de amenazas I: diagrama de flujo de datos y límites de confianza",
+      "nivel": "esencial",
       "practica": "Diagrama de la app de pedidos de un comercio, hecho a mano",
       "carpeta": "10-diagrama-de-flujo"
     },
     {
       "numero": 11,
       "titulo": "Modelado de amenazas II: STRIDE",
+      "nivel": "esencial",
       "practica": "Aplicar STRIDE al diagrama de la clase 10",
       "carpeta": "11-stride"
     },
     {
       "numero": 12,
       "titulo": "Árboles de ataque y cómo priorizar",
+      "nivel": "esencial",
       "practica": "Árbol para \"robar los pedidos del día\"",
       "carpeta": "12-arboles-de-ataque"
     },
     {
       "numero": 13,
       "titulo": "Agentes como nueva superficie: indirect prompt injection y la lethal trifecta",
+      "nivel": "esencial",
       "practica": "Primer laboratorio de Web LLM attacks de PortSwigger",
       "carpeta": "13-agentes"
     },
     {
       "numero": 14,
       "titulo": "Defensa en capas: prevenir, detectar, responder y privilegio mínimo",
+      "nivel": "esencial",
       "practica": "Comparar el modelo propio con uno hecho por un agente, que trae dos amenazas falsas plantadas",
       "carpeta": "14-defensa-en-capas"
     },
     {
       "numero": 15,
       "titulo": "El mapa del oficio: roles de NICE y ECSF y el recorrido del camino",
+      "nivel": "profundizar",
       "practica": "Revisión de un proyecto ajeno preparado y del propio",
       "carpeta": "15-mapa-del-oficio"
     },
     {
       "numero": 16,
       "titulo": "Cierre",
+      "nivel": "profundizar",
       "practica": "Entrega del proyecto y evaluación oral",
       "carpeta": "16-cierre"
     }

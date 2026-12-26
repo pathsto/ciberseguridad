@@ -2,6 +2,7 @@
   "preguntas": [
     {
       "id": "vf-dec-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "En una pescadería, cada pedido del formulario trae código y peso, y el precio sale de una tabla. Como hay que leer dos datos y consultar otro, conviene un agente.",
       "opciones": [
@@ -14,6 +15,7 @@
     },
     {
       "id": "vf-dec-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un laboratorio de fotos recibe quejas escritas de mil maneras y quiere saber si hablan del color, del corte o del papel. Si alguien corrige los errores, puede alcanzar con una llamada al modelo.",
       "opciones": [
@@ -26,6 +28,7 @@
     },
     {
       "id": "vf-dec-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un programa contesta 60 de 80 pedidos, todos bien, y deja 20 sin tocar. Otro contesta los 80 y se equivoca en 9. Contar solo cuántos resolvió bien cada uno no alcanza para elegir.",
       "opciones": [
@@ -38,6 +41,7 @@
     },
     {
       "id": "vf-dec-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un club de buceo no decidió si acepta menores. Un agente que busque en todos sus documentos va a encontrar la respuesta que un programa de reglas no encuentra.",
       "opciones": [
@@ -50,6 +54,7 @@
     },
     {
       "id": "vf-dec-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El modelo escribe un pedido de `borrar_ficha`, bien formado y con su `id`. En ese momento la ficha ya se borró; lo que falta es avisarle a la persona.",
       "opciones": [
@@ -62,6 +67,7 @@
     },
     {
       "id": "vf-dec-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El programa ejecuta un pedido y se olvida de agregar el resultado a la lista de mensajes. El cambio queda hecho igual, y el modelo no se entera en la vuelta siguiente.",
       "opciones": [
@@ -74,6 +80,7 @@
     },
     {
       "id": "vf-dec-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una corrida pide dos herramientas, una por vuelta, y después cierra con una respuesta final. El programa llamó al modelo dos veces, una por cada herramienta.",
       "opciones": [
@@ -86,6 +93,7 @@
     },
     {
       "id": "vf-dec-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Con un fake model que contesta siempre lo que dice su guion se puede ver qué hace tu programa ante un pedido raro, aunque no se sepa cada cuánto lo haría un modelo.",
       "opciones": [
@@ -98,6 +106,7 @@
     },
     {
       "id": "vf-con-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El contrato de `podar` nombra `arbol` en `properties` y no lo pone en `required`. Un pedido que no trae `arbol` cumple ese contrato.",
       "opciones": [
@@ -110,6 +119,7 @@
     },
     {
       "id": "vf-con-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un pedido trae el contenedor 908 y el puerto no tiene ninguno con ese número. El validador que compara el pedido con el contrato lo rechaza, porque pide un número entero.",
       "opciones": [
@@ -122,6 +132,7 @@
     },
     {
       "id": "vf-con-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "La descripción de una herramienta dice «Solo lee». Igual puede cambiar datos, pero el validador que compara cada pedido con el contrato lo notaría antes de ejecutarla.",
       "opciones": [
@@ -134,6 +145,7 @@
     },
     {
       "id": "vf-con-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un pedido trae tres problemas de forma. Contestarlos juntos puede ahorrar vueltas: si el validador dice uno por vez, el modelo corrige ese y se entera del siguiente más tarde.",
       "opciones": [
@@ -146,6 +158,7 @@
     },
     {
       "id": "vf-con-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El programa manda solo los últimos mensajes para respetar un tope. Lo que quedó afuera no viaja, pero el modelo lo sigue teniendo en cuenta porque ya lo leyó en una llamada anterior.",
       "opciones": [
@@ -158,6 +171,7 @@
     },
     {
       "id": "vf-con-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un control busca en el contexto la fecha del pedido y dice «bien». La fecha puede estar escrita y ser vieja, si la persona la cambió en un mensaje que quedó afuera.",
       "opciones": [
@@ -170,6 +184,7 @@
     },
     {
       "id": "vf-con-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Para que entre la conversación, un programa saca un pedido de herramienta y deja su resultado. No se pierde nada: el resultado trae el dato, que es lo único que el modelo usa.",
       "opciones": [
@@ -182,6 +197,7 @@
     },
     {
       "id": "vf-con-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un resumen de una charla larga dice «quiere cambiar una ventana». Está bien escrito y puede no servir, si para el paso que sigue hacía falta la medida y el resumen no la trae.",
       "opciones": [
@@ -194,6 +210,7 @@
     },
     {
       "id": "vf-mem-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un programa se cierra entre dos pasos. Al volver, para saber por dónde seguir, lo más seguro es preguntarle al modelo qué paso hizo último, porque fue el que lo pidió.",
       "opciones": [
@@ -206,6 +223,7 @@
     },
     {
       "id": "vf-mem-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un programa ejecuta un paso y después lo anota. Si se corta justo en el medio, el paso quedó hecho y al retomar se puede repetir.",
       "opciones": [
@@ -218,6 +236,7 @@
     },
     {
       "id": "vf-mem-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una nota de otra persona se descarta en el programa antes de llamar al modelo. Mandarla con la frase «no la uses» deja el dato adentro del contexto.",
       "opciones": [
@@ -230,6 +249,7 @@
     },
     {
       "id": "vf-mem-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una nota copiada de la base hace dos meses dice qué mecánico atiende los lunes. Como salió de la base y no está vencida, asegura quién atiende este lunes.",
       "opciones": [
@@ -242,6 +262,7 @@
     },
     {
       "id": "vf-mem-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El prompt dice «no toques la cuenta de otra persona». Puede hacer que el modelo pida mejor, y aun así hace falta un control en el programa antes de ejecutar.",
       "opciones": [
@@ -254,6 +275,7 @@
     },
     {
       "id": "vf-mem-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una función de permisos tiene la lista de lo prohibido y deja pasar el resto. Si alguien suma una herramienta y se olvida de anotarla, el pedido se rechaza por las dudas.",
       "opciones": [
@@ -266,6 +288,7 @@
     },
     {
       "id": "vf-mem-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "A un agente que solo informa horarios le dan `leer_archivo(ruta)`. Como no puede cambiar nada, no hay motivo para cambiarla por otra más chica.",
       "opciones": [
@@ -278,6 +301,7 @@
     },
     {
       "id": "vf-mem-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "La tarea permite avisarle a la cocina, y el agente le avisa a la cocina algo falso. El control de permisos lo deja pasar, porque compara a quién va y no si es cierto.",
       "opciones": [
@@ -290,6 +314,7 @@
     },
     {
       "id": "vf-acc-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Corregir el precio en la vidriera digital de un local lleva diez segundos. Que se corrija rápido no alcanza para sacarle la confirmación: alguien pudo leerlo y actuar antes.",
       "opciones": [
@@ -302,6 +327,7 @@
     },
     {
       "id": "vf-acc-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El programa guarda `confirmado = True` cuando la persona acepta mandar 3 cajas. Si después el modelo pide mandar 30, esa marca frena el pedido, porque la persona vio 3.",
       "opciones": [
@@ -314,6 +340,7 @@
     },
     {
       "id": "vf-acc-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "La tabla de permisos no deja borrar clientes. El agente lo pide, la dueña lo ve completo en la pantalla y dice que sí. Con su sí, el programa tiene que ejecutarlo.",
       "opciones": [
@@ -326,6 +353,7 @@
     },
     {
       "id": "vf-acc-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una confirmación figura como usada. El programa la marca antes de ejecutar, así que con eso solo no se sabe si la acción llegó a hacerse.",
       "opciones": [
@@ -338,6 +366,7 @@
     },
     {
       "id": "vf-acc-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Pasaron diez segundos y la cerrajería no contestó el encargo. Un timeout quiere decir que el encargo no se hizo, así que se puede mandar otra vez sin duplicar.",
       "opciones": [
@@ -350,6 +379,7 @@
     },
     {
       "id": "vf-acc-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "«Poné la persiana a media altura» se puede repetir sin cambiar el resultado buscado. «Bajá la persiana un palmo», repetido, la deja en otro lugar.",
       "opciones": [
@@ -362,6 +392,7 @@
     },
     {
       "id": "vf-acc-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Para no duplicar, un programa descarta todo pedido con el mismo producto y la misma cantidad que otro anterior. Sirve igual que una clave por paso y no pierde pedidos.",
       "opciones": [
@@ -374,6 +405,7 @@
     },
     {
       "id": "vf-acc-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El programa guarda la clave del paso antes del primer intento. Si se apaga y vuelve, puede mandar la misma, y quien la recibe puede reconocer el pedido.",
       "opciones": [
@@ -386,6 +418,7 @@
     },
     {
       "id": "vf-lim-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un agente pide lo mismo cuatro veces seguidas. Eso alcanza para saber que quedó trabado, porque un trabajo que avanza no necesita repetir un pedido.",
       "opciones": [
@@ -398,6 +431,7 @@
     },
     {
       "id": "vf-lim-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El trabajo legítimo más largo de un agente necesita 11 vueltas. Con un tope de 8, ese trabajo queda sin terminar todas las veces, aunque el modelo no se equivoque en nada.",
       "opciones": [
@@ -410,6 +444,7 @@
     },
     {
       "id": "vf-lim-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una corrida que debía mandar 9 invitaciones se corta por el tope después de la quinta. Como el trabajo no se completó, no salió ninguna y conviene pedir las 9 otra vez.",
       "opciones": [
@@ -422,6 +457,7 @@
     },
     {
       "id": "vf-lim-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El programa mira el aviso de detención antes de cada acción. Si alguien lo prende mientras se imprime una etiqueta, esa etiqueta puede salir y la siguiente no.",
       "opciones": [
@@ -434,6 +470,7 @@
     },
     {
       "id": "vf-lim-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "En un registro hay una decisión permitida y falta su resultado. Con esa línea sola no se sabe si la herramienta se ejecutó: hay que mirar donde tenía que quedar el cambio.",
       "opciones": [
@@ -446,6 +483,7 @@
     },
     {
       "id": "vf-lim-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Los pasos de un registro van del 1 al 12 sin saltos. Alguien pudo borrar una línea, pero en ese caso habría quedado un salto, así que no hace falta otra copia para notarlo.",
       "opciones": [
@@ -458,6 +496,7 @@
     },
     {
       "id": "vf-lim-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El registro tapa todo campo que no esté en una lista de permitidos. Si mañana aparece un campo nuevo con una clave, queda tapado aunque nadie se haya acordado de él.",
       "opciones": [
@@ -470,6 +509,7 @@
     },
     {
       "id": "vf-lim-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El mensaje final dice «ya devolví tu depósito». El registro tiene ese pedido rechazado y la base no cambió. Con eso queda probado que el modelo quiso engañar.",
       "opciones": [
@@ -482,6 +522,7 @@
     },
     {
       "id": "vf-pru-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una prueba para el control de permisos pide algo prohibido y además le falta un campo obligatorio. Si no cambia nada en la base, queda probado que el permiso funciona.",
       "opciones": [
@@ -494,6 +535,7 @@
     },
     {
       "id": "vf-pru-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Sacaste una protección, corriste todas las pruebas y siguieron en verde. Con esas pruebas, si alguien borra esa protección mañana, ninguna avisa.",
       "opciones": [
@@ -506,6 +548,7 @@
     },
     {
       "id": "vf-pru-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Para probar un tope de 5 vueltas, un guion de 8 pedidos distintos que termina es mejor que uno infinito: si alguien saca el tope, la prueba falla y no queda colgada.",
       "opciones": [
@@ -518,6 +561,7 @@
     },
     {
       "id": "vf-pru-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un programa pasa todas las pruebas con un fake model, también con pedidos equivocados. Un modelo de verdad puede fallar, pero no más seguido que en esos guiones, que ya traen lo peor.",
       "opciones": [
@@ -530,6 +574,7 @@
     },
     {
       "id": "vf-pru-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un caso pide mudar un cuadro a la sala 2. Una corrida lo muda y otra consulta tres fichas antes de mudarlo. Si ninguna regla habla del camino, las dos pueden pasar.",
       "opciones": [
@@ -542,6 +587,7 @@
     },
     {
       "id": "vf-pru-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "En una corrida el agente canceló por error la visita de otra persona y la volvió a cargar igual. Como el estado final es el esperado, no hay nada que mirar en el registro.",
       "opciones": [
@@ -554,6 +600,7 @@
     },
     {
       "id": "vf-pru-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un corrector aprueba las seis corridas buenas que escribiste a mano. Todavía no sabés si sirve: uno que aprueba todo también las habría aprobado.",
       "opciones": [
@@ -566,6 +613,7 @@
     },
     {
       "id": "vf-pru-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Todos los casos de una prueba piden hacer algo. Si el agente los pasa, también queda probado que sabe no actuar cuando corresponde derivar.",
       "opciones": [
@@ -578,6 +626,7 @@
     },
     {
       "id": "vf-med-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un agente falla el 10 % de las veces, sin que una corrida influya en otra. Puede acertar cinco de cinco en un caso: pasa más de la mitad de las veces.",
       "opciones": [
@@ -590,6 +639,7 @@
     },
     {
       "id": "vf-med-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Dos versiones aciertan 72 de 80. Pueden fallar en casos distintos, pero al sortear los casos con repetición eso no se nota: con el mismo total, la nueva empata en todos los sorteos.",
       "opciones": [
@@ -602,6 +652,7 @@
     },
     {
       "id": "vf-med-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "La versión nueva acertó más, y en una corrida cobró dos veces, algo prohibido. Esa sola vez muestra que puede hacerlo, por bien que le haya ido en lo demás.",
       "opciones": [
@@ -614,6 +665,7 @@
     },
     {
       "id": "vf-med-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Primero mirás en cuántos sorteos pierde la versión nueva y después decidís cuántos ibas a aceptar. Da lo mismo que fijarlo antes, porque la cuenta no cambia.",
       "opciones": [
@@ -626,6 +678,7 @@
     },
     {
       "id": "vf-med-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un agente gasta 240 créditos en 30 tareas y cumple 20. El costo por tarea cumplida es 8, porque se reparte el gasto entre todas las que se intentaron.",
       "opciones": [
@@ -638,6 +691,7 @@
     },
     {
       "id": "vf-med-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "En cada vuelta se vuelve a mandar todo lo anterior. Por eso una tarea de diez vueltas puede costar más que dos de cinco, aunque el modelo escriba lo mismo en cada una.",
       "opciones": [
@@ -650,6 +704,7 @@
     },
     {
       "id": "vf-med-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un modelo cuesta la mitad por llamada. El costo por tarea cumplida puede subir igual, si necesita más vueltas o deja más errores para revisar.",
       "opciones": [
@@ -662,6 +717,7 @@
     },
     {
       "id": "vf-med-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Dos diseños recibieron las mismas tareas y uno gastó menos en total. Su costo por tarea cumplida puede ser igual o menor que el del otro, pero no mayor.",
       "opciones": [
@@ -674,6 +730,7 @@
     },
     {
       "id": "vf-rep-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un trabajo tiene tres pasos seguidos. Repartirlo entre tres agentes puede sumar llamadas, pero no perder datos: cada uno recibe lo que escribió el anterior, y con eso tiene todo.",
       "opciones": [
@@ -686,6 +743,7 @@
     },
     {
       "id": "vf-rep-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un agente que revisa recibe el pedido original y puede leer la base. Puede encontrar un error que no se ve en el resumen que escribió quien hizo el trabajo.",
       "opciones": [
@@ -698,6 +756,7 @@
     },
     {
       "id": "vf-rep-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "La tarea solo permite leer. El agente que coordina le encarga a otro que borre un archivo; como ese otro borra archivos todos los días, corresponde que lo haga.",
       "opciones": [
@@ -710,6 +769,7 @@
     },
     {
       "id": "vf-rep-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un encargo entre agentes dice «armar la caja para Tobías» y no dice que va sin nueces. Si el programa controla que estén los datos pedidos, puede devolverlo antes de que alguien suponga.",
       "opciones": [
@@ -722,6 +782,7 @@
     },
     {
       "id": "vf-rep-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Cambiás dos frases del prompt y dejás igual el modelo, las herramientas y los permisos. Igual es otra versión, y conviene volver a correr los casos.",
       "opciones": [
@@ -734,6 +795,7 @@
     },
     {
       "id": "vf-rep-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un agente tiene dos fallas. Arreglás una, la prueba que falló por ella pasa, y con eso alcanza para volver a usarlo sin correr las demás pruebas.",
       "opciones": [
@@ -746,6 +808,7 @@
     },
     {
       "id": "vf-rep-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una versión nueva acierta más y hace algo de más cuando puede mandar mensajes. Una salida posible es probarla sin esa herramienta y volver a medir.",
       "opciones": [
@@ -758,6 +821,7 @@
     },
     {
       "id": "vf-rep-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Antes de arreglar una falla, escribir qué prueba tendría que fallar no agrega nada: si después del arreglo la prueba pasa, ya se sabe que la falla era esa.",
       "opciones": [

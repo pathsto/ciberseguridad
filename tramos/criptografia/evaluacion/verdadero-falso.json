@@ -2,6 +2,7 @@
   "preguntas": [
     {
       "id": "vf-ele-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una óptica pone el SHA-256 de cada receta al lado del archivo, en la misma carpeta. Si alguien que escribe ahí cambia una receta, el control lo va a mostrar.",
       "opciones": [
@@ -14,6 +15,7 @@
     },
     {
       "id": "vf-ele-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un lavadero quiere que cualquiera compruebe su lista de precios y que nadie más la pueda fabricar. Un MAC no alcanza, porque quien puede comprobarlo también puede calcularlo.",
       "opciones": [
@@ -26,6 +28,7 @@
     },
     {
       "id": "vf-ele-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una titiritera manda su guion en Base64 para que no lo lean en el camino. Quien lo intercepte necesita la clave de Base64 para volver al texto.",
       "opciones": [
@@ -38,6 +41,7 @@
     },
     {
       "id": "vf-ele-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Unas termas publican qué biblioteca y qué algoritmo usan para cifrar sus copias. Con la clave bien guardada, que eso se sepa no es una falla del diseño.",
       "opciones": [
@@ -50,6 +54,7 @@
     },
     {
       "id": "vf-ele-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un programa arma un token con el SHA-256 del número de cliente, que va del 1 al 5.000. Mide 64 dígitos, y quien conoce el programa prueba como mucho 5.000 valores.",
       "opciones": [
@@ -62,6 +67,7 @@
     },
     {
       "id": "vf-ele-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "`secrets.token_hex(8)` da 16 dígitos hexadecimales elegidos al azar. Cada dígito son 8 bits, así que ese token tiene 128 bits.",
       "opciones": [
@@ -74,6 +80,7 @@
     },
     {
       "id": "vf-ele-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Probaste como semilla cada segundo de ayer y ninguno dio el token. Si tu búsqueda anda bien, eso descarta esas semillas, y no prueba que el token no se pueda adivinar.",
       "opciones": [
@@ -86,6 +93,7 @@
     },
     {
       "id": "vf-ele-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un enlace para recuperar una cuenta trae 128 bits al azar. Como nadie puede adivinarlo, no hace falta que venza: quien encuentre el correo viejo no gana nada.",
       "opciones": [
@@ -98,6 +106,7 @@
     },
     {
       "id": "vf-huy-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Bajaste un programa y su lista de huellas de la misma página, y el control dice `OK`. Eso muestra que el archivo es el que publicó su autora.",
       "opciones": [
@@ -110,6 +119,7 @@
     },
     {
       "id": "vf-huy-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Dos copias de una partitura tienen distinto SHA-256. Eso prueba que no son el mismo archivo, y no dice cuál de las dos es la correcta.",
       "opciones": [
@@ -122,6 +132,7 @@
     },
     {
       "id": "vf-huy-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una huella se recorta a 20 bits: hay 1.048.576 posibles. Encontrar dos textos cualesquiera que coincidan pide, en promedio, unos 1.280 intentos.",
       "opciones": [
@@ -134,6 +145,7 @@
     },
     {
       "id": "vf-huy-04",
+      "nivel": "profundizar",
       "tipo": "opcion",
       "enunciado": "Se sabe fabricar dos archivos distintos con la misma huella MD5. Entonces, a partir de la huella MD5 de un archivo ajeno, también es rápido encontrar otro que la dé.",
       "opciones": [
@@ -146,6 +158,7 @@
     },
     {
       "id": "vf-huy-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Tres puestos de helados comparten una clave de HMAC. Llega un aviso que dice «puesto 2» y el MAC pasa. Eso prueba que lo mandó el puesto 2.",
       "opciones": [
@@ -158,6 +171,7 @@
     },
     {
       "id": "vf-huy-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un aviso con HMAC se aceptó a las 10:00. A las 10:05 llega otra vez, byte por byte igual, y el MAC pasa de nuevo.",
       "opciones": [
@@ -170,6 +184,7 @@
     },
     {
       "id": "vf-huy-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un programa recibe un JSON con su MAC, lo lee, lo escribe de nuevo con los campos ordenados y ahí comprueba. El MAC pasa, porque los datos son los mismos.",
       "opciones": [
@@ -182,6 +197,7 @@
     },
     {
       "id": "vf-huy-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "En un programa cambian `==` por `hmac.compare_digest` y todas las pruebas dan igual que antes. Es lo esperable: las dos contestan lo mismo y difieren en cómo tardan.",
       "opciones": [
@@ -194,6 +210,7 @@
     },
     {
       "id": "vf-cif-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Al abrir un archivo con AES-GCM aparece `InvalidTag`. Alcanza para rechazarlo, y no dice si cambió el texto, el nonce, la clave o el dato asociado.",
       "opciones": [
@@ -206,6 +223,7 @@
     },
     {
       "id": "vf-cif-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una heladería cifra cada receta con AES-GCM y pone el nombre del sabor como dato asociado. Así el nombre también queda cifrado y no se lee en la carpeta.",
       "opciones": [
@@ -218,6 +236,7 @@
     },
     {
       "id": "vf-cif-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un archivo cifrado solo con AES-CTR se descifra sin errores y muestra un texto prolijo. Eso prueba que nadie lo cambió desde que se cifró.",
       "opciones": [
@@ -230,6 +249,7 @@
     },
     {
       "id": "vf-cif-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un taller de tapices abre un registro de AES-GCM usando como dato asociado la etiqueta que vino con él. Si abre, la etiqueta es la que puso quien cifró, aunque no sea la que se buscaba.",
       "opciones": [
@@ -242,6 +262,7 @@
     },
     {
       "id": "vf-cif-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El nonce de AES-GCM viaja a la vista, junto al texto cifrado. Quien lo ve puede armar la secuencia y leer el texto, así que conviene mandarlo por otro lado.",
       "opciones": [
@@ -254,6 +275,7 @@
     },
     {
       "id": "vf-cif-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Dos equipos cifran con la misma clave de AES-GCM. Cada uno lleva bien su propio contador, que empieza en 1 y va solo en el nonce. Repiten desde el primer mensaje.",
       "opciones": [
@@ -266,6 +288,7 @@
     },
     {
       "id": "vf-cif-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un programa guarda el próximo número antes de cifrar, y se corta la luz justo después. Queda un número sin usar, y eso no repite ningún nonce.",
       "opciones": [
@@ -278,6 +301,7 @@
     },
     {
       "id": "vf-cif-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Se restauró un respaldo de la semana pasada y el contador de nonces volvió atrás. Si el programa guarda el número antes de cifrar, puede seguir con la misma clave.",
       "opciones": [
@@ -290,6 +314,7 @@
     },
     {
       "id": "vf-con-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una zapatería guarda las contraseñas con SHA-256 y un salt al azar por cuenta. El salt hace más lento cada cálculo, y eso frena a quien copió la tabla.",
       "opciones": [
@@ -302,6 +327,7 @@
     },
     {
       "id": "vf-con-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Quien copió la tabla de contraseñas de una bolera prueba en su propia computadora. El límite de intentos de la página de ingreso no frena esas pruebas.",
       "opciones": [
@@ -314,6 +340,7 @@
     },
     {
       "id": "vf-con-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "En una tabla de contraseñas bien hecha, el salt queda guardado al lado de cada resultado, sin cifrar. Que alguien lo lea no arruina lo que el salt aporta.",
       "opciones": [
@@ -326,6 +353,7 @@
     },
     {
       "id": "vf-con-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un karaoke sube el costo de Argon2id y desde hoy calcula cada ingreso con el nuevo. Quien se registró antes entra igual, porque su contraseña y su salt no cambiaron.",
       "opciones": [
@@ -338,6 +366,7 @@
     },
     {
       "id": "vf-con-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "De un secreto fuerte salen dos claves con HKDF, una por cada `info`. Quien copia una de las dos claves y conoce los dos `info` calcula la otra.",
       "opciones": [
@@ -350,6 +379,7 @@
     },
     {
       "id": "vf-con-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una hemeroteca publica el programa que deriva sus claves con HKDF, con el salt y los `info` a la vista. Si el secreto son 32 bytes al azar y no está ahí, sus claves no quedan expuestas.",
       "opciones": [
@@ -362,6 +392,7 @@
     },
     {
       "id": "vf-con-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un PIN de seis cifras pasa por HKDF y sale una clave de 32 bytes. Quien quiera dar con ella tiene que recorrer 2²⁵⁶ valores, porque ese es su largo.",
       "opciones": [
@@ -374,6 +405,7 @@
     },
     {
       "id": "vf-con-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Dos programas le pasan a HKDF el mismo secreto, el mismo salt y el mismo `info`, y piden el mismo largo. Les sale la misma clave, y ningún error lo avisa.",
       "opciones": [
@@ -386,6 +418,7 @@
     },
     {
       "id": "vf-acu-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "En el camino cambia un byte de un encapsulado de ML-KEM. `decapsulate` no da error: entrega otro secreto, y se nota cuando el primer mensaje no abre.",
       "opciones": [
@@ -398,6 +431,7 @@
     },
     {
       "id": "vf-acu-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Dos afinadores de pianos acuerdan una clave con Diffie-Hellman, y sus mensajes abren bien. Eso muestra que no hay nadie en el medio leyéndolos.",
       "opciones": [
@@ -410,6 +444,7 @@
     },
     {
       "id": "vf-acu-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una escuela de parapente manda su clave pública por radio y después, por la misma radio, la huella de esa clave. Si coinciden, la clave es de la escuela.",
       "opciones": [
@@ -422,6 +457,7 @@
     },
     {
       "id": "vf-acu-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Quien escucha un intercambio de Diffie-Hellman ve las dos claves públicas. Con números del tamaño adecuado y las computadoras de hoy, no le alcanza para calcular el secreto.",
       "opciones": [
@@ -434,6 +470,7 @@
     },
     {
       "id": "vf-acu-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un archivo cifrado para una productora de podcasts abre sin error con la clave privada de la productora. Eso prueba que lo mandó alguien de su equipo.",
       "opciones": [
@@ -446,6 +483,7 @@
     },
     {
       "id": "vf-acu-06",
+      "nivel": "profundizar",
       "tipo": "opcion",
       "enunciado": "Un grabador cifra cada audio con la clave pública de la oficina y borra el original. Si lo roban, con lo que tiene guardado no se abren los audios ya cifrados.",
       "opciones": [
@@ -458,6 +496,7 @@
     },
     {
       "id": "vf-acu-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una sidrería perdió la única copia de su clave privada. Con la clave pública, que sigue en todos los equipos, puede volver a abrir las copias que ya tenía cifradas.",
       "opciones": [
@@ -470,6 +509,7 @@
     },
     {
       "id": "vf-acu-08",
+      "nivel": "profundizar",
       "tipo": "opcion",
       "enunciado": "Alguien pone una copia de HPKE del mes pasado en el lugar de la de hoy. Se hizo con la misma clave y el mismo `info`, así que abre sin ningún aviso.",
       "opciones": [
@@ -482,6 +522,7 @@
     },
     {
       "id": "vf-fir-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un pedido firmado trae la clave pública para comprobarlo, y la firma pasa con ella. Eso muestra que quien lo armó tiene la privada de esa pareja, y no dice quién es.",
       "opciones": [
@@ -494,6 +535,7 @@
     },
     {
       "id": "vf-fir-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un taller de barriletes cumple el lunes un pedido firmado. El martes le llega el mismo, sin ningún cambio, y la firma ya no pasa porque se usó una vez.",
       "opciones": [
@@ -506,6 +548,7 @@
     },
     {
       "id": "vf-fir-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Para comprobar las firmas de una peluquería, su proveedor necesita tener la clave privada de la peluquería. Por eso conviene que la guarde cifrada.",
       "opciones": [
@@ -518,6 +561,7 @@
     },
     {
       "id": "vf-fir-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Alguien firma dos veces el mismo texto con ML-DSA, usado como viene. Salen dos firmas distintas y pasan las dos, así que comparar firmas no alcanza para notar un repetido.",
       "opciones": [
@@ -530,6 +574,7 @@
     },
     {
       "id": "vf-fir-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El certificado de una calesita está revocado y todavía no venció. `openssl verify`, sin ninguna opción sobre listas, lo rechaza porque la autoridad ya lo anuló.",
       "opciones": [
@@ -542,6 +587,7 @@
     },
     {
       "id": "vf-fir-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un certificado dice `CA:FALSE`, y con su clave se firmó otro. Todas las firmas están bien y la cadena llega a la raíz. Igual hay que rechazarla.",
       "opciones": [
@@ -554,6 +600,7 @@
     },
     {
       "id": "vf-fir-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una lista de revocación nombra cada clave privada que se expuso. Por eso la autoridad tiene que mandarla cifrada y solo a quienes verifican.",
       "opciones": [
@@ -566,6 +613,7 @@
     },
     {
       "id": "vf-fir-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Con `-crl_check`, falta el archivo de la lista y OpenSSL rechaza un certificado. Ese rechazo no prueba que el certificado esté revocado.",
       "opciones": [
@@ -578,6 +626,7 @@
     },
     {
       "id": "vf-cla-01",
+      "nivel": "profundizar",
       "tipo": "opcion",
       "enunciado": "Un mural se guarda en archivos con sus claves de datos envueltas por una maestra. Al pasar a otra maestra cambian las claves de datos, y hay que cifrar los archivos de nuevo.",
       "opciones": [
@@ -590,6 +639,7 @@
     },
     {
       "id": "vf-cla-02",
+      "nivel": "profundizar",
       "tipo": "opcion",
       "enunciado": "Alguien copió una maestra y la carpeta con las claves envueltas. Envolver esas mismas claves con otra maestra no alcanza: ya pudo sacarlas.",
       "opciones": [
@@ -602,6 +652,7 @@
     },
     {
       "id": "vf-cla-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un agente le pide a una ventanilla que abra un archivo, y no recibe la clave. Así, lo que el agente lee queda protegido y no puede salir a otro lado.",
       "opciones": [
@@ -614,6 +665,7 @@
     },
     {
       "id": "vf-cla-04",
+      "nivel": "profundizar",
       "tipo": "opcion",
       "enunciado": "Se cambió la maestra, se rehicieron las fichas y se borró la anterior. Un respaldo de antes del cambio puede quedar sin nadie que lo abra.",
       "opciones": [
@@ -626,6 +678,7 @@
     },
     {
       "id": "vf-cla-05",
+      "nivel": "profundizar",
       "tipo": "opcion",
       "enunciado": "Una grabación tiene que ser secreta hasta 2042. Va cifrada con AES-256, y su clave viaja cifrada con RSA-2048. Lo que hay que reemplazar ya es RSA.",
       "opciones": [
@@ -638,6 +691,7 @@
     },
     {
       "id": "vf-cla-06",
+      "nivel": "profundizar",
       "tipo": "opcion",
       "enunciado": "Un receptor suma la versión nueva de firma y sigue aceptando la vieja. Como quienes mandan ya usan la nueva, una falla de la vieja no lo afecta.",
       "opciones": [
@@ -650,6 +704,7 @@
     },
     {
       "id": "vf-cla-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El calendario del NIST prohíbe RSA después de 2035. Desde 2036, los programas de cualquier país van a dejar de poder comprobar una firma RSA.",
       "opciones": [
@@ -662,6 +717,7 @@
     },
     {
       "id": "vf-cla-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Hay que pasar un archivo viejo a otra firma. Antes de firmar de nuevo cada ficha se comprueba la anterior, y la que no pasa no se convierte.",
       "opciones": [
@@ -674,6 +730,7 @@
     },
     {
       "id": "vf-cla-09",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una imprenta deriva con HKDF una clave por cliente, con el mismo secreto y el mismo salt, y pone en el info el nombre de cada uno. A todos les toca la misma clave.",
       "opciones": [
@@ -686,6 +743,7 @@
     },
     {
       "id": "vf-cla-10",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una ferretería deriva una clave por caja, siempre con el mismo secreto, salt y largo. El info pega el número de estante y el de caja, sin separador. El estante 1 con la caja 34 y el estante 13 con la caja 4 comparten la clave, porque el info les queda igual.",
       "opciones": [
@@ -698,6 +756,7 @@
     },
     {
       "id": "vf-cla-11",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un club cifra sus fichas con una clave derivada y después cambia el info de `v1` a `v2`. Desde ese momento, el archivo que ya estaba cifrado se abre con la clave de `v2`.",
       "opciones": [
@@ -710,6 +769,7 @@
     },
     {
       "id": "vf-cla-12",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "La lista de claves públicas que un programa acepta puede estar a la vista de cualquiera. Lo que hay que cuidar es quién puede cambiarla.",
       "opciones": [
@@ -722,6 +782,7 @@
     },
     {
       "id": "vf-pru-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un programa cifra un texto, lo abre y sale igual. Esa prueba muestra que quien no tiene la clave no puede leer lo que se guardó.",
       "opciones": [
@@ -734,6 +795,7 @@
     },
     {
       "id": "vf-pru-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Escribís una prueba para mostrar una falla y pasa antes de que corrijas nada. Eso prueba que no la muestra: revisá la prueba o la idea que tenías de la falla.",
       "opciones": [
@@ -746,6 +808,7 @@
     },
     {
       "id": "vf-pru-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una prueba le da al programa otra clave, otro nonce y otra fecha, todo junto, y el programa rechaza. Queda probado que comprueba las tres cosas.",
       "opciones": [
@@ -758,6 +821,7 @@
     },
     {
       "id": "vf-pru-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una prueba da por bueno cualquier error como si fuera un rechazo. Puede pasar porque la propia prueba está mal escrita, así que no alcanza para confiar en el control.",
       "opciones": [
@@ -770,6 +834,7 @@
     },
     {
       "id": "vf-pru-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un mensaje lleva «para» dentro de lo firmado, y quien lo recibe no lo compara con su propio nombre. Aunque la firma pase, puede aceptar uno dirigido a otro.",
       "opciones": [
@@ -782,6 +847,7 @@
     },
     {
       "id": "vf-pru-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un intercambio usa una firma, cifrado autenticado y un hash, los tres con buenos algoritmos. Con eso queda comprobado cada dato que cambia una decisión.",
       "opciones": [
@@ -794,6 +860,7 @@
     },
     {
       "id": "vf-pru-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un muro de escalada recibe órdenes firmadas, cada una con su número adentro. Para notar las repetidas no alcanza con lo que tiene: hay que sumar otra clave.",
       "opciones": [
@@ -806,6 +873,7 @@
     },
     {
       "id": "vf-pru-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Al lado de un archivo que ya está firmado entero alguien agrega su SHA-256. Contra quien quiera cambiarlo no suma nada: el cambio ya lo muestra la firma.",
       "opciones": [
