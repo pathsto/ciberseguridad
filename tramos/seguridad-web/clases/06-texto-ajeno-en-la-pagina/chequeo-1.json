@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un sitio de recetas, cualquiera deja comentarios y los demás los leen. Un comentario trae un pequeño programa, y la página lo muestra de un modo que hace que se ejecute. ¿Dónde se ejecuta?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la computadora de quien escribió el comentario",
+        "En el navegador de cada persona que abre la página",
+        "En el servidor que guarda los comentarios"
+      ],
+      "correcta": 1,
+      "explicacion": "En el navegador de cada persona que abre la página. El servidor guarda el comentario y lo manda como un texto más. El que lee la página y encuentra un programa es el navegador. Por eso importa quién la abre: el programa corre con la sesión de esa persona. Quien lo escribió también lo vería correr si abriera la página, como cualquiera. El error más común es pensar en el servidor, porque ahí quedó guardado."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Alguien publica `¿5 < 7?` en un foro. En la página se lee `¿5 &lt; 7?`. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El texto se escapó dos veces",
+        "Al texto le faltó el escape",
+        "El navegador no conoce el signo `<`"
+      ],
+      "correcta": 0,
+      "explicacion": "Se escapó dos veces. La primera, `<` pasó a `&lt;`. La segunda, el `&` de `&lt;` pasó a `&amp;`, y el navegador deshizo una sola. Suele pasar cuando se escapa al guardar y la plantilla escapa otra vez. Sin ningún escape, este texto se habría leído bien: `<` seguido de un espacio no abre una etiqueta. Se arregla guardando lo que la persona escribió y escapando solo al mostrar."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En Python, un programa arma `saludo = \"<em>Hola, \" + nombre + \"</em>\"`. Quien se registra elige su nombre. En una plantilla `.html` de Flask hay dos líneas: `{{ nombre }}` y `{{ saludo | safe }}`. ¿Cuál deja pasar etiquetas de quien se registra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguna: Flask escapa todos los valores de esa plantilla",
+        "Las dos: las dos muestran el mismo nombre",
+        "Solo la segunda: el nombre quedó dentro de un texto marcado como seguro"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo la segunda. `safe` marca el saludo entero, y el nombre viaja adentro sin escapar. El escape automático vale para todo lo que no tenga esa marca, así que `{{ nombre }}` está bien. Es la forma en que más se cuela esta falla: el `<em>` lo escribió el programa, y con él pasó lo ajeno. Se arregla poniendo la etiqueta en la plantilla: `<em>Hola, {{ nombre }}</em>`."
+    }
+  ]
+}
