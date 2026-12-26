@@ -1,0 +1,24 @@
+{% extends "marco.html" %}
+{% block titulo %}Arreglos pedidos{% endblock %}
+{% block contenido %}
+      {% if carga %}
+      <p><a href="{{ url_for('ver_formulario') }}">Pedir un arreglo</a></p>
+      {% endif %}
+      <table>
+        <thead>
+          <tr><th scope="col">Arreglo</th><th scope="col">Sector</th><th scope="col">Estado</th><th scope="col">Fecha</th></tr>
+        </thead>
+        <tbody>
+          {% for arreglo in arreglos %}
+          <tr>
+            <td><a href="{{ url_for('ver_arreglo', numero=arreglo.id) }}">{{ arreglo.titulo }}</a></td>
+            <td>{{ arreglo.sector }}</td>
+            <td>{{ arreglo.estado }}</td>
+            <td>{{ arreglo.creado_en }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4">Todavía no hay arreglos cargados.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+{% endblock %}

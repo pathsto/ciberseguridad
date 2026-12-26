@@ -1,0 +1,32 @@
+{
+  "original": "8674ee0a0949",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to the swimming pool’s test. In the second proposal `assertEqual(self.guardados(), [(\"Ada\", 10)])` disappeared, and in the third the expected code became any of `(200, 303, 500)`. What do they have in common?",
+      "opciones": [
+        "If the booking is no longer stored, or the page breaks, they no longer warn",
+        "Both changed because what had been requested changed",
+        "Both leave the test shorter and easier to maintain"
+      ],
+      "explicacion": "They no longer warn. Without the line, a booking that isn’t stored passes in silence. With the list of three, a 500, which is the server broken, counts as good: the check is still written and checks nothing. What was requested was confirming with the name and changing a colour; neither changes what’s stored or which code is answered. In the first proposal, what was requested had indeed changed."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A clinic has a list of routes and denies the ones that aren’t listed. `/turnos/<numero>/recordatorio` arrives, so that each patient can see the reminder for **their own appointments** (*turnos*). It’s added to the list with the action “see”, which patients have. The function looks up the appointment by its number and shows it. Who can see the reminder for appointment 40, which is Raúl’s?",
+      "opciones": [
+        "Only Raúl: the route is listed, with its action",
+        "Any patient who has signed in",
+        "Nobody, until Raúl is added to the list"
+      ],
+      "explicacion": "Any patient who has signed in. The list knows which route it is and which action it asks for; it doesn’t know whose appointment 40 is. The function has to ask that, and this one doesn’t. The most likely mistake is to take a route as protected because it’s listed. You see it by comparing with the neighbouring routes and by trying with another person."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A listing is requested to come out in alphabetical order. The proposal adds a package for sorting, with its version and its hash. The order comes out right. In that program, `sorted`, which comes with Python, gives the same result. What do you answer?",
+      "opciones": [
+        "It goes in: the hash ensures that the same thing is always installed",
+        "It goes in: adding a package doesn’t change what the page’s users see",
+        "It goes back: that package does nothing that can’t be done without it"
+      ],
+      "explicacion": "It goes back. What was requested can be done without adding anything, and a package is other people’s code that has to be installed, updated and followed. The hash says that the file is always the same, not that it’s needed. And it’s true that whoever uses the page doesn’t notice, but whoever maintains it does. A package that solves something hard to write well would be different: there the reason exists, and it has to be stated."
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{% extends "marco.html" %}
+{% block titulo %}{{ arreglo.titulo }}{% endblock %}
+{% block contenido %}
+      <p>{{ arreglo.detalle }}</p>
+      <dl>
+        <dt>Sector</dt>
+        <dd>{{ arreglo.sector }}</dd>
+        <dt>Estado</dt>
+        <dd>{{ arreglo.estado }}</dd>
+        <dt>Fecha</dt>
+        <dd>{{ arreglo.creado_en }}</dd>
+      </dl>
+      {% if cambia %}
+      <form method="post" action="{{ url_for('cambiar_arreglo', numero=arreglo.id) }}">
+        <label for="estado">Cambiar el estado</label>
+        <select id="estado" name="estado">
+          {% for estado in estados %}
+          <option{% if estado == arreglo.estado %} selected{% endif %}>{{ estado }}</option>
+          {% endfor %}
+        </select>
+        <button>Guardar</button>
+      </form>
+      {% endif %}
+      <p><a href="{{ url_for('ver_lista') }}">Volver a la lista</a></p>
+{% endblock %}
