@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Es la ruta del final de la lectura: guarda, después revisa y, si hay errores, lleva con un 303 al formulario nuevo. Un programa le manda un turno que no cumple y mira **solo** el código. ¿Qué va a anotar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que salió bien, y además hay una fila que no cumple",
+        "Que se rechazó, y no hay ninguna fila",
+        "Que falló el servidor, y no hay ninguna fila"
+      ],
+      "correcta": 0,
+      "explicacion": "Que salió bien. Un 303 es lo que esa aplicación debería contestar al guardar, y acá lo usa también para los errores: sin mirar la página no se distinguen. Y la fila quedó, porque `guardar` está antes que `revisar`. Para una persona tampoco sirve: el formulario nuevo aparece vacío y sin ningún motivo. Se arregla revisando primero y devolviendo el formulario con 422, los motivos y lo escrito."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un cine contesta 303 después de cada reserva. Una persona reserva, ve la lista de sus reservas y la recarga cuatro veces. ¿Cuántas reservas suma en total?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cinco: una y otra por cada recarga",
+        "Una",
+        "Ninguna hasta que cierre la página"
+      ],
+      "correcta": 1,
+      "explicacion": "Una. Después del 303, lo último que pidió el navegador fue un `GET` a la lista, y eso es lo que repite cada recarga. Con un 200 en respuesta al `POST`, cada recarga aceptada habría repetido la reserva. Ojo con lo que esto no cubre: volver atrás y tocar «Reservar» otra vez es un `POST` nuevo, y quedarían dos."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. La aplicación de una pileta contesta 400 cuando un formulario no cumple una regla, siempre, con los motivos al lado de cada campo y sin guardar nada. Alguien pide cambiarlo por 422 «porque 400 está mal». ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: 400 es solo para direcciones que no existen",
+        "Que da igual el número, y también serviría 200",
+        "Que 400 también es correcto; lo que importa es que sea siempre el mismo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que 400 también es correcto. Los dos dicen que el problema está en lo que se mandó; 422 es más preciso, y elegirlo es una decisión de cada aplicación. Lo de la dirección que no existe es 404. Y 200 no da igual: le diría a un programa que salió bien. Cambiarlo tiene un costo, porque quien ya usa esa aplicación puede estar esperando el 400."
+    }
+  ]
+}
