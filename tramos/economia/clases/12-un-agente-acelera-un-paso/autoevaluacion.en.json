@@ -1,0 +1,43 @@
+{
+  "original": "6e9314b0fa77",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A piece of work passes through four steps, in order, which can do 90, 65, 30 and 80 per day. 70 come in. There’s only one agent, which multiplies by ten what the step where it’s placed can do. Where does it get the most work finished?",
+      "opciones": [
+        "At the third step, and 70 come out per day",
+        "At the second step, and 65 come out per day",
+        "At the third step, and 65 come out per day"
+      ],
+      "explicacion": "At the third, and 65 come out. It’s the one that holds things back today, with 30. When it’s sped up, the second one becomes the limit, with 65, and that’s why the 70 that come in don’t come out. At the second it would change nothing: 30 would still come out. After speeding up a step you have to go through the process again."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A step can do 35 per day. Monday starts with 12 in the queue. 40 arrive on Monday, 20 on Tuesday and 20 on Wednesday. Someone noted that 35 came out on Wednesday. What’s left in the queue each day? Is Wednesday’s figure right?",
+      "respuesta_modelo": "Monday: 12 plus 40 is 52, 35 come out and 17 are left. Tuesday: 17 plus 20 is 37, 35 come out and 2 are left. Wednesday: 2 plus 20 is 22, 22 come out and 0 are left. It isn’t right: 35 can’t come out if there were 22.",
+      "explicacion": "What comes out of a step is the smaller of what it has and what it can do. With 35 on Wednesday, the queue would be at minus 13, and that gives the mistake away. You can also see it with the total: 12 plus 80 is 92, and so is 35 plus 35 plus 22."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. 100 texts come in per day. Before, 70 got finished. Now an agent writes them and one person reviews them, with 420 minutes per day and 8 minutes per text. They propose reviewing only half, drawn at random. In a trial, 4 out of every 100 texts by the agent had a serious error. How many get finished if everything is reviewed? From how many minutes does less get finished than before? What’s gained and what’s risked with the sample?",
+      "respuesta_modelo": "Reviewing everything, 52 come out per day, fewer than 70. The threshold is 6 minutes: 420 divided by 70. With the sample 50 are reviewed, which take 400 minutes, and 100 come out. Of the 50 not reviewed, about 2 per day would go out with a serious error, if the new texts are like the ones in the trial.",
+      "explicacion": "The sample fits in the time and ends the queue, but it doesn’t make the errors disappear: it lets them through. Whether it’s worth it depends on the harm each one does, and the calculation doesn’t say that. If you got 4 per day, you counted all 100 and not the 50 nobody looks at."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A company let each person choose whether to use an agent. Those who chose it closed 30% more cases per hour than the rest. What can be said?",
+      "opciones": [
+        "That they closed more, and that maybe they already did before",
+        "That the agent made cases closed per hour go up by 30%",
+        "That the agent is no use, because the comparison is badly made"
+      ],
+      "explicacion": "That they closed more and it isn’t known why. Maybe the ones who chose it were already faster or had the easiest cases. It would help to see how many each group closed before, or to decide by a random draw who uses it. The comparison not being enough doesn’t prove the agent is no use: it leaves the question open."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An agent would sort the complaints and save 10 hours per month for the person who sorts them. Getting it working takes 40 hours. Today the step that holds things back is the review, and nobody has thought about what the sorter would do with that time. Will more complaints get finished? What would have to happen for the 40 hours to be recovered, and in how many months?",
+      "respuesta_modelo": "No more get finished: the review still holds things back. The hours are recovered if they’re used for something that’s needed, for example reviewing. In that case, 40 divided by 10 is 4 months.",
+      "explicacion": "There are two different questions. One is whether more work comes out, and the step that holds things back answers it. The other is whether the time saved is worth anything, and that depends on what’s done with it. Saying “it’s recovered in 4 months” without saying what the hours are used for takes for granted that they have another use."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An insurance company rewards each team for the number of drafts its agent produces. In one team 200 claims come in per week. Drafts went from 200 to 900 per week, with no old claims waiting for a draft, and finished claims are still at 140 per week. What may have happened? What would you measure instead of drafts, and what second measure would you put next to it?",
+      "respuesta_modelo": "There are more drafts than claims: probably several are made for each one, because that’s what’s rewarded. Finishing depends on another step, which didn’t change. I’d measure claims finished per week and, next to it, how many come back because they were wrong.",
+      "explicacion": "With 200 claims per week and no old ones waiting for a draft, 900 drafts can’t be one per claim. Measuring finished ones can be gamed too: they’re closed fast and badly. That’s why the second measure looks at what the first leaves out. Another useful one is how long the oldest claim has been waiting. The reason isn’t in the data, so it’s best to say “may have”."
+    }
+  }
+}
