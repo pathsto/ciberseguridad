@@ -32,7 +32,7 @@ La cuenta sale de la confirmación: jueves a las 11:30 más 72 horas es **doming
 
 **Completá en tu hoja:** «Si la imprenta hubiera dejado la alarma sin mirar hasta el lunes, no podría contar tranquila desde el lunes porque…». Vas a comparar tu razón en el chequeo.
 
-Las reglas europeas para contar plazos no suman la hora en la que ocurre el hecho, y dicen que un plazo de dos días o más tiene que incluir al menos dos días hábiles. Con ellas el final puede caer más tarde, nunca antes. Para no pasarte, usá la cuenta simple.
+Las reglas europeas para contar plazos tienen más detalle, y con ellas el final puede caer más tarde, nunca antes. Para no pasarte, usá la cuenta simple. Si querés verlas, están en el artículo 3 del Reglamento 1182/71.
 
 ## 72 horas no es la meta
 
@@ -46,4 +46,4 @@ La regla principal es «sin dilación indebida». Las 72 horas son el borde. Si 
 
 Avisar por algo que al final no fue una violación no tiene castigo, según las mismas directrices (párrafo 60). Se completa el aviso con lo que se descubrió.
 
-> **Fuentes:** Unión Europea, [Reglamento (UE) 2016/679](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807), artículos 4 y 33, en el BOE, y [Reglamento 1182/71](https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:31971R1182), artículo 3, en EUR-Lex, © Unión Europea, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es): resumen propio. Solo enlace: Comité Europeo de Protección de Datos, [directrices 9/2022](https://www.edpb.europa.eu/system/files/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf), y Agencia Española de Protección de Datos, [guía para la notificación de brechas](https://www.aepd.es/guias/guia-brechas-seguridad.pdf), IV.B. Consultas del 23 de diciembre de 2026. Ese día había una propuesta para cambiar el plazo del artículo 33, sin aprobar: comprobá si sigue en 72 horas.
+> **Fuentes:** Unión Europea, [Reglamento (UE) 2016/679](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807), artículos 4 y 33, en la edición del BOE; resumen propio. También, [Reglamento 1182/71](https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:31971R1182), artículo 3, en EUR-Lex, © Unión Europea, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es): resumen propio. Solo enlace: Comité Europeo de Protección de Datos, [directrices 9/2022](https://www.edpb.europa.eu/system/files/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf), y Agencia Española de Protección de Datos, [guía para la notificación de brechas](https://www.aepd.es/guias/guia-brechas-seguridad.pdf), IV.B. Consultas del 23 de diciembre de 2026. Ese día había una propuesta para cambiar el plazo del artículo 33, sin aprobar: comprobá si sigue en 72 horas.

@@ -18,7 +18,7 @@ Si contaste desde las 06:50 te dio 09:50. Es más prudente y también vale. A es
 
 **Qué falta averiguar:** si la agencia la calificó como operador de importancia vital. En ese caso, la actualización vence a las 24 horas y hay que informar un plan de acción, que no puede tardar más de siete días corridos (artículo 9). También por qué canal se envía y si hay que avisar a otra autoridad del sector.
 
-**Las tres razones del dueño** son ciertas y ninguna decide. El tamaño, los datos y el arreglo no son lo que mira el artículo 4. Si te convencieron, mirá qué habías anotado antes de abrir la ley.
+**Las tres razones del dueño** no deciden. Que sean ocho es cierto. «No salió ningún dato» no consta: sabemos que ese sistema no tiene datos de personas, no si se llevaron otra cosa. «Ya está arreglado» vale para las bombas, pero todavía no se sabe cómo entraron. Aunque las tres fueran ciertas, habría que reportar: el artículo 4 mira la actividad, y el 27, si el incidente puede interrumpir el servicio. Si te convencieron, mirá qué habías anotado antes de abrir la ley.
 
 Las leyes de datos personales no entran: el sistema no los tiene.
 

@@ -1,5 +1,5 @@
 ---
-original: d6c13931fad2
+original: 122680f20339
 ---
 # Solution: one incident, three places
 
@@ -24,11 +24,11 @@ Your words may be different. What has to match is which law reaches the school, 
 
 Both are valid if you explained why. In favour of the first is that the supplier did not yet know whether any data was affected. Both depend on fact 5: if nobody had looked until Saturday, counting from Saturday would be hard to defend.
 
-Thursday 17, when the school knew nothing, is not valid, and neither is a count that skips Sunday. If you used the European rules for counting periods and got a little later, that is valid too.
+Thursday 17, when the school knew nothing, is not valid, and neither is a count that skips Sunday. Nor is Saturday at 11:00: the school had already confirmed it at 10:15, even if management took charge later. If you used the European rules for counting periods and got a later time, that is valid too.
 
 In both cases, the right thing is to give notice **that same Saturday**, with what there is. At 11:00 almost everything Article 33 asks for can already be answered.
 
-If you thought the risk to people is not high, you have to support that with fact 8, and it is hard to do. The authority can require them to be told anyway (Article 34(4)).
+If you thought the risk to people is not high, you have to support that with fact 8, and it is hard to do. The guidelines point the other way: an identity document together with financial data can be used for identity theft (paragraph 108), and not knowing who has them counts (paragraph 114). The authority can require them to be told anyway (Article 34(4)).
 
 ## Chile
 
@@ -40,7 +40,7 @@ If you thought the risk to people is not high, you have to support that with fac
 | **Who is told** | The 300 people, by **decision**: their data has to be looked after and the damage answered for, and if they find out they can protect themselves | Articles 11 and 23 |
 | **Still to find out** | Whether the cybersecurity agency has classified the school (ask the agency); whether the supplier has to report on its own account and whether it has done so (ask the supplier); what other law requires a notice (ask a specialist) | Fact 2 |
 
-The supplier is another story. It manages systems for other companies, and that activity **is** in article 4. It may have to report to the CSIRT Nacional within 3 hours. That duty is the supplier’s: it does not pass to the school because the school is its customer.
+The supplier is another story. It manages systems for other companies, and that activity **is** in article 4. Article 27 counts as significant an incident that affects systems with personal data, and this one did. So it has to take seriously the 3 hours for alerting the CSIRT Nacional. We do not state it as certain because the twelve facts do not detail which service it provides. That duty is the supplier’s: it does not pass to the school because the school is its customer.
 
 ## Argentina
 
@@ -52,9 +52,9 @@ The supplier is another story. It manages systems for other companies, and that 
 | **Who is told** | The 300 people and the Agency for Access to Public Information, which oversees this law, by **decision** | See below |
 | **Still to find out** | Whether another law or a rule for the activity requires a notice (ask a specialist); how the agency receives these notices (ask the agency) | — |
 
-Why tell the agency if the law sets no deadline? It can inspect and impose sanctions. In addition, its [Resolution 126/2024](https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-126-2024-399750/actualizacion), annex II, point 6(o), counts cooperation after an incident, and measures that can be shown, as mitigating. It is not a duty with a date: it is a good reason.
+Why tell the agency if the law sets no deadline? It can inspect and impose sanctions. In addition, its [Resolution 126/2024](https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-126-2024-399750/actualizacion), annex II, point 6(o), counts cooperation after an incident, and measures that can be shown, as mitigating. It is not a duty with a date: it is a good reason. If you did not name it, that is not a mistake: article 9 does not say who oversees the law.
 
-If you doubted whether a private language school falls under the law, it was a good doubt. Article 1 speaks of private files “intended to provide reports”. [Decree 1558/2001](https://www.argentina.gob.ar/normativa/nacional/decreto-1558-2001-70368/actualizacion), article 1, makes clear that this includes those that go beyond exclusively personal use.
+If you doubted whether a private language school falls under the law, it was a good doubt. Article 1 speaks of private files “intended to provide reports”. [Decree 1558/2001](https://www.argentina.gob.ar/normativa/nacional/decreto-1558-2001-70368/actualizacion), annex I, article 1, makes clear that this includes those that go beyond exclusively personal use.
 
 ## What is the same in all three
 

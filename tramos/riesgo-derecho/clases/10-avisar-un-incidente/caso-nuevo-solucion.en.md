@@ -1,5 +1,5 @@
 ---
-original: 298a362264d3
+original: e4f5d32378d4
 ---
 # Solution: “There are eight of us”
 
@@ -21,7 +21,7 @@ If you counted from 06:50 you got 09:50. It is more prudent and also valid. At t
 
 **What still has to be found out:** whether the agency has classified it as an operator of vital importance. In that case, the update is due at 24 hours and an action plan has to be reported, which cannot take more than seven calendar days (article 9). Also which channel is used to send it and whether another authority in the sector has to be told.
 
-**The owner’s three reasons** are true and none of them decides. Size, data and the repair are not what article 4 looks at. If they convinced you, look at what you had written down before opening the law.
+**The owner’s three reasons** do not decide. That there are eight of them is true. “No data got out” is not established: we know that system has no personal data, not whether something else was taken. “It is already fixed” holds for the pumps, but it is still not known how they got in. Even if all three were true, it would have to be reported: article 4 looks at the activity, and article 27 at whether the incident can interrupt the service. If they convinced you, look at what you had written down before opening the law.
 
 Personal data laws do not come in: the system has no such data.
 

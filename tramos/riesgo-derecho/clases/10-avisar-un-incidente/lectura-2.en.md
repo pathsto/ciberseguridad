@@ -1,5 +1,5 @@
 ---
-original: 93286ec6d4d1
+original: 7001f8712bb9
 ---
 # When the clock starts (9 min)
 
@@ -35,7 +35,7 @@ The count starts from the confirmation: Thursday at 11:30 plus 72 hours is **Sun
 
 **Complete on your sheet:** “If the printing shop had left the alarm unread until Monday, it could not safely count from Monday because…”. You will compare your reason in the check.
 
-The European rules for counting periods do not include the hour in which the event happens, and they say that a period of two days or more has to include at least two working days. Under them the end may fall later, never earlier. To avoid running late, use the simple count.
+The European rules for counting periods go into more detail, and under them the end may fall later, never earlier. To avoid running late, use the simple count. If you want to see them, they are in Article 3 of Regulation 1182/71.
 
 ## 72 hours is not the target
 

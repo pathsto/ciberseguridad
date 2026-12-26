@@ -21,11 +21,11 @@ Tus palabras pueden ser otras. Tienen que coincidir qué norma alcanza a la acad
 
 Valen las dos si explicaste el porqué. A favor de la primera está que el proveedor todavía no sabía si había datos afectados. Las dos dependen del hecho 5: si nadie hubiera mirado hasta el sábado, contar desde el sábado sería difícil de defender.
 
-No valen el jueves 17, cuando la academia no sabía nada, ni una cuenta que saltee el domingo. Si usaste las reglas europeas de cómputo y te dio un poco más tarde, también vale.
+No valen el jueves 17, cuando la academia no sabía nada, ni una cuenta que saltee el domingo. Tampoco el sábado a las 11:00: la academia ya lo había confirmado a las 10:15, aunque la dirección se ocupara después. Si usaste las reglas europeas de cómputo y te dio más tarde, también vale.
 
 En las dos, lo que corresponde es avisar **el mismo sábado**, con lo que hay. A las 11:00 ya se puede contestar casi todo lo que pide el artículo 33.
 
-Si pensaste que el riesgo para las personas no es alto, tenés que sostenerlo con el hecho 8, y cuesta. La autoridad puede pedir que se les avise igual (artículo 34, apartado 4).
+Si pensaste que el riesgo para las personas no es alto, tenés que sostenerlo con el hecho 8, y cuesta. Las directrices van para el otro lado: juntar documento y datos bancarios permite hacerse pasar por alguien (párrafo 108), y pesa no saber quién los tiene (párrafo 114). La autoridad puede pedir que se les avise igual (artículo 34, apartado 4).
 
 ## Chile
 
@@ -37,7 +37,7 @@ Si pensaste que el riesgo para las personas no es alto, tenés que sostenerlo co
 | **A quién** | A las 300 personas, por **decisión**: hay que cuidar sus datos y responder por el daño, y si se enteran pueden protegerse | Artículos 11 y 23 |
 | **Falta averiguar** | Si la agencia de ciberseguridad calificó a la academia (a la agencia); si el proveedor tiene que reportar por su cuenta y si ya lo hizo (al proveedor); qué otra norma pide un aviso (a una persona especialista) | Hecho 2 |
 
-El proveedor es otra historia. Administra sistemas de otras empresas, y esa actividad **sí** figura en el artículo 4. Puede tener que reportar al CSIRT Nacional en 3 horas. Ese deber es suyo: no pasa a la academia por ser su clienta.
+El proveedor es otra historia. Administra sistemas de otras empresas, y esa actividad **sí** figura en el artículo 4. El artículo 27 cuenta como significativo un incidente que afecta sistemas con datos personales, y este lo hizo. Por eso tiene que tomar en serio las 3 horas para alertar al CSIRT Nacional. No lo damos por seguro porque los doce hechos no detallan qué servicio presta. Ese deber es suyo: no pasa a la academia por ser su clienta.
 
 ## Argentina
 
@@ -49,9 +49,9 @@ El proveedor es otra historia. Administra sistemas de otras empresas, y esa acti
 | **A quién** | A las 300 personas y a la Agencia de Acceso a la Información Pública, que controla esta ley, por **decisión** | Ver abajo |
 | **Falta averiguar** | Si otra norma o una regla de la actividad pide un aviso (a una persona especialista); cómo recibe la agencia estos avisos (a la agencia) | — |
 
-¿Por qué avisar a la agencia si la ley no fija un plazo? Puede controlar y sancionar. Además, su [Resolución 126/2024](https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-126-2024-399750/actualizacion), anexo II, punto 6, letra o), cuenta como atenuante la colaboración ante un incidente y las medidas que se puedan demostrar. No es una obligación con fecha: es una buena razón.
+¿Por qué avisar a la agencia si la ley no fija un plazo? Puede controlar y sancionar. Además, su [Resolución 126/2024](https://www.argentina.gob.ar/normativa/nacional/resoluci%C3%B3n-126-2024-399750/actualizacion), anexo II, punto 6, letra o), cuenta como atenuante la colaboración ante un incidente y las medidas que se puedan demostrar. No es una obligación con fecha: es una buena razón. Si no la nombraste, no es un error: el artículo 9 no dice quién controla la ley.
 
-Si dudaste de que una academia privada entre en la ley, dudaste bien. El artículo 1 habla de archivos privados «destinados a dar informes». El [Decreto 1558/2001](https://www.argentina.gob.ar/normativa/nacional/decreto-1558-2001-70368/actualizacion), artículo 1, aclara que incluye los que exceden el uso exclusivamente personal.
+Si dudaste de que una academia privada entre en la ley, dudaste bien. El artículo 1 habla de archivos privados «destinados a dar informes». El [Decreto 1558/2001](https://www.argentina.gob.ar/normativa/nacional/decreto-1558-2001-70368/actualizacion), anexo I, artículo 1, aclara que incluye los que exceden el uso exclusivamente personal.
 
 ## Lo que se repite en los tres
 
