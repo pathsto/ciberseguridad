@@ -171,7 +171,7 @@ def cambiar_estado(numero, estado):
     conexion().commit()
 ```
 
-Reading the row, deciding in Python and storing is also valid. The permission needs no new code: `cambiar_arreglo` already asks before calling this function, and it reads no date from the form. That’s why rule 4’s test may pass from the start, if it only looks at the HTTP request being rejected. It’s still needed: it warns if someone changes that tomorrow.
+Reading the row, deciding in Python and storing is also valid. The permission needs no new code: `cambiar_arreglo` already asks before calling this function, and it reads no date from the form. That’s why rule 4’s test, if it looks at the HTTP request being rejected, passes from the start. So does rule 2’s: the earlier code doesn’t touch `cerrado_en`, so the old date stays as it was. Both are still needed. Rule 4’s warns if someone changes the permission; rule 2’s, if the date is recorded every time `cerrado` is saved, which is what you break in step 4.
 
 `coalesce(cerrado_en, CURRENT_TIMESTAMP)` is rule 2’s trap: it keeps a date that’s there, but for a repair closed months ago it makes up today’s.
 

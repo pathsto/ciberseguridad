@@ -168,7 +168,7 @@ def cambiar_estado(numero, estado):
     conexion().commit()
 ```
 
-También vale leer la fila, decidir en Python y guardar. El permiso no necesita código nuevo: `cambiar_arreglo` ya pregunta antes de llamar a esta función, y no lee ninguna fecha del formulario. Por eso la prueba de la regla 4 puede pasar desde el principio, si solo mira que el pedido se rechace. Sigue haciendo falta: avisa si alguien lo cambia mañana.
+También vale leer la fila, decidir en Python y guardar. El permiso no necesita código nuevo: `cambiar_arreglo` ya pregunta antes de llamar a esta función, y no lee ninguna fecha del formulario. Por eso la prueba de la regla 4, si mira que el pedido se rechace, pasa desde el principio. La de la regla 2 también: el código de antes no toca `cerrado_en`, así que la fecha vieja queda como estaba. Las dos siguen haciendo falta. La de la 4 avisa si alguien cambia el permiso; la de la 2, si la fecha se anota cada vez que se guarda `cerrado`, que es lo que rompés en el paso 4.
 
 `coalesce(cerrado_en, CURRENT_TIMESTAMP)` es la trampa de la regla 2: conserva una fecha que está, pero a un arreglo cerrado hace meses le inventa la de hoy.
 

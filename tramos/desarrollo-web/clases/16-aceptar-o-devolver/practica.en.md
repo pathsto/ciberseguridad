@@ -167,7 +167,7 @@ On paper, without opening the editor:
    ```
 
    Run the tests and make the commit.
-3. **The rule and the permission.** Write the tests first, in a new file, `test_cierre.py`: at least one for each rule, from 1 to 4. They have to make HTTP requests to the application, like the ones already there, and not call your functions. Watch them fail, and note which one passes from the start and why. Then write the code and run them again.
+3. **The rule and the permission.** Write the tests first, in a new file, `test_cierre.py`: at least one for each rule, from 1 to 4. They have to make HTTP requests to the application, like the ones already there, and not call your functions. Run them before writing the code, and note which ones fail, which already pass and why. One that already passes isn’t necessarily wrong: in step 4 you’ll see whether it warns. Then write the code and run them again. In `apoyo.py`, `self.sql(…)` runs a statement on the test’s database, to set a date by hand, and `self.leer(numero)` returns a repair’s row.
 4. **Do they warn?** In rule 2, break the code for a moment: have the date recorded every time `cerrado` is saved. Does your test fail? Put it right again. Make the commit.
 5. **What’s seen.** Change the repair’s page so that it meets rules 4 and 5, with its test. Make the commit.
 6. Before each commit, look at `git diff --staged` and read it the way you read the proposals.

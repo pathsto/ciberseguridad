@@ -164,7 +164,7 @@ En papel, sin abrir el editor:
    ```
 
    Corré las pruebas y hacé el commit.
-3. **La regla y el permiso.** Escribí primero las pruebas, en un archivo nuevo, `test_cierre.py`: al menos una para cada regla, de la 1 a la 4. Tienen que hacer pedidos a la aplicación, como las que ya hay, y no llamar a tus funciones. Miralas fallar, y anotá cuál pasa desde el principio y por qué. Después escribí el código y corrélas otra vez.
+3. **La regla y el permiso.** Escribí primero las pruebas, en un archivo nuevo, `test_cierre.py`: al menos una para cada regla, de la 1 a la 4. Tienen que hacer pedidos a la aplicación, como las que ya hay, y no llamar a tus funciones. Corrélas antes de escribir el código, y anotá cuáles fallan, cuáles ya pasan y por qué. Que una ya pase no quiere decir que esté mal: en el paso 4 vas a ver si avisa. Después escribí el código y corrélas otra vez. En `apoyo.py`, `self.sql(…)` corre una orden en la base de la prueba, para poner una fecha a mano, y `self.leer(numero)` devuelve la fila de un arreglo.
 4. **¿Avisan?** En la regla 2, rompé el código un momento: que la fecha se anote siempre que se guarda `cerrado`. ¿Falla tu prueba? Volvé a dejarlo bien. Hacé el commit.
 5. **Lo que se ve.** Cambiá la página del arreglo para que cumpla las reglas 4 y 5, con su prueba. Hacé el commit.
 6. Antes de cada commit, mirá `git diff --staged` y leelo como leíste las propuestas.

@@ -140,6 +140,21 @@ def resolver_cambio(carpeta, final):
             falla(f"después de «{mensaje}» no pasan todas\n{r['salida']}")
         git(carpeta, "add", "-A")
         git(carpeta, "commit", "-q", "-m", mensaje)
+        if paso is pasos[0]:
+            antes_de_la_regla(carpeta, s["pruebas"])
+
+
+def antes_de_la_regla(carpeta, pruebas):
+    """Con la migración y sin la regla, la solución dice qué pruebas ya pasan: la 2 y la 4."""
+    ruta = carpeta / "test_cierre.py"
+    ruta.write_text(pruebas, encoding="utf-8")
+    salida = python(carpeta, "-m", "unittest", "-v", "test_cierre").stdout
+    ruta.unlink()
+    dan = dict(re.findall(r"^(test_\w+) .*?\.\.\. (ok|FAIL|ERROR)$", salida, re.M | re.S))
+    esperado = {"test_al_cerrar_se_anota_la_fecha": "FAIL", "test_guardar_otra_vez_no_la_cambia": "ok",
+                "test_al_reabrir_queda_vacia": "FAIL", "test_quien_vive_no_cierra": "ok", "test_la_pagina": "FAIL"}
+    exigir(dan == esperado, "antes de la regla, ya pasan las pruebas de la 2 y la 4 y fallan las demás"
+           + ("" if dan == esperado else f"\n{dan}\n{salida}"))
 
 
 def funcion_migracion(carpeta, nueva):
