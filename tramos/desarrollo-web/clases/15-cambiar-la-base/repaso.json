@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa de SQLite abre una transacción, resta 6 entradas a la función del viernes y muere antes de sumarlas a la del sábado. Nadie escribió `COMMIT` ni `ROLLBACK`. ¿Qué hay en la base cuando alguien la vuelve a abrir?",
+      "tipo": "opcion",
+      "opciones": [
+        "La resta sola, porque ya había corrido",
+        "Lo mismo que antes de empezar",
+        "Nada legible, hasta que alguien repare el archivo"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo mismo que antes de empezar. Como en la clase 9 de Datos y bases de datos, correr no es guardar: hasta el `COMMIT`, nada queda. SQLite deshace lo pendiente cuando alguien vuelve a abrir la base, con el archivo que termina en `-journal` si hace falta. El error probable es pensar que la primera instrucción ya quedó, que es lo que pasaría sin transacción. Hoy lo que se corta a la mitad es un cambio en la tabla misma."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una imprenta copia su base con `VACUUM INTO` a las 8. A las 11 se cargan cuatro trabajos y se corrige la fecha de otro. A las 12 el archivo se rompe, y restauran la copia de las 8. Hay los mismos trabajos que a las 8. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los cuatro trabajos y la fecha corregida",
+        "Los cuatro trabajos: la corrección estaba en una fila que la copia ya tenía",
+        "Nada: la copia es coherente"
+      ],
+      "correcta": 0,
+      "explicacion": "Las dos cosas. Una copia es una foto, como en la clase 14 de Datos y bases de datos. Tiene la fila de la fecha corregida, pero con la fecha vieja. Que sea coherente quiere decir que no mezcla momentos, no que esté al día. El error más común es contar filas y dar por hecho que lo que está, está igual. Hoy vas a tener que decir con números qué se pierde al volver a una copia."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En `esquema.sql`, la tabla `turnos` dice `CREATE TABLE IF NOT EXISTS`. Alguien le suma ahí la columna `sala` y corre otra vez el comando que crea la base, que ya tenía turnos. El comando contesta «Listo.». ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "La tabla sumó `sala`, vacía en los turnos viejos",
+        "La tabla se creó otra vez, con `sala` y sin los turnos",
+        "Nada: la tabla sigue como estaba"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. `IF NOT EXISTS` mira solo el nombre, como en la clase 6: ya hay una tabla `turnos`, así que la instrucción termina sin hacer nada y sin error. La primera opción es la que uno quisiera que pasara, y para eso hace falta otra instrucción, la de hoy. La segunda pasaría con un `DROP TABLE` antes. «Listo» dice que el comando terminó, no que la base quedó como el archivo."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "original": "2ed0b56041cd",
+  "original": "094f766d1c16",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -508,6 +508,10 @@
     "sqlite-vacuum": {
       "titulo": "SQLite: VACUUM",
       "por_que": "Class 15. Read: “VACUUM with an INTO clause”. It explains how to take a copy of a database in use before changing it."
+    },
+    "sqlite-insert": {
+      "titulo": "SQLite: INSERT",
+      "por_que": "Class 15. Read: the form with VALUES. A column the insert doesn’t name gets its default value, or NULL if it has none; that’s why the old code can go on adding rows."
     },
     "google-cambios-chicos": {
       "titulo": "Google Engineering Practices: Small CLs",

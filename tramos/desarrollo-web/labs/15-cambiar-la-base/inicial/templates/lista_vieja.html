@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Arreglos</title>
+  </head>
+  <body>
+    <main>
+      <h1>Arreglos</h1>
+      <table>
+        <tr>
+          <th scope="col">Arreglo</th>
+          <th scope="col">Sector</th>
+          <th scope="col">Estado</th>
+        </tr>
+        {% for arreglo in arreglos %}
+        <tr>
+          <td>{{ arreglo.titulo }}</td>
+          <td>{{ arreglo.sector }}</td>
+          <td>{{ arreglo.estado }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </main>
+  </body>
+</html>

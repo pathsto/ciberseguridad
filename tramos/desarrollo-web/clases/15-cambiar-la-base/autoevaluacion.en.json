@@ -1,0 +1,46 @@
+{
+  "original": "5b714cf873a7",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A museum adds to its `piezas` (pieces) table the column `sala TEXT NOT NULL DEFAULT 'deposito'` (room, “storeroom”). The old program adds pieces with `INSERT INTO piezas (nombre, anio) VALUES (?, ?)` and shows them with `SELECT * FROM piezas`, taking the values by position: the first is the `id`, the second the name and the third the year. What happens with the old program and the migrated database?",
+      "opciones": [
+        "It adds fine and shows fine",
+        "It adds fine, and the list shows the room where the year used to go",
+        "It fails when adding, because it doesn’t send the room"
+      ],
+      "explicacion": "Both things work. The insert names its columns, so the database fills in the room with `deposito`. The list brings one more value, and since `ADD COLUMN` always adds at the end, the first three are still in their place. It’s more fragile than naming the columns, and here it’s enough. The `SELECT *` is what catches the eye, but you had to ask yourself where the new column ends up, not only whether there’s one more."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A migration does, in this order: `BEGIN`, `ALTER TABLE`, `PRAGMA user_version = 7`, `VACUUM INTO` with a new name, `COMMIT`. If something fails, it does `ROLLBACK` and shows the error. What happens when it’s run?",
+      "opciones": [
+        "It migrates, and the copy already has the new column",
+        "It migrates, and the copy is the database from before",
+        "It always fails, and the database is left as it was"
+      ],
+      "explicacion": "It always fails: `cannot VACUUM from within a transaction`. The `ROLLBACK` undoes the column and the number, so there’s no damage, but it’s never going to migrate. The first option would be the problem if SQLite allowed it: a copy made after the change is no use for going back. Both reasons lead to the same place: the copy goes before the `BEGIN`."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A veterinary clinic copies its database at 7:00 with `VACUUM INTO` and migrates at 7:05. Between 7:00 and 7:05 the application stayed open. The migration ends well. At 9:00 they discover that it damaged the animals’ weights, and they go back to the copy. Nothing was added in the two hours after migrating. Was anything lost?",
+      "opciones": [
+        "No: nobody added anything after the migration",
+        "It may have been: whatever was added between 7:00 and 7:05",
+        "No: the migration goes in a transaction, and nothing gets mixed"
+      ],
+      "explicacion": "It may have been. The copy is from 7:00. An appointment written down at 7:03 is in the migrated database and not in the copy. The first option measures from the migration, and you have to measure from the copy. The transaction protects the migration’s changes from each other, not what another program did before. That’s why the application is closed first. To know for sure, you have to compare the copy with the migrated database, which is worth having kept."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A publisher tests a migration with `unittest`. The test creates a temporary database with `esquema.sql`, runs the migration and checks that the `idioma` (language) column is there and that `user_version` is 1. It passes. The real one has 5000 books. What would you add to the test first?",
+      "opciones": [
+        "Rows before migrating, and then look at whether they’re still there and what `idioma` says in them",
+        "A second check that the `idioma` column is in the table",
+        "A check that `esquema.sql` also has the `idioma` column"
+      ],
+      "explicacion": "Rows before migrating. The temporary database is empty, and changes pass there that would fail with 5000 books, such as a `NOT NULL` column with no default value. Besides, without rows, the test can’t warn you if they’re lost or left with a value nobody wanted. As with any test, you have to ask yourself with which mistake it would go on passing. Repeating the same check adds nothing, and what `esquema.sql` says matters for new databases."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A neighbourhood sports court keeps its bookings (`reservas`) in a database that’s at version 1 and has 900. This is migration 2, which records whether each booking is paid (`pagada`; `si` means yes):\n\n```python\ndef migrar(ruta):\n    con = sqlite3.connect(ruta, isolation_level=None)\n    con.execute(\"BEGIN\")\n    if con.execute(\"PRAGMA user_version\").fetchone()[0] < 2:\n        con.execute(\"ALTER TABLE reservas ADD COLUMN pagada TEXT NOT NULL DEFAULT 'si'\")\n    con.execute(\"PRAGMA user_version = 2\")\n    con.execute(\"COMMIT\")\n```\n\nThe plan is: Saturday evening, start the new code, which shows `pagada`; Sunday morning, run the migration; if something goes wrong, go back to the copy that’s made every Friday. The old code adds with `INSERT INTO reservas (persona, dia) VALUES (?, ?)`.\n\nPredict what happens if the process dies right after the `ALTER`, and what happens if the migration is run twice. Then say what problems the plan has, write how you’d do it and what you’d check. Close with what evidence would make you change your mind.",
+      "respuesta_modelo": "If it dies after the `ALTER`, the database goes back to version 1 without the column, because the `BEGIN` is written and nobody got to the `COMMIT`. Running it twice breaks nothing: the second time doesn’t go through the `ALTER` and writes the same 2 again. That part is fine. There are three problems. First, `DEFAULT 'si'` says that the 900 bookings are paid, and nobody found that out: I’d put `sin dato` (no data). Second, from Saturday evening to Sunday, the new code asks for a column that isn’t there and the page gives an error. Third, the copy is Friday’s: going back to it loses whatever was added or changed on Saturday and Sunday. I’d do it like this: close the application; copy with `VACUUM INTO` to a new file, before the `BEGIN`; migrate; count that the 900 are still there and that they all say `sin dato`; test the list and an insert, and open with the new code. Since the old code names its columns, if the page fails I go back to that code with the migrated database, without touching the copy. What would make me change my mind about the value is someone showing a record that the 900 were paid: then `si` would be true.",
+      "explicacion": "What looks odd, the `PRAGMA` outside the `if`, does no harm, and what looks neat, the transaction, really is fine. The problems are in what no error shows: a default value that claims something, an order that puts the new code together with the old database and a copy from another day. If you said that the cut leaves the column behind, check whether there was a `BEGIN`. If your plan went back to the copy at any failure, separate what failed: with the page wrong and the data fine, the old code is enough. One case your plan also has to withstand: that the migration is cut while copying. The database didn’t change there, and that file isn’t used."
+    }
+  }
+}

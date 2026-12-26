@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El lunes, un comedor copió su base, le agregó una columna y puso en marcha una página nueva. El jueves hay 60 inscripciones más, y descubren que la página nueva muestra mal un dato que en la base está bien. La página anterior anda también con la base cambiada. ¿Qué conviene hacer primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a la copia del lunes, para que todo quede como cuando andaba",
+        "Quitar la columna nueva, que es lo que cambió",
+        "Volver a la página anterior y dejar la base como está"
+      ],
+      "correcta": 2,
+      "explicacion": "Volver a la página anterior. Lo que falla es la página, y la base está bien. Así se deja de mostrar mal el dato y no se pierde ninguna inscripción. La copia del lunes no tiene las 60, y tampoco lo que se haya corregido desde entonces: es el arreglo más caro para un problema que no está en los datos. Quitar la columna borra lo que se cargó en ella y no hace falta. Primero hay que mirar qué está mal: el código o los datos."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. La página de un vivero va a mostrar el riego de cada planta, que es una columna nueva. Alguien pone en marcha el código nuevo y deja la migración para la noche. ¿Qué ve quien abre la página a la tarde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un error: la consulta pide una columna que no está",
+        "La lista completa, con el riego en blanco",
+        "La lista completa, con el valor por defecto"
+      ],
+      "correcta": 0,
+      "explicacion": "Un error, con `no such column` en el registro. La base no puede contestar por una columna que no tiene, y el valor por defecto se define recién en la migración. El blanco hace pensar en una columna que está y vale `NULL`, que es otra situación. Por eso primero se migra y después se cambia el código: el código nuevo no se tiene que encontrar con la base vieja."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Para saber qué se perdería al volver a la copia, alguien cuenta: 500 clientes en la copia y 500 en la base. Dice: «No se pierde nada». ¿Qué falta mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si la copia tiene la columna nueva",
+        "Si algún cliente cambió desde la copia, o si entró uno y se borró otro",
+        "Si las dos dicen la misma versión"
+      ],
+      "correcta": 1,
+      "explicacion": "Si cambió lo que dicen las filas. Un teléfono corregido no mueve la cuenta. Tampoco un cliente que entró y otro que se borró: siguen siendo 500. Hay que comparar los `id` de las dos y, en los que coinciden, los datos. Las otras dos cosas se saben de antemano: la copia es de antes de migrar, así que no tiene la columna y dice la versión anterior."
+    }
+  ]
+}
