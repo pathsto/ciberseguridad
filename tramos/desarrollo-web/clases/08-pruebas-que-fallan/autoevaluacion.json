@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una app de un gimnasio permite cancelar un turno. La prueba pide la cancelación, comprueba que contesta 303 y que el turno ya no está en la base. Un cambio hace que se borren **todos** los turnos de ese día. ¿Qué pasa con la prueba, si su base tenía un solo turno?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falla: la base quedó distinta de lo que la prueba esperaba",
+        "Pasa: con un solo turno, borrar uno y borrar todos se ven igual",
+        "Falla: el código de respuesta va a ser otro, porque hubo un error"
+      ],
+      "correcta": 1,
+      "explicacion": "Pasa. Mira la respuesta y mira la base, y aun así no alcanza: con un turno cargado, las dos versiones dejan la tabla vacía. Hace falta poner al menos dos y exigir que el otro siga. Los datos que prepara una prueba deciden qué diferencias puede ver. El código no cambia: para la aplicación, borrar todos salió bien."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un comedor solo acepta reservas de 1 a 8 personas. Las pruebas mandan 4, que entra, y 20, que se rechaza. ¿Cuál de estos cambios se les escapa?",
+      "tipo": "opcion",
+      "opciones": [
+        "El control pasa de `<= 8` a `<= 10`",
+        "Se borra el control de la cantidad",
+        "El control pasa de `<= 8` a `<= 3`"
+      ],
+      "correcta": 0,
+      "explicacion": "El de 10. Con 4 y con 20, `<= 8` y `<= 10` contestan lo mismo: el 9 y el 10 entran y nadie se entera. Si se borra el control, 20 entra y la segunda prueba falla. Con 3, el 4 se rechaza y falla la primera. Para cuidar el límite hay que probar justo ahí: 8 entra y 9 no."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una app de una biblioteca, el servidor anota quién cargó cada reseña. Un agente de IA propone un cambio: tomar ese dato de un campo del formulario, si viene, y si no viene, ponerlo como antes. Escribe: «Las 30 pruebas pasan». Ninguna manda ese campo. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo acepto: pasan las 30, y sin ese campo todo sigue como antes",
+        "Lo rechazo: un cambio propuesto por un agente no se puede comprobar",
+        "No lo acepto así: falta mandar el campo con otro nombre y ver qué se guarda"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta probar justo lo nuevo. Las 30 dicen que lo de antes sigue igual, y es cierto. Pero ahora cualquiera puede mandar el campo y firmar con el nombre de otra persona, y ninguna prueba lo intenta. Se escribe esa prueba y va a mostrar el problema. Quién propuso el cambio no decide nada: se comprueba igual si lo escribió una persona."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una prueba manda un turno válido y después pide la página de turnos. Exige que el nombre aparezca ahí, y no abre la base. Se borra la línea que confirma lo guardado, `commit`. Cada pedido abre y cierra su propia conexión. ¿Avisa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el segundo pedido lee con otra conexión y el nombre no está",
+        "No: para enterarse, una prueba tiene que abrir la base ella misma",
+        "No: la página muestra lo que se escribió, esté confirmado o no"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. Lo que se escribió sin confirmar se pierde al cerrar la conexión del primer pedido, y el segundo no lo encuentra. Pedir la página es otra manera de mirar lo que quedó guardado. La segunda opción toma una manera como si fuera la única. La tercera sería cierta si los dos pedidos compartieran la conexión. Es lo mismo que en la clase 9 de Datos y bases de datos: importa quién pregunta."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En un commit que dice «Corregir el cálculo del vuelto» cambian dos archivos. En `vuelto.py`, una cuenta. En `test_vuelto.py`, una prueba que exigía 150 ahora exige 105. Las pruebas pasan. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el commit tenga un solo motivo, y lo tiene: el vuelto",
+        "Cuál de los dos números es el vuelto correcto según la regla",
+        "Que las pruebas pasen también en otra computadora"
+      ],
+      "correcta": 1,
+      "explicacion": "Cuál es el correcto. La prueba pasa porque ahora exige lo que el programa devuelve. Puede ser que 150 estuviera mal y se corrigieran los dos, o que se haya roto la cuenta y se haya cambiado la prueba para que no avise. Las líneas no lo dicen: hay que hacer la cuenta a mano. Un solo motivo por commit, como en la clase 3, ayuda a encontrarlo, pero no dice si está bien."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una app de una huerta recibe avisos por `POST /avisos`, con dos campos: `texto`, obligatorio, y `cantero`, un número de 1 a 6. Si algo no cumple, contesta 422 y no guarda. Si está bien, guarda y contesta 303. Sin mirar la clase, escribí: qué manda y qué mira la prueba de un cantero equivocado; un cambio en la aplicación que esa prueba tiene que notar y otro que no tiene por qué notar; qué rompe algo y se le escapa; y qué observación te haría dudar de que la prueba sirve.",
+      "respuesta_modelo": "Arma su propia base, vacía. Manda `texto` con algo escrito y `cantero` con 7, para que esté mal una sola cosa. Mira que conteste 422 y que en la base no haya ningún aviso. Tiene que notar que se borre el control del cantero, o que se guarde antes de controlar. No tiene por qué notar que se le cambie el nombre a la función que revisa los datos. Se le escapa que se borre la regla del texto, porque siempre manda uno, o que un aviso válido se guarde con el cantero cambiado: para eso hacen falta otras pruebas. Dudaría si, al borrar el control del cantero en una copia, la prueba siguiera pasando; o si fallara sola y pasara junto con las demás.",
+      "explicacion": "El error más probable es mandar solo el cantero, sin texto: el 422 llega igual, por la otra regla, y la prueba no cuida nada. El segundo es mirar el 422 y no la base. Un cantero 7 dice más que un 100, porque está justo pasando el límite. Si no pusiste ningún cambio que se escape, volvé a la idea central: una prueba mira una cosa, y conviene saber cuál no. También valen otros cambios, si explicás qué línea de la prueba los nota."
+    }
+  ]
+}
