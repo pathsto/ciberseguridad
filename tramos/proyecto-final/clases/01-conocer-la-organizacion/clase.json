@@ -1,0 +1,137 @@
+{
+  "id": "proyecto-final/01",
+  "titulo": "Conocer la organización y acordar el trabajo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Abrir una terminal, moverte entre carpetas, correr un programa de Python y guardar un cambio con Git.",
+    "Leer una consulta SELECT corta y una tabla de SQLite.",
+    "Reconocer en un dibujo dónde cambia quién controla un dato, y decir qué demuestra un registro y qué no.",
+    "Saber que solo se prueba lo propio o lo que tiene autorización escrita."
+  ],
+  "entender": [
+    "Por qué correr el uso normal antes de cambiar nada muestra de qué depende cada tarea.",
+    "Qué diferencia hay entre lo que dice una ficha, lo que muestra un archivo y lo que prueba un pedido.",
+    "Por qué tener una clave no es tener permiso, y qué tiene que decir un acuerdo para servir."
+  ],
+  "construir": {
+    "que": "La base de tu proyecto final: el uso normal medido, el inventario, el diagrama con sus límites de confianza, la tabla de quién puede hacer qué y un acuerdo de una página.",
+    "comprobar": "Corré las diez tareas en tu copia y pasá el verificador sobre tu entrega. Después buscá a mano tres filas de la tabla de accesos y repetí la prueba que dice su evidencia. El caso que descubre un trabajo flojo es el préstamo de otro grupo: si tu tabla dice que no se puede ver porque no está en la lista, falta mandar el pedido."
+  },
+  "objetivos": [
+    "Medir qué cambia el uso normal en la base y en los registros, y seguir un préstamo del mensaje al aviso",
+    "Escribir un inventario donde cada fila dice de dónde salió",
+    "Dibujar las conexiones y marcar dónde cambia quién elige lo que viaja",
+    "Probar con cuentas propias qué puede hacer cada quien hoy, incluido el agente",
+    "Escribir un acuerdo con propósito, alcance, exclusiones, límites, autorización y una condición para frenar"
+  ],
+  "minutos": 446,
+  "bibliografia": [
+    {
+      "ref": "nist-inicio-es",
+      "grupo": "base",
+      "para_que": "En español. «Gobernar» e «Identificar» son la lectura de la parte 1."
+    },
+    {
+      "ref": "nist-inicio-en",
+      "grupo": "base",
+      "para_que": "En inglés. Es la misma guía; de «Identify» salen las columnas del inventario."
+    },
+    {
+      "ref": "ncsc-riesgo",
+      "grupo": "base",
+      "para_que": "En inglés. Los pasos 1 y 2: el contexto, el alcance y qué describir en el dibujo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El primer día en un sistema ajeno (8 min)",
+      "texto": "Caso ficticio. Una asociación que presta vestuario te pide que te ocupes de la seguridad de sus sistemas. Tienen una web, una base de datos, copias y un agente que lee mensajes y carga reservas. Quien administra todo te da su clave y te dice: «mirá lo que quieras». Escribí: 1) las tres primeras cosas que harías, en orden; 2) qué estás autorizado a hacer y quién te lo autorizó; 3) cómo sabrías, dentro de un mes, si algo que cambiaste rompió una tarea. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Mirar antes de tocar (7 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué se anota y qué se arregla (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dónde cambia quién manda (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que se ve y lo que se probó (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un acuerdo antes de empezar (7 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Clave, permiso y freno (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/01-conocer-la-organizacion",
+      "verifica": "labs/01-conocer-la-organizacion/check.sh",
+      "titulo": "Conocer La Percha Andariega (325 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "Una entrega ajena de esta etapa (20 min)",
+      "pista": "Para cada frase, buscá si alguien lo probó, lo preguntó o lo supuso. Y si habla de un permiso, quién puede darlo."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (23 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu primera entrega del proyecto (25 min)"
+    }
+  ]
+}

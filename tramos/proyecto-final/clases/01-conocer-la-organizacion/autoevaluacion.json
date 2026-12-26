@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un taller de costura le da a una pasante la tarea de anotar cómo está su sistema de pedidos. La pasante escribe: «Los pedidos los borra solo la dueña». Se lo dijo la dueña. En el código, la ruta para borrar no pregunta quién es la persona, y nadie mandó ese pedido con otra cuenta. ¿Cómo queda la fila?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Solo la dueña puede borrar; evidencia: lo dijo la dueña»",
+        "«La regla es que borre la dueña; el código no lo controla; falta probarlo con otra cuenta»",
+        "«Cualquiera puede borrar; evidencia: se probó en el sistema»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: separa la regla, lo que muestra el código y lo que falta. La dueña cuenta lo que quiere que pase, y el código dice otra cosa, así que su palabra no alcanza para la primera. La tercera puede terminar siendo cierta, pero dice que se probó, y nadie lo hizo: podría haber otra comprobación antes de llegar a esa ruta. En una tabla que solo lleva sí o no, esta fila espera a la prueba."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un vivero tiene un agente que lee reseñas de clientes y, con cada una, escribe un resumen en la base. Después, la web muestra el resumen a la encargada. ¿En qué flecha entra algo que el vivero no controla y sigue presente en las que siguen?",
+      "tipo": "opcion",
+      "opciones": [
+        "Clientes → reseñas: lo que escriben llega al agente, a la base y a la web",
+        "Agente → base: ahí el texto pasa a ser del vivero",
+        "Web → encargada: es la única que ve una persona"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. El texto lo elige quien escribe la reseña, y el resumen se arma con eso: puede llevar adentro algo ajeno en cada paso. Guardarlo en la base no lo vuelve propio, que es el error de la segunda opción. Que lo mire una persona tampoco cambia quién lo eligió. Por eso el límite se marca donde entra, y se vuelve a mirar en cada lugar donde ese texto se usa."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una radio autorizó por escrito a revisar «la web de la programación, en la copia de prueba, hasta el viernes». El jueves, la prueba muestra que la web guarda las claves de los conductores en un archivo. Una de esas claves es también la del correo de un conductor, según él mismo contó. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entrás al correo un momento, para mostrar que el problema es grave",
+        "Seguís hasta el viernes y lo contás en el informe, junto con lo demás",
+        "No usás esa clave, y avisás hoy a quien te autorizó"
+      ],
+      "correcta": 2,
+      "explicacion": "Avisás hoy y no usás la clave. El correo no está en la autorización, y entrar no hace falta para saber que el riesgo existe: el conductor ya lo contó. Esperar al viernes respeta el alcance, y deja a una persona expuesta un día más por algo que ya sabés. Por eso conviene que el acuerdo diga a quién se avisa y cuándo, y no solo dónde se prueba."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En el registro de una biblioteca se lee: «agente, reservar, libro 40, bien». Una socia dice que ella no pidió ese libro. ¿Qué podés afirmar solo con ese renglón, si nadie lo alteró?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el agente cargó una reserva del libro 40",
+        "Que el agente la cargó a nombre de la socia por error",
+        "Que la socia no recuerda su pedido, porque el resultado fue «bien»"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que cargó una reserva del libro 40. El renglón no dice para quién ni con qué mensaje: para eso hay que mirar la reserva y el mensaje que la originó. «Por error» es una explicación posible, no un dato. Y «bien» quiere decir que la operación terminó, no que correspondía hacerla."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una cooperadora escolar te pide conocer su sistema de cuotas. Esto es lo que hay: una planilla en la computadora de la secretaría; un programa que cada noche la copia en un disco externo; un servicio de otra empresa que manda recordatorios, con la lista de correos cargada; y una cuenta «cooperadora» que comparten cuatro personas. La presidenta autoriza los trabajos. El tesorero te manda la clave por mensaje y dice «arreglá lo que veas». Escribí: 1) un inventario de cinco filas, cada una con de dónde salió; 2) dos flechas que crucen un límite, y por qué; 3) una fila de la tabla de accesos que hoy no podrías completar, y qué prueba falta; 4) las partes 3, 4, 5 y 6 del acuerdo; 5) qué le contestás al tesorero.",
+      "respuesta_modelo": "1) Planilla, disco externo con las copias, servicio de recordatorios, cuenta «cooperadora» y personas que la usan. Por ahora, la evidencia de las cinco es este relato: todavía no vi ningún archivo, y eso se anota. 2) De la planilla al servicio de recordatorios: salen correos de familias hacia otra empresa. De la secretaría al disco externo: los mismos datos quedan en un objeto que alguien puede llevarse, y no sabemos quién lo guarda. También vale la entrada de cada una de las cuatro personas con la misma cuenta. 3) «Quién borró una cuota»: con una cuenta compartida no se puede separar a las cuatro personas. O «quién puede leer el disco»: falta conectarlo con otra cuenta, en una prueba autorizada. 4) Queda afuera el servicio de recordatorios, que es de otra empresa. No se manda ningún recordatorio ni se borra ninguna fila. Autoriza la presidenta, por escrito y con fecha. Se frena si aparece una planilla con datos que no son de cuotas o si la copia de la noche no se hace, y se le avisa a ella. 5) Que gracias, y que todavía no voy a usar la clave ni a arreglar nada: la autorización la da la presidenta, y por ahora el trabajo es conocer. Está bien si otra respuesta elige otras flechas u otras condiciones, siempre que se puedan señalar en el caso.",
+      "explicacion": "Mirá cuatro cosas en tu respuesta. Que la evidencia diga «me lo contaron» donde solo hay un relato. Que el servicio externo esté en el inventario y fuera de las pruebas. Que la condición para frenar sea algo que se ve. Y que la clave del tesorero no haya terminado contando como permiso. El error más común es empezar a arreglar la cuenta compartida: es un problema real, y le toca a otra etapa, con autorización."
+    }
+  ]
+}

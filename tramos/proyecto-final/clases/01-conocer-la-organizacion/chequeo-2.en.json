@@ -1,0 +1,32 @@
+{
+  "original": "334558e4e9b0",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "In the toy library, the program reads an outside email and writes in the spreadsheet the name of the game it found there. Why is it worth marking a boundary on the arrow from the program to the spreadsheet?",
+      "opciones": [
+        "Because the spreadsheet is a file and the program isn’t",
+        "Because everything a program writes crosses a boundary",
+        "Because the name of the game was chosen by whoever sent the email"
+      ],
+      "explicacion": "Because someone else chose that data. The program is the toy library’s, but it carries something from outside, and if nobody looked at it on the way it reaches the spreadsheet just as it was written. The first option looks at the shape of the boxes, which doesn’t count. The second would mark everything, and then the drawing doesn’t help decide where to check. If the program wrote only the time it ran, that arrow would bring nothing from outside."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. On a library’s website, the “Remove member” button appears only in the director’s account. You noted that by looking at the two screens. What can you write in the access table about a member’s account?",
+      "opciones": [
+        "That it can’t remove members, because it doesn’t have the button",
+        "Nothing yet about removing members: that request still has to be sent with their account",
+        "That it can remove members, because hiding a button is never enough"
+      ],
+      "explicacion": "Nothing yet. You saw two screens, and the server is what decides. You still have to send the request with the member’s account, on your copy, and look at what is left in the database. The first option confuses the screen with the permission. The third also gets ahead of itself: the server may be checking it properly, besides hiding the button."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. On your copy you send, with a neighbour’s account, the request to approve a booking of the hall. The answer is 303 and it takes you to the list. What evidence is missing before you write “can approve”?",
+      "opciones": [
+        "Seeing in the database whether that booking was approved, and in whose name",
+        "None: a 303 is an answer with no error",
+        "Repeating the request until it gives 200"
+      ],
+      "explicacion": "You still have to look at the database. A 303 only sends you to another page: a program can answer it after approving and also after doing nothing. The booking’s row, and who appears in the log, say what happened. Waiting for a 200 doesn’t help: that number is about the answer, not about the change."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un club de remo te pide que conozcas su sistema y le cuentes cómo está. Todavía no hablaron de qué podés cambiar. En la lista de cuentas aparece «mlopez», que nadie del equipo te nombró. ¿Qué hacés hoy?",
+      "tipo": "opcion",
+      "opciones": [
+        "La bloqueás: si alguien la necesita, va a avisar",
+        "La anotás, con el lugar donde la viste, y preguntás qué la usa",
+        "Le cambiás la contraseña, que se puede volver atrás"
+      ],
+      "correcta": 1,
+      "explicacion": "La anotás y preguntás. El pedido de hoy es conocer, y nadie te autorizó a cambiar. Además no sabés qué depende de esa cuenta: puede ser de alguien que se fue, o la que usa un programa todas las noches. Bloquear y cambiar la contraseña son arreglos posibles más adelante, con permiso y sabiendo a quién afectan. El error más común es confundir «parece peligroso» con «me toca decidirlo a mí». Que algo se pueda volver atrás tampoco lo autoriza."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un consultorio usa un programa de turnos que corre en los servidores de otra empresa. Quien arma el inventario lo deja afuera: «no es nuestro, no lo podemos tocar». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que va adentro, y se anota quién lo controla",
+        "Que está bien: el inventario lista lo que el consultorio puede arreglar",
+        "Que va adentro solo si guarda contraseñas del consultorio"
+      ],
+      "correcta": 0,
+      "explicacion": "Va adentro. El inventario lista de qué depende el trabajo, y sin turnos el consultorio no atiende. Que lo maneje otra empresa es un dato para anotar, porque cambia qué se puede hacer cuando falla. La segunda opción confunde dos preguntas: de qué dependo y qué puedo cambiar. La tercera mira un solo tipo de dato: los nombres y horarios de los pacientes también importan."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Las ocho tareas de uso normal de una panadería pasan hoy. Alguien escribe en el informe: «El sistema está bien configurado, porque las ocho tareas pasaron». ¿Qué parte se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Toda: si algo estuviera mal, alguna tarea fallaría",
+        "Ninguna: sin mirar el código no se puede afirmar nada",
+        "Que esas ocho tareas funcionaron en esta corrida"
+      ],
+      "correcta": 2,
+      "explicacion": "Se sostiene que esas ocho tareas funcionaron. Prueban lo que tiene que andar, y no lo que tendría que estar prohibido: una cuenta con permisos de más hace bien todas las tareas. La primera opción es la trampa más habitual. La segunda se pasa para el otro lado: haber visto funcionar algo es evidencia, aunque limitada."
+    }
+  ]
+}

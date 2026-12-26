@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa de turnos escucha en `127.0.0.1:9000`, en la computadora de la recepción. Desde el teléfono de una médica, en la misma red, la página no abre. En la recepción sí. No hay ninguna falla. ¿Qué lo explica?",
+      "tipo": "opcion",
+      "opciones": [
+        "El teléfono necesita la contraseña del programa",
+        "Esa dirección solo se alcanza desde la misma computadora",
+        "El puerto 9000 no sirve para páginas web"
+      ],
+      "correcta": 1,
+      "explicacion": "`127.0.0.1` es la dirección con la que cada computadora se habla a sí misma. Un programa que escucha solo ahí no recibe pedidos de otros equipos, y en el teléfono esa dirección apunta al propio teléfono. Pedir contraseña es otra cosa: primero hay que llegar. Un puerto puede servir una página aunque no sea el habitual. En este proyecto la web del caso escucha así, y eso también es un dato del inventario."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una planilla dice «baja de socio 114, hecha por: recepción». La cuenta «recepción» la usan tres personas. ¿Qué demuestra ese renglón, si nadie lo alteró?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se dio la baja usando esa cuenta",
+        "Que la baja la hizo quien estaba de turno",
+        "Que las tres personas estuvieron de acuerdo"
+      ],
+      "correcta": 0,
+      "explicacion": "Demuestra que se usó la cuenta. Cuál de las tres personas fue no se puede leer ahí, porque la cuenta es compartida. «Quien estaba de turno» es una suposición razonable, y para sostenerla hace falta otra fuente. Vas a necesitar la misma cautela al leer registros en los que figura «agente»."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un club, el programa de socios entra a la base con una cuenta que puede leer, cambiar y borrar todo. Solo usa la lectura, para mostrar el listado del día. Nunca borró nada. ¿Qué conviene anotar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el programa solo lee, y su historia lo muestra",
+        "Que la base está mal hecha, porque deja que haya cuentas así",
+        "Que la cuenta puede más de lo que su tarea necesita"
+      ],
+      "correcta": 2,
+      "explicacion": "Que puede más de lo que necesita. Que hasta hoy solo haya leído habla del pasado. El permiso dice qué pasaría si el programa tiene un error o si otra persona usa esa cuenta. La base no está mal hecha por permitirlo: alguien eligió ese permiso, y se puede achicar. En la tabla de accesos va lo que cada quien puede hacer, no solo lo que suele hacer."
+    }
+  ]
+}
