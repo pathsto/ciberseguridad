@@ -99,6 +99,7 @@
     {
       "numero": 11,
       "titulo": "Depender de un proveedor y poder irse",
+      "carpeta": "11-depender-de-un-proveedor",
       "practica": "Qué se aprende: calcular cuánto costaría cambiar de proveedor, encontrar dependencias que no se ven y decidir cuáles se aceptan. Leer en inglés «The different types of lock-in» y «Balancing risk and opportunity in the cloud» en la guía de GOV.UK sobre dependencia técnica. Primera parte: con ocho servicios de una organización ficticia, anotar proveedor, para qué se usa, formato en que devuelve los datos, plazo para irse y en qué otro proveedor se apoya; tachar uno por vez y contar qué se corta. Después decidir ante un aumento: se paga 500 por mes y va a costar 700; pasarse a otro cuesta 3600 y después 550 por mes. Calcular desde qué mes conviene. Guardar el mapa y la cuenta: se puede cortar acá y seguir otro día. Segunda parte: ensayar una salida y pasar a CSV, con un programa corto que da la clase, doscientos registros inventados que el proveedor entrega en JSON y volver a leerlos. Un dato importante no viene en la exportación: encontrarlo. Resultado: el mapa, la decisión y la salida ensayada. Se comprueba así: coinciden la cantidad de registros y la suma de un campo, y la lista de lo que falta sale de comparar con la pantalla de ejemplo. Recuerda la clase 4 en una frase; se puede hacer sola."
     },
     {

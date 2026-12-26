@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Volvé a la peluquería canina: paga 60 por mes, va a pagar 75, el otro programa cuesta 63 y pasarse cuesta 180. ¿Desde qué mes conviene irse?",
+      "opciones": [
+        "Desde el mes 16",
+        "Desde el mes 13",
+        "Desde ninguno, porque 63 es más que 60"
+      ],
+      "correcta": 0,
+      "explicacion": "Desde el 16. Se ahorran 75 menos 63, o sea 12 por mes, y 180 entre 12 da 15. En el mes 15 las dos suman 1125. Si elegiste 13, dividiste por 15, que es el aumento y no el ahorro. Si elegiste la tercera, comparaste con un precio que ya no se ofrece."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una librería puede cortar el contrato de su programa cualquier mes, sin pagar nada. Pero sus 300 fichas de proveedores solo se abren con ese programa, y volver a escribirlas lleva 50 horas. ¿Qué la ata?",
+      "opciones": [
+        "El contrato",
+        "La parte técnica",
+        "Nada: puede irse cualquier mes"
+      ],
+      "correcta": 1,
+      "explicacion": "La parte técnica. El contrato la deja ir, pero irse cuesta 50 horas de escribir fichas. La tercera opción es lo que se contesta al leer solo el contrato. Son dos preguntas distintas, y hay que hacer las dos."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "En la carpintería, quedarse cuesta 110 por mes; irse, 240 una vez y 90 por mes. Se entera de que va a cerrar dentro de 10 meses. ¿Qué le conviene, y por cuánto?",
+      "respuesta_modelo": "Quedarse. En 10 meses, quedarse cuesta 1100, e irse, 240 más 900: 1140. Son 40 menos.",
+      "explicacion": "Quedarse, por 40. El programa nuevo es más barato por mes, pero en 10 meses se ahorran 200 y pasarse cuesta 240. El precio mensual no alcanza para decidir: hace falta saber cuánto tiempo se va a usar."
+    }
+  ]
+}
