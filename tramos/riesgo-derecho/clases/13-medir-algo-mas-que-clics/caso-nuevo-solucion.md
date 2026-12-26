@@ -35,4 +35,4 @@ Acá hacerlo es mejor que ensayarlo: cuando termina, la cuenta ya quedó protegi
 ## Si te trabaste
 
 - **Comparaste 10 personas con 20** y pensaste que subió más el grupo que no fue. Son grupos de distinto tamaño: hay que pasar a porcentajes.
-- **Propusiste la charla obligatoria** porque «al menos no hace mal». Son 200 × 90 minutos, o sea 300 horas, para algo que no se pudo ver.
+- **Propusiste la charla obligatoria** porque «al menos no hace mal». Son 200 × 90 minutos, o sea 300 horas, para algo que no se pudo ver. Además, 80 de esas 200 personas ya tienen el segundo factor.

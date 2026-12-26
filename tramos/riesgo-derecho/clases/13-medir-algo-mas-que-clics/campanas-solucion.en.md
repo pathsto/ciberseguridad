@@ -27,7 +27,7 @@ Your words may be different. The numbers have to match, and so does what the dat
 1. From 22 ÷ 30 = 0.73. The calculation is right. The problem is what is said with it: it only talks about the group with the course.
 2. **20 of the 22 points**, 91%.
 3. **2 points**: 2 people in every 100.
-4. The message was clumsier, and the day and time were different. It is also valid to say that everyone had already received one test message, or that two months had gone by. The data do not say which one weighed.
+4. The message was clumsier, and the day and time were different. It is also valid to say that everyone had already received one test message, or that two months had gone by. The data do not say which one mattered.
 
 A good doubt, if you had it: what if those who took the course told the others about it? It could be. In that case, part of the drop without the course would come from the course too. The data neither show it nor rule it out. It is another reason not to write “the course was useless”.
 

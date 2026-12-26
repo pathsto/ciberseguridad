@@ -1,5 +1,5 @@
 ---
-original: 632665771a3f
+original: 5cd2410dfbde
 ---
 # The language school network’s report
 
@@ -18,7 +18,9 @@ All three are in English. Read only what is indicated.
 - §3.2, page 6: table 1 and the two paragraphs that explain it, “Summary Statistics” and the one that starts with “Table 1 underscores”.
 - §5.2, page 9: it is a single paragraph, with its footnote.
 - §6.2, from page 11: the first paragraph and the two that discuss the 19%, “Our data shows…” and “Our models provide…”.
-- §7, page 13: “Limitations”.
+- §7, from the end of page 13 to page 14: “Limitations”, up to “Future Directions”.
+
+You will see OR, CI and P in brackets. They are figures from the statistical model: you can skip them.
 
 1. Which message got the most clicks and which the fewest? If someone sends the first one now and the other a month later, with no course at all, what will they see?
 2. How much better did the trained groups do, said in points and said as a percentage?

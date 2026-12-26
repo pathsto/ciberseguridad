@@ -1,5 +1,5 @@
 ---
-original: d0525d99d1b7
+original: 1384eeac41c1
 ---
 # A one-hour talk, in ten minutes
 
@@ -27,7 +27,7 @@ In the whole network, six people in Payments change supplier accounts. This is t
 >
 > 1. A request arrives, by whatever route. Nothing is changed yet.
 > 2. The phone number is looked up in the signed contract. No contact detail that comes in the request is used.
-> 3. The person named in the contract is called and asked whether they requested the change.
+> 3. The contact named in the contract is called and asked whether they requested the change.
 > 4. **If they say yes**, it goes to a second person in Payments, who approves it. **If they say no**, nothing is changed and support is told. **If nobody answers**, nothing is changed and the same number is called again another day.
 > 5. The date, the number called, who answered and what was decided are written down.
 
@@ -50,7 +50,7 @@ Use these materials. Copy them onto separate pieces of paper:
 - **Three answers**, each on a folded slip: “Yes, we requested it”, “We did not request any change” and “Nobody answers”.
 - **Record.** A blank sheet.
 
-Instead of calling, you write down the number you would dial and only then open **one** slip, drawn without looking.
+Instead of calling, you write down the number you would dial and only then open **one** slip, drawn without looking. If you draw the “yes”, your part ends when you write down that it goes to the second person: nobody has to play that role.
 
 In “what is seen at the end”, write what the record has to contain for **each** of the three answers. Do it before rehearsing.
 

@@ -1,5 +1,5 @@
 ---
-original: b3c83559703f
+original: bec42c0b02a2
 ---
 # Solution: the cinema’s talk
 
@@ -38,4 +38,4 @@ Here doing it is better than rehearsing it: by the end, the account is already p
 ## If you got stuck
 
 - **You compared 10 people with 20** and thought the group that did not go went up more. The groups are different sizes: you have to turn them into percentages.
-- **You proposed the compulsory talk** because “at least it does no harm”. It is 200 × 90 minutes, that is, 300 hours, for something that could not be seen.
+- **You proposed the compulsory talk** because “at least it does no harm”. It is 200 × 90 minutes, that is, 300 hours, for something that could not be seen. Besides, 80 of those 200 people already have the second factor.

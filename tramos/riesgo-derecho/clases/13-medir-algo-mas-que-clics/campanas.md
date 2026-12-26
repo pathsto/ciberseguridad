@@ -15,7 +15,9 @@ Las tres están en inglés. Leé solo lo que se indica.
 - §3.2, página 6: la tabla 1 y los dos párrafos que la explican, «Summary Statistics» y el que empieza con «Table 1 underscores».
 - §5.2, página 9: es un solo párrafo, con su nota al pie.
 - §6.2, desde la página 11: el primer párrafo y los dos que comentan el 19 %, «Our data shows…» y «Our models provide…».
-- §7, página 13: «Limitations».
+- §7, desde el final de la página 13 hasta la 14: «Limitations», hasta antes de «Future Directions».
+
+Vas a ver OR, CI y P entre paréntesis. Son datos del modelo estadístico: podés saltearlos.
 
 1. ¿Qué mensaje tuvo más clics y cuál menos? Si alguien manda primero uno y al mes el otro, sin ningún curso, ¿qué va a ver?
 2. ¿Cuánto mejor les fue a los grupos capacitados, dicho en puntos y dicho en porcentaje?

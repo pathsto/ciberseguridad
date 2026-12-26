@@ -24,7 +24,7 @@ En toda la red, seis personas de Pagos cambian cuentas de proveedores. Este es e
 >
 > 1. Llega un pedido, por la vía que sea. Todavía no se cambia nada.
 > 2. Se busca el teléfono en el contrato firmado. No se usa ningún dato de contacto que venga en el pedido.
-> 3. Se llama y se pregunta a la persona que figura en el contrato si pidieron el cambio.
+> 3. Se llama y se pregunta al contacto que figura en el contrato si pidieron el cambio.
 > 4. **Si dice que sí**, se pasa a una segunda persona de Pagos, que lo aprueba. **Si dice que no**, no se cambia nada y se avisa a soporte. **Si no atiende**, no se cambia nada y se vuelve a llamar otro día al mismo número.
 > 5. Se anota la fecha, el número al que se llamó, quién contestó y qué se decidió.
 
@@ -47,7 +47,7 @@ Usá estos materiales. Copialos en papeles separados:
 - **Tres respuestas**, cada una en un papelito doblado: «Sí, lo pedimos nosotros», «No pedimos ningún cambio» y «No atiende nadie».
 - **Registro.** Una hoja en blanco.
 
-En lugar de llamar, se escribe el número que se marcaría y recién entonces se abre **un** papelito, sacado sin mirar.
+En lugar de llamar, se escribe el número que se marcaría y recién entonces se abre **un** papelito, sacado sin mirar. Si sale el «sí», tu parte termina al anotar que pasa a la segunda persona: nadie tiene que hacer ese papel.
 
 En «qué se ve al final», escribí qué tiene que haber en el registro para **cada una** de las tres respuestas. Hacelo antes de ensayar.
 

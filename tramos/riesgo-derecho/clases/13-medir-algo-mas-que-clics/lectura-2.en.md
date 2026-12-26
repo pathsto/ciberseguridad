@@ -31,8 +31,8 @@ To make better use of it, ask for more: how many people reported, at what time e
 
 At a healthcare organization in California, a research team analysed an eight-month experiment with more than 19,500 people and ten test messages. Lots were drawn to make five groups: four received training when they clicked and one, the control group, saw an error page.
 
-- **The message weighed a lot.** Depending on which one it was, from 1.8% to 30.8% of people clicked.
-- **The training weighed little.** On average, the trained groups had 1.7 points fewer clicks than the control group. Said the other way, and according to the study’s model, they were 9.5% less likely to fall for it.
+- **The message mattered a lot.** Depending on which one it was, from 1.8% to 30.8% of people clicked.
+- **The training mattered little.** On average, the trained groups had 1.7 points fewer clicks than the control group. Said the other way, and according to the study’s model, they were 9.5% less likely to fall for it.
 - **It does not look like chance.** With thousands of people per group, a difference that small can be told apart. Telling it apart from chance does not mean it is big.
 
 And what does it not say?
