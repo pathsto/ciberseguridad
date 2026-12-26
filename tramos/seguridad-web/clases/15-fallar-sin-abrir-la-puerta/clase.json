@@ -1,0 +1,182 @@
+{
+  "id": "seguridad-web/15",
+  "titulo": "Fallar sin abrir la puerta ni contar de más: errores y registros",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y cambiar un programa corto en Python, con funciones, listas, diccionarios, `if` y `try`, como en Resolución de problemas y programación.",
+    "Leer un `UPDATE` y un `INSERT`, y saber qué es una transacción, como en la clase 9 de Datos y bases de datos. La segunda lectura lo recuerda.",
+    "Decir qué puede contestar un registro y qué no, como en la clase 15 de Datos y bases de datos. La tercera lectura lo recuerda.",
+    "Correr un comando en una terminal. Flask, las pruebas y JSON se explican acá."
+  ],
+  "entender": [
+    "Por qué una comprobación que no pudo terminar tiene que negar, y cómo un programa abre sin que ningún renglón diga que sí.",
+    "Por qué lo que muestra la página y lo que quedó guardado se comprueban por separado.",
+    "Qué puede contestar un registro según sus campos, y qué dato no tiene que entrar."
+  ],
+  "construir": {
+    "que": "Una aplicación en Flask que, cuando algo falla, niega el permiso, deshace la operación entera y muestra un mensaje general con una referencia, con un registro en JSON por línea y las pruebas que cuidan todo eso.",
+    "comprobar": "Antes del arreglo, Ana ve una reparación ajena, la 3 queda terminada sin batería y la página muestra la consulta; después, no. El caso que descubre un trabajo mal hecho es hacer fallar otro paso de la operación: si queda algo a medias, se cambió el orden y no la causa. Comprobá también que Ana siga viendo la 2, que Bruno le autorizó."
+  },
+  "objetivos": [
+    "Seguir el camino de una excepción hasta ver si una comprobación de permiso abre o niega, y hacer que niegue.",
+    "Guardar juntos los cambios de una operación, y comprobar que no queda nada a medias cuando falla cualquiera de sus pasos.",
+    "Mostrar a la persona un mensaje general con una referencia, y dejar el detalle en el registro.",
+    "Escribir cada evento como una línea JSON con quién, a nombre de quién, qué, sobre qué, cómo terminó y cuándo, sin claves, cookies ni tokens.",
+    "Contestar una pregunta con un registro citando el campo que la sostiene, o decir qué campo falta."
+  ],
+  "minutos": 296,
+  "bibliografia": [
+    {
+      "ref": "errores-top10",
+      "grupo": "base",
+      "para_que": "En inglés. «How to prevent» es la primera lectura de la parte 1: deshacer la operación entera y atrapar lo que nadie previó."
+    },
+    {
+      "ref": "registros-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Which events to log» y «Data to exclude» se leen en la parte 1. También trae los campos de un evento y qué es log injection."
+    },
+    {
+      "ref": "errores-owasp-es",
+      "grupo": "base",
+      "para_que": "En castellano. Una lista corta sobre errores: negar por defecto y no mostrar datos internos."
+    },
+    {
+      "ref": "asvs-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. El capítulo V16: la hora en UTC (16.2.2), el mensaje general (16.5.1) y no abrir cuando hay una excepción (16.5.3)."
+    },
+    {
+      "ref": "agente-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Monitoring & Observability»: anotar por separado al agente y a la persona, y qué tapar antes de escribir."
+    },
+    {
+      "ref": "flask-errores",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se escribe una función para los errores que nadie atrapó, y qué pasa con los 403 y los 404."
+    },
+    {
+      "ref": "flask-debug",
+      "grupo": "base",
+      "para_que": "En inglés. La advertencia del comienzo: por qué el modo debug no va en una aplicación que usan otras personas."
+    },
+    {
+      "ref": "sqlite3-transaccion-es",
+      "grupo": "base",
+      "para_que": "En castellano. Qué hace `with con:` cuando el bloque termina bien y cuando se lanza una excepción."
+    },
+    {
+      "ref": "sqlite3-transaccion-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma documentación."
+    },
+    {
+      "ref": "json-python-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes en inglés. `json.dumps` y `json.loads`, y qué caracteres escribe escapados."
+    },
+    {
+      "ref": "json-python-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma documentación."
+    },
+    {
+      "ref": "registros-owasp-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano. Qué sigue después de esta clase: cuidar la integridad del registro, quién lo lee y mandarlo a otro lugar."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un cineclub tiene una página para sus socios. Un día, el programa no pudo leer el archivo con quién está al día, y entró a la sala cualquiera. Otro día, a Marta le descontaron un crédito y no le quedó la entrada. La pantalla le mostró un texto largo con nombres de archivos. Cuando preguntó, el registro decía solo «10/06 error». ¿Por qué pudo pasar cada cosa? ¿Qué tendría que haber hecho el programa las dos veces? ¿Qué le mostrarías a Marta? ¿Qué anotarías en el registro para poder contestarle, y qué no anotarías nunca? Contestá sin buscar y explicá por qué. Guardá la respuesta: la vas a revisar al final.",
+      "titulo": "El cineclub que dejó pasar a todos (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Ante la duda, no (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Abrir o negar (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Entera o nada, y sin contar de más (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo guardado y lo que se ve (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un registro que contesta (11 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué dice un evento (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/15-fallar-sin-abrir-la-puerta",
+      "verifica": "labs/15-fallar-sin-abrir-la-puerta/check.sh",
+      "titulo": "Tres fallas y un registro (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, separá lo que el programa comprobó de lo que alguien supone. Preguntate qué mira cada prueba y quién escribió cada dato.",
+      "titulo": "Las notas para quien siga (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

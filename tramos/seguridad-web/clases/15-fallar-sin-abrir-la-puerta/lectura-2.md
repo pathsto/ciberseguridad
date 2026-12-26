@@ -51,7 +51,7 @@ A Tomás le aparece una página como esta, recortada:
 
 ```text
 Traceback (most recent call last):
-  File "/home/taller/app/taller/trabajo.py", line 15, in terminar
+  File "/home/taller/app/taller/trabajo.py", line 13, in terminar
     con.execute("UPDATE repuestos SET cantidad = cantidad - 1 WHERE tipo = ?", (tipo,))
 sqlite3.IntegrityError: CHECK constraint failed: cantidad >= 0
 ```

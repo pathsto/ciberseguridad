@@ -1,16 +1,19 @@
-# Tres fallas y un registro
+---
+original: 272b08e9f1f8
+---
+# Three failures and a log
 
-**Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, las guías de OWASP y la documentación de Python y de Flask. Sirven para buscar cómo se escribe algo, no para que te den las pruebas o el arreglo hechos. En la parte 6, **sin ayuda**. Todo es gratis y sin cuenta.
+**Help allowed: documentation** in parts 1 to 5: the class texts, the OWASP guides and the Python and Flask documentation. They are for looking up how something is written, not for being given the tests or the fix ready-made. In part 6, **no help**. Everything is free and needs no account.
 
-**Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
+**Before checking,** write what you expect to see. **Afterwards,** compare and explain the difference. Close each part with something your evidence demonstrates and something it does not.
 
-La práctica suma 180 minutos en seis partes. El mejor lugar para cortar es al terminar la parte 3: hasta ahí son las tres fallas, y después viene el registro. Los minutos de cada parte no cuentan la preparación.
+The practice adds up to 180 minutes in six parts. The best place to stop is at the end of part 3: up to there it is the three failures, and then comes the log. The minutes for each part do not include the preparation.
 
-**Las fallas se provocan solo en esta copia del taller,** que corre en tu máquina con datos inventados. Provocar errores en una aplicación ajena, sin autorización escrita, no es parte de esta práctica ni está bien.
+**The failures are caused only in this copy of the workshop,** which runs on your machine with made-up data. Causing errors in someone else’s application, without written authorisation, is not part of this practice and is not right.
 
-**Qué necesitás.** Una terminal, un editor de texto y Python 3.10 o posterior. Hace falta conexión una sola vez, para instalar Flask, la herramienta con la que está escrita la aplicación.
+**What you need.** A terminal, a text editor and Python 3.10 or later. A connection is needed only once, to install Flask, the tool the application is written with.
 
-**Los archivos.** Bajá el repositorio y copiá la carpeta inicial. Después armá un **entorno virtual**: una carpeta, `.venv`, donde se instala Flask sin tocar el Python de tu sistema.
+**The files.** Download the repository and copy the starting folder. Then set up a **virtual environment**: a folder, `.venv`, where Flask is installed without touching your system’s Python.
 
 ```sh
 git clone https://github.com/pathsto/ciberseguridad
@@ -21,150 +24,152 @@ python3 -m venv .venv
 python3 -m pip install -r requirements.txt
 ```
 
-`cp -R` copia una carpeta con todo lo que tiene adentro. `-m venv .venv` crea el entorno, y `. .venv/bin/activate` lo activa en esa terminal. `pip` es el instalador de Python, y `requirements.txt` dice qué versión de Flask instalar. Si cerrás la terminal, volvé a la carpeta y repetí solo la línea que activa.
+`cp -R` copies a folder with everything inside it. `-m venv .venv` creates the environment, and `. .venv/bin/activate` activates it in that terminal. `pip` is Python’s installer, and `requirements.txt` says which version of Flask to install. If you close the terminal, go back to the folder and repeat only the line that activates.
 
-Sin `git`, bajá el ZIP desde la página del repositorio y copiá esa carpeta a mano. En Windows, creá el entorno con `py -m venv .venv`, activalo con `.venv\Scripts\activate` y después escribí `python` donde dice `python3`. No probamos la práctica en Windows ni en Mac: si algo da distinto, anotalo.
+Without `git`, download the ZIP from the repository’s page and copy that folder by hand. On Windows, create the environment with `py -m venv .venv`, activate it with `.venv\Scripts\activate` and from then on write `python` where it says `python3`. We have not tested the practice on Windows or on a Mac: if something comes out different, write it down.
 
-| Archivo | Qué es |
+The programs, the pages and the messages are in Spanish. This guide explains the words you need.
+
+| File | What it is |
 | --- | --- |
-| `taller/permisos.py` | Quién puede ver cada reparación |
-| `taller/trabajo.py` | Terminar una reparación: tres cambios en la base |
-| `taller/errores.py` y `taller/templates/error.html` | La página que se ve cuando algo falla. El segundo es su **plantilla**: el HTML, con huecos `{{ }}` que completa el programa |
-| `taller/registro.py` | Anota los eventos |
-| `taller/ingreso.py` | Entrar y salir. Se cambian dos renglones |
-| `provocar.py` | Provoca las tres fallas y muestra qué quedó |
-| `apoyo.py` | Arma un taller de prueba, con una base y un registro temporales |
-| `pruebas/test_modelo.py` | La prueba del permiso, para tomar de modelo, y los controles del uso común |
-| `pruebas/test_fallas.py` | Acá van tus ocho pruebas |
-| `servir.py` | Optativo: abre el taller en el navegador |
+| `taller/permisos.py` (permissions) | Who can see each repair |
+| `taller/trabajo.py` (work) | Finishing a repair: three changes in the database |
+| `taller/errores.py` and `taller/templates/error.html` | The page that is seen when something fails. The second is its **template**: the HTML, with gaps `{{ }}` that the program fills in |
+| `taller/registro.py` (log) | Records the events |
+| `taller/ingreso.py` (sign-in) | Signing in and out. Two lines are changed |
+| `provocar.py` (cause) | Causes the three failures and shows what was left |
+| `apoyo.py` (support) | Sets up a test workshop, with a temporary database and log |
+| `pruebas/test_modelo.py` | The permission test, to use as a model, and the controls for ordinary use |
+| `pruebas/test_fallas.py` | Your eight tests go here |
+| `servir.py` | Optional: opens the workshop in the browser |
 
-El resto funciona y no hace falta leerlo. El caso, las cuentas y los datos son ficticios. Ana y Bruno son clientes, Tomás repara y Carla coordina. Las reparaciones 1, 3 y 5 son de Ana, y la 2 y la 4, de Bruno. Bruno autorizó a Ana a ver la 2. En la 4, la lista de autorizadas quedó vacía por error. Quedan dos pantallas y ninguna batería.
+The rest works and there is no need to read it. The case, the accounts and the data are fictional. Ana and Bruno are customers, Tomás repairs and Carla coordinates. Repairs 1, 3 and 5 are Ana’s, and 2 and 4, Bruno’s. Bruno authorised Ana to see 2. In repair 4, the list of authorised accounts was left empty by mistake. There are two screens left (`pantalla`) and no batteries (`bateria`).
 
-**Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje.
+**If something fails, do not go on to the next step.** Write down the command and the message.
 
-- `No module named 'flask'`: el entorno no está activado, o falta instalar.
-- `No module named 'apoyo'` o `'taller'`: no estás en la carpeta `taller15`.
-- `ensurepip is not available`: en Ubuntu y Debian, el módulo `venv` se instala aparte, con el paquete `python3-venv`.
-- `NameError`: falta un `import` al comienzo de ese archivo.
-- Si una prueba dice `ERROR` y no `FAIL`, se cortó antes de comparar: leé el último renglón de ese bloque.
-- Si una página da 500 y no sabés por qué, mirá en el registro el campo `error`, o corré la prueba y leé lo que muestra la terminal.
+- `No module named 'flask'`: the environment is not active, or it still has to be installed.
+- `No module named 'apoyo'` or `'taller'`: you are not in the `taller15` folder.
+- `ensurepip is not available`: on Ubuntu and Debian, the `venv` module is installed separately, with the `python3-venv` package.
+- `NameError`: an `import` is missing at the top of that file.
+- If a test says `ERROR` and not `FAIL`, it stopped before comparing: read the last line of that block.
+- If a page gives 500 and you do not know why, look at the `error` field in the log, or run the test and read what the terminal shows.
 
-**Si no podés instalar Flask,** leé los programas, hacé las predicciones, escribí igual las pruebas y los arreglos, y compará con las salidas de la solución. En tu informe anotá «leído» en lo que no corriste.
+**If you cannot install Flask,** read the programs, make the predictions, write the tests and the fixes anyway, and compare with the solution’s outputs. In your report write “read” for what you did not run.
 
-## 1. Dónde está la duda (25 min)
+## 1. Where the doubt is (25 min)
 
-Leé tres secciones cortas, las tres en inglés:
+Read three short sections, all three in English:
 
-- «How to prevent», en [A10 de OWASP Top 10:2025](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/).
-- «Which events to log» y «Data to exclude», en la [guía de registros de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).
+- “How to prevent”, in [A10 of OWASP Top 10:2025](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/).
+- “Which events to log” and “Data to exclude”, in the [OWASP logging guide](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html).
 
-Contestá con tus palabras:
+Answer in your own words:
 
-1. Según A10, ¿qué hay que hacer con una operación que falló por la mitad? ¿Qué riesgo tiene tratar de seguirla?
-2. De la lista de lo que siempre conviene anotar, elegí tres eventos que existan en este taller.
-3. ¿Qué dice la guía sobre los identificadores de sesión? ¿Hay una manera de seguir una sesión sin escribirlo?
+1. According to A10, what should be done with an operation that failed halfway? What is the risk of trying to carry on with it?
+2. From the list of what should always be recorded, choose three events that exist in this workshop.
+3. What does the guide say about session identifiers? Is there a way to follow a session without writing it down?
 
-Ahora leé `permisos.py`, `trabajo.py`, `errores.py` y `registro.py`, y completá un renglón por cada uno:
+Now read `permisos.py`, `trabajo.py`, `errores.py` and `registro.py`, and fill in one row for each:
 
-| Archivo | Qué puede fallar o llegar | Qué hace hoy el programa | Qué tendría que hacer |
+| File | What can fail or arrive | What the program does today | What it should do |
 | --- | --- | --- | --- |
 
-Si las páginas no abren, contestá con las lecturas y anotá que no lo cotejaste.
+If the pages do not open, answer with the readings and write down that you did not check it against them.
 
-**Para retomar:** guardá la tabla.
+**To pick up again:** keep the table.
 
-## 2. Provocar las tres (25 min)
+## 2. Causing all three (25 min)
 
-1. **Predicción.** `provocar.py` hace esto en un taller de prueba: Ana pide la reparación 4, que es de Bruno; Tomás termina la 3 sin baterías en el depósito; alguien prueba entrar con distintos nombres y claves, y Ana le pide un resumen al agente. Escribí qué código va a recibir cada pedido, cómo va a quedar la 3 y qué renglones va a tener el registro.
-2. Corré `python3 provocar.py`, guardá la salida y compará. La base muestra el estado de la reparación, cuántos comentarios tiene y los repuestos que quedan.
-3. ¿Qué mostró la página de error que no hacía falta? Marcá una consulta y una ruta.
-4. En el registro, buscá: un dato que no tendría que estar, un renglón que no corresponde a ningún pedido, algo que hizo el agente y figura como hecho por Ana, y qué quedó anotado de la falla de Tomás.
-5. ¿Por qué Ana vio la 4 sin que nadie le diera permiso? Señalá el renglón de `permisos.py`.
+1. **Prediction.** `provocar.py` does this in a test workshop: Ana asks for repair 4, which is Bruno’s; Tomás finishes repair 3 with no batteries in the storeroom; someone tries to sign in with different names and passwords, and Ana asks the agent for a summary. Write which code each request will get, how repair 3 will end up and which lines the log will have.
+2. Run `python3 provocar.py`, keep the output and compare. The database shows the status of the repair (`en curso`, in progress, or `terminada`, finished), how many comments it has and the spare parts left. `Antes` means before, and `Después`, after.
+3. What did the error page show that was not needed? Mark one query and one path.
+4. In the log, look for: a piece of data that should not be there, a line that belongs to no request, something the agent did that appears as done by Ana, and what was recorded of Tomás’s failure.
+5. Why did Ana see repair 4 without anyone giving her permission? Point to the line in `permisos.py`.
 
-**Para retomar:** guardá la salida.
+**To pick up again:** keep the output.
 
-## 3. Negar, deshacer y no contar (40 min)
+## 3. Deny, undo and do not tell (40 min)
 
-**Todavía no toques la carpeta `taller`.**
+**Do not touch the `taller` folder yet.**
 
-1. Leé `pruebas/test_modelo.py`. La prueba del permiso ya está escrita.
-2. En `pruebas/test_fallas.py` escribí dos:
-   - que, si terminar la 3 falla, todo quede **como estaba**. `self.tomas.post("/reparaciones/3/terminar")` manda el pedido. `self.taller.como_quedo(3)` da el estado, la cantidad de comentarios y los repuestos: guardalo antes y compará después;
-   - que la página de error no muestre la consulta, la ruta ni el traceback.
-3. **Predicción.** ¿Cuáles van a fallar? Corré las pruebas y guardá la salida:
+1. Read `pruebas/test_modelo.py`. The permission test is already written.
+2. In `pruebas/test_fallas.py` write two:
+   - that, if finishing repair 3 fails, everything stays **as it was**. `self.tomas.post("/reparaciones/3/terminar")` sends the request. `self.taller.como_quedo(3)` gives the status, the number of comments and the spare parts: save it before and compare afterwards;
+   - that the error page does not show the query, the path or the traceback.
+3. **Prediction.** Which ones will fail? Run the tests and keep the output:
 
    ```sh
    python3 -m unittest discover -s pruebas 2> antes-fallas.txt
    ```
 
-   `discover -s pruebas` busca los archivos de esa carpeta que empiezan con `test` y corre sus pruebas. `2>` manda al archivo la salida de errores, que es donde escribe `unittest`.
-4. Arreglá las tres fallas. Estas son las reglas:
+   `discover -s pruebas` looks for the files in that folder that start with `test` and runs their tests. `2>` sends the error output to the file, which is where `unittest` writes.
+4. Fix the three failures. These are the rules:
 
-   | Qué | Regla |
+   | What | Rule |
    | --- | --- |
-   | El permiso | Si la lista de autorizadas no se puede leer, no autoriza a nadie. No alcanza con prever el texto vacío: también puede decir `5` o `null`, que son JSON y no son una lista. Un dato roto en una reparación no deja a nadie sin la lista de las demás |
-   | La operación | Los tres cambios se guardan juntos o no se guarda ninguno, falle el que falle. La respuesta avisa que no se pudo |
-   | La página | Ante algo inesperado, código 500, un mensaje general y la referencia. Nada de consultas, rutas, nombres de archivo ni tipos de excepción. Los 403 y los 404 siguen igual |
+   | The permission | If the list of authorised accounts cannot be read, it authorises nobody. Allowing for the empty text is not enough: it can also say `5` or `null`, which are JSON and are not a list. Broken data in one repair leaves nobody without the list of the others |
+   | The operation | The three changes are saved together or none is saved, whichever one fails. The response says that it could not be done |
+   | The page | For anything unexpected, code 500, a general message and the reference. No queries, paths, file names or exception types. 403s and 404s stay the same |
 
-   Para la referencia, `registro.py` ya trae la función `referencia()`: da un código al azar, el mismo durante todo el pedido. En `errores.py` se importa con `from .registro import referencia`. Lo que le pasás a `render_template` con un nombre se muestra en la plantilla con ese nombre: `{{ referencia }}`.
-5. Corré las pruebas de nuevo.
-6. Alguien propone otro arreglo para la operación: descontar primero el repuesto y dejar los tres `commit` como están. ¿Tu prueba pasa con eso? ¿Qué puede quedar a medias igual?
+   For the reference, `registro.py` already has the function `referencia()`: it gives a random code, the same one throughout the request. In `errores.py` it is imported with `from .registro import referencia`. What you pass to `render_template` with a name is shown in the template under that name: `{{ referencia }}`.
+5. Run the tests again.
+6. Someone proposes another fix for the operation: take out the spare part first and leave the three `commit` as they are. Does your test pass with that? What can still end up half done?
 
-**Si te trabás:** `with con:` va en lugar de los `commit`, con los tres cambios adentro. Si después del arreglo todas las pruebas dan `ERROR`, leé el último renglón del primer bloque: suele faltar un `import`.
+**If you get stuck:** `with con:` goes in place of the `commit` calls, with the three changes inside. If after the fix all the tests give `ERROR`, read the last line of the first block: usually an `import` is missing.
 
-**Si preferís contestarle a Tomás «no quedan baterías»** con un código 400 o 409, vale: es un error previsto. Para probar la página general provocá otra falla, por ejemplo con `self.taller.en_la_base("DROP TABLE comentarios")`, que borra esa tabla en la base de prueba, y pidiendo después `/reparaciones/1` con la cuenta de Ana.
+**If you would rather tell Tomás “there are no batteries left”** with a 400 or 409 code, that is fine: it is an expected error, and in part 4 it goes in the log as `negado` (denied). To test the general page, cause another failure, for example with `self.taller.en_la_base("DROP TABLE comentarios")`, which deletes the comments table in the test database, and then asking for `/reparaciones/1` with Ana’s account.
 
-**Para retomar:** guardá los archivos y las dos salidas.
+**To pick up again:** keep the files and the two outputs.
 
-## 4. Un registro que se pueda leer (45 min)
+## 4. A log that can be read (45 min)
 
-1. Estas son las reglas. Un evento por renglón, cada uno un objeto JSON:
+1. These are the rules. One event per line, each one a JSON object:
 
-   | Campo | Regla |
+   | Field | Rule |
    | --- | --- |
-   | `hora` | UTC, terminada en `+00:00` o en `Z`. Se obtiene con `datetime.now(timezone.utc).isoformat(timespec="seconds")` |
-   | `actor` | El nombre de la cuenta que entró. `agente`, si actúa el agente. `null`, si nadie entró. En Python, `null` se escribe `None` |
-   | `a_nombre_de` | Con el agente, el nombre de la persona. Si no, `null` |
-   | `accion`, `objeto`, `resultado` | Los que ya recibe `anotar` |
-   | `referencia` | La de `referencia()` |
+   | `hora` (time) | UTC, ending in `+00:00` or in `Z`. You get it with `datetime.now(timezone.utc).isoformat(timespec="seconds")` |
+   | `actor` | The name of the account that signed in. `agente`, if the agent acts. `null`, if nobody signed in. In Python, `null` is written `None` |
+   | `a_nombre_de` (on behalf of) | With the agent, the person’s name. Otherwise, `null` |
+   | `accion`, `objeto`, `resultado` (action, object, result) | Those `anotar` already receives |
+   | `referencia` | The one from `referencia()` |
 
-   Los errores llevan un campo más, `error`, con qué excepción fue y en qué función: lo arma `lugar(error)`. No entra ningún otro dato: ni claves, ni cookies, ni tokens, ni el mensaje de la excepción, ni lo que va después del `?` en una dirección.
-2. En `test_fallas.py` escribí seis pruebas más:
-   - que, cuando Ana pide la 4, quede un evento con resultado `error` sobre `reparacion:4`;
-   - que la referencia de la página de error sea la de su evento;
-   - que, cuando Ana ve la 1, el evento tenga los siete campos con lo que corresponde;
-   - que un nombre con un salto de línea, `"ana\n10/03 09:00 carla salir cuenta:carla"`, deje un solo evento y sin `actor`;
-   - que no se anoten las claves ni la cookie. Entrá primero con una clave equivocada y después con `CLAVE`, pedí una página más y buscá las tres cosas en el registro;
-   - que lo que hace el agente en `/resumen` figure a nombre de Ana.
+   Errors have one more field, `error`, with which exception it was and in which function: `lugar(error)` builds it. No other data goes in: no passwords, no cookies, no tokens, no exception message, and nothing that comes after the `?` in an address.
+2. In `test_fallas.py` write six more tests:
+   - that, when Ana asks for repair 4, there is an event with the result `error` on `reparacion:4`;
+   - that the reference on the error page is the one in its event;
+   - that, when Ana sees repair 1, the event has the seven fields with what belongs in them;
+   - that a name with a line break, `"ana\n10/03 09:00 carla salir cuenta:carla"`, leaves a single event and no `actor`;
+   - that neither the passwords nor the cookie are recorded. Sign in first with a wrong password and then with `CLAVE`, the right one, ask for one more page and look for the three things in the log;
+   - that what the agent does at `/resumen` (summary) appears on behalf of Ana.
 
-   `self.taller.registro()` da el registro como texto y `self.taller.eventos()`, como una lista de diccionarios: el último es `eventos()[-1]`. `self.taller.visita()` da un cliente que todavía no entró, y se entra con `visita.post("/ingresar", data={"nombre": ..., "clave": ...})`. `visita.get_cookie("sesion").value` es el valor de su cookie.
-3. **Predicción.** ¿Cuántas van a fallar? Corré las pruebas y guardá la salida en `antes-registro.txt`.
-4. Cambiá `anotar` en `registro.py`. Al comienzo del archivo hacen falta `import json` y `from datetime import datetime, timezone`. `g.get("cuenta")` da la cuenta del pedido, o `None`. `g.get("por_agente", False)` da `True` cuando actúa el agente; ya lo marca la ruta del resumen. `anotar` recibe hoy un `detalle`, y ahí es donde `ingreso.py` manda la clave y la sesión: decidí si ese lugar sigue existiendo.
-5. Hacé que queden anotadas las dos fallas que hoy no dejan rastro:
-   - en `permisos.py`, que la comprobación no se pudo hacer. El `except` puede dar la excepción con un nombre: `except Exception as error:`;
-   - en `errores.py`, lo inesperado. Como acción y objeto sirven `request.method` y `request.path`: el método y la dirección, sin lo que va después del `?`. `request` se importa de `flask`.
-6. Corré todas las pruebas, guardá la salida en `despues.txt` y corré `provocar.py` otra vez. Compará el registro con el de la parte 2.
+   `self.taller.registro()` gives the log as text and `self.taller.eventos()`, as a list of dictionaries: the last one is `eventos()[-1]`. `self.taller.visita()` gives a client that has not signed in yet, and you sign in with `visita.post("/ingresar", data={"nombre": ..., "clave": ...})`, where `nombre` is the name and `clave`, the password. `visita.get_cookie("sesion").value` is the value of its cookie.
+3. **Prediction.** How many will fail? Run the tests and keep the output in `antes-registro.txt`.
+4. Change `anotar` (record) in `registro.py`. At the top of the file you need `import json` and `from datetime import datetime, timezone`. `g.get("cuenta")` gives the account of the request, or `None`. `g.get("por_agente", False)` gives `True` when the agent acts; the summary’s route already sets it. Today `anotar` receives a `detalle` (detail), and that is where `ingreso.py` sends the password and the session: decide whether that place still exists.
+5. Have the two failures that leave no trace today recorded:
+   - in `permisos.py`, that the check could not be done. The `except` can give the exception a name: `except Exception as error:`;
+   - in `errores.py`, the unexpected. As action and object you can use `request.method` and `request.path`: the method and the address, without what comes after the `?`. `request` is imported from `flask`.
+6. Run all the tests, keep the output in `despues.txt` and run `provocar.py` again. Compare the log with the one from part 2.
 
-**Para retomar:** guardá los archivos y las salidas.
+**To pick up again:** keep the files and the outputs.
 
-## 5. Romperlo y comprobar (15 min)
+## 5. Break it and check (15 min)
 
-1. **Rompelo a propósito.** Elegí un arreglo, deshacelo y corré las pruebas. ¿Falla la que esperabas? Volvé a ponerlo.
-2. Corré el verificador desde `taller15`, con el entorno activado:
+1. **Break it on purpose.** Choose a fix, undo it and run the tests. Does the one you expected fail? Put it back.
+2. Run the checker from `taller15`, with the environment active:
 
    ```sh
    sh ../ciberseguridad/tramos/seguridad-web/labs/15-fallar-sin-abrir-la-puerta/check.sh .
    ```
 
-   En Windows: `python ..\ciberseguridad\tramos\seguridad-web\labs\15-fallar-sin-abrir-la-puerta\comprobar.py .`
+   On Windows: `python ..\ciberseguridad\tramos\seguridad-web\labs\15-fallar-sin-abrir-la-puerta\comprobar.py .`
 
-El verificador trabaja sobre una copia. Provoca fallas en cada paso, prueba nombres raros y lee tu registro. Después le hace once cambios a tu aplicación, de a uno: con cada uno tiene que fallar alguna de tus pruebas. Un «Todo bien» no dice que tu tabla y tus explicaciones estén bien.
+The checker works on a copy. It causes failures at each step, tries odd names and reads your log. Then it makes eleven changes to your application, one at a time: with each one, some test of yours has to fail. `bien` means fine and `FALLA`, failure. A «Todo bien» (all fine) does not say that your table and your explanations are right.
 
-**Para retomar:** guardá la salida del verificador.
+**To pick up again:** keep the checker’s output.
 
-## 6. Sin ayuda: la ludoteca (30 min)
+## 6. No help: the toy library (30 min)
 
-En papel. Caso ficticio. Una ludoteca presta juegos de mesa. Su programa anota cada ingreso y todo lo que se hace con un préstamo: verlo, renovarlo, cambiarle la fecha o borrarlo, también cuando se niega o falla. Las operaciones que fallan se deshacen enteras. En la ludoteca son tres horas menos que en UTC. Este es el registro completo de la noche del 3 de junio, de 21 a 23:
+On paper. A fictional case. A toy library lends board games. Its program records each sign-in and everything that is done with a loan: seeing it, renewing it, changing its date or deleting it, also when it is denied or fails. Operations that fail are undone whole. At the toy library it is three hours earlier than in UTC. This is the complete log for the night of 3 June, from 21:00 to 23:00. In it, `prestamo` is loan; `cambiar fecha`, change the date; `borrar`, delete; and `renovar`, renew:
 
 ```json
 {"hora": "2027-06-04T00:12:08+00:00", "actor": "nuria", "a_nombre_de": null, "accion": "ver", "objeto": "prestamo:31", "resultado": "hecho", "referencia": "4e1a90c2b7d5"}
@@ -175,17 +180,17 @@ En papel. Caso ficticio. Una ludoteca presta juegos de mesa. Su programa anota c
 {"hora": "2027-06-04T01:27:31+00:00", "actor": "olmo", "a_nombre_de": null, "accion": "renovar", "objeto": "prestamo:18", "resultado": "hecho", "referencia": "d20b96fa13c7"}
 ```
 
-Contestá tres preguntas. Para cada una, citá los campos que sostienen tu respuesta. **Una no se puede contestar:** decí cuál y qué campo le falta al registro.
+Answer three questions. For each one, cite the fields that support your answer. **One cannot be answered:** say which one and which field the log is missing.
 
-1. Olmo escribe: «Anoche, a eso de las diez y media, me salió un error con la referencia 73c8d41e5f02. ¿Qué estaba haciendo? ¿Quedó renovado?».
-2. ¿Qué fecha de devolución tenía el préstamo 31 antes del cambio?
-3. ¿Quién cambió esa fecha, a pedido de quién y a qué hora de la ludoteca?
+1. Olmo writes: “Last night, at about half past ten, I got an error with the reference 73c8d41e5f02. What was I doing? Did it get renewed?”.
+2. What return date did loan 31 have before the change?
+3. Who changed that date, at whose request and at what time at the toy library?
 
-Alguien leyó el registro y anotó: «A las 22:02, Nuria borró el préstamo 31. Un minuto después, Olmo quiso entrar y puso mal la clave».
+Someone read the log and noted: “At 22:02, Nuria deleted loan 31. A minute later, Olmo tried to sign in and got the password wrong”.
 
-4. ¿Qué dice de verdad el registro sobre cada una de esas dos frases?
+4. What does the log really say about each of those two sentences?
 
-Por último, el programa hace esta comprobación antes de renovar. `consultar_deuda` le pregunta a otro programa cuánto debe esa persona. Si el otro no contesta a tiempo, lanza `TimeoutError`:
+Finally, the program makes this check before renewing. `puede_renovar` means “can renew”, and `socio`, member. `consultar_deuda` asks another program how much that person owes (`deuda`, debt). If the other one does not answer in time, it raises `TimeoutError`:
 
 ```python
 def puede_renovar(socio):
@@ -197,6 +202,6 @@ def puede_renovar(socio):
     return deuda == 0
 ```
 
-5. ¿Qué contesta si no hay deuda, si hay y si el otro programa no responde? ¿Dónde está el problema? Escribí el arreglo y la prueba que lo cuidaría.
+5. What does it answer if there is no debt, if there is, and if the other program does not respond? Where is the problem? Write the fix and the test that would look after it.
 
-**Para retomar:** guardá tu respuesta antes de abrir la solución.
+**To pick up again:** keep your answer before opening the solution.

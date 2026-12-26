@@ -1,0 +1,32 @@
+{
+  "original": "023e66c03666",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "A fictional case. A club moves 10 balls from the storeroom to the court with two changes in the database: it subtracts in one place and adds in the other. Both go between `BEGIN` and `COMMIT`. The program closes suddenly after the subtraction. When the database is opened again, what is seen?",
+      "opciones": [
+        "Ten balls fewer in the storeroom, because the subtraction had already run",
+        "The same as before starting, in both places",
+        "The complete move, because the database finishes what was missing by itself"
+      ],
+      "explicacion": "What was there before. The changes of a transaction stay when the `COMMIT` arrives, and it did not. The first option describes what happens without a transaction: having run a change is not having saved it. Nor does the database complete what is missing, because it does not know what came next. Today you will see what to do with this when what fails is one step and the program keeps running."
+    },
+    "rep-2": {
+      "enunciado": "A fictional case. A catering service keeps in an audit table who changed each menu, when, and the old and the new value. Someone asks why Monday’s dessert was changed. What can be answered with that table?",
+      "opciones": [
+        "Who changed it, when and what it said before; the reason is not there",
+        "The reason, because it follows from comparing the old value with the new one",
+        "Nothing, because an audit table is only useful for finding attacks"
+      ],
+      "explicacion": "Who, when and what it said. The reason is not one of those fields. Comparing the two values may suggest an explanation, and it is still an assumption. The third option narrows it too much: it is useful for any question its fields can answer. Today you will decide which fields a log has."
+    },
+    "rep-3": {
+      "enunciado": "A web application answers three requests with the codes 403, 404 and 500. Which one says that the server’s program failed?",
+      "opciones": [
+        "The 403",
+        "The 404",
+        "The 500"
+      ],
+      "explicacion": "The 500. The 403 says that the server understood the request and does not allow it, and the 404, that it cannot find what was asked for or does not want to say whether it exists. Those two are responses someone foresaw. A 500 usually comes out when nobody foresaw what happened, and that is what this class is about."
+    }
+  }
+}

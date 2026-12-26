@@ -1,28 +1,31 @@
-# Un registro que contesta
+---
+original: a24e6d5c0219
+---
+# A log that answers
 
-## Qué tiene que decir un evento
+## What an event has to say
 
-Bruno llama: «¿alguien vio mi reparación?». Para contestar hace falta un registro, y que cada **evento**, o sea, cada cosa que se anota, diga lo suficiente:
+Bruno phones: “Has anyone seen my repair?”. Answering takes a log, and each **event**, that is, each thing recorded, has to say enough. The fields and their values are in Spanish, as in the program:
 
-| Campo | Qué dice | Ejemplo |
+| Field | What it says | Example |
 | --- | --- | --- |
-| `hora` | Cuándo, en UTC | `2027-03-10T14:02:05+00:00` |
-| `actor` | Quién lo hizo | `ana` |
-| `a_nombre_de` | Por encargo de quién, si no fue por su cuenta | `null` |
-| `accion` | Qué quiso hacer | `ver` |
-| `objeto` | Sobre qué | `reparacion:4` |
-| `resultado` | Cómo terminó: `hecho`, `negado` o `error` | `negado` |
-| `referencia` | De qué pedido es | `7c1e09b2d4f6` |
+| `hora` (time) | When, in UTC | `2027-03-10T14:02:05+00:00` |
+| `actor` | Who did it | `ana` |
+| `a_nombre_de` (on behalf of) | At whose request, if it was not on their own account | `null` |
+| `accion` (action) | What they wanted to do | `ver` (see) |
+| `objeto` (object) | To what | `reparacion:4` |
+| `resultado` (result) | How it ended: `hecho` (done), `negado` (denied) or `error` | `negado` |
+| `referencia` (reference) | Which request it belongs to | `7c1e09b2d4f6` |
 
-`null` es la manera de JSON de decir «nada». **UTC** es la hora de referencia en todo el mundo. «10/03 14:02», sola, no dice de qué lugar es, y en los países que cambian la hora hay una que se repite. Con UTC se pueden ordenar juntos los eventos de dos máquinas.
+`null` is JSON’s way of saying “nothing”. **UTC** is the reference time all over the world. “10/03 14:02”, on its own, does not say which place it belongs to, and in countries that change their clocks there is an hour that repeats. With UTC, the events of two machines can be sorted together.
 
-La `referencia` es la misma para todos los eventos de un pedido. Así se ve que la comprobación que falló y la página negada fueron parte de lo mismo.
+The `referencia` is the same for all the events of one request. That shows that the check that failed and the page that was denied were part of the same thing.
 
-Se anota lo que sale bien y lo que no: ingresos, permisos negados, cambios y errores. Si solo quedaran los errores, no habría cómo contestarle a Bruno. Tampoco va todo. En un registro lleno de cosas que nadie mira, lo importante pasa de largo.
+What goes well is recorded and so is what does not: sign-ins, denied permissions, changes and errors. If only the errors were kept, there would be no way to answer Bruno. Not everything goes in, either. In a log full of things nobody looks at, what matters goes unnoticed.
 
-## Un renglón, un evento
+## One line, one event
 
-El taller escribe cada evento como texto corrido. Alguien, en el casillero del nombre, manda uno con un salto de línea:
+The workshop writes each event as running text. Someone sends, in the name box, one with a line break. It imitates an event: `salir` means “sign out”, and `ingresar`, “sign in”.
 
 ```python
 import json
@@ -38,39 +41,39 @@ print(json.dumps({"accion": "ingresar", "objeto": "cuenta:" + nombre}))
 {"accion": "ingresar", "objeto": "cuenta:ana\n10/03 09:00 carla salir cuenta:carla"}
 ```
 
-En texto corrido quedaron dos renglones, y el segundo cuenta algo que Carla nunca hizo. Se llama **log injection**: un dato ajeno que agrega o cambia eventos.
+As running text there were two lines, and the second tells something Carla never did. It is called **log injection**: someone else’s data that adds or changes events.
 
-`json.dumps` arma un texto en JSON y escribe el salto como `\n`, dos caracteres comunes. Todo sigue en un renglón, y el nombre raro queda adentro de `objeto`, donde corresponde. Eso lo hace `json.dumps`. Si juntás las llaves y las comillas a mano, un nombre con comillas vuelve a romperlo.
+`json.dumps` builds a text in JSON and writes the break as `\n`, two ordinary characters. Everything stays on one line, and the odd name stays inside `objeto`, where it belongs. `json.dumps` is what does that. If you join the braces and the quotes by hand, a name with quotes breaks it again.
 
-## Lo que se escribió no es quién lo hizo
+## What was typed is not who did it
 
-Alguien escribe `ana` y una clave equivocada. ¿Quién fue? No se sabe. Lo único seguro es que alguien probó con esa cuenta. Entonces `actor` queda en `null` y el nombre va en `objeto`: `cuenta:ana`.
+Someone types `ana` and a wrong password. Who was it? Nobody knows. The only certain thing is that someone tried that account. So `actor` stays as `null` and the name goes in `objeto`: `cuenta:ana` (account).
 
-Con el agente pasa algo parecido. El taller tiene uno que arma un resumen para quien se lo pide. Si el evento dice solo `ana`, parece que Ana abrió todo a mano. Si dice solo `agente`, no se sabe para quién. Hacen falta los dos campos: `actor` es quien ejecutó y `a_nombre_de`, la persona cuyo permiso usó.
+Something similar happens with the agent. The workshop has one that puts together a summary for whoever asks. If the event says only `ana`, it looks as if Ana opened everything by hand. If it says only `agente`, nobody knows for whom. Both fields are needed: `actor` is who carried it out, and `a_nombre_de`, the person whose permission it used.
 
-## Lo que no va
+## What does not go in
 
-Un registro se guarda mucho tiempo y lo lee gente que no tendría por qué ver ciertos datos. No van las claves, las cookies de sesión ni los tokens: con uno de esos, quien lea el registro puede entrar como otra persona.
+A log is kept for a long time and is read by people who have no reason to see certain data. Passwords, session cookies and tokens do not go in: with one of those, whoever reads the log can sign in as someone else.
 
-Hay tres maneras de que se cuelen sin querer:
+There are three ways they slip in unintentionally:
 
-- **La clave mal escrita.** Parece inútil porque no sirvió. Muchas veces es la buena con una letra cambiada, o la de otra cuenta.
-- **El mensaje de una excepción.** `int("tornillo-verde-83")` falla con un mensaje que repite `tornillo-verde-83`. Alcanza con anotar qué excepción fue y en qué función.
-- **La dirección completa.** Lo que va después del `?` puede traer cualquier cosa, y un enlace para recuperar la cuenta lleva un token.
+- **The mistyped password.** It looks useless because it did not work. Often it is the right one with a letter changed, or the one for another account.
+- **The message of an exception.** `int("tornillo-verde-83")` fails with a message that repeats `tornillo-verde-83`. It is enough to record which exception it was and in which function.
+- **The full address.** What comes after the `?` can contain anything, and an account recovery link carries a token.
 
-Se puede mirar cada dato y sacar lo peligroso, o decidir de antemano qué campos entran y no dejar lugar para otros. Pensá cuál de las dos sigue funcionando cuando alguien agrega un campo nuevo al formulario.
+You can look at each piece of data and take out what is dangerous, or decide beforehand which fields go in and leave no room for others. Think about which of the two still works when someone adds a new field to the form.
 
-## Lo que un registro no puede contestar
+## What a log cannot answer
 
-Un registro contesta con los campos que tiene. Con los de la tabla se sabe quién cambió un costo y cuándo. No se sabe cuánto decía antes ni por qué lo cambió. Antes de sacar una conclusión, señalá el campo que la sostiene. Si no hay ninguno, la respuesta es que ese registro no alcanza, y qué campo falta.
+A log answers with the fields it has. With those in the table you know who changed a cost and when. You do not know what it said before or why they changed it. Before drawing a conclusion, point to the field that supports it. If there is none, the answer is that this log is not enough, and which field is missing.
 
-Que algo no figure tampoco prueba que no pasó: puede ser algo que el programa no anota. Y este registro es un archivo que la misma aplicación puede cambiar. Cuidarlo de quien la controle pide mandarlo a otro lugar, y eso queda fuera de esta clase.
+That something does not appear does not prove that it did not happen, either: it may be something the program does not record. And this log is a file that the application itself can change. Protecting it from whoever takes control of the application calls for sending it somewhere else, and that is outside this class.
 
-## Para llevarte
+## To take away
 
-- Una comprobación de permiso que no pudo terminar contesta que no, y queda anotada como error.
-- Los cambios que van juntos se guardan en una sola transacción. «Hecho» se anota cuando ya está hecho.
-- La persona ve un mensaje general y una referencia. El detalle queda adentro.
-- Cada evento es una línea JSON con quién, a nombre de quién, qué, sobre qué, cómo terminó y cuándo, sin claves, cookies ni tokens.
+- A permission check that could not finish answers no, and is recorded as an error.
+- Changes that belong together are saved in a single transaction. “Done” is recorded once it is done.
+- The person sees a general message and a reference. The detail stays inside.
+- Each event is one JSON line with who, on behalf of whom, what, to what, how it ended and when, with no passwords, cookies or tokens.
 
-> **Fuente:** qué eventos anotar, qué dice cada uno, qué datos dejar afuera y *log injection*, adaptados de «Which events to log», «Event attributes», «Data to exclude» y «Log Injection» en [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). La hora en UTC, del requisito 16.2.2 de [ASVS 5.0](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md). Anotar por separado el agente y la persona, de «Monitoring & Observability» en [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html). Las tres son de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: resumen, traducción y ejemplos propios. `json.dumps`, de su [documentación](https://docs.python.org/es/3/library/json.html), de Python Software Foundation; solo se enlaza. El caso, los nombres de los campos y los programas son propios.
+> **Source:** which events to record, what each one says, which data to leave out and *log injection*, adapted from “Which events to log”, “Event attributes”, “Data to exclude” and “Log Injection” in [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). The time in UTC, from requirement 16.2.2 of [ASVS 5.0](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md). Recording the agent and the person separately, from “Monitoring & Observability” in [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html). All three are by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: summary, translation and our own examples. `json.dumps`, from its [documentation](https://docs.python.org/3/library/json.html), by Python Software Foundation; it is only linked. The case, the names of the fields and the programs are our own.

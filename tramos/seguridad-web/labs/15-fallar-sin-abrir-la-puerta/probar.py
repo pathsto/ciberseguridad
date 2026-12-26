@@ -44,7 +44,7 @@ def normal(texto):
     """Lo que cambia en cada corrida, con un nombre fijo: rutas, horas, referencias y sesiones."""
     texto = re.sub(r'(File ")[^"]*?((?:taller|site-packages)[\\/])', r"\1RUTA/\2", texto)
     texto = re.sub(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d", "HORA", texto)
-    texto = re.sub(r"^\d\d/\d\d \d\d:\d\d(?= (?:-|ana|tomas) )", "HORA", texto, flags=re.M)
+    texto = re.sub(r"\b\d\d/\d\d \d\d:\d\d(?= (?:-|ana|tomas) )", "HORA", texto)
     texto = re.sub(r"\b[0-9a-f]{12}\b", "REFERENCIA", texto)
     texto = re.sub(r"sesion=[\w-]{43}", "sesion=SESION", texto)
     return re.sub(r"^(Ran \d+ tests?) in .*$", r"\1", texto, flags=re.M)
@@ -77,7 +77,7 @@ for archivo in ("lectura-1", "lectura-2", "lectura-3", "practica", "solucion-pra
 # Las piezas de la solución. Cada una es el archivo entero.
 ORIGINAL = {ruta: (inicial / ruta).read_text("utf-8") for ruta in (
     "taller/permisos.py", "taller/trabajo.py", "taller/errores.py", "taller/registro.py",
-    "taller/ingreso.py", "taller/templates/error.html", "pruebas/test_fallas.py")}
+    "taller/ingreso.py", "taller/reparaciones.py", "taller/templates/error.html", "pruebas/test_fallas.py")}
 P_FALLAS = bloque("solucion-practica", "def test_sin_repuesto_no_queda")
 P_REGISTRO = bloque("solucion-practica", "def test_un_salto_de_linea")
 
@@ -134,7 +134,9 @@ def unittest(carpeta):
 
 
 def renglones(salida):
-    return "".join(re.findall(r"^(?:FAIL|ERROR|AssertionError|Ran|OK).*\n", salida, re.M))
+    """Los que importan, cortados: un AssertionError puede traer la página entera."""
+    hallados = re.findall(r"^(?:FAIL|ERROR|AssertionError|IndexError|Ran|OK).*", salida, re.M)
+    return "".join(re.sub(r"^(AssertionError.{85}).+", r"\1…", r) + "\n" for r in hallados)
 
 
 pedir(bloque("lectura-1", "def test_un_permiso_que") in (inicial / "pruebas" / "test_modelo.py").read_text("utf-8"),
@@ -198,6 +200,9 @@ for consulta in (lambda s: 0, lambda s: 300, sin_respuesta):
     espacio["consultar_deuda"] = consulta
     resultados.append(espacio["puede_renovar"](9))
 pedir(resultados == [True, False, True], f"parte 6: sin deuda, con deuda y sin respuesta: {resultados}")
+exec(bloque("solucion-practica", "def puede_renovar("), espacio)
+espacio["consultar_deuda"] = sin_respuesta
+pedir(espacio["puede_renovar"](9) is False, "parte 6: con el arreglo, sin respuesta no renueva")
 eventos = [json.loads(r) for r in bloque("practica", "prestamo:31", "json").splitlines()]
 pedir([e["referencia"] for e in eventos if e["objeto"] == "/prestamos/18/renovar"] == ["73c8d41e5f02"], "parte 6: la referencia de Olmo")
 pedir([(e["actor"], e["a_nombre_de"]) for e in eventos if e["accion"] == "cambiar fecha"] == [("agente", "nuria")],
@@ -297,7 +302,17 @@ MISMA_PERSONA = en("registro", ('persona if por_agente else None', "persona"))
 PRUEBAS_MISMA = en("pruebas/test_fallas.py", ('self.assertIsNone(evento["a_nombre_de"])', 'self.assertEqual(evento["a_nombre_de"], "ana")'))
 SIN_SALTOS = en("registro", ('"objeto": objeto,', '"objeto": " ".join(objeto.split()),'))
 PRUEBAS_SIN_SALTOS = en("pruebas/test_fallas.py", ('"cuenta:" + nombre)', '"cuenta:" + nombre.replace("\\n", " "))'))
+CON_409 = cambiar(ORIGINAL["taller/reparaciones.py"], "    terminar(abierta(), reparacion, cuenta)\n", '''    try:
+        terminar(abierta(), reparacion, cuenta)
+    except sqlite3.IntegrityError:
+        anotar("terminar", f"reparacion:{numero}", "negado")
+        return pagina(reparacion, "No queda ese repuesto."), 409
+''').replace("from datetime import date,", "import sqlite3\nfrom datetime import date,")
+OTRA_FALLA = '''self.taller.en_la_base("DROP TABLE comentarios")
+        respuesta = self.ana.get("/reparaciones/1")'''
+PRUEBAS_409 = BUENA["pruebas/test_fallas.py"].replace('respuesta = self.tomas.post("/reparaciones/3/terminar")', OTRA_FALLA)
 ACEPTA = {
+    "un 409 con su mensaje cuando no hay repuesto": con(reparaciones=CON_409, pruebas=PRUEBAS_409),
     "todo adentro del try, con las dos excepciones": con(permisos=TODO_ADENTRO),
     "un solo commit al final": con(trabajo=UN_COMMIT),
     "rollback a mano": con(trabajo=CON_ROLLBACK),

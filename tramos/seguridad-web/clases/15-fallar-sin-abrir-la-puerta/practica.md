@@ -112,7 +112,7 @@ Si las páginas no abren, contestá con las lecturas y anotá que no lo cotejast
 
 **Si te trabás:** `with con:` va en lugar de los `commit`, con los tres cambios adentro. Si después del arreglo todas las pruebas dan `ERROR`, leé el último renglón del primer bloque: suele faltar un `import`.
 
-**Si preferís contestarle a Tomás «no quedan baterías»** con un código 400 o 409, vale: es un error previsto. Para probar la página general provocá otra falla, por ejemplo con `self.taller.en_la_base("DROP TABLE comentarios")`, que borra esa tabla en la base de prueba, y pidiendo después `/reparaciones/1` con la cuenta de Ana.
+**Si preferís contestarle a Tomás «no quedan baterías»** con un código 400 o 409, vale: es un error previsto, y en la parte 4 va al registro como `negado`. Para probar la página general provocá otra falla, por ejemplo con `self.taller.en_la_base("DROP TABLE comentarios")`, que borra esa tabla en la base de prueba, y pidiendo después `/reparaciones/1` con la cuenta de Ana.
 
 **Para retomar:** guardá los archivos y las dos salidas.
 

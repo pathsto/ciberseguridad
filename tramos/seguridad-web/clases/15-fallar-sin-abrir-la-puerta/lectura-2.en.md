@@ -1,20 +1,23 @@
-# Entera o nada, y sin contar de más
+---
+original: aeef16275d35
+---
+# All or nothing, and without telling too much
 
-## El tercer paso falla
+## The third step fails
 
-Cuando Tomás termina de cambiar una batería, el programa hace tres cambios en la base: marca la reparación como terminada, deja el comentario «Lista para retirar» y descuenta una batería del depósito. Después de cada uno llama a `con.commit()`, que guarda. `con` es la conexión con la base.
+When Tomás finishes changing a battery, the program makes three changes in the database: it marks the repair as finished, leaves the comment «Lista para retirar» (ready to collect) and takes one battery out of the storeroom. After each one it calls `con.commit()`, which saves. `con` is the connection to the database.
 
-Hoy no quedan baterías. La base tiene una regla, nunca menos de cero, y rechaza el tercer cambio:
+Today there are no batteries left. The database has a rule, never less than zero, and it rejects the third change:
 
-| Paso | ¿Quedó guardado? |
+| Step | Was it saved? |
 | --- | --- |
-| Estado: terminada | Sí |
-| Comentario: «Lista para retirar» | Sí |
-| Una batería menos | No |
+| Status: finished | Yes |
+| Comment: «Lista para retirar» | Yes |
+| One battery less | No |
 
-El cliente lee que puede pasar a buscar el teléfono, y a ese teléfono nadie le puso una batería. La regla del depósito funcionó. Lo que faltó es decirle a la base que los tres cambios son uno solo.
+The customer reads that they can come and collect the phone, and nobody has put a battery in that phone. The storeroom rule worked. What was missing was telling the database that the three changes are a single one.
 
-Eso es una **transacción**: un grupo de cambios que se guarda entero o no se guarda. En Python, con `sqlite3`, se puede escribir así:
+That is a **transaction**: a group of changes that is saved whole or not at all. In Python, with `sqlite3`, it can be written like this:
 
 ```python
 with con:
@@ -22,15 +25,15 @@ with con:
     con.execute("INSERT ...")
 ```
 
-Si el bloque termina bien, `with con:` hace el `commit`. Si adentro se lanza una excepción, hace el `rollback`, que deshace todos los cambios del grupo. **Después, la excepción sigue su camino:** alguien tiene que contestarle a Tomás.
+If the block ends well, `with con:` does the `commit`. If an exception is raised inside, it does the `rollback`, which undoes all the changes in the group. **Afterwards, the exception carries on:** someone has to give Tomás an answer.
 
-Cambiar el orden de los pasos no arregla la causa. Con el depósito primero, este caso no deja nada a medias. Pero la base también puede fallar en el segundo paso o en el tercero, por otro motivo.
+Changing the order of the steps does not fix the cause. With the storeroom first, this case leaves nothing half done. But the database can also fail at the second step or the third, for some other reason.
 
-Una transacción deshace lo que pasó en la base. No deshace un correo que ya salió ni un renglón que ya se escribió en otro archivo.
+A transaction undoes what happened in the database. It does not undo an email that has already gone out or a line already written to another file.
 
-## Dónde se anota que salió bien
+## Where to record that it went well
 
-Coordinación asigna una reparación a otra persona. Son dos cambios, y además el programa lo anota en el **registro**, el archivo donde queda qué pasó. Hay tres lugares posibles para esa anotación:
+Coordination assigns a repair to someone else. That is two changes, and the program also notes it in the **log**, the file that keeps what happened. There are three possible places for that note. In this function, `asignar` means “assign”, `numero` is the repair’s number and `tecnico`, whoever will repair it; the comment says “The person repairing it changed”:
 
 ```python
 def asignar(con, numero, tecnico, cuenta):
@@ -43,38 +46,38 @@ def asignar(con, numero, tecnico, cuenta):
     # C
 ```
 
-Pensá dónde iría un evento que dice `hecho`, y qué diría el registro en cada caso si falla el segundo cambio. El registro es otro archivo.
+Think about where an event saying `hecho` (done) would go, and what the log would say in each case if the second change fails. The log is another file.
 
-## Lo que se ve cuando algo falla
+## What is seen when something fails
 
-A Tomás le aparece una página como esta, recortada:
+Tomás gets a page like this one, shortened:
 
 ```text
 Traceback (most recent call last):
-  File "/home/taller/app/taller/trabajo.py", line 15, in terminar
+  File "/home/taller/app/taller/trabajo.py", line 13, in terminar
     con.execute("UPDATE repuestos SET cantidad = cantidad - 1 WHERE tipo = ?", (tipo,))
 sqlite3.IntegrityError: CHECK constraint failed: cantidad >= 0
 ```
 
-Es un **traceback**: el camino que hizo el programa hasta fallar. Alguien lo puso en la página para encontrar rápido los problemas. A quien programa le sirve. A Tomás no le dice qué hacer. Y a cualquiera que pueda provocar una falla le cuenta cómo se llaman las tablas, qué consulta se corre y dónde están los archivos.
+It is a **traceback**: the path the program took until it failed. Someone put it on the page to find problems quickly. It is useful to whoever writes the program. It does not tell Tomás what to do. And it tells anyone able to cause a failure what the tables are called, which query is run and where the files are.
 
-La información tiene dos destinos distintos:
+The information has two different destinations:
 
-| Quién | Qué necesita |
+| Who | What they need |
 | --- | --- |
-| La persona | Saber que no se pudo, y con qué volver a preguntar |
-| Quien mantiene el programa | Qué falló, dónde y durante qué pedido |
+| The person | To know that it could not be done, and what to quote when asking about it |
+| Whoever maintains the program | What failed, where and during which request |
 
-Los une una **referencia**: un código al azar que aparece en la página y en el registro. Con «7c1e09b2d4f6» se encuentra el evento, y ese código no dice nada del programa. Tampoco da permisos: para leer el registro hay que poder entrar al registro.
+A **reference** joins the two: a random code that appears on the page and in the log. With «7c1e09b2d4f6» the event can be found, and that code says nothing about the program. Nor does it grant permissions: to read the log you have to have access to the log.
 
-Un mensaje previsto puede ser más claro. «Ya estaba terminada» le sirve a Tomás y no muestra nada interno. El mensaje general es para lo que nadie esperaba.
+An expected message can be clearer. “It was already finished” is useful to Tomás and shows nothing internal. The general message is for what nobody expected.
 
-## Un solo lugar
+## A single place
 
-Flask, la herramienta con la que está hecha la aplicación, permite escribir una función para todo lo que nadie atrapó. Se marca con `@app.errorhandler(Exception)`. Así, una página nueva queda cubierta aunque quien la escriba no se acuerde de los errores.
+Flask, the tool the application is made with, lets you write one function for everything nobody caught. It is marked with `@app.errorhandler(Exception)`. That way, a new page is covered even if whoever writes it does not think about errors.
 
-Hay un detalle. En Flask, un 403 o un 404 también viajan como excepciones, del tipo `HTTPException`. Esas ya son una respuesta: la función las devuelve como están.
+There is one detail. In Flask, a 403 or a 404 also travels as an exception, of the type `HTTPException`. Those are already a response: the function returns them as they are.
 
-Y una advertencia: el **modo debug** de Flask abre una página desde la que se puede ejecutar código. Es para la máquina de quien programa, nunca para una aplicación que usan otras personas.
+And a warning: Flask’s **debug mode** opens a page from which code can be run. It is for the machine of whoever is programming, never for an application other people use.
 
-> **Fuente:** deshacer la operación entera, atrapar lo que nadie previó y hacerlo siempre en el mismo lugar, adaptados de «How to prevent» en [A10:2025 Mishandling of Exceptional Conditions](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/), de OWASP Top 10, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es). El mensaje general sin consultas ni rutas, del requisito 16.5.1 de [ASVS 5.0](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: resumen, traducción y ejemplos propios. Qué hace `with con:`, de la [documentación de sqlite3](https://docs.python.org/es/3/library/sqlite3.html#how-to-use-the-connection-context-manager), de Python Software Foundation. `errorhandler` y `HTTPException`, de [Handling Application Errors](https://flask.palletsprojects.com/en/stable/errorhandling/), y el modo debug, de [Debugging Application Errors](https://flask.palletsprojects.com/en/stable/debugging/), las dos de Pallets; solo se enlazan. El caso y los programas son propios.
+> **Source:** undoing the whole operation, catching what nobody foresaw and always doing it in the same place, adapted from “How to prevent” in [A10:2025 Mishandling of Exceptional Conditions](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/), by OWASP Top 10, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The general message without queries or paths, from requirement 16.5.1 of [ASVS 5.0](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: summary, translation and our own examples. What `with con:` does, from the [sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager), by Python Software Foundation. `errorhandler` and `HTTPException`, from [Handling Application Errors](https://flask.palletsprojects.com/en/stable/errorhandling/), and debug mode, from [Debugging Application Errors](https://flask.palletsprojects.com/en/stable/debugging/), both by Pallets; they are only linked. The case and the programs are our own.

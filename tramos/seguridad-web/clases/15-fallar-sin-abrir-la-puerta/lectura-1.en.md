@@ -1,10 +1,13 @@
-# Ante la duda, no
+---
+original: ff668bb6c6e7
+---
+# When in doubt, no
 
-## Una comprobación que no terminó
+## A check that did not finish
 
-Caso ficticio, el mismo de toda la clase. Un taller repara teléfonos y tiene una página donde cada cliente sigue sus reparaciones. Bruno puede autorizar a otra cuenta a ver la suya. El programa guarda esos permisos como un texto con números de cuenta, por ejemplo `[1, 5]`. Está escrito en **JSON**, un formato de texto para listas y otros datos que leen muchos programas.
+A fictional case, the same one throughout the class. A workshop repairs phones and has a page where each customer follows their repairs. Bruno can authorise another account to see his. The program keeps those permissions as a text with account numbers, for example `[1, 5]`. It is written in **JSON**, a text format for lists and other data that many programs read.
 
-Antes de mostrar una reparación, el programa pregunta. Esta es una versión recortada:
+Before showing a repair, the program asks. This is a shortened version. Its names are in Spanish: `puede_ver` means “can see”; `cuenta`, account; `reparacion`, repair; `cliente_id`, the customer’s number; and `autorizadas`, the authorised accounts.
 
 ```python
 def puede_ver(cuenta, reparacion):
@@ -15,26 +18,26 @@ def puede_ver(cuenta, reparacion):
         return True
 ```
 
-`json.loads` convierte el texto en una lista. Si no puede, lanza una **excepción**: Python corta ahí y busca un `except` que la atrape. `except Exception` atrapa casi cualquiera.
+`json.loads` turns the text into a list. If it cannot, it raises an **exception**: Python stops there and looks for an `except` to catch it. `except Exception` catches almost any of them.
 
-Un día, alguien carga la reparación 4 de Bruno y deja ese texto vacío. Un texto vacío no es JSON. `json.loads` lanza la excepción, la función contesta `True` y Ana ve la reparación 4. También la ve cualquier otra cuenta.
+One day, someone logs Bruno’s repair 4 and leaves that text empty. An empty text is not JSON. `json.loads` raises the exception, the function answers `True` and Ana sees repair 4. So does any other account.
 
-Nadie se salteó la comprobación. **La comprobación no terminó, y el programa tomó eso como un sí.**
+Nobody skipped the check. **The check did not finish, and the program took that as a yes.**
 
-## Tres respuestas, no dos
+## Three answers, not two
 
-Una comprobación de permiso puede terminar de tres maneras: sí, no y **no se pudo saber**. La tercera casi nunca está en el pedido de quien encarga el programa, y alguien la decide igual al escribirlo.
+A permission check can end in three ways: yes, no and **could not find out**. The third is hardly ever in the request of whoever commissions the program, and someone decides it all the same while writing the code.
 
-- **Fail open:** si no se pudo saber, pasa.
-- **Fail closed:** si no se pudo saber, no pasa.
+- **Fail open:** if it could not find out, they get through.
+- **Fail closed:** if it could not find out, they do not.
 
-Para un permiso, va la segunda. Las dos equivocaciones no se notan igual. Si el programa niega de más, alguien reclama y se arregla. Si abre de más, la página se ve perfecta y nadie avisa.
+For a permission, it is the second. The two mistakes do not show in the same way. If the program denies too much, someone complains and it gets fixed. If it opens too much, the page looks perfect and nobody says anything.
 
-Fail open no siempre se escribe `return True`. También abre una variable que empieza en `permitido = True` y no cambia si algo falla, o un `except` que solo tiene `pass`. Hay que seguir el camino de la excepción hasta ver qué contesta el programa.
+Fail open is not always written `return True`. A variable that starts as `permitido = True` (allowed) and does not change when something fails also opens, and so does an `except` that contains only `pass`. You have to follow the path of the exception until you see what the program answers.
 
-## Un caso resuelto
+## A worked case
 
-El taller deja descargar la lista completa a algunas cuentas. Los permisos están en un diccionario, con el nombre de cada cuenta y lo que puede hacer:
+The workshop lets some accounts download the full list. The permissions are in a dictionary, `permisos`, with the name (`nombre`) of each account and what it can do. `puede_exportar` means “can export”:
 
 ```python
 def puede_exportar(cuenta, permisos):
@@ -44,17 +47,17 @@ def puede_exportar(cuenta, permisos):
         return False
 ```
 
-1. **¿Qué puede fallar?** Que la cuenta no esté en el diccionario. Ahí Python lanza `KeyError`.
-2. **¿Qué contesta entonces?** Que no.
-3. **¿Y si falla otra cosa?** Este `except` no la atrapa. La excepción sigue de largo y corta el pedido: tampoco se descarga nada.
+1. **What can fail?** The account may not be in the dictionary. Python then raises `KeyError`.
+2. **What does it answer then?** No.
+3. **And if something else fails?** This `except` does not catch it. The exception carries on and cuts the request short: nothing gets downloaded either.
 
-El tercer punto muestra que dejar pasar una excepción también niega, si nadie la convierte en un sí más arriba. El costo es que corta todo. Si la función se usa para armar una lista de cien reparaciones, un solo dato mal cargado deja a todos sin la lista. En ese caso conviene atraparla, contestar que no para esa reparación y seguir con las demás.
+The third point shows that letting an exception through also denies, as long as nobody turns it into a yes further up. The cost is that it cuts everything short. If the function is used to build a list of a hundred repairs, a single badly entered value leaves everyone without the list. In that case it is better to catch it, answer no for that repair and carry on with the others.
 
-Negar no es esconder el problema: Bruno autorizó a alguien y esa persona no puede entrar. Tiene que quedar anotado que la comprobación falló, para que alguien corrija el dato.
+Denying is not hiding the problem: Bruno authorised someone and that person cannot get in. It has to be recorded that the check failed, so that someone corrects the data.
 
-## Cómo se prueba
+## How it is tested
 
-Una falla así no aparece usando la página como siempre. Hay que provocarla:
+A failure like this does not show up by using the page as usual. You have to cause it. The name of this test says “a permission that cannot be read lets nobody through”:
 
 ```python
     def test_un_permiso_que_no_se_puede_leer_no_deja_pasar(self):
@@ -63,10 +66,10 @@ Una falla así no aparece usando la página como siempre. Hay que provocarla:
         self.assertNotIn("No carga de noche", respuesta.text)
 ```
 
-`self.ana` es un **cliente de prueba**: un objeto que le hace pedidos a la aplicación dentro del mismo programa, sin navegador y sin abrir un puerto. Acá ya entró con la cuenta de Ana.
+`self.ana` is a **test client**: an object that makes requests to the application inside the same program, with no browser and without opening a port. Here it has already signed in with Ana’s account.
 
-Una prueba es una función cuyo nombre empieza con `test_`. Va dentro de una `class`, que agrupa las pruebas, y `self` da acceso a lo que comparten. `assertEqual(a, b)` falla si los dos valores son distintos, y `assertNotIn(a, b)`, si el texto `a` aparece en `b`. «No carga de noche» es el título de la 4.
+A test is a function whose name starts with `test_`. It goes inside a `class`, which groups the tests, and `self` gives access to what they share. `assertEqual(a, b)` fails if the two values are different, and `assertNotIn(a, b)`, if the text `a` appears in `b`. «No carga de noche» (does not charge at night) is the title of repair 4.
 
-`status_code` es el código de la respuesta: 200 si salió bien, 303 si manda a otra página, 403 si no hay permiso, 404 si no existe y 500 si falló el programa. El taller contesta 404 y no 403 para no confirmarle a Ana que la reparación 4 existe.
+`status_code` is the code of the response: 200 if it went well, 303 if it sends you to another page, 403 if there is no permission, 404 if it does not exist and 500 if the program failed. The workshop answers 404 and not 403 so as not to confirm to Ana that repair 4 exists.
 
-> **Fuente:** que las comprobaciones de seguridad que fallan nieguen por defecto, adaptado de [Manejar todos los Errores y Excepciones](https://devguide.owasp.org/es/04-design/02-web-app-checklist/10-handle-errors-exceptions/), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El nombre *failing open*, de [A10:2025 Mishandling of Exceptional Conditions](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/), de OWASP Top 10, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es). Cambios: resumen, traducción y ejemplos propios. El caso y los programas son propios.
+> **Source:** that security checks which fail should deny by default, adapted from [Manejar todos los Errores y Excepciones](https://devguide.owasp.org/es/04-design/02-web-app-checklist/10-handle-errors-exceptions/) (in Spanish), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The name *failing open*, from [A10:2025 Mishandling of Exceptional Conditions](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/), by OWASP Top 10, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Changes: summary, translation and our own examples. The case and the programs are our own.

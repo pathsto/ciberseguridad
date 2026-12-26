@@ -249,7 +249,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 3, 5, 12 y 15. Leído: §§1 a 4. Trata las herramientas de un agente con el permiso mínimo y sus entradas como datos ajenos.",
+      "por_que": "Clases 3, 5, 12 y 15. Leído: §§1 a 4 y 6. Trata las herramientas de un agente con el permiso mínimo y sus entradas como datos ajenos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -888,6 +888,72 @@
       "licencia": "CC-BY-SA-4.0",
       "idioma": "es",
       "por_que": "Clase 15. Leída entera. Lista en español sobre qué registrar y cómo cuidar el registro.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-errores",
+      "titulo": "Handling Application Errors (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/errorhandling/",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: «Registering», «Generic Exception Handlers» y «Unhandled Exceptions». Muestra cómo se escribe una sola función para lo que nadie atrapó, sin tapar los 403 y los 404. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-debug",
+      "titulo": "Debugging Application Errors (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/debugging/",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: «In Production» y «The Built-In Debugger». Advierte que el modo debug deja ejecutar código desde el navegador. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite3-transaccion-es",
+      "titulo": "sqlite3: Como usar la conexión con un administrador de contexto",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/sqlite3.html#how-to-use-the-connection-context-manager",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 15. Leído: esa sección. Dice cuándo `with con:` confirma, cuándo revierte y que la excepción sigue. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite3-transaccion-en",
+      "titulo": "sqlite3: How to use the connection context manager",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: esa sección. Es la misma página en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "json-python-es",
+      "titulo": "json: codificador y decodificador de JSON",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/json.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 15. Leído: `dumps`, `loads` y `ensure_ascii`. Dice qué caracteres se escriben escapados; una parte de la página está en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "json-python-en",
+      "titulo": "json: JSON encoder and decoder",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/json.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: `dumps`, `loads` y `ensure_ascii`. Es la misma página en inglés. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

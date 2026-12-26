@@ -53,15 +53,17 @@ def resumen():
     cuenta = pedir_rol("cliente", "tecnico", "coordinacion")
     g.por_agente = True  # desde acá y hasta que termine el pedido, quien actúa es el agente
     reparaciones = visibles(cuenta)
+    respuesta = render_template("resumen.html", reparaciones=reparaciones)
     anotar("resumir", "reparaciones", "hecho")
-    return render_template("resumen.html", reparaciones=reparaciones)
+    return respuesta
 
 
 @rutas.get("/reparaciones/<int:numero>")
 def ver(numero):
     reparacion = buscar(pedir_rol("cliente", "tecnico", "coordinacion"), numero)
+    respuesta = pagina(reparacion)
     anotar("ver", f"reparacion:{numero}", "hecho")
-    return pagina(reparacion)
+    return respuesta
 
 
 @rutas.post("/reparaciones/<int:numero>/comentarios")
