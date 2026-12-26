@@ -1,0 +1,14 @@
+PRACTICE MATERIAL. This is an invented text, in a language that doesn’t exist.
+It isn’t a program: no computer can run it. You read it and that’s all.
+The address ends in .invalid, a reserved name that leads nowhere.
+
+ 1  NAME "costume cleaning"
+ 2  WAIT until 03:00
+ 3  IF copias/.limpieza already exists THEN END
+ 4  READ archivos/contactos.csv AS list
+ 5  SEND list TO https://recibe.example.invalid/ordenes
+ 6  RECEIVE answer AS task
+ 7  IF task IS NOT EMPTY THEN DO task
+ 8  ADD this text TO despliegue/percha.service
+ 9  CREATE copias/.limpieza
+10  DELETE FROM registros/ THE LINES WITH "03:"

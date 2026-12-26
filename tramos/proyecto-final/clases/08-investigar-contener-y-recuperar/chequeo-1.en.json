@@ -1,0 +1,32 @@
+{
+  "original": "3b505e65b1c5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a water cooperative, the website’s log has nothing between 3:00 and 6:00, not even the signal. At 4:10 the database recorded a change in the rate with the account `oficina`. Which row goes in the timeline for 4:10?",
+      "opciones": [
+        "“The rate was changed with the account `oficina`”, fact, with the database’s line",
+        "“Someone got in through the website and changed the rate”, inference, with the database’s line",
+        "“Change in the rate”, not known, because the website’s log is missing at that time"
+      ],
+      "explicacion": "The change is a fact: the database recorded it, and it records separately. The website’s log being missing doesn’t wipe out what another source shows. The second option adds something the line doesn’t say: it could have been from another program. The third treats the whole hour as lost. What isn’t known is how it was done, and that goes in its own row."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. On Friday you copied a log and calculated its hash. On Monday you calculate it again and it matches. The log has no sign-ins from Thursday night. What does the match show?",
+      "opciones": [
+        "That nobody signed in on Thursday night",
+        "That the file is the same one you copied on Friday",
+        "That the log was complete up to Friday"
+      ],
+      "explicacion": "That it’s the same file. The hash compares contents and nothing else. If someone deleted a line on Thursday, Friday’s copy already came without it and the hash matches all the same. To know whether it’s complete you need another source, such as the hourly signal or the network’s log."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. On a clinic’s website, tomorrow’s appointments are disappearing one by one, every few seconds. Copying all the evidence takes 40 minutes. What’s the best thing to do?",
+      "opciones": [
+        "Finish the copy and cut off access afterwards, so as not to lose traces",
+        "Cut off access now, write down what was done and when, and copy afterwards",
+        "Restore last night’s backup while the appointments are being deleted"
+      ],
+      "explicacion": "Cut it off now and write it down. Copying first is the rule when you can wait. Here each minute adds harm, and forty of them are all the appointments. Something will be lost by cutting, and that’s why it’s written down. Restoring with access open lets it happen again, and it overwrites the database you’d have to look at."
+    }
+  }
+}

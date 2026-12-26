@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un museo apareció cambiado el precio de la entrada. Una explicación dice: «Lo cambió el programa que actualiza precios a las 18». ¿Qué hallazgo la contradice?",
+      "tipo": "opcion",
+      "opciones": [
+        "El precio cambió a las 11:20, y ese día el programa corrió solo a las 18",
+        "El programa no anotó ningún error en toda la semana",
+        "Hay tres personas con permiso para cambiar precios"
+      ],
+      "correcta": 0,
+      "explicacion": "El cambio de las 11:20: no puede ser cierto junto con la explicación. Que no haya errores no dice nada, porque un programa puede cambiar un precio sin fallar. Que otras personas tengan permiso abre más explicaciones y no cierra esta. Buscar lo que contradice es más corto que juntar indicios a favor."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un asistente resume un incidente en un club: «Quien usó la cuenta no miró la lista de socios». El sistema del club no anota qué páginas se miran. La cuenta podía abrir esa lista. ¿Qué veredicto lleva la frase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Probada: ningún registro muestra que la haya mirado",
+        "Contradicha: con esa cuenta la podía abrir",
+        "Sin sustento: no hay con qué saberlo"
+      ],
+      "correcta": 2,
+      "explicacion": "Sin sustento. Si nadie anota lo que se mira, que no aparezca no prueba nada. Tampoco está contradicha: poder abrirla no es haberla abierto. Las dos primeras toman una falta y la leen como respuesta, cada una para su lado."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Se cambió un dato desde la computadora del mostrador, con la cuenta de Bruna. Dos explicaciones dejan los mismos renglones: lo hizo Bruna, o lo hizo quien encontró su sesión abierta. ¿Qué va en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "La primera, porque es la cuenta de Bruna, y la segunda en una nota",
+        "Las dos, sin decidir, y qué haría falta para separarlas",
+        "Ninguna, hasta tener un registro que diga cuál fue"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dos y lo que falta: preguntarle a Bruna, o saber quién estaba en el mostrador. Poner primero la que nombra a una persona la acusa con un dato que no la distingue. No poner ninguna esconde lo que sí se sabe, y ese registro quizás no aparezca nunca."
+    }
+  ]
+}
