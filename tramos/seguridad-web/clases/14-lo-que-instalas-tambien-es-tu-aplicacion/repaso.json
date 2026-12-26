@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un archivo de recetas para un horno industrial se baja de una página. Al lado, en la misma página, figura su hash. Alguien que entró a administrar esa página cambió el archivo. ¿Qué muestra comparar el archivo con ese hash?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el archivo es el original, si los dos coinciden",
+        "Que coinciden, porque quien cambió uno pudo cambiar el otro",
+        "Que son distintos, porque un hash no se puede reemplazar"
+      ],
+      "correcta": 1,
+      "explicacion": "Pudo cambiar los dos. En la clase 3 de Criptografía viste que una referencia sirve si quien hizo el cambio no puede escribirla. El hash no se puede invertir, pero el renglón donde está escrito se reemplaza como cualquier texto. El error más probable es el primero: «coincide» suena a «está bien», y solo dice que los dos salieron del mismo archivo. Hoy vas a decidir dónde guardar esa referencia."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una granja tiene dos problemas. Uno, de daño muy alto, está en un depósito que se vació y se cerró. El otro, de daño medio, está en la puerta por la que entra gente todos los días. ¿Qué falta mirar para ordenarlos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuál tiene el daño más alto, y empezar por ese",
+        "Cuál se descubrió primero, para respetar la fila",
+        "Qué tan probable es que cada uno ocurra, además del daño"
+      ],
+      "correcta": 2,
+      "explicacion": "La probabilidad. En la clase 3 de Introducción a la seguridad, el riesgo combina las dos cosas. Con el depósito cerrado y vacío, el daño alto casi no tiene cómo darse; por la puerta pasa gente todos los días. Ordenar solo por daño es el error más común, porque el daño viene escrito y la probabilidad hay que averiguarla. Hoy la gravedad de un aviso ocupa ese lugar."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa arma carteles reemplazando `{nombre}` por lo que escribió cada visitante. Después lee el cartel ya armado y reemplaza `{clave}` por la clave del wifi interno. Un visitante escribe `{clave}` como nombre. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Su cartel muestra la clave: el programa leyó su dato como parte de la plantilla",
+        "Su cartel dice `{clave}`: lo que escribe un visitante es siempre un dato",
+        "El programa da un error, porque ese nombre no es válido"
+      ],
+      "correcta": 0,
+      "explicacion": "Muestra la clave. Es la idea de la clase 5: un dato ajeno que alguien vuelve a leer como parte de una orden. Acá el que lee es el segundo reemplazo, que no distingue lo que escribió el programa de lo que escribió el visitante. La segunda opción describe lo que tendría que pasar, y para eso hay que recorrer la plantilla una sola vez. Nadie comprueba el nombre, así que tampoco hay un error."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "original": "f4dc742fa32c",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "A fictional case. A museum builds its program on a test server and on the final one. Both install with the same file, with versions and hashes. On the test one it installs fine. On the final one, the same day, pip rejects a package because of the hash. What can be said?",
+      "opciones": [
+        "That a different file reached the final one, and you have to find out which and why",
+        "That the final one is badly configured, because it worked in testing",
+        "That the hashes should be removed on the final one until it is understood"
+      ],
+      "explicacion": "That a different file arrived. With the same list, one matched and the other did not, so what they downloaded is different. It may be a wheel built for another system, which has another file name, or a changed copy on a mirror. Saying it is the configuration jumps to an explanation without looking at it. Removing the hashes installs on the final server exactly the file nobody has explained."
+    },
+    "final-2": {
+      "enunciado": "A fictional case. A game uses the package `juego-mapas`, and `juego-mapas` uses `juego-rutas`. An advisory affects `juego_rutas.abrir`. Neither `juego_rutas` nor `abrir` appears in the game’s code. What is missing to decide?",
+      "opciones": [
+        "Nothing: if the game does not name it, that function is not reached",
+        "Nothing: if the package is installed, it has to be dealt with first",
+        "Looking at whether what the game uses from `juego-mapas` calls `juego_rutas.abrir`"
+      ],
+      "explicacion": "Looking at the whole path. The game may get there without knowing it, through `juego-mapas`. Searching only your own code is the most common mistake, and gives a reassurance that is not warranted. The second option rushes the other way: being installed does not mean being used. If it is reached, the last question remains: who writes the data it receives."
+    },
+    "final-3": {
+      "enunciado": "A fictional case. A team has a test that checks that a package’s version number is `5.0.2`, the one that fixes a flaw. What does that test look after?",
+      "opciones": [
+        "That the flaw does not return, because it was in the earlier version",
+        "That a version with that number is installed, and not how the program behaves",
+        "Nothing, because a version number cannot be read from a test"
+      ],
+      "explicacion": "The number. It warns if someone goes back to 5.0.1, and that is of some use. It does not warn if the package with that number carries the flaw, nor if the program gets to the same thing by another path. A test that gives the program the data that showed the flaw and looks at the result looks after what matters. It is the same difference as at the start: the number is a label."
+    },
+    "final-4": {
+      "enunciado": "A fictional case. At an estate agency, each person sees their contract at `/contratos/81`. If they change the number, they see someone else’s. The same day a critical advisory arrives about a package used only to build the internal documentation, with the team’s own texts. There is one person to do the work. Where do they start?",
+      "opciones": [
+        "With the advisory: it is critical, and the contracts problem has no severity assigned",
+        "With the hashes of all the packages, which prevent both problems",
+        "With the contracts: anyone with an account can read other people’s right now"
+      ],
+      "explicacion": "With the contracts. It is a flaw in their own code, it is open and changing a number is enough. That nobody gave it a severity does not make it smaller: advisories talk about published packages, not about your program. The one in the package is reached only with the team’s texts, so it is written down and planned. Hashes fix neither of the two. The fix for the contracts is to ask on the server whose each one is."
+    },
+    "final-5": {
+      "enunciado": "A fictional case. A rowing club has a page where people sign up for time slots. Its file says `remo-turnos==3.2.0` and `remo-avisos==1.10.0`, without hashes. It installs from a mirror managed by another department. Two advisories arrived today. X: `remo-avisos`, critical, from 1.2.0 to 1.11.0, fixed in 1.12.0; `enviar` executes part of the email address as code, and the page passes it the one each person types. Y: `remo-turnos`, medium, up to 3.2.0, fixed in 3.2.1; `exportar` leaves out the cancelled slots, and nobody calls `exportar`. Also, an assistant proposed adding `remo-mareas` to know whether a year is a leap year. Write what you would do, in what order, with what new file, what tests and what remains unknown.",
+      "respuesta_modelo": "X goes first: 1.10.0 is between 1.2.0 and 1.11.0, the page reaches `enviar` and anyone writes the address. If updating is going to take a while, sending is turned off in the meantime. Y is written down: the version is affected, but nobody calls `exportar`; it is updated with the next changes and looked at again if someone uses it. For X: a test that sends a harmless address like the one the advisory describes and expects it to be rejected or treated as text; it has to fail with 1.10.0. Then, `remo-avisos==1.12.0`. The new file has `--hash=sha256:...` on both packages and on the ones they bring, which can be seen with `pip list` in a new environment. The hashes come from files compared with the ones each project publishes, not from the mirror. It is installed with `--require-hashes` in a new environment and all the tests are run. To see that the control works, try to install a file with different content and the same name: pip has to reject it. The servers that already installed are rebuilt with new environments. `remo-mareas` is not needed: Python has `calendar.isleap`. It is not known whether anyone already used the flaw in X, whether the mirror ever had a changed package, or what other indirect dependencies there are.",
+      "explicacion": "Here the critical one does go first, and not because it is critical: it is in the range, it is reached and anyone writes the data. If you dismissed it, check the comparison: 10 is between 2 and 11. Another common mistake is taking the hashes from the mirror, which is what you want to check. What is already installed also gets forgotten: adding hashes to the file does not review the earlier servers. Updating both packages the same day is valid too, as long as X does not wait for Y."
+    },
+    "final-6": {
+      "enunciado": "A fictional case. A programming agent leaves a proposal ready: it adds a package to the file, with version and hash, and all the tests pass. It computed the hash from the file it downloaded. What is left to decide?",
+      "opciones": [
+        "Only whether the code is clear: the version and the hash already say the package is good",
+        "Whether that package is the one wanted, who maintains it and whether it is needed",
+        "Nothing: if the tests pass and the hash is there, the package has been reviewed"
+      ],
+      "explicacion": "The questions about the package. The agent’s hash says that file will always be the one installed, and that is good only once someone has decided it was the right one. A package with a similar name also has a version and a hash, and can pass the tests. A complete proposal is reassuring, and none of those parts answers whose code is about to come in."
+    }
+  }
+}

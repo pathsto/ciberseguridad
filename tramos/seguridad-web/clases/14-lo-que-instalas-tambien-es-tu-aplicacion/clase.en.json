@@ -1,0 +1,89 @@
+{
+  "original": "6efc06f8eadd",
+  "titulo": "What you install is your application too: dependencies",
+  "objetivos": [
+    "Show that a package with different content gets installed with the same name and the same version.",
+    "Pin the content of every dependency with its hash and check that pip rejects a change.",
+    "Decide where a hash is taken from and what to do when it does not match.",
+    "Order security advisories by version, reach and data, and write each decision with its reason.",
+    "Update a package with a test that fails before and passes afterwards, and decide whether another one needs adding."
+  ],
+  "saber_antes": [
+    "What a hash is and why a reference is useful if whoever could change the file cannot write to it, as in class 3 of Cryptography. The review and the first reading recall it.",
+    "Read a short Python program, with functions, `import` and dictionaries, and change a few lines of a test, as in Problem solving and programming.",
+    "Type commands in a terminal and move between folders, as in Architecture.",
+    "pip, virtual environments and wheels are explained here."
+  ],
+  "entender": [
+    "Why a package’s name and version do not say what code it carries, and what the hash adds.",
+    "What a matching hash does not say, and what to do with one that does not match.",
+    "Why an advisory’s severity is not enough to decide the order."
+  ],
+  "construir": {
+    "que": "A versions file with the hash of each package, indirect ones included, a test for a flaw that came inside a dependency and a written decision for each security advisory.",
+    "comprobar": "The same changed package installs before the fix and pip rejects it afterwards. The case that exposes badly done work is having taken the hashes from the mirror: pip accepts the changed one and rejects the good one. Check too that your test fails with the old version of the package and that the ordinary quote still comes out the same."
+  },
+  "bibliografia": {
+    "pip-hashes": {
+      "para_que": "In English. “Hash-checking Mode” is the first reading in part 1: what pip checks, why it is for all the packages or for none and what `--require-hashes` is for."
+    },
+    "dependencias-owasp": {
+      "para_que": "In English. “Prioritizing which issues to handle first” gives the signals for ordering advisories, and “Cases” says what to do with and without a fixed version."
+    },
+    "wheel-pypa": {
+      "para_que": "In English. What is inside a `.whl` file and what `RECORD` checks when installing."
+    },
+    "suministro-top10": {
+      "para_que": "In English. “Description”: why indirect dependencies and working tools count too."
+    },
+    "evaluar-openssf": {
+      "para_que": "In English. The long list of what to look at before adding a package, which the class’s four questions come from."
+    },
+    "paquetes-inventados": {
+      "para_que": "In English. The abstract gives the percentages of packages that did not exist in the code written by 16 models."
+    },
+    "pip-audit": {
+      "para_que": "In English. To look up advisories in a project of your own, with a connection. “Security Model” says what it does not do."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The same list, two results (8 min)",
+      "texto": "A fictional case. A choir has a program that prints the posters for its concerts. It uses someone else’s package, and a list says which one and which version: `carteles-coro`, `1.2.0`. On Monday it is installed on one computer and the posters come out fine. On Tuesday it is installed on another, with the same list, and every poster carries at the bottom a sentence nobody in the choir wrote. How can that be, if the version is the same? What would you compare between the two computers? What would you change in the list so that it does not happen again? Also, on the same day three advisories arrive about flaws in packages the program uses: how would you choose which to start with? Answer without looking anything up and explain why. Keep the answer: you will revise it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A version is a name (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Label or content (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Where the hash comes from (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which file to trust (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Which advisory to deal with first (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "My version, my program, my data (6 min)"
+    },
+    "practica": {
+      "titulo": "The same number, different content (190 min)"
+    },
+    "error": {
+      "titulo": "Notes for the next update (17 min)",
+      "pista": "For each note, ask yourself what was compared with what. A hash compares a file with a reference, and an advisory is compared with the installed version."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

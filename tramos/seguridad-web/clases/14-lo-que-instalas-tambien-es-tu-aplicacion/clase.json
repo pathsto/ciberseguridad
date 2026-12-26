@@ -1,0 +1,157 @@
+{
+  "id": "seguridad-web/14",
+  "titulo": "Lo que instalás también es tu aplicación: dependencias",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Qué es un hash y por qué una referencia sirve si quien pudo cambiar el archivo no puede escribirla, como en la clase 3 de Criptografía. El repaso y la primera lectura lo recuerdan.",
+    "Leer un programa corto en Python, con funciones, `import` y diccionarios, y cambiarle unas líneas a una prueba, como en Resolución de problemas y programación.",
+    "Escribir comandos en una terminal y moverte entre carpetas, como en Arquitectura.",
+    "pip, los entornos virtuales y los wheels se explican acá."
+  ],
+  "entender": [
+    "Por qué el nombre y la versión de un paquete no dicen qué código trae, y qué agrega el hash.",
+    "Qué no dice un hash que coincide, y qué hacer con uno que no coincide.",
+    "Por qué la gravedad de un aviso no alcanza para decidir el orden."
+  ],
+  "construir": {
+    "que": "Un archivo de versiones con el hash de cada paquete, también de los indirectos, una prueba para una falla que venía en una dependencia y una decisión escrita por cada aviso de seguridad.",
+    "comprobar": "El mismo paquete cambiado se instala antes del arreglo y pip lo rechaza después. El caso que descubre un trabajo mal hecho es haber tomado los hashes del espejo: pip acepta el cambiado y rechaza el bueno. Comprobá también que tu prueba falle con la versión vieja del paquete y que el presupuesto común siga saliendo igual."
+  },
+  "objetivos": [
+    "Mostrar que un paquete con otro contenido se instala con el mismo nombre y la misma versión.",
+    "Fijar el contenido de todas las dependencias con su hash y comprobar que pip rechaza un cambio.",
+    "Decidir de dónde se toma un hash y qué hacer cuando no coincide.",
+    "Ordenar avisos de seguridad por versión, alcance y datos, y escribir cada decisión con su motivo.",
+    "Actualizar un paquete con una prueba que falla antes y pasa después, y decidir si hace falta sumar otro."
+  ],
+  "minutos": 304,
+  "bibliografia": [
+    {
+      "ref": "pip-hashes",
+      "grupo": "base",
+      "para_que": "En inglés. «Hash-checking Mode» es la primera lectura de la parte 1: qué comprueba pip, por qué es para todos los paquetes o para ninguno y para qué sirve `--require-hashes`."
+    },
+    {
+      "ref": "dependencias-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Prioritizing which issues to handle first» da las señales para ordenar avisos, y «Cases» dice qué hacer según haya o no una versión corregida."
+    },
+    {
+      "ref": "wheel-pypa",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hay adentro de un archivo `.whl` y qué comprueba `RECORD` al instalar."
+    },
+    {
+      "ref": "suministro-top10",
+      "grupo": "base",
+      "para_que": "En inglés. «Description»: por qué cuentan también las dependencias indirectas y las herramientas de trabajo."
+    },
+    {
+      "ref": "evaluar-openssf",
+      "grupo": "base",
+      "para_que": "En inglés. La lista larga de lo que se mira antes de sumar un paquete, de la que salen las cuatro preguntas de la clase."
+    },
+    {
+      "ref": "paquetes-inventados",
+      "grupo": "base",
+      "para_que": "En inglés. El resumen trae los porcentajes de paquetes que no existían en el código que escribieron 16 modelos."
+    },
+    {
+      "ref": "pip-audit",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Para buscar avisos en un proyecto propio, con conexión. «Security Model» dice qué no hace."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La misma lista, dos resultados (8 min)",
+      "texto": "Caso ficticio. Un coro tiene un programa que imprime los carteles de sus conciertos. Usa un paquete ajeno, y en una lista está escrito cuál y qué versión: `carteles-coro`, `1.2.0`. El lunes se instala en una computadora y los carteles salen bien. El martes se instala en otra, con la misma lista, y todos los carteles traen al pie una frase que nadie del coro escribió. ¿Cómo puede ser, si la versión es la misma? ¿Qué compararías entre las dos computadoras? ¿Qué cambiarías en la lista para que no vuelva a pasar? Además, el mismo día llegan tres avisos de fallas en paquetes que usa el programa: ¿cómo elegirías por cuál empezar? Contestá sin buscar y explicá por qué. Guardá la respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una versión es un nombre (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Etiqueta o contenido (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "De dónde sale el hash (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "En qué archivo confiar (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué aviso se atiende primero (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Mi versión, mi programa, mis datos (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/14-lo-que-instalas-tambien-es-tu-aplicacion",
+      "verifica": "labs/14-lo-que-instalas-tambien-es-tu-aplicacion/check.sh",
+      "titulo": "El mismo número, otro contenido (190 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "Las notas para la próxima actualización (17 min)",
+      "pista": "Para cada nota, preguntate qué se comparó con qué. Un hash compara un archivo con una referencia, y un aviso se compara con la versión instalada."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

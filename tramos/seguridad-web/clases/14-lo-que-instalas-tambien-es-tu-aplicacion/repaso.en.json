@@ -1,0 +1,32 @@
+{
+  "original": "508d0ce1bdfc",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "A fictional case. A file of recipes for an industrial oven is downloaded from a page. Next to it, on the same page, is its hash. Someone who got in to administer that page changed the file. What does comparing the file with that hash show?",
+      "opciones": [
+        "That the file is the original, if the two match",
+        "That they match, because whoever changed one could change the other",
+        "That they are different, because a hash cannot be replaced"
+      ],
+      "explicacion": "They could change both. In class 3 of Cryptography you saw that a reference is useful if whoever makes the change cannot write to it. The hash cannot be inverted, but the line where it is written can be replaced like any text. The most likely mistake is the first: “it matches” sounds like “it is fine”, and it only says that both came from the same file. Today you will decide where to keep that reference."
+    },
+    "rep-2": {
+      "enunciado": "A fictional case. A farm has two problems. One, with very high harm, is in a store that was emptied and closed. The other, with medium harm, is at the door people use every day. What still has to be looked at to order them?",
+      "opciones": [
+        "Which has the highest harm, and start with that one",
+        "Which was found first, to respect the queue",
+        "How likely each one is to happen, as well as the harm"
+      ],
+      "explicacion": "The likelihood. In class 3 of Introduction to security, risk combines both things. With the store closed and empty, the high harm hardly has a way to happen; people go through the door every day. Ordering only by harm is the most common mistake, because the harm comes written down and the likelihood has to be found out. Today an advisory’s severity takes that place."
+    },
+    "rep-3": {
+      "enunciado": "A fictional case. A program builds signs by replacing `{nombre}` with what each visitor typed. Then it reads the finished sign and replaces `{clave}` with the internal wifi password. A visitor types `{clave}` as their name. What happens?",
+      "opciones": [
+        "Their sign shows the password: the program read their data as part of the template",
+        "Their sign says `{clave}`: what a visitor types is always data",
+        "The program gives an error, because that name is not valid"
+      ],
+      "explicacion": "It shows the password. It is the idea from class 5: someone else’s data that is read again as part of a command. Here the reader is the second replacement, which cannot tell what the program wrote from what the visitor wrote. The second option describes what ought to happen, and for that the template has to be gone through only once. Nobody checks the name, so there is no error either."
+    }
+  }
+}
