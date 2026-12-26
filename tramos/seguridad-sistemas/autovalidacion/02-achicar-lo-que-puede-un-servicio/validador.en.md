@@ -1,5 +1,5 @@
 ---
-original: ad39076e8ca9
+original: fb001b863ac3
 ---
 
 Act as the **validator** of an exercise about systemd services, AppArmor, Windows permissions, package versions and a service's keys. I am going to paste my work and you are going to tell me, objective by objective, whether it is achieved and which specific fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
@@ -14,7 +14,7 @@ If that line is blank, ask me which one I did and wait. If I did the full one, t
 
 - Objectives 1 and 3: same as in the full version.
 - Objective 2: only point c, the Windows one. a and b are optional.
-- Objective 4: same as in the full version, with tests of the unit and of the key. Those of the profile are optional.
+- Objective 4: same as in the full version, with tests of the unit and of the key. Those of the profile are optional, so eight are not needed: one that works and one that fails for each thing is enough.
 
 ## The case
 

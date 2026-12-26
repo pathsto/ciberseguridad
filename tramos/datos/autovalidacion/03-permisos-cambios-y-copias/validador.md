@@ -9,6 +9,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivo 4: igual que en la completa.
 - Objetivos 1, 2 y 3: optativos. Son los permisos, las fechas y la reparación.
 - Qué te voy a pegar: solo la parte 4.
+- La última línea: si el objetivo 4 está en «logrado», decime que busque yo en `salidas.txt` una de las cosas que faltan en `prueba`.
 
 ## El caso
 

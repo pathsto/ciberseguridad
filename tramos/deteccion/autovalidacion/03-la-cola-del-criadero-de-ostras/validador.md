@@ -9,6 +9,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivo 2: igual que en la completa. Los datos salen de los papeles del caso: no me pidas la parte 1.
 - Objetivos 1, 3 y 4: optativos. Son el contexto, los cambios de las reglas y la firma.
 - Qué te voy a pegar: solo la parte 2.
+- La última línea: si el objetivo 2 está en «logrado», decime que rehaga yo un puntaje y busque en los papeles un dato que usé. No me mandes a correr `repasar.py`.
 
 ## El caso
 

@@ -10,7 +10,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 
 - Objetivos 1 y 3: igual que en la completa.
 - Objetivo 2: solo el punto c, el de Windows. El a y el b son optativos.
-- Objetivo 4: igual que en la completa, con pruebas de la unidad y de la clave. Las del perfil son optativas.
+- Objetivo 4: igual que en la completa, con pruebas de la unidad y de la clave. Las del perfil son optativas, así que no hacen falta ocho: alcanza con una que anda y una que falla de cada cosa.
 
 ## El caso
 

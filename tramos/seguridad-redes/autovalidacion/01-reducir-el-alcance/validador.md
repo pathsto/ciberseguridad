@@ -6,7 +6,7 @@ Versión que hice: ______ (escribí acá «esencial» o «completa»)
 
 Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
 
-- Objetivo 1: solo la parte 1. La 2, la del anuncio, es optativa.
+- Objetivo 1: solo la parte 1. La 2, la del anuncio, es optativa: como evidencia alcanza con un renglón que cité, sin la frase que pone el límite.
 - Objetivos 2, 3 y 4: igual que en la completa.
 - Qué te voy a pegar: las partes 1, 3, 4 y 5.
 
