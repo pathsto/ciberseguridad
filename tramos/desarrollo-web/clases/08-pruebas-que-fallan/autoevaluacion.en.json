@@ -1,5 +1,5 @@
 {
-  "original": "cadd6ff644cc",
+  "original": "33b0869aa553",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A gym’s app lets you cancel a booking. The test requests the cancellation, checks that it answers 303 and that the booking is no longer in the database. A change makes it delete **all** of that day’s bookings. What happens with the test, if its database had a single booking?",
@@ -35,7 +35,7 @@
         "No: to find out, a test has to open the database itself",
         "No: the page shows what was written, whether it’s confirmed or not"
       ],
-      "explicacion": "Yes. What was written without confirming is lost when the first request’s connection closes, and the second doesn’t find it. Requesting the page is another way of looking at what was stored. The second option takes one way as if it were the only one. The third would be true if the two requests shared the connection. It’s the same as in class 9 of Data and databases: it matters who’s asking."
+      "explicacion": "Yes. What was written without confirming is lost when the first request’s connection closes, and the second doesn’t find it. Requesting the page is another way of looking at what was stored. The second option takes one way as if it were the only one. The third would be true if the two requests shared the connection. It’s the same as in class 6 of this stage: it matters who’s asking."
     },
     "final-5": {
       "enunciado": "Fictional case. In a commit that says “Correct the calculation of the change due” two files change. In `vuelto.py`, a calculation. In `test_vuelto.py`, a test that required 150 now requires 105. The tests pass. What do you look at first?",
