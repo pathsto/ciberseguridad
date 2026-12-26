@@ -1,0 +1,56 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "abierta",
+      "enunciado": "Norma ficticia, publicada el 10 de febrero de 2032: «Esta ley rige desde el día primero del tercer mes posterior a su publicación. El artículo 9 rige seis meses después de que empiece a regir la ley». Es 20 de julio de 2032. ¿Desde cuándo rige la ley, desde cuándo el artículo 9 y qué contestás si te preguntan por cada uno hoy?",
+      "respuesta_modelo": "La ley, desde el 1 de mayo de 2032. El artículo 9, desde el 1 de noviembre de 2032. El 20 de julio rige la ley y el artículo 9 todavía no.",
+      "explicacion": "Marzo es el primer mes posterior, abril el segundo y mayo el tercero. Seis meses después del 1 de mayo es el 1 de noviembre. El error más probable es contar los seis meses desde la publicación y llegar a agosto: la frase cuenta desde que la ley empieza a regir. Contestar «la ley ya rige» sin separar el artículo 9 dejaría afuera lo que te preguntaron."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Norma ficticia. Artículo 1: «Operador es quien decide qué datos se toman en una carrera deportiva». Artículo 5: «El operador debe avisar a cada participante qué datos toma». Una asociación barrial organiza una carrera y define que se tomen nombre y tiempo. Contrata a una empresa de cronometraje que pone los chips y sigue esas instrucciones. ¿A quién obliga el artículo 5?",
+      "opciones": [
+        "A la asociación barrial",
+        "A la empresa de cronometraje",
+        "A quien lo diga el contrato entre las dos"
+      ],
+      "correcta": 0,
+      "explicacion": "A la asociación: es la que decidió qué datos se toman, y así define la norma al operador. El error más probable es la empresa, porque es la que opera los chips. La palabra común y la palabra definida no coinciden. El contrato puede repartir tareas entre las dos, pero no cambia a quién nombra el artículo."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un asistente le contesta a una óptica: «La Ley 512, artículo 14, obliga a cifrar las recetas. Rige desde 2029 y la multa es del 5 %». La óptica quiere pasar eso a su ficha. Escribí en orden qué comprobarías y qué harías con cada dato que no puedas comprobar.",
+      "respuesta_modelo": "Buscaría la Ley 512 en el sitio oficial. Leería el artículo 14: a quién nombra y qué verbo usa. Buscaría la frase de vigencia y cambios posteriores. Buscaría la sanción y si alcanza al 14. Lo que no aparezca pasa a preguntas, con dónde lo busqué.",
+      "explicacion": "La respuesta del asistente sirve como lista de cosas para buscar: un número de ley, un artículo, una fecha y una sanción. El primer paso es ver si la ley existe y trata de eso. El error más probable es abrir la ley, ver que existe y dar por buenas las otras tres afirmaciones. Cada una necesita su propia frase. También vale otro orden, siempre que empieces por el texto oficial."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Norma ficticia. Artículo 3: «Los comercios deben entregar una copia del contrato». Artículo 11: «Los comercios de hasta diez empleados pueden entregar la copia en un plazo de cinco días». Una mercería de cuatro empleados pregunta si está exceptuada del artículo 3. ¿Qué contestás?",
+      "opciones": [
+        "Sí: el artículo 11 la deja afuera por su tamaño",
+        "No: tiene que entregarla, con cinco días para hacerlo",
+        "No se sabe: el artículo 3 no habla de tamaños"
+      ],
+      "correcta": 1,
+      "explicacion": "Tiene que entregarla y tiene cinco días. El artículo 11 cambia el cuándo, no el si. El error más probable es el primero: aparece «hasta diez empleados» y suena a excepción. Antes de anotarla, preguntá qué parte de la obligación toca: a quién, a qué o cuándo. El artículo 3 no habla de tamaños, y por eso hacía falta seguir leyendo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un consorcio busca la norma municipal sobre cámaras en edificios. El buscador del municipio no devuelve nada. Un blog de una inmobiliaria la resume y dice que obliga a poner un cartel, sin dar número ni enlace. ¿Qué escribís en la ficha y cuál es el paso siguiente?",
+      "respuesta_modelo": "«No encontré el texto oficial. Busqué en el sitio del municipio, con estas palabras y en esta fecha. Un blog dice que hay que poner un cartel: sin comprobar». Paso siguiente: pedirle al municipio el número de la norma.",
+      "explicacion": "La ficha dice dónde se buscó y deja la afirmación del blog marcada como sin comprobar. Los errores más probables son dos: copiar la obligación como si saliera de la norma, o concluir que la norma no existe porque el buscador no la encontró. Poner un cartel mientras tanto es una decisión posible del consorcio. No es lo mismo que decir que la ley lo exige."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una ley permite que las bibliotecas conserven el historial de préstamos para hacer estadísticas. A vos la biblioteca te autorizó por escrito a contar préstamos por mes, sin ver nombres. Una bibliotecaria te dice: «Mirá los nombres tranquilo, la ley lo permite». ¿Qué mirás para decidir y qué hacés?",
+      "respuesta_modelo": "Miro a quién le habla cada texto. La ley le permite a la biblioteca conservar el historial. Mi autorización cubre totales por mes, sin nombres. No los miro y pido una aclaración escrita si hacen falta.",
+      "explicacion": "Son dos preguntas distintas: qué puede hacer la biblioteca según la norma y qué te autorizó a hacer a vos. El error más probable es sumarlas y leer un permiso que ninguno de los dos textos te da. La ley habla de conservar y de la biblioteca. Tu encargo excluye los nombres. Es el mismo cuidado de la ficha: a quién y a qué."
+    }
+  ]
+}

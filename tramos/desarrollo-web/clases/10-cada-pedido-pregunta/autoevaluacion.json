@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una app de un gimnasio, hecha con Flask, revisa los permisos al entrar: arma la lista de lo que esa cuenta puede hacer y la guarda en la sesión, que dura 30 días. A Pía le sacan el rol de instructora un lunes. El martes, con la misma sesión, cancela una clase y el servidor la cancela. ¿Qué lo explica mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "El botón de cancelar seguía en su página",
+        "Se decidió una vez, al entrar, y no en cada pedido",
+        "El servidor no reconoció que era Pía y la confundió con otra cuenta"
+      ],
+      "correcta": 1,
+      "explicacion": "Se decidió al entrar. La lista guardada decía que podía, y nadie volvió a preguntar con su rol de hoy. El botón pudo estar o no: el servidor aceptó igual, y eso es lo que hay que explicar. Y la reconoció muy bien; saber quién es no dice qué puede hacer ahora. Lo que lo arregla es mirar el rol en la base en cada pedido, o cortar la sesión cuando cambia."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una red de bibliotecas, quien lee ve solo sus propias multas y no puede perdonar ninguna. Quien atiende ve todas y puede perdonarlas. Se decidió no revelar qué multas existen y, mientras eso se cumpla, que la respuesta diga qué pasó. Lena, que lee, manda dos pedidos para perdonar: el de su multa 12 y el de la 90, que es de otra persona. ¿Qué tiene que contestar el servidor?",
+      "tipo": "opcion",
+      "opciones": [
+        "403 a la 12 y 404 a la 90",
+        "404 a las dos, para no revelar nada",
+        "403 a las dos, porque no puede perdonar"
+      ],
+      "correcta": 0,
+      "explicacion": "403 a la 12 y 404 a la 90. La 12 la ve, así que decirle que existe no revela nada, y el 403 explica qué pasó. La 90 no la puede ver: tiene que recibir lo mismo que si no existiera. Contestar 404 a las dos no filtra nada, pero le dice que no está una multa que ella tiene en pantalla. Con 403 a las dos, la 90 queda confirmada."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un equipo tiene una tabla de permisos con 30 filas: 11 dicen que sí y 19 que no. Las pruebas hacen los 11 pedidos permitidos y todos salen bien. Alguien cambia el último renglón de la función de `return False` a `return True`. ¿Qué dicen las pruebas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Fallan las 19 filas que dicen que no",
+        "Falla al menos una, porque cambió la función",
+        "Pasan todas"
+      ],
+      "correcta": 2,
+      "explicacion": "Pasan todas. Los 11 permitidos siguen permitidos, y nadie pidió nada de lo prohibido. Las 19 filas existen en la tabla, pero no en las pruebas: ese es el error de la primera opción. Que el código cambie no hace fallar una prueba; la hace fallar que cambie algo que ella mira. Con las 19 agregadas, avisarían."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una página de recetas usa Flask con un control por lista. Desde ayer, las páginas salen bien de texto y sin colores ni márgenes. En el registro, `GET /static/recetas.css` da 403. Ayer se activó el control. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hacer que el control deje pasar lo que no figura",
+        "Agregar `static` a la lista, marcada como pública",
+        "Sacar el control hasta terminar la lista"
+      ],
+      "correcta": 1,
+      "explicacion": "Agregar `static`. Es la ruta que Flask suma sola para esa carpeta, y ahí hay estilos que también necesita la página de entrada. El control hizo lo que tenía que hacer: cerró algo que nadie había declarado. Dejar pasar lo que no figura lo da vuelta y vuelve a abrir cada ruta olvidada. Sacarlo resuelve los colores y deja todo como antes. Antes de marcarla como pública, una mirada: que en la carpeta no haya archivos que no sean para todos."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una aplicación en Flask tiene una ruta para los recibos, `/recibos/<int:numero>`, solo para `GET`. La función busca el recibo y, si no está o la cuenta no puede verlo, contesta el mismo 404. En el registro hay un `\"GET /recibos/88 HTTP/1.1\" 404`. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el recibo 88 no estaba en la base cuando llegó el pedido",
+        "Que esa cuenta no podía ver el recibo 88, o que no estaba",
+        "Que la dirección no coincide con ninguna ruta de la aplicación"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no podía verlo o que no estaba: el registro no distingue. La dirección tiene la forma de la ruta y el método es `GET`, así que el 404 lo decidió la función, como en la clase 5 de este tramo. Ahora esa función tiene dos motivos para decir lo mismo, y es a propósito. La primera opción elige uno de los dos sin tener con qué. Para saber cuál fue hay que mirar la base o un registro propio, que diga el motivo sin mostrárselo a quien pidió."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club de lectura guarda notas. Las reglas: cada persona ve y borra las suyas; quien coordina ve todas y no borra ninguna; nadie más puede nada, ni se entera de qué notas existen. Hay tres roles: `lee`, `coordina` y `visita`. El control es el de la clase: niega las rutas que no figuran y manda a la entrada a quien no entró. `buscar` corta con 404 si la nota no está.\n\n```python\nRUTAS = {\"entrar\": PUBLICA, \"ver_notas\": \"ver\", \"borrar_nota\": \"borrar\"}\n\ndef puede(persona, accion, nota):\n    if persona[\"rol\"] == \"coordina\":\n        return True\n    return nota[\"autor_id\"] == persona[\"id\"]\n\n@app.post(\"/notas/<int:numero>/borrar\")\ndef borrar_nota(numero):\n    nota = buscar(numero)\n    borrar(nota)\n    if not puede(persona_actual(), \"borrar\", nota):\n        abort(403)\n    return redirect(\"/notas\", 303)\n```\n\nDecí qué código da y qué queda guardado cuando piden borrar la nota 5, que es de Abril: Abril, que lee; Bruno, que también lee, y Inés, que coordina. Nombrá qué no cumple las reglas, escribí los cambios y decí qué pruebas lo habrían mostrado, y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "Hoy la nota se borra en los tres casos, porque `borrar` está antes de la pregunta. Abril recibe 303, y está bien. Bruno recibe 403 y la nota ya no está. Inés recibe 303, y tampoco debería poder. No cumple las reglas: el orden de los renglones; que quien coordina pueda todo, con `return True`; que Bruno reciba 403 y no 404, porque así sabe que la nota existe; y que `puede` acepte a cualquier rol que figure como autor, también `visita`. Cambios: en `puede`, para `coordina`, `return accion == \"ver\"`; para `lee`, `return accion in (\"ver\", \"borrar\") and nota[\"autor_id\"] == persona[\"id\"]`; y al final, `return False`. En la ruta: buscar; si no puede `ver`, 404; si no puede `borrar`, 403; recién después, borrar. Quedan Abril 303 y borrada; Bruno 404 y sigue; Inés 403 y sigue. Las pruebas: una fila por cada caso, mirando el código y si la nota sigue en la base, más una de `visita` con una nota a su nombre. Cambiaría de idea si `borrar` solo la marcara y el cambio se deshiciera al cortar con `abort`: en ese caso, Bruno no la borraría.",
+      "explicacion": "Lo que más se escapa es Bruno: el código dice que no y la nota se borró igual. Una prueba que mira solo el 403 pasa. Por eso conviene mirar también lo guardado. Con Inés pasa lo contrario: todo parece andar, porque el 303 es la respuesta de siempre. Si te faltó el rol `visita`, buscá el renglón que contesta por lo que nadie nombró: acá no es un `return True`, pero tampoco mira el rol. Y si agregaste la ruta a la lista, revisalo: ya estaba, y el control no podía ver nada de esto."
+    }
+  ]
+}
