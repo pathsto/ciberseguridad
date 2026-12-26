@@ -429,6 +429,18 @@
       "titulo": "pip-audit",
       "por_que": "Class 14. Read: the README. It looks up known advisories for the installed versions; it needs a connection and is optional."
     },
+    "wheel-pypa": {
+      "titulo": "Binary distribution format",
+      "por_que": "Class 14. Read: “File contents” and “The .dist-info directory”. It says what a wheel carries, that RECORD travels inside it and that the installer has to compare it. pip does not."
+    },
+    "evaluar-openssf": {
+      "titulo": "Concise Guide for Evaluating Open Source Software",
+      "por_que": "Class 14. Read: the whole guide. It sets out what to look at before adding a package: whether it is needed, whether it is the authentic one and who maintains it."
+    },
+    "paquetes-inventados": {
+      "titulo": "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs",
+      "por_que": "Class 14. Read: the abstract. It measures how many of the packages that 16 models name when writing code do not exist. Link only."
+    },
     "errores-top10": {
       "titulo": "A10:2025 Mishandling of Exceptional Conditions",
       "por_que": "Class 15. Read: “Description”, “How to prevent” and the examples. It explains why a failed operation is denied and undone as a whole."
