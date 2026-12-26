@@ -58,7 +58,9 @@ def cambiar(texto, viejo, nuevo):
 def resumir(salida):
     """Los renglones que publica la solución: qué falló y por qué, sin el tiempo que tardó."""
     renglones = re.findall(r"^(?:FAIL|ERROR|AssertionError|Ran|OK|FAILED).*$", salida, re.M)
-    return "".join(re.sub(r"^(Ran .*) in .*$", r"\1", r) + "\n" for r in renglones)
+    renglones = [re.sub(r"^(Ran .*) in .*$", r"\1", r) for r in renglones]
+    # Un AssertionError puede traer la página entera: se corta, como avisa la solución.
+    return "".join((r[:120] + "…" if r.startswith("AssertionError") and len(r) > 120 else r) + "\n" for r in renglones)
 
 
 print(sys.version, "| Flask", version("flask"))

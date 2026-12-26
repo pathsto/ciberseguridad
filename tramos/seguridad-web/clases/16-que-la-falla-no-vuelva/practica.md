@@ -153,7 +153,7 @@ Un asistente entregó una ruta nueva, la factura de cada reparación. El equipo 
 
    En Windows: `python ..\ciberseguridad\tramos\seguridad-web\labs\16-que-la-falla-no-vuelva\comprobar.py .`
 
-El verificador trabaja sobre una copia y tarda alrededor de un minuto. Le hace pedidos a tu aplicación, le da una muestra a tu buscador y después rompe la aplicación de doce maneras, de a una: con cada una tiene que fallar alguna de tus pruebas. Un «Todo bien» no dice que tu tabla, tus notas y tu dictamen estén bien.
+El verificador trabaja sobre una copia. En nuestras pruebas tardó menos de 15 segundos; en tu equipo puede tardar más. Le hace pedidos a tu aplicación, le da una muestra a tu buscador y después rompe la aplicación de doce maneras, de a una: con cada una tiene que fallar alguna de tus pruebas. Un «Todo bien» no dice que tu tabla, tus notas y tu dictamen estén bien.
 
 **Para retomar:** guardá el dictamen y la salida del verificador.
 

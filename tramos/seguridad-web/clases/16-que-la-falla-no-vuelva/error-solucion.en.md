@@ -19,5 +19,5 @@ The wrong ones are **4**, **7** and **9**.
 - **2** is right: they are two paths. One makes the request; the other reads the code.
 - **3** is right: the response code is put together at the end, and by then the repair is already cancelled. The searcher does not see it, because the call is there.
 - **5** is right: the comparison asks someone to decide who uses each route. It is a bit of a nuisance, and that is what it is for.
-- **6** is right, and it is a limit well noted. The matrix tests an account with the same role; for that route there is none. A client getting 403 needs another test.
+- **6** is right, and it is a limit well noted. The matrix tests an account with the same role; for that route there is none. A customer getting 403 needs another test.
 - **8** is right: the five flaws had other causes.

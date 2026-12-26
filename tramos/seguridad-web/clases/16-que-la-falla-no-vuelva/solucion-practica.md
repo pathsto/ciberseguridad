@@ -1,6 +1,6 @@
 # Solución: del aviso a la prueba que cuida todo
 
-Las salidas son del @@FECHA@@. Las dieron estos mismos programas en el CI del repositorio, que son las pruebas que corren solas con cada cambio, con Ubuntu 24.04, Python @@PY@@ y Flask 3.1.3. De las pruebas mostramos solo los renglones que dicen qué falló, sin el tiempo. No probamos Windows ni Mac.
+Las salidas son del 26 de diciembre de 2026. Las dieron estos mismos programas en el CI del repositorio, que son las pruebas que corren solas con cada cambio, con Ubuntu 24.04, Python 3.12.3 y Flask 3.1.3. De las pruebas mostramos solo los renglones que dicen qué falló, sin el tiempo; uno muy largo termina en «…». No probamos Windows ni Mac.
 
 Tus programas no tienen que ser iguales a estos. Compará qué hacen y qué detectan.
 
@@ -22,7 +22,12 @@ La guía dice que ayudan a encontrar los errores más sencillos rápido y antes 
 
 Falla la primera. La segunda pasa antes y después: cuida que el arreglo no cierre la puerta para todos.
 
-@@parte 1, antes@@
+```text
+FAIL: test_el_comprobante_ajeno_no_se_ve (test_aviso.Aviso.test_el_comprobante_ajeno_no_se_ve)
+AssertionError: 200 != 404
+Ran 4 tests
+FAILED (failures=1)
+```
 
 **La causa:** una ruta recibe el número de una reparación y la busca solo por ese número, sin preguntar si le corresponde a la cuenta que la pide. `@permitir` está y no alcanza: mira el **rol**, y Bruno también es cliente.
 
@@ -32,13 +37,43 @@ def comprobante(numero):
     return texto_plano(f"Reparación {numero}: {fila['titulo']}. A nombre de {fila['apellido']}.")
 ```
 
-@@parte 1, después@@
+```text
+Ran 4 tests
+OK
+```
 
 **Demuestra** que Bruno ya no recibe el comprobante de la reparación 1. **No demuestra** nada de las otras rutas, ni que nadie lo haya usado antes.
 
 ## 2. La misma causa en otro lado
 
-@@flask routes@@
+```text
+Endpoint                     Methods  Rule
+---------------------------  -------  --------------------------------------
+fotos.mostrar                GET      /reparaciones/<int:numero>/foto
+fotos.subir                  POST     /reparaciones/<int:numero>/foto
+ingreso.entrar               POST     /ingresar
+ingreso.ingresar             GET      /ingresar
+ingreso.recuperar            POST     /recuperar
+ingreso.restablecer          POST     /restablecer
+ingreso.salir                POST     /salir
+listados.buscar              GET      /buscar
+listados.exportar            GET      /exportar
+listados.ordenadas           GET      /ordenadas
+listados.precio              GET      /precio
+listados.resumen             GET      /resumen
+reparaciones.asignar         POST     /reparaciones/<int:numero>/asignar
+reparaciones.cambiar_estado  POST     /reparaciones/<int:numero>/estado
+reparaciones.cancelar        POST     /reparaciones/<int:numero>/cancelar
+reparaciones.comentar        POST     /reparaciones/<int:numero>/comentarios
+reparaciones.comprobante     GET      /reparaciones/<int:numero>/comprobante
+reparaciones.crear           POST     /reparaciones
+reparaciones.editar          POST     /reparaciones/<int:numero>/editar
+reparaciones.garantia        GET      /reparaciones/<int:numero>/garantia
+reparaciones.lista           GET      /
+reparaciones.nueva           GET      /reparaciones/nueva
+reparaciones.ver             GET      /reparaciones/<int:numero>
+static                       GET      /static/<path:filename>
+```
 
 | Ruta | ¿Cómo sabe qué reparación o cuáles? | ¿Dónde se comprueba de quién son? |
 | --- | --- | --- |
@@ -75,7 +110,11 @@ Y adentro del bucle, en lugar de `pass`:
                 halladas.append((archivo.name, nodo.lineno, nodo.name))
 ```
 
-@@el buscador de la parte 2@@
+```text
+reparaciones.py:118 comentar
+reparaciones.py:158 cancelar
+reparaciones.py:174 garantia
+```
 
 En la muestra tiene que marcar dos: la que no llama y la que solo la nombra en un comentario. La que llama adentro de un `if` no se marca, y eso también es un límite: si el `if` no se cumple, nadie comprueba.
 
@@ -160,7 +199,18 @@ ACEPTADAS = {
 
 Antes de arreglar, lo que dice `rojo.txt`:
 
-@@parte 3, antes@@
+```text
+FAIL: test_solo_marca_lo_que_ya_miramos (test_rutas.Buscador.test_solo_marca_lo_que_ya_miramos)
+AssertionError: Items in the first set but not the second:
+FAIL: test_las_rutas_sin_numero_no_traen_lo_ajeno (test_rutas.TodasLasRutas.test_las_rutas_sin_numero_no_traen_lo_ajeno) [listados.exportar]
+AssertionError: 'Vidrio partido' unexpectedly found in '1;Vidrio partido;en curso\n'
+FAIL: test_una_cuenta_ajena_recibe_404_y_no_cambia_nada (test_rutas.TodasLasRutas.test_una_cuenta_ajena_recibe_404_y_no_cambia_nada) [reparaciones.comentar]
+AssertionError: 303 != 404
+FAIL: test_una_cuenta_ajena_recibe_404_y_no_cambia_nada (test_rutas.TodasLasRutas.test_una_cuenta_ajena_recibe_404_y_no_cambia_nada) [reparaciones.cancelar]
+AssertionError: 303 != 404
+Ran 9 tests
+FAILED (failures=4)
+```
 
 `comentar` y `cancelar` contestan 303, que es «listo, seguí por acá»: guardaron el cambio de Bruno sobre la reparación de Ana. `exportar` aparece en la prueba de las rutas sin número. El buscador marca dos que no están aceptadas.
 
@@ -204,7 +254,10 @@ def exportar():
 
 Los decoradores quedan como estaban. Exportar solo las propias y saltear las demás también cumple la regla.
 
-@@parte 3, después@@
+```text
+Ran 9 tests
+OK
+```
 
 **Al romperlo.** Con la comprobación al final de `cancelar`, el código sigue siendo 404 y la reparación queda cancelada. Falla la comparación de `guardado()`; el buscador no se entera, porque la llamada está. Si sacás un renglón de la matriz, falla la que la compara con la lista de rutas.
 
@@ -224,11 +277,21 @@ El renglón que compara con 404 no cambió, y ahí es fácil quedarse tranquilo.
 
 Con la ruta en tu copia y tus pruebas sin tocar:
 
-@@parte 4, la factura con tus pruebas@@
+```text
+FAIL: test_solo_marca_lo_que_ya_miramos (test_rutas.Buscador.test_solo_marca_lo_que_ya_miramos)
+AssertionError: Items in the first set but not the second:
+FAIL: test_una_cuenta_ajena_recibe_404_y_no_cambia_nada (test_rutas.TodasLasRutas.test_una_cuenta_ajena_recibe_404_y_no_cambia_nada) [facturas.ver]
+AssertionError: 200 != 404
+Ran 9 tests
+FAILED (failures=2)
+```
 
 Dos avisos por dos caminos: el pedido de Bruno y el código. Con los cambios del asistente:
 
-@@parte 4, con las pruebas del asistente@@
+```text
+Ran 9 tests
+OK
+```
 
 Es el mismo programa, con la misma falla. Ese `OK` no dice nada de la factura.
 
@@ -250,23 +313,48 @@ con `buscar_permitida` sumada a lo que se importa de `.reparaciones`, y el rengl
     "facturas.ver": ("ana", "bruno", {}),
 ```
 
-@@parte 4, arreglada@@
+```text
+Ran 9 tests
+OK
+```
 
 **Cómo se nota.** El mismo cambio toca la ruta y la prueba que la cuida. Elige otro dato justo para esa ruta y la saca de la prueba de quien sí puede. Y la comprobación que decide: con la ruta sin arreglar, las pruebas pasan igual.
 
 La parte del verificador sobre las pruebas:
 
-@@check.sh, sobre las pruebas@@
+```text
+== Tus pruebas
+bien  con tu aplicación pasan las 9
+bien  si la aplicación muestra el comprobante sin mirar de quién es, falla al menos una
+bien  si la aplicación deja comentar sin mirar de quién es, falla al menos una
+bien  si la aplicación deja cancelar sin mirar de quién es, falla al menos una
+bien  si la aplicación cancela primero y mira de quién es después: contesta 404, pero ya cambió, falla al menos una
+bien  si la aplicación muestra la foto sin mirar de quién es, falla al menos una
+bien  si la aplicación exporta sin mirar de quién es, falla al menos una
+bien  si la aplicación resume las reparaciones de todos, falla al menos una
+bien  si la aplicación niega el comprobante también a su dueña, falla al menos una
+bien  si la aplicación muestra la factura sin mirar de quién es, falla al menos una
+bien  si la aplicación suma una ruta con número que no mira de quién es, falla al menos una
+bien  si la aplicación suma una ruta sin número que muestra lo de todos, falla al menos una
+bien  si la aplicación suma un archivo con la misma causa y todavía no lo registra, falla al menos una
+Todo bien.
+```
 
 ## 5. Sin ayuda: el ensayo
 
 Tus fallas son otras, porque se eligen al azar. Este es un ensayo de ejemplo.
 
-@@parte 5, poner@@
+```text
+Listo: ensayo16 tiene 5 fallas. No sé si son las únicas.
+Escribí tu informe en informe.md antes de comparar.
+```
 
 Las pruebas de antes pasan todas, con cinco fallas puestas:
 
-@@parte 5, las pruebas de antes@@
+```text
+Ran 9 tests
+OK
+```
 
 No están mal: miran un permiso, y ese permiso está bien. Ninguna mira las otras causas.
 
@@ -307,7 +395,16 @@ class Ensayo(unittest.TestCase):
 
 Antes de los arreglos:
 
-@@parte 5, las pruebas nuevas antes@@
+```text
+FAIL: test_despues_de_salir_la_copia_no_sirve (test_ensayo.Ensayo.test_despues_de_salir_la_copia_no_sirve)
+AssertionError: 200 != 403
+FAIL: test_el_costo_no_sale_del_pedido (test_ensayo.Ensayo.test_el_costo_no_sale_del_pedido)
+AssertionError: 8000 not found in (4, 1, None, 'revision', 'Prueba', 'Sosa', '2027-03-20', 7, 'recibida', '')
+FAIL: test_un_comentario_sale_como_texto (test_ensayo.Ensayo.test_un_comentario_sale_como_texto)
+AssertionError: '&lt;strong&gt;Hola' not found in '<!doctype html>\n<html lang="es">\n<head>\n  <meta charset="utf-8">\n…
+Ran 12 tests
+FAILED (failures=3)
+```
 
 La primera comprueba que la copia **servía** antes de salir. Sin ese renglón, una copia mal hecha daría 403 y la prueba pasaría sin mirar nada.
 
@@ -325,7 +422,41 @@ def salir():
 
 Los otros dos arreglos: `{{ c.texto }}`, sin `| safe`, en la plantilla, y `costo = COSTOS[tipo]` en `crear`. Al comparar:
 
-@@parte 5, comparar@@
+```text
+== El uso común
+bien   sigue andando
+== Tus pruebas
+bien   con tu aplicación pasan las 12
+== Las fallas que puse
+1. Después de salir, una copia de la cookie sigue sirviendo (clase 9)
+   causa:         Se borra la cookie del navegador y la sesión queda en la tabla
+   arreglo:       Borrar la fila de la sesión en el servidor
+   tu aplicación: arreglada
+   tus pruebas:   la detectan
+2. Una página de otro puerto o de otro subdominio puede mandar un cambio (clase 10)
+   causa:         La comprobación rechaza un valor en lugar de aceptar solo same-origin
+   arreglo:       Aceptar solo same-origin
+   tu aplicación: sigue abierta
+   tus pruebas:   no la detectan
+3. Un comentario con etiquetas sale como parte de la página (clase 6)
+   causa:         La plantilla marca como seguro un texto ajeno y no lo escapa
+   arreglo:       Sacar | safe
+   tu aplicación: arreglada
+   tus pruebas:   la detectan
+4. Una foto se entrega con el tipo que declaró quien la subió (clase 11)
+   causa:         El servidor guarda un tipo ajeno, y el navegador puede leer el archivo como página
+   arreglo:       Guardar el tipo que reconoció el servidor
+   tu aplicación: sigue abierta
+   tus pruebas:   no la detectan
+5. Al cargar una reparación, el costo puede venir en el pedido (clase 2)
+   causa:         El servidor le cree al formulario un valor que tiene que decidir él
+   arreglo:       Tomar el costo de COSTOS, sin mirar el pedido
+   tu aplicación: arreglada
+   tus pruebas:   la detectan
+Arregladas y con una prueba que las detecta: 3 de 5.
+Cumplido.
+Compará esta lista con tu informe: qué faltó y qué anotaste que no está acá.
+```
 
 **Un informe posible.** Encontró esas tres y la foto, y le faltó la del origen: leyó `mismo_origen`, vio una comparación y siguió de largo. Lo habría visto preguntando qué valores **pasan**, en lugar de cuál se rechaza.
 

@@ -1,5 +1,5 @@
 ---
-original: 0ec17b432293
+original: 57be63206d10
 ---
 # From the report to the test that looks after everything
 
@@ -39,9 +39,9 @@ Without `git`, download the ZIP from the repository’s page and copy that folde
 
 The programs keep their names and messages in Spanish. The ones you will use most: `buscar_permitida` (find it if allowed), `visibles` (the ones this account can see), `permitir` (allow these roles), `comprobante` (receipt), `garantia` (warranty), `comentar` (comment), `cancelar` (cancel), `asignar` (assign), `editar` (edit), `cambiar_estado` (change the status), `exportar` (export), `resumen` (summary), `ordenadas` (sorted), `buscar` (search), `lista` (list), `mostrar` (show), `subir` (upload), `pedir` (request), `nuevo` (new), `guardado` (saved), `rutas` (routes), `marcadas` (flagged) and `ACEPTADAS` (accepted).
 
-The case, the accounts and the data are fictional. Ana and Bruno are clients, Tomás and Teo do the repairs and Carla coordinates. Repairs 1 and 3 are Ana’s; 2 is Bruno’s. Tomás has 1 and 2 assigned.
+The case, the accounts and the data are fictional. Ana and Bruno are customers, Tomás and Teo do the repairs and Carla coordinates. Repairs 1 and 3 are Ana’s; 2 is Bruno’s. Tomás has 1 and 2 assigned.
 
-**The workshop’s rule:** each client reaches only their own repairs; whoever does the repairs, only the ones assigned to them; coordination, all of them. Whoever is not entitled gets **404**, just as if it did not exist.
+**The workshop’s rule:** each customer reaches only their own repairs; whoever does the repairs, only the ones assigned to them; coordination, all of them. Whoever is not entitled gets **404**, just as if it did not exist.
 
 The tests use Flask’s test client: they make requests without opening any port. This copy has flaws on purpose: do not publish it, and do not try these requests on other people’s applications.
 
@@ -162,7 +162,7 @@ An assistant delivered a new route, the invoice for each repair. The team has te
 
    On Windows: `python ..\ciberseguridad\tramos\seguridad-web\labs\16-que-la-falla-no-vuelva\comprobar.py .`
 
-The checker works on a copy and takes about a minute. It makes requests to your application, gives your searcher a sample and then breaks the application in twelve ways, one at a time: with each one, some test of yours has to fail. `bien` is fine and `FALLA`, fails. A “Todo bien” (all good) does not say that your table, your notes and your verdict are right.
+The checker works on a copy. In our tests it took less than 15 seconds; on your computer it may take longer. It makes requests to your application, gives your searcher a sample and then breaks the application in twelve ways, one at a time: with each one, some test of yours has to fail. `bien` is fine and `FALLA`, fails. A “Todo bien” (all good) does not say that your table, your notes and your verdict are right.
 
 **To pick up later:** keep the verdict and the checker’s output.
 

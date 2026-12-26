@@ -1,9 +1,9 @@
 ---
-original: 0da3054978a3
+original: 7e12b33b1d4b
 ---
 # Solution: from the report to the test that looks after everything
 
-The outputs are from @@DATE@@. These same programs gave them in the repository’s CI, the tests that run on their own with every change, on Ubuntu 24.04, Python @@PY@@ and Flask 3.1.3. From the tests we show only the lines that say what failed, without the time. We did not test Windows or Mac. The programs and their messages are in Spanish.
+The outputs are from 26 December 2026. These same programs gave them in the repository’s CI, the tests that run on their own with every change, on Ubuntu 24.04, Python 3.12.3 and Flask 3.1.3. From the tests we show only the lines that say what failed, without the time; a very long one ends in “…”. We did not test Windows or Mac. The programs and their messages are in Spanish.
 
 Your programs do not have to be the same as these. Compare what they do and what they detect.
 
@@ -25,9 +25,14 @@ The guide says they help find the simplest errors quickly and before publishing,
 
 The first one fails. The second passes before and after: it makes sure that the fix does not close the door on everyone.
 
-@@parte 1, antes@@
+```text
+FAIL: test_el_comprobante_ajeno_no_se_ve (test_aviso.Aviso.test_el_comprobante_ajeno_no_se_ve)
+AssertionError: 200 != 404
+Ran 4 tests
+FAILED (failures=1)
+```
 
-**The cause:** a route receives a repair’s number and looks it up by that number alone, without asking whether the account requesting it is entitled to it. `@permitir` is there and is not enough: it looks at the **role**, and Bruno is a client too.
+**The cause:** a route receives a repair’s number and looks it up by that number alone, without asking whether the account requesting it is entitled to it. `@permitir` is there and is not enough: it looks at the **role**, and Bruno is a customer too.
 
 ```python
 def comprobante(numero):
@@ -35,13 +40,43 @@ def comprobante(numero):
     return texto_plano(f"Reparación {numero}: {fila['titulo']}. A nombre de {fila['apellido']}.")
 ```
 
-@@parte 1, después@@
+```text
+Ran 4 tests
+OK
+```
 
 **It demonstrates** that Bruno no longer gets the receipt for repair 1. **It does not demonstrate** anything about the other routes, or that nobody used it before.
 
 ## 2. The same cause somewhere else
 
-@@flask routes@@
+```text
+Endpoint                     Methods  Rule
+---------------------------  -------  --------------------------------------
+fotos.mostrar                GET      /reparaciones/<int:numero>/foto
+fotos.subir                  POST     /reparaciones/<int:numero>/foto
+ingreso.entrar               POST     /ingresar
+ingreso.ingresar             GET      /ingresar
+ingreso.recuperar            POST     /recuperar
+ingreso.restablecer          POST     /restablecer
+ingreso.salir                POST     /salir
+listados.buscar              GET      /buscar
+listados.exportar            GET      /exportar
+listados.ordenadas           GET      /ordenadas
+listados.precio              GET      /precio
+listados.resumen             GET      /resumen
+reparaciones.asignar         POST     /reparaciones/<int:numero>/asignar
+reparaciones.cambiar_estado  POST     /reparaciones/<int:numero>/estado
+reparaciones.cancelar        POST     /reparaciones/<int:numero>/cancelar
+reparaciones.comentar        POST     /reparaciones/<int:numero>/comentarios
+reparaciones.comprobante     GET      /reparaciones/<int:numero>/comprobante
+reparaciones.crear           POST     /reparaciones
+reparaciones.editar          POST     /reparaciones/<int:numero>/editar
+reparaciones.garantia        GET      /reparaciones/<int:numero>/garantia
+reparaciones.lista           GET      /
+reparaciones.nueva           GET      /reparaciones/nueva
+reparaciones.ver             GET      /reparaciones/<int:numero>
+static                       GET      /static/<path:filename>
+```
 
 | Route | How does it know which repair or repairs? | Where does it check whose they are? |
 | --- | --- | --- |
@@ -78,7 +113,11 @@ And inside the loop, instead of `pass`:
                 halladas.append((archivo.name, nodo.lineno, nodo.name))
 ```
 
-@@el buscador de la parte 2@@
+```text
+reparaciones.py:118 comentar
+reparaciones.py:158 cancelar
+reparaciones.py:174 garantia
+```
 
 In the sample it has to flag two: the one that does not call it and the one that only names it in a comment. The one that calls it inside an `if` is not flagged, and that is a limit too: if the `if` is not met, nobody checks.
 
@@ -163,7 +202,18 @@ ACEPTADAS = {
 
 Before fixing, what `rojo.txt` says:
 
-@@parte 3, antes@@
+```text
+FAIL: test_solo_marca_lo_que_ya_miramos (test_rutas.Buscador.test_solo_marca_lo_que_ya_miramos)
+AssertionError: Items in the first set but not the second:
+FAIL: test_las_rutas_sin_numero_no_traen_lo_ajeno (test_rutas.TodasLasRutas.test_las_rutas_sin_numero_no_traen_lo_ajeno) [listados.exportar]
+AssertionError: 'Vidrio partido' unexpectedly found in '1;Vidrio partido;en curso\n'
+FAIL: test_una_cuenta_ajena_recibe_404_y_no_cambia_nada (test_rutas.TodasLasRutas.test_una_cuenta_ajena_recibe_404_y_no_cambia_nada) [reparaciones.comentar]
+AssertionError: 303 != 404
+FAIL: test_una_cuenta_ajena_recibe_404_y_no_cambia_nada (test_rutas.TodasLasRutas.test_una_cuenta_ajena_recibe_404_y_no_cambia_nada) [reparaciones.cancelar]
+AssertionError: 303 != 404
+Ran 9 tests
+FAILED (failures=4)
+```
 
 `comentar` and `cancelar` answer 303, which is “done, carry on over here”: they saved Bruno’s change to Ana’s repair. `exportar` appears in the test of the routes without a number. The searcher flags two that are not accepted.
 
@@ -207,7 +257,10 @@ def exportar():
 
 The decorators stay as they were. Exporting only the account’s own and skipping the rest also meets the rule.
 
-@@parte 3, después@@
+```text
+Ran 9 tests
+OK
+```
 
 **When you break it.** With the check at the end of `cancelar`, the code is still 404 and the repair ends up cancelled. The comparison of `guardado()` fails; the searcher does not notice, because the call is there. If you take a row out of the matrix, the test that compares it with the list of routes fails.
 
@@ -227,11 +280,21 @@ The line that compares with 404 did not change, and that makes it easy to relax.
 
 With the route in your copy and your tests untouched:
 
-@@parte 4, la factura con tus pruebas@@
+```text
+FAIL: test_solo_marca_lo_que_ya_miramos (test_rutas.Buscador.test_solo_marca_lo_que_ya_miramos)
+AssertionError: Items in the first set but not the second:
+FAIL: test_una_cuenta_ajena_recibe_404_y_no_cambia_nada (test_rutas.TodasLasRutas.test_una_cuenta_ajena_recibe_404_y_no_cambia_nada) [facturas.ver]
+AssertionError: 200 != 404
+Ran 9 tests
+FAILED (failures=2)
+```
 
 Two warnings by two paths: Bruno’s request and the code. With the assistant’s changes:
 
-@@parte 4, con las pruebas del asistente@@
+```text
+Ran 9 tests
+OK
+```
 
 It is the same program, with the same flaw. That `OK` says nothing about the invoice.
 
@@ -253,23 +316,48 @@ with `buscar_permitida` added to what is imported from `.reparaciones`, and the 
     "facturas.ver": ("ana", "bruno", {}),
 ```
 
-@@parte 4, arreglada@@
+```text
+Ran 9 tests
+OK
+```
 
 **How you can tell.** The same change touches the route and the test that looks after it. It chooses other data for that very route and takes it out of the test for someone who is allowed. And the check that decides: with the route unfixed, the tests pass all the same.
 
 The checker’s part about the tests. Each line says “if the application…” and what it broke, and then “at least one fails”:
 
-@@check.sh, sobre las pruebas@@
+```text
+== Tus pruebas
+bien  con tu aplicación pasan las 9
+bien  si la aplicación muestra el comprobante sin mirar de quién es, falla al menos una
+bien  si la aplicación deja comentar sin mirar de quién es, falla al menos una
+bien  si la aplicación deja cancelar sin mirar de quién es, falla al menos una
+bien  si la aplicación cancela primero y mira de quién es después: contesta 404, pero ya cambió, falla al menos una
+bien  si la aplicación muestra la foto sin mirar de quién es, falla al menos una
+bien  si la aplicación exporta sin mirar de quién es, falla al menos una
+bien  si la aplicación resume las reparaciones de todos, falla al menos una
+bien  si la aplicación niega el comprobante también a su dueña, falla al menos una
+bien  si la aplicación muestra la factura sin mirar de quién es, falla al menos una
+bien  si la aplicación suma una ruta con número que no mira de quién es, falla al menos una
+bien  si la aplicación suma una ruta sin número que muestra lo de todos, falla al menos una
+bien  si la aplicación suma un archivo con la misma causa y todavía no lo registra, falla al menos una
+Todo bien.
+```
 
 ## 5. No help: the rehearsal
 
 Your flaws are different, because they are chosen at random. This is a sample rehearsal, set up without `--en`; yours has the explanations in English. This says “Done: ensayo16 has 5 flaws. I do not know whether they are the only ones. Write your report in informe.md before comparing.”
 
-@@parte 5, poner@@
+```text
+Listo: ensayo16 tiene 5 fallas. No sé si son las únicas.
+Escribí tu informe en informe.md antes de comparar.
+```
 
 The earlier tests all pass, with five flaws in place:
 
-@@parte 5, las pruebas de antes@@
+```text
+Ran 9 tests
+OK
+```
 
 They are not wrong: they look at one permission, and that permission is fine. None looks at the other causes.
 
@@ -310,7 +398,16 @@ class Ensayo(unittest.TestCase):
 
 Before the fixes:
 
-@@parte 5, las pruebas nuevas antes@@
+```text
+FAIL: test_despues_de_salir_la_copia_no_sirve (test_ensayo.Ensayo.test_despues_de_salir_la_copia_no_sirve)
+AssertionError: 200 != 403
+FAIL: test_el_costo_no_sale_del_pedido (test_ensayo.Ensayo.test_el_costo_no_sale_del_pedido)
+AssertionError: 8000 not found in (4, 1, None, 'revision', 'Prueba', 'Sosa', '2027-03-20', 7, 'recibida', '')
+FAIL: test_un_comentario_sale_como_texto (test_ensayo.Ensayo.test_un_comentario_sale_como_texto)
+AssertionError: '&lt;strong&gt;Hola' not found in '<!doctype html>\n<html lang="es">\n<head>\n  <meta charset="utf-8">\n…
+Ran 12 tests
+FAILED (failures=3)
+```
 
 The first one checks that the copy **worked** before signing out. Without that line, a badly made copy would give 403 and the test would pass without looking at anything.
 
@@ -328,7 +425,41 @@ def salir():
 
 The other two fixes: `{{ c.texto }}`, without `| safe`, in the template, and `costo = COSTOS[tipo]` in `crear`. When comparing, `causa` is cause; `arreglo`, fix; `sigue abierta`, still open; and `no la detectan`, they do not detect it:
 
-@@parte 5, comparar@@
+```text
+== El uso común
+bien   sigue andando
+== Tus pruebas
+bien   con tu aplicación pasan las 12
+== Las fallas que puse
+1. Después de salir, una copia de la cookie sigue sirviendo (clase 9)
+   causa:         Se borra la cookie del navegador y la sesión queda en la tabla
+   arreglo:       Borrar la fila de la sesión en el servidor
+   tu aplicación: arreglada
+   tus pruebas:   la detectan
+2. Una página de otro puerto o de otro subdominio puede mandar un cambio (clase 10)
+   causa:         La comprobación rechaza un valor en lugar de aceptar solo same-origin
+   arreglo:       Aceptar solo same-origin
+   tu aplicación: sigue abierta
+   tus pruebas:   no la detectan
+3. Un comentario con etiquetas sale como parte de la página (clase 6)
+   causa:         La plantilla marca como seguro un texto ajeno y no lo escapa
+   arreglo:       Sacar | safe
+   tu aplicación: arreglada
+   tus pruebas:   la detectan
+4. Una foto se entrega con el tipo que declaró quien la subió (clase 11)
+   causa:         El servidor guarda un tipo ajeno, y el navegador puede leer el archivo como página
+   arreglo:       Guardar el tipo que reconoció el servidor
+   tu aplicación: sigue abierta
+   tus pruebas:   no la detectan
+5. Al cargar una reparación, el costo puede venir en el pedido (clase 2)
+   causa:         El servidor le cree al formulario un valor que tiene que decidir él
+   arreglo:       Tomar el costo de COSTOS, sin mirar el pedido
+   tu aplicación: arreglada
+   tus pruebas:   la detectan
+Arregladas y con una prueba que las detecta: 3 de 5.
+Cumplido.
+Compará esta lista con tu informe: qué faltó y qué anotaste que no está acá.
+```
 
 **One possible report.** It found those three and the photo, and missed the one about the origin: its author read `mismo_origen` (same origin), saw a comparison and moved on. Asking which values **pass**, instead of which one is rejected, would have shown it.
 
