@@ -1,5 +1,5 @@
 ---
-original: cd2e3ba5a2e4
+original: d9bd0a86941d
 ---
 # Solution: the La Percha Andariega report and its defence
 
@@ -58,7 +58,7 @@ That is 9 new hours. [A6] [A27] [A29]
 
 ## 2. What changed and how to repeat it
 
-Simón: each test finds the flaw in the initial version of the case and no longer finds it in my copy. [A3] [A4]
+Simón: each test in this table finds the flaw in the initial version of the case and no longer finds it in my copy. [A3] [A4]
 
 | What used to happen | What happens now | Test |
 | --- | --- | --- |

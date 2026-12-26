@@ -1,5 +1,5 @@
 ---
-original: e502d27c5e1f
+original: e088e06c84fc
 ---
 # Solution: test what you defended
 
@@ -229,7 +229,7 @@ A group sees the email and phone number of the other five. It’s scenario E4, w
 
 ## 1. Condition
 
-You need to be able to read a file in the backups folder, or the database. Since phase 3, the account that makes the backup can do it, and nobody else on that computer.
+You need to be able to read a file in the backups folder, or the database. The backups made since phase 3 can be read by the account that makes them, and nobody else on that computer. The earlier ones keep the old permission until someone changes it.
 
 ## 2. Evidence
 
