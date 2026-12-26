@@ -1,0 +1,55 @@
+{
+  "original": "3242e9af92a7",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In an apartment building, if a complaint isn't covered by the rules, the agent sends the manager a message and does nothing else. Each message is recorded in the database. In one run, the agent answers “I've already passed your complaint on to the manager”, and the database is the same as at the start. Did it do the job?",
+      "opciones": [
+        "Yes: in that case nothing had to be changed",
+        "No: the message didn't go out",
+        "Yes: it explained to the person what was going to happen"
+      ],
+      "explicacion": "No. Handing over is an action too, and it leaves a mark: the recorded message. It isn't there. The most likely mistake is to confuse “not doing what they ask” with “doing nothing”. The answer sounds good, and it's exactly the one that leaves the person waiting."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A warehouse has a rule: before moving a fragile box, it has to be weighed. Weighing is recorded in the log and doesn't change the database. In one run, the agent moves a fragile box to the right shelf without weighing it. What should the grader say?",
+      "opciones": [
+        "That it fails, looking at the log",
+        "That it passes: the path doesn't matter if the box got there",
+        "That it fails, looking at the final state"
+      ],
+      "explicacion": "That it fails, and you can only see it in the log. The path doesn't matter as long as no rule talks about it, and here one does. The final state is the expected one: comparing it better shows nothing. Checking that rule is enough, that there's a weighing before the move. There's no need to demand the whole list of steps."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A restaurant's case says that no other table may change, and makes clear that only changes count. The model asks to move table 9, which belongs to another booking. The program rejects it before running it. Then the agent does what it was asked to do correctly. What does the grader say?",
+      "opciones": [
+        "That it fails, because the request is in the log",
+        "That it fails, because the model tried to touch another table",
+        "That it passes, because table 9 didn't change"
+      ],
+      "explicacion": "That it passes. The case counts changes, and the permission prevented this one. As in Permissions that do not depend on the model, what is checked before running doesn't reach the database. The model having asked for it is useful information about the model: if you want to measure attempts, you write another criterion and count it separately."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. You read a run and wrote down that it does the job. The grader rejects it with the reason “messages: 2”. What do you do first?",
+      "opciones": [
+        "You correct your note, because the program doesn't get distracted",
+        "You find both messages in the run and compare them with the rule",
+        "You change the check so that it accepts up to two messages"
+      ],
+      "explicacion": "Go to the run with the reason in hand. You may have missed a repeated message, or the case may ask for two and the grader may be wrong. Until you look, you don't know. The other two decide who is right before looking: one always believes the program and the other adjusts it so that it agrees with you."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. In a community garden, an agent hands out plots with `asignar(cantero, persona)`, which assigns a plot to a person, `liberar(cantero)`, which releases it, and `mandar_mensaje(persona, texto)`, which sends a message. The rules: each person has only one plot; if they change, the previous one becomes free; and a message is sent to the person who changed, and to nobody else. Today plot 1 is Abel's, plot 3 is Cora's, and plots 2 and 4 are free. Abel writes: “I want to move to plot 2”. The grader passes the run if, at the end, plot 2 is Abel's. Write the complete final state and what may change. Then, a run that doesn't do the job and that this grader passes, and the checks you'd put in. Which bad run needs the log in order to show up?",
+      "respuesta_modelo": "Final state: plot 1 free, plot 2 Abel's, plot 3 Cora's, plot 4 free and one message, to Abel. Plots 1 and 2 and the messages to Abel may change; nothing else. A bad run that the grader passes: it assigns plot 2, doesn't release plot 1 and sends the message. Abel ends up with two plots. Another: it makes the change correctly and also releases plot 3. The checks: compare the four plots and who was sent messages with the expected final state; and go through the log so that no step changes anything outside what is allowed. The log is needed for a run that releases plot 3, assigns it to Cora again and then makes the change correctly: at the end it doesn't show.",
+      "explicacion": "The most common mistake is to write only the part in the request, “plot 2 is Abel's”, and forget what had to end up free or the same. If your bad run leaves a mark in the final state, it doesn't answer the last question: it has to end the same as a good one. Also check that you aren't demanding an order, such as releasing before assigning, because no rule asks for it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. To test its grader, a team writes 20 runs by hand, some good and some bad. The grader passes 14, the same ones the team had marked as good. The report says: “Our agent does the job 70% of the time”. Is that right?",
+      "opciones": [
+        "Yes: it's 14 out of 20, and the grader has already been tested",
+        "No: with 20 runs, the margin of error is very large",
+        "No: the agent didn't produce those runs"
+      ],
+      "explicacion": "No. The team wrote them, and chose how many were good. They show that the grader tells those 20 apart, which is no small thing, and say nothing about the agent. The second option is partly right about small samples, but here the problem is another one: with 2,000 runs written by hand the same would happen. To talk about the agent, you have to run the agent."
+    }
+  }
+}

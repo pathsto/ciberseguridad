@@ -1,0 +1,64 @@
+{
+  "original": "ef7224aa34ed",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a recording studio this was planned: “update the backup program on `mezcla`, assigned to `soporte`, Tuesday from 10:00 to 11:00”. On Tuesday at 10:25, `soporte` created a new account on `mezcla`. What do you write?",
+      "opciones": [
+        "That it’s explained: the machine, the time and the account match",
+        "That a change was planned there, and it doesn’t name that action",
+        "That nothing was planned, because the action is a different one"
+      ],
+      "explicacion": "The second says everything that is known. Three things match and the fourth, what was done, doesn’t. The update may have needed an account and nobody wrote it down: you ask. The first closes with a doubt inside. The third erases something useful for whoever follows up the case: that `soporte` was working on that machine at that time."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A publisher joins the month’s 300 alerts with the inventory, using `i.equipo = a.equipo AND i.hasta IS NULL` (`equipo` is the machine and `hasta`, the end). 300 rows come out, with 300 different ids. Which owner did each alert get?",
+      "opciones": [
+        "The one who had the machine at the time of the alert",
+        "The first one the inventory lists for that machine",
+        "The one who has the machine today, according to the inventory"
+      ],
+      "explicacion": "Today’s. `hasta IS NULL` chooses the row in force and never looks at the time of the alert. Since there is only one in force per machine, nothing is repeated and the count adds up. It’s a hard mistake to see, because for the machines that didn’t change owner the result is correct. You look for it by comparing the start of the chosen row with the time: if it’s later, that value didn’t hold yet."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Of a cooperative’s 40 alerts, 14 have their importance as “no data”. To be able to put them in order, someone suggests replacing those 14 with “medium”. What do you say?",
+      "opciones": [
+        "That “medium” is reasonable, because it sits halfway",
+        "That they stay visible as “no data”, and you decide with that",
+        "That they be taken off the list until the inventory is complete"
+      ],
+      "explicacion": "That they be seen. “Medium” seems neutral and is another made-up value: afterwards nobody will be able to tell the 14 apart from the ones someone assessed. Taking them off hides more than a third of the alerts. You can decide to look at the “no data” ones first, or to complete first the machines that come up most. What matters is that whoever puts them in order knows that something is missing there."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A query builds the list of what has to be looked at with `WHERE importancia <> 'baja'` (importance other than low). In three alerts, `importancia` is `NULL`, because the machine isn’t in the inventory. What happens to them?",
+      "opciones": [
+        "They don’t appear on the list",
+        "They appear, because `NULL` isn’t “low”",
+        "They appear at the end, after the others"
+      ],
+      "explicacion": "They don’t appear. Comparing `NULL` with “low” gives neither true nor false, and `WHERE` keeps only what is true, as in class 3 of Data and databases. In your head, “not known” is different from “low”, and that’s why you expect to see them. Writing “no data” when enriching avoids exactly this: `'sin dato' <> 'baja'` is true."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A company that manages buildings received an email with the link `https://pagos.example/ver?cliente=torre-sur-4b`. They want to know whether it’s dangerous. What is best to do first?",
+      "opciones": [
+        "Look in their own logs for who else received it and who opened it",
+        "Paste the full link into a site that analyses links and publishes the report",
+        "Open it from a computer that isn’t used for work"
+      ],
+      "explicacion": "Start with what is already inside, which also says whether there is someone to help straight away. The full link contains `torre-sur-4b`, which seems to be a customer, and the report would be in view of others. Opening it, from any computer, tells whoever sent it that someone received it: that code may be different for each recipient."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. On 12 March, a museum receives a new list of suspicious addresses and compares it with the week’s alerts. One from 9 March matches. The row says: from 5 March, expires 5 April, written on the 11th, exclusive use. What do you write next to that alert?",
+      "opciones": [
+        "“Nothing in force”, because on the 9th the address wasn’t on any list",
+        "“Flagged”, and that the row was written on the 11th",
+        "“Flagged”, and that the museum didn’t spot it in time"
+      ],
+      "explicacion": "Flagged, with the date it was written on. Between 5 March and 5 April, according to the list, that address was being used for something harmful, and the 9th falls inside. The first option confuses when it happened with when it became known. The third blames them for something that wasn’t possible: on the 9th nobody had written it down yet. That’s why the date always goes next to it."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. At a photography lab, an AI assistant enriched an alert and wrote: “On 4 May at 13:10 UTC, the account `berta` copied 200 photos from `archivo-1`. The machine is Berta’s, so she was copying her own things. Besides, a copy was planned that day at that time. The destination address, `198.51.100.61`, isn’t in force on the list, which means it’s safe. Low priority.” The papers say: `archivo-1` was Saúl’s until 6 May and has been Berta’s since that day, and its importance is blank. The planned copy was for 4 May, from 13:00 to 14:00, on `archivo-2`, assigned to `berta`. The row for `198.51.100.61` expired on 1 May. Correct the text: what holds up, what doesn’t, what still has to be found out and how you would write it.",
+      "respuesta_modelo": "It holds up that the account `berta` copied 200 photos from `archivo-1` on 4 May at 13:10 UTC, and that the list has nothing in force for the address. It doesn’t hold up that the machine was Berta’s: that day it was Saúl’s. The planned copy doesn’t explain it, because it was for `archivo-2`. The row having expired doesn’t make the address safe. And “low priority” doesn’t come from any paper: the importance has no data. Still to be found out: whether Berta got the wrong machine, whether Saúl knew and what that address is. Text: “On 4 May at 13:10 UTC, the account `berta` copied 200 photos from `archivo-1`, which at that time was Saúl’s, to `198.51.100.61`. There was no change planned for that machine; there was a similar one on `archivo-2`, at that time and with that account. The list had that address flagged until 1 May and has nothing in force today. Importance of the machine: no data.”",
+      "explicacion": "There are four additions and all four are reassuring, which is why the text ties up so neatly. Each fails in a different way: today’s owner, another machine’s change, the expiry read as an acquittal and a missing value turned into “low”. Your version may be different. Check that it doesn’t accuse Berta: the papers remove the text’s excuses, they don’t prove she did anything wrong. To know that, which log would you look at first, and what would make you change your mind?"
+    }
+  }
+}

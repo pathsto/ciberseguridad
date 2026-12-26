@@ -1,0 +1,32 @@
+{
+  "original": "7e46b551a8da",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A shelter has 8 dogs and a table of vaccines. Luna has 3 vaccines recorded, five dogs have one each and two have none. A `LEFT JOIN` starts from the dogs and looks up their vaccines. How many rows does it give?",
+      "opciones": [
+        "8",
+        "9",
+        "10"
+      ],
+      "explicacion": "There are 10: three for Luna, five for those with one and two with `NULL`. Answering 8 is thinking that a `LEFT JOIN` always gives one row for each row on the left. It doesn’t: it keeps the ones with no match and repeats the ones with several. The 8 recorded vaccines also get you to 8, and that’s a different count: an `INNER JOIN`’s. It’s from class 4 of Data and databases. Today, an alert that finds two rows will also come out twice."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An alert from 10 May points to `10.9.0.4`. Today is 20 May and that address belongs to `pc-diseño`. According to the leases, until the 15th it belonged to `pc-ventas`. Which machine do you add to the alert?",
+      "opciones": [
+        "`pc-diseño`, which is the one that has it",
+        "`pc-ventas`, which had it on the 10th",
+        "Both, so as not to lose information"
+      ],
+      "explicacion": "`pc-ventas`. What counts is the lease at the time of the event, as in class 9 of Network security and monitoring. Looking at who has it today is quick and accuses someone else. Listing both seems careful, and leaves under suspicion a machine that the leases rule out. Today you’ll do the same with a machine’s owner and an account’s role."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a bakery this was planned: “update the till, assigned to `soporte`, from 6:00 to 7:00”. There are two alerts about `soporte` on the till, one at 6:20 and the other at 9:40. What does the plan explain?",
+      "opciones": [
+        "Both alerts, because they are about the same machine and the same account",
+        "It may explain the 6:20 one, and says nothing about the other",
+        "Neither, because a schedule isn’t a log"
+      ],
+      "explicacion": "It may explain the first. The second is almost three hours later, and is still to be found out. The first option stretches the schedule beyond its hours. The third discards too much: it’s useful data, to be compared with what the logs show. You saw it in class 14 of Network security and monitoring, when closing an alert only if a record explains all of it."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. El planetario de la lectura. Podés pausar permisos y cerrar sesiones sin preguntar; el agente sigue activo con otra tarea. A las 9:00 ves que ayer, con el permiso 31, leyó una carpeta que no le tocaba. Ese permiso venció anoche. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pausar el permiso 31, y después llamar a Delia",
+        "Llamar a Delia y contarle qué se ve",
+        "Pausar todos los permisos, por si se repite"
+      ],
+      "correcta": 1,
+      "explicacion": "Llamar. El permiso 31 ya no deja hacer nada, así que pausarlo no frena nada. La primera pregunta, «¿sigue pasando?», se contesta con «no». Pausar todo corta una tarea que nadie cuestionó, y el caso no da ningún dato de que esté haciendo algo mal. Si apareciera uno, la respuesta cambiaría."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Pausaste el permiso con el que un agente estaba leyendo una carpeta ajena, y el programa se detuvo. ¿Qué queda resuelto con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el agente no siga leyendo con ese permiso",
+        "Que lo que ya leyó no salga de la organización",
+        "Que nadie más pueda usar la cuenta del agente"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que no siga. La pausa frena el programa en ese punto. Lo leído ya está leído, y puede estar en un archivo temporal o haberse mandado: eso se investiga. Y si otra persona tuviera la clave de la cuenta, no pasa por el programa. Por eso la nota dice qué se frenó y también qué no."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Llamás a la directora: «Desde las 10:05 el agente manda a cada visitante los datos de otro; van once. Lo pausé a las 10:16. No sé si alguien abrió esos correos». ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por qué el agente empezó a mandar datos ajenos",
+        "Cómo se escribe el nombre de cada visitante",
+        "Qué necesitás que ella decida, y para cuándo"
+      ],
+      "correcta": 2,
+      "explicacion": "El pedido. Ya dijiste qué se ve, qué hiciste y qué no sabés, pero ella no sabe si le avisás o si espera algo de su parte. «Necesito que decidas hoy si escribimos a esas once personas» lo aclara. La causa puede tardar días, y no hace falta para decidir eso."
+    }
+  ]
+}

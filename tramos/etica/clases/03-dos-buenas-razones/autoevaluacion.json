@@ -1,0 +1,78 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una imprenta discuten si le avisan a un cliente que su cartel salió con un error. Una empleada dice: «Avisémosle. La vez que nos callamos, el cliente se enteró y perdimos tres pedidos». ¿En qué se apoya su razón?",
+      "opciones": [
+        "En un deber: hay que decirle la verdad al cliente",
+        "En el resultado: callarse terminó costando pedidos",
+        "En el reparto: el error no lo tiene que pagar él"
+      ],
+      "correcta": 1,
+      "explicacion": "En el resultado. Se cae si callarse no costara nada, por ejemplo, si el cliente nunca se fuera a enterar. «Avisar la verdad» suena a deber, y otra persona podría defenderlo así, pero no es la razón que dio. El error más probable es mirar qué propone en lugar de por qué."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un consorcio dicen: «A la mayoría de los vecinos le parece más justo pagar el agua por metro que por departamento». Nadie hizo una encuesta. ¿Qué es esa frase?",
+      "opciones": [
+        "Un valor de reparto: habla de qué es más justo",
+        "Un valor de resultado: habla de lo que conviene",
+        "Un hecho: dice qué piensan, y se les puede preguntar"
+      ],
+      "correcta": 2,
+      "explicacion": "Un hecho por averiguar. La frase cuenta qué opina la mayoría, y eso se pregunta casa por casa. Puede ser falso. El valor aparecería en «es más justo pagar por metro» o en «hay que hacer lo que diga la mayoría». La palabra «justo» está, pero la dice de lo que piensan otros."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un museo, un agente contesta preguntas con el nombre «Sofía». En una prueba, con ese nombre hubo 60 consultas por día y sin él, 35. De 20 visitantes, 8 creyeron que hablaban con una persona. ¿Cuál es la mejor versión de la postura de dejarle el nombre?",
+      "opciones": [
+        "«Con nombre hay más consultas, 60 contra 35. Eso pesa más, aunque 8 de 20 se hayan confundido»",
+        "«Con nombre hay más consultas, 60 contra 35. Eso pesa más, y además nadie sale perjudicado»",
+        "«Quienes quieren sacarlo le tienen miedo a lo nuevo. El museo no puede quedarse en el pasado»"
+      ],
+      "correcta": 0,
+      "explicacion": "La que nombra a los 8 que se confundieron. Defiende la postura y muestra qué se pierde. La segunda usa el mismo dato a favor y tapa el que le incomoda: con 8 de 20 confundidos, «nadie sale perjudicado» es justo lo que hay que discutir. La tercera habla de las intenciones de otros y no de la decisión."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un coro grabó un ensayo. Una cantante pidió no salir en lo que se publique. Alguien decide publicarlo igual. ¿Cuál de sus razones no podría usar también quien decide no publicarlo?",
+      "opciones": [
+        "«Hay que pensar en todas las personas del coro»",
+        "«Su voz no se distingue: lo escucharon tres que la conocen»",
+        "«Lo importante es que el coro siga siendo un lugar cómodo»"
+      ],
+      "correcta": 1,
+      "explicacion": "Que su voz no se distingue. Es un hecho que empuja hacia publicar. Las otras dos las firmaría cualquiera: pensar en todas las personas puede llevar a publicar o a respetar el pedido. Que esta razón apunte hacia un lado no la hace suficiente: quien se apoya en el pedido de la cantante puede contestar que ella pidió no salir, se la reconozca o no."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un taller le dijo a Omar que los frenos de su auto están gastados. Omar contestó: «No se lo digan a mi hermana, se lo cuento yo». Al rato, la hermana llama para preguntar el horario y comenta que mañana sale a la ruta con ese auto. Omar no atiende el teléfono. ¿Le decís lo de los frenos? En cinco líneas: la decisión, la razón que decide frente a la mejor en contra, qué se pierde y qué dato te haría cambiar.",
+      "respuesta_modelo": "Se lo digo. Omar pidió que no, y él decide sobre lo suyo; pero la que va a manejar es ella, y un choque no se deshace. Se pierde la confianza de Omar. Cambiaría si Omar atendiera y dijera que ya se lo contó. / No se lo digo, y le pido que no salga sin hablar antes con su hermano. Omar nos pidió reserva y dijo que se lo iba a contar; con mi aviso ella ya sabe que hay algo que preguntar. Se pierde claridad: puede no entender el peligro. Cambiaría si me dijera que sale igual sin hablar con él.",
+      "explicacion": "Las dos chocan con algo serio: un pedido de reserva y un daño que no se deshace. Probá la tuya: tapá la decisión y fijate si las razones llevan ahí. Después hacé de cuenta que tu dato es cierto. Si escribiste solo «porque la seguridad es lo primero», falta decir por qué pesa más que lo que pidió Omar. Si no se lo decís, tu respuesta tiene que hacerse cargo de que ella sale mañana."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una pileta, un programa nuevo da los turnos. Antes, los 50 nadadores esperaban 10 minutos. Ahora, los 40 que reservan por teléfono esperan 6, y los 10 que no reservan esperan 16. El encargado dice: «Mejoró para todos, y lo que importa es el promedio». Separá el hecho del valor, comprobá el hecho y escribí la mejor razón en contra que se apoye en el reparto.",
+      "respuesta_modelo": "Hecho: «mejoró para todos». Es falso: 10 personas esperan 6 minutos más. Valor: «lo que importa es el promedio», que mira el total. El promedio bajó de 10 a 8: (40 × 6 + 10 × 16) ÷ 50. En contra: no es justo que la mejora de 40 la paguen siempre los 10 que no reservan, aunque el promedio baje.",
+      "explicacion": "Hay que contestar las dos partes por separado. Corregir el hecho no refuta el valor: el encargado puede aceptar que 10 están peor y seguir eligiendo el promedio, si lo dice. Y tu razón de reparto tiene que sostenerse aunque el promedio baje. Si escribiste «el programa anda mal», falta decir a quién le toca y cuánto."
+    },
+    {
+      "id": "final-7",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club discute si publica los puntajes de un torneo infantil. Alguien dice: «Las familias aceptaron el reglamento, y ahí figura. Por lo tanto, está bien publicarlos». ¿Qué da por supuesto?",
+      "opciones": [
+        "Que lo que figura en un reglamento aceptado está bien",
+        "Que las familias van a mirar los puntajes publicados",
+        "Que otros clubes también publican los puntajes"
+      ],
+      "correcta": 0,
+      "explicacion": "Que lo aceptado en un reglamento está bien. Es lo que falta para pasar de «figura» a «está bien», y es un valor: se puede discutir aunque el reglamento diga eso con todas las letras. Las otras dos pueden ser falsas y el argumento queda igual. Como en la clase 2 de Pensamiento crítico, el supuesto se encuentra preguntando qué hace falta para que la razón alcance."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "f832c590dd4c",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. There are two identical problems on two different computers, and time to look at one. In the list of machines, the first appears as “not very important”. The second isn’t in the list. Which one do you start with?",
+      "opciones": [
+        "The first: at least something is known about that one",
+        "The second: it may be important and nobody wrote it down",
+        "Either one: if it isn’t in the list, it doesn’t matter either"
+      ],
+      "explicacion": "The second. About the first, it’s known that little is at stake. About the second nothing is known, and it could be the most important of all. The most likely mistake is reading a gap as a “no”: it isn’t there, so it doesn’t matter. A list has gaps for many reasons, and a new machine is one of them. The first thing worth finding out is what it holds."
+    },
+    "c2-2": {
+      "enunciado": "At the bird observatory, the weights are importance 2, evidence 1 and waiting 2. Case B6 has high importance, one source and waiting “today”. What score does it get and what place does it take, among B1 (15), B5 (10?), B2 (9) and V1 (5)?",
+      "opciones": [
+        "12, second",
+        "10, tied with B5",
+        "7, fourth"
+      ],
+      "explicacion": "Twelve: 2×3 + 1×2 + 2×2. It goes behind B1. With 10, you counted “today” as 1, but 1 is “same”: in B6 there’s an hour after which it’s worse. With 7, you added the values without the weights: 3 + 2 + 2. The weights were chosen precisely so that not everything counts the same."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A case has six alerts from `copias`. Five match the calendar. The sixth sends data to an address that doesn’t appear anywhere. Where does the case go?",
+      "opciones": [
+        "With the planned ones: the calendar explains almost everything",
+        "With the planned ones, and the sixth is taken out because it doesn’t match",
+        "With the ones nobody explains: there’s an unexplained alert"
+      ],
+      "explicacion": "With the ones nobody explains. Planned means the calendar explains the case in full. The first counts how many match, and the one that matters is the one that doesn’t. The second makes the problem disappear: the sixth is from the same identity, the same machine and the same stretch of time, so it goes in that case. A planned job is a good place for something odd to happen with nobody looking."
+    }
+  }
+}

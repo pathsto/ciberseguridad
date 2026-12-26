@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "En el museo, ¿qué dato conviene averiguar antes de decidir?",
+      "opciones": [
+        "Los pedidos que salen mal: 8 % a 12 %, con límite en 18 %",
+        "El mantenimiento: 2 a 9 horas por mes, con límite en 7",
+        "Los pedidos por mes: 95 a 105, con límite en 60"
+      ],
+      "correcta": 1,
+      "explicacion": "El mantenimiento: puede ser 5 y conviene, o 9 y no. Los errores suman más horas en la estimación, 5 contra 3, y por eso llaman la atención. Pero su peor valor razonable, 12 %, todavía está lejos de 18 %: saberlo mejor no cambia lo que se hace. Lo mismo pasa con los pedidos."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una tarea lleva 14 horas por mes. Un programa que se arma en 48 horas la reemplaza, pero pide 4 horas por mes de mantenimiento, más las que se vayan en corregir errores. Se va a usar 12 meses. ¿Hasta cuántas horas de correcciones por mes se recupera a tiempo?",
+      "opciones": [
+        "4",
+        "6",
+        "10"
+      ],
+      "correcta": 1,
+      "explicacion": "6. Para recuperar 48 en 12 meses hay que ahorrar 4 por mes. 14 menos 4 de mantenimiento menos 4 de ahorro deja 6. Se comprueba: 14 menos 4 menos 6 da 4, y 48 dividido 4 da 12. Con 10 el ahorro es cero y no se recupera nunca: es el otro borde. 4 es el ahorro que hace falta, no las correcciones."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Alguien escribe: «Encontré que con 25 % de fallas se recupera justo en 12 meses. Como estimamos 15 %, estamos tranquilos». ¿Cómo comprobarías el 25 %? ¿Qué falta para poder decir «estamos tranquilos»?",
+      "respuesta_modelo": "Pondría 25 % en la hoja: tiene que dar 12 meses justos. Falta saber de dónde sale el 15 % y entre qué valores puede estar. Si puede llegar a 30 %, no hay por qué estar tranquilos. También probaría qué pasa si otro dato empeora a la vez.",
+      "explicacion": "El límite dice dónde está el borde, no qué tan probable es llegar. La distancia entre 15 y 25 puede ser mucha o poca según cómo se haya estimado. Una medición sobre cientos de casos y un número dicho en una reunión no dan la misma tranquilidad."
+    }
+  ]
+}

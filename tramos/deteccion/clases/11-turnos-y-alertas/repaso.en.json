@@ -1,0 +1,32 @@
+{
+  "original": "41ed4af1d917",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A rule alerts when someone signs in at night to a publisher’s server. It goes off every night because of the account `limpieza-datos`, which has permission for that job at that time. What happened in those alerts?",
+      "opciones": [
+        "The rule was wrong: it alerted about something that didn’t happen",
+        "The rule was right, and what it saw is allowed",
+        "The rule is broken and should be switched off"
+      ],
+      "explicacion": "It was right: there was a sign-in at night. It just happens to be allowed. The difference matters because the fix is another one: make an exception for that account, on that machine and at that time, with a date to review it. Switching the rule off also silences the alert, and silences anyone else who signs in at night too. You saw it in class 13 of Network security and monitoring."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A club has 7 courts and a table of bookings. On Sunday there were 12 bookings, and two courts had none. A query starts from the courts, joins the bookings with `LEFT JOIN`, groups by court and shows `COUNT(*)`. What number does it give for a court with no bookings?",
+      "opciones": [
+        "0, because it has no bookings",
+        "1, because one row is left without a match",
+        "None, because that court doesn’t appear"
+      ],
+      "explicacion": "It gives 1. `LEFT JOIN` keeps the court with the booking’s columns as `NULL`, and `COUNT(*)` counts rows, that one included. To count bookings you use `COUNT(r.id)`, which skips the `NULL`s and gives 0. The third option is what happens with a plain `JOIN`. These are classes 4 and 5 of Data and databases, and today a quiet shift depends on this."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At 3 in the morning two alerts reach a winery. One, with “high” severity, says a certificate expires in 20 days. The other, with “low” severity, says a closed account is copying files right now. Which one justifies waking someone up?",
+      "opciones": [
+        "The first, because the tool gave it the highest severity",
+        "Both, because at night there is nobody to compare them",
+        "The second, because it’s still going on and waiting can make it worse"
+      ],
+      "explicacion": "The second. The severity the tool assigns is a starting point. What decides is what is at stake, what the evidence shows and what changes if it waits. The certificate has 20 days left: in the morning it’s just as easy. It’s the criterion from class 14 of Network security and monitoring. There you used it for one alert; today you’ll use it for a whole rule."
+    }
+  }
+}

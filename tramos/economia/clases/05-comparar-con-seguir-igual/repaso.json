@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un equipo tiene 26 horas y tres trabajos que se hacen enteros o no se hacen: el primero lleva 15 y ahorra 180 por año; el segundo, 14 y 160; el tercero, 12 y 140. Lo que no se haga ahora no se va a hacer. ¿Qué conviene hacer? ¿Cuánto daba la mejor alternativa que se deja?",
+      "respuesta_modelo": "El segundo y el tercero: 26 horas y 300 por año. La mejor alternativa que se deja es el primero, que daba 180.",
+      "explicacion": "El segundo y el tercero juntos ahorran 300. El primero ahorra más que cualquiera de los otros y también rinde más por hora, pero ocupa 15 horas y deja 11 en las que no entra nada. Las horas que pide un trabajo cuestan lo que se podría haber hecho con ellas."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un equipo pagó 2400 por un proyecto que está a medio hacer. Nadie los devuelve. Terminarlo cuesta 900 más. Otro que hace lo mismo cuesta 700, más 150 por cancelar el primero. Si cambian, venden un aparato por 100. ¿Qué conviene y por cuánto?",
+      "respuesta_modelo": "Cambiar, por 150. Terminar cuesta 900. Cambiar cuesta 700 más 150 menos 100, 750. Los 2400 no entran: ya se gastaron en los dos casos.",
+      "explicacion": "Son 900 contra 750. Si te dio que convenía terminar, fijate si le cargaste los 2400 a cambiar. Si te olvidaste de la venta, te dio 850, y todavía conviene cambiar. Para decidir se cuenta solo lo que cambia según lo que se elija."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. De 250 pedidos por mes, el 8 % vuelve con un error. Corregir cada uno lleva 30 minutos. ¿Cuántas horas por mes se van en corregir?",
+      "opciones": [
+        "125 horas",
+        "20 horas",
+        "10 horas"
+      ],
+      "correcta": 2,
+      "explicacion": "10 horas: el 8 % de 250 son 20 pedidos, y 20 por 30 minutos son 600 minutos. 20 es la cantidad de pedidos, no las horas. 125 sale de corregir los 250."
+    }
+  ]
+}

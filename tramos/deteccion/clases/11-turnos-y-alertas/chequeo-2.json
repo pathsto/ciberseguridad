@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un observatorio, la regla «batería baja» suena una vez por noche, todas las noches, por la misma batería vieja. Nunca suena dos veces en un turno. ¿Qué logra agruparla por causa dentro de cada turno?",
+      "tipo": "opcion",
+      "opciones": [
+        "Deja una sola alerta en todo el mes",
+        "Nada: va a seguir sonando cada noche",
+        "Que suene de día en lugar de noche"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. Agrupar junta lo que se repite adentro de un turno, y acá hay una por turno. La causa es la misma todas las noches, y eso pide otra cosa: cambiar la batería y, mientras tanto, callar el aviso hasta la fecha del cambio. La primera opción sería agrupar por mes. Callaría 29 noches, y también una batería que se agota de golpe el día 12."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una clínica, la regla «lectura masiva de historias» sonó 30 veces en el mes y las 30 se cerraron sin hacer nada. Alguien propone retirarla. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué resultó ser cada caso, y si otra regla lo vería",
+        "Cuántos minutos llevó cerrar cada una de las 30",
+        "Si las 30 cayeron en el mismo turno o en varios"
+      ],
+      "correcta": 0,
+      "explicacion": "Qué eran los casos. «Sin hacer nada» cuenta qué hizo quien atendió, no qué estaba pasando: pudo no haber nada, o no haber tiempo. Los minutos pueden dar una pista de apuro, pero no dicen qué era cada alerta. El reparto por turno sirve para medir la carga, y tampoco contesta si la regla ve algo que nadie más ve."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un taller mira sus pendientes de lunes a viernes a las 9:00. La regla «el portón quedó sin conexión» sonó un viernes a las 18:00. Si nadie lo arregla en 24 horas, el portón se bloquea. ¿Sirve mandarla a horario?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: 24 horas son más que una noche",
+        "Sí, si la mira la persona que cierra el viernes",
+        "No: se vería recién el lunes, 63 horas después"
+      ],
+      "correcta": 2,
+      "explicacion": "No sirve. Entre semana la espera es de unas horas, y por eso la decisión parece razonable. El viernes a la tarde se estira hasta el lunes: 63 horas contra 24. La demora se calcula con el peor día, no con uno común. La segunda opción cambia la propuesta: si alguien la tiene que mirar el viernes a las 18:00, eso es interrumpir."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una tienda copia sus pedidos todos los días a las 2 de la madrugada. Hoy, a las 14, se borró todo. La copia sirve, y volver a poner la tienda en marcha lleva una hora. Los pedidos no están en ningún otro lado. ¿Qué pedidos se pierden?",
+      "opciones": [
+        "Los de la hora que lleva ponerla en marcha",
+        "Los que entraron entre las 2 y las 14",
+        "Ninguno: para eso está la copia"
+      ],
+      "correcta": 1,
+      "explicacion": "Los que entraron entre las 2 y las 14: 12 horas. La copia no puede tener lo que se cargó después de hacerla. El error más probable es contestar con la hora que lleva volver a andar: ese es el otro reloj, el que corre hacia adelante. Aunque la tienda volviera en un minuto, esas 12 horas seguirían faltando."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un comedor reparte viandas al mediodía con una planilla que dice qué puede comer cada persona. ¿Qué dato sirve para fijar cuántas horas puede estar sin la planilla?",
+      "opciones": [
+        "Cuánto lleva recuperarla, según quien la mantiene",
+        "Desde qué hora alguien se quedaría sin su vianda",
+        "Cuánto duró la última vez que se cayó"
+      ],
+      "correcta": 1,
+      "explicacion": "Desde qué hora alguien se quedaría sin su vianda. El límite sale del daño. Lo que lleva recuperarla sirve después, para saber si el plan llega: si el límite se copiara de ahí, siempre cumpliría. Lo que duró la última caída cuenta lo que pasó, no lo que se puede aguantar."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un estudio de radiología copia sus turnos todos los días a las 8 y a las 20. Tolera perder hasta 6 horas de turnos ya dados. Hoy falló a las 11. ¿Cuántas horas perdió? ¿Se puede decir que sus copias cumplen el límite?",
+      "respuesta_modelo": "Hoy perdió 3 horas, de las 8 a las 11. Pero no cumplen: entre copia y copia pasan 12 horas, y una falla a las 19 perdería 11. Harían falta copias al menos cada 6 horas.",
+      "explicacion": "Que hoy haya entrado en el límite dependió de la hora. Si contestaste que cumplen, miraste el caso y no el peor caso. Cualquier ejemplo sirve si la falla está a más de 6 horas de la última copia."
+    }
+  ]
+}

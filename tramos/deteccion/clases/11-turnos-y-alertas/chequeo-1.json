@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un acuario, quien está de guardia puede atender bien hasta 3 alertas por turno. El mes pasado hubo 60 turnos y un promedio de 1,5 alertas por turno. ¿Alcanza para decir que la carga estuvo bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: 1,5 es la mitad de lo que se puede atender",
+        "No: falta ver cuántas hubo en cada turno",
+        "No: habría que sumar las alertas de todo el año"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta mirar cada turno. Son 90 alertas en total, y pudieron repartirse de a una o dos, o caer 40 en tres noches. En los dos casos el promedio es 1,5. El error más común es comparar el promedio con el límite, porque los dos números tienen la misma unidad. El límite habla de lo que aguanta una persona en un turno, así que se compara con turnos. Más meses de promedio esconden lo mismo, con más datos."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un vivero, el turno de noche va de 22:00 a 6:00. Hubo alertas el 4 de mayo a las 21:50 y a las 23:10, y el 5 de mayo a las 01:30, a las 05:59 y a las 06:00. ¿Cuántas tuvo la noche que empezó el 4?",
+      "tipo": "opcion",
+      "opciones": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correcta": 1,
+      "explicacion": "Tres: 23:10, 01:30 y 05:59. La de las 21:50 es del turno anterior. La de las 06:00 ya es del siguiente, porque la hora de comienzo entra y la de final no; si entrara en los dos, se contaría dos veces. Contestar 2 es contar por fecha, que en este caso junta la de las 21:50 con la de las 23:10 y se pierde la madrugada."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En un turno sonaron 8 alertas: 5 porque se cayó la conexión de un depósito, 2 porque una cámara se apagó y 1 porque venció una clave. ¿Cuántas repetían una causa que ya había sonado?",
+      "tipo": "opcion",
+      "opciones": [
+        "5",
+        "7",
+        "3"
+      ],
+      "correcta": 0,
+      "explicacion": "Cinco. Hay 3 causas, y la primera alerta de cada una es la que trae la novedad: 8 menos 3. De la conexión repiten 4 y de la cámara, 1. Contestar 7 es contar todas las que comparten causa con otra, incluida la primera. Contestar 3 es contar las causas, que es la otra mitad de la cuenta: cuántos casos hubo."
+    }
+  ]
+}

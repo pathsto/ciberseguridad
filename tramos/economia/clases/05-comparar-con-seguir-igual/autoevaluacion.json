@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un zoológico decide si automatiza las altas de su personal. La cuenta da que conviene. Para tres datos anotaron el rango razonable y el valor límite, a partir del cual dejaría de convenir. ¿Cuál averiguarías primero?",
+      "opciones": [
+        "Horas para construir: de 40 a 90, con límite en 110",
+        "Horas de mantenimiento por mes: de 4 a 6, con límite en 5",
+        "Altas por mes: de 200 a 400, con límite por debajo de 150"
+      ],
+      "correcta": 1,
+      "explicacion": "El mantenimiento. Su rango es el más angosto de los tres, pero el límite cae adentro: con 4 conviene y con 6 no. Los otros dos son mucho más inciertos y, aun en su peor valor, 90 y 200, la decisión no cambia. No se averigua lo que menos se sabe, sino lo que puede cambiar lo que vas a hacer."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una línea de ayuda recibe 120 consultas por mes y clasificar cada una lleva 10 minutos. Un programa lo haría solo: armarlo lleva 60 horas y mantenerlo, 3 por mes. El 7 % queda mal clasificado y corregir cada una lleva 50 minutos. ¿En cuántos meses se recupera? ¿Con qué porcentaje de errores tarda 12 meses justos? ¿Con cuál no se recupera nunca?",
+      "respuesta_modelo": "En 6 meses: hoy son 20 horas; con el programa, 3 de mantenimiento más 7 de correcciones; ahorra 10. Tarda 12 meses con 12 %: hay que ahorrar 5, quedan 12 horas para corregir, 720 minutos, que son 14,4 consultas de 120. No se recupera nunca con 17 %: quedan 17 horas para corregir, 1020 minutos, 20,4 consultas.",
+      "explicacion": "Acá cada 1 % de errores suma una hora por mes, y con eso se comprueba rápido: 20 menos 3 menos 12 da 5, y 60 dividido 5 da 12. Con 17, el ahorro es cero. Si te dio 15 % para el primero, te olvidaste del mantenimiento."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Tres trabajos de un equipo se calcularon en 20, 40 y 60 horas, y llevaron 25, 50 y 75. El próximo lo calculan en 80 y ahorraría 8 horas por mes. Corregido con esos datos, ¿en cuánto se recupera?",
+      "opciones": [
+        "12 meses y medio",
+        "11 meses y un poco",
+        "10 meses"
+      ],
+      "correcta": 0,
+      "explicacion": "Los tres llevaron un 25 % más. 80 pasa a 100 y, a 8 por mes, son 12 meses y medio. La segunda opción suma 10 horas, el promedio de las que se pasaron, pero el exceso crece con el tamaño: 5, 10 y 15. La tercera deja la estimación sin corregir."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un equipo lleva 70 horas puestas en un programa y le faltan 30, con seguridad. Terminado, ahorraría 3 horas por mes y se usaría 12 meses. Con esas mismas 30 horas podría hacer otro arreglo que ahorra 4 por mes durante los mismos 12 meses. No hay tiempo para los dos. Alguien dice: «100 horas para ahorrar 36: ya es una pérdida». ¿Qué conviene y qué le contestás?",
+      "respuesta_modelo": "Conviene el otro arreglo: con las mismas 30 horas ahorra 48 en lugar de 36. Le contesto que las 70 ya se gastaron y no cuentan: terminar cuesta 30 y ahorra 36. Si no hubiera otro uso para esas horas, convendría terminar.",
+      "explicacion": "La persona llega a no terminar por una razón que no sirve: sumó horas que ninguna opción devuelve. La razón que sí sirve es que las 30 horas que faltan tienen un uso mejor. El programa deja 6 a favor y el arreglo, 18."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un hospital de juguetes cambió de sistema. Las consultas del personal llevan 40 horas este mes. Por lo que pasó en cambios anteriores, bajan solas: 20 horas el mes que viene, 10 el siguiente y después ninguna. Escribir una guía lleva 25 horas. Estaría lista al terminar este mes y evitaría todas las consultas que faltan. ¿Qué saldo deja?",
+      "opciones": [
+        "455 horas a favor",
+        "45 horas a favor",
+        "5 horas a favor"
+      ],
+      "correcta": 2,
+      "explicacion": "5 a favor: evita 20 y 10, 30 horas, y cuesta 25. 455 supone que las 40 de este mes se repetirían doce veces. 45 cuenta las 40 de este mes, que ya habrán pasado cuando la guía esté lista. Con un saldo de 5, alcanza con que la guía lleve un cuarto más de lo calculado para que no convenga."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un equipo elige entre dos cambios. El primero deja un saldo de 20 horas, seguro. El segundo depende de que otro programa acepte conectarse: si acepta, deja 40 horas a favor; si no, 60 en contra. Creen que acepta 3 de cada 4 veces. ¿Cuál conviene en promedio? ¿Desde qué probabilidad convendría el otro? ¿Qué averiguarías?",
+      "respuesta_modelo": "El primero: 20 contra 15. El segundo da, cada cuatro veces, 3 por 40 menos 60, 60; dividido 4, 15. Empatan con 80 %: de cada cinco veces, 4 por 40 menos 60 son 100, que dividido 5 da 20. Averiguaría si el otro programa acepta la conexión, por ejemplo con una prueba corta, antes de invertir.",
+      "explicacion": "Una probabilidad también tiene valor límite. 75 y 80 % están muy cerca, y la decisión depende de un sí o un no que quizás se puede comprobar en un rato. Fijate además que el promedio no cuenta todo: con el segundo, una de cada cuatro veces se pierden 60."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela de circo dedica 18 horas por mes a una tarea. Un cambio la baja a 9, con todo incluido, y hacerlo lleva 50 horas. Se usaría 12 meses. En la reunión alguien dice: «No hagamos nada, que es gratis». Contestale en dos o tres frases, con números y con un dato que te haría darle la razón.",
+      "respuesta_modelo": "«No hacer nada nos cuesta 216 horas en el año. Con el cambio son 158, contando las 50 de hacerlo: 58 menos. Te daría la razón si hacerlo llevara más de 108 horas».",
+      "explicacion": "Una buena respuesta le pone número a seguir igual, compara los dos totales en el mismo plazo y dice qué tendría que ser distinto. También vale otro límite: que con el cambio la tarea lleve más de 13,83 horas por mes, porque 18 menos 50 dividido 12 da eso."
+    }
+  ]
+}

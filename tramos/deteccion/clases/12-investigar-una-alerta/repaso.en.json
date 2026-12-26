@@ -1,0 +1,32 @@
+{
+  "original": "c22db034cccd",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a print shop, a query searches for whether the account `turno-noche` deleted jobs in March and gives zero rows. The source records deletions, and none of its hourly signals is missing. What is still needed to trust that zero?",
+      "opciones": [
+        "Running it again, to see if it gives the same result",
+        "Seeing that the same query finds a known deletion",
+        "Searching April too, to have a longer period"
+      ],
+      "explicacion": "Testing the query with something you know is there, for example a deletion from February. A misspelled name, such as `turno_noche`, also gives zero and raises no error. Running it again repeats the same mistake. Searching April answers another question. Today a program is going to run that test on your searches."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A municipal archive’s agent read 200 documents at 11:30. There was planned work from 11:00 to 12:00 on that same machine, assigned to another account. What is explained?",
+      "opciones": [
+        "The reading: the machine and the time match the planned work",
+        "That the agent read with another person’s account",
+        "Nothing yet: there was work there, and it wasn’t the agent’s"
+      ],
+      "explicacion": "Nothing yet. Planned work explains what its own account did, on its machine and at its time, and here the account is a different one. Two matches out of three sounds convincing, and it is the most common mistake. The second option makes up a fact: the reading is in the agent’s name."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A veterinary clinic’s log says: `cuenta=agente-turnos en_nombre_de=lidia accion=borrar objeto=turno/88` (account, on behalf of, action delete, object appointment 88). What can you state from that line?",
+      "opciones": [
+        "That the agent deleted it with a permission in Lidia’s name",
+        "That Lidia asked the agent to delete appointment 88",
+        "That Lidia deleted appointment 88 using the agent’s account"
+      ],
+      "explicacion": "That the agent’s account acted, with a permission in Lidia’s name. As in class 14 of Systems security and identity, the line separates who acts from on whose behalf. It doesn’t say she asked for that deletion: she may have given the permission for another task. Nor does it say she used the account. Today that difference decides an alert."
+    }
+  }
+}

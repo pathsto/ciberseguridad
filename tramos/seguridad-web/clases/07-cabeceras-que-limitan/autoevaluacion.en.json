@@ -1,0 +1,55 @@
+{
+  "original": "1be483a5e380",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A newspaper sends on its front page a policy with a new nonce per response. A test requests the front page from the application twice and checks that the nonces are different. To save work, another server keeps the finished front page and delivers it unchanged, with its headers, to everyone for ten minutes. What can be stated?",
+      "opciones": [
+        "That each reader receives a different nonce, as the test shows",
+        "That during those minutes many readers receive the same nonce",
+        "That the policy stops counting, because another server delivers it"
+      ],
+      "explicacion": "They receive the same one. The test tells the truth about the application, but what reaches readers is the copy. For ten minutes the nonce can be read and used again. The policy is still enforced: the browser does not look at who delivers it. A shared server has to be kept from storing those responses, for example with `Cache-Control: private`, and the check has to be done at the point where readers come in. What the program builds and what the browser receives are different questions."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a clinic, addresses are like `/turnos/cardiologia/ana-rivas` (appointments, cardiology and a name). The pages link to a map on another site. The team adds `Referrer-Policy: same-origin` to every response. Where can that name still appear?",
+      "opciones": [
+        "In what the map’s site receives when someone follows the link",
+        "In the request log of the clinic’s server",
+        "Nowhere: the header takes it out of the address"
+      ],
+      "explicacion": "In the clinic’s log. The request arrives with the full address, and many servers write it down. It can also stay in the browser’s history. The header limits only what the browser tells other sites, so the map’s site does not receive it. If the name must not stay in those places, the fix is not to put it in the address and to use a number that says nothing. Then you need to check who can open it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A club has this test, which goes through all its pages and passes: `self.assertIn(\"Content-Security-Policy\", str(respuesta.headers))`. However, a `<script>` put in a comment runs on one of the pages it goes through. That page shows the header `Content-Security-Policy-Report-Only: script-src 'nonce-…'`. Why does the test pass?",
+      "opciones": [
+        "Because the comment’s nonce matches the header’s",
+        "Because the page with the comment is missing from the list",
+        "Because the report-only header’s name contains the other one’s"
+      ],
+      "explicacion": "Because of the name. The test looks for a text in all the headers together, and `Content-Security-Policy-Report-Only` begins with `Content-Security-Policy`. It finds the report-only one and is satisfied. The page is in the round, so the list is not the problem. With a policy that does not block, the script runs whatever nonce it has. It is fixed by asking for the header by its exact name, with `respuesta.headers.get(...)`, and by seeing the test fail before trusting it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a block of flats, each resident sees their service charges at `/expensas/31`. If they change the number, they see someone else’s. The page escapes texts, sends a policy with a nonce, `frame-ancestors 'none'`, nosniff and HSTS, and is on HTTPS. What is done first?",
+      "opciones": [
+        "Check on the server that those charges belong to whoever requests them",
+        "Change the value of `Referrer-Policy`, so that the number does not leave the site",
+        "Add the policy to the 404 and 500 responses too"
+      ],
+      "explicacion": "Check the permission on the server. The flaw is that any account reaches another’s data, and that takes no code to run and no frame. Headers set limits on the browser; they do not decide who can see what. The other two options are possible improvements and leave everything the same: the number can be typed by hand. This is exposed information, not an altered page. Before choosing the defence, it is worth asking what is happening and who has to decide it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A theatre has a site in Flask, at `https://teatro.example`. It shows opinions from the audience, which today are properly escaped. It uses three scripts of its own: a file, a block in the page and an `onclick`. The programme, `/cartelera`, has to be able to be shown in a frame inside `https://turismo.example`; the other pages, in none. `fotos.teatro.example` still works only over HTTP. Write which headers you would send and with what values, what would change for the programme, in what order you would put it into operation and four tests. Say too what none of that solves.",
+      "respuesta_modelo": "In every response: `Content-Security-Policy: script-src 'nonce-…'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'`, with a random nonce that is new each time; `X-Content-Type-Options: nosniff`; and `Referrer-Policy: same-origin` or `strict-origin-when-cross-origin`. In `/cartelera` only one part changes: `frame-ancestors https://turismo.example`. HSTS with a short period, such as `max-age=86400`, and without `includeSubDomains`, because the photos would become unreachable. Order: policy in report-only, go through the pages, nonce on the file and the block, `addEventListener` instead of the `onclick`, enforce; HSTS separately, and extend the period when certificate renewals work. Tests: a 200, a 404 and a 500 response bring the enforced headers; two responses in a row have different nonces and the scripts carry their header’s one; `/cartelera` allows only `https://turismo.example` and another page allows nobody; an opinion with `<` comes out as text. None of this solves who can buy or see a ticket, a false opinion without code, or the first visit over HTTP.",
+      "explicacion": "The easiest thing to forget is that the exception for the programme changes only `frame-ancestors`: loosening the whole policy for one page leaves it without the second barrier. For HSTS, the fact that decides is the one about the photos. Copying `includeSubDomains` leaves them out for as long as `max-age` says, and removing the line the next day does not undo it. If you proposed testing in the browser that the frame is seen from one site and not from another, very good: tests with Flask’s client look at the header, not at what the browser does. Even though opinions are properly escaped today, the test that protects that goes in all the same."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Every morning an agent builds a cooperative’s summary, in HTML, from its members’ messages. The program adds the day’s nonce to each `<script>` it finds in that summary and shows it. The policy is enforced. What is the problem?",
+      "opciones": [
+        "That a script arriving in a message can go out with the nonce on it",
+        "That browsers do not accept a nonce on a page built by an agent",
+        "None: the day’s nonce is random and the policy is enforced"
+      ],
+      "explicacion": "That the program approves whatever it finds. If a message brings a `<script>` and the agent repeats it, it will get the nonce like the rest. The nonce does not review the code: it says “we wrote this”, and here it is put on something none of them wrote. The browser does not care who built the page. The summary is someone else’s text: it has to be escaped, and the nonce put only on the tags of your own templates. That it lasts a day is another problem, because it can be copied."
+    }
+  }
+}

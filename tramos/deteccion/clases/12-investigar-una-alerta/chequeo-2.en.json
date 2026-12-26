@@ -1,0 +1,32 @@
+{
+  "original": "1d138a6f8110",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a school, a record of a meeting was deleted. There are three explanations: the automatic cleanup did it, and it only touches the folder `viejas`; someone in the school office did it, from their computer; or someone got in from outside with the office’s password. Which query do you run first?",
+      "opciones": [
+        "What time the record was deleted and how big the file was",
+        "How many records the office’s account deleted during the year",
+        "Which folder it was in and which address it was deleted from"
+      ],
+      "explicacion": "The folder and the address: you expect `viejas` and the server in the first case, the office computer in the second and an outside address in the third. Three different answers. The time may help a little, and the size doesn’t change with any of them. Counting the year’s deletions describes the habit and says nothing about this record. Before running something, write down what it would give in each case: if it gives the same, it can wait."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In an investigation log you read: “14:20, checked the account’s logins and there was nothing odd”. What does it need for another person to be able to repeat it?",
+      "opciones": [
+        "The query, the period and the machines, and how many rows it gave",
+        "The name of whoever wrote it and another person’s signature",
+        "The explanation it supports and how much more likely it makes it"
+      ],
+      "explicacion": "It is missing what was searched for, where, between which hours and what came out. “Nothing odd” is an opinion: it can mean zero rows, or twelve that seemed normal to someone. It is good to know who wrote it, and that doesn’t let you repeat it. What it supports goes in the table: the investigation log keeps what was done, even when it was no use."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. You have three explanations for some changes in a database. You run the query that separates them best, and the answer matches none of them: the changes came from a machine nobody had mentioned. What do you do?",
+      "opciones": [
+        "I choose the closest one, because it has to be one of the three",
+        "I add an explanation, write down when and why, and go back over the rows",
+        "I repeat the query with another period, until it matches one of them"
+      ],
+      "explicacion": "An explanation is missing. The three were a list of yours, and nothing guarantees that the true one is in it. You add it, write down what brought it in and give it letters in the earlier rows too. The first option forces the result. The third keeps asking until it hears what it expected, and it would show in the investigation log."
+    }
+  }
+}

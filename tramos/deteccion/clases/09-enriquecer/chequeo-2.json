@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una alerta del 9 de julio dice que un equipo se conectó con `203.0.113.31`. En la lista de direcciones sospechosas, la única fila de esa dirección venció el 30 de junio. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Señalada»: que haya vencido no borra lo que hizo",
+        "«Segura»: si la sacaron de la lista, ya la revisaron",
+        "«Nada vigente»: la lista ya no sostiene la sospecha"
+      ],
+      "correcta": 2,
+      "explicacion": "«Nada vigente». Lo que hizo en junio pasó, pero la dirección pudo cambiar de manos, y avisar por eso llena la cola de alertas falsas. «Segura» va demasiado lejos para el otro lado: un vencimiento puede estar puesto desde el primer día y cumplirse solo, sin que nadie revise nada. Si la alerta tiene otro motivo para mirarse, se mira por ese."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. La lista señala a `192.0.2.14`, vigente, con la nota «compartida: aloja cientos de sitios». Una computadora de una escuela se conectó con esa dirección. ¿Qué dato ayuda más a saber si importa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué nombre de sitio consultó esa computadora antes de conectarse",
+        "Cuántas otras listas de internet señalan la misma dirección",
+        "Qué día anotaron la dirección en la lista que ya tenés"
+      ],
+      "correcta": 0,
+      "explicacion": "El nombre que consultó. La dirección es la misma para cientos de sitios, y el nombre puede separar el que hizo daño de los demás. Más listas dirían lo mismo de la misma dirección, sin decir a cuál de sus sitios fue la escuela. El día en que se anotó dice qué tan fresco es el dato, y tampoco los separa."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En un vivero, `lia` tenía previsto cambiar la configuración de `riego-norte` de 8:00 a 9:00. A las 8:25 hay una alerta: `lia` cambió la configuración de `riego-sur`. ¿Qué escribís al lado de la alerta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no hay un cambio previsto para ese equipo",
+        "Que está explicada: la cuenta, la hora y la acción coinciden",
+        "Que alguien usó la cuenta de `lia` aprovechando el cambio"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no hay uno previsto para `riego-sur`. Tres coincidencias convencen mucho, y falta la que importa: el equipo. La tercera opción inventa una historia. Puede que Lía se haya equivocado de equipo, que el papel esté mal escrito o que haya sido otra persona. Se puede anotar que había algo parecido previsto en `riego-norte`, como pista para preguntar, no como respuesta."
+    }
+  ]
+}

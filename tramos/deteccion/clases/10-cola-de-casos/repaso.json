@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una pista de karting, una alerta de las 09:00 y otra de las 17:00 traen la misma dirección, `10.9.4.15`. En esa red, las direcciones se prestan por unas horas. Con eso solo, ¿qué se puede decir de las dos alertas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Salieron de la misma computadora, a dos horas distintas",
+        "Salieron de dos computadoras, porque pasaron ocho horas",
+        "Comparten la dirección, y no se sabe si la computadora"
+      ],
+      "correcta": 2,
+      "explicacion": "Que comparten la dirección. Como en la clase 9 de Seguridad de redes, una dirección prestada puede pasar a otro equipo, y para saberlo hace falta el registro de préstamos a esas horas. La primera es la lectura más común y puede ser cierta, pero nada de lo que hay la muestra. La segunda tampoco: el préstamo pudo renovarse. Hoy la dirección va a tentarte otra vez, con otro problema."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un club de fotografía tiene dos tablas, `visitas` y `prestamos`, y las une con `visitas.carne = prestamos.carne`. Una visita y un préstamo no tienen el carné anotado: los dos son `NULL`. ¿La consulta los une?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: comparar dos `NULL` no da verdadero",
+        "Sí: los dos tienen el mismo valor",
+        "Depende de cuál de las dos tablas se escriba primero"
+      ],
+      "correcta": 0,
+      "explicacion": "No los une. `NULL` quiere decir que no se sabe, y no hay cómo afirmar que dos datos desconocidos sean el mismo. Es el cuidado de la clase 3 de Datos y bases de datos, ahora en una unión. La segunda trata `NULL` como un valor más. El orden de las tablas no cambia la comparación. En otros lenguajes, dos textos vacíos sí son iguales: ahí el cuidado lo ponés vos."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un aviso dice que `copias` leyó 12 GB de `planos` el martes a las 03:00. El calendario dice: «los martes a las 03:00, `copias` lee `planos`, unos 2 GB». ¿Qué hacés con el aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo cerrás: coinciden la cuenta, el equipo, el día y la hora",
+        "Lo dejás abierto: el calendario no lo explica entero",
+        "Lo ponés primero: alguien usó la cuenta del servicio"
+      ],
+      "correcta": 1,
+      "explicacion": "Queda abierto. Como en la clase 14 de Seguridad de redes, se cierra cuando un registro lo explica entero, y acá sobran 10 GB. Puede que hayan crecido los planos o que alguien haya leído de más: no se sabe. La primera cuenta coincidencias y saltea la que falla. La tercera elige una causa sin evidencia."
+    }
+  ]
+}

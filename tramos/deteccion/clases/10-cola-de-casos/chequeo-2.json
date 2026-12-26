@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Hay dos problemas iguales en dos computadoras distintas, y tiempo para mirar uno. En la lista de equipos, la primera figura como «poco importante». La segunda no figura en la lista. ¿Por cuál empezás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por la primera: de esa, por lo menos, se sabe algo",
+        "Por la segunda: puede ser importante y nadie lo anotó",
+        "Por cualquiera: si no está en la lista, tampoco importa"
+      ],
+      "correcta": 1,
+      "explicacion": "Por la segunda. De la primera se sabe que hay poco en juego. De la segunda no se sabe nada, y podría ser la más importante de todas. El error más probable es leer un hueco como un «no»: no figura, entonces no importa. Una lista tiene huecos por muchas razones, y un equipo nuevo es una de ellas. Lo primero que conviene averiguar es qué guarda."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "En el observatorio de aves, los pesos son importancia 2, evidencia 1 y espera 2. El caso B6 tiene importancia alta, una fuente y espera «hoy». ¿Qué puntaje le toca y en qué lugar queda, entre B1 (15), B5 (10?), B2 (9) y V1 (5)?",
+      "tipo": "opcion",
+      "opciones": [
+        "12, segundo",
+        "10, empatado con B5",
+        "7, cuarto"
+      ],
+      "correcta": 0,
+      "explicacion": "Doce: 2×3 + 1×2 + 2×2. Queda detrás de B1. Con 10, contaste «hoy» como 1, pero 1 es «igual»: en B6 hay una hora a partir de la cual es peor. Con 7, sumaste los valores sin los pesos: 3 + 2 + 2. Los pesos se eligieron justamente para que no todo cuente lo mismo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un caso tiene seis alertas de `copias`. Cinco coinciden con el calendario. La sexta manda datos a una dirección que no figura en ningún lado. ¿Dónde va el caso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con los previstos: el calendario explica casi todo",
+        "Con los previstos, y se le quita la sexta porque no coincide",
+        "Con los que nadie explica: hay una alerta sin explicar"
+      ],
+      "correcta": 2,
+      "explicacion": "Con los que nadie explica. Previsto es el caso que el calendario explica entero. La primera cuenta cuántas coinciden, y la que importa es la que no. La segunda hace desaparecer el problema: la sexta es de la misma identidad, el mismo equipo y el mismo rato, así que va en ese caso. Un trabajo previsto es un buen lugar para que algo raro pase sin que nadie lo mire."
+    }
+  ]
+}

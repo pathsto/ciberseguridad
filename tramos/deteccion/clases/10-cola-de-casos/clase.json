@@ -1,0 +1,145 @@
+{
+  "id": "deteccion/10",
+  "titulo": "Priorizar: de una lista de alertas a una cola de casos",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decidir cuál de dos avisos va primero por lo que está en juego, la evidencia y lo que cambia si espera, como en la clase 14 de Seguridad de redes y monitoreo.",
+    "Leer un programa corto en Python con una lista, un diccionario y una función, y completarle una condición. `sorted` se explica acá.",
+    "Usar una terminal para correr un comando y editar un archivo de texto.",
+    "No hace falta haber hecho otra clase de este tramo: las alertas ya traen quién actuó, la importancia del equipo y los trabajos previstos."
+  ],
+  "entender": [
+    "Por qué dos alertas de la misma dirección pueden ser dos asuntos, y dos direcciones pueden ser uno solo.",
+    "Por qué un dato que falta tiene que verse en la cola y no contar como poco importante.",
+    "Por qué una cola que se repite igual puede tener un orden poco firme."
+  ],
+  "construir": {
+    "que": "Un programa corto que junta 60 alertas en casos y los ordena con tu criterio, y ese criterio escrito en una hoja, con lo que no mira.",
+    "comprobar": "Compará los casos de las primeras quince alertas con los que armaste a mano. Después mezclá las alertas: tienen que salir los mismos casos en el mismo orden. Si un caso cambia de lugar, falta decidir un empate. Por último, mové cada peso y anotá quién entra y quién sale de los primeros cinco."
+  },
+  "objetivos": [
+    "Juntar en un caso las alertas de la misma identidad, el mismo equipo y un mismo rato, y explicar qué error comete quien agrupa solo por dirección.",
+    "Escribir un criterio de orden con lo que está en juego, la firmeza de la evidencia y lo que cambia si se espera, y justificar cada peso.",
+    "Programar ese criterio de modo que los mismos datos den siempre el mismo orden y un dato que falta quede a la vista.",
+    "Comparar tu orden con el de la gravedad de la herramienta y explicar las diferencias con datos de los casos.",
+    "Mover un peso y decir qué lugares se sostienen, cuáles no y qué dato convendría averiguar."
+  ],
+  "requiere": [
+    "seguridad-redes/14"
+  ],
+  "minutos": 286,
+  "bibliografia": [
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés: RS.MA, RS.MA-02 y RS.MA-03, la lectura de la parte 1 de la práctica. De ahí sale que no se atiende por orden de llegada. DE.AE-03 habla de reunir datos relacionados de varias fuentes."
+    },
+    {
+      "ref": "nist-registros",
+      "grupo": "base",
+      "para_que": "En inglés, §5.2.2. Por qué las prioridades que ponen las herramientas no se pueden comparar entre sí, y con qué factores armar una propia."
+    },
+    {
+      "ref": "cisa-puntaje",
+      "grupo": "base",
+      "para_que": "En inglés: «Overview» y «Formula». Un puntaje con pesos que se usa de verdad y que dice qué no pretende medir."
+    },
+    {
+      "ref": "python-orden-es",
+      "grupo": "base",
+      "para_que": "En español: la parte sobre estabilidad. Qué hace `sorted` cuando dos elementos empatan."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Nueve alertas y un rato libre (8 min)",
+      "texto": "Caso ficticio. En un museo de radios antiguas hay nueve alertas sin atender. Seis, de gravedad «alta», dicen que alguien probó una y otra vez un puerto cerrado de la impresora. Dos, de gravedad «media», salieron de la computadora de la entrada con diez minutos de diferencia: en una, la cuenta de Abril cambió un permiso; en la otra, la cuenta de Simón borró fichas del archivo. La última, de gravedad «baja», habla de una computadora que nadie anotó en el inventario. ¿Cuántos asuntos distintos ves, y con qué los juntaste? ¿Por cuál empezarías? ¿Qué harías con la computadora que no está anotada? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Qué alertas cuentan lo mismo",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Juntas o separadas (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Un criterio escrito para ordenar",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué va antes (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cuánto aguanta el orden",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Empates, pesos y huecos (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Sesenta alertas y cinco lugares",
+      "archivo": "practica.md",
+      "lab": "labs/10-cola-de-casos",
+      "verifica": "labs/10-cola-de-casos/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota del cambio de turno (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación, buscá la celda en la que se apoya. Si es una cuenta, hacela entera."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu cola y tu criterio (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

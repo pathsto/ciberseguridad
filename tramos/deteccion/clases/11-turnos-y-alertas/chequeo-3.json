@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una fábrica de tizas mandó todas sus reglas a la cola de horario. Al volver a pasar el mes, ningún turno tiene interrupciones y los cuatro casos reales conservan un aviso. ¿Qué falta mirar para aceptar el cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuánto más tarde se vería cada caso, y si podía esperar",
+        "Si el promedio de interrupciones también quedó en cero",
+        "Si las reglas siguen teniendo la misma gravedad que antes"
+      ],
+      "correcta": 0,
+      "explicacion": "La demora. Con todo en horario la carga da cero y no se pierde ningún aviso: dos de las tres comprobaciones pasan siempre. La que puede fallar es la tercera, por ejemplo con un ingreso ajeno un sábado a la madrugada. El promedio es cero si todos los turnos son cero, así que no agrega nada. Y la gravedad no dice cuándo se ve."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un centro de llamadas empieza a premiar a quien cierra más alertas por hora. Al mes, el tiempo medio de cierre baja de 12 a 3 minutos. ¿Qué se puede afirmar con ese dato?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las alertas se atienden cuatro veces mejor",
+        "Que la gente está cerrando alertas sin mirarlas",
+        "Que se cierran más rápido, y falta ver si se miraron"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo que se cierran más rápido. Pudieron mejorar las fichas, o bajar las alertas difíciles, o cerrarse sin mirar. El número es igual en los tres casos. La segunda opción es una sospecha razonable, dado el premio, y todavía no está probada: haría falta sortear algunas alertas cerradas y volver a mirarlas."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un equipo eligió un umbral nuevo mirando las alertas de abril, y al volver a pasar abril no se pierde ningún caso real. ¿Qué dice eso sobre mayo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tampoco se va a perder ninguno, si las reglas no cambian",
+        "Poco: el umbral se eligió para que abril diera bien",
+        "Nada útil, y conviene volver al umbral anterior"
+      ],
+      "correcta": 1,
+      "explicacion": "Poco. Es una condición necesaria: si fallaba en abril, no servía. Pero acertar con los datos que se usaron para elegir era lo esperable. En mayo puede haber un caso que quede apenas debajo del umbral. La primera opción promete lo que no se probó. La tercera tira un cambio que por ahora no mostró fallas. Lo que corresponde es ponerle fecha de revisión y repetir la cuenta con mayo."
+    }
+  ]
+}

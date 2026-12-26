@@ -1,0 +1,32 @@
+{
+  "original": "1dba5412c172",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A choir keeps a list of its members. Monday’s backup opens properly. On Tuesday, with permission, two people were added. Today, Thursday, the file got damaged. What do you do with the backup?",
+      "opciones": [
+        "Put it in place of the damaged file: it opens properly",
+        "Open it separately, see what changed since Monday and only then replace it",
+        "Throw it away: it is no longer up to date"
+      ],
+      "explicacion": "Open it separately and see what changed. As in class 3 of Introduction to security, a backup can open and be out of date: if you just put it in place, Tuesday’s two people disappear without warning. Throwing it away does not help either: it has almost everything, and what is missing can be added again."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A neighbourhood cinema screens from a disk that is loaded at 15:00 over the internet. The show is at 20:00. At 18:00 the internet goes down until the next day. Tickets are sold at the door, in cash. What happens to today’s show?",
+      "opciones": [
+        "It goes ahead as usual",
+        "It goes ahead, but later",
+        "It cannot go ahead"
+      ],
+      "explicacion": "It goes ahead as usual. The internet was needed at 15:00, to load the disk, and not at 20:00. As in class 1 of this stage, something being necessary does not say **when** it is. If it had gone down at 14:00, the film would not have been loaded."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A plant nursery’s automatic watering can break. It happens roughly once every ten years and costs 300 hours of work, that is, 30 hours a year on average. The nursery can stand up to 100 hours lost at once. What is worth writing down?",
+      "opciones": [
+        "That it fits within what it can stand, because 30 is less than 100",
+        "That a single time goes over what it can stand, because 300 is more than 100",
+        "That it can be left for later, because it happens every ten years"
+      ],
+      "explicacion": "That a single time goes over the limit. The average spreads over ten years a blow that comes all at once. It is the comparison from class 2 of this stage: against an “at once” limit you put the worst case, not the average. In this class you will use the same idea with backups."
+    }
+  }
+}

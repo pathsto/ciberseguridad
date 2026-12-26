@@ -1,0 +1,32 @@
+{
+  "original": "fa8f12f3ac08",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. With the rule from the reading, `omar` has four alerts on the machine `caja`: 09:00, 09:25, 09:50 and 10:21. How many cases are they?",
+      "opciones": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "explicacion": "Two. From 09:00 to 09:25 and from 09:25 to 09:50 there are 25 minutes: they go together. From 09:50 to 10:21 there are 31, and that opens another. Whoever answers three is measuring from the first one in the case: 09:50 would be 50 minutes away from 09:00. The rule measures from the previous one. Whoever answers one sees the same person in the same morning and forgets the time limit."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a bookbinding workshop, `ema` and `raul` use the same computer, each with their own account. At 10:00, `ema` changes prices in `pedidos` (orders). At 10:05, `raul` deletes orders right there. A program groups by address. What mistake does it make, according to the rule from the reading?",
+      "opciones": [
+        "It joins alerts from two different identities in one case",
+        "None: it’s the same computer and five minutes went by",
+        "It splits something one single identity did into two cases"
+      ],
+      "explicacion": "It joins too much. Both carry the address of the shared computer, and they’re two accounts doing different things. The second accepts the address as if it were an identity. The third is the opposite mistake, and it happens too: when one person changes computer. If something that links them turns up later, you write it down in both cases."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Two alerts from the machine `horno`, one minute apart, carry no identity. What do you do with them, according to the rule from the reading?",
+      "opciones": [
+        "A single case: both are missing the same thing and happened together",
+        "They’re left out until it’s known whose they are",
+        "Two cases, and both show that the identity is missing"
+      ],
+      "explicacion": "Two cases, with the missing value in plain sight. That it’s missing from both doesn’t say they’re from the same person. It’s a decision with a cost: if they were the same, someone reads them separately, and will notice because they have the same machine and almost the same time. Leaving them out is worse, because nobody looks at them. In the program you have to write it down: for Python, two empty strings are equal."
+    }
+  }
+}

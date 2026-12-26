@@ -1,0 +1,32 @@
+{
+  "original": "e7f069adcfe0",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A water company tests its agent with 12 complaints, once each. Last week it resolved 8 correctly. They changed one sentence in its prompt and today, with the same 12, it resolved 10 correctly. What does the test show?",
+      "opciones": [
+        "That today it resolved 2 more; it could be the sentence or the usual variation",
+        "That the sentence improved it: the complaints are the same and it resolved more",
+        "That the sentence didn't help: with 12 complaints, a difference of 2 is nothing"
+      ],
+      "explicacion": "That today it resolved 2 more. Using the same complaints is right, and it removes one explanation: that they were easier. Another remains: the agent can give 8 one day and 10 the next without anyone touching anything. The most likely mistake is the second, because the sentence was the only thing changed on purpose. The third rushes too: 2 can be a real improvement that this test isn't able to show."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A travel agency's agent was measured with ten cases, ten runs of each. It succeeded in 90 of 100: ten out of ten in nine cases and zero out of ten in “change a trip that's already paid for”. What is best to do first?",
+      "opciones": [
+        "Put it into use: at 90% it almost always succeeds",
+        "Repeat that case until it comes out right at some point",
+        "Look at what it does in that case, because it never succeeded there"
+      ],
+      "explicacion": "Look at that case. The 90% is spread out in a way the average doesn't show: anyone who wants to change a paid trip may meet an agent that always fails. Zero out of ten may also be a badly written case, and you find that out by reading the runs. Repeating until it comes out right looks for a pretty run, not for an explanation."
+    },
+    "c1-3": {
+      "enunciado": "An agent succeeds 80% of the time and one run doesn't influence the next. How often does it succeed five times in a row?",
+      "opciones": [
+        "80% of the time",
+        "About a third of the time",
+        "Almost never: less than 5% of the time"
+      ],
+      "explicacion": "About a third: 0.8 × 0.8 × 0.8 × 0.8 × 0.8 ≈ 0.33. The 80% is for a single run, and each one you add makes the result smaller. The third option goes too far the other way: at 80%, five in a row aren't unusual. That's why seeing five out of five isn't enough to say that an agent doesn't fail."
+    }
+  }
+}

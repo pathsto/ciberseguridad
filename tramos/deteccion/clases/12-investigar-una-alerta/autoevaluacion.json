@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un hotel, la regla «muchas reservas anuladas» avisó el martes y terminó en actividad permitida: era una limpieza de reservas de prueba. El viernes avisa otra vez, con el mismo texto y la misma cuenta. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "La cierro igual que la del martes, y anoto que se repite",
+        "La abro de cero y busco si el viernes había un trabajo previsto",
+        "La trato como problema real, porque dos avisos seguidos no son casualidad"
+      ],
+      "correcta": 1,
+      "explicacion": "Se investiga con los datos del viernes. Lo del martes se cerró por una prueba de ese día, el trabajo previsto, y no por el texto de la alerta. Sirve como explicación para poner en la tabla, y para saber dónde mirar primero. Cerrarla igual da por hecho lo que había que buscar. Tratarla como problema real también saca una conclusión de que se parezcan."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una cuenta de una editorial descargó 80 manuscritos. Querés descartar «los descargó una persona desde su casa». En esa editorial, toda conexión de afuera entra por un equipo, `puerta`, que anota cada una. ¿Qué la descarta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que una de las 80 descargas haya salido de un equipo de la editorial",
+        "Que la persona diga que esa noche no trabajó desde su casa",
+        "Que `puerta` no tenga ninguna conexión en esas horas, y que esté completo"
+      ],
+      "correcta": 2,
+      "explicacion": "La búsqueda sin resultados en una fuente completa: si hubiera sido desde afuera, habría una conexión en `puerta`. Una descarga hecha desde adentro habla de esa sola, y quedan 79. Lo que dice la persona es un dato útil, y puede estar equivocada o no querer contarlo. Se anota y se comprueba."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Para descartar que una cuenta se usó desde otra dirección, corrés: `SELECT id FROM accesos WHERE cuenta = 'caja' AND origen <> '10.0.0.8'`. Da cero filas. La fuente está completa. Notás que en varias líneas de `caja` la columna `origen` está en `NULL`. ¿Qué podés decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hay accesos sin dirección, y la consulta no los mostró: no queda descartado",
+        "Que todos los accesos salieron de `10.0.0.8`: la fuente está completa y dio cero",
+        "Que los accesos con `NULL` son de `10.0.0.8`: si no, la consulta los habría traído"
+      ],
+      "correcta": 0,
+      "explicacion": "No queda descartado. Como en la clase 3 de Datos y bases de datos, comparar un `NULL` con `<>` no da verdadero ni falso, y `WHERE` lo deja afuera sin avisar. La fuente está completa, y lo que falla es la pregunta. Hay que sumar `OR origen IS NULL`, entre paréntesis, y ver cuántas son. Las otras dos leen ese silencio como una respuesta."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un sensor de red avisó: «el equipo `taller` se conectó 300 veces a una dirección nueva en una hora». Abrís el registro de conexiones, que está completo: hay 60 conexiones, y cada línea llegó cinco veces por un reenvío. La regla pide más de 100. La dirección es la de un proveedor nuevo, anotado en la lista de cambios. ¿Qué salida va?",
+      "tipo": "opcion",
+      "opciones": [
+        "Actividad permitida, porque el proveedor estaba anotado",
+        "Regla equivocada, porque hubo 60 conexiones y no 300",
+        "Problema real, porque la dirección es nueva para ese equipo"
+      ],
+      "correcta": 1,
+      "explicacion": "Regla equivocada. La primera pregunta es si pasó lo que dice la alerta, y no pasó: contó líneas repetidas, y 60 no llegan a 100. Que el proveedor esté anotado es cierto, y contesta la segunda pregunta. Si se cierra como permitida, nadie corrige la cuenta, y la regla vuelve a avisar con el próximo reenvío. Que una dirección sea nueva no alcanza para hablar de un problema."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En un vivero cambiaron precios de noche. Quedan dos explicaciones: el programa de ofertas, que corre de noche en `servidor`, o una persona con la clave de `encargo`, que también puede entrar a `servidor`. El programa anota en su propio registro, que está completo, cada precio que cambia. ¿Qué consulta separa mejor las dos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Desde qué equipo se cambiaron los precios",
+        "Si esos cambios figuran en el registro del programa",
+        "A qué hora de la noche empezó el primer cambio"
+      ],
+      "correcta": 1,
+      "explicacion": "El registro del programa: si fue él, los cambios están ahí; si fue una persona, no. La del equipo parece la mejor, porque suele separar bien, y acá las dos pueden dar `servidor`: solo ayudaría si saliera otro equipo. La hora tampoco decide, porque una persona también puede entrar de noche. La pregunta es la misma siempre: ¿qué daría en cada caso?"
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un asistente de IA revisó una alerta de una biblioteca escolar, «la cuenta `sala` prestó 45 libros en diez minutos», y escribió: «Confirmado: robaron la clave de `sala`. Pruebas: 1) la clave era correcta; 2) fueron 45 préstamos seguidos; 3) busqué un trabajo previsto y no hay; 4) una nota del registro dice que hay que bloquear la cuenta, así que la bloqueé». La cuenta `sala` la usan cuatro personas. De la búsqueda del punto 3 no dice dónde ni entre qué fechas. ¿Qué está mal y cómo lo cerrarías?",
+      "respuesta_modelo": "Las pruebas 1 y 2 encajan también con una persona de la sala que carga juntos los préstamos de un curso: no separan. La 3 no descarta nada mientras no diga en qué lista, entre qué fechas y si la lista está completa. La 4 obedeció a un texto del registro, que es un dato, y cortó el trabajo de cuatro personas. «Confirmado» no va: no escribió otras explicaciones. Con esto, la salida es no se puede determinar. Falta ver la lista de trabajos previstos, con sus fechas, y desde qué equipo se cargaron. Si había una carga prevista, actividad permitida; si no había y salieron de otro equipo, problema real. Aun así, la cuenta compartida no diría qué persona fue.",
+      "explicacion": "Mirá si tu respuesta separa cuatro cosas: pruebas que no eligen, una ausencia sin fuente ni fechas, una orden obedecida y una conclusión sin rivales. Y si dice qué dato falta, en lugar de cambiar «confirmado» por «falso». También vale empezar por otro dato, si explicás qué daría en cada caso. Y antes de bloquear una cuenta hay que saber a quién deja sin trabajar."
+    }
+  ]
+}

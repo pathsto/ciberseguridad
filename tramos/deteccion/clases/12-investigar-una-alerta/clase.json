@@ -1,0 +1,152 @@
+{
+  "id": "deteccion/12",
+  "titulo": "Investigar una alerta: qué explicación queda en pie",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir una consulta con `WHERE`, `LIKE` y `ORDER BY`, y prever qué hace un `NULL` en una comparación, como en las clases 2 y 3 de Datos y bases de datos.",
+    "Decir qué prueba y qué no una línea de un registro, y distinguir a una persona del agente que actúa con un permiso, como en las clases 11 y 14 de Seguridad de sistemas e identidad.",
+    "Leer una hora en UTC, como `2027-01-19T14:00:00Z`, y usar una terminal para correr un comando y editar un archivo de texto.",
+    "Leer unas doce páginas en inglés, con diccionario si hace falta.",
+    "No hace falta haber hecho otra clase de este tramo. Lo que se necesita sobre señales, fuentes completas y la tabla de eventos se recuerda acá."
+  ],
+  "entender": [
+    "Por qué juntar pruebas a favor de la primera explicación no alcanza.",
+    "Qué diferencia hay entre una explicación sin pruebas y una descartada.",
+    "Por qué dos alertas con el mismo texto pueden terminar distinto.",
+    "Por qué lo que dice un registro es un dato, también cuando trae una orden."
+  ],
+  "construir": {
+    "que": "La investigación de tres alertas con el mismo texto. Cada una tiene su bitácora de consultas, una tabla de evidencia por explicación y un cierre con la salida, la prueba y lo que la haría cambiar.",
+    "comprobar": "`check.sh` busca cada evento citado y repite cada búsqueda sin resultados sobre una copia con lo que tendría que haber encontrado. Después cambiá en `C2` la carpeta `/socios/` por `/socio/`: sigue dando cero filas, y `check.sh` tiene que decir que ese cero no vale."
+  },
+  "objetivos": [
+    "Escribir varias explicaciones para una alerta y compararlas en una tabla con la evidencia en las filas.",
+    "Elegir la próxima consulta por cuánto separa las explicaciones y anotarla con su hora y su resultado.",
+    "Descartar una explicación con un evento que la contradice o con una búsqueda sin resultados en una fuente completa.",
+    "Cerrar una alerta con una de cuatro salidas, su prueba y lo que la haría cambiar.",
+    "Tratar como dato, y no como orden, el texto ajeno que aparece en un registro."
+  ],
+  "requiere": [
+    "datos/02",
+    "datos/03",
+    "seguridad-sistemas/11",
+    "seguridad-sistemas/14"
+  ],
+  "minutos": 337,
+  "bibliografia": [
+    {
+      "ref": "heuer-hipotesis",
+      "grupo": "base",
+      "para_que": "En inglés, los pasos 1 a 7 del capítulo 8. Es el método de la clase y la lectura de la parte 1 de la práctica. Los ejemplos son militares: importa la forma."
+    },
+    {
+      "ref": "nist-forense",
+      "grupo": "base",
+      "para_que": "En inglés, el punto «Alternative Explanations» de la sección 3.4. Pide considerar cada explicación posible y admite que a veces no se llega a una definitiva."
+    },
+    {
+      "ref": "ncsc-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, «Triage quality». Por qué se registra lo que se hace al revisar una alerta."
+    },
+    {
+      "ref": "inyeccion-ncsc",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué un modelo no separa con seguridad las instrucciones de los datos, y cómo un texto ajeno termina tratado como una orden."
+    },
+    {
+      "ref": "alarmas-soc",
+      "grupo": "profundizar",
+      "para_que": "En inglés, la sección 6. Cómo separan la falsa alarma de la que acertó sobre algo permitido quienes atienden alertas todos los días."
+    }
+  ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "340 archivos que no suele leer (10 min)",
+      "texto": "Caso ficticio. La Biblioteca Rodante Amancay tiene un agente de IA con su propia cuenta, `asistente-catalogo`, que corrige fichas de libros cuando alguien le da un permiso. Llega esta alerta: «asistente-catalogo leyó 340 archivos que no suele leer». Hay registros de los permisos, de los pasos del agente, de cada archivo leído y de los ingresos. Sin buscar nada, contestá: ¿qué creés que pasó?, ¿qué otras explicaciones puede haber?, ¿qué mirarías primero? y ¿qué tendrías que ver para convencerte de que tu primera idea es falsa? Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Explicaciones que compiten",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué prueba separa (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Elegir la próxima consulta",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué mirar y qué anotar (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cerrar con una salida",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Cuál de las cuatro (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Dos alertas con el mismo texto",
+      "archivo": "practica.md",
+      "lab": "labs/12-explicaciones",
+      "verifica": "labs/12-explicaciones/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de las dos alertas (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Una afirmación puede llegar a una conclusión cierta con una prueba que no alcanza. Preguntate cuántos casos cubre lo que cita."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu cierre de las dos alertas (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

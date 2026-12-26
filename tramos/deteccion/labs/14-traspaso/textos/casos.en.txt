@@ -1,0 +1,39 @@
+SIX CASES. They're from different weeks: look at each one on its own. Times are in UTC.
+
+CASE A   You started at 14:00 and it's 14:20.
+  - The agent read 512 records in /socios/ between 13:22 and 13:31, and finished.
+  - At 13:10, Irene granted it permission P-61 for /socios/, until 19:10. The request says:
+    “Make the way phone numbers are written consistent”.
+  - All 512 reads came from the agent's machine. There are none outside those times.
+
+CASE B   You started at 15:00 and it's 16:20.
+  - Between 14:02 and 14:09, the «mostrador» account changed the title of 14 records in
+    /catalogo/. They can be put back to the previous version.
+  - There is no logged task. Irene and Rocío say it wasn't them.
+  - You tested four explanations and none was ruled out. You don't know whether someone worked
+    without logging it or someone else used the account.
+
+CASE C   You started at 12:00 and it's 12:10.
+  - At 11:52, the «copias» account logged in to «archivos» from 10.4.1.21, the front desk
+    computer. The session closed at 11:54.
+  - «copias» is a service: it logs in once a day, at 03:00, from 10.4.1.30.
+  - The log of file reads is complete: that session didn't read or change any file.
+
+CASE D   You started at 12:20 and it's 12:35.
+  - The «rocio» account failed six times between 12:02 and 12:05, and got in at 12:05:40, from
+    its usual computer.
+  - Afterwards it opened two records in /catalogo/ and nothing else.
+  - Rocío is out with the bus and gets back at 13:00. You haven't asked her yet.
+
+CASE E   You started at 14:31 and it's 14:33. Alert AL-52.
+  - The agent has been reading /socios/ since 14:21, one file every three or four seconds, and
+    it's still going. There are 900.
+  - It's working under permission P-74, from Irene, which names /catalogo/. There is no other
+    active permission.
+
+CASE F   You started at 13:15 and it's 13:40.
+  - The public catalogue is slow. Since 13:00, the address 203.0.113.20 has made 40 searches a
+    minute, three times as many as everyone else together.
+  - That address belongs to a school that uses the catalogue under an agreement. They're ordinary
+    searches: there are no logins and nothing from /socios/.
+  - There are two ways to stop it: cutting off the school's access or asking it to stop.

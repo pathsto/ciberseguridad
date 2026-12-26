@@ -1,0 +1,147 @@
+{
+  "id": "deteccion/11",
+  "titulo": "Cuidar a quien atiende: cuántas alertas entran en un turno",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Unir dos tablas con `LEFT JOIN` sin perder filas, como en la clase 4 de Datos y bases de datos.",
+    "Contar por grupos con `GROUP BY` y `COUNT`, como en la clase 5 de Datos y bases de datos.",
+    "Abrir una terminal, moverte entre carpetas y editar un archivo de texto. No hace falta haber hecho otra clase de este tramo: las alertas ya vienen agrupadas por causa, y lo que se necesita sobre reglas está explicado acá."
+  ],
+  "entender": [
+    "Por qué un promedio que cumple el límite puede esconder una noche imposible de atender.",
+    "Por qué una alerta cerrada sin hacer nada no prueba que la alerta no sirviera.",
+    "Por qué premiar el cierre rápido hace que el tiempo de cierre deje de decir algo."
+  ],
+  "construir": {
+    "que": "Una consulta de SQL que mide la carga de cada turno y un plan con una decisión para cada una de ocho reglas, con motivo, responsable y fecha de revisión, probado sobre cuatro semanas de alertas.",
+    "comprobar": "`check.sh` vuelve a pasar las cuatro semanas con tu plan: ningún turno supera el límite, cada caso real conserva un aviso y llega antes de lo que podía esperar. Después mandá `copia demorada` a horario: el límite se sigue cumpliendo, y C33 se ve 51 horas más tarde cuando podía esperar 20."
+  },
+  "objetivos": [
+    "Calcular, para cada turno, cuántas interrupciones hubo, cuántas repetían una causa y cuántas se cerraron sin hacer nada.",
+    "Fijar un límite por turno a partir del tiempo disponible y de lo que lleva un caso.",
+    "Decidir para cada regla si interrumpe, se mira en horario, se agrupa, se corrige o se retira, con motivo, responsable y fecha de revisión.",
+    "Comprobar un plan volviendo a pasar las alertas: la carga, los casos reales y la demora.",
+    "Explicar por qué premiar el cierre rápido invita a cerrar sin mirar y proponer otra medida."
+  ],
+  "requiere": [
+    "datos/04",
+    "datos/05"
+  ],
+  "minutos": 299,
+  "bibliografia": [
+    {
+      "ref": "sre-guardia",
+      "grupo": "base",
+      "para_que": "En inglés. «Balance in Quality» y «Operational Overload» son la lectura de la parte 1 de la práctica: de dónde sale un límite por turno y qué hace el cansancio."
+    },
+    {
+      "ref": "sre-interrupciones",
+      "grupo": "base",
+      "para_que": "En inglés, «Actually analyze tickets». Buscar la causa de lo que se repite y callar el aviso hasta la fecha del arreglo."
+    },
+    {
+      "ref": "ncsc-practicas",
+      "grupo": "base",
+      "para_que": "En inglés. Revisar las reglas que más suenan, quitar con cautela y por qué una regla que nunca avisó puede servir."
+    },
+    {
+      "ref": "guardia-cultura",
+      "grupo": "base",
+      "para_que": "En inglés, «Iteration and Improvement». Por qué el tiempo medio de respuesta, solo, dice poco."
+    },
+    {
+      "ref": "alarmas-soc",
+      "grupo": "base",
+      "para_que": "En inglés, la introducción. Qué pasa en los centros de seguridad donde se evalúa a la gente por los pedidos que cierra."
+    }
+  ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Dos por turno (8 min)",
+      "texto": "Caso ficticio. En la Biblioteca Rodante Amancay, Irene Paz, Tomás Luna y Rocío Vera se turnan de a 12 horas para atender las alertas de sus equipos. Irene revisa las últimas cuatro semanas: «Fueron 112 alertas en 56 turnos. Son dos por turno, y dos se pueden atender bien. Estamos justo». Rocío contesta: «La noche del 11 no pude mirar nada con calma». Tomás propone apagar todas las reglas cuyas alertas se cerraron siempre sin hacer nada. Irene, colgar un cartel con quién cierra más rápido, y dar un premio. ¿Pueden tener razón Irene y Rocío a la vez? ¿Qué te haría aceptar o rechazar la idea de Tomás? ¿Qué esperás que pase con el cartel? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "La atención también se acaba",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Cuánto le tocó a cada turno? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Cinco destinos para una regla",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué hacés con esta regla? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Probar el cambio sin premiar el apuro",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué falta mirar? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Cuatro semanas de Amancay",
+      "archivo": "practica.md",
+      "lab": "labs/11-turnos-y-alertas",
+      "verifica": "labs/11-turnos-y-alertas/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de diciembre (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Cuando una frase explica por qué algo sirve, buscá el caso real de esa regla: qué día sonó, cuántas veces y cómo se cerró."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tus decisiones y tu respuesta, revisadas (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

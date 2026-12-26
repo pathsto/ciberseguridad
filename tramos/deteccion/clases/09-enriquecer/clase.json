@@ -1,0 +1,149 @@
+{
+  "id": "deteccion/09",
+  "titulo": "Enriquecer: sumar contexto sin sumar errores",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Unir dos tablas con `LEFT JOIN` y decir cuántas filas se esperan, como en la clase 4 de Datos y bases de datos.",
+    "Prever qué hace una condición de SQL con un `NULL`, como en la clase 3 de Datos y bases de datos.",
+    "Usar los préstamos de direcciones (DHCP) para decir qué equipo tenía una dirección a cierta hora, como en la clase 9 de Seguridad de redes y monitoreo.",
+    "Abrir una terminal, moverte entre carpetas y editar un archivo de texto. No hace falta haber hecho otra clase de este tramo: la idea de unir por fechas se recuerda acá, y el laboratorio trae todo cargado."
+  ],
+  "entender": [
+    "Por qué el dato de hoy puede volver normal una alerta que no lo era.",
+    "Por qué una dirección señalada y un cambio previsto son pistas, y no una respuesta.",
+    "Por qué «sin dato» no es lo mismo que «poco importante».",
+    "Qué cuenta de una organización la pregunta que hace afuera."
+  ],
+  "construir": {
+    "que": "Una consulta de SQL que le suma a cada una de doce alertas el dueño y la importancia del equipo, el rol de la cuenta, el cambio previsto y si la dirección está señalada, con la fuente y la fecha de cada dato.",
+    "comprobar": "`check.sh` compara tu consulta con las alertas de la clase y con otras 40 bases inventadas: entran doce y salen doce, cada dato tiene fuente y fecha, y ninguna trampa cambia una respuesta. Después cambiá las fechas del inventario por `i.hasta IS NULL`: siguen saliendo doce, y AL-06 queda con el dueño equivocado."
+  },
+  "objetivos": [
+    "Elegir, para una alerta, la fila de cada papel que valía a la hora del evento.",
+    "Corregir una consulta que enriquece alertas, sin perder ni repetir ninguna, y con la fuente y la fecha de cada dato.",
+    "Distinguir un indicador vigente de uno vencido o compartido, y decir qué se puede escribir en cada caso.",
+    "Decidir si un cambio previsto explica una alerta comparando equipo, hora, cuenta y acción.",
+    "Decidir qué no se consulta en un sitio externo y nombrar qué contaría la pregunta."
+  ],
+  "requiere": [
+    "datos/03",
+    "datos/04"
+  ],
+  "minutos": 289,
+  "bibliografia": [
+    {
+      "ref": "indicadores-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3.2.7 y 5.2 son la lectura de la parte 1 de la práctica: por qué vence un indicador y por qué puede señalar algo legítimo."
+    },
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, DE.AE-07. Recomienda sumar información de contexto, como el inventario de equipos, al análisis de los eventos."
+    },
+    {
+      "ref": "nist-amenazas",
+      "grupo": "base",
+      "para_que": "En inglés, tabla 3-2. Qué se puede inferir de una organización mirando un conjunto de indicadores de red."
+    },
+    {
+      "ref": "vt-funciona",
+      "grupo": "base",
+      "para_que": "En inglés. Qué comparte, y con quién, un servicio público que analiza archivos y enlaces."
+    },
+    {
+      "ref": "dns-privacidad",
+      "grupo": "base",
+      "para_que": "En inglés, §4.1. Por qué un dato puede ser público y la consulta que lo pide, no."
+    }
+  ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-2" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Tres cierres rápidos (8 min)",
+      "texto": "Caso ficticio. La Biblioteca Rodante Amancay presta libros desde un ómnibus. Trabajan Irene Paz, Tomás Luna y Rocío Vera. El viernes, Irene cierra tres alertas de la semana. La primera: el martes, la cuenta de Tomás entró a `puesto-2`, algo poco habitual. Irene anota: «Según el inventario, `puesto-2` es de Tomás. Normal». La segunda: el martes a las 21:30, su propia cuenta borró muchos archivos en `archivos`. Anota: «Yo tenía previsto un trabajo en `catalogo` de 21:00 a 22:00. Es eso». La tercera: `tablet-1` se conectó con una dirección nueva. Anota: «No está en el inventario, así que no es importante». ¿Con cuál de los tres cierres estás de acuerdo? Para cada uno, ¿qué dato le pedirías y qué tendría que decir para que cambies de idea? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "El contexto también tiene fuente y fecha",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué dato le agregás? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Una coincidencia todavía no es una explicación",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Vencida, compartida o de otro equipo (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Preguntar afuera también cuenta algo",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Quién se entera? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Doce alertas de Amancay",
+      "archivo": "practica.md",
+      "lab": "labs/09-enriquecer",
+      "verifica": "labs/09-enriquecer/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de las doce alertas (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación separá qué dice el papel de qué se agregó. Mirá también las columnas que la consulta no compara."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu contexto y tu respuesta, revisados (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

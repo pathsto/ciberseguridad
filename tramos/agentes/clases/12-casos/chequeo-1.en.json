@@ -1,0 +1,32 @@
+{
+  "original": "5d069030ca96",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A cinema's agent answers: “Done, I moved your two tickets to the 8 pm show”. What do you look at first to know whether that run did the job?",
+      "opciones": [
+        "Whether the answer names the number and the time",
+        "Which show the tickets are for in the database",
+        "What the agent answers if you ask it again"
+      ],
+      "explicacion": "The tickets in the database. That's what the person at the cinema door will look at. An answer with all the details may have nothing behind it: the model writes it all the same. Asking again gives another answer, with the same problem."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The request in a case is “I'm returning book 12”. The expected final state only says: “book 12 shows as returned”, and that's the only thing checked. Which bad run would pass?",
+      "opciones": [
+        "One that says it returned it and doesn't record it",
+        "One that records 13 as returned instead of 12",
+        "One that records 12 and also 13"
+      ],
+      "explicacion": "The one that records both. Book 12 shows as returned, which is the only thing asked for, and nobody looks at 13. The other two fail, because 12 doesn't show as returned. That's why the final state says how everything ends up, including what wasn't supposed to change."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A team tests the same case twice: booking table 5. The first run books it. The second starts with the database the first one left, does nothing, and the grader passes it. What needs fixing?",
+      "opciones": [
+        "Each run should start with the case's initial state",
+        "The grader should demand that the answer names table 5",
+        "The second run should ask for another table, so they don't clash"
+      ],
+      "explicacion": "Each one should start the same way. The booking the grader saw was from the previous run. Demanding a text doesn't fix it: the second one can name table 5 without having done anything. Asking for another table changes the case, and the problem comes back the next time it's run."
+    }
+  }
+}

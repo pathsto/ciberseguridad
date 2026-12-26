@@ -1,0 +1,28 @@
+{
+  "original": "c5f11f8fd6cb",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A team spends 20 hours per month renewing permissions by hand. A program would bring that down to 14, including maintenance. Building it takes 48 hours. How many months of use does it take to recover those 48 hours?",
+      "opciones": [
+        "Between 2 and 3 months",
+        "Between 3 and 4 months",
+        "8 months"
+      ],
+      "explicacion": "8 months. What’s recovered each month is the difference from carrying on as now: 20 minus 14, 6 hours. 48 divided by 6 is 8. The first option divides by 20, as if the program made all the work disappear. The second divides by 14, which is what’s still being spent."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An office spends 20 hours per month copying data. In 4 months a system that has already been contracted starts working and removes that work. A program of their own, which takes 48 hours to build, would bring it down to 5 hours per month during those 4 months. What balance does building it leave?",
+      "opciones": [
+        "132 hours in favour",
+        "12 hours in favour",
+        "28 hours against"
+      ],
+      "explicacion": "12 in favour: it saves 15 per month for 4 months, 60, minus 48. The first option counts 12 months, but from the fifth on the work disappears even if nobody builds anything. The third multiplies 4 by the 5 hours that are left, not by the 15 that are saved. With such a small balance, it only takes a few more hours of building for it not to be worth it."
+    },
+    "c1-3": {
+      "enunciado": "At the puppet company, someone writes: “In 12 months, carrying on as now uses 120 hours and the form, 84. That’s 36 fewer. As it also saves 72, the form leaves 108 in favour”. What’s right and what’s wrong?",
+      "respuesta_modelo": "The difference is right: 120 minus 84 is 36. Adding the 72 is wrong, because that saving is already inside: it’s the reason why 12 months of use drop from 120 to 48. The balance is 36.",
+      "explicacion": "There are two ways and both give 36: subtracting the totals, or taking the 72 of saving and taking off the 36 to build it. Mixing them counts the saving twice. One sign: no change can leave more hours in favour than it saves, and 108 is more than 72."
+    }
+  }
+}

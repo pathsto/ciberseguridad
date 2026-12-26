@@ -1,0 +1,138 @@
+{
+  "id": "etica/07",
+  "titulo": "Vigilar para proteger: cuánto es demasiado",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Encontrar lo que un argumento da por supuesto y buscar un caso que lo rompa, como en las clases 2 y 3 de Pensamiento crítico y argumentación.",
+    "No hace falta saber derecho, programar ni haber hecho otra clase de este tramo. La idea de juntar solo los datos necesarios se explica acá."
+  ],
+  "entender": [
+    "Por qué una medida puede tener un buen motivo y, aun así, mirar de más.",
+    "Por qué una medida puede quedarse sin motivo cuando se sabe algo nuevo.",
+    "Por qué una firma, un aviso o un agente que lee no reemplazan un motivo."
+  ],
+  "construir": {
+    "que": "Una tabla con cinco medidas ficticias que miran a quienes trabajan en un lugar, y una de ellas rediseñada para juntar lo menos posible.",
+    "comprobar": "Sacá de a uno cada dato que guarda tu medida: algo del propósito escrito tiene que dejar de poder hacerse. Si no cambia nada, ese dato sobra. Después pasale el hecho que la motivó y un día común: el primero se frena o se ve, y el segundo no deja nada guardado."
+  },
+  "objetivos": [
+    "Decidir si una medida que mira a las personas está justificada, con cuatro preguntas: motivo, si sirve, si alcanza con menos, y límites y garantías.",
+    "Rediseñar una medida para que cada dato que guarda sirva a un propósito escrito.",
+    "Reconocer qué medidas se quedan sin motivo cuando aparece un dato nuevo.",
+    "Escribir con el mismo cuidado la mejor razón de quien cuida la red y la de quien trabaja ahí, y decidir."
+  ],
+  "requiere": [],
+  "minutos": 250,
+  "bibliografia": [
+    {
+      "ref": "barbulescu-es",
+      "grupo": "base",
+      "para_que": "En español. El párrafo 121: seis cosas para mirar antes de aceptar que una empresa revise los mensajes de su personal."
+    },
+    {
+      "ref": "barbulescu",
+      "grupo": "base",
+      "para_que": "En inglés. La misma sentencia, en una de sus versiones oficiales."
+    },
+    {
+      "ref": "datos-en-el-trabajo-es",
+      "grupo": "base",
+      "para_que": "En español. El §5.3, con ejemplos de medidas que se achican, y el §6.4, sobre juntar menos datos."
+    },
+    {
+      "ref": "datos-en-el-trabajo",
+      "grupo": "base",
+      "para_que": "En inglés. El mismo dictamen."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Cinco maneras de mirar (8 min)",
+      "sin_ia": true,
+      "texto": "Caso ficticio. A una cooperativa de mudanzas de 30 personas se le escapó la agenda, con nombre, dirección y fecha de 1900 clientes. No se sabe cómo. Quien cuida la red propone cinco medidas: guardar qué sitios consulta cada persona, descifrar y guardar todo el tráfico, avisar cuando sale un archivo grande, leer los mensajes del chat y poner un agente que los revise. Sin buscar nada, contestá: ¿cuáles aprobarías?, ¿cuál rechazarías primero y por qué?, ¿qué preguntarías antes de decidir? Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (5 min)",
+      "sin_ia": true,
+      "archivo": "repaso.json"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Antes de mirar, un motivo (10 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Para qué, y qué se mira? (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-1.json"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Achicar sin perder el propósito (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que sobra y lo que alcanza (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-2.json"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cuando el motivo cambia (9 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que no reemplaza un motivo (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-3.json"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "La agenda que se escapó (135 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del taller (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá la fecha o el dato del caso que la sostiene. Fijate si afirma más de lo que ese dato permite."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (20 min)",
+      "sin_ia": true,
+      "archivo": "autoevaluacion.json"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

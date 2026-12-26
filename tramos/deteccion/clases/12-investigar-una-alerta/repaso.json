@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una imprenta, una consulta busca si la cuenta `turno-noche` borró trabajos en marzo y da cero filas. La fuente anota los borrados, y no falta ninguna de sus señales de cada hora. ¿Qué falta para confiar en ese cero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correrla otra vez, para ver si da el mismo resultado",
+        "Ver que la misma consulta encuentra un borrado conocido",
+        "Buscar también en abril, para tener un período más largo"
+      ],
+      "correcta": 1,
+      "explicacion": "Probar la consulta con algo que se sabe que está, por ejemplo un borrado de febrero. Un nombre mal escrito, como `turno_noche`, también da cero y no avisa ningún error. Correrla otra vez repite el mismo error. Buscar en abril contesta otra pregunta. Hoy un programa va a hacerles esa prueba a tus búsquedas."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un agente de un archivo municipal leyó 200 documentos a las 11:30. Había un trabajo previsto de 11:00 a 12:00 en ese mismo equipo, a cargo de otra cuenta. ¿Qué queda explicado?",
+      "tipo": "opcion",
+      "opciones": [
+        "La lectura: coinciden el equipo y la hora del trabajo previsto",
+        "Que el agente leyó con la cuenta de otra persona",
+        "Nada todavía: había un trabajo ahí, y no era del agente"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada todavía. Un trabajo previsto explica lo que hizo su cuenta, en su equipo y a su hora, y acá la cuenta es otra. Que coincidan dos datos de tres suena convincente, y es el error más común. La segunda opción inventa un hecho: la lectura figura a nombre del agente."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El registro de una clínica veterinaria dice: `cuenta=agente-turnos en_nombre_de=lidia accion=borrar objeto=turno/88`. ¿Qué se puede afirmar con esa línea?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el agente lo borró con un permiso a nombre de Lidia",
+        "Que Lidia le pidió al agente que borrara el turno 88",
+        "Que Lidia borró el turno 88 usando la cuenta del agente"
+      ],
+      "correcta": 0,
+      "explicacion": "Que actuó la cuenta del agente, con un permiso a nombre de Lidia. Como en la clase 14 de Seguridad de sistemas e identidad, la línea separa quién actúa de en nombre de quién. No dice que ella haya pedido ese borrado: pudo dar el permiso para otra tarea. Tampoco dice que haya usado la cuenta. Hoy esa diferencia decide una alerta."
+    }
+  ]
+}

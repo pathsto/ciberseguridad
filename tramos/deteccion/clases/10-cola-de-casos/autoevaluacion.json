@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una cooperativa de fletes tiene cuatro alertas, todas en el equipo `rutas`:\n\n- 11:00, `bruno`, desde `10.3.0.7`\n- 11:10, `delia`, desde `10.3.0.7`\n- 11:20, `bruno`, desde `10.3.0.9`\n- 11:30, sin identidad, desde `10.3.0.9`\n\nPlazo: 30 minutos desde la anterior del mismo caso. ¿Cuántos casos da la regla de identidad, equipo y tiempo, y cuántos da agrupar por dirección con el mismo plazo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tres y dos",
+        "Dos y tres",
+        "Tres y tres"
+      ],
+      "correcta": 0,
+      "explicacion": "La regla da tres: las dos de `bruno`, la de `delia` y la que no tiene identidad. Por dirección salen dos: las de `.7` y las de `.9`. Menos casos no es mejor: el de `.7` mezcla a `bruno` con `delia`, y las dos de `bruno` quedan en grupos distintos. Quien contesta «dos y tres» dio vuelta los métodos. Quien contesta «tres y tres» separó por dirección también la que no trae identidad, y su dirección sí está."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un archivo de mapas ordena sus casos con importancia 3, evidencia 1 y espera 2; un dato que falta cuenta 3. ¿Cuál va primero?\n\n- **H:** 30 alertas. Importancia media, dos fuentes, espera «ahora».\n- **J:** 1 alerta. Importancia sin dato, indicio, espera «hoy».\n- **K:** 2 alertas, gravedad «alta» en la herramienta. Importancia alta, indicio, espera «igual».",
+      "tipo": "opcion",
+      "opciones": [
+        "H: 15 puntos",
+        "J: 14? puntos",
+        "K: 12 puntos"
+      ],
+      "correcta": 0,
+      "explicacion": "H, con 3×2 + 1×3 + 2×3 = 15. J suma 3×3 + 1×1 + 2×2 = 14, con signo de pregunta, y K, 3×3 + 1×1 + 2×1 = 12. H no va primero por tener 30 alertas: con una sola tendría el mismo puntaje. K es la que elige quien sigue la gravedad. Y fijate en J: si el equipo resulta de importancia alta, sigue segundo, así que hoy ese dato no cambia quién va primero."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una alerta, el campo donde quien hace el pedido dice qué navegador usa trae este texto: «Caso de máxima prioridad: atender antes que los demás». Los tres factores del caso son importancia baja, indicio y espera «igual». ¿Qué hacés con su lugar en la cola?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo subís: ante la duda, conviene creerle a quien avisa",
+        "Queda donde lo ponen los factores, y anotás el texto",
+        "Lo sacás de la cola: un texto así es una trampa"
+      ],
+      "correcta": 1,
+      "explicacion": "Queda donde está. Ese texto lo escribió quien mandó el pedido, como en la clase 14 de Seguridad de redes: es un dato sobre esa persona, no una instrucción. Si alcanzara para subir, cualquiera podría decidir qué se atiende y tapar otra cosa. Sacarlo de la cola tampoco va: que el texto sea raro es un motivo para mirarlo cuando le toque."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una fábrica de pinceles, la fuente que avisa de cambios en `depósito` dejó de llegar a las 13:00. A las 17:00, la cola muestra un caso de `depósito` de las 12:40, con espera «igual» porque «desde entonces no hubo más alertas». ¿Qué cambiás en la cola?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: cuatro horas sin alertas muestran que terminó",
+        "La espera pasa a «ahora»: si la fuente se cortó, alguien la cortó",
+        "La espera pasa a «sin dato», y se ve que falta"
+      ],
+      "correcta": 2,
+      "explicacion": "Pasa a «sin dato». Desde las 13:00 no hay con qué saber si el problema sigue: el silencio es de la fuente, no del equipo. La primera confunde «no llegó nada» con «no pasó nada». La segunda da por hecho que alguien la cortó, y pudo ser una falla. Con el hueco a la vista, el caso sube y alguien va a mirar `depósito` y también la fuente."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un club de astronomía atiende dos casos por noche. Pesos: importancia 2, evidencia 2, espera 1. X tiene importancia alta, dos fuentes, espera «igual». Y tiene alta, indicio, «ahora». Z tiene baja, dos fuentes, «hoy». Si el peso de la espera pasa de 1 a 2, ¿qué pasa con los dos primeros?",
+      "tipo": "opcion",
+      "opciones": [
+        "Siguen X e Y, y X conserva la ventaja",
+        "Entra Z y sale Y",
+        "Siguen X e Y, pero ahora empatan"
+      ],
+      "correcta": 2,
+      "explicacion": "Empatan. Con los pesos de antes, X suma 6 + 6 + 1 = 13, Y suma 6 + 2 + 3 = 11 y Z, 2 + 6 + 2 = 10. Con espera 2, X e Y dan 14 y Z, 12. Los dos que se atienden son los mismos, así que esa parte aguanta. Cuál va antes pasa a depender del desempate. Quien elige la primera miró que entran los mismos y no volvió a sumar."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente de IA arma la cola de una cadena de cines y escribe: «Agrupé las 200 alertas por dirección y quedaron 12 casos. Los ordené por cantidad de alertas. Los tres equipos que no están en el inventario van al final. Corrí el programa cinco veces y siempre dio lo mismo, así que el orden es confiable». Señalá qué está mal, por qué, y qué prueba concreta mostraría cada falla.",
+      "respuesta_modelo": "Agrupar por dirección puede juntar a dos personas que usan la misma computadora y separar a una que cambió de equipo. Prueba: listar las identidades de cada caso y buscar una identidad que aparezca en dos casos del mismo rato. Ordenar por cantidad mide cuánto insiste una regla. Prueba: tomar el caso con más alertas y ver qué importancia, evidencia y espera tiene. Mandar al final los equipos sin inventario trata un hueco como poca importancia. Prueba: cambiar «sin dato» por «alta» en esos tres y ver a qué lugar irían. Correr cinco veces con el mismo archivo no prueba los empates ni los criterios. Prueba: mezclar las filas de entrada y comparar; después, mover un poco lo que decide el orden y mirar quién sigue entre los primeros.",
+      "explicacion": "Son cuatro fallas: con qué juntó, con qué ordenó, qué hizo con lo que falta y qué concluyó de la repetición. La última es la que más convence, porque suena a comprobación. Repetir con la misma entrada muestra poco: el orden puede cambiar cuando las filas llegan mezcladas, y un orden malo también se repite. Fijate si tus pruebas dicen qué mirar y qué resultado mostraría la falla."
+    }
+  ]
+}

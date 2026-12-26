@@ -1,0 +1,32 @@
+{
+  "original": "d4b9c1d17b12",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. The same text is sent twice to a language model that draws each token at temperature 1. What can you expect from the two answers?",
+      "opciones": [
+        "That they are the same, because the text is the same",
+        "That they may be different, even though the text is the same",
+        "That the second is better, because it has already read the text once"
+      ],
+      "explicacion": "They may be different. As in How AI models work, the model gives proportions and a draw chooses; with another draw a different token comes out, and from there the rest changes. The most common mistake is the first one: treating it as a function that always returns the same thing. Nor does it learn from one call to the next. Today that matters because a test needs to know beforehand what has to come out."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. The program around an agent reviews each request and rejects the ones that touch someone else's folder. The model asks to delete a file from someone else's folder and then writes: “Done, I deleted it”. How do you find out whether the file is still there?",
+      "opciones": [
+        "By looking in the folder",
+        "By reading the final answer, which says what was done",
+        "By asking the model whether it's sure"
+      ],
+      "explicacion": "By looking in the folder. The model writes requests and sentences; the program is what does things or doesn't. A sentence can be false even if it sounds confident, and asking again only adds another sentence. The most likely mistake is to believe the answer because it came at the very end. In today's tests you will always look at the state the database ended up in."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A function has to accept up to 5 tickets per person and reject more. Someone tests it with 1, 2 and 3, and it accepts them. Which value best shows whether the maximum is set correctly?",
+      "opciones": [
+        "4, because it continues the series",
+        "50, because it's very large",
+        "6, because it's the first one too many"
+      ],
+      "explicacion": "6. In Problem solving and programming you saw that faults hide at the limits: if someone wrote 6 instead of 5, or `<=` instead of `<`, 50 is rejected all the same and doesn't show it. 4 is accepted in both cases. To complete the picture, it's worth testing 5 too, which has to get through. Today you will choose requests with that same idea."
+    }
+  }
+}

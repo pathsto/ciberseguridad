@@ -1,0 +1,32 @@
+{
+  "original": "2ad8ccbeb29c",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a print shop, `guillotina-pc` was Marta’s until `2026-08-10T15:00:00Z` and has been Hugo’s from that same time. There is an alert about that machine at `2026-08-10T14:59:30Z`. You’re looking at it on the 12th. Which owner do you add?",
+      "opciones": [
+        "Hugo, because today he answers for that machine",
+        "Marta, because at that time it was still hers",
+        "Both, because the alert falls on the change"
+      ],
+      "explicacion": "Marta. The alert is thirty seconds before the change, and at that time her row held. It may be worth calling Hugo now, and that goes separately: he isn’t the owner at the time of the event. Being close to the change doesn’t put it in both periods. Since the start is included and the end is not, each second has a single owner."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a veterinary clinic, an alert goes off about `equipo-7`. In the list of machines, which says how important each one is, `equipo-7` doesn’t appear. What importance do you give the alert?",
+      "opciones": [
+        "Low: if it were important, someone would have written it down",
+        "High: when in doubt it’s best to assume the worst",
+        "“No data”: the list isn’t enough to know"
+      ],
+      "explicacion": "“No data”, with the list where you looked and its date. “Low” is the most common mistake, because it’s often the value a program fills in by itself: it turns an omission in the list into an answer, and sends to the bottom precisely the machine nobody looks after. “High” makes something up too. Handling it earlier as a precaution may be a good decision, and it’s a better one if the “no data” is visible."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A club joins its 40 alerts with the inventory and gets 43 rows, with 40 different ids. Someone adds `GROUP BY id`, and now 40 come out. What happened?",
+      "opciones": [
+        "It got fixed: there is one row per alert, as there should be",
+        "It got covered up: of each repeated alert, any one row was left",
+        "Three alerts that were in the inventory were lost"
+      ],
+      "explicacion": "It got covered up. Some alerts found more than one period for the same machine. `GROUP BY` leaves one row of each without saying why that one, so the owner may be from another period, and the count no longer warns you. No alerts were lost: the 40 ids were there before and are there afterwards. The fix goes in the join: compare the dates. If two periods really do overlap, the inventory gets corrected."
+    }
+  }
+}

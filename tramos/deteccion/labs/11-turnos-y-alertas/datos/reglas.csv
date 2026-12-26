@@ -1,0 +1,9 @@
+regla,avisa_cuando,valor,umbral
+ingreso tras fallos,una cuenta entra después de cinco fallos en diez minutos,intentos,6
+permiso nuevo,una cuenta recibe permiso para administrar,permisos,1
+muchas lecturas,el agente lee otros 100 archivos en la misma tarea,archivos,100
+copia demorada,la copia de la noche termina y tardó más de una hora,minutos,60
+equipo sin señal,un equipo pasa otra hora sin mandar registros,horas,1
+dirección nueva,un equipo usa una dirección que no conocía,veces,1
+poco espacio,a las 09:00 un disco pasa el 80 %,por ciento,81
+cinco fallos,una cuenta falla cinco veces en diez minutos,intentos,5

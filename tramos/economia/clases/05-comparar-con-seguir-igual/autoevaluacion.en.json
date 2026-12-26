@@ -1,0 +1,52 @@
+{
+  "original": "2a2ff15503ac",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A zoo is deciding whether to automate registering new staff. The calculation says it’s worth it. For three figures they wrote down the reasonable range and the threshold value, beyond which it would stop being worth it. Which would you find out first?",
+      "opciones": [
+        "Hours to build: from 40 to 90, with the threshold at 110",
+        "Hours of maintenance per month: from 4 to 6, with the threshold at 5",
+        "New staff per month: from 200 to 400, with the threshold below 150"
+      ],
+      "explicacion": "The maintenance. Its range is the narrowest of the three, but the threshold falls inside: with 4 it’s worth it and with 6 it isn’t. The other two are far more uncertain and, even at their worst value, 90 and 200, the decision doesn’t change. You don’t find out what’s least known, but what can change what you’re going to do."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A helpline gets 120 queries per month and sorting each one takes 10 minutes. A program would do it by itself: building it takes 60 hours and maintaining it, 3 per month. 7% end up wrongly sorted and correcting each one takes 50 minutes. In how many months is it recovered? With what percentage of mistakes does it take exactly 12 months? With which one is it never recovered?",
+      "respuesta_modelo": "In 6 months: today it’s 20 hours; with the program, 3 of maintenance plus 7 of corrections; it saves 10. It takes exactly 12 months with 12%: you have to save 5, which leaves 12 hours for correcting, 720 minutes, 14.4 queries out of 120. It’s never recovered with 17%: there are 17 hours left for correcting, 1,020 minutes, 20.4 queries.",
+      "explicacion": "Here each 1% of mistakes adds one hour per month, and that makes for a quick check: 20 minus 3 minus 12 is 5, and 60 divided by 5 is 12. With 17, the saving is zero. If you got 15% for the first, you forgot the maintenance."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Three jobs by a team were estimated at 20, 40 and 60 hours, and took 25, 50 and 75. They estimate the next one at 80, and it would save 8 hours per month. Corrected with that data, how long does it take to recover?",
+      "opciones": [
+        "12 and a half months",
+        "11 months and a bit",
+        "10 months"
+      ],
+      "explicacion": "All three took 25% more. 80 becomes 100 and, at 8 per month, that’s 12 and a half months. The second option adds 10 hours, the average they went over by, but the excess grows with the size: 5, 10 and 15. The third leaves the estimate uncorrected."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A team has put 70 hours into a program and has 30 to go, for certain. Finished, it would save 3 hours per month and be used for 12 months. With those same 30 hours it could make another fix that saves 4 per month over the same 12 months. There’s no time for both. Someone says: “100 hours to save 36: it’s already a loss”. Which is better, and what do you answer?",
+      "respuesta_modelo": "The other fix is better: with the same 30 hours it saves 48 instead of 36. I answer that the 70 have already been spent and don’t count: finishing costs 30 and saves 36. If there were no other use for those hours, finishing would be worth it.",
+      "explicacion": "The person gets to not finishing for a reason that doesn’t work: they added hours that no option brings back. The reason that does work is that the 30 hours to go have a better use. The program leaves 6 in favour and the fix, 18."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A toy hospital changed systems. Queries from the staff take 40 hours this month. Judging by earlier changes, they drop by themselves: 20 hours next month, 10 the one after and then none. Writing a guide takes 25 hours. It would be ready at the end of this month and would prevent all the queries still to come. What balance does it leave?",
+      "opciones": [
+        "455 hours in favour",
+        "45 hours in favour",
+        "5 hours in favour"
+      ],
+      "explicacion": "5 in favour: it prevents 20 and 10, 30 hours, and costs 25. 455 assumes that this month’s 40 would be repeated twelve times. 45 counts this month’s 40, which will already be gone when the guide is ready. With a balance of 5, the guide only has to take a quarter more than estimated for it not to be worth it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A team is choosing between two changes. The first leaves a balance of 20 hours, for certain. The second depends on another program accepting a connection: if it accepts, it leaves 40 hours in favour; if not, 60 against. They think it accepts 3 out of every 4 times. Which is better on average? From what probability would the other one be better? What would you find out?",
+      "respuesta_modelo": "The first: 20 against 15. In every four times, the second gives 3 times 40 minus 60, 60; divided by 4, 15. They tie at 80%: in every five times, 4 times 40 minus 60 is 100, which divided by 5 is 20. I’d find out whether the other program accepts the connection, for example with a short test, before investing.",
+      "explicacion": "A probability has a threshold value too. 75 and 80% are very close, and the decision depends on a yes or a no that can perhaps be checked in a while. Notice too that the average doesn’t tell everything: with the second, one time in four 60 are lost."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A circus school spends 18 hours per month on a task. A change brings it down to 9, with everything included, and making it takes 50 hours. It would be used for 12 months. In the meeting someone says: “Let’s do nothing, it’s free”. Answer them in two or three sentences, with numbers and with one figure that would make you agree with them.",
+      "respuesta_modelo": "“Doing nothing costs us 216 hours over the year. With the change it’s 158, counting the 50 to make it: 58 fewer. I’d agree with you if making it took more than 108 hours”.",
+      "explicacion": "A good answer puts a number on carrying on as now, compares the two totals over the same period and says what would have to be different. Another threshold also works: that with the change the task takes more than 13.83 hours per month, because 18 minus 50 divided by 12 gives that."
+    }
+  }
+}

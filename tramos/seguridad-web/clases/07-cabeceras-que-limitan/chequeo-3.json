@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una aplicación en Flask, las rutas de turnos están en un blueprint, y su `after_request` agrega las cabeceras de seguridad. ¿Cuál de estas respuestas sale sin ellas?",
+      "tipo": "opcion",
+      "opciones": [
+        "La de un turno que se guardó bien",
+        "La de un turno en el que el programa falló y contestó 500",
+        "La de una dirección que no existe en la aplicación"
+      ],
+      "correcta": 2,
+      "explicacion": "La de la dirección que no existe. No es de ningún grupo de rutas, así que nadie llama a la función de los turnos. La falla sí las trae: el pedido llegó a una ruta del grupo, y Flask llama a esa función también con la respuesta 500. Es fácil fijarse en si la respuesta salió bien o mal, y lo que decide es a quién se le anotó la función. Con `app.after_request` las traen las tres."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una página manda `Content-Security-Policy: default-src 'none'; script-src 'nonce-…'; base-uri 'none'`, y ninguna otra cabecera sobre marcos. ¿Puede otro sitio mostrarla en un `<iframe>`?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: `default-src 'none'` vale para todo lo que no se nombra",
+        "Sí: esa política no dice nada sobre quién la muestra",
+        "No: sin el nonce, el otro sitio no puede cargarla"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. `default-src` completa las directivas que dicen qué puede **cargar** la página, como scripts o imágenes. Quién puede **mostrarla** lo dice `frame-ancestors`, y si falta no hay límite. El nonce tampoco interviene: sirve para los scripts de adentro. La primera opción es la más tentadora, porque `'none'` suena a que cierra todo. Hace falta escribir `frame-ancestors 'none'`."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un sitio deja subir notas en texto. Por un error, el servidor las devuelve con `Content-Type: text/html`, y todas las respuestas llevan `X-Content-Type-Options: nosniff`. Una nota contiene `<h1>Oferta</h1>`. ¿Cómo la muestra el navegador?",
+      "tipo": "opcion",
+      "opciones": [
+        "Como una página, con «Oferta» de título: respeta el tipo declarado",
+        "Como texto, con las etiquetas a la vista: nosniff no deja leer HTML",
+        "No la muestra: nosniff bloquea lo que no coincide con su contenido"
+      ],
+      "correcta": 0,
+      "explicacion": "Como una página. `nosniff` le pide al navegador que use el tipo declarado y no adivine otro. Acá el declarado es `text/html`, y es el que está mal. Con `text/plain`, la misma cabecera haría que se viera como texto. El bloqueo existe para scripts y hojas de estilo que llegan con otro tipo, no para una página que se abre. La cabecera sostiene lo que el servidor dice: si dice algo equivocado, también."
+    }
+  ]
+}

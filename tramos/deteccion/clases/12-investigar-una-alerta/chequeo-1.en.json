@@ -1,0 +1,28 @@
+{
+  "original": "3ad528c57726",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At an estate agency, an alert says the account `ventas` downloaded 120 contracts on a Saturday. Your first idea is that the password was stolen. You find that the downloads were made with the right password and in nine minutes. What happens to your idea?",
+      "opciones": [
+        "It gets stronger: it is what you would see if someone stole the password",
+        "It stays the same: you would see the same if it were someone from there",
+        "It gets weaker: with a stolen password there would have been failures"
+      ],
+      "explicacion": "It stays the same. Someone from the agency taking work home also uses the right password and also downloads fast. The first option says something true, that it would look like that with a stolen password, and forgets to ask whether it would look different with another explanation. The third assumes that stealing a password leaves failures: whoever already has it gets in first time. What separates is something else: where the connection came from, or whether there was planned work."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. One explanation says: “it was authorized work”. You went through your emails for the week and none mentions it. At that company, authorizations are written down in a spreadsheet you haven’t opened yet. What do you do with that explanation?",
+      "opciones": [
+        "I leave it in the table: there is nothing that contradicts it yet",
+        "I take it out: I searched for it over a whole week and it didn’t turn up",
+        "I accept it: nobody warned that it was a problem"
+      ],
+      "explicacion": "It stays in the table. Not finding evidence for it isn’t finding evidence against it. The emails aren’t the place where it ought to be, so their silence doesn’t contradict it. If the spreadsheet is complete and it isn’t there, then it falls. The second option is the most tempting, because there was a search: it just wasn’t in the source that would record it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An alert says: “a school canteen’s account `cocina` changed 60 menus at 3 in the morning”. Write three different explanations and, for each one, something that would contradict it if it turned up.",
+      "respuesta_modelo": "1) A program that loads the month’s menus. It is contradicted if that program’s log, which is complete, shows no run that night. 2) Another person used the password. It is contradicted if the changes came from the kitchen’s computer and someone was working there at that time. 3) The time is wrong: the log uses another zone’s time, and at the canteen it was the afternoon. It is contradicted if the line says the time is local.",
+      "explicacion": "Look at two things. That the three are really different: “they stole the password” and “they guessed the password” are the same one for this table. And that what you wrote contradicts, not that it is missing: “nobody confirms it to me” contradicts nothing. If you can’t find what would contradict one of them, no log is going to change your mind, and it has to be written another way."
+    }
+  }
+}

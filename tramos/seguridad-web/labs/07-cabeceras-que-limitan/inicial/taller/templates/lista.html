@@ -1,0 +1,16 @@
+{% extends "marco.html" %}
+{% block titulo %}Reparaciones{% endblock %}
+{% block cuerpo %}
+<h1>Reparaciones</h1>
+<ul>
+{% for r in reparaciones %}
+  <li><a href="{{ url_for('reparaciones.ver', numero=r.id) }}">{{ r.titulo }}</a>, {{ r.estado }}</li>
+{% else %}
+  <li>No hay ninguna.</li>
+{% endfor %}
+</ul>
+{% if g.cuenta.rol == "cliente" %}
+<p><a href="{{ url_for('reparaciones.nueva') }}">Cargar una reparación</a></p>
+{% endif %}
+<p><a href="{{ url_for('reparaciones.resumen') }}">Pedir un resumen</a></p>
+{% endblock %}

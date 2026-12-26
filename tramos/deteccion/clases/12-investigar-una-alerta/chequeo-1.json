@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una inmobiliaria, una alerta dice que la cuenta `ventas` descargó 120 contratos un sábado. Tu primera idea es que robaron la clave. Encontrás que las descargas se hicieron con la clave correcta y en nueve minutos. ¿Qué le pasa a tu idea?",
+      "tipo": "opcion",
+      "opciones": [
+        "Gana fuerza: es lo que se vería si alguien robó la clave",
+        "Queda igual: se vería lo mismo si fuera alguien de ahí",
+        "Pierde fuerza: con una clave robada habría habido fallos"
+      ],
+      "correcta": 1,
+      "explicacion": "Queda igual. Alguien de la inmobiliaria que se lleva trabajo a su casa también usa la clave correcta y también descarga rápido. La primera opción dice algo cierto, que se vería así con una clave robada, y se olvida de preguntar si se vería distinto con otra explicación. La tercera supone que robar una clave deja fallos: quien ya la tiene entra a la primera. Lo que separa es otra cosa: desde dónde se conectó, o si había un trabajo previsto."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una explicación dice: «fue un trabajo autorizado». Revisaste tus correos de la semana y ninguno lo menciona. En esa empresa, las autorizaciones se anotan en una planilla que todavía no abriste. ¿Qué hacés con esa explicación?",
+      "tipo": "opcion",
+      "opciones": [
+        "La dejo en la tabla: todavía no hay nada que la contradiga",
+        "La saco: la busqué durante toda una semana y no apareció",
+        "La doy por buena: nadie avisó de que fuera un problema"
+      ],
+      "correcta": 0,
+      "explicacion": "Sigue en la tabla. No encontrar pruebas a favor no es encontrar una en contra. Los correos no son el lugar donde tendría que estar, así que su silencio no la contradice. Si la planilla está completa y no figura ahí, entonces cae. La segunda opción es la más tentadora, porque hubo una búsqueda: faltó que fuera en la fuente que lo anotaría."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una alerta dice: «la cuenta `cocina` de un comedor escolar cambió 60 menús a las 3 de la mañana». Escribí tres explicaciones distintas y, para cada una, algo que la contradiría si apareciera.",
+      "respuesta_modelo": "1) Un programa que carga los menús del mes. La contradice que el registro de ese programa, completo, no muestre ninguna corrida esa noche. 2) Otra persona usó la clave. La contradice que los cambios hayan salido de la computadora de la cocina y que haya alguien trabajando ahí a esa hora. 3) La hora está mal: el registro usa la de otra zona, y en el comedor era de tarde. La contradice que la línea aclare que la hora es la local.",
+      "explicacion": "Fijate en dos cosas. Que las tres sean distintas de verdad: «robaron la clave» y «adivinaron la clave» son la misma para esta tabla. Y que lo que escribiste contradiga, no que falte: «que nadie me lo confirme» no contradice nada. Si a una no le encontrás qué la contradiría, ningún registro te va a hacer cambiar de idea, y hay que escribirla de otra manera."
+    }
+  ]
+}
