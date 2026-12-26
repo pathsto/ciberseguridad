@@ -1,0 +1,46 @@
+{
+  "original": "894230e4a68e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a doctors’ practice, a rule alerts when an account makes more than ten requests for records in five minutes. It’s looking for someone going through other people’s records. Yesterday it alerted about a patient who opened their own twelve times, because the page was slow. Which change goes to the cause of the mistake and still sees someone going through records?",
+      "opciones": [
+        "Raise the number to twenty requests in five minutes",
+        "Count how many different records each account opened",
+        "Leave that patient’s account out of the rule"
+      ],
+      "explicacion": "Count different records: whoever reloads their own opens one, and whoever goes through them opens many. The rule counted requests, and what mattered was records. Raising it to twenty silences this case, lets through someone who opens fifteen of other people’s and not someone who reloads twenty-five times. Leaving the account out solves it for that person, not for the next one, and if someone uses that account nobody finds out."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A rule alerts if a hardware shop’s agent changes a price with no approved request. The approvals are kept on another machine. Today that machine had a signal every hour, and three of its lines, with an unreadable trace id, were rejected between 9 and 10. At 9:30 the agent changed a price and its approval can’t be found. What’s the right answer?",
+      "opciones": [
+        "`avisa`, because the signal shows that machine was logging",
+        "Nothing, because the approval must be one of the three rejected",
+        "`no se sabe`, and read the three rejected lines by hand"
+      ],
+      "explicacion": "`no se sabe`. One of the three may have been that approval, and since the trace id can’t be read the program can’t rule it out. By hand it may be possible: the price or the person may still be readable. The first option uses the signal for something it doesn’t say: that the hour is covered doesn’t mean each line arrived properly. The second completes the data with the most convenient explanation."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In two weeks of invented logs there are 20 problems. A rule sees 18 and also alerts 3 times by mistake. In the real system, one problem like that is expected every eight weeks. If the rule sees it and gets it wrong at the same rate, what share of the alerts will be right in those eight weeks?",
+      "opciones": [
+        "About 1 in 13",
+        "About 18 in 20",
+        "About 18 in 21"
+      ],
+      "explicacion": "About 1 in 13. Eight weeks hold two weeks four times: 12 wrong alerts and one right. 18 in 21 is what happened with the invented logs, where someone planted many problems so as to be able to measure. 18 in 20 answers something else: what share of the problems was seen. The rule may be useful all the same. You have to know that most of its alerts will be closed with nothing, and that the cap has to be enough for that."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A test checks that, on a league’s website, a team can’t approve its own registration. It expects a 403, which means “you don’t have permission”. On the version without the defence, the test fails: it gets a 409, “that registration was already approved”. Did the test see the problem?",
+      "opciones": [
+        "Yes: it failed without the defence, which is what you want",
+        "No: the request was stopped for another reason, and never got to show it",
+        "No: it should expect a 409, which is what that version answers"
+      ],
+      "explicacion": "It didn’t see it. It failed because the registration was already approved, and that says nothing about who approves it. You have to prepare a pending registration and repeat: without the defence, it should end up approved. The first option is the most tempting, because seeing the test fail is the aim, but it has to fail for the reason it’s looking for. Expecting a 409 would make the test pass without looking at permissions."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. A seed bank has an agent that reads messages and records deliveries. The person in charge approves each delivery of more than one kilo, and their approval is left in the database. There are three logs: agent, database and website. All three share the trace id and send one signal per hour. The worry is a large delivery going out that nobody approved. Write: 1) what that scenario would leave in each of the three logs; 2) the rule, in two or three sentences, and which piece of data it uses to join the sources; 3) its three cases: the one that alerts, a permitted one that looks like it and one where a piece of data is missing; 4) a similar problem your rule wouldn’t see; 5) what whoever gets the alert does first, which explanation without a problem they rule out and what needs permission.",
+      "respuesta_modelo": "1) In the agent, an `anotar_entrega` (record delivery) line with more than one kilo and the result `bien` (fine). In the database, the delivery with the same trace id, and no approval with that trace id. On the website, nothing, if the approval wasn’t made; if the person approves from there, a normal case would leave a request of theirs. 2) For each delivery of more than one kilo in the database, I look for an approval with the same trace id, earlier than the delivery. If it isn’t there and the database had a signal every hour between the request and the delivery, and no rejected line can be that approval, `avisa`. If not, `no se sabe`. 3) Alerts: a three-kilo delivery, database with a signal, no approval. Permitted: a three-kilo delivery requested on Monday and approved on Tuesday, before going out. Missing: the same delivery, with no approval in sight, and the database with no signal from 10 to 12, between the request and the delivery. 4) Three 900-gram deliveries to the same group in one afternoon: none goes over a kilo and none waits. 5) First they look for the trace id in the three logs and look at the delivery in the database. They rule out that the person approved by phone or on paper: they ask them. Looking needs no permission. Stopping the delivery or switching the agent off is decided by whoever coordinates, and the alert doesn’t say whose fault it is.",
+      "explicacion": "Compare three things. That your permitted case is a difficult one: an approval that arrives later demands more than a half-kilo delivery, which any rule lets through. That in your third case a piece of data is missing and your rule says so, instead of alerting or staying silent. The most common mistake is to put there a delivery with no approval and with every signal, which is the first case over again. And that point 4 has something specific. Another answer is fine if it joins the sources by trace id, looks at whether the database was logging and separates looking from stopping."
+    }
+  }
+}

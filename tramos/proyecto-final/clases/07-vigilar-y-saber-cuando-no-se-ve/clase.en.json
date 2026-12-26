@@ -1,0 +1,77 @@
+{
+  "original": "ad7c5366f2d0",
+  "titulo": "Watch, and know when you cannot see",
+  "saber_antes": [
+    "Have the copy of La Percha Andariega from phase 1. It works with defences or without them.",
+    "Write Python functions that go through a list, use dictionaries and raise an error, and save each change with Git.",
+    "Read a line of JSON and one of CSV, and say what a log proves and what it doesn’t.",
+    "Know that you only test what is yours or what you have written authorisation for."
+  ],
+  "entender": [
+    "Why nobody getting an alert doesn’t mean nothing happened.",
+    "What you gain by joining what the agent said with what changed in the database, and what still can’t be seen.",
+    "Why the cap is set before measuring, and an adjusted rule is measured with other data."
+  ],
+  "construir": {
+    "que": "Your project’s monitoring: a table with the events from five logs, three rules with their cases, the measurement, the coverage and one alert sheet per rule for whoever gets the alert.",
+    "comprobar": "Run your rules on the two weeks of invented logs and on your copy, and run the checker. The case that uncovers careless work is the gap: if you take five hours away from a source and your result still says everything is fine, or accuses the agent over the missing lines, the rule doesn’t tell “it didn’t happen” from “it isn’t known”."
+  },
+  "objetivos": [
+    "Write what each scenario would leave in the logs, and which permitted activity it’s confused with",
+    "Bring five logs into a single table and count what couldn’t be read",
+    "Write rules that answer “no se sabe” (not known) when the data is missing",
+    "Measure how many alerts were right and what got away, with a cap set beforehand",
+    "Say what whoever gets each alert does and what nobody watches"
+  ],
+  "bibliografia": {
+    "nist-incidentes": {
+      "para_que": "In English. In table 3, DE.CM and DE.AE: what is worth monitoring and how what shows up is analysed."
+    },
+    "ncsc-practicas": {
+      "para_que": "In English. “Testing use-cases”: why a rule is tested with the action and not only with the fields."
+    },
+    "owasp-evidencia": {
+      "para_que": "In English. Question 4: how you discover that something is missing from a log."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A month with no alerts (8 min)",
+      "texto": "Fictional case. A month ago an association set up a rule that alerts if someone takes its groups’ phone numbers. In the whole month it didn’t alert. The committee wants to write in its report: “Nobody took the phone numbers”. Write: 1) what you would tell the committee, in two sentences; 2) three different reasons why the rule may not have alerted; 3) what you would look at to separate those reasons. Answer without looking anything up. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "The trace and the three answers (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Alert, stay silent or say something is missing (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "One silence, two explanations (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What is missing and who saw it (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Measuring without fooling yourself (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What can be reported (6 min)"
+    },
+    "practica": {
+      "titulo": "Watch La Percha Andariega (505 min)"
+    },
+    "error": {
+      "titulo": "Someone else’s week of watching (20 min)",
+      "pista": "For each sentence, look for which logs and which version of the rule it was checked with. If it talks about something that didn’t show up, look at whether it could be seen."
+    },
+    "final": {
+      "titulo": "New cases (23 min)"
+    },
+    "entrega": {
+      "titulo": "Your phase 7 submission (25 min)"
+    }
+  }
+}

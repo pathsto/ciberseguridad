@@ -1,0 +1,32 @@
+{
+  "original": "ddc43c6ca94a",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A plant nursery’s rule gave five wrong alerts on invented logs. Someone looked at those five, added a condition and measured again with the same logs: now there are none. What is known?",
+      "opciones": [
+        "That the condition removes those five cases",
+        "That the rule will stop getting it wrong",
+        "That the condition is no good, because it was chosen by looking"
+      ],
+      "explicacion": "That it removes those five. It may be a real improvement or a condition made to fit those cases, and with the same data you can’t tell. You measure with other data nobody has looked at. The second option takes that result for granted. The third exaggerates the other way: looking at mistakes is a good way to get ideas. What you can’t do is use them as proof too."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A community radio station has a rule on the website’s log. It was right on invented logs and hasn’t been tested on the system yet. Yesterday that log had a signal in 20 of the 24 hours, and there were no alerts. Which sentence goes in yesterday’s report?",
+      "opciones": [
+        "“No alerts all day. The rule is tested: it was right on the logs it was measured with”",
+        "“No alerts in 20 hours. The other four aren’t known, and the rule still has to be tested on the system”",
+        "“There were no problems in 20 hours. In the other four the website was off, so there were none either”"
+      ],
+      "explicacion": "The second says what was seen, what couldn’t be looked at and how much is known about the rule. The first hides the gap and calls tested a rule that was only right on invented data. The third makes two jumps: it goes from “it didn’t alert” to “there were no problems” and picks a reason for the gap. That the signal is missing doesn’t say why it’s missing."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. One Saturday night, whoever handles a reading club’s alerts gets this one: “Bruno’s account failed six times and got in”. The alert sheet allows looking at logs and phoning; blocking accounts is the coordinator’s decision. What comes first?",
+      "opciones": [
+        "Block the account and tell the coordinator afterwards",
+        "Write to Bruno on the club’s website to ask whether it was him",
+        "Look at which address it came in from and whether that account had used it"
+      ],
+      "explicacion": "Look at the origin: it takes a minute, needs no permission and separates fairly well someone who forgot their password from another person. It doesn’t prove it: afterwards it’s worth phoning Bruno. Writing to him on the website has a problem: if someone else is using the account, they’re the one who answers. Blocking may be the right thing later, and the coordinator decides it."
+    }
+  }
+}

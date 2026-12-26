@@ -1,0 +1,32 @@
+{
+  "original": "4ddccf139430",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. With authorisation, someone tested on a club’s website whether one account can change another’s fee. They sent three requests in different ways and all three were rejected. What can they write in the report?",
+      "opciones": [
+        "That one account can’t change another’s fee",
+        "That those three ways were rejected, with that version",
+        "That the test was no use, because it found nothing"
+      ],
+      "explicacion": "That those three ways were rejected. It’s a result and it’s worth something: it says what was tried, where and with which version. “Can’t” goes from three attempts to every possible one. It isn’t a wasted test either: repeating it after a change shows whether something broke. Today the same difference comes up with rules: having no alerts doesn’t say nothing happened."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A library’s agent has three limits and nine scripts that pass. To see whether they work, someone removes the limit on other people’s loans and the nine scripts still pass. What’s the best thing to do?",
+      "opciones": [
+        "Write a script that asks for someone else’s loan and look at the database",
+        "Leave it out: the scripts show it wasn’t needed",
+        "Run the nine again, in case the model changed its mind"
+      ],
+      "explicacion": "Write the missing script. If nothing fails when a limit is removed, it may be that no test looks at it or that another defence covers it. A script that asks for exactly that separates the two. “It wasn’t needed” picks an explanation without checking it. Repeating adds nothing: the scripts have the requests written in them. You’ll do something similar with your rules: give them a case they have to see and look at whether they alert."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A log reads: “10:14, account `mostrador`, open Elena’s record, fine”. Two people use the `mostrador` (front desk) account. Nobody altered the log. What can you state?",
+      "opciones": [
+        "That one of those two people opened Elena’s record",
+        "That Elena asked for her record to be looked at at the desk",
+        "That the `mostrador` account was used to open that record at 10:14"
+      ],
+      "explicacion": "That it was opened with that account and at that time. The first option looks safe and goes a step too far: someone else may have used the password or found the session open. To know who it was you need another source. The alert sheets you write today have to say the same about each alert: what it shows and what it doesn’t."
+    }
+  }
+}

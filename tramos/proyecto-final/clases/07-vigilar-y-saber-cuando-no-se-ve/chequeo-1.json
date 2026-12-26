@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un taller, un agente cobra los arreglos y la caja anota cada cobro. Una regla compara los dos registros. A las 15 el agente anotó «cobré el arreglo 40» y en la caja no hay ningún cobro del 40. La caja suele tener varios renglones por hora, y hoy no tiene ninguno entre las 14 y las 17. ¿Qué tendría que contestar la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el agente dijo que cobró algo que no cobró",
+        "Que no se puede saber si ese cobro se hizo",
+        "Que no hay nada raro, porque la caja no muestra errores"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no se puede saber. El cobro puede no existir, o puede existir y faltar su renglón, como faltan todos los de esas horas. Lo que se ve es igual en los dos casos. La primera opción es el error más común: toma un renglón que falta como prueba de que algo no pasó. La tercera se queda callada justo cuando no pudo mirar. Lo que había que mirar es si la caja estaba anotando a esa hora."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un sindicato quiere una regla para este escenario: «alguien se lleva la lista completa de afiliados». El rastro es un renglón que dice `bajar lista`, con la cuenta y la hora. Falta elegir el caso permitido que se le parece. ¿Cuál exige más a la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "La tesorera baja la lista completa cada fin de mes",
+        "Un afiliado abre su propia ficha desde el teléfono",
+        "Una persona intenta bajar la lista y no tiene permiso"
+      ],
+      "correcta": 0,
+      "explicacion": "La tesorera: deja el mismo renglón que el problema. Si la regla solo mira `bajar lista`, va a avisar por ella, y ahí se decide si hay otro dato que la separe, como la cuenta o el día. La ficha propia deja un rastro distinto, así que cualquier regla la pasa y no enseña nada. El intento rechazado puede interesar, pero no es una actividad permitida."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En un camping, el agente anota lo que pide y una persona aprueba las cancelaciones, a veces al otro día. Recién ahí cambia la base. Una regla avisa por cada cambio del agente en la base que no tenga un pedido suyo anotado en el minuto anterior. ¿Qué va a pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se le van a escapar los cambios hechos sin ningún pedido",
+        "Va a andar bien si los relojes de los dos registros coinciden",
+        "Va a avisar por cancelaciones que una persona aprobó"
+      ],
+      "correcta": 2,
+      "explicacion": "Va a avisar por lo aprobado. El cambio llega horas después del pedido, y en el minuto anterior no hay nada. Se arregla buscando la traza del pedido y no la hora. Los relojes iguales no ayudan: la demora es real. Los cambios sin ningún pedido sí los ve, porque tampoco tienen nada en el minuto anterior. El problema es que van a venir mezclados con los otros."
+    }
+  ]
+}
