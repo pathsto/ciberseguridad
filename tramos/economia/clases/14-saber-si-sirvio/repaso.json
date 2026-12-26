@@ -1,0 +1,25 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un proveedor de copias de seguridad le escribe a un vivero: «Vas a notar una mejora enorme». Todavía no firmaron. Cambiá esa frase por un compromiso que se pueda incumplir, con lo que haría falta para enterarse.",
+      "respuesta_modelo": "«Cada mes elegimos un archivo y pedimos recuperarlo. Si tarda más de dos horas, ese mes no se paga». Tiene un número, una forma de verlo y una consecuencia.",
+      "explicacion": "«Una mejora enorme» no se puede incumplir: nadie dijo cuánto, ni cómo se ve. Fijate si el tuyo dice qué se mira, con qué número y qué pasa si no se cumple. Hoy vas a pedirle lo mismo a un gasto propio."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un teatro recibe 50 consultas por mes sobre su sistema nuevo. Por lo que pasó en cambios anteriores, bajan solas a 20 el mes que viene. Alguien publica una guía y el mes que viene hay 15 consultas. ¿Cuántas evitó la guía, según esos datos?",
+      "respuesta_modelo": "5. Sin la guía se esperaban 20 y hubo 15. Las otras 30 iban a desaparecer igual.",
+      "explicacion": "Si contestaste 35, comparaste con este mes y no con lo que iba a pasar. Seguir igual no es quedarse en 50. El 20 es una estimación, así que el 5 también lo es."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo prueba dos carteles. Con el nuevo, se anotan 6 personas más que con el viejo. Alguien mezcla al azar las etiquetas de los carteles 1000 veces, y en 300 aparece una diferencia de 6 o más. ¿Qué se puede decir del cartel nuevo?",
+      "respuesta_modelo": "Que con estos datos no se sabe si es mejor. Una diferencia así aparece 30 de cada 100 veces aunque el cartel no importe.",
+      "explicacion": "La diferencia de 6 es real: se anotaron 6 más. Lo que no se sabe es si viene del cartel. Tampoco quedó demostrado que los dos sean iguales: hacen falta más datos."
+    }
+  ]
+}

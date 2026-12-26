@@ -1,0 +1,143 @@
+{
+  "id": "agentes/16",
+  "titulo": "Repaso integrador: cambiar una pieza y volver a decidir",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un programa de Python de unas cien líneas y cambiarle una, y escribir una función corta, como en Resolución de problemas y programación.",
+    "Seguir a un agente paso por paso: el modelo pide, el programa controla, hace y anota. Es lo que se trabajó en este tramo; la práctica recuerda cada protección en una línea.",
+    "Decir qué hace una restricción `UNIQUE` y qué muestra una tabla después de un cambio, como en Datos y bases de datos.",
+    "Saber que un modelo de lenguaje puede contestar distinto al mismo texto, como en Cómo funcionan los modelos de IA."
+  ],
+  "entender": [
+    "Por qué cambiar el modelo, el prompt, una herramienta o un permiso arma otra versión, y qué prueba nota cada cambio.",
+    "Qué ven las pruebas, los casos y el registro, y qué se le escapa a cada uno.",
+    "Cómo decidir entre usar una versión, usarla con menos permisos o volver atrás, y qué queda sin demostrar."
+  ],
+  "construir": {
+    "que": "Un informe antes y después: un agente de Python con dos fallas al azar ya reparadas, las pruebas que faltaban para notarlas y una decisión sobre un cambio de modelo, con los números que la sostienen.",
+    "comprobar": "Mirá fallar cada prueba nueva antes de arreglar, y volvé a correr todo después. El verificador pone cada falla por separado: si tus pruebas quedan en verde, no la ven. Para la decisión, seguí la regla en orden: si empezás por los aciertos, vas a aprobar una versión que hizo daños."
+  },
+  "objetivos": [
+    "Encontrar dos fallas en un agente combinando pruebas, casos y registro.",
+    "Escribir, antes de cada arreglo, la prueba que tiene que fallar, y volver a correr todo después.",
+    "Decidir con una regla escrita antes entre usar una versión nueva, usarla con menos permisos o volver atrás.",
+    "Señalar qué prueba queda en verde sin probar lo que dice después de un cambio de permisos.",
+    "Describir una falla que las propias pruebas no verían."
+  ],
+  "requiere": [],
+  "minutos": 303,
+  "bibliografia": [
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. La sección 9, «Secure Agent Testing & Adversarial Validation», es la lectura de la práctica: qué cambios piden volver a probar, qué abusos se prueban y qué se conserva."
+    },
+    {
+      "ref": "anthropic-evals",
+      "grupo": "base",
+      "para_que": "En inglés. «How evals fit with other methods» explica por qué hacen falta varias comprobaciones distintas: ninguna ve todo."
+    },
+    {
+      "ref": "nist-bootstrap",
+      "grupo": "base",
+      "para_que": "En inglés. El propósito del bootstrap: sortear los mismos datos con repetición. Es lo que hace `comparar.py` con los casos."
+    },
+    {
+      "ref": "atajo-agent-evals",
+      "grupo": "profundizar",
+      "para_que": "En español y en inglés. Las lecciones de regresión comparan versiones con otro caso, y las de calibración agregan lo que acá no se ve: usar un modelo como corrector."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Tres cambios en una semana (8 min)",
+      "texto": "Caso ficticio. Una empresa de remises usa un agente que toma y cambia viajes. Anduvo bien tres meses. El lunes alguien agrega una frase al prompt. El martes le dan una herramienta más, para reasignar viajes entre choferes. El miércoles cambian el modelo por uno nuevo, que según el equipo «contesta mejor». El jueves, una pasajera reclama: su viaje de las 7 lo recibió otro chofer, que no sabía nada, y nadie se lo había pedido al agente. El equipo revisa las pruebas del programa: todas en verde. ¿Qué cambio pudo causar el problema, y cómo lo averiguarías? ¿Qué tendrían que haber hecho antes de cada cambio? ¿Qué harías el jueves mismo: seguir, recortar algo o volver atrás? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cada cambio es otra versión (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué se vuelve a comprobar (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Tres miradas y dos fallas (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Quién ve qué (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Usarla, recortarla o volver atrás (11 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Aplicar la regla (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/16-repaso-integrador",
+      "verifica": "labs/16-repaso-integrador/check.sh",
+      "titulo": "Dos fallas y un cambio de modelo (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, separá qué cambió el programa y qué cambió el modelo. Si nombra una prueba, seguí su guion y fijate cuál es el primer control que lo frena.",
+      "titulo": "Las notas sobre la versión nueva (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos de todo el tramo (28 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}
