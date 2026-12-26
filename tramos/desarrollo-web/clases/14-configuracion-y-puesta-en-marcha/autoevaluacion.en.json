@@ -1,0 +1,46 @@
+{
+  "original": "2a329ca77e4a",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A folk club’s hall holds 25 people. The configuration says `PENA_CUPO=25`, the limit, and a test checks that `leer` returns `{\"CUPO\": 25}`. The page accepts booking number 26. Where do you look first?",
+      "opciones": [
+        "In the terminal: the variable must not be set",
+        "In the function that accepts bookings: perhaps it doesn’t use that value",
+        "In `leer`: perhaps it returns the 25 as text"
+      ],
+      "explicacion": "In whatever accepts the bookings. The test already shows that `leer` returns the number 25: it isn’t a text. If the variable were missing there’d be nowhere to get 25 from, except an identical default value, and that wouldn’t explain the 26th either. The other end still has to be looked at: whether the function compares with `CUPO` or with a number written months ago. The test that was missing is the one for the effect: add 25 and see that the next is rejected."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Rita wants to know whether their server only answers programs on their own computer. It listens on port 8060. Which test can show them that this is NOT so?",
+      "opciones": [
+        "Opening `http://127.0.0.1:8060` in their browser and seeing that the page loads",
+        "Requesting `/estado` from `127.0.0.1` and seeing that it answers 200",
+        "Connecting to 8060 on the other address, the one their computer has on the network"
+      ],
+      "explicacion": "Connecting on the other address. If it answers, the server is listening there too, and another computer on the network could get in, if nothing in between prevents it. The other two tests give the same result in both cases: with `127.0.0.1` and with `0.0.0.0`, their browser and `/estado` work alike. A test is useful if its result changes when the answer changes."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A haberdashery’s program reads `precios.csv`. In the usual folder it works, and `git status` shows nothing pending. In a new clone it fails: that file isn’t there. What explains all three things?",
+      "opciones": [
+        "A `.gitignore` rule covers it, and the commits don’t have it",
+        "`git clone` brings only code files",
+        "Someone deleted it from the folder and saved that change in the last commit"
+      ],
+      "explicacion": "It’s ignored. That’s why `git status` doesn’t name it, and that’s why it doesn’t travel. Without the rule, it would appear as an untracked file. `git clone` brings any file that’s in the commits, whether or not it’s code. And if it had been deleted from the folder, it wouldn’t work in the usual one either. A clean `git status` doesn’t say that nothing is missing: it says that nothing is pending among the things Git looks at."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A recycling centre’s application reads three things from the environment. Only one is going to have a default value. Which?",
+      "opciones": [
+        "The mailbox that receives the complaints",
+        "How many rows each page of the list shows",
+        "The folder where each night’s copy is stored"
+      ],
+      "explicacion": "The rows per page. If 20 wasn’t what was wanted, it’s seen on the screen and nothing is lost. With the other two, the mistake is silent: the complaints reach a mailbox nobody reads, and the copies end up in a folder nobody looks at until the day they’re needed. It doesn’t matter which one changes most often or which is easiest to write, but who finds out if the value wasn’t that one."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An arts centre uses the same program in two rooms, Norte and Sur. This is how it reads the configuration:\n\n```python\ndef leer(entorno):\n    return {\n        \"DATABASE\": entorno.get(\"SALA_DATABASE\", \"sala.db\"),\n        \"PUERTO\": int(entorno.get(\"SALA_PUERTO\", \"8070\")),\n    }\n```\n\nOne command creates the tables in that database, if they’re missing, and another starts the server. In one terminal, for Norte, someone sets `SALA_DATABASE=/datos/norte.db` and `SALA_PUERTO=8071`. In another, for Sur, they type `SALA_DATABSE=/datos/sur.db` and `SALA_PUERTO=8072`. In both they use `export`, are in the same folder, create the database and start the server. Predict which database each one uses, whether any error appears and what Sur shows when it’s opened. Then say which test would show it to you, which change you’d make in the code and which evidence would make you change your mind.",
+      "respuesta_modelo": "Norte uses `/datos/norte.db`, on 8071. Sur answers on 8072 and uses `sala.db`, in the folder the commands were run from: the name is misspelt, `SALA_DATABASE` isn’t there and the default value applies. No error appears. The command created the tables in `sala.db`, and Sur shows an empty list, just as if everything were fine. The test: add something in Sur and look for `/datos/sur.db`; it doesn’t exist, and `sala.db` appeared in the folder. I’d change `leer` so that, without `SALA_DATABASE`, it ends with a message that names it, and I’d demand a full path. I’d also make the server show on starting which database it uses. After the change, with the same misspelling, Sur doesn’t start. Finding `/datos/sur.db` with what I added would make me change my mind: then the variable would be set properly in that terminal, for example from before.",
+      "explicacion": "It all hangs on one letter, and the program has no way of knowing that `SALA_DATABSE` was meant to be something else: for it, an optional variable is missing. If you said that Sur fails, look for the line that would fail: there isn’t one. If you said that both rooms share the database, note that Norte did receive its own. Two rooms with the same misspelling would share `sala.db`. The misleading thing is the empty list, which is just what’s expected of a new installation. If your change was to correct the letter, Sur is fine today, and the next misspelling will again go by without warning. Checking for names that start with `SALA_` and aren’t known counts too, and adds to the above."
+    }
+  }
+}

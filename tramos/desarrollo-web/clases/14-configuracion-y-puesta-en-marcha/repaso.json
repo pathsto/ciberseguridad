@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En el repositorio de una ferretería, `clientes.csv` entró en un commit del lunes. El martes alguien lo anota en `.gitignore` y guarda ese cambio en otro commit. El miércoles clonás el repositorio. ¿Qué hay en tu carpeta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Todo menos `clientes.csv`: ahora Git lo ignora",
+        "`clientes.csv` también, porque ya estaba registrado",
+        "`clientes.csv`, vacío: queda el nombre y no el contenido"
+      ],
+      "correcta": 1,
+      "explicacion": "`clientes.csv` también. Como en la clase 3, `.gitignore` evita que entre un archivo nuevo, y no saca uno que ya está registrado. La primera opción es lo que se quería hacer. Que un archivo se ignore depende de dos cosas: la regla, y que no haya entrado antes. Hoy vas a clonar una carpeta y a mirar qué llega y qué no."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una carpeta vacía corrés un programa de una sola línea útil: `sqlite3.connect(\"socios.db\").close()`. Termina sin mostrar nada. ¿Qué hay en la carpeta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el programa falló y no lo dijo",
+        "Nada: sin tablas no hay nada que escribir",
+        "Un archivo nuevo, `socios.db`, de 0 bytes"
+      ],
+      "correcta": 2,
+      "explicacion": "Un archivo vacío. Como en la clase 6, `connect` crea el que falta y no avisa. El error llega después, con la primera consulta. Hoy importa porque un nombre equivocado en la configuración no se nota al abrir la base: se nota más tarde, o no se nota."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. La página de una escuela de danza falla, y en lugar de un aviso corto muestra líneas del programa y un lugar para escribir Python. La aplicación usa Flask. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si la levantaron con el modo debug",
+        "Si la plantilla escapa lo que escribe la gente",
+        "Si la base tiene las tablas creadas"
+      ],
+      "correcta": 0,
+      "explicacion": "El modo debug. Como en la clase 5, abre un depurador en el navegador que permite ejecutar código en la computadora del servidor. La base puede ser la causa del error, pero no de que se muestre así. Y el texto sin escapar cambia lo que se ve en una página, no abre un depurador. Hoy vas a comprobar qué muestra tu aplicación cuando falla."
+    }
+  ]
+}

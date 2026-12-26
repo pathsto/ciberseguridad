@@ -112,6 +112,7 @@
     {
       "numero": 14,
       "titulo": "Configuración y puesta en marcha en tu máquina",
+      "carpeta": "14-configuracion-y-puesta-en-marcha",
       "practica": "Qué se aprende: poner en marcha la aplicación en una carpeta limpia, con el mismo código y otra configuración, y comprobar que quedó como se quería. Leer «Configuring from Environment Variables» en la documentación de Flask, en inglés; «Guardar la configuración en el entorno» en The Twelve-Factor App, y la página de Waitress en la guía de Flask, en inglés. Separar lo que cambia entre una instalación y otra: la ruta de la base, el puerto, la duración de la sesión y si la cookie lleva Secure. Si falta un dato obligatorio, la aplicación no arranca y dice cuál. Que la cookie lleve Secure se comprueba leyendo Set-Cookie con el cliente de prueba; para entrar con el navegador sin HTTPS queda apagado, porque no todos lo aceptan. Clonar el repositorio en otra carpeta y seguir solo su README: instalar, crear la base, correr las pruebas y servir con Waitress en 127.0.0.1. Lo que haya que adivinar se corrige en el README. Tener dos instancias con bases distintas y mostrar que no se mezclan. Comprobar que la página de error no muestra el código, que solo escucha en la propia máquina, que una ruta de estado avisa si la base no contesta y que git status queda limpio. Resultado: el README probado y la lista de comprobaciones. No se publica en internet. Se apoya en las clases 12 y 13."
     },
     {

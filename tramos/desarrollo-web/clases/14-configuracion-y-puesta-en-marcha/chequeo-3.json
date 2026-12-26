@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Tomás escribe el README de su aplicación, que empieza por crear y activar un entorno nuevo. La clona en otra carpeta y lo sigue en la terminal donde estuvo trabajando toda la tarde. Anda a la primera. ¿Qué puede faltar en el README sin que esa prueba lo muestre?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un archivo que nunca guardó en un commit",
+        "Las variables que ya había puesto en esa terminal",
+        "El comando que instala los paquetes en el entorno nuevo del clon"
+      ],
+      "correcta": 1,
+      "explicacion": "Las variables. La terminal es la misma y se las pasa al programa, estén o no en el README. Un archivo sin commit no llega al clon, así que se nota. Si no instalara nada, también se notaría: el entorno nuevo está vacío. Hay que preguntarse qué cosas de tu máquina siguen presentes durante la prueba. La carpeta era nueva; la terminal, no."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. La aplicación de un club de lectura usa SQLite. Su `/estado` corre `SELECT 1` y contesta 200. La página de la lista da un 500. ¿Qué explica las dos cosas?",
+      "tipo": "opcion",
+      "opciones": [
+        "El archivo de la base está vacío, sin tablas",
+        "El servidor está apagado",
+        "La lista no tiene ningún libro cargado"
+      ],
+      "correcta": 0,
+      "explicacion": "Faltan las tablas. `SELECT 1` no lee ninguna, y SQLite lo contesta con un archivo vacío. La lista sí lee una, y falla. Con el servidor apagado no llegaría ni el 200 ni el 500. Una tabla sin filas no es un error: la consulta devuelve cero. Una ruta de estado sirve cuando usa lo mismo que necesita el resto."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Dos instancias de una aplicación andan en `127.0.0.1`, en los puertos 8050 y 8051, con bases distintas. En el mismo navegador entrás en la primera y después en la segunda. Al volver a la primera, pide la contraseña otra vez. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las dos usan la misma base",
+        "La sesión de la primera venció al levantar la segunda",
+        "La cookie de la segunda reemplazó a la de la primera"
+      ],
+      "correcta": 2,
+      "explicacion": "Se pisó la cookie. El navegador las guarda por nombre de máquina y no mira el puerto: hay un solo lugar para las dos. La primera recibe un token que no está en su base, y por eso lo rechaza. Justamente eso muestra que las bases son distintas: con una sola, el token habría servido en las dos. Las sesiones de la primera siguen guardadas y sin vencer."
+    }
+  ]
+}

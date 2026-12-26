@@ -1,0 +1,32 @@
+{
+  "original": "7ef0945898e7",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A program records the bookings of a sports court and stores the data in a file. When installing it on another computer, someone forgets to tell it which one. What should the program do?",
+      "opciones": [
+        "Create a new file in its folder, so as to be able to start anyway",
+        "Not start, and say what’s missing",
+        "Start, and show an error to whoever wants to make a booking"
+      ],
+      "explicacion": "Not start. The error reaches whoever is installing it, who can correct it right then. With the third option it reaches whoever wanted a booking, who can’t do anything about it. The first looks the most convenient and is the most expensive: everything works, the bookings are stored in a place nobody chose, and a week may go by before someone looks for them in the other one. What you had to look at: who finds out, and when."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A choir’s application has a single test for its cookie: it asks for `Secure` in the configuration, signs in and checks that `Set-Cookie` carries it. Which mistake would that test let through?",
+      "opciones": [
+        "That the cookie always carries `Secure`, whatever the configuration says",
+        "That the cookie never carries `Secure`",
+        "None: it checks the header, which is the effect"
+      ],
+      "explicacion": "That it always carries it. The test asks for `Secure` and finds it, and can’t know whether it came from the configuration or from a fixed value. If it never carried it, the test would fail. Looking at the header is right, and better than looking at the dictionary, but the other half is missing: turning it off and seeing it disappear. To know whether something obeys a value you have to test both."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A library’s configuration says `BIBLIO_DATABASE=libros.db`. On Monday, the program is started from `/srv/biblio` and 40 books are added. On Tuesday it’s started from `/home/ana`, and the list appears empty. On starting, the program creates the tables if they’re missing. Where are the 40?",
+      "opciones": [
+        "Nowhere: they were deleted when the tables were created",
+        "In both files, because the configuration is the same",
+        "In `/srv/biblio/libros.db`, unchanged"
+      ],
+      "explicacion": "In Monday’s file. `libros.db` doesn’t say which folder: it’s looked for in the one the program was started from. On Tuesday another one was created in `/home/ana`, with empty tables. Nobody deleted anything, though it looks that way. The configuration is the same and names two different files: that’s why it’s worth demanding the full path."
+    }
+  }
+}

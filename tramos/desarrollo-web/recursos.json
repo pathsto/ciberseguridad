@@ -1365,6 +1365,83 @@
       "revisado": null
     },
     {
+      "id": "waitress-argumentos",
+      "titulo": "Waitress: Arguments to waitress.serve",
+      "autor": "Pylons Project",
+      "url": "https://docs.pylonsproject.org/projects/waitress/en/stable/arguments.html",
+      "licencia": "ZPL-2.1 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: «host», «port», «listen» y «expose_tracebacks». Dice que, sin host, escucha en todas las direcciones de la máquina. No hay edición en español.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-503-es",
+      "titulo": "503 Servicio No Disponible",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status/503",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 14. Leído: la página completa. Dice cuándo un servidor contesta que ahora no puede atender. Es más corta que la edición en inglés.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "mdn-503-en",
+      "titulo": "503 Service Unavailable",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la página completa. Dice cuándo un servidor contesta que ahora no puede atender.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "rfc6265",
+      "titulo": "RFC 6265: HTTP State Management Mechanism",
+      "autor": "IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc6265.html",
+      "licencia": "IETF Trust (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: §8.5. Dice que las cookies no se separan por puerto: explica qué pasa con dos instancias en el mismo navegador.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "git-clone",
+      "titulo": "git-clone, manual de Git",
+      "autor": "Proyecto Git",
+      "url": "https://git-scm.com/docs/git-clone",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: «Description» y la opción «--local». Dice qué copia un clon, también cuando el origen es otra carpeta de la misma máquina.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-os-es",
+      "titulo": "os — Interfaces misceláneas del sistema operativo",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/os.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 14. Leído: os.environ. Tiene partes sin traducir. Dice cuándo se leen las variables de entorno: al arrancar Python.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-os-en",
+      "titulo": "os — Miscellaneous operating system interfaces",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/os.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: os.environ. Dice cuándo se leen las variables de entorno: al arrancar Python.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "sqlite-alter",
       "titulo": "SQLite: ALTER TABLE",
       "autor": "Proyecto SQLite",

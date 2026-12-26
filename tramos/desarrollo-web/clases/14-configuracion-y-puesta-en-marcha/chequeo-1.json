@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un puesto de diarios lleva sus encargos en una aplicación. La van a instalar también en otro puesto, con el mismo programa. ¿Cuál de estos datos conviene que llegue desde afuera del código?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que un encargo no pueda tener una cantidad negativa",
+        "El puerto en el que atiende el servidor",
+        "Que la lista muestre primero los encargos más nuevos"
+      ],
+      "correcta": 1,
+      "explicacion": "El puerto. En la otra computadora puede estar ocupado, y cambiarlo no hace otra aplicación. Las otras dos son reglas: valen igual en los dos puestos. Si cada instalación pudiera aceptar o no cantidades negativas, ya no sabrías qué hace el programa. El error más común es llevar todo afuera «por si acaso»: cada variable es algo más que se puede escribir mal."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Pilar corre `export IMPRENTA_PUERTO=8090` en una terminal. Después abre otra y ahí arranca el programa, que necesita esa variable. ¿Qué recibe el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "8090, porque es la misma computadora",
+        "8090, si lo arranca desde la misma carpeta",
+        "Nada: en esa terminal la variable no está"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. La variable vale en la terminal donde se puso y en lo que se arranque desde ella. La computadora y la carpeta no cambian eso. Qué había que mirar: quién arrancó el programa, porque de ahí recibe las variables. Es la causa más frecuente de «recién andaba»."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un programa de una veterinaria dice `if entorno.get(\"VETE_AVISOS\"): mandar_avisos()`. Para que no mande nada, alguien pone `VETE_AVISOS=false` y lo arranca. ¿Qué hace el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Manda los avisos",
+        "No los manda",
+        "Se frena, porque `false` no es un valor de Python"
+      ],
+      "correcta": 0,
+      "explicacion": "Los manda. `entorno.get` devuelve el texto `\"false\"`, y un texto que no está vacío vale como verdadero. No hay ningún error: el programa hace justo lo contrario de lo que se le pidió. Hay que comparar con los textos que se aceptan, `true` y `false`, y frenar con cualquier otro."
+    }
+  ]
+}
