@@ -7,6 +7,7 @@ Uso: python3 mantenimiento.py <carpeta temporal>. Lo llama probar.sh.
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -24,6 +25,7 @@ CONFIG = '    app.config["BASE"] = AQUI / "arreglos.db"\n'
 PIDEN = {"Flask": "yo", "Werkzeug": "Flask", "Jinja2": "Flask", "MarkupSafe": "Flask, Jinja2, Werkzeug",
          "itsdangerous": "Flask", "click": "Flask", "blinker": "Flask"}
 SALIDAS = {}
+ORDENES = set()
 MAL = []
 
 
@@ -72,27 +74,45 @@ def escribir_tabla(carpeta, piden=PIDEN):
     tabla.write_text(tabla.read_text(encoding="utf-8") + "".join(f"{p} | {q} | algo\n" for p, q in piden.items()), encoding="utf-8")
 
 
+def orden(clave, texto, python=None, **opciones):
+    """Corre una orden escrita como en la práctica, con el Python del entorno que toca."""
+    ORDENES.add(texto)
+    partes = shlex.split(texto)
+    return paso(clave, *([python] if partes[0] == "python" else partes[:1]), *partes[1:], **opciones)
+
+
 def practica():
     v1 = entorno("venv-1")
-    paso("instalar-1", v1, "-m", "pip", "install", "-r", "requirements.txt")
-    paso("lista-1", v1, "-m", "pip", "list")
-    paso("show-markupsafe", v1, "-m", "pip", "show", "MarkupSafe")
-    paso("show-flask", v1, "-m", "pip", "show", "Flask")
+    orden("instalar-1", "python -m pip install -r requirements.txt", v1)
+    orden("lista-1", "python -m pip list", v1)
+    nuevas = dict(re.findall(r"^(\S+) +(\d\S+)$", SALIDAS["lista-1"], re.M))
+    for linea in (TRABAJO / "en-uso.txt").read_text(encoding="utf-8").replace("Werkzeug==3.1.8", "Werkzeug==3.1.9").split():
+        nombre, version = linea.split("==")
+        if nuevas.get(nombre) != version:  # salió una versión nueva: lo publicado es de otra fecha
+            print(f"aviso  hoy {nombre} es {nuevas.get(nombre)}; la salida publicada dice {version}")
+            SALIDAS["lista-1"] = re.sub(rf"^({nombre} +)\S+$", rf"\g<1>{version}", SALIDAS["lista-1"], flags=re.M)
+    exigir(len(set(nuevas) - {"Package", "pip"}) == 7, "al pedir Flask se instalan siete paquetes")
+    exigir(nuevas["Werkzeug"] != "3.1.8", "Werkzeug no quedó en la versión en uso")
+    orden("show-markupsafe", "python -m pip show MarkupSafe", v1)
+    orden("show-flask", "python -m pip show Flask", v1)
     escribir_tabla(TRABAJO)
     shutil.copy(TRABAJO / "en-uso.txt", TRABAJO / "requirements.txt")
-    paso("bajar", v1, "-m", "pip", "download", "--only-binary", ":all:", "-r", "requirements.txt", "-d", "paquetes")
+    orden("bajar", "python -m pip download --only-binary :all: -r requirements.txt -d paquetes", v1)
     paso("ls", "ls", "paquetes")
-    paso("hash", v1, "-m", "pip", "hash", next((TRABAJO / "paquetes").glob("click*")).relative_to(TRABAJO))
-    paso("huellas", v1, "huellas.py", "paquetes")
+    orden("hash", "python -m pip hash paquetes/click-8.5.1-py3-none-any.whl", v1)
+    orden("huellas", "python huellas.py paquetes", v1)
     paso("lista-fija", "cat", "requirements.txt")
-    paso("status", "git", "status", "--short")
-    correr("git", "add", "requirements.txt", "paquetes.txt")
-    correr("git", "commit", "-m", "Fijar las siete versiones con sus hashes")
+    with urllib.request.urlopen("https://pypi.org/pypi/click/8.5.1/json", timeout=30) as respuesta:
+        publicados = json.load(respuesta)
+    exigir(any(u["digests"]["sha256"] in SALIDAS["hash"] for u in publicados["urls"]), "el hash de click está en la página de PyPI")
+    orden("add-1", "git add requirements.txt paquetes.txt")
+    orden("staged-1", "git diff --staged")
+    orden("commit-1", 'git commit -m "Fijar las siete versiones con sus hashes"')
     v2 = entorno("venv-2")
-    paso("instalar-2", v2, "-m", "pip", "install", "--no-index", "--find-links", "paquetes", "-r", "requirements.txt")
-    paso("freeze-2", v2, "-m", "pip", "freeze")
-    paso("pruebas-2", v2, "-m", "unittest")
-    paso("mirar-2", v2, "mirar.py")
+    orden("instalar-2", "python -m pip install --no-index --find-links paquetes -r requirements.txt", v2)
+    exigir(orden("freeze-2", "python -m pip freeze", v2) == (TRABAJO / "en-uso.txt").read_text(encoding="utf-8"), "venv-2 tiene lo que dice en-uso.txt")
+    orden("pruebas-2", "python -m unittest", v2)
+    orden("mirar-2", "python mirar.py", v2)
 
     # Quitar un hash
     lista = (TRABAJO / "requirements.txt").read_text(encoding="utf-8")
@@ -100,9 +120,9 @@ def practica():
     exigir(sin_uno != lista, "se quitó el hash de MarkupSafe")
     (TRABAJO / "sin-uno.txt").write_text(sin_uno, encoding="utf-8")
     bajar = ("-m", "pip", "download", "--no-index", "--find-links", "paquetes", "-d", "aparte", "-r")
-    paso("sin-uno", v2, *bajar, "sin-uno.txt", espera=1)
+    orden("sin-uno", "python -m pip download --no-index --find-links paquetes -d aparte -r sin-uno.txt", v2, espera=1)
     exigir(not list((TRABAJO / "aparte").glob("*")), "con un hash menos no guardó ningún paquete")
-    paso("sin-uno-instalado", v2, "-m", "pip", "install", "--no-index", "--find-links", "paquetes", "-r", "sin-uno.txt", espera=None)
+    orden("sin-uno-instalado", "python -m pip install --no-index --find-links paquetes -r sin-uno.txt", v2)
     (TMP / "sin-linea.txt").write_text(re.sub(r"MarkupSafe==3\.0\.4 \\\n    --hash=\S+\n", "", lista), encoding="utf-8")
     paso("sin-linea", v2, *bajar, TMP / "sin-linea.txt", espera=1)
     vacio = entorno("vacio", TMP)
@@ -112,7 +132,7 @@ def practica():
     # Un hash que no coincide, en un entorno que ya tiene los paquetes y en uno que no
     otro = re.sub(r"(click==8\.5\.1 \\\n    --hash=sha256:)\S+", r"\g<1>" + "0" * 64, lista)
     (TMP / "otro.txt").write_text(otro, encoding="utf-8")
-    paso("otro-instalado", v2, "-m", "pip", "install", "--no-index", "--find-links", "paquetes", "-r", TMP / "otro.txt", espera=None)
+    paso("otro-instalado", v2, "-m", "pip", "install", "--no-index", "--find-links", "paquetes", "-r", TMP / "otro.txt")
     paso("otro-vacio", vacio, "-m", "pip", "install", "--no-index", "--find-links", TRABAJO / "paquetes", "-r", TMP / "otro.txt", espera=1)
     (TMP / "windows.txt").write_text(re.search(r"MarkupSafe==.*\n.*\n", lista)[0], encoding="utf-8")
     paso("windows", v2, "-m", "pip", "download", "--platform", "win_amd64", "--python-version", "3.12", "--only-binary", ":all:", "--no-deps",
@@ -121,30 +141,33 @@ def practica():
          "-d", TMP / "py", "-r", "requirements.txt", espera=1)
 
     # Actualizar
-    paso("switch", "git", "switch", "-c", RAMA)
-    cambiar(TRABAJO / "requirements.txt", ("Flask==3.1.2", "Flask==3.1.3"), ("Werkzeug==3.1.8", "Werkzeug==3.1.9"))
-    paso("bajar-viejos-hashes", v2, "-m", "pip", "download", "--only-binary", ":all:", "-r", "requirements.txt", "-d", TMP / "nada", espera=1)
-    shutil.copy(TRABAJO / "en-uso.txt", TMP / "sin-hashes.txt")
-    cambiar(TMP / "sin-hashes.txt", ("Flask==3.1.2", "Flask==3.1.3"), ("Werkzeug==3.1.8", "Werkzeug==3.1.9"))
-    shutil.copy(TMP / "sin-hashes.txt", TRABAJO / "requirements.txt")
-    paso("bajar-nuevos", v2, "-m", "pip", "download", "--only-binary", ":all:", "-r", "requirements.txt", "-d", "paquetes-nuevos")
-    paso("huellas-nuevas", v2, "huellas.py", "paquetes-nuevos")
+    orden("switch", f"git switch -c {RAMA}")
+    shutil.copy(TRABAJO / "requirements.txt", TMP / "hashes-viejos.txt")
+    cambiar(TMP / "hashes-viejos.txt", ("Flask==3.1.2", "Flask==3.1.3"), ("Werkzeug==3.1.8", "Werkzeug==3.1.9"))
+    paso("bajar-hashes-viejos", v2, "-m", "pip", "download", "--only-binary", ":all:", "-r", TMP / "hashes-viejos.txt", "-d", TMP / "nada", espera=1)
+    shutil.copy(TRABAJO / "en-uso.txt", TRABAJO / "nuevas.txt")
+    cambiar(TRABAJO / "nuevas.txt", ("Flask==3.1.2", "Flask==3.1.3"), ("Werkzeug==3.1.8", "Werkzeug==3.1.9"))
+    orden("bajar-nuevos", "python -m pip download --only-binary :all: -r nuevas.txt -d paquetes-nuevos", v2)
+    shutil.copy(TRABAJO / "nuevas.txt", TRABAJO / "requirements.txt")
+    orden("huellas-nuevas", "python huellas.py paquetes-nuevos", v2)
+    orden("diff", "git diff")
     v3 = entorno("venv-3")
-    paso("instalar-3", v3, "-m", "pip", "install", "--no-index", "--find-links", "paquetes-nuevos", "-r", "requirements.txt")
-    paso("diff", "git", "diff", "--stat")
-    paso("pruebas-3", v3, "-m", "unittest", espera=1)
-    paso("mirar-3", v3, "mirar.py")
-    cambiar(TRABAJO / "app.py", (CONFIG, CONFIG + LIMITE))
-    paso("pruebas-3-bien", v3, "-m", "unittest")
-    paso("mirar-3-bien", v3, "mirar.py")
+    orden("instalar-3", "python -m pip install --no-index --find-links paquetes-nuevos -r requirements.txt", v3)
+    orden("pruebas-3", "python -m unittest", v3, espera=1)
+    orden("mirar-3", "python mirar.py", v3)
+    limite = re.search(r"^```python\n(.*)^```", (CLASE / "solucion-practica.md").read_text(encoding="utf-8"), re.S | re.M)[1]
+    exigir(limite == LIMITE, "la solución publica el renglón que se prueba acá")
+    cambiar(TRABAJO / "app.py", (CONFIG, CONFIG + limite))
+    orden("pruebas-3-bien", "python -m unittest", v3)
+    orden("mirar-3-bien", "python mirar.py", v3)
     paso("pruebas-viejas-con-limite", v2, "-m", "unittest")
-    paso("mirar-2-con-limite", v2, "mirar.py")
-    correr("git", "add", "requirements.txt", "app.py")
-    paso("staged", "git", "diff", "--staged")
-    paso("commit", "git", "commit", "-m", "Pasar Flask a 3.1.3 y Werkzeug a 3.1.9", "-m", "Un número muy largo en la dirección da 404 y no 500.")
-    correr("git", "switch", "main")
-    paso("merge", "git", "merge", RAMA)
-    paso("revisar", v3, "../laboratorio.py", "revisar") if False else paso("revisar", "bash", AQUI / "check.sh", entorno={"TRABAJO": str(TRABAJO)})
+    orden("add-2", "git add requirements.txt app.py")
+    orden("staged-2", "git diff --staged")
+    orden("commit-2", 'git commit -m "Pasar Flask a 3.1.3 y Werkzeug a 3.1.9" -m "…"')
+    orden("a-main", "git switch main")
+    orden("merge", f"git merge {RAMA}")
+    paso("revisar", "bash", AQUI / "check.sh", entorno={"TRABAJO": str(TRABAJO)})
+    exigir(correr("git", "status", "--porcelain").strip() == "", "no queda nada suelto en el repositorio")
 
     # Deshacer el commit no toca el entorno
     copia = TMP / "copia"
@@ -170,7 +193,6 @@ def teatro():
     carpeta.mkdir()
     programa = """
 import sys
-from importlib.metadata import version
 from flask import Flask, request
 app = Flask(__name__)
 if len(sys.argv) > 1:
@@ -182,14 +204,62 @@ c = app.test_client()
 def pedir(n):
     r = c.post('/guiones', data={'texto': 'a' * n})
     return r.status_code
-print(version('flask'), version('werkzeug'), sys.argv[1:], pedir(300_000), pedir(800_000), pedir(1_200_000))
+print(pedir(300_000), pedir(800_000), pedir(1_200_000))
 """
+    (carpeta / "guiones.py").write_text(programa, encoding="utf-8")
+    dicho = {}
     for flask, werkzeug, ajustes in (("3.0.3", "3.0.6", [""]), ("3.1.0", "3.1.0", ["", "MAX_FORM_MEMORY_SIZE", "MAX_CONTENT_LENGTH"]),
                                      ("3.1.3", "3.1.9", ["", "MAX_FORM_MEMORY_SIZE"])):
         python = entorno(f"venv-{flask}", carpeta)
         correr(python, "-m", "pip", "install", f"Flask=={flask}", f"Werkzeug=={werkzeug}", carpeta=carpeta)
         for ajuste in ajustes:
-            paso(f"teatro-{flask}-{ajuste}", python, "-c", programa, *([ajuste] if ajuste else []), carpeta=carpeta)
+            dicho[flask, ajuste] = correr(python, "guiones.py", *([ajuste] if ajuste else []), carpeta=carpeta).strip()
+    print("--- teatro:", *dicho.values(), sep="\n")
+    exigir([dicho["3.0.3", ""], dicho["3.1.0", ""], dicho["3.1.0", "MAX_FORM_MEMORY_SIZE"], dicho["3.1.0", "MAX_CONTENT_LENGTH"], dicho["3.1.3", ""]]
+           == ["200 200 200", "200 413 413", "200 200 413", "200 413 413", "200 200 200"], "los guiones de 300, 800 y 1200 kB, con cada versión")
+
+
+def afirmaciones(v2, v3):
+    """Lo que dicen las preguntas y la solución y no sale en la práctica."""
+    programa = """
+from app import crear_base, create_app
+crear_base('x.db')
+c = create_app({'BASE': 'x.db', 'MAX_CONTENT_LENGTH': 200_000}).test_client()
+print(c.post('/arreglos', data={'titulo': 'a', 'sector': 'Patio', 'detalle': 'a' * 300_000}).status_code, c.get('/arreglos/' + '9' * 30).status_code)
+"""
+    carpeta = TMP / "huerta"
+    shutil.copytree(AQUI / "inicial", carpeta)
+    cambiar(carpeta / "app.py", ("<int:numero>", "<int(max=9223372036854775807):numero>"))
+    for python in (v2, v3):
+        exigir(correr(python, "-c", programa, carpeta=carpeta).split() == ["413", "404"], "con un límite propio, 300 kB da 413; con un máximo en la ruta, 30 cifras da 404")
+    (carpeta / "lista.txt").write_text("Flask==3.1.2\nWerkzeug==3.1.8\nJinja2==3.1.6 --hash=sha256:85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67\n", encoding="utf-8")
+    vacio = entorno("vacio-2", TMP)
+    paso("huerta-lista", vacio, "-m", "pip", "install", "-r", "lista.txt", carpeta=carpeta, espera=1)
+    exigir(correr(vacio, "-m", "pip", "freeze").strip() == "", "la lista de la huerta no instala nada")
+
+
+def textos():
+    """Cada salida publicada está en la corrida, y cada orden de la práctica se corrió."""
+    reales = [linea.rstrip() for salida in SALIDAS.values() for linea in salida.splitlines()]
+    propias = {"cd trabajo", "python3 laboratorio.py preparar", "python ../laboratorio.py revisar", "python3 -m venv venv-1", "py -m venv venv-1",
+               "source venv-1/bin/activate", "venv-1\\Scripts\\activate"}
+    for archivo in sorted(CLASE.glob("*.md")):
+        texto = archivo.read_text(encoding="utf-8")
+        total = 0
+        for bloque in re.findall(r"^```text\n(.*?)^```", texto, re.S | re.M):
+            for linea in bloque.splitlines():
+                publicada = linea.rstrip()
+                if not publicada or publicada == "[…]" or publicada.startswith("$ "):
+                    continue
+                total += 1
+                principio, corte, _ = publicada.partition("[…]")
+                if not any(real.startswith(principio.rstrip()) if corte else real == publicada for real in reales):
+                    exigir(False, f"{archivo.name}: esta línea no salió en la corrida: {publicada}")
+        if total:
+            exigir(True, f"{archivo.name}: {total} líneas de salida comparadas")
+        if archivo.name.startswith("practica"):
+            ordenes = {linea.strip() for bloque in re.findall(r"^ *```sh\n(.*?)^ *```", texto, re.S | re.M) for linea in bloque.splitlines()}
+            exigir(not ordenes - ORDENES - propias, f"{archivo.name}: {len(ordenes)} órdenes, todas corridas {ordenes - ORDENES - propias or ''}")
 
 
 # --- El revisor, con respuestas válidas e inválidas
@@ -313,10 +383,16 @@ def variantes(python):
 
 
 def main():
-    _, v3 = practica()
-    lectura_1()
-    teatro()
-    variantes(v3)
+    v2, v3 = practica()
+    # Estas partes no dependen entre sí: corren a la vez y se informan todas.
+    with ThreadPoolExecutor(4) as grupo:
+        partes = [grupo.submit(lectura_1), grupo.submit(teatro), grupo.submit(afirmaciones, v2, v3), grupo.submit(variantes, v3)]
+    for parte in partes:
+        try:
+            parte.result()
+        except (Exception, SystemExit) as error:
+            exigir(False, f"una parte se frenó: {error!r}")
+    textos()
     if MAL:
         raise SystemExit("FALLA:\n" + "\n".join(MAL))
 

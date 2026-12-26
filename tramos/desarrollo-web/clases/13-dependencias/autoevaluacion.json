@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un club guarda en un pendrive los paquetes de su aplicación, con la lista y los hashes. Los bajó con Python 3.12. En otra computadora con el mismo Linux hay Python 3.13. Sin internet, pip dice que no encuentra ninguna versión de MarkupSafe que sirva; los demás los encuentra. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El archivo de MarkupSafe se dañó al copiarlo",
+        "En la carpeta está solo el archivo para Python 3.12",
+        "Falta el hash de MarkupSafe para Python 3.13"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta el archivo. MarkupSafe tiene uno para cada versión de Python, y en la carpeta hay uno solo. Los demás están escritos solo en Python y sirven en las dos. Un archivo dañado daría otro mensaje: el hash no coincide. La tercera opción es la que más engaña: también va a hacer falta ese hash, pero agregarlo no pone el archivo en la carpeta. Se arregla bajándolo con conexión, y sumando los dos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un museo, un solo commit pasa una biblioteca a otra versión y cambia el texto de bienvenida. A los tres días hay que volver a la versión anterior, pero el texto nuevo tiene que quedar. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Deshacer solo la parte de la biblioteca, en un commit nuevo, y volver a instalar",
+        "Correr `git revert` sobre ese commit y volver a instalar",
+        "Instalar la versión anterior en el entorno, sin tocar el repositorio"
+      ],
+      "correcta": 0,
+      "explicacion": "Volver atrás solo esa parte, y reinstalar. Como en la clase 3, `git revert` deshace el commit entero: se llevaría también el texto. Con dos motivos en un commit hay que separar a mano lo que se podría haber separado al guardar. La tercera arregla una computadora por un rato: la lista sigue pidiendo la versión nueva, y la próxima instalación la trae de vuelta."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un consultorio exporta sus turnos a una planilla. Va a actualizar la biblioteca que escribe las fechas. Las notas dicen: «el formato por defecto pasa de `2027-03-04` a `04/03/2027`». Las pruebas comprueban que la planilla se genera y no está vacía. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Actualizar en una rama y ver si alguna prueba falla",
+        "Descartar la actualización, porque cambia un formato",
+        "Escribir una prueba que mire una fecha de la planilla, y verla pasar con la versión de hoy"
+      ],
+      "correcta": 2,
+      "explicacion": "La prueba. La línea te alcanza y ninguna prueba la mira: si actualizás primero, van a pasar todas y no vas a saber nada nuevo. Con la fecha escrita en una prueba, la actualización la hace fallar, y ahí se decide, por ejemplo pidiendo el formato de forma explícita. Descartarla sin más deja el problema para la próxima versión. El orden importa: verla pasar hoy muestra que la prueba describe lo que hay."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una lista tiene todos sus paquetes con `==` y hash, y se instaló en un entorno vacío sin errores. ¿Cuál de estas frases se puede sostener solo con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Los paquetes no tienen fallas conocidas»",
+        "«Los archivos instalados son los que figuran en la lista»",
+        "«La lista sirve para cualquier computadora»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Con el entorno vacío, pip tuvo que recibir cada archivo y compararlo. Para la primera hay que mirar otra cosa, los avisos de seguridad de cada versión: un paquete con una falla conocida pasa igual, si es el archivo anotado. La tercera depende de qué hashes hay: si un paquete tiene un archivo por sistema y la lista tiene uno solo, en otro sistema frena."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una huerta tiene una aplicación en Flask. El límite de lo que se puede enviar está escrito en el código desde el principio: `app.config[\"MAX_CONTENT_LENGTH\"] = 200_000`. No hay rutas con números. La lista dice:\n\n```text\nFlask==3.1.2\nWerkzeug==3.1.8\nJinja2==3.1.6 --hash=sha256:85ece445…\n```\n\nIrma quiere pasar Werkzeug a 3.1.9. Leyó en las notas que «los formularios `application/x-www-form-urlencoded` ya no se limitan con `max_form_memory_size`, solo con `max_content_length`». Escribe: «1. Instalo la lista nueva en mi entorno de siempre. 2. Si no hay errores, los hashes están bien. 3. Tengo que agregar un límite, como hizo una amiga en su aplicación».\n\nPredecí qué va a pasar si instala la lista de hoy en un entorno vacío y por qué. Decí qué corregirías de sus tres pasos. Explicá si esa línea de las notas cambia lo que contesta la aplicación ante un formulario de 300 kB, y con qué prueba lo mostrarías. Escribí qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "En un entorno vacío la lista no se instala. Tiene un solo hash, el de Jinja2, y eso activa la comprobación para todos: a Flask y a Werkzeug les falta el suyo, y además hay paquetes que la lista no nombra, como click o MarkupSafe. pip termina con error y no instala nada. Corregiría así: 1, completar la lista con los siete paquetes, cada uno con `==` y su hash, comparado con el que publica el índice, e instalarla en un entorno nuevo y vacío, en una rama. 2, en el entorno de siempre, que no haya errores no dice nada de los hashes de lo que ya estaba, porque pip no lo vuelve a mirar. 3, no hace falta agregar un límite: ya hay uno, y es el que la versión nueva sigue respetando. Un formulario de 300 kB daba 413 con 3.1.8 y va a dar 413 con 3.1.9, porque supera los 200 000 bytes de `MAX_CONTENT_LENGTH`. La prueba: enviar 300 kB y esperar 413, con cada versión. Me haría cambiar de idea que diera otro código con la 3.1.9: miraría si esa configuración se aplica de verdad en la aplicación que corre.",
+      "explicacion": "Son las mismas notas que en la práctica y la respuesta es otra. Acá el límite lo pide la aplicación, así que perder el que venía de Werkzeug no se nota. Si copiaste el arreglo de la práctica, revisá qué pregunta te salteaste: qué pedido lo muestra. Si dijiste que la lista instala tres paquetes, o solo Jinja2, volvé a «todo o nada». Si diste por buena la instalación en el entorno de siempre, pensá qué archivo comparó pip. Y si agregaste solo los hashes de Flask y Werkzeug, todavía faltan las transitivas: en ese modo pip las exige también, aunque la lista no las nombre."
+    }
+  ]
+}

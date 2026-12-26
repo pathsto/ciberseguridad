@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una aplicación necesita Flask, y Flask necesita otros seis paquetes. El archivo de instalación tiene una sola línea, `Flask==3.1.2`. Ana instaló con él en marzo y Bruno instala hoy. ¿Qué se puede decir de esos otros seis?",
+      "tipo": "opcion",
+      "opciones": [
+        "Son los mismos en las dos: la versión de Flask determina la de los demás",
+        "Pueden ser otros en cada una, porque nadie dijo qué versión de cada uno",
+        "No llegan: hay que agregarlos al archivo para que se instalen"
+      ],
+      "correcta": 1,
+      "explicacion": "Pueden ser otros. Flask no pide una versión exacta de cada paquete: pide «desde tal versión», y pip elige la más nueva que sirva ese día. Entre marzo y hoy puede haber salido alguna. La primera opción es el error más común, porque la línea parece fijarlo todo. Fija Flask. La tercera falla por otro lado: sí llegan, y por eso la diferencia pasa sin aviso."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una aplicación nadie escribió `import markupsafe`. `pip show MarkupSafe` dice `Required-by: Flask, Jinja2, Werkzeug`. Alguien propone desinstalarlo, porque no se usa. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se quede: lo usan los paquetes que la aplicación sí usa",
+        "Que se puede sacar: si hiciera falta, estaría en un `import`",
+        "Que se puede sacar de a uno, si antes se saca Jinja2"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se quede. Es una dependencia transitiva: la aplicación no lo nombra, y tres de sus paquetes sí. Sin él, la aplicación no arranca. Buscar en el propio código sirve para las dependencias directas; para las demás hay que mirar `Required-by`. La tercera opción olvida que también lo piden Flask y Werkzeug."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Un paquete declara que necesita `click>=8.1.3`. En el índice, la versión más nueva de click es la 8.5.1. Lo instalás en un entorno vacío, sin decir nada sobre click. ¿Qué versión llega?",
+      "tipo": "opcion",
+      "opciones": [
+        "La 8.1.3, que es la que el paquete nombra",
+        "Ninguna: pip pregunta cuál querés",
+        "La 8.5.1, si funciona con tu Python"
+      ],
+      "correcta": 2,
+      "explicacion": "La 8.5.1. `>=` pone un piso, y pip elige la más nueva que cumpla y sirva para tu Python. La 8.1.3 llegaría si dijera `==`. pip no pregunta: elige y sigue, y lo cuenta en una línea que casi nadie lee. Qué había que mirar: el signo entre el nombre y el número."
+    }
+  ]
+}

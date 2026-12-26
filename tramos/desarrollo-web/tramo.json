@@ -107,6 +107,7 @@
     {
       "numero": 13,
       "titulo": "Dependencias: saber qué se instala y cambiarlo sin sorpresas",
+      "carpeta": "13-dependencias",
       "practica": "Qué se aprende: instalar siempre lo mismo, saber qué trajo cada paquete y decidir una actualización con pruebas. Leer «Repeatable Installs» y «Hash-checking Mode» en la documentación de pip, en inglés. Contar cuántos paquetes aparecen al pedir solo Flask y decir por qué está cada uno. La práctica empieza con versiones anteriores, a propósito. Fijarlas con ==, sumar sus hashes, guardar los paquetes en una carpeta y repetir la instalación, sin conexión, en un entorno vacío. Quitar el hash de un solo paquete, predecir qué hace pip y comprobarlo. Escribir qué asegura el hash, que el archivo es el mismo, y qué no: que el paquete sea bueno. Después, pasar Flask y Werkzeug a una versión más nueva: leer sus notas de cambios, señalar qué puede tocar a la aplicación, actualizar en una rama, correr las pruebas y guardar el cambio en un solo commit. Instalar un paquete alterado y decidir qué aviso de seguridad se atiende primero es de Seguridad web 14. Resultado: el archivo de dependencias, la tabla de paquetes y el motivo de la actualización, con sus pruebas. Se apoya en las clases 3 y 8. Si no podés descargar los paquetes, la instalación se sigue con salidas guardadas."
     },
     {

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una aplicación tiene una sola ruta, `/libros/<codigo>`, sin conversor, y busca el código como texto. Las notas de Werkzeug dicen: «el conversor `int` devuelve 404 en vez de 500 con números larguísimos». ¿Cómo la anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alcanza: las direcciones también pueden tener números",
+        "Alcanza: Werkzeug atiende todos los pedidos de Flask",
+        "No alcanza: ninguna ruta usa ese conversor"
+      ],
+      "correcta": 2,
+      "explicacion": "No alcanza. La línea habla del conversor `int`, y esa ruta no lo usa: un código hecho de números llega como texto. La segunda opción es cierta y no contesta: que Werkzeug atienda los pedidos no quiere decir que cada línea de sus notas te toque. La prueba es buscar `<int:` en el código. Si mañana suman una ruta con ese conversor, la respuesta cambia."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Vera actualiza una biblioteca en un entorno nuevo. Las 40 pruebas pasan. Escribe: «La actualización no cambió nada». ¿Qué parte sostienen las pruebas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sigue igual lo que esas 40 pruebas miran",
+        "Que no cambió nada que le importe a quien usa la aplicación",
+        "Que la biblioteca no cambió: si no, alguna fallaría"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo lo que miran. Si ninguna mira cómo se escribe una fecha, la fecha puede haber cambiado y las 40 pasan igual. La segunda es lo que Vera quiere saber, y para acercarse hay que leer las notas y preguntar, por cada cambio que le toca, qué prueba lo vería. La tercera es falsa: la biblioteca cambió, para eso salió otra versión."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Leo está en una rama. Cambia la versión de un paquete en la lista y la instala en su entorno de siempre. Las pruebas fallan. Vuelve a `main` con `git switch main`, sin tocar nada más, y siguen fallando. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "La rama no quedó bien separada de `main`",
+        "El entorno todavía tiene la versión nueva",
+        "Falta deshacer el commit con `git revert`"
+      ],
+      "correcta": 1,
+      "explicacion": "Por el entorno. Git devolvió la lista de `main`, pero lo instalado no está en Git: sigue la versión nueva. Tiene que instalar otra vez desde la lista, o mejor, haber usado un entorno aparte para la prueba. La tercera opción deshace archivos, y los archivos ya están bien. Qué había que mirar: `pip freeze` al lado de la lista."
+    }
+  ]
+}
