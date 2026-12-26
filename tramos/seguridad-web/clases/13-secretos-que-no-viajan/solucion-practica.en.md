@@ -1,5 +1,5 @@
 ---
-original: d32954d4fbdb
+original: 5ffc421c4726
 ---
 # Solution: four leaked keys
 
@@ -74,7 +74,7 @@ repuestos    vale      permite consultar precios y encargar
 | `turnos` | `taller/static/turnos.js` | The same people, and anyone who can open that file on the site | See the free times |
 | `repuestos` | `registro/taller.log` | Whoever can read the log or the places it is copied to | Check prices and order parts |
 
-1. For `turnos`. The file is sent to the browser, and `/static/` also answers people who have not signed in.
+1. For `turnos` and `repuestos`. The `turnos` file is sent to the browser, and `/static/` also answers people who have not signed in. The `repuestos` key never got into Git: whoever can read the log could have seen it, with or without access to the repository.
 2. `respaldo`. It is the only one that is not in today’s files and the one that allows most: it opens every customer’s data. The one most people could have seen, `turnos`, is the one that allows least. Where it was and what it allows are two different questions, and you need both.
 3. `registro.info("pedido al servicio: repuestos tipo=%s clave=%s", tipo, clave)`. It had read it from `claves.env`: it was stored properly and leaked by another route.
 

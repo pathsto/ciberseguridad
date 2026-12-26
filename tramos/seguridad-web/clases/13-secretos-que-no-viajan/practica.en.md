@@ -1,5 +1,5 @@
 ---
-original: 81eed98d1fc4
+original: a5c12d856cef
 ---
 # Four leaked keys
 
@@ -83,7 +83,7 @@ If the `git log` result fills the whole screen, move forward with the space bar 
 | Key | Where it was | Who could have seen it | What whoever has it can do |
 | --- | --- | --- | --- |
 
-1. The repository is private and four people can read it. For which key does that fact not matter?
+1. The repository is private and four people can read it. For which two keys is that fact not enough to know who could have seen them? Why, in each case?
 2. Which one worries you most, and why? Look at what it allows, not only at where it was.
 3. Look at `taller/servicios.py`. Which line wrote the key to the log? Where had it read it from?
 
@@ -162,6 +162,7 @@ If the `git log` result fills the whole screen, move forward with the space bar 
 - `with self.assertLogs("taller", level="INFO") as hoja:` collects what is logged inside the block, and `hoja.output` is the list of lines.
 - `with self.assertRaises(RuntimeError):` passes if that error is raised inside. `self.taller.arrancar({...})` builds the application with the keys you give it, and `self.taller.claves` is the complete dictionary.
 - `current_app.extensions["claves"]` has the keys that were read at the start.
+- `@rutas.get("/turnos")`, above a function, makes Flask run it when someone requests that address; what the function returns is the response. `repuesto`, in the same file, is a model: `pedir_rol("cliente")` stops the request if whoever is asking has not signed in with that role.
 - `fetch` sends the session cookie when the address is on the same site and port: that is what it does by default, according to [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch).
 
 **Optional:** `python3 servir.py` opens the workshop at `http://127.0.0.1:8018`, on your machine only, and shows the passwords once. Sign in as `ana` and open «Cargar una reparación».
@@ -179,7 +180,7 @@ If the `git log` result fills the whole screen, move forward with the space bar 
    ```
 
 3. **Prediction:** will `git log --all --oneline -G"tlr_[A-Za-z0-9]{32}"` still find anything? Run it. `-G` accepts a regular expression.
-4. Go back to `taller13` and run `python3 reescribir.py`. It builds `limpio/`, with the history rebuilt without any key. Compare using `-C`, which tells Git which folder to work in:
+4. Go back to `taller13` and run `python3 reescribir.py`. It builds `limpio/`, with the history rebuilt without any key. It is a program made for this practice: on a real repository you use `git filter-repo`, the tool GitHub’s guide explains. Compare using `-C`, which tells Git which folder to work in:
 
    ```sh
    git -C limpio log --all --oneline -G"tlr_[A-Za-z0-9]{32}"

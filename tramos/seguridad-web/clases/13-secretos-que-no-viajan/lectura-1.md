@@ -55,9 +55,9 @@ Caso ficticio. Una ludoteca presta juegos de mesa. Su repositorio es privado y l
 sitio/mapa.js:4:const CLAVE = "mpa_…";
 ```
 
-La segunda da dos commits. Uno agregó `sitio/mapa.js`. El otro cambió `prestamos.py`, donde hoy no hay ninguna clave. La tercera no agrega nada.
+La segunda da tres commits. Uno agregó `sitio/mapa.js`. Los otros dos cambiaron `prestamos.py`, donde hoy no hay ninguna clave. La tercera no agrega nada.
 
-1. **¿Cuántas claves hay?** No se sabe todavía. Con `git show` y el número del segundo commit se ve qué cambió: había otra clave, distinta, y alguien la sacó.
+1. **¿Cuántas claves hay?** No se sabe todavía. Con `git show` y el número de los dos commits de `prestamos.py` se ve qué pasó: uno agregó otra clave, distinta, y el otro la sacó.
 2. **¿Quién pudo ver la de `mapa.js`?** Cualquiera que haya abierto la página del mapa. Que el repositorio sea privado no la protege.
 3. **¿Quién pudo ver la de `prestamos.py`?** Las tres personas, y quien haya podido leer alguna de sus copias.
 4. **¿Y si la tercera búsqueda no da nada?** En esta máquina no hay más. El servidor donde corre el sitio tiene su propio registro, y ahí nadie buscó.

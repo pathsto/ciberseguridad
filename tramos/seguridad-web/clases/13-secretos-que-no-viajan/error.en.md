@@ -1,5 +1,5 @@
 ---
-original: 6d94882930f8
+original: 8f65a4caad90
 ---
 # The closing report
 
@@ -11,7 +11,7 @@ Decide whether each one is correct. For each one you mark as wrong, write **the 
 >
 > 1. When `avisos` was revoked, the workshop stopped sending messages until it had the new key. That was to be expected: the program was still using the previous one.
 > 2. Revoking `respaldo` was too much caution. The file had been deleted earlier, so that key could no longer be read.
-> 3. In `limpio/` there is no key left in any commit. Tomás’s copy still has three.
+> 3. In `limpio/` none of the leaked keys is left in any commit. Tomás’s copy still has three.
 > 4. The `repuestos` key was never in a commit. It still had to be changed, because the log showed it in full.
 > 5. `tlr_CAMBIAR_ESTA_CLAVE` is in the repository, in plain sight. It does not need revoking: the service never issued it.
 > 6. After the fix, the detector finds no service keys in `repo/`. So today’s files have no secrets.

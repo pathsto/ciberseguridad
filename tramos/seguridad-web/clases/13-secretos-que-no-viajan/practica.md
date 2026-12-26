@@ -80,7 +80,7 @@ Si el resultado de `git log` ocupa toda la pantalla, se avanza con la barra espa
 | Clave | Dónde estaba | Quién pudo verla | Qué puede hacer quien la tenga |
 | --- | --- | --- | --- |
 
-1. El repositorio es privado y lo leen cuatro personas. ¿Para qué clave no importa ese dato?
+1. El repositorio es privado y lo leen cuatro personas. ¿Para qué dos claves ese dato no alcanza para saber quién pudo verlas? ¿Por qué, en cada caso?
 2. ¿Cuál te preocupa más, y por qué? Mirá qué permite, no solo dónde estaba.
 3. Mirá `taller/servicios.py`. ¿Qué línea escribió la clave en el registro? ¿De dónde la había leído?
 
@@ -159,7 +159,8 @@ Si el resultado de `git log` ocupa toda la pantalla, se avanza con la barra espa
 - `with self.assertLogs("taller", level="INFO") as hoja:` junta lo que se anota adentro del bloque, y `hoja.output` es la lista de renglones.
 - `with self.assertRaises(RuntimeError):` pasa si adentro se lanza ese error. `self.taller.arrancar({...})` arma la aplicación con las claves que le des, y `self.taller.claves` es el diccionario completo.
 - `current_app.extensions["claves"]` tiene las claves que se leyeron al arrancar.
-- `fetch` manda la cookie de la sesión cuando la dirección es del mismo sitio y puerto: es lo que hace por defecto, según [MDN](https://developer.mozilla.org/es/docs/Web/API/Fetch_API/Using_Fetch).
+- `@rutas.get("/turnos")`, arriba de una función, hace que Flask la corra cuando alguien pide esa dirección; lo que la función devuelve es la respuesta. `repuesto`, en el mismo archivo, sirve de modelo: `pedir_rol("cliente")` corta el pedido si quien pide no entró con ese rol.
+- `fetch` manda la cookie de la sesión cuando la dirección es del mismo sitio y puerto: es lo que hace por defecto, según [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch), en inglés. La página en castellano empieza diciendo lo contrario: describe cómo era antes, y enseguida aclara que el valor por defecto cambió a `same-origin`.
 
 **Optativo:** `python3 servir.py` abre el taller en `http://127.0.0.1:8018`, solo en tu máquina, y muestra las contraseñas una vez. Entrá como `ana` y abrí «Cargar una reparación».
 
@@ -176,7 +177,7 @@ Si el resultado de `git log` ocupa toda la pantalla, se avanza con la barra espa
    ```
 
 3. **Predicción:** ¿`git log --all --oneline -G"tlr_[A-Za-z0-9]{32}"` va a encontrar algo todavía? Corrélo. `-G` acepta una expresión regular.
-4. Volvé a `taller13` y corré `python3 reescribir.py`. Arma `limpio/`, con la historia rehecha sin ninguna clave. Compará con `-C`, que le dice a Git en qué carpeta trabajar:
+4. Volvé a `taller13` y corré `python3 reescribir.py`. Arma `limpio/`, con la historia rehecha sin ninguna clave. Es un programa hecho para esta práctica: en un repositorio de verdad se usa `git filter-repo`, la herramienta que explica la guía de GitHub. Compará con `-C`, que le dice a Git en qué carpeta trabajar:
 
    ```sh
    git -C limpio log --all --oneline -G"tlr_[A-Za-z0-9]{32}"

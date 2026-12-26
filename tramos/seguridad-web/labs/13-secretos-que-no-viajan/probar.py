@@ -277,6 +277,9 @@ ACEPTA = {
                                 "        if len(app.extensions[\"claves\"].get(n, \"\")) != 36:\n            raise RuntimeError(n)")),
                                 P: INICIAL[P]},
     "pruebas con assertNotRegex": variante(T, ("self.assertEqual(len(CLAVE.findall(anotado)), 0)", "self.assertNotRegex(anotado, CLAVE)")),
+    "la prueba del registro busca solo la clave del taller": variante(T, (
+        "self.assertEqual(len(CLAVE.findall(anotado)), 0)",
+        'self.assertNotIn(self.taller.claves["REPUESTOS"], anotado)')),
     "pruebas que buscan las claves del taller y la forma": variante(T, (
         "self.assertEqual(len(CLAVE.findall(anotado)), 0)",
         "self.assertFalse(any(c in anotado for c in self.taller.claves.values()) or CLAVE.search(anotado))")),

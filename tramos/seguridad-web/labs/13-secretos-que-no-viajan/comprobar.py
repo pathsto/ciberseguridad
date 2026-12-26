@@ -166,6 +166,8 @@ def romper(hueco):
                 return None
             raise
         clave = "tlr_" + "Z9y8" * 8
+        # La clave de ese taller: una prueba del registro puede buscar esa y no la forma.
+        propia = re.search(r"^\s*REPUESTOS\s*=\s*(\S+)", texto, re.M)
 
         @app.after_request
         def falla(respuesta):
@@ -177,7 +179,7 @@ def romper(hueco):
             if hueco == "cabecera":
                 respuesta.headers["X-Servicio"] = clave
             if hueco == "registro" and request.path.startswith("/repuestos/"):
-                logging.getLogger("taller").warning("clave=%s", clave)
+                logging.getLogger("taller").warning("clave=%s", propia[1] if propia else clave)
             return respuesta
         return app
     taller.create_app = create_app

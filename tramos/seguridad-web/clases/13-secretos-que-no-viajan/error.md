@@ -8,7 +8,7 @@ Decidí si cada una es correcta. Para cada una que marques como equivocada, escr
 >
 > 1. Al revocar `avisos`, el taller dejó de mandar mensajes hasta que tuvo la clave nueva. Era de esperar: el programa seguía usando la anterior.
 > 2. Revocar `respaldo` fue un exceso de cuidado. El archivo se había borrado antes, así que esa clave ya no se podía leer.
-> 3. En `limpio/` no queda ninguna clave en ningún commit. En la copia de Tomás siguen estando tres.
+> 3. En `limpio/` no queda en ningún commit ninguna de las claves que se escaparon. En la copia de Tomás siguen estando tres.
 > 4. La clave de `repuestos` nunca estuvo en un commit. Igual había que cambiarla, porque el registro la mostraba entera.
 > 5. `tlr_CAMBIAR_ESTA_CLAVE` está en el repositorio, a la vista. No hay que revocarla: el servicio nunca la emitió.
 > 6. Después del arreglo, el detector no encuentra claves del servicio en `repo/`. Entonces los archivos de hoy no tienen secretos.

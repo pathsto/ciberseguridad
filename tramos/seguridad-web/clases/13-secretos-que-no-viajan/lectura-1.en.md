@@ -1,5 +1,5 @@
 ---
-original: 385cbaf0f5bf
+original: 037b1590de5b
 ---
 # Where the key ended up and who could have seen it
 
@@ -58,9 +58,9 @@ A fictional case. A toy library lends board games. Its repository is private and
 sitio/mapa.js:4:const CLAVE = "mpa_…";
 ```
 
-The second gives two commits. One added `sitio/mapa.js`. The other changed `prestamos.py`, where there is no key today. The third adds nothing.
+The second gives three commits. One added `sitio/mapa.js`. The other two changed `prestamos.py`, where there is no key today. The third adds nothing.
 
-1. **How many keys are there?** Not known yet. `git show` with the second commit’s number shows what changed: there was another key, a different one, and someone took it out.
+1. **How many keys are there?** Not known yet. `git show` with the numbers of the two `prestamos.py` commits shows what happened: one added another key, a different one, and the other took it out.
 2. **Who could have seen the one in `mapa.js`?** Anyone who has opened the map page. The repository being private does not protect it.
 3. **Who could have seen the one in `prestamos.py`?** The three people, and anyone who may have been able to read one of their copies.
 4. **And if the third search gives nothing?** There are no more on this machine. The server where the site runs has its own log, and nobody has searched there.

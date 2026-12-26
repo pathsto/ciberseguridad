@@ -1,5 +1,5 @@
 ---
-original: 0ad9b968a537
+original: c3c601ee41ad
 ---
 # First, make it stop working
 
@@ -14,7 +14,7 @@ OWASP puts the response in this order:
 3. **Delete**: take it out of the code, the log and wherever else it ended up.
 4. **Look at what happened**: who had access, when it was used and when it had last been changed.
 
-Between step 1 and step 2, the workshop cannot send messages. That is a cost, and it is almost always worth paying: while the key works, anyone who has it can use it.
+Between step 1 and step 2, the workshop cannot send messages. That is a cost, and it is almost always worth paying: while the key works, anyone who has it can use it. When the change is routine and no outsider could have seen the key, the order can be different: the new one is issued and delivered, and only then is the previous one revoked, without interrupting anything.
 
 If in step 4 the service shows no odd requests, that does not prove nobody copied it. It proves there is no odd use **in what was recorded**.
 

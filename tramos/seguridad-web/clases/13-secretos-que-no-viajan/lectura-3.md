@@ -11,7 +11,7 @@ OWASP ordena la respuesta así:
 3. **Borrar**: sacarla del código, del registro y de donde haya quedado.
 4. **Mirar qué pasó**: quién tenía acceso, cuándo se usó y cuándo se había cambiado por última vez.
 
-Entre el paso 1 y el 2, el taller se queda sin mandar avisos. Es un costo, y casi siempre conviene pagarlo: mientras la clave sirve, la puede usar cualquiera que la tenga.
+Entre el paso 1 y el 2, el taller se queda sin mandar avisos. Es un costo, y casi siempre conviene pagarlo: mientras la clave sirve, la puede usar cualquiera que la tenga. Cuando el cambio es de rutina y nadie de afuera pudo verla, el orden puede ser otro: se emite la nueva, se entrega y recién después se revoca la anterior, sin cortar nada.
 
 Si en el paso 4 el servicio no muestra pedidos raros, eso no demuestra que nadie la copió. Demuestra que no hay un uso raro **en lo que quedó anotado**.
 

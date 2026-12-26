@@ -71,7 +71,7 @@ repuestos    vale      permite consultar precios y encargar
 | `turnos` | `taller/static/turnos.js` | Los mismos, y cualquiera que pueda abrir ese archivo en el sitio | Ver los horarios libres |
 | `repuestos` | `registro/taller.log` | Quien pueda leer el registro o los lugares adonde se copie | Consultar precios y encargar |
 
-1. Para `turnos`. El archivo se le manda al navegador, y `/static/` contesta también a quien no entró con una cuenta.
+1. Para `turnos` y `repuestos`. El archivo de `turnos` se le manda al navegador, y `/static/` contesta también a quien no entró con una cuenta. La clave de `repuestos` nunca entró en Git: la pudo ver quien lea el registro, tenga o no acceso al repositorio.
 2. `respaldo`. Es la única que no está en los archivos de hoy y la que más permite: abre los datos de todos los clientes. La que más gente pudo ver, `turnos`, es la que menos permite. Dónde estaba y qué permite son dos preguntas distintas, y hacen falta las dos.
 3. `registro.info("pedido al servicio: repuestos tipo=%s clave=%s", tipo, clave)`. La había leído de `claves.env`: estaba bien guardada y se escapó por otro lado.
 
