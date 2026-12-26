@@ -71,7 +71,7 @@ def revisar_aplicacion():
         anotar(ana.cookies, "se puede ingresar")
         anotar(cambia(taller, ana, propia, ana.ocultos("/correo")),
                "el formulario del correo sigue funcionando")
-        formulario = re.search(r'<form[^>]*action=["']?/avisos["' >].*?</form>', ana.pedir("GET", "/cuenta").get_data(as_text=True), re.S)
+        formulario = re.search(r'''<form[^>]*action=["']?/avisos["' >].*?</form>''', ana.pedir("GET", "/cuenta").get_data(as_text=True), re.S)
         anotar(formulario and re.search(r"""value=["']?no\b|>\s*no\s*<""", formulario[0]),
                "«Mi cuenta» tiene un formulario para dejar de recibir avisos")
         for valor in ("no", "si"):
