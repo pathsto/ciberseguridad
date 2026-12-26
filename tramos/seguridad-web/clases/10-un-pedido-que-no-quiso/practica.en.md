@@ -78,7 +78,7 @@ The case, the accounts and the email addresses are fictional. Both programs list
    | without the attribute, just set | `localhost:8019` | 1. form | | | | | |
    | without the attribute, over two minutes old | `localhost:8019` | 1. form | | | | | |
 
-6. Press the first button and look at two things: the new line in the `servir.py` terminal, and the email in “Mi cuenta”, after reloading it. Open the other page again and try the link. Between one try and the next, set the notices back to “si” (yes).
+6. Press the first button and look at two things: the new line in the `servir.py` terminal, and the email in “Mi cuenta”, after reloading it. Open the other page again and try the link. Between one try and the next, set the notices back to “si” (yes). 303 means “go to this other page”; it doesn’t say whether anything changed.
 7. Now without the attribute. Stop `servir.py` and open it like this:
 
    ```sh

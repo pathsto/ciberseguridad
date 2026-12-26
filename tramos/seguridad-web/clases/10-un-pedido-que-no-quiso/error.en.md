@@ -13,7 +13,7 @@ Decide whether each one is correct. For each one you mark as wrong, write **the 
 > 2. With `SameSite=Lax`, the form from `127.0.0.1:8019` arrives without the cookie, because the port is another one.
 > 3. The sign-in form carries no token. The origin check looks after it, and that’s why that check also runs when there’s no session yet.
 > 4. To test the origin check we send the other page’s request with the correct token. No other page would have it, and for this test that’s fine.
-> 5. We sent a form from another page, with no token, and it gave 403. That proved that the origin check works.
+> 5. We sent the form from `127.0.0.1:8019`, with no token, and it gave 403. That proved that the origin check works.
 > 6. The `fetch` button, on the page opened as `127.0.0.1:8019`, says “No pude leer la respuesta” (I couldn’t read the response). With the defences empty it said the same, and the email changed.
 > 7. Bruno’s token is correct for Bruno. In a request with Ana’s cookie it’s rejected, even though it’s in the session table.
 > 8. If someone manages to have a script of theirs run in “Mi cuenta”, the token stops it: the script doesn’t know it, because it’s different in every session.

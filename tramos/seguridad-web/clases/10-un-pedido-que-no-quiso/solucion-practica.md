@@ -43,7 +43,7 @@ Las dos direcciones tienen el mismo esquema, `http`, y el mismo nombre, `127.0.0
 
 El renglón del `fetch` contradice a quien dice que el navegador bloquea el pedido. El pedido llegó, con la cookie, y el correo cambió. Lo que el navegador impidió fue que el script **leyera** la respuesta. CORS decide eso y nada más: por eso ponerlo o sacarlo no arregla esta falla.
 
-Quizás probaste el tercer botón desde `localhost`. Ahí la cookie no viajó en ninguno de los dos, con el atributo ni sin él: `fetch` no cambia la página de la pestaña.
+Quizás probaste el tercer botón desde `localhost`. Ahí la cookie no viajó en ninguno de los dos, con el atributo ni sin él. Con `Lax` se explica porque `fetch` no cambia la página de la pestaña. En Firefox, sin el atributo, esa regla no corre: lo que encaja es otra protección, que separa por sitio las cookies que usa una página ajena. No cuentes con ella: el formulario sí la llevó.
 
 **Demuestra** que `SameSite` deja afuera a una página ajena y no a la otra. **No demuestra** que en un sitio real alguien pueda publicar en otro subdominio: eso depende de cada organización.
 

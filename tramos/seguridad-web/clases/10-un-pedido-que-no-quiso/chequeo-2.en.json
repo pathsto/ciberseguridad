@@ -11,13 +11,13 @@
       "explicacion": "It sends it. `SameSite` looks at the site, and both addresses share scheme and registrable domain. The second option is the mistake that comes up most: they are two origins, yes, but this attribute doesn’t compare origins. The method counts in `Lax`, and only for requests from another site. To tell these two pages apart you have to look at something else, such as `Sec-Fetch-Site`."
     },
     "c2-2": {
-      "enunciado": "Fictional case. A server accepts a `POST` if `Sec-Fetch-Site` is anything other than `cross-site`. Which request from elsewhere does it let through?",
+      "enunciado": "Fictional case. A server accepts a `POST` if `Sec-Fetch-Site` is anything other than `cross-site`. Which `POST` from elsewhere does it let through, in a current browser?",
       "opciones": [
-        "One from a page on another registrable domain, in a current browser",
+        "One from a page on another registrable domain",
         "One from a page on another subdomain of the same site",
-        "One made with a `GET` that arrives from a link on another site"
+        "One from a page on another site, if the cookie carries `SameSite=None`"
       ],
-      "explicacion": "The one from another subdomain: it says `same-site`, which isn’t `cross-site`. The first option is exactly what that rule stops. The third is about a `GET`, and the question is about the rule for `POST`. It’s better to write what is accepted than what is rejected: with “only `same-origin`”, every value you didn’t think of is left out."
+      "explicacion": "The one from another subdomain: it says `same-site`, which isn’t `cross-site`. The first option is exactly what that rule stops. In the third, the cookie travels, but the header still says `cross-site`: the rule looks at where the request came from, not at the cookie. It’s better to write what is accepted than what is rejected: with “only `same-origin`”, every value you didn’t think of is left out."
     },
     "c2-3": {
       "enunciado": "Fictional case. A cookie goes out without `SameSite`. Whoever programmed it sent a form from another site with one browser, saw that the cookie didn’t travel and noted: “the attribute isn’t needed”. What is missing from that conclusion?",

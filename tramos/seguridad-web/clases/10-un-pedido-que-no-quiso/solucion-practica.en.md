@@ -46,7 +46,7 @@ Both addresses have the same scheme, `http`, and the same name, `127.0.0.1`: the
 
 The `fetch` line contradicts whoever says the browser blocks the request. The request arrived, with the cookie, and the email changed. What the browser prevented was the script **reading** the response. CORS decides that and nothing else: that’s why adding or removing it doesn’t fix this flaw.
 
-Perhaps you tried the third button from `localhost`. There the cookie didn’t travel in either browser, with the attribute or without it: `fetch` doesn’t change the tab’s page.
+Perhaps you tried the third button from `localhost`. There the cookie didn’t travel in either browser, with the attribute or without it. With `Lax`, that’s because `fetch` doesn’t change the tab’s page. In Firefox, without the attribute, that rule doesn’t apply: what fits is another protection, which keeps the cookies used by another site’s page separate for each site. Don’t count on it: the form did carry the cookie.
 
 **It proves** that `SameSite` keeps out one of the other pages and not the other. **It doesn’t prove** that on a real site someone can publish on another subdomain: that depends on each organization.
 

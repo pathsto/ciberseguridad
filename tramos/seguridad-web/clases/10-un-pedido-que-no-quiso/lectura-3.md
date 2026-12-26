@@ -26,7 +26,7 @@ La comparación buena es una sola: el token que llegó contra el de la sesión q
 
 El taller va a usar las dos: de dónde salió el pedido y si trae el token. Si una se rompe, queda la otra. Eso ayuda a la aplicación y **confunde a las pruebas**.
 
-Supongamos que alguien prueba así: manda el formulario desde otra página, sin token, y recibe un 403. ¿Qué defensa contestó? No se sabe. La del origen podría estar rota, y el token la estaría tapando.
+Supongamos que alguien prueba así: manda el formulario desde otra página, con la cookie y sin token, y recibe un 403. ¿Qué defensa contestó? No se sabe. La del origen podría estar rota, y el token la estaría tapando.
 
 Para probar una, la otra tiene que **dejar pasar**:
 
@@ -45,7 +45,7 @@ Leer es la palabra que importa. Para cambiar el correo de Ana no hace falta leer
 
 Hay pedidos que sí preguntan antes, por ejemplo los que llevan JSON o una cabecera propia. MDN los describe como otra defensa, para aplicaciones que mandan todo con scripts. El taller usa formularios comunes, así que no le sirve.
 
-Lo que CORS protege es otra cosa, y también hace falta acá: gracias a que la respuesta no se puede leer, la página ajena no puede pedir «Mi cuenta» y copiar el token.
+Que el navegador no deje leer la respuesta también hace falta acá: gracias a eso, la página ajena no puede pedir «Mi cuenta» y copiar el token. CORS puede aflojar ese límite, no crearlo.
 
 ## Por qué una falla de XSS lo saltea todo
 
@@ -54,6 +54,8 @@ Lo que CORS protege es otra cosa, y también hace falta acá: gracias a que la r
 ## Decidí vos
 
 El taller quiere un botón nuevo, «Marcar como retirada», para el personal. Alguien propone un `GET`, «porque la ruta ya comprueba el rol, y además la cookie es `Lax`». Antes del chequeo, pensá qué frena cada una de esas dos cosas, y qué dos pedidos mandarías para probar el botón.
+
+**Para comparar:** el rol frena a quien no es del personal, y `Lax`, los formularios con `POST` de otro sitio. Ninguna de las dos frena un enlace que siga alguien del personal. Va un `POST`, probado con un pedido ajeno que lleva el token correcto y con uno propio sin token.
 
 ## Para llevarte
 

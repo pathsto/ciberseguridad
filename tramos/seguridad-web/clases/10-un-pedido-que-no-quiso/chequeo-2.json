@@ -14,15 +14,15 @@
     },
     {
       "id": "c2-2",
-      "enunciado": "Caso ficticio. Un servidor acepta un `POST` si `Sec-Fetch-Site` es distinto de `cross-site`. ¿Qué pedido ajeno deja pasar?",
+      "enunciado": "Caso ficticio. Un servidor acepta un `POST` si `Sec-Fetch-Site` es distinto de `cross-site`. ¿Qué `POST` ajeno deja pasar, en un navegador actual?",
       "tipo": "opcion",
       "opciones": [
-        "El de una página de otro dominio registrable, en un navegador actual",
+        "El de una página de otro dominio registrable",
         "El de una página de otro subdominio del mismo sitio",
-        "El de un `GET` que llega desde un enlace en otro sitio"
+        "El de una página de otro sitio, si la cookie lleva `SameSite=None`"
       ],
       "correcta": 1,
-      "explicacion": "El de otro subdominio: dice `same-site`, que es distinto de `cross-site`. La primera opción es justo lo que esa regla frena. La tercera habla de un `GET`, y la pregunta es por la regla del `POST`. Conviene escribir qué se acepta y no qué se rechaza: con «solo `same-origin`», todo valor en el que no pensaste queda afuera."
+      "explicacion": "El de otro subdominio: dice `same-site`, que es distinto de `cross-site`. La primera opción es justo lo que esa regla frena. En la tercera, la cookie viaja, pero la cabecera sigue diciendo `cross-site`: la regla mira de dónde salió el pedido, no la cookie. Conviene escribir qué se acepta y no qué se rechaza: con «solo `same-origin`», todo valor en el que no pensaste queda afuera."
     },
     {
       "id": "c2-3",

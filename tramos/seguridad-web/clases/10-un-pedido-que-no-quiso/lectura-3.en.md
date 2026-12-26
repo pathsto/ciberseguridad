@@ -29,7 +29,7 @@ There’s only one good comparison: the token that arrived against that of the s
 
 The shop will use both: where the request came from and whether it brings the token. If one breaks, the other remains. That helps the application and **confuses the tests**.
 
-Suppose someone tests like this: they send the form from another page, without a token, and get a 403. Which defence answered? Nobody knows. The origin one could be broken, with the token covering it up.
+Suppose someone tests like this: they send the form from another page, with the cookie and without a token, and get a 403. Which defence answered? Nobody knows. The origin one could be broken, with the token covering it up.
 
 To test one, the other has to **let the request through**:
 
@@ -48,7 +48,7 @@ Read is the word that matters. To change Ana’s email there’s no need to read
 
 Some requests do ask first, for example those that carry JSON or a custom header. MDN describes them as another defence, for applications that send everything with scripts. The shop uses ordinary forms, so it’s no use there.
 
-What CORS protects is something else, and it’s needed here too: because the response can’t be read, the other page can’t ask for “Mi cuenta” (My account) and copy the token.
+The browser’s refusal to let the response be read is needed here too: because of it, the other page can’t ask for “Mi cuenta” (My account) and copy the token. CORS can loosen that limit, not create it.
 
 ## Why an XSS flaw gets round everything
 
@@ -57,6 +57,8 @@ What CORS protects is something else, and it’s needed here too: because the re
 ## You decide
 
 The shop wants a new button, “Mark as collected”, for the staff. Someone proposes a `GET`, “because the route already checks the role, and besides, the cookie is `Lax`”. Before the check, think about what each of those two things stops, and which two requests you would send to test the button.
+
+**To compare:** the role stops anyone who isn’t staff, and `Lax` stops `POST` forms from another site. Neither stops a link followed by someone on the staff. It should be a `POST`, tested with a request from another page that carries the correct token and with one from your own page without a token.
 
 ## To take away
 

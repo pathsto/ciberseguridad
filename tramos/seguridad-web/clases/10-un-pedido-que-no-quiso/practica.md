@@ -73,7 +73,7 @@ El caso, las cuentas y los correos son ficticios. Los dos programas escuchan sol
    | sin el atributo, recién creada | `localhost:8019` | 1. formulario | | | | | |
    | sin el atributo, con más de dos minutos | `localhost:8019` | 1. formulario | | | | | |
 
-6. Apretá el primer botón y mirá dos cosas: el renglón nuevo en la terminal de `servir.py`, y el correo en «Mi cuenta», después de recargarla. Volvé a abrir la otra página y probá el enlace. Entre una prueba y otra, dejá los avisos en «si».
+6. Apretá el primer botón y mirá dos cosas: el renglón nuevo en la terminal de `servir.py`, y el correo en «Mi cuenta», después de recargarla. Volvé a abrir la otra página y probá el enlace. Entre una prueba y otra, dejá los avisos en «si». 303 quiere decir «andá a esta otra página»; no dice si algo cambió.
 7. Ahora sin el atributo. Cortá `servir.py` y abrilo así:
 
    ```sh
