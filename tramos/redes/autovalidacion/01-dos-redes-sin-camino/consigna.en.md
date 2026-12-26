@@ -1,10 +1,12 @@
 ---
-original: 47684a402ce7
+original: 41f2e8dbecc0
 ---
 
 # Challenge 1 · Find out why two networks cannot communicate and repair the path
 
 It covers classes 1 to 5 and can be solved with what you have seen up to class 5.
+
+**If you did only the essential classes, there is a shorter version.** Parts 2, 3 and 4 use classes 3 and 5, to go deeper: you can skip them. Do part 1, the one about the two frames. Validate with “essential”.
 
 You get the plan of two networks, their tables and what each test showed. You look for all the faults, write how they are repaired and predict what will be seen after each fix. You validate it with an agent or with the page for comparison. You do not have to wait for anyone.
 
@@ -139,8 +141,8 @@ A single text with the four parts. You do not need to write exact commands: “o
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished.**
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste yours, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste the four parts again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste yours, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste the four parts again.
 
 **The agent can be wrong**, even when it sounds sure: it can get a prefix calculation wrong, skip a machine on the path or approve too much. Do not believe it without looking:
 
@@ -160,7 +162,7 @@ This is optional. The class 4 lab sets up separate networks inside a virtual mac
 
 ## When it is complete
 
-You decide. It is complete when **all four objectives are “achieved”** and you have checked one fact for each. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is complete when **all four objectives are “achieved”** and you have checked one fact for each. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

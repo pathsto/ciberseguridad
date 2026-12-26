@@ -1,10 +1,12 @@
 ---
-original: ce5a4607facf
+original: 0f1cd38eee3f
 ---
 
 # Challenge 3 · Decide which copies and which orders are accepted, and with which keys
 
 It covers classes 9 to 12 and is solved with what you have seen up to class 12.
+
+**The essential classes are enough.** Class 10 helps, but it is to go deeper: you do not need it.
 
 A film archive sends encrypted films and signed orders to the theatres of some towns. You decide which keys to encrypt with and which shipments are shown, fix the program that decides it and read what the projectors’ certificates say. You validate your work with an agent or with the solution for comparing. There is no need to wait for anyone.
 

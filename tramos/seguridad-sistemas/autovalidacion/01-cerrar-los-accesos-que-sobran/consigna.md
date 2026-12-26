@@ -2,6 +2,8 @@
 
 Cubre las clases 1 a 5 y se resuelve con lo visto hasta la 5.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La boletería usa PAM, de la clase 2, para profundizar: en la parte 2 podés saltear a, b, c, d y k. Hacé todo lo demás. Validá con «esencial».
+
 Una escuela de circo tiene un equipo al que entra más gente de la que debería. Comparás lo decidido con lo que hay, decidís diez ingresos, escribís cómo tiene que quedar y en qué orden se cambia. Si cerrás de más, alguien se queda sin trabajar o se pierde la copia de la noche. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 1 a 5 y las páginas de manual que enlazan. El asistente entra recién para validar.
@@ -195,8 +197,8 @@ Un solo texto con las cuatro partes numeradas.
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede leer mal una regla, inventar un requisito o aprobar de más. No le creas sin mirar:
 
@@ -214,7 +216,7 @@ Usá [`comparar.md`](comparar.md). Trae las respuestas, un estado final que cump
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

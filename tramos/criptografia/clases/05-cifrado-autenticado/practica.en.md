@@ -1,9 +1,9 @@
 ---
-original: 504db070f031
+original: af2924778147
 ---
 # Change a payment without the key, and make it get noticed
 
-The practice adds up to 175 minutes in six parts. You can stop at the end of any of them. If you do it in two sessions, the best place to stop is the end of part 3.
+The essential part of the practice adds up to 147 minutes in six parts. There are also two **optional** sections, at the end of parts 1 and 2, which add 28. You can do the rest of the class in full without them. You can stop at the end of any of them. If you do it in two sessions, the best place to stop is the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 5: the class texts, the lab's README and the linked pages. It's for looking up how something is used, not for being given the result. In part 6, **no help**. Everything is free and needs no account.
 
@@ -48,16 +48,9 @@ The payments and the people are made up. **AES-CTR appears only as a demonstrati
 | `abrir devolvió algo en lugar de dejar pasar la excepción InvalidTag` | `abrir` returned something instead of letting the `InvalidTag` exception through |
 | `Aviso: Tu programa compara el nombre…` | notice: your program compares the name, and that protects as long as it never forgets to; you still have to practice what the task asks, passing it as associated data so that AES-GCM does the rejecting |
 
-## 1. Read the standard and install (45 min)
+## 1. Install (25 min)
 
-**The standard (20 min).** Open [RFC 5116](https://www.rfc-editor.org/rfc/rfc5116.html#section-2.1) and read §§2.1 and 2.2. They're about two pages. An *octet string* is a sequence of bytes; *MUST*, something mandatory; *MAY*, something allowed. Answer with the sentence that supports it:
-
-1. What are the four inputs of encryption? Mark which one is secret and which one isn't encrypted.
-2. What two things can decryption return?
-3. Does the nonce have to go in the associated data to be protected?
-4. What examples does it give of data worth authenticating without encrypting?
-
-**The installation (25 min).** The **terminal** is the program where you type commands: it's called Terminal on Linux and Mac, and PowerShell on Windows. Type a command, press Enter and wait for it to finish.
+The **terminal** is the program where you type commands: it's called Terminal on Linux and Mac, and PowerShell on Windows. Type a command, press Enter and wait for it to finish.
 
 1. Get the lab. With `git`:
 
@@ -96,11 +89,24 @@ The payments and the people are made up. **AES-CTR appears only as a demonstrati
 
    `-c` runs the program between the quotes. `import` loads a library so it can be used.
 
-Without installing: do the reading of the standard and open the programs on the [lab's page](https://github.com/pathsto/ciberseguridad/tree/main/tramos/criptografia/labs/05-cifrado-autenticado).
+Without installing: open the programs on the [lab's page](https://github.com/pathsto/ciberseguridad/tree/main/tramos/criptografia/labs/05-cifrado-autenticado).
 
-**To pick up later:** keep your answers and the version. The `.venv` folder stays there; you don't have to install again.
+**To pick up later:** keep the version. The `.venv` folder stays there; you don't have to install again.
 
-## 2. Change an amount without the key (30 min)
+### Optional: read the standard (20 min)
+
+**This part is optional.** If you skip it, you don't see in the standard itself what goes into authenticated encryption and what comes out. The second and third readings already tell you: go to part 2.
+
+Open [RFC 5116](https://www.rfc-editor.org/rfc/rfc5116.html#section-2.1) and read §§2.1 and 2.2. They're about two pages. An *octet string* is a sequence of bytes; *MUST*, something mandatory; *MAY*, something allowed. Answer with the sentence that supports it:
+
+1. What are the four inputs of encryption? Mark which one is secret and which one isn't encrypted.
+2. What two things can decryption return?
+3. Does the nonce have to go in the associated data to be protected?
+4. What examples does it give of data worth authenticating without encrypting?
+
+**To pick up later:** keep your four answers.
+
+## 2. Change an amount without the key (22 min)
 
 1. Open `ctr.py` with a text editor. You don't need to understand every line. This is what you may not have seen before:
 
@@ -132,12 +138,19 @@ Without installing: do the reading of the standard and open the programs on the 
    | 6 | 10 | `1010` | | |
 
    One of the four doesn't leave a number. Which one, and why?
-5. Without trying at random, find the place and the mask that turn `0100` into `0200`, and the ones that turn it into `9100`. Write the working before running them.
-6. What did whoever made the change need to know? What didn't they need?
+5. What did whoever made the change need to know? What didn't they need?
 
 Without installing: **output A**.
 
-**To pick up later:** keep the table and your two workings.
+**To pick up later:** keep the table and your answer.
+
+### Optional: find other masks (8 min)
+
+**This part is optional.** If you skip it, you don't practice the calculation backwards, from the amount to the mask. Nothing that follows uses it: go to part 3.
+
+Without trying at random, find the place and the mask that turn `0100` into `0200`, and the ones that turn it into `9100`. Write the working before running them.
+
+**To pick up later:** keep your two workings.
 
 ## 3. The same change with AES-GCM (20 min)
 

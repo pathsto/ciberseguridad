@@ -6,9 +6,11 @@ Las cuentas y las contraseñas son inventadas. **No pongas una tuya ni pruebes n
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
-La práctica suma 185 minutos en seis partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
+Lo esencial de la práctica son las partes 2 a 6, y suma 160 minutos. La parte 1 es **optativa** y agrega 25. Lo demás de la clase se hace entero sin ella. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
 
-## 1. Lo que dice la guía (25 min)
+## 1. Optativa: lo que dice la guía (25 min)
+
+**Esta parte es optativa.** Si la salteás, no comparás los valores de la clase con los que la guía tiene hoy. Los que hacen falta están en la segunda lectura y en la parte 6: pasá a la parte 2.
 
 Leé en inglés, en la [guía de contraseñas de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), «Salting», «Using Work Factors» (con «Upgrading the Work Factor») y «Argon2id». Contestá con tus palabras y copiá la frase corta en la que te apoyás:
 
@@ -131,7 +133,7 @@ El programa calcula los hashes de `0`, `1`, `2`… No los compara con ninguna cu
 2. Corré tres veces `python medir.py` y copiá las salidas. Puede tardar unos segundos cada vez.
 3. Fijate en el control: tiene que decir `32ca1f2411258461` en la ruta A o `6751890f9a82faac` en la B. Es el resultado conocido de un caso fijo. Si no coincide, revisá `lenta.py` antes de seguir.
 4. ¿Las tres corridas dieron lo mismo? ¿Qué puede cambiar entre una y otra?
-5. ¿Cuánto tarda **un** cálculo lento en tu máquina? ¿Cumple la regla general de la guía?
+5. ¿Cuánto tarda **un** cálculo lento en tu máquina? ¿Cumple la regla general de la segunda lectura?
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje.
 
@@ -273,7 +275,11 @@ En papel. Caso ficticio, con valores inventados. Una relojería guarda cuentas p
 | dario | argon2id, 9216 KiB, 2 pasadas | `0b93…` | `2e68…` | hace dos años |
 | elsa | argon2id, 47104 KiB, 1 pasada | `e2a7…` | `71b5…` | ayer |
 
-En la máquina del local se midieron 2.000.000 de SHA-256 por segundo y 50 de Argon2id con 19456 KiB y 2 pasadas. Entregá:
+En la máquina del local se midieron 2.000.000 de SHA-256 por segundo y 50 de Argon2id con 19456 KiB y 2 pasadas.
+
+El 23 de diciembre de 2026, la guía de OWASP daba por equivalentes estos mínimos de Argon2id, con un carril: 47104 KiB y 1 pasada; 19456 y 2; 12288 y 3; 9216 y 4; 7168 y 5.
+
+Entregá:
 
 1. Por cada cuenta: si está bien guardada, qué dato de la fila lo decide y qué harías, y cuándo.
 2. Cuánto llevaría, en esa máquina, una lista de diez millones contra `abril`. Y contra `bruno` y `carla` juntas.

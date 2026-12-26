@@ -1,9 +1,9 @@
 ---
-original: fb69cf8b47ff
+original: bd0cf16b22b4
 ---
 # Read a message without the key, and review how nonces are chosen
 
-The practice adds up to 175 minutes in five parts. You can stop at the end of any of them. If you do it in two sessions, the best place to stop is the end of part 2.
+The essential part of the practice is parts 1, 2, 4 and 5, and adds up to 117 minutes. Part 3 and two sections, at the end of parts 1 and 2, are **optional** and add 58. You can do the rest of the class in full without them. You can stop at the end of any of them. If you do it in two sessions, the best place to stop is the end of part 2.
 
 **Help allowed: documentation** in parts 1 to 4: the class texts, the lab's README and the linked pages. It's for looking up how something is used, not for being given the result. In part 5, **no help**. Everything is free and needs no account.
 
@@ -47,32 +47,9 @@ The messages are made up. **Both experiments are insecure demonstrations**: AES-
 | `corrida 1: se repitió en el mensaje 209` | run 1: it repeated at message 209 |
 | `la más corta`, `la más larga`, `promedio` | the shortest, the longest, average |
 
-## 1. Read the standards and prepare the lab (50 min)
+## 1. Prepare the lab (25 min)
 
-**The standards (25 min).** They're three short sections:
-
-- [RFC 5116, §3.1](https://www.rfc-editor.org/rfc/rfc5116.html#section-3.1), and its [§5.1.1](https://www.rfc-editor.org/rfc/rfc5116.html#section-5.1.1);
-- [NIST SP 800-38D](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf), §8.3, on page 21 of the document.
-
-| In the standards | Means |
-| --- | --- |
-| *IV* | The nonce |
-| *invocation* | Each time something is encrypted |
-| *RBG-based construction* | Nonces chosen at random |
-| *deterministic construction* | Nonces with a counter |
-| *non-volatile memory* | What isn't erased when switching off |
-| *inadvertent reuse* | Repeating by accident |
-
-Answer with the sentence that supports it:
-
-1. RFC, §3.1: do nonces always have to be distinct, or in which case?
-2. RFC, §3.1: if several machines encrypt with a single key, what simple way does it give not to repeat?
-3. RFC, §3.1: so that a restart doesn't repeat, what is saved and what is waited for before encrypting?
-4. RFC, §5.1.1: which two protections are damaged by repeating, and which messages does each kind of damage reach?
-5. RFC, §5.1.1: is it a problem to decrypt several times with the same nonce?
-6. NIST, §8.3: what's the limit with random nonces? Is it counted per machine or among all of them?
-
-**The lab (25 min).** The **terminal** is the program where you type commands: it's called Terminal on Linux and Mac, and PowerShell on Windows. Type a command, press Enter and wait for it to finish.
+The **terminal** is the program where you type commands: it's called Terminal on Linux and Mac, and PowerShell on Windows. Type a command, press Enter and wait for it to finish.
 
 1. Get the lab. With `git`:
 
@@ -100,9 +77,38 @@ Answer with the sentence that supports it:
 
    `pip install` downloads and installs. `--only-binary=:all:` accepts only ready-made installers: if there isn't one for your machine, it fails right away. The quotes stop the terminal from interpreting the `>`. The second command shows the version: write it down. `-c` runs the program between quotes, and `import` loads a library so it can be used.
 
-**To pick up again:** keep your answers and the version. The `.venv` folder stays there; there's no need to install again.
+**To pick up again:** keep the version. The `.venv` folder stays there; there's no need to install again.
 
-## 2. Read a message without the key (45 min)
+### Optional: read the standards (25 min)
+
+**This part is optional.** If you skip it, you don't read where the rules about nonces come from. The three readings already give them: go to part 2.
+
+They're three short sections:
+
+- [RFC 5116, §3.1](https://www.rfc-editor.org/rfc/rfc5116.html#section-3.1), and its [§5.1.1](https://www.rfc-editor.org/rfc/rfc5116.html#section-5.1.1);
+- [NIST SP 800-38D](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf), §8.3, on page 21 of the document.
+
+| In the standards | Means |
+| --- | --- |
+| *IV* | The nonce |
+| *invocation* | Each time something is encrypted |
+| *RBG-based construction* | Nonces chosen at random |
+| *deterministic construction* | Nonces with a counter |
+| *non-volatile memory* | What isn't erased when switching off |
+| *inadvertent reuse* | Repeating by accident |
+
+Answer with the sentence that supports it:
+
+1. RFC, §3.1: do nonces always have to be distinct, or in which case?
+2. RFC, §3.1: if several machines encrypt with a single key, what simple way does it give not to repeat?
+3. RFC, §3.1: so that a restart doesn't repeat, what is saved and what is waited for before encrypting?
+4. RFC, §5.1.1: which two protections are damaged by repeating, and which messages does each kind of damage reach?
+5. RFC, §5.1.1: is it a problem to decrypt several times with the same nonce?
+6. NIST, §8.3: what's the limit with random nonces? Is it counted per machine or among all of them?
+
+**To pick up again:** keep your six answers.
+
+## 2. Read a message without the key (37 min)
 
 `capturas/repetido.txt` is what someone listening to the radio recorded: two encrypted messages, their nonces and the text of the first, which was published. The second is secret. The key isn't in any file.
 
@@ -158,21 +164,28 @@ Answer with the sentence that supports it:
    | `capturas/nuevo.txt` | Each message has its own nonce | | |
    | `capturas/gcm.txt` | AES-GCM, with the nonce repeated | | |
 
-8. **With the library.** Do it with two messages of your own. Change the texts and use made-up data:
-
-   ```sh
-   .venv/bin/python avisos.py repetido "nothing new today" "the ladder is in the shed"
-   .venv/bin/python trabajo/recuperar.py
-   ```
-
-   `avisos.py` encrypts both and leaves the capture in `trabajo/captura.txt`. Choose a known message that lets you read the whole secret, and another that doesn't.
-9. **With the library.** Run `.venv/bin/python avisos.py gcm`. The program also opens both messages, as the office would. What message does it show? Could the office find out that the nonce was repeated? By looking at what?
+8. **With the library.** Run `.venv/bin/python avisos.py gcm`. The program also opens both messages, as the office would. What message does it show? Could the office find out that the nonce was repeated? By looking at what?
 
    Python only: the program's answer is “Quien tiene la clave abrió los dos avisos sin ningún error” (whoever has the key opened both messages without any error).
 
 **To pick up again:** keep your copy, the table and your answers.
 
-## 3. Count until the first repeat (25 min)
+### Optional: repeat it with messages of your own (8 min)
+
+**This part is optional.** If you skip it, you don't try the function with texts you chose. The checker has already tried it with other messages: go to part 4, or to part 3 if you want to do it.
+
+**With the library.** Do it with two messages of your own. Change the texts and use made-up data:
+
+```sh
+.venv/bin/python avisos.py repetido "nothing new today" "the ladder is in the shed"
+.venv/bin/python trabajo/recuperar.py
+```
+
+`avisos.py` encrypts both and leaves the capture in `trabajo/captura.txt`. Choose a known message that lets you read the whole secret, and another that doesn't.
+
+## 3. Optional: count until the first repeat (25 min)
+
+**This part is optional.** If you skip it, you don't see with your own numbers that a random nonce repeats sooner than it seems. The calculation is in the second reading, and that's enough for part 4.
 
 `contar.py` chooses random nonces until a repeated one comes up. It encrypts nothing.
 
@@ -246,4 +259,4 @@ Hand in:
 
 **To finish:** keep your assessment before opening the solution. Then you can delete the `.venv` folder from the file manager. On Linux and Mac it may be hidden, because its name starts with a dot.
 
-> **Source:** the readings in part 1 are §§3.1 and 5.1.1 of [RFC 5116](https://www.rfc-editor.org/rfc/rfc5116.html) and §8.3 of [SP 800-38D](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf). The modes and `AESGCM` are used as in the [cryptography](https://cryptography.io/en/stable/hazmat/primitives/aead/) documentation. Everything is linked, without copying it. The cases, the designs and the programs are our own.
+> **Source:** the optional readings in part 1 are §§3.1 and 5.1.1 of [RFC 5116](https://www.rfc-editor.org/rfc/rfc5116.html) and §8.3 of [SP 800-38D](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf). The modes and `AESGCM` are used as in the [cryptography](https://cryptography.io/en/stable/hazmat/primitives/aead/) documentation. Everything is linked, without copying it. The cases, the designs and the programs are our own.

@@ -1,9 +1,9 @@
 ---
-original: 4c8e81c59948
+original: d19ae144b9ff
 ---
 # Solution: two keys from a single secret
 
-## 1. The standards
+## 1. The standards (optional)
 
 1. It binds the key to a use and a context. The examples it gives are a protocol number, algorithm identifiers and user identities. It prevents the same key from coming out in different contexts when the secret is the same.
 2. It has to be independent of the secret (IKM).
@@ -12,7 +12,7 @@ original: 4c8e81c59948
 5. The second: limiting the use limits the damage if the key is exposed. The first is about two different cryptographic processes, and here both sheets use the same one. If you chose the third, it makes sense with a condition the case doesn't give: that one sheet has to be kept much longer than the other.
 6. When the same process gives both, such as authenticated encryption.
 
-## 2. The RFC case
+## 2. The RFC case (optional)
 
 `L` is 42, so 84 characters come out, and it matches. With a different digit in the info everything changes: in the saved output, among the first ten characters only the second and the third match, `c` and `b`. In output like that, the odd match is to be expected by chance: there are 16 possible characters in each place.
 

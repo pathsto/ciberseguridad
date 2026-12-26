@@ -1,5 +1,5 @@
 ---
-original: d40968370eb7
+original: 84c19edbae6a
 ---
 # Your revised decision
 
@@ -21,7 +21,7 @@ Write up neatly:
 - the route you used: with OpenSSL or with saved output;
 - the table from part 3, with your predictions, the errors and the limit that explains each one;
 - the table from part 4, with your predictions and what each desk gave;
-- your `aceptar.sh`, and a case it accepts that would still be a problem;
+- your `aceptar.sh`, and a case it accepts that would still be a problem, if you did part 5;
 - your verdict on the rain gauges and the fix.
 
 Don't include private keys, not even the test ones. Next to each result, put whether you **ran** it or **read** it. Close with something your output doesn't demonstrate.

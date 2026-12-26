@@ -2,6 +2,16 @@ Actuá como **validador** de un ejercicio sobre servicios de systemd, AppArmor, 
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde dice «vos», soy yo.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivos 1 y 3: igual que en la completa.
+- Objetivo 2: solo el punto c, el de Windows. El a y el b son optativos.
+- Objetivo 4: igual que en la completa, con pruebas de la unidad y de la clave. Las del perfil son optativas, así que no hacen falta ocho: alcanza con una que anda y una que falla de cada cosa.
+
 ## El caso
 
 Caso ficticio. La orquesta tiene tres equipos con Debian 13 y uno con Windows. Hoy es jueves 18 de febrero de 2027. Todas las horas están en UTC. En los listados, `…` es un recorte nuestro.

@@ -385,6 +385,30 @@
       "explicacion": "Falso. Por defecto, dos `NULL` no cuentan como iguales, ni en SQLite ni en PostgreSQL. Entran las dos. Clase 8."
     },
     {
+      "id": "vf-dis-09",
+      "tipo": "opcion",
+      "enunciado": "Un hotel restauró su base en otra, y las filas son idénticas. Aun así, la base nueva puede aceptar una reserva que la original habría rechazado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Pudo perderse una restricción, que es la regla que rechaza. Se comprueba leyendo su definición y probando una fila mala. Clase 14."
+    },
+    {
+      "id": "vf-dis-10",
+      "tipo": "opcion",
+      "enunciado": "En SQLite, una tabla tiene `CHECK (plazas >= 0)`. Para que la regla se cumpla, cada programa que escribe en ella tiene que hacer también esa comparación en su código.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La regla está en la base, y es la base la que rechaza el cambio, venga del programa que venga. Al programa le llega un error y decide qué mostrar. Clase 12."
+    },
+    {
       "id": "vf-tra-01",
       "tipo": "opcion",
       "enunciado": "En PostgreSQL, un `SELECT` común sobre una fila que otra sesión cambió y todavía no confirmó espera hasta que esa sesión termine.",
@@ -481,6 +505,54 @@
       "explicacion": "Falso. Leerla con un `SELECT` común no la reserva. Otra sesión puede cambiarla y confirmar en el medio. Clase 10."
     },
     {
+      "id": "vf-tra-09",
+      "tipo": "opcion",
+      "enunciado": "En Python, un bloque `with con:` agrega una fila en SQLite y termina bien. Al salir del bloque, el cambio queda guardado y la conexión, cerrada.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El cambio queda guardado, porque hace `COMMIT`. La conexión sigue abierta: para cerrarla hace falta `con.close()`. Clase 12."
+    },
+    {
+      "id": "vf-tra-10",
+      "tipo": "opcion",
+      "enunciado": "En SQLite, un programa está cambiando diez precios y todavía no hizo `COMMIT`. En ese momento, `VACUUM INTO` termina bien. Es correcto que la copia tenga los diez precios viejos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `VACUUM INTO` copia lo confirmado y deja afuera lo que está a medias. Los precios nuevos van a estar en una copia hecha después del `COMMIT`. Clase 14."
+    },
+    {
+      "id": "vf-tra-11",
+      "tipo": "opcion",
+      "enunciado": "Una base de SQLite trabaja en modo WAL. Apenas una transacción hace `COMMIT`, se puede contar con que sus cambios están en el archivo principal de la base.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En ese modo, los cambios confirmados se escriben primero en el archivo `-wal` y pasan al principal más tarde. Por eso no alcanza con copiar el principal. Clase 14."
+    },
+    {
+      "id": "vf-tra-12",
+      "tipo": "opcion",
+      "enunciado": "En PostgreSQL, se corre `pg_dump` mientras varias personas cargan datos. No hace falta frenarlas para que la copia salga coherente.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `pg_dump` da una foto coherente aunque haya gente trabajando. Lo que se confirme después de la foto no va a estar en ella. Clase 14."
+    },
+    {
       "id": "vf-pro-01",
       "tipo": "opcion",
       "enunciado": "Un índice sobre `(marca, anio)` permite ir directo a las motos de una marca, aunque la consulta no nombre el año.",
@@ -575,6 +647,30 @@
       ],
       "correcta": 0,
       "explicacion": "Verdadero. `SEARCH` dice que va a una parte, y no qué tan grande es esa parte. Conviene medir. Clase 11."
+    },
+    {
+      "id": "vf-pro-09",
+      "tipo": "opcion",
+      "enunciado": "Un programa en Python abre con `sqlite3.connect` un archivo que no existe, por un error de tipeo en el nombre. Esa línea puede correr sin error, y la falla aparecer recién en la primera consulta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Si el archivo no existe, `connect` crea uno vacío y no avisa. La consulta falla después, porque ahí no está la tabla. Clase 12."
+    },
+    {
+      "id": "vf-pro-10",
+      "tipo": "opcion",
+      "enunciado": "En una consulta de SQLite que dice `WHERE codigo = '?'`, con comillas, el signo es un marcador: en su lugar va el código que pasa el programa.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Entre comillas simples es un texto que contiene un signo de pregunta. El marcador va sin comillas: `WHERE codigo = ?`. Clase 12."
     },
     {
       "id": "vf-per-01",

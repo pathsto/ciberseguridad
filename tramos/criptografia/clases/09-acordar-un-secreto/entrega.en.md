@@ -1,5 +1,5 @@
 ---
-original: 5270bc116a40
+original: 5ed46ee3672e
 ---
 # Your revised decision
 
@@ -19,9 +19,9 @@ Write, in your own words and without copying the reading, what a party knows whe
 Write up:
 
 - the route you used: complete, and with which version, with Python and without installing, or with saved output;
-- your four answers on the Wikipedia reading;
+- your four answers on the Wikipedia reading, if you did it;
 - the calculation with 7 and 10, the number you found by listening and the secret of that exchange;
-- your speed, the 30-digit calculation and what it doesn't prove;
+- your speed, the 30-digit calculation and what it doesn't prove, if you did the optional section in part 2;
 - what happened with the altered encapsulated secret and with the shortened one, and why they differ;
 - your three functions, and the output with and without the replacement;
 - why the fingerprint over the same radio isn't enough;

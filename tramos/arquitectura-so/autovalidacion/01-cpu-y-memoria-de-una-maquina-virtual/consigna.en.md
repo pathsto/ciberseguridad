@@ -1,10 +1,12 @@
 ---
-original: e30d6708b2d2
+original: bf981bc7d9b8
 ---
 
 # Challenge 1 · Explain how the virtual machine uses the CPU and memory
 
 It covers classes 1 to 3 and can be solved with what you have seen up to class 3.
+
+**If you did only the essential classes, there is a shorter version.** Part 1 uses class 1, and parts 3 and 4 use class 2. They are to go deeper: you can skip them. Do parts 2 and 5. Part 2 does not need the trace: each access gives its address. Validate with “essential”.
 
 A short program runs inside a virtual machine. You follow it from the instruction to real memory, find out why the cache barely helps it, fix that, and decide how much CPU and memory to give the machine. Then you validate your work with an agent or with the solution for comparison. You do not have to wait for anyone.
 
@@ -101,8 +103,8 @@ A single text with the five parts numbered. Tables can be written as one row per
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished.**
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your five parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific detail from your work. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your five parts, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific detail from your work. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
 
 **The agent can be wrong**, even when it sounds sure: it can get a calculation wrong, skip an access or approve too much. Do not believe it without looking:
 
@@ -119,7 +121,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the full tables, which addresses 
 
 ## When it is complete
 
-You decide. It is complete when **all five objectives are “achieved”** and, for each one, you have the specific detail that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is complete when **all five objectives are “achieved”** and, for each one, you have the specific detail that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

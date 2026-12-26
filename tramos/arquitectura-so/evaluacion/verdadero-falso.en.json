@@ -1,5 +1,5 @@
 {
-  "original": "0158d4dcc531",
+  "original": "2bc2a28033a7",
   "preguntas": {
     "vf-cpu-01": {
       "enunciado": "In the Little Man Computer, the accumulator holds 9 and mailbox 30 contains 004. ADD 30 runs, and the accumulator ends up at 13.",
@@ -72,6 +72,42 @@
         "I don't know"
       ],
       "explicacion": "The operating system brings the page in, updates the table and repeats the instruction. The program just takes longer. Class 2."
+    },
+    "vf-cpu-09": {
+      "enunciado": "On a present-day operating system, for a 200 MB program to start running, 200 MB of free physical memory are needed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Present-day systems don't load everything up front: they bring in each page when the program uses it. The first ones are enough to start. Class 4."
+    },
+    "vf-cpu-10": {
+      "enunciado": "On Linux, `/proc/<PID>/maps` shows a region of a process with the permissions `r-xp`. The process can read and execute what is there, and it can't write to it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "`r` is read and `x` is execute. Where the `w` would go there is a dash: the permission to write is missing. That is what suits a program's instructions. Class 4."
+    },
+    "vf-cpu-11": {
+      "enunciado": "Two processes of the same program can use one frame for their instructions. For that, both need permission to write to it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "It is the other way round: it can be shared because the instructions don't change, and that is why it has no permission to write. What each one writes, its data and its stack, goes in different frames. Class 4."
+    },
+    "vf-cpu-12": {
+      "enunciado": "A process asks for memory while it runs, and its heap grows. The address space of the other processes stays as it was.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The heap is part of each process's address space, and each one has its own. There may be less free physical memory, and that doesn't change the others' addresses. Class 4."
     },
     "vf-vir-01": {
       "enunciado": "A computer with 8 GB runs a VirtualBox virtual machine with 6 GB of base memory. While it runs, the programs outside can still count on all 8 GB.",
@@ -217,6 +253,24 @@
       ],
       "explicacion": "Local variables live on the stack, and each thread has its own. The same line of the program reaches different places in memory. Class 5."
     },
+    "vf-pro-09": {
+      "enunciado": "On Linux, the process with PID 3120 ended a month ago. A program that has nothing to do with it may have PID 3120 today on that same machine.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The PID identifies a process while it exists. The counter goes up and, when it reaches the limit, starts again with the numbers nobody is using. Class 4."
+    },
+    "vf-pro-10": {
+      "enunciado": "The operating system takes a process that was halfway through a calculation off the CPU and puts another one on. When the first one comes back, it has to start the calculation again.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Before switching, the system saves the registers of the one going out. When its turn comes again it loads them, and it goes on from the instruction it was at. Class 4."
+    },
     "vf-sis-01": {
       "enunciado": "On Linux, a program calls `fork`. The child process starts out running another program, with empty memory.",
       "opciones": [
@@ -288,6 +342,24 @@
         "I don't know"
       ],
       "explicacion": "The trace shows what the program asked for and what the kernel returned. What it did with those values afterwards happens inside the program and does not appear there. Class 7."
+    },
+    "vf-sis-09": {
+      "enunciado": "On Linux, a program shows the correct time. Its full trace, made with `strace`, has no call that asks for it. The two things can happen together.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Linux lets a program ask for the time without entering the kernel, with the vDSO code. `strace` shows only what crosses into the kernel. Class 7."
+    },
+    "vf-sis-10": {
+      "enunciado": "On Linux, a program opens an ordinary 9000-byte file and calls `read` twice in a row, asking for 4096. The second call brings the first 4096 bytes of the file again.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The kernel remembers where the reading of each open file is up to. The first call moves the offset to 4096, and the second brings the piece that follows. Class 7."
     },
     "vf-arc-01": {
       "enunciado": "On Linux, `ls -i` gives the same inode number for `coro/lista.txt` and `archivo/copia.txt`, two ordinary files in the same file system. That is enough to know that they are a single file with two names.",
@@ -432,6 +504,24 @@
         "I don't know"
       ],
       "explicacion": "Seeing the modules of other accounts' processes takes an elevated session. `Select-Object` leaves the cell empty and gives no warning, so the report has to say so. Class 12."
+    },
+    "vf-scr-09": {
+      "enunciado": "In Bash, the variable `sala` is set to `norte`. The command `echo 'Sala: $sala'`, with single quotes, writes `Sala: $sala`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Inside single quotes, Bash doesn't replace variables. With double quotes it would have written `Sala: norte`. Class 11."
+    },
+    "vf-scr-10": {
+      "enunciado": "A Bash script runs to its last line, which is `exit 3`. Right after that, `echo $?` shows a 0.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "It shows a 3. The exit status is the one the script leaves with `exit`, and it doesn't say whether it reached the last line. By convention, a number other than 0 says that something failed. Class 11."
     },
     "vf-srv-01": {
       "enunciado": "On Debian, nginx is enabled to start with the machine, and someone runs `systemctl stop nginx`. After turning the machine off and on, nginx is still stopped.",

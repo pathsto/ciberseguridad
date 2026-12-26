@@ -33,7 +33,7 @@ Entonces, los números chicos **no protegen nada**. Lo que protege es el tamaño
 
 ## Cuidado con la prueba
 
-En la práctica vas a probar todos los valores y a medir cuánto tarda. Cada cifra que se agrega a p multiplica por diez los valores por probar.
+En una parte optativa de la práctica podés probar todos los valores y medir cuánto tarda. Cada cifra que se agrega a p multiplica por diez los valores por probar.
 
 Eso muestra que un número chico no sirve. **No** muestra qué tamaño alcanza, porque hay métodos mucho mejores que probar de a uno. En 2019 se resolvió el caso de un primo de 240 cifras, un tamaño que nadie puede recorrer probando. Por eso se piden bastantes más: la página de Wikipedia en inglés habla de unas 600 cifras.
 

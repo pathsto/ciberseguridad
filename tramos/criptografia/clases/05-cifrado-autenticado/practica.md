@@ -1,6 +1,6 @@
 # Cambiar un pago sin la clave, y hacer que se note
 
-La práctica suma 175 minutos en seis partes. Podés cortar al terminar cualquiera. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+Lo esencial de la práctica suma 147 minutos en seis partes. Hay además dos secciones **optativas**, al final de las partes 1 y 2, que agregan 28. Lo demás de la clase se hace entero sin ellas. Podés cortar al terminar cualquiera. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, el README del laboratorio y las páginas enlazadas. Sirve para buscar cómo se usa algo, no para que te den el resultado. En la parte 6, **sin ayuda**. Todo es gratis y sin cuenta.
 
@@ -17,16 +17,9 @@ Los pagos y las personas son inventados. **AES-CTR aparece solo como demostraci�
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje, y mirá «Si algo falla» en el [README del laboratorio](https://github.com/pathsto/ciberseguridad/tree/main/tramos/criptografia/labs/05-cifrado-autenticado).
 
-## 1. Leer la norma e instalar (45 min)
+## 1. Instalar (25 min)
 
-**La norma (20 min).** Abrí el [RFC 5116](https://www.rfc-editor.org/rfc/rfc5116.html#section-2.1), en inglés, y leé los §§2.1 y 2.2. Son unas dos páginas. *Octet string* es una secuencia de bytes; *MUST*, algo obligatorio; *MAY*, algo permitido. Contestá con la frase que lo sostiene:
-
-1. ¿Cuáles son las cuatro entradas del cifrado? Marcá cuál es secreta y cuál no se cifra.
-2. ¿Qué dos cosas puede devolver el descifrado?
-3. ¿Hay que poner el nonce en los datos asociados para que quede protegido?
-4. ¿Qué ejemplos da de datos que conviene autenticar sin cifrar?
-
-**La instalación (25 min).** La **terminal** es el programa donde se escriben comandos: se llama Terminal en Linux y en Mac, y PowerShell en Windows. Escribí un comando, apretá Enter y esperá a que termine.
+La **terminal** es el programa donde se escriben comandos: se llama Terminal en Linux y en Mac, y PowerShell en Windows. Escribí un comando, apretá Enter y esperá a que termine.
 
 1. Conseguí el laboratorio. Con `git`:
 
@@ -65,11 +58,24 @@ Los pagos y las personas son inventados. **AES-CTR aparece solo como demostraci�
 
    `-c` corre el programa que está entre comillas. `import` carga una biblioteca para poder usarla.
 
-Sin instalar: hacé la lectura de la norma y abrí los programas en la [página del laboratorio](https://github.com/pathsto/ciberseguridad/tree/main/tramos/criptografia/labs/05-cifrado-autenticado).
+Sin instalar: abrí los programas en la [página del laboratorio](https://github.com/pathsto/ciberseguridad/tree/main/tramos/criptografia/labs/05-cifrado-autenticado).
 
-**Para retomar:** guardá tus respuestas y la versión. La carpeta `.venv` queda ahí; no hay que instalar de nuevo.
+**Para retomar:** guardá la versión. La carpeta `.venv` queda ahí; no hay que instalar de nuevo.
 
-## 2. Cambiar un monto sin la clave (30 min)
+### Optativa: leer la norma (20 min)
+
+**Esta parte es optativa.** Si la salteás, no ves en la norma misma qué entra y qué sale del cifrado autenticado. La segunda y la tercera lectura ya lo cuentan: pasá a la parte 2.
+
+Abrí el [RFC 5116](https://www.rfc-editor.org/rfc/rfc5116.html#section-2.1), en inglés, y leé los §§2.1 y 2.2. Son unas dos páginas. *Octet string* es una secuencia de bytes; *MUST*, algo obligatorio; *MAY*, algo permitido. Contestá con la frase que lo sostiene:
+
+1. ¿Cuáles son las cuatro entradas del cifrado? Marcá cuál es secreta y cuál no se cifra.
+2. ¿Qué dos cosas puede devolver el descifrado?
+3. ¿Hay que poner el nonce en los datos asociados para que quede protegido?
+4. ¿Qué ejemplos da de datos que conviene autenticar sin cifrar?
+
+**Para retomar:** guardá tus cuatro respuestas.
+
+## 2. Cambiar un monto sin la clave (22 min)
 
 1. Abrí `ctr.py` con un editor de texto. No hace falta entender cada línea. Esto es lo que quizás no viste antes:
 
@@ -101,12 +107,19 @@ Sin instalar: hacé la lectura de la norma y abrí los programas en la [página 
    | 6 | 10 | `1010` | | |
 
    Una de las cuatro no deja un número. ¿Cuál, y por qué?
-5. Sin probar al azar, encontrá el lugar y la máscara que convierten `0100` en `0200`, y los que lo convierten en `9100`. Escribí la cuenta antes de correrlos.
-6. ¿Qué necesitó saber quien hizo el cambio? ¿Qué no necesitó?
+5. ¿Qué necesitó saber quien hizo el cambio? ¿Qué no necesitó?
 
 Sin instalar: **salidas A**.
 
-**Para retomar:** guardá la tabla y tus dos cuentas.
+**Para retomar:** guardá la tabla y tu respuesta.
+
+### Optativa: buscar otras máscaras (8 min)
+
+**Esta parte es optativa.** Si la salteás, no practicás la cuenta al revés, del monto a la máscara. Nada de lo que sigue la usa: pasá a la parte 3.
+
+Sin probar al azar, encontrá el lugar y la máscara que convierten `0100` en `0200`, y los que lo convierten en `9100`. Escribí la cuenta antes de correrlos.
+
+**Para retomar:** guardá tus dos cuentas.
 
 ## 3. El mismo cambio con AES-GCM (20 min)
 

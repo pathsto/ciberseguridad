@@ -41,6 +41,6 @@ Caso ficticio, con mediciones inventadas. El taller prueba tres costos de Argon2
 | B: 19 MiB, 2 pasadas | 20 ms | 19 MiB |
 | C: 1 GiB, 3 pasadas | 1.600 ms | 1 GiB |
 
-Copiá y completá: «Elegiría ____ porque ____. Descarto ____ porque, con cuarenta ingresos juntos, ____. Descarto ____ porque la guía, para esa memoria, pide ____». El último dato está en la sección «Argon2id» de la guía, que vas a leer en la práctica: si no lo tenés, dejalo en blanco.
+Copiá y completá: «Elegiría ____ porque ____. Descarto ____ porque, con cuarenta ingresos juntos, ____. Descarto ____ porque la guía, para esa memoria, pide ____». El último dato está en la sección «Argon2id» de la guía, que se lee en una parte optativa de la práctica: si no lo tenés, dejalo en blanco.
 
 > **Fuente:** adaptado de [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), «Using Work Factors», «Argon2id» y «scrypt», del equipo de OWASP Cheat Sheet Series, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: traducción, resumen, caso, tablas y cuentas propias. Rechazar las contraseñas más comunes, de [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), §3.1.1.2.

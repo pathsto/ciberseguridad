@@ -2,6 +2,8 @@
 
 Cubre las clases 1 a 4 y se resuelve con lo visto hasta la 4.
 
+**Alcanza con las clases esenciales.** La 4 ayuda, pero es para profundizar: no hace falta. La regla de la parte 3 se puede escribir en pasos.
+
 Una lonja, el lugar donde se subasta el pescado del puerto, tiene tres registros de una misma noche, y cada uno dice las cosas a su manera. Los pasás a una misma forma, averiguás quién estaba detrás de cada nombre, unís dos fuentes por tiempo y decís qué preguntas quedan sin respuesta. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases, la documentación de [Python](https://docs.python.org/es/3/library/sqlite3.html) y la de [SQLite](https://www.sqlite.org/lang_datefunc.html), en inglés. El asistente entra recién para validar.

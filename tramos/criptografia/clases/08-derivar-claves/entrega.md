@@ -16,8 +16,8 @@ Escribí, con tus palabras y sin copiar la lectura, qué separa a dos claves der
 Dejá en limpio:
 
 - la vía que usaste: con la biblioteca instalada, y qué versión, o con salidas guardadas;
-- tus respuestas sobre el RFC 5869 y la SP 800-57;
-- el caso del RFC, con el resultado y lo que pasó al cambiar un dígito del info;
+- tus respuestas sobre el RFC 5869 y la SP 800-57, si hiciste esa lectura optativa;
+- el caso del RFC, con el resultado y lo que pasó al cambiar un dígito del info, si hiciste la parte 2;
 - tu función `derivar` y la tabla de filtraciones, con lo que predijiste y lo que salió;
 - qué se perdió con el mismo info, y qué prueba lo mostró;
 - lo que dio `pin.py` y tu decisión para los cinco secretos;

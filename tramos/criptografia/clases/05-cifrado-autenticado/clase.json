@@ -1,7 +1,7 @@
 {
   "id": "criptografia/05",
   "titulo": "Cifrado autenticado: que no se lea ni se cambie sin que se note",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
     "Leer una función corta de Python y cambiarle una línea, y usar un diccionario, como en Resolución de problemas y programación. La terminal, `import`, los bytes y las excepciones se explican acá.",
@@ -25,12 +25,12 @@
   "requiere": [
     "intro-seguridad/02"
   ],
-  "minutos": 300,
+  "minutos": 272,
   "bibliografia": [
     {
       "ref": "aead-rfc",
       "grupo": "base",
-      "para_que": "En inglés. Los §§2.1 y 2.2: qué entra al cifrar, qué sale al descifrar y para qué están los datos asociados. Es la lectura de la parte 1 de la práctica."
+      "para_que": "En inglés. Los §§2.1 y 2.2: qué entra al cifrar, qué sale al descifrar y para qué están los datos asociados. Es una lectura optativa de la parte 1 de la práctica."
     },
     {
       "ref": "gcm-nist",
@@ -129,7 +129,7 @@
       "verifica": "labs/05-cifrado-autenticado/check.sh",
       "entrega": true,
       "solucion": "solucion-practica.md",
-      "titulo": "Cambiar un pago sin la clave, y hacer que se note (175 min)"
+      "titulo": "Cambiar un pago sin la clave, y hacer que se note (147 min)"
     },
     {
       "id": "error",

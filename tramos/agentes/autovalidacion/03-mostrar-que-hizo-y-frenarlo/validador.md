@@ -2,6 +2,16 @@ Actuá como **validador** de un ejercicio sobre agentes: registros, límites, pr
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde te habla de «vos», soy yo.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivos 1 y 4: igual que en la completa.
+- Objetivos 2 y 3: optativos. Son `atender` y sus pruebas.
+- Qué te voy a pegar: las partes 1 y 4.
+
 ## El caso
 
 Caso ficticio. Todas las mañanas, antes de abrir, un agente hace la recorrida del Tranvía de los Aromos: mira los puntos de la vía, anota la revisión que falta y le avisa a la boletería. El recorrido tiene once puntos, como la curva, el puente o la parada. Los modelos son fake models: los guiones y las respuestas están inventados.

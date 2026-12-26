@@ -148,7 +148,7 @@ Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o e
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, cuentan solo «La copia», «El informe» y «Publicado», y tiene que estar el programa que consulta, con su salida.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, cuentan solo «La copia», «El informe» y «Publicado», y tiene que estar el programa que consulta, con su salida. En «Publicado», el diseño y la tabla de roles son optativos.
 
 - [ ] **Tablas y restricciones.** Hay un diseño y al menos cuatro tablas. Cada restricción de los scripts tiene la salida de una fila mala que rechazó.
 - [ ] **El préstamo.** Se guarda entero o no se guarda. Con dos sesiones a la vez, la salida muestra que quedó uno solo.

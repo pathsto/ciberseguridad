@@ -1,9 +1,9 @@
 ---
-original: 551020500216
+original: 5268ee4073d2
 ---
 # Two keys from a single secret
 
-The practice adds up to 185 minutes in six parts. You can stop at the end of any of them. If you do it in two sessions, the best place to stop is the end of part 3.
+The essential part of the practice is parts 1, 3, 4, 5 and 6, and adds up to 140 minutes. Part 2 and a reading, at the end of part 1, are **optional** and add 45. You can do the rest of the class in full without them. You can stop at the end of any of them. If you do it in two sessions, the best place to stop is the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 4: the class texts, the lab's README and the linked pages. It's for looking up how something is used, not for being given the result. In parts 5 and 6, **no help**. Everything is free and needs no account.
 
@@ -53,30 +53,9 @@ The sheets, the people and the secrets are made up. **Don't use a password of yo
 | `Aviso: las claves están separadas, pero info es igual en las dos` | notice: the keys are separated, but info is the same in both. You still have to practice what the task asks: changing info and nothing else |
 | `derivar tiene que devolver 32 bytes` | `derivar` has to return 32 bytes. Is the `return` missing? What did you put in `length`? |
 
-## 1. Read the standards and install (45 min)
+## 1. Install (20 min)
 
-**The standards (25 min).** Both are in English. From [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html#section-3.2), read §§3.2 and 4. From [NIST's SP 800-57](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf), §5.2: it starts on page 33 and goes on to 34, by the number printed at the foot. In total it's about two pages.
-
-| In the text | What it is |
-| --- | --- |
-| *input keying material*, IKM | The secret you start from |
-| *bind* | To tie one thing to another: here, the key to its use |
-| *low entropy* | That it comes from few likely values |
-| *dictionary attack* | Trying a list of likely passwords |
-| *shall* | Something mandatory in the standard |
-
-Answer with the sentence that supports it:
-
-1. According to §3.2 of the RFC, what is `info` for? What examples does it give of what it can carry?
-2. What technical requirement does `info` have to meet?
-3. According to §4, what can HKDF do with the entropy there is, and what can't it do?
-4. Two ingredients are needed against someone who tries passwords. Which one does HKDF accept and which one doesn't it bring?
-5. NIST's §5.2 gives three reasons for not using one key for two things. Which one weighs most for the train's sheets?
-6. In which case does it allow a single key to give two services?
-
-If a document doesn't open, answer with the readings and note that you didn't check it.
-
-**The installation (20 min).** The **terminal** is the program where you type commands: it's called Terminal on Linux and on Mac, and PowerShell on Windows. Type a command, press Enter and wait for it to finish.
+The **terminal** is the program where you type commands: it's called Terminal on Linux and on Mac, and PowerShell on Windows. Type a command, press Enter and wait for it to finish.
 
 1. Get the lab. With `git`:
 
@@ -118,11 +97,40 @@ If a document doesn't open, answer with the readings and note that you didn't ch
 
    `mkdir` creates a folder and `cp` copies files. On Windows, copy them one at a time: `cp caso.py trabajo/` and then `cp tren.py trabajo/`.
 
-Without installing: read the standards and open the programs on the [lab's page](https://github.com/pathsto/ciberseguridad/tree/main/tramos/criptografia/labs/08-derivar-claves).
+Without installing: open the programs on the [lab's page](https://github.com/pathsto/ciberseguridad/tree/main/tramos/criptografia/labs/08-derivar-claves).
 
-**To pick it up later:** keep your answers and the version. The `.venv` folder stays there; you don't have to install again.
+**To pick it up later:** keep the version. The `.venv` folder stays there; you don't have to install again.
 
-## 2. A case with a known result (20 min)
+### Optional: read the standards (25 min)
+
+**This part is optional.** If you skip it, you don't see in the standards what `info` is for or why a key goes to a single use. The three readings already explain it: go to part 3, or to part 2 if you want to do it.
+
+Both are in English. From [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html#section-3.2), read §§3.2 and 4. From [NIST's SP 800-57](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf), §5.2: it starts on page 33 and goes on to 34, by the number printed at the foot. In total it's about two pages.
+
+| In the text | What it is |
+| --- | --- |
+| *input keying material*, IKM | The secret you start from |
+| *bind* | To tie one thing to another: here, the key to its use |
+| *low entropy* | That it comes from few likely values |
+| *dictionary attack* | Trying a list of likely passwords |
+| *shall* | Something mandatory in the standard |
+
+Answer with the sentence that supports it:
+
+1. According to §3.2 of the RFC, what is `info` for? What examples does it give of what it can carry?
+2. What technical requirement does `info` have to meet?
+3. According to §4, what can HKDF do with the entropy there is, and what can't it do?
+4. Two ingredients are needed against someone who tries passwords. Which one does HKDF accept and which one doesn't it bring?
+5. NIST's §5.2 gives three reasons for not using one key for two things. Which one weighs most for the train's sheets?
+6. In which case does it allow a single key to give two services?
+
+If a document doesn't open, answer with the readings and note that you didn't check it.
+
+**To pick it up later:** keep your six answers.
+
+## 2. Optional: a case with a known result (20 min)
+
+**This part is optional.** If you skip it, you don't check that your library gives the result the RFC publishes. In part 3, the checker tests your function with other secrets: go to that part.
 
 How do you know you're using HKDF correctly? All keys look equally odd. You need a published case, with its inputs and its result.
 
@@ -151,7 +159,7 @@ Without installing: **output A**.
    | `from … import …` | Brings in part of a library |
    | `os.urandom(32)` | Asks the system for 32 random bytes |
    | `.encode()` and `.decode()` | Turn text into bytes, and bytes into text |
-   | `.hex()` and `bytes.fromhex(…)` | Show bytes in hexadecimal, and the other way round |
+   | `.hex()` and `bytes.fromhex(…)` | Show bytes in **hexadecimal**, with two characters per byte, from 0 to 9 and from `a` to `f`, and the other way round |
    | `try` and `except InvalidTag` | Tries something. If the library signals `InvalidTag`, it takes the other path. That signal is an **exception**: it stops the program, unless the code says what to do |
    | `nonce` | A value AES-GCM asks for each time it encrypts and that isn't repeated with the same key. It isn't secret and is stored with the encrypted data |
    | `sys.argv` | The list of what you typed after `python` |

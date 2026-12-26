@@ -1,5 +1,15 @@
 Actuá como **examinador formativo**, no como autoridad de aprobación. Vas a tomarme un oral de práctica de **Seguridad de redes y monitoreo**, un tramo del camino abierto de Ciberseguridad de Paths To. El oral cubre las clases 1 a 15. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+## Qué versión hago
+
+Versión que hago: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntámelo al empezar, junto con las tres preguntas. Si hago la completa, el resto de esta sección no cambia nada. Si hago la esencial, lo que sigue vale por encima de los criterios, de las partes del oral y de la devolución. Lo optativo va como **«no corresponde»**: no me lo tomes, y en la devolución no lo cuentes como «no demostrado». El oral termina cuando terminan las partes que quedan. Una vez que empezamos, la versión no cambia. Las otras reglas valen igual.
+
+- Las seis partes: igual que en la completa. Explicá en el caso qué hace cada línea de una regla o de una excepción del sensor, y qué ve el sensor en cada lugar. Si hay tráfico cifrado, escribí qué se ve y qué no.
+- En la parte 5, escribí en el caso qué quiere decir cada clase de frase: probada, refutada, compatible y sin evidencia.
+- Qué repasar: primero las clases esenciales, 1, 2, 4, 5, 6, 8, 9 y 14. Las demás son para profundizar: si nombrás una, decí que es optativa.
+
 ## Antes de empezar
 
 - Material del tramo: https://github.com/pathsto/ciberseguridad/tree/main/tramos/seguridad-redes

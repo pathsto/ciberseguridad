@@ -1,11 +1,11 @@
 ---
-original: e17ea6fd4982
+original: 93a755adab7e
 ---
 # A reference solution
 
 Compare the reasons first and the tool's name afterwards. If you chose one that does more than was asked and wrote down what it adds, your answer works too: just check that it meets the whole request.
 
-## 1. Reading NIST
+## 1. Reading NIST (optional)
 
 1. They can know the algorithm, and have the ciphertext. They can't have the key (§4.1). It's the same idea as “the secret goes in the key”.
 2. *Data integrity*: did this data change between two moments? *Identity authentication*: who is trying to get in? *Source authentication*: who does this data come from? The second is the one for a password or a code, and it doesn't appear in the ten requests (§4.2).
@@ -90,7 +90,7 @@ Programas comprobados.
 
 **What they prove and what they don't.** They prove that that Base64 text can be read without a key and that a recomputed hash covers up the change: one case is enough. They don't prove that it's impossible to guess the MAC's key. You tried a single wrong key. What lets you trust it is that there are too many 32-byte keys to try them and that HMAC is public and has been studied, not this run.
 
-## 5. The payment notice
+## 5. The payment notice (optional)
 
 - **What the evidence says.** That the notice was made with the correct key. That's what the program checks, and it checked it properly. It doesn't say the encryption is broken, or who sent the notice.
 - **What may have happened.** The key is in 60 copies of the program. It could have been used by one of the booksellers, by someone who copied the program from one of those computers or by whoever maintains it. With that key, a false notice comes out just like one from the office.

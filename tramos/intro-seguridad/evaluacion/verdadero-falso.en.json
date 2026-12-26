@@ -1,5 +1,5 @@
 {
-  "original": "469fe0cc5908",
+  "original": "b014e8001f9a",
   "preguntas": {
     "vf-cia-01": {
       "enunciado": "In a workshop, the electronic sign that shows prices went dark. There is a sheet with the approved prices. The main asset at stake is the sign.",
@@ -1071,6 +1071,24 @@
         "I don't know"
       ],
       "explicacion": "Finished means that each answer can be traced to a record and that what is not known is written down. It does not require knowing everything. Class 16."
+    },
+    "vf-rev-09": {
+      "enunciado": "In a threat model, a record shows that the control covers a piece of what the row says. It is marked “Partly”, and what is left out has to be written down.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "“Yes” would suggest that everything is covered, and “Not on record”, that no record talks about it. What is left out says what still has to be solved. Class 11."
+    },
+    "vf-rev-10": {
+      "enunciado": "In a threat model, the control of a row is listed as “Not on record”. The reviewers found no problem there. It should be changed to “Yes”.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "“Yes” needs a record that there is a control. Not having found a problem doesn't show one: it is still unknown, and the question stays open. Class 11."
     }
   }
 }

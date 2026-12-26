@@ -97,6 +97,54 @@
       "explicacion": "El sistema operativo trae la página, actualiza la tabla y repite la instrucción. El programa solo tarda más. Clase 2."
     },
     {
+      "id": "vf-cpu-09",
+      "tipo": "opcion",
+      "enunciado": "En un sistema operativo actual, para que un programa de 200 MB empiece a correr hacen falta 200 MB de memoria física libres.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Los sistemas actuales no cargan todo de entrada: traen cada página cuando el programa la usa. Para empezar alcanza con las primeras. Clase 4."
+    },
+    {
+      "id": "vf-cpu-10",
+      "tipo": "opcion",
+      "enunciado": "En Linux, `/proc/<PID>/maps` muestra una región de un proceso con los permisos `r-xp`. El proceso puede leer y ejecutar lo que hay ahí, y no puede escribirlo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "`r` es leer y `x`, ejecutar. En el lugar de la `w` hay un guion: falta el permiso de escribir. Es lo que corresponde a las instrucciones de un programa. Clase 4."
+    },
+    {
+      "id": "vf-cpu-11",
+      "tipo": "opcion",
+      "enunciado": "Dos procesos del mismo programa pueden usar un mismo frame para sus instrucciones. Para eso, los dos tienen que tener permiso de escribir en él.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Es al revés: se puede compartir porque las instrucciones no cambian, y por eso va sin permiso de escribir. Lo que cada uno escribe, sus datos y su pila, va en frames distintos. Clase 4."
+    },
+    {
+      "id": "vf-cpu-12",
+      "tipo": "opcion",
+      "enunciado": "Un proceso pide memoria mientras corre, y su heap crece. El espacio de direcciones de los demás procesos queda como estaba.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "El heap es parte del espacio de direcciones de cada proceso, y cada uno tiene el suyo. Puede quedar menos memoria física libre, y eso no cambia las direcciones de los otros. Clase 4."
+    },
+    {
       "id": "vf-vir-01",
       "tipo": "opcion",
       "enunciado": "Una computadora con 8 GB corre una máquina virtual de VirtualBox con 6 GB de memoria base. Mientras corre, los programas de afuera pueden seguir contando con los 8 GB.",
@@ -289,6 +337,30 @@
       "explicacion": "Las variables locales van en la pila, y cada hilo tiene la suya. La misma línea del programa llega a lugares distintos de la memoria. Clase 5."
     },
     {
+      "id": "vf-pro-09",
+      "tipo": "opcion",
+      "enunciado": "En Linux, el proceso con PID 3120 terminó hace un mes. Un programa que no tiene nada que ver puede tener hoy el PID 3120 en esa misma máquina.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "El PID identifica a un proceso mientras existe. El contador sube y, cuando llega al límite, vuelve a empezar con los números que nadie usa. Clase 4."
+    },
+    {
+      "id": "vf-pro-10",
+      "tipo": "opcion",
+      "enunciado": "El sistema operativo saca de la CPU a un proceso que estaba a mitad de una cuenta y pone a otro. Cuando el primero vuelve, tiene que empezar la cuenta de nuevo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Antes de cambiar, el sistema guarda los registros del que sale. Cuando le toca otra vez los carga, y sigue desde la instrucción en la que estaba. Clase 4."
+    },
+    {
       "id": "vf-sis-01",
       "tipo": "opcion",
       "enunciado": "En Linux, un programa llama a `fork`. El proceso hijo arranca ejecutando otro programa, con la memoria vacía.",
@@ -383,6 +455,30 @@
       ],
       "correcta": 1,
       "explicacion": "La traza muestra qué pidió el programa y qué le devolvió el kernel. Lo que hizo después con esos valores pasa adentro del programa y ahí no se ve. Clase 7."
+    },
+    {
+      "id": "vf-sis-09",
+      "tipo": "opcion",
+      "enunciado": "En Linux, un programa muestra la hora correcta. Su traza completa, hecha con `strace`, no trae ninguna llamada que la consulte. Las dos cosas pueden pasar juntas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Linux deja consultar la hora sin entrar al kernel, con el código del vDSO. `strace` muestra solo lo que cruza hacia el kernel. Clase 7."
+    },
+    {
+      "id": "vf-sis-10",
+      "tipo": "opcion",
+      "enunciado": "En Linux, un programa abre un archivo común de 9000 bytes y llama dos veces seguidas a `read`, pidiendo 4096. La segunda le trae otra vez los primeros 4096 bytes del archivo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "El kernel recuerda por dónde va la lectura de cada archivo abierto. La primera corre el offset a 4096, y la segunda trae el pedazo que sigue. Clase 7."
     },
     {
       "id": "vf-arc-01",
@@ -575,6 +671,30 @@
       ],
       "correcta": 0,
       "explicacion": "Para ver los modules de procesos ajenos hace falta una sesión elevada. `Select-Object` deja la celda vacía y no avisa, así que el informe tiene que decirlo. Clase 12."
+    },
+    {
+      "id": "vf-scr-09",
+      "tipo": "opcion",
+      "enunciado": "En Bash, la variable `sala` vale `norte`. La orden `echo 'Sala: $sala'`, con comillas simples, escribe `Sala: $sala`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Entre comillas simples, Bash no reemplaza las variables. Con comillas dobles habría escrito `Sala: norte`. Clase 11."
+    },
+    {
+      "id": "vf-scr-10",
+      "tipo": "opcion",
+      "enunciado": "Un script de Bash corre hasta su última línea, que es `exit 3`. Justo después, `echo $?` muestra un 0.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Muestra un 3. El código de salida es el que el script deja con `exit`, y no dice si llegó a la última línea. Por convención, un número distinto de 0 avisa que algo falló. Clase 11."
     },
     {
       "id": "vf-srv-01",

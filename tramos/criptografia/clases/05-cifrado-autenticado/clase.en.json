@@ -1,5 +1,5 @@
 {
-  "original": "aa198355c6c6",
+  "original": "71542e070959",
   "titulo": "Authenticated encryption: neither read nor changed without notice",
   "objetivos": [
     "Predict which text appears on decryption when someone changes a byte encrypted with AES-CTR, and explain why there's no warning.",
@@ -22,7 +22,7 @@
   },
   "bibliografia": {
     "aead-rfc": {
-      "para_que": "In English. §§2.1 and 2.2: what goes in when encrypting, what comes out when decrypting and what associated data is for. It's the reading for part 1 of the practice."
+      "para_que": "In English. §§2.1 and 2.2: what goes in when encrypting, what comes out when decrypting and what associated data is for. It's an optional reading in part 1 of the practice."
     },
     "gcm-nist": {
       "para_que": "In English. Appendix A explains why bits can be changed on purpose in counter mode, and B, what each GCM result assures. It has some mathematics that isn't needed here."
@@ -70,7 +70,7 @@
       "titulo": "The label and the place (6 min)"
     },
     "practica": {
-      "titulo": "Change a payment without the key, and make it get noticed (175 min)"
+      "titulo": "Change a payment without the key, and make it get noticed (147 min)"
     },
     "error": {
       "titulo": "The guide for next season (18 min)",

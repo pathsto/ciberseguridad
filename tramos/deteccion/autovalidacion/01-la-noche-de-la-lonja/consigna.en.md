@@ -1,10 +1,12 @@
 ---
-original: 4a8bbc8dba98
+original: f01d4a5ef172
 ---
 
 # Challenge 1 · Join logs from several sources and say which questions they cannot answer
 
 It covers classes 1 to 4 and can be solved with what you have seen up to class 4.
+
+**The essential classes are enough.** Class 4 helps, but it is to go deeper: you do not need it. You can write the rule in part 3 as steps.
 
 A fish market in a port, where the catch is auctioned, has three logs of the same night, and each one says things its own way. You turn them into one same shape, find out who was behind each name, join two sources by time and say which questions are left without an answer. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
 

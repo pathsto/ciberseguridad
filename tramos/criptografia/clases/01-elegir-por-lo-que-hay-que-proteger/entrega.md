@@ -7,7 +7,7 @@ Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 - Sobre si una misma solución sirve para los dos pedidos, mi primera respuesta fue… Ahora respondería…
 - Sobre el método que nadie conoce, mi primera respuesta fue… Ahora respondería…
 - Sobre lo que faltaba preguntar, mi primera respuesta fue… Ahora respondería…
-- La prueba que cambió mi respuesta, o la que la sostuvo, fue… (por ejemplo, un renglón de `marca.py`, un pedido de la tabla o un párrafo del NIST).
+- La prueba que cambió mi respuesta, o la que la sostuvo, fue… (por ejemplo, un renglón de `marca.py`, un pedido de la tabla o, si hiciste la parte 1, un párrafo del NIST).
 - La cambiaría si…
 
 ## Presentá tu trabajo (7 min)
@@ -18,7 +18,7 @@ Dejá en limpio:
 - qué herramienta cambiaste al comparar con la solución, y qué dato te lo hizo ver;
 - tu respuesta al pedido 7;
 - los programas, tus predicciones y las salidas, con «ejecutado» o «leído» al lado de cada una;
-- tu dictamen del aviso de cobro.
+- tu dictamen del aviso de cobro, si hiciste la parte 5.
 
 Después escribí un pedido real que hayas escuchado, sin nombres ni datos de nadie, y contestá las tres preguntas. Si te falta un dato, escribí qué preguntarías.
 

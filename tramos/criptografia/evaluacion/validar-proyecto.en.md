@@ -1,5 +1,5 @@
 ---
-original: 52927b52c177
+original: 93a2fe8eb5a4
 ---
 
 # Validate your project
@@ -162,7 +162,7 @@ You decide. The project is done when every objective is “achieved” or “not
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, “Backup”, “Keys” and “Old records” don’t count. In “Order” the hash of the data isn’t needed, and in “Table” one accepted case and the rejections for expired, used and addressed to someone else are enough.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, “Backup”, “Keys” and “Old records” don’t count. In “Order” the hash of the data isn’t needed, and in “Table” one accepted case and the rejections for expired, used and addressed to someone else are enough. In “Library” only the signatures count: encrypting and computing hashes is optional.
 
 - [ ] **Backup.** With everything the agent holds, a backup cannot be opened. The signed record carries inside it the hash of the encrypted backup, the number, the date and the recipient.
 - [ ] **Library.** Encrypting, signing and computing hashes comes from a maintained library. There is no algorithm of my own.

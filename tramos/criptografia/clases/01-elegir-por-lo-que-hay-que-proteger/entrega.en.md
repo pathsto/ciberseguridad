@@ -1,5 +1,5 @@
 ---
-original: 0ae41abe3d7d
+original: a19f4a241465
 ---
 # Your revised decision
 
@@ -10,7 +10,7 @@ Copy your answer to the opening question without changing it. Then answer:
 - On whether a single solution works for both requests, my first answer was… Now I'd answer…
 - On the method nobody knows, my first answer was… Now I'd answer…
 - On what still had to be asked, my first answer was… Now I'd answer…
-- The evidence that changed my answer, or that held it up, was… (for example, a line of `marca.py`, a request in the table or a paragraph from NIST).
+- The evidence that changed my answer, or that held it up, was… (for example, a line of `marca.py`, a request in the table or, if you did part 1, a paragraph from NIST).
 - I'd change it if…
 
 ## Present your work (7 min)
@@ -21,7 +21,7 @@ Make a clean copy of:
 - which tool you changed when comparing with the solution, and which detail made you see it;
 - your answer to request 7;
 - the programs, your predictions and the outputs, with “run” or “read” next to each one;
-- your verdict on the payment notice.
+- your verdict on the payment notice, if you did part 5.
 
 Then write down a real request you've heard, without anyone's name or data, and answer the three questions. If a piece of information is missing, write what you'd ask.
 

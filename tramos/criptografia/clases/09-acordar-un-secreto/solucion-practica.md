@@ -2,9 +2,9 @@
 
 Las salidas son del laboratorio, corrido en macOS con Python 3.12.16 y cryptography 51.0.1. Si la tuya dice otra cosa, vale la tuya: anotala y buscá la causa.
 
-## 1. Leer y hacer la cuenta a mano
+## 1. Hacer la cuenta a mano
 
-**La lectura.**
+**La lectura (optativa).**
 
 1. A la vista viajan p, g y las dos claves públicas. No se mandan nunca los dos números guardados ni el secreto.
 2. Uno de los dos números guardados. Con cualquiera de ellos y la clave pública de la otra parte se calcula el secreto. Encontrarlo es el problema del logaritmo discreto.
@@ -23,7 +23,7 @@ Alcanzó con 9 valores. En el peor caso son 36, de 1 a 36. También vale buscar 
 
 **Lo que esto no demuestra:** que haya un atajo para números grandes. Encontraste el número porque la lista era corta.
 
-## 2. Que pruebe la computadora
+## 2. Que pruebe la computadora (optativa)
 
 `numeros.py 37 2 9 15` muestra 31, 23 y el secreto 6 de los dos lados. El 15 sale de seguir la lista hasta el 23.
 

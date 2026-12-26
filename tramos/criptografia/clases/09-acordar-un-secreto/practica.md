@@ -1,6 +1,6 @@
 # Acordar un secreto, recuperarlo y descubrir a la repetidora
 
-La práctica suma 175 minutos en cinco partes. Podés cortar al terminar cualquiera. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3, antes de volver a los números chicos.
+Lo esencial de la práctica suma 138 minutos en cinco partes. Hay además dos secciones **optativas**, al final de las partes 1 y 2, que agregan 37. Lo demás de la clase se hace entero sin ellas. Podés cortar al terminar cualquiera. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3, antes de volver a los números chicos.
 
 **Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, el README del laboratorio y las páginas enlazadas. Sirve para buscar cómo se usa algo, no para que te den el resultado. En la parte 5, **sin ayuda**. Todo es gratis y sin cuenta.
 
@@ -18,16 +18,9 @@ El barco, la base y la repetidora son inventados, y los tres están adentro de t
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje, y mirá «Si algo falla» en el [README del laboratorio](https://github.com/pathsto/ciberseguridad/tree/main/tramos/criptografia/labs/09-secreto-a-la-vista).
 
-## 1. Leer y hacer la cuenta a mano (40 min)
+## 1. Hacer la cuenta a mano (25 min)
 
-**La lectura (15 min).** En [Intercambio de claves de Diffie-Hellman](https://es.wikipedia.org/wiki/Diffie-Hellman), de Wikipedia, leé «Versión básica» y «Ataques». Las fórmulas de «Descripción detallada» son la misma cuenta de la primera lectura: podés saltear la demostración. Contestá:
-
-1. ¿Qué números viajan a la vista y cuáles no se mandan nunca?
-2. ¿Qué tendría que averiguar alguien que solo escucha para calcular el secreto?
-3. ¿Qué puede hacer quien se mete en el medio, y qué le falta al intercambio para impedirlo?
-4. La página en español dice que p tiene que tener «200 o más dígitos». La página en inglés pide al menos 600, o 2048 bits, que es más o menos lo mismo. Otra página, [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), en inglés, cuenta en «Integers modulo p» que en diciembre de 2019 se resolvió un caso con un primo de 240 dígitos. ¿Cuál de los dos tamaños no usarías, y con qué dato lo justificás? Las páginas pueden cambiar: si alguna ya dice otra cosa, contestá con los tamaños de esta consigna, que son los del 23 de diciembre de 2026.
-
-**La cuenta (25 min).** Con lápiz y papel; una calculadora común sirve. Usá p = 37 y g = 2.
+Con lápiz y papel; una calculadora común sirve. Usá p = 37 y g = 2.
 
 1. La base guarda 7 y el barco guarda 10. Calculá qué manda cada uno.
 2. Calculá el secreto dos veces: como la base y como el barco. Para una potencia grande, multiplicá de a poco y tomá el resto en cada paso. Por ejemplo, 25² = 625, y 625 mod 37 = 33.
@@ -35,27 +28,49 @@ El barco, la base y la repetidora son inventados, y los tres están adentro de t
 4. Ahora **sos quien escucha**. En otro intercambio, también con p = 37 y g = 2, la base mandó 31 y el barco mandó 23. Hacé una lista con los restos de 2¹, 2², 2³… hasta encontrar un número guardado, y con él calculá el secreto.
 5. ¿Cuántos valores probaste? ¿Cuántos habrías tenido que probar en el peor caso?
 
-**Para retomar:** guardá tus respuestas, los dos secretos y la lista.
+**Para retomar:** guardá los dos secretos y la lista.
 
-## 2. Que pruebe la computadora (30 min)
+### Optativa: leer sobre Diffie-Hellman (15 min)
 
-1. **Conseguí el laboratorio.** La **terminal** es el programa donde se escriben comandos: se llama Terminal en Linux y en Mac, y PowerShell en Windows. Escribí un comando, apretá Enter y esperá a que termine. Con `git`:
+**Esta parte es optativa.** Si la salteás, no comparás la explicación de la clase con otra. La primera y la tercera lectura ya cubren lo que hace falta: pasá a la parte 2.
 
-   ```sh
-   git clone --depth 1 https://github.com/pathsto/ciberseguridad
-   cd ciberseguridad/tramos/criptografia/labs/09-secreto-a-la-vista
-   ```
+En [Intercambio de claves de Diffie-Hellman](https://es.wikipedia.org/wiki/Diffie-Hellman), de Wikipedia, leé «Versión básica» y «Ataques». Las fórmulas de «Descripción detallada» son la misma cuenta de la primera lectura: podés saltear la demostración. Contestá:
 
-   `git clone` descarga el repositorio y `cd` entra en una carpeta. Sin `git`, descargá el [ZIP](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip), descomprimilo y entrá con `cd` en esa misma carpeta del laboratorio.
-2. **Comprobá tu cuenta.** `python3` es el programa que corre Python; en Windows escribí `py`. Después van el archivo y cuatro números: p, g, el que guarda la base y el que guarda el barco.
+1. ¿Qué números viajan a la vista y cuáles no se mandan nunca?
+2. ¿Qué tendría que averiguar alguien que solo escucha para calcular el secreto?
+3. ¿Qué puede hacer quien se mete en el medio, y qué le falta al intercambio para impedirlo?
+4. La página en español dice que p tiene que tener «200 o más dígitos». La página en inglés pide al menos 600, o 2048 bits, que es más o menos lo mismo. Otra página, [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), en inglés, cuenta en «Integers modulo p» que en diciembre de 2019 se resolvió un caso con un primo de 240 dígitos. ¿Cuál de los dos tamaños no usarías, y con qué dato lo justificás? Las páginas pueden cambiar: si alguna ya dice otra cosa, contestá con los tamaños de esta consigna, que son los del 23 de diciembre de 2026.
+
+**Para retomar:** guardá tus cuatro respuestas.
+
+## 2. Conseguir el laboratorio (8 min)
+
+**Conseguí el laboratorio.** La **terminal** es el programa donde se escriben comandos: se llama Terminal en Linux y en Mac, y PowerShell en Windows. Escribí un comando, apretá Enter y esperá a que termine. Con `git`:
+
+```sh
+git clone --depth 1 https://github.com/pathsto/ciberseguridad
+cd ciberseguridad/tramos/criptografia/labs/09-secreto-a-la-vista
+```
+
+`git clone` descarga el repositorio y `cd` entra en una carpeta. Sin `git`, descargá el [ZIP](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip), descomprimilo y entrá con `cd` en esa misma carpeta del laboratorio.
+
+En la práctica, `python3` es el programa que corre Python. En Windows, escribí `py` en su lugar.
+
+**Para retomar:** anotá la ruta de esa carpeta.
+
+### Optativa: que pruebe la computadora (22 min)
+
+**Esta parte es optativa.** Si la salteás, no medís cuánto tarda tu máquina en probar todos los valores. En la parte 1 ya los probaste a mano, y la primera lectura dice qué demuestra esa prueba y qué no: pasá a la parte 3.
+
+1. **Comprobá tu cuenta.** Después de `python3` van el archivo y cuatro números: p, g, el que guarda la base y el que guarda el barco.
 
    ```sh
    python3 numeros.py 37 2 7 10
    ```
 
    Repetilo con los dos números de tu intercambio escuchado: el que encontraste y el que falta. ¿Cómo conseguís el que falta? Está en tu lista, si la seguís un poco más.
-3. Abrí `numeros.py` con un editor de texto. `pow(g, numero, p)` eleva g a ese número y toma el resto al dividir por p. `sys.argv` es la lista de lo que escribiste después de `python3`, e `import` carga un módulo, que es código ya escrito que tu programa puede usar.
-4. **La predicción.** `adivinar.py` arma un intercambio al azar y hace lo mismo que vos con la lista. Mirá la función `buscar`: ¿qué datos recibe? ¿Está ahí alguno de los números guardados? Antes de correr, escribí cuántos valores habrá que probar, como mucho, si p tiene 4, 6 y 8 cifras.
+2. Abrí `numeros.py` con un editor de texto. `pow(g, numero, p)` eleva g a ese número y toma el resto al dividir por p. `sys.argv` es la lista de lo que escribiste después de `python3`, e `import` carga un módulo, que es código ya escrito que tu programa puede usar.
+3. **La predicción.** `adivinar.py` arma un intercambio al azar y hace lo mismo que vos con la lista. Mirá la función `buscar`: ¿qué datos recibe? ¿Está ahí alguno de los números guardados? Antes de correr, escribí cuántos valores habrá que probar, como mucho, si p tiene 4, 6 y 8 cifras.
 
    ```sh
    python3 adivinar.py 4
@@ -64,8 +79,8 @@ El barco, la base y la repetidora son inventados, y los tres están adentro de t
    ```
 
    Corré el último tres veces. ¿Por qué cambia tanto el intento en el que aparece?
-5. Dividí intentos por segundos en la corrida de 8 cifras: es tu velocidad. Con ella, ¿cuánto llevaría recorrer todos los valores si p tuviera 30 cifras? Un 1 seguido de 30 ceros es buena aproximación.
-6. Alguien lee tu cuenta y dice: «Listo, usamos 30 cifras». ¿Qué le contestás?
+4. Dividí intentos por segundos en la corrida de 8 cifras: es tu velocidad. Con ella, ¿cuánto llevaría recorrer todos los valores si p tuviera 30 cifras? Un 1 seguido de 30 ceros es buena aproximación.
+5. Alguien lee tu cuenta y dice: «Listo, usamos 30 cifras». ¿Qué le contestás?
 
 Sin Python: **salidas A**.
 
@@ -144,8 +159,8 @@ Volvés a los números chicos, porque así se ve la cuenta de cada parte. Esta p
    cp camino.py trabajo/
    ```
 
-   `mkdir` crea una carpeta y `cp` copia un archivo. Abrí `trabajo/camino.py`. Vas a tocar solo las tres funciones marcadas. Lo que está adentro de una función empieza con cuatro espacios.
-2. **`acordar`.** Reemplazá `return None` por la cuenta que hiciste a mano: el secreto, a partir del número propio y de la clave que llegó. `P` es el primo. Predecí qué dirán las tres preguntas del segundo bloque y corré:
+   `mkdir` crea una carpeta y `cp` copia un archivo. Abrí `trabajo/camino.py` con un editor de texto. Vas a tocar solo las tres funciones marcadas. Lo que está adentro de una función empieza con cuatro espacios.
+2. **`acordar`.** Reemplazá `return None` por la cuenta que hiciste a mano: el secreto, a partir del número propio y de la clave que llegó. `P` es el primo. En Python, `pow(a, b, P)` eleva a a la potencia b y toma el resto al dividir por P. Predecí qué dirán las tres preguntas del segundo bloque y corré:
 
    ```sh
    python3 trabajo/camino.py
@@ -341,4 +356,4 @@ Por teléfono, el barco dicta la huella de su clave: 3d45 8bec e7f7 e861
   ¿misma clave? False
 ```
 
-> **Fuente:** las preguntas de la parte 1 se contestan con [Intercambio de claves de Diffie-Hellman](https://es.wikipedia.org/wiki/Diffie-Hellman), [Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) y [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), de colaboradores de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El uso de ML-KEM en Python, de [ML-KEM key encapsulation](https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mlkem/), de la biblioteca cryptography, que solo se enlaza. El laboratorio y los casos son propios.
+> **Fuente:** las preguntas de la lectura optativa de la parte 1 se contestan con [Intercambio de claves de Diffie-Hellman](https://es.wikipedia.org/wiki/Diffie-Hellman), [Diffie–Hellman key exchange](https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange) y [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), de colaboradores de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El uso de ML-KEM en Python, de [ML-KEM key encapsulation](https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mlkem/), de la biblioteca cryptography, que solo se enlaza. El laboratorio y los casos son propios.

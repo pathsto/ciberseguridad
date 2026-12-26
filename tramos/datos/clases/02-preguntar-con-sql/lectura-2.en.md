@@ -1,7 +1,22 @@
 ---
-original: 9cb44541180b
+original: 1e319bb2e03f
 ---
 # And, or, not and parentheses
+
+## Three words for joining conditions
+
+Each comparison gives true (T) or false (F) on a row. `AND` asks for **both** to be met. `OR` asks for **at least one**: if both are met, that counts too. With two conditions there are four possible cases, and this table has them all:
+
+| First | Second | First `AND` second | First `OR` second |
+| --- | --- | --- | --- |
+| T | T | T | T |
+| T | F | F | T |
+| F | T | F | T |
+| F | F | F | F |
+
+`NOT` flips the value of a condition: what is true becomes false, and what is false becomes true.
+
+With report 5, a closed one about a disk: `tipo = 'disco' AND estado = 'abierto'` gives T and F, that is F, and it stays out. With `OR` in the middle it gives T, and it gets through.
 
 ## One request, two readings
 
@@ -62,7 +77,7 @@ You also have to repeat the column. `tipo = 'acceso' OR 'red'` doesn’t compare
 
 ## To complete: what NOT negates
 
-`NOT` flips a value. Since it’s grouped before `AND`, without parentheses it negates only the comparison next to it:
+`NOT` is grouped before `AND`. So, without parentheses, it negates only the comparison next to it:
 
 | Condition | Rows that get through |
 | --- | --- |

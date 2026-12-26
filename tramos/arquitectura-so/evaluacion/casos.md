@@ -112,7 +112,7 @@ while true; do
 done
 ```
 
-El `&` lanza `pesar` y sigue con la línea de abajo sin esperarlo. `pesar` es un programa ya compilado, de dos hilos: abre la balanza en `/dev/ttyUSB0`, espera a que mande un peso, lo escribe con la hora y termina. Siempre tardó un segundo.
+El `&` lanza `pesar` y sigue con la línea de abajo sin esperarlo. `pesar` es un programa ya compilado, de dos hilos. Un hilo es una tarea que corre adentro de un proceso; todo proceso tiene por lo menos uno. `pesar` abre la balanza en `/dev/ttyUSB0`, espera a que mande un peso, lo escribe con la hora y termina. Siempre tardó un segundo.
 
 Hoy es jueves 12 de noviembre, son las 14:05, y el último peso es de las 6:10. La máquina no se reinició. Cuando la cuenta tiene 200 hilos en total, el kernel no le deja crear más. Una administradora, que sí tiene `sudo`, junta esto:
 
@@ -140,7 +140,7 @@ $ sudo ls -l /proc/2210/fd/3
 lrwx------ 1 colmenas colmenas 64 Nov 12 14:04 /proc/2210/fd/3 -> /dev/ttyUSB0
 ```
 
-La línea de `read` quedó así, sin cerrar, durante los dos minutos que la administradora miró. En el grupo proponen:
+`NLWP` es cuántos hilos tiene el proceso, y `ps -L` escribe una línea por cada hilo, no por cada proceso. La línea de `read` quedó así, sin cerrar, durante los dos minutos que la administradora miró. En el grupo proponen:
 
 - Fabi: «Matá `rueda.sh` y lanzalo de nuevo, que se limpia todo.»
 - Gael: «Ya llegó al tope de la cuenta. Que lo suban a 1000.»

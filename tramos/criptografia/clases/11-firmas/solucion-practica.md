@@ -13,7 +13,7 @@ Pasa, no pasa, `False` y pasa.
 
 **Lo que esto no demuestra:** quién es Irene. El programa creó las claves recién y no están atadas a ninguna persona.
 
-## 2. Las lecturas
+## 2. Las lecturas (optativa)
 
 **NIST.** Tiene que seguir secreta la clave privada. M1 es lo que se firmó y M2, lo que llegó: pueden ser distintos, y eso es justo lo que se comprueba. La firma sola no dice cuándo se hizo. El documento es de marzo de 2020, cuatro años antes de que se normalizara ML-DSA: sirve para entender qué promete una firma, no para elegir algoritmo hoy.
 
