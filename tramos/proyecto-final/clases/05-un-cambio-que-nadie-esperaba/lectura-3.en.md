@@ -1,5 +1,5 @@
 ---
-original: b9a593456211
+original: 953b761bb6b9
 ---
 # Choose, change little and be able to go back
 
@@ -47,5 +47,7 @@ The weather service adds a notice: during the coming month it will sometimes sen
 - What gets stopped is tested together with what gets allowed.
 - Waiting counts if it says who, until when and which signal brings it forward.
 - The way back is rehearsed, and it says what doesn’t come back.
+
+To compare with what you decided: always multiplying isn’t enough, because it spoils the answers that come in the old unit. You read the field and convert only when needed. If the field is missing, you don’t guess: you treat it as if the service hadn’t answered, and call off the class.
 
 > **Source:** that a risk can be accepted, avoided or reduced, and that a change is tested beforehand, checked afterwards and followed by correcting the documents, adapted from sections 3.3.2 and 3.3.3 of [NIST SP 800-128](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf). The summary is ours. The four parts of the way back and the case are ours too.

@@ -40,7 +40,7 @@ El sexto es el que más cuesta ver, porque no está escrito en ningún papel: es
 prueba,estado,por_que,en_su_lugar
 06-orden-reservar,no alcanza,Si los números no se convierten también termina bien: rechaza la reserva ajena y todas las propias,Se lee junto con 01-reserva. Además test_el_modelo_nuevo_no_cancela_lo_ajeno mira el motivo del rechazo
 10-prenda-ocupada,no alcanza,Le pasa lo mismo: la frena el límite del grupo y no el de la prenda ocupada,Se lee junto con 04-dos-fechas
-01-reserva,sirve,Falló apenas cambió la forma,
+01-reserva,sirve,Con la forma vieja escrita a mano pasa igual y no avisa. Sirve porque ahora corre con modelo_nuevo.py: ahí falló,
 uso normal,sirve,Las tareas 6 y 7 usan al agente y fallaron las dos,
 test_secreto_viejo_no_sirve,sirve,No pasa por el agente,
 ```

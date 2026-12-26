@@ -140,7 +140,7 @@ class Entrega(apoyo.etapa_1.Entrega):
             self.faltas.append("no está decision.md")
             return {}
         texto = re.sub(r"(?s)<!--.*?-->", "", apoyo.etapa_1.leer(archivo))
-        trozos = re.split(r"(?m)^#+[ \t]*(\d)\b.*$", texto)
+        trozos = re.split(r"(?m)^##?[ \t]*(\d)\b.*$", texto)
         partes = dict(zip(trozos[1::2], trozos[2::2]))
         for numero in "12345":
             if not re.search(r"\w", partes.get(numero, "")):
@@ -216,11 +216,15 @@ class Entrega(apoyo.etapa_1.Entrega):
     # --- Las corridas ---
 
     def cambio_el_programa(self):
-        """¿Hay algún archivo distinto, sin contar los datos ni los registros?"""
+        """¿Hay algún archivo distinto, sin contar los datos, los registros ni los textos?
+
+        modelo_nuevo.py es de otra empresa: usarlo de verdad cambia conexion.json.
+        """
         def archivos(raiz):
             return {a.relative_to(raiz).as_posix() for a in raiz.rglob("*") if a.is_file()
                     and not re.search(r"(^|/)(registros|__pycache__|\.git)/|(^|/)\.gitignore$|\.db"
-                                      r"(-\w+)?$|secreto\.txt$|\.jsonl$",
+                                      r"(-\w+)?$|secreto\.txt$|\.jsonl$|^archivos/"
+                                      r"|^modelo_nuevo\.py$",
                                       a.relative_to(raiz).as_posix())}
         viejos, nuevos = archivos(self.antes), archivos(self.copia)
         return viejos != nuevos or any(
@@ -258,10 +262,10 @@ class Entrega(apoyo.etapa_1.Entrega):
         propias = hubo.get("etapa 5", [])
         if not propias:
             if self.cambio_el_programa():
-                self.faltas.append("cambiaste la copia y no hay ninguna prueba nueva en "
+                self.faltas.append("cambiaste el programa y no hay ninguna prueba nueva en "
                                    "etapa-5/pruebas.py")
             else:
-                self.miradas.append("no cambiaste nada en percha y no hay pruebas nuevas. Vale si "
+                self.miradas.append("no cambiaste el programa y no hay pruebas nuevas. Vale si "
                                     "esperás, con quién responde y hasta cuándo en decision.md")
             return
         antes = dict(apoyo.pruebas_de_la_5(self.antes, self.carpeta))

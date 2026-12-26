@@ -18,7 +18,7 @@ El verificador trabaja sobre duplicados: tu copia no cambia. Comprueba:
 - que las horas no pasen de 8, que coincidan con la hoja y que incluyan la revisión;
 - que `decision.md` tenga sus cinco partes;
 - que todo siga andando en tu copia, salvo las pruebas que anotaste como `dejada`;
-- que, si cambiaste la copia, alguna prueba nueva falle en `antes/` y pase ahora;
+- que, si cambiaste el programa, alguna prueba nueva falle en `antes/` y pase ahora;
 - que el inventario, las flechas, los escenarios y las decisiones sigan encajando;
 - que en `vuelta.txt` pase lo mismo que antes de la noticia.
 

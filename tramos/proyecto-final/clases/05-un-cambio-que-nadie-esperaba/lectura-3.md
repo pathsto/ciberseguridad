@@ -45,4 +45,6 @@ El servicio del tiempo agrega un aviso: durante el mes próximo, a veces va a ma
 - Esperar vale con quién, hasta cuándo y qué señal lo adelanta.
 - La vuelta atrás se ensaya, y dice qué no vuelve.
 
+Para comparar con lo que decidiste: multiplicar siempre no alcanza, porque arruina las respuestas que vienen en la unidad vieja. Se lee el campo y se convierte solo cuando hace falta. Si el campo no viene, no se adivina: se trata como si el servicio no hubiera contestado, y se suspende.
+
 > **Fuente:** que un riesgo se puede aceptar, evitar o reducir, que el cambio se prueba antes, se comprueba después y se corrigen los documentos, adaptado de las secciones 3.3.2 y 3.3.3 de [NIST SP 800-128](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf). Resumen y traducción propios. Las cuatro partes de la vuelta atrás y el caso son propios.

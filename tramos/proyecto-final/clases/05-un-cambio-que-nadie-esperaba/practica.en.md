@@ -1,5 +1,5 @@
 ---
-original: 216ee851af97
+original: 69783a140939
 ---
 # A change nobody expected, at La Percha Andariega
 
@@ -152,7 +152,7 @@ They’re from [NIST SP 800-128](https://nvlpubs.nist.gov/nistpubs/SpecialPublic
 
    | News | What to do in `ensayo` |
    | --- | --- |
-   | The model | Copy `etapa-5/modelo_nuevo.py` into it, put it under `agente` in `ensayo/conexion.json` and run everything. See what fails, and with which message |
+   | The model | Copy `etapa-5/modelo_nuevo.py` into it, put it under `agente` in `ensayo/conexion.json` and run everything. See what fails, and with which message. Those tests passed in `antes.txt`: there the requests were written in the old form |
    | The person | Sign in with `simon` and the password, and open a page |
    | The warehouse | Add Irene’s account with the `deposito` role, in the database and in `conexion.json`. Open a loan with it |
    | The backups | Cut in half a backup from another day, one of those already in `copias/`, and run everything |

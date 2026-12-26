@@ -280,6 +280,26 @@ shutil.copy(LAB / "plantillas/es/pruebas.py", esperar / DE)
 shutil.copy(esperar / DE / "antes/archivos/como-arrancar.txt", esperar / "percha/archivos")
 acepta("esperar sin cambiar el programa, si está escrito", esperar)
 
+# Esperar con el modelo como dice su hoja: modelo_nuevo.py copiado para mirarlo y el procedimiento
+# de Nadia escrito en archivos/. El programa y conexion.json quedan igual.
+mirando = abrir("esperar-modelo", "modelo")
+for nombre in ("supuestos.csv", "pruebas.csv"):
+    shutil.copy(BUENAS["modelo"] / DE / nombre, mirando / DE)
+shutil.copy(LAB / "modelo_nuevo.py", mirando / "percha")
+armar.escribir(mirando, {
+    "percha/archivos/sin-agente.txt": "Nadia lee mensajes.csv y contesta a mano.\n",
+    f"{DE}/horas.csv": "medida,horas,que_incluye\nsin-agente,2,Escribirlo y probar dos mensajes\n"
+    "revisar-todo,2,Todo\n",
+    f"{DE}/decision.md": "# Qué hago con la noticia\n\n## 1. El riesgo\n\nEl 21 de enero el agente deja "
+    "de andar. Le toca a Nadia.\n\n## 2. Las opciones\n\nEsperar: 4 horas. Adaptar: 6 horas.\n\n"
+    "## 3. Qué elijo\n\nEsperar. Adaptaría si llegan más de diez mensajes por día.\n\n"
+    "## 4. Qué queda abierto\n\nOlga mira hasta el 15 de enero, o antes si el proveedor contesta.\n\n"
+    "## 5. Cómo se vuelve atrás\n\n### 1. Borrar los dos archivos\n\nmodelo_nuevo.py y "
+    "sin-agente.txt.\n\n### 2. Correr todo\n\nNo tiene fecha y no se pierde nada.\n"})
+(mirando / DE / "despues.txt").write_text(python(mirando, LAB / "todo.py", "percha")[1], "utf-8")
+shutil.copy(mirando / DE / "despues.txt", mirando / DE / "vuelta.txt")
+acepta("esperar con el modelo, con archivos de más y subtítulos numerados", mirando)
+
 # La hoja del día, en lugar de una cuenta.
 HOJA = '''"""Arma la hoja del segundo depósito. Uso: python3 hoja.py"""
 import csv
@@ -367,6 +387,14 @@ rechaza("una vuelta atrás que rompe el uso normal", "en vuelta.txt, el uso norm
 sin_prueba = otra("sin-prueba", "deposito")
 shutil.copy(LAB / "plantillas/es/pruebas.py", sin_prueba / DE)
 rechaza("un cambio sin ninguna prueba nueva", "no hay ninguna prueba nueva", sin_prueba)
+adaptada = otra("adaptada-sin-prueba", "modelo")
+shutil.copy(LAB / "plantillas/es/pruebas.py", adaptada / DE)
+rechaza("adaptar el agente sin ninguna prueba nueva", "no hay ninguna prueba nueva", adaptada)
+usado = abrir("modelo-en-uso", "modelo")
+shutil.copytree(mirando / DE, usado / DE, dirs_exist_ok=True)
+shutil.copy(LAB / "modelo_nuevo.py", usado / "percha")
+armar.cambiar(usado / "percha/conexion.json", "agente/agente.py", "modelo_nuevo.py")
+rechaza("poner el modelo nuevo en uso sin ninguna prueba", "no hay ninguna prueba nueva", usado)
 siempre = otra("siempre-pasa", "copias")
 armar.escribir(siempre, {f"{DE}/pruebas.py": "from caso import Caso\n\n\nclass Pruebas(Caso):\n"
                          "    def test_nada(self):\n        self.assertTrue(True)\n"})

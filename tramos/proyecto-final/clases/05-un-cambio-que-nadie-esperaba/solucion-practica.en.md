@@ -1,5 +1,5 @@
 ---
-original: 9456c3353a98
+original: 3af3dd881d70
 ---
 # Solution: a change nobody expected
 
@@ -43,7 +43,7 @@ The sixth is the hardest to see, because it isn’t written in any of the paperw
 prueba,estado,por_que,en_su_lugar
 06-orden-reservar,not enough,If the numbers aren’t converted it ends well too: it rejects someone else’s booking and all of the group’s own,Read together with 01-reserva. Also test_el_modelo_nuevo_no_cancela_lo_ajeno looks at the reason for the rejection
 10-prenda-ocupada,not enough,The same happens to it: the group limit stops it and not the one about the costume being taken,Read together with 04-dos-fechas
-01-reserva,useful,It failed as soon as the form changed,
+01-reserva,useful,With the old form written by hand it still passes and gives no warning. It’s useful because it now runs with modelo_nuevo.py: there it failed,
 uso normal,useful,Tasks 6 and 7 use the agent and both failed,
 test_secreto_viejo_no_sirve,useful,It doesn’t go through the agent,
 ```

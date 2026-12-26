@@ -145,7 +145,7 @@ Son de [NIST SP 800-128](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/N
 
    | Noticia | Qué hacer en `ensayo` |
    | --- | --- |
-   | El modelo | Copiale `etapa-5/modelo_nuevo.py`, ponelo en `agente` de `ensayo/conexion.json` y corré todo. Mirá qué falla, y con qué mensaje |
+   | El modelo | Copiale `etapa-5/modelo_nuevo.py`, ponelo en `agente` de `ensayo/conexion.json` y corré todo. Mirá qué falla, y con qué mensaje. Esas pruebas pasaban en `antes.txt`: ahí los pedidos estaban escritos con la forma vieja |
    | La persona | Entrá con `simon` y su clave, y abrí una página |
    | El depósito | Sumá la cuenta de Irene con el rol `deposito`, en la base y en `conexion.json`. Abrí un préstamo con ella |
    | Las copias | Cortá por la mitad una copia de otro día, de las que ya hay en `copias/`, y corré todo |

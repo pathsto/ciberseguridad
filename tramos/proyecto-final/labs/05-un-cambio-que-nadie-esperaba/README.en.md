@@ -1,5 +1,5 @@
 ---
-original: a7855f4f4593
+original: 7dfae48088f8
 ---
 # A change nobody expected: La Percha Andariega
 
@@ -21,7 +21,7 @@ The checker works on duplicates: your copy doesn’t change. It checks:
 - that the hours are 8 or fewer, match the sheet and include the review;
 - that `decision.md` has its five sections;
 - that everything still works in your copy, except the tests you marked as `dropped`;
-- that, if you changed the copy, some new test fails in `antes/` and passes now;
+- that, if you changed the program, some new test fails in `antes/` and passes now;
 - that the inventory, the arrows, the scenarios and the decisions still fit together;
 - that `vuelta.txt` shows the same passing as before the news.
 
