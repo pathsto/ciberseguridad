@@ -14,7 +14,7 @@ Las equivocadas son la **4**, la **6** y la **9**.
 
 - **1**: 30 − 20 = 10 y 28 − 24 = 4. Dice cuánto bajó cada uno y no lo atribuye a nada.
 - **2**: lo que los separa fue 2, 1, 3, 1 y 2. Los cambios fueron −1, +2, −2 y +1.
-- **3**: pasó de 2 a −4, cambió 6, y antes no pasaba de 2. A diferencia de la 6, supera lo que cambiaba solo, y además dice la condición.
+- **3**: pasó de 2 a −4, cambió 6, y antes nunca había cambiado más de 2. A diferencia de la 6, supera lo que cambiaba solo, y además dice la condición.
 - **5** sale de la línea 3. Separa las dos cosas que muchas veces se confunden.
 - **7**: 900 ÷ 120 = 7,5. Con 7 se ahorran 840 y no alcanza.
 - **8**: es la cuenta de 0,81. Dice qué tan probable era sin la conexión, y ahí se detiene. La 9 da el paso de más.

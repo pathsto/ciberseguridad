@@ -50,7 +50,7 @@ En la columna D va lo que las separa y en la E, cuánto cambió. Escribí `=B2-C
 
 **Antes de mirar los resultados,** escribí si creés que el cambio de E8 se va a destacar.
 
-1. **¿Venían parecidas?** Compará el promedio de lo que las separa en los trimestres 1 a 3 con el de los trimestres 4 a 6. ¿Una se va alejando de la otra?
+1. **¿Venían parecidas?** Miralo de dos maneras. A la larga: compará el promedio de lo que las separa en los trimestres 1 a 3 con el de los trimestres 4 a 6. ¿Una se va alejando de la otra? De un trimestre al siguiente: ¿en cuántos de los cinco cambios subieron o bajaron las dos juntas?
 2. **¿Cuánto cambiaba solo?** Buscá el cambio más grande entre E3 y E7, hacia arriba o hacia abajo.
 3. Escribí la conclusión sobre el filtro en una frase.
 4. **¿Cuántos trimestres más?** Usá la tabla de la segunda lectura. ¿Cuántos hacen falta de cada lado, y cuántos faltan después del 7?

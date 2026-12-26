@@ -1,5 +1,5 @@
 ---
-original: 67241ba7d3ac
+original: 2ff8f3c01c1c
 ---
 # A reference solution
 
@@ -31,14 +31,14 @@ Your sentences may be different. The numbers in parts 2, 3 and 5 and the kinds i
 | 6 | 40 | 38 | 2 | +4 |
 | 7 | 26 | 30 | −4 | **−6** |
 
-1. The average of the first three is 2.33 and that of the next three, 0.33. The gap goes back and forth near zero, and there’s no sign of one moving away from the other. That’s enough to say they were moving alike, with only six quarters.
+1. Over the longer run, yes. The average of the first three is 2.33 and that of the next three, 0.33: there’s no sign of one moving away from the other. From one quarter to the next, no. Only from 4 to 5 did both fall; in the other four changes, one went up and the other went down. That’s why the gap jumps so much, a single quarter says little and it’s better to compare averages. The condition is only partly supported, and with only six quarters.
 2. 9, from quarter 2 to 3. It also changed by 7 from 1 to 2.
 3. **With this data we can’t tell.** The gap fell by 6 with the filter, but without it, it had already changed by 7 and 9.
 4. 9 ÷ 1.41 is 6.4: not enough. 9 ÷ 1.73 is 5.2, less than 6. At least three are needed on each side. After quarter 7, **two more are missing**, if the fall is sustained.
 
 **Checking the sheet:** Sur would have had 38 − 14 = 24. With 24 in C8, the gap stays at 2, the same as before, and E8 gives 0.
 
-5. The average went from 0.33 to −6: it changed by 6.33. That’s more than 5.2. Now about 6 fewer incidents per quarter can be attributed to it, with the usual condition: that nothing else has changed at only one of the sites.
+5. The average went from 0.33 to −6: it changed by 6.33. That’s more than 5.2. Now about 6 fewer incidents per quarter can be attributed to it, on two conditions: that Norte, without the filter, would have changed on average the same way as Sur, and that nothing else has changed at only one of the sites.
 6. It has to prevent 750 ÷ 150 = **5** per quarter. With 6.33, 950 is saved, so it covers its cost with 200 left over. You can’t be very sure: an average of three can still move by about 5 on its own, and the true effect could be below 5. You can defend continuing to pay and looking again on a fixed date. Also, not renewing for a long period yet. What doesn’t hold up is saying it’s been proved that it pays for itself.
 
 If in point 6 you used the 14 that Norte fell by, you also counted what fell without the filter.
@@ -63,7 +63,7 @@ If in point 6 you used the 14 that Norte fell by, you also counted what fell wit
 1. In one year, 80%. In three, 0.8 × 0.8 × 0.8 = 0.512: **51.2%**.
 2. Fourteen. With 13 years it gives 5.5% and with 14, 4.4%.
 3. For example: “Without the defence, three years without an incident happened half the time. That fact hardly helps to know whether it works”.
-4. Something that happens often and shows the defence in action. For example, deleting a test folder each month and recording whether it’s recovered and in how long. Any measure that could turn out badly this quarter is fine. “It’s installed on every computer” isn’t enough.
+4. Something that happens often and shows the defence in action. For example, each month, on a test computer, running a harmless program that tries to delete test files, and recording whether the defence stops it and in how long. If the defence you had in mind is a backup, deleting a test folder and recovering it. Any measure that could turn out badly this quarter is fine. “It’s installed on every computer” isn’t enough.
 
 ## 6. A possible plan
 

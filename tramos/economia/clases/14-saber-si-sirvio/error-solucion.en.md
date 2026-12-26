@@ -1,5 +1,5 @@
 ---
-original: bd1ff9275dcc
+original: 9c6898e21c9f
 ---
 # Solution: the report on the two depots
 
@@ -17,7 +17,7 @@ The wrong ones are **4**, **6** and **9**.
 
 - **1**: 30 − 20 = 10 and 28 − 24 = 4. It says how much each one fell and doesn’t attribute it to anything.
 - **2**: the gap was 2, 1, 3, 1 and 2. The changes were −1, +2, −2 and +1.
-- **3**: it went from 2 to −4, it changed by 6, and before it didn’t go above 2. Unlike 6, it exceeds what changed by itself, and it also states the condition.
+- **3**: it went from 2 to −4, it changed by 6, and before it had never changed by more than 2. Unlike 6, it exceeds what changed by itself, and it also states the condition.
 - **5** comes from line 3. It separates the two things that are often confused.
 - **7**: 900 ÷ 120 = 7.5. With 7, 840 is saved and that isn’t enough.
 - **8**: it’s the 0.81 calculation. It says how likely that was without the connection, and stops there. Statement 9 goes one step too far.

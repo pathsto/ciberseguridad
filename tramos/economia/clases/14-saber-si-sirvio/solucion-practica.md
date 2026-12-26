@@ -28,14 +28,14 @@ Tus frases pueden ser otras. Los números de las partes 2, 3 y 5 y las clases de
 | 6 | 40 | 38 | 2 | +4 |
 | 7 | 26 | 30 | −4 | **−6** |
 
-1. El promedio de los tres primeros es 2,33 y el de los tres siguientes, 0,33. Lo que las separa va y viene cerca de cero, y no se ve que una se aleje de la otra. Alcanza para decir que venían parecidas, con solo seis trimestres.
+1. A la larga, sí. El promedio de los tres primeros es 2,33 y el de los tres siguientes, 0,33: no se ve que una se aleje de la otra. De un trimestre al siguiente, no. Solo del 4 al 5 bajaron las dos; en los otros cuatro cambios, una subió y la otra bajó. Por eso lo que las separa salta tanto, un trimestre suelto dice poco y conviene comparar promedios. La condición queda apoyada a medias, y con solo seis trimestres.
 2. 9, del trimestre 2 al 3. También cambió 7 del 1 al 2.
 3. **Con estos datos no se sabe.** Lo que las separa bajó 6 con el filtro, pero sin él ya había cambiado 7 y 9.
 4. 9 ÷ 1,41 es 6,4: no alcanza. 9 ÷ 1,73 es 5,2, menos que 6. Hacen falta por lo menos tres de cada lado. Después del 7 **faltan dos más**, si la baja se mantiene.
 
 **La comprobación de la hoja:** Sur habría tenido 38 − 14 = 24. Con 24 en C8, lo que las separa queda en 2, igual que antes, y E8 da 0.
 
-5. El promedio pasó de 0,33 a −6: cambió 6,33. Es más que 5,2. Ahora sí se le pueden atribuir unos 6 incidentes menos por trimestre, con la condición de siempre: que nada más haya cambiado en una sola de las sedes.
+5. El promedio pasó de 0,33 a −6: cambió 6,33. Es más que 5,2. Ahora sí se le pueden atribuir unos 6 incidentes menos por trimestre, con dos condiciones: que Norte, sin el filtro, hubiera cambiado en promedio igual que Sur, y que nada más haya cambiado en una sola de las sedes.
 6. Tiene que evitar 750 ÷ 150 = **5** por trimestre. Con 6,33 se evitan 950, así que se cubre y sobran 200. La seguridad es poca: un promedio de tres todavía puede moverse solo unos 5, y el efecto verdadero podría quedar por debajo de 5. Se puede defender seguir pagando y volver a mirar en una fecha fija. También, no renovar por un plazo largo todavía. Lo que no se sostiene es decir que está demostrado que se paga.
 
 Si en el punto 6 usaste los 14 que bajó Norte, contaste también lo que bajó sin filtro.
@@ -60,7 +60,7 @@ Comparan antes y después **C, E, G y H**. A todas les falta lo mismo: qué pas�
 1. En un año, 80 %. En tres, 0,8 × 0,8 × 0,8 = 0,512: **51,2 %**.
 2. Catorce. Con 13 años da 5,5 % y con 14, 4,4 %.
 3. Por ejemplo: «Sin la defensa, tres años sin incidente pasaban la mitad de las veces. Ese dato casi no ayuda a saber si funciona».
-4. Algo que ocurra seguido y muestre la defensa en acción. Por ejemplo, borrar una carpeta de prueba cada mes y anotar si se recupera y en cuánto tiempo. Vale cualquier medida que pueda salir mal este trimestre. «Está instalada en todas las computadoras» no alcanza.
+4. Algo que ocurra seguido y muestre la defensa en acción. Por ejemplo, correr cada mes, en una computadora de prueba, un programa inofensivo que intenta borrar archivos de prueba, y anotar si la defensa lo frena y en cuánto tiempo. Si la defensa que imaginaste es una copia de seguridad, borrar una carpeta de prueba y recuperarla. Vale cualquier medida que pueda salir mal este trimestre. «Está instalada en todas las computadoras» no alcanza.
 
 ## 6. Un plan posible
 

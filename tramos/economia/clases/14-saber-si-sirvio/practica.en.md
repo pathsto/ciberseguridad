@@ -1,5 +1,5 @@
 ---
-original: 1f8bd1f2c279
+original: e6f6bcb6b7f9
 ---
 **Help allowed:** no help. Use a spreadsheet, or paper and a calculator, and this class’s readings. In part 1 you open two texts. Write each answer before checking it.
 
@@ -53,7 +53,7 @@ Column D holds the gap and column E, how much it changed. Type `=B2-C2` in D2 an
 
 **Before looking at the results,** write down whether you think the change in E8 is going to stand out.
 
-1. **Were they moving alike?** Compare the average gap in quarters 1 to 3 with the one in quarters 4 to 6. Is one moving away from the other?
+1. **Were they moving alike?** Look at it in two ways. Over the longer run: compare the average gap in quarters 1 to 3 with the one in quarters 4 to 6. Is one moving away from the other? From one quarter to the next: in how many of the five changes did both go up or both go down?
 2. **How much did it change by itself?** Find the largest change between E3 and E7, upwards or downwards.
 3. Write the conclusion about the filter in one sentence.
 4. **How many more quarters?** Use the table in the second reading. How many are needed on each side, and how many are still missing after quarter 7?
