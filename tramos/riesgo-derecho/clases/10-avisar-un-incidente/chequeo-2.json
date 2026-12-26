@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una tienda de ropa en España recibe una alarma un jueves a las 10:00 y enseguida investiga. El viernes a las 10:00 confirma que alguien leyó datos de sus clientes. ¿Cuándo terminan las 72 horas contadas desde la confirmación?",
+      "opciones": [
+        "El lunes a las 10:00",
+        "El domingo a las 10:00",
+        "El miércoles a las 10:00"
+      ],
+      "correcta": 0,
+      "explicacion": "El lunes a las 10:00. Son tres días de 24 horas desde el viernes, con sábado y domingo incluidos. El domingo sale de contar desde la alarma, que era una sospecha. El miércoles sale de saltear el fin de semana. Y en cualquier caso, si el viernes ya se puede avisar, se avisa el viernes."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una organización en España confirmó hace veinte horas que alguien leyó datos de sus clientes. Tiene todo para el aviso a la autoridad, menos una cosa: no sabe si los copiaron. ¿Qué conviene hacer?",
+      "opciones": [
+        "Esperar a saberlo: quedan 52 horas",
+        "Avisar ahora y poner que no los copiaron",
+        "Avisar ahora y decir que eso falta"
+      ],
+      "correcta": 2,
+      "explicacion": "Avisar ahora y decir qué falta. El artículo 33 permite completar por partes. Las 72 horas son el borde, y la regla es no demorarse sin motivo. La segunda opción avisa a tiempo, pero afirma algo que nadie sabe."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un lavadero en España recibe una alarma el lunes y nadie la mira. El jueves alguien la abre y en diez minutos confirma que se vieron datos de clientes. ¿Puede contar tranquilo desde el jueves? Usá la razón que completaste para la imprenta.",
+      "respuesta_modelo": "No. El período para investigar sirve si se empieza cuanto antes, y acá pasaron tres días sin que nadie mirara. Con diez minutos lo habría sabido el lunes. Conviene avisar ya, contar que la alarma llegó el lunes y explicar la demora.",
+      "explicacion": "Las directrices piden actuar ante la primera señal (párrafos 34 y 40). Si no se actúa a tiempo, eso mismo puede verse como no haber avisado. Una buena razón para la imprenta es parecida: dejar una alarma sin mirar no detiene el reloj. Si contestaste que sí, leíste solo la parte de la confirmación."
+    }
+  ]
+}

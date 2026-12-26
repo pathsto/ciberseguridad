@@ -1,0 +1,772 @@
+{
+  "preguntas": [
+    {
+      "id": "vf-cue-01",
+      "tipo": "opcion",
+      "enunciado": "En un vivero, Dalia dejó de trabajar. `passwd -S dalia` muestra una `L`. Con eso alcanza para decir que ya no puede entrar con su clave de SSH.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La `L` habla de la contraseña. La clave de SSH es otro camino, y se cierra venciendo la cuenta o sacando la clave. Clase 1."
+    },
+    {
+      "id": "vf-cue-02",
+      "tipo": "opcion",
+      "enunciado": "Una cuenta se venció ayer y tiene un programa corriendo desde la semana pasada. Que el programa siga ahí no quiere decir que el vencimiento haya fallado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El vencimiento se mira al entrar. Lo que ya estaba corriendo se corta aparte. Clase 1."
+    },
+    {
+      "id": "vf-cue-03",
+      "tipo": "opcion",
+      "enunciado": "En `auth`, una regla `sufficient` que dice que sí puede hacer que no se lea una regla de más abajo, aunque esa sea la que pide el segundo factor.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Si nada falló antes, un `sufficient` que dice que sí corta ahí. El orden de los renglones decide. Clase 2."
+    },
+    {
+      "id": "vf-cue-04",
+      "tipo": "opcion",
+      "enunciado": "En `auth`, el primer renglón es `required` y falla. PAM corta en ese renglón y no ejecuta los módulos que están más abajo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Con `required` se anota el fallo y se sigue; al final, igual no entra. El que corta en el momento es `requisite`. Clase 2."
+    },
+    {
+      "id": "vf-cue-05",
+      "tipo": "opcion",
+      "enunciado": "Se borra la cuenta con UID 1007 y quedan archivos suyos en `/srv`. Si después una cuenta nueva recibe el 1007, esos archivos siguen sin dueño.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El archivo guarda el número, no el nombre. La cuenta nueva pasa a ser la dueña. Por eso se buscan antes de borrar. Clase 1."
+    },
+    {
+      "id": "vf-cue-06",
+      "tipo": "opcion",
+      "enunciado": "Una persona escribe bien su contraseña y el equipo no la deja entrar. El motivo puede estar en `account`, sin que nada haya fallado en `auth`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `auth` pregunta quién es; `account`, si esa cuenta puede entrar ahora. Una cuenta vencida pasa la primera y no la segunda. Clase 2."
+    },
+    {
+      "id": "vf-cue-07",
+      "tipo": "opcion",
+      "enunciado": "Una cuenta tiene `/usr/sbin/nologin` como intérprete. Con ese dato no alcanza para decir que ningún programa corre con ella.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Impide abrir una terminal. Un servicio puede correr con esa cuenta igual, y es lo habitual en las cuentas de servicio. Clase 1."
+    },
+    {
+      "id": "vf-cue-08",
+      "tipo": "opcion",
+      "enunciado": "Después de cambiar un archivo de PAM, entró quien tenía que entrar. Esa prueba muestra también que una contraseña equivocada se rechaza.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Una regla que dice que sí sin mirar la contraseña pasaría la misma prueba. Hay que probar a quien tiene que quedar afuera. Clase 2."
+    },
+    {
+      "id": "vf-seg-01",
+      "tipo": "opcion",
+      "enunciado": "Un código de seis números que cambia cada 30 segundos se puede robar: alcanza con que la persona lo escriba en una página falsa y alguien lo use enseguida.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El código no sabe en qué página se escribió. Mientras valga, le sirve a quien lo tenga. Clase 3."
+    },
+    {
+      "id": "vf-seg-02",
+      "tipo": "opcion",
+      "enunciado": "Una passkey creada para `biblio.test` responde también en `biblio-ingreso.test`, si la persona no nota que la dirección es otra.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La passkey queda atada al nombre del sitio, y ese control no lo hace la persona. En otro nombre no se ofrece. Clase 3."
+    },
+    {
+      "id": "vf-seg-03",
+      "tipo": "opcion",
+      "enunciado": "En `authorized_keys`, una clave tiene solo `command=\"/usr/bin/uptime\"`. Con eso, quien la use tampoco puede abrir un reenvío de puerto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `command` fija la orden y nada más. Los reenvíos y la terminal los quita `restrict`. Clase 4."
+    },
+    {
+      "id": "vf-seg-04",
+      "tipo": "opcion",
+      "enunciado": "Un archivo de `sshd` dice `MaxAuthTries 3` en el renglón 20 y `MaxAuthTries 6` en el 70, los dos fuera de un bloque `Match`. Nada más fija ese valor. Vale 3.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. En `sshd` vale el primer valor que se lee. Se comprueba con `sshd -T`. Clase 4."
+    },
+    {
+      "id": "vf-seg-05",
+      "tipo": "opcion",
+      "enunciado": "La primera vez que te conectás, el cliente muestra la huella del servidor y pregunta si seguís. Contestar que sí comprueba que es el equipo correcto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Contestar que sí la guarda. Para comprobarla hay que compararla con una que llegó por otro camino. Clase 4."
+    },
+    {
+      "id": "vf-seg-06",
+      "tipo": "opcion",
+      "enunciado": "Una cuenta pide una passkey y, si se pierde, manda un enlace por correo. Quien controle ese correo puede entrar sin la passkey.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La cuenta queda tan protegida como el camino más débil que siga abierto. Clase 3."
+    },
+    {
+      "id": "vf-seg-07",
+      "tipo": "opcion",
+      "enunciado": "Se borra una clave de `authorized_keys` mientras alguien está conectado con ella. El próximo ingreso falla, y la conexión abierta puede seguir.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El archivo se lee al entrar. Lo que ya estaba abierto se cierra aparte. Clase 4."
+    },
+    {
+      "id": "vf-seg-08",
+      "tipo": "opcion",
+      "enunciado": "Un servidor comprueba que la firma de una passkey es válida. Hecho eso, mirar el desafío y el origen no agrega nada.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Una firma válida puede ser la respuesta a otro desafío o venir de otro sitio. Se comprueba que sean los esperados. Clase 3."
+    },
+    {
+      "id": "vf-sud-01",
+      "tipo": "opcion",
+      "enunciado": "La regla `ana ALL=(root) /usr/bin/du` nombra el programa sin argumentos. Por eso, `sudo du -sh /root` se rechaza.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Un comando escrito sin argumentos acepta cualquiera. Para que no acepte ninguno se escribe `\"\"` al final. Clase 5."
+    },
+    {
+      "id": "vf-sud-02",
+      "tipo": "opcion",
+      "enunciado": "Una regla de `sudo` permite correr como `root` un solo script, sin argumentos. Si quien la usa puede escribir en ese script, la regla le da todo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Pone en el script la orden que quiera y la corre como `root`. También importa quién puede cambiar el archivo. Clase 5."
+    },
+    {
+      "id": "vf-sud-03",
+      "tipo": "opcion",
+      "enunciado": "Un servicio tiene `ProtectSystem=strict`. Igual puede leer un archivo de `/etc`, si los permisos de su cuenta lo dejan.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `strict` deja casi todo en solo lectura. Lo que no tiene que leer se nombra aparte, por ejemplo con `InaccessiblePaths=`. Clase 6."
+    },
+    {
+      "id": "vf-sud-04",
+      "tipo": "opcion",
+      "enunciado": "Un servicio corre con una cuenta común. `CapabilityBoundingSet=CAP_NET_BIND_SERVICE` le da permiso para abrir el puerto 443.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Esa directiva es un techo: dice hasta dónde puede llegar. La que da el permiso es `AmbientCapabilities=`. Clase 6."
+    },
+    {
+      "id": "vf-sud-05",
+      "tipo": "opcion",
+      "enunciado": "`visudo -c` dice que un archivo está bien escrito. Ese mismo archivo puede tener una regla que deja hacer de más.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Comprueba la escritura, no lo que la regla permite. Eso se prueba de los dos lados. Clase 5."
+    },
+    {
+      "id": "vf-sud-06",
+      "tipo": "opcion",
+      "enunciado": "Un servicio que arranca con el equipo se para con `systemctl stop`. Mientras nadie lo vuelva a encender a mano, sigue apagado después de reiniciar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Parar es para ahora. Que no arranque con el equipo se pide con `disable`. Son dos cosas. Clase 6."
+    },
+    {
+      "id": "vf-sud-07",
+      "tipo": "opcion",
+      "enunciado": "Un programa setuid corre con los permisos de quien lo ejecuta. Por eso importa más quién lo usa que quién es su dueño.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Es al revés: corre con los permisos de su dueño, lo ejecute quien lo ejecute. Clase 5."
+    },
+    {
+      "id": "vf-sud-08",
+      "tipo": "opcion",
+      "enunciado": "Un servicio con `PrivateTmp=yes` guarda un archivo en `/tmp`. Otra cuenta, sin `sudo`, mira `/tmp` y no lo encuentra, aunque el archivo exista.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El servicio tiene un `/tmp` propio, separado del que ven las demás cuentas. Clase 6."
+    },
+    {
+      "id": "vf-apa-01",
+      "tipo": "opcion",
+      "enunciado": "Un programa corre como `root` con un perfil de AppArmor en enforce. Puede fallar al leer un archivo que `root` lee sin problema desde una terminal.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Hacen falta los dos permisos: el de la cuenta y el del perfil. Lo que el perfil no nombra se niega, también para `root`. Clase 7."
+    },
+    {
+      "id": "vf-apa-02",
+      "tipo": "opcion",
+      "enunciado": "`aa-status` muestra cargado, en enforce, el perfil de un programa. Eso prueba que el proceso que ya está corriendo lo tiene puesto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Cargado no quiere decir aplicado: un proceso que arrancó antes, o por otra ruta, sigue sin perfil. Se mira el proceso. Clase 7."
+    },
+    {
+      "id": "vf-apa-03",
+      "tipo": "opcion",
+      "enunciado": "En Windows se borra la cuenta `caja` y se crea otra con el mismo nombre. La nueva recibe los permisos que la vieja tenía en los archivos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Windows compara SID, no nombres. La cuenta nueva tiene otro SID. Clase 8."
+    },
+    {
+      "id": "vf-apa-04",
+      "tipo": "opcion",
+      "enunciado": "Un perfil de AppArmor en complain frena lo que no nombra y lo deja anotado, para que después se pueda corregir el perfil.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En complain anota y deja pasar. El que frena es enforce. Clase 7."
+    },
+    {
+      "id": "vf-apa-05",
+      "tipo": "opcion",
+      "enunciado": "Una persona del grupo de administradores de Windows abre un programa sin elevarlo. En ese token, el grupo sirve solo para negar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Con UAC, el token común trae el grupo marcado así. Para usar sus permisos hay que elevar. Clase 8."
+    },
+    {
+      "id": "vf-apa-06",
+      "tipo": "opcion",
+      "enunciado": "El dueño de un archivo le da lectura a todas las cuentas con `chmod`. Un programa con perfil en enforce puede seguir sin poder leerlo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El dueño decide por cuenta; el perfil, por programa. Si el perfil no nombra el archivo, `chmod` no alcanza. Clase 7."
+    },
+    {
+      "id": "vf-apa-07",
+      "tipo": "opcion",
+      "enunciado": "La lista de permisos de un archivo de Windows no nombra a una persona ni a sus grupos. Como ninguna entrada se lo niega, puede leerlo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Si la lista se termina y falta algo de lo pedido, se niega. Hace falta una entrada que lo permita. Clase 8."
+    },
+    {
+      "id": "vf-apa-08",
+      "tipo": "opcion",
+      "enunciado": "En Windows, una entrada da lectura a un grupo y otra da escritura a otro. Quien está en los dos puede leer y escribir, si nada se lo niega antes.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Los permisos de varias entradas se juntan. En los permisos comunes de Linux se usa una sola clase. Clase 8."
+    },
+    {
+      "id": "vf-ver-01",
+      "tipo": "opcion",
+      "enunciado": "`apt` comprobó la firma y los hashes de lo que instaló. Eso dice de dónde viene el paquete; no dice que el programa no tenga fallas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La firma responde por el origen. Las fallas se buscan comparando la versión con la que trae el arreglo. Clase 9."
+    },
+    {
+      "id": "vf-ver-02",
+      "tipo": "opcion",
+      "enunciado": "Un aviso dice que un proyecto arregló una falla en su versión 5.3. Tu Debian tiene la 5.1. Eso alcanza para saber que ese paquete tiene la falla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Debian suele llevar el arreglo a la versión que ya tenía. Se compara la versión del paquete con la fila de tu Debian. Clase 9."
+    },
+    {
+      "id": "vf-ver-03",
+      "tipo": "opcion",
+      "enunciado": "Se rotó la clave de un servicio y con la nueva todo funciona. Esa prueba muestra que la clave vieja ya se rechaza.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Son dos pruebas. Mientras no se retire, la vieja puede seguir sirviendo al lado de la nueva. Clase 10."
+    },
+    {
+      "id": "vf-ver-04",
+      "tipo": "opcion",
+      "enunciado": "El `maps` de un proceso muestra una biblioteca con `(deleted)`. Ese proceso sigue con la copia anterior, aunque el paquete ya esté actualizado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El archivo nuevo está en el disco y el proceso tiene abierto el viejo. Se arregla reiniciándolo. Clase 9."
+    },
+    {
+      "id": "vf-ver-05",
+      "tipo": "opcion",
+      "enunciado": "Una unidad pasa una clave con `Environment=`. Una cuenta común del equipo puede verla con `systemctl show`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La unidad y sus opciones se pueden consultar. `LoadCredential=` deja escrita la ruta, no la clave. Clase 10."
+    },
+    {
+      "id": "vf-ver-06",
+      "tipo": "opcion",
+      "enunciado": "En un repositorio de Debian, la firma que `apt` comprueba va adentro de cada paquete, y alcanza con mirar el paquete para verificarla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Lo firmado es la lista del repositorio. De ahí, los hashes llevan hasta el paquete. Clase 9."
+    },
+    {
+      "id": "vf-ver-07",
+      "tipo": "opcion",
+      "enunciado": "Una clave quedó publicada una hora en un repositorio y después se borró el archivo. Hay que emitir otra y retirar la que se vio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Borrarla no la retira: quien la copió la sigue teniendo. Clase 10."
+    },
+    {
+      "id": "vf-ver-08",
+      "tipo": "opcion",
+      "enunciado": "Un servicio recibe su clave con `LoadCredential=`. Con eso, tampoco `root` puede leerla en ese equipo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La entrega solo al servicio y la deja fuera del alcance de las cuentas comunes. `root` puede leer el archivo de origen. Clase 10."
+    },
+    {
+      "id": "vf-reg-01",
+      "tipo": "opcion",
+      "enunciado": "Una línea del journal trae `SYSLOG_IDENTIFIER=cron`. Ese campo prueba que la escribió el programa `cron`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Ese nombre lo elige quien escribe. Los que agrega el sistema empiezan con guion bajo, como `_COMM` y `_UID`. Clase 11."
+    },
+    {
+      "id": "vf-reg-02",
+      "tipo": "opcion",
+      "enunciado": "Alguien entra con su cuenta y corre una orden con `sudo`. En auditoría, en el programa que esa orden abrió, `uid` dice `root` y `auid` sigue diciendo su cuenta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El `auid` se fija al entrar y no cambia con `sudo`. Dice la cuenta, no la persona. Clase 11."
+    },
+    {
+      "id": "vf-reg-03",
+      "tipo": "opcion",
+      "enunciado": "Un servicio que usa Kerberos recibe un ticket. Puede comprobarlo con su propia clave, sin preguntarle nada al KDC en ese momento.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El ticket viene cifrado con la clave del servicio. Por eso una baja en el KDC no lo alcanza sola. Clase 12."
+    },
+    {
+      "id": "vf-reg-04",
+      "tipo": "opcion",
+      "enunciado": "Cuando alguien entra a un servicio con Kerberos, el servicio recibe su contraseña y la compara con la que guarda el directorio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El servicio recibe un ticket. La contraseña no viaja hasta él. Clase 12."
+    },
+    {
+      "id": "vf-reg-05",
+      "tipo": "opcion",
+      "enunciado": "Un equipo manda copia de sus registros a otro. Si alguien consigue `root` en el primero, las líneas que lleguen después siguen siendo confiables.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La copia conserva lo que ya había llegado. Desde ese momento, quien tiene `root` puede mandar lo que quiera. Clase 11."
+    },
+    {
+      "id": "vf-reg-06",
+      "tipo": "opcion",
+      "enunciado": "Se da de baja una cuenta en el directorio. En ese momento, los tickets que ya tenía dejan de servir en todos los servicios.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Lo entregado dura hasta que vence, salvo que el servicio tenga otra forma de cortarlo. Clase 12."
+    },
+    {
+      "id": "vf-reg-07",
+      "tipo": "opcion",
+      "enunciado": "Una regla de auditoría mira solo las escrituras de una carpeta. Que hoy no haya líneas es compatible con que alguien haya leído todos sus archivos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El silencio habla solo de lo que la regla anota. Las lecturas quedaron afuera. Clase 11."
+    },
+    {
+      "id": "vf-reg-08",
+      "tipo": "opcion",
+      "enunciado": "Un equipo tiene el reloj veinte minutos adelantado. Con los valores por defecto, Kerberos puede rechazarlo aunque la contraseña esté bien.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Los tickets tienen horas. Por defecto se toleran cinco minutos de diferencia. Clase 12."
+    },
+    {
+      "id": "vf-tok-01",
+      "tipo": "opcion",
+      "enunciado": "Una aplicación usa un token de acceso para decidir quién entró. Se equivoca, aunque la firma del proveedor sea correcta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El de acceso permite pedir algo. Quién entró lo dice el token de identidad. Clase 13."
+    },
+    {
+      "id": "vf-tok-02",
+      "tipo": "opcion",
+      "enunciado": "Un token de identidad dice `aud: fichas`. Otra aplicación del mismo proveedor, `turnero`, puede aceptarlo, porque la firma es del mismo emisor.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Se hizo para `fichas`. Que la firma sea buena no lo vuelve un token para `turnero`. Clase 13."
+    },
+    {
+      "id": "vf-tok-03",
+      "tipo": "opcion",
+      "enunciado": "Un agente actúa a nombre de alguien que puede borrar informes. Entonces él también puede borrarlos, aunque su permiso diga solo `informes:leer`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Prestar un permiso no es prestar la cuenta. Va lo que está en el permiso, y nada más. Clase 14."
+    },
+    {
+      "id": "vf-tok-04",
+      "tipo": "opcion",
+      "enunciado": "Un permiso firmado vence a las 18:00 y se retira a las 17:30. Para que se corte a esa hora, la puerta tiene que enterarse.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La firma y el vencimiento siguen bien. Hace falta que la puerta mire una lista de retirados o pregunte. Clase 14."
+    },
+    {
+      "id": "vf-tok-05",
+      "tipo": "opcion",
+      "enunciado": "Llegan dos tokens de identidad de dos proveedores distintos, los dos con `sub: 4471`. Son de la misma persona, porque el `sub` no se repite.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El `sub` no se repite adentro de un mismo emisor. Identifican juntos `iss` y `sub`. Clase 13."
+    },
+    {
+      "id": "vf-tok-06",
+      "tipo": "opcion",
+      "enunciado": "Un programa le presenta a la puerta un permiso vigente cuyo `act` nombra a otro programa. La puerta tiene que rechazarlo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Un permiso se puede copiar. `act` dice para quién se hizo, y se compara con quien llama. Clase 14."
+    },
+    {
+      "id": "vf-tok-07",
+      "tipo": "opcion",
+      "enunciado": "La aplicación guarda el nonce antes de mandar a la persona al proveedor. Si no lo hace, cuando vuelve el token no tiene con qué compararlo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Lo que se espera sale de la sesión, no del token. Sin eso no se sabe a qué intento responde. Clase 13."
+    },
+    {
+      "id": "vf-tok-08",
+      "tipo": "opcion",
+      "enunciado": "Un agente trabaja con la cuenta de Julia. Si el registro dice `julia` en cada acción, alcanza para separar lo que hizo ella de lo que hizo el agente.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Las dos cosas quedan iguales. Por eso el agente lleva su propia identidad, y el registro, los dos nombres. Clase 14."
+    },
+    {
+      "id": "vf-com-01",
+      "tipo": "opcion",
+      "enunciado": "Para armar una línea de base se copia lo que el equipo tiene hoy. Así puede quedar como esperado un error que ya estaba.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Lo esperado se escribe desde las decisiones. Después se compara con lo que hay. Clase 15."
+    },
+    {
+      "id": "vf-com-02",
+      "tipo": "opcion",
+      "enunciado": "Al script que comprueba le faltó permiso para leer un archivo. Como no encontró ninguna diferencia, esa fila se anota como igual.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Va como «no lo pude comprobar». Esa respuesta nunca se redondea a «bien». Clase 15."
+    },
+    {
+      "id": "vf-com-03",
+      "tipo": "opcion",
+      "enunciado": "Una fila da distinto y rompe una decisión que sigue vigente. Cambiar la línea de base para que coincida repara el equipo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Solo calla el aviso. Si la decisión sigue vigente, se cambia el equipo. Clase 15."
+    },
+    {
+      "id": "vf-com-04",
+      "tipo": "opcion",
+      "enunciado": "El archivo de un servicio dice lo correcto y el servicio hace otra cosa. Puede pasar porque arrancó antes de que cambiaran el archivo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Lo escrito y lo que corre son dos cosas. Se comprueban las dos. Clase 15."
+    },
+    {
+      "id": "vf-com-05",
+      "tipo": "opcion",
+      "enunciado": "La comprobación de anoche dio todo igual. Ese informe muestra que el equipo cumple su tabla también en este momento.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Habla de lo que miró, en el momento en que lo miró. Después pudo cambiar. Clase 15."
+    },
+    {
+      "id": "vf-com-06",
+      "tipo": "opcion",
+      "enunciado": "La línea de base está solo en el mismo equipo que se comprueba. Quien consiga `root` ahí puede cambiar el equipo y también lo esperado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Por eso conviene otra copia fuera de su alcance. Clase 15."
+    },
+    {
+      "id": "vf-com-07",
+      "tipo": "opcion",
+      "enunciado": "`dpkg --verify` no muestra nada. Con eso queda comprobado que en el equipo no hay programas agregados a mano.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Compara los archivos que vienen de paquetes. De un programa que no vino en ninguno no dice nada. Clase 15."
+    },
+    {
+      "id": "vf-com-08",
+      "tipo": "opcion",
+      "enunciado": "Después de reparar, todo lo permitido funciona. Falta probar las filas prohibidas: un permiso de más pasaría esa misma prueba.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Un equipo que deja hacer todo también cumple las filas permitidas. Clase 15."
+    }
+  ]
+}
