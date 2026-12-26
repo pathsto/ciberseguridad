@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "El vivero acepta pasar los 20 000 en 3 de cada 100 años, como mucho. Con 1 % por mes dio 11 años de mil; con 2 %, entre 20 y 24; con 5 %, 51. ¿Qué conviene hacer primero?",
+      "opciones": [
+        "Simular cien mil años con 2 %, para que el resultado sea más exacto",
+        "Promediar las cinco corridas y comparar ese número con el 3 %",
+        "Averiguar cada cuánto pasa de verdad, por ejemplo con facturas y correos viejos"
+      ],
+      "correcta": 2,
+      "explicacion": "Averiguar la frecuencia: con 2 % está dentro de lo que acepta y con 5 % no. Las tres corridas del 2 % ya coinciden en eso, así que más años darían el mismo sí con más decimales. Promediar las cinco mezcla tres respuestas distintas, y el resultado depende de cuántas corridas hiciste de cada una."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Con 2 % por mes, la cuenta aparte da unos 785 años sin pérdidas de cada mil. Tres corridas dieron 780, 786 y 773. Rehacés la hoja y la cuarta da 640. ¿Qué hacés?",
+      "opciones": [
+        "Busco un error en la hoja",
+        "La acepto, porque cada sorteo da distinto",
+        "Uso el promedio de las cuatro, 745"
+      ],
+      "correcta": 0,
+      "explicacion": "Buscar un error. Las otras tres quedaron a 12 o menos de 785, y esta quedó a 145. El azar mueve el resultado, pero no tanto. Promediar esconde la falla adentro de un número que parece razonable. Lo primero para mirar es qué probabilidad quedó escrita y si las fórmulas toman los doce meses."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un informe dice: «Simulamos un millón de años, así que la probabilidad de perder más de 50 000 es exactamente 4,13 %». La frecuencia de incidentes la estimó una persona. ¿Qué parte vale y cómo la escribirías?",
+      "respuesta_modelo": "Vale que, con esos datos de entrada, el resultado casi no cambia de una corrida a otra. No vale «exactamente»: si la frecuencia estimada cambia, cambia el 4,13. Escribiría: «cerca de 4 de cada 100 años, si la frecuencia que estimó una persona es correcta», y daría el resultado con una más baja y una más alta.",
+      "explicacion": "Un millón de años simulados no agrega ninguna observación. Los decimales muestran cuánto se sorteó, no cuánto se sabe. La duda que queda está en la frecuencia, y se muestra repitiendo la cuenta con otras."
+    }
+  ]
+}

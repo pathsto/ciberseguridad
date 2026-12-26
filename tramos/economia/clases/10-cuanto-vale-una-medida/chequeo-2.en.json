@@ -1,0 +1,28 @@
+{
+  "original": "896c9ac3e292",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "A measure avoids half of what an organization loses per year to incidents. Another, different one also avoids half. Each one works the same, whether or not the other is there. What share do the two avoid together?",
+      "opciones": [
+        "The whole loss",
+        "Three quarters",
+        "Half"
+      ],
+      "explicacion": "Three quarters. One leaves half, and the other avoids half of that: a quarter is left. “The whole loss” adds the percentages, as if both acted on the full loss. “Half” would be true if both avoided exactly the same thing, but here each one works the same with or without the other."
+    },
+    "c2-2": {
+      "enunciado": "Go back to the radio station: it loses 8,000 a year on average; A costs 1,000 and avoids 40%; B costs 1,500 and avoids 25%. A is already in place. Going by the average, is it worth adding B?",
+      "opciones": [
+        "It’s worth it: it avoids 2,000 and costs 1,500",
+        "It isn’t worth it: it avoids 1,200 and costs 1,500",
+        "It’s worth it: the two together avoid 4,400 and cost 2,500"
+      ],
+      "explicacion": "It isn’t worth it. With A, 4,800 is left, and B avoids 25% of that, 1,200. The total rises from 5,800 to 6,100. The 2,000 is what B avoids when it’s on its own. The 4,400 against 2,500 is true, but it compares both with doing nothing, and of that 4,400, A on its own already avoided 3,200. What you had to complete: B leaves 75% and its total is 7,500; both leave 45%, 3,600; with a cost of 2,500, 6,100."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A leaflet says: “Our filter avoids 60% of the loss and our alert, 50%. Together, 110%: total protection and an extra margin”. Each one works the same with or without the other. What share do they avoid together? What told you, without doing the calculation, that something was wrong?",
+      "respuesta_modelo": "80%: one leaves 40% and the other, half of that, 20%. The 110% was the sign: you can’t avoid more than what’s lost.",
+      "explicacion": "Multiply what each one leaves, 0.4 times 0.5, and the rest is what’s avoided. Even if the sum came to less than 100%, it would be wrong too: with 40 and 25% it gives 65, and the right answer is 55."
+    }
+  }
+}

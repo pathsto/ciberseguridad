@@ -92,6 +92,7 @@
     {
       "numero": 10,
       "titulo": "Cada pedido pregunta quién puede",
+      "carpeta": "10-cada-pedido-pregunta",
       "practica": "Qué se aprende: decidir en el servidor, en cada pedido, si esa persona puede hacer eso con ese dato. Leer «Deny by Default» y «Validate the Permissions on Every Request» en la hoja de autorización de OWASP, en inglés, y §15.5.4 del RFC 9110, sobre el código 403. Escribir primero la tabla: quien pidió un arreglo ve los suyos, quien repara ve todo y cambia el estado, y nadie más. Convertirla en una sola función que recibe persona, acción y arreglo y que niega lo que no está previsto. Como una ruta nueva puede olvidarse de llamarla, sumar un control que corre antes de cada pedido, con before_request de Flask: mira una lista de rutas, cada una con su acción o marcada como pública, y niega la que no figura. Generar las pruebas desde la tabla, también las filas que tienen que fallar, y correrlas con cuentas inventadas en la propia aplicación. Ocultar un botón y pedir la misma dirección con un programa, para ver que ocultarlo no alcanza. Sumar una ruta nueva que no esté en la lista ni llame a la función, predecir qué responde sin el control y con él, y comprobar que con él queda cerrada. Responder 404 si la persona no puede ver ese arreglo, para no revelar que existe, y 403 si lo ve pero no puede cambiarlo. Resultado: la tabla, la función y las pruebas de los dos lados. Se apoya en la clase 9 y usa las pruebas de la 8."
     },
     {

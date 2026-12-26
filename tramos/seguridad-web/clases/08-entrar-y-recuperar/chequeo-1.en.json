@@ -1,0 +1,32 @@
+{
+  "original": "c7219d9de945",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A site replaced its two sign-in messages with a single one: “The name or the password do not match”. If the account does not exist it answers with code 404, and if the password is wrong, with 401. Is it still possible to find out who has an account?",
+      "opciones": [
+        "Yes, the code is different in each case",
+        "No, the person sees the same page in both cases",
+        "Only if they also take different times to answer"
+      ],
+      "explicacion": "Yes. The code travels in the response and any program reads it, even if the page does not show it. The second option looks only at what is seen on screen. The third adds a condition that is not needed: one difference is enough. For the answers to say nothing, the code, the page and the work have to match."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. To make the work equal, someone added a pause of 80 milliseconds when the account does not exist. On their machine, calculating the hash takes 80. What is the problem?",
+      "opciones": [
+        "None: both answers take the same time",
+        "That on another machine, or under a heavy load, the hash takes some other time and the pause does not",
+        "That the pause should also be there when the account exists"
+      ],
+      "explicacion": "The hash does not always take 80. It depends on the machine and on how much work it has at that moment, and the pause does not notice: the difference comes back. Adding the same pause in both cases leaves the difference as it was, 80 higher up. Doing the same calculation in both cases withstands those changes, because the two change together."
+    },
+    "c1-3": {
+      "enunciado": "You wrote the test that compares `ana` with `nadie` after fixing sign-in, and it passes. What do you do before trusting it?",
+      "opciones": [
+        "Run it several times, to see whether it ever fails",
+        "Add more names that do not exist",
+        "Run it without the fix and see it fail on the line you expected"
+      ],
+      "explicacion": "Run it without the fix. If it also passes, it is not looking at what you thought: for example, it may be comparing two names that do not exist. Repeating it adds nothing, because it always does the same. More names may help later, but if the test cannot tell the cases apart, no name will fix that."
+    }
+  }
+}
