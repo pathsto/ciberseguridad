@@ -11,7 +11,12 @@
 # corre también los que la nombran en su código: el nombre va entero, sin armarlo
 # por partes. Los .md no cuentan como código.
 #
-# Los nombres de archivo vienen del pull request: se tratan siempre como texto, y
+# Un desafío dice en desafio.json cómo se valida. Si «validacion» falta o es «pruebas», entra
+# en la matriz. Si es «agente», no tiene nada para correr: se controla su estructura y se
+# nombra en el resumen. Otro valor falla, aunque el desafío no haya cambiado. Nunca se
+# deduce por los archivos: a uno con pruebas al que le falta algo lo frenan sus controles.
+#
+# Los nombres de archivo y los textos vienen del pull request: se tratan siempre como texto, y
 # mostrar() evita que un nombre raro se lea como una orden de GitHub Actions o como Markdown.
 set -euo pipefail
 shopt -s nullglob
@@ -89,15 +94,86 @@ le_toca() {
     (( estado != 1 ))
 }
 
+# Dice cómo se valida un desafío: «pruebas», «agente», «ilegible» u «otro» y el valor.
+# Se compara dentro de jq: Bash borraría un salto de línea al final o un carácter nulo.
+validacion_de() {
+    jq -rs '
+        if length != 1 or (.[0] | type) != "object" then "ilegible"
+        elif .[0] | has("validacion") | not then "pruebas"
+        else .[0].validacion | if . == "pruebas" or . == "agente" then . else "otro " + tojson end
+        end' "$1" 2>/dev/null || echo ilegible
+}
+
+problema() {
+    echo "::error::$(mostrar "$1"): $2"
+    fallas=$((fallas + 1))
+}
+
+legible() { jq -es 'length == 1' "$1" >/dev/null 2>&1; }
+
+# Solo la estructura de un desafío de agente: qué archivos y campos van y cuáles no.
+# El esquema completo y las huellas de las traducciones los mira el validador de la app.
+controlar_agente() {
+    local archivo campo
+    for archivo in {consigna,validador,comparar}{,.en}.md desafio.en.json; do
+        [[ -f $1/$archivo ]] || problema "$1" "falta $archivo"
+    done
+    for archivo in pruebas entorno solucion trampas rubrica.md; do
+        [[ ! -e $1/$archivo && ! -L $1/$archivo ]] || problema "$1" "sobra $archivo: es de los desafíos con pruebas"
+    done
+    for campo in red semillas_ci escrita pruebas; do
+        if jq -e --arg campo "$campo" 'has($campo)' "$1/desafio.json" >/dev/null; then
+            problema "$1" "sobra el campo $campo en desafio.json: es de los desafíos con pruebas"
+        fi
+    done
+    if [[ -f $1/desafio.en.json ]] && ! legible "$1/desafio.en.json"; then
+        problema "$1" 'desafio.en.json no se puede leer como JSON'
+    fi
+    # La autoevaluación es optativa, pero va en los dos idiomas.
+    [[ -e $1/autoevaluacion.json || -e $1/autoevaluacion.en.json ]] || return 0
+    for archivo in autoevaluacion{,.en}.json; do
+        if [[ ! -f $1/$archivo ]]; then
+            problema "$1" "falta $archivo"
+        elif ! legible "$1/$archivo"; then
+            problema "$1" "$archivo no se puede leer como JSON"
+        elif ! jq -e '.preguntas | type == "array" and length >= 1 and length <= 5' "$1/$archivo" >/dev/null 2>&1; then
+            problema "$1" "$archivo tiene que traer de 1 a 5 preguntas"
+        fi
+    done
+}
+
 revisar_cambios
+fallas=0
 pruebas='[]'
 total=0
 elegidos=0
+total_agente=0
+elegidos_agente=0
 for carpeta in tramos/*/"$tipo"/*/; do
     carpeta=${carpeta%/}
-    if [[ $tipo == desafios && ! -f $carpeta/desafio.json ]]; then
-        echo "::error::$(mostrar "$carpeta") no tiene desafio.json"
-        exit 1
+    if [[ $tipo == desafios ]]; then
+        if [[ ! -f $carpeta/desafio.json ]]; then
+            problema "$carpeta" 'falta desafio.json'
+            continue
+        fi
+        validacion=$(validacion_de "$carpeta/desafio.json")
+        case $validacion in
+            pruebas | agente) ;;
+            ilegible)
+                problema "$carpeta" 'desafio.json no se puede leer como un objeto JSON'
+                continue ;;
+            *)
+                problema "$carpeta" "validacion es $(mostrar "${validacion#otro }") en desafio.json, y solo puede ser «pruebas» o «agente»"
+                continue ;;
+        esac
+        if [[ $validacion == agente ]]; then
+            total_agente=$((total_agente + 1))
+            le_toca "$carpeta" || continue
+            elegidos_agente=$((elegidos_agente + 1))
+            controlar_agente "$carpeta"
+            printf '    %s\n' "$(mostrar "$carpeta")" >> "$tmp/lista_agente"
+            continue
+        fi
     fi
     total=$((total + 1))
     le_toca "$carpeta" || continue
@@ -116,5 +192,11 @@ if [[ -n $todo ]]; then motivo="todo ($todo)"; else motivo='solo lo que cambió'
     # Con cuatro espacios, Markdown lo muestra tal cual.
     printf '    Motivo: %s\n    Corren %s de %s en tramos/*/%s/\n' "$motivo" "$elegidos" "$total" "$tipo"
     if [[ -f $tmp/lista ]]; then cat "$tmp/lista"; fi
+    if (( total_agente )); then
+        printf '    Se validan con un agente y no corren: se controla la estructura de %s de %s\n' \
+            "$elegidos_agente" "$total_agente"
+        if [[ -f $tmp/lista_agente ]]; then cat "$tmp/lista_agente"; fi
+    fi
 } | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
+if (( fallas )); then exit 1; fi
 echo "pruebas=$pruebas" >> "${GITHUB_OUTPUT:-/dev/stdout}"
