@@ -29,112 +29,96 @@
     {
       "numero": 1,
       "titulo": "Qué ejecuta la CPU",
-      "nivel": "profundizar",
       "practica": "Buscar los operandos de una instrucción en Computation Structures en inglés, unidad 9. Seguir en papel una secuencia y anotar qué cambia en los registros.",
       "carpeta": "01-que-ejecuta-la-cpu"
     },
     {
       "numero": 2,
       "titulo": "De la caché a la memoria virtual",
-      "nivel": "profundizar",
       "practica": "Comparar las unidades 14 y 16 de Computation Structures en inglés. Dibujar el recorrido de un dato y distinguir una dirección virtual de una física.",
       "carpeta": "02-cache-y-memoria-virtual"
     },
     {
       "numero": 3,
       "titulo": "Una máquina virtual propia",
-      "nivel": "esencial",
       "practica": "Leer «Containers versus virtual machines» de Docker en inglés para identificar qué recursos se virtualizan. Instalar Linux en una máquina virtual local y documentar la CPU y la memoria asignadas.",
       "carpeta": "03-maquina-virtual-propia"
     },
     {
       "numero": 4,
       "titulo": "Del programa al proceso",
-      "nivel": "esencial",
       "practica": "Ubicar la definición de proceso en Operating Systems: Three Easy Pieces en inglés, capítulo 4. Ejecutar dos copias de un programa propio y comparar identificadores y recursos.",
       "carpeta": "04-del-programa-al-proceso"
     },
     {
       "numero": 5,
       "titulo": "Qué comparten los hilos",
-      "nivel": "profundizar",
       "practica": "Buscar qué memoria comparten los hilos en Operating Systems: Three Easy Pieces en inglés, capítulo 26. Dibujar dos hilos del mismo proceso y marcar los datos compartidos.",
       "carpeta": "05-que-comparten-los-hilos"
     },
     {
       "numero": 6,
       "titulo": "Procesos en Windows y Linux",
-      "nivel": "profundizar",
       "practica": "Identificar procesos, hilos y memoria en el índice en inglés de Windows Internals, capítulos 3 a 5. Comparar cómo aparecen en dos listados de ejemplo de Windows y Linux.",
       "carpeta": "06-procesos-en-windows-y-linux"
     },
     {
       "numero": 7,
       "titulo": "Llamadas al sistema",
-      "nivel": "esencial",
       "practica": "Reconocer las llamadas al sistema del capítulo 39 de Operating Systems: Three Easy Pieces en inglés. Relacionar la apertura, lectura y cierre de un archivo propio con la traza de strace.",
       "carpeta": "07-llamadas-al-sistema"
     },
     {
       "numero": 8,
       "titulo": "Archivos y directorios en Linux",
-      "nivel": "esencial",
       "practica": "Consultar cómo se representa una ruta en Operating Systems: Three Easy Pieces en inglés, §39.1. Practicar con archivos en la máquina virtual propia o en los primeros dojos gratuitos de pwn.college de Arizona State University.",
       "carpeta": "08-archivos-y-directorios"
     },
     {
       "numero": 9,
       "titulo": "Permisos de archivos",
-      "nivel": "esencial",
       "practica": "Interpretar los permisos del §39.16 de Operating Systems: Three Easy Pieces en inglés. Predecir qué puede leer y modificar cada cuenta de prueba y comprobarlo en la máquina virtual.",
       "carpeta": "09-permisos-de-archivos"
     },
     {
       "numero": 10,
       "titulo": "Una máquina virtual y un contenedor",
-      "nivel": "esencial",
       "practica": "Comparar en «What is a container?» de Docker en inglés cómo se comparte el kernel. Dibujar qué sistema operativo y qué kernel usa cada entorno al ejecutar la misma tarea.",
       "carpeta": "10-maquina-virtual-y-contenedor"
     },
     {
       "numero": 11,
       "titulo": "Administración con Bash",
-      "nivel": "esencial",
       "practica": "Buscar los parámetros de un script en «Shell Scripting» de The Missing Semester en inglés. Escribir un script de Bash que informe el estado de los directorios y permisos del servidor de prueba.",
       "carpeta": "11-administracion-con-bash"
     },
     {
       "numero": 12,
       "titulo": "Administración con PowerShell",
-      "nivel": "profundizar",
       "practica": "Leer «Parameters» de PowerShell 101 en inglés, capítulo 9. Escribir una función para consultar procesos y contrastar su salida con un listado de ejemplo de Windows.",
       "carpeta": "12-administracion-con-powershell"
     },
     {
       "numero": 13,
       "titulo": "El servidor Linux de base",
-      "nivel": "esencial",
       "practica": "Consultar cómo se organizan los directorios en Operating Systems: Three Easy Pieces en inglés, capítulo 39. Montar el servidor Linux en la máquina virtual propia y anotar cada cambio respecto de la instalación inicial.",
       "carpeta": "13-servidor-linux-de-base"
     },
     {
       "numero": 14,
       "titulo": "De los apuntes a los scripts",
-      "nivel": "profundizar",
       "practica": "Identificar cómo se pasa un parámetro en «Shell Scripting» de The Missing Semester en inglés. Automatizar la configuración y documentar el orden de ejecución y el resultado esperado.",
       "carpeta": "14-de-los-apuntes-a-los-scripts"
     },
     {
       "numero": 15,
       "titulo": "Una instalación desde cero",
-      "nivel": "profundizar",
       "practica": "Buscar cómo interpretar el estado de salida en «Shell Scripting» de The Missing Semester en inglés. Repetir el montaje en otra máquina virtual local y corregir los pasos que dependían de la primera.",
       "carpeta": "15-una-instalacion-desde-cero"
     },
     {
       "numero": 16,
       "titulo": "Repaso integrador",
-      "nivel": "profundizar",
       "practica": "Revisar en inglés el §39.16 de Operating Systems: Three Easy Pieces y explicar por qué falla una operación sobre un archivo de prueba. Intercalar preguntas de todas las unidades con casos nuevos y ensayar el oral sin ayuda con otra instancia.",
       "carpeta": "16-repaso-integrador"
     }
