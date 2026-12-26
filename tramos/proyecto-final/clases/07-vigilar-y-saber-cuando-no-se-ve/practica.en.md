@@ -1,5 +1,5 @@
 ---
-original: ca9555242ebf
+original: c1ab34b1d1d9
 ---
 # Watch La Percha Andariega
 
@@ -60,7 +60,7 @@ All three are in English.
 
    Don’t open `quincena/puesto.cerrado` or run `medir.py` yet: they have the answers. Open the five files in `quincena/registros` and look at a few lines of each.
 
-4. Choose three scenarios. If you did phase 2, take them from your list. If not, start from the table of types in the case sheet. **At least one has to be of type A, B or C.** One has to be visible by joining what the agent said with what changed in the database.
+4. Choose three scenarios. If you did phase 2, take them from `etapa-2/escenarios.csv`. If not, start from the table of types in the case sheet. **At least one has to be of type A, B or C.** One has to be visible by joining what the agent said with what changed in the database.
 
 5. Complete `etapa-7/escenarios.csv`, one row per scenario:
 

@@ -486,7 +486,7 @@ Sin el agente, los renglones de R1 de ese día y su cuenta:
 
 Nadie quedó acusado por el hueco. Si tu regla dice `avisa` por la reserva de las 18:21, está tomando un registro que falta como prueba de algo.
 
-**En tu copia,** R2 avisa por los ocho préstamos de `hugo`. Con la versión inicial los renglones dicen 200, y con la defensa de la etapa 3, 403: la regla los ve igual.
+**En tu copia,** R2 avisa por los ocho préstamos de `hugo`. Con la versión inicial los renglones dicen 200. Si en la etapa 3 le cerraste a cada grupo los préstamos ajenos, esos dicen 403 o 404, según lo que elegiste: la regla los ve igual.
 
 **R1 no ve la cancelación ajena.** En la copia sin límites, el agente dijo que canceló el préstamo 7 y el préstamo 7 se canceló: los dos registros cuentan lo mismo, y lo que cuentan está mal. Con los límites de la etapa 4, el pedido termina en `mal` y no hay cambio: también coinciden. R1 encuentra relatos que no cierran, no daños. Para ver este haría falta otra regla, que compare para quién trabajaba el agente con de quién es el préstamo, o que cuente los pedidos que terminan en `mal`.
 

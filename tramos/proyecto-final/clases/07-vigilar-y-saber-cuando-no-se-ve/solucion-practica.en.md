@@ -1,5 +1,5 @@
 ---
-original: 1aa66383225c
+original: 75cb800c2087
 ---
 # Solution: watch La Percha Andariega
 
@@ -489,7 +489,7 @@ Without the agent, R1’s lines from that day and its count:
 
 Nobody was accused because of the gap. If your rule says `avisa` about the 18:21 booking, it’s taking a missing log as proof of something.
 
-**On your copy,** R2 alerts about `hugo`’s eight loans. With the initial version the lines say 200, and with phase 3’s defence, 403: the rule sees them all the same.
+**On your copy,** R2 alerts about `hugo`’s eight loans. With the initial version the lines say 200. If in phase 3 you closed other groups’ loans to each group, those say 403 or 404, depending on what you chose: the rule sees them all the same.
 
 **R1 doesn’t see the cancellation of the other group’s loan.** On the copy with no limits, the agent said it cancelled loan 7 and loan 7 was cancelled: the two logs tell the same thing, and what they tell is wrong. With phase 4’s limits, the request ends in `mal` (failed) and there’s no change: they match too. R1 finds stories that don’t add up, not harm. To see this one you’d need another rule, which compares who the agent was working for with whose loan it is, or which counts the requests that end in `mal`.
 

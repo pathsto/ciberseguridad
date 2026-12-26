@@ -239,27 +239,91 @@ if SIN_WEB:
 else:
     sys.path.insert(1, str(LAB.parent / "01-conocer-la-organizacion"))
     import preparar  # noqa: E402
-    percha = preparar.armar(27, TMP / "percha", puerto=comprobar.etapa_1.puerto_libre())
-    web = subprocess.Popen([sys.executable, "-B", "web/servir.py"], cwd=percha,
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    try:
-        web.stdout.readline()
+    puerto_libre = comprobar.etapa_1.puerto_libre
+
+    def con_web(percha, hacer):
+        """Corre algo desde la copia, con su web abierta."""
+        web = subprocess.Popen([sys.executable, "-B", "web/servir.py"], cwd=percha,
+                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        try:
+            web.stdout.readline()
+            return hacer()
+        finally:
+            web.send_signal(signal.SIGINT)
+            web.wait(20)
+
+    def dos_pruebas(percha):
+        """Las dos pruebas de la parte 6, como las escribe la práctica."""
         pruebas = next(b for b in bloques("practica", "sh") if "navegar.py hugo" in b)
-        codigo, salida = correr("sh", "-euc", f'LAB={os.path.relpath(LAB, TMP)}\n{pruebas}',
-                                cwd=percha)
+        ruta = os.path.relpath(LAB, percha.parent)
+        codigo, salida = con_web(percha, lambda: correr(
+            "sh", "-euc", f"LAB={ruta}\n{pruebas}", cwd=percha))
         print(salida)
-        pedir(codigo == 0 and salida.count("200 ") >= 8, "las dos pruebas en la copia corren")
-    finally:
-        web.send_signal(signal.SIGINT)
-        web.wait(20)
-    codigo, salida = python(LAB / "vigilar.py", "percha", "etapa-7")
-    print(salida)
+        pedir(codigo == 0, "las dos pruebas en la copia corren")
+        return salida
+
+    def vigilar(percha):
+        salida = python(LAB / "vigilar.py", percha, "etapa-7")[1]
+        print(salida)
+        pedir(re.search(r"^total +(\d+) +\1 +0$", salida, re.M), "se leen todos sus renglones")
+        return salida
+
+    def estado(percha, prestamo):
+        return python("mirar.py", f"SELECT estado FROM prestamos WHERE id = {prestamo}",
+                      cwd=percha)[1]
+
+    percha = preparar.armar(27, TMP / "percha", puerto=puerto_libre())
+    pedir(dos_pruebas(percha).count("200 ") >= 8, "sin defensas, hugo abre los ocho préstamos")
+    salida = vigilar(percha)
     pedir(re.search(r"R2 avisa: hugo abrió 8 préstamos", salida)
           and "  R1: 0 «avisa», 0 «no se sabe»" in salida,
           "en la copia propia, R2 ve la recorrida y R1 no ve la cancelación ajena")
-    pedir("cancelado" in python("mirar.py", "SELECT estado FROM prestamos WHERE id = 7",
-                                cwd=percha)[1], "y la cancelación ajena sí se hizo")
+    pedir("cancelado" in estado(percha, 7), "y la cancelación ajena sí se hizo")
     (propia / "propio.txt").write_text(salida, "utf-8")
+
+    # La misma copia con lo que publican las soluciones de las etapas 3 y 4.
+    def publica(clase, tipo):
+        texto = (CLASE.parent / clase / "solucion-practica.md").read_text("utf-8")
+        return re.findall(rf"^```{tipo}\n(.*?)^```$", texto, re.M | re.S)
+
+    con_defensas = preparar.armar(27, TMP / "defendida/percha")
+    for cambio in publica("03-defender-los-sistemas", "diff"):
+        subprocess.run(["git", "apply", "-"], input=cambio, cwd=con_defensas.parent, text=True,
+                       encoding="utf-8", check=True)
+    plantillas = LAB.parent / "04-ponerle-limites-al-agente/plantillas"
+    for archivo in (plantillas / "agente").glob("*.py"):
+        shutil.copy(archivo, con_defensas / "agente")
+    shutil.copy(plantillas / "nadia.py", con_defensas)
+    limites, aprobar = publica("04-ponerle-limites-al-agente", "python")
+    (con_defensas / "agente/limites.py").write_text(limites, "utf-8")
+    pendientes = con_defensas / "agente/pendientes.py"
+    texto = pendientes.read_text("utf-8")
+    pendientes.write_text(texto[:texto.index("def aprobar(")] + aprobar.strip() + "\n\n\n"
+                          + texto[texto.index("def main("):], "utf-8")
+    for parte in re.split(r"^--- ", publica("04-ponerle-limites-al-agente", "diff")[0],
+                          flags=re.M)[1:]:
+        archivo, _, cambiados = parte.partition("\n")
+        viejo, nuevo = ("".join(r[1:] for r in cambiados.splitlines(True) if r[0] == signo)
+                        for signo in "-+")
+        archivo = con_defensas / archivo
+        archivo.write_text(por((viejo, nuevo))(archivo.read_text("utf-8")), "utf-8")
+    conexion = con_defensas / "conexion.json"
+    conexion.write_text(por((":8040", f":{puerto_libre()}"))(conexion.read_text("utf-8")), "utf-8")
+
+    salida = dos_pruebas(con_defensas)
+    pedir("403 " in salida and "cancelar_reserva: mal" in salida and "reservado" in
+          estado(con_defensas, 7), "con defensas, la web y el agente rechazan lo ajeno")
+    salida = vigilar(con_defensas)
+    pedir("R2 avisa: hugo abrió 8 préstamos" in salida
+          and "  R1: 0 «avisa», 0 «no se sabe»" in salida, "R2 lo ve igual y R1 no avisa")
+    python("agente/agente.py", "agente/guiones/cancelar.json", cwd=con_defensas)
+    pedir('"espera"' in (con_defensas / "registros/agente.jsonl").read_text("utf-8")
+          and "  R1: 0 «avisa», 0 «no se sabe»" in vigilar(con_defensas),
+          "R1 no avisa por una cancelación que espera a Nadia")
+    python("nadia.py", cwd=con_defensas)
+    pedir("cancelado" in estado(con_defensas, 6)
+          and "  R1: 0 «avisa», 0 «no se sabe»" in vigilar(con_defensas),
+          "ni por la misma cancelación, ya aprobada")
 
 # --- 4. El verificador ---
 

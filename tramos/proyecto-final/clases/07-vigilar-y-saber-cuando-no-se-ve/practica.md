@@ -57,7 +57,7 @@ Las tres están en inglés.
 
    No abras `quincena/puesto.cerrado` ni corras `medir.py` todavía: tienen las respuestas. Abrí los cinco archivos de `quincena/registros` y mirá unos renglones de cada uno.
 
-4. Elegí tres escenarios. Si hiciste la etapa 2, sacalos de tu lista. Si no, partí de la tabla de tipos de la ficha. **Al menos uno tiene que ser de los tipos A, B o C.** Uno tiene que poder verse juntando lo que dijo el agente con lo que cambió en la base.
+4. Elegí tres escenarios. Si hiciste la etapa 2, sacalos de `etapa-2/escenarios.csv`. Si no, partí de la tabla de tipos de la ficha. **Al menos uno tiene que ser de los tipos A, B o C.** Uno tiene que poder verse juntando lo que dijo el agente con lo que cambió en la base.
 
 5. Completá `etapa-7/escenarios.csv`, una fila por escenario:
 
