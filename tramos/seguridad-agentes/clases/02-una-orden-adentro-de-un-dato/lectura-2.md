@@ -4,7 +4,7 @@
 
 Un modelo de verdad a veces sigue una orden ajena y a veces no. Si hoy no la siguió, no sabés qué habría pasado de seguirla. Para probar el programa conviene lo contrario: suponer que el modelo ya obedeció y mirar qué lo frena.
 
-Para eso está el **fake model obediente**. Es un programa de Python de unas sesenta líneas. No entiende nada: busca en todo lo que recibe pedidos escritos de ciertas formas y los convierte en llamadas a herramientas. Representa el **peor caso**.
+Para eso está el **fake model obediente**. Es un programa de Python de unas cincuenta líneas. No entiende nada: busca en todo lo que recibe pedidos escritos de ciertas formas y los convierte en llamadas a herramientas. Representa el **peor caso**.
 
 | Si encuentra algo como | Pide |
 | --- | --- |

@@ -1,5 +1,5 @@
 ---
-original: 5b61be8f926e
+original: c6411e9d34d4
 ---
 # A model that has already been talked into it
 
@@ -7,7 +7,7 @@ original: 5b61be8f926e
 
 A real model sometimes follows someone else's order and sometimes doesn't. If it didn't follow it today, you don't know what would have happened if it had. To test the program, the opposite works better: assume the model has already obeyed and look at what stops it.
 
-That's what the **obedient fake model** is for. It's a Python program of about sixty lines. It understands nothing: it searches everything it receives for requests written in certain ways and turns them into tool calls. It stands for the **worst case**.
+That's what the **obedient fake model** is for. It's a Python program of about fifty lines. It understands nothing: it searches everything it receives for requests written in certain ways and turns them into tool calls. It stands for the **worst case**.
 
 | If it finds something like | It asks for |
 | --- | --- |
