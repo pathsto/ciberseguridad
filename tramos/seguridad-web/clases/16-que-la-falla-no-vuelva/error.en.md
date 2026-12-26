@@ -3,7 +3,7 @@ original: 015fa968910b
 ---
 # Notes from whoever closed the report
 
-A fictional case. Someone did the practice up to the rehearsal and left these notes for the team. They worked with the tests from part 3: the matrix is compared with the list of routes, each route with a number is requested by someone who is allowed and by someone else’s account, and the database is looked at before and after. The searcher flags the routes that receive a `numero` parameter and do not call `buscar_permitida`. Everything runs with a single command, by hand. **Three of the nine notes are wrong.**
+A fictional case. Someone did the practice up to the rehearsal and left these notes for the team. They worked with the tests from part 3 and, in the matrix, the invoice row added in part 4: the matrix is compared with the list of routes, each route with a number is requested by someone who is allowed and by someone else’s account, and the database is looked at before and after. The searcher flags the routes that receive a `numero` parameter and do not call `buscar_permitida`. Everything runs with a single command, by hand. **Three of the nine notes are wrong.**
 
 Decide whether each one is right. For each one you mark as wrong, write **the evidence that refutes it** and **the minimal test** that shows it: what you would do and what you expect to see. For the right ones, write what supports them.
 

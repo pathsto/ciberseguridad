@@ -1,6 +1,6 @@
 # Las notas de quien cerró el aviso
 
-Caso ficticio. Alguien hizo la práctica hasta el ensayo y dejó estas notas para el equipo. Trabajó con las pruebas de la parte 3: la matriz se compara con la lista de rutas, cada ruta con número se pide con quien puede y con una cuenta ajena, y se mira la base antes y después. El buscador marca las rutas que reciben un parámetro `numero` y no llaman a `buscar_permitida`. Todo corre con un solo comando, a mano. **Tres de las nueve notas están equivocadas.**
+Caso ficticio. Alguien hizo la práctica hasta el ensayo y dejó estas notas para el equipo. Trabajó con las pruebas de la parte 3 y, en la matriz, el renglón de la factura que se suma en la parte 4: la matriz se compara con la lista de rutas, cada ruta con número se pide con quien puede y con una cuenta ajena, y se mira la base antes y después. El buscador marca las rutas que reciben un parámetro `numero` y no llaman a `buscar_permitida`. Todo corre con un solo comando, a mano. **Tres de las nueve notas están equivocadas.**
 
 Decidí si cada una es correcta. Para cada una que marques como equivocada, escribí **la evidencia que la refuta** y **la prueba mínima** que lo muestra: qué harías y qué esperás ver. Para las correctas, escribí qué la sostiene.
 

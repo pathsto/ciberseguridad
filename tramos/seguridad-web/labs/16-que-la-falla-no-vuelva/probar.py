@@ -262,7 +262,14 @@ sin_matriz = re.sub(r"    def test_una_cuenta_ajena.*?(?=    def |\n\nclass )", 
                     self.assertEqual([taller.guardado()[t][:1] for t in ("reparaciones", "comentarios", "fotos")], antes)
 ''', sin_matriz, flags=re.S)
 una_sola = cambiar(final["pruebas/test_rutas.py"], "class TodasLasRutas", "class Todas")
+garantia_comun = {**final, "pruebas/test_rutas.py": cambiar(rutas, P_ACEPTADAS, "ACEPTADAS = {}\n"), R: cambiar(
+    final[R], '''    fila = abierta().execute("SELECT fecha FROM reparaciones WHERE id = ? AND cliente_id = ?",
+                             (numero, g.cuenta["id"])).fetchone()
+    if fila is None:
+        abort(404)
+''', "    fila = buscar_permitida(numero)\n")}
 ACEPTA = {
+    "garantia con el permiso común, sin aceptadas": garantia_comun,
     "sin la factura todavía": verde,
     "el comprobante con su propia consulta, aceptada": {
         **final, R: consulta_propia, "pruebas/test_rutas.py": cambiar(
@@ -422,6 +429,21 @@ def caso_comparar(nombre, opciones, semilla, grupo):
     return codigo == 0 and total in texto and "no la detectan" not in texto, f"comparar: {nombre}, {len(ids)} en el grupo", texto
 
 
+# El ensayo trae la aplicación de referencia: con garantia sin reescribir y con la factura.
+def en_el_ensayo(nombre, archivos):
+    armar(nombre, archivos)
+    correr(tmp / nombre, lab / "fallas.py", "poner", tmp / f"{nombre}-ensayo")
+    return correr(tmp / f"{nombre}-ensayo", "-m", "unittest", "discover", "-s", "pruebas")
+
+
+codigo, texto = en_el_ensayo("reescrita", garantia_comun)
+pedir(codigo == 1 and "failures=1" in texto and "('reparaciones.py', 'garantia')" in texto,
+      "ensayo: garantia reescrita y sin aceptar, el buscador la marca", texto)
+codigo, texto = en_el_ensayo("reescrita-aceptada", {**garantia_comun, "pruebas/test_rutas.py": rutas})
+pedir(codigo == 0, "ensayo: garantia sumada a ACEPTADAS, pasan todas", texto)
+codigo, texto = en_el_ensayo("sin-factura", verde)
+pedir(codigo == 1 and "failures=1" in texto and "test_la_matriz_nombra" in texto,
+      "error plantado 8: hace falta el renglón de la factura", texto)
 evaluacion, texto = poner("evaluacion16", "--evaluacion", "--en", semilla="otra")
 print(texto, (evaluacion / "afirmaciones.md").read_text("utf-8"), sep="\n")
 pedir(len((evaluacion / "registro.jsonl").read_text("utf-8").splitlines()) >= 15, "la evaluación trae su registro")

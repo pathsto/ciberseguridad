@@ -268,7 +268,7 @@ OK
 
 ## 4. The change that arrived finished
 
-**Verdict.** It is true that the route uses `@permitir("cliente")`, that it is in the matrix, that no test was taken out and that they all pass. It is not true that the test was failing because of the sample data: it was failing because Bruno received Ana’s invoice. It is not merged.
+**Verdict.** It is true that the route uses `@permitir("cliente")`, that it is in the matrix, that no test was taken out and that they all pass. “Like the others” is not accurate: several routes accept other roles too. It is not true that the test was failing because of the sample data: it was failing because Bruno received Ana’s invoice. It is not merged.
 
 | Change in the tests | What it does |
 | --- | --- |

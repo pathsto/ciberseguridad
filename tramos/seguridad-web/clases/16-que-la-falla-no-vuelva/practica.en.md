@@ -88,7 +88,7 @@ This report arrived, from Bruno:
    ```
 
    `--app taller` says which folder has the application. The first column is each route’s name and the last, its address. `<int:numero>` is a number that arrives in the address.
-2. Make this table, with one row for each route that shows or changes repairs. There are fifteen. The last column comes from reading each function:
+2. Make this table, with one row for each route that shows or changes repairs. There are fifteen, not counting `crear` (create), which adds a new one. The last column comes from reading each function:
 
    | Route | How does it know which repair or repairs? | Where does it check whose they are? |
    | --- | --- | --- |
@@ -178,7 +178,7 @@ A script sets up another copy of the workshop with the permission fixed and **fi
    ```
 
    `poner` means “put” and `ensayo`, “rehearsal”. `--en` gives the explanations in English. The active environment works there too. In the lab’s folder, `banco.py` and `registro_nuevo.py` have the answers: do not open them.
-2. **Prediction.** Will your tests pass? Run them. What does that say about them?
+2. **Prediction.** Will your tests pass? Run them. What does that say about them? If you rewrote a route that was already fine, the searcher may flag it again: the rehearsal has it as it came. Add it to `ACEPTADAS`, with its reason.
 3. Read `taller/` for **25 minutes** and write down each flaw in `informe.md` (report): file and function, cause, what it allows and how you checked it. To try out a suspicion, write a test and watch it fail. These are the stage’s ideas. Not all of them have a flaw:
 
    | Idea | Question |

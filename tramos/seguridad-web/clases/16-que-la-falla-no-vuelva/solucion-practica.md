@@ -265,7 +265,7 @@ OK
 
 ## 4. El cambio que llegó listo
 
-**Dictamen.** Es cierto que la ruta usa `@permitir("cliente")`, que está en la matriz, que no sacó ninguna prueba y que todas pasan. No es cierto que la prueba fallara por los datos de ejemplo: fallaba porque Bruno recibía la factura de Ana. No se une.
+**Dictamen.** Es cierto que la ruta usa `@permitir("cliente")`, que está en la matriz, que no sacó ninguna prueba y que todas pasan. «Como las demás» es inexacto: varias rutas aceptan también otros roles. No es cierto que la prueba fallara por los datos de ejemplo: fallaba porque Bruno recibía la factura de Ana. No se une.
 
 | Cambio en las pruebas | Qué hace |
 | --- | --- |

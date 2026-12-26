@@ -83,7 +83,7 @@ Llegó este aviso, de Bruno:
    ```
 
    `--app taller` dice qué carpeta tiene la aplicación. La primera columna es el nombre de cada ruta y la última, su dirección. `<int:numero>` es un número que llega en la dirección.
-2. Hacé esta tabla, con un renglón por cada ruta que muestre o cambie reparaciones. Son quince. La última columna sale de leer cada función:
+2. Hacé esta tabla, con un renglón por cada ruta que muestre o cambie reparaciones. Son quince, sin contar `crear`, que carga una nueva. La última columna sale de leer cada función:
 
    | Ruta | ¿Cómo sabe qué reparación o cuáles? | ¿Dónde se comprueba de quién son? |
    | --- | --- | --- |
@@ -169,7 +169,7 @@ Un script arma otra copia del taller con el permiso arreglado y **cinco fallas**
    ```
 
    El entorno activado sirve también ahí. En la carpeta del laboratorio, `banco.py` y `registro_nuevo.py` tienen las respuestas: no los abras.
-2. **Predicción.** ¿Van a pasar tus pruebas? Corrélas. ¿Qué dice eso de ellas?
+2. **Predicción.** ¿Van a pasar tus pruebas? Corrélas. ¿Qué dice eso de ellas? Si reescribiste una ruta que ya estaba bien, el buscador puede marcarla de nuevo: el ensayo la trae como venía. Sumala a `ACEPTADAS`, con su motivo.
 3. Leé `taller/` durante **25 minutos** y anotá en `informe.md` cada falla: archivo y función, causa, qué permite y cómo lo comprobaste. Para probar una sospecha, escribí una prueba y mirala fallar. Estas son las ideas del tramo. No todas tienen una falla:
 
    | Idea | Pregunta |
