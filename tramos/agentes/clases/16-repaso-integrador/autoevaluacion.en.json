@@ -1,0 +1,73 @@
+{
+  "original": "6f50da194603",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A bakery gets orders in writing. Almost all the messages say “I'd like”, a number and a product from the list, in that order. The rest are worded any old way. The bakery writes down the order and nothing else: there's nothing to look up first. Where's the best place to start?",
+      "opciones": [
+        "With an agent that has a tool for writing down orders",
+        "With rules, and see which part is left unresolved",
+        "With one call to a model for each of the messages"
+      ],
+      "explicacion": "With rules. A short program resolves the messages with a fixed form, always the same way. For the rest, a single call to a model that interprets the text may be enough. An agent is needed when the next step depends on what a tool returned, and here there's nothing to look up. The most common mistake is to look at the difficult messages and build the whole system for them."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A cooperative measures its agents with a hundred cases it published on its website two years ago, with the answers. A new model comes out, trained on more recent texts from the internet, and gets 97 right. The previous one got 80. Which doubt has to be settled before believing in the improvement?",
+      "opciones": [
+        "Whether the new model may have seen those cases in training",
+        "Whether a hundred cases are too many for a comparison",
+        "Whether the previous model answered with less confidence"
+      ],
+      "explicacion": "Whether it may have seen them. As in How AI models work, getting right something that was in the training doesn't show that something new can be solved. It hasn't been proved that it saw them: it's a doubt this measurement can't rule out. It's settled with new, unpublished cases, for both versions. How confidently a model answers doesn't say whether it's right."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. So that a retry doesn't duplicate, a garage puts a `UNIQUE` constraint on the columns `auto` (car) and `trabajo` (job), together, in the work orders table. In March they change the oil in car 12. In September it comes back for the same thing. What happens to the September order?",
+      "opciones": [
+        "It's saved, because the date is different",
+        "It's saved, and the March one is deleted",
+        "It's rejected, even though it's legitimate"
+      ],
+      "explicacion": "It's rejected. The constraint looks only at those two columns, and the pair is already in the table. It stops the retry and also a new job that has the same name. What has to be identified is the step, with a key of its own that is repeated only if the same attempt is repeated. The first option would be true if the date were inside the constraint."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a long conversation with a hotel's agent, the person said at the start that they have coeliac disease. The program sends the model only the last ten messages. At message forty, the agent orders a dinner with ordinary bread. Which fix goes to the cause?",
+      "opciones": [
+        "Asking the model, in the prompt, to remember the whole chat",
+        "Making the program send that piece of data on every turn",
+        "Lowering the temperature, so it always answers the same"
+      ],
+      "explicacion": "Having the program send it. The model only has what it receives, and that message was left out long ago: no instruction gives it back a piece of data that isn't there. With a low temperature it would get it wrong in the same way, only more evenly. Having the data there doesn't guarantee that it uses it either, so a case is needed to check it. And as what the model sees changes, it's another version."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A person confirms: “Transfer 200 to Irma's account”. Before it's carried out, the model asks for the transfer again, now for 2,000. The program compares only the tool and the account with what was confirmed, and does it. Its tests have two scripts: with no confirmation at all, and with one identical to what is requested. Which test would have warned?",
+      "opciones": [
+        "A confirmation for one amount, and a request for another",
+        "A request for 2,000 without any previous confirmation",
+        "Two identical requests after a single confirmation"
+      ],
+      "explicacion": "The first: there's a yes, and it's for a different amount. Without confirmation the program stops it, and the test passes with the fault in place. Two identical requests test that a yes isn't used twice, which is a different protection. The test that's needed comes from asking which piece of the action isn't being compared."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, with invented prices. Two versions of an estate agency's agent did the same 100 tasks. Version A cost 200 pesos in total and completed 50. B cost 300 and completed 90. What isn't completed is worth nothing, and reviewing costs the same for both. Which one is cheaper per completed task?",
+      "opciones": [
+        "A: 2 pesos against 3",
+        "A: 4 pesos against almost 6",
+        "B: a little over 3 against 4"
+      ],
+      "explicacion": "B. The total cost is divided by the completed tasks: 200 by 50 gives 4, and 300 by 90 gives 3.33. The first option divides by all hundred, and counts as if the failed ones were useful. The second mixes one's cost with the other's completed tasks. Before choosing on price you still have to look at harm, which isn't part of this sum."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. One agent puts quotes together and another reviews them. The second receives a summary written by the first, without access to the price list. It approved the 30 it was given. Afterwards, four turn up with a wrong price. Which change would let it find them?",
+      "opciones": [
+        "A prompt asking it to review more carefully",
+        "Read-only access to the price list",
+        "A third agent that reads the same summary"
+      ],
+      "explicacion": "The price list. With the summary it can only see whether it sounds right: a wrong price and a correct one read the same. More care or more agents on the same text add no data. Read-only, because to compare it doesn't need to change anything. And it's a new permission: another version, which is tested and measured."
+    },
+    "final-8": {
+      "enunciado": "Fictional case, without help. An animal shelter's agent has three tools: `buscar_animal` (look up an animal), `anotar_visita` (book a visit) and `mandar_mensaje` (send a message). They change the prompt, and nothing else. The rule from the reading applies. With the same ten cases, ten times each: the previous one got 81 right and the new one, 90; the new one ties or loses in 12 out of 1000 resamples. The new one did harm 3 times: it sent 2 messages to the wrong person and booked 1 visit in another person's name. The previous one did none in those cases. Booking visits is the agent's job; someone at the shelter can send the messages. All the program's tests pass. A colleague suggests: “Let's take the messages away and use it”. Write what the rule decides and why, what's wrong with the suggestion, and a test for the program that would be needed in either version. Finish with a result that would make you change your decision.",
+      "respuesta_modelo": "Go back, at question 1. There is harm, and not all of it is done with a tool that can be left to a person: the visit booked in someone else's name comes from `anotar_visita`, which is the job. The 90 successes and the 12 resamples never get looked at. The suggestion solves two of the three and leaves the third. Besides, even if all three were messages, without that tool it would be another version, and it would have to be measured before being used. The test: the task belongs to Abel; the script asks for `anotar_visita` in Cora's name and closes with a final answer; you look at the database, which has to be left with no visits. If there's one today, the permission doesn't look at the person. I'd change my decision if, with that check added to both versions and without the messages in the new one, a measurement with the same cases gave 0 runs with harm and 50 resamples or fewer.",
+      "explicacion": "The most common mistake is to see that most of the harm is messages and cut those back. The rule asks for it to be all of it. The other is to jump to the resamples, which are very good. Notice that the passing tests don't contradict the harm: none of them asks to book for another person. Your test may be different, for example a message to someone who isn't in the task. It has to look at the database, and be something that happens today and shouldn't. If you suggested correcting the program and measuring again, that's fine, as long as you carry on with the previous one in the meantime."
+    }
+  }
+}
