@@ -1,5 +1,5 @@
 {
-  "original": "f1ea8a551a92",
+  "original": "d24aac3f0c78",
   "titulo": "Passwords: storing what cannot be read back",
   "objetivos": [
     "Explain why a site’s lock doesn’t stop someone who has a copy of the table.",
@@ -24,7 +24,7 @@
   },
   "bibliografia": {
     "contrasenas-owasp": {
-      "para_que": "In English. “Salting”, “Using Work Factors” and “Argon2id” are the reading for part 1. The minimum values come from here."
+      "para_que": "In English. “Salting”, “Using Work Factors” and “Argon2id” are the reading for part 1, which is optional. The minimum values come from here."
     },
     "recuperacion-nist": {
       "para_que": "In English. §3.1.1.2, what’s stored for each password and rejecting the most common ones; and appendix A, why nobody limits the attempts against a copy."
@@ -81,7 +81,7 @@
       "titulo": "When a record gets changed (6 min)"
     },
     "practica": {
-      "titulo": "Three accounts to book the kiln (185 min)"
+      "titulo": "Three accounts to book the kiln (160 min)"
     },
     "error": {
       "titulo": "Notes for whoever takes over (17 min)",

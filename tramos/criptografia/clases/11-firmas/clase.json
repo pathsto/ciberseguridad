@@ -1,7 +1,7 @@
 {
   "id": "criptografia/11",
   "titulo": "Firmas: qué se aprobó y con qué clave",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
     "Leer y completar una función corta de Python con `if`, listas y diccionarios, como en Resolución de problemas y programación. Lo demás está explicado: la terminal, `import`, los bytes y las excepciones.",
@@ -27,17 +27,17 @@
     "intro-seguridad/13",
     "intro-seguridad/14"
   ],
-  "minutos": 300,
+  "minutos": 275,
   "bibliografia": [
     {
       "ref": "nist-criptografia",
       "grupo": "base",
-      "para_que": "En inglés. El §4.2.3, páginas 36 a 38: qué hace cada clave y cómo se comprueba una firma. Es la primera lectura de la parte 2."
+      "para_que": "En inglés. El §4.2.3, páginas 36 a 38: qué hace cada clave y cómo se comprueba una firma. Es la primera lectura de la parte 2, que es optativa."
     },
     {
       "ref": "evidencia-agentes-owasp",
       "grupo": "base",
-      "para_que": "En inglés. La introducción, con su tabla de tres resultados, y la pregunta 1 son la segunda lectura de la parte 2. La pregunta 6 explica por qué no alcanza la clave que viene con el registro."
+      "para_que": "En inglés. La introducción, con su tabla de tres resultados, y la pregunta 1 son la segunda lectura de la parte 2, que es optativa. La pregunta 6 explica por qué no alcanza la clave que viene con el registro."
     },
     {
       "ref": "mldsa-nist",
@@ -141,7 +141,7 @@
       "verifica": "labs/11-firmas/check.sh",
       "entrega": true,
       "solucion": "solucion-practica.md",
-      "titulo": "Seis mensajes para un agente (185 min)"
+      "titulo": "Seis mensajes para un agente (160 min)"
     },
     {
       "id": "error",

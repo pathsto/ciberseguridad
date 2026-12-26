@@ -1,5 +1,5 @@
 ---
-original: 148dcf0790e6
+original: af2c54a90d3c
 ---
 # Your revised decision
 
@@ -9,7 +9,7 @@ Copy your answer to the opening question without changing it. Then answer:
 
 - On what someone who recorded the two messages can find out, my first answer was… Now I'd answer…
 - On whether hiding the number is enough, my first answer was… Now I'd answer…
-- The test that changed my answer, or the one that supported it, was… (for example, the message I recovered, the capture with different nonces or the runs of `contar.py`).
+- The test that changed my answer, or the one that supported it, was… (for example, the message I recovered, the capture with different nonces or, if you did part 3, the runs of `contar.py`).
 - I'd change it if…
 
 Write, in your own words and without copying the reading, why the sequence disappears when the two ciphertexts are combined.
@@ -19,9 +19,9 @@ Write, in your own words and without copying the reading, why the sequence disap
 Write up:
 
 - the route you used: with the library installed, and which version, or with Python only;
-- your six answers about the standards;
+- your six answers about the standards, if you did that optional reading;
 - the line you wrote in `recuperar` and what each capture said, with your prediction next to it;
-- your predictions and results from `contar.py`, and the calculation for 12 bytes;
+- your predictions and results from `contar.py`, and the calculation for 12 bytes, if you did part 3;
 - the table of the three designs, with the fix for each and what that fix doesn't cover;
 - your assessment of the cable car, with the two changes and their tests.
 

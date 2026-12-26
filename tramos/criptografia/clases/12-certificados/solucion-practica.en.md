@@ -1,5 +1,5 @@
 ---
-original: a8b5907cfa9f
+original: 02f3e9d69a8d
 ---
 # A reference solution
 
@@ -11,7 +11,7 @@ The output is from the lab, run by its `probar.sh` on Ubuntu 24.04 with OpenSSL 
 
 **What this doesn't demonstrate:** that anyone has looked at whether the certificate still stands. Nor that whoever shows it has its private key.
 
-## 2. The readings
+## 2. The readings (optional)
 
 **§4.2.1.9.**
 
@@ -70,7 +70,7 @@ The stolen clock gets in at 1, 2 and 5.
 
 **What this doesn't demonstrate:** that each desk receives the list. Here you gave it to them.
 
-## 5. The program
+## 5. The program (optional)
 
 As delivered, it fails on five: the revoked one, `norte`'s missing list, the expired one, the revoked intermediate and the root's missing list.
 

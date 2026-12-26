@@ -2,7 +2,7 @@
 
 Compará primero las razones y después el nombre de la herramienta. Si elegiste una que hace más de lo pedido y escribiste qué agrega, tu respuesta también sirve: fijate solo que cumpla todo lo pedido.
 
-## 1. Leer al NIST
+## 1. Leer al NIST (optativa)
 
 1. Puede conocer el algoritmo, y tener el texto cifrado. No puede tener la clave (§4.1). Es la misma idea que «el secreto va en la clave».
 2. *Data integrity*: ¿cambió este dato entre dos momentos? *Identity authentication*: ¿quién es el que está tratando de entrar? *Source authentication*: ¿de quién viene este dato? La segunda es la de una contraseña o un código, y no aparece en los diez pedidos (§4.2).
@@ -87,7 +87,7 @@ Programas comprobados.
 
 **Lo que demuestran y lo que no.** Demuestran que ese texto en Base64 se lee sin clave y que un hash recalculado tapa el cambio: con un caso alcanza. No demuestran que sea imposible adivinar la clave del MAC. Probaste una sola clave equivocada. Lo que permite confiar es que hay demasiadas claves de 32 bytes para probarlas y que HMAC es público y fue estudiado, no esta corrida.
 
-## 5. El aviso de cobro
+## 5. El aviso de cobro (optativa)
 
 - **Qué dice la evidencia.** Que el aviso se hizo con la clave correcta. Eso es lo que comprueba el programa, y lo comprobó bien. No dice que el cifrado esté roto, ni quién mandó el aviso.
 - **Qué pudo pasar.** La clave está en 60 copias del programa. La pudo usar uno de los libreros, alguien que copió el programa de una de esas computadoras o quien lo mantiene. Con esa clave, un aviso falso sale igual que uno de la oficina.

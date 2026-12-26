@@ -6,7 +6,7 @@ Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 
 - Sobre qué puede averiguar quien grabó los dos avisos, mi primera respuesta fue… Ahora respondería…
 - Sobre si alcanza con esconder el número, mi primera respuesta fue… Ahora respondería…
-- La prueba que cambió mi respuesta, o la que la sostuvo, fue… (por ejemplo, el aviso que recuperé, la captura con nonces distintos o las corridas de `contar.py`).
+- La prueba que cambió mi respuesta, o la que la sostuvo, fue… (por ejemplo, el aviso que recuperé, la captura con nonces distintos o, si hiciste la parte 3, las corridas de `contar.py`).
 - La cambiaría si…
 
 Escribí, con tus palabras y sin copiar la lectura, por qué al combinar los dos cifrados desaparece la secuencia.
@@ -16,9 +16,9 @@ Escribí, con tus palabras y sin copiar la lectura, por qué al combinar los dos
 Dejá en limpio:
 
 - la vía que usaste: con la biblioteca instalada, y qué versión, o solo con Python;
-- tus seis respuestas sobre las normas;
+- tus seis respuestas sobre las normas, si hiciste esa lectura optativa;
 - la línea que escribiste en `recuperar` y lo que decía cada captura, con tu predicción al lado;
-- tus predicciones y resultados de `contar.py`, y la cuenta para 12 bytes;
+- tus predicciones y resultados de `contar.py`, y la cuenta para 12 bytes, si hiciste la parte 3;
 - la tabla de los tres diseños, con el arreglo de cada uno y lo que ese arreglo no cubre;
 - tu dictamen del teleférico, con los dos cambios y sus pruebas.
 

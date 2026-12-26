@@ -17,7 +17,7 @@ Escribí, con tus palabras y sin copiar la lectura, qué comprueba el agente des
 Dejá en limpio:
 
 - la vía que usaste: con Python o sin instalar;
-- tu clasificación de las cuatro afirmaciones con la tabla de OWASP;
+- tu clasificación de las cuatro afirmaciones con la tabla de OWASP, si hiciste la parte 2;
 - la tabla de los seis casos, con tus predicciones y lo que dio cada uno;
 - qué puede mostrar el agente con un MAC y qué puede mostrar con una firma;
 - tu función `decidir`, y un caso que acepta y que igual sería un problema;

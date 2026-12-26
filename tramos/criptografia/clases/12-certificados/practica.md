@@ -1,6 +1,6 @@
 # Una cadena propia, y cómo se corta
 
-La práctica suma 195 minutos en seis partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+Lo esencial de la práctica son las partes 1, 3, 4 y 6, y suma 145 minutos. Las partes 2 y 5 son **optativas** y agregan 50. Lo demás de la clase se hace entero sin ellas. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, el README del laboratorio y las páginas enlazadas. Sirve para buscar cómo se usa algo, no para que te den el resultado. En la parte 6, **sin ayuda**. Todo es gratis y sin cuenta.
 
@@ -54,13 +54,15 @@ Con salidas guardadas: **salidas A**.
 
 **Para retomar:** guardá tus predicciones y las salidas. Cada vez que abras una terminal nueva, repetí el `cd`. No borres `trabajo`: la vas a usar hasta la parte 4.
 
-## 2. Dos lecturas en inglés (25 min)
+## 2. Optativa: dos lecturas en inglés (25 min)
+
+**Esta parte es optativa.** Si la salteás, no leés en la norma quién puede firmar ni cómo se revoca. Las lecturas ya lo explican, y la parte 3 trae la única frase de la norma que usa: pasá a esa parte.
 
 Abrí el [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), el documento que define este tipo de certificados en internet. Es largo: leé solo estas dos secciones, que podés buscar por su número.
 
 1. **§4.2.1.9, Basic Constraints**, los tres primeros párrafos. *Certification path* es la cadena; *end entity*, el certificado final; *self-issued*, uno en el que coinciden quien firma y para quién es. Contestá:
    - Si un certificado no dice nada sobre si es una autoridad, ¿se puede usar su clave para comprobar otros?
-   - ¿El último certificado de la cadena entra en la cuenta de `pathLenConstraint`? Buscá la frase que lo dice: la vas a necesitar en la parte 3.
+   - ¿El último certificado de la cadena entra en la cuenta de `pathLenConstraint`? Buscá la frase que lo dice: es la que usa la parte 3.
 2. **§3.3, Revocation**, los cuatro primeros párrafos, hasta «frequency that CRLs are issued». Un cambio de página corta el cuarto. Contestá:
    - Además de una clave expuesta, ¿qué otros dos motivos nombra para revocar?
    - ¿Qué dato del certificado se busca en la lista?
@@ -113,7 +115,7 @@ Abrí el [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), el documento q
 5. Leé los errores. Cada uno trae un número, una profundidad (`depth`: 0 es el certificado que verificás, 1 quien lo firmó, 2 quien firmó a ese) y, en el renglón de arriba, el nombre del que tiene el problema. `openssl verify` intenta mostrar todos los que encuentra, no solo el primero.
    - En el caso 2 hay tres errores. ¿Qué renglón de `limites.cnf` explica cada uno?
    - En el caso 4 queda uno solo. ¿Qué límite siguió funcionando aunque `norte` se equivocó?
-   - ¿Por qué el caso 3 da lo que da? Usá la frase que buscaste en el RFC.
+   - ¿Por qué el caso 3 da lo que da? Usá esta frase del §4.2.1.9 del [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2.1.9), sobre `pathLenConstraint`: «*The last certificate in the certification path is not an intermediate certificate, and is not included in this limit*». Quiere decir que el último certificado de la cadena no es uno intermedio y no entra en ese límite.
 6. El caso 1 y un reloj firmado por un desconocido, ¿se distinguen por el error? ¿Qué harías antes de decir que un reloj es falso?
 
 Con salidas guardadas: **salidas B**.
@@ -210,7 +212,9 @@ Con salidas guardadas: **salidas C**.
 
 **Para retomar:** guardá la tabla y tus respuestas. Al terminar esta parte ya podés borrar la carpeta `trabajo`.
 
-## 5. El programa de la mesa (25 min)
+## 5. Optativa: el programa de la mesa (25 min)
+
+**Esta parte es optativa.** Si la salteás, no escribís el programa que decide solo. Lo que tiene que mirar ya lo probaste a mano en la parte 4, y lo que falta, que la revocada sea la intermedia, está en la tercera lectura: pasá a la parte 6.
 
 `aceptar.sh` decide si la mesa acepta un certificado. Está empezado: arma la cadena hasta la raíz y no mira ninguna lista. `if` corre el comando y se fija en su código de salida: si es 0, va por `then`; si no, por `else`.
 
@@ -385,4 +389,4 @@ REVISAR  falta la lista de la raíz. Tu programa dijo: ACEPTA
 Casos para revisar: 5 de 9
 ```
 
-> **Fuente:** las dos lecturas de la parte 2 son del [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), de D. Cooper y colegas. Las opciones de `verify`, de [openssl-verify](https://docs.openssl.org/3.5/man1/openssl-verify/) y [openssl-verification-options](https://docs.openssl.org/3.5/man1/openssl-verification-options/). Solo se enlazan. El laboratorio y los casos son propios.
+> **Fuente:** las dos lecturas optativas de la parte 2 son del [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), de D. Cooper y colegas. Las opciones de `verify`, de [openssl-verify](https://docs.openssl.org/3.5/man1/openssl-verify/) y [openssl-verification-options](https://docs.openssl.org/3.5/man1/openssl-verification-options/). Solo se enlazan. El laboratorio y los casos son propios.

@@ -1,9 +1,9 @@
 ---
-original: 565c8e3ae232
+original: 1472e674cfb8
 ---
 # Six messages for an agent
 
-The practice adds up to 185 minutes in six parts. You can stop at the end of any of them: the “To pick up later” note says what to save. If you do it in two sessions, the best place to stop is the end of part 3.
+The essential part of the practice is parts 1, 3, 4, 5 and 6, and adds up to 160 minutes. Part 2 is **optional** and adds 25. You can do the rest of the class in full without it. You can stop at the end of any of them: the “To pick up later” note says what to save. If you do it in two sessions, the best place to stop is the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 5: the class’s texts, the lab’s README and the linked pages. It’s for looking up how something is used, not for being given the result. In part 6, **no help**. Everything is free and needs no account.
 
@@ -67,7 +67,9 @@ Without installing: **output A**.
 
 **To pick up later:** save your predictions and the output. Each time you open a new terminal, repeat the `cd` and the command that activates the environment.
 
-## 2. Two readings (25 min)
+## 2. Optional: two readings (25 min)
+
+**This part is optional.** If you skip it, you don’t classify a record with the OWASP table. What a signature states and what it doesn’t is already in the first reading: go to part 3.
 
 1. Open NIST’s [SP 800-175B](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf) and read §4.2.3, pages 36 to 38 (44 to 46 in the PDF viewer). Answer:
    - What has to stay secret for all the rest to hold?
@@ -264,4 +266,4 @@ Casos para revisar: 4 de 11
 
 `bien` is “fine”, and `Tu agente devolvió: acepta` is “Your agent returned: accept”. The eleven cases, in order: a new order from Irene; the same order, which Irene signed again; a made-up order, with a key that isn’t on the list; the real order carrying that same number; an order from Bruno; an order from Bruno that claims to be from Irene; an order for another agent; a drill; an order that expired an hour ago; an order that expired yesterday afternoon; an order that expires tomorrow morning.
 
-> **Source:** the two readings in part 2 are [SP 800-175B Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf), by Elaine Barker, NIST, public domain in the United States, and [Verifying Third-Party Agent Execution Evidence](https://cheatsheetseries.owasp.org/cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). ML-DSA’s date, from [FIPS 204](https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.204.pdf). `sign`, `verify` and the context, from the [cryptography](https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mldsa/) documentation. The virtual environment, from the [venv](https://docs.python.org/3/library/venv.html) documentation, and the MAC, from the [hmac](https://docs.python.org/3/library/hmac.html) one, both from Python. The last three are only linked. The lab and the cases are our own.
+> **Source:** the two optional readings in part 2 are [SP 800-175B Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf), by Elaine Barker, NIST, public domain in the United States, and [Verifying Third-Party Agent Execution Evidence](https://cheatsheetseries.owasp.org/cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). ML-DSA’s date, from [FIPS 204](https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.204.pdf). `sign`, `verify` and the context, from the [cryptography](https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mldsa/) documentation. The virtual environment, from the [venv](https://docs.python.org/3/library/venv.html) documentation, and the MAC, from the [hmac](https://docs.python.org/3/library/hmac.html) one, both from Python. The last three are only linked. The lab and the cases are our own.

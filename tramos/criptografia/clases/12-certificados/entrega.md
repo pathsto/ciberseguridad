@@ -18,7 +18,7 @@ Dejá en limpio:
 - la vía que usaste: con OpenSSL o con salidas guardadas;
 - la tabla de la parte 3, con tus predicciones, los errores y el límite que explica cada uno;
 - la tabla de la parte 4, con tus predicciones y lo que dio cada mesa;
-- tu `aceptar.sh`, y un caso que acepta y que igual sería un problema;
+- tu `aceptar.sh`, y un caso que acepta y que igual sería un problema, si hiciste la parte 5;
 - tu dictamen de los pluviómetros y el arreglo.
 
 No incluyas claves privadas, tampoco las de prueba. Al lado de cada resultado, poné si lo **ejecutaste** o lo **leíste**. Cerrá con algo que tus salidas no demuestran.

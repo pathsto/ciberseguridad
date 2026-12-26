@@ -1,6 +1,6 @@
 # Dos claves de un solo secreto
 
-La práctica suma 185 minutos en seis partes. Podés cortar al terminar cualquiera. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+Lo esencial de la práctica son las partes 1, 3, 4, 5 y 6, y suma 140 minutos. La parte 2 y una lectura, al final de la parte 1, son **optativas** y agregan 45. Lo demás de la clase se hace entero sin ellas. Podés cortar al terminar cualquiera. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, el README del laboratorio y las páginas enlazadas. Sirve para buscar cómo se usa algo, no para que te den el resultado. En las partes 5 y 6, **sin ayuda**. Todo es gratis y sin cuenta.
 
@@ -17,30 +17,9 @@ Las planillas, las personas y los secretos son inventados. **No pongas una contr
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje, y mirá «Si algo falla» en el [README del laboratorio](https://github.com/pathsto/ciberseguridad/tree/main/tramos/criptografia/labs/08-derivar-claves).
 
-## 1. Leer las normas e instalar (45 min)
+## 1. Instalar (20 min)
 
-**Las normas (25 min).** Las dos están en inglés. Del [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html#section-3.2), leé los §§3.2 y 4. De la [SP 800-57 del NIST](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf), el §5.2: empieza en la página 33 y sigue en la 34, según el número impreso al pie. En total son unas dos páginas.
-
-| En el texto | Qué es |
-| --- | --- |
-| *input keying material*, IKM | El secreto del que se parte |
-| *bind* | Atar una cosa a otra: acá, la clave a su uso |
-| *low entropy* | Que sale de pocos valores probables |
-| *dictionary attack* | Probar una lista de contraseñas probables |
-| *shall* | Algo obligatorio en la norma |
-
-Contestá con la frase que lo sostiene:
-
-1. Según el §3.2 del RFC, ¿para qué está `info`? ¿Qué ejemplos da de lo que puede llevar?
-2. ¿Qué requisito técnico tiene que cumplir `info`?
-3. Según el §4, ¿qué puede hacer HKDF con la entropía que hay, y qué no?
-4. Contra quien prueba contraseñas hacen falta dos ingredientes. ¿Cuál acepta HKDF y cuál no trae?
-5. El §5.2 del NIST da tres razones para no usar una clave en dos cosas. ¿Cuál pesa más en las planillas del tren?
-6. ¿En qué caso admite que una sola clave dé dos servicios?
-
-Si un documento no abre, contestá con las lecturas y anotá que no lo cotejaste.
-
-**La instalación (20 min).** La **terminal** es el programa donde se escriben comandos: se llama Terminal en Linux y en Mac, y PowerShell en Windows. Escribí un comando, apretá Enter y esperá a que termine.
+La **terminal** es el programa donde se escriben comandos: se llama Terminal en Linux y en Mac, y PowerShell en Windows. Escribí un comando, apretá Enter y esperá a que termine.
 
 1. Conseguí el laboratorio. Con `git`:
 
@@ -82,11 +61,40 @@ Si un documento no abre, contestá con las lecturas y anotá que no lo cotejaste
 
    `mkdir` crea una carpeta y `cp` copia archivos. En Windows, copiá de a uno: `cp caso.py trabajo/` y después `cp tren.py trabajo/`.
 
-Sin instalar: leé las normas y abrí los programas en la [página del laboratorio](https://github.com/pathsto/ciberseguridad/tree/main/tramos/criptografia/labs/08-derivar-claves).
+Sin instalar: abrí los programas en la [página del laboratorio](https://github.com/pathsto/ciberseguridad/tree/main/tramos/criptografia/labs/08-derivar-claves).
 
-**Para retomar:** guardá tus respuestas y la versión. La carpeta `.venv` queda ahí; no hay que instalar de nuevo.
+**Para retomar:** guardá la versión. La carpeta `.venv` queda ahí; no hay que instalar de nuevo.
 
-## 2. Un caso con resultado conocido (20 min)
+### Optativa: leer las normas (25 min)
+
+**Esta parte es optativa.** Si la salteás, no ves en las normas para qué sirve `info` ni por qué una clave va para un solo uso. Las tres lecturas ya lo explican: pasá a la parte 3, o a la 2 si querés hacerla.
+
+Las dos están en inglés. Del [RFC 5869](https://www.rfc-editor.org/rfc/rfc5869.html#section-3.2), leé los §§3.2 y 4. De la [SP 800-57 del NIST](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf), el §5.2: empieza en la página 33 y sigue en la 34, según el número impreso al pie. En total son unas dos páginas.
+
+| En el texto | Qué es |
+| --- | --- |
+| *input keying material*, IKM | El secreto del que se parte |
+| *bind* | Atar una cosa a otra: acá, la clave a su uso |
+| *low entropy* | Que sale de pocos valores probables |
+| *dictionary attack* | Probar una lista de contraseñas probables |
+| *shall* | Algo obligatorio en la norma |
+
+Contestá con la frase que lo sostiene:
+
+1. Según el §3.2 del RFC, ¿para qué está `info`? ¿Qué ejemplos da de lo que puede llevar?
+2. ¿Qué requisito técnico tiene que cumplir `info`?
+3. Según el §4, ¿qué puede hacer HKDF con la entropía que hay, y qué no?
+4. Contra quien prueba contraseñas hacen falta dos ingredientes. ¿Cuál acepta HKDF y cuál no trae?
+5. El §5.2 del NIST da tres razones para no usar una clave en dos cosas. ¿Cuál pesa más en las planillas del tren?
+6. ¿En qué caso admite que una sola clave dé dos servicios?
+
+Si un documento no abre, contestá con las lecturas y anotá que no lo cotejaste.
+
+**Para retomar:** guardá tus seis respuestas.
+
+## 2. Optativa: un caso con resultado conocido (20 min)
+
+**Esta parte es optativa.** Si la salteás, no comprobás que tu biblioteca da el resultado que publica el RFC. En la parte 3, el verificador prueba tu función con otros secretos: pasá a esa parte.
 
 ¿Cómo sabés que estás usando bien HKDF? Todas las claves se ven igual de raras. Hace falta un caso publicado, con sus datos y su resultado.
 
@@ -115,7 +123,7 @@ Sin instalar: **salidas A**.
    | `from … import …` | Trae una parte de una biblioteca |
    | `os.urandom(32)` | Pide 32 bytes al azar al sistema |
    | `.encode()` y `.decode()` | Convierten un texto en bytes, y bytes en un texto |
-   | `.hex()` y `bytes.fromhex(…)` | Muestran bytes en hexadecimal, y al revés |
+   | `.hex()` y `bytes.fromhex(…)` | Muestran bytes en **hexadecimal**, con dos caracteres por byte, del 0 al 9 y de la `a` a la `f`, y al revés |
    | `try` y `except InvalidTag` | Intenta algo. Si la biblioteca avisa `InvalidTag`, sigue por el otro camino. Ese aviso es una **excepción**: corta el programa, salvo que el código diga qué hacer |
    | `nonce` | Un valor que AES-GCM pide en cada cifrado y que no se repite con la misma clave. No es secreto y se guarda junto a lo cifrado |
    | `sys.argv` | La lista de lo que escribiste después de `python` |
