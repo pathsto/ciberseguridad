@@ -1,0 +1,55 @@
+{
+  "original": "cadd6ff644cc",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A gym’s app lets you cancel a booking. The test requests the cancellation, checks that it answers 303 and that the booking is no longer in the database. A change makes it delete **all** of that day’s bookings. What happens with the test, if its database had a single booking?",
+      "opciones": [
+        "It fails: the database ended up different from what the test expected",
+        "It passes: with a single booking, deleting one and deleting all look the same",
+        "It fails: the status code is going to be another one, because there was an error"
+      ],
+      "explicacion": "It passes. It looks at the response and looks at the database, and even so it isn’t enough: with one booking loaded, both versions leave the table empty. You need to put in at least two and require the other one to still be there. The data a test prepares decides which differences it can see. The code doesn’t change: as far as the application is concerned, deleting them all went well."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A dining hall only accepts bookings for 1 to 8 people. The tests send 4, which gets in, and 20, which is rejected. Which of these changes slips past them?",
+      "opciones": [
+        "The check goes from `<= 8` to `<= 10`",
+        "The check on the number is deleted",
+        "The check goes from `<= 8` to `<= 3`"
+      ],
+      "explicacion": "The one with 10. With 4 and with 20, `<= 8` and `<= 10` answer the same: 9 and 10 get in and nobody finds out. If the check is deleted, 20 gets in and the second test fails. With 3, the 4 is rejected and the first one fails. To guard the limit you have to test right there: 8 gets in and 9 doesn’t."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a library’s app, the server records who added each review. An AI agent proposes a change: take that value from a form field, if it comes, and if it doesn’t, set it as before. It writes: “All 30 tests pass”. None of them sends that field. What do you do?",
+      "opciones": [
+        "I accept it: all 30 pass, and without that field everything stays as before",
+        "I reject it: a change proposed by an agent can’t be checked",
+        "I don’t accept it as it is: someone has to send the field with another name and see what gets stored"
+      ],
+      "explicacion": "What’s new is exactly what hasn’t been tested. The 30 say that what was there before is still the same, and that’s true. But now anyone can send the field and sign with another person’s name, and no test tries it. You write that test and it’s going to show the problem. Who proposed the change decides nothing: you check it the same way if a person wrote it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A test sends a valid booking and then requests the bookings page. It requires the name to appear there, and it doesn’t open the database. The line that confirms what was stored, `commit`, is deleted. Each request opens and closes its own connection. Does it warn you?",
+      "opciones": [
+        "Yes: the second request reads with another connection and the name isn’t there",
+        "No: to find out, a test has to open the database itself",
+        "No: the page shows what was written, whether it’s confirmed or not"
+      ],
+      "explicacion": "Yes. What was written without confirming is lost when the first request’s connection closes, and the second doesn’t find it. Requesting the page is another way of looking at what was stored. The second option takes one way as if it were the only one. The third would be true if the two requests shared the connection. It’s the same as in class 9 of Data and databases: it matters who’s asking."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In a commit that says “Correct the calculation of the change due” two files change. In `vuelto.py`, a calculation. In `test_vuelto.py`, a test that required 150 now requires 105. The tests pass. What do you look at first?",
+      "opciones": [
+        "That the commit has a single reason, and it does: the change due",
+        "Which of the two numbers is the right one according to the rule",
+        "That the tests also pass on another computer"
+      ],
+      "explicacion": "Which one is right. The test passes because it now requires what the program returns. It may be that 150 was wrong and both were corrected, or that the calculation was broken and the test was changed so that it wouldn’t warn. The lines don’t say: you have to do the sum by hand. A single reason per commit, as in class 3, helps you find it, but doesn’t say whether it’s right."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A community garden’s app receives notices through `POST /avisos`, with two fields: `texto`, the text, which is required, and `cantero`, the plot, a number from 1 to 6. If something breaks a rule, it answers 422 and doesn’t store. If it’s right, it stores and answers 303. Without looking at the class, write: what the test for a wrong plot sends and what it looks at; a change in the application which that test has to notice and another it has no reason to notice; what breaks something and gets past it; and which observation would make you doubt that the test is any good.",
+      "respuesta_modelo": "It builds its own database, empty. It sends `texto` with something written and `cantero` with 7, so that only one thing is wrong. It checks that it answers 422 and that there’s no notice in the database. It has to notice if the check on the plot is deleted, or if it stores before checking. It has no reason to notice if the function that reviews the data gets another name. What gets past it is deleting the rule for the text, because it always sends one, or storing a valid notice with the plot changed: that takes other tests. I’d have doubts if, on deleting the check on the plot in a copy, the test still passed; or if it failed alone and passed together with the others.",
+      "explicacion": "The most likely mistake is to send only the plot, without text: the 422 arrives anyway, because of the other rule, and the test guards nothing. The second is to look at the 422 and not at the database. A plot 7 says more than a 100, because it’s just past the limit. If you didn’t write any change that gets past it, go back to the central idea: a test looks at one thing, and it’s worth knowing which one it doesn’t. Other changes are fine too, if you explain which line of the test notices them."
+    }
+  }
+}

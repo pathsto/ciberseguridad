@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Nadia ve movimientos raros en su cuenta de un banco de tiempo y cambia la contraseña desde su notebook. La aplicación borra las demás sesiones y deja la de la notebook como estaba. Alguien había copiado la cookie de su teléfono y la de esa notebook. ¿Qué copias siguen entrando?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguna, porque la contraseña ya es otra",
+        "La de la notebook",
+        "La del teléfono y la de la notebook"
+      ],
+      "correcta": 1,
+      "explicacion": "La de la notebook. La copia y Nadia usan la misma fila, y esa fila quedó. La del teléfono se borró, así que su copia no entra. La contraseña nueva no alcanza, porque una sesión abierta no la vuelve a pedir. Falta que la notebook reciba un identificador nuevo y que el anterior deje de existir."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En una página corre un script ajeno, por una falla que nadie arregló todavía. La cookie de sesión lleva `HttpOnly`. ¿Qué puede hacer ese script?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leer la cookie y mandársela a otra persona",
+        "Nada con la sesión, porque la cookie no está a su alcance",
+        "Mandar pedidos a la aplicación, que llegan con la cookie"
+      ],
+      "correcta": 2,
+      "explicacion": "Mandar pedidos. `HttpOnly` esconde el valor, y por eso la primera opción no se cumple. Pero el navegador agrega la cookie a los pedidos que salen de la página, los haga la persona o el script. La segunda opción confunde no poder leerla con no poder usarla. El atributo evita que se lleven la cookie, y la falla de la página sigue ahí."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una prueba con el cliente de Flask entra a la aplicación por HTTP, sin cifrar, con una cookie que lleva `Secure`. La página se muestra. ¿Qué conclusión se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el cliente de prueba no aplica ese atributo",
+        "Que el servidor se olvidó de mandar `Secure`",
+        "Que un navegador también mandaría la cookie por HTTP"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el cliente no lo aplica. `Secure` es un pedido al navegador, y quien decide si cumplirlo es el que guarda la cookie. El enunciado dice que la cookie lo lleva, así que el servidor lo mandó. Lo que haría un navegador no se ve en esta prueba. Para saber qué manda el servidor se lee la cabecera; para saber qué cumple un navegador, hay que usar uno."
+    }
+  ]
+}

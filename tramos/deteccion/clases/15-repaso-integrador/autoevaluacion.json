@@ -1,0 +1,83 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un zoológico tiene una regla: cinco intentos fallidos distintos en diez minutos y después un ingreso. Para la cuenta `tucan` hay cuatro fallos, uno de ellos con otra línea igual que llegó más tarde, y después el ingreso. ¿Cómo queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Avisa: son cinco líneas en el registro",
+        "No avisa: la línea repetida se descarta y quedan cuatro",
+        "Dudoso: a cinco solo se llega con la línea repetida"
+      ],
+      "correcta": 2,
+      "explicacion": "Dudoso. La línea igual puede ser el mismo fallo mandado dos veces, o dos fallos en el mismo segundo. El registro no permite saberlo. La primera cuenta líneas como si fueran hechos. La segunda decide, sin prueba, que fue un reenvío. Marcarlo como dudoso deja el caso a la vista y dice qué habría que averiguar."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una imprenta, la cuenta `prensa` fue de Ema hasta el 10 de junio a las 12:00 y de Gael desde esa misma hora. «Desde» entra y «hasta» no. ¿De quién es un evento del 10 de junio a las 12:00:00, con el mismo reloj que usó quien anotó el cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "De Gael",
+        "De Ema",
+        "De los dos: conviene dejarlo como dudoso"
+      ],
+      "correcta": 0,
+      "explicacion": "De Gael. Con «desde» adentro y «hasta» afuera, cada instante cae en un solo período. Si entraran los dos bordes, el evento saldría dos veces y la unión tendría filas de más. No es una duda sobre el registro, sino una regla para leer los períodos: por eso se fija una vez y se usa en todas las uniones. De quién es la cuenta no dice quién estaba en el teclado."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un hospital de juguetes tiene dos casos en la cola. El A: una sola alerta, sobre un equipo cuya importancia nadie anotó; alguien copia archivos y la copia sigue ahora. El B: 14 alertas de la misma regla, sobre una impresora de poca importancia, terminado ayer. ¿Cuál va primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El A: sigue ocurriendo, y no saber la importancia no la vuelve baja",
+        "El B: 14 alertas son evidencia más firme que una",
+        "El B, hasta que alguien anote la importancia del equipo del A"
+      ],
+      "correcta": 0,
+      "explicacion": "El A. Esperar lo empeora, y lo que falta se averigua mientras tanto. Catorce avisos de una misma regla son una fuente que se repite, no catorce fuentes. La tercera convierte un dato que falta en una razón para esperar: así, los equipos que nadie anotó son siempre los últimos."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Investigás quién apagó las bombas de una pileta el lunes a las 15. Una explicación es «lo hizo el servicio automático», que siempre deja una línea en `tareas`. Buscás en `tareas` el lunes: cero filas. De ese registro hay señales de 0 a 12 y de 18 a 23. ¿Qué pasa con la explicación?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sigue en pie",
+        "Queda descartada",
+        "Queda confirmada"
+      ],
+      "correcta": 0,
+      "explicacion": "Sigue en pie. A las 15 el registro no tenía datos: la línea pudo existir y no llegar. Una búsqueda vacía descarta algo solo en una fuente completa para esas horas. Tampoco lo confirma: que falten datos es compatible con las dos cosas. Hay que buscar en otra fuente, como el registro de las bombas."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Arreglás una regla, pasan sus 20 pruebas y la corrés sobre el mes pasado: aparecen tres alertas nuevas. Una es la que buscabas. ¿Qué hacés con las otras dos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ajustar la regla hasta que quede solo la que buscabas",
+        "Dejarlas: si las 20 pruebas pasan, están bien",
+        "Abrirlas y ver si la ficha pide avisar por ellas"
+      ],
+      "correcta": 2,
+      "explicacion": "Abrirlas. Pueden ser problemas que la regla callaba por lo mismo, o avisos de más que ninguna prueba contempla. Ajustar hasta que quede una sola es escribir la regla para el caso que ya conocés. Las 20 pruebas no hablan de estas dos alertas, salvo que alguna se les parezca. Lo que decidas con cada una puede volverse una prueba nueva."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un canal de radio tiene cuatro equipos y una regla para detectar que se borra un programa. En tres avisó en una prueba de este mes; en el cuarto, `movil`, también, pero desde ayer no manda señales. Alguien informa: «Cobertura: cuatro de cuatro». ¿Qué corregís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: la prueba es de este mes y la regla no cambió",
+        "Tres de cuatro: hoy, en `movil`, no se vería",
+        "Cero de cuatro: con un equipo sin datos, la regla no está funcionando"
+      ],
+      "correcta": 1,
+      "explicacion": "Tres de cuatro. La prueba mostró que la regla ve ese hecho cuando llegan los datos, y a `movil` hoy le faltan. La primera usa una prueba vieja para hablar de hoy. La tercera extiende el problema a equipos que sí mandan. La cobertura se dice por equipo y con fecha, y este hueco se cierra arreglando un envío, no una regla."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club de ajedrez por correo guarda las direcciones de sus socios. Su criterio: se escala si alguien las baja sin un permiso que lo cubra. Tenés esto, con las horas ya corregidas y márgenes de 1 segundo. `ingresos:8`, 11:02:00, la cuenta `alfil` entra a `sede`, sin fallos. `base:5`, 11:04:00, la cuenta `alfil` baja «direcciones» desde `sede`. `flujos:9`, 11:06:00, conexión de `sede` a un sitio que no es habitual. Una regla tenía que avisar por esa conexión y no avisó. El único permiso para «direcciones» es de `alfil`, desde `sede`, y venció el día anterior. Faltan las señales de `flujos` de 12 a 14. Escribí la nota: qué se sabe, qué se deduce, qué no se sabe, si se escala y qué dos cosas harías después.",
+      "respuesta_modelo": "Se sabe que la cuenta `alfil` entró a `sede` a las 11:02:00 (`ingresos:8`) y bajó las direcciones a las 11:04:00 (`base:5`). A las 11:06:00 salió de `sede` una conexión a un sitio que no es habitual (`flujos:9`), después de la bajada. Se deduce, por la cercanía, que la conexión puede haber llevado las direcciones. No se sabe quién usaba la cuenta, qué viajó, ni si hubo otra conexión entre las 12 y las 15, porque faltan los registros. El permiso de `alfil` venció el día anterior y no cubre la bajada. Se escala: se cumple el criterio. Después, le preguntaría a la persona dueña de `alfil` si fue ella y si sabía que el permiso había vencido, y escribiría una prueba con esa conexión para encontrar por qué calló la regla.",
+      "explicacion": "Fijate en cinco cosas. Que cada hecho cite su evento. Que diga «la cuenta» y no una persona. Que el envío figure como posible y no como hecho. Que el hueco esté escrito, con sus horas: con señales que faltan de 12 a 14, no hay datos hasta las 15. Y que la decisión nombre el criterio. El orden entre la bajada y la conexión es seguro: hay 120 segundos y los márgenes suman 2. Un permiso vencido no cubre, aunque haga más probable un descuido; eso se pregunta, y no cambia que se escale. Las dos acciones pueden ser otras: revisar qué sitio es ese, o pedir que vuelvan los registros de red. Escribir «no hubo más conexiones» es el error más fácil de cometer."
+    }
+  ]
+}
