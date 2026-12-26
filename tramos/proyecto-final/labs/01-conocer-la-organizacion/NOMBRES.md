@@ -97,6 +97,12 @@ La ficha que traen las etapas 2, 4 y 7 es un archivo de su propio laboratorio. N
 - Direcciones: `192.0.2.21` a `.25`, el equipo; `198.51.100.11` a `.16`, los grupos; `192.0.2.10:8040`, la web.
 - La entrega, en `etapa-7/`: `escenarios.csv`, `leer.py`, `reglas.py`, `casos.json`, `tope.json`, `medicion.md`, `propio.txt`, `cobertura.csv` y `fichas.md`. Las reglas responden `avisa` o `no se sabe`.
 
+**De la etapa 9**, en `labs/09-explicarlo-y-sostenerlo-ante-preguntas`:
+
+- La entrega, en `etapa-9/`: `informe.md`, con siete partes numeradas; `defensa.csv` (`n`, `tipo`, `pregunta`, `respuesta`, `evidencia`, `premisa`, `resultado`); `correccion.md`, con tres partes; y `sorteo.json`, si se usó `sortear.py`.
+- En el informe, cada afirmación lleva una marca, como `[A1]`, con su fila en la parte 7. Las rutas van desde `proyecto/`.
+- Cita los archivos que dejan las otras etapas. `probar.py` los toma de las soluciones publicadas, en la lista `PIEZAS`: si una etapa cambia el nombre de un archivo de su entrega, se cambia también ahí.
+
 ## Cuentas
 
 Equipo: `olga` (rol `coordinacion`), `nadia` (`prestamos`), `teo` (`deposito`), `simon` (`sistemas`), `pilar` (`tesoreria`). `gaspar` (`prestamos`) no está en la ficha, a propósito. Grupos (rol `grupo`): `lola`, `ramiro`, `ines`, `tomas`, `vera`, `hugo`, con `grupo_id` del 1 al 6 en ese orden.

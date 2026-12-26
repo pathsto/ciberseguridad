@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Tenés que contarle a la presidenta de un club, que no sabe de sistemas, que la lista de socios quedó a la vista. ¿Qué frase le sirve para decidir?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Hay una falla de permisos de gravedad alta en la lista de socios, y conviene corregirla apenas se pueda»",
+        "«Cualquier socio puede ver el teléfono de los demás. Cerrarlo lleva tres horas. Lo que ya copiaron no se recupera»",
+        "«La lista de socios quedó a la vista por un error de configuración que ya sabemos cómo resolver»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: qué pasa, cuánto cuesta arreglarlo y qué queda aunque se arregle. La primera nombra una falla y una gravedad, y no dice a quién afecta ni cuánto cuesta: «apenas se pueda» le devuelve el problema. La tercera explica la causa y tranquiliza. Con ninguna de las dos se puede contestar sí o no."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En la primera página de un informe para una cooperativa dice: «Fue revisado el acceso de los proveedores y se dieron de baja las cuentas que no correspondían». ¿Qué dato le falta a quien coordina?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quién lo hizo, para saber a quién preguntarle",
+        "El nombre del programa con el que se dieron de baja",
+        "La definición de «acceso» que usa quien escribe"
+      ],
+      "correcta": 0,
+      "explicacion": "Quién. «Fue revisado» y «se dieron de baja» esconden a la persona, y si mañana un proveedor reclama nadie sabe a quién llamar. El programa va en la parte técnica. «Acceso» se entiende en esa frase sin definirlo. Un verbo sin nadie que lo haga casi siempre esconde un dato."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una de las tres decisiones de un informe dice: «Contratar una copia fuera del local. Costo: 5 horas. Riesgo que queda: ninguno». ¿Qué le cambiarías primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El costo, que tendría que estar en dinero para que se entienda",
+        "El orden, porque lo más caro va siempre al final",
+        "El riesgo que queda: esa copia también puede fallar"
+      ],
+      "correcta": 2,
+      "explicacion": "El riesgo. Una copia puede estar dañada, ser de hace un mes o caer en manos de otro. Con «ninguno», quien decide cree que el tema terminó y nadie vuelve a mirarla. Las horas son un costo que se entiende, si es la unidad con la que se trabaja ahí. El orden no tiene una regla: suele ir primero lo que más importa."
+    }
+  ]
+}
