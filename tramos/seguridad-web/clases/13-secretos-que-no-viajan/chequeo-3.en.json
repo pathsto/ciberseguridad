@@ -1,0 +1,32 @@
+{
+  "original": "f3781b14218a",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "A fictional case. By mistake, someone uploaded the key of a payment service to a repository fifteen people can read. They notice ten minutes later. What is best done first?",
+      "opciones": [
+        "Rebuild the repository’s history, so that the key is not left in any version",
+        "Ask the service to stop accepting that key, and check that it rejects it",
+        "Ask the fifteen people whether any of them managed to copy it"
+      ],
+      "explicacion": "Make it stop working. That covers every copy at once, including the ones nobody knows about. Rebuilding the history does not touch what has already been downloaded, and meanwhile the key still opens things. Asking can help to understand what happened; someone may have a copy without knowing it, and ten minutes is plenty for a program that downloads everything on its own. The most common mistake is to start by cleaning up, because that is what can be seen."
+    },
+    "c3-2": {
+      "enunciado": "A fictional case. A club rewrote its repository’s history to take out a key that was already revoked. A week later, the key appears in the history again. Which explanation is possible?",
+      "opciones": [
+        "Git restored on its own the commits that had been taken out",
+        "The service issued the same key again and stored it there",
+        "Someone had an old copy, joined it with the new one and uploaded it"
+      ],
+      "explicacion": "An old copy. The copies that already existed keep the earlier commits, and joining them with the new history brings them back. GitHub names it as one of the risks of rewriting. Git restores nothing on its own, and the service does not write to the repository. As the key was revoked, it is a nuisance and opens nothing: that is why you start there."
+    },
+    "c3-3": {
+      "enunciado": "A fictional case. A program does this: `clave = os.environ.get(\"CLAVE_MAPAS\", \"mpa_desarrollo_2024\")`. If the variable is not there, it uses the second text. The service accepts both. What is the problem?",
+      "opciones": [
+        "If the variable is missing, it works with a key that is in plain sight",
+        "None: the real key is in the variable, outside the code",
+        "A variable can be missing: it is better to write the real key"
+      ],
+      "explicacion": "It works with the one in plain sight. A bad installation looks like a good one, and that key also works for anyone who reads the code. What you want is the opposite: if it is missing, the program does not start and says which variable is missing. The second option looks at the line only when everything goes well."
+    }
+  }
+}

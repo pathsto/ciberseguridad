@@ -1,0 +1,104 @@
+{
+  "original": "8ed88891e9e0",
+  "titulo": "Failing without opening the door or telling too much: errors and logs",
+  "objetivos": [
+    "Follow the path of an exception until you see whether a permission check opens or denies, and make it deny.",
+    "Save the changes of an operation together, and check that nothing is left half done when any of its steps fails.",
+    "Show the person a general message with a reference, and leave the detail in the log.",
+    "Write each event as one JSON line with who, on behalf of whom, what, to what, how it ended and when, with no passwords, cookies or tokens.",
+    "Answer a question with a log, citing the field that supports it, or say which field is missing."
+  ],
+  "saber_antes": [
+    "Read and change a short Python program, with functions, lists, dictionaries, `if` and `try`, as in Problem solving and programming.",
+    "Read an `UPDATE` and an `INSERT`, and know what a transaction is, as in class 9 of Data and databases. The second reading recalls it.",
+    "Say what a log can answer and what it cannot, as in class 15 of Data and databases. The third reading recalls it.",
+    "Run a command in a terminal. Flask, the tests and JSON are explained here."
+  ],
+  "entender": [
+    "Why a check that could not finish has to deny, and how a program opens without any line saying yes.",
+    "Why what the page shows and what was saved are checked separately.",
+    "What a log can answer depending on its fields, and which data must not go in."
+  ],
+  "construir": {
+    "que": "A Flask application that, when something fails, denies the permission, undoes the whole operation and shows a general message with a reference, with a log of one JSON object per line and the tests that look after all of that.",
+    "comprobar": "Before the fix, Ana sees someone else’s repair, repair 3 ends up finished without a battery and the page shows the query; afterwards, none of that happens. The case that exposes badly done work is making another step of the operation fail: if something is left half done, the order was changed and not the cause. Check too that Ana still sees repair 2, which Bruno authorised her to see."
+  },
+  "bibliografia": {
+    "errores-top10": {
+      "para_que": "In English. “How to prevent” is the first reading in part 1: undoing the whole operation and catching what nobody foresaw."
+    },
+    "registros-owasp": {
+      "para_que": "In English. “Which events to log” and “Data to exclude” are read in part 1. It also has the fields of an event and what log injection is."
+    },
+    "errores-owasp-es": {
+      "para_que": "In Spanish. A short list about errors: denying by default and not showing internal data."
+    },
+    "asvs-owasp": {
+      "para_que": "In English. Chapter V16: time in UTC (16.2.2), the general message (16.5.1) and not opening when there is an exception (16.5.3)."
+    },
+    "agente-owasp": {
+      "para_que": "In English. “Monitoring & Observability”: recording the agent and the person separately, and what to mask before writing."
+    },
+    "flask-errores": {
+      "para_que": "In English. How to write a function for the errors nobody caught, and what happens with 403s and 404s."
+    },
+    "flask-debug": {
+      "para_que": "In English. The warning at the start: why debug mode does not belong in an application other people use."
+    },
+    "sqlite3-transaccion-es": {
+      "para_que": "In Spanish. What `with con:` does when the block ends well and when an exception is raised."
+    },
+    "sqlite3-transaccion-en": {
+      "para_que": "In English. The same documentation."
+    },
+    "json-python-es": {
+      "para_que": "In Spanish, with parts in English. `json.dumps` and `json.loads`, and which characters are written escaped."
+    },
+    "json-python-en": {
+      "para_que": "In English. The same documentation."
+    },
+    "registros-owasp-es": {
+      "para_que": "In Spanish. What comes after this class: looking after the integrity of the log, who reads it and sending it somewhere else."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The film club that let everyone in (8 min)",
+      "texto": "A fictional case. A film club has a page for its members. One day, the program could not read the file with who is up to date with their fees, and anyone got into the screening room. Another day, Marta was charged one credit and did not get her ticket. The screen showed her a long text with file names. When she asked, the log said only “10/06 error”. Why could each thing happen? What should the program have done both times? What would you show Marta? What would you record in the log so as to be able to answer her, and what would you never record? Answer without looking anything up and explain why. Keep the answer: you will revise it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "When in doubt, no (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Open or deny (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "All or nothing, and without telling too much (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What was saved and what is seen (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A log that answers (11 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What an event says (6 min)"
+    },
+    "practica": {
+      "titulo": "Three failures and a log (195 min)"
+    },
+    "error": {
+      "titulo": "Notes for whoever comes next (17 min)",
+      "pista": "For each note, separate what the program checked from what someone assumes. Ask yourself what each test looks at and who wrote each piece of data."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

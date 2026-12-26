@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un foro tiene `esta_suspendida(cuenta)`, que lee un archivo con las cuentas suspendidas. Termina con `except Exception: return False`. Antes de publicar, el programa hace `if esta_suspendida(cuenta): abort(403)`. El archivo no se puede leer. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nadie puede publicar: la función devuelve `False` y eso niega",
+        "Publican también las cuentas suspendidas",
+        "El programa da un error 500, porque la excepción sigue"
+      ],
+      "correcta": 1,
+      "explicacion": "Publican las suspendidas. `False` contesta «no está suspendida», así que el `abort` no se ejecuta. Es fail open, aunque el código se parezca al arreglo de la práctica. Lo que importa no es si dice `True` o `False`, sino qué hace con eso quien llama. Acá, ante la duda, la función tiene que decir que está suspendida, y queda anotado que no se pudo leer el archivo."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una sala de ensayo confirma una reserva así: abre `with con:`, guarda la reserva, manda el correo de confirmación y descuenta el turno. El descuento falla. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "La reserva se deshace y el correo ya salió",
+        "La reserva y el correo se deshacen, porque están en el mismo bloque",
+        "La reserva queda guardada, porque el correo ya la confirmó"
+      ],
+      "correcta": 0,
+      "explicacion": "Una persona con un correo que confirma una reserva que no existe. `with con:` deshace lo que pasó en la base, y el correo no está ahí. Estar en el mismo bloque del programa no lo hace parte de la transacción. Conviene mandarlo después de que la reserva quedó guardada. Si entonces falla el correo, la reserva está y se puede volver a mandar."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Cuando algo falla, una página muestra «Algo salió mal» y nada más. Para ayudar a quien programa, el HTML trae la consulta y la ruta dentro de un comentario, `<!-- … -->`, que el navegador no dibuja. ¿Está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: quien usa la página no ve nada interno",
+        "Sí, si el comentario lleva también una referencia al azar",
+        "No: el detalle llega igual al navegador de cualquiera"
+      ],
+      "correcta": 2,
+      "explicacion": "No. Lo que no se dibuja también se manda, y cualquiera puede leer el código de la página. La referencia está bien, y tiene que reemplazar al detalle en lugar de acompañarlo. La pregunta no es qué se ve en la pantalla, sino qué sale del servidor. El detalle va al registro."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Para seguir una sesión en el registro sin guardar la cookie, un equipo propone anotar su SHA-256. La cookie es un valor al azar de 32 bytes. Otra persona propone hacer lo mismo con la clave que se escribió, para ver si alguien repite la misma. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las dos: un hash no se puede deshacer",
+        "La de la cookie sí; la de la clave, no",
+        "Ninguna: un hash es lo mismo que el dato original"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo la primera. Un SHA-256 no se deshace, pero se puede probar con valores posibles hasta que uno coincida. Con 32 bytes al azar no hay manera de recorrerlos. Las claves que elige una persona se prueban por millones, y SHA-256 es rápido: por eso las claves se guardan con un hash lento y salt, y no van al registro. La respuesta depende de cuán adivinable es el dato, no de la palabra «hash»."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una huerta comunitaria tiene un programa que abre el riego. Esta función la usan personas y también un agente, que riega a pedido de alguien:\n\n```python\ndef regar(con, cuenta, cantero, formulario):\n    try:\n        if cantero not in canteros_de(cuenta):\n            abort(403)\n    except KeyError:\n        pass\n    anotar(f\"{cuenta} regó {cantero} {formulario}\")\n    con.execute(\"UPDATE canteros SET regado = 1 WHERE id = ?\", (cantero,))\n    con.commit()\n    con.execute(\"UPDATE tanque SET litros = litros - 20\")\n    con.commit()\n```\n\n`canteros_de` lanza `KeyError` si la cuenta no figura en la lista. El formulario trae la clave del riego. El tanque no puede quedar en menos de cero. Decí qué está mal, qué cambiarías y qué prueba escribirías para cada cosa. Después escribí el evento que tendría que quedar si el agente riega el cantero 7 a pedido de Inés.",
+      "respuesta_modelo": "1. El permiso: si la cuenta no figura, `pass` deja seguir y riega cualquiera. Tiene que negar y anotarlo como error. Prueba: una cuenta que no figura pide regar y el cantero no cambia. 2. La operación: con el tanque sin agua, el cantero queda como regado y no se descontó nada. Los dos cambios van en `with con:`. Prueba: con el tanque en 10 litros, pedir el riego y ver que el cantero siga igual. 3. El registro se escribe antes: dice que regó aunque después falle. El evento `hecho` va después de guardar, y si falla queda uno con `error`. Prueba: con el tanque en 10 litros, ningún evento de regar dice `hecho`. 4. El formulario entero lleva la clave del riego. Se anotan solo los campos elegidos. Prueba: regar con una clave conocida y buscarla en el registro. 5. Es texto corrido: un salto de línea en un dato puede agregar un renglón, y no dice hora, resultado ni a nombre de quién. Va una línea JSON. Prueba: un dato con un salto de línea deja un solo evento. Evento: {\"hora\": \"2027-05-02T11:30:00+00:00\", \"actor\": \"agente\", \"a_nombre_de\": \"ines\", \"accion\": \"regar\", \"objeto\": \"cantero:7\", \"resultado\": \"hecho\", \"referencia\": \"a3f0…\"}.",
+      "explicacion": "Lo que más se pasa por alto es el `except KeyError: pass`: no dice `return True` y abre igual. También cuesta ver que el registro se adelanta, porque el renglón está bien escrito y solo está en el lugar equivocado. La hora, el nombre de los campos y la referencia pueden ser otros. Lo que no puede faltar es que figuren el agente e Inés, cada uno en su lugar, y que no aparezca la clave. Si propusiste revisar el tanque antes de empezar, sirve para dar un mensaje más claro, y la transacción hace falta igual."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Después de los arreglos, un equipo corre sus pruebas y pasan todas. Una provoca la falla del último paso de una compra y mira que salga la página general con su referencia. ¿Qué falta comprobar para decir que la compra no queda a medias?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la referencia sea distinta en cada compra",
+        "Que la base quedó igual que antes del intento",
+        "Que la página no nombre ninguna tabla"
+      ],
+      "correcta": 1,
+      "explicacion": "Que la base quedó como estaba. La prueba que hay mira la respuesta, y una compra a medias puede dar la misma página. Hay que leer los datos antes y después. Las otras dos son comprobaciones útiles sobre la página y el registro, y ninguna mira la compra. Cada prueba demuestra lo que mira."
+    }
+  ]
+}

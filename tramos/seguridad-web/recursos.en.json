@@ -1,5 +1,5 @@
 {
-  "original": "ca7d3198e2f6",
+  "original": "3355217506b2",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -91,7 +91,7 @@
     },
     "agente-owasp": {
       "titulo": "AI Agent Security Cheat Sheet",
-      "por_que": "Classes 3, 5, 12 and 15. Read: §§1 to 4. It gives an agent’s tools the least permission and treats its inputs as someone else’s data."
+      "por_que": "Classes 3, 5, 12 and 15. Read: §§1 to 4 and 6. It gives an agent’s tools the least permission and treats its inputs as someone else’s data."
     },
     "subtest-python": {
       "titulo": "unittest: Distinguishing test iterations using subtests",
@@ -369,6 +369,18 @@
       "titulo": "urllib.parse: URL parsing security",
       "por_que": "Classes 6 and 12. Read: that section and, for class 6, urlsplit. It warns that splitting an address into parts is not the same as validating it. Link only."
     },
+    "url-python-es": {
+      "titulo": "urllib.parse: URL parsing security (Spanish edition)",
+      "por_que": "Class 12. Read: that section. It warns that splitting an address into parts is not validating it. One paragraph is still in English. Link only."
+    },
+    "iana-ipv4": {
+      "titulo": "IANA IPv4 Special-Purpose Address Registry",
+      "por_que": "Class 12. Read: the table. For each special block it says whether it can be reached over the internet, in the “Globally Reachable” column."
+    },
+    "iana-ipv6": {
+      "titulo": "IANA IPv6 Special-Purpose Address Registry",
+      "por_que": "Class 12. Read: the rows for the blocks the practice uses, and the ones that translate from IPv6 to IPv4."
+    },
     "secretos-owasp": {
       "titulo": "Secrets Management Cheat Sheet",
       "por_que": "Class 13. Read: §§8.1 and 9.2. It compares ways to detect a key and sets out the response once it has leaked."
@@ -383,7 +395,23 @@
     },
     "git-log": {
       "titulo": "git-log: the -S option",
-      "por_que": "Class 13. Read: the -S option. It finds the commits that added or removed a piece of text. Link only."
+      "por_que": "Class 13. Read: the -S and -G options. They find the commits that added or removed a piece of text. Link only."
+    },
+    "git-grep": {
+      "titulo": "git-grep",
+      "por_que": "Class 13. Read: --untracked and --no-exclude-standard. It says which files the search looks at and how to add the ones Git ignores. Link only."
+    },
+    "gitignore-git": {
+      "titulo": "gitignore: notes",
+      "por_que": "Class 13. Read: “NOTES”. It makes clear that it is for files Git does not track yet, and what to do with the others. Link only."
+    },
+    "fetch-mdn-es": {
+      "titulo": "Using Fetch (in Spanish)",
+      "por_que": "Class 13. Read: what it says about credentials. It opens with the old rule, that cookies are not sent by default, and notes that since 2017 the default is `same-origin`."
+    },
+    "fetch-mdn-en": {
+      "titulo": "Using the Fetch API",
+      "por_que": "Class 13. Read: “Including credentials”. It is the same guide in English, more up to date."
     },
     "pip-hashes": {
       "titulo": "Secure installs (pip)",
@@ -416,6 +444,30 @@
     "registros-owasp-es": {
       "titulo": "Implement Security Logging and Monitoring (OWASP Developer Guide, in Spanish)",
       "por_que": "Class 15. Read in full. A checklist on what to log and how to protect the log. This card opens the Spanish edition."
+    },
+    "flask-errores": {
+      "titulo": "Handling Application Errors (Flask)",
+      "por_que": "Class 15. Read: “Registering”, “Generic Exception Handlers” and “Unhandled Exceptions”. It shows how to write a single function for whatever nobody caught, without covering up 403s and 404s. Link only."
+    },
+    "flask-debug": {
+      "titulo": "Debugging Application Errors (Flask)",
+      "por_que": "Class 15. Read: “In Production” and “The Built-In Debugger”. It warns that debug mode allows running code from the browser. Link only."
+    },
+    "sqlite3-transaccion-es": {
+      "titulo": "sqlite3: How to use the connection context manager (in Spanish)",
+      "por_que": "Class 15. Read: that section. It says when `with con:` commits, when it rolls back and that the exception carries on. This card opens the Spanish edition. Link only."
+    },
+    "sqlite3-transaccion-en": {
+      "titulo": "sqlite3: How to use the connection context manager",
+      "por_que": "Class 15. Read: that section. It is the same page in English. Link only."
+    },
+    "json-python-es": {
+      "titulo": "json: JSON encoder and decoder (in Spanish)",
+      "por_que": "Class 15. Read: `dumps`, `loads` and `ensure_ascii`. It says which characters are written escaped; part of the page is in English. This card opens the Spanish edition. Link only."
+    },
+    "json-python-en": {
+      "titulo": "json: JSON encoder and decoder",
+      "por_que": "Class 15. Read: `dumps`, `loads` and `ensure_ascii`. It is the same page in English. Link only."
     },
     "pruebas-permisos-owasp": {
       "titulo": "Authorization Testing Automation Cheat Sheet",

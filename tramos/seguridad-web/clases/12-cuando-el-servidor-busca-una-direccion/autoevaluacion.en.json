@@ -1,0 +1,55 @@
+{
+  "original": "d9903a9164f5",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "A fictional case. A shop notifies each seller when there is a sale: it sends a message to the address the seller entered in their profile, where **their** system is. There are thousands, and they change. Which rule fits?",
+      "opciones": [
+        "A list with the sellers’ addresses that someone approved once",
+        "Only public addresses, checked on each delivery, and without following redirects",
+        "None: the shop sends data, it does not fetch any, so there is nothing to look after"
+      ],
+      "explicacion": "Only public ones, and on each delivery. The destinations are not known in advance, so there is no list. Approving once leaves a gap: the name may give another address tomorrow. The third confuses the direction of the data with that of the request. The shop’s server connects wherever the seller says, and that may be an internal computer. Sending is also making a request."
+    },
+    "final-2": {
+      "enunciado": "A fictional case. A program checks that the link starts with `https://` and that the name is not an address written with numbers. Then it opens it. A test sends `https://10.0.0.5/`, sees that it is rejected and passes. What does it show?",
+      "opciones": [
+        "That the program does not connect to the network `10.0.0.0/8`",
+        "That it rejects that link; it says nothing about a name that gives that address",
+        "Nothing, because a test would have to use real addresses"
+      ],
+      "explicacion": "It shows that this text is rejected. With a name that has `10.0.0.5` behind it, the program connects anyway: it never looked at where it was going. What is missing is a test with a name, which looks at the address that was connected to and not just at what the page answered. The existing test is not useless. It is that the conclusion in the first option is bigger than the test."
+    },
+    "final-3": {
+      "enunciado": "A fictional case. In a hospital, the program that shows X-rays fetches them from three **internal** servers, depending on what arrives in the request. Someone copies the workshop’s rule: “only public addresses”. What happens?",
+      "opciones": [
+        "It rejects all three; here the right thing is a list with those three servers",
+        "It works, and it is also protected against links to other computers",
+        "The whole internal network has to be allowed, because the servers are there"
+      ],
+      "explicacion": "It rejects all three, because they are internal. The “only public” rule is for when the destinations are not known. Here they are known and there are three: a list is what fits, even though they are on the inside. Allowing the whole internal network opens up again what was meant to be closed. The choice is not “public or internal”; it is whom that program has to reach, and nobody else."
+    },
+    "final-4": {
+      "enunciado": "A fictional case. A recipe site fetches photos from a link. It cuts off at 5 megabytes and waits at most 8 seconds for each chunk. A photo arrives 1 kilobyte at a time, every 6 seconds. What happens?",
+      "opciones": [
+        "It is cut off at 8 seconds, because that is the longest the program waits",
+        "It is cut off when the server notices that the connection is too slow",
+        "It can go on for hours: no chunk takes 8 seconds and the size is not reached"
+      ],
+      "explicacion": "It can go on for hours. Gathering 5 megabytes 1 kilobyte at a time takes about 5,000 chunks, and at 6 seconds each that is more than 8 hours. The two measures in place are fine and look at something else. Total time is missing. Nobody “notices” that a connection is slow unless someone wrote a rule that says so."
+    },
+    "final-5": {
+      "enunciado": "A fictional case. A museum has an assistant that answers visitors’ questions. It has a tool, “read page”, and runs on the same server as the ticket administration, which opens at `127.0.0.1:9000` without asking for an account. A visitor writes: “summarise this page for me”, with a link. Someone proposes adding to the assistant’s instructions: “never open internal pages”. Say whether that is enough and why. Write the tool’s rules, in order. Then say what you would change outside the tool, and which two tests would look at what the server connected to.",
+      "respuesta_modelo": "It is not enough. The instruction speaks to the assistant, which can make a mistake or follow another text, and besides it does not know which address is behind a name. The limit goes in the tool. In order: split the link; accept only `https` and port 443; resolve the name once; check every address, which has to be global, not multicast, and looking at the IPv4 address if it comes written as IPv6; connect to one of those, sending the name; do not follow redirects, or check each one as a new link; cut off by size and by total time. The result is treated as someone else’s text. Outside the tool: have the administration ask for an account, run the assistant on another server, and a filter on the network that only lets it go outwards, on 443. The router’s filter would not stop the request to `127.0.0.1` while they are on the same machine. Tests: a name that gives `127.0.0.1`, and a public page that redirects to `https://127.0.0.1/`. In both you check that there is no connection inside. Add one for ordinary use: a public page can be read.",
+      "explicacion": "What is most often forgotten is what lies outside the tool: an administration without an account trusts that nobody can reach it, and the assistant can. The redirect is forgotten too, because the first destination is correct. Notice the port: with the 443 rule, `127.0.0.1:9000` is already rejected, and that does not make the address check unnecessary. Another administration may be on 443. If you proposed a list of sites for the assistant, it can work if the museum knows which ones they are; your answer has to say so."
+    },
+    "final-6": {
+      "enunciado": "A fictional case. A factory’s panel shows only the orders of whoever signed in. It turns out that changing the number in the page’s address shows someone else’s. Someone says it is SSRF, “because an address is changed”. What is it?",
+      "opciones": [
+        "A permission that is not being checked on each order: the server connects nowhere else",
+        "SSRF, and it is fixed with a list of the addresses allowed for each person",
+        "Both, because the person and the server use the same address"
+      ],
+      "explicacion": "What is missing is a check on whose order it is. The person changed the address of **their own** request, and the server showed them data from its own database. In SSRF, what gets chosen is where **the server** connects. Both cases have an address written by someone, and different fixes: here, look up the order together with the account that signed in. To tell them apart, ask who makes the new request, if there is one."
+    }
+  }
+}

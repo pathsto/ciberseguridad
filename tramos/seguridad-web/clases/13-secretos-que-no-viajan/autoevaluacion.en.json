@@ -1,0 +1,55 @@
+{
+  "original": "5a2df41743fc",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "A fictional case. A phone app has the key of a translation service inside it. To hide it, the team stored it backwards and the program turns it round before using it. What does that achieve?",
+      "opciones": [
+        "That the key cannot be read from outside, because what is stored is not the key",
+        "That a detector does not recognise it, although it can still be read on the phone",
+        "That it needs revoking only if the code is published"
+      ],
+      "explicacion": "It hides it from a detector, which is the opposite of what you want. The app is installed on other people’s phones and has everything needed to turn the text round: whoever opens it can do the same, or look at the request going out. It is the same case as a page’s JavaScript. The fix is for the app to ask a server of its own for the translation."
+    },
+    "final-2": {
+      "enunciado": "A fictional case. A key was seen in a live stream, for a few seconds. The service’s log shows only requests from the program itself. Someone proposes not changing it. What do you answer?",
+      "opciones": [
+        "That it is fine: the log proves nobody copied it",
+        "That deleting the recording is enough: it was a few seconds and nobody writes down such a text that fast",
+        "That it is changed anyway: the log shows it has not been used so far, not that nobody has it"
+      ],
+      "explicacion": "It is changed anyway. Copying a key leaves no trace in the service; using it does. With no odd use so far, what you know is that nothing shows today. Whoever has it can use it tomorrow. Deleting the recording keeps more people from seeing it, and does nothing about those who already did. The log is useful for something else: knowing whether there is also damage to deal with."
+    },
+    "final-3": {
+      "enunciado": "A fictional case. A team found two things in old commits of its repository: a key that is already revoked, and a spreadsheet with the addresses of 300 members. Rebuilding the history complicates the work of twelve people. For which one is it justified?",
+      "opciones": [
+        "For the key, because it is the only thing that gives access to a system",
+        "For the spreadsheet, because those addresses cannot be revoked",
+        "For both, because an old commit weighs the same whatever it holds"
+      ],
+      "explicacion": "For the spreadsheet. The key no longer opens anything, wherever it is. The addresses are still true in every copy: the only thing that can be done is for there to be fewer copies. That is why GitHub recommends rewriting only for data that cannot be revoked. It has to be coordinated with the twelve people, because their copies have them too."
+    },
+    "final-4": {
+      "enunciado": "A fictional case. A shop took its key out of the JavaScript. Now the page calls `/mensaje?para=NÚMERO&texto=…`, on its own server, which sends the message with the key. The route answers without asking anyone to sign in. Where does that leave it?",
+      "opciones": [
+        "The key is no longer seen, and anyone can send messages in the shop’s name",
+        "Solved: the key is on the server, where it belongs, and no longer travels to the browser",
+        "The same as before, because the key still goes out in every response"
+      ],
+      "explicacion": "The key was hidden and what it did was left open. The server makes requests with it for anybody, so nobody needs to steal it. Moving the key fixes the leak. Who can send, to which number and what text are permission questions, and the server decides them in that route. They are two fixes and two different tests."
+    },
+    "final-5": {
+      "enunciado": "A fictional case. A chess club publishes its tournaments. In its repository there is a mail service key in `config.py`, there for two years, and six people have a copy. The program also writes to `errores.log` the full address of each request that fails, which ends in `?clave=…`. That file is copied every night to a shared disk. `config.py` carries a comment: “change before using”. Write a plan in order, with the evidence you expect at each step. Then say who could have seen the key, which tests you would add and what you will not be able to know.",
+      "respuesta_modelo": "Who could have seen it: the six people, whoever may have been able to read their copies, whoever reads `errores.log` and whoever gets into the shared disk. Plan: 1) revoke the key in the mail service and request something with it; I expect a rejection. Meanwhile no mail goes out, and people are told. 2) Change the program: it reads the key from a file Git ignores, does not start if it is missing or is still the example one, and records which request failed without the key. 3) Issue a new one and put it in that file; I expect an email to go out. 4) Remove the old one from `config.py`, from `errores.log` and from the copies on the disk, without deleting the lines. Rewriting the history is optional, because the key no longer works. 5) Look in the service at when it was used and from where. The order between 2 and 3 matters: with the new key and the old program, the next error records it again. Tests: without a key it does not start; with the example one it does not either; a request that fails is recorded and without the key; the round of responses, with an error page, carries none. I will not know who read it in two years, or whether anyone used it further back than the service’s log goes.",
+      "explicacion": "What is most often forgotten is the log: if the key is changed and not the line that records it, the new one leaks that same night. Also the shared disk, which is another place with other readers. If your plan starts by deleting, look at how long the key keeps working while you clean up. That the comment says “change before using” shows that a warning is not enough: the check on starting does stop it."
+    },
+    "final-6": {
+      "enunciado": "A fictional case. A detector gives zero on a repository. It is known to go through today’s files and look for two fixed formats. Which of these sentences can be written in a report?",
+      "opciones": [
+        "The repository has no secrets",
+        "There are no keys for those two services, either in today’s files or in earlier versions",
+        "In today’s files, the ones it went through, it found neither of those two formats"
+      ],
+      "explicacion": "The third. It says what was looked at and what was looked for. The first adds everything else: other shapes, the history, the ignored files. The second seems cautious because it names the two services, and it adds the earlier versions, which nobody went through. An empty result is worth as much as the place where the search was made."
+    }
+  }
+}

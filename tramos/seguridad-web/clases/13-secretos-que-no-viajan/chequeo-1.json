@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un repositorio privado lo leen tres personas. Su página, abierta a todo el mundo, usa `clima.js`, que lleva una clave escrita. ¿Quién pudo verla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las tres personas, porque el repositorio es privado",
+        "Las tres personas y el servicio que emitió la clave",
+        "Cualquiera que haya abierto la página"
+      ],
+      "correcta": 2,
+      "explicacion": "Cualquiera que haya abierto la página, y además las tres personas. El repositorio es un camino y el sitio es otro. El primero está cerrado; el segundo le manda el archivo a cada visitante. El error más común es contestar por el lugar donde la clave está guardada y no por todos los lugares adonde llega."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. `git grep` no encuentra nada con el prefijo de las claves. `git log --all -S` muestra dos commits: uno agrega `envios.env` y otro lo borra. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hubo una clave en ese archivo y sigue en la historia",
+        "Que hubo una clave en ese archivo y ya no se puede leer",
+        "Que la búsqueda en la historia falló, porque hoy no hay nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Sigue en la historia. La primera búsqueda mira los archivos de hoy y la segunda, los commits: las dos están bien y contestan preguntas distintas. Quien tenga el repositorio puede ver el commit que agregó el archivo. Si la clave todavía sirve se contesta en otro lado: preguntándole al servicio."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Sospechás que un programa anota su clave en `salida.log`. El archivo está en la carpeta del repositorio y `.gitignore` lo nombra. Las claves empiezan con `zum_`. ¿Qué comando la encontraría, si está?",
+      "tipo": "opcion",
+      "opciones": [
+        "`git grep -n \"zum_\"`",
+        "`git grep -n --untracked --no-exclude-standard \"zum_\"`",
+        "`git log --all --oneline -S\"zum_\"`"
+      ],
+      "correcta": 1,
+      "explicacion": "El segundo. `--untracked` suma lo que Git no sigue y `--no-exclude-standard`, lo que ignora. El primero mira solo los archivos que Git sigue. El tercero mira los commits, y un archivo ignorado desde el principio no está en ninguno. Un resultado vacío con el comando equivocado parece una buena noticia."
+    }
+  ]
+}

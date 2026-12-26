@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un diario deja que cada lector pegue la dirección de una foto. Una computadora del diario va a buscarla y la muestra. Se quiere evitar que alguien use eso para ver páginas internas del diario. ¿Qué conviene comprobar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que en la dirección no aparezcan palabras como «interno», «admin» o «localhost»",
+        "Que quien la pega tenga una cuenta y haya entrado con su contraseña",
+        "A qué equipo se va a conectar la computadora del diario, antes de que lo haga"
+      ],
+      "correcta": 2,
+      "explicacion": "A qué equipo se va a conectar. El pedido lo hace la computadora del diario, que está adentro de su red, así que importa a dónde llega **ella**. El texto no lo dice: una dirección con un nombre cualquiera puede llevar a un equipo interno. Pedir una cuenta sirve para saber quién fue, y no cambia a dónde se conecta. El error más común es buscar palabras sospechosas en lo que se escribió."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un sistema de turnos trae el calendario de feriados desde un enlace. Los únicos permitidos son los de `feriados.example`. ¿Cuál de estas comprobaciones los deja pasar solo a ellos?",
+      "tipo": "opcion",
+      "opciones": [
+        "`\"feriados.example\" in enlace`",
+        "`urlsplit(enlace).hostname == \"feriados.example\"`",
+        "`urlsplit(enlace).hostname.endswith(\"feriados.example\")`"
+      ],
+      "correcta": 1,
+      "explicacion": "La igualdad con el nombre. La primera acepta cualquier enlace que tenga ese texto en algún lado, por ejemplo después de un `?`. La tercera mira el nombre, y acepta `otrosferiados.example`, que es de otro dueño. Falta todavía comprobar el esquema. Cuando se conoce el nombre exacto, no hay motivo para comparar una parte."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. El servidor de una editorial busca la tapa de un libro en el enlace que escribe cada autor. Si no es una imagen, contesta «no se pudo» y no muestra nada más. ¿Queda algún problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el servidor igual hace el pedido, y lo que tarda puede decir si había algo",
+        "No: si el contenido no se muestra, nadie puede sacar provecho del enlace",
+        "No, siempre que el mensaje de error sea amable y no tenga detalles técnicos"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda. El pedido se hizo, y pudo llegar a un equipo interno. Quien mira puede comparar cuánto tarda «no se pudo» con distintos enlaces y sacar conclusiones. Además, hay pedidos que tienen efecto aunque nadie lea la respuesta. No mostrar detalles está bien y conviene hacerlo. No decide a dónde va el servidor."
+    }
+  ]
+}
