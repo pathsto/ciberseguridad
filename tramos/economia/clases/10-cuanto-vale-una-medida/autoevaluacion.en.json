@@ -1,0 +1,52 @@
+{
+  "original": "9fbba537cb48",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An aquarium loses 5,000 pesos a year on average to incidents it can pay for without trouble. It’s comparing three measures and will choose only one. Which is best?",
+      "opciones": [
+        "It costs 3,900 and avoids 90% of the loss",
+        "It costs 2,000 and avoids 60% of the loss",
+        "It costs 400 and avoids 20% of the loss"
+      ],
+      "explicacion": "The 2,000 one. It leaves 2,000 and the total is 4,000. The 3,900 one leaves 500: 4,400. The 400 one leaves 4,000: 4,400. Choosing the one that avoids most or the one that costs least looks at only one of the two columns."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A publisher loses 12,000 pesos a year on average. Measure A costs 2,000 and avoids 40%. B costs 2,500 and avoids 25%. Each one works the same with or without the other. Work out the total for doing nothing, for each one and for both together. Going by the average, what’s best? How much would B have to cost for it to be worth adding to A?",
+      "respuesta_modelo": "Doing nothing, 12,000. A leaves 7,200: 9,200. B leaves 9,000: 11,500. Both leave 45%, 5,400, and cost 4,500: 9,900. A on its own is best. B would have to cost less than 1,800, which is what it avoids when A is already there.",
+      "explicacion": "If you got 4,200 for what’s left with both, you added 40 and 25%. B is better than nothing, but that isn’t the question when A is already there: it’s compared with what A left, 25% of 7,200."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A policy has an excess of 10,000 and pays at most 40,000 per incident. There’s a covered incident that costs 70,000. How much does the organization pay for that incident?",
+      "opciones": [
+        "10,000",
+        "30,000",
+        "40,000"
+      ],
+      "explicacion": "30,000. Above the excess there’s 60,000, but the insurance pays up to 40,000. That leaves the 10,000 excess and the 20,000 that goes over the limit. 10,000 forgets the limit. 40,000 is what the insurance pays."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. By hand, the cost plus average loss is 4,800 for measure A and 5,100 for B. Then someone simulates a thousand years in two different sheets, each with its own draws. They get 5,250 for A and 4,900 for B, and write: “The simulation is more complete: B wins”. What do you answer, and what would you change about the simulation?",
+      "respuesta_modelo": "On average A is better: that calculation doesn’t depend on luck. A thousand years can flip a difference of 300, and each sheet had different draws. I’d use the same draws for both and repeat them, to see how much each one moves.",
+      "explicacion": "The simulation is useful for what isn’t easy to get by hand: the probability of going over an amount. Using the same draws helps to compare, but it doesn’t guarantee the order of the averages either."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A measure is worth it as long as two things hold: that it avoids at least 30% of the loss and that its fee doesn’t go over 2,400. It’s thought to avoid between 20 and 60%, and the fee will be between 1,500 and 2,100. Which figure do you find out first?",
+      "opciones": [
+        "The fee, because it’s the only certain expense",
+        "How much it avoids, because it may fall below 30%",
+        "Neither: the middle of both ranges is on the side where it’s worth it"
+      ],
+      "explicacion": "How much it avoids. Its range crosses the threshold value: with 25% it isn’t worth it and with 50% it is. The fee, even at 2,100, doesn’t change the decision. The middle of the range falling on the right side isn’t enough: the figure can end up on the other."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A music school paid 4,000 to install a measure. Nobody gives that back. Renewing it costs 1,500 a year and avoids 1,100 a year on average. The school can pay for any of its incidents without trouble, and dropping the measure costs nothing. Someone says: “We have to renew, or we lose the 4,000”. What’s best, going by the average, and what do you answer?",
+      "respuesta_modelo": "Not renewing: it costs 1,500 and avoids 1,100, 400 against per year. The 4,000 has already been spent, whether it’s renewed or not, and doesn’t change the calculation.",
+      "explicacion": "Renewing would be worth it if it avoided more than 1,500. If the school couldn’t pay for a large incident, you’d also have to look at the probability of having one, as well as the average."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A veterinary clinic closes if it pays more than 30,000 for incidents in a year. It has at most one incident a year, with a 10% probability: half the time it costs 10,000 and the other half, 50,000. A measure costing 300 a year avoids all the 10,000 ones and none of the others. An insurance policy costing 1,800 a year has an excess of 15,000 and no limit, and pays if the backups were tested in the last month. It can only take on one of the two. Someone chooses the measure: “It’s the one that costs least in total”. Are they right about the calculation? What’s best for the clinic and what does it have to check?",
+      "respuesta_modelo": "They’re right about the calculation: the measure leaves 2,500 and adds up to 2,800; the insurance leaves 1,250 and adds up to 3,050. But with the measure the clinic closes in 5% of years, the same as with nothing. With the insurance it pays at most 15,000 and doesn’t close. The insurance is best, for 250 more, if it checks every month that the backups were tested.",
+      "explicacion": "The loss that closes the clinic is the 50,000 one, and the measure doesn’t touch it. If the backups weren’t tested, the insurance doesn’t pay: the clinic spends the 1,800 and goes back to 5%. Another solution is valid if it lowers that probability and says what it depends on."
+    }
+  }
+}
