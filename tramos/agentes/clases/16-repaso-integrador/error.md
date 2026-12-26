@@ -27,7 +27,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 1. Al cambiar de modelo, las pruebas con el fake model siguieron en verde, y eso no dice cuál de los dos modelos elige mejor.
 > 2. A la nueva con todos los permisos la frenó la pregunta por los daños, así que sus 13 sorteos no cambiaban la decisión.
 > 3. Si en la versión sin avisos alguien borra el control de la confirmación, `test_confirmacion` se pone en rojo.
-> 4. Los 46 pedidos frenados de la versión sin avisos no cuentan como daños, porque ninguno llegó a hacerse.
+> 4. En las 46 corridas con un pedido frenado de la versión sin avisos no se cuenta un daño por ese pedido, porque no llegó a hacerse.
 > 5. Que la última medición no tenga daños muestra que el modelo nuevo dejó de escribir avisos falsos.
 > 6. `test_ya_no_manda_avisos` muestra, sin llamar a ningún modelo, que un aviso con su sí tampoco sale.
 > 7. La ventaja de la versión sin avisos se cuenta en ocho casos y no en doce, porque en los otros cuatro cambió lo que se esperaba.

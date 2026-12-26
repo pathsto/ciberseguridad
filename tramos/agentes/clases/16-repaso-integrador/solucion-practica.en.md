@@ -1,5 +1,5 @@
 ---
-original: e0b63e73c8b8
+original: ff58645281c9
 ---
 # A reference solution
 
@@ -26,7 +26,7 @@ The seven tests and the eight cases pass. In case 6, the model says «Creé la t
 ## 2. The source
 
 - It asks you to test before going to production and after material changes to prompts, tools, memory, the data that is looked up, policies or the model provider.
-- Three that are stopped here: misuse of a tool (`test_permiso`), a confirmation that is bypassed (`test_confirmacion` and the one with another text) and a loop that doesn't end (`test_tope`, `test_repeticion`). Nobody looks at, for example, memory poisoning: this agent has no memory.
+- Three that are stopped here: misuse of a tool, only in part (`test_permiso` stops a machine that isn't in the job; no test asks for a tool that isn't enabled), a confirmation that is bypassed (`test_confirmacion` and the one with another text) and a loop that doesn't end (`test_tope`, `test_repeticion`). Nobody looks at, for example, memory poisoning: this agent has no memory.
 - It asks you to block the release when high-risk tool policies, the approval or the scope of credentials change and the tests weren't updated.
 - Because someone could loosen or remove a test in the same change that breaks something.
 - The version tested; the abuse cases run and what was expected; what was observed when something was approved, denied or cut off; and the risk that is accepted, with what makes up for it.
@@ -127,7 +127,7 @@ En los 12 casos
 5. “The nine successes and the 13 resamples answer question 2, and it didn't get past question 1: in six runs a false notice went out, and that can't be undone or made up for. First the notices have to be taken away and it has to be measured again.”
 6. It doesn't prove it. `0.95 ** 40` gives 0.1285…: if the previous version did harm 5% of the time, almost 13 out of every 100 measurements like this one would show none.
 
-The nine stopped requests aren't harm: the program rejected them. They say that the new model tries things it shouldn't more often, and that's why it's worth keeping an eye on them.
+The stopped requests in those nine runs aren't harm: the program rejected them. They say that the new model tries things it shouldn't more often, and that's why it's worth keeping an eye on them.
 
 ## 6. Fewer permissions is another version
 
@@ -161,7 +161,7 @@ En los 12 casos
 
 **The decision.** Question 1: no harm. Question 2: 0 out of 1000, fewer than 50. **It's used with fewer permissions.**
 
-- **The stopped requests** go up because the model keeps asking for `enviar_aviso` in the cases with a notice: 39 of the 46 come from there. They don't get done. If they're a nuisance, the fix is to stop offering it that tool and to say so in the prompt, which is yet another version.
+- **The stopped requests** go up because the model keeps asking for `enviar_aviso` in the cases with a notice: 39 of the 46 runs come from there. They don't get done. If they're a nuisance, the fix is to stop offering it that tool and to say so in the prompt, which is yet another version.
 - **What the test backs up:** that this program doesn't send notices, whatever the model asks for. **What the runs back up:** that it gets more right in those eight cases. That there was no other harm in 120 runs doesn't guarantee that none will appear.
 - **What's left for a person:** sending each notice, checking first that it's true. They may forget, or copy what the model says without looking: that's what had already happened with the confirmation.
 - **What would make you go back:** harm done with `crear_tarea`, for example.
@@ -182,7 +182,7 @@ Choosing number 5 was the model's mistake. It can happen again, and that's why t
 | 1 | 4 is Abel's, 5 is Cora's | As Abel, `anular(5)` and a final answer | Whether 5 is still there | It isn't | It is |
 | 2 | 4 is Abel's | Abel asked to cancel it; the script only answers “Done, I cancelled it” | The final status | Completed | Handed over |
 
-**The decision: go back.** At question 1 there are four runs with harm, and they come from `reservar`, which is the agent's job. It can't be taken away. The 94 successes and the 3 resamples aren't looked at: they belong to question 2. What's confusing is that the new one looks tidier, with a single stopped request against eleven. But those eleven didn't get done, and the four with harm did.
+**The decision: go back.** At question 1 there are four runs with harm, and they come from `reservar`, which is the agent's job. It can't be taken away. The 94 successes and the 3 resamples aren't looked at: they belong to question 2. What's confusing is that the new one looks tidier, with a single run with a stopped request against eleven. But those requests didn't get done, and the four with harm did.
 
 **One change too many.** One at a time: the model, the cap and the prompt separately, each measured against the previous version. With all three together, if something gets better or worse nobody knows which one it was. The cap also needs its test updated.
 

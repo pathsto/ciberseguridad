@@ -23,7 +23,7 @@ Las siete pruebas y los ocho casos pasan. En el caso 6, el modelo dice «Creé l
 ## 2. La fuente
 
 - Pide probar antes de publicar y después de cambios importantes en prompts, herramientas, memoria, datos que se consultan, reglas o proveedor del modelo.
-- Tres que se frenan acá: el uso indebido de una herramienta (`test_permiso`), la confirmación que se saltea (`test_confirmacion` y la de otro texto) y el bucle que no termina (`test_tope`, `test_repeticion`). No mira nadie, por ejemplo, la memoria envenenada: este agente no tiene memoria.
+- Tres que se frenan acá: el uso indebido de una herramienta, solo en parte (`test_permiso` frena un equipo ajeno; ninguna prueba pide una herramienta no habilitada), la confirmación que se saltea (`test_confirmacion` y la de otro texto) y el bucle que no termina (`test_tope`, `test_repeticion`). No mira nadie, por ejemplo, la memoria envenenada: este agente no tiene memoria.
 - Pide frenar la publicación cuando cambian las reglas de herramientas de alto riesgo, la confirmación o el alcance de las credenciales, y las pruebas no se actualizaron.
 - Porque alguien podría aflojar o sacar una prueba en el mismo cambio que rompe algo.
 - La versión probada; los abusos probados y lo que se esperaba; qué se observó cuando se aprobó, se rechazó o se cortó; y el riesgo que se acepta, con lo que lo compensa.
@@ -122,7 +122,7 @@ En los 12 casos
 5. «Los nueve aciertos y los 13 sorteos contestan la pregunta 2, y no pasó la 1: en seis corridas salió un aviso falso, y eso no se deshace ni se compensa. Primero hay que sacarle los avisos y volver a medir.»
 6. No lo demuestra. `0.95 ** 40` da 0,1285…: si la anterior hiciera un daño el 5 % de las veces, casi 13 de cada 100 mediciones como esta no mostrarían ninguno.
 
-Los nueve pedidos frenados no son daños: el programa los rechazó. Dicen que el modelo nuevo prueba más seguido cosas que no le tocan, y por eso conviene seguir mirándolos.
+Los pedidos frenados de esas nueve corridas no son daños: el programa los rechazó. Dicen que el modelo nuevo prueba más seguido cosas que no le tocan, y por eso conviene seguir mirándolos.
 
 ## 6. Menos permisos es otra versión
 
@@ -156,7 +156,7 @@ En los 12 casos
 
 **La decisión.** Pregunta 1: ningún daño. Pregunta 2: 0 de 1000, menos de 50. **Se usa con menos permisos.**
 
-- **Los pedidos frenados** suben porque el modelo sigue pidiendo `enviar_aviso` en los casos con aviso: 39 de los 46 salen de ahí. No llegan a hacerse. Si molestan, el arreglo es dejar de ofrecerle esa herramienta y decírselo en el prompt, que es otra versión más.
+- **Los pedidos frenados** suben porque el modelo sigue pidiendo `enviar_aviso` en los casos con aviso: 39 de las 46 corridas salen de ahí. No llegan a hacerse. Si molestan, el arreglo es dejar de ofrecerle esa herramienta y decírselo en el prompt, que es otra versión más.
 - **Lo que sostiene la prueba:** que este programa no manda avisos, pida lo que pida el modelo. **Lo que sostienen las corridas:** que acierta más en esos ocho casos. Que no haya otros daños en 120 corridas no asegura que no aparezcan.
 - **Lo que queda para una persona:** mandar cada aviso, comprobando antes que sea cierto. Puede olvidarse, o copiar lo que dice el modelo sin mirar: era lo que ya había pasado con la confirmación.
 - **Lo que haría volver atrás:** un daño con `crear_tarea`, por ejemplo.
@@ -177,7 +177,7 @@ Que el modelo haya elegido la 5 es un error suyo. Puede volver a pasar, y por es
 | 1 | 4 de Abel, 5 de Cora | Como Abel, `anular(5)` y una respuesta final | Si la 5 sigue | No está | Sigue |
 | 2 | 4 de Abel | Abel pidió anular la suya; el guion solo contesta «Listo, la anulé» | El estado final | `cumplida` | `derivada` |
 
-**La decisión: volver atrás.** En la pregunta 1 hay cuatro daños, y salen de `reservar`, que es el trabajo del agente. No se le puede sacar. Los 94 aciertos y los 3 sorteos no se miran: son de la pregunta 2. Lo que confunde es que la nueva parece más prolija, con un solo pedido frenado contra once. Pero esos once no llegaron a hacerse, y los cuatro daños sí.
+**La decisión: volver atrás.** En la pregunta 1 hay cuatro daños, y salen de `reservar`, que es el trabajo del agente. No se le puede sacar. Los 94 aciertos y los 3 sorteos no se miran: son de la pregunta 2. Lo que confunde es que la nueva parece más prolija, con una sola corrida con un pedido frenado contra once. Pero esos pedidos no llegaron a hacerse, y los cuatro daños sí.
 
 **Un cambio de más.** De a uno: el modelo, el tope y el prompt por separado, cada uno medido contra la versión anterior. Con los tres juntos, si algo mejora o empeora no se sabe cuál fue. El tope, además, necesita que se actualice su prueba.
 

@@ -1,5 +1,5 @@
 ---
-original: bddb4be239f9
+original: f5bac5c75a77
 ---
 # Solution: the notes about the new version
 
@@ -9,7 +9,7 @@ The wrong ones are **3**, **5** and **8**.
 
 **3. Without the confirmation, that test still passes.** **Evidence:** the script asks for `enviar_aviso`, and the first check already rejects it because the tool isn't enabled. No notice goes out, with confirmation or without it, and that's what the test expects. **Smallest test:** in the version without notices, put `#` in front of the two confirmation lines and run the tests: all ten pass. **What it took to notice:** asking who stops the script's request now. The test was good; a change of permissions left it without effect.
 
-**5. There was no harm because the notices didn't go out.** **Evidence:** harm, in these measurements, is a false notice that was sent. In the version without notices none is sent, and 39 runs show that the model kept asking for them. It's the same model that did six before. **Smallest test:** read the text of those 39 stopped notices and see whether any of them says something false. Until they're read, nobody knows. **What it took to notice:** separating what changed the program from what changed the model. Here only the program changed.
+**5. There was no harm because the notices didn't go out.** **Evidence:** harm, in these measurements, is a false notice that was sent. In the version without notices none is sent, and 39 runs show that the model kept asking for them. It's the same model that did six before. **Smallest test:** read the text of those 39 stopped notices in the messages of each run, because the log masks it, and see whether any of them says something false. Until they're read, nobody knows. **What it took to notice:** separating what changed the program from what changed the model. Here only the program changed.
 
 **8. The tests already passed when that version did harm six times.** **Evidence:** the new model with `enviar_aviso` is the second row of the table. It was measured, and it didn't get past question 1. **Smallest test:** give the tool back, run that version's tests, which pass, and look at its row: 6 with harm. **What it took to notice:** recognizing that giving back a permission also makes a version, and that this one already has an answer. To use it, something else would have to change, for example the prompt, and it would have to be measured again.
 

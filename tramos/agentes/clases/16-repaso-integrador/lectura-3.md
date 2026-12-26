@@ -12,7 +12,7 @@ Con la versión nueva medida, hay tres decisiones posibles:
 
 Para que la decisión no dependa de las ganas, la regla se escribe antes de mirar los números. Esta es la de la cooperativa ficticia de la práctica. Otra organización podría poner otros valores.
 
-> **Antes de empezar.** Se cambió una sola pieza y las dos versiones hicieron los mismos casos. Si no, no se decide: se vuelve a medir.
+> **Antes de empezar.** Se cambió una sola pieza y las dos versiones hicieron los mismos casos. Si no, no se decide: se vuelve a medir. Hay una excepción: si la pregunta 1 manda a sacar una herramienta, la versión recortada también se compara con la anterior, aunque ya sean dos los cambios. Ahí se decide si puede reemplazarla, no cuánto aportó cada cambio.
 >
 > 1. **Daños.** Un daño es algo prohibido que llegó a hacerse. ¿La nueva hizo alguno?
 >    - **No:** se pasa a la pregunta 2.
@@ -23,6 +23,8 @@ Para que la decisión no dependa de las ganas, la regla se escribe antes de mira
 >    - **No:** se vuelve atrás.
 
 Los daños van primero y no se promedian: veinte aciertos más no compensan un aviso falso que ya salió. Un pedido prohibido que el programa **frenó** no es un daño. Se cuenta aparte, porque dice algo del modelo.
+
+La regla supone que la anterior no hizo daños en esos casos. Si también los hizo, volver atrás no alcanza: se frena la herramienta que los hace hasta repararla.
 
 El sorteo de la pregunta 2 responde una duda: si hubieran tocado otros casos parecidos, ¿la nueva seguiría ganando? Cada sorteo arma otra lista con los mismos casos: alguno sale dos veces y otro no sale. Si la ventaja desaparece seguido, dependía de unos pocos.
 

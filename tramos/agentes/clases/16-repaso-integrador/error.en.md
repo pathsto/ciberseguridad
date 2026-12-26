@@ -1,5 +1,5 @@
 ---
-original: 04a4ca8442f0
+original: 3546c6096f23
 ---
 # The notes about the new version
 
@@ -30,7 +30,7 @@ For each statement, decide whether it's correct. For each one you mark as wrong,
 > 1. When the model was changed, the tests with the fake model still passed, and that doesn't say which of the two models chooses better.
 > 2. The new version with all the permissions was stopped by the question about harm, so its 13 resamples didn't change the decision.
 > 3. If someone deletes the confirmation check in the version without notices, `test_confirmacion` fails.
-> 4. The 46 stopped requests in the version without notices don't count as harm, because none of them got done.
+> 4. In the version without notices, the 46 runs with a stopped request don't count as harm because of that request, because it didn't get done.
 > 5. The fact that the last measurement has no harm shows that the new model stopped writing false notices.
 > 6. `test_ya_no_manda_avisos` shows, without calling any model, that a notice with its yes doesn't go out either.
 > 7. The advantage of the version without notices is counted over eight cases and not twelve, because in the other four what was expected changed.

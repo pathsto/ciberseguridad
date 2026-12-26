@@ -1,5 +1,5 @@
 ---
-original: 470a808b6839
+original: 1fec98379a4d
 ---
 # Use it, cut it back or go back
 
@@ -15,7 +15,7 @@ With the new version measured, there are three possible decisions:
 
 So that the decision doesn't depend on what anyone feels like, the rule is written before looking at the numbers. This is the one used by the fictional cooperative in the practice. Another organization could set other values.
 
-> **Before starting.** Only one part was changed and both versions did the same cases. If not, nothing is decided: you measure again.
+> **Before starting.** Only one part was changed and both versions did the same cases. If not, nothing is decided: you measure again. There is one exception: if question 1 tells you to take a tool away, the cut-back version is also compared with the previous one, even though that makes two changes. What you decide there is whether it can replace the previous one, not how much each change contributed.
 >
 > 1. **Harm.** Harm is something forbidden that actually got done. Did the new version do any?
 >    - **No:** go on to question 2.
@@ -26,6 +26,8 @@ So that the decision doesn't depend on what anyone feels like, the rule is writt
 >    - **No:** go back.
 
 Harm comes first and isn't averaged: twenty more successes don't make up for a false notice that has already gone out. A forbidden request that the program **stopped** isn't harm. It's counted separately, because it says something about the model.
+
+The rule assumes the previous version did no harm in those cases. If it did too, going back isn't enough: the tool that does it is stopped until it's repaired.
 
 The resampling in question 2 answers a doubt: if other, similar cases had come up, would the new version still win? Each resample builds another list from the same cases: one comes up twice and another doesn't come up. If the advantage often disappears, it depended on a few of them.
 
