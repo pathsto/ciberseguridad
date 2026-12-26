@@ -137,7 +137,7 @@ El intento de cada uno guardó     n-71-q8 (T1)     n-72-w5 (T2)
    ```
 
    - Bastián: agregar a Rufina al grupo `sudo`.
-   - Edgar había dejado escrita una regla: `rufina ALL=(root) /usr/bin/less /var/lib/pedidos/errores.txt`. Con `less` abierto se puede ver otro archivo (`:e`) y correr un comando (`!`).
+   - Edgar había dejado escrita una regla, que nadie puso en `sudo`: `rufina ALL=(root) /usr/bin/less /var/lib/pedidos/errores.txt`. Con `less` abierto se puede ver otro archivo (`:e`) y correr un comando (`!`).
    - Noelia: `rufina ALL=(pedidos) /usr/bin/cat /var/lib/pedidos/errores.txt`.
 
    ¿Qué consigue y qué deja de más cada una? Elegí o escribí la tuya. Decí una prueba que tiene que pasar y una que tiene que fallar.
@@ -240,7 +240,7 @@ El `(ALL : ALL) ALL` de S3 viene del grupo `sudo`. Con `NIVEL=detalle`, `catalog
    Escribí qué esperás en cada prueba a las 15:10 y a las 16:10, y por qué:
    - P1: Yamila entra de nuevo y pide `sudo systemctl stop catalogo`.
    - P2: Yamila edita `precios.conf` con `sudoedit`.
-   - P3: Otto busca `cri_` en el registro de `catalogo`.
+   - P3: Otto busca `cri_` en todo el registro guardado de `catalogo`.
    - P4: Samuel le hace un pedido a `stock` con `c7`.
    - P5: `ps -u perla`.
 

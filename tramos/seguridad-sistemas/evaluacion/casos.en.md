@@ -1,5 +1,5 @@
 ---
-original: 9095d535505e
+original: 7b9e8ea991ac
 ---
 
 # Cases to validate yourself in Systems security and identity
@@ -141,7 +141,7 @@ Each one's attempt had stored    n-71-q8 (T1)     n-72-w5 (T2)
    ```
 
    - Basti√°n: add Rufina to the group `sudo`.
-   - Edgar had left a rule in writing: `rufina ALL=(root) /usr/bin/less /var/lib/pedidos/errores.txt`. With `less` open you can view another file (`:e`) and run a command (`!`).
+   - Edgar had left a rule in writing, which nobody added to `sudo`: `rufina ALL=(root) /usr/bin/less /var/lib/pedidos/errores.txt`. With `less` open you can view another file (`:e`) and run a command (`!`).
    - Noelia: `rufina ALL=(pedidos) /usr/bin/cat /var/lib/pedidos/errores.txt`.
 
    What does each one achieve and what does it leave too open? Choose one or write your own. Give one test that has to pass and one that has to fail.
@@ -244,7 +244,7 @@ The `(ALL : ALL) ALL` in S3 comes from the group `sudo`. With `NIVEL=detalle` (‚
    Write what you expect in each test at 15:10 and at 16:10, and why:
    - P1: Yamila logs in again and asks for `sudo systemctl stop catalogo`.
    - P2: Yamila edits `precios.conf` with `sudoedit`.
-   - P3: Otto searches for `cri_` in the log of `catalogo`.
+   - P3: Otto searches for `cri_` in all of the stored log of `catalogo`.
    - P4: Samuel makes a request to `stock` with `c7`.
    - P5: `ps -u perla`.
 
