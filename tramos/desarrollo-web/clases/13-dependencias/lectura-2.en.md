@@ -1,5 +1,5 @@
 ---
-original: 7df9e2cc2037
+original: 0d7fac7e473f
 ---
 # The same file, again
 
@@ -12,6 +12,8 @@ The community kitchen wants the computer in the kitchen and the one in the offic
 | Pin **all** the versions with `==` | Tomorrow’s installation bringing in a new version without notice | Whether the file that arrives is the same one: pip trusts the index |
 | Add the **hash** of each file | A different file arriving with the same name and version | The index not answering, or there being no internet |
 | Keep the packages in a **folder** | Installing offline | Whether it works on another system: some packages have one file for each |
+
+That folder keeps the files pip downloaded, to install them again. It isn’t the same as copying an environment that’s already installed: an environment holds paths from its own computer and isn’t made to be moved.
 
 A **hash** is a number calculated from the contents of a file. With SHA-256, the algorithm pip uses unless told otherwise, it’s 64 digits and letters. If a single byte changes, the result is different. A list that’s pinned and has hashes looks like this:
 

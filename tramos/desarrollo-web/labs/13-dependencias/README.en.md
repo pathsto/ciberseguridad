@@ -1,5 +1,5 @@
 ---
-original: 7b904f054d4a
+original: 8f9f7a6a1ae0
 ---
 # The repairs application’s dependencies
 
@@ -67,6 +67,7 @@ python ../laboratorio.py revisar
 - **`mirar.py` gives 500 for request 6 before and after**: your Python is older than 3.10.7 and doesn’t have the maximum number of digits. The rest of the practice doesn’t change.
 - **`Please tell me who you are`** when making a commit: you’re in another repository. `git rev-parse --show-toplevel` has to end in `trabajo`.
 - **The checker says tests fail with the commit’s code**, and they pass for you: the fix was left out of the commit or went into a later one. If you’re still in time, `git commit --amend` adds what’s staged to the last commit.
+- **Git’s output ends in `:`** and you can’t type: it’s a viewer. The space bar moves forward and `q` quits.
 - **You want to start all over again**: rename `trabajo` and run `preparar` again.
 
 ## What the checker looks at and what it doesn’t

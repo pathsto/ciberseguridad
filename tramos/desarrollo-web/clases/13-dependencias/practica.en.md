@@ -1,5 +1,5 @@
 ---
-original: db883bea3f5f
+original: 2c0ef31c398c
 ---
 # From one line to seven packages
 
@@ -114,7 +114,7 @@ The cooperative wants to be able to repeat **what it already uses**, not whateve
    ```
 
    `--no-index` forbids pip to consult the index; `--find-links` says where to look.
-7. Compare `pip freeze` with `en-uso.txt`. Then run the tests and `mirar.py`, which makes seven requests and shows the code of each response. Save that output: it’s the **before**.
+7. Compare `pip freeze` with `en-uso.txt`. Then run the tests and `mirar.py`, which makes seven requests and shows the code of each response. Save that output: it’s the **before**. 413 means the submission is too large; 422, that the application read it and it breaks a rule.
 
    ```sh
    python -m unittest
@@ -195,7 +195,7 @@ The cooperative is going to move Flask from 3.1.2 to **3.1.3** and Werkzeug from
    ```
 
 8. One test fails. The cooperative promises to reject a form of more than 500 kB with 413, **without reading it**. Who was keeping that promise until now? Decide what to do and write why. Look for `MAX_CONTENT_LENGTH` in [Flask’s configuration](https://flask.palletsprojects.com/en/stable/config/). The promise hasn’t changed: the test stays as it is.
-9. Run both things again. One request in `mirar.py` still gives 500, before and after. Is it Werkzeug’s or the application’s? If you want to fix it, it goes in another commit.
+9. Run both things again. One request in `mirar.py` still gives 500, before and after. Is it Werkzeug’s or the application’s? If you want to fix it, do it after step 10, in another commit.
 10. Save the update in **a single commit**: `requirements.txt` and whatever it forced you to change in `app.py`. The first `-m` is the title. The second is the reason: write it yourself, with what it improves, what it took away and how you solved it.
 
     ```sh

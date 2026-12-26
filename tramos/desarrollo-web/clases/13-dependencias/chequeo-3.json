@@ -26,7 +26,7 @@
     },
     {
       "id": "c3-3",
-      "enunciado": "Caso ficticio. Leo está en una rama. Cambia la versión de un paquete en la lista y la instala en su entorno de siempre. Las pruebas fallan. Vuelve a `main` con `git switch main`, sin tocar nada más, y siguen fallando. ¿Por qué?",
+      "enunciado": "Caso ficticio. Leo está en una rama. Cambia la versión de un paquete en la lista, guarda ese cambio en un commit e instala la lista en su entorno de siempre. Las pruebas fallan. Vuelve a `main` con `git switch main`, sin tocar nada más, y siguen fallando. ¿Por qué?",
       "tipo": "opcion",
       "opciones": [
         "La rama no quedó bien separada de `main`",

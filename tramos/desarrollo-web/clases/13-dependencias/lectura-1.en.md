@@ -1,5 +1,5 @@
 ---
-original: 5880769d2db4
+original: 292641603e64
 ---
 # Asking for one and getting several
 
@@ -50,7 +50,7 @@ The kitchen’s program never names MarkupSafe. Even so, its code runs on that c
 
 ## What each one is for
 
-Before removing or changing a package, it helps to know what it does. MarkupSafe replaces the characters HTML would take as tags: if a dish is called `<b>Stew</b>`, the page shows those characters and it doesn’t come out in bold. The kitchen’s program needs it even though it never mentions it. Without it, Jinja2 doesn’t start.
+Before removing or changing a package, it helps to know what it does. MarkupSafe is for replacing the characters HTML would take as tags. With that replacement, if a dish is called `<b>Stew</b>`, the page shows those characters and it doesn’t come out in bold. Jinja2 doesn’t do it unless someone asks for it, with `autoescape=True`; Flask asks for it for `.html` templates. The kitchen’s program needs the package either way, even though it never mentions it: without it, Jinja2 doesn’t start.
 
 The place to find out is the documentation of whoever asks for it. `pip show` also gives a `Summary`, one line long, which helps you get your bearings.
 
@@ -62,4 +62,4 @@ That means the same command can install something else later on. If MarkupSafe 3
 
 Pinning the direct dependency **doesn’t pin the transitive ones**. In the next reading, how to pin them all.
 
-> **Source:** what `Requires` and `Required-by` show, from [pip show](https://pip.pypa.io/en/stable/cli/pip_show/); that `==` asks for an exact version and that the transitive ones have to be pinned too, from “Pinning the package versions”, in [Repeatable Installs](https://pip.pypa.io/en/stable/topics/repeatable-installs/), both by the Python Packaging Authority, [MIT](https://github.com/pypa/pip/blob/main/LICENSE.txt). What MarkupSafe does, from “Dependencies”, in [Installation](https://flask.palletsprojects.com/en/stable/installation/), by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). Changes: summary and our own example. The outputs are from the lab’s test, run in CI on December 26, 2026 with Python 3.12.3 and pip 24.0; `[…]` marks what was cut.
+> **Source:** what `Requires` and `Required-by` show, from [pip show](https://pip.pypa.io/en/stable/cli/pip_show/); that `==` asks for an exact version and that the transitive ones have to be pinned too, from “Pinning the package versions”, in [Repeatable Installs](https://pip.pypa.io/en/stable/topics/repeatable-installs/), both by the Python Packaging Authority, [MIT](https://github.com/pypa/pip/blob/main/LICENSE.txt). What MarkupSafe does, from “Dependencies”, in [Installation](https://flask.palletsprojects.com/en/stable/installation/), by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). That Jinja2 doesn’t do it by default, from [API](https://jinja.palletsprojects.com/en/stable/api/), in the Jinja documentation, and that Flask turns it on, from [Templates](https://flask.palletsprojects.com/en/stable/templating/), both by Pallets, BSD-3-Clause. Changes: summary and our own example. The outputs are from the lab’s test, run in CI on December 26, 2026 with Python 3.12.3 and pip 24.0; `[…]` marks what was cut.

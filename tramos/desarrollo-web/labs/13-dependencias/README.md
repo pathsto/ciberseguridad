@@ -64,6 +64,7 @@ python ../laboratorio.py revisar
 - **`mirar.py` da 500 en el pedido 6 antes y después**: tu Python es anterior a 3.10.7 y no tiene el máximo de cifras. El resto de la práctica no cambia.
 - **`Please tell me who you are`** al hacer un commit: estás en otro repositorio. `git rev-parse --show-toplevel` tiene que terminar en `trabajo`.
 - **El revisor dice que fallan pruebas con el código del commit**, y a vos te pasan: el arreglo quedó sin guardar o en un commit posterior. Si todavía estás a tiempo, `git commit --amend` suma lo preparado al último commit.
+- **La salida de Git termina en `:`** y no podés escribir: es un visor. La barra espaciadora avanza y `q` sale.
 - **Querés empezar todo de nuevo**: cambiale el nombre a `trabajo` y corré `preparar` otra vez.
 
 ## Qué mira el revisor y qué no

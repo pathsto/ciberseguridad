@@ -111,7 +111,7 @@ La cooperativa quiere poder repetir **lo que ya usa**, no lo que haya hoy.
    ```
 
    `--no-index` le prohíbe a pip consultar el índice; `--find-links`, dónde buscar.
-7. Compará `pip freeze` con `en-uso.txt`. Después corré las pruebas y `mirar.py`, que hace siete pedidos y muestra el código de cada respuesta. Guardá esa salida: es el **antes**.
+7. Compará `pip freeze` con `en-uso.txt`. Después corré las pruebas y `mirar.py`, que hace siete pedidos y muestra el código de cada respuesta. Guardá esa salida: es el **antes**. 413 quiere decir que el envío es demasiado grande; 422, que la aplicación lo leyó y no cumple una regla.
 
    ```sh
    python -m unittest
@@ -192,7 +192,7 @@ La cooperativa va a pasar Flask de 3.1.2 a **3.1.3** y Werkzeug de 3.1.8 a **3.1
    ```
 
 8. Una prueba falla. La cooperativa promete rechazar con 413 un formulario de más de 500 kB **sin leerlo**. ¿Quién cumplía esa promesa hasta ahora? Decidí qué hacer y escribí por qué. Buscá `MAX_CONTENT_LENGTH` en la [configuración de Flask](https://flask.palletsprojects.com/en/stable/config/). La promesa no cambió: la prueba queda como está.
-9. Volvé a correr las dos cosas. Un pedido de `mirar.py` sigue dando 500 antes y después. ¿Es de Werkzeug o de la aplicación? Si querés arreglarlo, va en otro commit.
+9. Volvé a correr las dos cosas. Un pedido de `mirar.py` sigue dando 500 antes y después. ¿Es de Werkzeug o de la aplicación? Si querés arreglarlo, hacelo después del punto 10, en otro commit.
 10. Guardá la actualización en **un solo commit**: `requirements.txt` y lo que ella obligó a cambiar en `app.py`. El primer `-m` es el título. El segundo es el motivo: escribilo vos, con lo que mejora, lo que quitaba y cómo lo resolviste.
 
     ```sh

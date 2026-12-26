@@ -1,0 +1,28 @@
+{
+  "original": "44b2ffa9cabf",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A request compares two options and you find two mistakes. If you correct only the first, the same option still wins. If you correct only the second, it does too. What can you say about the decision?",
+      "opciones": [
+        "That it stands: neither mistake changes it",
+        "That it changes: two mistakes are too many",
+        "That both must be corrected together to know"
+      ],
+      "explicacion": "They have to be corrected together. Each one can eat up part of the advantage without using it up, and between them they can use it up. They can also cancel each other out. The number of mistakes says nothing: what matters is how much they move the gap between the options."
+    },
+    "c2-2": {
+      "enunciado": "At the candle factory, what did the three rows you completed give? Which of the three corrections never changes the decision?",
+      "respuesta_modelo": "Only the manuals: 5,000 and 6,500, buying is better by 1,500. The renewal and the manuals: 6,800 and 6,500, by hand is better by 300. All three: 7,500 and 7,200, by hand by 300. The 700 report never changes the decision, because it’s in both options.",
+      "explicacion": "Buying’s advantage was 3,000. The renewal takes away 1,800 and the manuals, 1,500: neither gets there on its own, but together they add up to 3,300. The report raises both totals equally. It has to be corrected because the money has to be there, not because it changes the choice."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A request beats carrying on as now by 1,500. The calculation includes the service avoiding 4,000 of losses, and only the seller says so. What do you do with the 4,000?",
+      "opciones": [
+        "I also try it with 0 and show both calculations",
+        "I lower it to 2,000, a reasonable midpoint",
+        "I leave it, because nobody showed it’s false"
+      ],
+      "explicacion": "With 4,000 it wins by 1,500; with 0 it loses by 2,500. The decision depends entirely on a sentence from the provider, and that’s what whoever decides has to see, along with a request for evidence. Putting 2,000 looks cautious, but it’s one more number with no origin. That nobody has shown it’s false doesn’t make it true."
+    }
+  }
+}

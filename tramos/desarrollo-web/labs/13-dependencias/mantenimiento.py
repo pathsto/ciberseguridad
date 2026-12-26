@@ -236,6 +236,26 @@ print(c.post('/arreglos', data={'titulo': 'a', 'sector': 'Patio', 'detalle': 'a'
     vacio = entorno("vacio-2", TMP)
     paso("huerta-lista", vacio, "-m", "pip", "install", "-r", "lista.txt", carpeta=carpeta, espera=1)
     exigir(correr(vacio, "-m", "pip", "freeze").strip() == "", "la lista de la huerta no instala nada")
+    # La misma lista con Werkzeug 3.1.9, en un entorno que ya tiene los siete con la 3.1.8.
+    cambiar(carpeta / "lista.txt", ("Werkzeug==3.1.8", "Werkzeug==3.1.9"))
+    antes = correr(v2, "-m", "pip", "freeze")
+    dijo = paso("huerta-de-siempre", v2, "-m", "pip", "install", "-r", "lista.txt", carpeta=carpeta, espera=1)
+    exigir("Hashes are required" in dijo and correr(v2, "-m", "pip", "freeze") == antes, "la lista nueva de la huerta tampoco se instala en el entorno de siempre")
+    signos = "from jinja2 import Environment as E; print(*(E(**o).from_string('{{ p }}').render(p='<b>') for o in ({}, {'autoescape': True})))"
+    exigir(correr(v2, "-c", signos).split() == ["<b>", "&lt;b&gt;"], "Jinja2 reemplaza los signos solo con autoescape=True")
+    # Volver a main con el cambio en un commit devuelve la lista.
+    leo = TMP / "leo"
+    leo.mkdir()
+    def git(*partes):
+        return correr("git", "-c", "user.name=x", "-c", "user.email=x@example.org", *partes, carpeta=leo)
+    git("init", "-q", "-b", "main")
+    lista = leo / "requirements.txt"
+    for texto, pasos in (("X==1\n", [("add", "."), ("commit", "-qm", "uno"), ("switch", "-qc", "rama")]),
+                         ("X==2\n", [("commit", "-qam", "dos"), ("switch", "-q", "main")])):
+        lista.write_text(texto, encoding="utf-8")
+        for partes in pasos:
+            git(*partes)
+    exigir(lista.read_text(encoding="utf-8") == "X==1\n", "con el cambio en un commit, main conserva la lista vieja")
 
 
 def textos():

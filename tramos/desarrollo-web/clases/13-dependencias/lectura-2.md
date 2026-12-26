@@ -10,6 +10,8 @@ El comedor quiere que la computadora de la cocina y la de la oficina tengan lo m
 | Sumar el **hash** de cada archivo | Que llegue un archivo distinto con el mismo nombre y versión | Que el índice no responda, o que no haya internet |
 | Guardar los paquetes en una **carpeta** | Instalar sin conexión | Que sirva en otro sistema: hay paquetes con un archivo para cada uno |
 
+Esa carpeta guarda los archivos que pip bajó, para instalarlos de nuevo. No es lo mismo que copiar un entorno ya instalado: un entorno tiene rutas de su propia computadora y no está hecho para mudarse.
+
 Un **hash** es un número calculado con el contenido de un archivo. Con SHA-256, el algoritmo que pip usa si no se le dice otro, son 64 cifras y letras. Si cambia un solo byte, el resultado es otro. Una lista fijada y con hashes se ve así:
 
 ```text

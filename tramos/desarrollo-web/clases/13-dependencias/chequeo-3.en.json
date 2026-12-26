@@ -1,5 +1,5 @@
 {
-  "original": "7fb2da178ba4",
+  "original": "a3358116ab3f",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. An application has a single route, `/libros/<codigo>`, with no converter, and looks the code up as text. Werkzeug’s notes say: “the `int` converter returns 404 instead of 500 for extremely long numbers”. How do you record it?",
@@ -20,7 +20,7 @@
       "explicacion": "Only what they look at. If none looks at how a date is written, the date may have changed and all 40 pass anyway. The second is what Vera wants to know, and to get closer to it you have to read the notes and ask, for each change that concerns you, which test would see it. The third is false: the library did change, that’s why another version came out."
     },
     "c3-3": {
-      "enunciado": "Fictional case. Leo is on a branch. Leo changes a package’s version in the list and installs it in the usual environment. The tests fail. Leo goes back to `main` with `git switch main`, without touching anything else, and they still fail. Why?",
+      "enunciado": "Fictional case. Leo is on a branch. Leo changes a package’s version in the list, saves that change in a commit and installs the list in the usual environment. The tests fail. Leo goes back to `main` with `git switch main`, without touching anything else, and they still fail. Why?",
       "opciones": [
         "The branch wasn’t properly separated from `main`",
         "The environment still has the new version",

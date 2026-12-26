@@ -1,0 +1,32 @@
+{
+  "original": "a5d10ed8dfd1",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A club's agent ends a run saying: “Done, I let the teacher know”. In the log the program writes, the request for that notice appears with `allowed: no`. The notices table is empty. What happened?",
+      "opciones": [
+        "The notice didn't go out, and the final answer tells of something that didn't happen",
+        "The notice went out, and the log was written too early",
+        "There's no way to know: the answer says one thing and the log, another"
+      ],
+      "explicacion": "It didn't go out. Two things the model doesn't write agree: the program's log and the database. The final answer is a sentence, and the model can write it even if the request was rejected. The most likely mistake is the third, which treats all three as if they were worth the same. Today you'll always compare all three."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A model is tested with 50 easy questions and gets 45 right. Another is tested with 50 different, harder questions, and gets 38 right. What can be said?",
+      "opciones": [
+        "That the first is better, because it got 7 more right",
+        "That the second is better, because it got the hard ones",
+        "That they still have to be tested with the same questions"
+      ],
+      "explicacion": "The comparison is still missing. As in How AI models work, a measurement is useful for comparing if everything else is the same. Here two things change at once, the model and the questions, and nobody knows which one explains the difference. The second option is tempting, but nobody knows how much harder they were. Today both versions do the same cases."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In the SQLite table `pedidos` (orders), the column `clave` (key) has the `UNIQUE` constraint. There's already a row with the key `P-7`. A program runs an ordinary `INSERT` with another row that also carries `P-7`. What happens?",
+      "opciones": [
+        "Both are saved, and a query for `P-7` returns the newer one",
+        "The database rejects it, and the row that was there stays",
+        "The new row replaces the one that was there"
+      ],
+      "explicacion": "It rejects it with an error and changes nothing. It's what you saw in Data and databases: the constraint applies to any program that writes. To replace it you have to ask with a different statement. Today that key identifies a step of the agent: if the program repeats it, the database shows that it was already done."
+    }
+  }
+}
