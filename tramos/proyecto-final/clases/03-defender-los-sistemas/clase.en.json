@@ -1,0 +1,95 @@
+{
+  "original": "96ce9574df01",
+  "titulo": "Defend the systems without stopping the work",
+  "saber_antes": [
+    "Having built the copy of La Percha Andariega and run its normal use, as in phase 1 of this project.",
+    "Read and change a short Python function, and save a change with Git.",
+    "Recognise a query built by gluing text together and a text shown without escaping, and know how each one is corrected.",
+    "Know what a session cookie, a secret and a salted hash are."
+  ],
+  "entender": [
+    "Why a test that was never seen failing doesn’t prove the defence works.",
+    "Why the defence goes where the problem starts, and what denying by default can stop.",
+    "Why a secret that was seen gets changed, and why a backup is restored before trusting it."
+  ],
+  "construir": {
+    "que": "Your defended copy: six defences from four or more groups, each with its test, its commit and its half-page decision, and a database backup restored and compared.",
+    "comprobar": "Run the checker: it runs your tests on an initial version, where they have to fail, and on your copy, where they have to pass, and then the ten tasks. Then take a defence out by hand and see whether its test fails. The case that uncovers careless work is a test that fails for another reason, for example because the request was already accepted."
+  },
+  "objetivos": [
+    "Write a test, watch it fail for the expected reason and watch it pass after the change",
+    "Put each defence in the place all the paths go through, and show that what is needed keeps working",
+    "Replace a secret that was left in view, without saving the new one in Git",
+    "Restore a backup into an empty folder and compare its data with the database’s",
+    "Record each decision with options, choice, consequence and how it is confirmed, and separate what was left unchecked"
+  ],
+  "bibliografia": {
+    "nist-inicio-es": {
+      "para_que": "In Spanish. “Proteger” is the same page as “Protect” in the English edition."
+    },
+    "nist-inicio-en": {
+      "para_que": "In English. “Protect” is the reading for part 1."
+    },
+    "python-unittest-es": {
+      "para_que": "In Spanish, with parts in English. “Ejemplo sencillo” (Basic example): the shape of a test."
+    },
+    "madr-plantilla": {
+      "para_que": "In English. The four parts of each decision come from there."
+    },
+    "owasp-autorizacion": {
+      "para_que": "In English. “Deny by Default” and “Validate the Permissions on Every Request”, for reading 2."
+    },
+    "owasp-secretos": {
+      "para_que": "In English. §9.2: what to do with a secret that was left in view."
+    },
+    "owasp-claves": {
+      "para_que": "In English. The scrypt part, if you choose to change how the accounts’ passwords are stored."
+    },
+    "sqlite-wal": {
+      "para_que": "In English. §4: what the file ending in -wal holds and what is lost without it."
+    },
+    "owasp-contenedores": {
+      "para_que": "In English. Rules 1, 2, 3, 5a, 8 and 12, for the optional part."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "One afternoon to fix it (8 min)",
+      "texto": "Fictional case. On an association’s website, one group can see another’s loans. You have a copy of the code to test on, permission to change it and one afternoon. Write: 1) what you would do first and what next; 2) how you would show the coordinator, who doesn’t read code, that it was fixed; 3) how you would know you hadn’t broken any of the other people’s tasks. Answer without looking anything up. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A test that fails first (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What a test sees (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Fix it where it starts (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Where the change goes (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What stays in writing (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Secrets, backups and what is missing (6 min)"
+    },
+    "practica": {
+      "titulo": "Defend La Percha Andariega (490 min)"
+    },
+    "error": {
+      "titulo": "Someone else’s submission for this phase (20 min)",
+      "pista": "For each sentence, find what was looked at and what wasn’t. If it’s about a test, why it failed before. If it’s about a task, which account it was done with."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your project’s third submission (25 min)"
+    }
+  }
+}
