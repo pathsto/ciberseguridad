@@ -40,7 +40,7 @@ Hacen falta Git, Python 3.10 o posterior, un navegador e internet para instalar 
    ```
 
    El segundo comando muestra **una sola vez** las contraseñas inventadas de tres cuentas. Copialas en `notas.txt`, que Git ignora. `vera` y `omar` viven en la cooperativa; `taller` es mantenimiento.
-5. Recorré el código: `app.py`, `permisos.py`, `sesiones.py`, `reglas.py`, `base.py` y `test_arreglos.py`. Ubicá dónde se cumple cada cosa **prometida**:
+5. Recorré el código: `app.py`, `permisos.py`, `sesiones.py`, `reglas.py`, `base.py` y `test_arreglos.py`. Una **sesión** es la manera de recordar quién entró: al entrar, el servidor le da al navegador un texto al azar, el **token**; el navegador lo guarda en una **cookie** y lo manda en cada pedido. El servidor guarda en la tabla `sesiones` solo su **hash**, una huella que no permite recuperarlo, y con ella encuentra la cuenta. Todo eso ya viene hecho. Ubicá dónde se cumple cada cosa **prometida**:
    - Quien vive ve solo sus arreglos. Un número ajeno contesta 404, igual que uno que no existe.
    - Mantenimiento ve todos y es la única cuenta que cambia el estado. Quien vive recibe 403 si lo intenta con uno suyo.
    - Sin sesión, las páginas llevan a `/entrar` con un 303.

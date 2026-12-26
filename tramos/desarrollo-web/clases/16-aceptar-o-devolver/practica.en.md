@@ -1,5 +1,5 @@
 ---
-original: 2fa6404c8cde
+original: 4856a081bb5c
 ---
 # Four proposals and a change of your own
 
@@ -43,7 +43,7 @@ You need Git, Python 3.10 or later, a browser and the internet to install Flask 
    ```
 
    The second command shows **only once** the made-up passwords of three accounts. Copy them into `notas.txt`, which Git ignores. `vera` and `omar` live in the cooperative; `taller` is maintenance.
-5. Go through the code: `app.py`, `permisos.py`, `sesiones.py`, `reglas.py`, `base.py` and `test_arreglos.py` (permissions, sessions, rules, database and tests). Find where each **promised** thing is met:
+5. Go through the code: `app.py`, `permisos.py`, `sesiones.py`, `reglas.py`, `base.py` and `test_arreglos.py` (permissions, sessions, rules, database and tests). A **session** is the way to remember who signed in: at sign-in, the server gives the browser a random text, the **token**; the browser keeps it in a **cookie** and sends it with each request. The server stores only its **hash** in the `sesiones` table, a fingerprint it can’t be recovered from, and uses it to find the account. All of that is already made. Find where each **promised** thing is met:
    - Whoever lives there sees only their own repairs. Someone else’s number answers 404, the same as one that doesn’t exist.
    - Maintenance sees them all and is the only account that changes the state. Whoever lives there gets 403 if they try it with one of their own.
    - With no session, the pages lead to `/entrar` with a 303.

@@ -55,7 +55,7 @@ Son 9 horas nuevas. [A6] [A27] [A29]
 
 ## 2. Qué cambió y cómo se repite
 
-Simón: cada prueba encuentra la falla en la versión inicial del caso y ya no la encuentra en mi copia. [A3] [A4]
+Simón: cada prueba de esta tabla encuentra la falla en la versión inicial del caso y ya no la encuentra en mi copia. [A3] [A4]
 
 | Qué pasaba | Qué pasa ahora | Prueba |
 | --- | --- | --- |

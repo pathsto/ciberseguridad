@@ -226,7 +226,7 @@ Un grupo ve el correo y el teléfono de los otros cinco. Es el escenario E4, que
 
 ## 1. Condición
 
-Hay que poder leer un archivo de la carpeta de copias, o la base. Desde la etapa 3 lo puede hacer la cuenta que hace la copia, y nadie más en esa computadora.
+Hay que poder leer un archivo de la carpeta de copias, o la base. Las copias hechas desde la etapa 3 las puede leer la cuenta que las hace, y nadie más en esa computadora. Las anteriores siguen con el permiso de antes, hasta que alguien lo cambie.
 
 ## 2. Evidencia
 
