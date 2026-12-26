@@ -114,7 +114,7 @@ Las carpetas y archivos van en minúsculas, sin acentos ni espacios. `NN` es el 
 
 ### Los controles que corre el CI
 
-En cada pull request, para cada desafío que cambió, y en cada cambio en main, para todos, con `semillas_ci` semillas distintas, más las de `pruebas/semillas-de-regresion.txt` si existe, el workflow [Desafíos](.github/workflows/desafios.yml) corre [`.github/probar-desafio.sh`](.github/probar-desafio.sh). Un pull request que toca `.github/`, `desafiar.sh` u otro archivo que un desafío podría usar también los corre todos:
+En cada pull request, para cada desafío que cambió, y en cada cambio en main, para todos, con `semillas_ci` semillas distintas, más las de `pruebas/semillas-de-regresion.txt` si existe, el workflow [Validación](.github/workflows/validacion.yml) corre [`.github/probar-desafio.sh`](.github/probar-desafio.sh). Un pull request que toca `.github/`, `desafiar.sh` u otro archivo que un desafío podría usar también los corre todos:
 
 | Control | Tiene que dar |
 |---|---|
