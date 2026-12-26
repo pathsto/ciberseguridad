@@ -16,7 +16,7 @@ Caso ficticio. Una fábrica de juegos de mesa tiene 12 personas. Esto es **todo 
 
 La fábrica usa los mismos cuatro grupos que esta clase: daño a propósito, atajo porque la regla no se podía cumplir, descuido repetido después de hablar con la persona, y error.
 
-Alguien escribió este balance. **Tres de las diez afirmaciones están equivocadas:** contradicen lo que se sabe o los cuatro grupos, o aseguran algo que esos datos no muestran.
+Alguien escribió este balance. **Tres de las diez afirmaciones están equivocadas:** contradicen lo que se sabe, los cuatro grupos o lo que esta clase pide para que una acción sirva, o aseguran algo que esos datos no muestran.
 
 > **Balance de junio**
 >

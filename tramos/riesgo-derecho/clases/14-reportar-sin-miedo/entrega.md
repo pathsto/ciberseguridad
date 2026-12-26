@@ -28,7 +28,7 @@ Dejá en limpio:
 - [ ] el único paso que hace quien avisa, también un sábado y sin acceso a los sistemas;
 - [ ] lo que no se sabe, escrito como algo que falta averiguar.
 
-Si querés otra lectura, podés pegar tu informe y el viejo en un chat nuevo con tu agente y pedirle: «Buscá en el informe nuevo cada hecho del viejo y citá la línea. Marcá las frases que opinen sobre una persona. No lo reescribas». Buscá cada cita: si no está, no vale. No hace falta para terminar.
+Si querés otra lectura, podés pegar tu informe y el viejo en un chat nuevo con tu agente y pedirle: «Buscá en el informe nuevo cada hecho del viejo y citá la línea. Marcá las frases que opinen sobre una persona. No lo reescribas». Buscá cada cita: si no está, no vale. Va a decirte que cambió “no salió ningún dato” y que faltan las medidas viejas: está bien, no los repongas. No hace falta para terminar.
 
 ## Informe de verificación (6 min)
 

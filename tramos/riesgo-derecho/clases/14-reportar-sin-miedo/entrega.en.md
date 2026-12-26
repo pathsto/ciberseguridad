@@ -1,5 +1,5 @@
 ---
-original: de962600bdc8
+original: 1a287ff29ccd
 ---
 # Your report and your route for reporting
 
@@ -31,7 +31,7 @@ Leave a clean copy of:
 - [ ] the single step taken by the person who reports, also on a Saturday and with no access to the systems;
 - [ ] what is not known, written as something still to be found out.
 
-If you want another reading, you can paste your report and the old one into a new chat with your agent and ask it: “Look in the new report for each fact of the old one and quote the line. Mark the sentences that give an opinion about a person. Do not rewrite it”. Look up each quote: if it is not there, it does not count. You do not need this to finish.
+If you want another reading, you can paste your report and the old one into a new chat with your agent and ask it: “Look in the new report for each fact of the old one and quote the line. Mark the sentences that give an opinion about a person. Do not rewrite it”. Look up each quote: if it is not there, it does not count. It will tell you that “none of the school’s data got out” changed and that the old measures are missing: that is fine, do not put them back. You do not need this to finish.
 
 ## Verification report (6 min)
 

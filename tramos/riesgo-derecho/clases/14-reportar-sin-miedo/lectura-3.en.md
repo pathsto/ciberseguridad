@@ -1,5 +1,5 @@
 ---
-original: 39af26271e07
+original: faadbfb6d692
 ---
 # Four kinds of conduct, four responses
 
@@ -15,10 +15,10 @@ That law is from the European Union, applies to civil aviation and does not bind
 
 Follow the order and stop at the first “yes”:
 
-1. **Were they trying to cause the harm?** It is **deliberate harm**. It leaves this route: what there is gets kept, access is cut if necessary, and management decides, with a specialist.
+1. **Were they trying to cause harm, or to gain something at someone else’s expense?** It is **deliberate harm**. It leaves this route: what there is gets kept, access is cut if necessary, and management decides, with a specialist.
 2. **Was there a rule that could not be followed at that moment, or that did not let the work be done?** It is a **shortcut**. The rule gets fixed. Repeating the warning changes nothing.
 3. **Had someone already talked to that person about this very thing, and could they do it properly?** It is **repeated carelessness**. You talk in private, look for what keeps it going and agree on a change with a date. A poster or a message to everyone does not count as having talked to them.
-4. **If all three are “no”,** it is a **mistake**. You thank them for the report and change what made it easy. This also covers someone who could follow the rule and chose otherwise **for the first time**: they did not make a mistake, but nobody had pointed it out to them yet. You talk to that person, and from then on they have been warned.
+4. **If all three are “no”,** it is a **mistake**. You thank them for the report and change what made it easy. This also covers someone who could follow the rule and chose otherwise **for the first time**: they did not make a mistake, but nobody had pointed it out to them yet. You talk to that person, and from then on they have been warned. Here the class is more lenient than the regulation, which does not tolerate wilful violations or gross negligence. An organization can put that edge somewhere else, if it writes it down beforehand.
 
 If you cannot answer a question, do not choose: write down **what still has to be found out**. And start by asking the person.
 

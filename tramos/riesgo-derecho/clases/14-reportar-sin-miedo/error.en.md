@@ -1,5 +1,5 @@
 ---
-original: afae52b056cb
+original: 5a821dec842c
 ---
 # The board games review
 
@@ -19,7 +19,7 @@ Fictional case. A board game factory has 12 people. This is **everything that is
 
 The factory uses the same four groups as this class: deliberate harm, a shortcut because the rule could not be followed, repeated carelessness after talking to the person, and a mistake.
 
-Someone wrote this review. **Three of the ten statements are wrong:** they contradict what is known or the four groups, or claim something that data does not show.
+Someone wrote this review. **Three of the ten statements are wrong:** they contradict what is known, the four groups or what this class asks of an action that helps, or claim something that data does not show.
 
 > **June review**
 >

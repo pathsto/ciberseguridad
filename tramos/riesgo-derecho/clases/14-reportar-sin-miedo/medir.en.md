@@ -1,9 +1,9 @@
 ---
-original: dfa37f3099e5
+original: 7e52d754e2bc
 ---
 # Six reports and a meeting
 
-The whole practice of this class has four steps: measuring (50 min), rewriting (60 min), designing (50 min) and a new case (20 min). You can stop between one step and the next: each one brings what it needs. This one has two parts.
+The whole practice of this class has four steps: measuring (50 min), rewriting (60 min), designing (65 min) and a new case (20 min). You can stop between one step and the next: each one brings what it needs. This one has two parts.
 
 **Help allowed: documentation** in part 1: the linked texts, the readings and a dictionary. In part 2, **no help**: only your notes, the readings and a calculator. Paper is enough. Everything is free and needs no account.
 

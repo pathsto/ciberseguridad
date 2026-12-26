@@ -1,5 +1,5 @@
 ---
-original: 1f090b58ff97
+original: a71b31378af5
 ---
 # Four kinds of conduct and a single step
 
@@ -22,7 +22,7 @@ These are new situations. Use the four questions from reading 3, **in order**, a
 
 For each one write the group (deliberate harm, shortcut, repeated carelessness, mistake or still to be found out), the question that decided it and **what is done first**. If something still has to be found out, say what and who you talk to.
 
-## 2. The route for reporting (30 min)
+## 2. The route for reporting (45 min)
 
 **What there is.** Nothing can be bought.
 

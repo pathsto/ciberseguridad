@@ -12,10 +12,10 @@ Esa norma es de la Unión Europea, vale para la aviación civil y no obliga a un
 
 Seguí el orden y quedate con el primer «sí»:
 
-1. **¿Buscaba causar el daño?** Es un **daño a propósito**. Sale de esta vía: se guarda lo que hay, se le corta el acceso si hace falta y decide la dirección, con una persona especialista.
+1. **¿Buscaba causar un daño, o sacar un beneficio a costa de otros?** Es un **daño a propósito**. Sale de esta vía: se guarda lo que hay, se le corta el acceso si hace falta y decide la dirección, con una persona especialista.
 2. **¿Había una regla que en ese momento no se podía cumplir, o que no dejaba hacer el trabajo?** Es un **atajo**. Se arregla la regla. Repetir el aviso no cambia nada.
 3. **¿Alguien ya había hablado con esa persona de esto mismo, y podía hacerlo bien?** Es un **descuido repetido**. Se conversa a solas, se busca qué lo sostiene y se acuerda un cambio con fecha. Un cartel o un mensaje para todo el mundo no cuenta como haber hablado con ella.
-4. **Si las tres dan «no»,** es un **error**. Se agradece el aviso y se cambia lo que lo hizo fácil. Acá también va quien pudo cumplir y eligió otra cosa **por primera vez**: no se equivocó, pero todavía nadie se lo había marcado. Se habla con esa persona, y desde ahí está avisada.
+4. **Si las tres dan «no»,** es un **error**. Se agradece el aviso y se cambia lo que lo hizo fácil. Acá también va quien pudo cumplir y eligió otra cosa **por primera vez**: no se equivocó, pero todavía nadie se lo había marcado. Se habla con esa persona, y desde ahí está avisada. En esto la clase es más blanda que el reglamento, que no tolera las infracciones intencionadas ni la negligencia grave. Una organización puede poner ese borde en otro lado, si lo escribe antes.
 
 Si no podés contestar una pregunta, no elijas: anotá **qué falta averiguar**. Y empezá por preguntarle a la persona.
 

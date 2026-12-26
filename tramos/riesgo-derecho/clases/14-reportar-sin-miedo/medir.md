@@ -1,6 +1,6 @@
 # Seis avisos y una reunión
 
-La práctica completa de esta clase tiene cuatro pasos: medir (50 min), reescribir (60 min), diseñar (50 min) y un caso nuevo (20 min). Podés cortar entre un paso y otro: cada uno trae lo que necesita. Este tiene dos partes.
+La práctica completa de esta clase tiene cuatro pasos: medir (50 min), reescribir (60 min), diseñar (65 min) y un caso nuevo (20 min). Podés cortar entre un paso y otro: cada uno trae lo que necesita. Este tiene dos partes.
 
 **Ayuda permitida: documentación** en la parte 1: los textos enlazados, las lecturas y un diccionario o traductor. En la parte 2, **sin ayuda**: solo tus notas, las lecturas y una calculadora. Alcanza con papel. Todo es gratis y sin cuenta.
 

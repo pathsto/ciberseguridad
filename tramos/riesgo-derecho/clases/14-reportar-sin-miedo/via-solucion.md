@@ -24,23 +24,23 @@ En «qué se hace primero» vale otra cosa, si responde a la pregunta que decidi
 
 ## 2. Una vía de referencia
 
-> **¿Pasó algo raro o te equivocaste? Llamá al teléfono de la sede apenas lo notes.**
+> **¿Pasó algo raro o te equivocaste? Llamá al teléfono de la sede, [número], apenas lo notes.**
 > No hace falta estar seguro ni saber qué es. Si nadie atiende, dejá un mensaje con tu nombre y un número. Nadie recibe un castigo por un error ni por avisar. Tu nombre lo saben solo quien atiende y quien lo arregla. Si es sobre quien atiende o sobre Soporte, hablá con Elvira.
 
-Son 68 palabras. El formulario se saca.
+Son 69 palabras. Cada docente lo tiene impreso en su casa: si pierde el teléfono, igual sabe a qué número llamar. El formulario se saca.
 
 **La hoja de quien atiende**
 
 - **Preguntar:** qué viste, a qué hora lo notaste, en qué número te encontramos. No preguntar quién tuvo la culpa ni por qué no llamó antes.
-- **Responder:** «Gracias por llamar. Ya lo tomo yo». Si es una computadora, que la deje como está y no la use, y seguir la hoja para desconectarla. Si es un enlace, que lo cierre.
+- **Responder:** «Gracias por llamar. Ya lo tomo yo». Si es una computadora, que la desconecte de la red con la hoja, mientras seguís en la llamada, y que no la use ni la reinicie. Si es un enlace, que lo cierre.
 - **Anotar** en la casilla de Soporte la hora en que lo notó, la hora de la llamada y qué pasó.
 - **Pasar el caso** enseguida a Darío, en persona o por teléfono. Los sábados, a quien coordina, que puede bloquear una cuenta.
-- **Los mensajes grabados** se escuchan a las 9 de cada día de trabajo, sábados incluidos. La grabación dice: «Si es una computadora, dejá de usarla. Si es un enlace, cerralo».
+- **Los mensajes grabados** se escuchan a las 9 de cada día de trabajo, sábados incluidos. La grabación dice: «Si es una computadora, sacale el cable de red o apagá el wifi, y no la uses. Si es un enlace, cerralo».
 - **Si el aviso es sobre Soporte** y llega igual a este teléfono, pasarlo a Elvira y no anotarlo en esa casilla.
 
 **Lo que recibe quien avisó**
 
-- *En el momento:* «Gracias por avisar. Ahora no uses la computadora y no hace falta que hagas nada más. Lo toma Darío, y hoy antes de las 18 te llamo para contarte cómo sigue».
+- *En el momento:* «Gracias por avisar. Desconectá la computadora de la red: te digo cómo. Después no la uses, y no hace falta que hagas nada más. Lo toma Darío, y hoy antes de las 18 te llamo para contarte cómo sigue».
 - *A los pocos días:* «Por tu aviso cambiamos los enlaces: ahora se comparten solo con el grupo. Gracias».
 - *Si no era nada:* «Lo miramos y el correo era verdadero. Hiciste bien en llamar: la próxima, igual».
 
@@ -51,7 +51,7 @@ Son 68 palabras. El formulario se saca.
 | | Paso | Quién se entera y cuándo | Qué se le contesta |
 | --- | --- | --- | --- |
 | A | Llama desde otro teléfono | Quien atiende, 12:00; quien coordina, enseguida | «Ya bloqueamos tu cuenta» y cómo va a entrar el lunes |
-| B | Llama | Quien atiende, 9:45, y Darío | «Gracias. No la uses, vamos para allá» |
+| B | Llama | Quien atiende, 9:45, y Darío | «Gracias. Desconectala como te digo y no la uses. Vamos para allá» |
 | C | Llama, deja un mensaje y cierra el enlace | Se escucha el lunes a las 9 | Se le devuelve la llamada el lunes a la mañana |
 | D | Llama o lo dice en persona a quien atiende | Quien atiende, 11:00 | «Gracias». Se retira la planilla. No se le pide el nombre del compañero |
 | E | Habla con Elvira | Elvira, 15:00 | «Gracias. Lo miro yo, no Soporte» |

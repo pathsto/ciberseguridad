@@ -1,5 +1,5 @@
 ---
-original: 21355214315e
+original: b58c0ab7db73
 ---
 # One solution to compare with
 
@@ -27,23 +27,23 @@ Under “what is done first” something else is fine, if it answers the questio
 
 ## 2. A reference route
 
-> **Something odd happened, or you made a mistake? Call the office phone as soon as you notice.**
+> **Something odd happened, or you made a mistake? Call the office phone, [number], as soon as you notice.**
 > You do not need to be sure or know what it is. If nobody answers, leave a message with your name and a number. Nobody is punished for a mistake or for reporting. Only the person who answers and the person who fixes it know your name. If it is about whoever answers or about Support, talk to Elvira.
 
-That is 76 words. The form is removed.
+That is 77 words. Each teacher has a printed copy at home: if they lose their phone, they still know which number to call. The form is removed.
 
 **The sheet for whoever answers**
 
 - **Ask:** what did you see, what time did you notice, what number can we reach you on. Do not ask whose fault it was or why they did not call earlier.
-- **Say:** “Thank you for calling. I’ll take it from here”. If it is a computer, leave it as it is and do not use it, and follow the sheet to disconnect it. If it is a link, close it.
+- **Say:** “Thank you for calling. I’ll take it from here”. If it is a computer, have them disconnect it from the network using the sheet, while you stay on the call, and not use or restart it. If it is a link, have them close it.
 - **Write down** in the Support mailbox the time they noticed, the time of the call and what happened.
 - **Pass the case** at once to Darío, in person or by phone. On Saturdays, to the person coordinating, who can block an account.
-- **The recorded messages** are listened to at 9 on every working day, Saturdays included. The recording says: “If it is a computer, stop using it. If it is a link, close it”.
+- **The recorded messages** are listened to at 9 on every working day, Saturdays included. The recording says: “If it is a computer, unplug the network cable or turn off the wifi, and don’t use it. If it is a link, close it”.
 - **If the report is about Support** and reaches this phone anyway, pass it to Elvira and do not write it down in that mailbox.
 
 **What the person who reported receives**
 
-- *At once:* “Thank you for telling us. Don’t use the computer for now, and you don’t need to do anything else. Darío is taking it, and I’ll call you today before 18:00 to tell you how it’s going”.
+- *At once:* “Thank you for telling us. Disconnect the computer from the network: I’ll tell you how. After that, don’t use it, and you don’t need to do anything else. Darío is taking it, and I’ll call you today before 18:00 to tell you how it’s going”.
 - *A few days later:* “Because of your report we changed the links: now they are shared only with the group. Thank you”.
 - *If it was nothing:* “We looked at it and the email was genuine. You did well to call: next time, do the same”.
 
@@ -54,7 +54,7 @@ That is 76 words. The form is removed.
 | | Step | Who finds out and when | What they are told |
 | --- | --- | --- | --- |
 | A | Calls from another phone | Whoever answers, 12:00; the person coordinating, at once | “We’ve blocked your account” and how she will log in on Monday |
-| B | Calls | Whoever answers, 9:45, and Darío | “Thank you. Don’t use it, we’re on our way” |
+| B | Calls | Whoever answers, 9:45, and Darío | “Thank you. Disconnect it the way I tell you and don’t use it. We’re on our way” |
 | C | Calls, leaves a message and closes the link | It is listened to on Monday at 9 | He is called back on Monday morning |
 | D | Calls or tells whoever answers in person | Whoever answers, 11:00 | “Thank you”. The spreadsheet is picked up. They are not asked for the colleague’s name |
 | E | Talks to Elvira | Elvira, 15:00 | “Thank you. I’ll look into it myself, not Support” |

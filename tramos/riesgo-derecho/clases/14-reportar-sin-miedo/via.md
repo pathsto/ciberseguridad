@@ -19,7 +19,7 @@ Son situaciones nuevas. Usá las cuatro preguntas de la lectura 3, **en orden**,
 
 Para cada una escribí el grupo (daño a propósito, atajo, descuido repetido, error o falta averiguar), la pregunta que lo decidió y **qué se hace primero**. Si falta averiguar, decí qué y con quién se habla.
 
-## 2. La vía de reporte (30 min)
+## 2. La vía de reporte (45 min)
 
 **Lo que hay.** No se puede comprar nada.
 
