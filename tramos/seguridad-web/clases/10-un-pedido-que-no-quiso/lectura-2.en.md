@@ -1,5 +1,5 @@
 ---
-original: 000000000000
+original: d3eec8f66608
 ---
 # Where the request came from
 
@@ -34,7 +34,7 @@ MDN says that `SameSite` adds protection and **is not a complete defence**. Two 
 
 ## Asking the browser
 
-There’s a defence that looks at exactly what is missing. With each request, current browsers send a header that says how the page relates to the destination:
+There’s a defence that looks at exactly what is missing. When the destination uses HTTPS or is on your own machine, current browsers send with each request a header that says how the page relates to the destination:
 
 | `Sec-Fetch-Site` | What it means |
 | --- | --- |
@@ -45,7 +45,7 @@ There’s a defence that looks at exactly what is missing. With each request, cu
 
 A page can’t write it or change it: the browser sets it. A program that isn’t a browser can send whatever it likes, but it doesn’t have Ana’s cookie. Here Ana’s browser isn’t the problem: it’s the one telling the truth.
 
-An old browser may not send it. For those there’s `Origin`, another header, which carries the whole origin and goes in `POST` requests. If `Sec-Fetch-Site` is missing, `Origin` is compared with your own. And if both are missing? You have to decide. The shop rejects.
+An old browser may not send it, and without HTTPS it doesn’t arrive. For those there’s `Origin`, another header, which carries the whole origin and goes in `POST` requests. If `Sec-Fetch-Site` is missing, `Origin` is compared with your own. And if both are missing? You have to decide. The shop rejects.
 
 Watch which values you accept. MDN’s example lets through `same-origin` and `same-site`, and that works where the whole site is trusted.
 

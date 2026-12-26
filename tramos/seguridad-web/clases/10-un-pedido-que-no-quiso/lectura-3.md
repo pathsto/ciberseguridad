@@ -7,7 +7,7 @@ La otra defensa rompe la tercera condición: que todo lo que lleva el pedido se 
 Cuando empieza una sesión, el servidor inventa un texto al azar, el **token**, y lo guarda junto a ella. Lo escribe en un campo oculto de cada formulario que muestra:
 
 ```html
-<input type="hidden" name="token" value="<texto al azar>">
+<input type="hidden" name="token" value="...">
 ```
 
 Al llegar el pedido, compara el token del formulario con el de **esa** sesión. Si falta o es otro, lo rechaza. OWASP llama a esto **synchronizer token pattern**.

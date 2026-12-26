@@ -1,22 +1,58 @@
-# Solución: dos defensas contra un pedido ajeno
+---
+original: 254ca2208773
+---
+# Solution: two defences against another page’s request
 
-@@INTRO@@
+Everything below is real and comes from the log of this lab’s automatic test, on 23 December 2026, on Ubuntu 24.04 with Python 3.12.3 and Flask 3.1.3. That test runs the programs on this page again and compares their outputs. The browser part was done by a program that drives Chrome 158 and Firefox 161, with no window, and presses the same buttons as you. It wasn’t tried on Safari, Windows or Mac.
 
-Tus programas no tienen que ser iguales a estos. Importa qué pedido cambia algo y cuál no.
+Your programs don’t have to be the same as these. What matters is which request changes something and which doesn’t.
 
-## 1. Qué manda el navegador
+## 1. What the browser sends
 
-Una cookie `Lax` viaja desde otro sitio si se cumplen las dos: el pedido cambia la página que se ve en la pestaña, y usa un método que no debería cambiar nada, como `GET`.
+A `Lax` cookie travels from another site if both of these hold: the request changes the page shown in the tab, and it uses a method that shouldn’t change anything, such as `GET`.
 
-@@NAVEGADOR1@@
+What was seen:
 
-## 2. El mismo sitio y otro origen
+| Cookie | Page | Button | Cookie in Chrome 158 | Cookie in Firefox 161 | `Sec-Fetch-Site` | Did it change? |
+| --- | --- | --- | --- | --- | --- | --- |
+| `Lax` | `localhost:8019` | 1. form | no | no | `cross-site` | No |
+| `Lax` | `localhost:8019` | 2. link | yes | yes | `cross-site` | **Yes**, the notices |
+| without the attribute, just set | `localhost:8019` | 1. form | yes | yes | `cross-site` | **Yes** |
+| without the attribute, 125 seconds old | `localhost:8019` | 1. form | **no** | **yes** | `cross-site` | In Chrome, no. In Firefox, **yes** |
 
-@@NAVEGADOR2@@
+This is how the first two look in `servir.py`, with Chrome:
 
-## 3. Ningún GET cambia datos
+```text
+23:15:58 POST /correo | cookie: no | Sec-Fetch-Site: cross-site | Origin: http://localhost:8019 | contestó 303
+23:15:59 GET /avisos | cookie: sí | Sec-Fetch-Site: cross-site | Origin: falta | contestó 303
+```
 
-Falla la primera prueba, porque el `GET` cambia los avisos. La segunda también falla: la ruta todavía no acepta `POST`.
+The first one also answers 303, and it changed nothing: without a cookie, the shop sends you to sign in. **The code isn’t enough to know what happened: you have to look at the database or the page.** Besides, in the tab you end up seeing “Mi cuenta”, as if you had signed in. That’s because the redirect is a `GET` that changes the page, and there `Lax` does let the cookie travel.
+
+The last two rows are the same cookie, in the same application. It matches what MDN says: Chrome treats the cookie without the attribute as `Lax`, with the two-minute exception. Firefox 161 sent it both times. Without the browser and its version, your table would seem to contradict someone else’s, and both would be right.
+
+**It proves** what those versions did with these requests. **It doesn’t prove** what another browser does or what the next version will do.
+
+## 2. The same site and another origin
+
+With `SameSite=Lax`, in both browsers:
+
+| Page | Button | Cookie | `Sec-Fetch-Site` | Did it change? |
+| --- | --- | --- | --- | --- |
+| `127.0.0.1:8019` | 1. form | yes | `same-site` | **Yes** |
+| `127.0.0.1:8019` | 3. fetch | yes | `same-site` | **Yes**, and the page says “No pude leer la respuesta.” (I couldn’t read the response) |
+
+Both addresses have the same scheme, `http`, and the same name, `127.0.0.1`: they’re the same site. The port is different, and the origin counts it: they’re two origins. `SameSite` compares sites, so here it limits nothing, not even with `Strict`.
+
+The `fetch` line contradicts whoever says the browser blocks the request. The request arrived, with the cookie, and the email changed. What the browser prevented was the script **reading** the response. CORS decides that and nothing else: that’s why adding or removing it doesn’t fix this flaw.
+
+Perhaps you tried the third button from `localhost`. There the cookie didn’t travel in either browser, with the attribute or without it: `fetch` doesn’t change the tab’s page.
+
+**It proves** that `SameSite` keeps out one of the other pages and not the other. **It doesn’t prove** that on a real site someone can publish on another subdomain: that depends on each organization.
+
+## 3. No GET changes data
+
+The first test fails, because the `GET` changes the notices. The second fails too: the route doesn’t accept `POST` yet.
 
 ```python
     def test_un_get_no_cambia_los_avisos(self):
@@ -28,9 +64,9 @@ Falla la primera prueba, porque el `GET` cambia los avisos. La segunda también 
         self.assertEqual(self.taller.guardado("ana", "avisos"), "no")
 ```
 
-Conviene probar con la cookie puesta porque el servidor no puede contar con que falte: depende del navegador, de su versión y de la página de origen. Es el peor caso.
+It’s better to test with the cookie in place because the server can’t count on it being absent: that depends on the browser, its version and the page the request comes from. It’s the worst case.
 
-En `cuenta.py` cambian dos renglones:
+In `cuenta.py` two lines change:
 
 ```python
 @rutas.post("/avisos")
@@ -39,7 +75,7 @@ def avisos():
     recibir = request.form.get("recibir")
 ```
 
-Y en `cuenta.html`, el enlace pasa a ser esto:
+And in `cuenta.html`, the link becomes this:
 
 ```html
 <form method="post" action="{{ url_for('cuenta.avisos') }}">
@@ -47,19 +83,27 @@ Y en `cuenta.html`, el enlace pasa a ser esto:
 </form>
 ```
 
-Las otras rutas con `GET` son `/`, `/cuenta` e `/ingresar`, y solo muestran páginas. En cada pedido la aplicación actualiza la hora de uso de la sesión. Es un dato suyo, no algo que la persona pidió cambiar.
+The other routes with `GET` are `/`, `/cuenta` and `/ingresar`, and they only show pages. On every request the application updates the time the session was last used. That’s its own data, not something the person asked to change.
 
-**Demuestra** que ese `GET` ya no cambia los avisos. **No demuestra** nada sobre el `POST`, que otra página todavía puede mandar.
+**It proves** that this `GET` no longer changes the notices. **It doesn’t prove** anything about the `POST`, which another page can still send.
 
-## 4. De dónde salió el pedido
+## 4. Where the request came from
 
 `sin-defensas.txt`:
 
-@@S:sin-defensas@@
+```text
+de dónde sale                       sin token   con el token de Ana
+la página del taller                cambió      cambió
+127.0.0.1:8019                      cambió      cambió
+localhost:8019                      cambió      cambió
+taller, sin Sec-Fetch-Site          cambió      cambió
+127.0.0.1:8019, sin Sec-Fetch-Site  cambió      cambió
+sin ninguna de las dos cabeceras    cambió      cambió
+```
 
-Las dos columnas son iguales porque todavía no hay token: los campos ocultos están vacíos.
+Both columns are the same because there’s no token yet: the hidden fields are empty.
 
-La prueba. `FORMULARIOS` queda en la clase porque la parte 5 lo vuelve a usar:
+The test. `FORMULARIOS` goes in the class because part 5 uses it again:
 
 ```python
     FORMULARIOS = {"/correo": {"correo": "nuevo@example.org"}, "/avisos": {"recibir": "no"}}
@@ -89,19 +133,36 @@ La prueba. `FORMULARIOS` queda en la clase porque la parte 5 lo vuelve a usar:
         self.assertEqual(self.taller.guardado("ana", "correo"), "nuevo@example.org")
 ```
 
-Los campos ocultos de Ana hacen que, más adelante, esos pedidos lleven el token correcto. Si contestan 403, lo hizo la comprobación del origen y nadie más. Sin eso, el token taparía una falla de esta parte.
+Ana’s hidden fields mean that, later on, those requests carry the correct token. If they answer 403, the origin check did it and nobody else. Without that, the token would cover up a flaw in this part.
 
-Antes del arreglo fallan los ocho casos. Con la regla de MDN quedan dos:
+Before the fix all eight cases fail. With MDN’s rule two are left:
 
-@@S:rojo-mdn@@
+```text
+FAIL: test_otra_pagina_no_cambia_nada (test_origen.Origen.test_otra_pagina_no_cambia_nada) [/correo] (desde='mismo sitio')
+AssertionError: 303 != 403
+FAIL: test_otra_pagina_no_cambia_nada (test_origen.Origen.test_otra_pagina_no_cambia_nada) [/avisos] (desde='mismo sitio')
+AssertionError: 303 != 403
+FAIL: test_otra_pagina_no_cambia_nada (test_origen.Origen.test_otra_pagina_no_cambia_nada)
+AssertionError: 'nuevo@example.org' != 'ana@example.com'
+Ran 5 tests
+FAILED (failures=3)
+```
 
 `regla-mdn.txt`:
 
-@@S:regla-mdn@@
+```text
+de dónde sale                       sin token   con el token de Ana
+la página del taller                cambió      cambió
+127.0.0.1:8019                      cambió      cambió
+localhost:8019                      no, 403     no, 403
+taller, sin Sec-Fetch-Site          cambió      cambió
+127.0.0.1:8019, sin Sec-Fetch-Site  no, 403     no, 403
+sin ninguna de las dos cabeceras    no, 403     no, 403
+```
 
-El ejemplo de MDN confía en todo el sitio. `127.0.0.1:8019` es del mismo sitio, así que su cabecera dice `same-site` y entra. Aceptarlo tiene sentido si todas las páginas del sitio son tuyas y confiás en ellas. Acá, no.
+MDN’s example trusts the whole site. `127.0.0.1:8019` is on the same site, so its header says `same-site` and it gets in. Accepting it makes sense if all the pages on the site are yours and you trust them. Here, it doesn’t.
 
-La regla del taller:
+The shop’s rule:
 
 ```python
 def origen_propio():
@@ -114,15 +175,33 @@ def origen_propio():
 
 `solo-origen.txt`:
 
-@@S:solo-origen@@
+```text
+de dónde sale                       sin token   con el token de Ana
+la página del taller                cambió      cambió
+127.0.0.1:8019                      no, 403     no, 403
+localhost:8019                      no, 403     no, 403
+taller, sin Sec-Fetch-Site          cambió      cambió
+127.0.0.1:8019, sin Sec-Fetch-Site  no, 403     no, 403
+sin ninguna de las dos cabeceras    no, 403     no, 403
+```
 
-`Origin` se compara entero. Con `startswith`, `http://127.0.0.1:8018.example.org` pasaría. En un servidor detrás de otro, `host_url` puede no ser la dirección que ve la persona: ahí conviene escribir el origen propio en la configuración.
+`Origin` is compared whole. With `startswith`, `http://127.0.0.1:8018.example.org` would get through. On a server behind another one, `host_url` may not be the address the person sees: there it’s better to write your own origin in the configuration.
 
-@@NAVEGADOR4@@
+In the browser, with the cookie without `SameSite` and just set, so that it always travels:
 
-## 5. Un token por sesión
+| Page | `Sec-Fetch-Site` | With MDN’s rule | With the shop’s rule |
+| --- | --- | --- | --- |
+| `localhost:8019` | `cross-site` | 403 | 403 |
+| `127.0.0.1:8019` | `same-site` | **303, it changed** | 403 |
+| the shop | `same-origin` | 303, it changed | 303, it changed |
 
-OWASP pide, entre otras cosas, que el token sea secreto, que no se pueda predecir y que sea único para cada sesión. Y que el servidor lo compare con el de la sesión que hace el pedido, no solo que exista.
+It was the same in Chrome 158 and Firefox 161. In the rows for the other pages the cookie arrived, so the 403 comes from this defence and not from `SameSite`.
+
+**It proves** that this check, alone and with no token, rejects both pages. **It doesn’t prove** what happens with a browser that doesn’t send `Sec-Fetch-Site`: that is tested by the hand-written headers in `quien_pasa.py`.
+
+## 5. One token per session
+
+OWASP asks, among other things, for the token to be secret, impossible to predict and unique to each session. And for the server to compare it with that of the session making the request, not just check that it exists.
 
 ```python
     def test_el_token_es_el_de_esta_sesion(self):
@@ -140,7 +219,7 @@ OWASP pide, entre otras cosas, que el token sea secreto, que no se pueda predeci
         self.sin_cambios()
 ```
 
-Si no mirás que los campos viejos traigan algo, y te olvidás el campo en la plantilla, los tres casos mandan lo mismo: nada. Los tres darían 403 y la prueba parecería completa. Por eso, antes del arreglo, corta en esa línea.
+If you don’t check that the old fields bring something, and you forget the field in the template, all three cases send the same thing: nothing. All three would give 403 and the test would look complete. That’s why, before the fix, it stops at that line.
 
 ```python
 def token_nuevo():
@@ -155,57 +234,94 @@ def token_correcto():
     return bool(guardado) and hmac.compare_digest(trajo.encode(), guardado.encode())
 ```
 
-`bool(guardado)` contesta la pregunta de la sesión vieja. Vacío contra vacío da igual, y sin eso las sesiones abiertas antes del cambio quedarían sin defensa. El costo es que esa sesión no puede hacer nada, ni siquiera salir con el botón: hay que borrar la cookie o esperar a que venza. En una aplicación con gente adentro, al publicar el cambio convendría terminar todas las sesiones.
+`bool(guardado)` answers the question about the old session. Empty against empty is equal, and without that the sessions opened before the change would be left with no defence. The cost is that this session can’t do anything, not even sign out with the button: you have to delete the cookie or wait for it to expire. In an application with people signed in, it would be best to end every session when publishing the change.
 
-El campo va en los tres formularios de quien ya entró: el correo, los avisos y «Salir». El de ingresar no lo lleva.
+The field goes in the three forms of someone who has signed in: the email, the notices and “Salir”. The sign-in one doesn’t carry it.
 
 `despues.txt`:
 
-@@S:despues@@
+```text
+......
+----------------------------------------------------------------------
+Ran 6 tests
 
-`quien_pasa.py`, con las dos defensas:
+OK
+```
 
-@@S:las-dos@@
+`quien_pasa.py`, with both defences:
 
-El costo del token por sesión: una pestaña que quedó abierta desde antes de salir y volver a entrar tiene el token viejo, y su formulario da 403. Se arregla recargando la página.
+```text
+de dónde sale                       sin token   con el token de Ana
+la página del taller                no, 403     cambió
+127.0.0.1:8019                      no, 403     no, 403
+localhost:8019                      no, 403     no, 403
+taller, sin Sec-Fetch-Site          no, 403     cambió
+127.0.0.1:8019, sin Sec-Fetch-Site  no, 403     no, 403
+sin ninguna de las dos cabeceras    no, 403     no, 403
+```
 
-## 6. Qué frena cada una, y qué no frena ninguna
+The cost of a per-session token: a tab left open from before signing out and in again has the old token, and its form gives 403. Reloading the page fixes it.
+
+## 6. What each one stops, and what neither stops
 
 `regla-mdn-con-token.txt`:
 
-@@S:regla-mdn-con-token@@
+```text
+de dónde sale                       sin token   con el token de Ana
+la página del taller                no, 403     cambió
+127.0.0.1:8019                      no, 403     cambió
+localhost:8019                      no, 403     no, 403
+taller, sin Sec-Fetch-Site          no, 403     cambió
+127.0.0.1:8019, sin Sec-Fetch-Site  no, 403     no, 403
+sin ninguna de las dos cabeceras    no, 403     no, 403
+```
 
-La falla se nota solo en la segunda columna. En la primera, todo da 403 y parece que la comprobación del origen anda. Quien contesta ahí es el token.
+The flaw shows only in the second column. In the first, everything gives 403 and it looks as if the origin check works. The one answering there is the token.
 
-La consola muestra @@LARGO@@: ese código leyó el token entero. Y un pedido suyo sale con `Sec-Fetch-Site: same-origin`, porque sale de la página del taller. Un script ajeno que entra por una falla de XSS está en ese mismo lugar: tiene el token, tiene el origen y el navegador agrega la cookie, aunque sea `HttpOnly`. Las dos defensas distinguen de qué página salió el pedido. Si el script ya está en la página, no hay diferencia que ver. Eso se arregla donde está la falla de XSS.
+The console shows 43: that code read the whole token. And a request of its own goes out with `Sec-Fetch-Site: same-origin`, because it comes from the shop’s page. Somebody else’s script that gets in through an XSS flaw is in that same place: it has the token, it has the origin, and the browser adds the cookie, even if it’s `HttpOnly`. Both defences tell which page the request came from. If the script is already in the page, there’s no difference to see. That is fixed where the XSS flaw is.
 
-La última parte del verificador:
+The last part of the checker:
 
-@@S:verificador@@
+```text
+== Tus pruebas
+bien  con tu aplicación pasan las 6
+bien  si la aplicación cambia los avisos con un GET, falla al menos una
+bien  si la aplicación acepta pedidos del mismo sitio y otro origen, falla al menos una
+bien  si la aplicación acepta pedidos de otro sitio, falla al menos una
+bien  si la aplicación acepta un Origin ajeno cuando falta Sec-Fetch-Site, falla al menos una
+bien  si la aplicación acepta un pedido sin ninguna de las dos cabeceras, falla al menos una
+bien  si la aplicación acepta el correo sin token, falla al menos una
+bien  si la aplicación acepta un token de otra sesión de la misma cuenta, falla al menos una
+bien  si la aplicación acepta el token de otra cuenta, falla al menos una
+bien  si la aplicación no revisa el formulario de los avisos, falla al menos una
+bien  si la aplicación rechaza su propio formulario cuando falta Sec-Fetch-Site, falla al menos una
+bien  si la aplicación rechaza su propio formulario de los avisos, falla al menos una
+Todo bien.
+```
 
-**Demuestra** que esas reglas están en la aplicación y que tus pruebas las cuidan una por una. **No demuestra** que no haya otra manera de cambiar datos en una ruta que todavía no existe: cada formulario nuevo necesita su campo, y tu lista de pruebas, su renglón.
+**It proves** that those rules are in the application and that your tests look after them one by one. **It doesn’t prove** that there’s no other way to change data in a route that doesn’t exist yet: each new form needs its field, and your list of tests, its line.
 
-## 7. La biblioteca de herramientas
+## 7. The tool library
 
-| | ¿Viaja la cookie de Nora? | `origen_ok` | `token_ok` | La reserva |
+| | Does Nora’s cookie travel? | `origen_ok` | `token_ok` | The booking |
 | --- | --- | --- | --- | --- |
-| A | No: es otro sitio, y `Strict` no la manda ni al seguir un enlace | Pasa, por ser `GET` | Pasa, por ser `GET` | No cambia: sin sesión no hay dueña |
-| B | Sí: el foro es del mismo sitio | Pasa, por ser `GET` | Pasa, por ser `GET` | **Se cancela** |
-| C | Sí | Pasa: dice `same-site`, que no es `cross-site` | 403 | No cambia |
-| D | Sí | Pasa, igual que en C | Pasa: ese token existe en la tabla | **Se extiende** |
-| E | Sí | Pasa, por ser `GET` | Pasa, por ser `GET` | No cambia. El pedido llega, y el navegador no le deja leer la respuesta al script: no consigue el token |
-| F | Sí | Pasa: `same-origin` | Pasa | Se extiende, como quería |
+| A | No: it’s another site, and `Strict` doesn’t send it even when following a link | Passes, being a `GET` | Passes, being a `GET` | Doesn’t change: with no session there’s no owner |
+| B | Yes: the forum is on the same site | Passes, being a `GET` | Passes, being a `GET` | **It’s cancelled** |
+| C | Yes | Passes: it says `same-site`, which isn’t `cross-site` | 403 | Doesn’t change |
+| D | Yes | Passes, as in C | Passes: that token exists in the table | **It’s extended** |
+| E | Yes | Passes, being a `GET` | Passes, being a `GET` | Doesn’t change. The request arrives, and the browser doesn’t let the script read the response: it doesn’t get the token |
+| F | Yes | Passes: `same-origin` | Passes | It’s extended, as Nora wanted |
 
-**Los cambios.**
+**The changes.**
 
-1. Cancelar pasa a ser un `POST` con su token. Corrige B: un enlace manda un `GET`, y esa ruta ya no lo acepta. Queda cuidado por las otras dos reglas.
-2. `origen_ok` acepta solo `same-origin`. Corrige D, y C pasa a rechazarse antes de llegar al token.
-3. `token_ok` compara con el token de la sesión que hace el pedido, no con cualquiera de la tabla. También corrige D.
+1. Cancelling becomes a `POST` with its token. It corrects B: a link sends a `GET`, and that route no longer accepts it. The other two rules then look after it.
+2. `origen_ok` accepts only `same-origin`. It corrects D, and C is now rejected before reaching the token.
+3. `token_ok` compares with the token of the session making the request, not with any in the table. It also corrects D.
 
-Los cambios 2 y 3 corrigen los dos la fila D, y hacen falta los dos: cada uno sostiene si el otro falla.
+Changes 2 and 3 both correct row D, and both are needed: each one holds if the other fails.
 
-**La falla que no se ve.** `startswith` acepta `https://prestamos.example.org.otra.example.net`, que es de otra persona. Solo importa si falta `Sec-Fetch-Site`, como en un navegador viejo. Se prueba con un `POST` sin esa cabecera, con ese `Origin` y con un token correcto, para que el rechazo no venga del token. También vale señalar que acepta `Sec-Fetch-Site: none`, o un valor que no conoce: se prueba mandándolo.
+**The flaw that doesn’t show.** `startswith` accepts `https://prestamos.example.org.otra.example.net`, which belongs to somebody else. It matters only if `Sec-Fetch-Site` is missing, as in an old browser. It’s tested with a `POST` without that header, with that `Origin` and with a correct token, so that the rejection doesn’t come from the token. It’s also valid to point out that it accepts `Sec-Fetch-Site: none`, or a value it doesn’t know: that’s tested by sending it.
 
-**Dictamen.** Es cierto que sin token dio 403. No se sigue que las dos comprobaciones funcionen: la del origen dejó pasar ese pedido, y contestó el token. Hacía falta mandarlo desde el foro con el token correcto. Tampoco es cierto que `Strict` frene a cualquier otra página: frena a las de otro sitio, y el foro es del mismo.
+**Verdict.** It’s true that with no token it gave 403. It doesn’t follow that both checks work: the origin one let that request through, and the token answered. It should have been sent from the forum with the correct token. Nor is it true that `Strict` stops any other page: it stops those on another site, and the forum is on the same one.
 
-**No podés saber** si hay otras rutas con `GET` que cambien datos, si `prestamos.example.org` tiene una falla de XSS, ni si alguien usa un navegador que no conoce `SameSite` o `Sec-Fetch-Site`.
+**You can’t know** whether there are other routes with `GET` that change data, whether `prestamos.example.org` has an XSS flaw, or whether someone uses a browser that doesn’t know `SameSite` or `Sec-Fetch-Site`.

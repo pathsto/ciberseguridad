@@ -11,7 +11,7 @@ Decidí si cada una es correcta. Para cada una que marques como equivocada, escr
 > 3. El formulario de ingreso no lleva token. Lo cuida la comprobación del origen, y por eso esa comprobación también corre cuando todavía no hay sesión.
 > 4. Para probar la comprobación del origen mandamos el pedido ajeno con el token correcto. Ninguna página ajena lo tendría, y para esta prueba está bien así.
 > 5. Mandamos un formulario desde otra página, sin token, y dio 403. Con eso quedó probado que la comprobación del origen funciona.
-> 6. El botón con `fetch` de la otra página dice «No pude leer la respuesta». Con las defensas vacías decía lo mismo, y el correo cambiaba.
+> 6. El botón con `fetch`, en la página abierta como `127.0.0.1:8019`, dice «No pude leer la respuesta». Con las defensas vacías decía lo mismo, y el correo cambiaba.
 > 7. El token de Bruno es correcto para Bruno. En un pedido con la cookie de Ana se rechaza, aunque figure en la tabla de sesiones.
 > 8. Si alguien logra que un script suyo corra en «Mi cuenta», el token lo frena: el script no lo conoce, porque es distinto en cada sesión.
 > 9. Si una persona sale y vuelve a entrar, una pestaña que había quedado abierta da 403 al mandar su formulario. Se arregla recargando la página.

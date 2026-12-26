@@ -1,5 +1,5 @@
 ---
-original: 000000000000
+original: 22032208c271
 ---
 # Something the other page doesn’t have
 
@@ -10,7 +10,7 @@ The other defence breaks the third condition: that everything the request carrie
 When a session begins, the server makes up a random text, the **token**, and stores it with the session. It writes it in a hidden field of every form it shows:
 
 ```html
-<input type="hidden" name="token" value="<random text>">
+<input type="hidden" name="token" value="...">
 ```
 
 When the request arrives, it compares the form’s token with the one of **that** session. If it’s missing or it’s another one, it rejects the request. OWASP calls this the **synchronizer token pattern**.

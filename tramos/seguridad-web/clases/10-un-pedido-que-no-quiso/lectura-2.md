@@ -31,7 +31,7 @@ MDN dice que `SameSite` suma protección y **no es una defensa completa**. Hay d
 
 ## Preguntarle al navegador
 
-Hay una defensa que mira justo lo que falta. Con cada pedido, los navegadores actuales mandan una cabecera que dice qué relación hay entre la página y el destino:
+Hay una defensa que mira justo lo que falta. Cuando el destino usa HTTPS o está en tu propia máquina, los navegadores actuales mandan con cada pedido una cabecera que dice qué relación hay entre la página y el destino:
 
 | `Sec-Fetch-Site` | Qué quiere decir |
 | --- | --- |
@@ -42,7 +42,7 @@ Hay una defensa que mira justo lo que falta. Con cada pedido, los navegadores ac
 
 Una página no puede escribirla ni cambiarla: la pone el navegador. Un programa que no es un navegador puede mandar lo que quiera, pero no tiene la cookie de Ana. Acá el navegador de Ana no es el problema: es quien dice la verdad.
 
-Un navegador viejo puede no mandarla. Para esos queda `Origin`, otra cabecera que lleva el origen entero y que va en los `POST`. Si falta `Sec-Fetch-Site`, se compara `Origin` con el propio. ¿Y si faltan las dos? Hay que decidir. El taller rechaza.
+Un navegador viejo puede no mandarla, y sin HTTPS no llega. Para esos queda `Origin`, otra cabecera que lleva el origen entero y que va en los `POST`. Si falta `Sec-Fetch-Site`, se compara `Origin` con el propio. ¿Y si faltan las dos? Hay que decidir. El taller rechaza.
 
 Fijate qué valores aceptás. El ejemplo de MDN deja pasar `same-origin` y `same-site`, y sirve donde se confía en todo el sitio.
 

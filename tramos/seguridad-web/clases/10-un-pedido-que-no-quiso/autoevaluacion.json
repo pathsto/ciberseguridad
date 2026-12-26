@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio. Un gimnasio tiene su aplicación en `https://socios.example.org` y le da a cada profesor una página propia en `https://profes.example.org/<nombre>`, con el HTML que quiera. La aplicación acepta un `POST` solo si `Sec-Fetch-Site` es `same-origin` o `same-site`, y no usa token. La cookie lleva `SameSite=Strict`. ¿Puede la página de un profesor anotar a una socia en una clase?",
+      "enunciado": "Caso ficticio. Un gimnasio tiene su aplicación en `https://socios.example.org` y le da a cada profesor una página propia en `https://profes.example.org/<nombre>`, con el HTML que quiera. La aplicación acepta un `POST` solo si `Sec-Fetch-Site` es `same-origin` o `same-site`, y no usa token. La cookie lleva `SameSite=Strict`. Una socia tiene su sesión abierta y visita la página de un profesor. ¿Puede esa página anotarla en una clase?",
       "tipo": "opcion",
       "opciones": [
         "Sí: la cookie viaja y la regla acepta el pedido",
@@ -10,7 +10,7 @@
         "No: la regla solo acepta páginas de la aplicación"
       ],
       "correcta": 0,
-      "explicacion": "Puede. Las dos direcciones son del mismo sitio, así que `Strict` no limita nada entre ellas, y el navegador dice `same-site`, que la regla acepta. Se arregla aceptando solo `same-origin`. Aceptar `same-site` tendría sentido si nadie más escribiera páginas en ese sitio. La pregunta es siempre la misma: quién puede publicar ahí."
+      "explicacion": "Sí, puede. Las dos direcciones son del mismo sitio, así que `Strict` no limita nada entre ellas, y el navegador dice `same-site`, que la regla acepta. Se arregla aceptando solo `same-origin`. Aceptar `same-site` tendría sentido si nadie más escribiera páginas en ese sitio. La pregunta es siempre la misma: quién puede publicar ahí."
     },
     {
       "id": "final-2",

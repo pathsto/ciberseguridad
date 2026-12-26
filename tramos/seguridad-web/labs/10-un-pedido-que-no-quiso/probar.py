@@ -94,7 +94,7 @@ RUTA = bloque('@rutas.post("/avisos")')
 cuenta_post = cambiar(cambiar(CUENTA, '@rutas.get("/avisos")', '@rutas.post("/avisos")'),
                       'request.args.get("recibir")', 'request.form.get("recibir")')
 pedir(RUTA in cuenta_post, "la ruta arreglada es la publicada")
-enlace = next(r for r in PAGINA.splitlines(True) if "cuenta.avisos" in r)
+enlace = next(r for r in PAGINA.splitlines(True) if "url_for('cuenta.avisos'" in r)
 sin_token = cambiar(PAGINA, enlace, bloque("url_for('cuenta.avisos')"))
 CAMPO = "  " + bloque('name="token"', "practica").strip() + "\n"
 

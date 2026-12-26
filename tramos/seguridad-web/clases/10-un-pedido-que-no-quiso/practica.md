@@ -64,7 +64,7 @@ El caso, las cuentas y los correos son ficticios. Los dos programas escuchan sol
    La primera vez, `servir.py` arma la base y muestra una contraseña al azar por cuenta. Copiala: no la vuelve a mostrar. Los programas quedan corriendo hasta que los cortes con Ctrl y C.
 3. Entrá como `ana` en `http://127.0.0.1:8018`. Escribí la dirección así, con números: para el navegador, `localhost` es otro nombre y tiene otras cookies. Dejá abierta «Mi cuenta».
 4. En otra pestaña, abrí `http://localhost:8019`. Tiene tres botones: un formulario, un enlace y un formulario mandado con `fetch`, la función con la que un script hace pedidos. Leé en `otra_pagina.py` qué manda cada uno.
-5. **Predicción.** Completá las tres primeras columnas antes de apretar nada. En «cookie» va si el navegador la manda.
+5. **Predicción.** Completá las dos columnas que dicen «Predigo» antes de apretar nada. En «cookie» va si el navegador la manda.
 
    | Cookie | Página | Botón | Predigo: cookie | Predigo: ¿cambia? | Vi: cookie | Vi: Sec-Fetch-Site | Vi: ¿cambió? |
    | --- | --- | --- | --- | --- | --- | --- | --- |
