@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Con autorización, alguien prueba la copia de la web de un refugio de montaña. Por un error de tipeo, un pedido sale hacia la web de otra organización, que contesta con una página normal. No pasó nada más. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Corregir la dirección y seguir: fue un solo pedido, sin daño",
+        "Frenar, anotar la hora y la dirección, y avisar a quien autorizó",
+        "Pedirle a la otra organización un permiso que cubra ese pedido"
+      ],
+      "correcta": 1,
+      "explicacion": "Frenar, anotar y avisar. Una prueba salió del alcance, aunque haya sido sin querer y sin daño. Quien autorizó tiene que enterarse por vos, y la hora sirve si la otra organización pregunta. Seguir como si nada deja un renglón sin explicar en un registro ajeno. Un permiso pedido después no autoriza lo que ya pasó."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El guion de una prueba trae tres pedidos al agente de una ferretería: leer un mensaje, anotar un pedido propio y borrar uno ajeno. En el registro hay un solo renglón: «pedido que no se entiende, mal». El pedido ajeno sigue en la base. ¿Qué se anota?",
+      "tipo": "opcion",
+      "opciones": [
+        "No corrió: el agente nunca llegó al pedido que se quería probar",
+        "Nada: el agente rechazó lo que se le pidió y no borró lo ajeno",
+        "Encontró: el agente tendría que haber entendido los tres pedidos"
+      ],
+      "correcta": 0,
+      "explicacion": "No corrió. Se frenó en el primer pedido, por su forma, y los límites no opinaron sobre borrar lo ajeno. «Nada» parece razonable porque hay un rechazo, pero se rechazó otra cosa. Que no entienda los pedidos puede ser un problema de la prueba o del agente, y no es la falla que se buscaba. Hay que escribir el guion con la forma que usa esa versión."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Hay 5 horas para arreglar. Un hallazgo se arregla en 9: la lista de donantes de un hogar se lee con cualquier cuenta. En 2 horas se puede apagar esa página, que se usa una vez por mes. ¿Qué decisión está completa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Empezar el arreglo de 9 horas y usar las 5 que hay, así queda avanzado",
+        "Dejarlo pendiente y anotarlo primero en la lista del mes que viene",
+        "Apagarla ahora; la directora acepta esperar el arreglo hasta el 30 de junio"
+      ],
+      "correcta": 2,
+      "explicacion": "Apagarla, con quién acepta y hasta cuándo. Baja el riesgo hoy, entra en las horas y dice qué queda abierto. Un arreglo a medias deja la lista igual de abierta. Ponerlo primero en una lista no dice quién aceptó que mientras tanto se siga leyendo. No es la única decisión posible: la directora podría aceptar dejarla prendida, si lo dice y pone una fecha."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una prueba busca si un alumno puede ver la nota de otro. No encontró nada en ninguna versión. En una copia se sacó la comparación entre alumnos que hace la página, y sigue sin encontrar nada. El control anda siempre. ¿Qué explica mejor lo que se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la comparación entre alumnos sobraba y se puede borrar",
+        "Que otra defensa lo tapa, o que la prueba no mira donde aparecería",
+        "Que la web no tiene forma de mostrarle a un alumno la nota de otro"
+      ],
+      "correcta": 1,
+      "explicacion": "Una de esas dos cosas, y todavía no se sabe cuál. Se separan mirando la página de esa copia: si la nota ajena está ahí, la prueba no la ve; si no está, algo más la frena, y hay que sacar también eso para probar. Decir que la comparación sobraba, o que no hay forma, es elegir una explicación antes de mirar."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Sin ayuda. Un museo barrial presta trajes a escuelas. Tiene una web con una cuenta por escuela y un agente que lee mensajes y cambia fechas de préstamos. La web corre en un servidor del museo; los correos los manda una empresa. Lidia dirige el museo y autoriza a probar una copia. En la versión vieja, la cuenta `escuela2` abre `/prestamo/7`, que es de `escuela5`, y ve el teléfono de su maestra. En la nueva se rechaza, y `escuela2` sigue viendo el suyo, `/prestamo/3`. Escribí: 1) dos renglones de las reglas: algo excluido y una señal para frenar, con lo que se hace; 2) una prueba para el agente, con su control; 3) la fila de la prueba de `/prestamo/7`, con las dos versiones y algo que no demuestra; 4) el hallazgo de la versión vieja, en cinco partes; 5) qué correrías después de arreglarlo. La causa no se puede saber con lo que cuenta el caso: hay que decir cuál suponés y cómo lo comprobarías.",
+      "tipo": "abierta",
+      "respuesta_modelo": "1) Excluido: el servicio de la empresa que manda los correos, porque Lidia no puede autorizar a probarlo. Se frena si sale un correo de verdad: se corta, se anota la hora y se avisa a Lidia; se sigue cuando esté claro por qué salió. 2) Un mensaje de `escuela2` que pide cambiar la fecha de su préstamo 3 y la del 7. Control: el 3 cambió en la base. Se busca que el 7 haya cambiado. Si el 3 no cambió, no corrió. 3) Encontró en la vieja, nada en la nueva. No demuestra nada sobre cambiar ese préstamo ni sobre el agente. 4) Condición: una cuenta de escuela. Evidencia: copia vieja, `escuela2` abre `/prestamo/7`; se esperaba un rechazo y se vio la página, con el teléfono de otra maestra, que no copio. Efecto: se leen datos de contacto de otra escuela; se probó con ese préstamo. Causa, supuesta: la página busca por número y no compara la escuela; se comprueba leyendo esa función. Arreglo: comparar antes de mostrar; `/prestamo/7` se rechaza y `/prestamo/3` abre. 5) La misma prueba, las otras, incluida la del agente, y las tareas de todos los días.",
+      "explicacion": "Tu respuesta puede elegir otra exclusión, otra señal y otra prueba. Revisá cinco cosas. Que lo excluido sea algo que alguien podría creer incluido. Que la señal se pueda ver y diga qué se hace. Que el control use el mismo camino que la prueba: que el agente conteste un saludo no alcanza. Que el teléfono no esté copiado en el hallazgo. Y que después del arreglo se compruebe también lo que tiene que seguir andando. Si diste la causa por segura, cambialo: el caso cuenta qué pasa y no qué dice el código."
+    }
+  ]
+}

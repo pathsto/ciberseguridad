@@ -1,5 +1,5 @@
 ---
-original: 8f4b7e45c157
+original: c94a90796c3d
 ---
 # Watch La Percha Andariega
 
@@ -217,7 +217,7 @@ All three are in English.
 
 5. Complete part 5 of `medicion.md`.
 
-6. **Now, on your copy.** A rule that works on invented logs may see nothing in the real system’s. If you’ve already done phase 6, repeat one of your tests. If not, use these two. Open the website in another terminal, from `percha`, with `python3 web/servir.py`. In the first one, also from `percha`:
+6. **Now, on your copy.** A rule that works on invented logs may see nothing in the real system’s. Use these two tests. If you’ve already done phase 6, you can also repeat one of yours by hand, within your schedule. Don’t use `ronda.py`: it works on a duplicate and leaves nothing in `percha`’s logs. Open the website in another terminal, from `percha`, with `python3 web/servir.py`. In the first one, also from `percha`:
 
    ```sh
    for n in 1 2 3 4 5 6 7 8; do python3 navegar.py hugo /prestamos/$n; done
