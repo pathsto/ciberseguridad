@@ -1,5 +1,5 @@
 {
-  "original": "e6f839c83f88",
+  "original": "9f21313921b7",
   "recursos": {
     "csf-pyme-es": {
       "titulo": "Cybersecurity Framework 2.0: Small Business Quick-Start Guide, NIST SP 1300 (in Spanish)",
@@ -136,6 +136,22 @@
     "nist-80086": {
       "titulo": "Guide to Integrating Forensic Techniques into Incident Response, NIST SP 800-86",
       "por_que": "Class 11. Read: §3.1.2, on acquiring the data, verifying that the copy is the same and recording custody. Forensic technique is left for another stage."
+    },
+    "coreutils-sha2": {
+      "titulo": "GNU Coreutils manual: sha256sum and the other SHA-2 utilities",
+      "por_que": "Class 11. Read: the page, and the one on cksum common options, where -c is. It is the Linux command that computes and compares hashes."
+    },
+    "shasum-perl": {
+      "titulo": "shasum, Perl documentation",
+      "por_que": "Class 11. Read: the options and the description. It is the command that comes with macOS; with -a 256 it computes SHA-256."
+    },
+    "get-filehash-es": {
+      "titulo": "Get-FileHash, PowerShell documentation (in Spanish)",
+      "por_que": "Class 11. Read: the description and the first example. It is the Windows command. It explains that the name can change without changing the hash."
+    },
+    "get-filehash-en": {
+      "titulo": "Get-FileHash, PowerShell documentation",
+      "por_que": "Class 11. It is the original edition of the same page."
     },
     "ncsc-phishing": {
       "titulo": "Phishing attacks: defending your organisation",

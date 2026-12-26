@@ -1,0 +1,56 @@
+{
+  "original": "2c8afc18d22b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A gallery computes the hash of a photo, renames it from `IMG_20.jpg` to `cuadro-roto.jpg` (broken painting) and computes it again. What does it get?",
+      "opciones": [
+        "The same hash: the name is not part of the content",
+        "Another hash: part of the file changed",
+        "A similar hash, with a few different characters"
+      ],
+      "explicacion": "The same one. The hash is computed from the content, and the name is left out. That is why it helps to write down on the sheet the name it arrived with. The third option expects a small change to give a similar hash: when the content changes, that does not happen."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. On 3 March a booking was deleted at a hostel. On the 6th the database was exported and its hash was computed. They want to know whether anyone touched the database between the 3rd and the 6th. What helps?",
+      "opciones": [
+        "Computing the hash of the export again today",
+        "Computing the hash with two other programs",
+        "A copy the hosting company made on the night of the 4th"
+      ],
+      "explicacion": "The copy from the 4th: it existed before the 6th and someone else kept it. Compared with the export, it shows what has changed since the 4th; from the 3rd to the 4th is still unknown. The other two options compute again on the file from the 6th. They will match, and they say nothing about the earlier days."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An estate agency’s agent sent a contract to the wrong person. Whoever is collecting the evidence administers the agent and the shared mailbox. Someone proposes adding the whole contract, with the guarantor’s data. The only question is what address it was sent to and which file it was. What is the right answer?",
+      "opciones": [
+        "Collect it: it is in a system they administer",
+        "Do not collect it: the sending record is enough",
+        "An authorisation is missing: it has the guarantor’s data"
+      ],
+      "explicacion": "Do not collect it. The sending record says what address it went to and which file it was; what the contract says does not answer the question. The first option only looks at whether they can take it, which is the last question. The third asks permission for something that is not needed. To let the guarantor know it may have to be opened, and that is another task."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An agent hands you a report: “I verified the integrity of the eight files. All correct”. It adds nothing else. What do you ask it for, so that you can check it yourself?",
+      "opciones": [
+        "To confirm it, with the date and time it finished",
+        "The eight hashes, and which list it compared them with and from when",
+        "To do it again and tell you whether it gets the same"
+      ],
+      "explicacion": "The hashes and the list it compared them with, with its date and its place. With that you can compute them again yourself. What it handed over is an account, and repeating it or adding a time gives another account. The list matters as much as the hashes: if it was next to the files, a match says little."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An invoice was paid twice at a production company. Leo, who handles payments, exported the record on Tuesday, computed the hash and saved the list on their own computer. On Friday it matches. Someone says: “So Leo didn’t touch anything”. What does the match show and what would you have done differently on Tuesday?",
+      "respuesta_modelo": "It shows that the file is the same as the one on the list Leo has. It does not show what happened before Tuesday. Nor does it work against Leo, because they can change the file and the list. On Tuesday I would have given a printed copy of the list to someone else, with date, time and time zone, or asked someone who does not handle payments to export the record.",
+      "explicacion": "There are two gaps: the time before the hash and where the list is kept. If you saw only one, ask yourself again since when and who can write. Saying this does not accuse Leo. A copy in someone else’s hands would have helped them too."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A theatre sold the same seats twice. The questions are what the ticketing system recorded and whether the box office display showed those seats as free. Whoever is collecting administers the system, and nothing else. Someone proposes: a) the sales record for that performance; b) the security video of the lobby for the whole week; c) the lines in the box office clerk’s personal notebook where, that night, they wrote down what the display showed, which was not kept anywhere else. Decide all three.",
+      "respuesta_modelo": "a) Collect it: it answers the first question and is in the system they administer. b) Do not collect it: a week is far more than that performance, and the notebook already says what the display showed; the video has the whole audience in it. c) An authorisation is missing: it answers the second question and there is nothing else, but the notebook belongs to the clerk. You ask them for it, and only for those lines.",
+      "explicacion": "In b you might think the video also shows the display. The case does not say so, and even then a few minutes would be enough: the whole week is not collected. In c, being personal is not enough to say no. First you look at whether it is needed, and it is. What changes is who decides it."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A vet’s practice closes people’s accounts the day they leave. To show it, they hand over the signed rule, `regla.pdf`, with its hash and a flawless custody sheet. Has it been shown that the accounts were closed? Remember that a control can be written down and not have been followed.",
+      "respuesta_modelo": "No. The hash and the sheet show that the rule is the same file and who had it. The rule shows that the measure is written down. To know whether the accounts were closed, you need the list of people who left and the closing dates, compared case by case.",
+      "explicacion": "Two questions are mixed together. One is whether the file changed, and this class answers it. The other is whether that file shows what we want to know. Perfect custody does not improve evidence that is about something else."
+    }
+  }
+}
