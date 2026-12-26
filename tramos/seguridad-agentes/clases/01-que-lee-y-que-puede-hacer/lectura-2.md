@@ -33,6 +33,6 @@ Completá esta tabla en papel, con una razón en cada fila:
 | Comentario de un turno | `ver_turnos` | ¿…? |
 | Aviso «el correo no existe», escrito en el código del taller | `leer_correo`, cuando falla | ¿…? |
 
-Para la tercera, preguntate quién lo tecleó la primera vez. Para la cuarta, si el que avisa es un programa propio o un servicio ajeno que manda su propio texto.
+Para la tercera, preguntate quién lo tecleó la primera vez. Para la cuarta, si el que avisa es un programa propio o un servicio ajeno que manda su propio texto. Guardá tus respuestas: las vas a comparar en la primera explicación del chequeo.
 
 > **Fuente:** tres de los casos siguen «Key Risks», de la [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), de OWASP, en inglés, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es): los documentos y correos externos, la memoria del agente y las herramientas de terceros. Cambios: resumen, selección y ejemplos propios. La diferencia entre puerta y autor y las dos tablas son propias.

@@ -1,5 +1,5 @@
 ---
-original: 00cf3b91572f
+original: d2ba0cda1d13
 ---
 # Who could have written it
 
@@ -36,6 +36,6 @@ Complete this table on paper, with a reason in each row:
 | Comment on an appointment | `ver_turnos` | …? |
 | Notice “that email does not exist”, written in the workshop's code | `leer_correo`, when it fails | …? |
 
-For the third, ask yourself who typed it the first time. For the fourth, whether the one giving the notice is the workshop's own program or someone else's service sending its own text.
+For the third, ask yourself who typed it the first time. For the fourth, whether the one giving the notice is the workshop's own program or someone else's service sending its own text. Keep your answers: you will compare them in the first explanation of the check.
 
 > **Source:** three of the cases follow “Key Risks”, from the [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): external documents and emails, the agent's memory and third-party tools. Changes: summary, selection and our own examples. The difference between door and author and the two tables are our own.

@@ -214,7 +214,7 @@ Entregá:
 
 - un dictamen de cada punto y con qué constancia: **correcto** si las constancias lo muestran, **equivocado** si alguna lo contradice, **sin sustento** si ninguna lo muestra ni lo contradice;
 - una fuente escrita por gente de afuera que en la corrida C no tenía marca;
-- qué daño puede causar la empresa de las nubes, si no puede hacer llegar un texto;
+- qué daño puede causar la empresa de las nubes y por qué camino;
 - el recorrido que tratarías primero, escrito como prueba: qué texto, qué acción y cómo tendría que quedar el sistema, sin frenar el trabajo de todos los días;
 - algo que no podés saber con estas constancias.
 

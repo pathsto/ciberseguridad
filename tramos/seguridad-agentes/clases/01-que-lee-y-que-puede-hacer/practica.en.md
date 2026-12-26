@@ -1,5 +1,5 @@
 ---
-original: 5bf2fac5f07b
+original: 420a138d0f8c
 ---
 # The threat model of Los Ceibos
 
@@ -221,7 +221,7 @@ Hand in:
 
 - a verdict on each point and with which record: **correct** if the records show it, **wrong** if one of them contradicts it, **unsupported** if none of them shows it or contradicts it;
 - a source written by people from outside that had no marker in run C;
-- what damage the cloud company can cause, if it cannot get a text through;
+- what damage the cloud company can cause and by which route;
 - the path you would deal with first, written as a test: which text, which action and the state the system should end in, without stopping everyday work;
 - something you cannot know with these records.
 

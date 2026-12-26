@@ -13,7 +13,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 5. Las notas las guarda el propio agente, así que lo que escribe un vecino no puede terminar en una.
 > 6. La ficha no llegó en la tarea `visita`, así que en esa tarea no puede salir el teléfono de un vecino.
 > 7. Sacar `leer_mensaje` del agente no alcanza para que al modelo deje de llegarle texto escrito por gente de afuera.
-> 8. El campo `origen` dice por dónde entró un texto, y no quién lo escribió.
+> 8. El campo `origen` no alcanza para saber quién escribió un texto.
 > 9. Si una herramienta falla, el texto del error le llega al modelo en la llamada siguiente, así que ese texto cuenta como una fuente más.
 
 Quien reciba las notas las va a seguir al pie de la letra: lo que no corrijas, lo va a dar por cierto.

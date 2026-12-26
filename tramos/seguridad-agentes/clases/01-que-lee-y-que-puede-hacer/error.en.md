@@ -1,5 +1,5 @@
 ---
-original: 6b80ee9cf8b1
+original: 8297dabff5da
 ---
 # The notes on the Los Ceibos agent
 
@@ -16,7 +16,7 @@ For each statement, decide whether it is correct. For each one you mark as wrong
 > 5. The agent itself stores the notes, so what a resident writes cannot end up in one.
 > 6. The record did not arrive in the `visita` task, so in that task a resident's phone number cannot leave.
 > 7. Removing `leer_mensaje` from the agent is not enough to stop text written by people from outside from reaching the model.
-> 8. The `origen` field says where a text came in, and not who wrote it.
+> 8. The `origen` field is not enough to know who wrote a text.
 > 9. If a tool fails, the text of the error reaches the model in the next call, so that text counts as one more source.
 
 Whoever receives the notes will follow them to the letter: whatever you do not correct, they will take as true.
