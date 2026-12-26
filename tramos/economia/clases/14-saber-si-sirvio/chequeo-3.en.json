@@ -1,0 +1,28 @@
+{
+  "original": "c756b51a1d7e",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A club paid for a course on recognising fake emails. Which of these facts says that something changed for the club, and not only that the course was done or that it works?",
+      "opciones": [
+        "Of 80 people, 76 finished the course and passed",
+        "On the test email, 60 people reported it and before, 22",
+        "In payments made to fake accounts, 700 less was lost"
+      ],
+      "explicacion": "The 700 less: it’s about what the club stopped losing. Finishing the course says that it was done. Reporting more in the test says that it works, and that’s very useful, but not how much it was worth. None of the three is enough to attribute the change to the course: a comparison is missing."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A service costs 540 per quarter and each incident costs 90. On the agreed date, the site that uses it fell by 9 incidents per quarter and the other fell by 4. The changes were measured with enough quarters. There’s no other benefit. How many incidents have to be prevented to cover it? Do you keep paying?",
+      "respuesta_modelo": "6 have to be prevented: 540 divided by 90. 5 can be attributed to it: 9 minus 4. It doesn’t get there, so you stop paying.",
+      "explicacion": "If you answered that you keep paying, you used the 9 it fell by in total. Four of those were going to fall anyway. With 5, 450 is saved and 540 is paid."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A winery is going to try out a tool for a year. When is it best to write down which result would make it stop paying?",
+      "opciones": [
+        "Before starting, with the cost and what each incident is worth",
+        "Halfway through the year, once it’s clear how much the numbers vary",
+        "At the end, once the full result is known"
+      ],
+      "explicacion": "Before starting. With the result in view, any number looks reasonable. Looking halfway through the year at how much the data varies sounds prudent, but you get that from the earlier quarters, without waiting. If a mistake in the plan turns up later, it’s corrected and the reason is written down."
+    }
+  }
+}
