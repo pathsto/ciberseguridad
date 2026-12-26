@@ -1,0 +1,28 @@
+{
+  "original": "05c76c818930",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Someone without permission opened 50 customer records at an optician’s. The log records what is opened and does not record whether it is copied. Which sentence goes in the notice?",
+      "opciones": [
+        "“There are no signs that anyone has copied the customers’ records”",
+        "“50 records were opened. The log does not let us know whether they were copied”",
+        "“50 customer records were stolen”"
+      ],
+      "explicacion": "The second: it says what is known and names what is not. The first is true and misleading, because whoever reads it understands that they were not copied, and nobody can see that in this log. The third states that they were taken, which is not established either."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Someone saw the names, email addresses and phone numbers of a club’s members. No passwords or payment data were seen. Which piece of advice is most useful to them in the notice?",
+      "opciones": [
+        "“Change the password of every account you have today”",
+        "“Open this link and confirm your details”",
+        "“If someone writes to you with this data, call the club on the number you already had”"
+      ],
+      "explicacion": "The third. With that data someone can write posing as the club, and the advice says what to do. Changing every password responds to data that was not seen and is a distraction. Asking people to confirm their details through a link is exactly what a fake message would do."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A consultancy in Spain loses a computer with 2,000 people’s records, with identity documents and bank details. The disk is encrypted. The key was written on a piece of paper, in the same case. Can it use the exception for encrypted data to avoid telling the people?",
+      "respuesta_modelo": "No. The exception holds if whoever has the data cannot understand it. Here the key went with the computer, so anyone who finds it can read the data. It has to be treated as unencrypted data, and a high risk considered.",
+      "explicacion": "The word “encrypted” is not enough: you have to ask where the key is. If you answered yes, you looked at the measure and not at whether it was still working that day."
+    }
+  }
+}

@@ -155,7 +155,7 @@ def practica():
     orden("instalar-3", "python -m pip install --no-index --find-links paquetes-nuevos -r requirements.txt", v3)
     orden("pruebas-3", "python -m unittest", v3, espera=1)
     orden("mirar-3", "python mirar.py", v3)
-    limite = re.search(r"^```python\n(.*)^```", (CLASE / "solucion-practica.md").read_text(encoding="utf-8"), re.S | re.M)[1]
+    limite = re.search(r"^```python\n(.*?)^```", (CLASE / "solucion-practica.md").read_text(encoding="utf-8"), re.S | re.M)[1]
     exigir(limite == LIMITE, "la solución publica el renglón que se prueba acá")
     cambiar(TRABAJO / "app.py", (CONFIG, CONFIG + limite))
     orden("pruebas-3-bien", "python -m unittest", v3)

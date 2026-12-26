@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Alguien sin permiso abrió 50 fichas de clientes de una óptica. El registro anota qué se abre y no anota si se copia. ¿Qué frase va en el aviso?",
+      "opciones": [
+        "«No hay señales de que alguien haya copiado las fichas de los clientes»",
+        "«Se abrieron 50 fichas. El registro no permite saber si se copiaron»",
+        "«Se robaron 50 fichas de clientes»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: dice lo que se sabe y nombra lo que no. La primera es cierta y engaña, porque quien la lee entiende que no se copiaron, y nadie puede verlo en ese registro. La tercera afirma que se las llevaron, que tampoco consta."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. A los socios de un club les vieron el nombre, el correo y el teléfono. No se vieron contraseñas ni datos de pago. ¿Qué consejo les sirve más en el aviso?",
+      "opciones": [
+        "«Cambiá hoy mismo la contraseña de todas las cuentas que tengas»",
+        "«Entrá a este enlace y confirmá tus datos»",
+        "«Si te escriben con estos datos, llamá al número del club que ya tenías»"
+      ],
+      "correcta": 2,
+      "explicacion": "El tercero. Con esos datos alguien puede escribir haciéndose pasar por el club, y el consejo dice qué hacer. Cambiar todas las contraseñas responde a un dato que no se vio y distrae. Pedir que confirmen datos en un enlace es justo lo que haría un mensaje falso."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una consultora en España pierde una computadora con 2.000 fichas de personas, con documento y datos bancarios. El disco está cifrado. La clave estaba anotada en un papel, en la misma funda. ¿Le sirve la excepción de los datos cifrados para no avisar a las personas?",
+      "respuesta_modelo": "No. La excepción vale si quien tiene los datos no puede entenderlos. Acá la clave se fue junto con la computadora, así que cualquiera que la encuentre los puede leer. Hay que tratarlos como datos sin cifrar y pensar en un alto riesgo.",
+      "explicacion": "La palabra «cifrado» no alcanza: hay que preguntar dónde está la clave. Si contestaste que sí, miraste la medida y no si seguía funcionando ese día."
+    }
+  ]
+}

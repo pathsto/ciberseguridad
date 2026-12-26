@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Dos personas eligieron la misma contraseña. En la tabla de cuentas, lo que quedó guardado para cada una es distinto. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque se guardó cifrada, y cada persona tiene su propia clave de cifrado",
+        "Porque el hash se calculó junto con un valor al azar distinto para cada cuenta",
+        "Porque un hash lento da un resultado distinto cada vez que se lo calcula"
+      ],
+      "correcta": 1,
+      "explicacion": "Por el salt: un valor al azar por cuenta que entra en el cálculo junto con la contraseña y se guarda al lado. Una contraseña no se cifra, porque nadie necesita volver a leerla. La tercera opción confunde lentitud con azar: con la misma contraseña y el mismo salt, el resultado es siempre el mismo, y por eso se puede comprobar al entrar. Hoy importa la otra parte, que ese cálculo sea lento a propósito."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un sitio arma el código de cada enlace con el SHA-256 de la hora del pedido, en segundos. Mide 64 caracteres. Alguien sabe que el pedido se hizo entre las 10:00 y las 10:05. ¿Cuántos códigos tiene que probar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Unos 300: uno por cada segundo posible",
+        "Una cantidad imposible: cada uno de los 64 caracteres tiene 16 valores",
+        "Ninguno: del SHA-256 no se puede volver a la hora"
+      ],
+      "correcta": 0,
+      "explicacion": "Unos 300. Cada hora da un solo código, y en cinco minutos hay 300 segundos. El largo no agrega nada, porque los 64 caracteres salen de ese único dato. Es cierto que del SHA-256 no se vuelve atrás, y no hace falta: se calcula hacia adelante, hora por hora. Un token vale por la cantidad de valores que tendría que probar quien sabe cómo se fabrica."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa se conecta a un servidor y le manda `GET / HTTP/1.1` con la cabecera `Host: panaderia.example`. ¿Quién eligió ese nombre?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servidor, que se lo informó al programa cuando se abrió la conexión",
+        "El sistema de nombres, DNS, al buscar la dirección",
+        "El programa que armó el pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "El programa. Las cabeceras de un pedido las escribe quien lo manda, y `Host` es una más. Sirve para que un servidor que atiende varios sitios sepa por cuál le preguntan. DNS traduce un nombre a una dirección, y no escribe el pedido. Un navegador pone el nombre que está en la barra; otro programa puede poner cualquiera. Hoy vas a ver qué pasa cuando el servidor le cree."
+    }
+  ]
+}
