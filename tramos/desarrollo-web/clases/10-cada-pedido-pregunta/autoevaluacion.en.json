@@ -1,0 +1,55 @@
+{
+  "original": "dc836ee1bb14",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A gym’s app, made with Flask, checks permissions at sign-in: it builds the list of what that account can do and stores it in the session, which lasts 30 days. Pía loses the instructor role on a Monday. On Tuesday, with the same session, Pía cancels a class and the server cancels it. What explains it best?",
+      "opciones": [
+        "The cancel button was still on their page",
+        "It was decided once, at sign-in, and not on every request",
+        "The server didn’t recognise that it was Pía and took them for another account"
+      ],
+      "explicacion": "It was decided at sign-in. The stored list said Pía could, and nobody asked again with today’s role. The button may or may not have been there: the server accepted anyway, and that’s what has to be explained. And it recognised Pía perfectly well; knowing who they are doesn’t say what they can do now. What fixes it is looking at the role in the database on every request, or ending the session when it changes."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a library network, a reader sees only their own fines and can’t waive any. Whoever works at the desk sees all of them and can waive them. It was decided not to reveal which fines exist and, as long as that holds, for the answer to say what happened. Lena, a reader, sends two requests to waive: one for their own fine, 12, and one for 90, which is another person’s. What does the server have to answer?",
+      "opciones": [
+        "403 to 12 and 404 to 90",
+        "404 to both, so as not to reveal anything",
+        "403 to both, because Lena can’t waive"
+      ],
+      "explicacion": "403 to 12 and 404 to 90. Lena sees 12, so saying that it exists reveals nothing, and the 403 explains what happened. Lena can’t view 90: the answer has to be the same as if it didn’t exist. Answering 404 to both leaks nothing, but it says that a fine Lena has on screen isn’t there. With 403 to both, 90 is confirmed."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A team has a permissions table with 30 rows: 11 say yes and 19 say no. The tests make the 11 allowed requests and they all go well. Someone changes the function’s last line from `return False` to `return True`. What do the tests say?",
+      "opciones": [
+        "The 19 rows that say no fail",
+        "At least one fails, because the function changed",
+        "They all pass"
+      ],
+      "explicacion": "They all pass. The 11 allowed ones are still allowed, and nobody asked for anything forbidden. The 19 rows exist in the table, but not in the tests: that’s the mistake in the first option. A change in the code doesn’t make a test fail; what makes it fail is a change in something it looks at. With the 19 added, they would warn."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A recipe site uses Flask with a list-based check. Since yesterday, the pages come out with the right text and without colours or margins. In the log, `GET /static/recetas.css` gives 403. Yesterday the check was switched on. What’s the best thing to do?",
+      "opciones": [
+        "Make the check let through what isn’t listed",
+        "Add `static` to the list, marked as public",
+        "Remove the check until the list is finished"
+      ],
+      "explicacion": "Add `static`. It’s the route Flask adds on its own for that folder, and it holds styles that the sign-in page needs too. The check did what it had to do: it closed something nobody had declared. Letting through what isn’t listed turns it upside down and reopens every forgotten route. Removing it solves the colours and leaves everything as before. Before marking it as public, one look: that the folder has no files that aren’t meant for everyone."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A Flask application has a route for receipts, `/recibos/<int:numero>`, for `GET` only. The function looks up the receipt and, if it isn’t there or the account can’t view it, answers the same 404. In the log there’s a `\"GET /recibos/88 HTTP/1.1\" 404`. What can be stated?",
+      "opciones": [
+        "That receipt 88 wasn’t in the database when the request arrived",
+        "That this account couldn’t view receipt 88, or that it wasn’t there",
+        "That the address doesn’t match any of the application’s routes"
+      ],
+      "explicacion": "That the account couldn’t view it or that it wasn’t there: the log doesn’t tell them apart. The address has the form of the route and the method is `GET`, so the function decided the 404, as in class 5 of this stage. Now that function has two reasons for saying the same thing, and it’s on purpose. The first option picks one of the two with nothing to go on. To know which it was, you have to look at the database or at a log of your own that states the reason without showing it to whoever asked."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A reading club keeps notes (`notas`). The rules: each person sees and deletes (`borrar`) their own; whoever coordinates sees all of them and deletes none; nobody else can do anything, or even find out which notes exist. There are three roles: `lee` (reads), `coordina` (coordinates) and `visita` (visitor). The check is the one from the class: it denies the routes that aren’t listed and sends anyone who hasn’t signed in to the sign-in page. `buscar` stops with 404 if the note isn’t there; `autor_id` is the author’s number.\n\n```python\nRUTAS = {\"entrar\": PUBLICA, \"ver_notas\": \"ver\", \"borrar_nota\": \"borrar\"}\n\ndef puede(persona, accion, nota):\n    if persona[\"rol\"] == \"coordina\":\n        return True\n    return nota[\"autor_id\"] == persona[\"id\"]\n\n@app.post(\"/notas/<int:numero>/borrar\")\ndef borrar_nota(numero):\n    nota = buscar(numero)\n    borrar(nota)\n    if not puede(persona_actual(), \"borrar\", nota):\n        abort(403)\n    return redirect(\"/notas\", 303)\n```\n\nSay which code it gives and what ends up stored when these people ask to delete note 5, which is Abril’s: Abril, who reads; Bruno, who reads too, and Inés, who coordinates. Name what doesn’t follow the rules, write the changes and say which tests would have shown it, and which evidence would change your mind.",
+      "explicacion": "What gets missed most is Bruno: the code says no and the note was deleted all the same. A test that looks only at the 403 passes. That’s why it’s worth looking at what’s stored too. With Inés it’s the opposite: everything seems to work, because the 303 is the usual answer. If you missed the `visita` role, look for the line that answers for what nobody named: here it isn’t a `return True`, but it doesn’t look at the role either. And if you added the route to the list, look again: it was already there, and the check couldn’t see any of this.",
+      "respuesta_modelo": "Today the note is deleted in all three cases, because `borrar` comes before the question. Abril gets 303, and that’s right. Bruno gets 403 and the note is already gone. Inés gets 303, and shouldn’t be able to either. What doesn’t follow the rules: the order of the lines; that whoever coordinates can do everything, with `return True`; that Bruno gets 403 and not 404, because that reveals that the note exists; and that `puede` accepts any role listed as the author, `visita` included. Changes: in `puede`, for `coordina`, `return accion == \"ver\"`; for `lee`, `return accion in (\"ver\", \"borrar\") and nota[\"autor_id\"] == persona[\"id\"]`; and at the end, `return False`. In the route: look it up; if they can’t `ver`, 404; if they can’t `borrar`, 403; only then, delete. That leaves Abril 303 and deleted; Bruno 404 and still there; Inés 403 and still there. The tests: one row for each case, looking at the code and at whether the note is still in the database, plus one for `visita` with a note under their name. I’d change my mind if `borrar` only marked it and the change were undone when `abort` stops the request: in that case, Bruno wouldn’t delete it."
+    }
+  }
+}

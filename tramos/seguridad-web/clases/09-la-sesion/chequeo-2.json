@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una farmacia da a cada visita una fila en su tabla de sesiones, aun sin cuenta, para recordar el carrito, que tiene que seguir después del ingreso. Al ingresar, completa `cuenta_id` en esa misma fila. ¿Qué conviene cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejar de abrir sesiones para quien todavía no ingresó",
+        "Al ingresar, dar un identificador nuevo y pasar el carrito a esa sesión",
+        "Al ingresar, pedirle al navegador que borre la cookie y la guarde otra vez"
+      ],
+      "correcta": 1,
+      "explicacion": "Dar un identificador nuevo y conservar el carrito. El problema es que quien conocía el identificador de antes pasa a tener la sesión de esa persona. No abrir sesiones antes también lo evitaría, y perdería el carrito. Alcanza con que el identificador viejo deje de existir. Guardar otra vez la misma cookie deja el mismo valor, y quien lo tenía lo sigue teniendo."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una sesión vence a los 20 minutos sin uso y a las 6 horas en total. Una prueba entra, adelanta el reloj 7 horas de golpe y ve que la sesión no entra. Después alguien borra, sin querer, la regla de las 6 horas. ¿Qué hace la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falla, porque pasaron más de 6 horas y esa regla ya no está",
+        "Falla, porque la sesión nunca llegó a usarse en ese tiempo",
+        "Sigue pasando, porque la otra regla también la cierra"
+      ],
+      "correcta": 2,
+      "explicacion": "Sigue pasando. En 7 horas sin un pedido, los 20 minutos se cumplieron de sobra, y con eso alcanza para cerrarla. La prueba no distingue cuál de las dos reglas actuó. Para cuidar el total hay que mandar pedidos cada menos de 20 minutos hasta pasar las 6 horas: ahí queda una sola regla que la pueda cerrar."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Alguien tiene una copia de la cookie de una sesión abierta y hace un pedido cada 5 minutos. La sesión vence a los 15 minutos sin uso; no hay otro plazo. ¿Qué pasa con la copia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entra mientras siga mandando pedidos y nadie termine la sesión",
+        "Entra durante 15 minutos, que es lo que dura cada sesión",
+        "Deja de entrar cuando la persona cierra el navegador"
+      ],
+      "correcta": 0,
+      "explicacion": "Entra mientras siga. Cada pedido vuelve a empezar la cuenta de los 15 minutos, así que ese plazo no se cumple nunca. Mide el tiempo desde el último pedido, no desde el comienzo. Cerrar el navegador no le avisa nada al servidor. Lo que falta es un tiempo total, que no se mueve con el uso."
+    }
+  ]
+}

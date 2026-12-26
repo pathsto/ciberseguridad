@@ -1,0 +1,143 @@
+{
+  "id": "economia/13",
+  "titulo": "Un presupuesto que cierra todos los meses",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Sumar, restar y multiplicar en una hoja de cálculo o en papel, y llevar un saldo que sube y baja.",
+    "Ayuda, pero no hace falta: comparar combinaciones de trabajos enteros, como en la clase 2, y dejar afuera lo ya gastado, como en la clase 3. La lectura recuerda las dos ideas."
+  ],
+  "entender": [
+    "Por qué un presupuesto puede sobrar en el año y dejar un mes sin plata.",
+    "Por qué un gasto chico de este año puede ocupar buena parte del que viene.",
+    "Por qué, cuando el tope baja, sacar lo más caro que ya se pagó no libera nada."
+  ],
+  "construir": {
+    "que": "Dos presupuestos mes por mes para los mismos ocho pedidos, uno para el año y otro después de un recorte en junio, con lo que queda comprometido y cinco líneas sobre qué se dejó de hacer y qué riesgo queda.",
+    "comprobar": "Mirá el saldo de los doce meses: ninguno puede ser negativo. El pedido obligatorio tiene que estar en los dos presupuestos, y el que depende de otro, solo si está ese otro. Después recorré las 256 combinaciones con el programa o la hoja: si aparece una mejor con el mismo criterio, buscá qué mes o qué condición no miraste. Como prueba, sumá los pedidos A, C, D, E, F, G y H: cuestan menos que el tope del año y septiembre tiene que dar −1050."
+  },
+  "objetivos": [
+    "Separar lo que se paga una vez de lo que vuelve cada mes, y calcular cuánto queda comprometido para el año siguiente.",
+    "Comprobar mes por mes que un presupuesto no termina en negativo.",
+    "Elegir una combinación de gastos con un tope, condiciones y un criterio escrito antes de comparar.",
+    "Volver a decidir cuando el tope baja, solo con lo que falta pagar.",
+    "Escribir qué se dejó de hacer y qué riesgo queda después de un recorte."
+  ],
+  "minutos": 266,
+  "bibliografia": [
+    {
+      "ref": "green-book-2026",
+      "grupo": "base",
+      "para_que": "En inglés. «Critical success factors», que se lee en la parte 1 de la práctica, y «Sunk costs», un párrafo sobre por qué lo ya gastado no decide."
+    },
+    {
+      "ref": "flujo-es",
+      "grupo": "base",
+      "para_que": "En español. La introducción, que se lee en la parte 1 de la práctica: qué es un flujo de caja y por qué ser rentable no es tener efectivo."
+    },
+    {
+      "ref": "flujo-en",
+      "grupo": "base",
+      "para_que": "En inglés, sobre el mismo tema. La introducción: pagos que entran y salen, y por qué hay que preverlos."
+    },
+    {
+      "ref": "mochila-es",
+      "grupo": "profundizar",
+      "para_que": "En español. Elegir cosas enteras con un tope es un problema conocido: el comienzo y «Definición»."
+    },
+    {
+      "ref": "mochila-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés, sobre el mismo tema: el comienzo y por qué ordenar por rendimiento puede quedar lejos de lo mejor."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Tres cosas y dos entradas (8 min)",
+      "texto": "Caso ficticio. Una tienda de sellos postales tiene 6000 para sistemas este año: 3000 llegan en enero y 3000 en julio. No tiene ahorros ni crédito. Quiere tres cosas: un servicio de 200 por mes desde enero, un programa de 1800 que se paga una vez en marzo y equipos por 1500 que se pagan una vez en mayo. ¿Puede con las tres? ¿Qué miraste para contestar? Ahora suponé que hizo lo que propusiste, y en julio le avisan que la segunda parte va a ser de 1500. ¿Qué cortarías primero, y por qué? Respondé sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (7 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "El año cierra y mayo no",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "En qué mes está la plata (7 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Primero cumplir, después comparar",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "La lista del planetario (7 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cuando el tope baja",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "El recorte del faro (8 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Ocho pedidos y un tope",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El presupuesto de la fábrica de sombreros (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Hacé la planilla de los cuatro pedidos, mes por mes. Para lo que se corta en julio, anotá solo lo que falta pagar."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Un presupuesto que se puede discutir (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

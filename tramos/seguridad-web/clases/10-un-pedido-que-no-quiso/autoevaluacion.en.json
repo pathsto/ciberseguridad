@@ -1,0 +1,55 @@
+{
+  "original": "b289ca5ed391",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A gym has its application at `https://socios.example.org` and gives each teacher a page of their own at `https://profes.example.org/<name>`, with whatever HTML they like. The application accepts a `POST` only if `Sec-Fetch-Site` is `same-origin` or `same-site`, and uses no token. The cookie carries `SameSite=Strict`. A member has their session open and visits a teacher’s page. Can that page sign them up for a class?",
+      "opciones": [
+        "Yes: the cookie travels and the rule accepts the request",
+        "No: `Strict` keeps the cookie out",
+        "No: the rule only accepts pages of the application"
+      ],
+      "explicacion": "Yes, it can. Both addresses are on the same site, so `Strict` limits nothing between them, and the browser says `same-site`, which the rule accepts. It’s fixed by accepting only `same-origin`. Accepting `same-site` would make sense if nobody else wrote pages on that site. The question is always the same: who can publish there."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a library, each form carries a token, and the server compares it with the session’s. Loans are renewed with a link to `/renovar?libro=9`, which is a `GET` and carries no token. The cookie is `Lax`. Someone says: “it’s covered, because `Lax` stops what comes from another site”. What do you answer?",
+      "opciones": [
+        "That they’re right: that’s what `Lax` does",
+        "That `Lax` lets exactly that case through: following a link",
+        "That `Strict` is needed, and with that the link is fine"
+      ],
+      "explicacion": "That `Lax` lets that case through. It limits forms with `POST` from another site, and allows the cookie when following a link. `Strict` would stop the link from another site, but not one on a page of the same site, and the route would still change data with a `GET`. The fix is for renewing to be a `POST` with its token, like the other forms."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A school canteen compares the token like this: it looks in the session table for **any** row of that account that has it. It doesn’t look at the origin. Hugo signed out yesterday of a shared computer, and signing out deletes the row. Today they have one session on their phone and another on their laptop. Which token would it accept in a request from the laptop, besides the laptop’s?",
+      "opciones": [
+        "The shared computer’s",
+        "Any other account’s",
+        "The phone’s"
+      ],
+      "explicacion": "The phone’s: it’s from the same account and its row exists. The shared computer’s is no longer there, because signing out deleted the row. Another account’s doesn’t get through, because the search looks at the account. It’s better than checking only whether the token exists, and it’s still more than is needed: the rule asks for that session’s."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A test sends `POST /domicilio` from the application’s own page, with another person’s token, and gets 403. The test’s table says: “origin: tested; token: tested”. Which part holds up?",
+      "opciones": [
+        "Only the token one",
+        "Only the origin one",
+        "Both, because the request went through both"
+      ],
+      "explicacion": "Only the token one. The request came from the application’s own page, so the origin check had to let it through, and the other one rejected it. Going through a check isn’t testing it: for that you have to give it something it has to reject. A request from another page with the correct token is missing. And for the token, also one without the field and an old one."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A community radio has its application at `https://aire.example.org`. Whoever hosts a programme can publish a note, with a form, and take it down, with a link that does `GET /notas/<n>/bajar`. The cookie is `Lax`. There’s no token and nobody looks at the origin. The notes show listeners’ comments, which come out escaped. At `https://archivo.example.org`, a contracted company publishes its own pages. Say which requests from other pages change something today, and from where. Propose the changes in order, and for each one a test that fails before. Which two tests are needed so that neither defence covers up the other? What would be left uncovered?",
+      "respuesta_modelo": "Today, a link from any site takes down a note, because `Lax` sends the cookie when following a link. The publishing form, from another site, arrives without the cookie in a browser that respects the attribute; from `archivo.example.org`, which is on the same site, it arrives with it and publishes. First change: taking down becomes a `POST`; the test sends the `GET` and checks in the database that the note is still published. Second: requests that change data accept only `same-origin`, and if that header is missing, your own `Origin`; the test sends them from the same site and from another. Third: a per-session token in both forms; the test sends a missing one, an old one and another person’s. So that they don’t cover each other up: the request from another page carries the correct token, and the token ones come from the application’s own page. In all of them you look at the database and check that normal use still works. An XSS flaw is left uncovered: today the comments come out escaped, and if someone removes that, a script in the page gets past both defences.",
+      "explicacion": "What gets forgotten most is telling the two outside origins apart. From another site, today’s problem is the link; from `archivo.example.org`, the form as well. If you proposed only the token, the forms are looked after, and the `GET` stays open until it changes method. If you proposed `Strict`, it stops the link from another site and does nothing about the one on the same site. The order can be different: what can’t be missing is that each test leaves a single reason for the rejection."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A route shows an appointment if you ask for it by its number: `GET /turnos/31`. It checks that there’s an open session, and nothing else. The forms have a token and the origin is checked. Marta signs in with their account, types that address and sees another person’s appointment. Which flaw is it?",
+      "opciones": [
+        "CSRF: the request carried no token and didn’t come from one of its own pages",
+        "The check on whose appointment it is is missing",
+        "`SameSite` is missing from the session cookie"
+      ],
+      "explicacion": "The check on whose it is is missing. Marta meant to make that request, from their browser and with their session: there’s no other page. What’s missing is permission over that item. CSRF is the other way round: the permission is right, and the person didn’t mean it. No token fixes this, because Marta has their own. When something shouldn’t have happened, it’s worth asking first who made the request and whether they meant to."
+    }
+  }
+}

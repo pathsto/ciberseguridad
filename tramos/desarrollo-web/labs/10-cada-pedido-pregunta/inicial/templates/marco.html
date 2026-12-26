@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>{% block titulo %}{% endblock %} · Arreglos de la cooperativa</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+  </head>
+  <body>
+    {% if persona %}
+    <header>
+      <form method="post" action="/salir">{{ persona.nombre }} <button>Salir</button></form>
+    </header>
+    {% endif %}
+    <main>
+{% block principal %}{% endblock %}
+    </main>
+  </body>
+</html>

@@ -1,0 +1,155 @@
+{
+  "id": "economia/11",
+  "titulo": "Depender de un proveedor y poder irse",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Multiplicar, dividir y escribir una fórmula simple en una hoja de cálculo, o hacer la misma cuenta en papel. No hace falta haber hecho otra clase de este tramo.",
+    "Abrir una terminal y correr un programa de Python que ya está escrito, como en Programación. Si no podés, la clase trae las salidas para seguir igual."
+  ],
+  "entender": [
+    "Por qué un proveedor al que no le pagás puede cortar varios de tus servicios.",
+    "Por qué un contrato que te deja ir cuando quieras no alcanza para poder irte.",
+    "Por qué una exportación puede pasar todos los controles y no traer un dato importante."
+  ],
+  "construir": {
+    "que": "El mapa de ocho servicios con lo que se corta si falla cada proveedor, la decisión ante un aumento con el mes desde el que conviene irse, y una salida ensayada: 200 registros inventados que pasan de JSON a CSV, con la lista de lo que no vino.",
+    "comprobar": "Poné en la cuenta el mes del empate: las dos opciones tienen que sumar lo mismo, y un mes después tiene que convenir irse. En el ensayo, la cantidad de registros y la suma de las cuotas tienen que coincidir con la pantalla del proveedor. Para saber qué no ven esos controles, cambiá entre sí dos cuotas distintas en una copia: la cantidad y la suma siguen bien, y la comparación registro por registro tiene que marcar las dos."
+  },
+  "objetivos": [
+    "Dibujar en qué se apoya cada servicio y contar qué se corta si falla un proveedor, siguiendo la cadena hasta el final.",
+    "Calcular desde qué mes conviene cambiar de proveedor, y comprobarlo con el mes del empate.",
+    "Distinguir lo que ata un contrato de lo que ata la parte técnica.",
+    "Decidir qué dependencias se aceptan y escribir qué haría revisar cada una.",
+    "Ensayar una salida y separar lo que no vino en lo que se puede calcular y lo que se pierde."
+  ],
+  "minutos": 275,
+  "bibliografia": [
+    {
+      "ref": "govuk-dependencia",
+      "grupo": "base",
+      "para_que": "Solo en inglés. Es la lectura de la parte 1 de la práctica: los dos tipos de dependencia, y cuánto valor justifica que algo sea difícil de mover."
+    },
+    {
+      "ref": "dependencia-es",
+      "grupo": "base",
+      "para_que": "En español, la introducción: la definición de dependencia del proveedor que resume la lectura 2."
+    },
+    {
+      "ref": "dependencia-en",
+      "grupo": "base",
+      "para_que": "La introducción del artículo en inglés, con la misma definición."
+    },
+    {
+      "ref": "punto-unico-es",
+      "grupo": "base",
+      "para_que": "En español. Qué es un punto único de fallo, el nombre que usa la lectura 1."
+    },
+    {
+      "ref": "punto-unico-en",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo y el ejemplo de una empresa con una sola máquina."
+    },
+    {
+      "ref": "excel-ceros-es",
+      "grupo": "base",
+      "para_que": "En español. Por qué un número como 0001 puede cambiar al abrir un CSV con una hoja de cálculo, y cómo evitarlo."
+    },
+    {
+      "ref": "excel-ceros-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Un aumento en la pileta (8 min)",
+      "texto": "Caso ficticio. Una pileta de barrio usa hace cuatro años un programa para los turnos y las cuotas. El proveedor avisa que el mes que viene cobra un 40 % más. Alguien dice: «El contrato es mes a mes, así que nos vamos y listo». ¿Qué podría atar a la pileta aunque el contrato no la ate? ¿Qué averiguarías para saber cuánto cuesta irse? ¿Cómo comprobarías que de verdad puede irse, antes de avisar que se va? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que se apoya en otro",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué se corta (7 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Cuánto cuesta irse",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Quedarse o irse (7 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cuáles se aceptan, y cómo se ensaya una salida",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué mostró el ensayo (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Ocho servicios y una salida",
+      "archivo": "practica.md",
+      "lab": "labs/11-ensayar-una-salida",
+      "verifica": "labs/11-ensayar-una-salida/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del refugio (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación, fijate quién necesita a quién, qué monto cambia según lo que se elija y qué dos cosas se compararon."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "El mapa, la decisión y la salida (17 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
