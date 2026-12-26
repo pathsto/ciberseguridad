@@ -1,0 +1,32 @@
+{
+  "original": "b7074440f3b6",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "A fictional case. In a library, the printer has the address `192.168.0.40`. Someone, at home, types that address in their browser. Where does that request go?",
+      "opciones": [
+        "To the library’s printer, if it is switched on and the address is written correctly",
+        "To their home network, where that address may belong to another device or to none",
+        "To a server on the internet, which forwards it to the library that has that address"
+      ],
+      "explicacion": "To their home network. `192.168.0.0/16` is a private block: thousands of networks use the same addresses, and they cannot be reached over the internet. What a private address means depends on **where** the request leaves from. That is what changes everything today: if the request leaves from a server that is in the library, the same address is the printer."
+    },
+    "rep-2": {
+      "enunciado": "A fictional case. A program asks the DNS for `radio.example` and gets `192.0.2.8`. A while later it asks again and gets `192.0.2.77`. Nobody touched the program. What can be stated?",
+      "opciones": [
+        "That the second answer is false, because a name has a single address",
+        "That the program asked wrongly one of the two times",
+        "That a name’s answers can change; this does not tell you why it changed"
+      ],
+      "explicacion": "That they can change. A name can have several addresses, and whoever manages it can change them at any time. How long a stored answer lasts is given by its TTL. To know why it changed you would need more information. It matters today because of this: if a program asks twice, it cannot take for granted that it got the same answer."
+    },
+    "rep-3": {
+      "enunciado": "A fictional case. A plant nursery’s form only offers three cities in a drop-down list. The server stores what arrives. Can a fourth city be stored?",
+      "opciones": [
+        "Yes: whoever builds the request can send another value, and the server does not check it",
+        "No: the browser can only send one of the options the list offers",
+        "Only if someone changes the form’s file on the server"
+      ],
+      "explicacion": "Yes. The drop-down list tidies the screen for whoever uses it properly. A request can be built without that screen, with any value. What decides is the check on the server. Today the value that arrives is an address, and checking it takes more steps than looking at whether it is on a list of cities."
+    }
+  }
+}

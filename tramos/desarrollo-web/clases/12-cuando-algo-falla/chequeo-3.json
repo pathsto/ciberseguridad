@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El programa de un salón de fiestas le manda a una panadería, por Internet, un pedido de veinte tortas. La conexión se abre, el programa espera cinco segundos, no recibe respuesta y corta. ¿Qué se sabe de las tortas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no se encargaron: habría llegado un aviso",
+        "Que se encargaron: la conexión se abrió",
+        "Ni una cosa ni la otra"
+      ],
+      "correcta": 2,
+      "explicacion": "Ninguna de las dos. El programa sabe que no recibió la respuesta, y nada más. El pedido pudo perderse, frenarse antes de guardarse o guardarse, y perderse el aviso. Las otras dos opciones completan la historia con lo que uno espera que pase. De eso depende lo que sigue: quien cree que no se encargaron pide veinte más."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un programa carga donaciones por una API que respeta `Idempotency-Key`. Al arrancar inventa una clave y la deja en una variable. Manda la donación, el servidor la guarda, y la respuesta no llega. En ese momento se corta la luz. El programa arranca de nuevo, inventa su clave y manda la misma donación. ¿Cuántas quedan?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una: el contenido es el mismo",
+        "Una, y la segunda recibe un 422",
+        "Dos"
+      ],
+      "correcta": 2,
+      "explicacion": "Dos. La clave vivía en la memoria y se fue con el programa. La segunda es otra, y para el servidor es otra operación. Que el contenido sea igual no la frena: dos personas pueden donar lo mismo. El 422 es para la misma clave con otro contenido, justo al revés. Hacía falta anotar la clave en un archivo antes de mandar."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Un servidor busca la clave con un `SELECT` y, si no está, hace el `INSERT` y confirma. La tabla no tiene ninguna restricción sobre la clave. Llegan a la vez dos pedidos con la misma: los dos hacen el `SELECT` antes de que cualquiera haga su `INSERT`. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dos filas",
+        "Una fila: la base rechaza la repetida",
+        "Una fila: el programa ya había buscado"
+      ],
+      "correcta": 0,
+      "explicacion": "Dos filas. Ninguno de los dos `SELECT` encontró nada, porque todavía no había nada, y los dos programas siguieron. La base no rechaza lo que nadie le prohibió. Buscar antes responde cómo estaba la tabla en ese instante, no cómo va a estar al guardar. Con UNIQUE, el segundo `INSERT` falla y el programa se entera."
+    }
+  ]
+}

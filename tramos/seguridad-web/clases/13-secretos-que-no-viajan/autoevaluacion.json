@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una aplicación para el teléfono trae adentro la clave de un servicio de traducción. Para esconderla, el equipo la guardó al revés y el programa la da vuelta antes de usarla. ¿Qué logra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la clave no se pueda leer desde afuera, porque lo guardado no es la clave",
+        "Que un detector no la reconozca, aunque en el teléfono se pueda leer igual",
+        "Que haga falta revocarla solo si se publica el código"
+      ],
+      "correcta": 1,
+      "explicacion": "La esconde de un detector, que es lo contrario de lo que conviene. La aplicación está instalada en teléfonos ajenos y tiene todo lo necesario para dar vuelta el texto: quien la abre puede hacer lo mismo, o mirar el pedido que sale. Es el mismo caso que el JavaScript de una página. El arreglo es que la aplicación le pida la traducción a un servidor propio."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una clave se vio en una transmisión en vivo, durante unos segundos. El registro del servicio muestra solo pedidos del propio programa. Alguien propone no cambiarla. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien: el registro demuestra que nadie la copió",
+        "Que alcanza con borrar la grabación: fueron pocos segundos y nadie anota tan rápido un texto así",
+        "Que se cambia igual: el registro muestra que no se usó hasta ahora, no que nadie la tenga"
+      ],
+      "correcta": 2,
+      "explicacion": "Se cambia igual. Copiar una clave no deja rastro en el servicio; usarla, sí. Sin uso raro hasta hoy, lo que se sabe es que hoy no se nota. Quien la tenga puede usarla mañana. Borrar la grabación evita que la vean más personas, y no hace nada con quienes ya la vieron. El registro sirve para otra cosa: saber si además hay un daño que atender."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un equipo encontró dos cosas en commits viejos de su repositorio: una clave que ya está revocada, y una planilla con las direcciones de 300 socios. Rehacer la historia les complica el trabajo a doce personas. ¿Para cuál se justifica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Para la clave, porque es lo único que da acceso a un sistema",
+        "Para la planilla, porque esas direcciones no se pueden revocar",
+        "Para las dos, porque un commit viejo pesa igual guarde lo que guarde"
+      ],
+      "correcta": 1,
+      "explicacion": "Para la planilla. La clave ya no abre nada, esté donde esté. Las direcciones siguen siendo verdaderas en cada copia: lo único que se puede hacer es que haya menos copias. Por eso GitHub recomienda reescribir solo para datos que no se pueden revocar. Hay que coordinar con las doce personas, porque sus copias también las tienen."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un comercio sacó su clave del JavaScript. Ahora la página llama a `/mensaje?para=NÚMERO&texto=…`, en su propio servidor, que manda el mensaje con la clave. La ruta contesta sin pedir que nadie entre. ¿Cómo quedó?",
+      "tipo": "opcion",
+      "opciones": [
+        "La clave ya no se ve, y cualquiera puede mandar mensajes a nombre del comercio",
+        "Resuelto: la clave está en el servidor, que es su lugar, y ya no viaja al navegador",
+        "Igual que antes, porque la clave sigue saliendo en cada respuesta"
+      ],
+      "correcta": 0,
+      "explicacion": "Se escondió la clave y se dejó abierto lo que hacía. El servidor pide con ella para quien sea, así que nadie necesita robarla. Mover la clave arregla la fuga. Quién puede mandar, a qué número y qué texto son preguntas de permiso, y las decide el servidor en esa ruta. Son dos arreglos y dos pruebas distintas."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club de ajedrez publica sus torneos. En su repositorio hay una clave del servicio de correo en `config.py`, desde hace dos años, y seis personas tienen copia. El programa además escribe en `errores.log` la dirección completa de cada pedido que falla, que termina en `?clave=…`. Ese archivo se copia todas las noches a un disco compartido. `config.py` trae un comentario: «cambiar antes de usar». Escribí un plan en orden, con la evidencia que esperás en cada paso. Después decí quién pudo ver la clave, qué pruebas agregarías y qué no vas a poder saber.",
+      "respuesta_modelo": "Quién pudo verla: las seis personas, quien haya podido leer sus copias, quien lea `errores.log` y quien entre al disco compartido. Plan: 1) revocar la clave en el servicio de correo y pedir algo con ella; espero un rechazo. Mientras tanto no salen correos, y se avisa. 2) Cambiar el programa: lee la clave de un archivo que Git ignora, no arranca si falta o si sigue la del ejemplo, y anota qué pedido falló sin la clave. 3) Emitir una nueva y ponerla en ese archivo; espero que salga un correo. 4) Quitar la vieja de `config.py`, de `errores.log` y de las copias del disco, sin borrar los renglones. Reescribir la historia es optativo, porque la clave ya no sirve. 5) Mirar en el servicio cuándo se usó y desde dónde. El orden entre 2 y 3 importa: con la clave nueva y el programa viejo, el próximo error la vuelve a anotar. Pruebas: sin clave no arranca; con la del ejemplo tampoco; un pedido que falla queda anotado y sin clave; el recorrido de respuestas, con una página de error, no trae ninguna. No voy a saber quién la leyó en dos años, ni si alguien la usó más atrás de lo que guarda el registro del servicio.",
+      "explicacion": "Lo que más se olvida es el registro: si se cambia la clave y no la línea que la anota, la nueva se escapa esa misma noche. También el disco compartido, que es otro lugar con otros lectores. Si tu plan empieza por borrar, fijate cuánto tiempo sigue sirviendo la clave mientras limpiás. Que el comentario diga «cambiar antes de usar» muestra que un aviso no alcanza: la comprobación al arrancar sí corta."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un detector da cero en un repositorio. Se sabe que recorre los archivos de hoy y busca dos formatos fijos. ¿Cuál de estas frases se puede escribir en un informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "El repositorio no tiene secretos",
+        "No hay claves de esos dos servicios, ni en los archivos de hoy ni en versiones anteriores",
+        "En los archivos de hoy que recorrió no encontró ninguno de esos dos formatos"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Dice qué se miró y qué se buscó. La primera suma todo lo demás: otras formas, la historia, los archivos ignorados. La segunda parece prudente porque nombra a los dos servicios, y agrega las versiones anteriores, que nadie recorrió. Un resultado vacío vale tanto como el lugar donde se buscó."
+    }
+  ]
+}

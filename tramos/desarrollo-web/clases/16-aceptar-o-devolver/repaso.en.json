@@ -1,0 +1,32 @@
+{
+  "original": "195d78dbd6a1",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A club builds its database with a file that says `CREATE TABLE IF NOT EXISTS socios (…)` (*socios*, members). Today someone adds the column `correo` (email) to that file and runs it again on the database in use, which has 200 members. It reports that it finished without problems. What’s the table like now?",
+      "opciones": [
+        "With the new column, empty in all 200",
+        "The same as before, without the column",
+        "With the new column and without the 200"
+      ],
+      "explicacion": "The same as before. As in class 6, `IF NOT EXISTS` looks at whether there’s a table with that name and, if there is, does nothing: it neither adds the column nor deletes rows. “Finished without problems” means there was no error. Today you’ll add a column to a database with data, and that file isn’t the place."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a repository’s latest commit, a correction that’s needed and a change of colours that nobody wants went in together. What gets harder because they were put together?",
+      "opciones": [
+        "Undoing the colours without losing the correction",
+        "Seeing in the history who made the commit and when",
+        "Carrying on working, until someone separates them"
+      ],
+      "explicacion": "Undoing just one. As in class 3, `git revert` undoes a whole commit: if it brings two reasons, it undoes both. Who and when can still be seen, and you can carry on working. Today you’ll split a change of yours into commits, and it’s worth thinking about what you’d want to be able to undo separately."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a Flask application, `/fichas/<int:numero>` looks up the record (*ficha*) and, if it doesn’t find it, answers 404. An HTTP request arrives for `/fichas/35`. Record 35 is in the database and belongs to another person. The function does nothing but look up and show. What does it answer?",
+      "opciones": [
+        "404, because for whoever is asking it’s as if it weren’t there",
+        "A 500 error, because the data don’t match",
+        "The record, with a 200"
+      ],
+      "explicacion": "The record. As in class 5, the route takes the number to the function, and the function does what its code says: look up and show. Its belonging to another person changes nothing if nobody asks. The 404 would be the right answer, but someone has to write it. Today you’ll read other people’s code: look at what it does, not at what you suppose it does."
+    }
+  }
+}

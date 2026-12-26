@@ -1,0 +1,32 @@
+{
+  "original": "2e175f90c3ae",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. On Monday, a community kitchen copied its database, added a column to it and started a new page. On Thursday there are 60 more registrations, and they discover that the new page shows wrongly a piece of data that is fine in the database. The previous page also works with the changed database. What’s best to do first?",
+      "opciones": [
+        "Go back to Monday’s copy, so that everything is as it was when it worked",
+        "Remove the new column, which is what changed",
+        "Go back to the previous page and leave the database as it is"
+      ],
+      "explicacion": "Go back to the previous page. What fails is the page, and the database is fine. That way the data stop being shown wrongly and no registration is lost. Monday’s copy doesn’t have the 60, nor whatever has been corrected since then: it’s the most expensive fix for a problem that isn’t in the data. Removing the column deletes what was entered in it and isn’t needed. First you have to look at what’s wrong: the code or the data."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A plant nursery’s page is going to show each plant’s watering, which is a new column. Someone starts the new code and leaves the migration for the evening. What does whoever opens the page in the afternoon see?",
+      "opciones": [
+        "An error: the query asks for a column that isn’t there",
+        "The complete list, with the watering blank",
+        "The complete list, with the default value"
+      ],
+      "explicacion": "An error, with `no such column` in the log. The database can’t answer for a column it doesn’t have, and the default value is only defined in the migration. The blank suggests a column that is there and holds `NULL`, which is another situation. That’s why you migrate first and change the code afterwards: the new code must not meet the old database."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. To find out what would be lost by going back to the copy, someone counts: 500 customers in the copy and 500 in the database. “Nothing is lost”, they say. What’s still to be looked at?",
+      "opciones": [
+        "Whether the copy has the new column",
+        "Whether any customer changed since the copy, or whether one came in and another was deleted",
+        "Whether both say the same version"
+      ],
+      "explicacion": "Whether what the rows say changed. A corrected phone number doesn’t move the count. Nor does a customer who came in and another who was deleted: there are still 500. You have to compare the `id`s of both and, in the ones that match, the data. The other two things are known beforehand: the copy is from before migrating, so it doesn’t have the column and says the previous version."
+    }
+  }
+}

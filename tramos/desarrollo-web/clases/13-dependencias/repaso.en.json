@@ -1,0 +1,32 @@
+{
+  "original": "8f7bb3dbd41a",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A swimming pool’s schedule is on two computers, in a file called `turnos.txt`. You calculate the SHA-256 hash of each one and they come out different. What do you know?",
+      "opciones": [
+        "That someone changed one of the two without permission",
+        "That the contents aren’t the same, even if you don’t know where or why",
+        "That one of the two files is damaged"
+      ],
+      "explicacion": "That they aren’t the same, and nothing more. A hash, like the one in class 13 of Computer architecture and operating systems, is calculated from the contents: if it comes out different, something changed. It doesn’t say what, who did it or whether it was right. A booking correctly entered on just one computer gives the same result as a damaged file. The other two options add a cause the hash doesn’t have. Today you’ll use that comparison with files you download from the internet."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. You’re on a repository’s `folleto` branch. You change `horarios.txt`, stage it and make the commit. Then you run `git switch main` and open the file. What do you see?",
+      "opciones": [
+        "The file without your change, which is still saved in `folleto`",
+        "The file with your change, because it’s already in a commit",
+        "A notice from Git: the branches have to be merged before switching"
+      ],
+      "explicacion": "The file without your change. As in class 3, the commit stayed on `folleto`, and when you switch branches Git arranges the files to match the one you chose. Nothing was lost: it comes back with `git switch folleto`, or reaches `main` when you merge it. Git refuses to switch branches only if something unsaved would be lost. Keep a question for today: what happens with what Git doesn’t record?"
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Yesterday you created a virtual environment, activated it, installed Flask and the application worked. Today you open another terminal in the same folder, run `python app.py` and it says `No module named 'flask'`. What’s the first thing you try?",
+      "opciones": [
+        "Installing Flask again, because it was deleted when the terminal closed",
+        "Creating another environment, because each one is good for a single session",
+        "Activating the environment in this terminal and running it again"
+      ],
+      "explicacion": "Activating it. The environment is a folder, and Flask is still there. Activating counts only for the terminal where you do it; in another one, `python` is the system’s, which doesn’t have it. Installing again is the tempting answer, because sometimes it makes the error go away, but it leaves the package in another Python. Today you’ll use three environments, and you’ll have to know which one you’re in."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "En la función `revisar` de la lectura falta una parte: `if not ip.is_global or ____:`. ¿Qué va?",
+      "tipo": "opcion",
+      "opciones": [
+        "`ip.is_private`",
+        "`ip.is_multicast`",
+        "`not ip.is_multicast`"
+      ],
+      "correcta": 1,
+      "explicacion": "`ip.is_multicast`: se rechaza si no es global **o** si es multicast. Con `is_private` no se agrega nada, porque una dirección privada ya da falso en `is_global`. Con `not ip.is_multicast` se rechazarían todas las comunes. Y con `and` en lugar de `or`, `127.0.0.1` pasaría: no es global, pero tampoco es multicast."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un servidor rechaza un enlace si `ip_address(direccion).is_private` da verdadero. Revisa todas las direcciones del nombre. ¿Qué dirección de esta lista deja pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "`100.64.7.7`, del bloque compartido",
+        "`10.20.30.40`, de una red privada",
+        "`127.0.0.1`, la propia máquina"
+      ],
+      "correcta": 0,
+      "explicacion": "`100.64.7.7`. En ese bloque, `is_private` da falso, y `is_global` también. Rechazar lo privado y exigir lo global parecen la misma regla, y ahí se nota que no. Las otras dos dan verdadero en `is_private`. Cuando la regla es «solo lo público», conviene escribir eso y no una lista de lo que está mal."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un nombre tiene dos direcciones: la primera es pública y la segunda, `10.0.0.8`. Un programa revisa la primera, la aprueba y le pasa **el nombre** a un cliente común. ¿Qué puede pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: un cliente siempre usa la primera, que ya se revisó",
+        "El cliente rechaza la segunda, porque es de una red privada",
+        "Si la primera no contesta, el cliente puede probar con `10.0.0.8`"
+      ],
+      "correcta": 2,
+      "explicacion": "Puede probar con la otra. Muchos clientes recorren las direcciones hasta que una contesta, y ninguno sabe cuál te parece mal a vos. Por eso se revisan todas. El orden de la lista tampoco está garantizado. El error más común es revisar una dirección y entregar el nombre, como si fueran lo mismo."
+    }
+  ]
+}

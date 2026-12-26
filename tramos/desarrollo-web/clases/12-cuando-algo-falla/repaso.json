@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un equipo de una videoteca manda un archivo por TCP y no le llega la confirmación de un segmento. Vence el timeout y lo manda otra vez. Resulta que el primero sí había llegado. ¿Cuántas veces queda ese pedazo en el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una",
+        "Dos",
+        "No se puede saber: depende de cuál llegó primero"
+      ],
+      "correcta": 0,
+      "explicacion": "Una. Como en la clase 9 de Redes de datos, quien recibe reconoce el número y descarta la copia. Por eso TCP puede repetir sin saber qué pasó. Fijate qué lo hace posible: cada segmento lleva un número, y es el mismo en los dos envíos. Hoy vas a ver un pedido que se repite y no lleva ninguno."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la base de una escuela de música, la tabla `instrumentos` tiene la columna `serie TEXT UNIQUE`. Ya hay un violín sin número de serie, con NULL. Alguien carga una flauta, también sin número. En SQLite, ¿qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La rechaza: ya hay un NULL en esa columna",
+        "Entra, y el violín pierde su lugar",
+        "Entra, y quedan las dos"
+      ],
+      "correcta": 2,
+      "explicacion": "Quedan las dos. Como en la clase 8 de Datos y bases de datos, SQLite toma cada NULL como distinto de los demás, así que UNIQUE no los compara. Rechaza dos series iguales, no dos que faltan. El error más común es leer NULL como un valor más. Hoy una columna así va a tener muchas filas sin dato, y está bien."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En la aplicación de un vivero, una función hace el `INSERT` de una venta, después el `commit()` y después arma la página. Se frena con un error al armar la página, y quien compra ve un 500. ¿Está la venta en la base?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: un 500 deshace lo que hizo ese pedido",
+        "Sí",
+        "Solo hasta que se cierre la conexión"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. Como en la clase 6, lo que decide es el `commit()`: después de confirmar, la fila queda, pase lo que pase con la página. El 500 dice que el programa falló, no en qué punto. Si el error hubiera llegado antes del `commit()`, la venta no estaría. Quien mira solo la pantalla no puede distinguir las dos cosas."
+    }
+  ]
+}

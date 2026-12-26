@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un grupo pidió un cambio en su página de reservas. Llega con este mensaje: «Hecho. Agregué 12 pruebas y pasan todas». Las corrés y es verdad. ¿Qué sabés del cambio con eso solo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hace lo que se pidió",
+        "Que pasa lo que esas pruebas miran",
+        "Que lo que ya andaba sigue andando"
+      ],
+      "correcta": 1,
+      "explicacion": "Que pasa lo que esas pruebas miran, y nada más. Todavía no sabés qué miran. Pueden no tocar el caso que importaba, o no mirar lo que ya andaba. El error más común es contar: doce parece mucho. Hay que abrirlas y preguntar, en cada una, qué falla del código dejaría pasar."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un museo pidió: «Que no se pueda reservar una visita para un día que ya pasó». La propuesta rechaza las fechas anteriores a hoy. Trae dos pruebas: ayer se rechaza y mañana entra. Además, cambia el texto de la portada. Todo pasa. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entra: hace lo pedido y lo demás no rompe nada",
+        "Vuelve: falta una prueba con la fecha de hoy",
+        "Vuelve: el texto de la portada nadie lo pidió"
+      ],
+      "correcta": 2,
+      "explicacion": "Vuelve por la portada: es otra cosa, con otro motivo, y nadie decidió ese texto. «No rompe nada» no alcanza; alguien lo tiene que mirar y aprobar por separado. La prueba con hoy sería útil, y podés sugerirla, pero no es un motivo para devolver: hoy no pasó, así que rechazar solo lo anterior a hoy es lo pedido."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Devolvés una propuesta con una prueba tuya. La corrés con la propuesta como llegó, y pasa. La corrés con tu corrección, y también pasa. ¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que esa prueba no distingue una versión de la otra",
+        "Que la propuesta estaba bien y hay que aceptarla",
+        "Que la corrección no cambió nada en el código"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no las distingue. Una prueba que sirve para devolver falla con lo que llegó y pasa con lo corregido. Puede que hayas entendido mal el problema, o que la prueba mire otra cosa: hay que revisarla. No alcanza para decir que la propuesta estaba bien, porque hay otros casos que no miró, ni que tu corrección no hizo nada."
+    }
+  ]
+}

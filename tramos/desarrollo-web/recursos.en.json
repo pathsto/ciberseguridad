@@ -1,5 +1,5 @@
 {
-  "original": "bd75fa5ceeaf",
+  "original": "363b48e8bb66",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -275,11 +275,11 @@
     },
     "python-venv-es": {
       "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages” (in Spanish)",
-      "por_que": "Classes 5, 6, 8 and 13. Read: §§12.1 to 12.3; classes 6 and 8 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
+      "por_que": "Classes 5, 6, 8, 13 and 15. Read: §§12.1 to 12.3; classes 6, 8 and 15 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
     },
     "python-venv-en": {
       "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages”",
-      "por_que": "Classes 5, 6, 8 and 13. Read: §§12.1 to 12.3; classes 6 and 8 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
+      "por_que": "Classes 5, 6, 8, 13 and 15. Read: §§12.1 to 12.3; classes 6, 8 and 15 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
     },
     "flask-inicio": {
       "titulo": "Flask: Quickstart",
@@ -296,6 +296,14 @@
     "jinja-plantillas": {
       "titulo": "Jinja: Template Designer Documentation",
       "por_que": "Classes 5 and 6. Read: “Variables”, “HTML Escaping” and “For”. It says what happens with a name that doesn’t exist, how a part is repeated, what else shows when there are no elements, and what |safe does."
+    },
+    "jinja-api": {
+      "titulo": "Jinja: API",
+      "por_que": "Class 13. Read: “Autoescaping”. It says that Jinja doesn’t replace HTML’s characters by default and how to ask for it."
+    },
+    "flask-plantillas": {
+      "titulo": "Flask: Templates",
+      "por_que": "Class 13. Read: “Jinja Setup”. It says in which templates Flask turns that replacement on."
     },
     "mdn-405-es": {
       "titulo": "405 Method Not Allowed (in Spanish)",
@@ -351,7 +359,7 @@
     },
     "sqlite-create": {
       "titulo": "SQLite: CREATE TABLE",
-      "por_que": "Class 6. Read: §2, the part about IF NOT EXISTS. If there’s already a table with that name, the statement does nothing and gives no error."
+      "por_que": "Classes 6 and 12. Read: §2, the part about IF NOT EXISTS, and §3.6, about UNIQUE. If there’s already a table with that name, the statement does nothing and gives no error. UNIQUE treats each NULL as different from the others."
     },
     "sqlite-isolation": {
       "titulo": "Isolation In SQLite",
@@ -419,7 +427,7 @@
     },
     "flask-pruebas": {
       "titulo": "Flask: Testing Flask Applications",
-      "por_que": "Class 8. Read: “Sending Requests with the Test Client”, “Form Data” and “JSON Data”. The test client works just the same with unittest; the examples on the page use pytest."
+      "por_que": "Classes 8 and 15. Read: “Sending Requests with the Test Client”, “Form Data” and “JSON Data”. The test client works just the same with unittest; the examples on the page use pytest."
     },
     "python-tempfile-es": {
       "titulo": "tempfile — Generate temporary files and directories (Spanish edition)",
@@ -521,6 +529,10 @@
       "titulo": "Flask: Handling Application Errors",
       "por_que": "Classes 5, 11 and 12. Read: “Error Handlers”, “Generic Exception Handlers”, “Unhandled Exceptions” and “Returning API Errors as JSON”. It shows how to separate what the person sees from what stays in the log."
     },
+    "flask-registro": {
+      "titulo": "Flask: Logging",
+      "por_que": "Class 12. Read: the whole page. It shows the logging Flask already brings, how to configure it and how to send errors by email."
+    },
     "owasp-registros": {
       "titulo": "Logging Cheat Sheet",
       "por_que": "Class 12. Read: “Event attributes” and “Data to exclude”. It gives the list of what to record and what not to, such as passwords and tokens."
@@ -545,17 +557,29 @@
       "titulo": "pip: Secure installs",
       "por_que": "Class 13. Read: “Hash-checking Mode” and “Additional restrictions”. It explains why, once there is one hash, every package has to carry its own."
     },
+    "pip-show": {
+      "titulo": "pip show",
+      "por_que": "Class 13. Read: “Description” and “Examples”. It shows what each installed package requests and who requests it."
+    },
+    "pip-descargar": {
+      "titulo": "pip download",
+      "por_que": "Class 13. Read: “Options”, at --dest, --only-binary, --no-index and --find-links. It’s for keeping the packages in a folder and using it without the index."
+    },
+    "python-enteros-en": {
+      "titulo": "Python Built-in Types: Integer string conversion length limitation",
+      "por_que": "Class 13. Read: “Integer string conversion length limitation”. It explains where the maximum of 4300 digits comes from."
+    },
     "flask-cambios": {
       "titulo": "Flask: Changes",
       "por_que": "Class 13. Read: versions 3.1.0 to 3.1.3. It shows what changed between the practice’s version and the newer one, before updating."
     },
     "werkzeug-cambios": {
       "titulo": "Werkzeug: Changes",
-      "por_que": "Class 13. Read: version 3.1.9. Werkzeug arrives with Flask and has its own change notes."
+      "por_que": "Class 13. Read: versions 3.1.0 and 3.1.9. Werkzeug arrives with Flask and has its own change notes."
     },
     "flask-config": {
       "titulo": "Flask: Configuration Handling",
-      "por_que": "Classes 7, 8 and 14. Read: TESTING, MAX_CONTENT_LENGTH and the cookie options, “Configuring from Environment Variables” and “Configuration Best Practices”. It shows how to read the configuration from outside the code."
+      "por_que": "Classes 7, 8, 13 and 14. Read: TESTING, MAX_CONTENT_LENGTH and the cookie options, “Configuring from Environment Variables” and “Configuration Best Practices”. It shows how to read the configuration from outside the code."
     },
     "doce-config-es": {
       "titulo": "The Twelve-Factor App, III. Config (in Spanish)",
@@ -569,17 +593,49 @@
       "titulo": "Flask: Waitress",
       "por_que": "Class 14. Read: “Installing”, “Running” and “Binding Externally”. It gives the command to serve the application only on your own machine, on Windows too."
     },
+    "waitress-argumentos": {
+      "titulo": "Waitress: Arguments to waitress.serve",
+      "por_que": "Class 14. Read: “host”, “port”, “listen” and “expose_tracebacks”. It says that, without host, it listens on all the machine’s addresses. There is no Spanish edition."
+    },
+    "mdn-503-es": {
+      "titulo": "503 Service Unavailable (in Spanish)",
+      "por_que": "Class 14. Read: the whole page. It says when a server answers that it can’t serve right now. It’s shorter than the English edition."
+    },
+    "mdn-503-en": {
+      "titulo": "503 Service Unavailable",
+      "por_que": "Class 14. Read: the whole page. It says when a server answers that it can’t serve right now."
+    },
+    "rfc6265": {
+      "titulo": "RFC 6265: HTTP State Management Mechanism",
+      "por_que": "Class 14. Read: §8.5. It says that cookies aren’t separated by port: it explains what happens with two instances in the same browser."
+    },
+    "git-clone": {
+      "titulo": "git-clone, Git manual",
+      "por_que": "Class 14. Read: “Description” and the “--local” option. It says what a clone copies, also when the source is another folder on the same machine."
+    },
+    "python-os-es": {
+      "titulo": "os — Miscellaneous operating system interfaces (in Spanish)",
+      "por_que": "Class 14. Read: os.environ. It has untranslated parts. It says when environment variables are read: when Python starts."
+    },
+    "python-os-en": {
+      "titulo": "os — Miscellaneous operating system interfaces",
+      "por_que": "Class 14. Read: os.environ. It says when environment variables are read: when Python starts."
+    },
     "sqlite-alter": {
       "titulo": "SQLite: ALTER TABLE",
-      "por_que": "Class 15. Read: “ALTER TABLE ADD COLUMN” and “Making Other Kinds Of Table Schema Changes”. It says which columns can be added to a table with rows and what to do for the other changes."
+      "por_que": "Classes 15 and 16. Read: “ALTER TABLE ADD COLUMN” and “Making Other Kinds Of Table Schema Changes”. It says which columns can be added to a table with rows and what to do for the other changes."
     },
     "sqlite-pragma": {
       "titulo": "SQLite: PRAGMA",
-      "por_que": "Classes 6 and 15. Read: foreign_keys and user_version. The first is turned on in each connection; the second stores a number SQLite does not use and serves to record the version of the database."
+      "por_que": "Classes 6, 15 and 16. Read: foreign_keys and user_version. The first is turned on in each connection; the second stores a number SQLite does not use and serves to record the version of the database."
     },
     "sqlite-vacuum": {
       "titulo": "SQLite: VACUUM",
-      "por_que": "Class 15. Read: “VACUUM with an INTO clause”. It explains how to take a copy of a database in use before changing it."
+      "por_que": "Classes 15 and 16. Read: “VACUUM with an INTO clause”. It explains how to take a copy of a database in use before changing it."
+    },
+    "sqlite-insert": {
+      "titulo": "SQLite: INSERT",
+      "por_que": "Class 15. Read: the form with VALUES. A column the insert doesn’t name gets its default value, or NULL if it has none; that’s why the old code can go on adding rows."
     },
     "google-cambios-chicos": {
       "titulo": "Google Engineering Practices: Small CLs",
@@ -588,6 +644,14 @@
     "google-revision": {
       "titulo": "Google Engineering Practices: What to look for in a code review",
       "por_que": "Classes 8 and 16. Read: “Tests”, “Every Line” and “Context”. It asks whether the tests really fail when the code is broken."
+    },
+    "google-estandar": {
+      "titulo": "Google Engineering Practices: The Standard of Code Review",
+      "por_que": "Class 16. Read: the beginning and “Principles”. It says there is no perfect code and that a change goes in if it improves the whole."
+    },
+    "git-apply": {
+      "titulo": "git-apply, Git manual",
+      "por_que": "Class 16. Read: “Description”. It explains that it applies a patch to the files and does not make a commit."
     }
   }
 }

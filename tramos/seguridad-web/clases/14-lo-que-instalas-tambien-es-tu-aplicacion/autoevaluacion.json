@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un museo arma su programa en un servidor de pruebas y en el definitivo. Los dos instalan con el mismo archivo, con versiones y hashes, cada uno en un entorno nuevo. En el de pruebas instala bien. En el definitivo, el mismo día, pip rechaza un paquete por el hash. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que al definitivo le llegó otro archivo, y hay que averiguar cuál y por qué",
+        "Que el definitivo está mal configurado, porque en pruebas anduvo",
+        "Que hay que sacar los hashes en el definitivo hasta entenderlo"
+      ],
+      "correcta": 0,
+      "explicacion": "Que llegó otro archivo. Con la misma lista, uno coincidió y el otro no, así que lo que bajaron es distinto. Puede ser un wheel armado para otro sistema, que tiene otro nombre de archivo, o una copia cambiada en un espejo. Decir que es la configuración salta a una explicación sin mirarla. Sacar los hashes instala en el servidor definitivo justo el archivo que nadie explicó."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un juego usa el paquete `juego-mapas`, y `juego-mapas` usa `juego-rutas`. Un aviso afecta a `juego_rutas.abrir`. En el código del juego no aparece ni `juego_rutas` ni `abrir`. ¿Qué falta para decidir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: si el juego no la nombra, no se llega a esa función",
+        "Nada: si el paquete está instalado, hay que atenderlo primero",
+        "Mirar si lo que el juego usa de `juego-mapas` llama a `juego_rutas.abrir`"
+      ],
+      "correcta": 2,
+      "explicacion": "Mirar el camino completo. El juego puede llegar sin saberlo, a través de `juego-mapas`. Buscar solo en el código propio es el error más común, y da una tranquilidad que no corresponde. La segunda opción se apura para el otro lado: estar instalado no quiere decir que se use. Si se llega, falta la última pregunta: quién escribe los datos que recibe."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un equipo tiene una prueba que comprueba que el número de versión de un paquete sea `5.0.2`, la que corrige una falla. ¿Qué cuida esa prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la falla no vuelva, porque estaba en la versión anterior",
+        "Que esté instalada una versión con ese número, y no cómo se comporta el programa",
+        "Nada, porque un número de versión no se puede leer desde una prueba"
+      ],
+      "correcta": 1,
+      "explicacion": "El número. Avisa si alguien vuelve a la 5.0.1, y eso sirve de algo. No avisa si el paquete con ese número trae la falla, ni si el programa llega a lo mismo por otro camino. Una prueba que le da al programa el dato que mostraba la falla y mira el resultado cuida lo que importa. Es la misma diferencia del comienzo: el número es una etiqueta."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una inmobiliaria, cada persona ve su contrato en `/contratos/81`. Si cambia el número, ve el de otra. El mismo día llega un aviso crítico sobre un paquete que solo se usa para armar la documentación interna, con textos del propio equipo. Hay una persona para trabajar. ¿Por dónde empieza?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por el aviso: es crítico, y lo de los contratos no tiene gravedad asignada",
+        "Por los hashes de todos los paquetes, que evitan los dos problemas",
+        "Por los contratos: cualquiera con cuenta puede leer los ajenos ahora"
+      ],
+      "correcta": 2,
+      "explicacion": "Por los contratos. Es una falla del código propio, está abierta y alcanza con cambiar un número. Que nadie le haya puesto una gravedad no la hace menor: los avisos hablan de paquetes publicados, no de tu programa. El del paquete se llega solo con textos del equipo, así que se anota y se planifica. Los hashes no arreglan ninguno de los dos. El arreglo de los contratos es preguntar en el servidor de quién es cada uno."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club de remo tiene una página donde la gente se anota en turnos. Su archivo dice `remo-turnos==3.2.0` y `remo-avisos==1.10.0`, sin hashes. Instala desde un espejo que administra otra área. Hoy llegaron dos avisos. X: `remo-avisos`, crítico, desde 1.2.0 hasta 1.11.0, corregido en 1.12.0; `enviar` ejecuta como código parte de la dirección de correo, y la página le pasa la que escribe cada persona. Y: `remo-turnos`, medio, hasta 3.2.0, corregido en 3.2.1; `exportar` deja afuera los turnos cancelados, y nadie llama a `exportar`. Además, un asistente propuso sumar `remo-mareas` para saber si un año es bisiesto. Escribí qué harías, en qué orden, con qué archivo nuevo, qué pruebas y qué queda sin saber.",
+      "respuesta_modelo": "X va primero: 1.10.0 está entre 1.2.0 y 1.11.0, la página llega a `enviar` y la dirección la escribe cualquiera. Si actualizar va a tardar, se apaga el envío mientras tanto. Y se anota: la versión está afectada, pero nadie llama a `exportar`; se actualiza con los próximos cambios y se vuelve a mirar si alguien la usa. Para X: una prueba que mande una dirección inofensiva como la que describe el aviso y espere que se rechace o se trate como texto; tiene que fallar con la 1.10.0. Después, `remo-avisos==1.12.0`. El archivo nuevo lleva `--hash=sha256:...` en los dos paquetes y en los que ellos traigan, que se ven con `pip list` en un entorno nuevo. Los hashes salen de archivos comparados con los que publica cada proyecto, no del espejo. Se instala con `--require-hashes` en un entorno nuevo y se corren todas las pruebas. Para ver que el control anda, se intenta instalar un archivo con otro contenido y el mismo nombre: pip lo tiene que rechazar. Los servidores que ya instalaron se rehacen con entornos nuevos. `remo-mareas` no hace falta: Python trae `calendar.isleap`. No se sabe si alguien ya usó la falla de X, si el espejo tuvo algún paquete cambiado, ni qué otras dependencias indirectas hay.",
+      "explicacion": "Acá el crítico sí va primero, y no por ser crítico: está en el rango, se llega y los datos los escribe cualquiera. Si lo descartaste, revisá la comparación: 10 está entre 2 y 11. Otro error común es sacar los hashes del espejo, que es lo que se quiere controlar. También se olvida lo que ya está instalado: agregar hashes al archivo no revisa los servidores de antes. Actualizar los dos paquetes el mismo día también vale, mientras X no espere a Y."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un agente que programa deja lista una propuesta: agrega un paquete al archivo, con versión y hash, y todas las pruebas pasan. El hash lo calculó con el archivo que bajó. ¿Qué queda por decidir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo si el código es claro: la versión y el hash ya dicen que el paquete es bueno",
+        "Si ese paquete es el que se quería, quién lo mantiene y si hace falta",
+        "Nada: si las pruebas pasan y el hash está, el paquete está revisado"
+      ],
+      "correcta": 1,
+      "explicacion": "Las preguntas sobre el paquete. El hash del agente dice que siempre se va a instalar ese archivo, y eso es bueno recién cuando alguien decidió que ese era. Un paquete con un nombre parecido también tiene versión y hash, y puede pasar las pruebas. Que la propuesta venga completa tranquiliza, y ninguna de esas partes contesta de quién es el código que va a entrar."
+    }
+  ]
+}

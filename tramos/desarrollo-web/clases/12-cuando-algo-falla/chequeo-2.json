@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. La aplicación de un gimnasio anota todas las cabeceras de cada pedido, menos `Cookie` y `Authorization`, que tacha. Meses después, otro programa empieza a mandar su clave de acceso en una cabecera nueva, `X-Clave-Socio`. Nadie toca el registro. ¿Qué pasa con esa clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "No queda: las cabeceras con secretos están tachadas",
+        "Queda solo en los pedidos que fallan",
+        "Queda en cada pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "Queda en cada pedido. La regla dice qué sacar, y esa cabecera no está en la lista. Nadie se equivocó ese día: la regla ya dejaba pasar todo lo que no conocía. Si la aplicación eligiera qué campos anota, la cabecera nueva quedaría afuera sin que nadie hiciera nada. Qué había que mirar: qué le pasa a lo que nadie previó."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un cineclub descubre que su registro guardó durante un mes las contraseñas del formulario de entrada. Corrige el programa a las 10 y lo reinicia. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Borrarlas del archivo y de sus copias, y que esas personas las cambien",
+        "Nada: al reiniciar, el programa ya no las muestra",
+        "Pasar el archivo a una carpeta que lea menos gente"
+      ],
+      "correcta": 0,
+      "explicacion": "Borrar lo escrito y cambiar esas contraseñas. El arreglo vale para los renglones que vienen; los del mes pasado siguen en el archivo. Moverlo achica quién lo lee desde ahora, pero no dice nada de quién ya lo leyó ni de las copias. Una contraseña que estuvo a la vista se da por conocida."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Una aplicación escribe cada suceso con `json.dumps(…)` y un salto de línea al final, como la de la lectura. Alguien se registra con un nombre que tiene un salto de línea en el medio, seguido de `ERROR falla`. Ese nombre va al registro. ¿Cuántos renglones agrega ese suceso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dos, y el segundo parece una falla",
+        "Uno",
+        "Ninguno: JSON no admite saltos de línea"
+      ],
+      "correcta": 1,
+      "explicacion": "Uno. `json.dumps` escribe el salto como dos caracteres, `\\n`, y el renglón sigue entero. JSON admite ese dato: lo que cambia es cómo se escribe. Con un registro de texto común pasaría lo de la primera opción, y quien lo lea buscaría una falla que no existió."
+    }
+  ]
+}

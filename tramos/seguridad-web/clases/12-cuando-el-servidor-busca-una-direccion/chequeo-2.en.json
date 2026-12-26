@@ -1,0 +1,32 @@
+{
+  "original": "88ea21c1e53d",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "In the reading’s `revisar` function one part is missing: `if not ip.is_global or ____:`. What goes there?",
+      "opciones": [
+        "`ip.is_private`",
+        "`ip.is_multicast`",
+        "`not ip.is_multicast`"
+      ],
+      "explicacion": "`ip.is_multicast`: it is rejected if it is not global **or** if it is multicast. With `is_private` nothing is added, because a private address already gives false for `is_global`. With `not ip.is_multicast` all the ordinary ones would be rejected. And with `and` instead of `or`, `127.0.0.1` would get through: it is not global, but it is not multicast either."
+    },
+    "c2-2": {
+      "enunciado": "A fictional case. A server rejects a link if `ip_address(direccion).is_private` gives true. It checks every address of the name. Which address on this list does it let through?",
+      "opciones": [
+        "`100.64.7.7`, from the shared block",
+        "`10.20.30.40`, from a private network",
+        "`127.0.0.1`, the machine itself"
+      ],
+      "explicacion": "`100.64.7.7`. In that block, `is_private` gives false, and so does `is_global`. Rejecting what is private and requiring what is global look like the same rule, and here you can see they are not. The other two give true for `is_private`. When the rule is “only what is public”, it is better to write that and not a list of what is wrong."
+    },
+    "c2-3": {
+      "enunciado": "A fictional case. A name has two addresses: the first is public and the second is `10.0.0.8`. A program checks the first, approves it and passes **the name** to an ordinary client. What can happen?",
+      "opciones": [
+        "Nothing: a client always uses the first, which has already been checked",
+        "The client rejects the second, because it is on a private network",
+        "If the first does not answer, the client may try `10.0.0.8`"
+      ],
+      "explicacion": "It may try the other one. Many clients go through the addresses until one answers, and none of them knows which one you think is wrong. That is why all of them are checked. The order of the list is not guaranteed either. The most common mistake is to check an address and hand over the name, as if they were the same thing."
+    }
+  }
+}

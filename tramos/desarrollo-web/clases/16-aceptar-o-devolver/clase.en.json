@@ -1,0 +1,93 @@
+{
+  "original": "dcb305cc150b",
+  "titulo": "Integrated review: accepting or sending back a change",
+  "objetivos": [
+    "Decide whether a proposal goes in or goes back, by comparing what was requested, what was promised and what it brings.",
+    "Tell a test that changed because what was requested changed from one that stopped checking something.",
+    "Send a change back with the line that decides and a test that fails before it’s corrected and passes afterwards.",
+    "Add a piece of data to an application that already has rows, with its rules, its tests, its migration and separate commits.",
+    "Tell the path of a piece of data, from the form to the database and back, and say where each rule is checked."
+  ],
+  "saber_antes": [
+    "Save changes in commits, look at a diff and work on a branch with Git, as in class 3 of this stage.",
+    "Follow an HTTP request through a Flask application, from the route to the template, and read and store data in SQLite with parameters, as in classes 5 and 6.",
+    "Read a Python function and a short test. Tests, sessions, permissions and migrations are recalled in a sentence or two where they’re needed, and the application already has them made."
+  ],
+  "entender": [
+    "Why a change can be wrong even though all its tests pass, and where to look at what they don’t look at.",
+    "What has to be decided, tested and preserved to add a piece of data to an application that already has others."
+  ],
+  "construir": {
+    "que": "The decisions on four proposed changes, each with its evidence: the line that decides and a test that fails before the correction and passes afterwards, or what’s extra. And a change of your own in the same application, each repair’s closing date, with its rules, its tests, its migration and separate commits.",
+    "comprobar": "Write what you expect before running each proposal. To find out whether a test of yours is any use, run it with the code wrong and with the code right: if it gives the same result, it isn’t. `python ../laboratorio.py revisar` compares your decisions with what each proposal does, and tests your change from a clean clone, with a database that already had data. If your change works only in your folder, something’s missing."
+  },
+  "bibliografia": {
+    "google-revision": {
+      "para_que": "“Tests”, “Every Line” and “Context” are the reading for the practice."
+    },
+    "google-cambios-chicos": {
+      "para_que": "“What is Small?”: a minimal change that addresses just one thing and brings its tests."
+    },
+    "google-estandar": {
+      "para_que": "Why a proposal can go in without being perfect."
+    },
+    "git-apply": {
+      "para_que": "“Description”: what Git does with a patch file."
+    },
+    "sqlite-alter": {
+      "para_que": "“ALTER TABLE ADD COLUMN”: which columns can be added to a table with rows."
+    },
+    "sqlite-pragma": {
+      "para_que": "`user_version`, the number that says which version the database is at."
+    },
+    "sqlite-vacuum": {
+      "para_que": "“VACUUM with an INTO clause”: the copy that’s taken before migrating."
+    },
+    "flask-pruebas": {
+      "para_que": "More things you can do with the test client."
+    },
+    "google-descripciones": {
+      "para_que": "How to write a change’s message so that it can be understood a year from now."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The change at the pool (8 min)",
+      "texto": "Fictional case. A neighbourhood swimming pool manages its bookings with its own application. A change is requested: “each person should be able to cancel their bookings from the page”. Half an hour later it arrives, done, with this message: “Done. I added the button, the route and 6 tests. All 31 pass. While I was at it, I tidied the page up a bit”. It’s 140 lines in five files. The coordinator has to answer today. Would you accept it? What would you look at first, and what next? What would you test that may not be in those 31 tests? If you decided to send it back, what would you send whoever made it, so that they know what to correct? Does anything change if an agent wrote it? Answer without looking anything up and explain why. Also note what would change your mind. Save your answer: you’ll revise it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "What was requested and what arrived (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "They all pass (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What the patch doesn’t say by itself (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What’s missing and what’s extra (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Yours, with the same care (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Old data and tests that warn (5 min)"
+    },
+    "practica": {
+      "titulo": "Four proposals and a change of your own (240 min)"
+    },
+    "error": {
+      "titulo": "The report on the kiln (17 min)",
+      "pista": "Follow each piece of data from where it comes in to where it’s used. And read the lines that go out: they tell you how things were before."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

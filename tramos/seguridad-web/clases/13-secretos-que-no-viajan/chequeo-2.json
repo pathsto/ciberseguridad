@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un detector marca 20 renglones. Al revisarlos, 4 tienen un secreto. Alguien concluye que en ese repositorio hay 4 secretos. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: se revisaron los 20 y se descartaron 16",
+        "Saber cuántos hay en los renglones que no marcó",
+        "Cambiar la regla para que marque solamente esos 4"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta lo que no marcó. Revisar los 20 dice cuántas falsas alarmas hubo. Los que se le escaparon no aparecen en ninguna lista: hay que buscarlos de otra manera, por ejemplo con renglones de muestra donde ya se sabe la respuesta. Ajustar la regla para que marque justo esos 4 la deja a medida de este repositorio."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un detector corre antes de cada commit. Marca tanto de más que la gente empezó a saltearlo. Las claves de sus tres servicios tienen formato fijo. ¿Qué cambio conviene probar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ahí busque solo los tres formatos, y usar la regla amplia en otra revisión",
+        "Que marque todavía más renglones, así no se escapa ninguno",
+        "Que corra una vez por año, para que no moleste a nadie"
+      ],
+      "correcta": 0,
+      "explicacion": "Los formatos fijos dan pocas falsas alarmas: sirven para frenar un commit. La regla amplia encuentra contraseñas sin formato, y alguien tiene que mirar lo que marca: va mejor en un momento pensado para eso. Marcar más empeora lo que ya pasó, y una alarma que se saltea no encuentra nada. Una vez por año deja la clave meses a la vista."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una regla acertó en los 30 renglones que alguien usó para escribirla. ¿Qué dice eso sobre cómo va a andar en otro repositorio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que va a acertar en casi todos, porque 30 renglones es una buena cantidad",
+        "Que va a fallar, porque una regla que acierta en todo está mal",
+        "Poco: hay que probarla con renglones que no se usaron al escribirla"
+      ],
+      "correcta": 2,
+      "explicacion": "Poco. La regla se fue ajustando a esos renglones, así que acertar ahí era lo esperable. Puede andar bien o mal en otros: hay que medirlo. La cantidad ayuda y no resuelve esto. La segunda opción también se apura: acertar no es una falla, es un resultado que falta poner a prueba."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "original": "e34112cc0378",
+  "titulo": "Changing the database without losing what is already there",
+  "objetivos": [
+    "Add a column to a table with rows and predict which value is left in the ones that were already there.",
+    "Write a numbered migration that copies first and changes the column and the version in a single transaction.",
+    "Check that a cut leaves nothing halfway and that repeating it does nothing.",
+    "Test the old code and the new code with both databases, and decide the order of the steps.",
+    "Write a plan for going back that says, with numbers, what’s lost by going back to the copy."
+  ],
+  "saber_antes": [
+    "Create a table with constraints, query it and change it in SQL, and pass values with `?` from Python, as in classes 2, 6, 8 and 12 of Data and databases.",
+    "Know what `BEGIN`, `COMMIT` and `ROLLBACK` do, as in class 9 of Data and databases. The class recalls it in one sentence.",
+    "Know that a copy is a snapshot of one moment and that it’s tested by restoring it, as in class 14 of Data and databases.",
+    "Recognise a Flask route that reads from a database and shows a page, as in class 6 of this stage."
+  ],
+  "entender": [
+    "Why the new column and the version number have to change together, and who opens that transaction.",
+    "Why going back to the previous code and going back to the copy don’t cost the same."
+  ],
+  "construir": {
+    "que": "A numbered migration that adds a column to a table with hundreds of rows: it makes a copy, changes all or nothing, and can be cut and run again. And the plan for going back, with what’s lost on each path.",
+    "comprobar": "Write what you expect in each count before testing it. Cut the migration halfway: neither the column nor the number should be left behind. Retry it and run it once more: the last run shouldn’t leave even another copy. `python3 ../laboratorio.py revisar` repeats everything with other databases. To test that you understood it, remove the `BEGIN` and cut again: if you didn’t know beforehand what was going to be left, something is missing."
+  },
+  "bibliografia": {
+    "sqlite-alter": {
+      "para_que": "In English: there is no Spanish edition. “ALTER TABLE ADD COLUMN” and “Making Other Kinds Of Table Schema Changes” are the practice’s reading."
+    },
+    "sqlite-pragma": {
+      "para_que": "In English. `user_version`: the number SQLite stores and doesn’t use."
+    },
+    "sqlite-vacuum": {
+      "para_que": "In English. “VACUUM with an INTO clause”: a copy of one moment, in a new file."
+    },
+    "sqlite-insert": {
+      "para_que": "In English. What a column gets when the insert doesn’t name it."
+    },
+    "python-sqlite-es": {
+      "para_que": "In Spanish, with untranslated parts. “Control transaccional” (transaction control): when Python opens a transaction and what `executescript` does."
+    },
+    "python-sqlite-en": {
+      "para_que": "The same page, in English."
+    },
+    "flask-pruebas": {
+      "para_que": "In English. The client that asks the application for a page without starting a server."
+    },
+    "python-venv-es": {
+      "para_que": "In Spanish, with some untranslated paragraphs. §12.2: creating and activating a virtual environment on each system."
+    },
+    "python-venv-en": {
+      "para_que": "The same page, in English."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The workshop’s glazes (8 min)",
+      "texto": "Fictional case. A pottery workshop records its pieces on a page, which stores them in a database. There are already 400. They want to record each one’s glaze too. On Monday, someone copies the database, adds the “glaze” column to it and starts a new page that shows it. On Thursday, with 25 more pieces added, they discover that the new page shows the glazes on the wrong line. In the database they’re fine. Someone says: “Luckily there’s a copy: let’s go back to Monday’s”. What should the database say about the glaze of the 400 pieces that were already there? What happens if they go back to the copy? What would you do, and in what order? And if on Monday the computer had switched off in the middle of the change, what would you like to find when you switched it on? Answer without looking anything up and explain why. Also note which test would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "One more column in a table with rows (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What do the old rows say? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "All or nothing, with its number and its copy (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "If it’s cut (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Two versions of the code, two databases and a way back (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What do you go back to? (5 min)"
+    },
+    "practica": {
+      "titulo": "The priority of each repair (175 min)"
+    },
+    "error": {
+      "titulo": "The migration notes (17 min)",
+      "pista": "For each statement, ask yourself who does it or guarantees it: the database, the transaction, your program or the page. Then look in the practice for a step that puts it to the test."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

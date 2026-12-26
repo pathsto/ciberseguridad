@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una lista dice que un programa necesita el paquete `sellos`, versión `1.2.0`. Se instala en dos computadoras, cada una desde un servidor distinto. En las dos queda `sellos 1.2.0`. ¿Qué se puede asegurar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las dos corren el mismo código, porque la versión es la misma",
+        "Que las dos tienen un paquete que dice llamarse así y ser esa versión",
+        "Que las dos tienen la versión más nueva, porque se instaló hoy"
+      ],
+      "correcta": 1,
+      "explicacion": "Que dice llamarse así. El nombre y el número los escribe quien arma el paquete, y dos archivos con contenido distinto pueden llevar los mismos. El error más común es el primero: la versión parece una descripción del contenido y es una etiqueta. Para saber si el código es el mismo hay que comparar los archivos, por ejemplo con su hash."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un archivo tiene cinco paquetes fijados con `==`. Cuatro llevan `--hash`. El quinto es una dependencia indirecta y quedó sin hash. ¿Qué hace pip, sin otras opciones?",
+      "tipo": "opcion",
+      "opciones": [
+        "Instala los cinco y muestra un aviso sobre el quinto",
+        "Instala los cuatro que tienen hash y deja afuera el quinto",
+        "No instala ninguno, y dice cuál no tiene hash"
+      ],
+      "correcta": 2,
+      "explicacion": "Ninguno. En cuanto una línea lleva hash, pip lo exige en todas. Un paquete sin comprobar corre con los mismos permisos que los otros, así que comprobar cuatro de cinco dejaría la puerta abierta. Es fácil olvidarse del quinto, porque el programa no lo nombra: hay que mirar qué se instala, no solo qué se importa."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un paquete tiene un error de cálculo desde que se publicó. El equipo anotó su hash el primer día y hoy lo instala de nuevo: coincide. ¿Qué dice esa coincidencia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es el mismo archivo del primer día, con el mismo error",
+        "Que el paquete está bien: si tuviera un error, no coincidiría",
+        "Que nadie encontró todavía ninguna falla en ese paquete"
+      ],
+      "correcta": 0,
+      "explicacion": "Que es el mismo archivo. El hash compara contenido, no calidad: cuida igual a un paquete bueno que a uno con un error. Pedirle que diga si el código está bien es el error más común con esta herramienta. Tampoco sabe de avisos publicados; para eso hay que buscarlos, y es la tercera lectura."
+    }
+  ]
+}

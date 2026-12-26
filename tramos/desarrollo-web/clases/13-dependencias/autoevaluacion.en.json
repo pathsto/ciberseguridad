@@ -1,0 +1,46 @@
+{
+  "original": "ebb8e3f739c1",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A club keeps its application’s packages on a USB drive, with the list and the hashes. They were downloaded with Python 3.12. Another computer with the same Linux has Python 3.13. With no internet, pip says it can’t find any version of MarkupSafe that will do; it finds the others. What happened?",
+      "opciones": [
+        "The MarkupSafe file was damaged when it was copied",
+        "The folder has only the file for Python 3.12",
+        "The MarkupSafe hash for Python 3.13 is missing"
+      ],
+      "explicacion": "The file is missing. MarkupSafe has one for each Python version, and there’s only one in the folder. The others are written only in Python and work with both. A damaged file would give a different message: the hash doesn’t match. The third option is the most misleading: that hash will be needed too, but adding it doesn’t put the file in the folder. You fix it by downloading the file with a connection, and adding both."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a museum, a single commit moves a library to another version and changes the welcome text. Three days later they have to go back to the earlier version, but the new text has to stay. What’s the best thing to do?",
+      "opciones": [
+        "Undo only the library part, in a new commit, and install again",
+        "Run `git revert` on that commit and install again",
+        "Install the earlier version in the environment, without touching the repository"
+      ],
+      "explicacion": "Take back only that part, and reinstall. As in class 3, `git revert` undoes the whole commit: it would take the text with it. With two reasons in one commit you have to separate by hand what could have been separated when saving. The third fixes one computer for a while: the list still asks for the new version, and the next installation brings it back."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A doctor’s office exports its appointments to a spreadsheet. It’s going to update the library that writes the dates. The notes say: “the default format changes from `2027-03-04` to `04/03/2027`”. The tests check that the spreadsheet is generated and isn’t empty. What do you do first?",
+      "opciones": [
+        "Update on a branch and see whether any test fails",
+        "Rule out the update, because it changes a format",
+        "Write a test that looks at a date, and see it pass today"
+      ],
+      "explicacion": "The test. The line affects you and no test looks at it: if you update first, they’ll all pass and you won’t know anything new. With the date written in a test, the update makes it fail, and that’s where you decide, for example by asking for the format explicitly. Simply ruling it out leaves the problem for the next version. The order matters: seeing it pass today shows that the test describes what’s there."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A list has all its packages with `==` and a hash, and it was installed in an empty environment without errors. Which of these statements can be supported by that alone?",
+      "opciones": [
+        "“None of the packages has any known flaw”",
+        "“The installed files are the ones on the list”",
+        "“The list works for any computer”"
+      ],
+      "explicacion": "The second. With the environment empty, pip had to receive each file and compare it. For the first you have to look at something else, the security advisories for each version: a package with a known flaw goes through all the same, if it’s the file that was written down. The third depends on which hashes there are: if a package has one file per system and the list has only one, on another system it stops."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A community garden has a Flask application. The limit on what can be sent has been written in the code from the start: `app.config[\"MAX_CONTENT_LENGTH\"] = 200_000`. There are no routes with numbers. The list says:\n\n```text\nFlask==3.1.2\nWerkzeug==3.1.8\nJinja2==3.1.6 --hash=sha256:85ece445…\n```\n\nIrma wants to move Werkzeug to 3.1.9. Irma read in the notes that “`application/x-www-form-urlencoded` forms are no longer limited by `max_form_memory_size`, only by `max_content_length`”, and writes: “1. I install the new list in my usual environment. 2. If there are no errors, the hashes are fine. 3. I have to add a limit, as a friend did in their application”.\n\nPredict what will happen if Irma installs today’s list in an empty environment, and why. Say what you’d correct in the three steps. Explain whether that line in the notes changes what the application answers to a 300 kB form, and which test you’d show it with. Write what evidence would change your mind.",
+      "respuesta_modelo": "In an empty environment the list doesn’t install. It has a single hash, Jinja2’s, and that turns on the check for all of them: Flask and Werkzeug are missing theirs, and there are also packages the list doesn’t name, such as click or MarkupSafe. pip ends with an error and installs nothing. I’d correct it like this: 1, complete the list with the seven packages, each with `==` and its hash, compared with the one the index publishes, and install it in a new, empty environment, on a branch. 2, in the usual environment that list will give an error too, because Werkzeug 3.1.9 is new there and has no hash. And even if there were no errors, that would say nothing about the hashes of what was already there, because pip doesn’t look at it again. 3, there’s no need to add a limit: there already is one, and it’s the one the new version still respects. A 300 kB form gave 413 with 3.1.8 and will give 413 with 3.1.9, because it’s over the 200 000 bytes of `MAX_CONTENT_LENGTH`. The test: send 300 kB and expect 413, with each version. What would change my mind is 3.1.9 giving another code: I’d check whether that setting really applies in the application that’s running.",
+      "explicacion": "They’re the same notes as in the practice and the answer is different. Here the application is the one asking for the limit, so losing the one that came from Werkzeug goes unnoticed. If you copied the fix from the practice, check which question you skipped: which request shows it. If you said the list installs three packages, or only Jinja2, go back to “all or nothing”. If you accepted the installation in the usual environment as good, look at which package is new there and which ones pip doesn’t look at again. And if you added only the hashes for Flask and Werkzeug, the transitive ones are still missing: in that mode pip demands them too, even though the list doesn’t name them."
+    }
+  }
+}

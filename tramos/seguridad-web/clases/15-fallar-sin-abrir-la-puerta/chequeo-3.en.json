@@ -1,0 +1,32 @@
+{
+  "original": "2477628de6bc",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "A fictional case. A log keeps, for each change, the time, the action, the object and `\"actor\": \"agente\"` (agent). The agent works for twelve people. An invoice changed and nobody recognises the change. Which field should have been recorded to know who asked it for the change?",
+      "opciones": [
+        "The version of the agent’s program",
+        "On whose behalf it was acting",
+        "The time it took to do it"
+      ],
+      "explicacion": "On whose behalf. With `actor` you know that the agent carried it out, and that is as far as that log can go: there are twelve candidates. The version and the duration may be useful for something else, for example for finding a bug in the program. Beware of the easy way out of putting only the person: it would look as if they had done it."
+    },
+    "c3-2": {
+      "enunciado": "A fictional case. A JSON log has this event, a denied sign-in: `{\"actor\": null, \"accion\": \"ingresar\", \"objeto\": \"cuenta:pablo\", \"resultado\": \"negado\"}`. There are nine more like it in the same minute. What can be stated?",
+      "opciones": [
+        "That Pablo forgot the password and tried ten times",
+        "That someone stole Pablo’s password",
+        "That there were ten attempts to sign in with the account `pablo`, and none succeeded"
+      ],
+      "explicacion": "That and no more. The field that names Pablo is `objeto`, the account someone tried to use. `actor` is `null` because nobody got as far as being identified. It may have been Pablo or anyone who knows his account name, and there may even have been more than one person. Nor does it follow that the password was stolen: it was denied all ten times. The most common mistake is to read the typed name as if it said who typed it."
+    },
+    "c3-3": {
+      "enunciado": "A fictional case. An estate agency’s form is recorded whole in the log. A team replaces the `clave` field (password) with asterisks. Months later they add the field `numero_de_tarjeta` (card number). What would have kept it from ending up in the log?",
+      "opciones": [
+        "The log accepting only a fixed list of fields",
+        "Someone deleting the old lines every month",
+        "The log using JSON instead of running text"
+      ],
+      "explicacion": "A fixed list of what goes in. Anything new stays out until someone decides otherwise. Masking a field by its name works for those already known. Deleting old lines shortens the time it is kept, and meanwhile it is there. JSON keeps data from breaking the line, and stores a card as easily as anything else."
+    }
+  }
+}

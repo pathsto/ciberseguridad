@@ -1,0 +1,32 @@
+{
+  "original": "303b49aee31c",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "In the reading’s `asignar` function, the second change fails and `with con:` undoes the first. In which of the three places does the event with the result `hecho` (done) go, so that the log does not say something false?",
+      "opciones": [
+        "In A, before opening the transaction",
+        "In B, at the end and inside the transaction",
+        "In C, after the transaction"
+      ],
+      "explicacion": "In C. You get there only if the `commit` has already been done. In A it would be recorded before trying. B looks just as safe, because if the second change fails you do not get there. But the `commit` is still to come, and it can fail too, and the log is another file: the `rollback` does not erase its line. What is recorded inside a transaction is not undone with it."
+    },
+    "c2-2": {
+      "enunciado": "A fictional case. A library shows, when something fails: “We could not save the loan. Reference: 9b41d7e0a263”. The detail stays in its log. A reader says that this reference is dangerous, because anyone can copy it. What do you answer?",
+      "opciones": [
+        "They are right: with the reference you can read the detail of the error",
+        "It opens nothing: it is for finding the event, if you can already read the log",
+        "They are right: it should be a sequential number, which is easier to control"
+      ],
+      "explicacion": "It opens nothing. It is a random code that does not say what failed and gives no access. To use it you have to be able to get into the log, which has its own permissions. A sequential number would be worse: it would tell how many failures there have been. What would be a problem is putting the detail on the page, or a link that shows it without asking for permission."
+    },
+    "c2-3": {
+      "enunciado": "A fictional case. An online shop charges and then reserves the product. The two changes have a `commit` each. When the reservation fails, the buyer sees: “Something failed. Reference: 51c0…”. What is fixed?",
+      "opciones": [
+        "The page: it shows nothing internal. The charge may be there without the reservation",
+        "The operation: if the error page is seen, the charge was undone",
+        "Both: the reference joins the charge with the reservation"
+      ],
+      "explicacion": "Only the page. What the person sees and what was left in the database are two different things, and they are checked separately. With a `commit` after the charge, the charge is already saved when the reservation fails. The reference helps to find what happened, and undoes nothing. A neat message can cover up a half-done operation."
+    }
+  }
+}

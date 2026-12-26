@@ -1,0 +1,7 @@
+{% extends "marco.html" %}
+{% block titulo %}Página pedida{% endblock %}
+{% block cuerpo %}
+{% if texto is none %}<p role="alert">No se pudo abrir ese enlace.</p>
+{% else %}<pre>{{ texto }}</pre>{% endif %}
+<p><a href="{{ url_for('reparaciones.lista') }}">Volver</a></p>
+{% endblock %}

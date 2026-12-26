@@ -1,0 +1,32 @@
+{
+  "original": "fe6918abf21b",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A group requested a change to its bookings page. It arrives with this message: “Done. I added 12 tests and they all pass”. You run them and it’s true. What do you know about the change from that alone?",
+      "opciones": [
+        "That it does what was requested",
+        "That what those tests look at passes",
+        "That what already worked still works"
+      ],
+      "explicacion": "That what those tests look at passes, and nothing else. You don’t yet know what they look at. They may not touch the case that mattered, or may not look at what already worked. The most common mistake is counting: twelve sounds like a lot. You have to open them and ask, for each one, which failure in the code it would let through."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A museum requested: “It shouldn’t be possible to book a visit for a day that has already passed”. The proposal rejects dates earlier than today. It brings two tests: yesterday is rejected and tomorrow goes in. It also changes the text on the home page. Everything passes. What do you answer?",
+      "opciones": [
+        "It goes in: it does what was requested and the rest breaks nothing",
+        "It goes back: a test with today’s date is missing",
+        "It goes back: nobody requested the text on the home page"
+      ],
+      "explicacion": "It goes back because of the home page: it’s something else, with another reason, and nobody decided on that text. “Breaks nothing” isn’t enough; someone has to look at it and approve it separately. The test with today would be useful, and you can suggest it, but it isn’t a reason to send it back: today hasn’t passed, so rejecting only what’s earlier than today is what was requested."
+    },
+    "c1-3": {
+      "enunciado": "You send a proposal back with a test of yours. You run it with the proposal as it arrived, and it passes. You run it with your correction, and it passes too. What does that show?",
+      "opciones": [
+        "That this test doesn’t tell one version from the other",
+        "That the proposal was right and has to be accepted",
+        "That the correction changed nothing in the code"
+      ],
+      "explicacion": "That it doesn’t tell them apart. A test that’s useful for sending something back fails with what arrived and passes with the corrected version. You may have misunderstood the problem, or the test may look at something else: it has to be reviewed. It isn’t enough to say that the proposal was right, because there are other cases it didn’t look at, nor that your correction did nothing."
+    }
+  }
+}
