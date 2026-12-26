@@ -132,6 +132,12 @@ La ficha que traen las etapas 2, 4 y 7 es un archivo de su propio laboratorio. N
 - En la tabla `cambios` de una copia recuperada aparece la acción `recuperar`, con `sistemas` en `actor` y `prestamos/N` o `pedidos/N` en `objeto`.
 - La entrega, en `etapa-8/`: `huellas.txt`, `linea.csv` (`desde`, `hasta`, `que_paso`, `fuente`, `certeza`), `explicaciones.csv` (`id`, `explicacion`, `esperaba_ver`, `en_contra`, `estado`), `afirmaciones.csv` (`n`, `veredicto`, `evidencia`, `por_que`), `decisiones.csv` (`orden`, `que_se_corta`, `que_frena`, `que_se_pierde`, `quien_autoriza`, `hasta`), `recuperacion.csv` (`tabla`, `id`, `estado`, `de_donde`), `recuperacion.txt`, `aviso.md`, con cuatro partes numeradas, y `comparacion.txt`. `mis-reglas.txt` puede no estar.
 
+**De la etapa 9**, en `labs/09-explicarlo-y-sostenerlo-ante-preguntas`:
+
+- La entrega, en `etapa-9/`: `informe.md`, con siete partes numeradas; `defensa.csv` (`n`, `tipo`, `pregunta`, `respuesta`, `evidencia`, `premisa`, `resultado`); `correccion.md`, con tres partes; y `sorteo.json`, si se usó `sortear.py`.
+- En el informe, cada afirmación lleva una marca, como `[A1]`, con su fila en la parte 7. Las rutas van desde `proyecto/`.
+- Cita los archivos que dejan las otras etapas. `probar.py` los toma de las soluciones publicadas, en la lista `PIEZAS`: si una etapa cambia el nombre de un archivo de su entrega, se cambia también ahí.
+
 ## Cuentas
 
 Equipo: `olga` (rol `coordinacion`), `nadia` (`prestamos`), `teo` (`deposito`), `simon` (`sistemas`), `pilar` (`tesoreria`). `gaspar` (`prestamos`) no está en la ficha, a propósito. Grupos (rol `grupo`): `lola`, `ramiro`, `ines`, `tomas`, `vera`, `hugo`, con `grupo_id` del 1 al 6 en ese orden.

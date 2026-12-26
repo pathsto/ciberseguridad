@@ -1,0 +1,32 @@
+{
+  "original": "7bf0d9379e49",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. You are defending a report that says: “The assistant proposes appointments and a person confirms them.” Your agent asks: “Why did you allow the assistant to confirm appointments unchecked?” What do you do first?",
+      "opciones": [
+        "Look in the report and in the program for who confirms",
+        "Explain what the advantages were of letting it confirm alone",
+        "Add to the report that the assistant confirms unchecked"
+      ],
+      "explicacion": "Check what the question takes for granted. The report says the opposite, so one of the two is wrong: the program settles it, not the tone of the question. Explaining the advantages accepts something that may not have happened. Adding it to the report is worse: a claim of yours would come to rest on what an agent said."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Without looking, you answered that the backup is made every night. Then you find in the log that it isn’t made on Sundays. The report says “every night”. What should you do?",
+      "opciones": [
+        "Change the answer you noted, so that it matches the log",
+        "Leave the answer as it came and correct the sentence in the report",
+        "Leave both, because six nights out of seven is nearly always"
+      ],
+      "explicacion": "The report is corrected and the answer stays as it came. The answer shows what you believed, and that’s what makes the defence useful. If you tidy it up, a month from now nobody knows where the correction came from. “Nearly always” would be another sentence: the one in the report says “every”."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. You are asked: “How many people use the shared account at the front desk?” You don’t know. Which is the best answer?",
+      "opciones": [
+        "“I reckon three or four, because that’s the number of shifts there are in a week”",
+        "“I don’t know, and it changes nothing: the account has a good password”",
+        "“I don’t know. I’ll ask the manager and look at a week of sign-ins”"
+      ],
+      "explicacion": "The third says that the information is missing and how to get it. The first may be a good suspicion, and put like that it will end up in the report as if someone had counted. The second answers another question: how many people use an account matters for knowing who did something, even if the password is good."
+    }
+  }
+}
