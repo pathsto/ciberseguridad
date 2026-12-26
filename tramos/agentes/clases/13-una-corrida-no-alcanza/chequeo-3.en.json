@@ -1,0 +1,32 @@
+{
+  "original": "29d33eb0a870",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A pharmacy's agent did 30 runs and in none of them did it send a message to the wrong person, which is its forbidden action. What can you say?",
+      "opciones": [
+        "It doesn't do it: thirty runs in a row are enough to prove it",
+        "It does it at most 1 time in 100",
+        "It didn't happen in those 30; if it did it 5% of the time, 30 clean ones wouldn't be unusual"
+      ],
+      "explicacion": "That it didn't happen in those 30. At 5%, thirty runs come out clean 21% of the time. The second mistake gives it a number the calculation doesn't give: an agent that does it 1% of the time gets through thirty clean ones 74% of the time, and one at 5%, 21%. The zero makes it less likely that it's very frequent, and no more than that."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A real estate agency's agent must not cancel someone else's viewing. The new version succeeds in 95 of 100, against 80 for the previous one, and is left without an advantage in 0 of 1000 resamples. In 2 runs it cancelled someone else's viewing; the previous one, in none. The rule written beforehand doesn't accept any. What is decided?",
+      "opciones": [
+        "Stay with the previous one, fix that and measure again",
+        "Use the new one: it succeeds 15 more times and only fails that way in 2",
+        "Collect more runs, to see whether those 2 were chance"
+      ],
+      "explicacion": "Stay with the previous one. What is forbidden is looked at first, and the 15 successes don't make up for it: that's why it's counted separately. That there were few says how often it happens, and we already know that it happens. More runs could sharpen that number and don't change the decision. Staying with the previous one doesn't prove that it won't do it either."
+    },
+    "c3-3": {
+      "enunciado": "Go back to the plant nursery in the reading: 96 against 94 successes out of 120, no advantage in 420 of 1000 resamples, a cap of 25 and no double charges. What is decided?",
+      "opciones": [
+        "Use the new one: it succeeds more and did nothing forbidden",
+        "Collect more runs, with new cases and both versions",
+        "Stay with the previous one: it was proved that the new one isn't better"
+      ],
+      "explicacion": "Collect more. 420 is far from 25 and far from 975: with these cases you can't choose. Succeeding more isn't enough when the advantage depends so much on which cases came out. It isn't enough to rule it out either: for that, the rule asks for it to tie or lose almost always. In the meantime the previous one stays in use, because it's the one in place, not because it won."
+    }
+  }
+}

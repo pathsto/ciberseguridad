@@ -1,5 +1,5 @@
 ---
-original: e7118871e3ce
+original: 047df99bdf4b
 ---
 # From the request to the answer
 
@@ -21,6 +21,8 @@ Nuria is asking for erasure. Periods in days do not count the starting day (arti
 
 **3. Where is it?** You follow the record row by row to every copy. Then you search by name, by phone number and by email address, because the record may have gaps.
 
+The game library finds five copies, plus one created by the request itself. There are three places it checked that no longer have anything about Nuria. In August the fee spreadsheet was replaced by an accounting program, where the accountant looks at the receipts. The old emails with that spreadsheet were deleted, and the accountant confirmed deleting theirs. The agent’s history is deleted after 30 days: her last conversation, on 3 August, left it on 2 September.
+
 **4. What is done with each copy?** Article 16 names two situations in which data is not deleted: when it could harm the rights or legitimate interests of other people, and when there is a legal obligation to keep it. Outside those, what is no longer needed is deleted.
 
 | Copy | Decision | Reason and date |
@@ -29,17 +31,18 @@ Nuria is asking for erasure. Periods in days do not count the starting day (arti
 | Tournament list | Deleted | She asked to leave |
 | Agent’s memory | Deleted | There are no enquiries left to answer |
 | Receipt for the fee of 3 August 2026 | Kept until 3 August 2036 | Article 328 of the Civil and Commercial Code requires receipts to be kept for ten years from their date by those obliged to keep accounts |
+| This request and its answer | Kept until 16 September 2028 | To show what was answered if there is a claim. The game library chose the date |
 | Backup: made on Sundays and deleted on its own after 28 days | Kept until 11 October | A single person cannot be taken out. The last one that includes her is from Sunday 13 September |
 
 The last row is a decision by the game library, not a rule found in those articles: that is why it has a reason, a date and a task. If that backup is restored before 11 October, Nuria has to be deleted again.
 
 **5. What do you answer?** What was done, what is left, why and until when.
 
-> Nuria: on 16 September we deleted your file, your place on the announcements list and the note our automatic assistant had. We are keeping the receipt for your fee of 3 August until 3 August 2036, because the Civil and Commercial Code requires us to keep it for ten years. Your data is also still in a backup that deletes itself on 11 October; until then we will not use it for anything else. If something does not add up, reply to this message.
+> Nuria: on 16 September we deleted your file, your place on the announcements list and the note our automatic assistant had. We are keeping the receipt for your fee of 3 August until 3 August 2036, because the Civil and Commercial Code requires us to keep it for ten years. Your data is also still in a backup that deletes itself on 11 October; until then we will not use it for anything else. We are also keeping this request and its answer until 16 September 2028, so that we can show what we did. If something does not add up, reply to this message.
 
 ## What the answer cannot say
 
-- **“We deleted everything.”** It is not true: two things are left.
+- **“We deleted everything.”** It is not true: three things are left.
 - **“We can’t delete anything because the law requires us to keep receipts.”** The obligation covers the receipt, not the file or the list.
 - **“The supplier has already deleted it”**, if they have only been asked. You write “we asked for it on such a day” until you have confirmation. When the data was passed on or transferred to someone else, article 16 also requires telling them about the erasure within the fifth working day.
 

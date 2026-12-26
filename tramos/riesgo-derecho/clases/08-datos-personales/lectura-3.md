@@ -18,6 +18,8 @@ Nuria pide supresión. Los plazos en días no cuentan el día de partida (artíc
 
 **3. ¿Dónde está?** Se sigue el registro fila por fila hasta cada copia. Después se busca por nombre, por teléfono y por correo, porque el registro puede tener huecos.
 
+La ludoteca encuentra cinco copias, más una que crea el propio pedido. Hay tres lugares que revisó y ya no tienen nada de Nuria. La planilla de cuotas se reemplazó en agosto por un programa de contabilidad, donde el contador consulta los comprobantes. Los correos viejos con esa planilla se borraron, y el contador confirmó que borró los suyos. El historial del agente se borra a los 30 días: su última conversación, del 3 de agosto, salió el 2 de septiembre.
+
 **4. ¿Qué se hace con cada copia?** El artículo 16 nombra dos situaciones en las que no se borra: cuando puede perjudicar derechos o intereses legítimos de otras personas, y cuando hay una obligación legal de conservar. Fuera de eso, lo que ya no hace falta se borra.
 
 | Copia | Decisión | Motivo y fecha |
@@ -26,17 +28,18 @@ Nuria pide supresión. Los plazos en días no cuentan el día de partida (artíc
 | Lista de torneos | Se borra | Pidió salir |
 | Memoria del agente | Se borra | Ya no hay consultas que contestar |
 | Comprobante de la cuota del 3 de agosto de 2026 | Se conserva hasta el 3 de agosto de 2036 | El artículo 328 del Código Civil y Comercial pide guardar los comprobantes diez años desde su fecha, a quien está obligado a llevar contabilidad |
+| Este pedido y su respuesta | Se conservan hasta el 16 de septiembre de 2028 | Mostrar qué se contestó si hay un reclamo. La fecha la eligió la ludoteca |
 | Copia de seguridad: se hace los domingos y se borra sola a los 28 días | Se conserva hasta el 11 de octubre | No se puede sacar a una sola persona. La última que la incluye es del domingo 13 de septiembre |
 
 La última fila es una decisión de la ludoteca, no una regla que esté en esos artículos: por eso lleva motivo, fecha y una tarea. Si antes del 11 de octubre se restaura esa copia, hay que volver a borrar a Nuria.
 
 **5. ¿Qué se contesta?** Lo que se hizo, lo que queda, por qué y hasta cuándo.
 
-> Nuria: el 16 de septiembre borramos tu ficha, tu lugar en la lista de avisos y la nota que tenía nuestro asistente automático. Conservamos el comprobante de tu cuota del 3 de agosto hasta el 3 de agosto de 2036, porque el Código Civil y Comercial pide guardarlo diez años. Tus datos siguen también en una copia de seguridad que se borra sola el 11 de octubre; hasta entonces no la usamos para otra cosa. Si algo no te cierra, respondé este mensaje.
+> Nuria: el 16 de septiembre borramos tu ficha, tu lugar en la lista de avisos y la nota que tenía nuestro asistente automático. Conservamos el comprobante de tu cuota del 3 de agosto hasta el 3 de agosto de 2036, porque el Código Civil y Comercial pide guardarlo diez años. Tus datos siguen también en una copia de seguridad que se borra sola el 11 de octubre; hasta entonces no la usamos para otra cosa. Guardamos además este pedido y su respuesta hasta el 16 de septiembre de 2028, para poder mostrar qué hicimos. Si algo no te cierra, respondé este mensaje.
 
 ## Lo que la respuesta no puede decir
 
-- **«Borramos todo».** No es cierto: quedan dos cosas.
+- **«Borramos todo».** No es cierto: quedan tres cosas.
 - **«No podemos borrar nada porque la ley pide guardar comprobantes».** La obligación alcanza al comprobante, no a la ficha ni a la lista.
 - **«El proveedor ya lo borró»**, si solo se lo pidieron. Se escribe «lo pedimos el día tal» hasta tener la confirmación. Cuando los datos se cedieron o transfirieron a otro, el artículo 16 obliga además a avisarle de la supresión dentro del quinto día hábil.
 

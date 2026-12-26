@@ -14,7 +14,7 @@ Un registro prolijo puede estar incompleto. Estos cuatro huecos se buscan a prop
 
 ## Anotar un país no es resolverlo
 
-El artículo 12 de la Ley 25.326 prohíbe transferir datos personales a países que no den una protección adecuada, y nombra excepciones. El decreto que la reglamenta agrega otra: que la persona lo haya consentido expresamente. Que un país cumpla no se adivina.
+El artículo 12 de la Ley 25.326 prohíbe transferir datos personales a países que no den una protección adecuada, y nombra excepciones. El decreto que la reglamenta agrega otra: que la persona lo haya consentido expresamente. También dice que la protección adecuada puede venir de las cláusulas de un contrato. Que un país cumpla no se adivina.
 
 En el registro va el país. Al lado va la pregunta: **¿ese país da una protección adecuada, o qué excepción se usa?** Si no lo sabés, es una pregunta para una persona especialista, y queda escrita con su artículo. Escribir «Estados Unidos» en una celda no autoriza el envío; no escribirlo lo esconde.
 

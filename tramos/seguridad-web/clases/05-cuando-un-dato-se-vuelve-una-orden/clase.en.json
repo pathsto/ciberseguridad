@@ -1,0 +1,101 @@
+{
+  "original": "1e8a267a08d8",
+  "titulo": "When data becomes a command: injection",
+  "objetivos": [
+    "Identify in a program who reads a command, which part someone else wrote and where they are joined.",
+    "Separate a value with parameters, and choose from a list of your own what cannot be one.",
+    "Fix, where it is used, data that was already stored or that an agent proposed.",
+    "Call another program with a list of arguments, no shell, and `--` before someone else’s data.",
+    "Write for each cause a test that fails without the fix, without breaking ordinary use."
+  ],
+  "saber_antes": [
+    "Read a query with `SELECT`, `WHERE`, `AND`, `OR` and `ORDER BY`, and pass it a value with `?`, as in classes 2 and 12 of Data and databases. The first reading recalls it.",
+    "Read and change a short Python program, with functions, lists, dictionaries and `if`, as in Problem solving and programming.",
+    "Run a program with arguments in a terminal and know what quotes are for, as in class 11 of Architecture. The review recalls it.",
+    "Flask, the tests and `subprocess` are explained here."
+  ],
+  "entender": [
+    "Why data that travels pasted to a command can change it, and why cleaning it does not fix the cause.",
+    "Which parts of a command cannot travel as a parameter, and how they are chosen.",
+    "Why taking out the shell is not enough when the program being called also reads options."
+  ],
+  "construir": {
+    "que": "Five functions of a Flask application that keep other people’s data separate from commands, with the tests that look after it and a table joining data, command, fix and test.",
+    "comprobar": "Before the fix, the test texts change how many rows come back or what the label program does; afterwards, they do not. The case that exposes badly done work is undoing a fix: if no test fails, that row of the table was not being looked after. Check too that `D'Ávila` is found and that `Pantalla de 6\" partida` is printed as it is."
+  },
+  "bibliografia": {
+    "inyeccion-owasp": {
+      "para_que": "In English. “Injection Prevention Rules” is the first reading in part 1: a safe interface, validating and, if there is no other way, escaping."
+    },
+    "comandos-owasp": {
+      "para_que": "In English. “Argument Injection” shows that data can change a program without calling another. The defences include `--`."
+    },
+    "subprocess-python-es": {
+      "para_que": "In Spanish, with this section in English. What changes with `shell=True` and the exception for `.bat` files on Windows."
+    },
+    "subprocess-python-en": {
+      "para_que": "In English. The same documentation."
+    },
+    "sql-owasp": {
+      "para_que": "In English. “Primary Defenses”: which parts of a query do not accept parameters and how they are chosen from a list of your own."
+    },
+    "sqlite3-python-es": {
+      "para_que": "In Spanish. Placeholders, with the example of what not to do."
+    },
+    "sqlite3-python-en": {
+      "para_que": "In English. The same documentation."
+    },
+    "argparse-python-es": {
+      "para_que": "In Spanish. “Argumentos conteniendo -”: what a program does with an argument starting with a hyphen, and what `--` is for."
+    },
+    "argparse-python-en": {
+      "para_que": "In English. The same documentation."
+    },
+    "sql-portswigger": {
+      "para_que": "In English. Only “Second-order SQL injection”, which explains the case of stored data. The rest of the page teaches how to attack and is not needed for this class."
+    },
+    "inyeccion-top10": {
+      "para_que": "In English. Other interpreters where the same thing happens, and how to look for this flaw by reading the code."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The box that showed too much (8 min)",
+      "texto": "A fictional case. A music school has a page where each family sees its children’s receipts. You can search by the name of the class. A mother searched for `Coro d'inverno`, the name of a workshop, and the page gave an error. Another day, someone typed an odd text in that box and saw other families’ receipts. Someone proposes banning apostrophes. Why could each thing happen? Are they two problems or one? What would you change, and what would happen to `Coro d'inverno`? In which other parts of an application would you look for the same thing? Answer without looking anything up and explain why. Keep the answer: you will revise it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "When data becomes a command (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Together or separate (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "What cannot go as a parameter (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Columns and stored data (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A program also takes commands (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who else reads the data (6 min)"
+    },
+    "practica": {
+      "titulo": "Five pieces of data that become commands (185 min)"
+    },
+    "error": {
+      "titulo": "Notes for the next function (17 min)",
+      "pista": "For each note, ask yourself who reads that data and at what moment the command is built. If it proposes swapping one fix for another, ask whether that part is a value or part of the command."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

@@ -29,7 +29,7 @@ Con una sola fila, «teléfonos de socios», no habría manera de elegir una fec
 
 | Columna | Ley 25.326, Argentina | Reglamento General de Protección de Datos, Unión Europea |
 |---|---|---|
-| Para qué | Art. 4: no se usan para algo incompatible con lo que motivó pedirlos | Art. 5.1.b y art. 30.1.b |
+| Para qué | Art. 4: no se usan para algo distinto o incompatible con lo que motivó pedirlos | Art. 5.1.b y art. 30.1.b |
 | Qué datos y de quién | Art. 4: adecuados y no excesivos para ese fin | Art. 5.1.c y art. 30.1.c |
 | Quién decide | Art. 2: define al responsable y al usuario de datos | Art. 30.1.a |
 | Quién más los recibe | Art. 11, sobre pasarlos a otros, y art. 25, sobre servicios por encargo | Art. 30.1.d |

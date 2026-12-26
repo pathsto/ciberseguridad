@@ -1,5 +1,5 @@
 ---
-original: 9088dc050647
+original: 1b1c8862001b
 ---
 # One row per use
 
@@ -32,7 +32,7 @@ With a single row, “members’ phone numbers”, there would be no way to choo
 
 | Column | Law 25.326, Argentina | General Data Protection Regulation, European Union |
 |---|---|---|
-| What for | Art. 4: data is not used for something incompatible with the reason it was asked for | Art. 5(1)(b) and Art. 30(1)(b) |
+| What for | Art. 4: data is not used for something different from, or incompatible with, the reason it was asked for | Art. 5(1)(b) and Art. 30(1)(b) |
 | Which data and whose | Art. 4: adequate and not excessive for that purpose | Art. 5(1)(c) and Art. 30(1)(c) |
 | Who decides | Art. 2: defines the controller and the data user | Art. 30(1)(a) |
 | Who else receives it | Art. 11, on passing data to others, and Art. 25, on services provided on another’s behalf | Art. 30(1)(d) |

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una biblioteca manda su política en `Content-Security-Policy-Report-Only` desde hace un mes. En la consola no hay avisos por scripts propios. Hay uno por el `<script>` de un comentario. Alguien concluye: «Ya está, lo frenó». ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no: ese script se ejecutó; falta mandar la política activa",
+        "Que sí: el aviso muestra que el navegador lo bloqueó",
+        "Que todavía no: primero hay que adaptar también ese script"
+      ],
+      "correcta": 0,
+      "explicacion": "Se ejecutó. En solo aviso, el navegador anota lo que habría bloqueado y sigue. El mes sirvió para otra cosa: saber que los scripts propios ya cumplen. Por eso se puede activar. La tercera opción confunde los dos grupos: adaptar el script del comentario sería darle permiso. Para distinguir los modos hay que mirar el nombre de la cabecera, no los mensajes."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. La política de un sitio es `script-src 'nonce-…'; object-src 'none'; base-uri 'none'`, activa. El menú dejó de abrirse. Su código está en `/static/menu.js`, del mismo sitio, y la etiqueta es `<script src=\"/static/menu.js\"></script>`. ¿Qué conviene cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "La política: agregar `'unsafe-inline'`, para que acepte los scripts propios",
+        "El archivo: pasar su contenido a un bloque dentro de la página",
+        "La etiqueta: agregarle el nonce de esa respuesta"
+      ],
+      "correcta": 2,
+      "explicacion": "La etiqueta. Esta política pide el nonce a todos los scripts, vengan de donde vengan. Pasar el contenido a la página no cambia nada: sin nonce, el bloque también se frena. `'unsafe-inline'` habla de código escrito en la página y no de archivos. Además, los navegadores lo ignoran cuando hay un nonce. Pensar que lo del mismo servidor pasa solo es el error más probable: eso lo dice `'self'`, que acá no está."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Con la política en solo aviso, la consola de un vivero muestra tres avisos: un `onclick` de su botón «Agregar», un `<script>` del pie de su plantilla y un `onerror` en la opinión de una clienta. ¿Qué hay que adaptar antes de activar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los tres, para que la consola quede sin avisos",
+        "El botón y el pie; el aviso de la opinión tiene que seguir",
+        "Solo el pie: el código de un atributo no se puede adaptar"
+      ],
+      "correcta": 1,
+      "explicacion": "El botón y el pie. El pie lleva el nonce en su etiqueta. El código del botón pasa a un script con `addEventListener`, porque un atributo no puede llevarlo: se adapta, pero de otra manera. El `onerror` de la opinión es lo que se quiere frenar. Si el objetivo fuera una consola vacía, terminarías aprobando código ajeno. Ese aviso, además, es una pista: dice que las opiniones salen sin escape."
+    }
+  ]
+}

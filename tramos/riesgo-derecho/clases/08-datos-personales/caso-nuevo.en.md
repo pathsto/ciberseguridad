@@ -1,5 +1,5 @@
 ---
-original: a4c0d47c34bd
+original: 515b523c93e5
 ---
 **Help allowed:** no help. You can use a calendar and the readings.
 
@@ -7,7 +7,7 @@ original: a4c0d47c34bd
 
 ## A workshop that rents out bicycles (25 min)
 
-**Fictional case.** A workshop in Argentina rents out bicycles. It has this record, complete except for one cell:
+**Fictional case.** A workshop in Argentina, obliged to keep accounts, rents out bicycles. It has this record, complete except for one cell:
 
 | What for | Which data | Where | Who else receives it | Country | When it is deleted |
 |---|---|---|---|---|---|

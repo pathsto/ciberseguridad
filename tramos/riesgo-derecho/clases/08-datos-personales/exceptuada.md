@@ -18,7 +18,7 @@ Sirve para cualquier artículo. Está resuelta con uno que ya conocés:
 | A quién obliga | Al responsable o usuario del banco de datos |
 | A qué | A corregir, actualizar o borrar en un máximo de 5 días hábiles desde el reclamo |
 | Con qué excepción | Perjuicio a derechos o intereses legítimos de terceros, u obligación legal de conservar |
-| Qué pasa si no se cumple | La persona puede ir a la justicia con la acción de hábeas data (inciso 3) |
+| Qué pasa si no se cumple | La persona puede ir a la justicia con la acción de hábeas data, el pedido a un juez para ver o corregir los datos propios (inciso 3) |
 | Qué queda como pregunta | Si el caso tiene alguna norma especial, por ejemplo de su rubro |
 
 ## 1. Los dos textos (10 min)
@@ -26,6 +26,8 @@ Sirve para cualquier artículo. Está resuelta con uno que ya conocés:
 **Texto A: el que regía el 18 de diciembre de 2026.** El apartado 5 del artículo 30 dice que las obligaciones de los apartados 1 y 2, llevar el registro,
 
 > «no se aplicarán a ninguna empresa ni organización que emplee a menos de 250 personas, a menos que el tratamiento que realice pueda entrañar un riesgo para los derechos y libertades de los interesados, no sea ocasional, o incluya categorías especiales de datos personales indicadas en el artículo 9, apartado 1, o datos personales relativos a condenas e infracciones penales a que se refiere el artículo 10».
+
+Las categorías especiales son, por ejemplo, la salud, la religión o las opiniones políticas.
 
 **Texto B: el que lo reemplaza.** Se adoptó en diciembre de 2026, en un reglamento que modifica el anterior. Dicho con nuestras palabras:
 
@@ -36,7 +38,7 @@ Sirve para cualquier artículo. Está resuelta con uno que ya conocés:
 
 El artículo 35 da ejemplos de alto riesgo: decidir sobre personas con perfiles automáticos que las afectan de manera importante, tratar a gran escala datos de salud u otras categorías especiales, u observar a gran escala un lugar público.
 
-Leelo en la página 20 del [documento oficial](https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/es/pdf).
+Leelo en la página 20, según el número que está al pie (en el visor es la 21), del [documento oficial](https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/es/pdf).
 
 Completá para cada texto: a quién exceptúa, qué hace caer la excepción y a qué actividades se les pide entonces el registro.
 
@@ -54,7 +56,7 @@ Después, en un renglón: ¿qué mira A y qué mira B?
 
 ## 3. Cuál rige hoy (5 min)
 
-El texto B empieza a regir **a los veinte días de su publicación** en el Diario Oficial de la Unión Europea (artículo 8, página 37 del mismo documento). El 23 de diciembre de 2026 estaba firmado y faltaba publicarlo.
+El texto B empieza a regir **a los veinte días de su publicación** en el Diario Oficial de la Unión Europea (artículo 8, página 37 al pie, 38 en el visor, del mismo documento). El 23 de diciembre de 2026 estaba firmado y faltaba publicarlo.
 
 1. Abrí el [expediente 2025/0130(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0130%28COD%29) del Parlamento Europeo, en inglés. Buscá si ya no dice *awaiting publication in Official Journal* y si figura la fecha de publicación.
 2. Si hay fecha, sumale veinte. Ejemplo con una fecha inventada: publicado el 4 de un mes, rige desde el 24.

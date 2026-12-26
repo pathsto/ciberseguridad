@@ -1,5 +1,5 @@
 ---
-original: 5a48193711a9
+original: f386a54298ca
 ---
 **Help allowed:** documentation. You have to open official pages for the last part. Do not use a summary or an assistant to decide what the article says.
 
@@ -21,7 +21,7 @@ It works for any article. It is filled in here with one you already know:
 | Who it binds | The controller or user of the database |
 | What it requires | Correcting, updating or deleting within 5 working days at most from the claim |
 | With what exception | Harm to the rights or legitimate interests of third parties, or a legal obligation to keep the data |
-| What happens if it is not met | The person can go to court with the habeas data action (paragraph 3) |
+| What happens if it is not met | The person can go to court with the habeas data action, a request to a judge to see or correct one’s own data (paragraph 3) |
 | What is left as a question | Whether the case has some special rule, for example for its line of business |
 
 ## 1. The two texts (10 min)
@@ -29,6 +29,8 @@ It works for any article. It is filled in here with one you already know:
 **Text A: the one in force on 18 December 2026.** Article 30(5) says that the obligations in paragraphs 1 and 2, keeping the record,
 
 > “shall not apply to an enterprise or an organisation employing fewer than 250 persons unless the processing it carries out is likely to result in a risk to the rights and freedoms of data subjects, the processing is not occasional, or the processing includes special categories of data as referred to in Article 9(1) or personal data relating to criminal convictions and offences referred to in Article 10.”
+
+Special categories are, for example, health, religion or political opinions.
 
 **Text B: the one that replaces it.** It was adopted in December 2026, in a regulation that amends the earlier one. In our own words:
 
@@ -39,7 +41,7 @@ It works for any article. It is filled in here with one you already know:
 
 Article 35 gives examples of high risk: deciding about people with automated profiles that affect them significantly, processing health data or other special categories on a large scale, or monitoring a public place on a large scale.
 
-Read it on page 20 of the [official document](https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf).
+Read it on page 20, by the number at the foot of the page (21 in the viewer), of the [official document](https://data.consilium.europa.eu/doc/document/PE-49-2026-INIT/en/pdf).
 
 For each text, complete: who it exempts, what makes the exemption fall and which activities then need the record.
 
@@ -57,7 +59,7 @@ Then, in one line: what does A look at, and what does B look at?
 
 ## 3. Which one is in force today (5 min)
 
-Text B enters into force **on the twentieth day after its publication** in the Official Journal of the European Union (Article 8, page 37 of the same document). On 23 December 2026 it was signed and still had to be published.
+Text B enters into force **on the twentieth day after its publication** in the Official Journal of the European Union (Article 8, page 37 at the foot, 38 in the viewer, of the same document). On 23 December 2026 it was signed and still had to be published.
 
 1. Open the European Parliament’s [procedure file 2025/0130(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0130%28COD%29), in English. Check whether it no longer says *awaiting publication in Official Journal* and whether the publication date is there.
 2. If there is a date, add twenty. Example with an invented date: published on the 4th of a month, in force from the 24th.

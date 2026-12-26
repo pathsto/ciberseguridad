@@ -4,7 +4,7 @@
 
 ## Un taller que alquila bicicletas (25 min)
 
-**Caso ficticio.** Un taller de Argentina alquila bicicletas. Tiene este registro, completo salvo una celda:
+**Caso ficticio.** Un taller de Argentina, obligado a llevar contabilidad, alquila bicicletas. Tiene este registro, completo salvo una celda:
 
 | Para qué | Qué datos | Dónde | Quién más los recibe | País | Cuándo se borran |
 |---|---|---|---|---|---|

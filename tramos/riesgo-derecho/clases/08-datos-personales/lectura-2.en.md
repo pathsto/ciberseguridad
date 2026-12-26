@@ -1,5 +1,5 @@
 ---
-original: 4ae82b610cac
+original: 910d84c5bbd1
 ---
 # What is missing from the record
 
@@ -17,7 +17,7 @@ A tidy record can be incomplete. These four gaps are looked for on purpose, row 
 
 ## Writing down a country does not settle it
 
-Article 12 of Law 25.326 prohibits transferring personal data to countries that do not provide adequate protection, and names exceptions. The decree that regulates it adds another: that the person has expressly consented. Whether a country qualifies is not something to guess.
+Article 12 of Law 25.326 prohibits transferring personal data to countries that do not provide adequate protection, and names exceptions. The decree that regulates it adds another: that the person has expressly consented. It also says that adequate protection can come from the clauses of a contract. Whether a country qualifies is not something to guess.
 
 The country goes in the record. Next to it goes the question: **does that country provide adequate protection, or which exception is used?** If you do not know, it is a question for a specialist, and it is written down with its article. Writing “United States” in a cell does not authorise the transfer; not writing it hides it.
 

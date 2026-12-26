@@ -1,5 +1,5 @@
 ---
-original: 6fbd5a8d308b
+original: b660f0cb8609
 ---
 **Help allowed:** no help. You can go back to the readings. Do not open the solution until you finish.
 
@@ -25,7 +25,7 @@ original: 6fbd5a8d308b
 3. That data goes to the database, which runs on a hosting company’s computers, in Argentina. The file is deleted 12 months after the last course, in case the person comes back.
 4. The hosting company backs up the database every night at 3:00 and keeps each backup for 30 days. Then it deletes itself. A single person cannot be taken out of a backup.
 5. At the start of each course, administration downloads a spreadsheet from the database with name, email address and phone number, to call anyone who does not show up. It leaves it in the shared folder of the email service, in Argentina. The rule is to delete it when the course ends.
-6. **Payment.** People pay by bank transfer. The receipt has the name, course, amount and date, and is kept for ten years from that date. It is in an accounting program that runs at another company, in Argentina. The accounting firm looks at it there and does not download copies. What the bank keeps is the bank’s decision: it is outside this exercise.
+6. **Payment.** People pay by bank transfer. The receipt has the name, course, amount and date, and is kept for ten years from that date. It is in an accounting program that runs at another company, in Argentina. The accounting firm looks at it there and does not download copies. What the bank keeps is the bank’s decision: it is outside this exercise. The school is obliged to keep accounts.
 7. **Enquiries.** They arrive in the enquiries mailbox, in the email service. The messages have a name, an email address and whatever the person tells. They are deleted after 12 months.
 8. Since May they have been answered by an agent contracted from a supplier. It works for the school and does not use the messages for anything else. Its servers are in Argentina. The contract says it keeps the history of each conversation for 90 days.
 9. The director added: “The agent doesn’t keep anything else.” The systems person opened the agent’s panel and found a section called “memory”, with notes such as “Studies Portuguese, works nights, asked about a refund”. According to the panel’s help page, each note is deleted 6 months after that person’s last message, or earlier, by hand.
