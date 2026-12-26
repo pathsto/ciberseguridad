@@ -477,6 +477,14 @@ def sin_export(app):
     (app / leeme).write_text(texto, encoding="utf-8")
 
 
+def en_un_bloque(app):
+    """Todos los comandos juntos, con un comentario antes del último."""
+    texto = (app / leeme).read_text(encoding="utf-8")
+    juntos = ordenes(texto).replace("python servir.py", "# Levantar el servidor con Waitress\npython servir.py")
+    texto = re.sub(r"^```sh\n.*?^```\n", "", texto, flags=re.S | re.M)
+    (app / leeme).write_text(f"{texto}\n```sh\n{juntos}```\n", encoding="utf-8")
+
+
 def con_powershell(app):
     texto = (app / leeme).read_text(encoding="utf-8")
     (app / leeme).write_text(re.sub(r"^export (\w+)=(.*)$", r'$env:\1 = \2', texto, flags=re.M), encoding="utf-8")
@@ -511,6 +519,8 @@ VALIDAS = {
     "README con las variables en cada comando": [sin_export],
     "README de PowerShell": [con_powershell],
     "README con un comentario entre los comandos": [(leeme, "python3 -m venv .venv\n", "python3 -m venv .venv\n# activar\n")],
+    "README en un solo bloque, que nombra Waitress en un comentario": [en_un_bloque],
+    "README que comenta qué trae requirements.txt": [(leeme, "install -r requirements.txt\n", "install -r requirements.txt  # trae Flask y Waitress\n")],
     ".gitignore con más reglas": [(".gitignore", "*.db\n", "*.db\n*.db-journal\n.env\n")],
     "tabla con mayúsculas y sin_dato": [(tabla, "Secure si la configuración dice true? | si | si", "Secure si la configuración dice true? | No | Sí"),
                                         (tabla, "de tu máquina? | no | no", "de tu máquina? | no | sin_dato")],
@@ -524,6 +534,7 @@ INVALIDAS = {
     "acepta una ruta relativa": ("la configuración", [(conf, "if not Path(entorno[\"ARREGLOS_DATABASE\"]).is_absolute()", "if False")]),
     "el puerto queda como texto": ("la configuración", [(conf, 'entero(entorno, "ARREGLOS_PUERTO", 65535)', 'str(entero(entorno, "ARREGLOS_PUERTO", 65535))')]),
     "int sin nombrar la variable": ("la configuración", [(conf, 'entero(entorno, "ARREGLOS_PUERTO", 65535)', 'int(entorno["ARREGLOS_PUERTO"])')]),
+    "los minutos, sin el límite de 1440": ("la configuración", [(conf, '"ARREGLOS_MINUTOS_DE_SESION", 1440', '"ARREGLOS_MINUTOS_DE_SESION", 999999')]),
     "lee os.environ y no el parámetro": ("la configuración", [(conf, "import sys\n", "import os\nimport sys\n"), (conf, "    obligatorias", "    entorno = os.environ\n    obligatorias")]),
     "se frena sin nombrar qué falta": ("la configuración", [(conf, '", ".join(faltan)', '"algo"')]),
     "Secure fijo en no": ("lo que hace cada valor", [(app_, SECURE, "secure=False")]),
@@ -554,6 +565,8 @@ INVALIDAS = {
     "README sin valor para el puerto": ("el repositorio y el README", [(leeme, "export ARREGLOS_PUERTO=8141\n", ""), (leeme, '`$env:ARREGLOS_PUERTO = "8141"`', "con `$env:`")]),
     "README sin la optativa": ("el repositorio y el README", [todos(leeme, "ARREGLOS_MINUTOS_DE_SESION", "otra")]),
     "README que instala Flask por su nombre": ("el repositorio y el README", [(leeme, "python -m pip install -r requirements.txt\n", "python -m pip install -r requirements.txt\npython -m pip install Flask\n")]),
+    "README que suma Flask después de &&": ("el repositorio y el README", [(leeme, "install -r requirements.txt\n", "install -r requirements.txt && pip install --upgrade 'flask'\n")]),
+    "README que instala Waitress en el mismo comando": ("el repositorio y el README", [(leeme, "install -r requirements.txt\n", "install -r requirements.txt waitress==3.0.2\n")]),
     "README sin la cuenta": ("el repositorio y el README", [(leeme, "la cuenta `taller`", "tu cuenta"), (leeme, ", de `datos.py`", "")]),
     "tabla sin completar": ("tu tabla", [(tabla, "en su lugar | 200 | 200", "en su lugar | 200 |")]),
     "tabla sin prever": ("tu tabla", [(tabla, "en su lugar | 200 | 200", "en su lugar | | 200")]),

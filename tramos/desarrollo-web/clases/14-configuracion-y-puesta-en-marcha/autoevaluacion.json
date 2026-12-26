@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio. El salón de una peña admite 25 personas. La configuración dice `PENA_CUPO=25`, y una prueba comprueba que `leer` devuelve `{\"CUPO\": 25}`. La página acepta la reserva número 26. ¿Dónde buscás primero?",
+      "enunciado": "Caso ficticio. El salón de una peña admite 25 personas. El servidor, al arrancar, muestra la configuración que devolvió `leer` y que le pasa a la aplicación: `{\"CUPO\": 25}`. La página acepta la reserva número 26. ¿Dónde buscás primero?",
       "tipo": "opcion",
       "opciones": [
         "En la terminal: la variable no debe estar puesta",
@@ -10,7 +10,7 @@
         "En `leer`: quizás devuelve el 25 como texto"
       ],
       "correcta": 1,
-      "explicacion": "En quien acepta las reservas. La prueba ya muestra que `leer` devuelve el número 25: no es un texto. Si la variable faltara no habría 25 de dónde sacarlo, salvo un valor por defecto igual, y tampoco explicaría la 26. Falta mirar el otro extremo: si la función compara con `CUPO` o con un número escrito hace meses. La prueba que faltaba es la del efecto: cargar 25 y ver que la siguiente se rechaza."
+      "explicacion": "En quien acepta las reservas. El servidor que está andando mostró el número 25: no es un texto, y es el cupo que hacía falta. Aunque la variable faltara y 25 fuera el valor por defecto, eso no explicaría la 26. Falta mirar el otro extremo: si la función compara con `CUPO` o con un número escrito hace meses. La prueba que faltaba es la del efecto: cargar 25 y ver que la siguiente se rechaza."
     },
     {
       "id": "final-2",

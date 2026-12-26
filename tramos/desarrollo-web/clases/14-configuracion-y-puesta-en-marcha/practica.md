@@ -138,7 +138,7 @@ La cooperativa decidió esto:
    Antes de seguir, corré `ls -a` (en PowerShell, `ls -Force`). ¿Qué tenía `cooperativa` que acá no está?
 3. Seguí el README al pie de la letra. Cada vez que algo no ande, o que tengas que usar un dato que el README no dice, anotá una fila: **paso, qué pasó, qué tuve que adivinar**. Resolvelo y seguí hasta ver la lista de arreglos.
 4. Corregí el README en `cooperativa`, no en el clon. Tiene que llevar, con los comandos para copiar y en el orden en que se usan: qué hace falta antes de empezar, instalar, **poner cada variable obligatoria** y qué acepta cada una de las cuatro, crear la base, correr las pruebas, servir, y con qué cuenta se entra. Avisá también que no está lista para publicarla. Guardalo en un commit.
-5. Terminal nueva, clon nuevo: `git clone cooperativa limpia-2`. Seguí el README corregido sin abrir ningún otro archivo. Si adivinaste algo, volvé al paso 4 y usá otro clon. Terminás cuando la lista de lo que hubo que adivinar queda vacía.
+5. Cerrá el servidor del clon anterior con Ctrl-C. Terminal nueva, clon nuevo: `git clone cooperativa limpia-2`. Seguí el README corregido sin abrir ningún otro archivo. Si adivinaste algo, volvé al paso 4 y usá otro clon. Terminás cuando la lista de lo que hubo que adivinar queda vacía.
 6. En ese último clon, después de haber hecho todo, corré esto y completá la 11:
 
    ```sh

@@ -1,5 +1,5 @@
 ---
-original: 5e9efecf9d87
+original: 340301296cb5
 ---
 # The same code, another folder
 
@@ -141,7 +141,7 @@ The cooperative decided this:
    Before going on, run `ls -a` (in PowerShell, `ls -Force`). What did `cooperativa` have that isn’t here?
 3. Follow the README to the letter. Each time something doesn’t work, or you have to use something the README doesn’t say, note a row: **step, what happened, what I had to guess**. Solve it and carry on until you see the list of repairs.
 4. Correct the README in `cooperativa`, not in the clone. It has to have, with the commands to copy and in the order they’re used: what’s needed before starting, installing, **setting each required variable** and what each of the four accepts, creating the database, running the tests, serving, and which account to sign in with. Also warn that it isn’t ready to be published. Save it in a commit.
-5. New terminal, new clone: `git clone cooperativa limpia-2`. Follow the corrected README without opening any other file. If you guessed something, go back to step 4 and use another clone. You’re done when the list of what had to be guessed is empty.
+5. Close the previous clone’s server with Ctrl-C. New terminal, new clone: `git clone cooperativa limpia-2`. Follow the corrected README without opening any other file. If you guessed something, go back to step 4 and use another clone. You’re done when the list of what had to be guessed is empty.
 6. In that last clone, after doing everything, run this and complete 11:
 
    ```sh

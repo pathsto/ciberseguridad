@@ -1,5 +1,5 @@
 ---
-original: a94d61e0ad61
+original: 3e4b1806ae2a
 ---
 # Solution: the installation note
 
@@ -22,6 +22,6 @@ The wrong ones are **2**, **4** and **6**.
 - **8** is correct: it’s part 5 of the practice.
 - **9** is correct: the name is in the server’s terminal, not on the page.
 
-The shortcuts don’t work: 1 and 2 talk about the same thing and one is correct, 3 and 5 are both correct, and the wrong ones are neither the longest nor the shortest.
+The shortcuts don’t work: 1 and 2 talk about the same thing and one is correct; 3 and 5 are both correct.
 
 > **Source:** `host`, from [Arguments to waitress.serve](https://docs.pylonsproject.org/projects/waitress/en/stable/arguments.html), by Pylons Project, which is only linked. The case is our own.

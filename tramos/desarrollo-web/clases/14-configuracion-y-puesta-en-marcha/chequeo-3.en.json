@@ -1,5 +1,5 @@
 {
-  "original": "94244e68a90f",
+  "original": "f4ac15fc2387",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. Tomás writes the README of their application, which starts by creating and activating a new environment. They clone it into another folder and follow it in the terminal where they’d been working all afternoon. It works first time. What may be missing from the README without that test showing it?",
@@ -26,7 +26,7 @@
         "The first one’s session expired when the second was started",
         "The second one’s cookie replaced the first one’s"
       ],
-      "explicacion": "The cookie was overwritten. The browser stores them by machine name and doesn’t look at the port: there’s a single place for both. The first receives a token that isn’t in its database, and that’s why it rejects it. That is just what shows that the databases are different: with only one, the token would have worked in both. The first one’s sessions are still stored and unexpired."
+      "explicacion": "The cookie was overwritten. The browser stores them by machine name and doesn’t look at the port: there’s a single place for both. The first receives a token, the random value the cookie carries, that isn’t in its database, and that’s why it rejects it. That is just what shows that the databases are different: with only one, the token would have worked in both. The first one’s sessions are still stored and unexpired."
     }
   }
 }

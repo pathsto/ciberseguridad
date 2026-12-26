@@ -240,7 +240,7 @@ def revisar_configuracion(carpeta):
     malas = [(nombre, valor) for nombre in OBLIGATORIAS for valor in (None, "")]
     malas += [("ARREGLOS_DATABASE", "arreglos.db"), ("ARREGLOS_COOKIE_SECURE", "si"), ("ARREGLOS_COOKIE_SECURE", "tru")]
     malas += [("ARREGLOS_PUERTO", valor) for valor in ("ocho", "0", "70000")]
-    malas += [("ARREGLOS_MINUTOS_DE_SESION", valor) for valor in ("mucho", "0", "-5")]
+    malas += [("ARREGLOS_MINUTOS_DE_SESION", valor) for valor in ("mucho", "0", "-5", "1441")]
     for nombre, valor in malas:
         _, error = leer(entorno(ruta, **{nombre.removeprefix("ARREGLOS_"): valor}))
         caso = di(f"sin {nombre}", f"without {nombre}") if valor is None else f"{nombre}={valor}"
@@ -430,7 +430,7 @@ def revisar_repositorio(carpeta):
     crear = lugar(r"crear_base\.py", "crear la base", "creating the database")
     lugar(r"unittest|test_app", "correr las pruebas", "running the tests")
     servir = lugar(r"servir\.py", "poner en marcha el servidor", "starting the server")
-    exigir(not any(re.search(r"pip3? install\s+(?:\S+\s+)*[\"']?(?i:flask|waitress)\b", texto) for _, texto in partes),
+    exigir(not any(re.search(r"pip3? install[ \t]+(?:[^\s#;&|]+[ \t]+)*[\"']?(?i:flask|waitress)\b", texto) for _, texto in partes),
            "El README todavía instala un paquete por su nombre. Con requirements.txt alcanza.",
            "The README still installs a package by name. requirements.txt is enough.")
     for nombre in VARIABLES:

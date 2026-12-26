@@ -1,14 +1,14 @@
 {
-  "original": "2a329ca77e4a",
+  "original": "6dc1c250f1b9",
   "preguntas": {
     "final-1": {
-      "enunciado": "Fictional case. A folk club’s hall holds 25 people. The configuration says `PENA_CUPO=25`, the limit, and a test checks that `leer` returns `{\"CUPO\": 25}`. The page accepts booking number 26. Where do you look first?",
+      "enunciado": "Fictional case. A folk club’s hall holds 25 people. On starting, the server shows the configuration that `leer` returned and that it passes to the application: `{\"CUPO\": 25}`, the limit. The page accepts booking number 26. Where do you look first?",
       "opciones": [
         "In the terminal: the variable must not be set",
         "In the function that accepts bookings: perhaps it doesn’t use that value",
         "In `leer`: perhaps it returns the 25 as text"
       ],
-      "explicacion": "In whatever accepts the bookings. The test already shows that `leer` returns the number 25: it isn’t a text. If the variable were missing there’d be nowhere to get 25 from, except an identical default value, and that wouldn’t explain the 26th either. The other end still has to be looked at: whether the function compares with `CUPO` or with a number written months ago. The test that was missing is the one for the effect: add 25 and see that the next is rejected."
+      "explicacion": "In whatever accepts the bookings. The running server showed the number 25: it isn’t a text, and it’s the limit that was needed. Even if the variable were missing and 25 were the default value, that wouldn’t explain the 26th. The other end still has to be looked at: whether the function compares with `CUPO` or with a number written months ago. The test that was missing is the one for the effect: add 25 and see that the next is rejected."
     },
     "final-2": {
       "enunciado": "Fictional case. Rita wants to know whether their server only answers programs on their own computer. It listens on port 8060. Which test can show them that this is NOT so?",

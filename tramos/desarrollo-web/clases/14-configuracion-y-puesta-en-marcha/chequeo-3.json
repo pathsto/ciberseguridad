@@ -34,7 +34,7 @@
         "La cookie de la segunda reemplazó a la de la primera"
       ],
       "correcta": 2,
-      "explicacion": "Se pisó la cookie. El navegador las guarda por nombre de máquina y no mira el puerto: hay un solo lugar para las dos. La primera recibe un token que no está en su base, y por eso lo rechaza. Justamente eso muestra que las bases son distintas: con una sola, el token habría servido en las dos. Las sesiones de la primera siguen guardadas y sin vencer."
+      "explicacion": "Se pisó la cookie. El navegador las guarda por nombre de máquina y no mira el puerto: hay un solo lugar para las dos. La primera recibe un token, el valor al azar que lleva la cookie, que no está en su base, y por eso lo rechaza. Justamente eso muestra que las bases son distintas: con una sola, el token habría servido en las dos. Las sesiones de la primera siguen guardadas y sin vencer."
     }
   ]
 }

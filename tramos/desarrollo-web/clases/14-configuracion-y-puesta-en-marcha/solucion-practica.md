@@ -13,7 +13,7 @@ Hay muchas soluciones correctas. Compará qué pasa en cada caso, no los renglon
 
 ## 2. La configuración
 
-`Secure` es obligatoria porque nadie notaría el error: sin ella, la página se ve igual. Los minutos pueden faltar: 480 es un valor razonable y una sesión más corta o más larga no abre otra base ni ocupa otro puerto. También es defendible pedirla siempre; lo que importa es la razón.
+`Secure` es obligatoria porque nadie notaría el error: sin ella, la página se ve igual. Los minutos pueden faltar: 480 es un valor razonable y una sesión más corta o más larga no abre otra base ni ocupa otro puerto. También es defendible pedirla siempre; lo que importa es la razón. El puerto podría tener un valor por defecto, porque uno equivocado se nota enseguida; la cooperativa lo pide para que cada instancia elija el suyo.
 
 `configuracion.py`, completo:
 

@@ -19,6 +19,6 @@ Las equivocadas son la **2**, la **4** y la **6**.
 - **8** es correcta: es la parte 5 de la práctica.
 - **9** es correcta: el nombre está en la terminal del servidor, no en la página.
 
-Los atajos no sirven: la 1 y la 2 hablan de lo mismo y una es correcta, la 3 y la 5 son correctas las dos, y las equivocadas no son ni las más largas ni las más cortas.
+Los atajos no sirven: la 1 y la 2 hablan de lo mismo y una es correcta; la 3 y la 5 son correctas las dos.
 
 > **Fuente:** `host`, de [Arguments to waitress.serve](https://docs.pylonsproject.org/projects/waitress/en/stable/arguments.html), de Pylons Project, que solo se enlaza. El caso es propio.

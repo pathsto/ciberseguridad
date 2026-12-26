@@ -1,5 +1,5 @@
 ---
-original: 68a4a81db9d7
+original: 536569132c80
 ---
 # A reference solution
 
@@ -16,7 +16,7 @@ There are many correct solutions. Compare what happens in each case, not the lin
 
 ## 2. The configuration
 
-`Secure` is required because nobody would notice the mistake: without it, the page looks the same. The minutes can be missing: 480 is a reasonable value, and a shorter or longer session doesn’t open another database or take another port. Always asking for them can be defended too; what matters is the reason.
+`Secure` is required because nobody would notice the mistake: without it, the page looks the same. The minutes can be missing: 480 is a reasonable value, and a shorter or longer session doesn’t open another database or take another port. Always asking for them can be defended too; what matters is the reason. The port could have a default value, because a wrong one is noticed straight away; the cooperative asks for it so that each instance chooses its own.
 
 `configuracion.py`, complete. The messages say what each variable has to be, and which ones are missing:
 
