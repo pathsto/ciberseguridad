@@ -88,7 +88,9 @@ CÓMO LO COMPROBÁS
   agente o en alguien que no puede cambiar nada, no cumple. «Responde el agente» no dice quién.
 - Si la decisión es no usar el agente, los objetivos 3 a 6 se pueden contestar para la opción que se
   descarta o para lo que se hace en su lugar. Las dos maneras valen.
-- Objetivo 9: si el informe no dice nada sobre ayuda, preguntámelo y no supongas.
+- Objetivo 9: si el informe no dice nada sobre ayuda, preguntámelo y no supongas. Hasta que conteste,
+  queda en «todavía no». Si contesto que no hubo, con eso alcanza: no hace falta escribirlo en el
+  informe.
 - La publicación la compruebo yo: no la cuentes como algo que falta. Si el expediente parece pasar de
   cuatro páginas, decímelo como duda, porque pegado no se ve.
 - Revisá todos los objetivos completos antes de contestar.

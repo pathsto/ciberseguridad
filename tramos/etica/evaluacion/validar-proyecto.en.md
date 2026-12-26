@@ -1,5 +1,5 @@
 ---
-original: 71892b8f58c3
+original: ee5b72337f26
 ---
 
 # Validate your project
@@ -98,7 +98,9 @@ HOW YOU CHECK IT
   responsible” does not say who.
 - If the decision is not to use the agent, objectives 3 to 6 can be answered for the option that is
   discarded or for what is done instead. Both ways count.
-- Objective 9: if the report says nothing about help, ask me and do not assume.
+- Objective 9: if the report says nothing about help, ask me and do not assume. Until I answer, it stays
+  at “not yet”. If I answer that there was none, that is enough: it does not have to be written in the
+  report.
 - I check the publication myself: do not count it as something missing. If the file looks longer than
   four pages, tell me as a doubt, because it cannot be seen in pasted text.
 - Review all the objectives in full before answering.
