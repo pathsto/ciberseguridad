@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. A una imprenta le llega `volante.png`. Dice ser `image/png` y su contenido empieza con `%PDF-`. La imprenta usa la regla de la lectura. ¿Qué decide?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entra como PDF, porque ese formato también está en la lista",
+        "Entra como PNG, porque el nombre y el tipo coinciden",
+        "No entra, porque la extensión y la firma no coinciden"
+      ],
+      "correcta": 2,
+      "explicacion": "No entra. La regla busca la firma **de esa extensión**, y `.png` tiene otra. El error más probable es el segundo: hay dos pistas que coinciden, y las dos las escribió quien sube. El primero sería otra regla, que ignora el nombre."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una ruta lee el archivo entero y después comprueba si la persona podía subirlo. Si no podía, contesta 403 y no guarda nada. ¿Qué cambia si el permiso se mira primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "No se gasta memoria en lo que igual se rechaza",
+        "Se evita que el archivo rechazado quede en el disco",
+        "Se puede saber si el tipo declarado es verdadero"
+      ],
+      "correcta": 0,
+      "explicacion": "Se deja de leer lo que igual se iba a rechazar. El error más probable es el segundo: el enunciado dice que esa ruta ya no guarda nada cuando rechaza. El orden importa por lo que el servidor hace antes de decir que no."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una prueba sube un texto llamado `foto.png` y comprueba que la respuesta sea 415. Pasa. ¿Cuál de estas fallas podría seguir ahí?",
+      "tipo": "opcion",
+      "opciones": [
+        "La ruta acepta cualquier contenido terminado en `.png`",
+        "La ruta guarda el archivo y después contesta 415",
+        "La ruta contesta 201 a los textos"
+      ],
+      "correcta": 1,
+      "explicacion": "Que guarde y después rechace. La prueba mira la respuesta y no el disco. Las otras dos darían 201 con ese archivo, y la prueba fallaría. El error más probable es el primero, porque suena a la falla de siempre: justo esa es la que esta prueba sí ve."
+    }
+  ]
+}

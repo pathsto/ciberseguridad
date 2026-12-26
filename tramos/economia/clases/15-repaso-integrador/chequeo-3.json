@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una recomendación dice: «Contratemos el servicio: a 600 por mes, ahorra 100 por mes». ¿Cuál de estas frases dice qué dato la daría vuelta?",
+      "opciones": [
+        "«Dentro de 6 meses lo revisamos con las 3 áreas que lo usan»",
+        "«Si el precio pasa de 700 por mes, ya no ahorra nada»",
+        "«El precio puede subir hasta un 10 % en los próximos 12 meses»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda nombra un dato y el valor desde el que se recomendaría otra cosa: 600 más los 100 de ahorro. La primera da una fecha, pero no dice qué resultado haría cambiar. La tercera da un rango: sirve para comparar, y muestra que 660 todavía no llega a 700."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "abierta",
+      "enunciado": "Escribí las cinco líneas para la escuela de buceo.",
+      "respuesta_modelo": "1. Recomiendo contratar el servicio por 12 meses, en lugar de seguir con las copias a mano. 2. Cuesta unos 3240 contra 4000: ahorra 760; según las horas de mantenimiento, entre 280 y 1240. 3. Los 4000 están medidos y el precio es cerrado; las horas se estimaron con otro programa parecido. Paga la administración y lo mantiene quien hoy hace las copias. 4. No sabemos si va a pedir las mismas horas que ese otro programa. 5. Dejaría de convenir si pide más de 9 horas por mes; se mira a los tres meses.",
+      "explicacion": "Con 6 horas por mes son 1440 al año, más 1800, 3240. Con 4 son 2760 y con 8, 3720. El límite sale de repartir 4000 menos 1800, 2200, entre 240, que es lo que cuesta al año una hora por mes: 9,17. Todo el rango queda por debajo, así que la recomendación aguanta. La fecha para mirar la elegís vos."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Alguien escribe: «Recomiendo cambiar de programa por un año, en lugar de seguir con el actual. Cuesta 3000 contra 3500. Paga Compras y lo mantiene Sistemas. No sabemos cuántas horas va a pedir. Volvería al actual si pasa de 8 horas por mes». ¿Qué dos cosas de las cinco líneas le faltan?",
+      "respuesta_modelo": "El rango de los 3000 y de dónde salen los números: qué se midió, qué se estimó y con qué.",
+      "explicacion": "Dice que las horas no se saben y, aun así, da un solo total: si las horas varían, el total también. Sin el origen de los 3000 y los 3500, nadie puede discutirlos. Lo demás está: qué recomienda y contra qué, quién paga, quién trabaja, qué no se sabe y un valor que la cambiaría."
+    }
+  ]
+}
