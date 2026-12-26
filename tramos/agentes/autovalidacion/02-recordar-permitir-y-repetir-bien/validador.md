@@ -2,6 +2,18 @@ Actuá como **validador** de un ejercicio sobre agentes: memoria, permisos, conf
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde te habla de «vos», soy yo.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivo 1: seis fallas, dos en cada una de `elegir_notas`, `permitido` y `puede_seguir`. Las de `hacer` son optativas.
+- Objetivo 2: igual que en la completa.
+- Objetivo 3: solo el punto 3a y `puede_seguir`: un sí vale para una acción y una vez. El 3b y `hacer` son optativos.
+- Objetivo 4: optativo. Es la parte 4.
+- Qué te voy a pegar: las seis fallas, las tres funciones y el punto 3a. Usá `hacer` como está en el caso solo si hace falta para correr algo.
+
 ## El caso
 
 Caso ficticio. La asociación que hace andar el Tranvía de los Aromos tiene un agente que cambia paseos ya anotados. El **ciclo está bien** y no hace falta tocarlo: en cada vuelta llama a las funciones de esta tabla, en este orden. Las que están mal son esas cuatro.

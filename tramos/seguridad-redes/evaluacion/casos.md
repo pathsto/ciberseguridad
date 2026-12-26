@@ -420,7 +420,7 @@ Pasa todas las alertas de eve.json.
 2. **Las tres fallas.** Para cada una: qué pedido la muestra, en qué paso está (filtro, sensor, regla, registro o aviso) y qué renglón de la configuración la explica. En la del sensor y en la de la alerta que no llega, citá además los dos datos de «Lo que quedó» que encierran el corte: dónde el pedido está y dónde ya no. Una de las tres tiene dos síntomas: nombrá los dos. Después decí por qué las dos pruebas dieron «bien» igual, y qué pedido prohibido no pasó ni dio aviso, como correspondía.
 3. **El arreglo y lo que esperás.** Escribí un arreglo mínimo para cada falla. En el archivo corrigen el filtro y `threshold.config`, y para el sensor hacen otra cosa: cambian los tres `tcpdump` por **uno solo**, en `ser0`. Repiten los ocho pedidos (ronda 7). Escribí qué avisos esperás, aparte de los `PRUEBA`, y qué va a mostrar la captura de E5, E7 y E8, y por qué. ¿Qué se gana y qué se pierde con ese sensor? ¿Qué más volverías a probar antes de darlo por terminado?
 
-**El incidente.** Es 11 de diciembre y las tres fallas ya están arregladas. A la madrugada sale el aviso «Bajan la colección entera», con origen `transcriptor`. La lista del proxy permite dos nombres: `modelo.test`, que hace las transcripciones, y `notas.test`, un servicio donde cualquiera puede abrir una cuenta y el archivo comparte sus apuntes. Esto hay. Los bytes de los flujos son de paquetes IP; los del proxy, solo de datos.
+**El incidente.** Es 11 de diciembre y las tres fallas ya están arregladas. A la madrugada sale el aviso «Bajan la colección entera», con origen `transcriptor`. La lista del proxy permite dos nombres: `modelo.test`, que hace las transcripciones, y `notas.test`, un servicio donde cualquiera puede abrir una cuenta y el archivo comparte sus apuntes. Esto hay. Los bytes de los flujos son de paquetes IP; los del proxy, solo de datos. Con **ECH**, el pedido verdadero va cifrado y afuera queda otro nombre, público: el del servidor que recibe la conexión, que puede atender muchos sitios.
 
 ```text
 Registro del programa de transcriptor, hora local (-03:00)
@@ -595,7 +595,7 @@ G1  18:12:40  sale Delfi
    - c) «La tarifa la cambió Delfi en persona.»
    - d) «La cambió el programa de la caja, solo, al volver a abrir.»
    - e) «Esa semana alguien atacó a la empresa que hace el programa de la caja.»
-6. **Dos tramos anteriores.** **(a)** De *Redes de datos*: en la ronda 12, `mantenimiento` le manda E3 a `tarifas`. ¿A quién le entrega la trama, cómo averigua su dirección física y por qué `r1` no vio pasar el pedido? **(b)** De *Introducción a la seguridad*: con la regla de más, quien tome `tarifas` tiene un camino abierto hacia `copias`. ¿Qué propiedad se pierde si lee las copias, y cuál si las borra? ¿Por qué eso importa tanto frente a un ransomware?
+6. **Dos tramos anteriores.** **(a)** De *Redes de datos*: en la ronda 12, `mantenimiento` le manda E3 a `tarifas`. ¿A quién le entrega la trama, cómo averigua su dirección física y por qué `r1` no vio pasar el pedido? Dentro de una misma red, un equipo pregunta con **ARP** qué dirección física tiene una IP. **(b)** De *Introducción a la seguridad*: con la regla de más, quien tome `tarifas` tiene un camino abierto hacia `copias`. ¿Qué propiedad se pierde si lee las copias, y cuál si las borra? ¿Por qué eso importa tanto frente a un ransomware?
 
 ### Para comparar (B2)
 

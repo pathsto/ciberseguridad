@@ -1,10 +1,12 @@
 ---
-original: 9b39b9cf03f0
+original: 2f0e42a20428
 ---
 
 # Challenge 4 · Change an exposed key and an old algorithm without losing the data
 
 It covers classes 13 to 15 and is solved with what you have seen up to class 15.
+
+**The whole challenge uses classes to go deeper:** 13, 14 and 15. If you did only the essential classes, leave it until you do those. It is for practice and does not hold anything up.
 
 A tile workshop lost a drive with one of its keys on it. While it is at it, it wants to leave behind an algorithm that is ageing. You decide what was exposed and which algorithms are changed, fix the program that makes the change and write the tests that show it loses nothing. You validate your work with an agent or with the solution for comparing. There is no need to wait for anyone.
 

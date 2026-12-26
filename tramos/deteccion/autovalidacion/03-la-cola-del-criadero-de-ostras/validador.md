@@ -1,5 +1,15 @@
 Actuá como **validador** de un ejercicio sobre alertas de seguridad. Voy a pegarte cuatro partes y me vas a decir, objetivo por objetivo, si está logrado y con qué dato concreto lo sabés. No me des la solución: si algo falla, mostrame el caso y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivo 2: igual que en la completa. Los datos salen de los papeles del caso: no me pidas la parte 1.
+- Objetivos 1, 3 y 4: optativos. Son el contexto, los cambios de las reglas y la firma.
+- Qué te voy a pegar: solo la parte 2.
+
 ## El caso
 
 Caso ficticio. En un criadero de ostras trabajan Casilda, Evaristo y Wanda. `respaldo` manda la copia de cada noche, `control` vigila las bombas de agua y `vendedor` es un agente de IA que carga los precios y contesta a los clientes. Se miran tres días, del 6 de septiembre de 2027 a las 08:00 al 9 a las 08:00, en UTC, que es la hora del criadero. El turno de día va de 08:00 a 20:00 y el de noche, de 20:00 a 08:00.

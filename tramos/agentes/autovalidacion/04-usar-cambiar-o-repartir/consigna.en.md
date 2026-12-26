@@ -1,9 +1,11 @@
 ---
-original: 163672b73d5d
+original: e4d628295d94
 ---
 # Challenge 4 · Decide from simulated runs whether an agent is used, changed or split between several
 
 It covers classes 13 to 15 and is solved with what you have seen up to class 15.
+
+**If you did only the essential classes, there is a shorter version.** Part 2, the one about cost, uses class 14, to go deeper: you can skip it. Do the other three. In part 4, decide without looking at cost. Validate with “essential”.
 
 An association has an agent and two possible replacements: the same one with another prompt and a team of three. You measure whether they improve, how much each completed task costs and what broke when the work was split. Then you decide. You validate your work with an agent or with the solution to compare. There is no need to wait for anyone.
 
@@ -146,8 +148,8 @@ A single text with the four numbered parts. Part 1 also has your resampling prog
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. **Do it when your work is finished:** the results are in there.
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific fact from your work. If something is missing, it gives you a hint, not the solution. Fix it and paste your whole work again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact from your work. If something is missing, it gives you a hint, not the solution. Fix it and paste your whole work again.
 
 **The agent can be wrong**, even when it sounds sure: it can say it ran something it did not run, make up a requirement or approve too easily. Do not believe it without looking:
 
@@ -165,7 +167,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the calculations, a resampling pr
 
 ## When it is done
 
-You decide. It is done when **the four objectives are “achieved”** and, for each one, you have the specific fact that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is done when **the four objectives are “achieved”** and, for each one, you have the specific fact that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

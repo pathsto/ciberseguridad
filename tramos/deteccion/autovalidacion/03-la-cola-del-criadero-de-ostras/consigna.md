@@ -2,6 +2,8 @@
 
 Cubre las clases 9 a 11 y se resuelve con lo visto hasta la 11.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 9, y la 3 y la 4 usan la 11. Son para profundizar: podés saltearlas. Hacé la 2 y sacá los datos del equipo y de los cambios de los papeles del caso. Validá con «esencial».
+
 En un criadero de ostras sonaron 26 alertas en tres días, y quien atiende ya no las mira. Les sumás contexto, las juntás en casos, las ordenás y decidís qué hace cada regla para que nadie reciba más de dos por turno. Después comprobás que los cuatro casos que importaban no se hayan perdido. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [Python](https://docs.python.org/es/3/howto/sorting.html). El asistente entra recién para validar.
@@ -95,8 +97,8 @@ Un solo texto con las cuatro partes. En la 3, los seis renglones de `decisiones.
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede contar mal un turno, preferir su propio orden o aprobar de más. No le creas sin mirar:
 
@@ -113,7 +115,7 @@ Usá [`comparar.md`](comparar.md). Trae el contexto, los casos, un orden posible
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato concreto de cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato concreto de cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

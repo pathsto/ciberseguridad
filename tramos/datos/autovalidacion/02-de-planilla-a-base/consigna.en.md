@@ -1,10 +1,12 @@
 ---
-original: 3b2e09ff4379
+original: 9460b758510a
 ---
 
 # Challenge 2 · Turn a spreadsheet with repeated data into a database that is not left half done when it is changed
 
 It covers classes 6 to 9 and can be solved with what you have seen up to class 9.
+
+**The whole challenge uses classes to go deeper:** 6, 7, 8 and 9. If you did only the essential classes, leave it until you do those. It is for practice and does not hold anything up.
 
 You get a spreadsheet that repeats data and contradicts itself. You split it into tables, make the database reject what breaks the rules and write a short program that changes two things together or neither. You validate your work with an agent or with the list for comparing. You do not have to wait for anyone.
 

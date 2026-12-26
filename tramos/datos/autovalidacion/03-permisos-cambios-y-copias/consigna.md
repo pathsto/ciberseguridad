@@ -2,6 +2,8 @@
 
 Cubre las clases 13 a 15 y se resuelve con lo visto hasta la 15.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 13, y la 2 y la 3 usan la 15. Son para profundizar: podés saltearlas. Hacé la 4, la de la copia del jueves. Validá con «esencial».
+
 En un aeroclub alguien cambió de golpe la fecha de revisión de todos los planeadores. Revisás los permisos, reconstruís qué decía cada fecha, reparás la tabla sin perder el trabajo posterior y decidís si una copia sirve. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [PostgreSQL](https://www.postgresql.org/docs/17/ddl-priv.html) y de [SQLite](https://www.sqlite.org/lang.html), en inglés. El asistente entra recién para validar.
@@ -96,8 +98,8 @@ Un solo texto con las cuatro partes, las órdenes, las consultas y sus resultado
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede leer mal un permiso, decir que probó algo en PostgreSQL sin tenerlo o aprobar de más. No le creas sin mirar:
 
@@ -114,7 +116,7 @@ Usá [`comparar.md`](comparar.md). Trae las diferencias, las órdenes, la tabla 
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

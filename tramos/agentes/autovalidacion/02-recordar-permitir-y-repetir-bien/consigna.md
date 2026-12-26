@@ -2,6 +2,8 @@
 
 Cubre las clases 5 a 8 y se resuelve con lo visto hasta la 8.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Repetir después de un timeout usa la clase 8, para profundizar: podés saltear `hacer`, el punto 3b y la parte 4. Hacé `elegir_notas`, `permitido` y `puede_seguir`, con seis fallas en lugar de ocho. Validá con «esencial».
+
 Recibís las cuatro funciones que deciden qué recuerda un agente, qué puede hacer, cuándo pregunta y cuándo repite. Con un pedido normal andan, y todas tienen fallas. Las mostrás, las arreglás y decís qué sigue sin saberse. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 5 a 8 y la [documentación de Python](https://docs.python.org/es/3/). El asistente entra recién para validar.
@@ -221,8 +223,8 @@ Un solo texto con las cuatro partes numeradas. Pegá enteras tus cuatro funcione
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto de tu trabajo. Si falta algo, te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede decir que corrió algo que no corrió, inventar un requisito o aprobar de más. No le creas sin mirar:
 
@@ -240,7 +242,7 @@ Usá [`comparar.md`](comparar.md). Trae las fallas, cuatro funciones que cumplen
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

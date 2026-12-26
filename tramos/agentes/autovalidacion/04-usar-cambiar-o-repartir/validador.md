@@ -2,6 +2,17 @@ Actuá como **validador** de un ejercicio sobre agentes: comparar versiones con 
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde te habla de «vos», soy yo.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivos 1 y 3: igual que en la completa.
+- Objetivo 2: optativo. Es la parte del costo.
+- Objetivo 4: igual que en la completa, sin el costo. No me lo pidas para defender la decisión.
+- Qué te voy a pegar: las partes 1, 3 y 4.
+
 ## El caso
 
 Caso ficticio. La asociación del Tranvía de los Aromos tiene un agente que cambia paseos ya anotados. Hoy usa la versión **Actual**. Alguien propone dos reemplazos:

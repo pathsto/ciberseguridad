@@ -2,6 +2,8 @@
 
 Cubre las clases 6 a 10 y se resuelve con lo visto hasta la 10.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** AppArmor usa la clase 7, para profundizar: en la parte 2 podés saltear a y b, y en la 5, las pruebas del perfil. Hacé todo lo demás. Validá con «esencial».
+
 El archivo de partituras de una orquesta funciona bien, y ese es el problema: nadie miró cuánto más puede hacer. Escribís la unidad que le corresponde, decís quién frena cada pedido, decidís si un arreglo ya está corriendo y cambiás una clave que quedó a la vista. En cada paso, el servicio tiene que seguir andando. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 6 a 10 y las páginas que enlazan. El asistente entra recién para validar.
@@ -203,8 +205,8 @@ Un solo texto con las cinco partes numeradas.
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cinco partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cinco partes, sin datos personales.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede inventar una directiva, exigir una línea que no hace falta o aprobar de más. No le creas sin mirar:
 
@@ -221,7 +223,7 @@ Usá [`comparar.md`](comparar.md). Trae una unidad que cumple, las respuestas de
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

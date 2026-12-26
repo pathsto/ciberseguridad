@@ -379,7 +379,7 @@ S5  /proc/$PID/maps de tablero, el renglón de la biblioteca
     /usr/lib/x86_64-linux-gnu/libvagon.so.2.4.1
 ```
 
-En `sshd`, lo que no se muestra está como viene en Debian, que permite los reenvíos. `sshd` se reinició ayer, con estos mismos archivos. Zoe, Fabio y Leandro tienen una contraseña puesta. El perfil `partes` permite lo que dice la fila de `partes.py`. Si no puede leer un archivo de otra carpeta, el programa lo saltea y sigue.
+En `sshd`, lo que no se muestra está como viene en Debian, que permite los reenvíos. `sshd` se reinició ayer, con estos mismos archivos. Zoe, Fabio y Leandro tienen una contraseña puesta. El perfil `partes` permite lo que dice la fila de `partes.py`. Si no puede leer un archivo de otra carpeta, el programa lo saltea y sigue. Un perfil de AppArmor es la lista de lo que puede hacer un programa: en **enforce**, lo que no está en la lista se niega; en **complain**, se anota y pasa.
 
 1. **Qué se apartó.** Hay **tres** cosas que se apartaron. Para cada una: qué fila rompe, qué salida la muestra y qué podría pasar por eso. Después decí qué cambió sin apartarse, y qué fila ninguna salida alcanza a comprobar, con la orden que usarías para mirarla. Escribí también un arreglo mínimo para cada una. **Hacelo antes de seguir leyendo: la pregunta 2 los nombra.**
 2. **El arreglo y lo que esperás.** Leandro aplica los arreglos en dos veces:
@@ -536,7 +536,7 @@ S5  dpkg-query -W libtolva1, hoy        libtolva1  3.2.1-4+deb13u5
     anotado en noviembre                libtolva1  3.2.1-4+deb13u4
 ```
 
-`limpiar` es un programa compilado, no un script. En `sudo`, `""` al final quiere decir «sin argumentos». `mezclas.py` empieza con `#!/usr/bin/python3` y tiene permiso de ejecución. Los permisos comunes de `compradores` dejan leer a la cuenta con la que corre, y el perfil permite todo lo demás que necesita. Mirta, Hilario y Candela tienen una contraseña puesta.
+`limpiar` es un programa compilado, no un script. En `sudo`, `""` al final quiere decir «sin argumentos». `mezclas.py` empieza con `#!/usr/bin/python3` y tiene permiso de ejecución. Los permisos comunes de `compradores` dejan leer a la cuenta con la que corre, y el perfil permite todo lo demás que necesita. Un perfil de AppArmor es la lista de lo que puede hacer un programa: en **enforce**, lo que no está en la lista se niega. Se aplica cuando se ejecuta la ruta que nombra su primer renglón; `unconfined` es un proceso sin perfil. Mirta, Hilario y Candela tienen una contraseña puesta.
 
 1. **Qué se apartó.** Hay **tres** cosas que se apartaron. Para cada una: qué fila rompe, qué salida la muestra y qué podría pasar por eso. Después decí qué cambió sin apartarse, y qué fila ninguna salida alcanza a comprobar, con la orden que usarías para mirarla. Escribí también un arreglo mínimo para cada una. **Hacelo antes de seguir leyendo: la pregunta 2 los nombra.**
 2. **El arreglo y lo que esperás.** Mirta aplica los arreglos en dos veces:
@@ -587,7 +587,11 @@ jti           m-21                          m-17
 ```
 
 4. **Dos tokens.** ¿Se acepta cada uno? Nombrá el campo que decide el rechazo, y qué cosa rara del otro no alcanza para rechazarlo. Después decí dos cosas que el token aceptado no dice.
-5. **Una decisión de permisos.** La almazara tiene un directorio con Kerberos, con el KDC del MIT. Son las 11:00 y Hilario deja de trabajar ahí. A las 09:00 había entrado: tiene un TGT y un ticket para el servicio `planillas`, y los dos vencen a las 19:00. Tiene que dejar de leer `planillas` **ahora**, y Candela y Mirta tienen que seguir trabajando con los tickets que ya tienen. `planillas` lee en cada pedido su propia lista de quién puede. Hay tres propuestas:
+5. **Una decisión de permisos.** La almazara tiene un directorio con Kerberos, con el KDC del MIT. Son las 11:00 y Hilario deja de trabajar ahí. A las 09:00 había entrado: tiene un TGT y un ticket para el servicio `planillas`, y los dos vencen a las 19:00. Tiene que dejar de leer `planillas` **ahora**, y Candela y Mirta tienen que seguir trabajando con los tickets que ya tienen. `planillas` lee en cada pedido su propia lista de quién puede.
+
+   En Kerberos, el **KDC** entrega los tickets. El **TGT** sirve para pedir otros sin volver a poner la contraseña, y cada servicio abre con su clave los tickets que recibe, sin preguntarle al KDC. `-allow_tix` le dice al KDC que no le dé un TGT nuevo a esa cuenta.
+
+   Hay tres propuestas:
    - Candela: `modify_principal -allow_tix hilario`, y nada más.
    - Hilario: cambiar la clave del servicio `planillas` y borrar la vieja, y nada más.
    - Mirta: sacar a Hilario de la lista de `planillas` y además correr `modify_principal -allow_tix hilario`.

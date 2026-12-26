@@ -1,10 +1,12 @@
 ---
-original: cd7969d604b3
+original: 2a1b7a613b0b
 ---
 
 # Challenge 3 · Restore a network service without allowing extra traffic
 
 It covers classes 10 to 14 and can be solved with what you have seen up to class 14.
+
+**If you did only the essential classes, there is a shorter version.** The DHCP fault and question 4a use class 10, to go deeper: you can skip them. Do everything else. Validate with “essential”.
 
 A service was moved and stopped opening. You get the configuration a machine received, the DNS answers, the router's rules and what the server presented. You look for all the faults, write the rules and the fixes, and predict what will be seen. You validate it with an agent or with the page for comparison. You do not have to wait for anyone.
 
@@ -159,8 +161,8 @@ A single text with the four parts. The rules go in the `nft` syntax from the cla
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished.**
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste yours, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste the four parts again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste yours, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste the four parts again.
 
 **The agent can be wrong**, even when it sounds sure: it can misread a hexadecimal number, skip a rule or approve too much. Do not believe it without looking:
 
@@ -180,7 +182,7 @@ This is optional. The class 14 lab sets up a network with a router of your own, 
 
 ## When it is complete
 
-You decide. It is complete when **all four objectives are “achieved”** and you have checked one fact for each. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is complete when **all four objectives are “achieved”** and you have checked one fact for each. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

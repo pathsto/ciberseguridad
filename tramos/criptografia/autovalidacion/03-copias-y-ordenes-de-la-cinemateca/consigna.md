@@ -2,6 +2,8 @@
 
 Cubre las clases 9 a 12 y se resuelve con lo visto hasta la 12.
 
+**Alcanza con las clases esenciales.** La 10 ayuda, pero es para profundizar: no hace falta.
+
 Una cinemateca manda películas cifradas y órdenes firmadas a las salas de unos pueblos. Decidís con qué claves se cifra, qué envíos se proyectan, corregís el programa que lo decide y leés qué dicen los certificados de los proyectores. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y el manual de [openssl verify](https://docs.openssl.org/3.0/man1/openssl-verification-options/), en inglés. El asistente entra recién para validar.

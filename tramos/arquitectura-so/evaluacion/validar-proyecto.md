@@ -6,7 +6,7 @@ El proyecto del tramo es un servidor Linux de base, montado y documentado con sc
 
 ## Antes de pegar nada
 
-No pegues datos personales, contraseñas, claves ni información confidencial, tuya ni de nadie. Pasale antes a tu carpeta el buscador de la clase 16 y leé cada archivo. En lugar de una clave poné `CLAVE_AQUI`, y en lugar de tu dirección, `192.0.2.10`. Lo que pegás queda en manos del servicio que uses.
+No pegues datos personales, contraseñas, claves ni información confidencial, tuya ni de nadie. Antes, leé cada archivo de tu carpeta. Si hiciste la clase 16, que es para profundizar, pasale también el buscador. En lugar de una clave poné `CLAVE_AQUI`, y en lugar de tu dirección, `192.0.2.10`. Lo que pegás queda en manos del servicio que uses.
 
 ## Con tu agente
 
