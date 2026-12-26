@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una cooperativa de apicultura guarda quién usó cada cuenta, con `desde` y `hasta`; vacío quiere decir que sigue vigente. Unís los eventos con esa tabla usando `LEFT JOIN`, y al final ponés `WHERE hora >= desde AND hora < hasta`. ¿Qué pasa con un evento de una cuenta vigente, sin `hasta`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sale una vez, con su dueño",
+        "No sale",
+        "Sale, con el dueño en NULL"
+      ],
+      "correcta": 1,
+      "explicacion": "No sale. Comparar con NULL no da verdadero, y `WHERE` se queda solo con lo verdadero. `LEFT JOIN` había conservado la fila, y el `WHERE` la sacó después. La tercera sería el resultado si las fechas estuvieran en el `ON`, también sin contemplar el vacío. Lo correcto es poner las fechas en el `ON`, con `hasta IS NULL OR hora < hasta`. Después se cuenta: tienen que salir tantas filas como eventos."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un teatro tiene tres notebooks que mandan una señal por hora. Buscás ayer, en las tres, la cuenta `telon`: cero filas. De la segunda llegaron las señales de 0 a 15. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ayer `telon` no se usó en ninguna de las tres",
+        "Que la segunda estuvo apagada desde las 16, y en las otras no se usó",
+        "Que no hay registros de su uso, y que de la segunda no se sabe desde las 16"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Dice lo que se buscó y dónde no se podía ver. La primera convierte una búsqueda vacía en un hecho sobre las tres. La segunda inventa la causa: sin señal pudo estar apagada, sin red o con el programa caído. Que falten datos no dice por qué faltan."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una regla sobre las valijas de un aeropuerto tiene 12 pruebas y pasan las 12: en seis avisa y en seis calla. ¿Qué se puede decir de la próxima valija que alguien quiera esconder?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la regla va a avisar, porque avisó en todas las que tenía que avisar",
+        "Que avisará si se parece a una de las seis; de otras formas no se sabe",
+        "Que hay una chance en dos, porque avisó en la mitad de las pruebas"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Una prueba habla del caso que prueba y de los que se le parecen. La primera pasa de seis casos a todos. La tercera usa la proporción que eligió quien armó las pruebas, y no dice nada de las valijas reales. Hoy vas a trabajar con una regla que pasa todas sus pruebas y calla."
+    }
+  ]
+}

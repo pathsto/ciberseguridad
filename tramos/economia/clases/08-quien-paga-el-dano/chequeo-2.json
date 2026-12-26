@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Rita gasta 600 si actualiza y pierde 150 si no. La multa por no actualizar es de 700 y se la cobran a 1 de cada 2. Si decide por lo que le cuesta en promedio, ¿qué hace?",
+      "opciones": [
+        "No actualiza: en promedio le cuesta 500",
+        "Actualiza: no hacerlo le cuesta 850",
+        "No actualiza: en promedio le cuesta 350"
+      ],
+      "correcta": 0,
+      "explicacion": "No actualiza: 150 más la mitad de 700 da 500, menos que 600. La cuenta de 850 trata la multa como segura, y eso valdría si revisaran a todos. La de 350 se olvida de los 150 que pierde igual. Todos juntos siguen perdiendo 950. Para que actualice, la multa tendría que pasar de 900 o tendrían que revisar más seguido."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Con el aviso, cada uno de los 8 comercios gasta 70 y no pierde los 100. Rita sigue perdiendo 150. ¿Cuánto pierden todos juntos? ¿Sirvió el aviso si Rita no actualizó?",
+      "respuesta_modelo": "150 más 560 da 710. Sirvió: antes perdían 950. No es lo mejor, porque actualizar cuesta 600.",
+      "explicacion": "Son 710. Un aviso puede bajar el daño sin mover la cuenta de quien decide. Por eso conviene mirar dos cosas separadas: si cambió la decisión y si bajó el total. Si contestaste que no sirvió, miraste solo la primera."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Rita no actualiza y le paga 40 a cada uno de los 8 comercios. Sin ese pago, todos juntos perdían 950. ¿Cuánto pierden ahora?",
+      "opciones": [
+        "1270, porque se suman los pagos",
+        "950, porque el pago cambia de manos",
+        "630, porque los comercios recuperan una parte"
+      ],
+      "correcta": 1,
+      "explicacion": "950. Los 320 salen de Rita y entran en los comercios. Ella pasa a perder 470 y ellos, 480: la suma es la misma. La primera opción cuenta el pago como un daño nuevo. La tercera anota lo que reciben los comercios y se olvida de quién lo puso."
+    }
+  ]
+}

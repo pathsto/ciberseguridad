@@ -1,0 +1,32 @@
+{
+  "original": "0b45bb9138aa",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A beekeeping cooperative records who used each account, with `desde` (from) and `hasta` (until); empty means it’s still valid. You join the events with that table using `LEFT JOIN`, and at the end you put `WHERE hora >= desde AND hora < hasta`. What happens to an event from an account that’s still valid, with no `hasta`?",
+      "opciones": [
+        "It comes out once, with its owner",
+        "It doesn’t come out",
+        "It comes out, with the owner as NULL"
+      ],
+      "explicacion": "It doesn’t come out. Comparing with NULL isn’t true, and `WHERE` keeps only what’s true. `LEFT JOIN` had kept the row, and the `WHERE` removed it afterwards. The third one would be the result if the dates were in the `ON`, also without allowing for the empty value. The right thing is to put the dates in the `ON`, with `hasta IS NULL OR hora < hasta`. Then you count: as many rows as events have to come out."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A theatre has three laptops that send a signal every hour. You search yesterday, on all three, for the account `telon`: zero rows. From the second one, the signals from 0 to 15 arrived. What do you write?",
+      "opciones": [
+        "That yesterday `telon` wasn’t used on any of the three",
+        "That the second one was off from 16 on, and on the others it wasn’t used",
+        "That there are no records of it being used, and that for the second one it’s not known from 16 on"
+      ],
+      "explicacion": "The third one. It says what was searched for and where it couldn’t be seen. The first turns an empty search into a fact about all three. The second makes up the cause: without a signal it could have been off, without network or with the program down. Missing data doesn’t say why it’s missing."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A rule about suitcases at an airport has 12 tests and all 12 pass: in six it raises an alert and in six it stays silent. What can you say about the next suitcase someone tries to hide?",
+      "opciones": [
+        "That the rule will raise an alert, because it did in all the ones where it had to",
+        "That it will raise one if it resembles one of the six; about other ways, it’s not known",
+        "That there’s a one in two chance, because it raised an alert in half of the tests"
+      ],
+      "explicacion": "The second one. A test speaks for the case it tests and the ones that resemble it. The first goes from six cases to all of them. The third uses the proportion chosen by whoever put the tests together, and says nothing about real suitcases. Today you’re going to work with a rule that passes all its tests and stays silent."
+    }
+  }
+}

@@ -38,7 +38,7 @@
     },
     {
       "id": "final-4",
-      "enunciado": "Caso ficticio. Una editorial prueba una migración con `unittest`. La prueba crea una base temporal con `esquema.sql`, corre la migración y comprueba que está la columna `idioma` y que `user_version` es 1. Pasa. La de verdad tiene 5000 libros. ¿Qué le sumarías primero a la prueba?",
+      "enunciado": "Caso ficticio. Una editorial tiene un programa que prueba su migración. Crea una base temporal con `esquema.sql`, corre la migración y comprueba que está la columna `idioma` y que `user_version` es 1. Pasa. La de verdad tiene 5000 libros. ¿Qué le sumarías primero a la prueba?",
       "tipo": "opcion",
       "opciones": [
         "Filas antes de migrar, y mirar después que sigan y qué dice `idioma` en ellas",

@@ -1,5 +1,5 @@
 {
-  "original": "5b714cf873a7",
+  "original": "50c3d80d906c",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A museum adds to its `piezas` (pieces) table the column `sala TEXT NOT NULL DEFAULT 'deposito'` (room, “storeroom”). The old program adds pieces with `INSERT INTO piezas (nombre, anio) VALUES (?, ?)` and shows them with `SELECT * FROM piezas`, taking the values by position: the first is the `id`, the second the name and the third the year. What happens with the old program and the migrated database?",
@@ -29,7 +29,7 @@
       "explicacion": "It may have been. The copy is from 7:00. An appointment written down at 7:03 is in the migrated database and not in the copy. The first option measures from the migration, and you have to measure from the copy. The transaction protects the migration’s changes from each other, not what another program did before. That’s why the application is closed first. To know for sure, you have to compare the copy with the migrated database, which is worth having kept."
     },
     "final-4": {
-      "enunciado": "Fictional case. A publisher tests a migration with `unittest`. The test creates a temporary database with `esquema.sql`, runs the migration and checks that the `idioma` (language) column is there and that `user_version` is 1. It passes. The real one has 5000 books. What would you add to the test first?",
+      "enunciado": "Fictional case. A publisher has a program that tests its migration. It creates a temporary database with `esquema.sql`, runs the migration and checks that the `idioma` (language) column is there and that `user_version` is 1. It passes. The real one has 5000 books. What would you add to the test first?",
       "opciones": [
         "Rows before migrating, and then look at whether they’re still there and what `idioma` says in them",
         "A second check that the `idioma` column is in the table",
