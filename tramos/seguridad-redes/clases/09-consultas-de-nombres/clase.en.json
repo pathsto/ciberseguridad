@@ -1,5 +1,5 @@
 {
-  "original": "4e5b8e7b0253",
+  "original": "bc8ba84eeebb",
   "titulo": "What name queries (DNS) do and do not prove",
   "objetivos": [
     "Match a DNS query with the DHCP leases and the flows to say which host asked, which address it received and whether it tried to connect afterwards.",
@@ -10,7 +10,7 @@
   ],
   "saber_antes": [
     "Explain what the resolver, the cache and the TTL do when a name is looked up, and what `NXDOMAIN` means, as in class 11 of Data networks.",
-    "Explain that DHCP lends an address for a period of time, as in class 10 of Data networks.",
+    "Know that DHCP lends an address for a period of time: when it expires, the same address can go to another host.",
     "Recognize an address, a port and the two directions of a connection, as in classes 7 and 8 of Data networks.",
     "You don’t need to have done another class in this stage. What you need about flows, sensors and UTC time is explained here."
   ],

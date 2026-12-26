@@ -10,7 +10,7 @@ En el video, el hipervisor arma con un solo servidor varias máquinas que no sab
 
 ## El problema
 
-Un sistema operativo está escrito para mandar en la máquina. En la clase anterior viste que es el sistema operativo el que arma las tablas de páginas y el que atiende las excepciones de la MMU. También le habla al disco y a la placa de red. Para eso usa **instrucciones privilegiadas**, que solo se pueden ejecutar en el modo más privilegiado de la CPU.
+Un sistema operativo está escrito para mandar en la máquina. Para cada programa arma una **tabla de páginas**, que dice en qué frame (marco) de la memoria física está cada página del programa y qué se puede hacer con ella. En cada acceso, una parte de la CPU, la MMU, traduce la dirección con esa tabla. Si la página no está en la memoria o falta un permiso, la MMU produce una excepción: la CPU salta al sistema operativo, que la atiende. El sistema operativo también le habla al disco y a la placa de red. Para eso usa **instrucciones privilegiadas**, que solo se pueden ejecutar en el modo más privilegiado de la CPU.
 
 Si el sistema guest corriera con ese privilegio sobre la CPU real, mandaría en la computadora real, con la memoria del host y de los otros guests. Y simular cada instrucción con un programa sería muy lento.
 
@@ -18,7 +18,7 @@ Si el sistema guest corriera con ese privilegio sobre la CPU real, mandaría en 
 
 La salida es la **ejecución directa limitada** (*limited direct execution*). El hipervisor hace saltar la CPU a la primera instrucción del guest y lo deja correr **directamente en la CPU real**, pero con menos privilegio del que el guest cree tener. Sumas, saltos, lecturas y escrituras de su propia memoria: todo eso lo ejecuta la CPU real, sin traducir nada.
 
-Cuando el guest intenta una operación privilegiada, la CPU no la hace: salta al hipervisor, igual que en la clase anterior una excepción de la MMU saltaba al sistema operativo. El hipervisor hace lo que corresponde en nombre del guest y lo deja seguir donde estaba. A esto se lo llama **trap-and-emulate** (atrapar y emular): el salto es el trap.
+Cuando el guest intenta una operación privilegiada, la CPU no la hace: salta al hipervisor, igual que una excepción de la MMU salta al sistema operativo. El hipervisor hace lo que corresponde en nombre del guest y lo deja seguir donde estaba. A esto se lo llama **trap-and-emulate** (atrapar y emular): el salto es el trap.
 
 ```mermaid
 flowchart LR

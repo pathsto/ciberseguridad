@@ -10,7 +10,7 @@
         "En ningún lado: cuando el hijo terminó, el kernel cerró el archivo, y el `write` del padre falla por un descriptor inválido"
       ],
       "correcta": 1,
-      "explicacion": "Después de los del hijo. El descriptor 3 del hijo es una copia del del padre, y los dos apuntan a la misma entrada de la tabla de archivos abiertos, donde está el offset: cuando el hijo escribe 10 bytes, el offset compartido pasa a 10, y el padre escribe desde ahí. Es el ejemplo de §39.6 del libro, con `lseek` en lugar de `write`. Quien elige «encima» piensa en dos aperturas separadas del mismo archivo, que sí tienen cada una su offset (§39.5). Y que el hijo termine cierra **su** descriptor, no el del padre: la entrada se borra recién cuando la cierran los dos. En la clase 6 viste que `fork` copia el espacio de direcciones; acá ves que lo abierto no se copia igual: se comparte."
+      "explicacion": "Después de los del hijo. El descriptor 3 del hijo es una copia del del padre, y los dos apuntan a la misma entrada de la tabla de archivos abiertos, donde está el offset: cuando el hijo escribe 10 bytes, el offset compartido pasa a 10, y el padre escribe desde ahí. Es el ejemplo de §39.6 del libro, con `lseek` en lugar de `write`. Quien elige «encima» piensa en dos aperturas separadas del mismo archivo, que sí tienen cada una su offset (§39.5). Y que el hijo termine cierra **su** descriptor, no el del padre: la entrada se borra recién cuando la cierran los dos. `fork` copia el espacio de direcciones, pero lo abierto no se copia igual: se comparte."
     },
     {
       "id": "final-2",
@@ -33,7 +33,7 @@
     },
     {
       "id": "final-4",
-      "enunciado": "Caso ficticio. Un programa de Linux tiene dos hilos. El hilo A queda adentro de un `read(0, ...)`, esperando que alguien escriba en el teclado. El hilo B tiene que seguir calculando. ¿Qué pasa con el hilo B mientras A espera?",
+      "enunciado": "Optativa, para quien hizo la clase 5 de este tramo. Caso ficticio. Un programa de Linux tiene dos hilos. El hilo A queda adentro de un `read(0, ...)`, esperando que alguien escriba en el teclado. El hilo B tiene que seguir calculando. ¿Qué pasa con el hilo B mientras A espera?",
       "tipo": "opcion",
       "opciones": [
         "Sigue calculando: el que espera es el hilo A, y la CPU puede ejecutar a B mientras tanto",
@@ -41,7 +41,7 @@
         "Se detiene, pero por otra razón: comparte con A los descriptores, y el 0 queda ocupado hasta que vuelva el `read`"
       ],
       "correcta": 0,
-      "explicacion": "Sigue calculando. Lo que se bloquea es el hilo que hizo la llamada, no el proceso entero: el libro lo da como una de las dos razones para usar hilos (§26.1), porque mientras un hilo espera una entrada y salida, el scheduler (planificador) puede pasar a otro hilo listo. Es lo que viste en la clase 5 y en la 6: el que se ejecuta es el hilo, y cada hilo tiene sus registros y su pila. Quien elige «el proceso entero» piensa en un proceso de un solo hilo, como los de `process-run.py` en la clase 4. Y compartir los descriptores no traba a B: B no está usando el 0, y aunque los descriptores sean del proceso, cada llamada la hace un hilo."
+      "explicacion": "Sigue calculando. Lo que se bloquea es el hilo que hizo la llamada, no el proceso entero: el libro lo da como una de las dos razones para usar hilos (§26.1), porque mientras un hilo espera una entrada y salida, el scheduler (planificador) puede pasar a otro hilo listo. Es lo que viste en la clase 5: el que se ejecuta es el hilo, y cada hilo tiene sus registros y su pila. Quien elige «el proceso entero» piensa en un proceso de un solo hilo, como los de `process-run.py` en la clase 4. Y compartir los descriptores no traba a B: B no está usando el 0, y aunque los descriptores sean del proceso, cada llamada la hace un hilo."
     },
     {
       "id": "final-5",
@@ -53,7 +53,7 @@
         "`comprimir` empezó a correr y falló adentro, cuando intentó abrir `ventas.txt` sin permiso de lectura"
       ],
       "correcta": 1,
-      "explicacion": "Falló el `execve`: el kernel no reemplazó el programa del hijo, así que `comprimir` nunca empezó. `EACCES` en `execve` es un problema de permisos; la página de manual da varias causas, la más común es que el archivo no tenga permiso de ejecución, y otras son una carpeta de la ruta sin permiso de búsqueda o un sistema de archivos montado sin ejecución. Si el archivo no existiera, el error sería `ENOENT`, no `EACCES`. Y si `comprimir` hubiera arrancado, el `execve` habría devuelto 0 y el error de `ventas.txt` aparecería después, en una línea `openat` de ese mismo `[pid 5012]`. Como en la clase 6, `execve` cambia el programa sin cambiar el PID: acá no llegó a cambiarlo. Qué permisos hacen falta para ejecutar un archivo lo vas a ver en la clase 9."
+      "explicacion": "Falló el `execve`: el kernel no reemplazó el programa del hijo, así que `comprimir` nunca empezó. `EACCES` en `execve` es un problema de permisos; la página de manual da varias causas, la más común es que el archivo no tenga permiso de ejecución, y otras son una carpeta de la ruta sin permiso de búsqueda o un sistema de archivos montado sin ejecución. Si el archivo no existiera, el error sería `ENOENT`, no `EACCES`. Y si `comprimir` hubiera arrancado, el `execve` habría devuelto 0 y el error de `ventas.txt` aparecería después, en una línea `openat` de ese mismo `[pid 5012]`. `execve` cambia el programa sin cambiar el PID: acá no llegó a cambiarlo. Qué permisos hacen falta para ejecutar un archivo lo vas a ver en la clase 9."
     }
   ]
 }

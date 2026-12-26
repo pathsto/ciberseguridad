@@ -1,10 +1,10 @@
 {
   "id": "redes/14",
   "titulo": "NAT y filtrado con estado",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "estado": "publicada",
   "saber_antes": [
-    "Leer una tabla de rutas, decir a quién le llega el aviso de que un paquete no entra y cómo encuentra IPv6 a un vecino, como en las clases 4, 5 y 6 de este tramo.",
+    "Leer una tabla de rutas, como en la clase 4 de este tramo. Y dos datos: si un paquete no entra en el enlace que sigue, el router le avisa a quien lo mandó; IPv6 averigua la dirección física de un vecino con mensajes de ICMPv6, no con ARP.",
     "Reconocer los paquetes que abren una conexión TCP, como en la clase 8.",
     "Decir qué acepta un programa que escucha en una dirección y un puerto, como en la clase 13 de Arquitectura de computadoras y sistemas operativos. Los network namespaces, de su clase 10, hacen falta solo para la parte optativa."
   ],
@@ -23,7 +23,7 @@
     "Elegir una prueba, y desde dónde hacerla, que muestre si algo está cerrado."
   ],
   "requiere": [
-    "redes/06",
+    "redes/04",
     "redes/08"
   ],
   "minutos": 320,

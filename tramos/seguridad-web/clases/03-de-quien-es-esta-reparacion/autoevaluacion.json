@@ -65,7 +65,7 @@
         "No: para la base, todos los clientes son el mismo rol"
       ],
       "correcta": 2,
-      "explicacion": "No. La base ve siempre a `app`, pida quien pida, y `app` lee la tabla entera. Los roles los viste en la clase 13 de Datos y bases de datos: ahí el rol limita lo que puede romper el programa. El error más probable es el primero, que junta dos permisos: el del programa sobre las tablas y el de cada cliente sobre sus filas. De este último se ocupa la consulta."
+      "explicacion": "No. La base ve siempre a `app`, pida quien pida, y `app` lee la tabla entera. El rol limita lo que puede romper el programa. El error más probable es el primero, que junta dos permisos: el del programa sobre las tablas y el de cada cliente sobre sus filas. De este último se ocupa la consulta."
     }
   ]
 }

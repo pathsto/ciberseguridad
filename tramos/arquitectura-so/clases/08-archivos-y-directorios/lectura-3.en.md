@@ -1,5 +1,5 @@
 ---
-original: b911bf66f50a
+original: 7dccbef39cfe
 ---
 # The disk that won’t empty
 
@@ -11,7 +11,7 @@ In the opening, removing the big file was enough for `df` to drop from 100% to 1
 | --- | --- |
 | `df -h /` | How much space is used and free on the file system where `/` is, according to the file system itself |
 | `du -sh /var/log` | How much the files it finds add up to when it walks `/var/log` and its subdirectories |
-| `ls -l /proc/<PID>/fd` | Each open descriptor of the process, as a symbolic link to the path the file had when it was opened (class 6) |
+| `ls -l /proc/<PID>/fd` | Each open descriptor of the process, as a symbolic link to the path the file had when it was opened (class 4) |
 | `stat -L /proc/<PID>/fd/<N>` | With `-L`, `stat` follows that link and shows the inode of the open file: its number, its size and its links |
 
 In our own test, a process had a file open whose only name was later removed with `rm`. This is how its descriptor looked in `/proc`:

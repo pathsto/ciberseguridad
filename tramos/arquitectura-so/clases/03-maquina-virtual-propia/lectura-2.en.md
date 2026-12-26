@@ -1,5 +1,5 @@
 ---
-original: ced098a756f8
+original: 7ead51ef5be8
 ---
 # Two tables for every address
 
@@ -7,20 +7,20 @@ The guest’s instructions run on the real CPU, so its memory accesses go throug
 
 ## Three kinds of address
 
-- The **virtual address** of a program in the guest, as in the previous class.
+- The **virtual address** of a program in the guest: the one its instructions use.
 - The **guest physical address**: the one the guest system believes is physical. We write “physical” in quotes when we need to remember that.
 - The **real address** (also called the *host physical address* or *machine address*): the actual place in the host’s memory.
 
 That’s why there are **two tables**:
 
-1. The guest system’s table, one per program, as in the previous class: program page → guest frame.
+1. The guest system’s table, one per program: program page → guest frame.
 2. The hypervisor’s table, one per virtual machine: guest frame → real frame.
 
 The offset is kept in both steps.
 
 ## The model in this class
 
-We’ll keep the decimal model from the previous class, a fictional one: pages of 10, the first digit of a virtual address is the page and the second is the offset. The host’s real memory has 300 locations, in 30 frames of 10, numbered 00 to 29.
+We’ll use a decimal model, a fictional one: pages of 10, the first digit of a virtual address is the page and the second is the offset. The host’s real memory has 300 locations, in 30 frames of 10, numbered 00 to 29.
 
 The virtual machine North has 100 locations of “physical” memory, in 10 **guest frames**, numbered 0 to 9. A program, J, runs inside North. These are the two tables:
 
@@ -59,6 +59,6 @@ Translating twice makes every access more expensive. One software solution is th
 
 ## What the guest can’t name
 
-North’s Linux is in charge of J’s table: it can put any page in any of its guest frames, 0 to 9. But it doesn’t write the hypervisor’s table. It’s the same idea as in the previous class, one level down.
+North’s Linux is in charge of J’s table: it can put any page in any of its guest frames, 0 to 9. But it doesn’t write the hypervisor’s table. It’s the same as with a program, which doesn’t write the table its operating system builds for it, one level down.
 
 > **Sources.** The three kinds of address and the two tables, one for the guest system per program and one for the hypervisor per virtual machine, come from appendix B, “Virtual Machine Monitors,” of [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/vmm-intro.pdf) by Remzi and Andrea Arpaci-Dusseau, which we only link to (it has no open license). Guest memory as host memory, the shadow page table, second level address translation, its names at Intel, AMD and ARM, and the doubling of levels with caching of the intermediate levels are adapted from [Second Level Address Translation](https://en.wikipedia.org/w/index.php?title=Second_Level_Address_Translation&oldid=1389216975) by Wikipedia contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We shortened the article; North’s decimal model, its tables, the diagram and the case to finish are our own.

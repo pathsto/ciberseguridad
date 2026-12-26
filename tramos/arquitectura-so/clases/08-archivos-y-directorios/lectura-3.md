@@ -8,7 +8,7 @@ En la apertura, borrar el archivo grande alcanzó para que `df` bajara del 100 %
 | --- | --- |
 | `df -h /` | Cuánto espacio está usado y libre en el sistema de archivos donde está `/`, según el propio sistema de archivos |
 | `du -sh /var/log` | Cuánto suman los archivos que encuentra al recorrer `/var/log` y sus subdirectorios |
-| `ls -l /proc/<PID>/fd` | Cada descriptor abierto del proceso, como un enlace simbólico a la ruta que tenía el archivo al abrirlo (clase 6) |
+| `ls -l /proc/<PID>/fd` | Cada descriptor abierto del proceso, como un enlace simbólico a la ruta que tenía el archivo al abrirlo (clase 4) |
 | `stat -L /proc/<PID>/fd/<N>` | Con `-L`, `stat` sigue ese enlace y muestra el inode del archivo abierto: su número, su tamaño y sus enlaces |
 
 En una prueba propia, un proceso tenía abierto un archivo cuyo único nombre se borró después con `rm`. Así se veía su descriptor en `/proc`:

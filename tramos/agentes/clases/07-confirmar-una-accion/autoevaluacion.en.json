@@ -1,5 +1,5 @@
 {
-  "original": "bdc2a9d31bf7",
+  "original": "79006e2d7b29",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A program stores what’s going to be confirmed like this: `guardado = pedido[\"argumentos\"]` (`guardado` is “stored”, `pedido` is “request”). It shows “quantity: 5” and the person says yes. Then another part of the same program does `pedido[\"argumentos\"][\"cantidad\"] = 50` (`cantidad` is “quantity”). At the end it compares: `if guardado == pedido[\"argumentos\"]: comprar(pedido)` (`comprar` is “buy”). It never stopped at any point. What happens?",
@@ -17,7 +17,7 @@
         "The database rejects it",
         "It’s deleted, and the role gains the permission for next time"
       ],
-      "explicacion": "The database rejects it: that role doesn’t have `DELETE`. Roles, from class 13 of Data and databases, are enforced by the database, which knows nothing about the program’s confirmation. The most likely mistake is the first: a yes from someone with authority seems to give permission. They’re two different controls. Permission says what can be asked for; confirmation, whether it’s done now. If deleting has to be possible, the permission is changed, and that’s decided separately."
+      "explicacion": "The database rejects it: that role doesn’t have `DELETE`. Each role’s permissions are enforced by the database, which knows nothing about the program’s confirmation. The most likely mistake is the first: a yes from someone with authority seems to give permission. They’re two different controls. Permission says what can be asked for; confirmation, whether it’s done now. If deleting has to be possible, the permission is changed, and that’s decided separately."
     },
     "final-3": {
       "enunciado": "Fictional case. Three actions by a plant nursery’s agent. Which one waits, with the class’s rule?",

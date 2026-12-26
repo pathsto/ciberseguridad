@@ -1,5 +1,5 @@
 {
-  "original": "7a4f7ea944ba",
+  "original": "295c58264562",
   "preguntas": {
     "c1-1": {
       "enunciado": "In the video, what did the Apollo computer’s software do during the overload, before the landing? If you used the text alternative, answer with what you confirmed in the first reading.",
@@ -26,7 +26,7 @@
         "It writes to physical address 127 and also changes the instructions of process 2301, which uses that frame",
         "It writes to a copy of the instructions that’s its own, because each process has its own frame"
       ],
-      "explicacion": "The MMU doesn’t do it. Address 07 is on page 0, the instructions page, which is in frame 12 with permission to read and execute, but not to write: the MMU jumps to the operating system, as in class 2. If the write went through, it would change 2301’s instructions, because frame 12 belongs to both: that’s why that frame has no write permission. And there’s no private copy of the instructions: both tables lead page 0 to the same frame."
+      "explicacion": "The MMU doesn’t do it. Address 07 is on page 0, the instructions page, which is in frame 12 with permission to read and execute, but not to write: the MMU jumps to the operating system, as in class 3. If the write went through, it would change 2301’s instructions, because frame 12 belongs to both: that’s why that frame has no write permission. And there’s no private copy of the instructions: both tables lead page 0 to the same frame."
     }
   }
 }

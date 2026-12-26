@@ -1,10 +1,10 @@
 {
   "id": "seguridad-redes/02",
   "titulo": "Separar la red para limitar hasta dónde llega un equipo comprometido",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
-    "Decir por dónde va el tráfico entre dos equipos de la misma subred y cuándo pasa por el router, como en las clases 3 y 4 de Redes de datos.",
+    "Decir por dónde va el tráfico: dos equipos de la misma subred se hablan directo, sin pasar por el router; para ir a otra subred, el tráfico pasa por él, como en la clase 4 de Redes de datos.",
     "Leer reglas de un filtro con estado, donde las respuestas vuelven solas, como en la clase 14 de Redes de datos.",
     "Explicar por qué un agente puede obedecer un texto ajeno y qué es el privilegio mínimo, como en las clases 13 y 14 de Introducción a la seguridad.",
     "Correr un programa de Python desde la terminal. No hace falta escribir código ni tener un inventario hecho: el laboratorio trae uno."
@@ -27,7 +27,6 @@
   "requiere": [
     "intro-seguridad/13",
     "intro-seguridad/14",
-    "redes/03",
     "redes/04",
     "redes/14"
   ],

@@ -1,5 +1,5 @@
 {
-  "original": "ad7afe98c141",
+  "original": "35a9f4c05e7c",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A program reads its memory addresses 1234 and 1278. One diagram, made with pages of 100 places, shows them on the same page. Another, with pages of 50, shows them on different pages. Both number the pages starting from address 0. Who got it wrong?",
@@ -8,7 +8,7 @@
         "Neither: which page an address falls on depends on the page size used",
         "The first: two different addresses always go on different pages"
       ],
-      "explicacion": "Neither. As in class 2 of Architecture, an address is split into a page number and an offset, and the cut depends on the size. With pages of 100, both fall between 1200 and 1299. With pages of 50, there’s one that goes from 1200 to 1249 and another from 1250 to 1299: they end up apart. The most likely mistake is the first option: the distance between the two isn’t enough to decide, because pages start at multiples of their size and not where it suits the program. The third confuses page with address. Today you’re going to cut network addresses with the same idea."
+      "explicacion": "Neither. As in class 3 of Architecture, an address is split into a page number and an offset, and the cut depends on the size. With pages of 100, both fall between 1200 and 1299. With pages of 50, there’s one that goes from 1200 to 1249 and another from 1250 to 1299: they end up apart. The most likely mistake is the first option: the distance between the two isn’t enough to decide, because pages start at multiples of their size and not where it suits the program. The third confuses page with address. Today you’re going to cut network addresses with the same idea."
     },
     "rep-2": {
       "enunciado": "Fictional case. `ls -l` shows `-rw-r-----` for `turnos.txt`. Someone runs `chmod 460 turnos.txt`. What changed?",

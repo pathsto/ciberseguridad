@@ -81,7 +81,7 @@ fin
 (Recortamos dos líneas antes de `fin`: la señal `SIGCHLD` que avisa al padre y un `wait4` que devuelve `ECHILD`, porque ya no quedan hijos.)
 
 - La primera línea es el propio `strace` lanzando `bash` con `execve`.
-- `clone(... SIGCHLD ...) = 3714761` es el `fork` de la clase 6: crea el hijo y le devuelve al padre su PID. Aparece `clone` porque, según fork(2), la función `fork` de la biblioteca de C no usa la llamada al sistema `fork` sino `clone`, con opciones que dan el mismo efecto. En otra versión podría aparecer `clone3`.
+- `clone(... SIGCHLD ...) = 3714761` es el `fork`: crea el hijo y le devuelve al padre su PID. Aparece `clone` porque, según fork(2), la función `fork` de la biblioteca de C no usa la llamada al sistema `fork` sino `clone`, con opciones que dan el mismo efecto. En otra versión podría aparecer `clone3`.
 - `[pid 3714761] execve("./leer", ...) = 0` es el `exec`: el hijo cambia de programa y conserva su PID, el 3714761, que es el de `leer`.
 - `wait4` es el padre, el 3714760, esperando: queda `<unfinished ...>` mientras el hijo corre y vuelve (`resumed`) con el PID del hijo que terminó. Después `bash` escribe `fin`.
 

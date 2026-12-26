@@ -1,5 +1,5 @@
 {
-  "original": "7051c4e9b0cb",
+  "original": "ab7973f6b512",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A process has only descriptors 0, 1 and 2 open. It opens `a.txt` and then `b.txt`, closes `a.txt` and opens `c.txt`, which is 250 bytes long, for reading only. Then it calls `read(fd, buf, 100)` four times on `c.txt`. Which descriptor does `c.txt` get, and what does each `read` return?",
@@ -11,7 +11,7 @@
       "explicacion": "3, and 100, 100, 50 and 0. `a.txt` got 3 and `b.txt` got 4; when `a.txt` was closed, 3 became free, and `open` gives the lowest-numbered free descriptor. The first two reads bring 100 bytes each and leave the offset at 200; the third brings the 50 that are left, and the fourth returns 0, which is how `read` says “you reached the end.” Whoever picks 5 is thinking of a counter that only goes up. Whoever expects -1 at the end confuses end of file with an error: -1 is an error, 0 is the end. And the kernel doesn’t make up bytes: if 50 are left, it returns 50."
     },
     "rep-2": {
-      "enunciado": "Fictional case. A Linux program has two threads. Thread A opens `ventas.csv`, which gets descriptor 3, reads part of it and calls `close(3)`. A while later, without the program opening anything else, thread B calls `read(3, buf, 100)`. What happens?",
+      "enunciado": "Optional, for anyone who did class 5 of this stage. Fictional case. A Linux program has two threads. Thread A opens `ventas.csv`, which gets descriptor 3, reads part of it and calls `close(3)`. A while later, without the program opening anything else, thread B calls `read(3, buf, 100)`. What happens?",
       "opciones": [
         "`read` returns -1 with `EBADF`: descriptors belong to the process, so A’s `close` also closed 3 for B",
         "B reads normally, because each thread has its own descriptor table and B’s 3 is still open",
@@ -26,7 +26,7 @@
         "That the numbers 0 to 3 are the inode numbers of those files, which Linux shows in order",
         "That process 2210 has four descriptors open: 0, 1 and 2 go to the terminal, and 3 is `ventas.csv`"
       ],
-      "explicacion": "Each entry in `/proc/<PID>/fd` is an open descriptor of the process, named by its number and linked to what it has open, as you saw in class 6. The first three are standard input, standard output and standard error, which here go to the terminal; 3 is the first file it opened, the lowest free descriptor, as in class 7. `/proc` is not a folder on disk: it’s a file system the kernel builds to show the state of processes, and nothing is copied there. And the numbers aren’t inodes: they’re descriptors, specific to each process, counting up from 0. In this class you’ll use this folder to find a file that no longer has a name."
+      "explicacion": "Each entry in `/proc/<PID>/fd` is an open descriptor of the process, named by its number and linked to what it has open, as you saw in class 4. The first three are standard input, standard output and standard error, which here go to the terminal; 3 is the first file it opened, the lowest free descriptor, as in class 7. `/proc` is not a folder on disk: it’s a file system the kernel builds to show the state of processes, and nothing is copied there. And the numbers aren’t inodes: they’re descriptors, specific to each process, counting up from 0. In this class you’ll use this folder to find a file that no longer has a name."
     }
   }
 }

@@ -1,11 +1,11 @@
 {
   "id": "seguridad-redes/04",
   "titulo": "Revisar las reglas de un filtro: motivo, dueño y vencimiento",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
     "Leer reglas de nftables y decir cuál decide un paquete, como en la clase 14 de Redes de datos.",
-    "Pasar una tabla de permisos a reglas y probarlas por IPv4 y por IPv6, con una prueba de control, como en la clase 15 de Redes de datos.",
+    "Pasar una tabla de permisos a reglas: cada permiso se vuelve una regla y se prueba por IPv4 y por IPv6. Una prueba de control, que tiene que pasar, muestra que el servicio andaba.",
     "Explicar por qué un permiso que sobra es un riesgo aunque nadie lo use, como en la clase 14 de Introducción a la seguridad."
   ],
   "entender": [
@@ -24,7 +24,6 @@
   ],
   "requiere": [
     "redes/14",
-    "redes/15",
     "intro-seguridad/14"
   ],
   "minutos": 300,

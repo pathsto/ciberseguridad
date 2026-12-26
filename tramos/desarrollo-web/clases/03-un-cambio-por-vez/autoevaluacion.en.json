@@ -1,5 +1,5 @@
 {
-  "original": "c1aa340e9b1d",
+  "original": "0823f8c1d3fd",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A takeaway’s script works out the total of an order. Commit A added a function to it, `con_descuento`. Commit B, later, uses it in another part of the file. You undo A with `git revert`, and Git reports no conflict. What do you know?",
@@ -26,7 +26,7 @@
         "They stay high until someone runs `precios.sql` again",
         "They stay high: the file went back, and the database wasn’t touched"
       ],
-      "explicacion": "They stay high. `git revert` changes files in the repository. The `UPDATE` had already been carried out in the database, which is something else. You need another change in the database and, as in class 6 of Data and databases, the values from before: they come from a copy, not from the statement. Running `precios.sql` again is no use: the revert took it out of the folder, and what it did was raise them. Two histories meet here, the file’s and the data’s, and undoing one doesn’t undo the other."
+      "explicacion": "They stay high. `git revert` changes files in the repository. The `UPDATE` had already been carried out in the database, which is something else. You need another change in the database and the values from before: they come from a copy, not from the statement. Running `precios.sql` again is no use: the revert took it out of the folder, and what it did was raise them. Two histories meet here, the file’s and the data’s, and undoing one doesn’t undo the other."
     },
     "final-4": {
       "enunciado": "Fictional case. On a branch, the first commit adds `clave.txt` and the second takes it out. Meanwhile nobody saved anything on `main`. The branch is merged with `git merge` and Git answers `Fast-forward`. What does `main` have?",

@@ -34,7 +34,7 @@
         "En tu carpeta personal: el script corrió en otro proceso, y el `cd` cambió la carpeta de ese proceso"
       ],
       "correcta": 2,
-      "explicacion": "En tu carpeta personal. Como en las clases 4 y 6, lanzar un programa crea un proceso hijo, y `./ir.sh` es un proceso nuevo de Bash que lee el script. La carpeta actual es un dato de cada proceso: el `cd` cambió la del hijo, que terminó enseguida, y la de tu terminal quedó igual. La primera opción trata al script como si se escribiera en tu terminal; para eso existe `source ir.sh`, que lee el archivo en el mismo proceso. La segunda inventa un efecto: la terminal nunca perdió su carpeta. Hoy vas a escribir scripts que corren cada uno en su proceso, con la cuenta de ese proceso."
+      "explicacion": "En tu carpeta personal. Como en la clase 4, lanzar un programa crea un proceso hijo, y `./ir.sh` es un proceso nuevo de Bash que lee el script. La carpeta actual es un dato de cada proceso: el `cd` cambió la del hijo, que terminó enseguida, y la de tu terminal quedó igual. La primera opción trata al script como si se escribiera en tu terminal; para eso existe `source ir.sh`, que lee el archivo en el mismo proceso. La segunda inventa un efecto: la terminal nunca perdió su carpeta. Hoy vas a escribir scripts que corren cada uno en su proceso, con la cuenta de ese proceso."
     }
   ]
 }

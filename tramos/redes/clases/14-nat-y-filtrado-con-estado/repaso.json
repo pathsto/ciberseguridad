@@ -14,7 +14,7 @@
     },
     {
       "id": "rep-2",
-      "enunciado": "Caso ficticio. Por IPv6, `estudio` manda un paquete de 1500 bytes hacia otra ciudad. Un router del camino tiene que pasarlo por un enlace que admite 1400. ¿Qué hace ese router?",
+      "enunciado": "Optativa, para quien hizo las clases 5 y 6 de este tramo. Caso ficticio. Por IPv6, `estudio` manda un paquete de 1500 bytes hacia otra ciudad. Un router del camino tiene que pasarlo por un enlace que admite 1400. ¿Qué hace ese router?",
       "tipo": "opcion",
       "opciones": [
         "Lo descarta y le avisa a `estudio` qué tamaño entra",
@@ -26,7 +26,7 @@
     },
     {
       "id": "rep-3",
-      "enunciado": "Caso ficticio. En una computadora, la ruta por defecto de IPv6 es `via fe80::1 dev eth0`. Por IPv6 no sale nada, y `ip -6 neigh` muestra `fe80::1 dev eth0 FAILED`. ¿Qué dice esa línea?",
+      "enunciado": "Optativa, para quien hizo la clase 6 de este tramo. Caso ficticio. En una computadora, la ruta por defecto de IPv6 es `via fe80::1 dev eth0`. Por IPv6 no sale nada, y `ip -6 neigh` muestra `fe80::1 dev eth0 FAILED`. ¿Qué dice esa línea?",
       "tipo": "opcion",
       "opciones": [
         "Que el router no tiene salida a internet por IPv6, así que devuelve los paquetes",

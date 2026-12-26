@@ -1,5 +1,5 @@
 {
-  "original": "4ae584efe71f",
+  "original": "9541323b953f",
   "preguntas": {
     "c2-1": {
       "enunciado": "Finish what was left open in the reading, with North’s two tables: which real address does J’s address 06 go to? And what happens when J reads its address 25? Who sorts it out?",
@@ -22,7 +22,7 @@
         "Yes: it just has to put one of J’s pages in frame 25 in J’s table, because it builds that table",
         "Yes, as long as J runs inside North with the highest privilege North’s Linux grants"
       ],
-      "explicacion": "It can’t. In J’s table, North’s Linux writes guest frames, 0 to 9: a 25 doesn’t exist there. Each one then goes through the hypervisor’s table, and none leads to 25. The guest doesn’t write that table, and the highest privilege inside North is still below the hypervisor. It’s the previous class’s argument about two programs, one level down."
+      "explicacion": "It can’t. In J’s table, North’s Linux writes guest frames, 0 to 9: a 25 doesn’t exist there. Each one then goes through the hypervisor’s table, and none leads to 25. The guest doesn’t write that table, and the highest privilege inside North is still below the hypervisor. It’s the same thing that separates two programs in one system, one level down."
     }
   }
 }

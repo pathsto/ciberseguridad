@@ -1,5 +1,5 @@
 {
-  "original": "96f78299df3e",
+  "original": "1e9daf717966",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. `/srv/web/actual` is a symbolic link to `/srv/web/v2`. Someone deletes the link with `rm /srv/web/actual`. What’s left?",
@@ -26,7 +26,7 @@
         "That `agenda` ended while the report was being made: an empty cell indicates a process that’s no longer there",
         "That this session didn’t see the path: it has to be repeated with more permissions before claiming anything about the file"
       ],
-      "explicacion": "That the session didn’t see it. It’s the idea from class 12: an empty cell can mean “there isn’t one” or “I couldn’t see it,” and an ordinary session can’t query all the data of other accounts’ processes. The first option assumes that seeing a process means seeing everything about it. The second is possible in some case, but the empty cell doesn’t indicate it: it’s another conclusion the evidence doesn’t support. Today the same question comes back with a server: when a comparison comes out empty, were there no changes, or can’t that comparison see them?"
+      "explicacion": "That the session didn’t see it. An empty cell can mean “there isn’t one” or “I couldn’t see it,” and an ordinary session can’t query all the data of other accounts’ processes. The first option assumes that seeing a process means seeing everything about it. The second is possible in some case, but the empty cell doesn’t indicate it: it’s another conclusion the evidence doesn’t support. Today the same question comes back with a server: when a comparison comes out empty, were there no changes, or can’t that comparison see them?"
     }
   }
 }

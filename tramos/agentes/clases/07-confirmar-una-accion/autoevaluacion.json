@@ -22,7 +22,7 @@
         "Se borra, y el rol gana el permiso para la próxima vez"
       ],
       "correcta": 1,
-      "explicacion": "La base lo rechaza: ese rol no tiene `DELETE`. Los roles, de la clase 13 de Datos y bases de datos, los aplica la base, y no sabe nada de la confirmación del programa. El error más probable es el primero: el sí de alguien con autoridad parece dar permiso. Son dos controles distintos. El permiso dice qué se puede pedir; la confirmación, si se hace ahora. Si borrar tiene que ser posible, se cambia el permiso, y eso se decide aparte."
+      "explicacion": "La base lo rechaza: ese rol no tiene `DELETE`. Los permisos de cada rol los aplica la base, que no sabe nada de la confirmación del programa. El error más probable es el primero: el sí de alguien con autoridad parece dar permiso. Son dos controles distintos. El permiso dice qué se puede pedir; la confirmación, si se hace ahora. Si borrar tiene que ser posible, se cambia el permiso, y eso se decide aparte."
     },
     {
       "id": "final-3",

@@ -29,7 +29,7 @@
         "Sí, siempre que J corra dentro de Norte con el privilegio más alto que da el Linux de Norte"
       ],
       "correcta": 0,
-      "explicacion": "No puede. En la tabla de J el Linux de Norte escribe frames del guest, del 0 al 9: un 25 ahí no existe. Cada uno pasa después por la tabla del hipervisor, y ninguno lleva al 25. Esa tabla no la escribe el guest, y el privilegio más alto dentro de Norte sigue por debajo del hipervisor. Es el argumento de la clase anterior sobre dos programas, un nivel más abajo."
+      "explicacion": "No puede. En la tabla de J el Linux de Norte escribe frames del guest, del 0 al 9: un 25 ahí no existe. Cada uno pasa después por la tabla del hipervisor, y ninguno lleva al 25. Esa tabla no la escribe el guest, y el privilegio más alto dentro de Norte sigue por debajo del hipervisor. Es lo mismo que separa a dos programas de un sistema, un nivel más abajo."
     }
   ]
 }

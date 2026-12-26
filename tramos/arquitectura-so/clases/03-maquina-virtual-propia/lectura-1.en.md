@@ -1,5 +1,5 @@
 ---
-original: 978e7421207e
+original: d3273311390f
 ---
 # A computer inside a program
 
@@ -13,7 +13,7 @@ In the video, the hypervisor builds several machines out of a single server, eac
 
 ## The problem
 
-An operating system is written to be in charge of the machine. In the previous class you saw that the operating system builds the page tables and handles the MMU’s exceptions. It also talks to the disk and the network card. For that it uses **privileged instructions**, which can only run in the CPU’s most privileged mode.
+An operating system is written to be in charge of the machine. For each program it builds a **page table**, which says which frame of physical memory holds each page of the program and what can be done with it. On every access, a part of the CPU, the MMU, translates the address with that table. If the page isn’t in memory or a permission is missing, the MMU raises an exception: the CPU jumps to the operating system, which handles it. The operating system also talks to the disk and the network card. For that it uses **privileged instructions**, which can only run in the CPU’s most privileged mode.
 
 If the guest system ran with that privilege on the real CPU, it would be in charge of the real computer, including the memory of the host and of the other guests. And simulating every instruction with a program would be very slow.
 
@@ -21,7 +21,7 @@ If the guest system ran with that privilege on the real CPU, it would be in char
 
 The way out is **limited direct execution**. The hypervisor makes the CPU jump to the guest’s first instruction and lets it run **directly on the real CPU**, but with less privilege than the guest thinks it has. Additions, jumps, reads and writes of its own memory: the real CPU runs all of that, without translating anything.
 
-When the guest tries a privileged operation, the CPU doesn’t carry it out: it jumps to the hypervisor, just as in the previous class an MMU exception jumped to the operating system. The hypervisor does whatever is needed on the guest’s behalf and lets it continue where it was. This is called **trap and emulate**.
+When the guest tries a privileged operation, the CPU doesn’t carry it out: it jumps to the hypervisor, just as an MMU exception jumps to the operating system. The hypervisor does whatever is needed on the guest’s behalf and lets it continue where it was. This is called **trap and emulate**.
 
 ```mermaid
 flowchart LR

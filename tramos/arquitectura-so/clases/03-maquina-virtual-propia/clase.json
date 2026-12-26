@@ -1,11 +1,11 @@
 {
   "id": "arquitectura-so/03",
   "titulo": "Una máquina virtual propia: qué CPU y qué memoria recibe un sistema guest",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
-    "Traducir una dirección virtual a una física con una tabla de páginas y distinguir un page fault (fallo de página) de un acceso sin permiso, como en la clase 2 de este tramo.",
-    "Seguir el ciclo de búsqueda y ejecución de la CPU, como en la clase 1 de este tramo."
+    "Saber qué es una tabla de páginas: dice en qué frame (marco) de la memoria física está cada página, un trozo de tamaño fijo, de un programa. La primera lectura lo recuerda y no hace falta haber hecho las clases 1 y 2.",
+    "Saber que la CPU busca una instrucción en la memoria, la ejecuta y sigue con la próxima."
   ],
   "entender": [
     "Quién ejecuta las instrucciones de un sistema que corre en una máquina virtual y en qué casos interviene el hipervisor.",
@@ -21,9 +21,6 @@
     "Calcular cuántas CPU virtuales y cuánta memoria asignar según el host, y predecir qué pasa si se asigna de más.",
     "Instalar Debian en una máquina virtual propia y comprobar desde adentro la CPU y la memoria asignadas.",
     "Distinguir qué comparten con el host una máquina virtual y un contenedor."
-  ],
-  "requiere": [
-    "arquitectura-so/02"
   ],
   "minutos": 300,
   "bibliografia": [
@@ -95,7 +92,7 @@
       "tipo": "autoevaluacion",
       "archivo": "repaso.json",
       "sin_ia": true,
-      "titulo": "Lo que traés de las clases anteriores (5 min)"
+      "titulo": "Para entrar en tema (5 min)"
     },
     {
       "id": "apertura",

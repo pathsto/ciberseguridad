@@ -34,7 +34,7 @@
         "Un proceso del kernel, que abre los archivos en nombre de todos los programas para que no tengan que hacerlo"
       ],
       "correcta": 1,
-      "explicacion": "Un hijo de la shell. Para un comando común, `bash` hace `fork`, que crea un hijo con otro PID y una copia de la shell, y el hijo llama a `exec` para reemplazar su programa por `cat`, como viste en la clase 6. Ese proceso, ya convertido en `cat`, hace el `openat`. La shell solo espera. Hay un dato más que vas a usar hoy: el hijo hereda del padre la cuenta con la que corre. Por eso, cuando el kernel decida si `stock.txt` se puede abrir, va a mirar la cuenta de Tomás, la de su shell, y no la del dueño de `/usr/bin/cat`. Y el kernel no tiene un proceso que abra archivos por los demás: atiende la llamada del mismo proceso que la hace."
+      "explicacion": "Un hijo de la shell. Para un comando común, `bash` hace `fork`, que crea un hijo con otro PID y una copia de la shell, y el hijo llama a `exec` para reemplazar su programa por `cat`, como viste en la clase 4. Ese proceso, ya convertido en `cat`, hace el `openat`. La shell solo espera. Hay un dato más que vas a usar hoy: el hijo hereda del padre la cuenta con la que corre. Por eso, cuando el kernel decida si `stock.txt` se puede abrir, va a mirar la cuenta de Tomás, la de su shell, y no la del dueño de `/usr/bin/cat`. Y el kernel no tiene un proceso que abra archivos por los demás: atiende la llamada del mismo proceso que la hace."
     }
   ]
 }

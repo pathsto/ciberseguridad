@@ -1,5 +1,5 @@
 {
-  "original": "462295aa1942",
+  "original": "e9f86fd55a17",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. Two programs record rehearsals in the same table of a choir. One checks that the length is positive; nobody gave the other that check, and a rehearsal of minus twenty minutes appeared. A third program may be added tomorrow. Where is the best place for the rule?",
@@ -8,7 +8,7 @@
         "In the definition of the table",
         "In the second program, which is the one that failed"
       ],
-      "explicacion": "In the table, with a constraint such as `CHECK`, from class 8 of Data and databases. It’s checked on every write, wherever it comes from. The most likely mistake is to fix the second program: it covers today’s case and leaves the third one’s open. Instructions inform and stop no one. Today the same difference appears between what is explained to a model and what a program checks."
+      "explicacion": "In the table, with a constraint such as `CHECK`, a condition the database enforces. It’s checked on every write, wherever it comes from. The most likely mistake is to fix the second program: it covers today’s case and leaves the third one’s open. Instructions inform and stop no one. Today the same difference appears between what is explained to a model and what a program checks."
     },
     "rep-2": {
       "enunciado": "Fictional case. A language model, with no other connection, is asked to book a table at a club. It answers: “Done, table 4 is booked for 8 pm”. What do you know from that?",

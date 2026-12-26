@@ -1,5 +1,5 @@
 ---
-original: 994eec8e0536
+original: 8ff423f184de
 ---
 # Two addresses for the same connection
 
@@ -55,7 +55,7 @@ And if there is no entry and no fixed rule? The packet says `203.0.113.5`, which
 
 ## That isn’t a filter
 
-In class 6 you separated two questions: whether a machine can be named and whether it’s let in. NAT affects the first.
+There are two separate questions: whether a machine can be named and whether it’s let in. NAT affects the first.
 
 It looks like protection, and it half is. Look at what produces it: the router doesn’t know whom to give the packet to. No one decided that it shouldn’t go through. That’s why it fails as soon as something changes:
 

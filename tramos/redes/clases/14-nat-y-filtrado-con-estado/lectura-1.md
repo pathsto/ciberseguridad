@@ -52,7 +52,7 @@ Alguien de afuera quiere abrir el `catalogo`. Escribe a `203.0.113.5:443`. No co
 
 ## Eso no es un filtro
 
-En la clase 6 separaste dos preguntas: si a un equipo se lo puede nombrar y si se lo deja entrar. NAT toca la primera.
+Hay dos preguntas distintas: si a un equipo se lo puede nombrar y si se lo deja entrar. NAT toca la primera.
 
 Parece una protección, y lo es a medias. Mirá qué la produce: el router no sabe a quién dárselo. Nadie decidió que ese paquete no tenía que pasar. Por eso falla en cuanto cambia algo:
 

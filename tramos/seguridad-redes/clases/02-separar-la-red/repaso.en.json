@@ -1,5 +1,5 @@
 {
-  "original": "00e1045f8570",
+  "original": "dfa022cba570",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. In a tailor’s shop, `corte` (cutting, `192.168.60.10/24`) sends a file to `plancha` (pressing, `192.168.60.20/24`). Both are plugged into the same switch, and so is the router. Which way does the frame go?",
@@ -8,7 +8,7 @@
         "From `corte` to the switch, and from the switch to `plancha`",
         "From `corte` to the switch, which asks the router for permission"
       ],
-      "explicacion": "It goes through the switch, directly. As in classes 3 and 4 of Data networks, `corte` sees that the destination is in its own prefix, finds out its Ethernet address with ARP and sends the frame to that address. The router is used when the destination is in another network. The most likely mistake is the first, because the router “is in the middle” in many drawings. An ordinary switch doesn’t consult it either. Today this decides what a router rule can stop and what it can’t."
+      "explicacion": "It goes through the switch, directly. As in class 4 of Data networks, `corte` sees that the destination is in its own prefix, finds out its Ethernet address with ARP and sends the frame to that address. The router is used when the destination is in another network. The most likely mistake is the first, because the router “is in the middle” in many drawings. An ordinary switch doesn’t consult it either. Today this decides what a router rule can stop and what it can’t."
     },
     "rep-2": {
       "enunciado": "Fictional case. A costume shop’s router remembers connections and drops whatever isn’t allowed. A single rule lets `mostrador` (counter) open a connection to `fichas` (records), which is in another network. What can `fichas` do?",

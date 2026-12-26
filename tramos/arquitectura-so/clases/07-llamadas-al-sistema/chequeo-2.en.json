@@ -1,5 +1,5 @@
 {
-  "original": "b035f4e97943",
+  "original": "42eac2457941",
   "preguntas": {
     "c2-1": {
       "enunciado": "The case to complete: `precios.txt` has 45 bytes and you read it with `./leer precios.txt 16`. How many times does `read` appear in the trace, what does each one return and which file descriptor does the file get?",
@@ -12,7 +12,7 @@
     },
     "c2-2": {
       "enunciado": "Fictional case. A process has only file descriptors 0, 1 and 2 open. It opens `informe.txt` and then `notas.txt`. It closes `informe.txt` and opens `clientes.txt`. Which file descriptor does `clientes.txt` get?",
-      "explicacion": "3. `informe.txt` got 3 and `notas.txt`, 4. When `informe.txt` was closed, 3 became free, and the `open` page says a successful `open` returns the lowest-numbered file descriptor not open in the process: 3. Whoever picks 5 is thinking of a counter that only goes up, like the PIDs you saw in class 4; file descriptors aren’t like that. And it can be known: the rule is fixed. Chapter 5 of the book from class 6 (§5.4) shows how a shell uses this rule to send a program’s output to a file: between `fork` and `exec` it closes 1 and opens the file, which gets 1.",
+      "explicacion": "3. `informe.txt` got 3 and `notas.txt`, 4. When `informe.txt` was closed, 3 became free, and the `open` page says a successful `open` returns the lowest-numbered file descriptor not open in the process: 3. Whoever picks 5 is thinking of a counter that only goes up, like the PIDs you saw in class 4; file descriptors aren’t like that. And it can be known: the rule is fixed. Chapter 5 of *Operating Systems: Three Easy Pieces* (§5.4) shows how a shell uses this rule to send a program’s output to a file: between `fork` and `exec` it closes 1 and opens the file, which gets 1.",
       "opciones": [
         "It can’t be known in advance: the kernel picks any number that isn’t open at that moment",
         "5, because file descriptors are handed out in order and a number that was already used isn’t given again",

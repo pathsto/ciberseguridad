@@ -1,11 +1,11 @@
 {
   "id": "arquitectura-so/07",
   "titulo": "Llamadas al sistema: cómo un programa le pide algo al kernel",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "estado": "publicada",
   "saber_antes": [
     "Explicar qué tiene propio un proceso, en qué estados puede estar y qué pasa cuando espera una entrada y salida, como en la clase 4 de este tramo.",
-    "Escribir y compilar un programa chico en C en la máquina virtual, como `hilos` en la clase 5, y reconocer cómo nace un proceso con `fork` y `exec`, como en la clase 6."
+    "Reconocer cómo nace un proceso: `fork` crea un hijo casi igual al padre, como en la clase 4, y `exec` le cambia el programa sin cambiarle el PID. El programa en C de la práctica viene escrito: lo copiás y lo compilás en la máquina virtual."
   ],
   "entender": [
     "Qué es una llamada al sistema, por qué un programa no puede hacer entrada y salida por su cuenta y cómo pasa la CPU de modo usuario a modo kernel y vuelve.",
@@ -23,7 +23,7 @@
     "Comprobar en la máquina virtual qué llamadas hace un programa propio al abrir, leer y cerrar un archivo propio, también cuando el archivo falta o no tiene permiso."
   ],
   "requiere": [
-    "arquitectura-so/06"
+    "arquitectura-so/04"
   ],
   "minutos": 300,
   "bibliografia": [
@@ -78,7 +78,7 @@
       "tipo": "pregunta_previa",
       "sin_ia": true,
       "titulo": "¿Quién lee el archivo? (10 min)",
-      "texto": "Caso ficticio. En la ferretería de la clase anterior, la dueña escribe `cat stock.txt` en la máquina virtual y en la pantalla aparece la lista de tornillos y tuercas. El programa `cat` está en la memoria, ejecutándose en la CPU; el archivo está en el disco. ¿Quién lee el disco: las instrucciones de `cat` o alguien más? ¿Por qué creés que es así? Si el archivo no existiera, ¿quién se daría cuenta primero y cómo se lo diría a `cat`? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+      "texto": "Caso ficticio. En una ferretería, la dueña escribe `cat stock.txt` en la máquina virtual y en la pantalla aparece la lista de tornillos y tuercas. El programa `cat` está en la memoria, ejecutándose en la CPU; el archivo está en el disco. ¿Quién lee el disco: las instrucciones de `cat` o alguien más? ¿Por qué creés que es así? Si el archivo no existiera, ¿quién se daría cuenta primero y cómo se lo diría a `cat`? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
     },
     {
       "id": "repaso",

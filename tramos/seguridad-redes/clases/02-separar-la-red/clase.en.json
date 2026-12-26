@@ -1,8 +1,8 @@
 {
-  "original": "bcbadcd1cd35",
+  "original": "1d8725f4a4cc",
   "titulo": "Separating the network to limit how far a compromised host can reach",
   "saber_antes": [
-    "Say which way traffic goes between two hosts in the same subnet and when it goes through the router, as in classes 3 and 4 of Data networks.",
+    "Say which way traffic goes: two hosts in the same subnet talk directly, without going through the router; to reach another subnet, traffic goes through it, as in class 4 of Data networks.",
     "Read the rules of a stateful filter, where replies come back on their own, as in class 14 of Data networks.",
     "Explain why an agent can obey someone else’s text and what least privilege is, as in classes 13 and 14 of Introduction to security.",
     "Run a Python program from the terminal. You don’t need to write code or have an inventory ready: the lab comes with one."

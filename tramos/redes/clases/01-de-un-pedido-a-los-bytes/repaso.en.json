@@ -1,5 +1,5 @@
 {
-  "original": "445c98267c24",
+  "original": "489cb96593f0",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. On a server, `ss -ltn` shows that a program listens on `127.0.0.1:8080`. From that same machine, `curl http://127.0.0.1:8080/` answers. Another computer on the local network tries the server’s address and port 8080. What do you expect?",
@@ -26,7 +26,7 @@
         "7: it goes to 20, finds 35 and goes on to that address",
         "35: it’s the value stored at the address that’s named"
       ],
-      "explicacion": "35. As in class 1 of Architecture, the address says where to look and the value is what’s there. The first option adds the address. The second takes one step too many: nothing in the instruction says that 35 is another address. Today you’re going to read bytes by their position, and the confusion is the same: a 69 at position 14 has nothing to do with position 69."
+      "explicacion": "35. The address says where to look and the value is what’s there. The first option adds the address. The second takes one step too many: nothing in the instruction says that 35 is another address. Today you’re going to read bytes by their position, and the confusion is the same: a 69 at position 14 has nothing to do with position 69."
     }
   }
 }

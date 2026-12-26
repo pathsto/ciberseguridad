@@ -1,5 +1,5 @@
 {
-  "original": "05473107761d",
+  "original": "8c065d4b07c0",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. In a virtual machine, `/srv/caja` is `drwxr-xr-x` and `/srv/caja/arqueo.txt` is `-rw-rw-r--`, owned by account 1001 and group 1001. A container runs with `--user 1002:1002 -v /srv/caja:/datos:ro`. Inside, can it read `/datos/arqueo.txt`? Can it append a line to it?",
@@ -26,7 +26,7 @@
         "In none: when the script ends, its folder disappears and the terminal has to choose one again",
         "In your home folder: the script ran in another process, and the `cd` changed that process’s folder"
       ],
-      "explicacion": "In your home folder. As in classes 4 and 6, launching a program creates a child process, and `./ir.sh` is a new Bash process that reads the script. The current folder is a piece of data of each process: the `cd` changed the child’s, which ended right away, and your terminal’s stayed the same. The first option treats the script as if it were typed into your terminal; that’s what `source ir.sh` is for, which reads the file in the same process. The second invents an effect: the terminal never lost its folder. Today you’ll write scripts that each run in their own process, with that process’s account."
+      "explicacion": "In your home folder. As in class 4, launching a program creates a child process, and `./ir.sh` is a new Bash process that reads the script. The current folder is a piece of data of each process: the `cd` changed the child’s, which ended right away, and your terminal’s stayed the same. The first option treats the script as if it were typed into your terminal; that’s what `source ir.sh` is for, which reads the file in the same process. The second invents an effect: the terminal never lost its folder. Today you’ll write scripts that each run in their own process, with that process’s account."
     }
   }
 }

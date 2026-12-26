@@ -4,7 +4,7 @@ Al crear la máquina virtual de la práctica vas a elegir dos números: cuántas
 
 ## Lo que dicen los manuales
 
-**Memoria.** En VirtualBox, la memoria de la máquina virtual se llama **memoria base** (*base memory*). Lo que dice su manual, contado en pocas palabras: VirtualBox reserva esa memoria cada vez que arranca la máquina virtual, y el guest la ve como la memoria de su computadora. Mientras la máquina corre, esa memoria **es del guest y no del host**. Por eso hay dos límites. Si le das poco, la máquina virtual no llega a arrancar. Si le das tanto que al host no le alcanza, el host pasa el tiempo moviendo memoria al disco y queda prácticamente frenado: el thrashing de la clase anterior.
+**Memoria.** En VirtualBox, la memoria de la máquina virtual se llama **memoria base** (*base memory*). Lo que dice su manual, contado en pocas palabras: VirtualBox reserva esa memoria cada vez que arranca la máquina virtual, y el guest la ve como la memoria de su computadora. Mientras la máquina corre, esa memoria **es del guest y no del host**. Por eso hay dos límites. Si le das poco, la máquina virtual no llega a arrancar. Si le das tanto que al host no le alcanza, el host pasa el tiempo moviendo memoria al disco y queda prácticamente frenado: el thrashing (hiperpaginación) del repaso.
 
 El manual lo muestra con números: un host de 4 GB que le da 2048 MB a una máquina virtual se queda con 2 GB para todos sus otros programas mientras esa máquina corre.
 

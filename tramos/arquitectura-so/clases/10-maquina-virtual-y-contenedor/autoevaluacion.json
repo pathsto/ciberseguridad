@@ -65,7 +65,7 @@
         "Sigue, ahora como PID 1 del contenedor: el kernel le pasa el número al proceso más viejo que quedó en el namespace"
       ],
       "correcta": 1,
-      "explicacion": "Lo termina el kernel. Según pid_namespaces(7), si el PID 1 de un PID namespace termina, el kernel les manda `SIGKILL` a todos los demás procesos de ese namespace. Por eso el contenedor termina cuando termina su proceso principal. En la prueba propia, `docker run --rm alpine:3.22 sh -c 'sleep 100 & echo lanzado; exit 0'` terminó en 0,19 segundos, y no quedó ningún `sleep 100` en la máquina. La primera opción aplica la regla de la clase 6, que vale para un huérfano cuyo padre no es el PID 1 de su namespace: dentro de un contenedor, el que adopta es el PID 1 del contenedor, y si el que terminó es él, no queda nadie. El número 1 no se pasa a otro proceso."
+      "explicacion": "Lo termina el kernel. Según pid_namespaces(7), si el PID 1 de un PID namespace termina, el kernel les manda `SIGKILL` a todos los demás procesos de ese namespace. Por eso el contenedor termina cuando termina su proceso principal. En la prueba propia, `docker run --rm alpine:3.22 sh -c 'sleep 100 & echo lanzado; exit 0'` terminó en 0,19 segundos, y no quedó ningún `sleep 100` en la máquina. La primera opción aplica la regla que vale para un huérfano cuyo padre no es el PID 1 de su namespace: dentro de un contenedor, el que adopta es el PID 1 del contenedor, y si el que terminó es él, no queda nadie. El número 1 no se pasa a otro proceso."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "original": "aa3e92204e2f",
+  "original": "c81e9c3cb1ea",
   "titulo": "Files and directories in Linux: names, inodes and links",
   "objetivos": [
     "Explain what a directory stores and what an inode stores, and why the same file can have several names.",
@@ -10,7 +10,7 @@
   ],
   "saber_antes": [
     "Read a `strace` line, recognize a file descriptor and tell `ENOENT` apart from other errors, as in class 7 of this stage.",
-    "Look at a process’s open files in `/proc/<PID>/fd`, as in class 6, and work in the terminal of the Debian virtual machine from class 3."
+    "Look at a process’s open files in `/proc/<PID>/fd`, as in class 4, and work in the terminal of the Debian virtual machine from class 3."
   ],
   "entender": [
     "What a file name is for Linux: an entry in a directory that points to an inode number, and how the kernel resolves a path component by component.",

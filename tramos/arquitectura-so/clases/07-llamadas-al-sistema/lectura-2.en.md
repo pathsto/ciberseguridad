@@ -1,5 +1,5 @@
 ---
-original: 33aa0cae10f8
+original: 907143f32c66
 ---
 # File descriptors, bytes and errors
 
@@ -7,7 +7,7 @@ In `cat`’s trace, each call returned a number, and `cat` went on according to 
 
 ## The number `openat` returns
 
-The 3 that `openat` returned is a **file descriptor**: an integer, specific to each process, that is the position of an entry in its table of open files. It’s what you saw in `/proc/<PID>/fd` in class 6, and it’s similar to a Windows handle: the process doesn’t handle the file, it handles a number the kernel gave it.
+The 3 that `openat` returned is a **file descriptor**: an integer, specific to each process, that is the position of an entry in its table of open files. It’s what you saw in `/proc/<PID>/fd` in class 4, and it’s similar to a Windows handle: the process doesn’t handle the file, it handles a number the kernel gave it.
 
 Every process starts with three file descriptors open: 0, **standard input**; 1, **standard output**; and 2, **standard error**. When a process opens a file, the kernel gives it **the lowest-numbered free file descriptor**. That’s why the first file a program opens almost always gets 3.
 

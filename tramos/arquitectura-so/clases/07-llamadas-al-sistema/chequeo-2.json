@@ -22,7 +22,7 @@
         "El 3, porque al cerrar `informe.txt` quedó libre y es el número libre más bajo"
       ],
       "correcta": 2,
-      "explicacion": "El 3. `informe.txt` recibió el 3 y `notas.txt`, el 4. Al cerrar `informe.txt`, el 3 quedó libre, y la página de `open` dice que un `open` exitoso devuelve el descriptor de número más bajo que no esté abierto en el proceso: el 3. Quien elige el 5 piensa en un contador que solo sube, como el de los PID que viste en la clase 4; con los descriptores no es así. Y sí se puede saber: la regla es fija. El capítulo 5 del libro de la clase 6 (§5.4) muestra cómo una shell aprovecha esta regla para mandar la salida de un programa a un archivo: entre `fork` y `exec` cierra el 1 y abre el archivo, que recibe el 1."
+      "explicacion": "El 3. `informe.txt` recibió el 3 y `notas.txt`, el 4. Al cerrar `informe.txt`, el 3 quedó libre, y la página de `open` dice que un `open` exitoso devuelve el descriptor de número más bajo que no esté abierto en el proceso: el 3. Quien elige el 5 piensa en un contador que solo sube, como el de los PID que viste en la clase 4; con los descriptores no es así. Y sí se puede saber: la regla es fija. El capítulo 5 de *Operating Systems: Three Easy Pieces* (§5.4) muestra cómo una shell aprovecha esta regla para mandar la salida de un programa a un archivo: entre `fork` y `exec` cierra el 1 y abre el archivo, que recibe el 1."
     },
     {
       "id": "c2-3",

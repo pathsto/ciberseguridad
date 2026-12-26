@@ -1,5 +1,5 @@
 {
-  "original": "e471730e5560",
+  "original": "d0dcf70b5a1d",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A club has 12 members and a table of bookings. You want the list of all 12, with how many bookings each made, including those who made none. How do you build it?",
@@ -17,7 +17,7 @@
         "That nobody looked at them, if there’s no line from yesterday",
         "Nothing about who looked at them: it doesn’t record reads"
       ],
-      "explicacion": "A log of changes doesn’t keep reads, as in class 15 of Data and databases. The first option answers another question: whoever changed a price may have looked at it, and all those who looked without changing are missing. The second uses the silence of a log that was never going to talk about that."
+      "explicacion": "A log of changes doesn’t keep reads. The first option answers another question: whoever changed a price may have looked at it, and all those who looked without changing are missing. The second uses the silence of a log that was never going to talk about that."
     },
     "rep-3": {
       "enunciado": "Fictional case. A line says `2026-11-10T01:30:00Z`. The office is three hours behind UTC. What day and time was it for someone working there?",
