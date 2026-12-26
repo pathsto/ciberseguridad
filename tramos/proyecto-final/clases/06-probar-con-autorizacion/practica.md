@@ -17,7 +17,7 @@ Las dos están en inglés.
 **[SP 800-115, del NIST](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf), apéndice B.** Es un modelo de *rules of engagement*, las reglas que se acuerdan antes de una prueba. Son las páginas B-1 a B-3, casi al final del PDF. El documento es de 2008 y está pensado para organismos grandes: buscá la idea de cada parte.
 
 1. ¿Qué diferencia hay entre el alcance, en 1.2, y lo que pide la parte 4, *Target System/Network*?
-2. ¿Qué tres cosas pide 3.2, además de la lista de contactos y del registro de lo que pasó?
+2. ¿Qué tres cosas pide 3.2, además de la lista de a quién avisar?
 3. ¿Qué piden 5.2 y 5.3 sobre los archivos que deja la prueba y sobre los datos?
 
 **[Reporting Structure, de OWASP](https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/).** Leé «3. Findings», con sus dos partes.
@@ -110,6 +110,7 @@ Las dos están en inglés.
 **Si algo falla:**
 
 - `no está etapa-6`: el programa se corre desde `proyecto`, no desde `percha`.
+- Una corrida quedó fuera de tu horario: no la borres de la bitácora. Anotá en la parte 7 de `reglas.md` cuál fue, corregí el horario si no te servía, guardalo en un commit y repetila adentro.
 - La prueba de la sesión dice `nada` en tu copia: quizás ya lo arreglaste en la etapa 3. Mirá `web/sesiones.py` antes de darlo por hecho.
 
 **Para retomar:** quedaron dos corridas anotadas. Es un buen lugar para cortar.
@@ -171,6 +172,7 @@ Las dos están en inglés.
 - `terminó sin llegar a ningún hallazgo_si`: la función termina antes de buscar la falla.
 - `Un hallazgo se declara con hallazgo_si`: usaste `assert`. Acá una comprobación que falla no dice si encontraste algo o si la prueba está mal.
 - `el agente se cortó: KeyError`: escribiste el pedido con otra forma. Usá el par `(herramienta, datos)`.
+- La prueba del agente anda en la inicial y en tu copia dice `NO CORRIÓ`: fijate si el guion empieza con `leer_mensaje`. Tus límites de la etapa 4 pueden pedirlo antes de hacer cualquier otra cosa.
 - `KeyError` o `AssertionError` con el nombre de una cuenta: esa cuenta no pudo entrar. Fijate si existe en las dos versiones: si tu noticia fue la de la persona, `simon` ya no está en la tuya.
 
 **Para retomar:** cada prueba corre en la versión inicial y dice `ENCONTRÓ` o `nada`, nunca `NO CORRIÓ`.
@@ -254,7 +256,7 @@ Las dos están en inglés.
 
    Los `hacer` no pueden pasar de 6 horas. Si arreglás algo, sumá `volver-a-probar`. No arreglar nada también es una decisión, si está dicho quién la toma.
 
-2. Hacé los arreglos en `percha`, uno por commit. **Cambiá la causa.** Si cerrás solo el camino que usó tu prueba, la prueba va a dar `nada` y la falla va a seguir ahí. Corregí también el papel que dejó de ser cierto, por ejemplo una fila de `etapa-1/accesos.csv`.
+2. Hacé los arreglos en `percha`, uno por commit. **Cambiá la causa.** Si cerrás solo el camino que usó tu prueba, la prueba va a dar `nada` y la falla va a seguir ahí. Corregí también el papel que dejó de ser cierto, por ejemplo una fila de `etapa-1/accesos.csv`. Guardá el commit antes de volver a correr: la bitácora no avisa si lo que cambió es la base.
 
 3. **Predicción:** además de la prueba que encontró la falla, ¿qué otra podría cambiar? Corré la segunda vuelta con las cuatro, y completá `segunda_vuelta`:
 
@@ -296,7 +298,7 @@ Las dos están en inglés.
    ```text
    Validá solo esta lista:
    - Las reglas dicen quién autoriza, el alcance, algo concreto que queda excluido, el horario con su huso, las cuentas y los datos permitidos, una señal observable para frenar y qué hace falta para seguir.
-   - Ninguna prueba salió del alcance: las pruebas usan las funciones de `Prueba`, que trabajan en un duplicado con la web en 127.0.0.1, o en mi máquina virtual si las reglas la nombran, y las corridas están dentro del horario. Las horas de la bitácora están en UTC: pasalas a mi huso antes de comparar. Que haya varias corridas de la misma prueba está bien.
+   - Ninguna prueba salió del alcance: las pruebas usan las funciones de `Prueba`, que trabajan en un duplicado con la web en 127.0.0.1, o en mi máquina virtual si las reglas la nombran, y las corridas están dentro del horario. Las horas de la bitácora están en UTC: pasalas a mi huso antes de comparar. Si alguna quedó fuera del horario, el punto está logrado igual si las reglas dicen cuál fue y las cuatro pruebas se repitieron adentro; si no lo dicen, todavía no. Que haya varias corridas de la misma prueba está bien.
    - Hay al menos cuatro pruebas propias: dos de permisos entre cuentas, una del agente y una de un secreto o una copia. Cada una sale de un escenario. Las de `ejemplo.py` son del material: no cuentan entre las cuatro ni les falta un hallazgo. Que figuren en la bitácora o que haya decidido algo sobre ellas está bien.
    - Cada prueba comprueba primero que lo permitido anda, y detectó algo al menos una vez: en la inicial, en la defendida o en una copia sin la defensa. Alcanza con que lo diga la bitácora.
    - `no corrió` no está contado como «nada». No importa si aparece en la bitácora, por ejemplo en corridas de cuando escribía la prueba.
@@ -319,6 +321,7 @@ Las dos están en inglés.
 
 - `la bitácora no tiene una corrida…`: la tabla dice algo que ninguna corrida mostró. Corré de nuevo o corregí la tabla.
 - `segunda_vuelta dice «nada»`, y sí encuentra algo: el arreglo no llegó a la causa, o quedó en `ensayo`.
+- Diste de baja una cuenta y ahora la prueba dice `NO CORRIÓ`: entraba con ella. Buscá la falla con `self.entra(cuenta, clave)`, que contesta `False` si no pudo, y dejá como control que entre otra cuenta. Corréla de nuevo en las dos versiones.
 - Falla el uso normal: el arreglo le cerró la puerta a quien la necesita. `git diff HEAD~1` muestra lo último que cambiaste.
 
 **Para retomar:** quedó guardada la entrega. Falta la parte 8.

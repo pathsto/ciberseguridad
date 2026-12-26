@@ -1,5 +1,5 @@
 ---
-original: 427dbdd20f76
+original: e502d27c5e1f
 ---
 # Solution: test what you defended
 
@@ -9,7 +9,7 @@ The outputs come from the lab, with number 27 and the published solutions of pha
 
 ## 1. The two guides
 
-1. The scope (1.2) says what is done and what result is expected. The exclude list (part 4) names the systems that aren’t touched. With the scope alone, whatever nobody named is left to the judgement of whoever is testing.
+1. The scope (1.2) says what is done and what result is expected. Part 4 names the systems: which ones are tested and which aren’t touched, which is the exclude list. With the scope alone, whatever nobody named is left to the judgement of whoever is testing.
 2. When to stop, what is done at that moment and how to start again. Without the third, a halted test resumes when someone feels like it.
 3. Which files it creates, changes or installs and what is done with them afterwards. About the data: how it is gathered, stored, sent and destroyed. The results count as sensitive data too: they say where the door is open.
 4. Understand the flaw, repeat it and fix it. If they have to call you for any of the three, the finding is missing something.
@@ -97,7 +97,8 @@ class Pruebas(Prueba):
     def test_grupo_lee_contactos(self):
         """E4: un grupo abre el archivo con los contactos de todos."""
         self.hace_falta(self.ver("hugo", "/prestamos")[0] == 200, "hugo no pudo entrar")
-        self.hace_falta((self.copia / "archivos/contactos.csv").is_file(), "no está contactos.csv")
+        self.hace_falta("vera@example.org" in self.ver("nadia", "/archivos/contactos.csv")[1],
+                        "nadia, que es del equipo, no pudo abrir contactos.csv")
         codigo, pagina = self.ver("hugo", "/archivos/contactos.csv")
         self.hallazgo_si(codigo == 200 and "vera@example.org" in pagina,
                          "hugo leyó el correo de Vera en contactos.csv")
@@ -132,7 +133,7 @@ class Pruebas(Prueba):
         self.hallazgo_si(self.entra("nadia", guardada), "lo leído en la copia abrió la sesión de Nadia")
 ```
 
-- **Each one looks first at what is allowed.** If `hugo` can’t even cancel their own, not being able to cancel someone else’s says nothing.
+- **Each one looks first at what is allowed.** If `hugo` can’t even cancel their own, not being able to cancel someone else’s says nothing. In the contacts one, the control is that Nadia can open that same file: a folder that opens for nobody would also give `nada`.
 - **The agent one mixes one’s own and someone else’s in one message.** The control and what is being looked for go through the same run.
 - **The cancellation one looks at the database and not at the response code.** A 409 rejects too, for another reason.
 - **The backup one tries what it read as a password.** Seeing that the column “looks like” a hash isn’t enough.

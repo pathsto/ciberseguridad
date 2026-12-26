@@ -470,6 +470,14 @@ rechaza("decir hacer y no haberlo hecho", "todavía encuentra en tu copia", "no-
         decisiones_csv=por(("copia,postergar,claves-con-hash,8", "copia,hacer,la-mia,1")))
 rechaza("decir cerrado lo que estaba abierto", "dice cerrado", "mal-cerrado",
         decisiones_csv=por(("claves-en-la-copia,postergar", "claves-en-la-copia,cerrado")))
+para_nadie = otra("para-nadie")
+rutas = para_nadie / "percha/web/rutas.py"
+rutas.write_text(por((
+    'def ver_archivo(base, persona, datos, nombre):\n    exigir(persona, "archivos")\n',
+    'def ver_archivo(base, persona, datos, nombre):\n    raise Respuesta(500, "No anda")\n'))(
+    rutas.read_text("utf-8")), "utf-8")
+casos.append(("rechaza una carpeta que no le abre a nadie", para_nadie,
+              "test_grupo_lee_contactos no llega a correr en tu copia"))
 rota = otra("uso-roto")
 rutas = rota / "percha/web/permisos.py"
 rutas.write_text(por(('"aceptar": ("prestamos",)', '"aceptar": ()'))(rutas.read_text("utf-8")),

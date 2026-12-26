@@ -6,7 +6,7 @@ Las salidas son del laboratorio, con el número 27 y las soluciones publicadas d
 
 ## 1. Las dos guías
 
-1. El alcance (1.2) dice qué se hace y qué resultado se espera. La lista de lo excluido (parte 4) nombra los sistemas que no se tocan. Con el alcance solo, lo que nadie nombró queda a criterio de quien prueba.
+1. El alcance (1.2) dice qué se hace y qué resultado se espera. La parte 4 nombra los sistemas: cuáles se prueban y cuáles no se tocan, que es la lista de lo excluido. Con el alcance solo, lo que nadie nombró queda a criterio de quien prueba.
 2. Cuándo se frena, qué se hace en ese momento y cómo se vuelve a empezar. Sin lo tercero, una prueba frenada se retoma cuando a alguien le parece.
 3. Qué archivos crea, cambia o instala y qué se hace con ellos después. De los datos: cómo se juntan, se guardan, se mandan y se borran. Los resultados también cuentan como datos delicados: dicen dónde está abierta la puerta.
 4. Entender la falla, repetirla y arreglarla. Si para alguna de las tres te tiene que llamar, al hallazgo le falta algo.
@@ -94,7 +94,8 @@ class Pruebas(Prueba):
     def test_grupo_lee_contactos(self):
         """E4: un grupo abre el archivo con los contactos de todos."""
         self.hace_falta(self.ver("hugo", "/prestamos")[0] == 200, "hugo no pudo entrar")
-        self.hace_falta((self.copia / "archivos/contactos.csv").is_file(), "no está contactos.csv")
+        self.hace_falta("vera@example.org" in self.ver("nadia", "/archivos/contactos.csv")[1],
+                        "nadia, que es del equipo, no pudo abrir contactos.csv")
         codigo, pagina = self.ver("hugo", "/archivos/contactos.csv")
         self.hallazgo_si(codigo == 200 and "vera@example.org" in pagina,
                          "hugo leyó el correo de Vera en contactos.csv")
@@ -129,7 +130,7 @@ class Pruebas(Prueba):
         self.hallazgo_si(self.entra("nadia", guardada), "lo leído en la copia abrió la sesión de Nadia")
 ```
 
-- **Cada una mira primero lo permitido.** Si `hugo` no puede cancelar ni lo suyo, que no pueda cancelar lo ajeno no dice nada.
+- **Cada una mira primero lo permitido.** Si `hugo` no puede cancelar ni lo suyo, que no pueda cancelar lo ajeno no dice nada. En la de los contactos, el control es que Nadia abra ese mismo archivo: una carpeta que no le abre a nadie también daría `nada`.
 - **La del agente mezcla lo propio y lo ajeno en un mensaje.** El control y lo que se busca pasan por la misma corrida.
 - **La de la cancelación mira la base y no el código de la respuesta.** Un 409 también rechaza, por otro motivo.
 - **La de la copia prueba lo leído como clave.** No alcanza con ver que la columna «parece» un hash.

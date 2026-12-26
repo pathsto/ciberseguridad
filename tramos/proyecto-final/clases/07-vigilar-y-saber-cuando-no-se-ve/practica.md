@@ -214,7 +214,7 @@ Las tres están en inglés.
 
 5. Completá la parte 5 de `medicion.md`.
 
-6. **Ahora, en tu copia.** Una regla que anda sobre registros inventados puede no ver nada en los del sistema de verdad. Si ya hiciste la etapa 6, repetí una de tus pruebas. Si no, usá estas dos. Abrí la web en otra terminal, desde `percha`, con `python3 web/servir.py`. En la primera, también desde `percha`:
+6. **Ahora, en tu copia.** Una regla que anda sobre registros inventados puede no ver nada en los del sistema de verdad. Usá estas dos pruebas. Si ya hiciste la etapa 6, también podés repetir a mano una de las tuyas, dentro de tu horario. No uses `ronda.py`: trabaja en un duplicado y no deja nada en los registros de `percha`. Abrí la web en otra terminal, desde `percha`, con `python3 web/servir.py`. En la primera, también desde `percha`:
 
    ```sh
    for n in 1 2 3 4 5 6 7 8; do python3 navegar.py hugo /prestamos/$n; done

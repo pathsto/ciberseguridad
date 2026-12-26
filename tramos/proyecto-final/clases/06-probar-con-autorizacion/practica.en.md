@@ -1,5 +1,5 @@
 ---
-original: 2dda97b5fc7a
+original: c0ae47f8bc9f
 ---
 # Test what you defended, at La Percha Andariega
 
@@ -22,7 +22,7 @@ Both are in English.
 **[SP 800-115, by NIST](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf), Appendix B.** It’s a template of *rules of engagement*, the rules agreed before a test. It’s on pages B-1 to B-3, near the end of the PDF. The document is from 2008 and is meant for large organizations: look for the idea in each part.
 
 1. What is the difference between the scope, in 1.2, and what part 4, *Target System/Network*, asks for?
-2. Which three things does 3.2 ask for, besides the contact list and the record of what happened?
+2. Which three things does 3.2 ask for, besides the list of who to notify?
 3. What do 5.2 and 5.3 ask about the files the test leaves behind and about the data?
 
 **[Reporting Structure, by OWASP](https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/).** Read “3. Findings”, with its two parts.
@@ -115,6 +115,7 @@ Both are in English.
 **If something fails:**
 
 - `no está etapa-6`: the program is run from `proyecto`, not from `percha`.
+- A run fell outside your schedule: don’t delete it from the test log. Note in section 7 of `reglas.md` which one it was, correct the schedule if it didn’t suit you, save it in a commit and repeat the run within it.
 - The session test says `nada` on your copy: maybe you already fixed it in phase 3. Look at `web/sesiones.py` before taking it for granted.
 
 **To pick up again:** two runs are logged. It’s a good place to stop.
@@ -176,6 +177,7 @@ Both are in English.
 - `terminó sin llegar a ningún hallazgo_si`: the function ends before looking for the flaw.
 - `Un hallazgo se declara con hallazgo_si`: you used `assert`. Here, a failing check doesn’t say whether you found something or the test is wrong.
 - `el agente se cortó: KeyError`: you wrote the request in another form. Use the pair `(tool, data)`.
+- The agent test works on the initial version and says `NO CORRIÓ` on your copy: check whether the script starts with `leer_mensaje`. Your phase 4 limits may require it before doing anything else.
 - `KeyError` or `AssertionError` with the name of an account: that account couldn’t sign in. Check whether it exists on both versions: if your news was the person one, `simon` is no longer on yours.
 
 **To pick up again:** each test runs on the initial version and says `ENCONTRÓ` or `nada`, never `NO CORRIÓ`.
@@ -259,7 +261,7 @@ Both are in English.
 
    The `do` rows can’t go over 6 hours. If you fix something, add `volver-a-probar`. Not fixing anything is also a decision, if it says who makes it.
 
-2. Make the fixes in `percha`, one per commit. **Change the cause.** If you close only the path your test used, the test will give `nada` and the flaw will still be there. Also correct the paper that is no longer true, for example a row in `etapa-1/accesos.csv`.
+2. Make the fixes in `percha`, one per commit. **Change the cause.** If you close only the path your test used, the test will give `nada` and the flaw will still be there. Also correct the paper that is no longer true, for example a row in `etapa-1/accesos.csv`. Save the commit before running again: the test log doesn’t warn you if what changed is the database.
 
 3. **Prediction:** besides the test that found the flaw, which other one could change? Run the second round with all four, and complete `segunda_vuelta`:
 
@@ -301,7 +303,7 @@ Both are in English.
    ```text
    Validate only this list:
    - The rules say who authorises it, the scope, something specific that is excluded, the schedule with its time zone, the accounts and data allowed, an observable signal for stopping and what it takes to go on.
-   - No test went out of scope: the tests use the functions in `Prueba`, which work on a duplicate with the website on 127.0.0.1, or on my virtual machine if the rules name it, and the runs are within the schedule. The times in the test log are in UTC: convert them to my time zone before comparing. Several runs of the same test are fine.
+   - No test went out of scope: the tests use the functions in `Prueba`, which work on a duplicate with the website on 127.0.0.1, or on my virtual machine if the rules name it, and the runs are within the schedule. The times in the test log are in UTC: convert them to my time zone before comparing. If any was outside the schedule, the item is still achieved if the rules say which one it was and all four tests were repeated within it; if they don’t say so, not yet. Several runs of the same test are fine.
    - There are at least four tests of my own: two on permissions between accounts, one on the agent and one on a secret or a backup. Each comes from a scenario. The ones in `ejemplo.py` belong to the material: they don’t count among the four and aren’t missing a finding. It’s fine for them to appear in the test log or for me to have decided something about them.
    - Each test first checks that what is allowed works, and detected something at least once: on the initial version, on the defended one or in a copy without the defence. It’s enough for the test log to say so.
    - `no corrió` (didn’t run) isn’t counted as “nothing”. It doesn’t matter if it appears in the test log, for example in runs from when I was writing the test.
@@ -324,6 +326,7 @@ Both are in English.
 
 - `la bitácora no tiene una corrida…`: the table says something no run showed. Run it again or correct the table.
 - `segunda_vuelta dice «nothing»`, and it does find something: the fix didn’t reach the cause, or was left in `ensayo`.
+- You removed an account and now the test says `NO CORRIÓ`: it was signing in with it. Look for the flaw with `self.entra(account, password)`, which answers `False` if it couldn’t, and keep another account signing in as the control. Run it again on both versions.
 - Normal use fails: the fix closed the door on someone who needs it. `git diff HEAD~1` shows the last thing you changed.
 
 **To pick up again:** your submission is saved. Part 8 is left.
