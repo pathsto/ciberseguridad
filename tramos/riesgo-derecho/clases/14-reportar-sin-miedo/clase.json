@@ -1,0 +1,165 @@
+{
+  "id": "riesgo-derecho/14",
+  "titulo": "Reportar sin miedo: qué aprende la organización de un error",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Distinguir qué baja la probabilidad de un problema y qué baja su impacto, como en la clase 3 de Introducción a la seguridad y modelado de amenazas.",
+    "Restar horas y ordenar tres números. No hace falta programar ni saber derecho."
+  ],
+  "entender": [
+    "Por qué un aviso llega tarde: el miedo y las trabas son causas distintas y se arreglan con cosas distintas.",
+    "Qué diferencia hay entre un hecho, un juicio sobre una persona y una condición que se puede cambiar.",
+    "Por qué no castigar un error no quiere decir que nada tenga respuesta."
+  ],
+  "construir": {
+    "que": "El informe de un incidente de una academia ficticia, sin culpables y con tres acciones, y una vía para avisar en un solo paso.",
+    "comprobar": "Numerá los hechos del informe viejo y buscalos uno por uno en el nuevo. Después hacé pasar por tu vía a una docente que perdió el teléfono un sábado al mediodía: si necesita entrar a un sistema o esperar al lunes para que alguien se entere, falta algo. Un informe amable que esconde las tres horas de demora no pasa la primera prueba."
+  },
+  "objetivos": [
+    "Medir cuánto se tarda en avisar desde que la persona lo nota y decir qué no muestran los datos",
+    "Reescribir un informe que culpa: conservar los hechos, sacar los juicios y encontrar condiciones que se puedan cambiar",
+    "Escribir acciones con responsable y fecha que sirvan aunque nadie ponga más cuidado",
+    "Distinguir un error, un atajo, un descuido repetido y un daño a propósito, y elegir la respuesta para cada uno",
+    "Diseñar una vía de reporte de un solo paso y la respuesta que recibe quien avisa"
+  ],
+  "requiere": [
+    "intro-seguridad/03"
+  ],
+  "minutos": 294,
+  "bibliografia": [
+    {
+      "ref": "ncsc-reporte",
+      "grupo": "base",
+      "para_que": "En inglés. La página completa, que es corta: por qué la gente oculta un error y qué tiene que encontrar cuando lo cuenta. Se lee en la práctica."
+    },
+    {
+      "ref": "sre-postmortem",
+      "grupo": "base",
+      "para_que": "En inglés. «Google’s Postmortem Philosophy», con un ejemplo que culpa y otro que no. Se lee en la práctica."
+    },
+    {
+      "ref": "cultura-justa-es",
+      "grupo": "base",
+      "para_que": "En español. El artículo 2, punto 12, y los apartados 9 a 11 del artículo 16: a quién protege la promesa de no castigar y dónde termina. Es de aviación civil."
+    },
+    {
+      "ref": "cultura-justa-en",
+      "grupo": "base",
+      "para_que": "El mismo reglamento, en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La harina de la panadería (8 min)",
+      "texto": "Caso ficticio. En una panadería, alguien encarga 10 bolsas de harina en lugar de 100. Lo nota a las 8 de la mañana y lo cuenta a las 15, cuando el camión ya salió. El dueño dice: «Si lo decías a las 8, se arreglaba». Escribí: 1) tres razones distintas por las que una persona responsable pudo esperar siete horas; 2) qué le dirías vos ese día, con las palabras exactas; 3) qué cambiarías para que la próxima vez se sepa a las 8. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Por qué un aviso llega tarde (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Avisos y errores (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Del juicio a la condición (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué se queda y qué cambia (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuatro conductas, cuatro respuestas (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué respuesta corresponde (6 min)"
+    },
+    {
+      "id": "medir",
+      "tipo": "practica",
+      "archivo": "medir.md",
+      "entrega": true,
+      "solucion": "medir-solucion.md",
+      "titulo": "Seis avisos y una reunión (50 min)"
+    },
+    {
+      "id": "informe",
+      "tipo": "practica",
+      "archivo": "informe.md",
+      "entrega": true,
+      "solucion": "informe-solucion.md",
+      "titulo": "El informe que busca un culpable (60 min)"
+    },
+    {
+      "id": "via",
+      "tipo": "practica",
+      "archivo": "via.md",
+      "entrega": true,
+      "solucion": "via-solucion.md",
+      "titulo": "Cuatro conductas y un solo paso (50 min)"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md",
+      "titulo": "El premio de la mueblería (20 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El balance de los juegos de mesa (15 min)",
+      "pista": "Antes de aceptar una cantidad, mirá qué guarda el registro. Antes de aceptar una acción, imaginá un día en que nadie se acuerda de ella."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu informe y tu vía de reporte (20 min)"
+    }
+  ]
+}
