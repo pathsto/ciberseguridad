@@ -1,5 +1,5 @@
 ---
-original: c948103fe22e
+original: f04a42f14f23
 ---
 # Signing in and out
 
@@ -218,7 +218,7 @@ Benicio maintains it and wrote six statements:
 3. “If someone takes a copy of today’s database, they can’t use the sessions that are open: what is stored is a hash.”
 4. “If a member signed in on their phone and on the computer, signing out on one also ends the session on the other.”
 5. “The cookie goes out with an attribute that asks the browser not to show it to the page’s JavaScript.”
-6. “We have a test with `app.test_client()` that signs in, signs out, requests `/herramientas` and expects a 303. If someone deletes the `DELETE` line by mistake, that test fails.”
+6. “We have a test with `app.test_client()` that signs in, signs out, requests `/herramientas` and expects a 303. If someone replaces the `DELETE` line with `pass` by mistake, that test fails.”
 
 Hand in:
 

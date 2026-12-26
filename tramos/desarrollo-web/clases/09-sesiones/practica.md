@@ -210,7 +210,7 @@ Benicio la mantiene y escribió seis frases:
 3. «Si alguien se lleva una copia de la base de hoy, no puede usar las sesiones que estén abiertas: lo que se guarda es un hash.»
 4. «Si una socia entró en su teléfono y en la computadora, al salir en uno se corta también la sesión del otro.»
 5. «La cookie sale con un atributo que le pide al navegador no mostrársela al JavaScript de la página.»
-6. «Tenemos una prueba con `app.test_client()` que entra, sale, pide `/herramientas` y espera un 303. Si alguien borra por error la línea del `DELETE`, esa prueba falla.»
+6. «Tenemos una prueba con `app.test_client()` que entra, sale, pide `/herramientas` y espera un 303. Si alguien cambia por error la línea del `DELETE` por `pass`, esa prueba falla.»
 
 Entregá:
 

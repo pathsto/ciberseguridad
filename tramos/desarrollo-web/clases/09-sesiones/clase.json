@@ -15,7 +15,7 @@
   ],
   "construir": {
     "que": "La entrada y la salida de una aplicación chica en Flask: un comando que crea cuentas, una tabla de sesiones con vencimiento y un botón que las corta en el servidor. Con tres pruebas y una tabla de nueve casos, con lo previsto y lo observado.",
-    "comprobar": "Escribí primero qué esperás en cada caso. Después salí y mandá otra vez el mismo token: no tiene que entrar. Quitá un momento la línea que borra la fila y corré tu prueba: tiene que fallar. `python ../laboratorio.py revisar` repite todo con otras cuentas y rompe tres partes a propósito, para ver si tus pruebas avisan. Si comprobás la salida solo desde el navegador, no vas a notar una sesión que sigue abierta en el servidor."
+    "comprobar": "Escribí primero qué esperás en cada caso. Después salí y mandá otra vez el mismo token: no tiene que entrar. Cambiá un momento por `pass` la línea que borra la fila y corré tu prueba: tiene que fallar. `python ../laboratorio.py revisar` repite todo con otras cuentas y rompe tres partes a propósito, para ver si tus pruebas avisan. Si comprobás la salida solo desde el navegador, no vas a notar una sesión que sigue abierta en el servidor."
   },
   "objetivos": [
     "Crear cuentas que guardan un hash de la contraseña, y comprobarlo en la base.",
@@ -73,7 +73,7 @@
     {
       "ref": "python-secrets-es",
       "grupo": "base",
-      "para_que": "En español, con partes sin traducir. `token_urlsafe` y cuántos bytes al azar usa."
+      "para_que": "En español, con partes sin traducir. `token_urlsafe` y cuántos bytes al azar alcanzan."
     },
     {
       "ref": "python-secrets-en",

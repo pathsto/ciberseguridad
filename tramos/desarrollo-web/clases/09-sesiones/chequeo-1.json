@@ -26,7 +26,7 @@
     },
     {
       "id": "c1-3",
-      "enunciado": "Caso ficticio. La cookie de sesión de una biblioteca lleva `HttpOnly`. Un script de la propia página pide `/prestamos` con `fetch`, al mismo sitio y sin opciones especiales. ¿Viaja la cookie en ese pedido?",
+      "enunciado": "Caso ficticio. La cookie de sesión de una biblioteca lleva `HttpOnly`. Un script de la propia página pide `/prestamos` con `fetch`, la función de JavaScript que hace pedidos, al mismo sitio y sin opciones especiales. ¿Viaja la cookie en ese pedido?",
       "tipo": "opcion",
       "opciones": [
         "Sí: la agrega el navegador",

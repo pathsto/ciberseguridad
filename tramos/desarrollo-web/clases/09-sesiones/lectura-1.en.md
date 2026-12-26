@@ -1,5 +1,5 @@
 ---
-original: d73a1fb0dd6a
+original: c2941c4ad578
 ---
 # A number that comes back in every request
 
@@ -51,7 +51,7 @@ def entrar():
 | Attribute | What it asks | What it doesn’t solve |
 | --- | --- | --- |
 | `HttpOnly` | Not to show the cookie to the page’s JavaScript | The browser still sends it in every request |
-| `SameSite=Lax` | Not to send it in forms that come from another site. It does send it on following a link | It isn’t a full defence against those submissions |
+| `SameSite=Lax` | Not to send it in POST forms that come from another site. It does send it on following a link | It isn’t a full defence against those submissions |
 | `Secure` | To send it only over HTTPS | Whoever can read that computer’s disk sees it all the same |
 | `Path=/` | To send it at every address on the site | It doesn’t protect: it only says where it goes |
 

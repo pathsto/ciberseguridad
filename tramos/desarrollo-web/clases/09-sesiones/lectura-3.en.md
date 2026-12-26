@@ -1,5 +1,5 @@
 ---
-original: a6059166eae2
+original: 36ebd0927ffb
 ---
 # Really signing out
 
@@ -19,7 +19,7 @@ From the browser, all three look the same. The difference appears if the token w
 
 A GET is for looking. Links, images and what a browser requests in advance are GETs, and none of them should change anything. With `SameSite=Lax` there’s one more reason: the cookie travels when someone follows a link from another site, so a `GET /salir` could be triggered from outside. That’s why “Sign out” is a button inside a form with `method="post"`, and it has to be on every page.
 
-`SameSite=Lax` stops forms that come from another site, but it isn’t a full defence against **CSRF** (*cross-site request forgery*), which is making your browser send a request you didn’t want. OWASP treats it as one more layer, and says that in most cases it doesn’t replace a defence of its own, for example a token in each form. That part is written down, not solved.
+`SameSite=Lax` stops POST forms that come from another site, but it isn’t a full defence against **CSRF** (*cross-site request forgery*), which is making your browser send a request you didn’t want. OWASP treats it as one more layer, and says that in most cases it doesn’t replace a defence of its own, for example a token in each form. That part is written down, not solved.
 
 ## The same message
 
@@ -40,7 +40,7 @@ assert cliente.get("/turnos").status_code == 303
 
 It passes. Does it prove that signing out holds on the server? That client behaves like a browser: it keeps cookies and deletes them when asked. In the last request it no longer sends any token, so the 303 arrives with the row or without it. The test would pass just the same if nobody deleted the session.
 
-To look at the server you have to **send the same token after signing out**. And to know whether the test warns, remove for a moment the line that deletes and see it fail. If it doesn’t fail, it wasn’t looking at that.
+To look at the server you have to **send the same token after signing out**. And to know whether the test warns, replace for a moment the line that deletes with `pass` and see it fail. If it doesn’t fail, it wasn’t looking at that.
 
 ## To decide without help
 

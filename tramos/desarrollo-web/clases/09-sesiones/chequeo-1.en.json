@@ -1,5 +1,5 @@
 {
-  "original": "281dc0517f44",
+  "original": "0b0499b9d29d",
   "preguntas": {
     "c1-1": {
       "enunciado": "Fictional case. On signing in to a choir’s page, the server sends `Set-Cookie: cuenta=mora; HttpOnly; SameSite=Lax`. In each request it reads that cookie and shows that account’s data. What stops someone from seeing another person’s data?",
@@ -20,7 +20,7 @@
       "explicacion": "Closing just one. If the phone and the computer have the same token, for the server they’re the same session: cancelling it throws both out. And if the person signs in again, an old copy works again. That it can’t be guessed is necessary, but not enough: a token can also be copied. The browser does accept receiving the same value again."
     },
     "c1-3": {
-      "enunciado": "Fictional case. A library’s session cookie carries `HttpOnly`. A script on the page itself requests `/prestamos` with `fetch`, to the same site and with no special options. Does the cookie travel in that request?",
+      "enunciado": "Fictional case. A library’s session cookie carries `HttpOnly`. A script on the page itself requests `/prestamos` with `fetch`, the JavaScript function that makes requests, to the same site and with no special options. Does the cookie travel in that request?",
       "opciones": [
         "Yes: the browser adds it",
         "No: the script can’t read it",

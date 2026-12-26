@@ -22,7 +22,7 @@
         "Que mande, después de salir, el token que tenía antes"
       ],
       "correcta": 2,
-      "explicacion": "Mandar el token de antes. Es lo único que le hace al servidor la pregunta que importa: ¿este token todavía vale? La primera comprueba el lado del navegador, que puede andar bien con la fila todavía en la base. Pedir dos páginas repite la misma pregunta vacía: los dos pedidos van sin token. La forma de saber si quedó bien es quitar la línea que borra y ver que la prueba falla."
+      "explicacion": "Mandar el token de antes. Es lo único que le hace al servidor la pregunta que importa: ¿este token todavía vale? La primera comprueba el lado del navegador, que puede andar bien con la fila todavía en la base. Pedir dos páginas repite la misma pregunta vacía: los dos pedidos van sin token. La forma de saber si quedó bien es cambiar por `pass` la línea que borra y ver que la prueba falla."
     },
     {
       "id": "c3-3",

@@ -12,7 +12,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 4. Con `HttpOnly`, un navegador que lo respeta no le muestra la cookie al JavaScript de la página.
 > 5. Una sesión vencida no entra, aunque su fila siga en la tabla.
 > 6. Si bajamos `MINUTOS_DE_SESION` a 60 y reiniciamos, las sesiones ya abiertas pasan a durar una hora.
-> 7. `test_salir` falla si alguien borra por error la línea del `DELETE`.
+> 7. `test_salir` falla si alguien cambia por error la línea del `DELETE` por `pass`.
 > 8. Con `SameSite=Lax`, la defensa contra CSRF queda completa.
 > 9. Quien tenga una copia de la base puede probar contraseñas comunes contra los hashes, aunque cada cuenta tenga su salt.
 

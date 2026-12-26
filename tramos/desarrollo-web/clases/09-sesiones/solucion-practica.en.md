@@ -1,5 +1,5 @@
 ---
-original: 622ae55726ad
+original: d245d052d547
 ---
 # A reference solution
 
@@ -202,7 +202,7 @@ The three tests, inside the class `Sesiones`:
 A possible `pendientes.txt`:
 
 - **HTTPS and `Secure`.** Without that, whoever is on the path between the browser and the server can read the password and the cookie.
-- **A full defence against CSRF.** `SameSite=Lax` stops forms from another site in the browsers that respect it, but it doesn’t replace a token in each form.
+- **A full defence against CSRF.** `SameSite=Lax` stops POST forms from another site in the browsers that respect it, but it doesn’t replace a token in each form.
 - Others that are valid: there’s no limit on attempts; changing the password doesn’t exist, and it wouldn’t end the other sessions; expired rows pile up; the scrypt cost Werkzeug brings by default is lower than the minimum OWASP recommends; the page can be left stored in the browser.
 
 ## 6. The garden’s tools
@@ -212,7 +212,7 @@ A possible `pendientes.txt`:
 3. **False.** The `INSERT` stores `token` as it is. The hash is in the passwords. Whoever has the copy puts that value in the cookie and gets in while the row is still in the garden’s database.
 4. **True.** The `DELETE` filters by `socia_id`, not by the token.
 5. **True.** It’s what `httponly=True` asks.
-6. **False.** That client keeps cookies and deletes `huerta` when `delete_cookie` asks it to. The last request goes without a token and gives 303 with the line or without it.
+6. **False.** That client keeps cookies and deletes `huerta` when `delete_cookie` asks it to. The last request goes without a token and gives 303 with the `DELETE` or with `pass`.
 
 **The changes.** Store the hash and check the expiry:
 

@@ -199,7 +199,7 @@ Las tres pruebas, dentro de la clase `Sesiones`:
 Un `pendientes.txt` posible:
 
 - **HTTPS y `Secure`.** Sin eso, quien esté en el camino entre el navegador y el servidor puede leer la contraseña y la cookie.
-- **Una defensa completa contra CSRF.** `SameSite=Lax` frena los formularios de otro sitio en los navegadores que lo respetan, pero no reemplaza a un token en cada formulario.
+- **Una defensa completa contra CSRF.** `SameSite=Lax` frena los formularios con POST de otro sitio en los navegadores que lo respetan, pero no reemplaza a un token en cada formulario.
 - Otras que valen: no hay límite de intentos; cambiar la contraseña no existe, y no cortaría las otras sesiones; las filas vencidas se acumulan; el costo de scrypt que trae Werkzeug por defecto es menor que el mínimo que recomienda OWASP; la página puede quedar guardada en el navegador.
 
 ## 6. Las herramientas de la huerta
@@ -209,7 +209,7 @@ Un `pendientes.txt` posible:
 3. **Falsa.** El `INSERT` guarda `token` tal cual. El hash está en las contraseñas. Quien tenga la copia pone ese valor en la cookie y entra mientras la fila siga en la base de la huerta.
 4. **Cierta.** El `DELETE` filtra por `socia_id`, no por el token.
 5. **Cierta.** Es lo que pide `httponly=True`.
-6. **Falsa.** Ese cliente guarda las cookies y borra `huerta` cuando `delete_cookie` se lo pide. El último pedido va sin token y da 303 con la línea o sin ella.
+6. **Falsa.** Ese cliente guarda las cookies y borra `huerta` cuando `delete_cookie` se lo pide. El último pedido va sin token y da 303 con el `DELETE` o con `pass`.
 
 **Los cambios.** Guardar el hash y mirar el vencimiento:
 

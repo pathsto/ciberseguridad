@@ -16,7 +16,7 @@ Desde el navegador, las tres se ven igual. La diferencia aparece si el token que
 
 Un GET es para mirar. Los enlaces, las imágenes y lo que un navegador pide por adelantado son GET, y ninguno tendría que cambiar algo. Con `SameSite=Lax` hay una razón más: la cookie viaja cuando alguien sigue un enlace desde otro sitio, así que un `GET /salir` se podría disparar desde afuera. Por eso «Salir» es un botón dentro de un formulario con `method="post"`, y tiene que estar en todas las páginas.
 
-`SameSite=Lax` frena los formularios que vienen de otro sitio, pero no es una defensa completa contra **CSRF** (*cross-site request forgery*), que es hacer que tu navegador mande un pedido que no quisiste. OWASP lo pone como una capa más, y dice que en la mayoría de los casos no reemplaza a la defensa propia, por ejemplo un token en cada formulario. Esa parte queda anotada, no resuelta.
+`SameSite=Lax` frena los formularios con POST que vienen de otro sitio, pero no es una defensa completa contra **CSRF** (*cross-site request forgery*), que es hacer que tu navegador mande un pedido que no quisiste. OWASP lo pone como una capa más, y dice que en la mayoría de los casos no reemplaza a la defensa propia, por ejemplo un token en cada formulario. Esa parte queda anotada, no resuelta.
 
 ## El mismo mensaje
 
@@ -37,7 +37,7 @@ assert cliente.get("/turnos").status_code == 303
 
 Pasa. ¿Prueba que salir vale en el servidor? Ese cliente se porta como un navegador: guarda las cookies y las borra cuando se lo piden. En el último pedido ya no manda ningún token, así que el 303 llega con la fila o sin ella. La prueba pasaría igual aunque nadie borrara la sesión.
 
-Para mirar el servidor hay que **mandar el mismo token después de salir**. Y para saber si la prueba avisa, quitar un momento la línea que borra y ver que falla. Si no falla, no estaba mirando eso.
+Para mirar el servidor hay que **mandar el mismo token después de salir**. Y para saber si la prueba avisa, cambiar un momento por `pass` la línea que borra y ver que falla. Si no falla, no estaba mirando eso.
 
 ## Para decidir sin ayuda
 

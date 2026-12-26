@@ -1,5 +1,5 @@
 {
-  "original": "a8a1d830d2dc",
+  "original": "9253daf5f8fd",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. When someone signs in to a cinema’s page, the server gives the browser a cookie: a random piece of data that comes back in every request and by which it recognises the person. On clicking “Sign out”, the page asks the browser to delete that cookie, and does nothing else. Another program had a copy of the piece of data and sends it a minute later. What does the server answer?",
@@ -17,7 +17,7 @@
         "That it requests two different pages after signing out, and not one",
         "That it sends, after signing out, the token it had before"
       ],
-      "explicacion": "Sending the earlier token. It’s the only thing that asks the server the question that matters: is this token still valid? The first one checks the browser’s side, which can work fine with the row still in the database. Requesting two pages repeats the same empty question: both requests go without a token. The way to know whether it turned out right is to remove the line that deletes and see that the test fails."
+      "explicacion": "Sending the earlier token. It’s the only thing that asks the server the question that matters: is this token still valid? The first one checks the browser’s side, which can work fine with the row still in the database. Requesting two pages repeats the same empty question: both requests go without a token. The way to know whether it turned out right is to replace the line that deletes with `pass` and see that the test fails."
     },
     "c3-3": {
       "enunciado": "Fictional case. On a parents’ association’s page, the notice is always “The account or the password doesn’t match”. If the account exists, the code is 422; if it doesn’t, 404. What can someone from outside find out?",

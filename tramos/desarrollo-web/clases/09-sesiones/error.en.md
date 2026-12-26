@@ -1,5 +1,5 @@
 ---
-original: 3a1b2014b504
+original: 3a131e14bd1d
 ---
 # The note about sessions
 
@@ -15,7 +15,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 4. With `HttpOnly`, a browser that respects it doesn’t show the cookie to the page’s JavaScript.
 > 5. An expired session doesn’t get in, even if its row is still in the table.
 > 6. If we lower `MINUTOS_DE_SESION` to 60 and restart, the sessions already open go on to last one hour.
-> 7. `test_salir` fails if someone deletes the `DELETE` line by mistake.
+> 7. `test_salir` fails if someone replaces the `DELETE` line with `pass` by mistake.
 > 8. With `SameSite=Lax`, the defence against CSRF is complete.
 > 9. Whoever has a copy of the database can try common passwords against the hashes, even if each account has its own salt.
 

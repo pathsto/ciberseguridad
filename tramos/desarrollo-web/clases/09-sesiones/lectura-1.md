@@ -48,7 +48,7 @@ def entrar():
 | Atributo | Qué le pide | Qué no resuelve |
 | --- | --- | --- |
 | `HttpOnly` | No mostrarle la cookie al JavaScript de la página | El navegador la sigue mandando en cada pedido |
-| `SameSite=Lax` | No mandarla en los formularios que vienen de otro sitio. Sí al seguir un enlace | No es una defensa completa contra esos envíos |
+| `SameSite=Lax` | No mandarla en los formularios con POST que vienen de otro sitio. Sí al seguir un enlace | No es una defensa completa contra esos envíos |
 | `Secure` | Mandarla solo por HTTPS | Quien puede leer el disco de esa computadora la ve igual |
 | `Path=/` | Mandarla en todas las direcciones del sitio | No protege: solo dice dónde va |
 

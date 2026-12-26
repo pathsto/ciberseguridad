@@ -1,5 +1,5 @@
 {
-  "original": "adc5579648b5",
+  "original": "a60d008a8621",
   "titulo": "Sessions: remembering who signed in",
   "objetivos": [
     "Create accounts that store a hash of the password, and check it in the database.",
@@ -20,7 +20,7 @@
   ],
   "construir": {
     "que": "Signing in and out of a small Flask application: a command that creates accounts, a table of sessions that expire and a button that ends them on the server. With three tests and a table of nine cases, with what you expected and what you observed.",
-    "comprobar": "First write what you expect in each case. Then sign out and send the same token again: it mustn’t get in. Remove for a moment the line that deletes the row and run your test: it has to fail. `python ../laboratorio.py revisar` repeats everything with other accounts and breaks three parts on purpose, to see whether your tests warn. If you check signing out only from the browser, you won’t notice a session that is still open on the server."
+    "comprobar": "First write what you expect in each case. Then sign out and send the same token again: it mustn’t get in. Replace for a moment the line that deletes the row with `pass` and run your test: it has to fail. `python ../laboratorio.py revisar` repeats everything with other accounts and breaks three parts on purpose, to see whether your tests warn. If you check signing out only from the browser, you won’t notice a session that is still open on the server."
   },
   "bibliografia": {
     "mdn-cookies-es": {
@@ -48,7 +48,7 @@
       "para_que": "In English. “Security Helpers”: the two functions for passwords that come with Flask."
     },
     "python-secrets-es": {
-      "para_que": "In Spanish, with untranslated parts. `token_urlsafe` and how many random bytes it uses."
+      "para_que": "In Spanish, with untranslated parts. `token_urlsafe` and how many random bytes are enough."
     },
     "python-secrets-en": {
       "para_que": "The same page, in English."

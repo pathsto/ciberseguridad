@@ -1,5 +1,5 @@
 ---
-original: d4862dcb1204
+original: 0629c9f619f1
 ---
 # What stays stored
 
@@ -23,7 +23,7 @@ What the first one returns is a text with the method, the salt and the result, s
 
 ## The token is also stored as a hash
 
-A token that’s in the database can be copied and used until it expires. There’s no need to guess anything. That’s why its SHA-256 stays in the database, and not the token. When a request arrives, the server calculates the hash of the token that came and looks up **that** value.
+A token that’s in the database can be copied and used until it expires. There’s no need to guess anything. That’s why its SHA-256, a fast hash without salt, stays in the database, and not the token. When a request arrives, the server calculates the hash of the token that came and looks up **that** value.
 
 Why is SHA-256, which is fast, enough here and not for the password? Because nobody chose the token. `secrets.token_urlsafe()` uses 32 random bytes today, and there’s no list of known tokens to try.
 
@@ -63,4 +63,4 @@ def quien(token):
 2. In the second goes … because a session is valid while its expiry …
 3. In the third goes … and not the token alone, because in the database …
 
-> **Source:** why a slow hash with salt is stored, adapted from “Introduction” and “Salting”, in the [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html); that the token’s hash stays in the database, what it protects and what it doesn’t, from “Server-Side Session Token Storage”, and that expiry is checked on the server, from “Automatic Session Expiration”, in the [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). Both are by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The functions, from “Security Helpers”, in [Utilities](https://werkzeug.palletsprojects.com/en/stable/utils/), by Pallets, [BSD-3-Clause](https://github.com/pallets/werkzeug/blob/main/LICENSE.txt). Changes: translation, summary, and our own table and cases. The 32 bytes, from the [secrets documentation](https://docs.python.org/3/library/secrets.html), which is only linked.
+> **Source:** why a slow hash with salt is stored, adapted from “Introduction” and “Salting”, in the [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html); that the token’s hash stays in the database, what it protects and what it doesn’t, from “Server-Side Session Token Storage”, and that expiry is checked on the server, from “Automatic Session Expiration”, in the [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). Both are by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The functions, from “Security Helpers”, in [Utilities](https://werkzeug.palletsprojects.com/en/stable/utils/), by Pallets, [BSD-3-Clause](https://github.com/pallets/werkzeug/blob/main/LICENSE.txt). Changes: translation, summary, and our own table and cases. That 32 bytes are enough, from the [secrets documentation](https://docs.python.org/3/library/secrets.html), which is only linked; that it’s the default today was checked in the lab.

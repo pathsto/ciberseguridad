@@ -607,6 +607,38 @@ def navegador(puerto):
                       "| pedidos nuevos:", servidor.registro().count("GET /arreglos") - pedidos)
                 orden("POST", s + "/refresh", {})
                 esperar("/entrar", "en Chrome, al recargar lleva a /entrar")
+                # El error plantado, afirmación 8: el formulario de otra página, tal como lo publica la clase.
+                abiertas = lambda: sql(lugar / "arreglos.db", "SELECT count(*) FROM sesiones")[0][0]
+                otra = Path(tmp) / "otra"
+                otra.mkdir()
+                puerto_otra = str(int(puerto) + 2)
+                ajeno = subprocess.Popen([sys.executable, "-m", "http.server", puerto_otra, "--bind", "127.0.0.1"],
+                                         cwd=otra, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                try:
+                    for final in (".md", ".en.md"):
+                        formulario = re.search(r"`(<form .*?</form>)`", (CLASE / f"error-solucion{final}").read_text(encoding="utf-8"))[1]
+                        exigir("127.0.0.1:8091/salir" in formulario, "la página ajena apunta a la aplicación")
+                        (otra / "otra.html").write_text(formulario.replace(":8091/", f":{puerto}/"), encoding="utf-8")
+                        for anfitrion, quedan in (("localhost", 1), ("127.0.0.1", 0)):
+                            orden("POST", s + "/url", {"url": f"http://127.0.0.1:{puerto}/entrar"})
+                            script(entrar, "rsolis", CLAVE)
+                            esperar("/arreglos", "en Chrome, entra otra vez")
+                            exigir(abiertas() == 1, "hay una sola sesión abierta")
+                            for intento in range(50):
+                                try:
+                                    urllib.request.urlopen(f"http://127.0.0.1:{puerto_otra}/otra.html", timeout=5).close()
+                                    break
+                                except OSError:
+                                    time.sleep(0.1)
+                            orden("POST", s + "/url", {"url": f"http://{anfitrion}:{puerto_otra}/otra.html"})
+                            boton = orden("POST", s + "/element", {"using": "css selector", "value": "button"})
+                            orden("POST", f"{s}/element/{next(iter(boton.values()))}/click", {})
+                            esperar("/entrar", f"en Chrome, el botón de la página de {anfitrion}")
+                            exigir(abiertas() == quedan, f"desde {anfitrion}, sesiones que quedan: {quedan}")
+                            sql(lugar / "arreglos.db", "DELETE FROM sesiones")
+                finally:
+                    ajeno.terminate()
+                    ajeno.wait()
         orden("DELETE", s)
     finally:
         proceso.terminate()
