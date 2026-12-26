@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una tienda calcula el descuento en el navegador. El JavaScript trae el máximo que puede dar cada cajero, y la pantalla no lo muestra. ¿Quién puede leer ese número?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quien reciba ese archivo, aunque la pantalla no lo muestre",
+        "Los cajeros que tengan permiso para ver los descuentos",
+        "Nadie, salvo que la tienda publique el código en un repositorio"
+      ],
+      "correcta": 0,
+      "explicacion": "Quien reciba el archivo. El navegador necesita el código para usarlo, y quien maneja el navegador puede abrirlo. La pantalla decide qué se muestra; no decide qué llegó. Un permiso solo cuenta si el servidor lo revisa antes de mandar el archivo. Hoy vas a ver qué pasa cuando lo que viaja ahí es una clave."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un repositorio tiene dos commits. El primero agregó `precios.txt` con un precio mal. El segundo lo corrigió. ¿Qué guarda el primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El precio corregido, porque Git actualiza las versiones viejas",
+        "El precio mal, tal como estaba en ese momento",
+        "Nada: solo se guarda la última versión de cada archivo"
+      ],
+      "correcta": 1,
+      "explicacion": "El precio mal. Un commit guarda cómo quedaron los archivos en un momento, y los commits siguientes no lo cambian. Eso permite saber qué decía antes y volver atrás. También quiere decir que corregir un archivo no corrige su pasado."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Dos claves se hicieron así: una son 32 letras y números sacados al azar con el generador del sistema; la otra, el nombre del comercio y el año. Las dos aparecieron en una captura publicada. ¿Cuál se puede seguir usando?",
+      "tipo": "opcion",
+      "opciones": [
+        "La primera, porque adivinarla llevaría demasiado tiempo",
+        "La segunda, porque nadie va a pensar que eso es una clave",
+        "Ninguna de las dos: ya no hace falta adivinarlas"
+      ],
+      "correcta": 2,
+      "explicacion": "Ninguna. El azar protege contra quien prueba claves. Contra quien la lee no hace nada: la copia. Que sea difícil de adivinar y que nadie la haya visto son dos condiciones distintas, y un secreto necesita las dos. Elegir la primera es un error común: mira lo larga que es y no dónde estuvo."
+    }
+  ]
+}

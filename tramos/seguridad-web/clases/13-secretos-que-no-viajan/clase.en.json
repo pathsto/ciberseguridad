@@ -1,0 +1,98 @@
+{
+  "original": "9325123b8cb5",
+  "titulo": "Secrets that do not travel with the code",
+  "objetivos": [
+    "Look for a key in today’s files, in Git’s history and in what Git ignores, and say who could have seen it in each place.",
+    "Measure a detector: how many false alarms it gives and how many secrets it misses.",
+    "Respond to a leak in order: revoke, check the rejection, replace and only then clean up.",
+    "Explain why deleting the file or rewriting the history is not enough if someone already has a copy.",
+    "Make an application refuse to start without its key or with the example one, and test that no response carries a secret."
+  ],
+  "saber_antes": [
+    "Read a commit and the history of a Git repository, as in class 3 of Software and web development. The first reading recalls it and explains each search command.",
+    "Read and change a short Python program, with functions, lists, dictionaries and `if`, as in Problem solving and programming.",
+    "Run commands in a terminal and move between folders with `cd`, as in Computer architecture and operating systems.",
+    "Flask, the tests and the regular expressions you need are explained here. You need no other class in the stage."
+  ],
+  "entender": [
+    "Why you ask who could have seen a key, and not only where it is stored.",
+    "Why revoking comes before cleaning up, and what deleting a file or rewriting the history leaves unsolved.",
+    "What a detector that finds nothing says and does not say."
+  ],
+  "construir": {
+    "que": "A small detector, measured with examples, and a Flask application that carries no keys in the code, in the browser or in the log, and does not start if one is missing. Plus a table with each key, where it was, who could have seen it, its revocation and its test.",
+    "comprobar": "Every leaked key has to be rejected by the simulated service, including the one that was no longer in any of today’s files. The case that exposes badly done work is taking `turnos.js` or the error page out of the round of requests: a key put there would get through without any test noticing. Check too that sending a message, checking a part and seeing the free times still work."
+  },
+  "bibliografia": {
+    "secretos-owasp": {
+      "para_que": "In English. §8.1 and §9.2 are the first reading in the practice: how a key is detected and in what order to respond."
+    },
+    "historial-github-es": {
+      "para_que": "In Spanish, with some badly translated sentences. Where a key remains after rewriting the history, and for which data it is recommended."
+    },
+    "historial-github-en": {
+      "para_que": "In English. The same page, for when the translation is not clear."
+    },
+    "git-log": {
+      "para_que": "In English. The `-S` and `-G` options, and how they differ."
+    },
+    "git-grep": {
+      "para_que": "In English. `--untracked` and `--no-exclude-standard`, for searching what Git ignores too."
+    },
+    "gitignore-git": {
+      "para_que": "In English. The note that makes clear that a file already stored is not taken out with `.gitignore`."
+    },
+    "flask-pruebas": {
+      "para_que": "In English. How to make requests to the application without opening a port."
+    },
+    "fetch-mdn-es": {
+      "para_que": "In Spanish. What `fetch` sends and when it includes the session cookie."
+    },
+    "fetch-mdn-en": {
+      "para_que": "In English. The same guide, more up to date."
+    },
+    "asvs-owasp": {
+      "para_que": "In English. V13.3 lists what is asked of a larger application: a secrets manager, least privilege and expiry."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The bill that kept going up (8 min)",
+      "texto": "A fictional case. A cooperative rents out bicycles. Its page shows a map and, for that, uses a service that charges for each query. Last month a bill arrived ten times higher than normal. Someone went over the code and found the service’s key written there. They deleted it, saved the changes and announced: “That’s it, and besides, the code is private”. A week later, the bill is still going up. Who could have had that key? Why could it have kept going up? What would you do first and how would you know it had worked? What could you not find out? Answer without looking anything up and explain why. Keep the answer: you will revise it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Where it ended up and who could have seen it (10 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Three searches (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "A detector finds shapes (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What it flags and what it does not (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "First, make it stop working (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What comes first (6 min)"
+    },
+    "practica": {
+      "titulo": "Four leaked keys (185 min)"
+    },
+    "error": {
+      "titulo": "The closing report (17 min)",
+      "pista": "For each note, separate what was looked at from what is concluded. Who else could read that place? What does that test go through and what is left out?"
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "original": "96897a2b37be",
+  "original": "6477515f25af",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -291,7 +291,23 @@
     },
     "git-log": {
       "titulo": "git-log: the -S option",
-      "por_que": "Class 13. Read: the -S option. It finds the commits that added or removed a piece of text. Link only."
+      "por_que": "Class 13. Read: the -S and -G options. They find the commits that added or removed a piece of text. Link only."
+    },
+    "git-grep": {
+      "titulo": "git-grep",
+      "por_que": "Class 13. Read: --untracked and --no-exclude-standard. It says which files the search looks at and how to add the ones Git ignores. Link only."
+    },
+    "gitignore-git": {
+      "titulo": "gitignore: notes",
+      "por_que": "Class 13. Read: “NOTES”. It makes clear that it is for files Git does not track yet, and what to do with the others. Link only."
+    },
+    "fetch-mdn-es": {
+      "titulo": "Using Fetch (in Spanish)",
+      "por_que": "Class 13. Read: what it says about credentials. It explains that cookies go with requests to the same origin."
+    },
+    "fetch-mdn-en": {
+      "titulo": "Using the Fetch API",
+      "por_que": "Class 13. Read: “Including credentials”. It is the same guide in English, more up to date."
     },
     "pip-hashes": {
       "titulo": "Secure installs (pip)",
