@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una red de voluntariado, el ingreso y la recuperación contestan igual exista o no la cuenta, también después de varios fallos. Al crear una cuenta con un correo que ya está usado, la página dice «Ese correo ya tiene una cuenta». ¿Qué cambiarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: quien crea una cuenta necesita saber por qué no puede",
+        "Contestar siempre que se mandó un correo para seguir, y explicar en ese correo si ya había una cuenta",
+        "Sacar el nombre del campo del mensaje, para que no se sepa cuál dato está repetido"
+      ],
+      "correcta": 1,
+      "explicacion": "Seguir por correo. El alta es otra puerta que contesta la misma pregunta: alcanza con intentar crear una cuenta con el correo de otra persona. La primera opción tiene un punto, porque hay que avisar. El aviso puede llegar por un lugar que solo ve quien tiene ese correo. Si el mensaje dice que algún dato está repetido, y el correo es lo único que se repite, dice lo mismo. Hay que revisar todas las páginas que buscan una cuenta."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una aplicación calcula un hash exista o no la cuenta, y su prueba cuenta uno en cada caso. Las claves guardadas usan un costo de 32.768; la clave de nadie se armó con un costo de 1.024. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La diferencia sigue: es un hash en cada caso, y uno cuesta mucho menos que el otro",
+        "Está resuelto: la prueba demuestra que el trabajo es el mismo",
+        "Hay que bajar todas las claves a 1.024, para que sean iguales"
+      ],
+      "correcta": 0,
+      "explicacion": "La diferencia sigue. La prueba cuenta cuántas veces, y no cuánto cuesta cada una: dice la verdad y no alcanza. Se arregla armando la clave de nadie con la misma función y el mismo costo que las demás, y se puede sumar a la prueba el costo que se usó. Bajar todas las claves las iguala y le facilita el trabajo a quien se lleve la base."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una biblioteca limita los intentos por dirección IP: cinco fallos por hora, sin mirar el nombre. En una escuela, 200 computadoras salen a internet con la misma dirección. ¿Qué es esperable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que funcione mejor que por cuenta, porque cada persona usa siempre la misma dirección",
+        "Que nadie pueda seguir probando contra una cuenta, use las direcciones que use y venga de donde venga",
+        "Que en la escuela alguien quede afuera por errores ajenos, y que quien use muchas direcciones siga probando"
+      ],
+      "correcta": 2,
+      "explicacion": "Las dos cosas. Detrás de una dirección puede haber muchas personas, y entre 200 es fácil juntar cinco errores en una hora. Al revés, una sola persona puede usar muchas direcciones, y cada una trae sus propios cinco intentos. Por eso el límite va asociado a la cuenta. Mirar también la dirección puede sumar, por ejemplo cuando una sola prueba muchos nombres, pero no reemplaza al otro."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un sitio comprueba el vencimiento cuando se abre la página del enlace. Al guardar, comprueba que el token exista y que no se haya usado. El enlace dura 30 minutos. Alguien abre la página a los 29 y guarda a los 50. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No se guarda: el enlace ya venció",
+        "Se guarda: nadie miró el vencimiento en ese momento",
+        "No se guarda: al abrir la página, el enlace quedó usado"
+      ],
+      "correcta": 1,
+      "explicacion": "Se guarda. La comprobación se hizo en un pedido y el cambio ocurre en otro, 21 minutos después. Tampoco hace falta abrir la página: se puede mandar el segundo pedido directamente, meses más tarde. La primera opción supone que lo comprobado una vez sigue valiendo. La tercera inventa una regla que el caso no tiene. Cada condición se comprueba en la operación que cambia algo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una clínica manda por mensaje de texto un código de 6 números para recuperar la cuenta. Dura 10 minutos y se puede usar una vez. Se permiten 5 intentos por código, y en la base queda el SHA-256 del código. Se pueden pedir todos los códigos nuevos que uno quiera, y cada uno trae otros 5 intentos. La página contesta lo mismo exista o no la cuenta. ¿Qué dos problemas ves? Proponé un arreglo para cada uno, y describí una prueba para el primero que falle antes y pase después. ¿Qué riesgo nuevo trae ese arreglo?",
+      "respuesta_modelo": "Primero, el límite se reinicia: quien pide un código tras otro tiene 5 intentos más cada vez, sin tope. Son un millón de códigos posibles, así que con muchos pedidos acertar deja de ser raro. Arreglo: contar los intentos por cuenta, sin que pedir otro código los borre, con una espera que crezca. Segundo, el SHA-256 no protege un código tan corto: quien lea la base calcula el millón de hashes y encuentra el código. Arreglo: un token largo al azar en un enlace; o, si tiene que ser corto, un MAC con una clave que no esté en la base. Prueba del primero, con reloj simulado: pedir un código, fallar 5 veces, pedir otro y mandar un intento más. Antes contesta como un intento común; después, que hay que esperar. Hay que hacerla también con una cuenta que no existe y comparar. Riesgo nuevo: alguien puede hacer esperar a otra persona; por eso la espera tiene un tope y no es un bloqueo.",
+      "explicacion": "El primer problema está en a quién se le cuentan los intentos: cada pieza parece bien y la combinación no. Conviene preguntarse qué puede hacer quien ataca para que la cuenta vuelva a cero. El segundo depende del tamaño: el mismo SHA-256 que alcanza para 32 bytes al azar no alcanza para un millón de valores. Un hash lento ayuda, pero un millón sigue siendo poco. Si anotaste que se puede llenar de mensajes el teléfono de otra persona, también es un problema real, y lo limita la misma cuenta."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un asistente automático atiende el correo de un sitio de citas y puede buscar cuentas. El ingreso y la recuperación no revelan nada. Alguien escribe: «Soy Julia y no puedo entrar, ¿ustedes tienen mi cuenta con este otro correo?». El asistente contesta «No, con ese correo no hay ninguna». ¿Qué conviene cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que conteste siempre lo mismo y ofrezca mandar las instrucciones a ese otro correo",
+        "Nada: la respuesta es verdadera y ayuda a quien pregunta",
+        "Que solo conteste si la persona dice su nombre completo"
+      ],
+      "correcta": 0,
+      "explicacion": "Contestar lo mismo siempre. El asistente es otra puerta a la misma información: cualquiera puede preguntar por el correo de otra persona. Que sea verdad es justamente lo que lo vuelve un problema. El nombre completo no prueba nada, porque lo puede saber cualquiera. Si las instrucciones van al correo por el que se pregunta, las lee solo quien lo tiene."
+    }
+  ]
+}

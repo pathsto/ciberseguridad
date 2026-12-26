@@ -1,0 +1,32 @@
+{
+  "original": "630f3f755346",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Two people chose the same password. In the accounts table, what was stored for each of them is different. Why?",
+      "opciones": [
+        "Because it was stored encrypted, and each person has their own encryption key",
+        "Because the hash was calculated together with a different random value for each account",
+        "Because a slow hash gives a different result each time it is calculated"
+      ],
+      "explicacion": "Because of the salt: a random value per account that goes into the calculation together with the password and is stored next to it. A password is not encrypted, because nobody needs to read it again. The third option confuses slowness with randomness: with the same password and the same salt, the result is always the same, and that is why it can be checked on signing in. What matters today is the other part, that the calculation is slow on purpose."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A site builds the code in each link from the SHA-256 of the time of the request, in seconds. It is 64 characters long. Someone knows that the request was made between 10:00 and 10:05. How many codes do they have to try?",
+      "opciones": [
+        "About 300: one for each possible second",
+        "An impossible number: each of the 64 characters has 16 values",
+        "None: there is no way back from the SHA-256 to the time"
+      ],
+      "explicacion": "About 300. Each time gives a single code, and there are 300 seconds in five minutes. The length adds nothing, because the 64 characters come from that single piece of data. It is true that there is no way back from the SHA-256, and there is no need for one: you calculate forwards, time by time. A token is worth the number of values that someone who knows how it is made would have to try."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program connects to a server and sends it `GET / HTTP/1.1` with the header `Host: panaderia.example`. Who chose that name?",
+      "opciones": [
+        "The server, which told the program when the connection was opened",
+        "The name system, DNS, when looking up the address",
+        "The program that built the request"
+      ],
+      "explicacion": "The program. The headers of a request are written by whoever sends it, and `Host` is just another one. It lets a server that handles several sites know which one is being asked for. DNS translates a name into an address, and does not write the request. A browser puts the name that is in the address bar; another program can put any name. Today you will see what happens when the server believes it."
+    }
+  }
+}
