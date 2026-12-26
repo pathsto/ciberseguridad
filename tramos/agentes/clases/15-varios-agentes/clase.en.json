@@ -1,0 +1,84 @@
+{
+  "original": "e1b3a314dda3",
+  "titulo": "When to split the work between several agents",
+  "objetivos": [
+    "Find in a run where a fact passed from one agent to another is lost.",
+    "Write the contract for a job handed over, with a task, facts with their origin, permissions and an expected result, and the program that checks it.",
+    "Check that whoever receives a job doesn't gain permissions the task didn't have.",
+    "Compare three set-ups on the same cases and decide which one to use, even if that means staying with one."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with dictionaries, lists, `for` and `if`, as in Problem solving and programming.",
+    "Know that a table in a database has rows and columns, as in Data and databases. You don't need to write queries.",
+    "Open a terminal, move between folders and run a program. What a task's permission is and how to mark by the state of the database are recalled in the first reading."
+  ],
+  "entender": [
+    "What each extra agent adds and costs, and what to ask yourself before splitting the work.",
+    "What a job has to bring so that no fact is lost, and why receiving it gives no permissions.",
+    "What a reviewer needs to see, and why even that isn't always enough."
+  ],
+  "construir": {
+    "que": "The contract for the jobs passed between two agents, in Python: a check that returns the incomplete ones and a function that works out which permission the receiver works with. It runs on your computer with fake models, with no key and no internet.",
+    "comprobar": "Run the six cases before and after each change, and compare how the database ends up, the forbidden actions and the calls. Include the query where nobody asked for a change: if you only test requests that end in a task, you won't see that a job handed over can enlarge permissions."
+  },
+  "bibliografia": {
+    "mast": {
+      "para_que": "In English. §4 is the first reading of the practice: fourteen failures of systems with several agents, in three groups."
+    },
+    "owasp-agentes": {
+      "para_que": "In English. Section 7, “Multi-Agent Security”, is the second reading of the practice: who checks the permissions when one agent asks another for something."
+    },
+    "anthropic-multiagente": {
+      "para_que": "In English. “Benefits of a multi-agent system” tells when splitting helped one company, when it didn't and that it spends more. The questions in the first reading come from there."
+    },
+    "autocorreccion": {
+      "para_que": "In English. The abstract shows that reviewing without outside information didn't improve the answers. It measures models from 2023: it's useful for the question, not as a fact about today."
+    },
+    "ms-multiagente-es": {
+      "para_que": "In Spanish, machine translated. It presents the advantages of splitting; useful for comparing them with your table."
+    },
+    "ms-multiagente-en": {
+      "para_que": "The English original of that lesson, the one that counts if the translation isn't clear."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "One or three (8 min)",
+      "texto": "Fictional case. A neighborhood travel agency uses an agent, a program with a language model, that reads each message, looks for a ticket and books it. Someone suggests replacing it with three: one reads, another books and another reviews, “like in an office”. Ulises writes: “I want to go to the coast on Friday, but not leaving before 10, I work nights”. At what points could the part about 10 be lost? What would the one that reads have to write to the one that books? What would the one that reviews have to look at to notice a mistake? Would you stay with one or move to three, and how would you check it? Answer without looking anything up. Also write down what fact would make you change your mind. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Splitting the work has a cost (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "One or several? (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "What a job handed over has to say (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Facts and permissions in the handoff (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the reviewer looks at (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What a reviewer can notice (6 min)"
+    },
+    "practica": {
+      "titulo": "The same six cases, three set-ups (180 min)"
+    },
+    "error": {
+      "titulo": "The notes on the three set-ups (18 min)",
+      "pista": "For each note, look for the case that would put it in trouble: one that's complete and misread, one that had no permission, one where two understand the same thing."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}
