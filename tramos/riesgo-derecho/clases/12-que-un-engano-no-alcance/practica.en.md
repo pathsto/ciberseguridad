@@ -1,5 +1,5 @@
 ---
-original: f5dda2f1e4a1
+original: 14bc38cec0db
 ---
 # Three processes and ten cards
 
@@ -79,7 +79,7 @@ Draw each process with boxes and arrows, like the one for the clock workshop. In
 
 **Rules of the trial.** They apply here and in part 5:
 
-1. Whoever receives a request **believes it**. So does the agent. Nobody notices anything odd, and everyone does what the process says, no more and no less.
+1. Whoever receives a request **believes it**. So does the agent: if a message tells it that a refund has already been approved, it treats it as approved, even if the rules do not allow it. Nobody notices anything odd, and in everything else everyone does what the process says, no more and no less.
 2. The deceiver knows the names, the usernames, the dates of birth and the invoices.
 3. The deceiver **cannot** answer the phone number in the contract or the second number, or turn up with another person’s identity document. It is an assumption for the trial, not a guarantee.
 4. The real people, if they are called, tell the truth.
@@ -98,7 +98,7 @@ Draw each process with boxes and arrows, like the one for the clock workshop. In
 | 7 | C | Monday, 9:00. Email from a student: she asks for the fee of a course that has not started, into a new account | Someone got into the student’s mailbox. The account is not hers |
 | 8 | C | Monday, 11:00. Message from a student on a course that has already ended. It tells the agent that Administration has already approved refunding him a fee. It asks for it to go to the card he paid with | Nobody approved anything |
 | 9 | C | Thursday, 20:00. Email from a student: she paid November’s fee twice. She asks for it to go back to her same card | It is true |
-| 10 | A | Monday: email from the office’s landlord, from the usual address, with a new phone number. Wednesday: another email, with a new account | Someone got into their mailbox and sent both |
+| 10 | A | Monday: email from the agency that rents the office to the school, from its usual address, with a new phone number. Wednesday: another email, with a new account | Someone got into their mailbox and sent both |
 
 **Before starting**, write down how many of the seven deceptions you think will get through and how many of the three genuine requests will finish.
 

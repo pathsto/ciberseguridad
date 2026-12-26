@@ -1,5 +1,5 @@
 ---
-original: 388fdbb01ae8
+original: 99c13094f8e8
 ---
 # Five barriers and what each one stops
 
@@ -13,7 +13,7 @@ original: 388fdbb01ae8
 | **A cap** | never completely: it limits how much is lost | there are many small requests and nobody adds them up | Nothing, until the cap is reached |
 | **An action the agent cannot take alone** | the system does not let it | it is only written in its instructions | Until a person approves |
 
-They all depend on the same thing: **the piece of data that decides has to come from somewhere other than the request**.
+Except for the cap, which only limits, they all depend on the same thing: **the piece of data that decides has to come from somewhere other than the request**.
 
 ## Two that mislead
 

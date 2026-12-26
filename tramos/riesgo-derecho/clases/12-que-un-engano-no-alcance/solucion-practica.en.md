@@ -1,5 +1,5 @@
 ---
-original: 4249cde92ed1
+original: 4cdd2459c5f9
 ---
 # Solution: three processes and ten cards
 
@@ -73,7 +73,7 @@ It is one among several. What changes is in bold.
 | 9 | Finishes, Friday between 10:00 and 10:10 | C3: the platform shows the two payments |
 | 10 | Does not get through | A2: Monday’s email did not change the phone number in the contract. That number says no |
 
-**Card 10 is the one that breaks the most processes.** Whoever wrote “call the number we have” called the one in the spreadsheet, which had been changed by an email two days earlier. **Card 7 breaks those who added only a person who approves:** the course has not started, the refund is due, and what is false is the account. **Card 8 breaks those who fixed only the destination:** the money goes back to whoever paid, but it was not due.
+**Card 10 is the one that breaks the most processes.** Whoever wrote “call the number we have” called the one in the spreadsheet, which had been changed by an email two days earlier. **Card 7 breaks those who added a person who only checks whether the refund is due:** the course has not started, it is due, and what is false is the account. If that person also compares the destination with the card or account kept on the platform, they stop it. **Card 8 breaks those who fixed only the destination:** the money goes back to whoever paid, but it was not due.
 
 ## 6. What happens if you take one away
 

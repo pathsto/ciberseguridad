@@ -1,5 +1,5 @@
 ---
-original: 0bc4dd5624a5
+original: 21553b2d5aac
 ---
 # The notes from the instrument warehouse
 
@@ -8,7 +8,7 @@ original: 0bc4dd5624a5
 Fictional case. A warehouse rents large instruments to orchestras and takes them to the address in the contract. It does not want to deliver them to a place its client did not choose. This is **all that is known**. Unless a note says otherwise, everyone follows the process:
 
 1. The people who work there are Amalia, in the office; Gino, in the warehouse; Rita, who drives the lorry; and Ulises, who is in charge.
-2. Each client’s contract is on paper and has a phone number. That number is changed only by signing another contract in the office. We assume that the client always answers it.
+2. Each client’s contract is on paper and has a phone number. That number is changed only by signing another contract in the office. We assume that, when it is answered, it is always the client who answers.
 3. To deliver to another address, the client writes an email. Amalia calls the phone number in the contract and writes down who answered and what they said. Without that confirmation, the address does not change. Nobody can authorise skipping it, not even Ulises.
 4. Then Gino signs. He looks at one thing only: that the email came from the client’s address. If it did, he signs.
 5. That number is answered from Monday to Friday, 8:00 to 18:00. While a change is not confirmed, the instruments do not leave. Rita delivers from Monday to Saturday.

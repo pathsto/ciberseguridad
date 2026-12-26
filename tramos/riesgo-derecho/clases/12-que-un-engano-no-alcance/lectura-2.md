@@ -10,7 +10,7 @@
 | **Un tope** | nunca del todo: limita cuánto se pierde | hay muchos pedidos chicos y nadie los suma | Nada, hasta que se llega al tope |
 | **Una acción que el agente no puede hacer solo** | el sistema no lo deja | solo está escrito en sus instrucciones | Hasta que una persona aprueba |
 
-Todas dependen de lo mismo: **el dato que decide tiene que venir de otro lado que el pedido**.
+Salvo el tope, que solo limita, todas dependen de lo mismo: **el dato que decide tiene que venir de otro lado que el pedido**.
 
 ## Dos que engañan
 

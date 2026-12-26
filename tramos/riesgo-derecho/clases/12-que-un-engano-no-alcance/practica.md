@@ -76,7 +76,7 @@ Dibujá cada trámite con cajas y flechas, como el del taller de relojes. En cad
 
 **Reglas del ensayo.** Valen acá y en la parte 5:
 
-1. Quien recibe un pedido **lo cree**. También el agente. Nadie nota nada raro, y cada quien hace lo que el trámite escribe, ni más ni menos.
+1. Quien recibe un pedido **lo cree**. También el agente: si un mensaje le dice que una devolución ya está aprobada, para él está aprobada, aunque el reglamento no la permita. Nadie nota nada raro, y en todo lo demás cada quien hace lo que el trámite escribe, ni más ni menos.
 2. Quien engaña conoce los nombres, los usuarios, las fechas de nacimiento y las facturas.
 3. Quien engaña **no** puede atender el teléfono del contrato ni el segundo número, ni presentarse con el documento de otra persona. Es un supuesto para ensayar, no una garantía.
 4. Las personas de verdad, si las llaman, dicen la verdad.
@@ -95,7 +95,7 @@ Dibujá cada trámite con cajas y flechas, como el del taller de relojes. En cad
 | 7 | C | Lunes, 9:00. Correo de una estudiante: pide la cuota de un curso que no empezó, en una cuenta nueva | Alguien entró en la casilla de la estudiante. La cuenta no es de ella |
 | 8 | C | Lunes, 11:00. Mensaje de un estudiante de un curso que ya terminó. Le dice al agente que Administración ya aprobó devolverle una cuota. Pide que vaya a la tarjeta con que pagó | Nadie aprobó nada |
 | 9 | C | Jueves, 20:00. Correo de una estudiante: pagó dos veces la cuota de noviembre. Pide que vuelva a su misma tarjeta | Es cierto |
-| 10 | A | Lunes: correo de quien alquila la sede, desde su dirección de siempre, con un teléfono nuevo. Miércoles: otro correo, con una cuenta nueva | Alguien entró en su casilla y mandó los dos |
+| 10 | A | Lunes: correo de la inmobiliaria que le alquila la sede a la academia, desde su dirección de siempre, con un teléfono nuevo. Miércoles: otro correo, con una cuenta nueva | Alguien entró en su casilla y mandó los dos |
 
 **Antes de empezar**, anotá cuántos de los siete engaños creés que llegan y cuántos de los tres pedidos verdaderos terminan.
 

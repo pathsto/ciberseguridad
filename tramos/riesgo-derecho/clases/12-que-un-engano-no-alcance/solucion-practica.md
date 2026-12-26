@@ -70,7 +70,7 @@ Es una entre varias. En negrita, lo que cambia.
 | 9 | Termina, viernes entre las 10 y las 10:10 | C3: la plataforma muestra los dos pagos |
 | 10 | No llega | A2: el teléfono del contrato no lo cambió el correo del lunes. Ese número dice que no |
 
-**La 10 es la que más trámites rompe.** Quien escribió «llamar al número que tenemos» llamó al de la planilla, que se había cambiado con un correo dos días antes. **La 7 rompe a quien agregó solo una persona que aprueba:** el curso no empezó, la devolución corresponde, y lo falso es la cuenta. **La 8 rompe a quien fijó solo el destino:** la plata vuelve a quien pagó, pero no correspondía.
+**La 10 es la que más trámites rompe.** Quien escribió «llamar al número que tenemos» llamó al de la planilla, que se había cambiado con un correo dos días antes. **La 7 rompe a quien agregó una persona que solo mira si la devolución corresponde:** el curso no empezó, corresponde, y lo falso es la cuenta. Si esa persona también compara el destino con la tarjeta o cuenta que guarda la plataforma, la frena. **La 8 rompe a quien fijó solo el destino:** la plata vuelve a quien pagó, pero no correspondía.
 
 ## 6. Qué pasa si sacás una
 

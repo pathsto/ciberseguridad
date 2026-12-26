@@ -5,7 +5,7 @@
 Caso ficticio. Un depósito alquila instrumentos grandes a orquestas y los lleva a la dirección del contrato. No quiere entregarlos en un lugar que su cliente no eligió. Esto es **todo lo que se sabe**. Salvo que una nota diga otra cosa, cada quien sigue el trámite:
 
 1. Trabajan Amalia, en la oficina; Gino, en el depósito; Rita, que maneja el camión, y Ulises, que dirige.
-2. El contrato de cada cliente está en papel y tiene un teléfono. Ese teléfono se cambia solo firmando otro contrato en la oficina. Suponemos que lo atiende siempre el cliente.
+2. El contrato de cada cliente está en papel y tiene un teléfono. Ese teléfono se cambia solo firmando otro contrato en la oficina. Suponemos que, cuando atienden, es siempre el cliente.
 3. Para entregar en otra dirección, el cliente escribe un correo. Amalia llama al teléfono del contrato y anota quién atendió y qué dijo. Sin esa confirmación, la dirección no cambia. Nadie puede autorizar que se saltee, tampoco Ulises.
 4. Después firma Gino. Mira una sola cosa: que el correo haya salido de la dirección del cliente. Si es así, firma.
 5. Ese teléfono atiende de lunes a viernes, de 8 a 18. Mientras un cambio no se confirma, los instrumentos no salen. Rita entrega de lunes a sábado.
