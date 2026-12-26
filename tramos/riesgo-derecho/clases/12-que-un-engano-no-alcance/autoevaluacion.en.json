@@ -1,0 +1,56 @@
+{
+  "original": "f364e4809bd8",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A candle factory’s process says: “A change of account is confirmed by phone with the supplier”. An email arrives asking for a change. Ten minutes later the phone rings: it is someone from the supplier, calling to confirm it. What is the best thing to do?",
+      "opciones": [
+        "Hang up and call the number in the contract",
+        "Ask them questions about the latest invoices",
+        "Take it as confirmed: it was by phone"
+      ],
+      "explicacion": "Hang up and call the number in the contract. The incoming call was chosen by the caller, just like the email: they are two messages from what may be the same source. Whoever got into the mailbox may know the invoices. The sentence in the process does not say who calls and which number."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An amusement park’s agent gives away tickets when someone complains. The system does not let it give more than 2 per message, and there is no other limit. In one night 50 made-up complaints arrive and the agent believes them. How many tickets can it give away?",
+      "opciones": [
+        "2",
+        "None: the system has a cap",
+        "100"
+      ],
+      "explicacion": "100: 2 for each of the 50 messages. The cap limits each request, not the harm. To limit the night you need one that adds up, for example 20 tickets a day, with a person deciding once that is reached. Even so, up to 20 can go: a cap makes it smaller, it does not stop it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A photo archive hands over originals only after calling the number on the card, “unless management asks for it”. Someone calls with a voice identical to the director’s. Which change closes that gap?",
+      "opciones": [
+        "Telling the team that voices can be imitated today",
+        "Removing the exception: the call is always made",
+        "Having management ask for its exceptions by email"
+      ],
+      "explicacion": "Removing the exception. As long as it exists, sounding like management is enough. Telling the team leaves the problem to whoever answers: they would have to tell apart two identical voices. Moving it to email changes what has to be imitated, not the gap. If something is truly urgent, the call takes minutes."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A mountain hut wrote a new process and tested it on paper with ten cards: it did well on all of them. It has been in force for a month. Nobody has looked yet at what was done in that month. What can it claim?",
+      "opciones": [
+        "That no false request got through in that month",
+        "That the people on duty follow the process",
+        "That, on paper, it withstands those ten cards"
+      ],
+      "explicacion": "Only the part about paper. Whether it is followed and whether nothing false got through is found out by looking at the month’s records, and nobody did. It is the difference in class 5 of this stage: written, in place and working are different things. The cards show whether the design has a known gap, not whether people use it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A publisher pays its suppliers on Fridays at 12:00. Changing an account needs two steps, one after the other: a call to the number in the contract, which is answered every day from 9:00 to 11:00, and the approval of another person, who reviews what is pending at 16:00. A genuine request arrives on Thursday at 15:00. Does it make Friday’s payment? What would you change without removing any barrier?",
+      "respuesta_modelo": "It does not: the call can only be made on Friday at 9:00 and the review is at 16:00, after the payment. I would add one more review on Friday at 11:30, before paying.",
+      "explicacion": "The delays add up in the order in which they happen, like the whole path in class 6 of this stage. Looked at alone, each barrier seems short. Moving the payment to 17:00 also works. If you proposed approving without waiting for the call, you removed the barrier that stops the deception."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A diving school keeps its tanks in a storeroom with an electronic key. Joaquín, an instructor, lost his and has a dive in 40 minutes. The process for giving him another asks for a call to his second number, and nobody answers. At the school is Mirta, who has a key to the storeroom and knows Joaquín from seeing him every day. Joaquín is there, in person. What would you do so that he leaves on time without breaking the process?",
+      "respuesta_modelo": "Have Mirta open the storeroom and take the tanks out with him. No new key is handed over, so the process stays the same. The key is given to him later, when someone answers his number or with his identity document.",
+      "explicacion": "What was urgent was the tanks, not the key. Giving less solves what cannot wait without taking the harmful action. If you proposed giving him the key because Mirta knows him, notice that here he is there in person, and that is indeed a piece of data the request did not bring: it is valid if you write it as another route in the process, and not as a one-off favour."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A wholesale bakery delivers to 60 shops. The shops write by chat to an agent, which can change the delivery address on the spot. Each shop left a phone number when it signed up, which is answered from 7:00 to 20:00. Deliveries leave at 5:00. Write the harmful action, the step where the agent alone can cause it, the smallest barrier that stops it, what delay it adds and a card that would show that your barrier fails.",
+      "respuesta_modelo": "Harmful action: delivering to a place the shop did not choose. The agent causes it alone when it changes the address. Barrier: the agent leaves the change as a proposal, with no permission to make it, and a person calls the phone number the shop left when it signed up. It takes minutes between 7:00 and 20:00; a request at 20:30 does not make the 5:00 delivery. Card: a false chat first gives a new phone number and the next day asks for the change. If the phone number can be changed by chat, my barrier fails.",
+      "explicacion": "Another barrier is valid if it uses a piece of data that the chat did not bring and if you said what happens at night. That last part is the easiest to forget: with deliveries at 5:00, whatever arrives after 20:00 waits a day, and people have to be told. If your barrier is “the agent asks twice”, the second answer comes from whoever wrote the first."
+    }
+  }
+}

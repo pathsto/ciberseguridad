@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El trámite de una fábrica de velas dice: «Un cambio de cuenta se confirma por teléfono con el proveedor». Llega un correo que pide un cambio. Diez minutos después suena el teléfono: es alguien del proveedor, que llama para confirmarlo. ¿Qué conviene hacer?",
+      "opciones": [
+        "Cortar y llamar al número del contrato",
+        "Hacerle preguntas sobre las últimas facturas",
+        "Dar por hecha la confirmación: fue por teléfono"
+      ],
+      "correcta": 0,
+      "explicacion": "Cortar y llamar al número del contrato. La llamada que entra la eligió quien llama, igual que el correo: son dos mensajes de la misma fuente posible. Las facturas las puede conocer quien entró en la casilla. A la frase del trámite le falta decir quién llama y a qué número."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El agente de un parque de diversiones regala entradas cuando alguien reclama. El sistema no le deja dar más de 2 por mensaje, y no hay otro límite. En una noche llegan 50 reclamos inventados y el agente los cree. ¿Cuántas entradas puede regalar?",
+      "opciones": [
+        "2",
+        "Ninguna: el sistema tiene un tope",
+        "100"
+      ],
+      "correcta": 2,
+      "explicacion": "100: 2 por cada uno de los 50 mensajes. El tope limita cada pedido, no el daño. Para limitar la noche hace falta uno que sume, por ejemplo 20 entradas por día, y que al llegar ahí decida una persona. Aun así, hasta 20 se pueden ir: un tope achica, no frena."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un archivo de fotos entrega originales solo después de llamar al número de la ficha, «salvo que lo pida la dirección». Alguien llama con una voz idéntica a la del director. ¿Qué cambio cierra ese hueco?",
+      "opciones": [
+        "Avisarle al equipo que hoy se pueden imitar voces",
+        "Sacar la excepción: la llamada se hace siempre",
+        "Que la dirección pida sus excepciones por correo"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacar la excepción. Mientras exista, alcanza con parecerse a la dirección. El aviso le deja el problema a quien atiende: tendría que distinguir dos voces iguales. Pasarla al correo cambia lo que hay que imitar, no el hueco. Si algo es urgente de verdad, la llamada lleva minutos."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un refugio de montaña escribió un trámite nuevo y lo probó en papel con diez tarjetas: anduvo bien en todas. Hace un mes que rige. Nadie miró todavía qué se hizo en ese mes. ¿Qué puede afirmar?",
+      "opciones": [
+        "Que en ese mes no pasó ningún pedido falso",
+        "Que quienes atienden siguen el trámite",
+        "Que, en el papel, aguanta esas diez tarjetas"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo lo del papel. Que se siga y que no haya pasado nada falso se averigua mirando los registros del mes, y nadie lo hizo. Es la diferencia de la clase 5 de este tramo: escrito, puesto en marcha y funcionando son cosas distintas. Las tarjetas muestran si el diseño tiene un hueco conocido, no si la gente lo usa."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una editorial paga a sus proveedores los viernes a las 12. Para cambiar una cuenta hacen falta dos pasos, uno después del otro: una llamada al número del contrato, que se atiende todos los días de 9 a 11, y la aprobación de otra persona, que revisa los pendientes a las 16. Un pedido verdadero llega el jueves a las 15. ¿Llega al pago del viernes? ¿Qué cambiarías sin sacar ninguna barrera?",
+      "respuesta_modelo": "No llega: la llamada se puede hacer recién el viernes a las 9 y la revisión es a las 16, después del pago. Pondría una revisión más el viernes a las 11:30, antes de pagar.",
+      "explicacion": "Las demoras se suman en el orden en que ocurren, como el camino completo de la clase 6 de este tramo. Mirada sola, cada barrera parece corta. También sirve pasar el pago a las 17. Si propusiste aprobar sin esperar la llamada, sacaste la barrera que frena el engaño."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela de buceo guarda los tubos en un depósito con llave electrónica. A Joaquín, instructor, se le perdió la suya y tiene una salida en 40 minutos. El trámite para darle otra pide llamar a su segundo número, y no atiende nadie. En la escuela está Mirta, que tiene llave del depósito y conoce a Joaquín de verlo todos los días. Joaquín está ahí, en persona. ¿Qué harías para que salga a tiempo sin romper el trámite?",
+      "respuesta_modelo": "Que Mirta le abra el depósito y saque los tubos con él. No se entrega ninguna llave nueva, así que el trámite sigue igual. La llave se le da después, cuando atienda su número o con su documento.",
+      "explicacion": "Lo urgente eran los tubos, no la llave. Dar menos resuelve lo que no puede esperar sin hacer la acción dañina. Si propusiste darle la llave porque Mirta lo conoce, fijate que acá está en persona y eso sí es un dato que el pedido no trajo: vale si lo escribís como otro camino del trámite, y no como un favor de una vez."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una panadería mayorista reparte a 60 locales. Los locales le escriben por chat a un agente, que puede cambiar la dirección de entrega en el momento. Cada local dejó un teléfono al firmar, que atiende de 7 a 20. El reparto sale a las 5. Escribí la acción dañina, el paso donde el agente solo puede causarla, la menor barrera que la frena, qué demora agrega y una tarjeta que mostraría que tu barrera falla.",
+      "respuesta_modelo": "Acción dañina: entregar en un lugar que el local no eligió. El agente la causa solo cuando cambia la dirección. Barrera: el agente deja el cambio propuesto, sin permiso para hacerlo, y una persona llama al teléfono que el local dejó al firmar. Demora minutos entre las 7 y las 20; un pedido de las 20:30 no llega al reparto de las 5. Tarjeta: un chat falso avisa primero un teléfono nuevo y al otro día pide el cambio. Si el teléfono se puede cambiar por chat, mi barrera falla.",
+      "explicacion": "Vale otra barrera si usa un dato que el chat no trajo y si dijiste qué pasa de noche. Lo más fácil de olvidar es eso último: con el reparto a las 5, lo que llega después de las 20 espera un día, y hay que avisarlo. Si tu barrera es «que el agente pregunte dos veces», la segunda respuesta la da quien escribió la primera."
+    }
+  ]
+}
