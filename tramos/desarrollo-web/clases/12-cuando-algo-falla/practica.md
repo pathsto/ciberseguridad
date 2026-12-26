@@ -156,7 +156,7 @@ Este es el contrato que vas a cumplir. La cabecera es optativa, porque ya hay pr
    python -m unittest test_reintento
    ```
 
-3. Quitá un momento la restricción UNIQUE de `esquema.sql`. Predecí qué pruebas fallan, corrélas y volvé a ponerla.
+3. Quitá un momento la restricción UNIQUE de `esquema.sql`. Si era el último renglón de la tabla, quitá también la coma del anterior: si no, fallan las cuatro por un error de sintaxis. Predecí qué pruebas fallan, corrélas y volvé a ponerla.
 4. **Antes de revisar**, anotá qué parte te da más dudas. Después corré:
 
    ```sh
@@ -299,7 +299,7 @@ cuenta: vera
 caso: […]
 error: Traceback (most recent call last):
 […]
-  File "app.py", line 22, in fecha_corta
+  File "[…]app.py", line 22, in fecha_corta
     return datetime.strptime(creado_en, "%Y-%m-%d %H:%M:%S").strftime("%d/%m/%Y")
 […]
 ValueError: time data '2026-12-05 11:40' does not match format '%Y-%m-%d %H:%M:%S'

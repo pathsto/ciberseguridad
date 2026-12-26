@@ -159,7 +159,7 @@ This is the contract you’re going to meet. The header is optional, because the
    python -m unittest test_reintento
    ```
 
-3. Remove for a moment the UNIQUE constraint from `esquema.sql`. Predict which tests fail, run them and put it back.
+3. Remove for a moment the UNIQUE constraint from `esquema.sql`. If it was the table’s last line, remove the comma from the line before it too: otherwise all four fail with a syntax error. Predict which tests fail, run them and put it back.
 4. **Before checking**, note which part you have most doubts about. Then run:
 
    ```sh
@@ -302,7 +302,7 @@ cuenta: vera
 caso: […]
 error: Traceback (most recent call last):
 […]
-  File "app.py", line 22, in fecha_corta
+  File "[…]app.py", line 22, in fecha_corta
     return datetime.strptime(creado_en, "%Y-%m-%d %H:%M:%S").strftime("%d/%m/%Y")
 […]
 ValueError: time data '2026-12-05 11:40' does not match format '%Y-%m-%d %H:%M:%S'

@@ -46,7 +46,7 @@
         "Se registró una función para `Exception` que no separa los errores HTTP"
       ],
       "correcta": 2,
-      "explicacion": "La función para `Exception`. En Flask, un 404 también es una excepción, y esa función se lleva todo lo que nadie más atiende. La de `InternalServerError` recibe solo lo que terminaría en 500. El modo debug mostraría su depurador, no esta página. El daño no es solo el código equivocado: un registro lleno de direcciones mal escritas esconde las fallas de verdad."
+      "explicacion": "La función para `Exception`. En Flask, un 404 también es una excepción, y esa función se lleva todo lo que nadie más atiende. La de `InternalServerError` recibe solo lo que terminaría en 500. Con el modo debug, una dirección mal escrita sigue dando un 404 común: el depurador aparece cuando el programa se frena. El daño no es solo el código equivocado: un registro lleno de direcciones mal escritas esconde las fallas de verdad."
     },
     {
       "id": "final-5",

@@ -203,7 +203,7 @@ def provocar(b, quien, metodo, ruta, cuenta, **opciones):
     else:
         exigir("html" in respuesta.content_type and caso in visible(texto), f"{donde}: la página no muestra el caso del registro.",
                f"{donde}: the page doesn't show the case that is in the log.")
-        exigir(len(visible(texto)) > 80, "falla.html: falta el mensaje para la persona.",
+        exigir(len(visible(texto)) - len(caso) > 35, "falla.html: falta el mensaje para la persona.",
                "falla.html: the message for the person is missing.")
     return caso
 

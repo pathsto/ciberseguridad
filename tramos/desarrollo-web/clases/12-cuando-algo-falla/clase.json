@@ -15,7 +15,7 @@
   ],
   "construir": {
     "que": "Una aplicación chica en Flask que, cuando falla, muestra un mensaje con un número de caso y guarda en el registro el error completo sin contraseñas, cookies ni tokens. Y una operación que se puede repetir: una clave por operación, una restricción UNIQUE por cuenta y clave, un agente que reintenta con la misma y tres pruebas.",
-    "comprobar": "Escribí antes cuántas filas esperás. Hacé que el agente corte por timeout, corrélo otra vez y contalas: sin clave son dos; con clave, una. Después buscá en el registro el renglón que explica cada cosa. Para probar que lo entendiste, quitá la restricción UNIQUE: si ninguna de tus pruebas falla, falta mirar la base."
+    "comprobar": "Escribí antes cuántas filas esperás. Hacé que el agente corte por timeout, corrélo otra vez y contalas: sin clave son dos; con clave, una. Después buscá en el registro el renglón que explica cada cosa. Para probar que lo entendiste, quitá la restricción UNIQUE y predecí qué pruebas fallan. Si no falla ninguna, fijate si tu función busca la clave antes de guardar: esas pruebas mandan un pedido después del otro y no ven dos a la vez."
   },
   "objetivos": [
     "Atender una falla con un mensaje claro y un número de caso, sin mostrar detalles internos.",

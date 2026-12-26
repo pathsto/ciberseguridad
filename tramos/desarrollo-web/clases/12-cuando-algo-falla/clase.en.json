@@ -20,7 +20,7 @@
   ],
   "construir": {
     "que": "A small Flask application that, when it fails, shows a message with a case number and stores the full error in the log without passwords, cookies or tokens. And an operation that can be repeated: one key per operation, a UNIQUE constraint on account and key, an agent that retries with the same one and three tests.",
-    "comprobar": "Write beforehand how many rows you expect. Make the agent give up on a timeout, run it again and count them: without a key there are two; with a key, one. Then find in the log the line that explains each thing. To test that you understood it, remove the UNIQUE constraint: if none of your tests fails, you still have to look at the database."
+    "comprobar": "Write beforehand how many rows you expect. Make the agent give up on a timeout, run it again and count them: without a key there are two; with a key, one. Then find in the log the line that explains each thing. To test that you understood it, remove the UNIQUE constraint and predict which tests fail. If none does, check whether your function looks for the key before storing: those tests send one request after the other and don’t see two at once."
   },
   "bibliografia": {
     "flask-errores": {

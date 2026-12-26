@@ -106,6 +106,8 @@ RECHAZO = "    except sqlite3.IntegrityError:\n"
 JSON_500 = '''            return jsonify(error="No pudimos terminar el pedido. No sabemos si una parte se hizo.", caso=caso), 500
 '''
 CONTAR = "        self.assertEqual(self.cuantos(), 1)\n"
+LARGO = '<p>No pudimos terminar lo que pediste. Antes de repetirlo, mirá en <a href="/arreglos">la lista</a> si ya está hecho.</p>'
+AVISO = "<p>Si vuelve a pasar, avisale a mantenimiento y pasale el número de caso.</p>"
 
 VALIDAS = {
     "buscar antes, y atender el rechazo": [(base, "    base = abrir()\n    try:", "    base = abrir()\n" + BUSCAR + "    try:")],
@@ -130,6 +132,8 @@ VALIDAS = {
         (fallas, "import InternalServerError", "import HTTPException"),
         (fallas, "        caso =", "        if isinstance(error, HTTPException):\n            return error\n        caso ="),
         (fallas, "error.original_exception or error", "error")],
+    "un mensaje corto": [(pagina, LARGO, "<p>Fijate en la lista si ya está hecho.</p>"), (pagina, AVISO, "")],
+    "un mensaje corto, en inglés": [(pagina, LARGO, "<p>Check the list before you try again.</p>"), (pagina, AVISO, "")],
     "la fecha, cortada": [(app, "datetime.fromisoformat(creado_en)", 'datetime.strptime(creado_en[:10], "%Y-%m-%d")')],
     "el agente insiste en la misma corrida": [
         (agente, "    codigo, datos = pedir(\"POST\"", "    for _ in range(2):\n        codigo, datos = pedir(\"POST\""),
@@ -157,8 +161,7 @@ INVALIDAS = {
     "errorhandler(Exception) que se lleva los 404": [
         (fallas, "errorhandler(InternalServerError)", "errorhandler(Exception)"), (fallas, "error.original_exception or error", "error"),
         (api, "    @app.errorhandler(HTTPException)\n", "")],
-    "página sin mensaje": [(pagina, '<p>No pudimos terminar lo que pediste. Antes de repetirlo, mirá en <a href="/arreglos">la lista</a> si ya está hecho.</p>', ""),
-                           (pagina, "<p>Si vuelve a pasar, avisale a mantenimiento y pasale el número de caso.</p>", "")],
+    "página sin mensaje": [(pagina, LARGO, ""), (pagina, AVISO, "")],
     "la fecha, como venía": [(app, "datetime.fromisoformat(creado_en)", 'datetime.strptime(creado_en, "%Y-%m-%d %H:%M:%S")')],
     "sin UNIQUE": [(esquema, "TEXT,\n" + UNICA, "TEXT\n")],
     "UNIQUE solo sobre la clave": [(esquema, UNICA, "    UNIQUE (clave_operacion)\n")],
@@ -253,7 +256,7 @@ MAL = []
 
 def tapar(texto, carpeta):
     """Lo que cambia en cada corrida va como […]."""
-    texto = texto.replace(str(carpeta) + os.sep, "")
+    texto = texto.replace(str(carpeta) + os.sep, "[…]")
     texto = re.sub(r"[0-9a-f]{8}-[0-9a-f-]{27}", "[…]", texto)  # uuid
     texto = re.sub(r"\b\d\d:\d\d:\d\d \|", "[…] |", texto)
     texto = re.sub(r"^hora: .*$", "hora: […]", texto, flags=re.M)
@@ -333,7 +336,7 @@ def salidas():
         hallado = tapar(correr(carpeta, "buscar.py", caso).stdout, carpeta)
         print("El caso, entero:", hallado, sep="\n")
         renglones = hallado.splitlines()
-        aca = max(i for i, renglon in enumerate(renglones) if 'File "app.py"' in renglon)
+        aca = max(i for i, renglon in enumerate(renglones) if 'File "[…]app.py"' in renglon)
         contrastar("el caso", "\n".join([*renglones[:renglones.index("error: Traceback (most recent call last):") + 1], "[…]",
                                          *renglones[aca:aca + 2], "[…]", renglones[-1]]))
         (carpeta / app).write_text(resuelta, encoding="utf-8")
@@ -385,7 +388,10 @@ def salidas():
         # Parte 5: qué pruebas avisan.
         if fallan(correr(carpeta, "-m", "unittest", "test_reintento")):
             falla("las pruebas de la solución no pasan")
-        cambiar(carpeta / esquema, "TEXT,\n" + UNICA, "TEXT\n")
+        cambiar(carpeta / esquema, "TEXT,\n" + UNICA, "TEXT,\n")
+        if len(fallan(correr(carpeta, "-m", "unittest", "test_reintento"))) != 4:
+            falla("con la coma de más tenían que fallar las cuatro")
+        cambiar(carpeta / esquema, "clave_operacion TEXT,\n", "clave_operacion TEXT\n")
         sin = fallan(correr(carpeta, "-m", "unittest", "test_reintento"))
         cambiar(carpeta / base, "    base = abrir()\n    try:", "    base = abrir()\n" + BUSCAR + "    try:")
         busca = fallan(correr(carpeta, "-m", "unittest", "test_reintento"))
