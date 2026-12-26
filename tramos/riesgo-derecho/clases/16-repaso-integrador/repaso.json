@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una feria, quien coordina puede aceptar riesgos de hasta 20 horas por un solo hecho. Las filas con la misma causa se suman. Firmó dos por separado: 12 horas, porque si se rompe el generador se cortan las luces, y 11 horas, porque si se rompe el generador se arruina la comida. ¿Valen?",
+      "opciones": [
+        "Sí, las dos: cada una está por debajo de 20",
+        "Vale solo la de 12, que es la más grande",
+        "No: tienen la misma causa y juntas son 23"
+      ],
+      "correcta": 2,
+      "explicacion": "No valen. Un solo generador roto trae las dos cosas el mismo día: 12 + 11 = 23, más de 20. Es el criterio de la clase 3 de este tramo. El error más probable es comparar cada fila con el límite, porque están escritas por separado."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una emisora copia su archivo a las 8, a las 12 y a las 16. Decidió que puede perder hasta 4 horas de grabaciones, a cualquier hora del día. Graba también de noche. ¿Sus copias cumplen?",
+      "opciones": [
+        "No: entre las 16 y las 8 pasan 16 horas",
+        "Sí: hay una copia cada 4 horas",
+        "Depende de cuánto tarde en restaurarlas"
+      ],
+      "correcta": 0,
+      "explicacion": "No cumplen. De noche se pueden perder hasta 16 horas. En la clase 6 de este tramo se mira el rato más largo entre dos copias, no el que más se repite. Lo que tarda en restaurar es el otro reloj: dice cuánto está parada, no cuánto pierde."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una ley inventada, publicada en mayo de 2026, dice al final: «Rige desde el 1 de enero de 2027, salvo el artículo 8, que rige desde el 1 de julio de 2027». Es marzo de 2027. ¿Qué escribís en la ficha del artículo 8?",
+      "opciones": [
+        "Que rige desde el 1 de enero de 2027",
+        "Que todavía no rige, y la frase que lo dice",
+        "Que rige desde mayo de 2026, cuando se publicó"
+      ],
+      "correcta": 1,
+      "explicacion": "Que todavía no rige, con la frase al lado. En marzo rige la ley, pero ese artículo empieza en julio. Es la pregunta «¿desde cuándo?» de la clase 7 de este tramo. El error más probable es parar en la primera mitad de la frase. La publicación es otra fecha."
+    }
+  ]
+}

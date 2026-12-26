@@ -1,0 +1,28 @@
+{
+  "original": "97715592d2cc",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Nadia has to keep a warehouse’s door log to explain some missing stock. The rows are out of order and hard to read. What do they do first?",
+      "opciones": [
+        "Sort it, save it and compute its hash",
+        "Compute its hash just as it is and sort a copy",
+        "Print it sorted and keep only the paper"
+      ],
+      "explicacion": "Compute its hash just as it is and sort a copy. The original stays as it came out of the system and the copy can be marked. If they sort it first, the hash will be of a file they have already changed. Printing it sorted has the same problem, and also loses the file."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A pharmacy’s system recorded a sale at 02:10 UTC on 5 October. The pharmacy is in a place on UTC−3. What time was it there?",
+      "opciones": [
+        "23:10 on 4 October",
+        "05:10 on 5 October",
+        "02:10 on 5 October"
+      ],
+      "explicacion": "23:10 the day before: you take three hours off 02:10. The second option adds them, which is the most common mix-up. Notice that even the date changes. Anyone who wrote “5 October, 02:10”, with no time zone, would look for the sale in the wrong night."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A custody sheet has two rows: “3 May 2026, 9:00, UTC−3, from Elsa to Hugo” and “6 May 2026, 15:00, UTC−3, from Irma to Elsa”. What is missing and who do you ask?",
+      "respuesta_modelo": "At least one handover between Hugo and Irma is missing. Hugo received it on the 3rd and Irma handed it over on the 6th. I ask both of them when it happened, and whether there was anyone else in between.",
+      "explicacion": "Each row is complete, and that is why you do not see the gap if you read them separately. Compare who hands over in one with who received in the one before. Do not fill in the handover with what seems most likely: write down that you reconstructed it, when and from whose account."
+    }
+  }
+}
