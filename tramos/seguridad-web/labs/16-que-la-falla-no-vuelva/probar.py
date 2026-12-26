@@ -115,7 +115,8 @@ REGISTRO = cambiar(cambiar(ORIGINAL["taller/__init__.py"], "import base, fotos,"
 FILA_FACTURA = bloque(S, '"facturas.ver": (').strip()
 llega = {**verde, "taller/facturas.py": FACTURAS, "taller/__init__.py": REGISTRO,
          "matriz.py": cambiar(matriz, FILAS_CON, FILAS_CON + "    " + FILA_FACTURA + "\n")}
-final = {**llega, "taller/facturas.py": con_funcion(FACTURAS, bloque(S, "def ver(numero)"))}
+final = {**llega, "taller/facturas.py": con_funcion(
+    cambiar(FACTURAS, "import texto_plano", "import buscar_permitida, texto_plano"), bloque(S, "def ver(numero)"))}
 
 
 def armar(nombre, archivos):
@@ -155,7 +156,7 @@ al_reves = cambiar(verde[R], '''    buscar_permitida(numero)
 salida_al_reves = pruebas("al-reves", {**verde, R: al_reves})[1]
 print("\n--- cancelar, con la comprobación después\n" + salida_al_reves)
 pedir("Tuples differ" in salida_al_reves or "!= " in salida_al_reves, "cancelar al revés: falla por la base, no por el código")
-pedir("404" not in resumir(salida_al_reves), "cancelar al revés: el código es 404")
+pedir("!= 404" not in salida_al_reves, "cancelar al revés: el código es 404")
 sin_llamada = {**verde, R: cambiar(verde[R], "def cancelar(numero):\n    buscar_permitida(numero)\n", "def cancelar(numero):\n")}
 texto = pruebas("nota2", sin_llamada)[1]
 pedir("failures=2" in texto and "test_una_cuenta_ajena" in texto and "test_solo_marca" in texto, "error plantado 2: fallan la ajena y la del buscador", texto)

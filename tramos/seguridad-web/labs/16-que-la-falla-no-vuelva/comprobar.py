@@ -57,7 +57,7 @@ def revisar_aplicacion():
             taller.pedir("fotos.subir", "ana", 1, {"foto": apoyo.PNG})
             antes = taller.guardado()
             respuesta = taller.pedir(ruta, cuenta, 1, datos)
-            return respuesta.status_code, respuesta.text, taller.guardado() != antes
+            return respuesta.status_code, respuesta.data.decode("utf-8", "replace"), taller.guardado() != antes
         finally:
             taller.cerrar()
 
