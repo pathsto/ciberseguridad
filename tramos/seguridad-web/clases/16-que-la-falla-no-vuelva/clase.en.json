@@ -1,0 +1,89 @@
+{
+  "original": "af91ba6fb808",
+  "titulo": "Keeping the flaw from coming back",
+  "objetivos": [
+    "Reproduce a report with a test that fails for the reason the report describes.",
+    "Write the cause in one sentence, look for it with the list of routes and with a searcher made with `ast`, and write down what it flags too much and what it does not see.",
+    "Write a test that walks through every route and includes the ones added later.",
+    "Recognise a change that makes a test pass because it weakens it, and show it.",
+    "Find flaws put in at random, fix three with their tests and say what was not covered."
+  ],
+  "saber_antes": [
+    "Read and change a short Python program, with functions, lists, dictionaries and `if`, as in Problem solving and programming.",
+    "Read a small Flask application: a route, a function, a template and a query with `?`, as in class 5 of this stage.",
+    "Know that having the right role is not enough: you also have to ask whose each piece of data is, as in class 3. The practice recalls it.",
+    "The `ast` tree, `subTest` and Flask’s list of routes are explained here. Each flaw in the rehearsal recalls the idea it uses."
+  ],
+  "entender": [
+    "Why a report shows one place and the cause may be in others.",
+    "What a code searcher can say, what it flags too much and what it does not see.",
+    "How a test can pass without looking after anything, and how to find out."
+  ],
+  "construir": {
+    "que": "A small searcher, tests that walk through every route of a Flask application and a report with what you found, what was missing and what the tests do not cover.",
+    "comprobar": "With the flaw in place, the tests fail and say on which route; with the fix, they pass. The case that exposes badly done work is adding a new route with the same cause: if everything stays green, the test does not walk through the routes. Check too that whoever is allowed still gets through."
+  },
+  "bibliografia": {
+    "autorizacion-owasp": {
+      "para_que": "In English. “Create Unit and Integration Test Cases for Authorization Logic”: which flaws these tests help with and what they do not replace. It is the reading for part 1."
+    },
+    "pruebas-permisos-owasp": {
+      "para_que": "In English. “Preparing to automate the authorization matrix”: the matrix in a file read by tests and people. It is the reading for part 3."
+    },
+    "ast-python": {
+      "para_que": "In English. What each node holds and what `parse` and `walk` do, for the searcher in part 2."
+    },
+    "subtest-python": {
+      "para_que": "In English. How to separate the cases of a test so that a route that fails does not hide the others."
+    },
+    "flask-pruebas": {
+      "para_que": "In English. The client that makes requests to the application without opening a port."
+    },
+    "flask-api": {
+      "para_que": "In English. `url_map`: where Flask keeps the list of routes the test walks through."
+    },
+    "ssdf-nist": {
+      "para_que": "In English. Practices RV.3.3 and PW.8.2 in table 1: looking for similar flaws and adding tests for those already reported."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The report solved in an hour (8 min)",
+      "texto": "A fictional case. A theatre sells tickets online. Someone reports that they changed a number in the address of their ticket and saw another person’s. The team corrects that page in an hour and answers “solved”. What would you do besides correcting it? How would you find out if the same flaw appears next month on a new page? An assistant later delivers a change with this note: “a test was failing; I have made it pass”. What would you look at before accepting it? Answer without looking anything up and explain why. Keep the answer: you will revise it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A report points to one place (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "The cause and its lookalike (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "A searcher that reads the code (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What it flags and what it does not see (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A test that looks at everything, and how it gets weakened (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What does this test look after? (6 min)"
+    },
+    "practica": {
+      "titulo": "From the report to the test that looks after everything (205 min)"
+    },
+    "error": {
+      "titulo": "Notes from whoever closed the report (17 min)",
+      "pista": "For each note, ask yourself what that test or that searcher looked at, and whether it would give the same with the flaw in place."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

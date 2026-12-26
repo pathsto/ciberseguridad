@@ -1,0 +1,32 @@
+{
+  "original": "b28d11757ce8",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A fictional case. On a gym’s site, someone saw another person’s receipt by changing a number in the address. The team has already corrected that page. What should be done next?",
+      "opciones": [
+        "Look for which other pages show something without checking whose it is",
+        "Go one by one through the other pages of the site that show receipts",
+        "Close the case and stay alert in case another report comes in"
+      ],
+      "explicacion": "Look for the same cause: pages that show something without checking whose it is. It may be in the receipts, in the training plans or in the account details. Looking only at receipts searches by the subject of the report, which is the symptom, and leaves out the rest. Waiting for another report leaves the task to whoever runs into the flaw, and that person may not report it."
+    },
+    "c1-2": {
+      "enunciado": "A fictional case. You write a test for a report. When you run it, it says `ERROR` and, on the last line, `KeyError: 'fecha'` (date), on the line of the test that builds the request’s data. What did it show about the report?",
+      "opciones": [
+        "That the report was true: the test came out red before the fix",
+        "Nothing yet: it broke off before making the request",
+        "That the cause of the report is a date missing in the application"
+      ],
+      "explicacion": "Nothing yet. The test broke off while building its own data, so it never got to request or compare anything. The red that helps is a `FAIL` with the difference the report describes. The third option reads the message without looking at which line it happened on: it is a line of the test, not of the application."
+    },
+    "c1-3": {
+      "enunciado": "A fictional case. On a library’s page, a review written with HTML tags appeared in bold: one person’s text was put into the page without being converted. Which of these findings has the same cause?",
+      "opciones": [
+        "The titles on the home page come out in bold, as the site’s template asks",
+        "A book that is on loan is listed as available until the next day",
+        "The weekly email, in HTML, pastes in the latest review just as it arrived"
+      ],
+      "explicacion": "The email. Once again, someone else’s text is put into an HTML document without being converted, even if nobody has seen any bold there. The titles look the same as the report and have another cause: the site wrote that bold. The book is an error of another kind. The likeness that matters is how it is produced, not how it looks."
+    }
+  }
+}

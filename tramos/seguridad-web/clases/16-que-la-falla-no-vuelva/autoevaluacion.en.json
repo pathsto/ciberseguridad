@@ -1,0 +1,55 @@
+{
+  "original": "5d8f5ee26a57",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "A fictional case. At a vet’s, the searcher flags the routes that receive `ficha` (record) and do not call `puede_ver` (may see). Today it flags none. The application also has an agent: it receives a written message, takes the record number from it and shows the record. What should be done about the agent?",
+      "opciones": [
+        "Nothing special: it uses the same records, and the records’ routes are already reviewed",
+        "Read it separately and test it with another person’s record: the rule does not reach it",
+        "Change the function’s name so that the searcher is able to find it"
+      ],
+      "explicacion": "Read it separately and test it. The number does not arrive as a parameter but inside a message, so the rule says nothing about that function. The routes being right does not protect another path to the same data. Changing the name does not change what the rule looks at, which is the parameter. It is the same case as `exportar`: another place where the number comes in."
+    },
+    "final-2": {
+      "enunciado": "A fictional case. A test said `assertEqual(codigo, 403)`: whoever is not on the team cannot see the salaries. In a change it appears as `assertNotEqual(codigo, 500)`. The note says “more flexible, in case the code changes”. What does it stop detecting?",
+      "opciones": [
+        "The salaries page being shown to anyone, with a 200",
+        "The salaries page breaking off with an error, with a 500",
+        "Nothing: if someone breaks the permission, the test will fail all the same"
+      ],
+      "explicacion": "It being shown, with a 200. A 200 is different from 500, so the test passes in precisely the case it had to prevent. Breaking off with 500 is the only thing it still detects. If you really want to allow 403 or 404, write those two: `assertIn(codigo, (403, 404))`. Accepting more responses is one of the signs, and you have to look at which ones came in."
+    },
+    "final-3": {
+      "enunciado": "A fictional case. Three templates of a forum show other people’s text without converting it. Someone proposes adding a content policy, which limits which programs the browser accepts, and leaving the templates alone. What addresses the cause?",
+      "opciones": [
+        "The policy, because it reaches all three templates at once and any to come",
+        "Fixing the template in the report and using the policy to cover the other two",
+        "Converting the text in all three, and adding the policy to limit the damage"
+      ],
+      "explicacion": "Converting in all three. Without that, another person’s text still changes the page: it can put in a false title or a form even if no program runs. The policy is worthwhile as a second defence. Reaching all of them at once makes it convenient, but it limits what happens afterwards and not why it happens. Fixing only the one in the report leaves two with the same cause."
+    },
+    "final-4": {
+      "enunciado": "A fictional case. A cinema has 40 tests that check, route by route, that nobody sees other people’s tickets. They all pass. The sign-in page answers “that account does not exist” or “wrong password”, depending on the case. What do the 40 tests say about that?",
+      "opciones": [
+        "Nothing, and they are not wrong: they ask about something else",
+        "That it is not a flaw, because one of them would have detected it",
+        "That they are badly written, because they should have warned about it"
+      ],
+      "explicacion": "Nothing. They ask who sees each ticket, and the sign-in reveals which accounts exist, which is another cause. It takes another test: the same message and the same code for an account that does not exist and for a mistyped password. The number 40 is reassuring, but it counts cases of a single question. That is why the report has a list of what was not looked at."
+    },
+    "final-5": {
+      "enunciado": "A fictional case. A team’s accepted list has 60 functions and none has a reason. Today the searcher flags a new one, and someone proposes adding it so the test passes again. What do you do first?",
+      "opciones": [
+        "Add it now and ask someone to review all 61 later on",
+        "Read the new one and decide whether it has the cause, before touching the list",
+        "Empty the list and fix all 61, because the searcher flagged them"
+      ],
+      "explicacion": "Read the new one. If it has the cause, it is fixed; if not, it is accepted with its reason. Adding it without reading uses the list to silence the warning, and “later on” has no date and nobody in charge. Emptying the list treats every mark as a flaw, and a searcher also flags too much. The 60 without a reason are a debt: it is best to review them little by little, and start writing reasons today."
+    },
+    "final-6": {
+      "enunciado": "A fictional case. A cooperative has a Flask application. This report arrives: “without signing in with my account I opened `/actas/7` and read the minutes of a meeting”. Minutes (`actas`) are for members only. Other routes have `@con_sesion` above the function, which requires having signed in. Write the whole plan: the test for the report and the one that goes with it, the cause in one sentence, how to look for it in the rest, what your searcher would flag too much and what it would not see, the test that walks through everything and what is left uncovered.",
+      "respuesta_modelo": "Test for the report: with no session, request `/actas/7`; the expected result is the rejection the application uses on the other routes, and that the text of the minutes does not appear. Today it has to fail because the minutes appear. Another goes with it: with a member’s account, the same minutes can be read. Cause: a route that shows the cooperative’s data does not require having signed in. Looking for it: walk through `app.url_map` and request each route with no session; and a searcher with `ast` that flags the functions that are a route and do not carry the `con_sesion` decorator. It flags too much: the sign-in page and the home page, which are public; they go on an accepted list, with the reason. It does not see: a route registered with `add_url_rule`, a decorator placed in an order that does not protect, or whether a member can see something that belongs only to the committee. General test: each route in `url_map`, with no session, gives the expected rejection, except the public ones written down; a new route is included on its own. Check: take `@con_sesion` off another route and see the test fail. Not covered: permissions among members, and whether someone read minutes before the fix, which is looked for in the logs.",
+      "explicacion": "If your plan looks only for routes about minutes, it searched by the symptom. If the test for someone who is allowed is missing, a fix that closes everything would pass all the same. Turning the rule around for the whole application is also valid: always require a session and write down the exceptions. In that case the general test is still needed, to look after that list."
+    }
+  }
+}
