@@ -1,0 +1,32 @@
+{
+  "original": "d468a9eb6c34",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a copy of a car park’s program you delete the line that charges for extra hours. You run the tests and they all pass. What did you learn?",
+      "opciones": [
+        "That no test looks at the charge for extra hours",
+        "That that line did nothing and can be deleted",
+        "That the tests are broken and have to be redone"
+      ],
+      "explicacion": "That this behavior is going unchecked. Whoever stays longer now pays less: something changed for someone. The second option mixes up “nothing warned” with “nothing changed”. The third goes too far: the tests may take good care of other things. One is missing, and you check that it fails with that change."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Someone tidies up a raffle’s code: they split a long function in two. The numbers, the prizes and the pages stay the same. Four tests fail, which looked for the long function by its name. What do those failures tell you?",
+      "opciones": [
+        "That the raffle broke in four places and you have to go back",
+        "That those tests look at how it’s written, not at what it does",
+        "That the tests are good: they warned of a change in the program"
+      ],
+      "explicacion": "That they’re tied to how it’s written. For whoever buys a number nothing changed. The third is tempting: warning sounds good. But if they also warn when nothing broke, it gets harder each time to know whether to worry. It would be different if other programs used that function: there its name is part of what was promised."
+    },
+    "c3-3": {
+      "enunciado": "Your tests warned about the five harmful changes you tried. What can you state?",
+      "opciones": [
+        "That any harmful change is going to make one of them fail",
+        "That the application no longer has errors in those parts",
+        "That those five would be noticed; about others, I don’t know yet"
+      ],
+      "explicacion": "The third one. You tried five, and they warn about those five. A sixth may touch something nobody looks at. And if a rule was wrong from the start, the tests guard the wrong rule: they don’t look for errors that were already in what was asked for."
+    }
+  }
+}
