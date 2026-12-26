@@ -346,6 +346,8 @@ def salidas(puerto):
             cambiada = pedir("GET", "/arreglos", "--token", ("a" if token[0] != "a" else "b") + token[1:])
             exigir(pedir("GET", "/arreglos", "--token", "-" + token).startswith("GET /arreglos -> 303"), "un token que empieza con «-»")
             por_get = pedir("GET", "/salir", "--token", token)
+            # Werkzeug arma Allow con un conjunto: el orden cambia de una corrida a otra.
+            por_get = por_get.replace("Allow: OPTIONS, POST", "Allow: POST, OPTIONS")
             exigir(pedir("GET", "/arreglos", "--token", token) == con_token, "GET /salir no cierra nada")
             salida = pedir("POST", "/salir", "--token", token)
             despues = pedir("GET", "/arreglos", "--token", token)

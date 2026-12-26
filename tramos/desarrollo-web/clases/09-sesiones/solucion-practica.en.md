@@ -1,5 +1,5 @@
 ---
-original: d48000a56966
+original: 622ae55726ad
 ---
 # A reference solution
 
@@ -149,7 +149,7 @@ def create_app(config=None):
 - The session lasts 480 minutes, eight hours. It’s a choice: the OWASP sheet gives between 4 and 8 hours as an example for someone who uses the application during their working day.
 - Working out the expiry in Python, or giving the cookie a `max_age`, is also valid. What isn’t enough is putting it only in the cookie.
 - In the console, `document.cookie` doesn’t show `sesion`. In Chrome, tested in the CI, it returned an empty text.
-- On clicking “Back”, the browser can show the page it had stored, without making any request. The session is closed all the same: on reloading, the server sends to `/entrar`. To keep it from being stored, the header `Cache-Control: no-store` is used, which this class doesn’t add.
+- On clicking “Back”, the browser can show the page it had stored, without making any request; in Chrome, tested in the CI, that’s what happened. The session is closed all the same: on reloading, the server sends to `/entrar`. To keep it from being stored, the header `Cache-Control: no-store` is used, which this class doesn’t add.
 
 | Case | Observed | Why |
 | --- | --- | --- |

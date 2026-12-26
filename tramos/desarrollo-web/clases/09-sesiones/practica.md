@@ -338,11 +338,11 @@ GET /arreglos -> 200 OK
 </html>
 ```
 
-**F. Salir**, primero con `GET /salir` y después con `POST /salir`. La otra sesión de `rsolis` siguió entrando:
+**F. Salir**, primero con `GET /salir` y después con `POST /salir`. La otra sesión de `rsolis` siguió entrando. En `Allow`, el orden puede cambiar:
 
 ```text
 GET /salir -> 405 METHOD NOT ALLOWED
-Allow: OPTIONS, POST
+Allow: POST, OPTIONS
 ```
 
 ```text
@@ -377,6 +377,6 @@ Ran 5 tests in [segundos]s
 FAILED (failures=1)
 ```
 
-**H. En el navegador**, con Chrome sin ventana: la cookie figuró con `HttpOnly` y `SameSite=Lax`, `document.cookie` devolvió un texto vacío y el botón «Salir» llevó a `/entrar`. No se probó en Firefox ni en Safari.
+**H. En el navegador**, con Chrome sin ventana: la cookie figuró con `HttpOnly` y `SameSite=Lax`, `document.cookie` devolvió un texto vacío y el botón «Salir» llevó a `/entrar`. «Atrás» volvió a mostrar la lista sin que al servidor le llegara ningún pedido, y al recargar llevó a `/entrar`. No se probó en Firefox ni en Safari.
 
 > **Fuente:** [HTTP cookies](https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Cookies), de colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es), y [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es), se enlazan y se leen en la parte 1. Las herramientas del navegador, de [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies). Los entornos virtuales, del [tutorial de Python](https://docs.python.org/es/3/tutorial/venv.html), que solo se enlaza. El laboratorio y los casos son propios.

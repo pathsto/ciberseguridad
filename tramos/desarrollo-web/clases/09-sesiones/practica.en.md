@@ -1,5 +1,5 @@
 ---
-original: 84c7658312b7
+original: c948103fe22e
 ---
 # Signing in and out
 
@@ -346,11 +346,11 @@ GET /arreglos -> 200 OK
 </html>
 ```
 
-**F. Signing out**, first with `GET /salir` and then with `POST /salir`. The other session of `rsolis` went on getting in:
+**F. Signing out**, first with `GET /salir` and then with `POST /salir`. The other session of `rsolis` went on getting in. In `Allow`, the order can change:
 
 ```text
 GET /salir -> 405 METHOD NOT ALLOWED
-Allow: OPTIONS, POST
+Allow: POST, OPTIONS
 ```
 
 ```text
@@ -385,6 +385,6 @@ Ran 5 tests in [segundos]s
 FAILED (failures=1)
 ```
 
-**H. In the browser**, with Chrome without a window: the cookie was listed with `HttpOnly` and `SameSite=Lax`, `document.cookie` returned an empty text and the “Salir” button led to `/entrar`. It wasn’t tested in Firefox or in Safari.
+**H. In the browser**, with Chrome without a window: the cookie was listed with `HttpOnly` and `SameSite=Lax`, `document.cookie` returned an empty text and the “Salir” button led to `/entrar`. “Back” showed the list again without any request reaching the server, and reloading led to `/entrar`. It wasn’t tested in Firefox or in Safari.
 
 > **Source:** [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies), by MDN contributors, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/), and the [Session Management Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), are linked and read in part 1. The browser’s tools, from the same MDN page. Virtual environments, from the [Python tutorial](https://docs.python.org/3/tutorial/venv.html), which is only linked. The lab and the cases are our own.

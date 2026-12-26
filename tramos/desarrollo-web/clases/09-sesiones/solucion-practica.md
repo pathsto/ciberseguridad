@@ -146,7 +146,7 @@ def create_app(config=None):
 - La sesión dura 480 minutos, ocho horas. Es una elección: la hoja de OWASP da entre 4 y 8 horas como ejemplo para quien usa la aplicación durante su jornada.
 - También vale contar el vencimiento en Python, o ponerle a la cookie un `max_age`. Lo que no alcanza es ponerlo solo en la cookie.
 - En la consola, `document.cookie` no muestra `sesion`. En Chrome, probado en el CI, devolvió un texto vacío.
-- Al tocar «Atrás», el navegador puede mostrar la página que tenía guardada, sin hacer ningún pedido. La sesión está cerrada igual: al recargar, el servidor manda a `/entrar`. Para que no quede guardada se usa la cabecera `Cache-Control: no-store`, que esta clase no agrega.
+- Al tocar «Atrás», el navegador puede mostrar la página que tenía guardada, sin hacer ningún pedido; en Chrome, probado en el CI, pasó eso. La sesión está cerrada igual: al recargar, el servidor manda a `/entrar`. Para que no quede guardada se usa la cabecera `Cache-Control: no-store`, que esta clase no agrega.
 
 | Caso | Observado | Por qué |
 | --- | --- | --- |
