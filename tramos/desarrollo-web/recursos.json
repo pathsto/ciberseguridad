@@ -755,7 +755,7 @@
       "url": "https://docs.python.org/es/3/tutorial/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clases 5, 6, 8 y 13. Leído: §§12.1 a 12.3; las clases 6 y 8 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
+      "por_que": "Clases 5, 6, 8, 13 y 15. Leído: §§12.1 a 12.3; las clases 6, 8 y 15 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -766,7 +766,7 @@
       "url": "https://docs.python.org/3/tutorial/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 5, 6, 8 y 13. Leído: §§12.1 a 12.3; las clases 6 y 8 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
+      "por_que": "Clases 5, 6, 8, 13 y 15. Leído: §§12.1 a 12.3; las clases 6, 8 y 15 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -811,6 +811,28 @@
       "licencia": "BSD-3-Clause",
       "idioma": "en",
       "por_que": "Clases 5 y 6. Leído: «Variables», «HTML Escaping» y «For». Dice qué pasa con un nombre que no existe, cómo se repite una parte, qué muestra else si no hubo elementos y qué hace |safe.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "jinja-api",
+      "titulo": "Jinja: API",
+      "autor": "Pallets",
+      "url": "https://jinja.palletsprojects.com/en/stable/api/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: «Autoescaping». Dice que Jinja no reemplaza los signos de HTML por defecto y cómo pedirlo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-plantillas",
+      "titulo": "Flask: Templates",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/templating/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: «Jinja Setup». Dice en qué plantillas activa Flask ese reemplazo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1151,7 +1173,7 @@
       "url": "https://flask.palletsprojects.com/en/stable/testing/",
       "licencia": "BSD-3-Clause",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: «Sending Requests with the Test Client», «Form Data» y «JSON Data». El cliente de pruebas sirve igual con unittest; los ejemplos de la página usan pytest.",
+      "por_que": "Clases 8 y 15. Leído: «Sending Requests with the Test Client», «Form Data» y «JSON Data». El cliente de pruebas sirve igual con unittest; los ejemplos de la página usan pytest.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1625,6 +1647,17 @@
       "licencia": "dominio-publico",
       "idioma": "en",
       "por_que": "Clase 15. Leído: «VACUUM with an INTO clause». Explica cómo sacar una copia de una base en uso antes de cambiarla.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-insert",
+      "titulo": "SQLite: INSERT",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_insert.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: la forma con VALUES. Una columna que la carga no nombra recibe su valor por defecto, o NULL si no tiene; por eso el código viejo puede seguir cargando.",
       "tipo": "documento",
       "revisado": null
     },

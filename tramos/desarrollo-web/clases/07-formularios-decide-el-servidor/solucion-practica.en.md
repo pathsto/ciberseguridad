@@ -58,7 +58,7 @@ def mandar(campos, direccion=DIRECCION):
 | 4. Title of 81 | 500 | No | The database: `CHECK (length(titulo) <= 80)` |
 | 8. `sector` missing | 500 | No | The database: `NOT NULL` |
 
-That’s **eight** new rows. A repair with no title, no detail and no area got in, and one on the “Sótano”, which isn’t on the list. Whoever sent number 8 is told by the page “Internal Server Error” and that the server is overloaded or has an error. It doesn’t name the field.
+That’s **eight** new rows. A repair with no title, no detail and no area got in, and one in the “Sótano”, which isn’t on the list. Whoever sent number 8 is told by the page “Internal Server Error” and that the server is overloaded or has an error. It doesn’t name the field.
 
 **What this doesn’t prove:** that the database is badly made. It enforced every rule it had written down.
 

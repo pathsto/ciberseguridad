@@ -1,5 +1,5 @@
 {
-  "original": "d7692846f224",
+  "original": "ab07e43d1f3c",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -275,11 +275,11 @@
     },
     "python-venv-es": {
       "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages” (in Spanish)",
-      "por_que": "Classes 5, 6, 8 and 13. Read: §§12.1 to 12.3; classes 6 and 8 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
+      "por_que": "Classes 5, 6, 8, 13 and 15. Read: §§12.1 to 12.3; classes 6, 8 and 15 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
     },
     "python-venv-en": {
       "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages”",
-      "por_que": "Classes 5, 6, 8 and 13. Read: §§12.1 to 12.3; classes 6 and 8 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
+      "por_que": "Classes 5, 6, 8, 13 and 15. Read: §§12.1 to 12.3; classes 6, 8 and 15 use §12.2. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
     },
     "flask-inicio": {
       "titulo": "Flask: Quickstart",
@@ -296,6 +296,14 @@
     "jinja-plantillas": {
       "titulo": "Jinja: Template Designer Documentation",
       "por_que": "Classes 5 and 6. Read: “Variables”, “HTML Escaping” and “For”. It says what happens with a name that doesn’t exist, how a part is repeated, what else shows when there are no elements, and what |safe does."
+    },
+    "jinja-api": {
+      "titulo": "Jinja: API",
+      "por_que": "Class 13. Read: “Autoescaping”. It says that Jinja doesn’t replace HTML’s characters by default and how to ask for it."
+    },
+    "flask-plantillas": {
+      "titulo": "Flask: Templates",
+      "por_que": "Class 13. Read: “Jinja Setup”. It says in which templates Flask turns that replacement on."
     },
     "mdn-405-es": {
       "titulo": "405 Method Not Allowed (in Spanish)",
@@ -419,7 +427,7 @@
     },
     "flask-pruebas": {
       "titulo": "Flask: Testing Flask Applications",
-      "por_que": "Class 8. Read: “Sending Requests with the Test Client”, “Form Data” and “JSON Data”. The test client works just the same with unittest; the examples on the page use pytest."
+      "por_que": "Classes 8 and 15. Read: “Sending Requests with the Test Client”, “Form Data” and “JSON Data”. The test client works just the same with unittest; the examples on the page use pytest."
     },
     "python-tempfile-es": {
       "titulo": "tempfile — Generate temporary files and directories (Spanish edition)",
@@ -592,6 +600,10 @@
     "sqlite-vacuum": {
       "titulo": "SQLite: VACUUM",
       "por_que": "Class 15. Read: “VACUUM with an INTO clause”. It explains how to take a copy of a database in use before changing it."
+    },
+    "sqlite-insert": {
+      "titulo": "SQLite: INSERT",
+      "por_que": "Class 15. Read: the form with VALUES. A column the insert doesn’t name gets its default value, or NULL if it has none; that’s why the old code can go on adding rows."
     },
     "google-cambios-chicos": {
       "titulo": "Google Engineering Practices: Small CLs",

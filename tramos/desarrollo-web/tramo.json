@@ -123,6 +123,7 @@
     {
       "numero": 15,
       "titulo": "Cambiar la base sin perder lo que ya hay",
+      "carpeta": "15-cambiar-la-base",
       "practica": "Qué se aprende: cambiar las tablas de una aplicación que ya tiene datos, con un camino de vuelta probado. Leer «ALTER TABLE ADD COLUMN» y «Making Other Kinds Of Table Schema Changes» en la documentación de SQLite, y user_version en la de PRAGMA, en inglés. La aplicación necesita la prioridad de cada arreglo y ya tiene cientos de filas inventadas. Escribir una migración numerada: hace una copia con VACUUM INTO, abre una transacción, agrega la columna y sube user_version. Predecir qué valor queda en las filas viejas y qué pasa si la columna es NOT NULL y no tiene un valor por defecto. Empezar por una base de práctica sin migrar: cortar la migración a la mitad y comprobar que no quedaron ni la columna ni el número nuevo. Volver a correrla completa; la copia lleva otro nombre en cada intento, porque VACUUM INTO no escribe sobre un archivo con datos. Correrla una vez más y ver que no hace nada, ni siquiera otra copia. Probar el código viejo con la base nueva y el nuevo con la base vieja, y elegir el orden de los pasos. Volver a la copia y contar qué arreglos, cargados después, se pierden. Resultado: la migración, las cuentas de filas antes y después y el plan de vuelta. Se apoya en las clases 8 y 14 y en Datos y bases de datos 9 y 14."
     },
     {
