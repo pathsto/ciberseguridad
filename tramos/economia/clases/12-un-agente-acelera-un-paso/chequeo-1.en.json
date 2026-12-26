@@ -1,0 +1,28 @@
+{
+  "original": "e5509a6f222f",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A piece of paperwork passes through three people, in order. 80 come in per day. The first can do 100, the second 40 and the third 50. An agent replaces the second and can do 400. How many get finished per day?",
+      "opciones": [
+        "40",
+        "50",
+        "80"
+      ],
+      "explicacion": "50. The second step gets 80 and now does them all, but the third person can do 50. 40 is what came out before. 80 is what comes in: 80 would get finished if the second step had been the only one holding things back. The most common mistake is looking only at the step that changed."
+    },
+    "c1-2": {
+      "enunciado": "We carry on with that paperwork, now with the agent and with no backlog on day 1. How many are waiting at the end of day 5, and where? Show the row for day 5 and check it.",
+      "respuesta_modelo": "150 are waiting, all at the third step. Day 5: there were 120, 80 arrived, 50 came out and 150 are left. 120 plus 80 is 200, and so is 50 plus 150.",
+      "explicacion": "The queue grows by 80 minus 50, 30 per day. If you got 40 per day, you used what the second person could do before the agent. If you put the queue at the second step, look again: the agent no longer leaves anything waiting."
+    },
+    "c1-3": {
+      "enunciado": "The same paperwork, but now 30 come in per day. How many get finished per day with the agent?",
+      "opciones": [
+        "30",
+        "40",
+        "50"
+      ],
+      "explicacion": "30: all three steps can handle everything that arrives, so what comes in is what gets finished. Without the agent 30 came out too. 50 is what the third step can do if it gets more than enough work. Before looking for the step that holds things back, compare it with what comes in."
+    }
+  }
+}

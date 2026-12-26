@@ -1,0 +1,32 @@
+{
+  "original": "0b1826f2d581",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club's agent books and cancels sessions, and has worked well for months. Someone adds a line to the instructions the model receives: “Answer more warmly”. The program wasn't touched. What's worth checking again?",
+      "opciones": [
+        "Nothing: the line is about tone, not about sessions",
+        "The tone, by reading a good few of the new answers",
+        "Also that it still books and cancels correctly"
+      ],
+      "explicacion": "The job as well. The model receives all the instructions together, and a line about tone can change what it asks for: for example, it may offer a session that isn't available so as not to say no. It may change nothing, but you only know that after running the cases. The most likely mistake is the second, checking only what you meant to change."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An agent has its permission to delete records taken away, on purpose. When the tests are run, one fails: it asked to delete a record of its own and expected it to be gone. What do you do?",
+      "opciones": [
+        "Change what the test expects and write down the reason",
+        "Give the permission back, because the test used to pass",
+        "Delete the test, because the agent no longer deletes records"
+      ],
+      "explicacion": "Change what it expects: now the record has to still be there. The test describes the previous version, and the failure is the consequence you were after. Deleting it looks like the same thing and loses something: with the test changed, if the permission comes back by mistake, someone finds out. What you can't do is adjust a test without being able to say why it failed."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A team changes the model and the prompt on the same day. They measure with the same cases as before, and successes go up from 70 to 84 out of every 100. What can't they say with that measurement?",
+      "opciones": [
+        "How much each of the two changes contributed",
+        "How many successes the new combination had",
+        "Which combination got more right in those cases"
+      ],
+      "explicacion": "How much each one contributed. They measured a version with two new parts: perhaps only one helped, or one added and the other took away. The measurement does answer the other two, for those cases. It matters on the day one part has to be rolled back. The way out is to change one at a time, and measure each time."
+    }
+  }
+}

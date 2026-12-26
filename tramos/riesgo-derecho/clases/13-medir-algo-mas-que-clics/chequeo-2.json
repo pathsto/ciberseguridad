@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un curso no cambia nada. Tres personas van a hacer clic igual, y un sorteo las reparte entre «con curso» y «sin curso». ¿Cada cuánto quedan distintos los dos grupos en cantidad de clics?",
+      "opciones": [
+        "Nunca",
+        "La mitad de las veces",
+        "Siempre"
+      ],
+      "correcta": 2,
+      "explicacion": "Siempre. Tres clics no se pueden repartir en partes iguales: queda 2 y 1, o 3 y 0. Va a haber una diferencia aunque el curso no haga nada. El error más probable es pensar que, si el curso no sirve, los grupos tienen que dar igual."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una cadena de librerías, 4 de 80 personas con curso y 6 de 80 sin curso dejaron la caja sin bloquear. Los grupos salieron de un sorteo. Alguien hizo la cuenta: por azar solo, una diferencia así o mayor aparece en más de la mitad de los sorteos. ¿Qué escribís sobre el curso?",
+      "opciones": [
+        "Que no cambió nada en las cajas",
+        "Que no se sabe si cambió algo",
+        "Que ayudó, aunque sea un poco"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no se sabe. La diferencia existe, y el azar la da seguido. Eso no muestra que el curso haya ayudado. Tampoco muestra que no haya cambiado nada: un efecto chico se vería igual. Para distinguirlos harían falta más personas o más mediciones."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una fundación quiere ensayar con su equipo cómo avisar un mensaje raro. Alguien trae el estudio de la lectura y dice: «Está demostrado que capacitar no sirve. No lo hagamos». Dale dos razones por las que el estudio no alcanza para decir eso.",
+      "respuesta_modelo": "El estudio midió clics, no si la gente avisa ni en cuánto tiempo. Y probó formatos determinados, en una sola organización de salud: páginas y ejercicios después de un clic y un curso anual. Un ensayo de cómo avisar es otra cosa.",
+      "explicacion": "También vale decir que la diferencia no fue cero: fue chica, a favor de los grupos capacitados. Lo que no vale es irse al otro lado y decir que entonces el ensayo va a funcionar: el estudio tampoco muestra eso. Habría que medirlo."
+    }
+  ]
+}

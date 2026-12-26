@@ -1,0 +1,21 @@
+{
+  "id": "seguridad-sistemas/desafio-02",
+  "titulo": "Achicar lo que puede un servicio y comprobar que sigue funcionando",
+  "version": "1.0.0",
+  "validacion": "agente",
+  "clases": [
+    "seguridad-sistemas/06",
+    "seguridad-sistemas/07",
+    "seguridad-sistemas/08",
+    "seguridad-sistemas/09",
+    "seguridad-sistemas/10"
+  ],
+  "objetivos": [
+    "Escribir una unidad de systemd que le dé a un servicio lo que necesita y nada de lo que no.",
+    "Decir qué frenó un pedido: un perfil de AppArmor, un permiso, una entrada de una lista de Windows o un token.",
+    "Decidir, con evidencia de cada equipo, si un arreglo de seguridad ya está corriendo.",
+    "Cambiar una clave expuesta sin cortar a quien la usa, y probar los dos lados de todo lo que cambiaste."
+  ],
+  "minutos": 170,
+  "estado": "publicada"
+}

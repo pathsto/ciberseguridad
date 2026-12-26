@@ -1,0 +1,61 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un zoológico tiene dos entradas. En una puso un control nuevo, y los ingresos con credencial ajena bajaron de 50 a 38 por trimestre. En la otra, sin control, bajaron de 47 a 41. En los seis trimestres anteriores, lo que separa a las dos entradas cambió 2, 3, 1, 2 y 3. Nada más cambió en una sola. ¿Qué se puede concluir?",
+      "opciones": [
+        "El control evitó unos 12 ingresos en el trimestre",
+        "El control evitó unos 6 ingresos en el trimestre",
+        "No se sabe, porque sin control también bajaron"
+      ],
+      "correcta": 1,
+      "explicacion": "Unos 6. La primera bajó 12 y la otra, 6. Lo que las separa pasó de 3 a −3: cambió 6, el doble de lo que más había cambiado solo. Los 12 incluyen lo que bajó igual. Que la otra también haya bajado no impide saber: justamente por eso se resta. Sigue siendo una estimación, con un solo trimestre."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una herramienta parece evitar 4 incidentes por trimestre. Sin ella, lo que separa a las dos sedes ya había cambiado hasta 10 de un trimestre al siguiente. Hay un solo trimestre con la herramienta. ¿Qué se concluye? ¿Cuántos trimestres harían falta de cada lado? La raíz de 6 es 2,45; la de 7, 2,65. ¿Qué harías si nadie quiere esperar tanto?",
+      "respuesta_modelo": "No se sabe: 4 es menos que 10. Hacen falta siete de cada lado: 10 dividido 2,45 da 4,1 y 10 dividido 2,65 da 3,8. Faltan seis más con la herramienta. Si es mucho, mediría algo que pase más seguido, como los correos dañinos de prueba que frena, o sumaría más sedes.",
+      "explicacion": "Siete, porque con seis todavía queda 4,1, más que 4. Un año y medio más de espera puede no valer la pena, y decirlo también es una respuesta. Lo que no vale es bajar la exigencia para que el resultado dé bien. Si propusiste otra medida, fijate que hable de si funciona y no solo de si se instaló."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una imprenta contrató un servicio para volver a trabajar rápido después de un corte grave. Un corte así ocurre, en promedio, una vez cada diez años. En un año tiene que decidir si lo renueva. ¿Qué conviene medir?",
+      "opciones": [
+        "Si durante ese año hubo o no hubo algún corte grave",
+        "En cuántas computadoras quedó configurado el servicio",
+        "Cuánto se tarda en volver a trabajar en un corte de práctica"
+      ],
+      "correcta": 2,
+      "explicacion": "El corte de práctica. Se puede hacer varias veces en el año y muestra lo que se compró: volver rápido. Que no haya un corte grave en un año es lo más probable con o sin servicio, y además el servicio no promete evitarlo. La configuración dice que se instaló, no cuánto se tarda."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Desde marzo, el depósito Este usa un filtro nuevo. En marzo también empezó un premio para quien dirige Este si su depósito anota pocos incidentes. Los anota esa misma persona. En Oeste no hay filtro ni premio. Los incidentes anotados bajaron 9 en Este y 1 en Oeste, y antes esa diferencia nunca cambiaba más de 2. ¿Se le pueden atribuir 8 al filtro? ¿Qué mirarías?",
+      "respuesta_modelo": "No. En marzo cambiaron dos cosas en Este, y el premio también puede bajar lo que se anota sin que baje lo que pasa. Miraría un registro que no lleve esa persona, como las computadoras que limpió la mesa de ayuda, en los dos depósitos.",
+      "explicacion": "La diferencia de 8 se destaca, pero la comparación pide que nada más haya cambiado en un solo lado. Que se destaque dice que algo cambió, no qué. Tampoco se sabe que esa persona haya escondido incidentes: el caso solo muestra que le conviene anotar menos. Hace falta una segunda medida que anote otro."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Cinco sucursales tienen siempre entre 28 y 34 incidentes por trimestre. El último fue raro: una sola llegó a 48, y por eso pusieron ahí una herramienta nueva. Al trimestre siguiente tuvo 32, y las otras cuatro siguieron igual. ¿Qué se puede decir?",
+      "opciones": [
+        "Que la herramienta evitó unos 16 incidentes en el trimestre",
+        "Que 32 también es lo esperable si no se hacía nada",
+        "Que la herramienta no sirve, porque volvió a lo de siempre"
+      ],
+      "correcta": 1,
+      "explicacion": "Es lo esperable sin hacer nada. Después de un trimestre muy raro, lo común es volver a lo de siempre. Lo que separaba a esa sucursal de las otras ya había saltado unos 17 solo, cuando subió a 48. La resta da 16 y engaña, porque se eligió la sede por su peor momento. Tampoco demuestra que la herramienta no sirva. Habría que elegir la sede sin mirar el último dato."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un astillero pagó 5000 para instalar una herramienta, y no se los devuelven. Seguir usándola cuesta 400 por trimestre. Cada incidente cuesta 100. Con cuatro trimestres de cada lado, se le atribuyen 3 incidentes menos por trimestre, y esos promedios cambian solos 0,5 como mucho. No tiene otro beneficio. Alguien dice: «Con lo que pusimos, hay que seguir». ¿Qué conviene? ¿Qué dato te haría cambiar?",
+      "respuesta_modelo": "Dejar de pagarla. Evita 300 por trimestre y cuesta 400. Aunque evitara 3,5, serían 350. Los 5000 no vuelven con ninguna opción. Cambiaría si evitara más de 4 por trimestre, si cada incidente costara más de unos 133 o si seguir costara menos de 300.",
+      "explicacion": "La herramienta funciona y aun así no conviene: son dos preguntas distintas. Los 5000 ya están gastados, se siga o no. Alcanza con un dato que la dé vuelta, con su número. Si dijiste que no se sabe, mirá que 3 es mucho más que 0,5: acá los trimestres alcanzan."
+    }
+  ]
+}
