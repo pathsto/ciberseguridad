@@ -1,5 +1,5 @@
 ---
-original: ebfd4ea1c72f
+original: 5e396765a363
 ---
 # A reference solution
 
@@ -110,9 +110,9 @@ The middle column is the exact probability. Your table has the one from the draw
 | Both | 7,300 | 0.05% | Both of them working, also together |
 | Insurance | 8,100 | 0.003% | Always having the updates in place |
 
-**The condition.** 100,000 minus 60,000 is 40,000: **40%**. With half, an incident of 100,000 comes down to 50,000. With 39%, to 61,000, and the probability of going over 60,000 jumps to 3.5%. The average hardly warns you.
+**The condition.** 100,000 minus 60,000 is 40,000: **40%**. With half, an incident of 100,000 comes down to 50,000. With exactly 40% it comes down to 60,000, and the probability of going over that amount is 1.0%. With 39%, to 61,000, and it jumps to 3.5%. Between those two, the total for the average year rises by only 72.
 
-**The first cooperative: the second measure, on its own.** It has the lowest total, 6,100, and the cooperative can pay for the bad year. I’d change it if the backups and the plan reduced each loss by much less than half: below 34.7%, 2,500 divided by 7,200, the total goes over 7,200.
+**The first cooperative: the second measure, on its own.** It has the lowest total, 6,100, and the cooperative can pay for the bad year. I’d change it if the backups and the plan reduced each loss by less than 43.1%: at that point the total goes over the 6,600 of the frequency measure, which becomes the cheapest. The calculation: with a total of 6,600 and a cost of 2,500, 4,100 of loss is left; 3,100 has to be avoided, and 3,100 divided by 7,200 is 43.1%. Below 34.7%, 2,500 divided by 7,200, it would cost more even than doing nothing.
 
 **The second: there’s more than one good answer.** Doing nothing and the frequency measure on its own are out: they mean closing in 3.6% and 1.8% of years, and they cost more than the other measure. After that, it depends on how much is paid to lower what’s left:
 

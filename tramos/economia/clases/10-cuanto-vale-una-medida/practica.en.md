@@ -1,5 +1,5 @@
 ---
-original: 69fcb4878df1
+original: bcbe588564a4
 ---
 **Help allowed:** no help for the calculations and the decisions. Use paper, a spreadsheet or Python, and this class’s readings. In parts 1 and 5 you open pages in English and you can use a dictionary. For the spreadsheet or Python, documentation is fine. Write each prediction before doing the calculation.
 
@@ -223,7 +223,7 @@ Before deciding, work out one condition: how much does the second measure have t
 
 Decide for two cooperatives with this same risk:
 
-- the **first** has savings: it can pay for a very bad year and carry on;
+- the **first** has savings: it can pay for a very bad year and carry on, and it wants to spend as little as possible over many years;
 - the **second** closes if it pays more than 60,000 for incidents in a year.
 
 For each one write the option, the reason with numbers and which figure would make you change. It can be the same option for both, if the reason holds for each one.

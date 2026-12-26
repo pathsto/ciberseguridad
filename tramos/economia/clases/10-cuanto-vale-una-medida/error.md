@@ -21,7 +21,7 @@ La tabla está bien. Alguien escribió esta nota. **Tres de las nueve afirmacion
 > 2. La primera medida se paga sola si baja la frecuencia un 25 % o más: con un 25 % justo, el total vuelve a ser 3600.
 > 3. Las dos medidas juntas evitan 3000 por año: 1800 por la primera y 1200 por la segunda.
 > 4. Con la primera medida ya puesta, sumar la segunda evita 600 y cuesta 700: por el promedio, no conviene.
-> 5. La segunda medida no cambia la cantidad de años sin incidentes: hay los mismos que sin hacer nada, y cada uno cuesta menos.
+> 5. La segunda medida no cambia la cantidad de años sin incidentes: hay los mismos que sin hacer nada, y cada incidente cuesta menos.
 > 6. El seguro sube el total del año promedio y, aun así, baja la parte de años con pérdidas de más de 30 000.
 > 7. Si faltaba lo que la póliza exige, el total del año promedio es de 3600, el mismo que sin seguro.
 > 8. En un incidente de 40 000, si el seguro paga, pone 30 000 y el teatro, 10 000.

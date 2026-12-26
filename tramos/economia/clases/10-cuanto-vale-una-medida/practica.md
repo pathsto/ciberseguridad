@@ -24,7 +24,7 @@ Podés cortar al final de la parte 4 y seguir otro día. Guardá la ficha, tu ta
 
 ## 1. Lo que dicen dos fuentes (16 min)
 
-Abrí [The Green Book 2026](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026#expressing-uncertainty-in-quantitative-terms), una guía británica para comparar gastos públicos, y leé «Expressing uncertainty in quantitative terms». Palabras que ayudan: *expected value*, el promedio que sale de multiplicar cada valor por su probabilidad y sumar; *range*, el rango; *P90*, el valor que nueve de cada diez casos no pasan.
+Abrí [The Green Book 2026](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026#expressing-uncertainty-in-quantitative-terms), una guía británica para comparar gastos públicos, y leé «Expressing uncertainty in quantitative terms». Palabras que ayudan: *expected value*, el promedio que sale de multiplicar cada valor por su probabilidad y sumar; *range*, el rango: el valor más bajo y el más alto que son razonables; *P90*, el valor que nueve de cada diez casos no pasan.
 
 1. ¿Qué dos cosas propone dar como la forma más simple de mostrar que algo es incierto?
 2. ¿Qué son los *tail risks* y qué dice de los intervalos y del P90 cuando hay uno?
@@ -220,7 +220,7 @@ Antes de decidir, calculá una condición: ¿cuánto tiene que bajar cada pérdi
 
 Decidí para dos cooperativas con este mismo riesgo:
 
-- la **primera** tiene ahorros: puede pagar un año muy malo y seguir;
+- la **primera** tiene ahorros: puede pagar un año muy malo y seguir, y quiere gastar lo menos posible a lo largo de muchos años;
 - la **segunda** cierra si en un año paga más de 60 000 por incidentes.
 
 Para cada una escribí la opción, la razón con números y qué dato te haría cambiar. Puede ser la misma opción para las dos, si la razón vale para cada una.

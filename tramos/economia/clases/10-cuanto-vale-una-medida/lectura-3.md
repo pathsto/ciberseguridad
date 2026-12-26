@@ -5,7 +5,7 @@ Dos riesgos de una misma organización, en un año:
 - en uno hay un 10 % de probabilidad de perder 10 000;
 - en el otro, un 1 % de perder 100 000.
 
-El promedio de los dos es 1000. Para quien cierra si pierde más de 50 000, no son iguales: solo el segundo la puede cerrar. The Green Book llama *tail risks* a esos resultados raros y muy costosos, y avisa que un rango o un percentil muchas veces no los muestra bien.
+El promedio de los dos es 1000. Para quien cierra si pierde más de 50 000, no son iguales: solo el segundo la puede cerrar. The Green Book llama *tail risks* a esos resultados raros y muy costosos, y avisa que un rango o un percentil (el valor que cierta parte de los casos no pasa) muchas veces no los muestra bien.
 
 Por eso, al lado del total promedio va otro número: **la probabilidad de perder más de un monto** que importe.
 

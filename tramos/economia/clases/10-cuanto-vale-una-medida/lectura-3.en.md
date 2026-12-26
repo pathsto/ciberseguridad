@@ -1,5 +1,5 @@
 ---
-original: 29f45b36078a
+original: 7d02c0c028e0
 ---
 # The very bad year (10 min)
 
@@ -8,7 +8,7 @@ Two risks for the same organization, in one year:
 - in one there’s a 10% probability of losing 10,000;
 - in the other, a 1% probability of losing 100,000.
 
-The average of both is 1,000. For someone who closes if they lose more than 50,000, they aren’t the same: only the second can close them down. The Green Book calls those rare and very costly results *tail risks*, and warns that a range or a percentile often doesn’t show them well.
+The average of both is 1,000. For someone who closes if they lose more than 50,000, they aren’t the same: only the second can close them down. The Green Book calls those rare and very costly results *tail risks*, and warns that a range or a percentile (the value that a given share of cases doesn’t go over) often doesn’t show them well.
 
 That’s why another number goes next to the average total: **the probability of losing more than an amount** that matters.
 

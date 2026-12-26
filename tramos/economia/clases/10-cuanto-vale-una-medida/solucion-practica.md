@@ -107,9 +107,9 @@ La columna del medio es la probabilidad exacta. Tu tabla lleva la del sorteo.
 | Las dos | 7300 | 0,05 % | De que las dos funcionen, también juntas |
 | Seguro | 8100 | 0,003 % | De tener siempre las actualizaciones al día |
 
-**La condición.** 100 000 menos 60 000 son 40 000: **40 %**. Con la mitad, un incidente de 100 000 queda en 50 000. Con un 39 %, en 61 000, y la probabilidad de pasar 60 000 salta a 3,5 %. El promedio casi no lo avisa.
+**La condición.** 100 000 menos 60 000 son 40 000: **40 %**. Con la mitad, un incidente de 100 000 queda en 50 000. Con un 40 % justo queda en 60 000 y la probabilidad de pasar ese monto es de 1,0 %. Con un 39 %, en 61 000, y salta a 3,5 %. Entre esos dos, el total del año promedio sube solo 72.
 
-**La primera cooperativa: la segunda medida, sola.** Tiene el total más bajo, 6100, y puede pagar el año malo. La cambiaría si las copias y el plan bajaran cada pérdida mucho menos de la mitad: con menos de 34,7 %, 2500 dividido 7200, el total pasa los 7200.
+**La primera cooperativa: la segunda medida, sola.** Tiene el total más bajo, 6100, y puede pagar el año malo. La cambiaría si las copias y el plan bajaran cada pérdida menos de un 43,1 %: ahí el total pasa los 6600 de la frecuencia, que queda como la más barata. La cuenta: con 6600 de total y 2500 de costo quedan 4100 de pérdida; hay que evitar 3100, y 3100 dividido 7200 es 43,1 %. Con menos de 34,7 %, 2500 dividido 7200, saldría más cara incluso que no hacer nada.
 
 **La segunda: hay más de una respuesta buena.** Quedan afuera no hacer nada y la medida de la frecuencia sola: dejan cerrar un 3,6 % y un 1,8 % de los años, y cuestan más que la otra medida. Después, depende de cuánto se pague por bajar lo que queda:
 
