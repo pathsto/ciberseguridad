@@ -72,7 +72,7 @@ class Taller:
                                          data={"archivo": (io.BytesIO(contenido), nombre, tipo)})
 
     def pedir(self, subida, cuenta=DUENA):
-        return self.cliente(cuenta).get(f"/archivos/{subida.get_json()['archivo']}")
+        return self.cliente(cuenta).get(f"/archivos/{subida.get_json()['archivo']}", buffered=True)
 
     def entra(self, *argumentos, **otros):
         """Sube algo que se tiene que aceptar y devuelve la respuesta de la subida."""
@@ -167,12 +167,12 @@ def devolver_ajena(t):
     pide(vuelta.status_code in (403, 404) and contenido not in vuelta.data, f"a otra cuenta le contestó {vuelta.status_code}")
     vuelta = t.pedir(subida, None)
     pide(vuelta.status_code == 401, f"sin entrar contestó {vuelta.status_code}")
-    pide(t.cliente(DUENA).get("/archivos/999").status_code in (403, 404), "un número que no existe")
+    pide(t.cliente(DUENA).get("/archivos/999", buffered=True).status_code in (403, 404), "un número que no existe")
 
 
 def lo_publico(t):
     t.entra("mia.png", foto())
-    logo = t.cliente(None).get("/publico/logo.png")
+    logo = t.cliente(None).get("/publico/logo.png", buffered=True)
     pide(logo.status_code == 200 and logo.data == datos.LOGO, "el logo ya no se ve")
 
 
@@ -264,6 +264,24 @@ def subir_si(condicion):
     return cambiar
 
 
+def guarda_con_su_nombre(condicion):
+    """El tipo lo decide el servidor, pero el nombre y la carpeta son los de antes."""
+    def cambiar(app):
+        original = app.view_functions["subir"]
+
+        def subir(numero):
+            if enorme() or not es_suya(numero) or not permitido() or lleno() or not condicion(llego()[0]):
+                return original(numero)
+            nombre, contenido = llego()
+            tipo = next(t for t, firma in sin_arreglo.PERMITIDOS.values() if contenido.startswith(firma))
+            guardado = "publica/fotos/" + nombre
+            sin_arreglo.lugar(guardado).write_bytes(contenido)
+            return {"archivo": sin_arreglo.anotar(
+                numero, sin_arreglo.cuenta_actual(), nombre, tipo, len(contenido), guardado)}, 201
+        app.view_functions["subir"] = subir
+    return cambiar
+
+
 def acepta_enorme(app):
     original = app.view_functions["subir"]
 
@@ -339,10 +357,9 @@ CAMBIOS = [
     ("acepta un archivo para una reparación ajena", subir_si(lambda n: not enorme() and not es_suya(n))),
     ("acepta algo que no empieza como una foto ni un PDF", subir_si(lambda n: not enorme() and not permitido())),
     ("contesta que no a un texto y lo guarda igual", niega_y_guarda),
-    ("guarda con el nombre que llegó cuando trae «../»",
-     subir_si(lambda n: not enorme() and es_suya(n) and permitido() and not lleno() and ".." in llego()[0])),
+    ("guarda con el nombre que llegó cuando trae «../»", guarda_con_su_nombre(lambda nombre: ".." in nombre)),
     ("guarda con el nombre que llegó cuando es un nombre común",
-     subir_si(lambda n: not enorme() and es_suya(n) and permitido() and not lleno() and ".." not in llego()[0])),
+     guarda_con_su_nombre(lambda nombre: ".." not in nombre)),
     ("acepta un pedido de más de 2.000.000 de bytes", acepta_enorme),
     ("no mira el cupo", subir_si(lambda n: not enorme() and es_suya(n) and permitido() and lleno())),
     ("devuelve un archivo a otra cuenta", devuelve_a_cualquiera),
@@ -389,6 +406,10 @@ else:
     else:
         if not {"subir", "devolver"} <= set(taller.create_app({}).view_functions):
             sys.exit("Les cambiaste el nombre a subir o a devolver en taller.py. Volvé a ponerles el que tenían.")
+        with tempfile.TemporaryDirectory() as carpeta:
+            if Taller(carpeta).subir("vale.png", foto(), "text/html").status_code != 201:
+                # Si rechazás una foto que dice ser otra cosa, no hay un tipo equivocado que devolver.
+                CAMBIOS = [(que, cambiar) for que, cambiar in CAMBIOS if cambiar is not tipo_que_dijo]
         for que, cambiar in CAMBIOS:
             if correr_pruebas(cambiar).wasSuccessful():
                 print("REVISAR ", f"si {que}, tus pruebas no avisan")

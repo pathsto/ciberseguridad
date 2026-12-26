@@ -188,7 +188,8 @@ def devolver(numero):
     if fila is None or reparacion_de(cuenta, fila["reparacion"]) is None:
         abort(404)
     respuesta = send_file(lugar(fila["guardado"]), mimetype=fila["tipo"],
-                          as_attachment=fila["tipo"] not in IMAGENES, download_name=f"archivo-{numero}")
+                          as_attachment=fila["tipo"] not in IMAGENES,
+                          download_name=f"archivo-{numero}" + TERMINACION[fila["tipo"]])
     respuesta.headers["X-Content-Type-Options"] = "nosniff"
     return respuesta
 PY2
@@ -270,20 +271,20 @@ PY2
         'lugar(guardado).write_bytes' $'lugar(guardado).parent.mkdir(exist_ok=True)\n    lugar(guardado).write_bytes'
     aparte estricto
     # Arreglos con una falla: el verificador los tiene que ver.
-    aparte con 9 'sin mirar los primeros bytes' 'no entra: un texto llamado .png' 'contenido.startswith(primeros)' 'True'
-    aparte con 3 'la extensión sin pasar a minúsculas' 'una foto .JPG, en mayúsculas' '.suffix.lower()' '.suffix'
-    aparte con 4 'el nombre que llegó, en la carpeta privada' 'en el disco lleva el nombre que llegó' \
+    aparte con 6 'sin mirar los primeros bytes' 'no entra: un texto llamado .png' 'contenido.startswith(primeros)' 'True'
+    aparte con 1 'la extensión sin pasar a minúsculas' 'una foto .JPG, en mayúsculas' '.suffix.lower()' '.suffix'
+    aparte con 7 'el nombre que llegó, en la carpeta privada' 'en el disco lleva el nombre que llegó' \
         'secrets.token_hex(16)' 'archivo.filename'
-    aparte con 2 'en la carpeta pública' 'el nombre y el lugar en el disco: no quedó en archivos/' '"archivos/" + secrets' '"publica/fotos/" + secrets'
-    aparte con 3 'sin tamaño máximo' 'el tamaño máximo: contestó 201' ', MAX_CONTENT_LENGTH=MAXIMO_POR_PEDIDO' ''
-    aparte con 3 'un cupo de once' 'el cupo de 10 archivos: contestó 201' 'usado["archivos"] >= CUPO_ARCHIVOS' 'usado["archivos"] > CUPO_ARCHIVOS'
+    aparte con 7 'en la carpeta pública' 'el nombre y el lugar en el disco: no quedó en archivos/' '"archivos/" + secrets' '"publica/fotos/" + secrets'
+    aparte con 2 'sin tamaño máximo' 'el tamaño máximo: contestó 201' ', MAX_CONTENT_LENGTH=MAXIMO_POR_PEDIDO' ''
+    aparte con 2 'un cupo de once' 'el cupo de 10 archivos: contestó 201' 'usado["archivos"] >= CUPO_ARCHIVOS' 'usado["archivos"] > CUPO_ARCHIVOS'
     aparte con 1 'sin cupo de bytes' 'el cupo de 5.000.000 de bytes: contestó 201' ' or usado["bytes"] + len(contenido) > CUPO_BYTES' ''
-    aparte con 2 'guarda antes de mirar el tipo' 'contestó 415 y guardó algo igual' \
+    aparte con 13 'guarda antes de mirar el tipo' 'contestó 415 y guardó algo igual' \
         '    tipo = tipo_permitido' $'    lugar("archivos/x").write_bytes(contenido)\n    tipo = tipo_permitido'
-    aparte con 3 'devuelve a cualquiera' 'devolver solo a la cuenta dueña: a otra cuenta le contestó 200' \
+    aparte con 2 'devuelve a cualquiera' 'devolver solo a la cuenta dueña: a otra cuenta le contestó 200' \
         ' or reparacion_de(cuenta, fila["reparacion"]) is None' ''
-    aparte con 3 'todo se descarga' 'tendría que verse, no descargarse' 'fila["tipo"] not in IMAGENES' 'True'
-    aparte con 3 'el tipo declarado' 'una foto que dice ser otra cosa: volvió como text/html' \
+    aparte con 4 'todo se descarga' 'tendría que verse, no descargarse' 'fila["tipo"] not in IMAGENES' 'True'
+    aparte con 2 'el tipo declarado' 'una foto que dice ser otra cosa: volvió como text/html' \
         'archivo.filename, tipo, len' 'archivo.filename, archivo.mimetype, len'
     # Pruebas que no prueban: el verificador las tiene que ver.
     aparte sin test_permiso 'acepta un archivo para una reparación ajena'

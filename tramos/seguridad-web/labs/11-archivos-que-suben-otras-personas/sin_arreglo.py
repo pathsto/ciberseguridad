@@ -13,6 +13,8 @@ PERMITIDOS = {
     ".pdf": ("application/pdf", b"%PDF-"),
 }
 IMAGENES = {"image/png", "image/jpeg"}
+# La terminación del nombre con el que se descarga cada tipo.
+TERMINACION = {"image/png": ".png", "image/jpeg": ".jpg", "application/pdf": ".pdf"}
 
 # Los límites que el taller decidió, en bytes y en archivos. Falta usarlos.
 MAXIMO_POR_PEDIDO = 2_000_000

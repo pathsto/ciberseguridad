@@ -32,7 +32,7 @@ def preparar(modulo, carpeta):
     @app.get("/")
     def inicio():
         filas = "".join(
-            f"<li>{envio.clave}: " + (f"<a href='/archivos/{numero}'>abrir</a>" if numero else f"no entró ({codigo})")
+            f"<li>{envio.clave}: " + (f"<a href='/archivos/{numero}'>abrir</a>" if numero else f"no entró ({codigo})") + "</li>"
             for envio, numero, codigo in subidos)
         return ("<!doctype html><html lang=es><title>Taller</title><h1>Archivos subidos</h1>"
                 f"<p>Logo: <img src='/publico/logo.png' alt='logo'></p><ul>{filas}</ul>")

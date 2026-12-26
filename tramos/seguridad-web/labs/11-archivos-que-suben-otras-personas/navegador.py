@@ -2,9 +2,11 @@
 
 Abre solo direcciones de esta máquina. El programa que maneja el navegador escucha solo en 127.0.0.1.
 """
+import concurrent.futures
 import http.server
 import importlib
 import json
+import logging
 import os
 import shutil
 import socket
@@ -118,46 +120,50 @@ def atender(servidor):
     return f"http://127.0.0.1:{servidor.server_port}"
 
 
+def mirar_todo(nombre):
+    """Lo que se ve en un navegador, renglón por renglón. None si no está instalado."""
+    with tempfile.TemporaryDirectory() as descargas:
+        try:
+            navegador = Navegador(nombre, descargas)
+        except FileNotFoundError:
+            return None
+        try:
+            renglones = [f"== {nombre} {navegador.version}"]
+            for modulo in ("sin_arreglo", "taller"):
+                with tempfile.TemporaryDirectory() as carpeta:
+                    servidor = make_server(
+                        "127.0.0.1", 0, mirar.preparar(importlib.import_module(modulo), carpeta), threaded=True)
+                    direccion = atender(servidor)
+                    with urllib.request.urlopen(direccion) as r:
+                        inicio = r.read().decode()
+                    for envio in ENVIOS:
+                        renglon = inicio.split(f"<li>{envio.clave}: ")[1].split("</li>")[0]
+                        ve = navegador.abrir(direccion + renglon.split("'")[1]) if "href" in renglon else renglon
+                        renglones.append(f"{modulo:<12} {envio.clave:<12} {ve}")
+                    servidor.shutdown()
+            servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Pagina)
+            direccion = atender(servidor)
+            for ruta, (tipo, con) in TIPOS.items():
+                que = f"{tipo or 'sin tipo'}, {'con' if con else 'sin'} nosniff"
+                renglones.append(f"la página, {que}: {navegador.abrir(direccion + ruta)}")
+            servidor.shutdown()
+            return renglones + ["descargado: " + (", ".join(sorted(os.listdir(descargas))) or "nada")]
+        finally:
+            navegador.cerrar()
+
+
 if __name__ == "__main__":
-    vistos = {}
-    for nombre in ("chrome", "firefox"):
-        with tempfile.TemporaryDirectory() as descargas:
-            try:
-                navegador = Navegador(nombre, descargas)
-            except FileNotFoundError:
-                print(f"{nombre}: no está, no se probó.")
-                continue
-            try:
-                print(f"== {nombre} {navegador.version}")
-                renglones = []
-                for modulo in ("sin_arreglo", "taller"):
-                    with tempfile.TemporaryDirectory() as carpeta:
-                        servidor = make_server(
-                            "127.0.0.1", 0, mirar.preparar(importlib.import_module(modulo), carpeta), threaded=True)
-                        direccion = atender(servidor)
-                        with urllib.request.urlopen(direccion) as r:
-                            inicio = r.read().decode()
-                        for envio in ENVIOS:
-                            numero = inicio.split(f"<li>{envio.clave}: ")[1].split("</li>")[0]
-                            if "href" not in numero:
-                                continue
-                            ve = navegador.abrir(direccion + numero.split("'")[1])
-                            renglones.append(f"{modulo:<12} {envio.clave:<12} {ve}")
-                        servidor.shutdown()
-                servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Pagina)
-                direccion = atender(servidor)
-                for ruta, (tipo, con) in TIPOS.items():
-                    que = f"{tipo or 'sin tipo'}, {'con' if con else 'sin'} nosniff"
-                    renglones.append(f"la página como {que}: {navegador.abrir(direccion + ruta)}")
-                servidor.shutdown()
-                print("\n".join(renglones))
-                print("descargado:", ", ".join(sorted(os.listdir(descargas))) or "nada")
-                vistos[nombre] = renglones
-            finally:
-                navegador.cerrar()
-    for renglones in vistos.values():
-        texto = "\n".join(renglones)
+    logging.getLogger("werkzeug").setLevel(logging.ERROR)
+    with concurrent.futures.ThreadPoolExecutor() as grupo:
+        vistos = {nombre: grupo.submit(mirar_todo, nombre) for nombre in ("chrome", "firefox")}
+    for nombre, tarea in vistos.items():
+        texto = "\n".join(tarea.result() or [f"{nombre}: no está, no se probó."])
+        print(texto)
         for hace_falta in ("sin_arreglo  pagina       text/html: es una página y corrió su script",
-                           "taller       foto         image/png: se ve la imagen"):
-            if hace_falta not in texto:
-                sys.exit(f"FALLA: no pasó «{hace_falta}»")
+                           "taller       foto         image/png: se ve la imagen", "taller       pagina       no entró (415)",
+                           "taller       mezcla       image/png: se ve la imagen", "descargado: archivo-5.pdf",
+                           "la página, image/png, sin nosniff: image/png: imagen rota",
+                           "la página, sin tipo, sin nosniff: text/html: es una página y corrió su script",
+                           "la página, sin tipo, con nosniff: text/plain: no es una página"):
+            if tarea.result() and hace_falta not in texto:
+                sys.exit(f"FALLA: {nombre} no mostró «{hace_falta}»")

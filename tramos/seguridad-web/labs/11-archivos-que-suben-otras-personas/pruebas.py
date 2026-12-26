@@ -33,7 +33,7 @@ class Archivos(unittest.TestCase):
     def pedir(self, cuenta, subida):
         """Pide, con esa cuenta, el archivo de una subida que salió bien."""
         self.assertEqual(subida.status_code, 201)
-        return self.como(cuenta).get(f"/archivos/{subida.get_json()['archivo']}")
+        return self.como(cuenta).get(f"/archivos/{subida.get_json()['archivo']}", buffered=True)
 
     def en_disco(self):
         """Los archivos que hay en la carpeta de la aplicación, con su contenido."""

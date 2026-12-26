@@ -70,12 +70,12 @@ def recorrer(modulo):
                 continue
             otra = BRUNO if envio.cuenta == ALMA else ALMA
             for cuenta in (envio.cuenta, otra):
-                respuesta = cliente_de(app, cuenta).get(f"/archivos/{numeros[envio.clave]}")
+                respuesta = cliente_de(app, cuenta).get(f"/archivos/{numeros[envio.clave]}", buffered=True)
                 print(f"{envio.clave:<12} {NOMBRES[cuenta]:<6} {como_vuelve(respuesta, envio.contenido)}")
         print("== Lo público, sin entrar")
-        logo = cliente_de(app).get("/publico/logo.png").data
+        logo = cliente_de(app).get("/publico/logo.png", buffered=True).data
         print("el logo del taller:", "el de siempre" if logo == datos.LOGO else "CAMBIADO")
-        radio = cliente_de(app).get("/publico/fotos/radio.png").status_code
+        radio = cliente_de(app).get("/publico/fotos/radio.png", buffered=True).status_code
         print("/publico/fotos/radio.png, la foto de Alma:", radio)
 
 
