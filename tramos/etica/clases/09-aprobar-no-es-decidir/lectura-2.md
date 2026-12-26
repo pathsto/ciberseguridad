@@ -32,4 +32,6 @@ Por eso no va en acciones donde un solo error es grave. Y hay que decidir antes 
 
 Cada revisión gasta minutos, y esperar también tiene un costo: mientras una cuenta robada espera el permiso para bloquearla, sigue abierta. Ponerle permiso a todo parece lo más prudente, y puede dejar a quien revisa igual que al principio, sin tiempo para nada.
 
+Caso ficticio. Un agente hace 4 de las 5 tareas de un archivo. Parece el 80 % del trabajo, pero **contar tareas no es contar horas**: esas cuatro llevaban 120 de los 600 minutos de la semana. Revisarlas lleva 45, y ese trabajo es nuevo. Quedan libres 120 − 45 = **75 minutos**. En qué se usan, o si se pagan menos horas, no lo decide el agente: lo decide una persona, y conviene escribir quién.
+
 > **Fuente:** los tres destinos, la cuenta de la muestra y los casos son propios. Que las medidas de supervisión tienen que ser proporcionales al riesgo y al contexto lo dice el artículo 14, apartado 3, del [Reglamento (UE) 2024/1689](https://www.boe.es/buscar/doc.php?id=DOUE-L-2024-81079), BOE.
