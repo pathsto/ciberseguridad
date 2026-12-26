@@ -254,7 +254,7 @@ def salidas(idioma):
             correr(app, "crear_base.py", entorno=variables(app / nombre, puerto))
         with servidor(app, app / "uno.db", UNO), servidor(app, app / "dos.db", DOS):
             carga = pedir(app, UNO, "POST", "/arreglos", "--como", "taller", "titulo=Puerta que no cierra", "detalle=Roza abajo.", "sector=Entrada")
-            ver.append(("parte 5, cargar en uno", carga))
+            ver.append(("parte 5, cargar en uno", "\n".join(carga.splitlines()[:2])))
             for puerto, total in ((UNO, 4), (DOS, 3)):
                 lista = primeras(pedir(app, puerto, "GET", "/arreglos", "--como", "taller"), "Total")
                 exigir(f"Total: {total}." in lista, lista)
@@ -391,6 +391,7 @@ def huerta():
                 (app / "app.py").write_text(entero, encoding="utf-8")
                 cambiar(app / "base.py", 'sqlite3.connect(Path(current_app.config["DATABASE"]).as_uri() + "?mode=rw", uri=True)',
                         'sqlite3.connect(current_app.config["DATABASE"])')
+                cambiar(app / "sesiones.py", 'current_app.config["MINUTOS_DE_SESION"]', "480")
                 guion = ("import os, sys, runpy, waitress\nfrom pathlib import Path\n"
                          "def serve(app, **opciones):\n"
                          "    c = app.test_client()\n"
@@ -509,7 +510,7 @@ VALIDAS = {
     "README en una lista numerada": [en_lista],
     "README con las variables en cada comando": [sin_export],
     "README de PowerShell": [con_powershell],
-    "README sin acentos graves en el orden de siempre": [(leeme, "python3 -m venv .venv\n", "python3 -m venv .venv\n# activar\n")],
+    "README con un comentario entre los comandos": [(leeme, "python3 -m venv .venv\n", "python3 -m venv .venv\n# activar\n")],
     ".gitignore con más reglas": [(".gitignore", "*.db\n", "*.db\n*.db-journal\n.env\n")],
     "tabla con mayúsculas y sin_dato": [(tabla, "Secure si la configuración dice true? | si | si", "Secure si la configuración dice true? | No | Sí"),
                                         (tabla, "de tu máquina? | no | no", "de tu máquina? | no | sin_dato")],

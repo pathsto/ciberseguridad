@@ -1,5 +1,5 @@
 ---
-original: 02dafd22053d
+original: 5e9efecf9d87
 ---
 # The same code, another folder
 
@@ -206,7 +206,7 @@ if __name__ == "__main__":
         return "bien\n"
 ```
 
-The rest is the same as your application: `crear_base.py` uses the same `leer`, and on signing in `set_cookie` is called with `secure=app.config["COOKIE_SECURE"]`. The only difference is that `base.py` opens the database with `sqlite3.connect(current_app.config["DATABASE"])`.
+The rest is the same as your application: `crear_base.py` uses the same `leer`, and on signing in `set_cookie` is called with `secure=app.config["COOKIE_SECURE"]`. There are two differences: `base.py` opens the database with `sqlite3.connect(current_app.config["DATABASE"])`, and in `sesiones.py` the session’s length is fixed.
 
 Malena maintains it and wrote six sentences:
 
@@ -228,6 +228,103 @@ Hand in:
 
 ## Saved output
 
-SALIDAS
+They’re from the lab’s test, run in CI on 26 December 2026 with Ubuntu 24.04, Python 3.12.3, Flask 3.1.3 and Waitress 3.0.2, and with the solution’s code. Your program’s messages may use other words. **They show the answers to your table:** complete “expected” before going on.
+
+**Part 2.** `leer` with only the port:
+
+```text
+Missing: ARREGLOS_DATABASE, ARREGLOS_COOKIE_SECURE. See “Configure” in the README.
+```
+
+With the three required ones and `ARREGLOS_COOKIE_SECURE=False`:
+
+```text
+ARREGLOS_COOKIE_SECURE has to be true or false.
+```
+
+`Set-Cookie` with `true` and then with `false`. The token was replaced with `…`:
+
+```text
+sesion=…; Secure; HttpOnly; Path=/; SameSite=Lax
+sesion=…; HttpOnly; Path=/; SameSite=Lax
+```
+
+The tests, with the time replaced:
+
+```text
+Ran 4 tests in …s
+
+OK
+```
+
+**Part 3.** `servir.py` without variables, `crear_base.py`, and `servir.py` with all three:
+
+```text
+Missing: ARREGLOS_DATABASE, ARREGLOS_PUERTO, ARREGLOS_COOKIE_SECURE. See “Configure” in the README.
+Listo / Done: 2 personas, 3 arreglos.
+http://127.0.0.1:8141 with the database /…/cooperativa/arreglos.db
+```
+
+`escucha.py`:
+
+```text
+127.0.0.1: si
+la otra dirección / the other address: no
+```
+
+`/estado`, with the database in its place and then renamed:
+
+```text
+GET /estado -> 200 OK
+
+en marcha
+```
+
+```text
+GET /estado -> 503 SERVICE UNAVAILABLE
+
+la base no contesta
+```
+
+`POST /entrar` with the database renamed, and the last line of the error in the server’s terminal:
+
+```text
+POST /entrar -> 500 INTERNAL SERVER ERROR
+
+<!doctype html>
+<html lang=en>
+<title>500 Internal Server Error</title>
+<h1>Internal Server Error</h1>
+<p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+```
+
+```text
+sqlite3.OperationalError: unable to open database file
+```
+
+**Part 4.** Where the initial README gets stuck. In the last clone, `git status --porcelain` showed nothing:
+
+```text
+ModuleNotFoundError: No module named 'waitress'
+```
+
+**Part 5.** Adding one in the first, and the total each one shows, 8141 first. Of the page, only that line:
+
+```text
+POST /arreglos -> 303 SEE OTHER
+Location: /arreglos
+```
+
+```text
+GET /arreglos -> 200 OK
+<p>Total: 4. <a href="/arreglos/nuevo">Cargar uno</a></p>
+```
+
+```text
+GET /arreglos -> 200 OK
+<p>Total: 3. <a href="/arreglos/nuevo">Cargar uno</a></p>
+```
+
+In Chrome 158, signing in to the second and going back to the first led to `/entrar`. There was only one cookie.
 
 > **Source:** [Configuration Handling](https://flask.palletsprojects.com/en/stable/config/) and [Waitress](https://flask.palletsprojects.com/en/stable/deploying/waitress/), by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt), and [Config](https://12factor.net/config), by Adam Wiggins and contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), are linked and read in part 1. Virtual environments, from the [Python tutorial](https://docs.python.org/3/tutorial/venv.html), which is only linked. The lab and the cases are our own.

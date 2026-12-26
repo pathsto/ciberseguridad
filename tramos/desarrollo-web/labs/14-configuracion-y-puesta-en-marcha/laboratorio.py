@@ -135,7 +135,7 @@ def olvidar():
 def explicar(error):
     donde = ""
     for paso in traceback.extract_tb(error.__traceback__):
-        if Path(paso.filename).resolve().parent == APP:
+        if not paso.filename.startswith("<") and Path(paso.filename).resolve().parent == APP:
             donde = f" ({Path(paso.filename).name}:{paso.lineno})"
     return f"{type(error).__name__}: {(str(error).splitlines() or [''])[0]}{donde}"
 
@@ -176,7 +176,8 @@ def entorno(ruta, **cambios):
 
 
 def leer(datos):
-    return intentar(lambda: traer("configuracion").leer(dict(datos)))
+    modulo = traer("configuracion")
+    return intentar(lambda: modulo.leer(dict(datos)))
 
 
 def config_de(ruta, **cambios):
@@ -187,12 +188,14 @@ def config_de(ruta, **cambios):
 
 
 def nueva_base(ruta):
-    _, error = intentar(lambda: traer("crear_base").crear(str(ruta)))
+    modulo = traer("crear_base")
+    _, error = intentar(lambda: modulo.crear(str(ruta)))
     exigir(error is None, f"crear_base.py se frenó: {error}", f"crear_base.py stopped: {error}")
 
 
 def cliente_de(config):
-    app, error = intentar(lambda: traer("app").create_app(dict(config)))
+    modulo = traer("app")
+    app, error = intentar(lambda: modulo.create_app(dict(config)))
     exigir(error is None, f"create_app se frenó: {error}", f"create_app stopped: {error}")
     exigir(hasattr(app, "test_client"), "create_app tiene que terminar con «return app».",
            "create_app has to end with “return app”.")

@@ -1,9 +1,9 @@
 ---
-original: 5369732f5391
+original: 68a4a81db9d7
 ---
 # A reference solution
 
-There are many correct solutions. Compare what happens in each case, not the lines. The output is from the lab’s test, run in CI on 26 December 2026 with VERSIONES.
+There are many correct solutions. Compare what happens in each case, not the lines. The output is from the lab’s test, run in CI on 26 December 2026 with Ubuntu 24.04, Python 3.12.3, Flask 3.1.3 and Waitress 3.0.2.
 
 ## 1. Read and separate
 
@@ -80,7 +80,7 @@ The test:
 
 With a fixed `secure=False` the `True` case fails; with a fixed `secure=True` the `False` case fails. If you tested only one value, one of the two breakages gets through with no warning.
 
-**What this doesn’t prove:** what each browser does with that cookie. The test client reads the header; it doesn’t decide whether to store it.
+**What this doesn’t prove:** what each browser does with that cookie. The test client reads the header; it doesn’t decide whether to store it. In the lab’s test, Chrome 158 signed in anyway with `Secure` on, at `http://127.0.0.1`. That Safari doesn’t do so on `localhost` is what MDN says; we didn’t test it.
 
 ## 3. Serve, warn and fail
 

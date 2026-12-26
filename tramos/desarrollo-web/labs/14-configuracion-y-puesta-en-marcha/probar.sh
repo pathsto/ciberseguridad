@@ -41,12 +41,21 @@ export TRABAJO=$tmp/trabajo
 "$python" mantenimiento.py resolver es
 bash check.sh
 
-# Todas informan, aunque falle alguna. Van de a una: varias usan los mismos puertos.
-mal=()
-for parte in lecturas huerta error 'salidas es' 'salidas en' 'readme es' 'readme en' navegador variantes; do
-    echo "== $parte"
+# Las que levantan servidores comparten puertos y van de a una. Las demás corren a la vez.
+# Todas informan, aunque falle alguna.
+partes=(lecturas huerta error variantes 'salidas es' 'salidas en' 'readme es' 'readme en' navegador)
+correr() {
     # shellcheck disable=SC2086
-    "$python" mantenimiento.py $parte 2>&1 || mal+=("$parte")
+    if "$python" mantenimiento.py $1 > "$tmp/parte-$1" 2>&1; then touch "$tmp/bien-$1"; fi
+}
+for parte in "${partes[@]:0:4}"; do correr "$parte" & done
+for parte in "${partes[@]:4}"; do correr "$parte"; done
+wait
+mal=()
+for parte in "${partes[@]}"; do
+    echo "== $parte"
+    cat "$tmp/parte-$parte"
+    [[ -f "$tmp/bien-$parte" ]] || mal+=("$parte")
 done
 [[ ${#mal[@]} -eq 0 ]] || falla "${mal[*]}"
 echo '== todo bien'

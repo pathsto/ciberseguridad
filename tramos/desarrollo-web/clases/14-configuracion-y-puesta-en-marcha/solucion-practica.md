@@ -1,6 +1,6 @@
 # Una resolución de referencia
 
-Hay muchas soluciones correctas. Compará qué pasa en cada caso, no los renglones. Las salidas son de la prueba del laboratorio, corrida en el CI el 26 de diciembre de 2026 con VERSIONES.
+Hay muchas soluciones correctas. Compará qué pasa en cada caso, no los renglones. Las salidas son de la prueba del laboratorio, corrida en el CI el 26 de diciembre de 2026 con Ubuntu 24.04, Python 3.12.3, Flask 3.1.3 y Waitress 3.0.2.
 
 ## 1. Leer y separar
 
@@ -77,7 +77,7 @@ La prueba:
 
 Con `secure=False` fijo falla el caso `True`; con `secure=True` fijo falla el caso `False`. Si probaste un solo valor, una de las dos roturas pasa sin aviso.
 
-**Lo que esto no demuestra:** qué hace cada navegador con esa cookie. El cliente de prueba lee la cabecera; no decide si la guarda.
+**Lo que esto no demuestra:** qué hace cada navegador con esa cookie. El cliente de prueba lee la cabecera; no decide si la guarda. En la prueba del laboratorio, Chrome 158 entró igual con `Secure` puesto, en `http://127.0.0.1`. Que Safari no lo hace en `localhost` lo dice MDN; no lo probamos.
 
 ## 3. Servir, avisar y fallar
 
