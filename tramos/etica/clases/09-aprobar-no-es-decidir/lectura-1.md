@@ -37,7 +37,7 @@ Caso ficticio. Un teatro usa un agente que propone devolver el dinero de una ent
 **Las tres condiciones:**
 
 - **Información: no.** Falta si la persona entró a la sala.
-- **Tiempo: no alcanza para todas.** Entran 30 revisiones y aprobó 60. Cuidado con el promedio: no dice cuánto tuvo una devolución en particular. Para eso hay que mirar cuánto estuvo abierta *esa*.
+- **Tiempo: no alcanza para todas.** Entran 30 revisiones y aprobó 60. Cuidado con el promedio: no dice cuánto tuvo una devolución en particular. Para eso hay que mirar cuánto estuvo abierta *esa*. Pasa con cualquier promedio: si en cinco turnos se revisaron 100 pedidos, eso no prueba que el martes se revisaron 20. Para afirmarlo hay que mirar el martes.
 - **Poder: sí.** Puede rechazar, y el rechazo vale.
 
 Es una firma. Ahora la prueba que importa: **¿alcanza con arreglar una sola cosa?** Si le dan dos horas, Omar mira con calma un nombre y un monto. Sigue sin ver lo que delata el error. Si solo le muestran quién entró, puede notarlo en las que llegue a mirar, y no llega a todas. Hacen falta los dos arreglos.

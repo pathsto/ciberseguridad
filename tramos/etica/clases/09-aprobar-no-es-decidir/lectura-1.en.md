@@ -1,5 +1,5 @@
 ---
-original: 6fc83c70fe34
+original: 83664fce488f
 ---
 # What a reviewer needs
 
@@ -40,7 +40,7 @@ Fictional case. A theater uses an agent that proposes refunding tickets. Omar ap
 **The three conditions:**
 
 - **Information: no.** Whether the person went into the auditorium is missing.
-- **Time: not enough for all of them.** 30 reviews fit and he approved 60. Be careful with the average: it does not say how long one particular refund had. For that you have to look at how long *that one* was open.
+- **Time: not enough for all of them.** 30 reviews fit and he approved 60. Be careful with the average: it does not say how long one particular refund had. For that you have to look at how long *that one* was open. It is the same with any average: if 100 requests were reviewed over five shifts, that does not prove that 20 were reviewed on Tuesday. To state that, you have to look at Tuesday.
 - **Power: yes.** He can reject, and the rejection counts.
 
 It is a rubber stamp. Now the test that matters: **is it enough to fix just one thing?** If he is given two hours, Omar looks calmly at a name and an amount. He still does not see what gives the error away. If he is only shown who went in, he can notice it in the ones he gets to look at, and he does not get to all of them. Both fixes are needed.

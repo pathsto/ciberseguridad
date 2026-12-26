@@ -1,5 +1,5 @@
 ---
-original: 54f41170266f
+original: 2bad4eac6487
 ---
 # Three destinations for each action
 
@@ -34,5 +34,7 @@ That is why it is not for actions where a single error is serious. And you have 
 ## Minutes are a budget
 
 Every review spends minutes, and waiting has a cost too: while a stolen account waits for permission to be blocked, it stays open. Requiring permission for everything seems the most careful choice, and it can leave the reviewer just as they were at the start, with no time for anything.
+
+Fictional case. An agent does 4 of an archive’s 5 tasks. It looks like 80% of the work, but **counting tasks is not counting hours**: those four took 120 of the week’s 600 minutes. Reviewing them takes 45, and that work is new. What is left free is 120 − 45 = **75 minutes**. What they are used for, or whether fewer hours are paid, is not decided by the agent: a person decides, and it is worth writing down who.
 
 > **Source:** the three destinations, the sample calculation and the cases are our own. That oversight measures have to be proportionate to the risk and the context is stated in Article 14(3) of [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32024R1689), EUR-Lex.
