@@ -39,6 +39,29 @@ Quien estudia trabaja en `proyecto/`, con la copia en `percha/` y lo que entrega
 
 Los `id` del inventario los elige cada persona: ninguna etapa puede darlos por fijos.
 
+## Lo que deja la etapa 2
+
+En `etapa-2/`. Los nombres de columnas son iguales en los dos idiomas:
+
+| Archivo | Qué trae |
+| --- | --- |
+| `ficha.md` o `ficha.en.md` | La ficha de la etapa, copiada de su laboratorio |
+| `escenarios.csv` | `id`, `condicion`, `causa`, `que_pasa`, `a_quien`, `evidencia`, `veces_min`, `veces_max`, `horas_min`, `horas_max`, `supuesto`, `nivel` |
+| `plan.csv` | `medida`, `grupo`, `horas`, `responde`, `prueba` |
+| `decisiones.csv` | `escenario`, `decision` (hacer, postergar o aceptar), `quien`, `hasta`, `por_que` |
+| `plan.md` | Cuatro partes numeradas: no hacer nada, un supuesto cambiado, la norma y las medidas propias |
+
+Las doce medidas y sus horas están en `labs/02-elegir-que-defender/medidas.csv`, con un tope de 40:
+
+- Cuentas y permisos: `prestamo-del-grupo` 4, `aceptar-prestamos` 2, `carpeta-del-equipo` 3, `revisar-cuentas` 3.
+- Aplicación web: `busqueda-segura` 4, `texto-escapado` 2, `pedidos-propios` 5.
+- Base y copias: `copia-completa` 5, `copia-privada` 2.
+- Secretos y cifrado: `secreto-nuevo` 5, `claves-con-hash` 8.
+- Red: `reglas-de-red` 10.
+- Aparte, y siempre en el plan: `limites-agente` 12.
+
+Los `id` de los escenarios y el plan los elige cada persona: ninguna etapa puede darlos por fijos.
+
 ## Lo que agregan las otras etapas
 
 La etapa que crea un nombre que usan otras lo agrega en esta página: los doce costos en horas de la 2, los ocho guiones de la 4 y el formato nuevo de herramientas de la 5, que también usa la 6.

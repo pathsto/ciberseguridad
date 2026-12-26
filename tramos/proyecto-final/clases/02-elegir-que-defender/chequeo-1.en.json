@@ -1,0 +1,32 @@
+{
+  "original": "26b86b05b0c1",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A neighbourhood library has little time to look after its systems and asks for a list of what can go wrong. Which of these lines is most useful for deciding what to do?",
+      "opciones": [
+        "A serious attack leaves the library without systems for a long time",
+        "The members’ data isn’t protected well enough",
+        "Nobody checks the backup: if the disk fails, the month is lost"
+      ],
+      "explicacion": "The third says what makes it possible, what would happen and what is lost. With that you can look for evidence, estimate a range and think of a measure. The other two may be true, but they don’t say how it would happen or what to fix. The most common mistake is choosing the one that sounds most serious."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a club, a scenario says: “Any member can see another member’s address”. As evidence, someone wrote: “Nothing has ever happened to us”. What is it missing?",
+      "opciones": [
+        "A request with one member’s account that shows another’s address",
+        "A case in which someone misused an address",
+        "The opinion of whoever programmed the system"
+      ],
+      "explicacion": "It’s missing something that shows it’s possible today: a test with an account of your own, on the copy. A real case would help estimate how often it happens, and isn’t needed to know that the door is open. The programmer’s opinion says what they meant to do. And “nothing has ever happened” is about the past, if anyone was looking at all."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A community kitchen wrote five scenarios: someone steals the supplier list, someone guesses the password, someone tricks the agent with an email, someone copies the menus and someone gets in through the network. What is it best to add first?",
+      "opciones": [
+        "Another attack, harder to detect than those five",
+        "Something forgotten or broken that stops the work",
+        "A list of the makes of the equipment"
+      ],
+      "explicacion": "All five have someone who wants to do harm. What happens by itself is missing: a backup that stopped being made, a disk that breaks, the only person who knows something falling ill. One more attack looks at the same side again. The makes are a piece of inventory data, not a scenario."
+    }
+  }
+}

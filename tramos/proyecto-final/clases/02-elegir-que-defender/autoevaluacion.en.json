@@ -1,0 +1,46 @@
+{
+  "original": "22b25a98e2ae",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A hostel has an agent that reads reviews and replies. Someone writes this scenario: “The agent replied to a review with another guest’s phone number”. You look for where it came from: on a test copy, the agent can read the phone numbers of every booking. Nobody searched the hostel’s logs. How should it be written?",
+      "opciones": [
+        "As it is: if the agent can read them, at some point it will send them",
+        "Delete it: without a case in the logs it isn’t a scenario",
+        "“It can reply with another guest’s number”; whether it happened isn’t known"
+      ],
+      "explicacion": "The copy shows it’s possible, and that’s enough for the scenario. It doesn’t show that it happened, so “replied” says too much. Deleting it confuses a scenario with an incident: you write it precisely to get there first. What is missing, looking at the logs, goes on the list of what isn’t known."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A photo archive has 14 hours. The plan already uses 12 and covers the two high scenarios. One medium one is left, whose measure costs 4 hours. The manager, who answers for the archive, suggests cutting that measure to 2 hours “by doing it faster”. What do you do?",
+      "opciones": [
+        "You accept: the total is exactly 14 and nothing is left open",
+        "You leave it out, and the manager accepts the risk until a date",
+        "You drop one of the measures for the high ones so this one fits whole"
+      ],
+      "explicacion": "The cost doesn’t go down because the number has to fit. If nobody explains what stops being done in those 2 fewer hours, the plan promises something that won’t happen. Nor is it a good idea to open a high scenario to close a medium one. That leaves 2 hours to spare and a written decision, with a name and a date. If the manager showed a smaller version of the measure, with its own test, it would have to be looked at again."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a music school, two scenarios. X: between 6 and 20 hours a year, and it assumes there is just one new teacher a year. Y: between 8 and 14, from five years of records. This year six teachers join. What do you review first?",
+      "opciones": [
+        "X, because the assumption it rests on changed",
+        "Y, because its minimum is higher",
+        "Neither: the ranges overlap, so it makes no difference"
+      ],
+      "explicacion": "X. Its range held for one new teacher a year, and now there are six: the maximum may fall short. Y’s record could change for another reason, but nothing you were told touches it. That they overlapped was true with the old data. That’s why the assumption is written next to the range: it says which news makes you look again."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A foundation authorised you in writing to work on a copy of its donation system. Your plan says that card data is handled by a payment company, and that scenario worries you. How does it enter your work?",
+      "opciones": [
+        "It’s left out of the plan: the company didn’t authorise you",
+        "With a decision, and without testing anything at the company",
+        "It’s tested carefully: the foundation depends on it"
+      ],
+      "explicacion": "It goes in the plan. Depending on another company is a risk for the foundation, and there are things it can decide: read the contract, ask, have another way of taking payments or accept it. What it can’t do is authorise you to test someone else’s systems. Leaving it out of the plan confuses two boundaries: what is tested and what is taken into account."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A community garden has 9 hours to defend itself. A program receives vegetable orders by message and writes them in a spreadsheet. What is known: 1) the program writes down whatever the message says, even if it asks to change another family’s order; 2) the spreadsheet is on a single computer, with no backup, and that computer broke once in three years: redoing everything took between 8 and 20 hours; 3) the messages come through an outside company, which failed between 2 and 4 times a year, and each time someone had to make phone calls for between 1 and 2 hours; 4) nobody counted how many orders went out changed. Rosa coordinates and answers for the garden; Beto maintains the computer. Measures: check whose each order is, 5 hours; a daily backup and restoring one, 4 hours; a procedure for when messages don’t arrive, 3 hours. Rosa said that no family can go without its vegetables because of a mistake by the garden. Write: 1) the three scenarios, with cause, event and who is harmed; 2) a range of hours a year for the two that can be calculated, and what you do with the other one; 3) which measures you choose and what stays open, with whom and until when; 4) a test that has to fail today; 5) an assumption that, if it changes, would make you change the plan.",
+      "respuesta_modelo": "1) The program doesn’t look at whose order it is: a message changes another family’s, which goes without its share. The spreadsheet has no backup: the computer breaks and the orders are lost; it harms whoever has to redo them and that week’s families. The messages depend on a company: it fails and the orders don’t arrive; it harms whoever has to make phone calls. 2) Computer: once in three years, times 8 and times 20 hours, is about 2.7 to 6.7 a year. Messages: from 2 × 1 to 4 × 2, that is, from 2 to 8. They overlap. Nobody counted how often an order was changed: the minimum can be 0 and the maximum is an assumption that has to be written down, not 0. 3) Checking whose each order is and the backup: 9 hours. Both scenarios can leave a family without vegetables, which is Rosa’s line. The messages one stays open; Rosa accepts it, not Beto, until it fails for the fifth time in the year or until a date. 4) On a test copy, a message from one family asks to change another’s order: the program is expected to refuse, and today it changes it. 5) That the company keeps failing up to 4 times a year, and always for a short time. If a failure fell on delivery day, it could also leave a family without vegetables, and the plan would have to change. It’s fine if another answer chooses the backup and the procedure, which are 7 hours, as long as it says that the changed order stays open, that Rosa accepts it even though it crosses their line, and until when.",
+      "explicacion": "Look at four things in your answer. That the changed order wasn’t left at 0 times: not counting it isn’t knowing that it doesn’t happen. That the backup measure doesn’t promise that the computer will break less often. That Rosa is the one who accepts. And that the test fails today because of the problem you named. The most common mistake is sorting only by hours: the changed order has no reliable number and is the one that crosses Rosa’s line."
+    }
+  }
+}

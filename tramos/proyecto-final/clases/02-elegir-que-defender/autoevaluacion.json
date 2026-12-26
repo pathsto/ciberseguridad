@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un hostel tiene un agente que lee reseñas y contesta. Alguien anota este escenario: «El agente contestó a una reseña con el teléfono de otro huésped». Buscás de dónde salió: en una copia de prueba, el agente puede leer los teléfonos de todas las reservas. En los registros del hostel no se buscó. ¿Cómo queda escrito?",
+      "tipo": "opcion",
+      "opciones": [
+        "Como está: si el agente puede leerlos, en algún momento los va a mandar",
+        "Se borra: sin un caso en los registros no es un escenario",
+        "«Puede contestar con el teléfono de otro huésped»; no se sabe si pasó"
+      ],
+      "correcta": 2,
+      "explicacion": "La copia muestra que es posible, y eso alcanza para el escenario. No muestra que haya pasado, así que «contestó» dice de más. Borrarlo confunde un escenario con un incidente: se escribe justamente para llegar antes. Lo que falta, mirar los registros, va a la lista de lo que no se sabe."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un archivo de fotos tiene 14 horas. El plan ya usa 12 y cubre los dos escenarios altos. Queda uno medio, cuya medida cuesta 4 horas. La encargada, que responde por el archivo, propone bajar esa medida a 2 horas «haciéndola más rápido». ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aceptás: el total da 14 justas y ya no queda nada abierto",
+        "La dejás afuera, y la encargada acepta el riesgo hasta una fecha",
+        "Sacás una de las medidas de los altos para que esta entre completa"
+      ],
+      "correcta": 1,
+      "explicacion": "El costo no baja porque el número tenga que entrar. Si nadie explica qué se deja de hacer en esas 2 horas menos, el plan promete algo que no va a pasar. Tampoco conviene abrir un escenario alto para cerrar uno medio. Quedan 2 horas de margen y una decisión escrita, con nombre y fecha. Si la encargada mostrara una versión más chica de la medida, con su propia prueba, habría que mirarla de nuevo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una escuela de música, dos escenarios. X: entre 6 y 20 horas por año, y supone que hay un solo profesor nuevo por año. Y: entre 8 y 14, según cinco años de registro. Este año entran seis profesores. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "X, porque cambió el supuesto en el que se apoya",
+        "Y, porque su mínimo es más alto",
+        "Ninguno: los rangos se superponen, así que da lo mismo"
+      ],
+      "correcta": 0,
+      "explicacion": "X. Su rango valía para un profesor nuevo por año, y ahora son seis: el máximo puede quedar corto. El registro de Y podría cambiar por otra razón, pero nada de lo que contaron lo toca. Que se superponían era cierto con los datos viejos. Para eso se escribe el supuesto al lado del rango: dice qué noticia obliga a volver a mirar."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una fundación te autorizó por escrito a trabajar en una copia de su sistema de donaciones. Tu plan dice que los datos de las tarjetas los maneja una empresa de pagos, y ese escenario te preocupa. ¿Cómo entra en tu trabajo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se deja afuera del plan: la empresa no te autorizó",
+        "Con una decisión, y sin probar nada en la empresa",
+        "Se prueba con cuidado: la fundación depende de eso"
+      ],
+      "correcta": 1,
+      "explicacion": "Va en el plan. Depender de otra empresa es un riesgo de la fundación, y hay cosas que puede decidir: leer el contrato, preguntar, tener otra forma de cobrar o aceptarlo. Lo que no puede hacer es autorizarte a probar en sistemas ajenos. Dejarlo afuera del plan confunde dos límites: qué se prueba y qué se tiene en cuenta."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una huerta comunitaria tiene 9 horas para defenderse. Un programa recibe pedidos de verdura por mensaje y los anota en una planilla. Lo que se sabe: 1) el programa anota lo que diga el mensaje, también si pide cambiar el pedido de otra familia; 2) la planilla está en una sola computadora, sin copia, y esa computadora se rompió una vez en tres años: rehacer todo llevó entre 8 y 20 horas; 3) los mensajes llegan por una empresa externa, que falló entre 2 y 4 veces por año, y cada vez hubo que llamar por teléfono entre 1 y 2 horas; 4) nadie contó cuántos pedidos salieron cambiados. Rosa coordina y responde por la huerta; Beto mantiene la computadora. Medidas: controlar de quién es cada pedido, 5 horas; copia por día y restaurar una, 4 horas; procedimiento para cuando no llegan mensajes, 3 horas. Rosa dijo que ninguna familia puede quedarse sin su verdura por un error de la huerta. Escribí: 1) los tres escenarios, con causa, hecho y a quién daña; 2) un rango de horas por año para los dos que se pueden calcular, y qué hacés con el otro; 3) qué medidas elegís y qué queda abierto, con quién y hasta cuándo; 4) una prueba que tenga que fallar hoy; 5) un supuesto que, si cambia, te haría cambiar el plan.",
+      "respuesta_modelo": "1) El programa no mira de quién es el pedido: un mensaje cambia el de otra familia, que se queda sin lo suyo. La planilla no tiene copia: se rompe la computadora y se pierden los pedidos; daña a quien tiene que rehacerlos y a las familias de esa semana. Los mensajes dependen de una empresa: falla y los pedidos no llegan; daña a quien tiene que llamar por teléfono. 2) Computadora: una vez en tres años, por 8 y por 20 horas, es de unas 2,7 a 6,7 por año. Mensajes: de 2 × 1 a 4 × 2, o sea, de 2 a 8. Se superponen. Del pedido cambiado nadie contó las veces: el mínimo puede ser 0 y el máximo es un supuesto que hay que escribir, no 0. 3) Controlar de quién es cada pedido y la copia: 9 horas. Los dos escenarios pueden dejar a una familia sin verdura, que es la línea de Rosa. El de los mensajes queda abierto; lo acepta Rosa, no Beto, hasta que falle por quinta vez en el año o hasta una fecha. 4) En una copia de prueba, un mensaje de una familia pide cambiar el pedido de otra: se espera que el programa lo rechace, y hoy lo cambia. 5) Que la empresa siga fallando hasta 4 veces por año, y siempre por poco tiempo. Si una falla cayera el día del reparto, también podría dejar a una familia sin verdura, y habría que cambiar el plan. Está bien si otra respuesta elige la copia y el procedimiento, que son 7 horas, siempre que diga que el pedido cambiado queda abierto, que Rosa lo acepta aunque cruce su línea, y hasta cuándo.",
+      "explicacion": "Mirá cuatro cosas en tu respuesta. Que el pedido cambiado no haya quedado con 0 veces: no contarlo no es saber que no pasa. Que la medida de la copia no prometa que la computadora se rompa menos. Que acepte Rosa. Y que la prueba falle hoy por el problema que nombraste. El error más común es ordenar solo por horas: el pedido cambiado no tiene un número confiable y es el que cruza la línea de Rosa."
+    }
+  ]
+}
