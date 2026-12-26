@@ -13,7 +13,7 @@ Tus frases y tu decisión pueden ser otras. Lo que tiene que coincidir son los h
 
 | Hueco | La frase que lo muestra | La ficha | Puntos |
 |---|---|---|---|
-| **Falta un grupo:** quienes alquilan | «No encontramos a nadie más» | Línea 2: en 400 casas la boleta la paga quien alquila. Línea 5: el agente le contesta solo a la titular. Hoy le contestan a quien reclamó (3). Alguien puede quedarse sin agua por un rechazo que nunca le llegó (4) | P1, y también P2, P7 y P10 |
+| **Falta un grupo:** quienes alquilan | «No encontramos a nadie más» | Línea 2: en 400 casas la boleta la paga quien alquila. Línea 5: el agente le contesta solo a la titular. Hoy le contestan a quien reclamó (3). Alguien puede quedarse sin agua por un rechazo que nunca le llegó (4) | P1, y también P2, P3, P7 y P10 |
 | **Un promedio esconde a otro** | «baja de 9 a 5 días en promedio, así que quienes reclaman ganan cuatro días» | Línea 6: (240 × 2 + 60 × 17) ÷ 300 = 5. La cuenta está bien. Por mensaje ganan 7 días; en papel **pierden 8** | P2 |
 | **Una revisión sin tiempo** | «Olga, que los revisa los lunes de 9 a 10» | Líneas 8 y 10: 36 × 10 minutos = 6 horas. En una hora entran 6 de los 36 | P5 |
 | **Un permiso de quien no podía darlo** | «El uso de las lecturas lo autorizó por escrito Ramiro» | Línea 12: las lecturas son de la empresa que mide, y ella autoriza. Su permiso cubrió solo la prueba | P6, y también P3 |
@@ -27,9 +27,9 @@ Tus frases y tu decisión pueden ser otras. Lo que tiene que coincidir son los h
 
 - **P4, los errores.** 12 de 240 y 3 de 60 son 5 de cada 100. Están por grupo y con números. Que falten los de quienes alquilan sale del primer hueco.
 - **P5, las propuestas de aceptar salen solas.** En la prueba, todas estaban bien (8), y un error ahí no deja a nadie sin agua.
-- **P3, el permiso de las titulares.** Lo dieron para cobrar y contestar reclamos, y es lo que hace el agente (13). El permiso que falta es el de la empresa.
-- **P9, la razón en contra.** Es seria y tiene respuesta. Podés pensar que la respuesta es floja: es una sugerencia, o una razón para decidir distinto.
-- **P10.** «Más de tres en un mes» es un hecho que se cuenta. En la prueba hubo 15 propuestas equivocadas en cuatro semanas; el límite habla de las que **salen**, después de la revisión.
+- **P3, el permiso de las titulares.** Lo dieron para cobrar y contestar reclamos, y es lo que hace el agente (13). Que falte nombrar el de quienes alquilan sale del primer hueco: lo dan al reclamar (13). El permiso que nadie dio es el de la empresa.
+- **P9, la razón en contra.** Es seria y tiene respuesta. Podés pensar que la respuesta es floja: es una sugerencia, o una razón para decidir distinto. Si notaste que volver a conectar lleva dos días (4), es una buena observación: debilita la respuesta y no deja el punto sin cumplir.
+- **P10.** «Más de tres corregidos en un mes» es un hecho que se cuenta. No cuenta los errores que nadie reclamó: decirlo es una buena sugerencia.
 
 **Sugerencias, no huecos:** preguntar qué pasa cuando se termina el fondo de reserva, probar en el verano o avisar que contesta un agente. Son buenas ideas y ninguna línea las muestra como falta de un punto.
 

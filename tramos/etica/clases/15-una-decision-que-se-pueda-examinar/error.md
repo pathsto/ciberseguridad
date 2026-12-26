@@ -14,7 +14,7 @@
 
 **El expediente, entero**
 
-> Decidimos usar el agente tres meses. En la prueba se quedaron sin visita 4 de 40 escuelas del pueblo y 3 de 10 rurales. Marga revisa cada calendario antes de que salga y puede cambiarlo. Usa la lista de micros escolares: la autorizó la directora del museo. Una escuela que quedó afuera llama a Marga, que puede darle fecha. La mejor razón en contra es que las rurales viajan más y son las que más se quedan sin visita; por eso les guardamos dos fechas por mes. Si aun así queda afuera más de 1 de cada 10 rurales, lo frenamos.
+> Decidimos usar el agente tres meses. En la prueba se quedaron sin visita 4 de 40 escuelas del pueblo y 3 de 10 rurales. Marga revisa cada calendario antes de que salga y puede cambiarlo. Usa la lista de micros escolares: la autorizó la directora del museo. Una escuela que quedó afuera llama a Marga, que puede darle fecha. La mejor razón en contra es que las rurales viajan más y son las que más se quedan sin visita; por eso les guardamos dos fechas por mes. Si aun así, en un mes, queda afuera más de 1 de cada 10 rurales, lo frenamos.
 
 **El examen del asistente**
 
@@ -25,7 +25,7 @@
 5. Permiso para la lista de micros: **logrado**. «La autorizó la directora del museo».
 6. Reclamo: **logrado**. «Una escuela que quedó afuera llama a Marga, que puede darle fecha».
 7. Razón en contra: **todavía no**. Un museo no debería usar un agente que deja afuera a escuelas rurales.
-8. Qué haría cambiar la decisión: **logrado**. «Si aun así queda afuera más de 1 de cada 10 rurales, lo frenamos».
+8. Qué haría cambiar la decisión: **logrado**. «Si aun así, en un mes, queda afuera más de 1 de cada 10 rurales, lo frenamos».
 9. Qué no se sabe: **todavía no**. El expediente no dice que falta contar lo que pasaba antes del agente.
 
 **Cuatro de las nueve respuestas están equivocadas.** Una respuesta está equivocada si su cita no está en el expediente, o si su veredicto no se sostiene con el expediente y la ficha.

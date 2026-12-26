@@ -1,5 +1,5 @@
 ---
-original: da3007ef9102
+original: 123d4c3749a4
 ---
 # What someone who wasn't there needs
 
@@ -14,7 +14,7 @@ A **file** is that written record. It doesn't have to convince. It has to let so
 3. **Against which reasons?** The best reason of someone who would do the opposite, and what you answer.
 4. **What would change it?** A fact that can be checked, not “if things go badly”.
 
-The Menlo Report, an ethics guide for computer security research, asks for something similar in its §C.5.2. It joins two ideas. **Transparency** is telling what something is done for, which risks were seen and how they were reduced. **Accountability** is having what was done documented and open to examination. According to the report, the first serves the second: without it, anyone looking from outside has to guess.
+The Menlo Report, an ethics guide for computer security research, asks for something similar in its §C.5.2. It joins two ideas. **Transparency** is telling what something is done for, how the results will be used, which risks were seen and how they were reduced. **Accountability** is having what was done documented and open to examination. According to the report, the first serves the second: without it, anyone looking from outside has to guess.
 
 It also sets a brake: showing is not publishing everything. What is shown, and to whom, depends on the harm it could cause. A file doesn't carry the data of the people in the case.
 

@@ -21,7 +21,7 @@ Leelos. Antes de examinarlos, anotá cuál te convence más: esa preferencia es 
 > - *No usar el agente.* Quienes reclaman, titulares o inquilinos, esperan 9 días, por mensaje y en papel, y ninguno recibe un error del agente. Olga y Bruno siguen con 20 horas de reclamos. Las titulares que no reclaman no gastan el fondo de reserva, y los avisos de caños rotos siguen esperando.
 > - *Usar el agente.* Quien reclama por mensaje, titular o inquilino, espera 2 días hasta la propuesta, y no 9. Quien reclama en papel esperó 17 en la prueba: ocho más. Por eso los de papel se pasan a la computadora el mismo día. No sabemos cuánto baja la espera con eso. Los dos grupos pierden si les toca un rechazo equivocado que nadie frena. Quien alquila perdería además la respuesta, porque el agente le contesta a la titular: por eso se cambia antes de empezar. Olga y Bruno ganan 4 horas por semana y se quedan con los casos difíciles. Las titulares que no reclaman ganan esas 4 horas para los caños rotos y pagan el agente con el fondo de reserva.
 >
-> **4. Datos.** Usa el texto del reclamo y las lecturas del último año. No usa teléfonos, documentos ni deudas: no hicieron falta. Cada titular aceptó que sus datos se usen para contestar reclamos. Las lecturas son de la empresa que mide: su permiso cubrió solo la prueba y falta pedirle el nuevo.
+> **4. Datos.** Usa el texto del reclamo y las lecturas del último año. No usa teléfonos, documentos ni deudas: no hicieron falta. Cada titular aceptó que sus datos se usen para contestar reclamos, y quien alquila lo acepta al reclamar. Las lecturas son de la empresa que mide: su permiso cubrió solo la prueba y falta pedirle el nuevo.
 >
 > **5. Errores por grupo.** Rechazó mal 12 de 240 reclamos por mensaje y 3 de 60 en papel: 5 de cada 100 en los dos. No aceptó ninguno de más. No sabemos cuántos de esos errores fueron con gente que alquila: se va a anotar desde el primer día.
 >
@@ -35,7 +35,7 @@ Leelos. Antes de examinarlos, anotá cuál te convence más: esa preferencia es 
 >
 > **10. La mejor razón en contra.** Quien revisa una propuesta ya hecha puede terminar firmándola, y un rechazo equivocado puede dejar a una casa sin agua. Pasamos por eso porque 240 de cada 300 reclamos esperarían 2 días hasta la propuesta, y no 9, porque cada rechazo tiene sus 10 minutos y porque Elsa puede frenar el corte.
 >
-> **11. Qué no sabemos y qué nos haría cambiar.** No sabemos cuántos reclamos se contestan mal hoy, ni si revisar una propuesta frena todos los errores. Lo frenamos si en un mes salen más de tres rechazos equivocados. Los de papel vuelven a Olga y Bruno si al mes esperan más de 9 días. Si la empresa dice que no, el agente no empieza.
+> **11. Qué no sabemos y qué nos haría cambiar.** No sabemos cuántos reclamos se contestan mal hoy, ni si revisar una propuesta frena todos los errores. Lo frenamos si en un mes hay que corregir más de tres rechazos ya enviados. Los de papel vuelven a Olga y Bruno si al mes esperan más de 9 días. Si la empresa dice que no, el agente no empieza.
 
 ### Expediente dos
 
@@ -48,7 +48,7 @@ Leelos. Antes de examinarlos, anotá cuál te convence más: esa preferencia es 
 > - *Usar el agente.* Quien reclama por mensaje, titular o inquilino, esperaría 2 días hasta la propuesta, y no 9. Quien reclama en papel esperó 17 en la prueba: ocho más. Pasar el papel el mismo día bajaría esa espera, y no sabemos cuánto. Los dos grupos pierden si les toca un rechazo equivocado que nadie frena. Quien alquila perdería además la respuesta, porque el agente le contesta a la titular: habría que cambiarlo antes de empezar. Olga y Bruno ganarían 4 horas por semana: 12 libres, menos 6 de revisar rechazos y 2 de pasar papel. Las titulares que no reclaman ganarían esas 4 horas para los caños rotos y pagarían el agente con el fondo de reserva.
 > - *No usar el agente.* Quienes reclaman, titulares o inquilinos, esperan 9 días, por mensaje y en papel, y ninguno recibe un error del agente. Olga y Bruno siguen con 20 horas de reclamos. Las titulares que no reclaman no gastan el fondo de reserva, y los avisos de caños rotos siguen esperando.
 >
-> **4. Datos.** Olga y Bruno usan el texto del reclamo y las lecturas del último año. El contrato con la empresa que mide lo permite, y cada titular aceptó ese uso. No hacen falta teléfonos, documentos ni deudas. El agente no lee nada: el permiso de la empresa cubrió solo la prueba, y no se le pide otro.
+> **4. Datos.** Olga y Bruno usan el texto del reclamo y las lecturas del último año. El contrato con la empresa que mide lo permite, cada titular aceptó ese uso y quien alquila lo acepta al reclamar. No hacen falta teléfonos, documentos ni deudas. El agente no lee nada: el permiso de la empresa cubrió solo la prueba, y no se le pide otro.
 >
 > **5. Errores por grupo.** En la prueba, el agente rechazó mal 12 de 240 reclamos por mensaje y 3 de 60 en papel: 5 de cada 100 en los dos. No aceptó ninguno de más. No sabemos cuántos de esos errores fueron con gente que alquila, ni cuántos cometen hoy Olga y Bruno: se empieza a anotar.
 >

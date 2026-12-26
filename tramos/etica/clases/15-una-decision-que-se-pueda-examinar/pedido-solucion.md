@@ -18,10 +18,13 @@ El 26 de diciembre de 2026 probamos este pedido con un asistente, en un chat nue
 
 - **Expedientes uno y dos:** diez «logrado» cada uno, en los dos idiomas.
 - **El de los huecos:** «todavía no» en P1, P2, P3, P5, P6 y P7, en los dos idiomas. Son los cinco huecos: el permiso toca dos puntos.
-- **Una cita cambiada.** En una respuesta en inglés, copió mal el nombre de Bruno. Nada en la respuesta lo avisaba.
-- **Sugerencias distintas cada vez.** Una preguntó si a quienes alquilan se les avisó del uso de sus datos. Otra, a quién se le devuelve lo cobrado de más: a quien alquila y pagó, o a la titular. Las dos son buenas y ninguna cambia un resultado.
+- **Sugerencias distintas cada vez.** Dos preguntaron qué hace quien trabaja los martes y jueves de 9 a 13 y no puede hablar con Elsa. Otra, si quedaron mensajes sin leer en la casilla vieja. Son buenas y ninguna cambia un resultado.
 
-En una prueba anterior, con otra versión de los textos, el expediente dos recibió un «todavía no» en P2 y el uno, no. El motivo decía que faltaba qué perdía quien alquila si contestaba el agente. **La falta estaba en los dos expedientes.** No era una opinión, y la corregimos en ambos.
+Antes habíamos hecho dos tandas con otras versiones de los textos. Sirvieron para corregirlos:
+
+- **Un «todavía no» en uno solo.** El expediente dos lo recibió en P2 y el uno, no. El motivo decía que faltaba qué perdía quien alquila si contestaba el agente. **La falta estaba en los dos.** No era una opinión, y la corregimos en ambos.
+- **Una falta presentada como sugerencia.** El agente dio P3 por logrado y, aparte, preguntó si quienes alquilan habían aceptado que se usaran sus datos. Una línea de la ficha lo mostraba: era un hueco. Leé también las sugerencias.
+- **Una cita cambiada.** En una respuesta en inglés copió mal el nombre de Bruno, y nada lo avisaba.
 
 Son pocas pruebas con un solo asistente. Muestran qué pasó, no qué te va a contestar el tuyo.
 

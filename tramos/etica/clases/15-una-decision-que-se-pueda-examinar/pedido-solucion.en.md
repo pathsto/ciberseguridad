@@ -1,5 +1,5 @@
 ---
-original: d9ae2a0a7677
+original: eaf945b76db8
 ---
 # How to read what it gave you
 
@@ -21,10 +21,13 @@ On December 26, 2026 we tested this request with an assistant, in a new chat for
 
 - **Files one and two:** ten “achieved” each, in both languages.
 - **The one with gaps:** “not yet” on P1, P2, P3, P5, P6 and P7, in both languages. Those are the five gaps: the permission touches two points.
-- **A changed quote.** In one answer in English, it copied Bruno's name wrong. Nothing in the answer gave notice of it.
-- **Different suggestions each time.** One asked whether people who rent were told about the use of their data. Another, who gets back what was overcharged: the person who rents and paid, or the account holder. Both are good and neither changes a result.
+- **Different suggestions each time.** Two asked what someone who works on Tuesdays and Thursdays from 9 to 1 and can't talk to Elsa should do. Another, whether there were unread messages left in the old mailbox. They are good and none changes a result.
 
-In an earlier test, with another version of the texts, file two got a “not yet” on P2 and file one didn't. The reason said it was missing what people who rent would lose if the agent answered. **It was missing from both files.** It wasn't an opinion, and we corrected it in both.
+Before that we had done two rounds with other versions of the texts. They helped to correct them:
+
+- **A “not yet” in only one.** File two got it on P2 and file one didn't. The reason said it was missing what people who rent would lose if the agent answered. **It was missing from both.** It wasn't an opinion, and we corrected it in both.
+- **Something missing, presented as a suggestion.** The agent gave P3 as achieved and, separately, asked whether people who rent had agreed to their data being used. A line of the sheet showed it: it was a gap. Read the suggestions too.
+- **A changed quote.** In one answer in English it copied Bruno's name wrong, and nothing gave notice of it.
 
 These are few tests with a single assistant. They show what happened, not what yours will answer.
 

@@ -1,5 +1,5 @@
 ---
-original: 9e5a19f0fd04
+original: 6159bca3ae42
 ---
 # Testing the request
 
@@ -24,7 +24,7 @@ Read them. Before examining them, note which one convinces you more: that prefer
 > - *Not using the agent.* Those who complain, account holders or tenants, wait 9 days, by message and on paper, and none of them receives an error from the agent. Olga and Bruno still have 20 hours of complaints. The account holders who don't complain don't spend the reserve fund, and the reports of broken pipes keep waiting.
 > - *Using the agent.* Those who complain by message, account holders or tenants, wait 2 days until the proposal, not 9. Those who complained on paper waited 17 in the test: eight more. That's why the paper ones are typed into the computer the same day. We don't know how much the wait drops with that. Both groups lose if they get a wrong rejection that nobody stops. People who rent would also lose the answer, because the agent answers the account holder: that's why it is changed before starting. Olga and Bruno gain 4 hours a week and are left with the difficult cases. The account holders who don't complain gain those 4 hours for the broken pipes and pay for the agent with the reserve fund.
 >
-> **4. Data.** It uses the text of the complaint and the last year of readings. It doesn't use phone numbers, identity documents or debts: they weren't needed. Each account holder agreed to their data being used to answer complaints. The readings belong to the company that measures: its permission covered only the test and the new one still has to be requested.
+> **4. Data.** It uses the text of the complaint and the last year of readings. It doesn't use phone numbers, identity documents or debts: they weren't needed. Each account holder agreed to their data being used to answer complaints, and people who rent agree to it when they complain. The readings belong to the company that measures: its permission covered only the test and the new one still has to be requested.
 >
 > **5. Errors by group.** It wrongly rejected 12 of 240 complaints by message and 3 of 60 on paper: 5 in every 100 in both. It didn't accept any it shouldn't have. We don't know how many of those errors were with people who rent: it will be noted from the first day.
 >
@@ -38,7 +38,7 @@ Read them. Before examining them, note which one convinces you more: that prefer
 >
 > **10. The best reason against.** Someone who reviews a proposal that is already made may end up just signing it, and a wrong rejection can leave a home without water. We go ahead because 240 of every 300 complaints would wait 2 days until the proposal, not 9, because each rejection has its 10 minutes and because Elsa can stop the cut-off.
 >
-> **11. What we don't know and what would make us change.** We don't know how many complaints are answered wrongly today, or whether reviewing a proposal stops all the errors. We stop it if more than three wrong rejections go out in a month. The paper ones go back to Olga and Bruno if after a month they wait more than 9 days. If the company says no, the agent doesn't start.
+> **11. What we don't know and what would make us change.** We don't know how many complaints are answered wrongly today, or whether reviewing a proposal stops all the errors. We stop it if more than three rejections already sent have to be corrected in a month. The paper ones go back to Olga and Bruno if after a month they wait more than 9 days. If the company says no, the agent doesn't start.
 
 ### File two
 
@@ -51,7 +51,7 @@ Read them. Before examining them, note which one convinces you more: that prefer
 > - *Using the agent.* Those who complain by message, account holders or tenants, would wait 2 days until the proposal, not 9. Those who complained on paper waited 17 in the test: eight more. Typing the paper ones in the same day would bring that wait down, and we don't know by how much. Both groups lose if they get a wrong rejection that nobody stops. People who rent would also lose the answer, because the agent answers the account holder: it would have to be changed before starting. Olga and Bruno would gain 4 hours a week: 12 free, minus 6 of reviewing rejections and 2 of typing in paper ones. The account holders who don't complain would gain those 4 hours for the broken pipes and would pay for the agent with the reserve fund.
 > - *Not using the agent.* Those who complain, account holders or tenants, wait 9 days, by message and on paper, and none of them receives an error from the agent. Olga and Bruno still have 20 hours of complaints. The account holders who don't complain don't spend the reserve fund, and the reports of broken pipes keep waiting.
 >
-> **4. Data.** Olga and Bruno use the text of the complaint and the last year of readings. The contract with the company that measures allows it, and each account holder agreed to that use. Phone numbers, identity documents and debts are not needed. The agent reads nothing: the company's permission covered only the test, and no other is requested.
+> **4. Data.** Olga and Bruno use the text of the complaint and the last year of readings. The contract with the company that measures allows it, each account holder agreed to that use, and people who rent agree to it when they complain. Phone numbers, identity documents and debts are not needed. The agent reads nothing: the company's permission covered only the test, and no other is requested.
 >
 > **5. Errors by group.** In the test, the agent wrongly rejected 12 of 240 complaints by message and 3 of 60 on paper: 5 in every 100 in both. It didn't accept any it shouldn't have. We don't know how many of those errors were with people who rent, or how many Olga and Bruno make today: we start noting it.
 >

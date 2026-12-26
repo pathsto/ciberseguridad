@@ -1,5 +1,5 @@
 ---
-original: be67e8a2c0e9
+original: b589a0daa0d0
 ---
 # The water file
 
@@ -54,7 +54,7 @@ Everything is fictional, and this is **everything that is known**.
 10. Reviewing a rejection properly takes 10 minutes. Olga and Bruno have what they need in view and can change the answer.
 11. With the agent, Olga and Bruno would have 12 hours a week free. That doesn't count reviewing the rejections or the 2 hours of typing in the paper ones. The board has already resolved that they lose neither hours nor pay: the free time goes to reports of broken pipes, which wait today.
 12. The readings belong to the company that measures consumption. The contract says: “The cooperative uses them to charge and to answer complaints. For a new program to read them, the company authorizes it, in writing”. The company authorized the four weeks of the test. Nothing else was asked of it.
-13. The agent runs on a computer of the cooperative and doesn't send data outside. It received no phone numbers, identity documents or debts, and didn't need them. On joining, each account holder agreed to their data being used to charge and to answer complaints.
+13. The agent runs on a computer of the cooperative and doesn't send data outside. It received no phone numbers, identity documents or debts, and didn't need them. On joining, each account holder agreed to their data being used to charge and to answer complaints. People who rent agree, when they complain, to their complaint and the home's readings being used to answer them.
 14. The board is five people elected by the members. It decides on the service, the staff and the money, and can stop the agent or a cut-off the same day. Ramiro is the manager: he runs the computers and the day-to-day work.
 15. Elsa, from the board, is available at the office and by phone on Tuesdays and Thursdays, from 9 to 1. She can change any answer and stop a cut-off.
 16. The “Second review” mailbox was read by Hugo, who retired in March. Nobody has opened it since.
@@ -84,7 +84,7 @@ Ramiro wrote it for the board to discuss. It is tidy and **it has gaps**. We won
 >
 > **10. The best reason against.** A home can have its water cut off because of a program's error. We answer that the test showed 15 wrong rejections in 300 complaints, that a cut-off can be undone and that today we don't know how often we get it wrong either.
 >
-> **11. What we don't know and what would make us change.** We don't know how many errors there are without the agent. We stop it if more than three wrong rejections go out in a month, or if we measure that Olga and Bruno get fewer wrong.
+> **11. What we don't know and what would make us change.** We don't know how many errors there are without the agent. We stop it if more than three rejections already sent have to be corrected in a month, or if we measure that Olga and Bruno get fewer wrong.
 
 ### The checklist
 

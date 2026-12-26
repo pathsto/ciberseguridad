@@ -11,7 +11,7 @@ Un **expediente** es ese escrito. No tiene que convencer. Tiene que dejar que ot
 3. **¿Contra qué razones?** La mejor razón de quien haría lo contrario, y qué se le contesta.
 4. **¿Qué la haría cambiar?** Un hecho que se pueda mirar, no «si las cosas salen mal».
 
-El Informe Menlo, una guía de ética para investigar en informática, pide algo parecido en su §C.5.2. Une dos ideas. La **transparencia** (*transparency*) es contar para qué se hace algo, qué riesgos se vieron y cómo se achicaron. La **rendición de cuentas** (*accountability*) es que lo hecho quede documentado y se pueda examinar. Según el informe, la primera sirve para la segunda: sin ella, quien mira de afuera tiene que adivinar.
+El Informe Menlo, una guía de ética para investigar en informática, pide algo parecido en su §C.5.2. Une dos ideas. La **transparencia** (*transparency*) es contar para qué se hace algo, cómo se van a usar los resultados, qué riesgos se vieron y cómo se achicaron. La **rendición de cuentas** (*accountability*) es que lo hecho quede documentado y se pueda examinar. Según el informe, la primera sirve para la segunda: sin ella, quien mira de afuera tiene que adivinar.
 
 También pone un freno: mostrar no es publicar todo. Qué se muestra, y a quién, depende del daño que pueda causar. Un expediente no lleva los datos de las personas del caso.
 

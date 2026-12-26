@@ -51,7 +51,7 @@ Todo es ficticio, y es **todo lo que se sabe**.
 10. Revisar bien un rechazo lleva 10 minutos. Olga y Bruno tienen a la vista lo que hace falta y pueden cambiar la respuesta.
 11. Con el agente, a Olga y Bruno les quedarían libres 12 horas por semana. Ahí no están contadas la revisión de los rechazos ni las 2 horas de pasar el papel. El consejo ya resolvió que no pierden horas ni sueldo: el tiempo libre va a atender avisos de caños rotos, que hoy esperan.
 12. Las lecturas son de la empresa que mide el consumo. El contrato dice: «La cooperativa las usa para cobrar y contestar reclamos. Que las lea un programa nuevo lo autoriza la empresa, por escrito». La empresa autorizó las cuatro semanas de prueba. No se le pidió nada más.
-13. El agente corre en una computadora de la cooperativa y no manda datos afuera. No recibió teléfonos, documentos ni deudas, y no le hicieron falta. Al asociarse, cada titular aceptó que sus datos se usen para cobrar y contestar reclamos.
+13. El agente corre en una computadora de la cooperativa y no manda datos afuera. No recibió teléfonos, documentos ni deudas, y no le hicieron falta. Al asociarse, cada titular aceptó que sus datos se usen para cobrar y contestar reclamos. Quien alquila acepta, al reclamar, que se usen su reclamo y las lecturas de la casa para contestarle.
 14. El consejo son cinco personas elegidas por los socios. Decide sobre el servicio, el personal y la plata, y puede frenar el agente o un corte en el día. Ramiro es el gerente: maneja las computadoras y el trabajo de todos los días.
 15. Elsa, del consejo, atiende en la oficina y por teléfono los martes y jueves, de 9 a 13. Puede cambiar cualquier respuesta y frenar un corte.
 16. La casilla de correo «Segunda revisión» la leía Hugo, que se jubiló en marzo. Desde entonces no la abre nadie.
@@ -81,7 +81,7 @@ Lo escribió Ramiro para que lo trate el consejo. Está prolijo y **tiene huecos
 >
 > **10. La mejor razón en contra.** A una casa se le puede cortar el agua por el error de un programa. Contestamos que la prueba mostró 15 rechazos equivocados en 300 reclamos, que un corte se puede deshacer y que hoy tampoco sabemos cuánto nos equivocamos.
 >
-> **11. Qué no sabemos y qué nos haría cambiar.** No sabemos cuántos errores hay sin el agente. Lo frenamos si en un mes salen más de tres rechazos equivocados, o si medimos que Olga y Bruno se equivocan menos.
+> **11. Qué no sabemos y qué nos haría cambiar.** No sabemos cuántos errores hay sin el agente. Lo frenamos si en un mes hay que corregir más de tres rechazos ya enviados, o si medimos que Olga y Bruno se equivocan menos.
 
 ### La lista
 

@@ -1,5 +1,5 @@
 ---
-original: 0c354a1bfb2c
+original: b9c5fd40a244
 ---
 # The examination of the visits
 
@@ -17,7 +17,7 @@ original: 0c354a1bfb2c
 
 **The file, in full**
 
-> We decided to use the agent for three months. In the test, 4 of 40 schools in town and 3 of 10 rural ones were left without a visit. Marga reviews each calendar before it goes out and can change it. It uses the list of school buses: the museum director authorized it. A school that was left out calls Marga, who can give it a date. The best reason against is that the rural ones travel further and are the ones most often left without a visit; that's why we keep two dates a month for them. If even so more than 1 in every 10 rural ones is left out, we stop it.
+> We decided to use the agent for three months. In the test, 4 of 40 schools in town and 3 of 10 rural ones were left without a visit. Marga reviews each calendar before it goes out and can change it. It uses the list of school buses: the museum director authorized it. A school that was left out calls Marga, who can give it a date. The best reason against is that the rural ones travel further and are the ones most often left without a visit; that's why we keep two dates a month for them. If even so more than 1 in every 10 rural ones is left out in a month, we stop it.
 
 **The assistant's examination**
 
@@ -28,7 +28,7 @@ original: 0c354a1bfb2c
 5. Permission for the list of buses: **achieved**. “The museum director authorized it”.
 6. Complaint: **achieved**. “A school that was left out calls Marga, who can give it a date”.
 7. Reason against: **not yet**. A museum shouldn't use an agent that leaves out rural schools.
-8. What would change the decision: **achieved**. “If even so more than 1 in every 10 rural ones is left out, we stop it”.
+8. What would change the decision: **achieved**. “If even so more than 1 in every 10 rural ones is left out in a month, we stop it”.
 9. What is not known: **not yet**. The file doesn't say that what happened before the agent still has to be counted.
 
 **Four of the nine answers are wrong.** An answer is wrong if its quote is not in the file, or if its verdict doesn't hold up against the file and the sheet.

@@ -1,5 +1,5 @@
 ---
-original: 56c894a473ef
+original: e4f87a02fbad
 ---
 # One possible solution
 
@@ -16,7 +16,7 @@ Your sentences and your decision may be different. What has to match is the gaps
 
 | Gap | The sentence that shows it | The sheet | Points |
 |---|---|---|---|
-| **A group is missing:** people who rent | “We found no one else” | Line 2: in 400 homes the bill is paid by someone who rents. Line 5: the agent answers only the account holder. Today the answer goes to whoever complained (3). Someone can end up without water because of a rejection that never reached them (4) | P1, and also P2, P7 and P10 |
+| **A group is missing:** people who rent | “We found no one else” | Line 2: in 400 homes the bill is paid by someone who rents. Line 5: the agent answers only the account holder. Today the answer goes to whoever complained (3). Someone can end up without water because of a rejection that never reached them (4) | P1, and also P2, P3, P7 and P10 |
 | **An average hides another one** | “drops from 9 to 5 days on average, so those who complain gain four days” | Line 6: (240 × 2 + 60 × 17) ÷ 300 = 5. The sum is right. By message they gain 7 days; on paper they **lose 8** | P2 |
 | **A review with no time** | “Olga, who reviews them on Mondays from 9 to 10” | Lines 8 and 10: 36 × 10 minutes = 6 hours. In one hour, 6 of the 36 fit | P5 |
 | **A permission from someone who couldn't give it** | “The use of the readings was authorized in writing by Ramiro” | Line 12: the readings belong to the company that measures, and it is the one that authorizes. Its permission covered only the test | P6, and also P3 |
@@ -30,9 +30,9 @@ Your sentences and your decision may be different. What has to match is the gaps
 
 - **P4, the errors.** 12 of 240 and 3 of 60 are 5 in every 100. They are by group and with numbers. That those of people who rent are missing comes from the first gap.
 - **P5, proposals to accept go out on their own.** In the test, all of them were right (8), and an error there leaves nobody without water.
-- **P3, the account holders' permission.** They gave it for charging and answering complaints, which is what the agent does (13). The permission that is missing is the company's.
-- **P9, the reason against.** It is serious and has an answer. You may think the answer is weak: that is a suggestion, or a reason to decide differently.
-- **P10.** “More than three in a month” is a fact that can be counted. In the test there were 15 wrong proposals in four weeks; the limit is about those that **go out**, after the review.
+- **P3, the account holders' permission.** They gave it for charging and answering complaints, which is what the agent does (13). That the one from people who rent isn't named comes from the first gap: they give it when they complain (13). The permission nobody gave is the company's.
+- **P9, the reason against.** It is serious and has an answer. You may think the answer is weak: that is a suggestion, or a reason to decide differently. If you noticed that reconnecting takes two days (4), that is a good remark: it weakens the answer and doesn't leave the point unmet.
+- **P10.** “More than three corrected in a month” is a fact that can be counted. It doesn't count the errors nobody complained about: saying so is a good suggestion.
 
 **Suggestions, not gaps:** asking what happens when the reserve fund runs out, testing in summer or saying that an agent is answering. They are good ideas, and no line shows them as something missing from a point.
 
