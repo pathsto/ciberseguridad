@@ -10,7 +10,7 @@
         "Solo la llave 4: donde hay dos nombres alcanza con tomar el primero"
       ],
       "correcta": 1,
-      "explicacion": "Las llaves 2 y 4. Como en la clase 6 de Lógica, una relación es función si cada elemento del primer conjunto tiene exactamente una imagen. La 2 tiene dos y la 4, ninguna. La primera opción mira el lado equivocado: que dos llaves lleven a la misma persona no impide contestar. La tercera elige un nombre sin ninguna razón: la lista no dice cuál vale. Hoy vas a ver las dos fallas dentro de una base de datos: la que no lleva a nadie se pierde y la que lleva a dos se repite."
+      "explicacion": "Las llaves 2 y 4. Una relación es función si cada elemento del primer conjunto tiene exactamente una imagen. La 2 tiene dos y la 4, ninguna. La primera opción mira el lado equivocado: que dos llaves lleven a la misma persona no impide contestar. La tercera elige un nombre sin ninguna razón: la lista no dice cuál vale. Hoy vas a ver las dos fallas dentro de una base de datos: la que no lleva a nadie se pierde y la que lleva a dos se repite."
     },
     {
       "id": "rep-2",
@@ -34,7 +34,7 @@
         "Repetir las cinco del principio, cargadas en el orden inverso"
       ],
       "correcta": 0,
-      "explicacion": "Las dos que se llaman igual. Como en la clase 14 de Programación, una prueba vale por el caso que podría contradecir lo que creés. Acá se da por hecho que un nombre señala a una sola persona, y ese es el caso que lo rompe. Cincuenta nombres diferentes repiten la situación que ya anduvo. Cambiar el orden puede encontrar otras fallas, pero no toca esa suposición. Hoy la vas a poner a prueba con una consulta."
+      "explicacion": "Las dos que se llaman igual. Una prueba vale por el caso que podría contradecir lo que creés. Acá se da por hecho que un nombre señala a una sola persona, y ese es el caso que lo rompe. Cincuenta nombres diferentes repiten la situación que ya anduvo. Cambiar el orden puede encontrar otras fallas, pero no toca esa suposición. Hoy la vas a poner a prueba con una consulta."
     }
   ]
 }

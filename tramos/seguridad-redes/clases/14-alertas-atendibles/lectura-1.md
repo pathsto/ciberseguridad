@@ -8,7 +8,7 @@ El libro habla de servicios que se caen, y ahí el daño se nota. En seguridad, 
 
 ## La gravedad es un punto de partida
 
-Casi toda herramienta le pone un número a cada aviso. En Suricata, un programa que compara el tráfico con reglas, el número suele venir de la clase que le puso quien escribió la regla, y **el 1 es el más alto**. Esa persona no sabe qué guarda tu servidor, qué estaba previsto hoy ni si el pedido funcionó.
+Casi toda herramienta le pone un número a cada aviso. En Suricata, un programa que compara el tráfico con reglas, el número suele venir de la clase que le puso quien escribió la regla, y **el 1 es el más alto**. Esa persona no sabe qué guarda tu servidor, qué estaba previsto hoy ni si el pedido funcionó. Si el aviso dice `allowed`, Suricata no frenó el pedido; no dice qué contestó el servidor.
 
 El número dice «este tipo de cosa puede ser seria». No dice «esto, acá y ahora, es lo primero». Para eso se miran tres cosas:
 

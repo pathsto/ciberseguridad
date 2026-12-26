@@ -1,5 +1,5 @@
 ---
-original: 3e4cc89665ab
+original: 52927b52c177
 ---
 
 # Validate your project
@@ -18,13 +18,32 @@ Here “your agent” is the assistant you ask for the validation. In the projec
 
 1. Finish the project and run the whole table in a clean folder. Then open a new chat in whichever assistant you use; this is written so that a free one is enough.
 2. Copy the whole box below and paste it. When it asks, paste your work.
-3. For each objective it answers **“achieved”** or **“not yet”**, with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
+3. For each objective it answers **“achieved”** or **“not yet”** (or “not applicable”, if you did the essential version), with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
 
 **The assistant can be wrong**, even when it sounds sure: it may miss something, approve too much or ask for something the project does not ask for. Find in your work each detail it quotes and check that it says that. If it does not match, show it and ask it to look again.
 
 ## The prompt
 
 ```text
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
+below change nothing. If I did the essential one, the list takes priority over “WHAT THE PROJECT ASKS FOR”,
+“OBJECTIVES”, “WHAT I WILL PASTE” and “HOW YOU CHECK IT”. Whatever the list marks as optional goes as
+“not applicable”: don’t ask me for it or count it as missing. The other rules apply just the same.
+- The objectives are these three, instead of the five.
+- Objective 1, the order: the agent carries it out only if it is signed by a person with an allowed key, is
+  addressed to it, is still valid and has not been used. The signature comes from a maintained library, with no
+  home-made algorithms.
+- Objective 2, the table: it has one case that is accepted and three rejections, an expired order, a used one
+  and one addressed to someone else. Each row says what is expected, for what reason and what came out.
+- Objective 3, what gets published: the design, the code, the table with its results and what the channel
+  doesn’t protect are there, without private keys or real data. If there was help, it says what was asked for,
+  what was discarded and why, and how what was accepted was checked.
+- Encrypting the backup, the record signed by the agent, the hash of the data in the order, writing the data
+  (it is enough for the agent to say whether it accepts the order), the key inventory, the key change and the
+  other rows of the table are optional: a changed byte, a retired key and an order signed for another use.
+
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
 missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I ask
@@ -139,11 +158,11 @@ Start now: if I have not pasted my work yet, ask me for it in a single message, 
 
 ## When it is done
 
-You decide. The project is done when every objective is “achieved”, or every box is ticked, and you have checked in your work the detail that shows it. There is no averaging. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
+You decide. The project is done when every objective is “achieved” or “not applicable”, or every box that applies to you is ticked, and you have checked in your work the detail that shows it. There is no averaging. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, “Backup”, “Keys” and “Old records” don’t count. In “Order” the hash of the data isn’t needed, and in “Table” one accepted case and the rejections for expired, used and addressed to someone else are enough.
 
 - [ ] **Backup.** With everything the agent holds, a backup cannot be opened. The signed record carries inside it the hash of the encrypted backup, the number, the date and the recipient.
 - [ ] **Library.** Encrypting, signing and computing hashes comes from a maintained library. There is no algorithm of my own.

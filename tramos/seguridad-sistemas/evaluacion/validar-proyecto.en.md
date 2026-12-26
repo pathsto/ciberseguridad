@@ -1,5 +1,5 @@
 ---
-original: a97be700b63f
+original: 744ea401afe8
 ---
 # Validate your project
 
@@ -17,13 +17,23 @@ Here “your agent” is the assistant you ask to validate. There is another one
 
 1. Finish the project, build everything on a clean virtual machine with your scripts and test the full table there. Then open a new chat in whichever assistant you use; this is written so that a free one is enough.
 2. Copy the whole box below and paste it. When it asks, paste your work.
-3. For each objective it answers **“achieved”** or **“not yet”**, with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
+3. For each objective it answers **“achieved”** or **“not yet”** (or “not applicable”, if you did the essential version), with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
 
 **The assistant can be wrong**, even when it sounds sure: it may miss something, approve too much or ask for something the project does not ask for. Find in your work each detail it quotes and check that it says that. If it does not match, show it and ask it to look again.
 
 ## The prompt
 
 ```text
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
+below change nothing. If I did the essential one, the list takes priority over “WHAT THE PROJECT ASKS FOR”,
+“OBJECTIVES”, “WHAT I WILL PASTE” and “HOW YOU CHECK IT”. Whatever the list marks as optional goes as
+“not applicable”: don’t ask me for it or count it as missing. The other rules apply just the same.
+- Objectives 1, 2, 3, 5 and 6: same as in the full one.
+- Objective 4: the commands that set up the machine are there, in order, loose or in scripts. Each row of the
+  table was checked again by hand and its output is there. The script that checks again is optional.
+
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
 missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I ask for
@@ -151,11 +161,11 @@ Start now: if I have not pasted my work yet, ask me for it in a single message, 
 
 ## When it is done
 
-You decide. The project is done when every objective is “achieved”, or every box is ticked, and you have checked in your work the detail that shows it. There is no averaging. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
+You decide. The project is done when every objective is “achieved” or “not applicable”, or every box that applies to you is ticked, and you have checked in your work the detail that shows it. There is no averaging. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, in “Clean machine” the commands, in order, are enough, and in “Checking again”, repeating each check by hand and keeping its output.
 
 - [ ] **Table and people.** The table says who can do what and what has to fail. Each person logs in with their own account and their own key. I read the sudo rule looking for what else it allows, and it allows nothing else.
 - [ ] **Service.** It runs as its own account. A test shows something it cannot do. I looked for the secret with another account and did not find it.

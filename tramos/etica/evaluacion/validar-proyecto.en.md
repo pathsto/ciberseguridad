@@ -1,5 +1,5 @@
 ---
-original: ee5b72337f26
+original: 60c7d1497157
 ---
 
 # Validate your project
@@ -18,13 +18,24 @@ Do not paste personal data, passwords or confidential information, yours or anyo
 
 1. Finish the project. Then open a new chat in whichever agent you use; this is written so that a free one is enough.
 2. Copy the whole box below and paste it. When it asks, paste the fact sheet, the file and the report.
-3. For each objective it answers **“achieved”** or **“not yet”**, with the sentence from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
+3. For each objective it answers **“achieved”** or **“not yet”** (or “not applicable”, if you did the essential version), with the sentence from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
 
 **The agent can be wrong**, even when it sounds sure: it may miss something, approve too much or ask for something the project does not ask for. Find in your work each sentence it quotes and check that it says that. If it does not match, show it and ask it to look again. **If a “not yet” argues with your conclusion and does not name something that is missing, it does not count.**
 
 ## The prompt
 
 ```text
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
+below change nothing. If I did the essential one, the list takes priority over “WHAT THE PROJECT ASKS FOR”,
+“OBJECTIVES”, “WHAT I WILL PASTE” and “HOW YOU CHECK IT”. Whatever the list marks as optional goes as
+“not applicable”: don’t ask me for it or count it as missing. The other rules apply just the same.
+- Objectives 1, 3, 5, 7, 8 and 9: same as in the full one.
+- Objective 2: not applicable. Who it affects and comparing options are optional.
+- Objective 4: not applicable. The errors by group are optional.
+- Objective 6: not applicable. The complaint, who repairs and who accounts for it are optional.
+
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which sentence in my work shows it. Do not redo it: if something
 is missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I
@@ -93,6 +104,8 @@ HOW YOU CHECK IT
   compare that with the time this person has. Information means seeing the piece of data that shows the
   error; power, that if they say no, it is not done. If a permission is missing and the file says that
   part is not done until it is given, it meets the objective.
+  Information, time and power are asked of whoever approves each case. For whoever authorizes the agent,
+  it is enough that they can give that permission.
 - Objective 6: follow the complaint step by step with what is written. If it ends in an inbox, in the
   agent itself or with someone who cannot change anything, it does not meet the objective. “The agent is
   responsible” does not say who.
@@ -143,11 +156,11 @@ Start now: if I have not pasted my work yet, ask me for it in a single message, 
 
 ## When it is done
 
-You decide. The project is done when every objective is “achieved”, or every box is ticked, you have checked in your work the sentence that shows it, and you have published it. Nothing is averaged. You take the suggestions or leave them. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
+You decide. The project is done when every objective is “achieved” or “not applicable”, or every box that applies to you is ticked, you have checked in your work the sentence that shows it, and you have published it. Nothing is averaged. You take the suggestions or leave them. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
 
 ## Without an agent
 
-Let a day go by and read your work as if it were someone else's. Tick a box only if you can point to the sentence it is in.
+Let a day go by and read your work as if it were someone else's. Tick a box only if you can point to the sentence it is in. If you did the essential version, “People and options”, “Numbers” and “Complaint and responsibility” don’t count.
 
 - [ ] **Facts.** The sheet is separate, says it is fictional and has no data about real people. Each fact in the file comes from it or says it is an assumption.
 - [ ] **People and options.** Each affected group has its place, including someone who does not use the agent. There are at least two options, one of them not using it, with what each group gains and loses.

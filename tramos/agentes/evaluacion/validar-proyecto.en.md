@@ -1,5 +1,5 @@
 ---
-original: a27c52bb317c
+original: 2077d057d01e
 ---
 
 # Validate your project
@@ -14,7 +14,7 @@ Do not paste personal data, passwords, keys or confidential information, yours o
 
 ## If you do only the essential classes
 
-If you do only the essential classes, the retries (class 8), the limit (9), the tests with a fake model (11) and the cost (14) are optional. When you validate, skip any optional part you haven’t done.
+If you do only the essential classes, explaining why neither rules nor a single call is enough (class 1), the retries (class 8), the limit (9), the tests with a fake model (11) and the cost (14) are optional. When you validate, skip any optional part you haven’t done.
 
 When you paste your work, tell your agent that you do only the essential ones. The prompt already knows what to skip.
 
@@ -65,6 +65,7 @@ OBJECTIVES
 IF I DO ONLY THE ESSENTIAL CLASSES
 This holds only if I tell you so. If I say nothing, validate everything, without asking me. These parts
 are optional:
+- in objective 1, why neither rules nor a single call to a model is enough;
 - in objective 3, not repeating an action because of a retry, and stopping at a cap;
 - the whole of objective 4, and the tests within 7. The runs in objective 5 are still needed;
 - in objective 6, the cost.
@@ -124,8 +125,9 @@ HOW YOU CHECK IT
 
 WHAT YOU ANSWER
 1. One line: what you read and what you could not check. Also say whether you ran anything or only read.
-2. A table with the seven objectives. For each one, "achieved" or "not yet", and the detail in my work that
-   shows it: a short quote, a line of code or a number. If it is missing, say where you looked for it.
+2. A table with the seven objectives. For each one, "achieved", "not yet" or "optional", and the detail in my
+   work that shows it: a short quote, a line of code or a number. If it is missing, say where you looked
+   for it.
 3. For each "not yet", name everything that is missing in that objective, not just the first thing, and
    give me a hint: where to look or what to ask myself. Do not write the missing part or correct it for me,
    even if I ask.
@@ -158,7 +160,7 @@ You decide. The project is done when all seven objectives are “achieved”, or
 
 Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you do only the essential classes, skip whatever says “optional” and you haven’t done. If you do the whole stage, they all count.
 
-- [ ] **Page.** It says what it does, what it does not do, when it hands over and why neither rules nor a single call is enough.
+- [ ] **Page.** It says what it does, what it does not do, when it hands over and why neither rules nor a single call is enough (this last part is optional).
 - [ ] **Tools.** There are between three and five. One changes data and one does something that cannot be undone, simulated.
 - [ ] **Program.** I pointed to the line that validates, the one that checks the permission, the one that waits for confirmation, the one that avoids repeating (optional) and the one that stops (optional). An action confirmed and then changed is not run.
 - [ ] **Log.** The program writes it, and it leaves no private data in view, not even for rejected requests.

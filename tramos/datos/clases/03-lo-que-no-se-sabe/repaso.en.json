@@ -1,5 +1,5 @@
 {
-  "original": "64a652fd4374",
+  "original": "fe043dc52f06",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. In a storeroom an alarm sounds when it is **not** true that “the door is closed **and** the light is off.” Now the door is closed and the light is on. What happens with the alarm?",
@@ -17,7 +17,7 @@
         "It’s true: if nobody is repeated, each member is on a single list",
         "Data is missing: you have to see the names to know whether anyone is left out"
       ],
-      "explicacion": "It’s false. As in class 4 of Logic, if two sets share no elements, the union has the sum of the two: 5 + 4 = 9, and the club has 12. There are 3 left in the complement. The second option confuses “nobody on two lists” with “everybody on some list”: they are two different conditions, and here only the first one is met. The third asks for more than is needed: the names say who they are, but to know that 3 are missing, counting is enough. That is the count you will do today with the rows of a table."
+      "explicacion": "It’s false. If two sets share no elements, the union has the sum of the two: 5 + 4 = 9, and the club has 12. There are 3 left in the complement. The second option confuses “nobody on two lists” with “everybody on some list”: they are two different conditions, and here only the first one is met. The third asks for more than is needed: the names say who they are, but to know that 3 are missing, counting is enough. That is the count you will do today with the rows of a table."
     },
     "rep-3": {
       "enunciado": "Fictional case. A script runs with an ordinary account and asks `[ -d /srv/legajos/2025 ]`. It gives false, and the script writes “The folder doesn’t exist.” You know that account doesn’t have the `x` permission on `/srv/legajos`. What do you think of that message?",

@@ -1,8 +1,8 @@
 {
-  "original": "9546a2f531ee",
+  "original": "d275bb6c4c65",
   "preguntas": {
     "rep-1": {
-      "enunciado": "Fictional case. In a plant nursery’s database, someone ran an `UPDATE` that changed the price of eight plants. `RETURNING *` showed the eight rows. A week later they’re asked how much the plants cost before. What do you need to answer?",
+      "enunciado": "Optional, for anyone who did class 6 of Data and databases. If you haven’t done it, choose any option and move on: it does not count as a mistake. Fictional case. In a plant nursery’s database, someone ran an `UPDATE` that changed the price of eight plants. `RETURNING *` showed the eight rows. A week later they’re asked how much the plants cost before. What do you need to answer?",
       "opciones": [
         "The output of `RETURNING *`: the eight complete rows are there",
         "A `SELECT` of those eight plants, with the same `WHERE` as the change",

@@ -1,5 +1,5 @@
 ---
-original: 06e7dfc17464
+original: 21b367c1fe9a
 ---
 # What deserves to interrupt someone (8 min)
 
@@ -11,7 +11,7 @@ The book talks about services that go down, and there the damage shows. In secur
 
 ## Severity is a starting point
 
-Almost every tool puts a number on each alert. In Suricata, a program that compares traffic with rules, the number usually comes from the class that the rule’s author gave it, and **1 is the highest**. That person doesn’t know what your server keeps, what was planned for today or whether the request worked.
+Almost every tool puts a number on each alert. In Suricata, a program that compares traffic with rules, the number usually comes from the class that the rule’s author gave it, and **1 is the highest**. That person doesn’t know what your server keeps, what was planned for today or whether the request worked. If the alert says `allowed`, Suricata didn’t stop the request; it doesn’t say what the server answered.
 
 The number says “this kind of thing can be serious”. It doesn’t say “this, here and now, comes first”. For that you look at three things:
 

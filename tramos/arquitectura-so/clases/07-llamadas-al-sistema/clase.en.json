@@ -1,5 +1,5 @@
 {
-  "original": "aee8b19855b3",
+  "original": "c99a4d722f1d",
   "titulo": "System calls: how a program asks the kernel for something",
   "objetivos": [
     "Explain why a program in user mode needs a system call to read a file and what the CPU does when it runs one.",
@@ -10,7 +10,7 @@
   ],
   "saber_antes": [
     "Explain what a process has of its own, which states it can be in and what happens when it waits for input and output, as in class 4 of this stage.",
-    "Write and compile a small C program in the virtual machine, like `hilos` in class 5, and recognize how a process is born with `fork` and `exec`, as in class 6."
+    "Recognize how a process is born: `fork` creates a child almost identical to the parent, as in class 4, and `exec` changes its program without changing its PID. The C program in the practice comes already written: you copy it and compile it in the virtual machine."
   ],
   "entender": [
     "What a system call is, why a program can’t do input and output on its own and how the CPU goes from user mode to kernel mode and back.",
@@ -49,7 +49,7 @@
   "pasos": {
     "previa": {
       "titulo": "Who reads the file? (10 min)",
-      "texto": "Fictional case. At the hardware store from the previous class, the owner types `cat stock.txt` in the virtual machine and the list of screws and nuts appears on the screen. The `cat` program is in memory, running on the CPU; the file is on the disk. Who reads the disk: `cat`’s instructions or someone else? Why do you think so? If the file didn’t exist, who would notice first and how would they tell `cat`? Answer without looking anything up and explain why. Also write down what evidence would make you change your mind. Save your answer: you’ll review it at the end."
+      "texto": "Fictional case. At a hardware store, the owner types `cat stock.txt` in the virtual machine and the list of screws and nuts appears on the screen. The `cat` program is in memory, running on the CPU; the file is on the disk. Who reads the disk: `cat`’s instructions or someone else? Why do you think so? If the file didn’t exist, who would notice first and how would they tell `cat`? Answer without looking anything up and explain why. Also write down what evidence would make you change your mind. Save your answer: you’ll review it at the end."
     },
     "repaso": {
       "titulo": "What you bring from earlier classes (6 min)"

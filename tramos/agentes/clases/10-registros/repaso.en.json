@@ -1,5 +1,5 @@
 {
-  "original": "e3eb67d6a311",
+  "original": "9bae3222744c",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A hardware store's agent answers “We've taken the 12 screws off the stock”. In the list of messages there is a request for `descontar` (take off) and no result. What can be claimed?",
@@ -17,7 +17,7 @@
         "That the treasurer lowered the fee, because her name is there",
         "That the fee went down, although maybe someone else did it"
       ],
-      "explicacion": "That someone with that permission wrote it. As in class 15 of Data and databases, a log works as proof to the extent that whoever changes the data can't write it as they please. The third option looks careful and still takes the change for granted: the row may have been added without touching `cuotas`. For that you look at the fee. Today you're going to ask the same question about an agent's log."
+      "explicacion": "That someone with that permission wrote it. A log works as proof to the extent that whoever changes the data can't write it as they please. The third option looks careful and still takes the change for granted: the row may have been added without touching `cuotas`. For that you look at the fee. Today you're going to ask the same question about an agent's log."
     },
     "rep-3": {
       "enunciado": "In Python, `ficha = {\"nombre\": \"Ada\", \"clave\": \"9\"}`. You write `copia = ficha` and then `copia[\"clave\"] = \"oculta\"`. What does `ficha[\"clave\"]` give?",

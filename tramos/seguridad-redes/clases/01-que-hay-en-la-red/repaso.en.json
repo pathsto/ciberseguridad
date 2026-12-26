@@ -1,5 +1,5 @@
 {
-  "original": "c3efd629535f",
+  "original": "d8e4c9b5032e",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. From a computer, someone tries to open a TCP connection to a server. Nothing comes back and, after a few seconds, the program says it timed out. What can you state?",
@@ -17,7 +17,7 @@
         "Nothing: they’re on the same network and delivery doesn’t go through it",
         "It checks them against its rules and then delivers them"
       ],
-      "explicacion": "Nothing. As in class 3 of Computer networks, the computer sees that the printer is on its own network, asks for its physical address with ARP and sends it the frame directly. The switch delivers it. The first and third options put the router on a path where it isn’t, and that’s the most common mistake when thinking about rules: the router can’t stop what doesn’t go through it. Today that idea decides what to do with a service that isn’t needed."
+      "explicacion": "Nothing. The computer sees that the printer is on its own network, asks for its physical address with ARP and sends it the frame directly. The switch delivers it. The first and third options put the router on a path where it isn’t, and that’s the most common mistake when thinking about rules: the router can’t stop what doesn’t go through it. Today that idea decides what to do with a service that isn’t needed."
     },
     "rep-3": {
       "enunciado": "Fictional case. An AI agent puts together a summary every morning from the spreadsheets in a folder. Today it logs in with an account that can read, change and delete the whole server. Which change applies least privilege?",

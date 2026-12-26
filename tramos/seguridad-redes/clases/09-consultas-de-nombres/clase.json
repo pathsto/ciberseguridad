@@ -1,11 +1,11 @@
 {
   "id": "seguridad-redes/09",
   "titulo": "Qué prueban y qué no las consultas de nombres (DNS)",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
     "Explicar qué hacen el resolver, la caché y el TTL cuando se busca un nombre, y qué quiere decir `NXDOMAIN`, como en la clase 11 de Redes de datos.",
-    "Explicar que DHCP presta una dirección por un plazo, como en la clase 10 de Redes de datos.",
+    "Saber que DHCP presta una dirección por un plazo: cuando vence, la misma dirección puede pasar a otro equipo.",
     "Reconocer una dirección, un puerto y los dos sentidos de una conexión, como en las clases 7 y 8 de Redes de datos.",
     "No hace falta haber hecho otra clase de este tramo. Lo que se necesita sobre flujos, sensores y hora UTC está explicado acá."
   ],
@@ -26,7 +26,6 @@
     "Proponer una causa común y una preocupante para una ráfaga de nombres que no existen y para una serie de nombres largos."
   ],
   "requiere": [
-    "redes/10",
     "redes/11"
   ],
   "minutos": 309,

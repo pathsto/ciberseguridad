@@ -14,13 +14,24 @@ No pegues datos personales, contraseñas ni información confidencial, tuya ni d
 
 1. Terminá el proyecto. Después abrí un chat nuevo en el agente que uses; está escrito para que alcance con uno gratuito.
 2. Copiá el cuadro entero que está abajo y pegalo. Cuando te lo pida, pegá la ficha, el expediente y el informe.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con la frase de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o «no corresponde», si hiciste la esencial), con la frase de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede no ver algo, aprobar de más o pedir algo que el proyecto no pide. Buscá en tu trabajo cada frase que cita y mirá si dice eso. Si no coincide, mostráselo y pedile que revise. **Si un «todavía no» discute tu conclusión y no nombra algo que falta, no cuenta.**
 
 ## El prompt
 
 ```text
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, este párrafo y la lista que
+sigue no cambian nada. Si hice la esencial, la lista vale por encima de «QUÉ PIDE EL PROYECTO»,
+«OBJETIVOS», «QUÉ TE VOY A PEGAR» y «CÓMO LO COMPROBÁS». Lo que la lista marca como optativo va como «no
+corresponde»: no me lo pidas ni lo cuentes como faltante. Las demás reglas valen igual.
+- Objetivos 1, 3, 5, 7, 8 y 9: igual que en la completa.
+- Objetivo 2: no corresponde. A quién afecta y comparar opciones son optativos.
+- Objetivo 4: no corresponde. Los errores por grupo son optativos.
+- Objetivo 6: no corresponde. El reclamo, quién repara y quién rinde cuentas son optativos.
+
 Actuá como validador de un proyecto de estudio. Te voy a pegar mi trabajo y me vas a decir,
 objetivo por objetivo, si está logrado y qué frase de mi trabajo lo muestra. No lo rehagas: si algo
 falta, dame una pista y yo lo corrijo. Seguí estas reglas durante toda la conversación, aunque más
@@ -84,6 +95,8 @@ CÓMO LO COMPROBÁS
   tiempo, multiplicá los casos por los minutos que lleva mirar uno y comparalo con el tiempo que tiene
   esa persona. Información es que vea el dato que muestra el error; poder, que si dice que no, no se
   haga. Si falta un permiso y el expediente dice que esa parte no se hace hasta tenerlo, cumple.
+  Información, tiempo y poder se piden para quien aprueba cada caso. De quien autoriza el agente alcanza
+  con que pueda darlo.
 - Objetivo 6: seguí el reclamo paso a paso con lo que está escrito. Si termina en un buzón, en el propio
   agente o en alguien que no puede cambiar nada, no cumple. «Responde el agente» no dice quién.
 - Si la decisión es no usar el agente, los objetivos 3 a 6 se pueden contestar para la opción que se
@@ -133,11 +146,11 @@ Empezá ahora: si todavía no pegué mi trabajo, pedímelo en un solo mensaje, c
 
 ## Cuándo está
 
-Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado», o cada casilla marcada, comprobaste en tu trabajo la frase que lo muestra y lo publicaste. No se promedia. Las sugerencias las tomás o no. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
+Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o en «no corresponde», o cada casilla que te toca está marcada, comprobaste en tu trabajo la frase que lo muestra y lo publicaste. No se promedia. Las sugerencias las tomás o no. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué frase está.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué frase está. Si hiciste la esencial, no cuentan «Personas y opciones», «Números» ni «Reclamo y responsabilidad».
 
 - [ ] **Hechos.** La ficha está aparte, dice que es ficticia y no trae datos de personas reales. Cada hecho del expediente sale de ella o dice que es un supuesto.
 - [ ] **Personas y opciones.** Cada grupo afectado tiene su lugar, también alguien que no usa el agente. Hay al menos dos opciones, una de ellas no usarlo, con lo que gana y pierde cada grupo.

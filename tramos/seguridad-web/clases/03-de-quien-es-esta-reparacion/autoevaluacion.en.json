@@ -1,5 +1,5 @@
 {
-  "original": "c1e5d27dac19",
+  "original": "7f63c9127c95",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A clock museum lets you export several records together: `/exportar?fichas=10,12,11`. The route checks that the **first** belongs to whoever is asking and then exports them all. Numbers 10 and 12 are yours; 11 isn’t. Which request shows the flaw?",
@@ -49,7 +49,7 @@
         "Yes, as long as the permission to change is also removed",
         "No: to the database, every client is the same role"
       ],
-      "explicacion": "No. The database always sees `app`, whoever is asking, and `app` reads the whole table. You saw roles in class 13 of Data and databases: there the role limits what the program can break. The most likely mistake is the first, which merges two permissions: the program’s over the tables and each client’s over their rows. The query takes care of the latter."
+      "explicacion": "No. The database always sees `app`, whoever is asking, and `app` reads the whole table. The role limits what the program can break. The most likely mistake is the first, which merges two permissions: the program’s over the tables and each client’s over their rows. The query takes care of the latter."
     }
   }
 }

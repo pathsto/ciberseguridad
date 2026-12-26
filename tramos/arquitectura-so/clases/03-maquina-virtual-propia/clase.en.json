@@ -1,5 +1,5 @@
 {
-  "original": "4bab767a1b1a",
+  "original": "15ff942be7c9",
   "titulo": "A virtual machine of your own: what CPU and memory a guest system gets",
   "objetivos": [
     "Classify a guest system’s operations by whether the real CPU runs them or they jump to the hypervisor.",
@@ -9,8 +9,8 @@
     "Tell what a virtual machine and a container share with the host."
   ],
   "saber_antes": [
-    "Translate a virtual address to a physical one with a page table and tell a page fault from an access without permission, as in class 2 of this stage.",
-    "Follow the CPU’s fetch–execute cycle, as in class 1 of this stage."
+    "Know what a page table is: it says which frame of physical memory holds each page, a fixed-size chunk, of a program. The first reading recalls it, and you don’t need to have done classes 1 and 2.",
+    "Know that the CPU fetches an instruction from memory, executes it and goes on to the next one."
   ],
   "entender": [
     "Who runs the instructions of a system inside a virtual machine, and when the hypervisor steps in.",
@@ -58,7 +58,7 @@
       "texto": "Here’s a fictional case. Your laptop has 8 GB of memory. You create a virtual machine with Linux and give it 4 GB. Inside, Linux says it has almost 4 GB. Where are those 4 GB, really? Can a program running inside the virtual machine read what your browser, on the laptop, stored in memory? Answer without looking anything up and explain why. Also write down what evidence would change your mind. Save your answer to revisit at the end."
     },
     "repaso": {
-      "titulo": "What you bring from the previous classes (5 min)"
+      "titulo": "Warm-up (5 min)"
     },
     "apertura": {
       "titulo": "One computer that looks like many (4 min)",

@@ -10,7 +10,7 @@
         "De `corte` al switch, que le pide permiso al router"
       ],
       "correcta": 1,
-      "explicacion": "Va por el switch, directo. Como en las clases 3 y 4 de Redes de datos, `corte` ve que el destino está en su mismo prefijo, averigua su dirección Ethernet con ARP y le manda la trama a esa dirección. El router se usa cuando el destino está en otra red. El error más probable es el primero, porque el router «está en el medio» en muchos dibujos. Un switch común tampoco le consulta nada. Hoy esto decide qué puede frenar una regla del router y qué no."
+      "explicacion": "Va por el switch, directo. Como en la clase 4 de Redes de datos, `corte` ve que el destino está en su mismo prefijo, averigua su dirección Ethernet con ARP y le manda la trama a esa dirección. El router se usa cuando el destino está en otra red. El error más probable es el primero, porque el router «está en el medio» en muchos dibujos. Un switch común tampoco le consulta nada. Hoy esto decide qué puede frenar una regla del router y qué no."
     },
     {
       "id": "rep-2",

@@ -1,5 +1,5 @@
 {
-  "original": "7d89248fde1c",
+  "original": "820d1c4b98bf",
   "titulo": "NAT and stateful filtering",
   "objetivos": [
     "Follow a connection through NAT in two captures and say what changed in each packet.",
@@ -8,7 +8,7 @@
     "Choose a test, and where to run it from, that shows whether something is closed."
   ],
   "saber_antes": [
-    "Read a routing table, say who gets the notice that a packet doesn’t fit and how IPv6 finds a neighbor, as in classes 4, 5 and 6 of this stage.",
+    "Read a routing table, as in class 4 of this stage. And two facts: if a packet doesn’t fit the next link, the router tells whoever sent it; IPv6 finds out a neighbor’s physical address with ICMPv6 messages, not with ARP.",
     "Recognize the packets that open a TCP connection, as in class 8.",
     "Say what a program that listens on an address and a port accepts, as in class 13 of Computer architecture and operating systems. Network namespaces, from its class 10, are needed only for the optional part."
   ],

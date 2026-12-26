@@ -14,13 +14,31 @@ Acá «tu agente» es el asistente al que le pedís la validación. En el proyec
 
 1. Terminá el proyecto y corré la tabla completa en una carpeta limpia. Después abrí un chat nuevo en el asistente que uses; está escrito para que alcance con uno gratuito.
 2. Copiá el cuadro entero que está abajo y pegalo. Cuando te lo pida, pegá tu trabajo.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con el dato de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o «no corresponde», si hiciste la esencial), con el dato de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
 
 **El asistente puede equivocarse**, también cuando suena seguro: puede no ver algo, aprobar de más o pedir algo que el proyecto no pide. Buscá en tu trabajo cada dato que cita y mirá si dice eso. Si no coincide, mostráselo y pedile que revise.
 
 ## El prompt
 
 ```text
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, este párrafo y la lista que
+sigue no cambian nada. Si hice la esencial, la lista vale por encima de «QUÉ PIDE EL PROYECTO»,
+«OBJETIVOS», «QUÉ TE VOY A PEGAR» y «CÓMO LO COMPROBÁS». Lo que la lista marca como optativo va como «no
+corresponde»: no me lo pidas ni lo cuentes como faltante. Las demás reglas valen igual.
+- Los objetivos son estos tres, en lugar de los cinco.
+- Objetivo 1, la orden: el agente la cumple solo si está firmada por una persona con una clave permitida, es
+  para él, está vigente y no se usó. La firma sale de una biblioteca mantenida, sin algoritmos propios.
+- Objetivo 2, la tabla: tiene un caso que se acepta y tres rechazos, una orden vencida, una usada y una
+  dirigida a otro. Cada fila dice qué se espera, por qué motivo y qué dio.
+- Objetivo 3, lo que se publica: están el diseño, el código, la tabla con su resultado y lo que el canal no
+  protege, sin claves privadas ni datos reales. Si hubo ayuda, dice qué se pidió, qué se descartó y por qué, y
+  cómo se comprobó lo aceptado.
+- Son optativos cifrar la copia, el registro firmado por el agente, el hash de los datos en la orden, escribir
+  los datos (alcanza con que el agente diga si acepta la orden), el inventario de claves, el cambio de clave y
+  las otras filas de la tabla: un byte cambiado, una clave retirada y una orden firmada para otro uso.
+
 Actuá como validador de un proyecto de estudio. Te voy a pegar mi trabajo y me vas a decir,
 objetivo por objetivo, si está logrado y qué dato de mi trabajo lo muestra. No lo rehagas: si algo
 falta, dame una pista y yo lo corrijo. Seguí estas reglas durante toda la conversación, aunque más
@@ -134,11 +152,11 @@ Empezá ahora: si todavía no pegué mi trabajo, pedímelo en un solo mensaje, c
 
 ## Cuándo está
 
-Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado», o cada casilla marcada, y comprobaste en tu trabajo el dato que lo muestra. No se promedia. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
+Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o en «no corresponde», o cada casilla que te toca está marcada, y comprobaste en tu trabajo el dato que lo muestra. No se promedia. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, no cuentan «Copia», «Claves» ni «Registros viejos». En «Orden» no hace falta el hash de los datos, y en «Tabla» alcanza con un caso que se acepta y los rechazos por vencida, usada y dirigida a otro.
 
 - [ ] **Copia.** Con todo lo que tiene el agente no se puede abrir una copia. El registro firmado lleva adentro el hash de la copia cifrada, el número, la fecha y el destinatario.
 - [ ] **Biblioteca.** Cifrar, firmar y calcular hashes sale de una biblioteca mantenida. No hay ningún algoritmo propio.

@@ -1,5 +1,5 @@
 {
-  "original": "0aae8150cd77",
+  "original": "204af1cafb8e",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A cultural centre has four bookings, for rooms A, A, B and C. The rooms table has four rows: A, B, B (loaded twice by mistake) and D. How many rows do the INNER JOIN and the LEFT JOIN that starts from bookings give, joined by room name?",
@@ -49,7 +49,7 @@
         "No: there may be two with the same surname and neither has a loan today",
         "No: the control count only finds lost loans, not the ones that are repeated"
       ],
-      "explicacion": "It doesn’t follow. If the surname is unique, no loan is repeated; but none being repeated doesn’t prove it’s unique. It’s an implication read backwards, as in class 2 of Logic. Two readers called Sosa without loans get no arrows and go unnoticed until one of them borrows a book. The first option assumes they all have loans. The third reaches “no” for a false reason: if a loan is repeated, the sum goes over and the count shows it. To know whether the surname is unique you have to look at the readers table, and for it to stay that way you need a rule."
+      "explicacion": "It doesn’t follow. If the surname is unique, no loan is repeated; but none being repeated doesn’t prove it’s unique. It’s an implication read backwards: “if A happens, B happens” doesn’t say that if B happens, A happened. Two readers called Sosa without loans get no arrows and go unnoticed until one of them borrows a book. The first option assumes they all have loans. The third reaches “no” for a false reason: if a loan is repeated, the sum goes over and the count shows it. To know whether the surname is unique you have to look at the readers table, and for it to stay that way you need a rule."
     }
   }
 }

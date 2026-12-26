@@ -34,7 +34,7 @@
         "Escribe en una copia de las instrucciones que es solo suya, porque cada proceso tiene su frame"
       ],
       "correcta": 0,
-      "explicacion": "La MMU no la hace. La 07 está en la página 0, la de las instrucciones, que está en el frame 12 con permiso de leer y ejecutar, pero no de escribir: la MMU salta al sistema operativo, como en la clase 2. Si la escritura pasara, sí cambiaría las instrucciones del 2301, porque el frame 12 es de los dos: por eso ese frame no tiene permiso de escritura. Y no hay una copia privada de las instrucciones: las dos tablas llevan la página 0 al mismo frame."
+      "explicacion": "La MMU no la hace. La 07 está en la página 0, la de las instrucciones, que está en el frame 12 con permiso de leer y ejecutar, pero no de escribir: la MMU salta al sistema operativo, como en la clase 3. Si la escritura pasara, sí cambiaría las instrucciones del 2301, porque el frame 12 es de los dos: por eso ese frame no tiene permiso de escritura. Y no hay una copia privada de las instrucciones: las dos tablas llevan la página 0 al mismo frame."
     }
   ]
 }

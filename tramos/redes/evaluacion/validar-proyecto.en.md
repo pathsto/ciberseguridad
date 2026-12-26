@@ -1,5 +1,5 @@
 ---
-original: 4c97b13f3de7
+original: 99133408bc92
 ---
 # Validate your project
 
@@ -15,13 +15,24 @@ Do not paste personal data, passwords, keys or confidential information, yours o
 
 1. Finish the project. Then open a new chat in whichever agent you use; this is written so that a free one is enough.
 2. Copy the whole box below and paste it. When it asks, paste your work.
-3. For each objective it answers **“achieved”** or **“not yet”**, with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
+3. For each objective it answers **“achieved”** or **“not yet”** (or “not applicable”, if you did the essential version), with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
 
 **The agent can be wrong**, even when it sounds sure: it may miss something, approve too much or ask for something the project does not ask for. Find in your work each detail it quotes and check that it says that. If it does not match, show it and ask it to look again.
 
 ## The prompt
 
 ```text
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
+below change nothing. If I did the essential one, the list takes priority over “WHAT THE PROJECT ASKS FOR”,
+“OBJECTIVES”, “WHAT I WILL PASTE” and “HOW YOU CHECK IT”. Whatever the list marks as optional goes as
+“not applicable”: don’t ask me for it or count it as missing. The other rules apply just the same.
+- Objectives 1, 3, 4 and 5: same as in the full one. The IPv4 and IPv6 addresses can be set by hand.
+- Objective 2: the commands that build the three subnets, the router, the network’s own names and the
+  internal HTTPS service are there, loose or in scripts, and they don’t touch anyone else’s networks. DHCP,
+  the IPv6 router advertisements and having the scripts build everything on a clean machine are optional.
+
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
 missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I ask
@@ -120,11 +131,11 @@ Start now: if I have not pasted my work yet, ask me for it in a single message, 
 
 ## When it is done
 
-You decide. The project is done when every objective is “achieved”, or every box is ticked, and you have checked in your work the detail that shows it. There is no averaging. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
+You decide. The project is done when every objective is “achieved” or “not applicable”, or every box that applies to you is ticked, and you have checked in your work the detail that shows it. There is no averaging. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, DHCP, the IPv6 advertisements and the clean machine don’t count in “Scripts”: the commands, in order, are enough.
 
 - [ ] **Network plan and table.** The prefixes do not overlap, and every direction between the three subnets is decided.
 - [ ] **Scripts.** On a clean machine they build the subnets, the router, DHCP, the IPv6 advertisements, the names and HTTPS, with no manual steps that are not written down.

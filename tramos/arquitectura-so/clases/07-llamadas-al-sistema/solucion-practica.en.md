@@ -1,5 +1,5 @@
 ---
-original: 1fe8628a0533
+original: ca0d7e0c6539
 ---
 # A reference solution
 
@@ -84,7 +84,7 @@ fin
 (We cut two lines before `fin`: the `SIGCHLD` signal that notifies the parent and a `wait4` that returns `ECHILD`, because there are no children left.)
 
 - The first line is `strace` itself launching `bash` with `execve`.
-- `clone(... SIGCHLD ...) = 3714761` is the `fork` from class 6: it creates the child and returns its PID to the parent. `clone` shows up because, according to fork(2), the C library’s `fork` function doesn’t use the `fork` system call but `clone`, with options that give the same effect. In another version `clone3` might show up.
+- `clone(... SIGCHLD ...) = 3714761` is the `fork`: it creates the child and returns its PID to the parent. `clone` shows up because, according to fork(2), the C library’s `fork` function doesn’t use the `fork` system call but `clone`, with options that give the same effect. In another version `clone3` might show up.
 - `[pid 3714761] execve("./leer", ...) = 0` is the `exec`: the child changes program and keeps its PID, 3714761, which is `leer`’s.
 - `wait4` is the parent, 3714760, waiting: it stays `<unfinished ...>` while the child runs and comes back (`resumed`) with the PID of the child that ended. Then `bash` writes `fin`.
 

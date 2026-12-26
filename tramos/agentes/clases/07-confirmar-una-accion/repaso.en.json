@@ -1,5 +1,5 @@
 {
-  "original": "3fbbff356f45",
+  "original": "25ce0e5c4059",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A tennis court’s program does a `SELECT`, sees that one slot is left and asks the person whether they want it. They take two minutes and say yes. The program takes the slot off with an `UPDATE` that has no condition. What’s the problem?",
@@ -8,7 +8,7 @@
         "It decides with a piece of data that may have changed in those two minutes",
         "None: the data was read from the database"
       ],
-      "explicacion": "What was read was true when it was read. In two minutes someone else may have taken the slot, and the `UPDATE` takes it off anyway. The way out from class 10 of Data and databases is to put the condition inside the change, with something like `AND libres > 0` (`libres` is “free”), and look at how many rows it changed. The most likely mistake is the third: coming from the database doesn’t keep a piece of data up to date. Today something similar happens with a person’s yes."
+      "explicacion": "What was read was true when it was read. In two minutes someone else may have taken the slot, and the `UPDATE` takes it off anyway. The way out is to put the condition inside the change, with something like `AND libres > 0` (`libres` is “free”), and look at how many rows it changed. The most likely mistake is the third: coming from the database doesn’t keep a piece of data up to date. Today something similar happens with a person’s yes."
     },
     "rep-2": {
       "enunciado": "Fictional case. A program runs `UPDATE vales SET usado = 1 WHERE numero = 8 AND usado = 0` (`vales` is “vouchers”, `usado` is “used” and `numero` is “number”). It gives no error and `cursor.rowcount` is 0. Voucher 8 exists. What do you know?",

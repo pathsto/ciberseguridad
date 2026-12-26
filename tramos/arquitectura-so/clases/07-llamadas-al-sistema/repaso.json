@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "rep-1",
-      "enunciado": "Caso ficticio. En Linux, un script con PID 4120 lanza `./indexador` en segundo plano y termina enseguida. `indexador` tiene el PID 4127 y trabaja con dos hilos. ¿Qué muestra después `ps -o pid,ppid,nlwp -p 4127`?",
+      "enunciado": "Optativa, para quien hizo la clase 6 de este tramo. Si no la hiciste, elegí cualquier opción y seguí: no cuenta como error. Caso ficticio. En Linux, un script con PID 4120 lanza `./indexador` en segundo plano y termina enseguida. `indexador` tiene el PID 4127 y trabaja con dos hilos. ¿Qué muestra después `ps -o pid,ppid,nlwp -p 4127`?",
       "tipo": "opcion",
       "opciones": [
         "Nada: cuando termina el script, el kernel termina también a los procesos que creó",
@@ -14,7 +14,7 @@
     },
     {
       "id": "rep-2",
-      "enunciado": "Caso ficticio, con el simulador `x86.py` de la clase 5 y `looping-race-nolock.s`. Dos hilos, cada uno con `bx=2` (suma dos veces), y un cambio de hilo cada 4 instrucciones (`-i 4`). La dirección 2000 empieza en 0. ¿En cuánto termina?",
+      "enunciado": "Optativa, para quien hizo la clase 5 de este tramo. Si no la hiciste, elegí cualquier opción y seguí: no cuenta como error. Caso ficticio, con el simulador `x86.py` de la clase 5 y `looping-race-nolock.s`. Dos hilos, cada uno con `bx=2` (suma dos veces), y un cambio de hilo cada 4 instrucciones (`-i 4`). La dirección 2000 empieza en 0. ¿En cuánto termina?",
       "tipo": "opcion",
       "opciones": [
         "En 3: en la segunda vuelta los dos hilos cargan 2 antes de que alguno guarde, y los dos guardan 3",

@@ -1,5 +1,5 @@
 ---
-original: b0d44fd3206c
+original: 46eae6a71950
 ---
 # How much CPU and memory to give it
 
@@ -7,7 +7,7 @@ When you create the virtual machine for the practice exercise, you’ll choose t
 
 ## What the manuals say
 
-**Memory.** In VirtualBox, the virtual machine’s memory is called **base memory**. What its manual says, in a few words of our own: VirtualBox reserves that memory every time the virtual machine starts, and the guest sees it as its computer’s memory. While the machine is running, that memory **belongs to the guest, not to the host**. That’s why there are two limits. If you give it too little, the virtual machine won’t manage to boot. If you give it so much that the host doesn’t have enough, the host spends its time moving memory to disk and practically grinds to a halt: the thrashing from the previous class.
+**Memory.** In VirtualBox, the virtual machine’s memory is called **base memory**. What its manual says, in a few words of our own: VirtualBox reserves that memory every time the virtual machine starts, and the guest sees it as its computer’s memory. While the machine is running, that memory **belongs to the guest, not to the host**. That’s why there are two limits. If you give it too little, the virtual machine won’t manage to boot. If you give it so much that the host doesn’t have enough, the host spends its time moving memory to disk and practically grinds to a halt: the thrashing from the review.
 
 The manual shows it with numbers: a 4 GB host that gives 2048 MB to a virtual machine is left with 2 GB for all its other programs while that machine runs.
 

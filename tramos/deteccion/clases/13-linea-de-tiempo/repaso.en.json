@@ -1,5 +1,5 @@
 {
-  "original": "308bddf9c0ff",
+  "original": "68f8f9cda71f",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. At a printer’s, the `prensa` account was Raúl’s until 3 June at 14:00 and from that time it is Inés’s. In the identities table, “desde” (from) is included and “hasta” (until) isn’t. There is a sign-in by `prensa` at exactly 14:00:00. In whose name does it go?",
@@ -17,7 +17,7 @@
         "That whoever wrote the report overlooked a line",
         "That the fact happened after the report"
       ],
-      "explicacion": "`hora` says when it happened and `hora_llegada`, from when it could be seen, as in class 4. At 09:30 the line wasn’t there, so it couldn’t be overlooked. The third option reads the arrival as if it were the fact. You will need to keep the two times apart at the end of this practice."
+      "explicacion": "`hora` says when it happened and `hora_llegada`, from when it could be seen. At 09:30 the line wasn’t there, so it couldn’t be overlooked. The third option reads the arrival as if it were the fact. You will need to keep the two times apart at the end of this practice."
     },
     "rep-3": {
       "enunciado": "Fictional case. At a cooperative, a query looks for whether the `tesoreria` account deleted receipts in April and returns zero rows. The log records deletions and isn’t missing any hour. Before writing “it didn’t delete any”, what do you test?",
@@ -26,7 +26,7 @@
         "That the query also returns zero in March and in May",
         "That `tesoreria` signed in to the system in April"
       ],
-      "explicacion": "A misspelled name also returns zero, with no warning. The control test, from class 5, shows that the query can find what it looks for. Returning zero in other months doesn’t prove that: a broken query always returns zero. And whether the account signed in or not answers another question."
+      "explicacion": "A misspelled name also returns zero, with no warning. The control test shows that the query can find what it looks for. Returning zero in other months doesn’t prove that: a broken query always returns zero. And whether the account signed in or not answers another question."
     }
   }
 }

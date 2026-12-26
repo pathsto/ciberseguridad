@@ -1,5 +1,5 @@
 {
-  "original": "4308548d48fe",
+  "original": "903177ebd22d",
   "titulo": "From program to process: what each running program has of its own",
   "objetivos": [
     "Identify which part of a process’s state is its own (identifier, registers, data memory, open files) and what it can share with another copy of the same program.",
@@ -9,7 +9,7 @@
     "Decide which order and which switching rule make better use of the CPU when a process waits for input and output."
   ],
   "saber_antes": [
-    "Translate a virtual address with a page table and read each page’s permissions, as in class 2 of this stage.",
+    "Translate a virtual address with a page table and read each page’s permissions, as in class 3 of this stage.",
     "Use the Debian virtual machine from class 3 and explain that a virtual CPU is time on a real CPU that gets shared out."
   ],
   "entender": [

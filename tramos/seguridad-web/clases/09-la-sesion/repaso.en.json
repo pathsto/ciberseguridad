@@ -1,8 +1,8 @@
 {
-  "original": "e4f37b44aa9a",
+  "original": "f8a9dd5c68fe",
   "preguntas": {
     "rep-1": {
-      "enunciado": "Fictional case. A veterinary clinic keeps the SHA-256 of each password in a table, without salt. Someone suggests using the same SHA-256 to keep some codes of 32 random bytes that the application generates. In which of the two uses is it enough?",
+      "enunciado": "Fictional case. A veterinary clinic keeps the SHA-256 of each password in a table, without salt, a random text that is different for each one. Someone suggests using the same SHA-256 to keep some codes of 32 random bytes that the application generates. In which of the two uses is it enough?",
       "opciones": [
         "In both: there is no way back from the hash to the original text",
         "For the codes: nobody can keep trying values until they hit one",

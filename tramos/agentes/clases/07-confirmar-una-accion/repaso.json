@@ -10,7 +10,7 @@
         "Ninguno: el dato se leyó de la base"
       ],
       "correcta": 1,
-      "explicacion": "Lo que se leyó valía cuando se leyó. En dos minutos otra persona pudo llevarse el turno, y el `UPDATE` descuenta igual. La salida de la clase 10 de Datos y bases de datos es poner la condición adentro del cambio, con algo como `AND libres > 0`, y mirar cuántas filas cambió. El error más probable es el tercero: que un dato salga de la base no lo mantiene al día. Hoy pasa algo parecido con el sí de una persona."
+      "explicacion": "Lo que se leyó valía cuando se leyó. En dos minutos otra persona pudo llevarse el turno, y el `UPDATE` descuenta igual. La salida es poner la condición adentro del cambio, con algo como `AND libres > 0`, y mirar cuántas filas cambió. El error más probable es el tercero: que un dato salga de la base no lo mantiene al día. Hoy pasa algo parecido con el sí de una persona."
     },
     {
       "id": "rep-2",

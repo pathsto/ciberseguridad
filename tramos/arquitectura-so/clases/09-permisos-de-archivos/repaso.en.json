@@ -1,5 +1,5 @@
 {
-  "original": "76336a1975d7",
+  "original": "d6349116b7dd",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. `strace` shows `openat(AT_FDCWD, \"/srv/datos/informe.txt\", O_RDONLY) = -1 EACCES (Permission denied)`. Does `informe.txt` exist? Which fix is the right one?",
@@ -26,7 +26,7 @@
         "A child of the shell, with another PID, created with `fork`, which replaced its program with `cat` via `exec`",
         "A kernel process, which opens the files on behalf of every program so that they don’t have to do it"
       ],
-      "explicacion": "A child of the shell. For an ordinary command, `bash` calls `fork`, which creates a child with another PID and a copy of the shell, and the child calls `exec` to replace its program with `cat`, as you saw in class 6. That process, now turned into `cat`, does the `openat`. The shell just waits. There’s one more fact you’ll use today: the child inherits from its parent the account it runs as. That’s why, when the kernel decides whether `stock.txt` can be opened, it will look at Tomás’s account, his shell’s, and not at the owner of `/usr/bin/cat`. And the kernel has no process that opens files for the others: it handles the call from the same process that makes it."
+      "explicacion": "A child of the shell. For an ordinary command, `bash` calls `fork`, which creates a child with another PID and a copy of the shell, and the child calls `exec` to replace its program with `cat`, as you saw in class 4. That process, now turned into `cat`, does the `openat`. The shell just waits. There’s one more fact you’ll use today: the child inherits from its parent the account it runs as. That’s why, when the kernel decides whether `stock.txt` can be opened, it will look at Tomás’s account, his shell’s, and not at the owner of `/usr/bin/cat`. And the kernel has no process that opens files for the others: it handles the call from the same process that makes it."
     }
   }
 }

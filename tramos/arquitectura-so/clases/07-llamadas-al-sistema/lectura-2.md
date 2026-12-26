@@ -4,7 +4,7 @@ En la traza de `cat`, cada llamada devolvió un número, y `cat` siguió según 
 
 ## El número que devuelve `openat`
 
-El 3 que devolvió `openat` es un **descriptor de archivo** (*file descriptor*): un número entero, propio de cada proceso, que es la posición de una entrada en su tabla de archivos abiertos. Es lo que en la clase 6 viste en `/proc/<PID>/fd`, y se parece a un handle de Windows: el proceso no maneja el archivo, maneja un número que el kernel le dio.
+El 3 que devolvió `openat` es un **descriptor de archivo** (*file descriptor*): un número entero, propio de cada proceso, que es la posición de una entrada en su tabla de archivos abiertos. Es lo que en la clase 4 viste en `/proc/<PID>/fd`, y se parece a un handle de Windows: el proceso no maneja el archivo, maneja un número que el kernel le dio.
 
 Todo proceso arranca con tres descriptores abiertos: el 0, la **entrada estándar**; el 1, la **salida estándar**; y el 2, la **salida de errores**. Cuando un proceso abre un archivo, el kernel le da **el descriptor libre de número más bajo**. Por eso el primer archivo que abre un programa recibe casi siempre el 3.
 

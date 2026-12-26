@@ -1,5 +1,5 @@
 {
-  "original": "c08a4baec6fc",
+  "original": "b340911e1f81",
   "titulo": "Reviewing a filter’s rules: reason, owner and expiry date",
   "objetivos": [
     "Tell apart a shadowed rule, a repeated one, one that is too broad and one that is needed even though its counter is at zero, with a connection that shows it.",
@@ -9,7 +9,7 @@
   ],
   "saber_antes": [
     "Read nftables rules and say which one decides a packet, as in class 14 of Data networks.",
-    "Turn a permission table into rules and test them over IPv4 and over IPv6, with a control test, as in class 15 of Data networks.",
+    "Turn a permission table into rules: each permission becomes a rule and is tested over IPv4 and over IPv6. A control test, which has to pass, shows that the service was working.",
     "Explain why an unneeded permission is a risk even if nobody uses it, as in class 14 of Introduction to security."
   ],
   "entender": [

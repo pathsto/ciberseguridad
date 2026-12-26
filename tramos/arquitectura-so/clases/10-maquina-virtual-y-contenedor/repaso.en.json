@@ -1,5 +1,5 @@
 {
-  "original": "f6600e396001",
+  "original": "50b4ad2785fc",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. `/srv/ferreteria/precios` is `drwxr-xr-x marta ferreteria`. Inside, `ofertas.txt` is `-rw-rw-rw- marta ferreteria`. Lucía isn’t in the `ferreteria` group. Can she change the contents of `ofertas.txt`? Can she remove it?",
@@ -20,13 +20,13 @@
       "explicacion": "The kernel. As you saw in class 7, a program in user mode can’t read the disk or jump into the kernel’s code: it makes a system call, the CPU switches to kernel mode and the kernel resolves the path, checks the permissions and returns a descriptor or an error, such as `ENOENT` or `EACCES`. The C library only prepares the call. And root also makes system calls: the difference is that the kernel skips some checks for it, not that the program touches the disk. Today you’ll use this to find out which kernel handles a program running in a container."
     },
     "rep-3": {
-      "enunciado": "Fictional case. On a machine with Debian, `ps -o pid,ppid,args -p 4120` shows that the `servidor` process has PPID 1. What can you conclude?",
+      "enunciado": "Fictional case. On Linux, if a process’s parent ends, the process goes on and another one adopts it, almost always process 1. On a machine with Debian, `ps -o pid,ppid,args -p 4120` shows that the `servidor` process has PPID 1. What can you conclude?",
       "opciones": [
         "That `servidor` is the machine’s first process: the PPID is the order number in which each process was launched",
         "That process 1 launched it, or that its parent ended and 1 adopted it; with that fact alone, you can’t tell which",
         "That `servidor` was orphaned and the kernel will terminate it right away, because a process can’t go on without its parent"
       ],
-      "explicacion": "That its parent is now process 1, `systemd` on Debian. It may be that 1 launched it, as it does with services, or that the original parent ended and 1 adopted it, as you saw in class 6: no system terminates the children when the parent ends. To tell them apart you’d need other facts, such as the service’s log. The PPID is the parent’s PID, not an order number: the first process is the one with PID 1. Today you’ll see a process with PID 1 that isn’t `systemd`."
+      "explicacion": "That its parent is now process 1, `systemd` on Debian. It may be that 1 launched it, as it does with services, or that the original parent ended and 1 adopted it: no system terminates the children when the parent ends. To tell them apart you’d need other facts, such as the service’s log. The PPID is the parent’s PID, not an order number: the first process is the one with PID 1. Today you’ll see a process with PID 1 that isn’t `systemd`."
     }
   }
 }

@@ -1,5 +1,5 @@
 ---
-original: 2410319dbc97
+original: 0bbdbb75f765
 ---
 # What the program can’t do on its own
 
@@ -22,7 +22,7 @@ If any program could give orders to the disk, it could read it whole, other peop
 - In **user mode** the programs run. What they can do is limited: if an instruction tries, for example, to send an I/O command to a device, the CPU raises an exception and the operating system will probably end the process.
 - In **kernel mode** the operating system runs: the **kernel**. There anything goes: giving orders to devices and running the restricted instructions.
 
-Windows works the same way. Its documentation says that applications run in user mode and the core components of the system, in kernel mode; that each application gets its own virtual address space and its own handle table, as you saw in class 6; and that a process in user mode can’t use the virtual addresses reserved for the operating system.
+Windows works the same way. Its documentation says that applications run in user mode and the core components of the system, in kernel mode; that each application gets its own virtual address space and its own handle table, the numbers it uses to name what it has open; and that a process in user mode can’t use the virtual addresses reserved for the operating system.
 
 ## The system call
 

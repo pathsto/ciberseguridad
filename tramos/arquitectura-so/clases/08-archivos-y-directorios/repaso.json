@@ -14,7 +14,7 @@
     },
     {
       "id": "rep-2",
-      "enunciado": "Caso ficticio. Un programa de Linux tiene dos hilos. El hilo A abre `ventas.csv`, que recibe el descriptor 3, lee una parte y llama a `close(3)`. Un rato después, sin que el programa abra nada más, el hilo B llama a `read(3, buf, 100)`. ¿Qué pasa?",
+      "enunciado": "Optativa, para quien hizo la clase 5 de este tramo. Si no la hiciste, elegí cualquier opción y seguí: no cuenta como error. Caso ficticio. Un programa de Linux tiene dos hilos. El hilo A abre `ventas.csv`, que recibe el descriptor 3, lee una parte y llama a `close(3)`. Un rato después, sin que el programa abra nada más, el hilo B llama a `read(3, buf, 100)`. ¿Qué pasa?",
       "tipo": "opcion",
       "opciones": [
         "`read` devuelve -1 con `EBADF`: los descriptores son del proceso, así que el `close` de A también cerró el 3 para B",
@@ -34,7 +34,7 @@
         "Que el proceso 2210 tiene cuatro descriptores abiertos: 0, 1 y 2 van a la terminal, y el 3 es `ventas.csv`"
       ],
       "correcta": 2,
-      "explicacion": "Cada entrada de `/proc/<PID>/fd` es un descriptor abierto del proceso, con el nombre del número y un enlace a lo que tiene abierto, como viste en la clase 6. Los tres primeros son la entrada, la salida y la salida de errores, que acá van a la terminal; el 3 es el primer archivo que abrió, el descriptor libre más bajo, como en la clase 7. `/proc` no es una carpeta del disco: es un sistema de archivos que arma el kernel para mostrar el estado de los procesos, y ahí no se copia nada. Y los números no son inodes: son descriptores, propios de cada proceso, que van del 0 en adelante. En esta clase vas a usar esta carpeta para encontrar un archivo que ya no tiene nombre."
+      "explicacion": "Cada entrada de `/proc/<PID>/fd` es un descriptor abierto del proceso, con el nombre del número y un enlace a lo que tiene abierto, como viste en la clase 4. Los tres primeros son la entrada, la salida y la salida de errores, que acá van a la terminal; el 3 es el primer archivo que abrió, el descriptor libre más bajo, como en la clase 7. `/proc` no es una carpeta del disco: es un sistema de archivos que arma el kernel para mostrar el estado de los procesos, y ahí no se copia nada. Y los números no son inodes: son descriptores, propios de cada proceso, que van del 0 en adelante. En esta clase vas a usar esta carpeta para encontrar un archivo que ya no tiene nombre."
     }
   ]
 }

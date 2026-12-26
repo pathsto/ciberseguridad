@@ -1,5 +1,5 @@
 {
-  "original": "d0560aa55a07",
+  "original": "82da41bac61a",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A company rents a server to run the systems of two clients that compete with each other. Each one will have its programs and its data. If one client’s program had a flaw that let it attack what lies beneath it, what should be used to separate the two clients?",
@@ -49,7 +49,7 @@
         "The kernel terminates it: when the PID 1 of a process namespace ends, all the processes in that namespace die",
         "It keeps going, now as the container’s PID 1: the kernel passes the number to the oldest process left in the namespace"
       ],
-      "explicacion": "The kernel terminates it. According to pid_namespaces(7), if the PID 1 of a process namespace ends, the kernel sends `SIGKILL` to all the other processes in that namespace. That’s why the container ends when its main process ends. In our own test, `docker run --rm alpine:3.22 sh -c 'sleep 100 & echo lanzado; exit 0'` ended in 0.19 seconds, and no `sleep 100` was left on the machine. The first option applies class 6’s rule, which holds for an orphan whose parent isn’t the PID 1 of its namespace: inside a container, the one that adopts is the container’s PID 1, and if that’s the one that ended, nobody is left. The number 1 isn’t passed to another process."
+      "explicacion": "The kernel terminates it. According to pid_namespaces(7), if the PID 1 of a process namespace ends, the kernel sends `SIGKILL` to all the other processes in that namespace. That’s why the container ends when its main process ends. In our own test, `docker run --rm alpine:3.22 sh -c 'sleep 100 & echo lanzado; exit 0'` ended in 0.19 seconds, and no `sleep 100` was left on the machine. The first option applies the rule that holds for an orphan whose parent isn’t the PID 1 of its namespace: inside a container, the one that adopts is the container’s PID 1, and if that’s the one that ended, nobody is left. The number 1 isn’t passed to another process."
     }
   }
 }

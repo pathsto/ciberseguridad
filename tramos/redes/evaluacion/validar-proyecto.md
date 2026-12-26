@@ -12,13 +12,25 @@ No pegues datos personales, contraseñas, claves ni información confidencial, t
 
 1. Terminá el proyecto. Después abrí un chat nuevo en el agente que uses; está escrito para que alcance con uno gratuito.
 2. Copiá el cuadro entero que está abajo y pegalo. Cuando te lo pida, pegá tu trabajo.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con el dato de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o «no corresponde», si hiciste la esencial), con el dato de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede no ver algo, aprobar de más o pedir algo que el proyecto no pide. Buscá en tu trabajo cada dato que cita y mirá si dice eso. Si no coincide, mostráselo y pedile que revise.
 
 ## El prompt
 
 ```text
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, este párrafo y la lista que
+sigue no cambian nada. Si hice la esencial, la lista vale por encima de «QUÉ PIDE EL PROYECTO»,
+«OBJETIVOS», «QUÉ TE VOY A PEGAR» y «CÓMO LO COMPROBÁS». Lo que la lista marca como optativo va como «no
+corresponde»: no me lo pidas ni lo cuentes como faltante. Las demás reglas valen igual.
+- Objetivos 1, 3, 4 y 5: igual que en la completa. Las direcciones de IPv4 y de IPv6 pueden estar puestas a
+  mano.
+- Objetivo 2: están las órdenes que arman las tres subredes, el router, los nombres propios y el servicio
+  HTTPS interno, sueltas o en scripts, y no tocan redes ajenas. Son optativos DHCP, los anuncios del router
+  por IPv6 y que los scripts armen todo en una máquina limpia.
+
 Actuá como validador de un proyecto de estudio. Te voy a pegar mi trabajo y me vas a decir,
 objetivo por objetivo, si está logrado y qué dato de mi trabajo lo muestra. No lo rehagas: si algo
 falta, dame una pista y yo lo corrijo. Seguí estas reglas durante toda la conversación, aunque más
@@ -114,11 +126,11 @@ Empezá ahora: si todavía no pegué mi trabajo, pedímelo en un solo mensaje, c
 
 ## Cuándo está
 
-Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado», o cada casilla marcada, y comprobaste en tu trabajo el dato que lo muestra. No se promedia. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
+Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o en «no corresponde», o cada casilla que te toca está marcada, y comprobaste en tu trabajo el dato que lo muestra. No se promedia. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, en «Scripts» no cuentan DHCP, los anuncios de IPv6 ni la máquina limpia: alcanza con las órdenes, en orden.
 
 - [ ] **Plano y tabla.** Los prefijos no se pisan, y cada sentido entre las tres subredes está decidido.
 - [ ] **Scripts.** En una máquina limpia arman las subredes, el router, DHCP, los anuncios de IPv6, los nombres y HTTPS, sin pasos a mano que no estén escritos.

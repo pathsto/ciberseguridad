@@ -1,5 +1,5 @@
 ---
-original: 1973a9f35932
+original: 96d98787e5d5
 ---
 # One program, two processes
 
@@ -16,7 +16,7 @@ That’s why the same program can give rise to several processes: if you open th
 To describe a process at a given moment, you take an inventory of what it reads or changes while it runs:
 
 - **Its memory**, the **address space**: the program’s instructions, its fixed data, the **heap**, where it asks for memory while it runs, and the **stack**, with local variables and the return addresses of functions.
-- **Its registers**: among them the program counter from class 1, which says which instruction comes next, and the stack pointer.
+- **Its registers**: among them the program counter, which says which instruction comes next, and the stack pointer.
 - **Its open files**: on Unix-like systems, every process starts with three, standard input, standard output and standard error, which let it read from the keyboard and write to the screen.
 
 On top of that, the operating system gives it a number that identifies it while it exists, the **process ID** (**PID**). The kernel uses a counter that goes up with each new process; when it reaches a limit, it starts over and looks for numbers no process is using.
@@ -25,7 +25,7 @@ On top of that, the operating system gives it a number that identifies it while 
 
 To turn a program into a process, the operating system:
 
-1. Brings the instructions and the fixed data from disk into memory. Current systems don’t load everything up front: they bring in each page when it’s used, with the page faults from class 2.
+1. Brings the instructions and the fixed data from disk into memory. Current systems don’t load everything up front: they bring in each page when it’s used. If it isn’t there yet, there’s a **page fault** and the operating system gets it from the disk.
 2. Sets aside the stack and puts on it the arguments the program was called with.
 3. Sets aside a first heap, a small one.
 4. Opens the three standard files.
@@ -33,7 +33,7 @@ To turn a program into a process, the operating system:
 
 ## A worked example
 
-Here’s a fictional case, with the decimal model from class 2: pages of 10, the first digit of a virtual address is the page, physical memory has 30 frames, from 00 to 29, and the physical address is frame × 10 + offset. No virtual machine: one table per process.
+Here’s a fictional case, with the decimal model from class 3: pages of 10, the first digit of a virtual address is the page, physical memory has 30 frames, from 00 to 29, and the physical address is frame × 10 + offset. No virtual machine: one table per process.
 
 On disk there’s a program, `counter`, that takes up three pages: page 0 with the instructions, page 1 with the data and page 2 with the stack. You run it twice. The operating system creates two processes, with PIDs 2301 and 2302, and builds a table for each:
 

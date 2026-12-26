@@ -1,5 +1,5 @@
 ---
-original: dc7bbe4543b7
+original: ae9a6e8ea882
 ---
 # Your file in the `strace` trace
 
@@ -36,7 +36,7 @@ Start the Debian virtual machine from class 3 and log in with **your user, not a
    ```
 
    Mark each expected line as **same**, **different** or **didn’t expect it**. How many bytes did `cat` ask for in each `read`? If you try `cat propio.txt > copia.txt`, you may see `copy_file_range` instead of `read` and `write`: look it up in its man page and write down what it does.
-4. Write the `leer` program from the second reading with `nano leer.c` and compile it with `gcc -Wall -o leer leer.c`. If you don’t have `gcc`, install it as in class 5.
+4. Write the `leer` program from the second reading with `nano leer.c` and compile it with `gcc -Wall -o leer leer.c`. If you don’t have `gcc`, install it with `sudo apt install gcc libc6-dev`.
 5. **The count.** Choose two read sizes $b$: one that divides $n$ and one that doesn’t. For each one, **before running it**, work out with the formula from the reading how many `read` calls you expect and what each one will return. Then:
 
    ```sh
@@ -75,7 +75,7 @@ Start the Debian virtual machine from class 3 and log in with **your user, not a
    strace -f -e trace=clone,clone3,execve,wait4 bash -c './leer propio.txt 100 > /dev/null; echo fin'
    ```
 
-   Mark which line creates the child process, which one changes its program and which one waits for it to end. Relate it to `fork` and `exec` from class 6: why does `clone` show up and not `fork`? Look it up in the “C library/kernel differences” subsection of [fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html).
+   Mark which line creates the child process, which one changes its program and which one waits for it to end. Relate it to `fork`, which creates the child, and `exec`, which changes its program: why does `clone` show up and not `fork`? Look it up in the “C library/kernel differences” subsection of [fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html).
 
 **To pick up again:** save both outputs, the `ps` one and your explanations.
 

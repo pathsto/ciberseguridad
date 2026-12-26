@@ -65,7 +65,7 @@
         "No: la cuenta de control solo encuentra préstamos perdidos, no los que se repiten"
       ],
       "correcta": 1,
-      "explicacion": "No se sigue. Si el apellido es único, ningún préstamo se repite; pero que ninguno se repita no prueba que sea único. Es una implicación leída al revés, como en la clase 2 de Lógica. Dos lectores Sosa sin préstamos no reciben flechas y no se notan hasta que uno pida un libro. La primera opción supone que todos tienen préstamos. La tercera llega al «no» por una razón falsa: si un préstamo se repite, la suma se pasa y la cuenta lo muestra. Para saber si el apellido es único hay que mirar la tabla de lectores, y para que lo siga siendo hace falta una regla."
+      "explicacion": "No se sigue. Si el apellido es único, ningún préstamo se repite; pero que ninguno se repita no prueba que sea único. Es una implicación leída al revés: «si pasa A, pasa B» no dice que, si pasa B, haya pasado A. Dos lectores Sosa sin préstamos no reciben flechas y no se notan hasta que uno pida un libro. La primera opción supone que todos tienen préstamos. La tercera llega al «no» por una razón falsa: si un préstamo se repite, la suma se pasa y la cuenta lo muestra. Para saber si el apellido es único hay que mirar la tabla de lectores, y para que lo siga siendo hace falta una regla."
     }
   ]
 }

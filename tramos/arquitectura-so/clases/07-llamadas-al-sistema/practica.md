@@ -33,7 +33,7 @@ Arrancá la máquina virtual con Debian de la clase 3 y entrá con **tu usuario,
    ```
 
    Marcá cada línea esperada como **igual**, **distinta** o **no la esperaba**. ¿Cuántos bytes pidió `cat` en cada `read`? Si probás `cat propio.txt > copia.txt`, puede que en lugar de `read` y `write` veas `copy_file_range`: buscala en su página de manual y anotá qué hace.
-4. Escribí el programa `leer` de la segunda lectura con `nano leer.c` y compilalo con `gcc -Wall -o leer leer.c`. Si no tenés `gcc`, instalalo como en la clase 5.
+4. Escribí el programa `leer` de la segunda lectura con `nano leer.c` y compilalo con `gcc -Wall -o leer leer.c`. Si no tenés `gcc`, instalalo con `sudo apt install gcc libc6-dev`.
 5. **La cuenta.** Elegí dos tamaños de lectura $b$: uno que divida a $n$ y otro que no. Para cada uno, **antes de correrlo**, calculá con la fórmula de la lectura cuántos `read` esperás y qué va a devolver cada uno. Después:
 
    ```sh
@@ -72,7 +72,7 @@ Arrancá la máquina virtual con Debian de la clase 3 y entrá con **tu usuario,
    strace -f -e trace=clone,clone3,execve,wait4 bash -c './leer propio.txt 100 > /dev/null; echo fin'
    ```
 
-   Marcá qué línea crea el proceso hijo, cuál le cambia el programa y cuál espera a que termine. Relacionalo con `fork` y `exec` de la clase 6: ¿por qué aparece `clone` y no `fork`? Buscalo en la subsección «C library/kernel differences» de [fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html).
+   Marcá qué línea crea el proceso hijo, cuál le cambia el programa y cuál espera a que termine. Relacionalo con `fork`, que crea el hijo, y `exec`, que le cambia el programa: ¿por qué aparece `clone` y no `fork`? Buscalo en la subsección «C library/kernel differences» de [fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html).
 
 **Para retomar:** guardá las dos salidas, la de `ps` y tus explicaciones.
 
