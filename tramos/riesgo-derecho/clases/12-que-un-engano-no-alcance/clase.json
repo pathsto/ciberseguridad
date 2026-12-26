@@ -1,0 +1,149 @@
+{
+  "id": "riesgo-derecho/12",
+  "titulo": "Que un engaño no alcance: procesos que aguantan",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Confirmar un pedido por una vía que no eligió el propio mensaje, como en la clase 8 de Introducción a la seguridad y modelado de amenazas.",
+    "Completar una tabla y sumar horas a mano. No hace falta programar."
+  ],
+  "entender": [
+    "Por qué un trámite no puede depender de que alguien se dé cuenta de que un pedido es falso.",
+    "Por qué dos personas que leen el mismo mensaje frenan lo mismo que una, y por qué una instrucción al agente no reemplaza a un permiso.",
+    "Por qué un pedido urgente o de la dirección no puede ser una excepción, y qué se hace para que lo verdadero termine igual."
+  ],
+  "construir": {
+    "que": "Tres trámites de una academia ficticia, con las barreras que hacen falta, lo que demora cada una y diez tarjetas resueltas antes y después.",
+    "comprobar": "Pasá las diez tarjetas suponiendo que todos creen todo: cada engaño se frena en un paso escrito y los tres pedidos verdaderos terminan. Después sacá una barrera por vez: tendría que volver a fallar alguna tarjeta. Si un engaño solo se frena porque alguien sospechó, falta una barrera."
+  },
+  "objetivos": [
+    "Marcar en un trámite el paso donde una sola persona, o un agente, puede causar todo el daño, y quién trajo el dato que mira",
+    "Elegir la menor barrera que frena un pedido falso aunque se crea",
+    "Distinguir una barrera que usa otra fuente de una que repite la del pedido",
+    "Calcular cuánto demora cada barrera y lograr que los pedidos verdaderos terminen",
+    "Probar un trámite con tarjetas, antes y después, y decir qué no demuestra esa prueba"
+  ],
+  "requiere": [
+    "intro-seguridad/08"
+  ],
+  "minutos": 278,
+  "bibliografia": [
+    {
+      "ref": "ncsc-phishing",
+      "grupo": "base",
+      "para_que": "Solo en inglés. Las capas 2 y 3: trámites que se confirman por otro camino y cuentas con menos permisos. Es la que se lee en la práctica."
+    },
+    {
+      "ref": "ic3-correo",
+      "grupo": "base",
+      "para_que": "Solo en inglés. La definición y las recomendaciones: verificar por otro canal un pedido de cambiar datos de una cuenta. Es el que se lee en la práctica."
+    },
+    {
+      "ref": "csf-es",
+      "grupo": "base",
+      "para_que": "En español. PR.AA-05, en la página 21 del apéndice A: privilegio mínimo y separación de funciones."
+    },
+    {
+      "ref": "csf-en",
+      "grupo": "base",
+      "para_que": "El mismo marco, en inglés. PR.AA-05 está en la página 20 del apéndice A."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El coro que paga su salón (7 min)",
+      "texto": "Caso ficticio. Un coro le paga todos los meses al salón donde ensaya. Hoy llegó un correo desde la dirección de siempre del salón: «Cambiamos de cuenta. Por favor, paguen hoy en la nueva». Lo recibe Iris, que hace los pagos. Lee todo dos veces y no hay nada raro para encontrar. Escribí: 1) cómo tendría que ser el trámite del coro para que la plata no vaya a otra cuenta si el correo es falso, aunque Iris lo crea; 2) cuánto demora lo que proponés; 3) qué pasa con el salón si el correo era verdadero. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "El paso donde se juega todo (7 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Antes de la acción (7 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cinco barreras y qué frena cada una (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Frena o parece que frena? (7 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Que lo verdadero también termine (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Lo urgente y lo escrito (7 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Tres trámites y diez tarjetas (140 min)"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md",
+      "titulo": "Más firmas y más días (20 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "Las notas del depósito de instrumentos (20 min)",
+      "pista": "Antes de aceptar que una firma o un tope frenan algo, buscá qué mira esa persona y qué queda permitido debajo del tope."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (21 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tus trámites, probados (20 min)"
+    }
+  ]
+}
