@@ -1,5 +1,5 @@
 {
-  "original": "041309e1d46b",
+  "original": "38b763d704f2",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -77,6 +77,10 @@
       "titulo": "CloudTrail userIdentity element",
       "por_que": "Class 7. Read: the type field and the source identity. It shows what is missing to know who used a shared role. Link only."
     },
+    "aws-lecturas": {
+      "titulo": "Logging options for Amazon S3",
+      "por_que": "Class 7. Read: the note on which requests CloudTrail records. It says anonymous requests do appear. Link only."
+    },
     "owasp-iac": {
       "titulo": "Infrastructure as Code Security Cheat Sheet",
       "por_que": "Classes 8 and 13. Read: “Develop and Distribute”, “Deploy” and “Runtime”. It gives a short list of what to look at before and after applying a change."
@@ -104,6 +108,10 @@
     "k8s-controladores": {
       "titulo": "Kubernetes: Controllers (Spanish edition)",
       "por_que": "Class 11. Read: the page, in Spanish and in English. It compares the control loop with a thermostat. The English edition is at the same address without es."
+    },
+    "k8s-replicaset": {
+      "titulo": "Kubernetes: ReplicaSet",
+      "por_que": "Class 11. Read: “Deleting just a ReplicaSet”. It says it makes no effort to make existing Pods match a new template."
     },
     "k8s-rbac": {
       "titulo": "Kubernetes: Using RBAC Authorization",
