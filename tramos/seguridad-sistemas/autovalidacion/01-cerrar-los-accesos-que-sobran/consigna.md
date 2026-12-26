@@ -18,10 +18,10 @@ Caso ficticio. El equipo se llama `carpa` y tiene Debian 13. Hoy es lunes 1 de f
 | Cuenta | Qué tiene que poder | Por dónde entra |
 | --- | --- | --- |
 | `odile` | Administrar todo el equipo | SSH, con su clave |
-| `ciro` | Dos cosas con permisos ajenos: reiniciar `cartelera.service` y corregir `/srv/circo/funciones.txt`. Nada más | SSH, con su clave |
+| `ciro` | Dos cosas con permisos ajenos: reiniciar `anuncios.service` y corregir `/srv/circo/funciones.txt`. Nada más | SSH, con su clave |
 | `mabel` | Trabajar con sus planillas, en `/srv/circo/cuotas` | SSH, con su clave |
 | `tadea` | Subir rutinas. Da clases hasta el 28 de febrero **inclusive** | SSH, con su clave |
-| `cartelera` | Correr el servicio `cartelera` | Por ningún lado |
+| `anuncios` | Correr el servicio `anuncios` | Por ningún lado |
 | `respaldo` | Entregar la copia que la computadora de la oficina pide todas las noches, a las 2:00. Nada más | SSH, con la clave de la oficina |
 
 Además:
@@ -44,7 +44,7 @@ En los listados, `…` es un recorte nuestro. Los comandos se corrieron hoy, com
 | `lauti` | 1003 | `/bin/bash` | `L` | `never` | — |
 | `tadea` | 1004 | `/bin/bash` | `P` | `Feb 28, 2027` | — |
 | `respaldo` | 995 | `/bin/bash` | `L` | `never` | — |
-| `cartelera` | 996 | `/usr/sbin/nologin` | `L` | `never` | — |
+| `anuncios` | 996 | `/usr/sbin/nologin` | `L` | `never` | — |
 
 Lauti ayudaba con el equipo y dejó la escuela en diciembre.
 
@@ -87,12 +87,12 @@ kbdinteractiveauthentication yes
 
 ```text
 /etc/sudoers.d/circo
-    ciro  ALL=(root) /usr/bin/systemctl restart cartelera*
+    ciro  ALL=(root) /usr/bin/systemctl restart anuncios*
     ciro  ALL=(root) /usr/bin/vim /srv/circo/funciones.txt
-    lauti ALL=(root) NOPASSWD: /usr/bin/systemctl restart cartelera.service
+    lauti ALL=(root) NOPASSWD: /usr/bin/systemctl restart anuncios.service
 ```
 
-`funciones.txt` es de `cartelera`, con permisos `-rw-r--r--`. La carpeta `/srv/circo` es de root, con permisos `drwxr-xr-x`.
+`funciones.txt` es de `anuncios`, con permisos `-rw-r--r--`. La carpeta `/srv/circo` es de root, con permisos `drwxr-xr-x`.
 
 **E. Las sesiones.** Las que están abiertas ahora, además de la tuya, y cuatro renglones del registro de SSH. La copia de la noche tarda diez minutos.
 
@@ -149,9 +149,9 @@ Para cada ingreso decidí **si entra** y **qué lo decide**: el número de líne
 | b | Boletería: alguien prueba con `lauti` y la contraseña que Lauti usaba. Sin fallos anotados |
 | c | Boletería: `odile`, contraseña correcta, un minuto después de cuatro contraseñas equivocadas seguidas |
 | d | Boletería: el 3 de marzo, con la cuenta de `tadea` ya vencida, su contraseña correcta. Sin fallos anotados |
-| e | Panel: la passkey de Odile, con banderas 29. Todo lo demás es lo esperado |
+| e | Panel: la passkey de Odile, con banderas 13. Todo lo demás es lo esperado |
 | f | Panel: la passkey de Odile, con banderas 9. Todo lo demás es lo esperado |
-| g | Panel: la passkey de Odile, con origen `https://inscripciones.circo.example:8443`. Todo lo demás es lo esperado |
+| g | Panel: la passkey de Odile, con origen `https://inscripciones.circo.example:9443`. Todo lo demás es lo esperado |
 | h | Panel: un código que el teléfono de Mabel mostró de 10:00:30 a 10:00:59. Llega a las 10:01:24 y nadie lo había usado |
 | i | Panel: el mismo código de la h, desde otra computadora, a las 10:01:27 |
 | j | Panel: un código que el teléfono de Mabel mostró de 10:05:00 a 10:05:29. Llega a las 10:06:02 y nadie lo había usado |

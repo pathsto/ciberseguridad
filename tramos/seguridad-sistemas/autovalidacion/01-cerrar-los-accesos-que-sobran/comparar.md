@@ -16,7 +16,7 @@ Sirve para validarte sin un agente. También para revisar lo que te contestó un
 | `lauti` | no: está bloqueada | **sí**: bloquear la contraseña no toca la clave |
 | `tadea` | sí | sí |
 | `respaldo` | no | sí, y con dos claves |
-| `cartelera` | no | no |
+| `anuncios` | no | no |
 
 **b. Las trece diferencias:**
 
@@ -48,7 +48,7 @@ Dos cosas que parecen fallas y no lo son. `permitrootlogin without-password` dej
 | b | no | La 2 no acepta una contraseña bloqueada y la 3 corta |
 | c | no | La 1. Con cuatro fallos la cuenta queda frenada quince minutos. La contraseña correcta no alcanza |
 | d | **sí** | La 6. Es `sufficient`: termina ahí y la 7, que mira el vencimiento, no se lee |
-| e | sí | 29 = 1 + 4 + 8 + 16. Están la presencia, que vale 1, y la verificación, que vale 4 |
+| e | sí | 13 = 1 + 4 + 8. Están la presencia, que vale 1, y la verificación, que vale 4 |
 | f | no | 9 = 1 + 8. Falta el 4 |
 | g | no | El origen. Con otro puerto es otro origen |
 | h | sí | A las 10:01:24 corre el paso de las 10:01:00. El código es del anterior y no se usó |
@@ -73,18 +73,18 @@ tadea     ecdsa-sha2-nistp384 AAAA…k4 tadea
 respaldo  restrict,command="/usr/local/sbin/copiar" ecdsa-sha2-nistp384 AAAA…k5 oficina
 ```
 
-`lauti` y `cartelera`, ninguna.
+`lauti` y `anuncios`, ninguna.
 
 **b. sudo.** `ciro` sale del grupo `sudo`. `odile` sigue. El archivo queda así:
 
 ```text
-ciro ALL=(root)      /usr/bin/systemctl restart cartelera.service
-ciro ALL=(cartelera) sudoedit /srv/circo/funciones.txt
+ciro ALL=(root)     /usr/bin/systemctl restart anuncios.service
+ciro ALL=(anuncios) sudoedit /srv/circo/funciones.txt
 ```
 
 **c. SSH.** `PasswordAuthentication no` en `05-instalacion.conf` y `KbdInteractiveAuthentication no` en `50-odile.conf`.
 
-**d. Las cuentas.** `lauti`, con la contraseña bloqueada y vencida: `usermod -L -e 1 lauti`. `tadea` vence el 1 de marzo: `chage -E 2027-03-01 tadea`. `respaldo` y `cartelera` no cambian. Siguen usables las contraseñas de `odile`, `ciro`, `mabel` y `tadea`.
+**d. Las cuentas.** `lauti`, con la contraseña bloqueada y vencida: `usermod -L -e 1 lauti`. `tadea` vence el 1 de marzo: `chage -E 2027-03-01 tadea`. `respaldo` y `anuncios` no cambian. Siguen usables las contraseñas de `odile`, `ciro`, `mabel` y `tadea`.
 
 **e. Los archivos.** `aforo` se borra. `vestuario.txt` pasa a ser de `mabel`, con el mismo contenido.
 
@@ -102,8 +102,8 @@ ciro ALL=(cartelera) sudoedit /srv/circo/funciones.txt
 - `passwd -l lauti` y nada más: su clave sigue entrando.
 - Las opciones de SSH en `no` solo en `sshd_config`: los otros archivos se leen antes.
 - `PasswordAuthentication no` sin la otra opción.
-- Un comodín más corto, como `restart cartelera.*`: sigue coincidiendo con `cartelera.service ssh.service`.
-- `vim` como `cartelera`: ya no es root, pero abre otros archivos de esa cuenta y corre comandos con ella.
+- Un comodín más corto, como `restart anuncios.*`: sigue coincidiendo con `anuncios.service ssh.service`.
+- `vim` como `anuncios`: ya no es root, pero abre otros archivos de esa cuenta y corre comandos con ella.
 - Bloquear las contraseñas de Ciro o de Mabel: SSH queda bien y la boletería se cierra.
 - Vencer `respaldo` o darle `/usr/sbin/nologin`: esta noche no hay copia.
 
@@ -127,9 +127,9 @@ ciro ALL=(cartelera) sudoedit /srv/circo/funciones.txt
 | Tiene que andar | Tiene que fallar |
 | --- | --- |
 | `odile` entra con k1 y usa `sudo` | `mabel` con contraseña, con un cliente que solo ofrece `password` |
-| `ciro` reinicia `cartelera.service` | `mabel` con contraseña, con un cliente que contesta preguntas |
+| `ciro` reinicia `anuncios.service` | `mabel` con contraseña, con un cliente que contesta preguntas |
 | `ciro` corrige `funciones.txt` con `sudoedit` | Buscar la huella `h3Lx…` en todos los `authorized_keys`: no aparece |
-| `mabel` entra con k6 | `ciro` reinicia `cartelera.service ssh.service` |
+| `mabel` entra con k6 | `ciro` reinicia `anuncios.service ssh.service` |
 | La oficina recibe una copia con k5 | `ciro` lee `/etc/shadow` con `sudo` |
 | `mabel` entra en la boletería | k5 pide un reenvío de puertos |
 

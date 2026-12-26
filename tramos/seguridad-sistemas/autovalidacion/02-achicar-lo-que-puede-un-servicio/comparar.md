@@ -106,8 +106,8 @@ La fila que vale es la de `trixie`.
 
 | Equipo | ¿Corre el arreglo? | El dato | Qué hacés |
 | --- | --- | --- | --- |
-| `atril` | **no** | `u11` es posterior a `u10`, y `maps` dice `(deleted)`: el proceso usa el archivo viejo | Reiniciar `partituras` y volver a mirar |
-| `tablero` | **no** | `u9` es anterior a `u10`. El número se compara como número | Actualizar y reiniciar el servicio |
+| `atril` | **no** | `u12` es posterior a `u11`, y `maps` dice `(deleted)`: el proceso usa el archivo viejo | Reiniciar `partituras` y volver a mirar |
+| `tablero` | **no** | `u8` es anterior a `u11`. El número se compara como número | Actualizar y reiniciar el servicio |
 | `afinador` | **no se puede saber** | No es el paquete que publicó Debian. El número lo puso quien lo armó | Instalar el de Debian, reiniciar y mirar qué más vino de ahí |
 
 En `tablero`, que no diga `(deleted)` quiere decir que corre lo instalado. Lo instalado es lo que está mal. En `afinador`, `5.4.0-1` es más alto que todo, y no prueba qué código tiene adentro.
@@ -138,7 +138,7 @@ En `tablero`, que no diga `(deleted)` quiere decir que corre lo instalado. Lo in
 | --- | --- |
 | Un cuadernillo con una partitura prestada se guarda | Con la misma unidad, leer `contratos/solistas.csv` |
 | `partituras` consigue la afinación con `a2` | Con la misma unidad, leer un archivo de `/home` |
-| `tablero` consigue la afinación con `a2` | Con la misma unidad, escribir en `/srv/atril/originales` |
+| `tablero` consigue la afinación con `a2` | Con la misma unidad, escribir en una carpeta de prueba de `/srv` donde cualquier cuenta puede escribir |
 | El índice, en enforce, incluye `vals.pdf` y `misa.pdf` | El índice, en enforce, intenta leer `solistas.csv`: queda un renglón `DENIED` |
 | `maps` de `partituras` ya no dice `(deleted)` | Un pedido a `afinador` con `a1` |
 

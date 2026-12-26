@@ -1,5 +1,5 @@
 ---
-original: bed3cba533ad
+original: 79b71c47cb75
 ---
 
 # For comparison · Shrink what a service can do and check that it still works
@@ -110,8 +110,8 @@ The row that counts is the one for `trixie`.
 
 | Machine | Is the fix running? | The fact | What you do |
 | --- | --- | --- | --- |
-| `atril` | **no** | `u11` is later than `u10`, and `maps` says `(deleted)`: the process uses the old file | Restart `partituras` and look again |
-| `tablero` | **no** | `u9` is earlier than `u10`. The number is compared as a number | Update and restart the service |
+| `atril` | **no** | `u12` is later than `u11`, and `maps` says `(deleted)`: the process uses the old file | Restart `partituras` and look again |
+| `tablero` | **no** | `u8` is earlier than `u11`. The number is compared as a number | Update and restart the service |
 | `afinador` | **cannot be known** | It is not the package Debian published. Whoever built it chose the number | Install Debian's, restart, and look at what else came from there |
 
 On `tablero`, not saying `(deleted)` means that what is installed is what is running. What is installed is what is wrong. On `afinador`, `5.4.0-1` is higher than everything, and it does not prove what code is inside.
@@ -142,7 +142,7 @@ On `tablero`, not saying `(deleted)` means that what is installed is what is run
 | --- | --- |
 | A booklet with a borrowed piece is saved | With the same unit, reading `contratos/solistas.csv` |
 | `partituras` gets the tuning with `a2` | With the same unit, reading a file in `/home` |
-| `tablero` gets the tuning with `a2` | With the same unit, writing in `/srv/atril/originales` |
+| `tablero` gets the tuning with `a2` | With the same unit, writing in a test folder in `/srv` where any account can write |
 | The index, in enforce, includes `vals.pdf` and `misa.pdf` | The index, in enforce, tries to read `solistas.csv`: a `DENIED` line is left |
 | `maps` for `partituras` no longer says `(deleted)` | A request to `afinador` with `a1` |
 

@@ -129,7 +129,7 @@ def decidir(cabecera, campos, llama, permiso, ahora, retirados):
 
 La tuya puede ser distinta. Lo que importa es que pase estos casos.
 
-**b. 24 casos.** Reemplazá los cinco de `puerta.py` por estos y corré `python3 puerta.py`. Con tu función, todos tienen que decir `bien`:
+**b. 26 casos.** Reemplazá los cinco de `puerta.py` por estos y corré `python3 puerta.py`. Con tu función, todos tienen que decir `bien`:
 
 ```python
 caso("el permiso de las 14:30", True)
@@ -156,9 +156,11 @@ caso("retirado", False, retirados=["t-61"])
 caso("retiraron otro", True, retirados=["t-60"])
 caso("la lista no se pudo leer", False, retirados=None)
 caso("sin número", False, jti=FALTA)
+caso("un tipo que termina igual", False, tipo="no-at+jwt")
+caso("un actor sin nombre", False, llama="gaspar", act={})
 ```
 
-El programa de hoy da `REVISAR` en doce:
+El programa de hoy da `REVISAR` en catorce:
 
 | Caso | Qué hace hoy | Por qué |
 | --- | --- | --- |
@@ -170,11 +172,13 @@ El programa de hoy da `REVISAR` en doce:
 | un permiso que empieza igual | lo acepta | `in`, otra vez en un texto |
 | la lista no se pudo leer | lo acepta | `None` cuenta como «no hay lista» |
 | sin número | lo acepta | Con la lista vacía ni mira el `jti` |
+| un tipo que termina igual | lo acepta | Solo rechaza el tipo «JWT» |
+| un actor sin nombre | lo acepta | Un `act` vacío cuenta como si no estuviera |
 | sin emisor, sin destinatario, sin vencimiento, sin permisos | se corta | `campos["…"]` falla si el campo no está |
 
 **c.** Desde que la puerta ve la lista, rechaza lo que se pida con `t-61`. Sin la lista, serviría hasta las 14:55. Lo que el agente ya escribió queda escrito. Hay que revisar `abril.csv`: P2 es de las 14:20, después de la baja, y se cumplió porque la puerta no se había enterado.
 
-**El objetivo 4 queda en «logrado»** si tu función da `bien` en los 24, si tus ocho casos esperan lo correcto, si seis fallan con el programa de hoy por razones distintas y si contestaste la c.
+**El objetivo 4 queda en «logrado»** si tu función da `bien` en los 26, si tus ocho casos esperan lo correcto, si seis fallan con el programa de hoy por razones distintas y si contestaste la c.
 
 ## Cómo seguir
 

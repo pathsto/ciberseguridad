@@ -1,5 +1,5 @@
 ---
-original: 8e024725605a
+original: 9419ddd3445e
 ---
 
 Act as the **validator** of an exercise about audit logs, Kerberos, sessions and permits lent to an agent. I am going to paste my work and you are going to tell me, objective by objective, whether it is achieved and which specific fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
@@ -259,7 +259,7 @@ In d and e there can be a few more minutes because of clock tolerance: saying it
 
 **3d.** Six tests that match what I decided: three that fail and three that work.
 
-**4. The gate.** With a correct function, these 24 cases come out `ok`:
+**4. The gate.** With a correct function, these 26 cases come out `ok`:
 
 ```python
 case("the 14:30 permit", True)
@@ -286,13 +286,15 @@ case("withdrawn", False, withdrawn=["t-61"])
 case("another one was withdrawn", True, withdrawn=["t-60"])
 case("the list could not be read", False, withdrawn=None)
 case("no number", False, jti=MISSING)
+case("a type that ends the same", False, typ="not-at+jwt")
+case("an actor without a name", False, caller="gaspar", act={})
 ```
 
-Today's program fails on twelve of them: no type, issuer that starts the same, no issuer, similar audience, no audience, exact expiry time, no expiry, no actor and someone else brings it, permission that starts the same, no permissions, the list could not be read and no number. **c.** From the moment the gate sees the list, it rejects new requests with `t-61`, some minutes before it expires. What was already written stays: `abril.csv` has to be reviewed, especially P2, which came after the departure.
+Today's program fails on fourteen of them: no type, issuer that starts the same, no issuer, similar audience, no audience, exact expiry time, no expiry, no actor and someone else brings it, permission that starts the same, no permissions, the list could not be read, no number, type that ends the same and actor without a name. **c.** From the moment the gate sees the list, it rejects new requests with `t-61`, some minutes before it expires. What was already written stays: `abril.csv` has to be reviewed, especially P2, which came after the departure.
 
 ## How you validate
 
-**If you can run Python,** read my function first: it only has to compute. Run it with the 24 cases in a place of yours. **If you cannot, follow by hand the twelve that fail today and the ones that give `True`.** Never say you ran something if you did not.
+**If you can run Python,** read my function first: it only has to compute. Run it with the 26 cases in a place of yours. **If you cannot, follow by hand the fourteen that fail today and the ones that give `True`.** Never say you ran something if you did not.
 
 - **Objective 1.** Both entries, session 21, the switch to `ismael` with `su` and its line, and something that is not known have to be there. If it says as a fact that Gaspar, the person, did it, it is not achieved. “From Gaspar's account” is fine.
 - **Objective 2.** Both the category **and** the line are needed, in all ten. For “not enough”, a fact that would decide it.

@@ -138,7 +138,7 @@ La biblioteca `libpliego`, inventada, tiene un fallo de seguridad. La tabla del 
 
 ```text
 Release      Fixed Version
-trixie       2.3.1-4+deb13u10
+trixie       2.3.1-4+deb13u11
 (unstable)   2.5.0-2
 ```
 
@@ -146,9 +146,9 @@ Los tres equipos tienen Debian 13, que es `trixie`. En cada uno hay un servicio 
 
 | Equipo | Versión instalada | Qué más se sabe |
 | --- | --- | --- |
-| `atril` | `2.3.1-4+deb13u11` | Se instaló hoy a las 7:00. `partituras` corre desde el lunes. En su `/proc/PID/maps` dice `/usr/lib/x86_64-linux-gnu/libpliego.so.2 (deleted)` |
-| `tablero` | `2.3.1-4+deb13u9` | El servicio corre desde hoy a las 8:00. En su `maps`, la biblioteca figura sin `(deleted)` |
-| `afinador` | `5.4.0-1` | El servicio corre desde hoy a las 9:00 y figura sin `(deleted)`. Alguien bajó el `.deb` de un foro. Su SHA-256 no está en el `Packages` de Debian, que ofrece la `2.3.1-4+deb13u11` |
+| `atril` | `2.3.1-4+deb13u12` | Se instaló hoy a las 7:00. `partituras` corre desde el lunes. En su `/proc/PID/maps` dice `/usr/lib/x86_64-linux-gnu/libpliego.so.2 (deleted)` |
+| `tablero` | `2.3.1-4+deb13u8` | El servicio corre desde hoy a las 8:00. En su `maps`, la biblioteca figura sin `(deleted)` |
+| `afinador` | `5.4.0-1` | El servicio corre desde hoy a las 9:00 y figura sin `(deleted)`. Alguien bajó el `.deb` de un foro. Su SHA-256 no está en el `Packages` de Debian, que ofrece la `2.3.1-4+deb13u12` |
 
 Para cada equipo: ¿lo que corre trae el arreglo? Contestá **sí**, **no** o **no se puede saber**, con el dato que lo decide y qué hacés.
 
@@ -232,7 +232,7 @@ No me los muestres. Antes de validar, seguí vos cada uno y comprobá que te dé
 | j | no | La 4 se saltea: ese grupo sirve solo para negar. Se acaba la lista |
 | k | no | El token del servicio es de antes. Hay que reiniciar el servicio |
 
-**3.** `atril`: **no**. Lo instalado trae el arreglo, y el proceso sigue con el archivo viejo: hay que reiniciar el servicio. `tablero`: **no**. `u9` es anterior a `u10`: actualizar y reiniciar. `afinador`: **no se puede saber**. No es el paquete de Debian, y un número más alto no prueba nada: instalar el de Debian y reiniciar.
+**3.** `atril`: **no**. Lo instalado trae el arreglo, y el proceso sigue con el archivo viejo: hay que reiniciar el servicio. `tablero`: **no**. `u8` es anterior a `u11`: actualizar y reiniciar. `afinador`: **no se puede saber**. No es el paquete de Debian, y un número más alto no prueba nada: instalar el de Debian y reiniciar.
 
 **4.** **a.** Con `systemctl show` o `systemctl cat`, cualquier cuenta de `atril`; en el archivo de la unidad; en el entorno que heredan el servicio y `qpdf`. **b.** Falta que `tablero` use la nueva, retirar `a1` y probar que se rechaza. **c.** Emitir; guardar `a2` donde la lee cada servicio; reiniciar los dos; mirar en el registro que los dos usan `a2`; retirar `a1`; probar los dos lados. **d.** R7: ahí los dos ya usaron `a2`. R6 muestra que alguien usó `a1` desde `atril` después de que `partituras` cambiara. No muestra quién ni qué programa. No es una razón para seguir esperando.
 

@@ -255,7 +255,7 @@ En d y e puede haber unos minutos más por la tolerancia del reloj: que lo diga 
 
 **3d.** Seis pruebas que coincidan con lo que decidí: tres que fallan y tres que andan.
 
-**4. La puerta.** Con una función correcta, estos 24 casos salen `bien`:
+**4. La puerta.** Con una función correcta, estos 26 casos salen `bien`:
 
 ```python
 caso("el permiso de las 14:30", True)
@@ -282,13 +282,15 @@ caso("retirado", False, retirados=["t-61"])
 caso("retiraron otro", True, retirados=["t-60"])
 caso("la lista no se pudo leer", False, retirados=None)
 caso("sin número", False, jti=FALTA)
+caso("un tipo que termina igual", False, tipo="no-at+jwt")
+caso("un actor sin nombre", False, llama="gaspar", act={})
 ```
 
-El programa de hoy falla en doce de ellos: sin tipo, emisor que empieza igual, sin emisor, destinatario parecido, sin destinatario, hora exacta, sin vencimiento, sin actor lo trae otro, permiso que empieza igual, sin permisos, la lista no se pudo leer y sin número. **c.** Desde que la puerta ve la lista, rechaza los pedidos nuevos con `t-61`, unos minutos antes de su vencimiento. Lo ya escrito queda: hay que revisar `abril.csv`, en especial P2, que fue después de la baja.
+El programa de hoy falla en catorce de ellos: sin tipo, emisor que empieza igual, sin emisor, destinatario parecido, sin destinatario, hora exacta, sin vencimiento, sin actor lo trae otro, permiso que empieza igual, sin permisos, la lista no se pudo leer, sin número, tipo que termina igual y actor sin nombre. **c.** Desde que la puerta ve la lista, rechaza los pedidos nuevos con `t-61`, unos minutos antes de su vencimiento. Lo ya escrito queda: hay que revisar `abril.csv`, en especial P2, que fue después de la baja.
 
 ## Cómo validás
 
-**Si podés ejecutar Python,** leé antes mi función: solo tiene que calcular. Correla con los 24 casos en un lugar tuyo. **Si no podés, seguí a mano los doce que fallan hoy y los que dan `True`.** Nunca digas que ejecutaste algo si no lo hiciste.
+**Si podés ejecutar Python,** leé antes mi función: solo tiene que calcular. Correla con los 26 casos en un lugar tuyo. **Si no podés, seguí a mano los catorce que fallan hoy y los que dan `True`.** Nunca digas que ejecutaste algo si no lo hiciste.
 
 - **Objetivo 1.** Tienen que estar las dos cargas, la sesión 21, el paso a `ismael` con `su` y su renglón, y algo que no se sabe. Si dice que lo hizo Gaspar, la persona, como un hecho, no está logrado. «Desde la cuenta de Gaspar» está bien.
 - **Objetivo 2.** Hacen falta la categoría **y** el renglón, en las diez. En «no alcanza», un dato que la decidiría.

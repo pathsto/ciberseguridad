@@ -240,7 +240,7 @@ Un solo texto con las cuatro partes numeradas, con la función y la salida de lo
 
 ### Sin un agente
 
-Usá [`comparar.md`](comparar.md). Trae las respuestas, una función que cumple, 24 casos para correr con la tuya y cómo decidir si lo tuyo también sirve. Alcanza para cerrar el desafío. Abrilo cuando tengas tu trabajo terminado.
+Usá [`comparar.md`](comparar.md). Trae las respuestas, una función que cumple, 26 casos para correr con la tuya y cómo decidir si lo tuyo también sirve. Alcanza para cerrar el desafío. Abrilo cuando tengas tu trabajo terminado.
 
 ## Cuándo está cumplido
 

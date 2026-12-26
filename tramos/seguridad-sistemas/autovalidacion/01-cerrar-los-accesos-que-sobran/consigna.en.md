@@ -1,5 +1,5 @@
 ---
-original: 3106c644aaaf
+original: 792bb7e6d258
 ---
 
 # Challenge 1 · Close the access nobody needs without shutting out those who do
@@ -22,10 +22,10 @@ Fictional case. The names are in Spanish. The machine is called `carpa` (big top
 | Account | What it has to be able to do | How it gets in |
 | --- | --- | --- |
 | `odile` | Administer the whole machine | SSH, with its key |
-| `ciro` | Two things with someone else's permissions: restart `cartelera.service` (the billboard) and correct `/srv/circo/funciones.txt` (the shows). Nothing else | SSH, with its key |
+| `ciro` | Two things with someone else's permissions: restart `anuncios.service` (the announcements) and correct `/srv/circo/funciones.txt` (the shows). Nothing else | SSH, with its key |
 | `mabel` | Work with its spreadsheets, in `/srv/circo/cuotas` (the fees) | SSH, with its key |
 | `tadea` | Upload routines. Teaches until February 28, **inclusive** | SSH, with its key |
-| `cartelera` | Run the `cartelera` service | Nowhere |
+| `anuncios` | Run the `anuncios` service | Nowhere |
 | `respaldo` (backup) | Hand over the backup that the office computer asks for every night, at 2:00. Nothing else | SSH, with the office's key |
 
 Also:
@@ -48,7 +48,7 @@ In the listings, `…` is a cut of ours. The commands were run today, as root.
 | `lauti` | 1003 | `/bin/bash` | `L` | `never` | — |
 | `tadea` | 1004 | `/bin/bash` | `P` | `Feb 28, 2027` | — |
 | `respaldo` | 995 | `/bin/bash` | `L` | `never` | — |
-| `cartelera` | 996 | `/usr/sbin/nologin` | `L` | `never` | — |
+| `anuncios` | 996 | `/usr/sbin/nologin` | `L` | `never` | — |
 
 Lauti helped with the machine and left the school in December.
 
@@ -91,12 +91,12 @@ kbdinteractiveauthentication yes
 
 ```text
 /etc/sudoers.d/circo
-    ciro  ALL=(root) /usr/bin/systemctl restart cartelera*
+    ciro  ALL=(root) /usr/bin/systemctl restart anuncios*
     ciro  ALL=(root) /usr/bin/vim /srv/circo/funciones.txt
-    lauti ALL=(root) NOPASSWD: /usr/bin/systemctl restart cartelera.service
+    lauti ALL=(root) NOPASSWD: /usr/bin/systemctl restart anuncios.service
 ```
 
-`funciones.txt` belongs to `cartelera`, with `-rw-r--r--` permissions. The `/srv/circo` folder belongs to root, with `drwxr-xr-x` permissions.
+`funciones.txt` belongs to `anuncios`, with `-rw-r--r--` permissions. The `/srv/circo` folder belongs to root, with `drwxr-xr-x` permissions.
 
 **E. The sessions.** The ones open right now, besides yours, and four lines from the SSH log. The nightly backup takes ten minutes.
 
@@ -153,9 +153,9 @@ For each login, decide **whether it gets in** and **what decides it**: the line 
 | b | Box office: someone tries `lauti` with the password Lauti used to have. No failures recorded |
 | c | Box office: `odile`, right password, one minute after four wrong passwords in a row |
 | d | Box office: on March 3, with the `tadea` account already expired, its right password. No failures recorded |
-| e | Panel: Odile's passkey, with flags 29. Everything else is as expected |
+| e | Panel: Odile's passkey, with flags 13. Everything else is as expected |
 | f | Panel: Odile's passkey, with flags 9. Everything else is as expected |
-| g | Panel: Odile's passkey, with origin `https://inscripciones.circo.example:8443`. Everything else is as expected |
+| g | Panel: Odile's passkey, with origin `https://inscripciones.circo.example:9443`. Everything else is as expected |
 | h | Panel: a code Mabel's phone showed from 10:00:30 to 10:00:59. It arrives at 10:01:24 and nobody had used it |
 | i | Panel: the same code as in h, from another computer, at 10:01:27 |
 | j | Panel: a code Mabel's phone showed from 10:05:00 to 10:05:29. It arrives at 10:06:02 and nobody had used it |

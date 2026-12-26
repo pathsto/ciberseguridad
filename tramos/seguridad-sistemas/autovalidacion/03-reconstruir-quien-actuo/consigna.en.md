@@ -1,5 +1,5 @@
 ---
-original: 9ce5eec76c2e
+original: 0117ecee8531
 ---
 
 # Challenge 3 · Reconstruct who acted and decide which access to withdraw
@@ -244,7 +244,7 @@ A single text with the four numbered parts, with the function and the output of 
 
 ### Without an agent
 
-Use [`comparar.en.md`](comparar.en.md). It has the answers, a function that meets the rules, 24 cases to run with yours and how to decide whether yours works too. It is enough to complete the challenge. Open it once your work is finished.
+Use [`comparar.en.md`](comparar.en.md). It has the answers, a function that meets the rules, 26 cases to run with yours and how to decide whether yours works too. It is enough to complete the challenge. Open it once your work is finished.
 
 ## When it is complete
 

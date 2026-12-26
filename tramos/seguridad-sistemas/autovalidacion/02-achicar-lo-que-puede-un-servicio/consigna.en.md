@@ -1,5 +1,5 @@
 ---
-original: 775bcbe162a5
+original: 0d1096d505ef
 ---
 
 # Challenge 2 · Shrink what a service can do and check that it still works
@@ -149,7 +149,7 @@ The library `libpliego`, a made-up one, has a security flaw. The table in Debian
 
 ```text
 Release      Fixed Version
-trixie       2.3.1-4+deb13u10
+trixie       2.3.1-4+deb13u11
 (unstable)   2.5.0-2
 ```
 
@@ -157,9 +157,9 @@ The three machines run Debian 13, which is `trixie`. On each one there is a serv
 
 | Machine | Installed version | What else is known |
 | --- | --- | --- |
-| `atril` | `2.3.1-4+deb13u11` | It was installed today at 7:00. `partituras` has been running since Monday. Its `/proc/PID/maps` says `/usr/lib/x86_64-linux-gnu/libpliego.so.2 (deleted)` |
-| `tablero` | `2.3.1-4+deb13u9` | The service has been running since 8:00 today. In its `maps`, the library appears without `(deleted)` |
-| `afinador` | `5.4.0-1` | The service has been running since 9:00 today and it appears without `(deleted)`. Someone downloaded the `.deb` from a forum. Its SHA-256 is not in Debian's `Packages`, which offers `2.3.1-4+deb13u11` |
+| `atril` | `2.3.1-4+deb13u12` | It was installed today at 7:00. `partituras` has been running since Monday. Its `/proc/PID/maps` says `/usr/lib/x86_64-linux-gnu/libpliego.so.2 (deleted)` |
+| `tablero` | `2.3.1-4+deb13u8` | The service has been running since 8:00 today. In its `maps`, the library appears without `(deleted)` |
+| `afinador` | `5.4.0-1` | The service has been running since 9:00 today and it appears without `(deleted)`. Someone downloaded the `.deb` from a forum. Its SHA-256 is not in Debian's `Packages`, which offers `2.3.1-4+deb13u12` |
 
 For each machine: does what is running carry the fix? Answer **yes**, **no** or **cannot be known**, with the fact that decides it and what you do.
 

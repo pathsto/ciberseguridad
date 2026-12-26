@@ -1,5 +1,5 @@
 ---
-original: ea1593ba2961
+original: 7d3208e08e15
 ---
 
 # For comparison · Close the access nobody needs without shutting out those who do
@@ -20,7 +20,7 @@ It lets you validate your work without an agent. It also lets you review what on
 | `lauti` | no: it is locked | **yes**: locking the password does not touch the key |
 | `tadea` | yes | yes |
 | `respaldo` | no | yes, and with two keys |
-| `cartelera` | no | no |
+| `anuncios` | no | no |
 
 **b. The thirteen differences:**
 
@@ -52,7 +52,7 @@ Two things look like faults and are not. `permitrootlogin without-password` lets
 | b | no | Line 2 does not accept a locked password and line 3 ends it |
 | c | no | Line 1. After four failures the account is held back for fifteen minutes. The right password is not enough |
 | d | **yes** | Line 6. It is `sufficient`: it ends there, and line 7, which looks at the expiry date, is not read |
-| e | yes | 29 = 1 + 4 + 8 + 16. Presence, worth 1, and verification, worth 4, are both there |
+| e | yes | 13 = 1 + 4 + 8. Presence, worth 1, and verification, worth 4, are both there |
 | f | no | 9 = 1 + 8. The 4 is missing |
 | g | no | The origin. With another port it is another origin |
 | h | yes | At 10:01:24 the current step is the one from 10:01:00. The code belongs to the previous one and was not used |
@@ -77,18 +77,18 @@ tadea     ecdsa-sha2-nistp384 AAAA…k4 tadea
 respaldo  restrict,command="/usr/local/sbin/copiar" ecdsa-sha2-nistp384 AAAA…k5 oficina
 ```
 
-`lauti` and `cartelera`, none.
+`lauti` and `anuncios`, none.
 
 **b. sudo.** `ciro` leaves the `sudo` group. `odile` stays. The file ends up like this:
 
 ```text
-ciro ALL=(root)      /usr/bin/systemctl restart cartelera.service
-ciro ALL=(cartelera) sudoedit /srv/circo/funciones.txt
+ciro ALL=(root)     /usr/bin/systemctl restart anuncios.service
+ciro ALL=(anuncios) sudoedit /srv/circo/funciones.txt
 ```
 
 **c. SSH.** `PasswordAuthentication no` in `05-instalacion.conf` and `KbdInteractiveAuthentication no` in `50-odile.conf`.
 
-**d. The accounts.** `lauti`, with the password locked and expired: `usermod -L -e 1 lauti`. `tadea` expires on March 1: `chage -E 2027-03-01 tadea`. `respaldo` and `cartelera` do not change. The passwords of `odile`, `ciro`, `mabel` and `tadea` stay usable.
+**d. The accounts.** `lauti`, with the password locked and expired: `usermod -L -e 1 lauti`. `tadea` expires on March 1: `chage -E 2027-03-01 tadea`. `respaldo` and `anuncios` do not change. The passwords of `odile`, `ciro`, `mabel` and `tadea` stay usable.
 
 **e. The files.** `aforo` is deleted. `vestuario.txt` now belongs to `mabel`, with the same content.
 
@@ -106,8 +106,8 @@ ciro ALL=(cartelera) sudoedit /srv/circo/funciones.txt
 - `passwd -l lauti` and nothing else: its key still gets in.
 - The SSH options set to `no` only in `sshd_config`: the other files are read first.
 - `PasswordAuthentication no` without the other option.
-- A shorter wildcard, such as `restart cartelera.*`: it still matches `cartelera.service ssh.service`.
-- `vim` as `cartelera`: it is no longer root, but it opens other files of that account and runs commands with it.
+- A shorter wildcard, such as `restart anuncios.*`: it still matches `anuncios.service ssh.service`.
+- `vim` as `anuncios`: it is no longer root, but it opens other files of that account and runs commands with it.
 - Locking Ciro's or Mabel's password: SSH ends up fine and the box office shuts them out.
 - Expiring `respaldo` or giving it `/usr/sbin/nologin`: there is no backup tonight.
 
@@ -131,9 +131,9 @@ ciro ALL=(cartelera) sudoedit /srv/circo/funciones.txt
 | It has to work | It has to fail |
 | --- | --- |
 | `odile` gets in with k1 and uses `sudo` | `mabel` with a password, with a client that only offers `password` |
-| `ciro` restarts `cartelera.service` | `mabel` with a password, with a client that answers questions |
+| `ciro` restarts `anuncios.service` | `mabel` with a password, with a client that answers questions |
 | `ciro` corrects `funciones.txt` with `sudoedit` | Looking for the fingerprint `h3Lx…` in every `authorized_keys`: it does not appear |
-| `mabel` gets in with k6 | `ciro` restarts `cartelera.service ssh.service` |
+| `mabel` gets in with k6 | `ciro` restarts `anuncios.service ssh.service` |
 | The office receives a backup with k5 | `ciro` reads `/etc/shadow` with `sudo` |
 | `mabel` gets into the box office program | k5 asks for port forwarding |
 

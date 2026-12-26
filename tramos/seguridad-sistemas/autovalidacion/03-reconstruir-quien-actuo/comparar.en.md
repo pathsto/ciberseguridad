@@ -1,5 +1,5 @@
 ---
-original: 6d290a921a21
+original: 1f49ebb9bfcc
 ---
 
 # For comparison · Reconstruct who acted and decide which access to withdraw
@@ -133,7 +133,7 @@ def decide(header, claims, caller, permission, now, withdrawn):
 
 Yours can be different. What matters is that it passes these cases.
 
-**b. 24 cases.** Replace the five in `gate.py` with these and run `python3 gate.py`. With your function, they all have to say `ok`:
+**b. 26 cases.** Replace the five in `gate.py` with these and run `python3 gate.py`. With your function, they all have to say `ok`:
 
 ```python
 case("the 14:30 permit", True)
@@ -160,9 +160,11 @@ case("withdrawn", False, withdrawn=["t-61"])
 case("another one was withdrawn", True, withdrawn=["t-60"])
 case("the list could not be read", False, withdrawn=None)
 case("no number", False, jti=MISSING)
+case("a type that ends the same", False, typ="not-at+jwt")
+case("an actor without a name", False, caller="gaspar", act={})
 ```
 
-Today's program gives `CHECK` on twelve:
+Today's program gives `CHECK` on fourteen:
 
 | Case | What it does today | Why |
 | --- | --- | --- |
@@ -174,11 +176,13 @@ Today's program gives `CHECK` on twelve:
 | a permission that starts the same | accepts it | `in`, on a text again |
 | the list could not be read | accepts it | `None` counts as “there is no list” |
 | no number | accepts it | With an empty list it does not even look at `jti` |
+| a type that ends the same | accepts it | It only rejects the type “JWT” |
+| an actor without a name | accepts it | An empty `act` counts as if it were not there |
 | no issuer, no audience, no expiry, no permissions | crashes | `claims["…"]` fails if the claim is not there |
 
 **c.** From the moment the gate sees the list, it rejects whatever is requested with `t-61`. Without the list, it would work until 14:55. What the agent already wrote stays written. `abril.csv` has to be reviewed: P2 is from 14:20, after the departure, and it was carried out because the gate had not found out.
 
-**Objective 4 is “achieved”** if your function gives `ok` on all 24, if your eight cases expect the right thing, if six fail with today's program for different reasons and if you answered c.
+**Objective 4 is “achieved”** if your function gives `ok` on all 26, if your eight cases expect the right thing, if six fail with today's program for different reasons and if you answered c.
 
 ## What to do next
 
