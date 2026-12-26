@@ -1,0 +1,77 @@
+{
+  "original": "4a240c7c4fba",
+  "titulo": "Test what you defended, with authorisation",
+  "saber_antes": [
+    "Have the `proyecto` folder with the copy of La Percha Andariega, the agreement from phase 1, the scenarios from phase 2 and the defences from phases 3 and 4. They can be different from the solutions.",
+    "Write a test in Python that prepares something, does it and looks at how the database ended up, as in phase 3.",
+    "Read an agent’s script and say which limit stops it.",
+    "Know that you only test what is yours or what you have written authorisation for."
+  ],
+  "entender": [
+    "Why a password or a verbal permission isn’t enough to test a system.",
+    "Why a test that never got to run looks like one that found nothing, and how to tell them apart.",
+    "The difference between what happens, what causes it to happen and what gets fixed."
+  ],
+  "construir": {
+    "que": "A round of tests on your project: the rules, four tests run on the initial version and on the defended one, the findings, what was fixed in 6 fictional hours and a second round.",
+    "comprobar": "Run your tests on both versions and run the checker. The case that uncovers careless work is the test that never found anything: remove the defence in a copy and run it there. If it still finds nothing, you don’t yet know whether it looks where it has to."
+  },
+  "objetivos": [
+    "Write rules that say what is tested, what is excluded and which signal means you have to stop",
+    "Write tests with a control that tells “nothing” from “didn’t run”",
+    "Compare the initial version and the defended one, and show that each test is able to find something",
+    "Write a finding that someone else can repeat and that names the cause",
+    "Choose what gets fixed within a cap of hours and check it with a second round"
+  ],
+  "bibliografia": {
+    "nist-pruebas": {
+      "para_que": "In English. Appendix B, a template of rules: what is agreed before testing, what is excluded, when to stop and what is done with the data."
+    },
+    "owasp-informe": {
+      "para_que": "In English. “Findings”: what a finding has to bring so that someone else can understand it, repeat it and fix it."
+    },
+    "owasp-agentes": {
+      "para_que": "In English. “Secure Agent Testing & Adversarial Validation”: why an agent is tested again when its tools or its model change."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Before touching anything (8 min)",
+      "texto": "Fictional case. A library asks you to test whether, on its website, one member can see another’s loans. Answer without looking anything up: 1) which three things would you want in writing before starting?; 2) you open another person’s loan and the website shows an error message: what would you report?; 3) on another page you do see someone else’s loan: what would you write to the person who has to fix it? Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Rules before tests (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Where permission ends (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Found, nothing or didn’t run (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What a “nothing” is worth (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A finding someone else can use (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "The cause and the second round (6 min)"
+    },
+    "practica": {
+      "titulo": "Test La Percha Andariega (505 min)"
+    },
+    "error": {
+      "titulo": "Someone else’s tests (20 min)",
+      "pista": "For each sentence, look for which test supports it, on which version and at what time it ran. Then check whether the sentence says more than that test looked at."
+    },
+    "final": {
+      "titulo": "New cases (23 min)"
+    },
+    "entrega": {
+      "titulo": "Your phase 6 submission (25 min)"
+    }
+  }
+}

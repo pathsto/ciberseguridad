@@ -100,6 +100,22 @@ La etapa que crea un nombre que usan otras lo agrega en esta página: los doce c
 
 La ficha que traen las etapas 2, 4 y 7 es un archivo de su propio laboratorio. No es `percha/ficha.md`, que no trae costos ni estados finales.
 
+**De la etapa 6**, en `labs/06-probar-con-autorizacion`:
+
+- `ronda.py VERSION` corre las pruebas de `etapa-6/pruebas.py` sobre `inicial`, que arma en el momento con el número de `percha`, o sobre la carpeta de una copia. Trabaja en duplicados: no escribe en `percha/registros`. Para que la etapa 7 vea una prueba en la copia, hay que repetirla a mano, con la web abierta. Las pruebas heredan de `Prueba`, en `apoyo.py`, que suma al `caso.py` de la etapa 3 `hace_falta`, `hallazgo_si`, `reserva`, `mensaje`, `estado` y `agente`.
+- Cada prueba termina en `encontró`, `nada` o `no corrió`. El tercero no dice nada del sistema.
+- La entrega, en `etapa-6/`: `reglas.md`, con siete partes numeradas; `pruebas.py`; `hallazgos/`, con un `.md` de cinco partes por hallazgo; `todo.txt`, y estas tablas:
+
+| Archivo | Qué trae |
+| --- | --- |
+| `pruebas.csv` | `prueba`, `tipo`, `escenario`, `busca`, `inicial`, `defendida`, `sin_defensa`, `segunda_vuelta`, `no_demuestra` |
+| `decisiones.csv` | `hallazgo`, `decision` (hacer, postergar, aceptar o cerrado), `medida`, `horas`, `quien`, `hasta`, `por_que` |
+| `bitacora.csv` | La escribe `ronda.py`: `corrida`, `version`, `estado`, `prueba`, `desde`, `hasta`, `resultado`, `detalle`, `trazas`. Los momentos van en UTC |
+| `registros/corrida-N.txt` | Los renglones que dejó cada prueba: `prueba \| registro \| renglón` |
+
+- Los arreglos tienen un tope de 6 horas, aparte de las 40 de la etapa 2 y las 8 de la etapa 5. En `arreglos.csv` están las doce medidas de la etapa 2, con las mismas horas, y tres nuevas: `salir-cierra-la-sesion` 4, `tope-de-intentos` 3 y `limite-del-agente` 3. `volver-a-probar`, de 1, va con cualquier arreglo.
+- Los nombres de las pruebas y de los hallazgos los elige cada persona: ninguna etapa puede darlos por fijos.
+
 **De la etapa 7**, en `labs/07-vigilar-y-saber-cuando-no-se-ve`:
 
 - `armar.py` arma dos semanas de registros con las mismas cinco fuentes, del 9 al 22 de noviembre de 2026. Se usa desde la terminal o con `import armar; armar.armar(numero, destino, forzar=False)`.
