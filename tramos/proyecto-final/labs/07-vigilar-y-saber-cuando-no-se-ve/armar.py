@@ -398,7 +398,7 @@ def romper(sede):
         momento, orden, renglon = sede.renglones[fuente][i]
         sede.renglones[fuente][i] = (momento, orden, funcion(renglon))
 
-    cortes = [lambda r: r[:azar.randint(30, 45)], 
+    cortes = [lambda r: r[:azar.randint(30, 45)],
               lambda r: re.sub(r"2026-11-\d\d", "2026-11-31", r, count=1)]
     for fuente, sirve in (("web", lambda r: "/prendas" in r),
                           ("ingresos", lambda r: "resultado=bien" in r),
