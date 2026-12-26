@@ -1,0 +1,28 @@
+{
+  "original": "155f17fd3846",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Each month there’s a 10% probability that a printer fails, and one month doesn’t affect another. What’s the probability of going three months in a row without a failure?",
+      "opciones": [
+        "70%",
+        "Almost 73%",
+        "90%"
+      ],
+      "explicacion": "Almost 73%. Each month there’s a 0.9 chance of not failing, and all three have to go well: 0.9 × 0.9 × 0.9 is 0.729. 70% comes from subtracting 10 three times, and that way, after ten months, a failure would be certain. 90% is for a single month."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A change saves 9 hours per month and making it takes 72. It’s going to be used for 12 months. What’s the most it could take to make for the balance not to be negative? How do you check it?",
+      "respuesta_modelo": "108 hours: 12 months times 9. I check it by redoing the calculation with 108: the balance has to be zero.",
+      "explicacion": "It’s a threshold value: the number at which the decision flips. Today the balance is 108 minus 72, 36 in favour. If you answered 36, you said how much it can go over the estimate, not how far it can go."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In seven years, an office lost 0, 0, 0, 0, 0, 2,000 and 26,000 pesos in breakages. The next twenty years will be similar. Which number do you use to estimate how much it will lose in total over those twenty years?",
+      "opciones": [
+        "The median, 0",
+        "The average, 4,000",
+        "The maximum, 26,000"
+      ],
+      "explicacion": "The average: 28,000 divided by 7 is 4,000, and over twenty years, about 80,000. The median describes the year in the middle, when nothing breaks, but leaves out the years that cost money. The maximum assumes that every year is the worst one. The 4,000 is useful for the total; it doesn’t describe any particular year."
+    }
+  }
+}

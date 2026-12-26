@@ -62,6 +62,7 @@
     {
       "numero": 5,
       "titulo": "Cuando un dato se vuelve una orden: inyección",
+      "carpeta": "05-cuando-un-dato-se-vuelve-una-orden",
       "practica": "Qué se aprende: reconocer cuándo un dato ajeno pasa a formar parte de una orden y separarlos. Leer «Injection Prevention Rules» en la guía de prevención de inyección de OWASP, «Argument Injection» en la de comandos del sistema, en inglés, y «Consideraciones sobre seguridad» de subprocess en la documentación de Python. Revisar cuatro funciones: la búsqueda que pega texto en una consulta, el orden de la lista por una columna elegida en pantalla, el programa que arma etiquetas llamado con shell=True y un filtro guardado que se usa más tarde. Los datos de prueba son inofensivos: cambian cuántas filas vuelven o escriben una marca en una carpeta temporal. Arreglar cada una según su causa: parámetros, lista de columnas permitidas, argumentos en una lista y sin shell, y «--» para que un nombre que empieza con guion no se lea como opción. Dar el mismo trato a un filtro que propone el agente. En Windows, la parte del programa se puede hacer con las salidas guardadas. Resultado: una tabla con dato, orden que se formaba, arreglo y prueba. No necesita otra clase del tramo; recuerda la consulta con parámetros."
     },
     {
