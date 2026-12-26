@@ -2,7 +2,7 @@
 
 Las salidas son del laboratorio, corrido en macOS con Python 3.12.8 y cryptography 51.0.1. Si la tuya dice otra cosa, vale la tuya: anotala y buscá la causa.
 
-## 1. Leer la norma
+## 1. Leer la norma (optativa)
 
 1. La clave K, el nonce N, el texto P y los datos asociados A. La secreta es K, y el texto es lo que se quiere mantener secreto. A se autentica y no se cifra: *“authenticated, but not encrypted”*. El nonce tampoco se cifra: puede ir a la vista. Si lo marcaste, está bien.
 2. El texto P o FAIL: *“either a plaintext value P or a special symbol FAIL”*. No hay una tercera.
@@ -22,10 +22,12 @@ Las salidas son del laboratorio, corrido en macOS con Python 3.12.8 y cryptograp
 
 La última no deja un número: `1010` es 10, y no hay un dígito para el 10. Ese byte es el signo `:`.
 
+**Las otras máscaras (optativa):**
+
 - De `0100` a `0200`: lugar 7. De `0001` a `0010` cambian los dos últimos bits, que valen 2 y 1: máscara **3**.
 - De `0100` a `9100`: lugar 6. De `0000` a `1001`, máscara **9**.
 
-Necesitó el lugar del dígito y qué decía. No necesitó la clave, ni el nonce, ni leer el resto.
+**Qué necesitó.** El lugar del dígito y qué decía. No necesitó la clave, ni el nonce, ni leer el resto.
 
 **Lo que esto no demuestra:** que AES esté roto o que se pueda leer el texto. Muestra que CTR solo no detecta cambios.
 

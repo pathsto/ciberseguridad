@@ -14,7 +14,7 @@ Las equivocadas son la **2**, la **6** y la **9**.
 
 - **1** es correcta y se parece a la 2: describe Diffie-Hellman, y la 2 le atribuye lo mismo a ML-KEM.
 - **3** es correcta: un encapsulado alterado da otro secreto sin avisar, y se nota en el primer mensaje. Es lo que muestra `encapsular.py 0`. Dice «puede ser» porque el dañado también pudo ser el mensaje.
-- **4** es correcta, aunque suene alarmante. Con p, g y las dos claves públicas el secreto queda determinado: `adivinar.py` lo encuentra con eso solo. Con números grandes, lo que falta es un método que termine a tiempo.
+- **4** es correcta, aunque suene alarmante. Con p, g y las dos claves públicas el secreto queda determinado: en la parte 1 lo encontraste con eso solo. Si hiciste la optativa, `adivinar.py` también. Con números grandes, lo que falta es un método que termine a tiempo.
 - **5** es correcta y se parece a la 6. En las dos la huella está a la vista. La diferencia es que oírla no permite cambiarla, y manejar el canal sí.
 - **7** es correcta: la huella comprobó aquella clave, no a la base para siempre.
 - **8** es correcta: es el motivo para dejar Diffie-Hellman aunque los números sean grandes. Dice «podría», porque depende de que exista una computadora cuántica bastante potente.

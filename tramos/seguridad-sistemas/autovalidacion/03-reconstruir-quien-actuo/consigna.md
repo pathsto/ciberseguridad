@@ -2,6 +2,8 @@
 
 Cubre las clases 11 a 14 y se resuelve con lo visto hasta la 14.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Kerberos usa la clase 12, para profundizar: podés saltear las frases 8 y 9 de la parte 2 y las entradas c, d, e y f de la 3. Hacé todo lo demás. Validá con «esencial».
+
 En una liga de ajedrez cambió el resultado de una partida, y el mismo día alguien dejó de trabajar ahí. Reconstruís qué pasó, decidís qué está probado, encontrás qué accesos quedaron abiertos y corregís el programa que acepta los permisos de un agente. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 11 a 14 y las páginas que enlazan. El asistente entra recién para validar.
@@ -226,8 +228,8 @@ Un solo texto con las cuatro partes numeradas, con la función y la salida de lo
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede acusar a alguien sin prueba, inventar una regla o decir que corrió un programa que no corrió. No le creas sin mirar:
 
@@ -244,7 +246,7 @@ Usá [`comparar.md`](comparar.md). Trae las respuestas, una función que cumple,
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

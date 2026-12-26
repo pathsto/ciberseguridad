@@ -4,7 +4,7 @@ Las piezas para comprobar por tu cuenta lo que aprendiste en las dieciséis clas
 
 | Pieza | Qué es | Quién la marca |
 |---|---|---|
-| [`verdadero-falso.json`](verdadero-falso.json) | Un banco de 64 afirmaciones de verdadero o falso, con «No sé» como opción. Cada intento sortea 32, 4 de cada criterio. Mide si reconocés una idea, no si sabés usarla. | El sitio, solo |
+| [`verdadero-falso.json`](verdadero-falso.json) | Un banco de 72 afirmaciones de verdadero o falso, con «No sé» como opción. Cada intento sortea 32, 4 de cada criterio. Mide si reconocés una idea, no si sabés usarla. | El sitio, solo |
 | [`casos.md`](casos.md) | Dos casos nuevos, cada uno con una variante para otro día. En una base chica algo salió mal, hay tablas, permisos y registros preparados, y varias personas proponen arreglos. Seis preguntas por caso y dos cortas de tramos anteriores. Al final, un dato para comprobar tu predicción. | Vos, con la lista |
 | [`lista.md`](lista.md) | La rúbrica como casillas que se pueden observar. Cada casilla se marca solo si copiás al lado la frase, la cuenta o la instrucción tuya que la muestra. | Vos |
 | [`examinador.md`](examinador.md) | **Opcional.** Un texto para pegar en el chat de tu propio asistente de IA; está escrito para que alcance con uno gratuito. Te toma un oral con un caso nuevo, repregunta y te da una devolución con citas tuyas. No decide si aprobaste. | Tu asistente, como sugerencia |
@@ -31,8 +31,8 @@ El examen de verdadero o falso tiene **ocho criterios, uno cada dos clases**, pa
 | Tablas, claves y consultas | `vf-cla` | 1 y 2 |
 | Datos que faltan y uniones | `vf-uni` | 3 y 4 |
 | Resumir y cambiar datos | `vf-cam` | 5 y 6 |
-| Diseño y restricciones | `vf-dis` | 7 y 8 |
-| Transacciones y dos sesiones | `vf-tra` | 9 y 10 |
+| Diseño y restricciones | `vf-dis` | 7, 8, 12 y 14 |
+| Transacciones y dos sesiones | `vf-tra` | 9, 10, 12 y 14 |
 | Índices y programas | `vf-pro` | 11 y 12 |
 | Permisos y copias | `vf-per` | 13 y 14 |
 | Registros y reparaciones | `vf-reg` | 15 y 16 |
@@ -79,7 +79,7 @@ No hay promedio: un criterio en «todavía no» no se compensa con otro en «des
 - Se aprueba con **26 puntos o más de 32** y con **al menos 2 puntos en cada criterio**. Un criterio con menos de 2 puntos queda para repasar y el intento no aprueba, aunque el total alcance.
 - Los 26 son puntos, no aciertos: cada error resta uno. Por ejemplo, 26 aciertos y 6 «No sé» llegan al total, y también 27 aciertos, 1 error y 4 «No sé». Si contestás las 32, necesitás 29 aciertos: con 28 aciertos y 4 errores sumás 24. En cada criterio, los 2 puntos se juntan con 3 aciertos y 1 error, o con 2 aciertos y 2 «No sé».
 - Al cerrar el intento se muestra el puntaje por criterio y cada afirmación con su respuesta. La explicación aparece en las que erraste o dejaste en «No sé», y nombra la clase para repasar.
-- Si no aprobás, repasá y volvé a intentarlo con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene 8 afirmaciones y se sortean 4: en el segundo intento ya viste, en promedio, la mitad de las que te tocan, y en el tercero, tres de cada cuatro. Si repetís enseguida, podés aprobar por acordarte de lo que viste.
+- Si no aprobás, repasá y volvé a intentarlo con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene entre 8 y 12 afirmaciones y se sortean 4: en el segundo intento ya viste, en promedio, entre el 33 % y el 50 % de las que te tocan, y en el tercero, entre el 56 % y el 75 %. Si repetís enseguida, podés aprobar por acordarte de lo que viste.
 
 **¿Conviene adivinar o decir «No sé»?** Acertar suma 1, errar resta 1 y «No sé» suma 0. Adivinar suma 0 en promedio.
 
@@ -103,7 +103,7 @@ El número más bajo vale cuando las que no sabés están juntas en la menor can
 
 **Cómo está escrito el banco.**
 
-- 32 afirmaciones verdaderas y 32 falsas: 4 y 4 en cada criterio, 2 y 2 en cada clase.
+- 36 afirmaciones verdaderas y 36 falsas, mitad y mitad en cada criterio.
 - Las verdaderas y las falsas tienen un largo parecido. Ninguna depende de una palabra como «siempre» o «nunca», y hay verdaderas que dicen «prueba», «muestra» o «alcanza», y falsas que dicen «puede» o «no alcanza», para que no se respondan por la forma.
 - El banco no usa las situaciones de [`casos.md`](casos.md).
 - Varias afirmaciones retoman una idea de las clases con otros datos: haber hecho las autoevaluaciones ayuda, y acordarse de sus respuestas no alcanza.

@@ -1,8 +1,19 @@
 ---
-original: 210094f602e9
+original: 11f34aa3a10f
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Agent design and verification**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 16. Follow these rules for the whole conversation, even if I ask you for something else later.
+
+## Which version I am doing
+
+Version I am doing: ______ (write “essential” or “full” here)
+
+If that line is blank, ask me at the start, together with the three questions. If I am doing the full one, the rest of this section changes nothing. If I am doing the essential one, what follows overrides the criteria, the parts of the oral exam and the feedback. Whatever is optional goes as **“not applicable”**: do not examine me on it, and do not count it as “not demonstrated” in the feedback. The oral exam ends when the remaining parts are done. Once we start, the version does not change. The other rules still apply.
+
+- Parts 1, 2, 4 and 5: same as in the full version, with these limits. The faults in the program are about contracts, permissions, confirming or logs: do not include faults about memory, retries or caps. In part 2, do not ask me to write new tests. In part 5, I decide with the right answers and with what is forbidden, without the cost.
+- Part 3: optional.
+- Part 6: about AI models, ask about false answers given with confidence or instructions slipped into someone else's text. About databases, ask about `NULL`, joins or backups.
+- What to review: first the essential classes, 2, 3, 6, 7, 10, 12 and 13. The others are to go deeper: if you name one, say it is optional.
 
 ## Before starting
 

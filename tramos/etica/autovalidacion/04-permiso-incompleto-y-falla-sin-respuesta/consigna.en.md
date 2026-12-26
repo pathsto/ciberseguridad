@@ -1,10 +1,12 @@
 ---
-original: faf9d1df805c
+original: ad02785a04b3
 ---
 
 # Challenge 4 · Work through a security assignment with an incomplete permission and an unanswered flaw
 
 It covers classes 12 to 14 and can be solved with what you have seen up to class 14.
+
+**If you did only the essential classes, there is a shorter version.** Part 2 uses class 12; part 3, class 13; and part 4, class 14. They are to go deeper: you can skip them. Do part 1, where you classify the requests. Validate with “essential”.
 
 A planetarium asks you to run a test and signs a sheet that promises more than it can. Along the way a flaw turns up that affects others, and whoever has to fix it does not answer. You decide what can be done, complete the permission, choose when to give warning and answer two awkward requests. You validate your work with an agent or with the list for comparing. You do not need to wait for anyone.
 
@@ -119,8 +121,8 @@ A single text with the four parts numbered.
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** there are results inside.
-2. Paste it into a new chat in the assistant you use. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a sentence or a calculation from your work. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+2. Paste it into a new chat in the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a sentence or a calculation from your work. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **You are not asking it to decide for you.** The agent checks whether your reasons rest on the facts and whether all the pieces are there. If a “not yet” argues with your conclusion and does not name something that is missing, it does not count.
 
@@ -139,7 +141,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the results, an answer that is en
 
 ## When it is complete
 
-You decide. It is complete when **all four objectives are “achieved”** and you have looked in your text for the sentence or the calculation that shows each one. There is no averaging: if one is “not yet”, fix it and validate again. You can take or leave the suggestions the agent makes.
+You decide. It is complete when **all four objectives are “achieved”** and you have looked in your text for the sentence or the calculation that shows each one. There is no averaging: if one is “not yet”, fix it and validate again. You can take or leave the suggestions the agent makes. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

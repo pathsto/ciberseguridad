@@ -1,10 +1,12 @@
 ---
-original: 623b81713197
+original: 1cc07664cb59
 ---
 
 # Challenge 1 · Decide about a system and show who the chosen option harms
 
 It covers classes 1 to 3 and can be solved with what you have seen up to class 3.
+
+**What is on this page is enough.** Classes 1, 2 and 3 help, but they are to go deeper: you do not need them.
 
 An association wants an agent to give out the seats in its van. You look at who it changes something for, do the calculations, write two positions that clash and decide, saying who pays for your decision. You validate your work with an agent or with the list for comparing. You do not need to wait for anyone.
 

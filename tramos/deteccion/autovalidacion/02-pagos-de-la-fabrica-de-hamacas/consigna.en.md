@@ -1,10 +1,12 @@
 ---
-original: 16cde58aa302
+original: 81f0c649d85e
 ---
 
 # Challenge 2 · Repair a rule that looks good and show what it still does not see
 
 It covers classes 5 to 8 and can be solved with what you have seen up to class 8.
+
+**The essential classes are enough.** Class 5 helps, but it is to go deeper: you do not need it.
 
 A rule passed its three tests and a report says it is right 91% of the time. You write the cases that were missing, repair it, work out what to expect of it in an ordinary month and show where the problem still slips past it. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
 

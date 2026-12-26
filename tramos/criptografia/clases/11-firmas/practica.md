@@ -1,6 +1,6 @@
 # Seis mensajes para un agente
 
-La práctica suma 185 minutos en seis partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+Lo esencial de la práctica son las partes 1, 3, 4, 5 y 6, y suma 160 minutos. La parte 2 es **optativa** y agrega 25. Lo demás de la clase se hace entero sin ella. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, el README del laboratorio y las páginas enlazadas. Sirve para buscar cómo se usa algo, no para que te den el resultado. En la parte 6, **sin ayuda**. Todo es gratis y sin cuenta.
 
@@ -62,7 +62,9 @@ Sin instalar: **salidas A**.
 
 **Para retomar:** guardá tus predicciones y la salida. Cada vez que abras una terminal nueva, repetí el `cd` y el comando que activa el entorno.
 
-## 2. Dos lecturas en inglés (25 min)
+## 2. Optativa: dos lecturas en inglés (25 min)
+
+**Esta parte es optativa.** Si la salteás, no clasificás un registro con la tabla de OWASP. Qué afirma una firma y qué no ya está en la primera lectura: pasá a la parte 3.
 
 1. Abrí la [SP 800-175B del NIST](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf) y leé el §4.2.3, páginas 36 a 38 (44 a 46 en el visor de PDF). Contestá:
    - ¿Qué tiene que seguir secreto para que todo lo demás valga?
@@ -257,4 +259,4 @@ bien     una orden que vence mañana a la mañana
 Casos para revisar: 4 de 11
 ```
 
-> **Fuente:** las dos lecturas de la parte 2 son la [SP 800-175B Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf), de Elaine Barker, NIST, dominio público en Estados Unidos, y [Verifying Third-Party Agent Execution Evidence](https://cheatsheetseries.owasp.org/cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.html), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). La fecha de ML-DSA, del [FIPS 204](https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.204.pdf). `sign`, `verify` y el contexto, de la documentación de [cryptography](https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mldsa/). El entorno virtual, de la documentación de [venv](https://docs.python.org/es/3/library/venv.html), y el MAC, de la de [hmac](https://docs.python.org/es/3/library/hmac.html), las dos de Python. Las tres últimas solo se enlazan. El laboratorio y los casos son propios.
+> **Fuente:** las dos lecturas optativas de la parte 2 son la [SP 800-175B Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf), de Elaine Barker, NIST, dominio público en Estados Unidos, y [Verifying Third-Party Agent Execution Evidence](https://cheatsheetseries.owasp.org/cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.html), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). La fecha de ML-DSA, del [FIPS 204](https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.204.pdf). `sign`, `verify` y el contexto, de la documentación de [cryptography](https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mldsa/). El entorno virtual, de la documentación de [venv](https://docs.python.org/es/3/library/venv.html), y el MAC, de la de [hmac](https://docs.python.org/es/3/library/hmac.html), las dos de Python. Las tres últimas solo se enlazan. El laboratorio y los casos son propios.

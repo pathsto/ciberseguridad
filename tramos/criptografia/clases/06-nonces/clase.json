@@ -1,7 +1,7 @@
 {
   "id": "criptografia/06",
   "titulo": "Nonces: una sola vez con cada clave",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
     "Leer una función corta de Python y completarla usando otra que ya está escrita, como en Resolución de problemas y programación. La terminal, los bytes y los archivos se explican acá.",
@@ -18,19 +18,20 @@
   },
   "objetivos": [
     "Recuperar un mensaje propio a partir de otro conocido y de los dos textos cifrados, y explicar por qué fue posible sin la clave.",
-    "Predecir cuántos mensajes pasan hasta que se repite un nonce elegido al azar, y comprobarlo contando.",
+    "Predecir cuántos mensajes pasan hasta que se repite un nonce elegido al azar.",
+    "Optativo: comprobar esa predicción contando.",
     "Decidir si un diseño repite nonces después de un reinicio, de restaurar una copia o con dos equipos, y corregirlo.",
     "Decir qué hay que cambiar cuando un nonce ya se repitió, y qué queda en duda."
   ],
   "requiere": [
     "intro-seguridad/03"
   ],
-  "minutos": 300,
+  "minutos": 242,
   "bibliografia": [
     {
       "ref": "aead-rfc",
       "grupo": "base",
-      "para_que": "En inglés. El §3.1 dice cómo no repetir nonces con varios equipos y con reinicios, y el §5.1.1, qué se pierde en GCM al repetir uno. Se leen en la parte 1 de la práctica."
+      "para_que": "En inglés. El §3.1 dice cómo no repetir nonces con varios equipos y con reinicios, y el §5.1.1, qué se pierde en GCM al repetir uno. Es una lectura optativa de la parte 1 de la práctica."
     },
     {
       "ref": "gcm-nist",
@@ -119,7 +120,7 @@
       "verifica": "labs/06-nonces/check.sh",
       "entrega": true,
       "solucion": "solucion-practica.md",
-      "titulo": "Leer un aviso sin la clave, y revisar cómo se eligen los nonces (175 min)"
+      "titulo": "Leer un aviso sin la clave, y revisar cómo se eligen los nonces (117 min)"
     },
     {
       "id": "error",

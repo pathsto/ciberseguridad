@@ -1,5 +1,16 @@
 Actuá como **validador** de un ejercicio sobre alertas de red. Voy a pegarte cuatro partes y me vas a decir, objetivo por objetivo, si está logrado y con qué dato concreto lo sabés. No me des la solución: si algo falla, mostrame el caso y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivo 4: igual que en la completa.
+- Objetivos 1, 2 y 3: optativos. Son lo habitual, la cola de la semana 1 y la regla nueva.
+- Qué te voy a pegar: solo la parte 4.
+- La última línea: si el objetivo 4 está en «logrado», decime que busque yo en los archivos dos de los registros que cité en la ficha.
+
 ## El caso
 
 Caso ficticio. Una fábrica de corchos tiene un servidor, `lotes` (10.93.2.15). Atiende HTTP sin cifrar en los puertos 80 y 8080, y HTTPS en el 8443. Los demás equipos están en 10.93.1.0/24, con direcciones fijas: `ventas` .11, `cuentas` .12, `envasado` .21, `prensa` .22, `tablero` .30, `visitas` .60.

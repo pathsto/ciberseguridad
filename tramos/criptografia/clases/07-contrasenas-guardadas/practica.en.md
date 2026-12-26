@@ -1,5 +1,5 @@
 ---
-original: e7a609aa70af
+original: 15454d7d84fe
 ---
 # Three accounts to book the kiln
 
@@ -9,9 +9,11 @@ The accounts and passwords are made up. **Don’t put in one of yours or try any
 
 **Before checking,** write down what you expect to see. **Afterwards,** compare and explain the difference. Close each part with something your evidence shows and something it doesn’t.
 
-The practice adds up to 185 minutes in six parts. You can stop at the end of any of them and go on another day with what you kept under “To pick up again”.
+The essential part of the practice is parts 2 to 6, and adds up to 160 minutes. Part 1 is **optional** and adds 25. You can do the rest of the class in full without it. You can stop at the end of any of them and go on another day with what you kept under “To pick up again”.
 
-## 1. What the guide says (25 min)
+## 1. Optional: what the guide says (25 min)
+
+**This part is optional.** If you skip it, you don’t compare the class’s values with the ones the guide has today. The ones you need are in the second reading and in part 6: go to part 2.
 
 In the [OWASP password guide](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), read “Salting”, “Using Work Factors” (with “Upgrading the Work Factor”) and “Argon2id”. Answer in your own words and copy the short sentence you rely on:
 
@@ -134,7 +136,7 @@ The program calculates the hashes of `0`, `1`, `2`… It doesn’t compare them 
 2. Run `python medir.py` three times and copy the outputs. It can take a few seconds each time.
 3. Look at the control: it has to say `32ca1f2411258461` on route A or `6751890f9a82faac` on route B. It’s the known result of a fixed case. If it doesn’t match, check `lenta.py` before going on.
 4. Did the three runs give the same? What can change between one and another?
-5. How long does **one** slow calculation take on your machine? Does it meet the guide’s general rule?
+5. How long does **one** slow calculation take on your machine? Does it meet the general rule in the second reading?
 
 **If something fails, don’t go on to the next step.** Write down the command and the message.
 
@@ -284,7 +286,11 @@ On paper. Fictional case, with made-up values. A watchmaker’s shop keeps accou
 | dario | argon2id, 9216 KiB, 2 passes | `0b93…` | `2e68…` | two years ago |
 | elsa | argon2id, 47104 KiB, 1 pass | `e2a7…` | `71b5…` | yesterday |
 
-On the shop’s machine, 2,000,000 SHA-256 per second were measured, and 50 of Argon2id with 19456 KiB and 2 passes. Hand in:
+On the shop’s machine, 2,000,000 SHA-256 per second were measured, and 50 of Argon2id with 19456 KiB and 2 passes.
+
+On December 23, 2026, the OWASP guide gave these Argon2id minimums as equivalent, with one lane: 47104 KiB and 1 pass; 19456 and 2; 12288 and 3; 9216 and 4; 7168 and 5.
+
+Hand in:
 
 1. For each account: whether it’s stored properly, which piece of data in the row decides it, and what you’d do and when.
 2. How long a list of ten million would take, on that machine, against `abril`. And against `bruno` and `carla` together.

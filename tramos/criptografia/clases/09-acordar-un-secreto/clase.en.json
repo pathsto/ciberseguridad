@@ -1,5 +1,5 @@
 {
-  "original": "6d3cf20f997b",
+  "original": "8a0602fba32a",
   "titulo": "Agreeing on a secret in plain sight",
   "objetivos": [
     "Calculate a Diffie–Hellman exchange with small numbers by hand and recover the secret from what's in plain view.",
@@ -9,7 +9,7 @@
     "Decide what each party in an exchange checked and what it still doesn't know about the other."
   ],
   "saber_antes": [
-    "Calculate remainders and powers modulo a number, as in classes 9 and 10 of Logic and discrete mathematics. The first reading recalls it with an example.",
+    "Multiply and divide with an ordinary calculator. How to work out the remainder of a power is explained here, with examples: you don't need to have seen it before.",
     "Read a short Python function and complete it, as in Problem solving and programming. The terminal, `import`, bytes and exceptions are explained here.",
     "Know that encrypting a connection isn't enough if nobody checked who is on the other side, as in class 6 of Introduction to security. What HKDF and authenticated encryption are gets recalled in the second reading."
   ],
@@ -23,7 +23,7 @@
   },
   "bibliografia": {
     "dh-wiki-es": {
-      "para_que": "In Spanish. “Versión básica” and “Ataques”: it's the reading for part 1 of the practice in Spanish. The “200 or more digits” it asks for is out of date."
+      "para_que": "In Spanish. “Versión básica” and “Ataques”: it's an optional reading in part 1 of the practice in Spanish. The “200 or more digits” it asks for is out of date."
     },
     "dh-wiki-en": {
       "para_que": "In English. “Cryptographic explanation” and the start of “Security and practical considerations”: the same calculation, a more current size and what someone who gets in the middle does."
@@ -77,7 +77,7 @@
       "titulo": "Who is on the other side (6 min)"
     },
     "practica": {
-      "titulo": "Agree on a secret, recover it and catch the relay (175 min)"
+      "titulo": "Agree on a secret, recover it and catch the relay (138 min)"
     },
     "error": {
       "titulo": "The radio guide (18 min)",

@@ -1,7 +1,7 @@
 {
   "id": "criptografia/08",
   "titulo": "Derivar claves: una para cada uso",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
     "Leer una función corta en Python, completarla y usar un diccionario, como en Resolución de problemas y programación. La terminal, `import`, bytes y excepciones se explican acá.",
@@ -15,11 +15,12 @@
   ],
   "construir": {
     "que": "Una función en Python que deriva con HKDF una clave por planilla, desde un solo secreto, y una tabla que muestra qué abre cada cosa si se filtra.",
-    "comprobar": "Primero, tu uso de HKDF tiene que dar el resultado del primer caso del RFC 5869. Después, con la clave de la caldera filtrada, la planilla de pasajeros tiene que dar rechazo y la de la caldera tiene que abrir. Si solo probás que cada planilla abre con su clave, un programa que usa la misma para todo también pasa."
+    "comprobar": "Con la clave de la caldera filtrada, la planilla de pasajeros tiene que dar rechazo y la de la caldera tiene que abrir. Si solo probás que cada planilla abre con su clave, un programa que usa la misma para todo también pasa. Si hacés la parte 2, que es optativa, tu uso de HKDF tiene que dar además el resultado del primer caso del RFC 5869."
   },
   "objetivos": [
     "Predecir qué se puede abrir si se filtra una clave derivada, y qué si se filtra el secreto, y comprobarlo.",
-    "Derivar con HKDF claves separadas y verificar el uso de la biblioteca contra un caso publicado.",
+    "Derivar con HKDF una clave separada para cada uso, desde un solo secreto.",
+    "Optativo: verificar tu uso de la biblioteca contra un caso publicado.",
     "Mostrar qué se pierde cuando dos usos comparten salt e info, y corregirlo.",
     "Decidir si a un secreto le corresponde HKDF o una función lenta, según entre cuántos valores se eligió y quién lo eligió."
   ],
@@ -27,12 +28,12 @@
     "intro-seguridad/05",
     "intro-seguridad/14"
   ],
-  "minutos": 300,
+  "minutos": 255,
   "bibliografia": [
     {
       "ref": "hkdf-rfc",
       "grupo": "base",
-      "para_que": "En inglés. Los §§3.2 y 4 son la lectura de la parte 1: para qué está el info y por qué HKDF no alcanza para una contraseña. El apéndice A.1 es el caso de la parte 2."
+      "para_que": "En inglés. Los §§3.2 y 4 son la lectura optativa de la parte 1: para qué está el info y por qué HKDF no alcanza para una contraseña. El apéndice A.1 es el caso de la parte 2, que también es optativa."
     },
     {
       "ref": "claves-nist",
@@ -126,7 +127,7 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/08-derivar-claves",
       "verifica": "labs/08-derivar-claves/check.sh",
-      "titulo": "Dos claves de un solo secreto (185 min)"
+      "titulo": "Dos claves de un solo secreto (140 min)"
     },
     {
       "id": "error",

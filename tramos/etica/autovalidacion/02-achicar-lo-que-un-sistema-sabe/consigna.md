@@ -2,6 +2,8 @@
 
 Cubre las clases 4 a 7 y se resuelve con lo visto hasta la 7.
 
+**Alcanza con las clases esenciales.** La 4, la 5 y la 6 ayudan, pero son para profundizar: no hacen falta.
+
 Una cocina compartida sabe demasiado de quienes entran, y a algunos los deja afuera más que a otros. Decidís qué datos sobran sin romper lo que tiene que andar, contás los errores de cada puerta y contestás a una propuesta para vigilar más. Validás tu trabajo con un agente o con la lista para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: tus clases.** Podés releer las clases 4 a 7. El asistente entra recién para validar.

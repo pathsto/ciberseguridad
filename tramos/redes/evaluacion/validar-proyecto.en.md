@@ -1,5 +1,5 @@
 ---
-original: 99133408bc92
+original: d59dfc951579
 ---
 # Validate your project
 
@@ -28,10 +28,12 @@ If that line is empty, ask me which one I did and wait. If I did the full one, t
 below change nothing. If I did the essential one, the list takes priority over “WHAT THE PROJECT ASKS FOR”,
 “OBJECTIVES”, “WHAT I WILL PASTE” and “HOW YOU CHECK IT”. Whatever the list marks as optional goes as
 “not applicable”: don’t ask me for it or count it as missing. The other rules apply just the same.
-- Objectives 1, 3, 4 and 5: same as in the full one. The IPv4 and IPv6 addresses can be set by hand.
+- Objectives 1, 3, 4 and 5: same as in the full one, over IPv4 only and with the addresses set by hand.
+  IPv6 is optional in the plan, in the rules and in the evidence: do not ask me for it. If the network has
+  IPv6 addresses all the same, whatever the table does not allow must not get through there either.
 - Objective 2: the commands that build the three subnets, the router, the network’s own names and the
   internal HTTPS service are there, loose or in scripts, and they don’t touch anyone else’s networks. DHCP,
-  the IPv6 router advertisements and having the scripts build everything on a clean machine are optional.
+  IPv6 and having the scripts build everything on a clean machine are optional.
 
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
@@ -135,7 +137,7 @@ You decide. The project is done when every objective is “achieved” or “not
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, DHCP, the IPv6 advertisements and the clean machine don’t count in “Scripts”: the commands, in order, are enough.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, DHCP, the IPv6 advertisements and the clean machine don’t count in “Scripts”: the commands, in order, are enough. IPv6 doesn’t count in the plan, in “Rules” or in “Evidence” either, unless your network has IPv6 addresses: then check that whatever the table does not allow does not get through over IPv6 either.
 
 - [ ] **Network plan and table.** The prefixes do not overlap, and every direction between the three subnets is decided.
 - [ ] **Scripts.** On a clean machine they build the subnets, the router, DHCP, the IPv6 advertisements, the names and HTTPS, with no manual steps that are not written down.

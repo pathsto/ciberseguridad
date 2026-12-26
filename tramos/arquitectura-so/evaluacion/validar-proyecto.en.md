@@ -1,5 +1,5 @@
 ---
-original: 231187022ad5
+original: 7010fd2b8193
 ---
 # Validate your project
 
@@ -9,7 +9,7 @@ The stage project is a baseline Linux server, set up and documented with reprodu
 
 ## Before you paste anything
 
-Do not paste personal data, passwords, keys or confidential information, yours or anyone else's. First run the search script from class 16 on your folder and read every file. Put `CLAVE_AQUI` where a key was, and `192.0.2.10` where your address was. Whatever you paste ends up with the service you use.
+Do not paste personal data, passwords, keys or confidential information, yours or anyone else's. First read every file in your folder. If you did class 16, which is to go deeper, run its search script too. Put `CLAVE_AQUI` where a key was, and `192.0.2.10` where your address was. Whatever you paste ends up with the service you use.
 
 ## With your agent
 

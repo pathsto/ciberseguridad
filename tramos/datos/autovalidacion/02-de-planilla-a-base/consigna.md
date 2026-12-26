@@ -2,6 +2,8 @@
 
 Cubre las clases 6 a 9 y se resuelve con lo visto hasta la 9.
 
+**Usa clases para profundizar en todo el desafío:** la 6, la 7, la 8 y la 9. Si hiciste solo las esenciales, dejalo para cuando hagas esas clases. Es para practicar y no frena nada.
+
 Recibís una planilla que repite datos y se contradice. La partís en tablas, hacés que la base rechace lo que rompe las reglas y escribís un programa corto que cambia dos cosas juntas o ninguna. Validás tu trabajo con un agente o con la lista para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases, la documentación de [SQLite](https://www.sqlite.org/lang.html), en inglés, y la del [módulo sqlite3 de Python](https://docs.python.org/es/3/library/sqlite3.html). El asistente entra recién para validar.

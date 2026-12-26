@@ -1,5 +1,5 @@
 ---
-original: 167c53c1ea50
+original: ae07476cf7cc
 ---
 # Your revised decision
 
@@ -19,8 +19,8 @@ Write, in your own words and without copying the reading, what separates two der
 Write a clean version of:
 
 - the route you used: with the library installed, and which version, or with saved output;
-- your answers about RFC 5869 and SP 800-57;
-- the RFC case, with the result and what happened when you changed a digit of the info;
+- your answers about RFC 5869 and SP 800-57, if you did that optional reading;
+- the RFC case, with the result and what happened when you changed a digit of the info, if you did part 2;
 - your `derivar` function and the table of leaks, with what you predicted and what came out;
 - what was lost with the same info, and which test showed it;
 - what `pin.py` gave and your decision for the five secrets;

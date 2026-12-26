@@ -2,6 +2,16 @@ Actuá como **validador** de un ejercicio sobre registros de auditoría, Kerbero
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde dice «vos», soy yo.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivos 1 y 4: igual que en la completa.
+- Objetivo 2: las frases 1 a 7 y la 10. La 8 y la 9 son optativas.
+- Objetivo 3: las entradas a, b, g, h e i, con su orden y sus pruebas. La c, la d, la e y la f, que son de Kerberos, son optativas.
+
 ## El caso
 
 Caso ficticio. Una liga de ajedrez por correspondencia guarda los resultados en el equipo `torre`, con Debian 13. Hoy es miércoles 10 de marzo de 2027 y son las 14:30. Todas las horas están en UTC y los relojes coinciden.

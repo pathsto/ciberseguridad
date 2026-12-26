@@ -1,5 +1,5 @@
 ---
-original: e6ded4f9d764
+original: 831dbbd5a513
 ---
 
 # Cases to check yourself in Computer Architecture and Operating Systems
@@ -116,7 +116,7 @@ while true; do
 done
 ```
 
-The `&` launches `pesar` (weigh) and goes on to the line below without waiting for it. `pesar` is a compiled program with two threads: it opens the scale at `/dev/ttyUSB0`, waits for it to send a weight, writes it with the time and ends. It has always taken one second.
+The `&` launches `pesar` (weigh) and goes on to the line below without waiting for it. `pesar` is a compiled program with two threads. A thread is a task that runs inside a process; every process has at least one. `pesar` opens the scale at `/dev/ttyUSB0`, waits for it to send a weight, writes it with the time and ends. It has always taken one second.
 
 Today is Thursday 12 November, it is 14:05, and the last weight is from 6:10. The machine was not restarted. When the account has 200 threads in total, the kernel does not let it create any more. An administrator, who does have `sudo`, gathers this (`jue` is Thursday):
 
@@ -144,7 +144,7 @@ $ sudo ls -l /proc/2210/fd/3
 lrwx------ 1 colmenas colmenas 64 Nov 12 14:04 /proc/2210/fd/3 -> /dev/ttyUSB0
 ```
 
-The `read` line stayed like that, unfinished, for the two minutes the administrator watched. In the group they propose:
+`NLWP` is how many threads the process has, and `ps -L` writes one line for each thread, not for each process. The `read` line stayed like that, unfinished, for the two minutes the administrator watched. In the group they propose:
 
 - Fabi: “Kill `rueda.sh` and launch it again, that cleans everything up.”
 - Gael: “It has already reached the account's cap. Have it raised to 1000.”

@@ -1,10 +1,12 @@
 ---
-original: 81fa8409869c
+original: 22d7c28e2c7c
 ---
 
 # Challenge 3 · Reconstruct an automatic decision that went wrong: who could stop it, who explains it and who repairs it
 
 It covers classes 8 to 11 and can be solved with what you have seen up to class 11.
+
+**The essential classes are enough.** Classes 8, 10 and 11 help, but they are to go deeper: you do not need them.
 
 Fourteen people who had paid lost their stall in a market, and the message says it was “a system error”. You reconstruct what happened, divide up what falls to each party, write the message that should have arrived and change the procedure. You validate your work with an agent or with the list for comparing. You do not need to wait for anyone.
 

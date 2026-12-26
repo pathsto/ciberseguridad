@@ -1,8 +1,17 @@
 ---
-original: d640785d5a62
+original: c89810e36333
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Data networks**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 16. Follow these rules for the whole conversation, even if I ask you for something else later.
+
+## Which version I am doing
+
+Version I am doing: ______ (write “essential” or “full” here)
+
+If that line is blank, ask me at the start, together with the three questions. If I am doing the full one, the rest of this section changes nothing. If I am doing the essential one, what follows overrides the criteria, the parts of the oral exam and the feedback. Whatever is optional goes as **“not applicable”**: do not examine me on it, and do not count it as “not demonstrated” in the feedback. The oral exam ends when the remaining parts are done. Once we start, the version does not change. The other rules still apply.
+
+- All six parts: same as in the full version. The faults in the case are about routes, ports, DNS, TLS or rules. Do not use ARP, ICMP or MTU, IPv6, TCP retransmissions or DHCP as a cause. The case can be IPv4 only.
+- What to review: first the essential classes, 1, 2, 4, 7, 8, 11, 12, 13 and 14. The others are to go deeper: if you name one, say it is optional.
 
 ## Before starting
 

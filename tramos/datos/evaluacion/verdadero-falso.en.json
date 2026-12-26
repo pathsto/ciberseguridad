@@ -1,5 +1,5 @@
 {
-  "original": "d830354551bf",
+  "original": "689f2520f86f",
   "preguntas": {
     "vf-cla-01": {
       "enunciado": "A table of canoes has the key `numero`. The fact that the database accepted a row with number 14 shows that the canoe exists.",
@@ -289,6 +289,24 @@
       ],
       "explicacion": "False. By default, two `NULL`s do not count as equal, in either SQLite or PostgreSQL. Both get in. Class 8."
     },
+    "vf-dis-09": {
+      "enunciado": "A hotel restored its database into another one, and the rows are identical. Even so, the new database may accept a booking that the original would have rejected.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A constraint may have been lost, and that is the rule that rejects. It is checked by reading its definition and trying a bad row. Class 14."
+    },
+    "vf-dis-10": {
+      "enunciado": "In SQLite, a table has `CHECK (seats >= 0)`. For the rule to hold, every program that writes to it also has to make that comparison in its code.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The rule is in the database, and it is the database that rejects the change, whichever program it comes from. The program gets an error and decides what to show. Class 12."
+    },
     "vf-tra-01": {
       "enunciado": "In PostgreSQL, a plain `SELECT` on a row that another session changed and has not committed waits until that session ends.",
       "opciones": [
@@ -361,6 +379,42 @@
       ],
       "explicacion": "False. Reading it with a plain `SELECT` does not lock it. Another session can change it and commit in between. Class 10."
     },
+    "vf-tra-09": {
+      "enunciado": "In Python, a `with con:` block adds a row in SQLite and ends well. On leaving the block, the change is saved and the connection is closed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The change is saved, because it does a `COMMIT`. The connection stays open: closing it takes `con.close()`. Class 12."
+    },
+    "vf-tra-10": {
+      "enunciado": "In SQLite, a program is changing ten prices and hasn't done its `COMMIT` yet. At that moment, `VACUUM INTO` ends well. It is correct for the copy to have the ten old prices.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `VACUUM INTO` copies what is committed and leaves out what is half done. The new prices will be in a copy made after the `COMMIT`. Class 14."
+    },
+    "vf-tra-11": {
+      "enunciado": "A SQLite database works in WAL mode. As soon as a transaction does its `COMMIT`, you can count on its changes being in the main database file.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. In that mode, committed changes are written first to the `-wal` file and move to the main one later. That is why copying the main file is not enough. Class 14."
+    },
+    "vf-tra-12": {
+      "enunciado": "In PostgreSQL, `pg_dump` is run while several people are entering data. There is no need to stop them for the copy to come out consistent.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `pg_dump` gives a consistent snapshot even with people working. Whatever is committed after the snapshot won't be in it. Class 14."
+    },
     "vf-pro-01": {
       "enunciado": "An index on `(marca, anio)` lets you go straight to the motorbikes of one brand (`marca`), even if the query does not name the year (`anio`).",
       "opciones": [
@@ -432,6 +486,24 @@
         "I don't know"
       ],
       "explicacion": "True. `SEARCH` says it goes to one part, not how big that part is. It pays to measure. Class 11."
+    },
+    "vf-pro-09": {
+      "enunciado": "A Python program opens with `sqlite3.connect` a file that doesn't exist, because of a typo in the name. That line may run without an error, and the failure may show up only at the first query.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. If the file doesn't exist, `connect` creates an empty one and gives no warning. The query fails later, because the table isn't there. Class 12."
+    },
+    "vf-pro-10": {
+      "enunciado": "In a SQLite query that says `WHERE code = '?'`, with quotes, the sign is a placeholder: the code that the program passes goes in its place.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Inside single quotes it is a text that contains a question mark. The placeholder goes without quotes: `WHERE code = ?`. Class 12."
     },
     "vf-per-01": {
       "enunciado": "A restored backup has the same rows as the original in every table. So each role can do the same as before.",

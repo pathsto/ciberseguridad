@@ -1,7 +1,7 @@
 {
   "id": "criptografia/01",
   "titulo": "Elegir por lo que hay que proteger",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
     "Escribir y probar una función corta en Python, con `return`, como en la clase 13 de Resolución de problemas y programación. No hace falta haber usado la terminal ni `import`: se explican en la práctica.",
@@ -26,12 +26,12 @@
   "requiere": [
     "intro-seguridad/01"
   ],
-  "minutos": 296,
+  "minutos": 241,
   "bibliografia": [
     {
       "ref": "nist-criptografia",
       "grupo": "base",
-      "para_que": "En inglés. Los §§4.1 y 4.2: qué promete cada mecanismo. Es la lectura de la parte 1 de la práctica. El §4.3, para el cifrado autenticado."
+      "para_que": "En inglés. Los §§4.1 y 4.2: qué promete cada mecanismo. Es la lectura de la parte 1 de la práctica, que es optativa. El §4.3, para el cifrado autenticado."
     },
     {
       "ref": "base64-rfc",
@@ -170,7 +170,7 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/01-elegir-por-lo-que-hay-que-proteger",
       "verifica": "labs/01-elegir-por-lo-que-hay-que-proteger/check.sh",
-      "titulo": "Diez pedidos y tres comprobaciones (175 min)"
+      "titulo": "Diez pedidos y tres comprobaciones (120 min)"
     },
     {
       "id": "error",

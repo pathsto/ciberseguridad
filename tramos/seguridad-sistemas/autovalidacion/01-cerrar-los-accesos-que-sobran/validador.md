@@ -2,6 +2,15 @@ Actuá como **validador** de un ejercicio sobre cuentas, PAM, segundo factor, cl
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde dice «vos», soy yo.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivos 1, 3 y 4: igual que en la completa.
+- Objetivo 2: solo e, f, g, h, i, j y l, las del panel. Las de la boletería, a, b, c, d y k, son optativas.
+
 ## El caso
 
 Caso ficticio. El equipo se llama `carpa` y tiene Debian 13. Hoy es lunes 1 de febrero de 2027, son las 10:00. Vos lo administrás a distancia, con la cuenta `odile`. Todas las horas y las fechas están en UTC, también las de lo decidido.

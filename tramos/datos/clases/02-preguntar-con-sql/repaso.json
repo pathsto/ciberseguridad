@@ -22,7 +22,7 @@
         "A quien no debe ningún libro y además no está suspendido"
       ],
       "correcta": 2,
-      "explicacion": "A quien no cumple ninguna de las dos. Negar «A o B» da «no A y no B»: al negar, la «o» pasa a «y». Probalo con alguien que debe un libro y no está suspendido. La regla lo frena, pero la primera opción lo dejaría pasar, porque una de las dos partes se cumple. Es el error más común: negar cada parte y dejar la «o» como estaba. La segunda se olvida de una condición. Es la equivalencia de la clase 11 de Programación, y se comprueba con la tabla de verdad de la clase 1 de Lógica."
+      "explicacion": "A quien no cumple ninguna de las dos. Negar «A o B» da «no A y no B»: al negar, la «o» pasa a «y». Probalo con alguien que debe un libro y no está suspendido. La regla lo frena, pero la primera opción lo dejaría pasar, porque una de las dos partes se cumple. Es el error más común: negar cada parte y dejar la «o» como estaba. La segunda se olvida de una condición. Es la equivalencia de la clase 11 de Programación, y se comprueba probando los cuatro casos: que se cumplan las dos, solo una, solo la otra o ninguna."
     },
     {
       "id": "rep-3",
@@ -34,7 +34,7 @@
         "10"
       ],
       "correcta": 0,
-      "explicacion": "13. La unión junta los dos conjuntos y cuenta una vez cada elemento: 9 + 7 − 3 = 13. Si sumás 9 y 7 te da 16 y contaste dos veces las 3 que están en los dos. El 10 sale de sacar esas 3 del todo: sería «una cosa o la otra, pero no las dos». En lógica, «o» incluye a las que cumplen ambas. Hoy vas a usar esa misma «o» para decidir qué filas pasan."
+      "explicacion": "13. La unión junta los dos conjuntos y cuenta una vez cada elemento: 9 + 7 − 3 = 13. Si sumás 9 y 7 te da 16 y contaste dos veces las 3 que están en los dos. El 10 sale de sacar esas 3 del todo: sería «una cosa o la otra, pero no las dos». Esta «o» incluye a las que cumplen ambas. Hoy vas a usar esa misma «o» para decidir qué filas pasan."
     }
   ]
 }

@@ -57,7 +57,7 @@ jueves   22
 domingo  25
 ```
 
-En la tabla de verdad que conocés de Lógica, negar una condición trae todos los casos que faltaban. Acá no: miércoles y sábado siguen afuera.
+En la tabla de la clase 2, que tiene solo verdadero y falso, negar una condición trae todos los casos que faltaban. Acá no: miércoles y sábado siguen afuera.
 
 ## Hasta dónde llega el truco
 

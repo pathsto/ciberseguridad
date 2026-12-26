@@ -1,5 +1,5 @@
 ---
-original: b6c55090ef0a
+original: 3457304daafc
 ---
 # Make every try cost something (8 min)
 
@@ -44,6 +44,6 @@ Fictional case, with made-up measurements. The workshop tries three costs of Arg
 | B: 19 MiB, 2 passes | 20 ms | 19 MiB |
 | C: 1 GiB, 3 passes | 1,600 ms | 1 GiB |
 
-Copy and complete: “I’d choose ____ because ____. I rule out ____ because, with forty sign-ins together, ____. I rule out ____ because the guide, for that memory, asks for ____.” The last piece of data is in the guide’s “Argon2id” section, which you’re going to read in the practice: if you don’t have it, leave it blank.
+Copy and complete: “I’d choose ____ because ____. I rule out ____ because, with forty sign-ins together, ____. I rule out ____ because the guide, for that memory, asks for ____.” The last piece of data is in the guide’s “Argon2id” section, which you read in an optional part of the practice: if you don’t have it, leave it blank.
 
 > **Source:** adapted from [Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), “Using Work Factors”, “Argon2id” and “scrypt”, by the OWASP Cheat Sheet Series team, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: translation, summary, and our own case, tables and calculations. Rejecting the most common passwords, from [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), §3.1.1.2.

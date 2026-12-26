@@ -1,5 +1,5 @@
 {
-  "original": "9fcd74eca58d",
+  "original": "5d10ad23e977",
   "titulo": "Certificates: who may sign, and how trust is withdrawn",
   "saber_antes": [
     "Say what a passing signature states and where the key that checks it has to come from, as in class 11 of this stage.",
@@ -11,19 +11,19 @@
     "Why a revoked certificate keeps passing where nobody looks at the list, or where they look at an old one."
   ],
   "construir": {
-    "que": "A certificate chain of your own, with a root, an intermediate and a final certificate, and a short program that decides whether to accept a certificate by looking at the chain, the limits and the revocation lists.",
-    "comprobar": "Before running anything, write what `openssl verify` will answer in each case. Then run `bash check.sh`: your program has to accept the certificates in good standing and reject the revoked one, the one signed by someone who wasn't allowed to and the cases where a list is missing. If you only test one in good standing, a program that accepts everything passes too."
+    "que": "A certificate chain of your own, with a root, an intermediate and a final certificate, and a table that shows which desks accept a revoked certificate, depending on the list they have and whether they look at it. In the optional part, a short program that decides on its own.",
+    "comprobar": "Before running anything, write what `openssl verify` will answer in each case. Then verify: the one signed by someone who wasn't allowed to has to be rejected, and so does the revoked one, if the desk looks at the new list. If you only test one in good standing, a desk that accepts everything passes too. If you write the program, run `bash check.sh`: it has to accept the ones in good standing and reject those two and the cases where a list is missing."
   },
   "objetivos": [
     "Say who may sign certificates in a chain and which limit prevents it in each case.",
     "Predict and check what `openssl verify` answers if the intermediate is missing, if a final certificate signs and if an authority issues with the wrong limits.",
     "Predict and check what happens with a revoked certificate depending on which list the verifier has and whether they look at it.",
-    "Complete a program that rejects revoked certificates, including when the revoked one is the intermediate or a list is missing.",
+    "Say what whoever verifies has to look at to reject a revoked certificate, including when the revoked one is the intermediate or a list is missing. In the optional part, complete a program that does it.",
     "Decide who has to revoke what when a key is exposed, and what it takes to give trust back."
   ],
   "bibliografia": {
     "x509-rfc": {
-      "para_que": "In English. §§3.3 and 4.2.1.9 are the two readings in part 2: how revocation works and who may sign. §§4.2.1.3 and 5.3.1 say what a key is used for and which reasons there are."
+      "para_que": "In English. §§3.3 and 4.2.1.9 are the two readings in part 2, which is optional: how revocation works and who may sign. §§4.2.1.3 and 5.3.1 say what a key is used for and which reasons there are."
     },
     "man-verify": {
       "para_que": "In English. What each option of `openssl verify` does and how to read an error, in “Diagnostics”."
@@ -71,7 +71,7 @@
       "titulo": "Who revokes whom? (5 min)"
     },
     "practica": {
-      "titulo": "A chain of your own, and how it's cut (195 min)"
+      "titulo": "A chain of your own, and how it's cut (145 min)"
     },
     "error": {
       "titulo": "The guide to adding the south zone (18 min)",

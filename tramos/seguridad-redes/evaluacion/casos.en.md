@@ -1,5 +1,5 @@
 ---
-original: 49d63044d5fa
+original: b195fc3bbd79
 ---
 
 # Cases to validate yourself in Network security and monitoring
@@ -424,7 +424,7 @@ Passes on every alert in eve.json.
 2. **The three faults.** For each one: which request shows it, which step it is in (filter, sensor, rule, log or notice) and which line of the configuration explains it. For the sensor one and for the notice that does not arrive, also cite the two facts in “What was left” that close in on the cut: where the request is and where it no longer is. One of the three has two symptoms: name both. Then say why the two tests still came out “fine”, and which forbidden request did not get through or raise a notice, as it should.
 3. **The fix and what you expect.** Write a minimal fix for each fault. At the archive they correct the filter and `threshold.config`, and for the sensor they do something else: they replace the three `tcpdump` with **a single one**, at `ser0`. They repeat the eight requests (round 7). Write which notices you expect, apart from the `TEST` ones, and what the capture will show of E5, E7 and E8, and why. What is gained and what is lost with that sensor? What else would you test again before calling it finished?
 
-**The incident.** It is 11 December and the three faults have been fixed. In the early morning the notice “The whole collection is downloaded” goes out, with source `transcriptor`. The proxy's list allows two names: `modelo.test`, which does the transcriptions, and `notas.test`, a service where anyone can open an account and where the archive shares its notes. This is what there is. The flow bytes are IP packet bytes; the proxy ones, data only.
+**The incident.** It is 11 December and the three faults have been fixed. In the early morning the notice “The whole collection is downloaded” goes out, with source `transcriptor`. The proxy's list allows two names: `modelo.test`, which does the transcriptions, and `notas.test`, a service where anyone can open an account and where the archive shares its notes. This is what there is. The flow bytes are IP packet bytes; the proxy ones, data only. With **ECH**, the real request is encrypted and another name stays outside, a public one: that of the server that receives the connection, which can serve many sites.
 
 ```text
 Log of the transcriptor program, local time (-03:00)
@@ -599,7 +599,7 @@ G1  18:12:40  Delfi leaves
    - c) “Delfi changed the price in person.”
    - d) “The till program changed it, by itself, when it opened again.”
    - e) “That week someone attacked the company that makes the till program.”
-6. **Two earlier stages.** **(a)** From *Data networks*: in round 12, `mantenimiento` sends E3 to `tarifas`. Whom does it hand the frame to, how does it find out the physical address and why did `r1` not see the request go by? **(b)** From *Introduction to security*: with the extra rule, whoever takes over `tarifas` has an open path to `copias`. Which property is lost if they read the copies, and which if they delete them? Why does that matter so much against ransomware?
+6. **Two earlier stages.** **(a)** From *Data networks*: in round 12, `mantenimiento` sends E3 to `tarifas`. Whom does it hand the frame to, how does it find out the physical address and why did `r1` not see the request go by? Inside one network, a machine uses **ARP** to ask which physical address an IP has. **(b)** From *Introduction to security*: with the extra rule, whoever takes over `tarifas` has an open path to `copias`. Which property is lost if they read the copies, and which if they delete them? Why does that matter so much against ransomware?
 
 ### To compare (B2)
 

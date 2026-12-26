@@ -1,5 +1,5 @@
 ---
-original: d90b5a1bd786
+original: 9a90838bc862
 ---
 # Solution: the radio guide
 
@@ -17,7 +17,7 @@ The wrong ones are **2**, **6** and **9**.
 
 - **1** is correct and looks like 2: it describes Diffie–Hellman, and 2 attributes the same thing to ML-KEM.
 - **3** is correct: an altered encapsulated secret gives another secret without warning, and it shows in the first message. It's what `encapsular.py 0` shows. It says “may” because the damaged part could also have been the message.
-- **4** is correct, even if it sounds alarming. With p, g and the two public keys the secret is determined: `adivinar.py` finds it with just that. With large numbers, what's missing is a method that finishes in time.
+- **4** is correct, even if it sounds alarming. With p, g and the two public keys the secret is determined: in part 1 you found it with just that. If you did the optional section, so did `adivinar.py`. With large numbers, what's missing is a method that finishes in time.
 - **5** is correct and looks like 6. In both the fingerprint is in plain view. The difference is that hearing it doesn't let anyone change it, and running the channel does.
 - **7** is correct: the fingerprint checked that key, not the base forever.
 - **8** is correct: it's the reason to leave Diffie–Hellman even if the numbers are large. It says “could,” because it depends on a powerful enough quantum computer existing.

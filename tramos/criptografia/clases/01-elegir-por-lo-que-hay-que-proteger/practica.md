@@ -1,6 +1,6 @@
 # Diez pedidos y tres comprobaciones
 
-La práctica suma 175 minutos en cinco partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es después de la parte 2.
+Lo esencial de la práctica son las partes 2, 3 y 4, y suma 120 minutos. Las partes 1 y 5 son **optativas** y agregan 55. Lo demás de la clase se hace entero sin ellas. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es después de la parte 2.
 
 **Ayuda permitida: documentación** en las partes 1 y 3: los textos de la clase, un diccionario de inglés, las páginas enlazadas y la ayuda de tu sistema. En las partes 2, 4 y 5, **sin ayuda**: solo con tus notas, las lecturas y lo que la consigna muestra. Todo es gratis y sin cuenta.
 
@@ -8,7 +8,9 @@ La práctica suma 175 minutos en cinco partes. Podés cortar al terminar cualqui
 
 Todos los casos son ficticios, y los datos que vas a proteger también: no uses documentos, cuentas ni contraseñas de verdad.
 
-## 1. Leer al NIST (35 min)
+## 1. Optativa: leer al NIST (35 min)
+
+**Esta parte es optativa.** Si la salteás, no leés en la norma lo que promete cada herramienta. Lo que hace falta para seguir ya está en las tres lecturas: pasá a la parte 2.
 
 El NIST es el instituto de estándares de Estados Unidos. Su guía [SP 800-175B Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf) (PDF, en inglés) explica para qué sirve cada herramienta. Es de 2020: usala para las propiedades, no para elegir un algoritmo concreto.
 
@@ -212,7 +214,9 @@ Cerrá con dos frases: algo que tus salidas demuestran y algo que no. Por ejempl
 
 **Para retomar:** guardá los programas, tus predicciones y las salidas.
 
-## 5. El aviso de cobro (20 min)
+## 5. Optativa: el aviso de cobro (20 min)
+
+**Esta parte es optativa.** Si la salteás, te perdés un caso más para practicar, y ninguna otra parte lo usa: pasá a la guía para la cooperativa.
 
 Sin ayuda: solo con tu tabla. Caso ficticio.
 
@@ -265,4 +269,4 @@ falso, con otra clave: False
 falso, desde una pantalla: True
 ```
 
-> **Fuente:** la lectura de la parte 1 es de la [SP 800-175B Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf), de Elaine Barker, NIST. Qué es un módulo y dónde lo busca Python, del [tutorial de Python, §§6 y 6.1.2](https://docs.python.org/es/3/tutorial/modules.html). Las funciones, de la documentación de [base64](https://docs.python.org/es/3/library/base64.html), [hashlib](https://docs.python.org/es/3/library/hashlib.html) y [hmac](https://docs.python.org/es/3/library/hmac.html). La documentación de Python solo se enlaza. Los pedidos, los programas y los casos son propios.
+> **Fuente:** la lectura de la parte 1, que es optativa, es de la [SP 800-175B Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf), de Elaine Barker, NIST. Qué es un módulo y dónde lo busca Python, del [tutorial de Python, §§6 y 6.1.2](https://docs.python.org/es/3/tutorial/modules.html). Las funciones, de la documentación de [base64](https://docs.python.org/es/3/library/base64.html), [hashlib](https://docs.python.org/es/3/library/hashlib.html) y [hmac](https://docs.python.org/es/3/library/hmac.html). La documentación de Python solo se enlaza. Los pedidos, los programas y los casos son propios.

@@ -2,6 +2,8 @@
 
 Cubre las clases 1 a 3 y se resuelve con lo visto hasta la 3.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 1, y la 3 y la 4 usan la 2. Son para profundizar: podés saltearlas. Hacé la 2 y la 5. En la 2 no hace falta la traza: cada acceso trae su dirección. Validá con «esencial».
+
 Un programa corto corre adentro de una máquina virtual. Lo seguís desde la instrucción hasta la memoria real, encontrás por qué la caché casi no lo ayuda, lo arreglás y decidís cuánta CPU y memoria darle a la máquina. Después validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: tus clases.** Podés releer las clases 1 a 3. El asistente entra recién para validar.
@@ -97,8 +99,8 @@ Un solo texto con las cinco partes numeradas. Las tablas pueden ir con una fila 
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado.**
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cinco partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cinco partes, sin datos personales.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede hacer mal una cuenta, saltearse un acceso o aprobar de más. No le creas sin mirar:
 
@@ -115,7 +117,7 @@ Usá [`comparar.md`](comparar.md). Trae las tablas completas, qué direcciones s
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cinco objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cinco objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

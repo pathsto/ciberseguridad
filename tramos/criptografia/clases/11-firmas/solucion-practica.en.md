@@ -1,5 +1,5 @@
 ---
-original: dcd85df55fb8
+original: d62b25f018ea
 ---
 # A reference solution
 
@@ -16,7 +16,7 @@ Passes, doesn’t pass, `False` and passes.
 
 **What this doesn’t prove:** who Irene is. The program has just created the keys and they aren’t tied to any person.
 
-## 2. The readings
+## 2. The readings (optional)
 
 **NIST.** The private key has to stay secret. M1 is what was signed and M2, what arrived: they may differ, and that’s exactly what’s being checked. The signature alone doesn’t say when it was made. The document is from March 2020, four years before ML-DSA was standardized: it’s good for understanding what a signature promises, not for choosing an algorithm today.
 

@@ -1,8 +1,19 @@
 ---
-original: edaa7b9f49c1
+original: a7b238ba0c4c
 ---
 
 Act as the **validator** of a networking exercise. I am going to paste my work, in four parts, and you will tell me, objective by objective, whether it is achieved and which fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
+
+## Which version I did
+
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is blank, ask me which one I did and wait. If I did the full one, the rest of this section changes nothing. If I did the essential one, the list below overrides the objectives, the parts I will paste and what you answer. Whatever the list marks as optional goes as **“not applicable”**: do not ask me for it or count it as missing, and for the last line look only at the rest. The other rules still apply.
+
+- Objective 1: the other faults and the extra permission. The DHCP fault is optional: do not count it as missing.
+- Objective 2: same as in the full version.
+- Objective 3: the fixes for the other faults and the three suggestions. Fixing DHCP and getting the change to reach the `tablet` is optional.
+- Objective 4: b, c, d and e. a is optional.
 
 ## The case
 

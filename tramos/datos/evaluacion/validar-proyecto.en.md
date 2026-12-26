@@ -1,5 +1,5 @@
 ---
-original: 9b98d5c96019
+original: c4e25a54dcc5
 ---
 
 # Validate your project
@@ -159,7 +159,7 @@ You decide. The project is done when every objective is “achieved” or “not
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, only “The backup”, “The report” and “Published” count, and the program that queries has to be there, with its output.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, only “The backup”, “The report” and “Published” count, and the program that queries has to be there, with its output. In “Published”, the design and the table of roles are optional.
 
 - [ ] **Tables and constraints.** There is a design and at least four tables. Each constraint in the scripts has the output of a bad row it rejected.
 - [ ] **The loan.** It is saved completely or not at all. With two sessions at once, the output shows that only one was left.

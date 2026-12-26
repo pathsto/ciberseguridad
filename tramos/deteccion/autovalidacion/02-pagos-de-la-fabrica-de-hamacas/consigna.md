@@ -2,6 +2,8 @@
 
 Cubre las clases 5 a 8 y se resuelve con lo visto hasta la 8.
 
+**Alcanza con las clases esenciales.** La 5 ayuda, pero es para profundizar: no hace falta.
+
 Una regla pasó sus tres pruebas y un informe dice que acierta el 91 %. Escribís los casos que faltaban, la reparás, calculás qué esperar de ella en un mes común y mostrás por dónde se le escapa el problema igual. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [SQLite](https://www.sqlite.org/lang_datefunc.html), en inglés. El asistente entra recién para validar.

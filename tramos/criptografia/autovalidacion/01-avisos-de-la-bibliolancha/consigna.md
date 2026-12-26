@@ -2,6 +2,8 @@
 
 Cubre las clases 1 a 4 y se resuelve con lo visto hasta la 4.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 4 usa la clase 2, que es para profundizar: podés saltearla. Hacé las otras tres. Las reglas y el MAC están en el caso. Validá con «esencial».
+
 Una biblioteca que viaja en lancha avisa por pantallas a qué hora pasa por cada muelle. Elegís una herramienta para cada pedido, descubrís qué avisos falsos deja pasar el programa, lo corregís y medís cuánto vale su clave. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de Python sobre [hmac](https://docs.python.org/es/3/library/hmac.html), [hashlib](https://docs.python.org/es/3/library/hashlib.html) y [secrets](https://docs.python.org/es/3/library/secrets.html). El asistente entra recién para validar.
@@ -80,8 +82,8 @@ Un solo texto: la tabla de la parte 1, tus líneas `caso(…)`, las funciones `m
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales ni claves verdaderas.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales ni claves verdaderas.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede decir que corrió algo que no corrió, o aprobar de más. No le creas sin mirar:
 
@@ -97,7 +99,7 @@ Usá [`comparar.md`](comparar.md). Trae las respuestas, un programa que cumple y
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un caso concreto de cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un caso concreto de cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 
