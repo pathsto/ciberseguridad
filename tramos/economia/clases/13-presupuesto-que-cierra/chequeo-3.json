@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En marzo un equipo compró computadoras por 2000, en un solo pago. No se pueden revender. En julio le bajan el tope. ¿Cuánto libera si las saca de la lista?",
+      "opciones": [
+        "2000, lo que costaron",
+        "1000, porque queda medio año",
+        "Nada"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Los 2000 salieron en marzo y no falta pagar ninguna cuota. «Medio año» serviría para algo que se paga todos los meses. Mantenerlas es gratis de acá en adelante, así que sacarlas solo pierde lo que dan."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "abierta",
+      "enunciado": "En el faro hay 2200 de julio a diciembre. ¿Qué elegís entre M, N, O y Q? Escribí cuánto falta pagar y cuántas horas da tu elección.",
+      "respuesta_modelo": "M, N y Q. Falta pagar 0, 900 y 1200: 2100. Dan 60, 120 y 120 horas: 300. Sobran 100. Se corta O.",
+      "explicacion": "M, N y Q: 2100 y 300 horas. O pide 1800 por 150 horas y no deja lugar para N ni para Q. Los errores más comunes son sacar M, que no libera nada; sumarle a N o a O lo que ya se pagó; y contar seis meses de Q, que corre cuatro."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "El faro corta O, la persona que revisaba los avisos todos los días. El informe dice: «Recortamos 1800 y el resto sigue igual». Reescribilo en dos o tres frases, con lo que se deja de hacer y el riesgo que queda.",
+      "respuesta_modelo": "«Desde julio nadie revisa los avisos todos los días. Una falla o un ingreso raro puede pasar días sin que lo veamos; nos enteraríamos cuando algo deje de andar. Con eso se dejan de pagar 1800 hasta diciembre».",
+      "explicacion": "Una buena respuesta nombra la tarea y desde cuándo, y dice algo concreto que puede pasar. «El resto sigue igual» esconde las dos cosas. Si la tuya solo dice «aumenta el riesgo», agregá cuál y cómo se notaría."
+    }
+  ]
+}

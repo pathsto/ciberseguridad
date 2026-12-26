@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una herramienta lleva 100 de instalación, 20 por mes y 60 para sacar los datos el día que se deja. ¿Cuánto cuesta usarla 12 meses y dejarla?",
+      "opciones": [
+        "240",
+        "340",
+        "400"
+      ],
+      "correcta": 2,
+      "explicacion": "400: 100 de instalar, 240 de doce meses y 60 de salir. 240 cuenta solo lo que se paga todos los meses. 340 es el olvido más común: falta la salida. Lo que cuesta una herramienta llega hasta el día en que se retira, y hoy vas a mirar de cerca ese último renglón."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un teatro pagó 800 para arreglar un proyector, y se volvió a romper. Otro arreglo cuesta 600. Uno usado, igual de bueno, cuesta 500. Alguien dice: «Hay que arreglarlo, si no perdemos los 800». ¿Qué conviene, y qué lugar tienen los 800?",
+      "respuesta_modelo": "Comprar el usado: 500 contra 600. Los 800 ya se gastaron y no vuelven con ninguna de las dos opciones, así que no entran en la cuenta.",
+      "explicacion": "Conviene el usado, por 100 de diferencia. Para saber si un monto entra, preguntate si cambia según lo que elijas. Los 800 son los mismos en los dos casos. Si contestaste arreglar para «aprovecharlos», gastabas 100 más y tampoco los recuperabas."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un proveedor dice en su página: «Tus datos son tuyos y te los llevás cuando quieras». El contrato no habla del tema y nadie lo probó. ¿Se puede decir que es falso? ¿Qué harías antes de firmar?",
+      "respuesta_modelo": "No se puede decir que sea falso: por ahora es solo su palabra. Pediría una cuenta de prueba, cargaría datos inventados y los bajaría. Lo descarto si no me deja probar o si vuelve algo que no puedo abrir.",
+      "explicacion": "Que nadie lo haya comprobado no lo vuelve falso ni cierto. Lo que sirve es una prueba con un resultado que se pueda perder. También vale pedir que el contrato diga el formato y el plazo, aunque eso promete la salida y no la muestra. En esta clase vas a hacer esa prueba."
+    }
+  ]
+}

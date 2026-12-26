@@ -1,0 +1,47 @@
+{
+  "original": "7e3355e0530b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A pottery workshop uses four services. The diary and the shop run on G’s servers. The notices come from the diary: without it there’s nobody to notify. The accounting uses nothing from the others or from G. The workshop has no contract with G. If G fails, what stops?",
+      "opciones": [
+        "The diary, the notices and the shop",
+        "The diary and the shop, which are the ones that use its servers",
+        "None that can be known, because there’s no contract with G"
+      ],
+      "explicacion": "Three: the diary, the shop and the notices, which are left without a diary. The second option stopped at the first step of the chain. The third confuses who gets paid with what each thing relies on."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A travel agency pays 240 per month and is told it’s going to pay 300. Another supplier charges 255 and moving costs 1,350. The agency is going to use the service for 24 months. What’s best and by how much? How far would the cost of moving have to drop for it to come to the same?",
+      "respuesta_modelo": "Staying. In 24 months, staying costs 7,200 and leaving, 1,350 plus 6,120: 7,470. That’s 270 less. It would come to the same if moving cost 1,080, which is 45 times 24.",
+      "explicacion": "It saves 300 minus 255: 45 per month. In 24 months that’s 1,080, which isn’t enough to pay for 1,350. The tie only arrives in month 30. If you compared 255 with 240, you used a price that’s no longer on offer: the conclusion of staying is the same, but the reason isn’t, and at 36 months it would make you get it wrong."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A hardware shop moves 80 invoices from its program’s export to a CSV. Both files have 80 invoices and the sum is the same. But in the CSV one invoice is there twice, and another one that was in the export is missing. How can the checks come out right?",
+      "opciones": [
+        "The export already came without that invoice",
+        "The two invoices are for the same amount",
+        "The sum was done before moving the data"
+      ],
+      "explicacion": "They’re for the same amount: one too many and one too few leave 80, and the sum doesn’t move. The first contradicts the case, which says the invoice was in the export. The third doesn’t work either: the sum was done on both files. You find it by comparing number by number, or by looking for repeated numbers."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A community radio has two dependencies. (a) A service that writes the subtitles for its videos: it saves 40 hours per month, nobody offers anything like it, the videos and the subtitles are kept at the radio, and if it fails they publish without subtitles. (b) A store with the only copy of 20 years of recordings: it returns them in a format only its program opens, and it costs 5 less per month than another that uses common formats. Moving them to the other one takes 6 hours. Which would you accept, which would you change and why?",
+      "respuesta_modelo": "I accept (a): it gives a lot and, if it fails, nothing stored is lost. I’d review it if the price goes up a lot or another one appears. I change (b): it saves 5 per month and leaves the only copy tied to a single program. It’s 6 hours, and it’s best to do it now, while the supplier is working.",
+      "explicacion": "What’s hard to replace isn’t always what has to change: (a) has no replacement and is accepted; (b) can be replaced in 6 hours and is worth changing. (a) gives a lot of value and its failure can be put up with. (b) gives very little and, if the supplier closes, it can take with it something that can’t be made again. Having another copy is part of the answer too: changing store and carrying on with only one isn’t enough."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A supplier of medical appointments software says: “You can leave whenever you like”. The contract is month to month and charges nothing for ending it. Nobody has ever asked for an export. What can be said today?",
+      "opciones": [
+        "That the sentence is false, because nobody has ever left with their data",
+        "That the sentence is proven, because the contract confirms it",
+        "That the contract doesn’t tie, and that the data is still untested"
+      ],
+      "explicacion": "The contract shows one part: ending it costs nothing. It says nothing about the data, and nobody has tested. The first turns “it hasn’t been tested” into “it can’t be done”. The second uses true evidence to answer a different question. What’s missing is rehearsing the exit with an export."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A year ago, a publisher paid 2,000 to adapt a program to its work. Today someone says: “If we leave, we lose the 2,000. And there’s no need to rehearse the exit: the supplier has been working for 15 years and has never closed”. Which fact goes into the decision to leave and which doesn’t? What would the rehearsal show that the 15 years don’t?",
+      "respuesta_modelo": "The 2,000 doesn’t go in: it’s already been paid, whether they stay or leave. What it would cost to adapt the new program does go in, if it’s needed. The 15 years say something about whether it’s going to close, not about whether the data comes out, in what format, what’s missing and how many hours it takes. And they may need to leave even if it doesn’t close, for example if the price goes up.",
+      "explicacion": "There are two different mistakes. The first counts an expense that doesn’t change with what’s chosen. Careful: adapting the new program is a cost of leaving, because it hasn’t been spent yet. The second uses the supplier’s history to answer about the data. A supplier can last 50 years and hand over an export without half the fields."
+    }
+  }
+}

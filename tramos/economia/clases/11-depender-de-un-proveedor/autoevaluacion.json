@@ -1,0 +1,61 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller de cerámica usa cuatro servicios. La agenda y la tienda corren en servidores de G. Los avisos salen de la agenda: sin ella no hay a quién avisar. La contabilidad no usa nada de los otros ni de G. El taller no tiene contrato con G. Si G falla, ¿qué se corta?",
+      "opciones": [
+        "La agenda, los avisos y la tienda",
+        "La agenda y la tienda, que son las que usan sus servidores",
+        "Ninguno que se pueda saber, porque no hay contrato con G"
+      ],
+      "correcta": 0,
+      "explicacion": "Tres: la agenda, la tienda y los avisos, que se quedan sin agenda. La segunda opción se detuvo en el primer paso de la cadena. La tercera confunde a quién se le paga con en qué se apoya cada cosa."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una agencia de viajes paga 240 por mes y le avisan que va a pagar 300. Otro proveedor cobra 255 y pasarse cuesta 1350. La agencia va a usar el servicio 24 meses. ¿Qué conviene y por cuánto? ¿A cuánto tendría que bajar el costo de pasarse para que diera lo mismo?",
+      "respuesta_modelo": "Quedarse. En 24 meses, quedarse cuesta 7200 e irse, 1350 más 6120: 7470. Son 270 menos. Daría lo mismo si pasarse costara 1080, que es 45 por 24.",
+      "explicacion": "Se ahorran 300 menos 255: 45 por mes. En 24 meses son 1080, y no alcanzan para pagar 1350. El empate llega recién en el mes 30. Si comparaste 255 con 240, usaste un precio que ya no se ofrece: la conclusión de quedarse coincide, pero la razón no, y a 36 meses te haría equivocarte."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una ferretería pasa 80 facturas de la exportación de su programa a un CSV. En los dos archivos hay 80 facturas y la suma es igual. Pero en el CSV hay una factura dos veces, y falta otra que sí estaba en la exportación. ¿Cómo puede ser que los controles den bien?",
+      "opciones": [
+        "La exportación ya venía sin esa factura",
+        "Las dos facturas son por el mismo monto",
+        "La suma se hizo antes de pasar los datos"
+      ],
+      "correcta": 1,
+      "explicacion": "Son por el mismo monto: una de más y una de menos dejan 80, y la suma no se mueve. La primera contradice el caso, que dice que la factura estaba en la exportación. La tercera tampoco: la suma se hizo en los dos archivos. Se descubre comparando número por número, o buscando números repetidos."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una radio comunitaria tiene dos dependencias. (a) Un servicio que escribe los subtítulos de sus videos: ahorra 40 horas por mes, nadie ofrece algo igual, los videos y los subtítulos quedan guardados en la radio, y si falla publican sin subtítulos. (b) Un depósito donde está la única copia de 20 años de grabaciones: las devuelve en un formato que solo abre su programa, y cuesta 5 menos por mes que otro que usa formatos comunes. Pasarlas al otro lleva 6 horas. ¿Cuál aceptarías, cuál cambiarías y por qué?",
+      "respuesta_modelo": "Acepto (a): da mucho y, si falla, no se pierde nada guardado. La revisaría si sube mucho el precio o aparece otro. Cambio (b): ahorra 5 por mes y deja la única copia atada a un solo programa. Son 6 horas, y conviene hacerlo ahora, mientras el proveedor funciona.",
+      "explicacion": "Lo difícil de reemplazar no siempre es lo que hay que cambiar: (a) no tiene reemplazo y se acepta; (b) se reemplaza en 6 horas y conviene cambiarla. (a) da mucho valor y su falla se soporta. (b) da muy poco y, si el proveedor cierra, puede llevarse lo que no se puede volver a hacer. Tener otra copia también es parte de la respuesta: cambiar de depósito y seguir con una sola no alcanza."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un proveedor de turnos médicos dice: «Podés irte cuando quieras». El contrato es mes a mes y no cobra nada por cortar. Nadie pidió nunca una exportación. ¿Qué se puede decir hoy?",
+      "opciones": [
+        "Que la frase es falsa, porque nadie se fue nunca con sus datos",
+        "Que la frase está comprobada, porque el contrato la confirma",
+        "Que el contrato no ata, y que todavía no se sabe si los datos salen"
+      ],
+      "correcta": 2,
+      "explicacion": "El contrato muestra una parte: cortar no cuesta. De los datos no dice nada, y nadie probó. La primera convierte «no se probó» en «no se puede». La segunda usa una prueba verdadera para contestar otra pregunta. Lo que falta es ensayar la salida con una exportación."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Hace un año, una editorial pagó 2000 para adaptar un programa a su trabajo. Hoy alguien dice: «Si nos vamos, perdemos los 2000. Y ensayar la salida no hace falta: el proveedor trabaja hace 15 años y nunca cerró». ¿Qué dato entra en la decisión de irse y cuál no? ¿Qué mostraría el ensayo que los 15 años no muestran?",
+      "respuesta_modelo": "Los 2000 no entran: ya se pagaron, se quede o se vaya. Entra lo que costaría volver a adaptar el programa nuevo, si hace falta. Los 15 años dicen algo de si va a cerrar, no de si los datos salen, en qué formato, qué falta y cuántas horas lleva. Y puede hacer falta irse aunque no cierre, por ejemplo si sube el precio.",
+      "explicacion": "Hay dos errores distintos. El primero cuenta un gasto que no cambia con lo que se elija. Ojo: adaptar el programa nuevo sí es un costo de irse, porque todavía no se gastó. El segundo usa la historia del proveedor para contestar sobre los datos. Un proveedor puede durar 50 años y entregar una exportación sin la mitad de los campos."
+    }
+  ]
+}
