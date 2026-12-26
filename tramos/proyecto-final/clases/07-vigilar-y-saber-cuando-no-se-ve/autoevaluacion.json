@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un consultorio, una regla avisa cuando una cuenta hace más de diez pedidos de fichas en cinco minutos. Busca a quien recorre fichas ajenas. Ayer avisó por un paciente que abrió doce veces la suya, porque la página tardaba. ¿Qué cambio ataca la causa del error sin dejar de ver a quien recorre?",
+      "tipo": "opcion",
+      "opciones": [
+        "Subir el número a veinte pedidos en cinco minutos",
+        "Contar cuántas fichas distintas abrió cada cuenta",
+        "Dejar afuera de la regla la cuenta de ese paciente"
+      ],
+      "correcta": 1,
+      "explicacion": "Contar fichas distintas: quien recarga la suya abre una, y quien recorre abre muchas. La regla contaba pedidos, y lo que importaba eran fichas. Subir a veinte calla este caso, deja pasar a quien abre quince ajenas y no a quien recarga veinticinco veces. Dejar afuera la cuenta resuelve a esa persona, no a la próxima, y si alguien usa esa cuenta nadie se entera."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una regla avisa si el agente de una ferretería cambia un precio sin que haya un pedido aprobado. Las aprobaciones se guardan en otro equipo. Hoy ese equipo tuvo señal todas las horas y se rechazaron tres renglones suyos, con la traza ilegible, entre las 9 y las 10. A las 9:30 el agente cambió un precio y no se encuentra su aprobación. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "`avisa`, porque la señal muestra que ese equipo anotaba",
+        "Nada, porque la aprobación debe ser una de las tres rechazadas",
+        "`no se sabe`, y leer a mano los tres renglones rechazados"
+      ],
+      "correcta": 2,
+      "explicacion": "`no se sabe`. Uno de los tres pudo ser esa aprobación, y como la traza no se lee el programa no puede descartarlo. A mano quizás sí: puede quedar legible el precio o la persona. La primera opción usa la señal para algo que no dice: que la hora esté cubierta no quiere decir que cada renglón haya llegado bien. La segunda completa el dato con la explicación más cómoda."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En dos semanas de registros inventados hay 20 problemas. Una regla ve 18 y además avisa 3 veces por error. En el sistema de verdad se espera un problema así cada ocho semanas. Si la regla lo ve y se equivoca al mismo ritmo, ¿qué parte de los avisos va a ser cierta en esas ocho semanas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cerca de 1 de cada 13",
+        "Cerca de 18 de cada 20",
+        "Cerca de 18 de cada 21"
+      ],
+      "correcta": 0,
+      "explicacion": "Cerca de 1 de cada 13. En ocho semanas hay cuatro veces dos semanas: 12 avisos por error y uno cierto. 18 de 21 es lo que pasó con los registros inventados, donde alguien puso muchos problemas para poder medir. 18 de 20 contesta otra cosa: qué parte de los problemas se vio. La regla puede servir igual. Hay que saber que la mayoría de sus avisos se van a cerrar sin nada, y que el tope tiene que alcanzar para eso."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una prueba comprueba que, en la web de una liga, un equipo no pueda aprobar su propia inscripción. Espera un 403, que quiere decir «no tenés permiso». En la versión sin la defensa, la prueba falla: recibe un 409, «esa inscripción ya estaba aprobada». ¿La prueba vio el problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: falló sin la defensa, que es lo que se busca",
+        "No: el pedido se frenó por otro motivo, y nunca llegó a mostrarlo",
+        "No: tendría que esperar un 409, que es lo que contesta esa versión"
+      ],
+      "correcta": 1,
+      "explicacion": "No lo vio. Falló porque la inscripción ya estaba aprobada, y eso no dice nada sobre quién la aprueba. Hay que preparar una inscripción pendiente y repetir: sin la defensa, tendría que quedar aprobada. La primera opción es la más tentadora, porque ver fallar la prueba es el objetivo, pero tiene que fallar por el motivo que busca. Esperar un 409 haría pasar la prueba sin mirar permisos."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un banco de semillas tiene un agente que lee mensajes y anota entregas. La persona encargada aprueba cada entrega de más de un kilo, y su aprobación queda en la base. Hay tres registros: agente, base y web. Los tres comparten la traza y mandan una señal por hora. Preocupa que salga una entrega grande que nadie aprobó. Escribí: 1) qué dejaría ese escenario en cada uno de los tres registros; 2) la regla, en dos o tres frases, y con qué dato une las fuentes; 3) sus tres casos: el que avisa, uno permitido que se le parece y uno donde falta un dato; 4) un problema parecido que tu regla no vería; 5) qué hace primero quien recibe el aviso, qué explicación sin problema descarta y qué necesita permiso.",
+      "respuesta_modelo": "1) En el agente, un renglón `anotar_entrega` con más de un kilo y resultado `bien`. En la base, la entrega con la misma traza, y ninguna aprobación con esa traza. En la web, nada, si la aprobación no se hizo; si la persona aprueba desde ahí, un caso normal dejaría un pedido suyo. 2) Por cada entrega de más de un kilo que hay en la base, busco una aprobación con la misma traza, anterior a la entrega. Si no está y la base tuvo señal todas las horas entre el pedido y la entrega, y ningún renglón rechazado puede ser esa aprobación, `avisa`. Si no, `no se sabe`. 3) Avisa: entrega de tres kilos, base con señal, sin aprobación. Permitido: entrega de tres kilos pedida el lunes y aprobada el martes, antes de salir. Falta: la misma entrega, sin aprobación a la vista, con la base sin señal de 10 a 12, entre el pedido y la entrega. 4) Tres entregas de 900 gramos al mismo grupo en una tarde: ninguna pasa del kilo y ninguna espera. 5) Primero busca la traza en los tres registros y mira la entrega en la base. Descarta que la persona haya aprobado por teléfono o en papel: le pregunta. Mirar no necesita permiso. Frenar la entrega o apagar el agente lo decide quien coordina, y el aviso no dice de quién es la culpa.",
+      "explicacion": "Compará tres cosas. Que tu caso permitido sea difícil: una aprobación que llega más tarde exige más que una entrega de medio kilo, que cualquier regla deja pasar. Que en tu tercer caso falte un dato y tu regla lo diga, en lugar de avisar o callarse. El error más común es poner ahí una entrega sin aprobación y con todas las señales, que es el primer caso otra vez. Y que en el punto 4 haya algo concreto. Está bien otra respuesta si une las fuentes por la traza, mira si la base estaba anotando y separa mirar de frenar."
+    }
+  ]
+}

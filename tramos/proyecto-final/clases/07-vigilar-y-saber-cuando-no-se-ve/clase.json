@@ -1,0 +1,137 @@
+{
+  "id": "proyecto-final/07",
+  "titulo": "Vigilar y saber cuándo no se ve",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Tener la copia de La Percha Andariega de la etapa 1. Sirve con defensas o sin ellas.",
+    "Escribir funciones de Python que recorren una lista, usan diccionarios y lanzan un error, y guardar cada cambio con Git.",
+    "Leer un renglón de JSON y uno de CSV, y decir qué demuestra un registro y qué no.",
+    "Saber que solo se prueba lo propio o lo que tiene autorización escrita."
+  ],
+  "entender": [
+    "Por qué que nadie avise no quiere decir que no haya pasado nada.",
+    "Qué se gana al juntar lo que dijo el agente con lo que cambió en la base, y qué sigue sin verse.",
+    "Por qué el tope se fija antes de medir, y una regla ajustada se mide con otros datos."
+  ],
+  "construir": {
+    "que": "La vigilancia de tu proyecto: una tabla con los eventos de cinco registros, tres reglas con sus casos, la medición, la cobertura y una ficha por regla para quien recibe el aviso.",
+    "comprobar": "Corré tus reglas sobre las dos semanas de registros inventados y sobre tu copia, y pasá el verificador. El caso que descubre un trabajo flojo es el hueco: si le sacás cinco horas a una fuente y tu resultado sigue diciendo que está todo bien, o acusa al agente por los renglones que faltan, la regla no distingue «no pasó» de «no se sabe»."
+  },
+  "objetivos": [
+    "Escribir qué dejaría cada escenario en los registros, y con qué actividad permitida se confunde",
+    "Llevar cinco registros a una misma tabla y contar lo que no se pudo leer",
+    "Escribir reglas que contestan «no se sabe» cuando falta el dato",
+    "Medir cuántos avisos eran ciertos y qué se escapó, con un tope fijado antes",
+    "Decir qué hace quien recibe cada aviso y qué no mira nadie"
+  ],
+  "minutos": 629,
+  "bibliografia": [
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés. En la tabla 3, DE.CM y DE.AE: qué conviene vigilar y cómo se analiza lo que aparece."
+    },
+    {
+      "ref": "ncsc-practicas",
+      "grupo": "base",
+      "para_que": "En inglés. «Testing use-cases»: por qué una regla se prueba con la acción y no solo con los campos."
+    },
+    {
+      "ref": "owasp-evidencia",
+      "grupo": "base",
+      "para_que": "En inglés. La pregunta 4: cómo se descubre que a un registro le falta algo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Un mes sin avisos (8 min)",
+      "texto": "Caso ficticio. Una asociación puso hace un mes una regla que avisa si alguien se lleva los teléfonos de sus grupos. En todo el mes no avisó. La comisión quiere escribir en su informe: «Nadie se llevó los teléfonos». Escribí: 1) qué le dirías a la comisión, en dos frases; 2) tres motivos distintos por los que la regla pudo no avisar; 3) qué mirarías para separar esos motivos. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "El rastro y las tres respuestas (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Avisar, callar o decir que falta (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un silencio, dos explicaciones (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que falta y quién lo vio (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Medir sin hacerse trampa (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Lo que se puede informar (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/07-vigilar-y-saber-cuando-no-se-ve",
+      "verifica": "labs/07-vigilar-y-saber-cuando-no-se-ve/check.sh",
+      "titulo": "Vigilar La Percha Andariega (505 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "La semana vigilada de otra persona (20 min)",
+      "pista": "Para cada frase, buscá con qué registros y con qué versión de la regla se comprobó. Si habla de algo que no apareció, fijate si se podía ver."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (23 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu entrega de la etapa 7 (25 min)"
+    }
+  ]
+}

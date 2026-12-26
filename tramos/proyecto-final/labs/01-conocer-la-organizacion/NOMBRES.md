@@ -89,6 +89,14 @@ La etapa que crea un nombre que usan otras lo agrega en esta página: los doce c
 
 La ficha que traen las etapas 2, 4 y 7 es un archivo de su propio laboratorio. No es `percha/ficha.md`, que no trae costos ni estados finales.
 
+**De la etapa 7**, en `labs/07-vigilar-y-saber-cuando-no-se-ve`:
+
+- `armar.py` arma dos semanas de registros con las mismas cinco fuentes, del 9 al 22 de noviembre de 2026. Se usa desde la terminal o con `import armar; armar.armar(numero, destino, forzar=False)`.
+- Pone problemas de tipo `A` (el agente y la base no coinciden), `B` (una cuenta de grupo abre préstamos ajenos) y `C` (alguien prueba claves hasta entrar). Anota cuáles en `puesto.cerrado`, que se lee con `armar.abrir(carpeta)`.
+- Los registros siguen la forma de una copia con los límites de la etapa 4: `espera`, `aprobar` y `pendientes/N`, con la misma traza del pedido.
+- Direcciones: `192.0.2.21` a `.25`, el equipo; `198.51.100.11` a `.16`, los grupos; `192.0.2.10:8040`, la web.
+- La entrega, en `etapa-7/`: `escenarios.csv`, `leer.py`, `reglas.py`, `casos.json`, `tope.json`, `medicion.md`, `propio.txt`, `cobertura.csv` y `fichas.md`. Las reglas responden `avisa` o `no se sabe`.
+
 ## Cuentas
 
 Equipo: `olga` (rol `coordinacion`), `nadia` (`prestamos`), `teo` (`deposito`), `simon` (`sistemas`), `pilar` (`tesoreria`). `gaspar` (`prestamos`) no está en la ficha, a propósito. Grupos (rol `grupo`): `lola`, `ramiro`, `ines`, `tomas`, `vera`, `hugo`, con `grupo_id` del 1 al 6 en ese orden.
