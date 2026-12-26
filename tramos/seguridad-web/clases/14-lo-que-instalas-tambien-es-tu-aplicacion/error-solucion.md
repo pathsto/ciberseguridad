@@ -12,9 +12,9 @@ Las equivocadas son la **2**, la **4** y la **7**.
 
 ## Las correctas que se les parecen
 
-- **1** es correcta. `RECORD` compara el zip consigo mismo. El hash de `requirements.txt` lo compara con algo de afuera.
+- **1** es correcta. Comparar `RECORD` con el código es comparar el zip consigo mismo. El hash de `requirements.txt` lo compara con algo de afuera.
 - **3** es correcta, y muestra otro límite del mismo control: se hace al instalar.
 - **5** es correcta. Se parece a la 4 porque habla de quién llama a la función. En la B la versión sí está afectada, y por eso hay algo que vigilar.
-- **6** es correcta: al faltar una dependencia en un archivo con hashes, pip corta. Es la regla de todos o ninguno.
+- **6** es correcta: en un entorno nuevo, si falta una dependencia en un archivo con hashes, pip corta. Es la regla de todos o ninguno.
 - **8** es correcta. El mensaje dice que son distintos, no por qué. La 2 parte del mismo mensaje y propone taparlo.
 - **9** es correcta. Esas pruebas miran el total, el nombre, la nota y la fecha. Ninguna busca renglones de más, y aunque lo hicieran no mirarían el origen.

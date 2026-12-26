@@ -15,9 +15,9 @@ The wrong ones are **2**, **4** and **7**.
 
 ## The correct ones that look like them
 
-- **1** is correct. `RECORD` compares the zip with itself. The hash in `requirements.txt` compares it with something outside.
+- **1** is correct. Comparing `RECORD` with the code is comparing the zip with itself. The hash in `requirements.txt` compares it with something outside.
 - **3** is correct, and shows another limit of the same control: it is done when installing.
 - **5** is correct. It resembles 4 because it talks about who calls the function. In B the version is affected, which is why there is something to watch.
-- **6** is correct: when a dependency is missing from a file with hashes, pip stops. It is the all-or-nothing rule.
+- **6** is correct: in a new environment, when a dependency is missing from a file with hashes, pip stops. It is the all-or-nothing rule.
 - **8** is correct. The message says they are different, not why. Note 2 starts from the same message and proposes covering it up.
 - **9** is correct. Those tests look at the total, the name, the note and the date. None looks for extra lines, and even if they did they would not be looking at the origin.

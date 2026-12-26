@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 lab, tmp = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
@@ -213,6 +214,27 @@ sin_textos = re.sub(r"taller-textos==.*\n.*\n", "", FINAL)
 codigo, salida = en_nuevo("entorno-sin", sin_textos, "paquetes")
 pedir(codigo != 0 and "taller-textos" in salida and not instalados("entorno-sin"),
       "nota 6: sin la indirecta no instala nada", salida)
+
+
+# La lectura 1: pip no compara RECORD con el código. Si esto cambia, hay que corregir la clase.
+viejo = tmp / "record-viejo"
+shutil.copytree(inicial / "paquetes", viejo)
+with zipfile.ZipFile(inicial / "paquetes" / textos) as z, zipfile.ZipFile(inicial / "espejo" / textos) as otro:
+    partes = {n: z.read(n) for n in z.namelist()}
+    lista = partes["taller_textos-1.0.3.dist-info/RECORD"]
+    pedir(lista != otro.read("taller_textos-1.0.3.dist-info/RECORD"), "RECORD: el del espejo está rehecho")
+    partes["taller_textos.py"] = otro.read("taller_textos.py")
+with zipfile.ZipFile(viejo / textos, "w") as z:
+    for ruta, dato in partes.items():
+        z.writestr(ruta, dato)
+escribir(ORIGINAL)
+crear("entorno-record")
+codigo, salida = instalar("entorno-record", str(viejo))
+pedir(codigo == 0 and correr("entorno-record", *APP)[1] == mala,
+      "RECORD: con el código cambiado y la lista vieja, pip instala igual", salida)
+codigo, salida = en_nuevo("entorno-record-hash", COMPLETO, str(viejo))
+pedir(codigo != 0 and "DO NOT MATCH" in salida and not instalados("entorno-record-hash"),
+      "RECORD: con hashes, ese mismo archivo se rechaza", salida)
 
 
 # --- El verificador ---

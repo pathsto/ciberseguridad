@@ -63,7 +63,7 @@ espejo/taller_textos-1.0.3-py3-none-any.whl:
 --hash=sha256:7bf9860aaf864711c1b29ad7fc841a596bf2403ab7e1f64fc0ee1599f79e4169
 ```
 
-`RECORD` no lo descubrió porque se rehízo junto con el código. Compara el contenido del zip con una lista que está en el mismo zip.
+pip no compara `RECORD` con el código. Y acá tampoco habría servido: se rehízo junto con el código, y los dos están en el mismo zip.
 
 **Demuestra** que el nombre y la versión no alcanzan. **No demuestra** quién lo cambió ni cuándo. El paquete agrega un renglón, y con los mismos permisos podría haber leído los datos de las reparaciones.
 

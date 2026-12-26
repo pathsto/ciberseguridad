@@ -66,7 +66,7 @@ espejo/taller_textos-1.0.3-py3-none-any.whl:
 --hash=sha256:7bf9860aaf864711c1b29ad7fc841a596bf2403ab7e1f64fc0ee1599f79e4169
 ```
 
-`RECORD` did not reveal it because it was redone along with the code. It compares the content of the zip with a list that is in the same zip.
+pip does not compare `RECORD` with the code. And it would not have helped here either: it was redone along with the code, and both are in the same zip.
 
 **It demonstrates** that the name and the version are not enough. **It does not demonstrate** who changed it or when. The package adds a line, and with the same permissions it could have read the data of the repairs.
 

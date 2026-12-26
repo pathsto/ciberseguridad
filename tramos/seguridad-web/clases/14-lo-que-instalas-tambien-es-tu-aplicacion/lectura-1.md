@@ -31,9 +31,11 @@ El número lo escribe quien arma el paquete. Un **wheel**, el formato más comú
 
 ## La lista que viaja adentro no alcanza
 
-Cada wheel trae un archivo `RECORD`, con el hash de lo que lleva adentro. Un **hash** es una huella corta del contenido: si cambia una letra, cambia la huella. pip revisa `RECORD` al instalar.
+Cada wheel trae un archivo `RECORD`, con el hash de lo que lleva adentro. Un **hash** es una huella corta del contenido: si cambia una letra, cambia la huella.
 
-Eso descubre un archivo dañado. No descubre uno cambiado a propósito, porque quien cambia el código puede rehacer también la lista, que está en el mismo zip. Ya lo viste en Criptografía: **la referencia sirve si quien pudo hacer el cambio no puede escribirla.**
+El formato dice que quien instala tiene que comparar esa lista con el contenido. pip no lo hace: si alguien cambia el código y deja la lista vieja, lo instala igual.
+
+Y si la comparara, tampoco alcanzaría. Quien cambia el código puede rehacer también la lista, que está en el mismo zip. Ya lo viste en Criptografía: **la referencia sirve si quien pudo hacer el cambio no puede escribirla.**
 
 ## Un caso resuelto
 
@@ -58,4 +60,4 @@ En cuanto una línea lleva `--hash`, pip lo exige en todas, también en las indi
 
 Que coincida quiere decir: **es el mismo archivo que se anotó aquel día**. No dice que sea bueno. Si ese día ya venía con una falla, el hash va a cuidar que siempre instales la falla.
 
-> **Fuente:** el modo de comprobación de hashes, que es para todos o para ninguno, y que un hash que llega del mismo índice no protege de un cambio, adaptados de «Hash-checking Mode» en [Secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/), de los desarrolladores de pip, licencia [MIT](https://github.com/pypa/pip/blob/main/LICENSE.txt). El formato del wheel y `RECORD`, de [Binary distribution format](https://packaging.python.org/en/latest/specifications/binary-distribution-format/), de la Python Packaging User Guide, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.es). Que las dependencias indirectas también cuentan, de «Description» en [A03:2025 Software Supply Chain Failures](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/), de OWASP, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es). Cambios: resumen, traducción y ejemplos propios. El caso y los paquetes son inventados.
+> **Fuente:** el modo de comprobación de hashes, que es para todos o para ninguno, y que un hash que llega del mismo índice no protege de un cambio, adaptados de «Hash-checking Mode» en [Secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/), de los desarrolladores de pip, licencia [MIT](https://github.com/pypa/pip/blob/main/LICENSE.txt). El formato del wheel y `RECORD`, de [Binary distribution format](https://packaging.python.org/en/latest/specifications/binary-distribution-format/), de la Python Packaging User Guide, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.es). Que pip no compara `RECORD` lo muestra la prueba automática del laboratorio, con pip 24.0. Que las dependencias indirectas también cuentan, de «Description» en [A03:2025 Software Supply Chain Failures](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/), de OWASP, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es). Cambios: resumen, traducción y ejemplos propios. El caso y los paquetes son inventados.

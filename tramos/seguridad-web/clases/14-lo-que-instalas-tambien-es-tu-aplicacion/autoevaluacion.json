@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio. Un museo arma su programa en un servidor de pruebas y en el definitivo. Los dos instalan con el mismo archivo, con versiones y hashes. En el de pruebas instala bien. En el definitivo, el mismo día, pip rechaza un paquete por el hash. ¿Qué se puede afirmar?",
+      "enunciado": "Caso ficticio. Un museo arma su programa en un servidor de pruebas y en el definitivo. Los dos instalan con el mismo archivo, con versiones y hashes, cada uno en un entorno nuevo. En el de pruebas instala bien. En el definitivo, el mismo día, pip rechaza un paquete por el hash. ¿Qué se puede afirmar?",
       "tipo": "opcion",
       "opciones": [
         "Que al definitivo le llegó otro archivo, y hay que averiguar cuál y por qué",

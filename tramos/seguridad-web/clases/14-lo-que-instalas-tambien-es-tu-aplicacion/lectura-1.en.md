@@ -34,9 +34,11 @@ When can that happen? pip does not always look in the same place. It can use **P
 
 ## The list that travels inside is not enough
 
-Each wheel carries a file, `RECORD`, with the hash of what it holds. A **hash** is a short fingerprint of the content: if one letter changes, the fingerprint changes. pip checks `RECORD` when it installs.
+Each wheel carries a file, `RECORD`, with the hash of what it holds. A **hash** is a short fingerprint of the content: if one letter changes, the fingerprint changes.
 
-That reveals a damaged file. It does not reveal one changed on purpose, because whoever changes the code can also redo the list, which is in the same zip. You already saw this in Cryptography: **the reference is useful if whoever could make the change cannot write to it.**
+The format says that whoever installs has to compare that list with the content. pip does not: if someone changes the code and leaves the old list, it installs it all the same.
+
+And comparing it would not be enough either. Whoever changes the code can redo the list too, because it is in the same zip. You already saw this in Cryptography: **the reference is useful if whoever could make the change cannot write to it.**
 
 ## A worked case
 
@@ -61,4 +63,4 @@ As soon as one line has `--hash`, pip demands it on all of them, indirect ones i
 
 A match means: **it is the same file that was written down that day**. It does not say the file is good. If it already had a flaw that day, the hash will make sure you always install the flaw.
 
-> **Source:** hash-checking mode, that it is all or nothing, and that a hash that comes from the same index does not protect against a change, adapted from “Hash-checking Mode” in [Secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/), by the pip developers, [MIT](https://github.com/pypa/pip/blob/main/LICENSE.txt) licence. The wheel format and `RECORD`, from [Binary distribution format](https://packaging.python.org/en/latest/specifications/binary-distribution-format/), in the Python Packaging User Guide, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). That indirect dependencies count too, from “Description” in [A03:2025 Software Supply Chain Failures](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/), by OWASP, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Changes: summary, translation and our own examples. The case and the packages are made up.
+> **Source:** hash-checking mode, that it is all or nothing, and that a hash that comes from the same index does not protect against a change, adapted from “Hash-checking Mode” in [Secure installs](https://pip.pypa.io/en/stable/topics/secure-installs/), by the pip developers, [MIT](https://github.com/pypa/pip/blob/main/LICENSE.txt) licence. The wheel format and `RECORD`, from [Binary distribution format](https://packaging.python.org/en/latest/specifications/binary-distribution-format/), in the Python Packaging User Guide, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). That pip does not compare `RECORD` is shown by the lab’s automated test, with pip 24.0. That indirect dependencies count too, from “Description” in [A03:2025 Software Supply Chain Failures](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/), by OWASP, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Changes: summary, translation and our own examples. The case and the packages are made up.
