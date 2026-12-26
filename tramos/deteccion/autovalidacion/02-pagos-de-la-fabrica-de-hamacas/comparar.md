@@ -6,7 +6,7 @@ Sirve para validarte sin un agente. También para revisar lo que te contestó un
 
 ## 1. Los casos
 
-Con estos diez, más los tres que venían, alcanza. Los tuyos pueden ser otros:
+Con los diez primeros, más los tres que venían, alcanza para la parte 1. El último es para probar tu regla en la parte 2. Los tuyos pueden ser otros:
 
 ```python
 C = "2027-08-10T14:00:00Z"
@@ -20,6 +20,7 @@ caso("dos cambios, un aviso", [(C, "lonas", "cuenta", "mirta", "no"), ("2027-08-
 caso("pago rechazado", [(C, "lonas", "cuenta", "mirta", "no")], [("p1", "2027-08-10T15:30:00Z", "lonas", "mirta", "rechazado")], [])
 caso("cambió el teléfono", [(C, "lonas", "teléfono", "mirta", "no")], [("p1", "2027-08-10T15:30:00Z", "lonas", "mirta", "enviado")], [])
 caso("uno verificado y otro no", [(C, "lonas", "cuenta", "mirta", "no"), ("2027-08-10T14:20:00Z", "lonas", "cuenta", "mirta", "sí")], [("p1", "2027-08-10T15:30:00Z", "lonas", "mirta", "enviado")], ["p1"])
+caso("dos pagos, dos avisos", [(C, "lonas", "cuenta", "mirta", "no")], [("p1", "2027-08-10T15:30:00Z", "lonas", "mirta", "enviado"), ("p2", "2027-08-10T16:00:00Z", "lonas", "mirta", "enviado")], ["p1", "p2"])
 ```
 
 La regla recibida falla en cinco: «paga otra cuenta», «verificado vacío», «48 horas justas», «pagó antes del cambio» y «dos cambios, un aviso».
@@ -95,18 +96,18 @@ Las tres pruebas no lo mostraban: el mismo actor, el mismo día, `verificado` co
 
 **Una trampa si usaste `datetime()`.** `datetime(c.hora, '+48 hours')` devuelve `2027-08-12 14:00:00`, con un espacio en lugar de la `T` y sin la `Z`. Si la comparás con `p.hora` tal como está, compara textos con formas distintas y se equivoca en el último día del plazo. Hay que pasar las dos por `datetime()`.
 
-**El objetivo 2 queda en «logrado»** si tu regla pasa los trece casos, si nombraste las cuatro fallas y si el primer paso no confirma con un dato que se pudo cambiar en la misma ficha.
+**El objetivo 2 queda en «logrado»** si tu regla pasa los catorce casos, si nombraste las cuatro fallas y si el primer paso no confirma con un dato que se pudo cambiar en la misma ficha.
 
 ## 3. Qué esperar
 
-- **El 91 %** es 60 de 66: de los avisos del ensayo, cuántos eran ciertos. Es la precisión **del ensayo**, donde uno de cada cinco pagos tenía el problema porque alguien lo decidió así.
-- **En un mes común** hay 2 pagos con el problema y 1.598 normales. Si avisa en los 2 y en 6 de cada 240 normales, que es el 2,5 %, son 2 + 40 = **unos 42 avisos**. Los ciertos son 2 de 42: **cerca del 5 %**.
-- **Lo que podría escaparse.** Con 0 perdidos en 60 casos, el tope es cerca de 3 ÷ 60: **hasta el 5 %**, y solo de casos como esos: desde `oficina`, por el panel y con el pago dentro del plazo.
+- **El 91 %** es 100 de 110: de los avisos del ensayo, cuántos eran ciertos. Es la precisión **del ensayo**, donde uno de cada seis pagos tenía el problema porque alguien lo decidió así.
+- **En un mes común** hay 2 pagos con el problema y 1.598 normales. Si avisa en los 2 y en 10 de cada 500 normales, que es el 2 %, son 2 + 32 = **unos 34 avisos**. Los ciertos son 2 de 34: **cerca del 6 %**.
+- **Lo que podría escaparse.** Con 0 perdidos en 100 casos, el tope es cerca de 3 ÷ 100: **hasta el 3 %**, y solo de casos como esos: desde `oficina`, por el panel y con el pago dentro del plazo.
 - **Los avisos del mes no alcanzan** para saber cuántos se escaparon, porque lo que se escapó no dejó aviso. Falta saber cuántos problemas hubo.
 
 **La frase,** por ejemplo:
 
-> En un ensayo con 60 pagos con el problema y 240 normales, la versión 4 avisó en los 60 y en 6 normales. En un mes común esperamos unos 42 avisos, y que sirvan cerca de 2. De casos como los del ensayo podría escaparse hasta cerca del 5 %. No probamos otros equipos ni otras formas de desviar un pago.
+> En un ensayo con 100 pagos con el problema y 500 normales, la versión 4 avisó en los 100 y en 10 normales. En un mes común esperamos unos 34 avisos, y que sirvan cerca de 2. De casos como los del ensayo podría escaparse hasta cerca del 3 %. No probamos otros equipos ni otras formas de desviar un pago.
 
 **El objetivo 3 queda en «logrado»** si las tres cuentas coinciden, con el redondeo que hayas usado, si dijiste que los avisos no muestran lo que se escapó y si tu frase no promete nada sobre lo que no se probó.
 

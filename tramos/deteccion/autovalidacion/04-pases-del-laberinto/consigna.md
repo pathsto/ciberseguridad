@@ -11,7 +11,7 @@ Un parque emitió 48 pases gratis con la boletería cerrada. Tenés los registro
 
 ## El caso
 
-Caso ficticio. Un parque tiene un laberinto de arbustos. Griselda lo dirige y Abelardo es el encargado. Abelardo, Delfina y Rufino venden entradas con una cuenta compartida, `boleteria`, desde una computadora que se llama `caja`. Un agente de IA, `guia`, contesta los correos con su propia cuenta.
+Caso ficticio. Un parque tiene un laberinto de arbustos. Hermelinda lo dirige y Abelardo es el encargado. Abelardo, Brígida y Rufino venden entradas con una cuenta compartida, `boleteria`, desde una computadora que se llama `caja`. Un agente de IA, `guia`, contesta los correos con su propia cuenta.
 
 Sonó esta alerta:
 
@@ -43,7 +43,7 @@ Hacé esto:
 - Una tabla con la hora marcada, la corregida y el margen de cada uno, en orden.
 - **Los pares que no se pueden ordenar.** Son los de relojes distintos cuya diferencia es menor o igual que la suma de sus márgenes. Decí también qué orden se puede asegurar aunque las horas estén muy juntas, y por qué.
 - Quien miró los registros a la mañana dejó estas dos frases. Para cada una, escribí **qué muestran las horas corregidas** y **qué no demuestran**:
-  - «Delfina todavía estaba adentro cuando alguien entró a `caja` a la noche.»
+  - «Brígida todavía estaba adentro cuando alguien entró a `caja` a la noche.»
   - «Rufino cerró la sesión de `caja` y después se fue.»
 
 **3. Escalar.**

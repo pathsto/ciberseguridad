@@ -1,5 +1,5 @@
 ---
-original: 8f1cc1b5189b
+original: ceb2e88d1576
 ---
 
 # To compare · Join logs from several sources and say which questions they cannot answer
@@ -111,10 +111,11 @@ Another night, with the same identities. `lector-oficina` has the signals for 22
 | D | none | `osalas`, 02:20:00 | without an opening: the 20 minutes start right at 02:00:00, which has a signal |
 | E | none | `osalas`, 02:19:59 | cannot be decided: the first second falls in the hour with no data |
 | F | none | `caja`, 23:10:00 | cannot be decided |
+| G | none. At `lector-camara`, `T-12`, 22:50:00 | `silvio`, 23:00:00 | without an opening: Silvio opened the cold room, not the office |
 
 The day is May 5 up to 23:59 and May 6 from 00:00. Each row is a separate case.
 
-**Objective 3 is “achieved”** if the eleven match, if your rule gives these six and if you explained the 00:25 sign-in and the one “without an opening”.
+**Objective 3 is “achieved”** if the eleven match, if your rule gives these seven and if you explained the 00:25 sign-in and the one “without an opening”.
 
 ## 4. The six questions
 
@@ -139,6 +140,6 @@ If in 4 you wrote “nobody signed in”, fix it: there were no **recorded** sig
 - **Any of them “not yet”:** fix it and repeat the part it belongs to. If you had to copy the solution, close it and write it again another day, without looking.
 - **If an agent told you something else,** look up the line in the file. What is there is what counts.
 
-**What this does not prove:** the counts and the eleven groups were checked with a program over these files, and so were the six new cases. They do not prove that the rule works with any log: for example, it assumes that one signal stands for the whole hour.
+**What this does not prove:** the counts and the eleven groups were checked with a program over these files, and so were the seven new cases. They do not prove that the rule works with any log: for example, it assumes that one signal stands for the whole hour.
 
 > **Source:** the case, the logs and the queries are our own.

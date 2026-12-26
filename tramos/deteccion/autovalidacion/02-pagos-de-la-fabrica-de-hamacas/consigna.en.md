@@ -1,5 +1,5 @@
 ---
-original: 293ea132d281
+original: 16cde58aa302
 ---
 
 # Challenge 2 · Repair a rule that looks good and show what it still does not see
@@ -79,12 +79,12 @@ Your cases, together with the three it comes with, have to catch **any rule that
 
 | | With an alert | Without an alert |
 | --- | --- | --- |
-| 60 payments with the problem, planted on purpose | 60 | 0 |
-| 240 normal payments | 6 | 234 |
+| 100 payments with the problem, planted on purpose | 100 | 0 |
+| 500 normal payments | 10 | 490 |
 
-The 60 were all set up the same way: on the machine `oficina` (office), changing the account from the panel, and with the payment inside the time window. In an ordinary month the factory sends 1,600 payments and 2 are assumed to have the problem.
+The 100 were all set up the same way: on the machine `oficina` (office), changing the account from the panel, and with the payment inside the time window. In an ordinary month the factory sends 1,600 payments and 2 are assumed to have the problem.
 
-The report says: “The rule is right 91% of the time. Nothing gets past it: it saw 60 out of 60”. Hand in, with the sums:
+The report says: “The rule is right 91% of the time. Nothing gets past it: it saw 100 out of 100”. Hand in, with the sums:
 
 - where that 91% comes from and what it measures;
 - how many alerts are expected in an ordinary month and what share of them would be real, if it behaves as it did in the trial;

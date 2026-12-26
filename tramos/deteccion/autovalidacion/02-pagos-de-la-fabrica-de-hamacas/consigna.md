@@ -75,12 +75,12 @@ Tus casos, junto con los tres que vienen, tienen que descubrir **cualquier regla
 
 | | Con aviso | Sin aviso |
 | --- | --- | --- |
-| 60 pagos con el problema, puestos a propósito | 60 | 0 |
-| 240 pagos normales | 6 | 234 |
+| 100 pagos con el problema, puestos a propósito | 100 | 0 |
+| 500 pagos normales | 10 | 490 |
 
-Los 60 se armaron igual: en el equipo `oficina`, cambiando la cuenta desde el panel, y con el pago dentro del plazo. En un mes común la fábrica envía 1.600 pagos y se supone que 2 tienen el problema.
+Los 100 se armaron igual: en el equipo `oficina`, cambiando la cuenta desde el panel, y con el pago dentro del plazo. En un mes común la fábrica envía 1.600 pagos y se supone que 2 tienen el problema.
 
-El informe dice: «La regla acierta el 91 %. No se le escapa nada: vio 60 de 60». Entregá, con las cuentas:
+El informe dice: «La regla acierta el 91 %. No se le escapa nada: vio 100 de 100». Entregá, con las cuentas:
 
 - de dónde sale ese 91 % y qué mide;
 - cuántos avisos se esperan en un mes común y qué parte serían ciertos, si se comporta igual que en el ensayo;

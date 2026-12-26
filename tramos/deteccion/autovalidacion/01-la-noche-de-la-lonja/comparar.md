@@ -107,10 +107,11 @@ Otra noche, con las mismas identidades. `lector-oficina` tiene la señal de las 
 | D | ninguna | `osalas`, 02:20:00 | sin apertura: los 20 minutos empiezan justo a las 02:00:00, que tiene señal |
 | E | ninguna | `osalas`, 02:19:59 | no se puede decidir: el primer segundo cae en la hora sin datos |
 | F | ninguna | `caja`, 23:10:00 | no se puede decidir |
+| G | ninguna. En `lector-camara`, `T-12`, 22:50:00 | `silvio`, 23:00:00 | sin apertura: abrió la cámara y no la oficina |
 
 El día es el 5 de mayo hasta las 23:59 y el 6 desde las 00:00. Cada fila es un caso separado.
 
-**El objetivo 3 queda en «logrado»** si los once coinciden, si tu regla da estos seis y si explicaste el ingreso de las 00:25 y el «sin apertura».
+**El objetivo 3 queda en «logrado»** si los once coinciden, si tu regla da estos siete y si explicaste el ingreso de las 00:25 y el «sin apertura».
 
 ## 4. Las seis preguntas
 
@@ -135,6 +136,6 @@ Si en la 4 escribiste «no entró nadie», corregilo: no hubo ingresos **registr
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
 - **Si un agente te dijo otra cosa,** buscá la línea en el archivo. Vale lo que está ahí.
 
-**Lo que esto no demuestra:** las cuentas y los once grupos se comprobaron con un programa sobre estos archivos, y también los seis casos nuevos. No prueban que la regla ande con cualquier registro: por ejemplo, supone que una señal vale por la hora entera.
+**Lo que esto no demuestra:** las cuentas y los once grupos se comprobaron con un programa sobre estos archivos, y también los siete casos nuevos. No prueban que la regla ande con cualquier registro: por ejemplo, supone que una señal vale por la hora entera.
 
 > **Fuente:** el caso, los registros y las consultas son propios.

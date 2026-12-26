@@ -33,7 +33,7 @@ def lectura(hora):
 
 
 def leer(nombre):
-    with open(nombre, encoding="utf-8", newline="") as archivo:
+    with open(nombre, encoding="utf-8-sig", newline="") as archivo:
         return list(csv.DictReader(archivo))
 
 

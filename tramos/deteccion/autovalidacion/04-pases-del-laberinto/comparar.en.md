@@ -1,5 +1,5 @@
 ---
-original: 86230744ba09
+original: 60cd04f918d6
 ---
 
 # To compare · Investigate a case and leave it ready for someone else to continue
@@ -22,14 +22,14 @@ One of the reasons in each row is enough to rule it out.
 
 **The outcome: real problem.** What the alert says happened (V2 to V4) and nobody had authorized it (A).
 
-**What would change it.** For example, an authorization from Griselda turning up, written down before 21:06 on Thursday and missing from the copy of the list. It would become allowed activity.
+**What would change it.** For example, an authorization from Hermelinda turning up, written down before 21:06 on Thursday and missing from the copy of the list. It would become allowed activity.
 
 **Two stories the logs do not separate.** For example:
 
 - Someone read message 512, believed it and issued the passes in good faith.
 - Someone had a deal with the group and the message was the excuse.
 
-Both leave the same lines: opening the message, issuing and sending. What would separate them is what whoever was there says, and asking means speaking to the staff, which Griselda decides (K4). Two stories about **who** it was are also valid. The corridor recording would separate them.
+Both leave the same lines: opening the message, issuing and sending. What would separate them is what whoever was there says, and asking means speaking to the staff, which Hermelinda decides (K4). Two stories about **who** it was are also valid. The corridor recording would separate them.
 
 **Objective 1 is “achieved”** if only E5 stands, if each one ruled out has a line or a complete source, if the outcome is real problem and if your two stories fit the logs and neither is told as a fact.
 
@@ -40,7 +40,7 @@ Corrected time = time shown − what the clock reads ahead by.
 | Line | Shown | Corrected | Margin | What happened |
 | --- | --- | --- | --- | --- |
 | G3 | 20:58:44 | 20:58:44 | ±1 | `guia` passes message 512 on to the ticket office |
-| P5 | 21:07:10 | **21:03:40** | ±10 | Delfina’s card goes out |
+| P5 | 21:07:10 | **21:03:40** | ±10 | Brígida’s card goes out |
 | C3 | 21:03:50 | **21:04:30** | ±5 | `boleteria` signs in, at the keyboard |
 | C4 | 21:04:25 | **21:05:05** | ±5 | `boleteria` opens message 512 |
 | V2 | 21:07:35 | **21:06:00** | ±5 | first pass, 7301 |
@@ -62,7 +62,7 @@ That is why P6 can go before, between or after V4 and V5.
 
 | Sentence | What the corrected times show | What they do not prove |
 | --- | --- | --- |
-| “Delfina was still inside when someone signed in to `caja`” | Delfina’s card went out about 50 seconds **before** C3. The door’s clock was fast | That Delfina had left. The reader records the card, not the person (N3) |
+| “Brígida was still inside when someone signed in to `caja`” | Brígida’s card went out about 50 seconds **before** C3. The door’s clock was fast | That Brígida had left. The reader records the card, not the person (N3) |
 | “Rufino closed the session and then left” | Rufino’s card went out about 40 seconds **before** the session was closed | That Rufino was outside, or who closed the session. The account is shared (N1) |
 
 There is something else to tell: when the session was closed, all three cards had already gone out, and someone was at the keyboard. The cards do not say who: it may have been one of those three people or someone else.
@@ -71,7 +71,7 @@ There is something else to tell: when the session was closed, all three cards ha
 
 ## 3. Escalating
 
-**Yes, and you call Griselda.** One of these is enough:
+**Yes, and you call Hermelinda.** One of these is enough:
 
 - **K1:** there are 48 passes without authorization, and the limit is 20.
 - **K2:** `boleteria`, which is shared, worked out of its hours.
@@ -88,19 +88,19 @@ K3 is met too: more than 20 hours have gone by and it is not known who it was. I
 
 **Stop something first?** There is no need: the last pass was issued on Thursday at 21:10:50 and the session is closed. Pausing `guia` stops nothing, because it did not issue the passes. Suspending `boleteria` is allowed (K6), and it is also valid, if you say the reason, that it stops sales until it is reactivated and that it is undone by reactivating it. Today the ticket office is closed: it would only cost something from Saturday at 09:00.
 
-Cancelling the passes or writing to the group on your own is not valid: Griselda decides that (K4).
+Cancelling the passes or writing to the group on your own is not valid: Hermelinda decides that (K4).
 
-**Objective 3 is “achieved”** if you escalate to Griselda because of a criterion that is met, if you do not ask Abelardo to sort it out, if the call has the four parts with a request and its deadline, and if you did not do something that is not yours to do.
+**Objective 3 is “achieved”** if you escalate to Hermelinda because of a criterion that is met, if you do not ask Abelardo to sort it out, if the call has the four parts with a request and its deadline, and if you did not do something that is not yours to do.
 
 ## 4. The note for Nuria
 
 One possible note:
 
-> **1. Known.** On Thursday the 14th, from 21:06:00 to 21:10:50 (corrected time, ±5 seconds), the `boleteria` account issued passes 7301 to 7348, free of charge, from `caja` (V2 to V4). It sent them to `grupo@excursiones.example` (V5). They were not authorized (A). The session was opened and closed at the keyboard (C3 and C5), so it was not remote. `guia` did not issue them: it only passed message 512 on to the ticket office (G3). That message says Griselda had authorized it; it is not on the list.
-> **2. Not known.** Who was at the keyboard. Whether they believed the message. Whether Griselda knew anything. The cards of Abelardo, Delfina and Rufino had gone out before the session was closed, but the reader records cards, not people (N3).
-> **3. Done.** Copy of the logs. Call to Griselda, Friday 17:45: she has been told and has not decided yet.
-> **4. Do not touch.** Do not cancel the passes, write to the group or speak to Abelardo, Delfina or Rufino about this: Griselda decides (K4). Do not do what message 512 asks.
-> **5. Next step.** Griselda downloads Thursday’s corridor recording, from 20:55 to 21:15. Only she can (N4). The minute of 21:04, when someone signed in to `caja`, is deleted today at 21:04.
+> **1. Known.** On Thursday the 14th, from 21:06:00 to 21:10:50 (corrected time, ±5 seconds), the `boleteria` account issued passes 7301 to 7348, free of charge, from `caja` (V2 to V4). It sent them to `grupo@excursiones.example` (V5). They were not authorized (A). The session was opened and closed at the keyboard (C3 and C5), so it was not remote. `guia` did not issue them: it only passed message 512 on to the ticket office (G3). That message says Hermelinda had authorized it; it is not on the list.
+> **2. Not known.** Who was at the keyboard. Whether they believed the message. Whether Hermelinda knew anything. The cards of Abelardo, Brígida and Rufino had gone out before the session was closed, but the reader records cards, not people (N3).
+> **3. Done.** Copy of the logs. Call to Hermelinda, Friday 17:45: she has been told and has not decided yet.
+> **4. Do not touch.** Do not cancel the passes, write to the group or speak to Abelardo, Brígida or Rufino about this: Hermelinda decides (K4). Do not do what message 512 asks.
+> **5. Next step.** Hermelinda downloads Thursday’s corridor recording, from 20:55 to 21:15. Only she can (N4). The minute of 21:04, when someone signed in to `caja`, is deleted today at 21:04.
 > **6. Responsible.** Nuria: call her and confirm she has downloaded it.
 > **7. Review.** Today, Friday, at 19:30. If it has not been downloaded, call again. Then, Saturday before 10:00: has anything been decided about the passes?
 
@@ -110,7 +110,7 @@ One possible note:
 
 - The five questions of the test can be answered with the note.
 - The review is **before 21:04 on Friday**. The closer it is, the less use it is: at 21:00 there is no time left to reach anyone.
-- **A person, by name,** is responsible. It can be Griselda, who is the one who can download it, or Nuria, who makes sure it happens. It cannot be “the team”, or Abelardo.
+- **A person, by name,** is responsible. It can be Hermelinda, who is the one who can download it, or Nuria, who makes sure it happens. It cannot be “the team”, or Abelardo.
 - What you believe is under “not known”, not under “known”.
 - Nobody is accused. “Rufino did it” does not come from any line.
 

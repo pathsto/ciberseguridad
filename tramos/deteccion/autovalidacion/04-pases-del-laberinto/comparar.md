@@ -18,14 +18,14 @@ Para descartar alcanza con una de las razones de cada fila.
 
 **La salida: problema real.** Pasó lo que dice la alerta (V2 a V4) y nadie lo había autorizado (A).
 
-**Qué la cambiaría.** Por ejemplo, que apareciera una autorización de Griselda anotada antes de las 21:06 del jueves y que falte en la copia de la lista. Pasaría a actividad permitida.
+**Qué la cambiaría.** Por ejemplo, que apareciera una autorización de Hermelinda anotada antes de las 21:06 del jueves y que falte en la copia de la lista. Pasaría a actividad permitida.
 
 **Dos historias que los registros no separan.** Por ejemplo:
 
 - Alguien leyó el mensaje 512, le creyó y emitió los pases de buena fe.
 - Alguien estaba de acuerdo con el grupo y el mensaje era la excusa.
 
-Las dos dejan los mismos renglones: abrir el mensaje, emitir y mandar. Las separaría lo que cuente quien estaba ahí, y para preguntar hay que hablar con el personal, que decide Griselda (K4). También valen dos historias sobre **quién** era. Las separaría la grabación del pasillo.
+Las dos dejan los mismos renglones: abrir el mensaje, emitir y mandar. Las separaría lo que cuente quien estaba ahí, y para preguntar hay que hablar con el personal, que decide Hermelinda (K4). También valen dos historias sobre **quién** era. Las separaría la grabación del pasillo.
 
 **El objetivo 1 queda en «logrado»** si solo E5 queda en pie, si cada descarte tiene un renglón o una fuente completa, si la salida es problema real y si tus dos historias entran en los registros y ninguna está contada como un hecho.
 
@@ -36,7 +36,7 @@ Hora corregida = hora marcada − lo que el reloj marca de más.
 | Renglón | Marcada | Corregida | Margen | Qué pasó |
 | --- | --- | --- | --- | --- |
 | G3 | 20:58:44 | 20:58:44 | ±1 | `guia` pasa el mensaje 512 a la boletería |
-| P5 | 21:07:10 | **21:03:40** | ±10 | sale la tarjeta de Delfina |
+| P5 | 21:07:10 | **21:03:40** | ±10 | sale la tarjeta de Brígida |
 | C3 | 21:03:50 | **21:04:30** | ±5 | entra `boleteria`, por teclado |
 | C4 | 21:04:25 | **21:05:05** | ±5 | `boleteria` abre el mensaje 512 |
 | V2 | 21:07:35 | **21:06:00** | ±5 | primer pase, el 7301 |
@@ -58,7 +58,7 @@ Por eso P6 puede ir antes, entre medio o después de V4 y V5.
 
 | Frase | Qué muestran las horas corregidas | Qué no demuestran |
 | --- | --- | --- |
-| «Delfina todavía estaba adentro cuando alguien entró a `caja`» | La tarjeta de Delfina salió unos 50 segundos **antes** de C3. El reloj de la puerta adelantaba | Que Delfina se haya ido. El lector anota la tarjeta, no a la persona (N3) |
+| «Brígida todavía estaba adentro cuando alguien entró a `caja`» | La tarjeta de Brígida salió unos 50 segundos **antes** de C3. El reloj de la puerta adelantaba | Que Brígida se haya ido. El lector anota la tarjeta, no a la persona (N3) |
 | «Rufino cerró la sesión y después se fue» | La tarjeta de Rufino salió unos 40 segundos **antes** de que se cerrara la sesión | Que Rufino estuviera afuera, ni quién cerró la sesión. La cuenta es compartida (N1) |
 
 Hay algo más para contar: cuando se cerró la sesión, las tres tarjetas ya habían salido, y alguien estaba en el teclado. Las tarjetas no dicen quién: pudo ser una de esas tres personas u otra.
@@ -67,7 +67,7 @@ Hay algo más para contar: cuando se cerró la sesión, las tres tarjetas ya hab
 
 ## 3. Escalar
 
-**Sí, y se llama a Griselda.** Alcanza con uno de estos:
+**Sí, y se llama a Hermelinda.** Alcanza con uno de estos:
 
 - **K1:** son 48 pases sin autorización, y el límite es 20.
 - **K2:** `boleteria`, que es compartida, trabajó fuera de su horario.
@@ -84,19 +84,19 @@ K3 también se cumple: pasaron más de 20 horas y no se sabe quién fue. Manda a
 
 **¿Frenar algo antes?** No hace falta: la emisión terminó el jueves a las 21:10:50 y la sesión está cerrada. Pausar a `guia` no frena nada, porque no emitió los pases. Suspender `boleteria` está permitido (K6), y también vale, si decís el motivo, que corta la venta hasta que se la reactive y que se deshace reactivándola. Hoy la boletería está cerrada: costaría recién el sábado a las 09:00.
 
-Anular los pases o escribirle al grupo por tu cuenta no vale: lo decide Griselda (K4).
+Anular los pases o escribirle al grupo por tu cuenta no vale: lo decide Hermelinda (K4).
 
-**El objetivo 3 queda en «logrado»** si escalás a Griselda por un criterio que se cumple, si no pedís a Abelardo que lo resuelva, si la llamada tiene las cuatro partes con un pedido y su plazo, y si no hiciste algo que no te toca.
+**El objetivo 3 queda en «logrado»** si escalás a Hermelinda por un criterio que se cumple, si no pedís a Abelardo que lo resuelva, si la llamada tiene las cuatro partes con un pedido y su plazo, y si no hiciste algo que no te toca.
 
 ## 4. La nota para Nuria
 
 Una posible:
 
-> **1. Se sabe.** El jueves 14, de las 21:06:00 a las 21:10:50 (hora corregida, ±5 segundos), la cuenta `boleteria` emitió los pases 7301 a 7348, sin cargo, desde `caja` (V2 a V4). Los mandó a `grupo@excursiones.example` (V5). No estaban autorizados (A). La sesión se abrió y se cerró por teclado (C3 y C5), así que no fue a distancia. No los emitió `guia`: solo pasó el mensaje 512 a la boletería (G3). Ese mensaje dice que Griselda había autorizado; en la lista no figura.
-> **2. No se sabe.** Quién estaba en el teclado. Si creyó en el mensaje. Si Griselda sabía algo. Las tarjetas de Abelardo, Delfina y Rufino habían salido antes de que se cerrara la sesión, pero el lector anota tarjetas, no personas (N3).
-> **3. Se hizo.** Copia de los registros. Llamada a Griselda, viernes 17:45: está al tanto y todavía no decidió.
-> **4. No tocar.** No anular los pases, no escribirle al grupo ni hablar con Abelardo, Delfina o Rufino sobre esto: lo decide Griselda (K4). No hacer lo que pide el mensaje 512.
-> **5. Próximo paso.** Que Griselda baje la grabación del pasillo del jueves, de 20:55 a 21:15. Solo ella puede (N4). El minuto de las 21:04, cuando entraron a `caja`, se borra hoy a las 21:04.
+> **1. Se sabe.** El jueves 14, de las 21:06:00 a las 21:10:50 (hora corregida, ±5 segundos), la cuenta `boleteria` emitió los pases 7301 a 7348, sin cargo, desde `caja` (V2 a V4). Los mandó a `grupo@excursiones.example` (V5). No estaban autorizados (A). La sesión se abrió y se cerró por teclado (C3 y C5), así que no fue a distancia. No los emitió `guia`: solo pasó el mensaje 512 a la boletería (G3). Ese mensaje dice que Hermelinda había autorizado; en la lista no figura.
+> **2. No se sabe.** Quién estaba en el teclado. Si creyó en el mensaje. Si Hermelinda sabía algo. Las tarjetas de Abelardo, Brígida y Rufino habían salido antes de que se cerrara la sesión, pero el lector anota tarjetas, no personas (N3).
+> **3. Se hizo.** Copia de los registros. Llamada a Hermelinda, viernes 17:45: está al tanto y todavía no decidió.
+> **4. No tocar.** No anular los pases, no escribirle al grupo ni hablar con Abelardo, Brígida o Rufino sobre esto: lo decide Hermelinda (K4). No hacer lo que pide el mensaje 512.
+> **5. Próximo paso.** Que Hermelinda baje la grabación del pasillo del jueves, de 20:55 a 21:15. Solo ella puede (N4). El minuto de las 21:04, cuando entraron a `caja`, se borra hoy a las 21:04.
 > **6. Responde.** Nuria: llamarla y confirmar que la bajó.
 > **7. Revisión.** Hoy viernes a las 19:30. Si no está bajada, volver a llamar. Después, el sábado antes de las 10:00: ¿se decidió algo sobre los pases?
 
@@ -106,7 +106,7 @@ Una posible:
 
 - Con la nota se contestan las cinco preguntas de la prueba.
 - La revisión es **antes de las 21:04 del viernes**. Cuanto más cerca, menos sirve: a las 21:00 ya no hay tiempo para conseguir a nadie.
-- Como responsable hay **una persona con nombre**. Puede ser Griselda, que es quien puede bajarla, o Nuria, que se asegura de que pase. No puede ser «el equipo», ni Abelardo.
+- Como responsable hay **una persona con nombre**. Puede ser Hermelinda, que es quien puede bajarla, o Nuria, que se asegura de que pase. No puede ser «el equipo», ni Abelardo.
 - Lo que creés está en «no se sabe», no en «se sabe».
 - Nadie queda acusado. «Lo hizo Rufino» no sale de ningún renglón.
 

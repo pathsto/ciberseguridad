@@ -1,5 +1,5 @@
 ---
-original: d921836e00de
+original: 19c9540b2397
 ---
 
 # To compare · Repair a rule that looks good and show what it still does not see
@@ -10,7 +10,7 @@ It is for validating your work without an agent. Also for checking what one answ
 
 ## 1. The cases
 
-These ten, plus the three it came with, are enough. Yours can be others. In order: someone else pays, empty `verificado`, exactly 48 hours, one second late, paid before the change, the same second, two changes and one alert, rejected payment, the phone number changed, and one verified and another not.
+The first ten, plus the three it came with, are enough for part 1. The last one is for testing your rule in part 2. Yours can be others. In order: someone else pays, empty `verificado`, exactly 48 hours, one second late, paid before the change, the same second, two changes and one alert, rejected payment, the phone number changed, one verified and another not, and two payments and two alerts.
 
 ```python
 C = "2027-08-10T14:00:00Z"
@@ -24,6 +24,7 @@ caso("dos cambios, un aviso", [(C, "lonas", "cuenta", "mirta", "no"), ("2027-08-
 caso("pago rechazado", [(C, "lonas", "cuenta", "mirta", "no")], [("p1", "2027-08-10T15:30:00Z", "lonas", "mirta", "rechazado")], [])
 caso("cambió el teléfono", [(C, "lonas", "teléfono", "mirta", "no")], [("p1", "2027-08-10T15:30:00Z", "lonas", "mirta", "enviado")], [])
 caso("uno verificado y otro no", [(C, "lonas", "cuenta", "mirta", "no"), ("2027-08-10T14:20:00Z", "lonas", "cuenta", "mirta", "sí")], [("p1", "2027-08-10T15:30:00Z", "lonas", "mirta", "enviado")], ["p1"])
+caso("dos pagos, dos avisos", [(C, "lonas", "cuenta", "mirta", "no")], [("p1", "2027-08-10T15:30:00Z", "lonas", "mirta", "enviado"), ("p2", "2027-08-10T16:00:00Z", "lonas", "mirta", "enviado")], ["p1", "p2"])
 ```
 
 The rule you were given fails on five: “paga otra cuenta”, “verificado vacío”, “48 horas justas”, “pagó antes del cambio” and “dos cambios, un aviso”.
@@ -99,18 +100,18 @@ The three tests did not show it: the same actor, the same day, `verificado` fill
 
 **A trap if you used `datetime()`.** `datetime(c.hora, '+48 hours')` returns `2027-08-12 14:00:00`, with a space instead of the `T` and without the `Z`. If you compare it with `p.hora` just as it is, it compares texts in different forms and gets the last day of the window wrong. Both have to go through `datetime()`.
 
-**Objective 2 is “achieved”** if your rule passes the thirteen cases, if you named the four faults and if the first step does not confirm with a value that may have been changed on the same record.
+**Objective 2 is “achieved”** if your rule passes the fourteen cases, if you named the four faults and if the first step does not confirm with a value that may have been changed on the same record.
 
 ## 3. What to expect
 
-- **The 91%** is 60 out of 66: of the alerts in the trial, how many were real. It is the precision **of the trial**, where one in five payments had the problem because someone decided it that way.
-- **In an ordinary month** there are 2 payments with the problem and 1,598 normal ones. If it alerts on both and on 6 out of every 240 normal ones, which is 2.5%, that is 2 + 40 = **about 42 alerts**. The real ones are 2 out of 42: **close to 5%**.
-- **What could slip past.** With 0 missed in 60 cases, the ceiling is close to 3 ÷ 60: **up to 5%**, and only for cases like those: from `oficina`, through the panel and with the payment inside the time window.
+- **The 91%** is 100 out of 110: of the alerts in the trial, how many were real. It is the precision **of the trial**, where one in six payments had the problem because someone decided it that way.
+- **In an ordinary month** there are 2 payments with the problem and 1,598 normal ones. If it alerts on both and on 10 out of every 500 normal ones, which is 2%, that is 2 + 32 = **about 34 alerts**. The real ones are 2 out of 34: **close to 6%**.
+- **What could slip past.** With 0 missed in 100 cases, the ceiling is close to 3 ÷ 100: **up to 3%**, and only for cases like those: from `oficina`, through the panel and with the payment inside the time window.
 - **The month’s alerts are not enough** to know how many slipped past, because what slipped past left no alert. What is missing is how many problems there were.
 
 **The sentence,** for example:
 
-> In a trial with 60 payments with the problem and 240 normal ones, version 4 alerted on all 60 and on 6 normal ones. In an ordinary month we expect about 42 alerts, and about 2 of them to be real. Of cases like those in the trial, up to close to 5% could slip past. We did not test other machines or other ways of diverting a payment.
+> In a trial with 100 payments with the problem and 500 normal ones, version 4 alerted on all 100 and on 10 normal ones. In an ordinary month we expect about 34 alerts, and about 2 of them to be real. Of cases like those in the trial, up to close to 3% could slip past. We did not test other machines or other ways of diverting a payment.
 
 **Objective 3 is “achieved”** if the three sums match, with whatever rounding you used, if you said that the alerts do not show what slipped past and if your sentence promises nothing about what was not tested.
 

@@ -1,5 +1,5 @@
 ---
-original: 348df7ad6266
+original: 281d9ad3604b
 ---
 
 # Challenge 4 · Investigate a case and leave it ready for someone else to continue
@@ -15,7 +15,7 @@ A park issued 48 free passes with the ticket office closed. You have the logs, h
 
 ## The case
 
-Fictional case. A park has a hedge maze. Griselda is the director and Abelardo is the manager. Abelardo, Delfina and Rufino sell tickets with a shared account, `boleteria` (ticket office), from a computer called `caja` (till). An AI agent, `guia` (guide), answers emails with its own account.
+Fictional case. A park has a hedge maze. Hermelinda is the director and Abelardo is the manager. Abelardo, Brígida and Rufino sell tickets with a shared account, `boleteria` (ticket office), from a computer called `caja` (till). An AI agent, `guia` (guide), answers emails with its own account.
 
 This alert went off:
 
@@ -47,7 +47,7 @@ Do this:
 - A table with the time shown, the corrected time and the margin of each one, in order.
 - **The pairs that cannot be put in order.** They are the ones from different clocks whose distance is less than or equal to the sum of their margins. Also say which order can be assured even though the times are very close, and why.
 - Whoever looked at the logs in the morning left these two sentences. For each one, write **what the corrected times show** and **what they do not prove**:
-  - “Delfina was still inside when someone signed in to `caja` that night.”
+  - “Brígida was still inside when someone signed in to `caja` that night.”
   - “Rufino closed the session on `caja` and then left.”
 
 **3. Escalating.**
