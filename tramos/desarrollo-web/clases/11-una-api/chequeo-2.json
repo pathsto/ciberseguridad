@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un programa que riega una plaza manda su token y recibe 403 al pedir `POST /api/valvulas/3/abrir`. Con el mismo token, `GET /api/valvulas/3` da 200. ¿Qué hay que revisar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los permisos de la cuenta del programa",
+        "El token, que puede estar vencido",
+        "El número de la válvula, que puede no existir"
+      ],
+      "correcta": 0,
+      "explicacion": "Los permisos de su cuenta. El 403 dice que el servidor supo quién era y que eso no lo puede hacer. Un token vencido daría 401, y no serviría tampoco para el `GET`. Y la válvula 3 está: el `GET` la trajo. Pedir otro token es lo que se intenta casi siempre, pero uno nuevo de la misma cuenta daría lo mismo."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. La página de una huerta tiene un botón que pide `/api/canteros` con `fetch`. Quien lo programa escribió el token de una cuenta de servicio en el archivo `huerta.js`, «porque sin eso la API da 401». Las personas ya entran a la página con su cuenta. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasar el token a otro archivo, que `huerta.js` lea al empezar",
+        "Sacar el token y hacer que la API acepte también la cookie de la sesión",
+        "Dejar el token, y que esa cuenta de servicio solo pueda ver"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacarlo y usar la cookie. El navegador ya la manda sola, y dice quién es la persona que apretó el botón. Un archivo que `huerta.js` lee también llega al navegador: quien abra la página lo puede leer igual. Que la cuenta solo pueda ver achica el daño, pero deja un token a la vista y todos los pedidos a nombre de la misma cuenta. Después de sacarlo hay que anularlo, porque ya se mostró."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una API de expedientes, cada persona ve solo los suyos. Bruno pide el 812, que existe y es de otra persona. El contrato no quiere que se sepa qué números existen. ¿Qué tiene que recibir?",
+      "tipo": "opcion",
+      "opciones": [
+        "403, porque el servidor sabe quién es y no puede verlo",
+        "401, porque su sesión no vale para ese expediente",
+        "404, igual que si el 812 no existiera"
+      ],
+      "correcta": 2,
+      "explicacion": "404. Un 403 diría «existe, pero no es para vos», y probando números se podría saber cuáles están. Para que no se note, la respuesta tiene que ser la misma que la de un número que no existe, también en el texto. Fuera de esta condición, 403 sería una respuesta correcta. 401 no corresponde nunca acá: el servidor sabe quién es Bruno."
+    }
+  ]
+}

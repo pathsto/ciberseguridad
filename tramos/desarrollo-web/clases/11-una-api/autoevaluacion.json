@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El contrato de una API de un vivero usa los códigos de la clase y sigue su mismo orden: quién pide, si puede ver, si puede hacer, y recién después el cuerpo. La cuenta `riego` puede ver plantas, pero no cargarlas. Con su token manda `POST /api/plantas` y el cuerpo `{\"nombre\": \"Malvón`, cortado. ¿Qué código corresponde según el contrato?",
+      "tipo": "opcion",
+      "opciones": [
+        "400, porque el JSON no se puede leer",
+        "403, porque esa cuenta no puede cargar",
+        "422, porque el nombre está incompleto"
+      ],
+      "correcta": 1,
+      "explicacion": "403. El cuerpo está mal de verdad, y por eso 400 tienta. Pero el contrato pregunta primero por el permiso: a `riego` no le sirve corregir el JSON, porque igual no va a poder. Con una cuenta que puede cargar, el mismo cuerpo daría 400. 422 es para lo que se lee bien y no cumple una regla, y esto no se puede leer. En una API que mirara el cuerpo primero, 400 sería lo esperado: por eso el orden se escribe."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un club publica sus torneos por una API, y el contrato no dice si pueden aparecer campos nuevos. Un programa ajeno lee `torneo[\"fecha\"]` y nada más. Otro compara que cada torneo tenga exactamente tres campos y, si no, se detiene. El club agrega el campo `cancha` y no cambia nada más. ¿A quién rompe?",
+      "tipo": "opcion",
+      "opciones": [
+        "A los dos, porque la respuesta ya no es la misma",
+        "A ninguno, porque agregar un campo nunca rompe a nadie",
+        "Solo al segundo, que exige una cantidad de campos"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo al segundo. El primero lee `fecha`, que sigue ahí, y no se entera de `cancha`. El segundo se detiene al encontrar cuatro campos. Agregar suele ser seguro porque la mayoría de los clientes ignora lo que no conoce, pero nadie lo garantiza. El segundo no hizo nada prohibido: el contrato no avisaba. Una frase, «pueden aparecer otros campos», le habría dicho a su autor que no contara."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una API de una radio, la función que borra un tema hace esto: busca el tema, lo borra de la base, confirma el cambio y recién ahí pregunta por el permiso; si la cuenta no puede, contesta 403. La única prueba manda un token sin permiso y comprueba que llegue 403. Hoy pasa. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "La prueba pasa y un token sin permiso borra igual",
+        "Un token sin permiso no puede borrar: el 403 lo demuestra",
+        "La prueba tendría que fallar, porque el tema se borró"
+      ],
+      "correcta": 0,
+      "explicacion": "La prueba pasa y el tema se borra. El código dice qué contestó el servidor, no qué hizo antes de contestar. La prueba compara solo eso, así que no tiene por qué fallar. Hay que mover la pregunta al principio y sumar a la prueba una segunda mirada: pedir el tema después y ver que siga. La misma prueba, con esa línea, habría fallado antes del arreglo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una página de una biblioteca pide `/api/prestamos` con `fetch` y muestra cada título con `celda.innerHTML = prestamo.titulo`. La API devuelve JSON con `Content-Type: application/json`. Alguien cargó el título `Flores <b>raras</b>`. ¿Qué se ve en la celda?",
+      "tipo": "opcion",
+      "opciones": [
+        "`Flores <b>raras</b>`, porque el JSON lleva texto y no HTML",
+        "«Flores raras», con «raras» resaltada",
+        "Nada: `respuesta.json()` falla por los signos `<` y `>`"
+      ],
+      "correcta": 1,
+      "explicacion": "«raras» resaltada, casi siempre en negrita. El JSON llevó bien el texto, con sus signos: no son especiales ahí. Lo que cambia es dónde se lo pone. `innerHTML` le pide al navegador que lo lea como HTML, y una parte del dato pasa a ser una etiqueta. Con `textContent`, como en la clase 4, se ven los signos. Que un dato venga de la propia API no lo vuelve de confianza: lo escribió una persona. Y en este camino no hubo una plantilla que lo escapara."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un consorcio tiene una API para los paquetes que llegan a la portería. La usan la página, con la cookie de quien entró, y un programa de la mensajería, con su token. Quien vive en el edificio ve sus paquetes y puede marcarlos como retirados. La mensajería puede anotar un paquete, y nada más. Este es el código de esa parte:\n\n```python\n@app.post(\"/api/paquetes\")\ndef api_anotar():\n    datos = request.get_json(force=True)\n    numero = guardar_paquete(datos[\"depto\"], datos[\"detalle\"])\n    return jsonify(dict(buscar_paquete(numero)))\n```\n\n`force=True` hace que se lea como JSON cualquier cuerpo, diga lo que diga `Content-Type`. Un control previo contesta 401 si no sabe quién pide, y nada más. `buscar_paquete` trae el paquete junto con el nombre y el teléfono de quien vive en ese departamento. El contrato usa los códigos de la clase, y dice que `depto` es un número entero que existe en el edificio y `detalle`, un texto.\n\nPredecí qué contesta hoy a: un pedido correcto de la mensajería; el mismo cuerpo, enviado como `text/plain`; un pedido sin `depto`; y un pedido correcto de quien vive ahí. Decí qué cambiarías, qué contestaría después cada uno y qué dos cosas comprobarías que no se ven en el código de respuesta. ¿Qué observación te haría cambiar de idea?",
+      "respuesta_modelo": "Hoy: el pedido correcto da 200 y le manda a la mensajería el nombre y el teléfono de quien vive ahí. Como `text/plain`, también da 200, por `force=True`. Sin `depto`, 500: `datos[\"depto\"]` da `KeyError`. El de quien vive ahí da 200 y anota un paquete, aunque el contrato no lo permite. Cambiaría: preguntar primero por el permiso de anotar; usar `get_json()` sin `force`; comprobar que sea un objeto y que `depto` y `detalle` cumplan las reglas, con la misma función que use la página si también anota; contestar 201, y devolver solo los campos del contrato. Después: 201; 415; 422, y 403. Lo que no se ve en el código: que la respuesta no traiga el nombre ni el teléfono, y que después del 403 y del 422 no haya un paquete nuevo en la base. Me haría cambiar de idea ver, por ejemplo, que `buscar_paquete` no trae el teléfono, o que hay otro control que ya pregunta por el permiso.",
+      "explicacion": "Tres de los cuatro pedidos contestan 200 hoy, y solo uno debería salir bien. Ese también tiene un problema: le muestra a una empresa los datos de quien vive ahí. Si dijiste que sin `depto` da 400, mirá de dónde saldría: `get_json` contesta 400 cuando el JSON no se puede leer, y este se lee; el que se frena es el programa, y eso es 500. Si armaste la respuesta sacando el nombre y el teléfono uno por uno, hoy da lo mismo, pero una columna nueva saldría sola. Y si comprobaste los permisos solo con el código 403, falta mirar la base: la función podría guardar primero y preguntar después."
+    }
+  ]
+}
