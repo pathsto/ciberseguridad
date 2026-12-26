@@ -1,5 +1,5 @@
 ---
-original: cffee30411bf
+original: a97be700b63f
 ---
 # Validate your project
 
@@ -92,7 +92,8 @@ HOW YOU CHECK IT
   script must not change the machine: look for whether it creates, deletes, restarts or corrects anything. A
   temporary file of its own is fine, and so is trying something forbidden to see it fail. If a row cannot be
   checked that way, for example because it takes another person's key, it is enough for the script or the
-  report to say so.
+  report to say so. The same goes for part of a row: if the script says "same" and did not look at one part,
+  the script or the report has to say which. If neither does, the objective stays at "not yet".
 - Objective 5: look for an output for each row. A test done as root does not show what a person can do. For a
   row that fails, the error or the code has to be visible. For the account removal, look for each path that
   person had: password, SSH key, sudo and the permission of the agent acting on their behalf. Locking the
@@ -161,7 +162,7 @@ Let a day go by and read your work as if someone else had written it. Tick a box
 - [ ] **Agent.** It has its own credential. Its permission says who acts, on whose behalf, what it can do and until when.
 - [ ] **Log.** It tells the person from the agent, and an output shows it.
 - [ ] **Clean machine.** The scripts are enough to build everything. Whatever has to be done by hand is written down.
-- [ ] **Checking again.** The script looks at the table and changes nothing.
+- [ ] **Checking again.** The script looks at the table and changes nothing. Whatever it does not look at in a row is stated.
 - [ ] **Each row.** I tested it with its own account, not as root. The forbidden ones failed, and the error is visible.
 - [ ] **Account removal.** I tested each path that person had: password, SSH key, sudo and the agent's permission. All of them closed.
 - [ ] **Rotation.** The new secret works and the old one is refused. They are two tests.

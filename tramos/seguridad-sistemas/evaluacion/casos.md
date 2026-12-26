@@ -73,10 +73,10 @@ S7  Copia de seguridad                  hoy: OnCalendar=*-*-* 03:40:00
                                         anotado en octubre: 02:15:00
 ```
 
-En `sshd`, lo que no se muestra está como viene en Debian. En la regla de `sudo`, `*` acepta cualquier texto, también espacios.
+En `sshd`, lo que no se muestra está como viene en Debian. En la regla de `sudo`, `*` acepta cualquier texto, también espacios. `sshd` y `pedidos` se reiniciaron ayer, con estos mismos archivos.
 
-1. **Qué se apartó.** Hay **tres** cosas que se apartaron. Para cada una: qué fila rompe, qué salida la muestra y qué podría pasar por eso. Después decí qué cambió sin apartarse, y qué fila ninguna salida alcanza a comprobar, con la orden que usarías para mirarla.
-2. **El arreglo y lo que esperás.** Escribí un arreglo mínimo para cada una. Noelia los aplica en dos veces:
+1. **Qué se apartó.** Hay **tres** cosas que se apartaron. Para cada una: qué fila rompe, qué salida la muestra y qué podría pasar por eso. Después decí qué cambió sin apartarse, y qué fila ninguna salida alcanza a comprobar, con la orden que usarías para mirarla. Escribí también un arreglo mínimo para cada una. **Hacelo antes de seguir leyendo: la pregunta 2 los nombra.**
+2. **El arreglo y lo que esperás.** Noelia aplica los arreglos en dos veces:
    - **A las 11:00** corre `usermod -e 1 edgar`. En la unidad de `pedidos` agrega `InaccessiblePaths=/srv/sueldos` y corre `systemctl daemon-reload`. No reinicia nada y no toca la regla de `sudo`.
    - **A las 12:00** cambia la regla de Bastián por `/usr/bin/systemctl restart pedidos.service` y reinicia `pedidos`.
 
@@ -128,7 +128,7 @@ El intento de cada uno guardó     n-71-q8 (T1)     n-72-w5 (T2)
 ```
 
 4. **Dos tokens.** ¿Se acepta cada uno? Nombrá el campo que decide el rechazo, y qué cosa rara del otro no alcanza para rechazarlo. Después decí dos cosas que el token aceptado no dice.
-5. **Una decisión de permisos.** Rufina tiene que leer `/var/lib/pedidos/errores.txt`, sin cambiarlo. En esa carpeta también está `clientes.csv`, que no tiene que leer. Rufina no está en el grupo `pedidos`. La tabla se va a actualizar con lo que se decida. Hay tres propuestas:
+5. **Una decisión de permisos.** Rufina tiene que leer `/var/lib/pedidos/errores.txt`, sin cambiarlo. En esa carpeta también está `clientes.csv`, que no tiene que leer. Rufina no está en el grupo `pedidos`. Tiene una contraseña, que solo le pide `sudo`. La tabla se va a actualizar con lo que se decida. Hay tres propuestas:
 
    ```text
    drwxr-x---  pedidos pedidos  /var/lib/pedidos
@@ -230,10 +230,10 @@ S7  Registro                            hoy: MaxRetentionSec=45day
                                         anotado en octubre: 30day
 ```
 
-El `(ALL : ALL) ALL` de S3 viene del grupo `sudo`. Con `NIVEL=detalle`, `catalogo` escribe en el registro cada pedido entero. Sin esa opción, escribe solo si hubo un error, y no pone la clave. `stock` acepta la clave `c7`, que es la que se ve en S6. Samuel puede emitir otra, `c8`, y retirar cualquiera de las dos.
+El `(ALL : ALL) ALL` de S3 viene del grupo `sudo`. Con `NIVEL=detalle`, `catalogo` escribe en el registro cada pedido entero. Sin esa opción, escribe solo si hubo un error, y no pone la clave. `stock` acepta la clave `c7`, que es la que se ve en S6. Samuel puede emitir otra, `c8`, y retirar cualquiera de las dos. `catalogo` se reinició ayer, con esta misma unidad.
 
-1. **Qué se apartó.** Hay **tres** cosas que se apartaron. Para cada una: qué fila rompe, qué salida la muestra y qué podría pasar por eso. Después decí qué cambió sin apartarse, y qué fila ninguna salida alcanza a comprobar, con la orden que usarías para mirarla.
-2. **El arreglo y lo que esperás.** Escribí un arreglo mínimo para cada una. Samuel los aplica en dos veces:
+1. **Qué se apartó.** Hay **tres** cosas que se apartaron. Para cada una: qué fila rompe, qué salida la muestra y qué podría pasar por eso. Después decí qué cambió sin apartarse, y qué fila ninguna salida alcanza a comprobar, con la orden que usarías para mirarla. Escribí también un arreglo mínimo para cada una. **Hacelo antes de seguir leyendo: la pregunta 2 los nombra.**
+2. **El arreglo y lo que esperás.** Samuel aplica los arreglos en dos veces:
    - **A las 15:00** saca a Yamila del grupo `sudo`. Saca `NIVEL=detalle` de la unidad, corre `systemctl daemon-reload` y reinicia `catalogo`.
    - **A las 16:00** emite `c8`, se la entrega a `catalogo`, lo reinicia y retira `c7`. Después corta los procesos de Perla.
 
@@ -381,8 +381,8 @@ S5  /proc/$PID/maps de tablero, el renglón de la biblioteca
 
 En `sshd`, lo que no se muestra está como viene en Debian, que permite los reenvíos. `sshd` se reinició ayer, con estos mismos archivos. Zoe, Fabio y Leandro tienen una contraseña puesta. El perfil `partes` permite lo que dice la fila de `partes.py`. Si no puede leer un archivo de otra carpeta, el programa lo saltea y sigue.
 
-1. **Qué se apartó.** Hay **tres** cosas que se apartaron. Para cada una: qué fila rompe, qué salida la muestra y qué podría pasar por eso. Después decí qué cambió sin apartarse, y qué fila ninguna salida alcanza a comprobar, con la orden que usarías para mirarla.
-2. **El arreglo y lo que esperás.** Escribí un arreglo mínimo para cada una. Leandro los aplica en dos veces:
+1. **Qué se apartó.** Hay **tres** cosas que se apartaron. Para cada una: qué fila rompe, qué salida la muestra y qué podría pasar por eso. Después decí qué cambió sin apartarse, y qué fila ninguna salida alcanza a comprobar, con la orden que usarías para mirarla. Escribí también un arreglo mínimo para cada una. **Hacelo antes de seguir leyendo: la pregunta 2 los nombra.**
+2. **El arreglo y lo que esperás.** Leandro aplica los arreglos en dos veces:
    - **A las 10:00** cambia `10-visita.conf` para que diga `PasswordAuthentication no`. No recarga `sshd`. En la clave de `viento` agrega `restrict,` adelante de `command=`.
    - **A las 11:00** corre `systemctl reload ssh` y pasa el perfil `partes` a enforce.
 
@@ -538,8 +538,8 @@ S5  dpkg-query -W libtolva1, hoy        libtolva1  3.2.1-4+deb13u5
 
 `limpiar` es un programa compilado, no un script. En `sudo`, `""` al final quiere decir «sin argumentos». `mezclas.py` empieza con `#!/usr/bin/python3` y tiene permiso de ejecución. Los permisos comunes de `compradores` dejan leer a la cuenta con la que corre, y el perfil permite todo lo demás que necesita. Mirta, Hilario y Candela tienen una contraseña puesta.
 
-1. **Qué se apartó.** Hay **tres** cosas que se apartaron. Para cada una: qué fila rompe, qué salida la muestra y qué podría pasar por eso. Después decí qué cambió sin apartarse, y qué fila ninguna salida alcanza a comprobar, con la orden que usarías para mirarla.
-2. **El arreglo y lo que esperás.** Escribí un arreglo mínimo para cada una. Mirta los aplica en dos veces:
+1. **Qué se apartó.** Hay **tres** cosas que se apartaron. Para cada una: qué fila rompe, qué salida la muestra y qué podría pasar por eso. Después decí qué cambió sin apartarse, y qué fila ninguna salida alcanza a comprobar, con la orden que usarías para mirarla. Escribí también un arreglo mínimo para cada una. **Hacelo antes de seguir leyendo: la pregunta 2 los nombra.**
+2. **El arreglo y lo que esperás.** Mirta aplica los arreglos en dos veces:
    - **A las 08:00** pone `KbdInteractiveAuthentication no` y corre `systemctl reload ssh`. En `mezclas.service` cambia el renglón por `ExecStart=/opt/almazara/mezclas.py` y corre `systemctl daemon-reload`. No reinicia el servicio.
    - **A las 09:00** reinicia `mezclas` y corre `chmod u-s /usr/local/bin/limpiar`.
 

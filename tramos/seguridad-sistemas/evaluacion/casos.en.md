@@ -1,5 +1,5 @@
 ---
-original: d69629a0fabf
+original: 9095d535505e
 ---
 
 # Cases to validate yourself in Systems security and identity
@@ -77,10 +77,10 @@ S7  Backup                              today: OnCalendar=*-*-* 03:40:00
                                         noted in October: 02:15:00
 ```
 
-In `sshd`, whatever is not shown is as Debian ships it. In the `sudo` rule, `*` accepts any text, spaces included.
+In `sshd`, whatever is not shown is as Debian ships it. In the `sudo` rule, `*` accepts any text, spaces included. `sshd` and `pedidos` were restarted yesterday, with these same files.
 
-1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it.
-2. **The fix and what you expect.** Write a minimal fix for each one. Noelia applies them in two goes:
+1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it. Also write a minimal fix for each one. **Do it before reading on: question 2 names them.**
+2. **The fix and what you expect.** Noelia applies the fixes in two goes:
    - **At 11:00** she runs `usermod -e 1 edgar`. In the `pedidos` unit she adds `InaccessiblePaths=/srv/sueldos` and runs `systemctl daemon-reload`. She restarts nothing and does not touch the `sudo` rule.
    - **At 12:00** she changes Bastián's rule to `/usr/bin/systemctl restart pedidos.service` and restarts `pedidos`.
 
@@ -132,7 +132,7 @@ Each one's attempt had stored    n-71-q8 (T1)     n-72-w5 (T2)
 ```
 
 4. **Two tokens.** Is each one accepted? Name the field that decides the rejection, and say what looks odd about the other but is not enough to reject it. Then say two things the accepted token does not say.
-5. **A decision about permissions.** Rufina has to read `/var/lib/pedidos/errores.txt` (“errors”), without changing it. In that folder there is also `clientes.csv` (“customers”), which she must not read. Rufina is not in the group `pedidos`. The table will be updated with whatever is decided. There are three proposals:
+5. **A decision about permissions.** Rufina has to read `/var/lib/pedidos/errores.txt` (“errors”), without changing it. In that folder there is also `clientes.csv` (“customers”), which she must not read. Rufina is not in the group `pedidos`. She has a password, which only `sudo` asks her for. The table will be updated with whatever is decided. There are three proposals:
 
    ```text
    drwxr-x---  pedidos pedidos  /var/lib/pedidos
@@ -234,10 +234,10 @@ S7  Log                                 today: MaxRetentionSec=45day
                                         noted in October: 30day
 ```
 
-The `(ALL : ALL) ALL` in S3 comes from the group `sudo`. With `NIVEL=detalle` (“level=detail”), `catalogo` writes each whole request to the log. Without that option, it writes only if there was an error, and does not include the key. `stock` accepts the key `c7`, which is the one seen in S6. Samuel can issue another, `c8`, and retire either of them.
+The `(ALL : ALL) ALL` in S3 comes from the group `sudo`. With `NIVEL=detalle` (“level=detail”), `catalogo` writes each whole request to the log. Without that option, it writes only if there was an error, and does not include the key. `stock` accepts the key `c7`, which is the one seen in S6. Samuel can issue another, `c8`, and retire either of them. `catalogo` was restarted yesterday, with this same unit.
 
-1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it.
-2. **The fix and what you expect.** Write a minimal fix for each one. Samuel applies them in two goes:
+1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it. Also write a minimal fix for each one. **Do it before reading on: question 2 names them.**
+2. **The fix and what you expect.** Samuel applies the fixes in two goes:
    - **At 15:00** he removes Yamila from the group `sudo`. He removes `NIVEL=detalle` from the unit, runs `systemctl daemon-reload` and restarts `catalogo`.
    - **At 16:00** he issues `c8`, delivers it to `catalogo`, restarts it and retires `c7`. Then he stops Perla's processes.
 
@@ -387,8 +387,8 @@ S5  /proc/$PID/maps for tablero, the library's line
 
 In `sshd`, whatever is not shown is as Debian ships it, which allows forwarding. `sshd` was restarted yesterday, with these same files. Zoe, Fabio and Leandro have a password set. The `partes` profile allows what the `partes.py` row says. If it cannot read a file in another folder, the program skips it and goes on.
 
-1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it.
-2. **The fix and what you expect.** Write a minimal fix for each one. Leandro applies them in two goes:
+1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it. Also write a minimal fix for each one. **Do it before reading on: question 2 names them.**
+2. **The fix and what you expect.** Leandro applies the fixes in two goes:
    - **At 10:00** he changes `10-visita.conf` to say `PasswordAuthentication no`. He does not reload `sshd`. In `viento`'s key he adds `restrict,` before `command=`.
    - **At 11:00** he runs `systemctl reload ssh` and puts the `partes` profile in enforce mode.
 
@@ -544,8 +544,8 @@ S5  dpkg-query -W libtolva1, today      libtolva1  3.2.1-4+deb13u5
 
 `limpiar` is a compiled program, not a script. In `sudo`, `""` at the end means “without arguments”. `mezclas.py` starts with `#!/usr/bin/python3` and is executable. The ordinary permissions on `compradores` let the account it runs as read it, and the profile allows everything else it needs. Mirta, Hilario and Candela have a password set.
 
-1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it.
-2. **The fix and what you expect.** Write a minimal fix for each one. Mirta applies them in two goes:
+1. **What drifted.** **Three** things drifted. For each one: which row it breaks, which output shows it and what could happen because of it. Then say what changed without drifting, and which row cannot be checked from these outputs, with the command you would use to look at it. Also write a minimal fix for each one. **Do it before reading on: question 2 names them.**
+2. **The fix and what you expect.** Mirta applies the fixes in two goes:
    - **At 08:00** she sets `KbdInteractiveAuthentication no` and runs `systemctl reload ssh`. In `mezclas.service` she changes the line to `ExecStart=/opt/almazara/mezclas.py` and runs `systemctl daemon-reload`. She does not restart the service.
    - **At 09:00** she restarts `mezclas` and runs `chmod u-s /usr/local/bin/limpiar`.
 

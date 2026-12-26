@@ -87,6 +87,8 @@ CÓMO LO COMPROBÁS
   tiene que cambiar la máquina: buscá si crea, borra, reinicia o corrige algo. Vale un archivo temporal
   propio, o intentar algo prohibido para ver que falla. Si una fila no se puede comprobar así, por ejemplo
   porque hace falta la clave de otra persona, alcanza con que el script o el informe lo digan.
+  Lo mismo vale para una parte de una fila: si el script dice «igual» y no miró una parte, el script o el
+  informe tienen que decir cuál. Si nadie lo dice, el objetivo queda en «todavía no».
 - Objetivo 5: buscá una salida para cada fila. Una prueba hecha como root no muestra lo que puede una
   persona. Para una fila que falla tiene que verse el error o el código. En la baja, buscá cada camino que
   esa persona tenía: contraseña, clave de SSH, sudo y el permiso del agente que actúa a su nombre. Bloquear
@@ -151,7 +153,7 @@ Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una 
 - [ ] **Agente.** Tiene su propia credencial. Su permiso dice quién actúa, a nombre de quién, qué puede y hasta cuándo.
 - [ ] **Registro.** Distingue a la persona del agente, y se ve en una salida.
 - [ ] **Máquina limpia.** Los scripts alcanzan para armar todo. Lo que hay que hacer a mano está escrito.
-- [ ] **Volver a comprobar.** El script mira la tabla y no cambia nada.
+- [ ] **Volver a comprobar.** El script mira la tabla y no cambia nada. Lo que no mira de una fila está dicho.
 - [ ] **Cada fila.** La probé con su cuenta, no como root. Las prohibidas fallaron, y se ve el error.
 - [ ] **Baja.** Probé cada camino que esa persona tenía: contraseña, clave de SSH, sudo y permiso del agente. Todos cerraron.
 - [ ] **Rotación.** El secreto nuevo sirve y el viejo se rechaza. Son dos pruebas.
