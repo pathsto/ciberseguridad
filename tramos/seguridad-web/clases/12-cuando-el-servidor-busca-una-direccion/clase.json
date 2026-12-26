@@ -1,0 +1,162 @@
+{
+  "id": "seguridad-web/12",
+  "titulo": "Cuando el servidor busca una dirección ajena: server-side request forgery (SSRF)",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Distinguir una dirección privada de una pública y reconocer una IPv6, como en las clases 2 y 6 de Redes de datos. El repaso lo recuerda.",
+    "Decir qué contesta el DNS por un nombre y qué es una redirección HTTP, como en las clases 11 y 12 de Redes de datos.",
+    "Leer y cambiar un programa corto en Python, con funciones, listas, bucles y excepciones, como en Resolución de problemas y programación.",
+    "Abrir una terminal. Qué es SSRF, Flask, `ipaddress` y las pruebas se explican acá."
+  ],
+  "entender": [
+    "Por qué un pedido que hace el servidor llega a lugares donde no llega quien escribió el enlace.",
+    "Por qué se revisa la dirección a la que se va a conectar, y no el texto del enlace ni el nombre.",
+    "Qué frena cada regla: la lista, la dirección, la conexión, las redirecciones, los topes y la red."
+  ],
+  "construir": {
+    "que": "Dos funciones que buscan enlaces ajenos, una con lista de destinos y otra sin ella, con sus pruebas y una tabla de trece enlaces con la dirección usada y la regla que decidió.",
+    "comprobar": "Con los enlaces de la práctica, antes del arreglo el servidor simulado se conecta adentro en ocho casos; después, en ninguno. El caso que descubre un trabajo mal hecho es `cambia.example`: con una revisión separada de la conexión, el servidor llega a `127.0.0.1`. Comprobá también que la ficha del proveedor y una página pública larga sigan llegando enteras."
+  },
+  "objetivos": [
+    "Explicar qué puede alcanzar un servidor cuando otra persona elige la dirección, y separarlo de otras fallas.",
+    "Decidir entre una lista de destinos y «solo direcciones públicas» según si los destinos se conocen.",
+    "Escribir la revisión de todas las direcciones de un nombre y conectarse a una de las revisadas.",
+    "Limitar redirecciones, tamaño y tiempo total, y aplicar las mismas reglas a la herramienta de un agente.",
+    "Escribir pruebas que miren a qué se conectó el servidor, y decir qué agrega un filtro en la red."
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "ssrf-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Case 1» y «Case 2» son la lectura de la parte 1: con lista de destinos y sin ella."
+    },
+    {
+      "ref": "ssrf-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. La falla en una página: redirecciones, `file` y qué se aprende aunque la respuesta no se muestre."
+    },
+    {
+      "ref": "ipaddress-python",
+      "grupo": "base",
+      "para_que": "En inglés. `is_global`, `is_private`, `is_multicast` e `ipv4_mapped`, con lo que cambió en Python 3.13. La versión en castellano tiene en inglés las dos primeras."
+    },
+    {
+      "ref": "url-python-es",
+      "grupo": "base",
+      "para_que": "En castellano, con una parte en inglés. «Análisis de seguridad de URL»: separar una dirección no es validarla."
+    },
+    {
+      "ref": "url-python",
+      "grupo": "base",
+      "para_que": "En inglés. La misma sección."
+    },
+    {
+      "ref": "iana-ipv4",
+      "grupo": "base",
+      "para_que": "En inglés. El registro del que salen `is_global` y los bloques IPv4 de la práctica: mirá la columna «Globally Reachable»."
+    },
+    {
+      "ref": "iana-ipv6",
+      "grupo": "base",
+      "para_que": "En inglés. Lo mismo para IPv6, con `::ffff:0:0/96` y `64:ff9b::/96`."
+    },
+    {
+      "ref": "agente-owasp",
+      "grupo": "profundizar",
+      "para_que": "En inglés. §§1 y 2: permisos de las herramientas de un agente, y lo que lee tratado como dato ajeno."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La cartelera que mostró otra cosa (8 min)",
+      "texto": "Caso ficticio. Un club de barrio tiene una pantalla con novedades. Cada comisión pega un enlace a una imagen, y una computadora de la oficina la va a buscar y la muestra. Un día apareció en la pantalla la página de la caja del club, que solo se puede abrir desde la oficina. Quien pegó ese enlace estaba en su casa. ¿Cómo pudo pasar? Alguien propone rechazar los enlaces que digan «caja». ¿Alcanza? ¿Qué regla pondrías vos, y cómo comprobarías que funciona sin romper las novedades? Contestá sin buscar y explicá por qué. Guardá la respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Quién hace el pedido (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Desde dónde y hacia dónde (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cuando no se puede escribir la lista (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué dirección pasa (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "De la revisión a la conexión (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Lo que pasa después (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/12-cuando-el-servidor-busca-una-direccion",
+      "verifica": "labs/12-cuando-el-servidor-busca-una-direccion/check.sh",
+      "titulo": "A qué se conecta el taller (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, seguí el pedido desde que sale hasta que termina: quién eligió cada destino, por dónde pasa y qué se mide. Si propone sacar algo, preguntate qué miraba.",
+      "titulo": "Las notas para la próxima función (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

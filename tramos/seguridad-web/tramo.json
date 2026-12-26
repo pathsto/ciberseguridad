@@ -99,6 +99,7 @@
     {
       "numero": 12,
       "titulo": "Cuando el servidor busca una dirección ajena: server-side request forgery (SSRF)",
+      "carpeta": "12-cuando-el-servidor-busca-una-direccion",
       "practica": "Qué se aprende: decidir a qué direcciones puede conectarse el servidor cuando la dirección la escribe otra persona. Leer «Case 1» y «Case 2» en la guía de SSRF de OWASP, en inglés, e is_global en la documentación de ipaddress de Python. La función trae la ficha de un repuesto desde un enlace. No se usa internet: la clase incluye una resolución de nombres y una conexión simuladas que anotan a qué dirección se habría conectado. Predecir el resultado de una lista de enlaces: uno permitido, el propio equipo, una red privada, IPv6, una IPv4 escrita como IPv6, multicast, un nombre que apunta adentro, un nombre que cambia entre la comprobación y la conexión, una redirección hacia adentro y otro esquema. Arreglar primero con una lista de destinos permitidos. Para el caso en que no se puede tener esa lista: revisar todas las direcciones del nombre, conectarse a la que se revisó, no seguir redirecciones y limitar tamaño y tiempo. Aplicar la misma función a la herramienta «abrir página» del agente. Resultado: la tabla de enlaces con la dirección usada y la regla que decidió. No necesita otra clase del tramo; explica qué límite agrega la red."
     },
     {
