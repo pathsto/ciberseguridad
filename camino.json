@@ -60,7 +60,8 @@
       "paso": 3,
       "requiere": [
         "logica"
-      ]
+      ],
+      "requiere_con_niveles": []
     },
     {
       "id": "modelos-ia",
@@ -72,6 +73,9 @@
       "requiere": [
         "programacion",
         "logica"
+      ],
+      "requiere_con_niveles": [
+        "programacion"
       ]
     },
     {
@@ -125,6 +129,10 @@
         "programacion",
         "logica",
         "arquitectura-so"
+      ],
+      "requiere_con_niveles": [
+        "programacion",
+        "arquitectura-so"
       ]
     },
     {
@@ -167,6 +175,10 @@
       "requiere": [
         "programacion",
         "logica",
+        "intro-seguridad"
+      ],
+      "requiere_con_niveles": [
+        "programacion",
         "intro-seguridad"
       ]
     },
@@ -317,6 +329,34 @@
         "pensamiento-critico",
         "programacion",
         "logica",
+        "escritura",
+        "probabilidad",
+        "modelos-ia",
+        "etica",
+        "economia",
+        "arquitectura-so",
+        "redes",
+        "datos",
+        "desarrollo-web",
+        "agentes",
+        "intro-seguridad",
+        "criptografia",
+        "seguridad-redes",
+        "seguridad-sistemas",
+        "seguridad-web",
+        "deteccion",
+        "pentest",
+        "respuesta-incidentes",
+        "nube",
+        "malware",
+        "riesgo-derecho",
+        "seguridad-modelos",
+        "seguridad-agentes",
+        "agentes-en-operaciones"
+      ],
+      "requiere_con_niveles": [
+        "pensamiento-critico",
+        "programacion",
         "escritura",
         "probabilidad",
         "modelos-ia",
