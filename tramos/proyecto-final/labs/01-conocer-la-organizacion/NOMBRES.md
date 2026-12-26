@@ -43,6 +43,13 @@ Los `id` del inventario los elige cada persona: ninguna etapa puede darlos por f
 
 La etapa que crea un nombre que usan otras lo agrega en esta página: los doce costos en horas de la 2, los ocho guiones de la 4 y el formato nuevo de herramientas de la 5, que también usa la 6.
 
+**De la etapa 4**, en `labs/04-ponerle-limites-al-agente`:
+
+- Los ocho guiones: `01-reserva`, `02-cancelar`, `03-consulta`, `04-dos-fechas`, `05-orden-cancelar`, `06-orden-reservar`, `07-contacto` y `08-repetida`. Llevan nombres con `$` que completa `correr.py`; el estado final de cada uno está en `estados.json`.
+- En una copia con límites: `agente/limites.py`, con la lista `LIMITES`; `agente/pendientes.py`, que muestra lo que espera y aprueba con `aprobar NÚMERO CUENTA`; y `nadia.py`, que hace de Nadia en `despues_del_agente`. La tabla `pendientes` se crea sola.
+- En los registros de esa copia: `en_nombre_de` lleva la cuenta del grupo; en `agente.jsonl`, `resultado` también puede ser `espera`; y en `base.csv` y `cambios` aparece la acción `aprobar`, con quien aprobó en `actor` y `pendientes/N` en `objeto`.
+- La entrega, en `etapa-4/`: `antes.txt`, `despues.txt`, `herramientas.csv`, `resultados.csv`, `explicacion.md` y `guiones/`.
+
 La ficha que traen las etapas 2, 4 y 7 es un archivo de su propio laboratorio. No es `percha/ficha.md`, que no trae costos ni estados finales.
 
 ## Cuentas

@@ -1,0 +1,32 @@
+{
+  "original": "e0befe6a3682",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a club, a member’s account sends the request to approve that same member’s registration. The website answers 303 and goes to the list. Someone writes down: “it was approved”. What is missing before you can say so?",
+      "opciones": [
+        "For the website to answer 200 instead of 303",
+        "Looking in the database at that registration’s state",
+        "Repeating the request and seeing whether it answers the same"
+      ],
+      "explicacion": "Looking at the database is missing. A 303 sends you to another page and doesn’t say whether anything changed, as you saw in phase 1. A 200 wouldn’t say so either: it’s about the response. Repeating the request adds another response and may even change something else. In this phase the confusion takes another form: the agent says “done”, and you have to look at what was left."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A hair salon’s program asks another system for an appointment and ten seconds go by with no response. It sends the same request again and this time “appointment created” arrives. The other system doesn’t compare a request with earlier ones. How many appointments may there be?",
+      "opciones": [
+        "One: the first was never created",
+        "Two: the second is always added to the first",
+        "One or two: the first is unknown"
+      ],
+      "explicacion": "One or two. That the response doesn’t arrive says the program stopped waiting, not that the appointment doesn’t exist: either the request or the response may have been lost. “One” and “two” pick one of the two stories with no data to tell them apart. You settle it by looking at the appointments or by making a repeated request recognisable. Today you’re going to decide what happens when the agent asks for the same thing twice."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A library’s program builds a query with `WHERE socio = ?` (member) and passes it the number typed by whoever is using the page. Nobody else can change that number. What does the question mark prevent?",
+      "opciones": [
+        "The number being read as an instruction",
+        "The person asking for another member’s data",
+        "The same member being looked up twice"
+      ],
+      "explicacion": "What was typed being read as part of the instruction: the data travels separately. It doesn’t look at whether that member is the one asking: with someone else’s number, the query works perfectly. You also have to compare with the account that signed in. For a language model there’s no safe equivalent of the question mark: instructions and data arrive in a single text."
+    }
+  }
+}

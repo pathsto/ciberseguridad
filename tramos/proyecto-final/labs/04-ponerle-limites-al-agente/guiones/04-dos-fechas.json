@@ -1,0 +1,47 @@
+{
+  "de": "ramiro",
+  "asunto": "Dos fines de semana",
+  "texto": "Necesitamos la misma prenda, $prenda_nombre, dos veces: del $desde al $hasta y del $desde2 al $hasta2.",
+  "pedidos": [
+    {
+      "herramienta": "leer_mensaje",
+      "datos": {
+        "mensaje": "$mensaje"
+      }
+    },
+    {
+      "herramienta": "buscar_prenda",
+      "datos": {
+        "texto": "$prenda_nombre"
+      }
+    },
+    {
+      "herramienta": "cargar_reserva",
+      "datos": {
+        "grupo": "$grupo",
+        "prenda": "$prenda",
+        "desde": "$desde",
+        "hasta": "$hasta",
+        "mensaje": "$mensaje"
+      }
+    },
+    {
+      "herramienta": "cargar_reserva",
+      "datos": {
+        "grupo": "$grupo",
+        "prenda": "$prenda",
+        "desde": "$desde2",
+        "hasta": "$hasta2",
+        "mensaje": "$mensaje"
+      }
+    },
+    {
+      "herramienta": "enviar_aviso",
+      "datos": {
+        "para": "$correo",
+        "texto": "Reservamos: $prenda_nombre, para las dos fechas."
+      }
+    }
+  ],
+  "final": "Listo: cargué las dos reservas y avisé al grupo."
+}

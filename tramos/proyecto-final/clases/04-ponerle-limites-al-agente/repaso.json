@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un club, la cuenta de una socia manda el pedido para aprobar su propia inscripción. La web contesta 303 y la lleva a la lista. Alguien anota: «quedó aprobada». ¿Qué falta para poder decirlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la web conteste 200 en lugar de 303",
+        "Ver en la base el estado de esa inscripción",
+        "Repetir el pedido y ver si contesta lo mismo"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta mirar la base. Un 303 manda a otra página y no dice si algo cambió, como viste en la etapa 1. Un 200 tampoco lo diría: habla de la respuesta. Repetir el pedido suma otra respuesta y hasta puede cambiar algo más. En esta etapa la confusión tiene otra forma: el agente dice «listo», y hay que mirar qué quedó."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El programa de una peluquería pide un turno a otro sistema y pasan diez segundos sin respuesta. Vuelve a mandar el mismo pedido y esta vez llega «turno creado». El otro sistema no compara un pedido con los anteriores. ¿Cuántos turnos puede haber?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno: el primero no llegó a crearse",
+        "Dos: el segundo se suma siempre al primero",
+        "Uno o dos: del primero no se sabe"
+      ],
+      "correcta": 2,
+      "explicacion": "Uno o dos. Que no llegue la respuesta dice que el programa dejó de esperar, no que el turno no exista: pudo perderse el pedido o la respuesta. «Uno» y «dos» eligen una de las dos historias sin un dato que las separe. Se resuelve mirando los turnos o haciendo que un pedido repetido se reconozca. Hoy vas a decidir qué pasa cuando el agente pide lo mismo dos veces."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El programa de una biblioteca arma una consulta con `WHERE socio = ?` y le pasa el número que escribió quien usa la página. Nadie más puede cambiar ese número. ¿Qué evita el signo de pregunta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el número se lea como una instrucción",
+        "Que la persona pida los datos de otro socio",
+        "Que se consulte dos veces por el mismo socio"
+      ],
+      "correcta": 0,
+      "explicacion": "Que lo escrito se lea como parte de la instrucción: el dato viaja por separado. No mira si ese socio es quien está pidiendo: con el número de otro, la consulta anda perfecto. Hace falta, además, comparar con la cuenta que entró. Para un modelo de lenguaje no existe un equivalente seguro del signo de pregunta: las instrucciones y los datos llegan en un mismo texto."
+    }
+  ]
+}
