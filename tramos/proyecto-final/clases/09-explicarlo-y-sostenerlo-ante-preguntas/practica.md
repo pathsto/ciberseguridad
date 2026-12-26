@@ -14,7 +14,7 @@ El caso es ficticio. No le mandes el informe a nadie de verdad.
 
 Las dos están en inglés.
 
-**[Reporting Structure, de OWASP](https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/).** Leé «2. Executive Summary» y «3. Findings».
+**[Reporting Structure, de OWASP](https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/).** Leé «2. Executive Summary» y «3. Findings», y mirá por arriba «About This Section» y los títulos de la 1.
 
 1. ¿Qué pide poner en el resumen para quien dirige, y qué pide dejar para después?
 2. ¿Para qué tiene que alcanzarle la parte de hallazgos (*findings*) a quien la reciba? Nombrá tres datos que pide de cada uno.
@@ -243,11 +243,11 @@ Ahora sí, abrí todo.
    Validá solo esta lista:
    - La parte 1 la entiende alguien que coordina y no sabe de sistemas: no trae siglas ni nombres de archivos, y las marcas entre corchetes, como [A1], no cuentan como tales. Dice qué anda y qué no. Una página son unas 450 palabras.
    - La parte 1 trae tres decisiones, cada una con su costo en horas y el riesgo que queda. Vale decir que una parte del costo no se midió.
-   - Cada afirmación de las partes 1 a 6 lleva una marca, y cada marca tiene en la parte 7 un archivo, una prueba o un enlace. Una marca al final de un párrafo o de una fila vale para todo ese párrafo o esa fila. No cuentes como afirmación una propuesta, un pedido, un comando ni una fecha que se propone. Decir que algo no se probó o no se hizo tampoco necesita marca. No podés abrir los archivos: si la columna «Qué muestra» dice menos que la frase, marcalo; si solo dudás de que el archivo exista, decime qué mirar y no lo cuentes como falta.
+   - Cada afirmación de las partes 1 a 6 lleva una marca, y cada marca tiene en la parte 7 un archivo, una prueba o un enlace. Una marca al final de un párrafo o de una fila vale para todo ese párrafo o esa fila. No cuentes como afirmación una propuesta, un pedido, un comando ni una fecha que se propone. Decir que algo no se probó o no se hizo tampoco necesita marca. No podés abrir los archivos: cuenta como falta si la columna «Qué muestra» contradice la frase o muestra algo más chico: una página y no toda la web, un plan y no algo hecho, una copia y no la sede. Esa columna es un resumen: si solo no repite un detalle de la frase, como un número, un nombre o una fecha, o si dudás de que el archivo exista, decime qué mirar y no lo cuentes como falta.
    - El informe dice qué no se probó. Si una etapa no se hizo, alcanza con que lo diga.
    - Dice si conviene que el agente siga o no y, si sigue, con qué límites. También qué hecho observable cambiaría esa decisión, quién la toma y quién hace el trabajo si se frena. Las dos respuestas valen.
    - Hay ocho preguntas. Al menos una ataca la decisión más fuerte y otra cambia un supuesto.
-   - Cada respuesta cita un archivo, una prueba o un enlace, o dice «no lo sé» y cómo se averiguaría. No hace falta que todas se sostengan: contestar mal y anotarlo vale.
+   - Cada respuesta cita un archivo, una prueba o un enlace, o dice «no lo sé» y cómo se averiguaría. No hace falta que todas se sostengan: contestar mal y anotarlo vale. El resultado «se sostiene» habla del informe, no de lo que contesté.
    - La corrección muestra la frase de antes, la de ahora y la evidencia, y la de ahora está en el informe. Si no hizo falta corregir, vale la pregunta más difícil con la evidencia que la contesta.
    - Ninguna conclusión se apoya en lo que dijo un agente. Contar que un agente hizo una pregunta no es apoyarse en él.
    No opines sobre si las decisiones son las que tomarías vos.

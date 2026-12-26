@@ -20,7 +20,7 @@ PAGINA, PAGINAS = 450, 8        # palabras por página, como dice la práctica
 PROPIOS = {"informe.md", "defensa.csv", "correccion.md", "sorteo.json"}
 SE_CORRIGE, NO_SE_SABE = {"se corrige", "corrected"}, {"no lo sé", "no lo se", "i don't know"}
 RESULTADOS = {"se sostiene", "stands"} | SE_CORRIGE | NO_SE_SABE
-HORA = re.compile(r"\b(horas?|hours?)\b", re.I)
+HORA = re.compile(r"\b(horas?|hours?|hs?)\b", re.I)
 URL = re.compile(r"https?://\S+")
 RUTA = re.compile(r"[\w./\\-]*\w\.(?:txt|jsonl|json|csv|db|py|md|sql|sh|service|nft|ya?ml|html|pdf|"
                   r"log|diff|png|svg)\b(?::(\d+(?:\s?[-–]\s?\d+)?)\b)?")
@@ -93,9 +93,9 @@ class Proyecto:
                 total = max(len(tablas.leer(a).splitlines()) for a in archivos)
                 if not 1 <= puntas[0] <= puntas[-1] <= total:
                     faltas.append(f"{nombre} no tiene el renglón {cita[1]}: tiene {total}")
-        # También vale una carpeta, como etapa-3/decisiones.
-        hallados += [self.raiz / c for c in re.findall(r"\b(?:etapa-\d|percha)[\w./-]*", resto)
-                     if (self.raiz / c).is_dir()]
+        # También vale una carpeta o un archivo con otra extensión, como etapa-1/diagrama.jpg.
+        hallados += [self.raiz / c for c in (h.rstrip(".") for h in re.findall(
+            r"\b(?:etapa-\d|percha)[\w./-]*", resto)) if (self.raiz / c).exists()]
         pruebas = PRUEBA.findall(resto)
         if pruebas:
             escritas = "\n".join(tablas.leer(a) for a in self.raiz.glob("etapa-*/**/*.py"))

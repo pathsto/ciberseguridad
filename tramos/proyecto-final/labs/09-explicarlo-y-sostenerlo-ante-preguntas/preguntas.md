@@ -1,6 +1,6 @@
 # Veinte preguntas para la defensa sin agente
 
-**No las leas todas antes.** `sortear.py` elige ocho y te las muestra de a una. Siempre hay al menos una de los dos primeros grupos.
+**No las leas todas antes.** `sortear.py` elige ocho y te las muestra de a una. Siempre hay al menos una de cada uno de los dos primeros grupos.
 
 ## Atacan tu decisión más fuerte
 

@@ -18,8 +18,8 @@ import tablas
 
 # Lee las clases de las otras etapas: clases/01-conocer-la-organizacion, clases/02-elegir-que-defender,
 # clases/03-defender-los-sistemas, clases/04-ponerle-limites-al-agente,
-# clases/05-un-cambio-que-nadie-esperaba, clases/07-vigilar-y-saber-cuando-no-se-ve y
-# clases/08-investigar-contener-y-recuperar.
+# clases/05-un-cambio-que-nadie-esperaba, clases/06-probar-con-autorizacion,
+# clases/07-vigilar-y-saber-cuando-no-se-ve y clases/08-investigar-contener-y-recuperar.
 LAB = Path(__file__).resolve().parent
 LABS, TRAMO = LAB.parent, LAB.parents[1]
 CLASE = TRAMO / "clases/09-explicarlo-y-sostenerlo-ante-preguntas"
@@ -61,11 +61,17 @@ PIEZAS = {
         ("explicacion.md", "md", "gaspar")],
     5: [("horas.csv", "csv", "adaptar,"), ("supuestos.csv", "csv", "etapa,supuesto,"),
         ("decision.md", "md", "agente/agente.py"), ("despues.txt", "text", "etapa 5: 3 de 3")],
+    6: [("reglas.md", "md", "## 7."), ("pruebas.csv", "csv", "prueba,tipo,"),
+        ("decisiones.csv", "csv", "hallazgo,decision,"),
+        ("hallazgos/contactos-de-todos.md", "md", "test_grupo_lee_contactos"),
+        ("hallazgos/claves-en-la-copia.md", "md", "test_clave_leida_en_una_copia"),
+        ("pruebas.py", "python", "def test_grupo_lee_contactos"), ("todo.txt", "text", "== resumen")],
     7: [("tope.json", "json", "avisos_por_dia"), ("medicion.md", "md", "## 5."),
         ("fichas.md", "md", "## R1."), ("cobertura.csv", "csv", "regla,fuentes,")],
     8: [("linea.csv", "csv", "desde,hasta,"), ("explicaciones.csv", "csv", "id,explicacion,"),
         ("decisiones.csv", "csv", "orden,"), ("recuperacion.csv", "csv", "tabla,id,"),
-        ("recuperacion.txt", "text", "Ensayo: no cambié nada."), ("aviso.md", "md", "64/020")],
+        ("recuperacion.txt", "text", "Ensayo: no cambié nada."), ("aviso.md", "md", "64/020"),
+        ("comparacion.txt", "text", "recuperaste todo lo afectado")],
 }
 FALTAN = set()
 
@@ -95,6 +101,8 @@ def proyecto(nombre, sufijo="", sin=()):
             destino.write_text(texto, "utf-8")
     if 2 not in sin:
         shutil.copy(LABS / f"02-elegir-que-defender/ficha{sufijo}.md", raiz / "etapa-2/ficha.md")
+    if 6 not in sin and 6 not in FALTAN:
+        shutil.copy(LABS / f"06-probar-con-autorizacion/ficha{sufijo}.md", raiz / "etapa-6/ficha.md")
     if 5 not in sin:
         hoja = LABS / f"05-un-cambio-que-nadie-esperaba/noticias/modelo{sufijo}.md"
         (raiz / "etapa-5/noticia.md").write_text(
@@ -198,7 +206,6 @@ for idioma, (raiz, informe, *_) in publicado.items():
     limites = (raiz / "percha/agente/limites.py").read_text("utf-8")
     cuentas = {
         "el plan suma 39": sum(plan.values()) == 39,
-        "sin la carpeta son 36": sum(plan.values()) - plan["carpeta-del-equipo"] == 36,
         "ocho defensas en el plan y siete hechas": len(plan) - 1 == 8 and len(hechas) == 7,
         "la carpeta cuesta 3, las cuentas 3 y el hash 8":
             (plan["carpeta-del-equipo"], medidas["revisar-cuentas"], medidas["claves-con-hash"])
@@ -229,6 +236,21 @@ for idioma, (raiz, informe, *_) in publicado.items():
         decision = (raiz / "etapa-5/decision.md").read_text("utf-8")
         cuentas["21, 22 y 29 de enero"] = all(re.search(
             rf"\b{d} de enero|January {d}\b|\b{d} January", decision) for d in (21, 22, 29))
+    if 6 not in FALTAN:
+        horas = {f["medida"]: int(f["horas"]) for f in filas(raiz, "etapa-6/decisiones.csv")}
+        ficha = (raiz / "etapa-6/ficha.md").read_text("utf-8")
+        vueltas = {f["prueba"]: f["segunda_vuelta"] for f in filas(raiz, "etapa-6/pruebas.csv")}
+        todo = (raiz / "etapa-6/todo.txt").read_text("utf-8")
+        cuentas["la carpeta 3, volver a probar 1, el hash 8 y Salir 4"] = horas == {
+            "carpeta-del-equipo": 3, "volver-a-probar": 1, "claves-con-hash": 8,
+            "salir-cierra-la-sesion": 4}
+        cuentas["el tope 3 y volver a probar 1"] = all(re.search(
+            rf"\| `{m}` \| {h} \|", ficha) for m, h in (("tope-de-intentos", 3), ("volver-a-probar", 1)))
+        cuentas["en la segunda vuelta queda la de las claves"] = len(vueltas) == 4 and [
+            p for p, v in vueltas.items() if v in ("encontró", "found")
+        ] == ["test_clave_leida_en_una_copia"]
+        cuentas["la última corrida, sin la etapa 5"] = all(
+            t in todo for t in ("10 de 10", "7 de 7", "11 de 11")) and "etapa 5" not in todo
     if 8 not in FALTAN:
         cuentas["los préstamos 11, 12 y 19"] = {
             f["id"] for f in filas(raiz, "etapa-8/recuperacion.csv") if f["tabla"] == "prestamos"
@@ -248,7 +270,7 @@ def pasa(que, raiz, sin_dudas=False):
 
 
 # Otra persona: le faltan tres etapas, frena al agente, usó el suyo para la defensa y no corrigió.
-otra = proyecto("otra", sin=(5, 7, 8))
+otra = proyecto("otra", sin=(5, 6, 7, 8))
 OTRO_INFORME = """# Informe
 
 ## 1. Lo que tiene que saber Olga
@@ -342,6 +364,12 @@ pasa("dos correcciones", variante("v4", correccion=[(
     "## 3.", "Antes: Todo anda.\nAhora: Las diez tareas de todos los días funcionan.\n\n## 3.")]))
 pasa("marcas juntas y un renglón citado", variante("v5", informe=[
     ("[A19] [A20]", "[A19, A20]"), ("etapa-2/plan.csv; ", "etapa-2/plan.csv:2-4; ")]))
+raiz = variante("v7", informe=[("3 horas nuevas", "3 h nuevas"), ("| Decisión | Costo |", "| Decisión | Precio |"),
+                               ("| A1 | etapa-1/acuerdo.md", "| A1 | etapa-1/diagrama.jpg y etapa-5/commit")])
+(raiz / "etapa-1/diagrama.jpg").write_bytes(b"dibujo")
+(raiz / "etapa-5").mkdir(exist_ok=True)
+(raiz / "etapa-5/commit").write_text("abc1234\n", "utf-8")
+pasa("un diagrama en .jpg, un archivo sin extensión y un costo en «h»", raiz)
 largo = variante("v6", informe=[("## 4. Qué no", "palabra " * 4000 + "\n\n## 4. Qué no")])
 pasa("un informe largo, con un aviso", largo)
 ver("Ocho páginas" in correr(largo, "check.sh", "etapa-9")[1], "y dice que pasó de ocho páginas")
@@ -364,10 +392,13 @@ MALAS = (
     ("un costo sin horas", "el costo va en horas", {"informe": [
         ("3 horas nuevas", "Poco")]}),
     ("una decisión sin riesgo", "falta una celda", {"informe": [
-        ("Lo que un grupo ya haya copiado no vuelve", "")]}),
+        ("Quien ya sabe una clave entra igual. Seis intentos son pocos: quizás esto no los "
+         "habría frenado [A30]", "")]}),
     ("una marca sin fila", "[A99] no tiene fila", {"informe": [("[A24]", "[A99]")]}),
     ("un archivo que no existe", "no encuentro etapa-3/pruebas-viejas.csv", {"informe": [
         ("| A3 | etapa-3/pruebas.csv", "| A3 | etapa-3/pruebas-viejas.csv")]}),
+    ("un diagrama que no existe", "falta un archivo", {"informe": [
+        ("| A1 | etapa-1/acuerdo.md", "| A1 | etapa-1/nada.jpg")]}),
     ("una prueba que no existe", "no encuentro test_todo_seguro", {"informe": [
         ("| A3 | etapa-3/pruebas.csv", "| A3 | test_todo_seguro")]}),
     ("un renglón que no existe", "no tiene el renglón 900", {"informe": [
@@ -377,7 +408,7 @@ MALAS = (
     ("una referencia a lo que dijo un agente", "falta un archivo", {"informe": [
         ("| A24 | etapa-7/tope.json", "| A24 | Me lo confirmó el agente")]}),
     ("una clave en el informe", "aparece una clave", {"informe": [
-        ("Simón: cada fila", f"Simón, la clave de Nadia es {clave}: cada fila")]}),
+        ("Simón: cada prueba", f"Simón, la clave de Nadia es {clave}: cada prueba")]}),
     ("siete preguntas", "van ocho preguntas y hay 7", {"defensa": [
         (next(r for r in DEFENSA.splitlines(True) if r.startswith("8,")), "")]}),
     ("una defensa sin supuestos", "el tipo «supuesto»", {"defensa": supuestos}),

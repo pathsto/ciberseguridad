@@ -1,5 +1,5 @@
 ---
-original: 0cc64c88d50b
+original: 452a443135cb
 ---
 # The La Percha Andariega report and its defence
 
@@ -17,7 +17,7 @@ The programs’ messages are in Spanish, and so are the names of files, columns 
 
 ## 1. Read three sections of two guides (30 min)
 
-**[Reporting Structure, from OWASP](https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/).** Read “2. Executive Summary” and “3. Findings”.
+**[Reporting Structure, from OWASP](https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/).** Read “2. Executive Summary” and “3. Findings”, and skim “About This Section” and the headings of section 1.
 
 1. What does it ask you to put in the summary for whoever is in charge, and what does it ask you to leave for later?
 2. What should the findings part be enough for, for whoever receives it? Name three pieces of information it asks for about each one.
@@ -246,11 +246,11 @@ Now yes, open everything.
    Validate only this list:
    - Part 1 can be understood by someone who coordinates and doesn’t know about systems: it has no acronyms or file names, and the marks in square brackets, like [A1], don’t count as such. It says what works and what doesn’t. One page is about 450 words.
    - Part 1 has three decisions, each with its cost in hours and the risk that remains. It’s fine to say that part of the cost wasn’t measured.
-   - Each claim in parts 1 to 6 carries a mark, and each mark has a file, a test or a link in part 7. A mark at the end of a paragraph or a row covers that whole paragraph or row. Don’t count a proposal, a request, a command or a proposed date as a claim. Saying that something was not tested or not done doesn’t need a mark either. You can’t open the files: if the column “What it shows” says less than the sentence, point it out; if you only doubt that the file exists, tell me what to look at and don’t count it as missing.
+   - Each claim in parts 1 to 6 carries a mark, and each mark has a file, a test or a link in part 7. A mark at the end of a paragraph or a row covers that whole paragraph or row. Don’t count a proposal, a request, a command or a proposed date as a claim. Saying that something was not tested or not done doesn’t need a mark either. You can’t open the files: count it as missing if the column “What it shows” contradicts the sentence or shows something smaller: one page and not the whole website, a plan and not something done, a copy and not the office. That column is a summary: if it only leaves out a detail of the sentence, such as a number, a name or a date, or if you doubt that the file exists, tell me what to look at and don’t count it as missing.
    - The report says what was not tested. If a phase wasn’t done, saying so is enough.
    - It says whether the agent should keep working or not and, if it does, within what limits. Also what observable fact would change that decision, who makes it and who does the work if the agent is stopped. Both answers are valid.
    - There are eight questions. At least one attacks the strongest decision and another changes an assumption.
-   - Each answer cites a file, a test or a link, or says “I don’t know” and how to find out. They don’t all have to stand: answering wrongly and noting it is fine.
+   - Each answer cites a file, a test or a link, or says “I don’t know” and how to find out. They don’t all have to stand: answering wrongly and noting it is fine. The result “stands” is about the report, not about what I answered.
    - The correction shows the sentence before, the one now and the evidence, and the one now is in the report. If nothing needed correcting, the hardest question with the evidence that answers it is fine.
    - No conclusion rests on what an agent said. Saying that an agent asked a question isn’t resting on it.
    Don’t give an opinion on whether the decisions are the ones you would make.
