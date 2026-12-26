@@ -1,5 +1,5 @@
 ---
-original: 2e6dbd96c2b0
+original: 789be4999277
 ---
 # Three answers: yes, no and not known
 
@@ -60,7 +60,7 @@ jueves   22
 domingo  25
 ```
 
-In the truth table you know from Logic, negating a condition brings all the cases that were missing. Not here: Wednesday and Saturday are still out.
+In the table from class 2, which has only true and false, negating a condition brings all the cases that were missing. Not here: Wednesday and Saturday are still out.
 
 ## How far the trick goes
 

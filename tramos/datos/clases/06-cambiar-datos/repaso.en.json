@@ -1,5 +1,5 @@
 {
-  "original": "d019d1df7ff4",
+  "original": "1b6d6d7f9f67",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A storeroom’s rule says: “alert if it’s night and the door is open, or if the alarm sounds”. It’s three in the afternoon, the door is closed and the alarm is sounding. Is there an alert?",
@@ -8,7 +8,7 @@
         "Yes: the alarm is enough, because the time is only joined to the door",
         "It depends on the door: with the alarm sounding, it also has to be open"
       ],
-      "explicacion": "Yes. As in class 1 of Logic and discrete mathematics, you have to see what each connective joins. The comma separates two reasons: “night and door open” on one side, “alarm” on the other. One is enough. The other two read “night and (door open or alarm)”, which is another rule: under that one, there would never be an alert at three in the afternoon. Today you’ll write conditions to choose rows, and that parenthesis decides which ones are touched."
+      "explicacion": "Yes. As in class 2, you have to see what each “and” and each “or” joins. The comma separates two reasons: “night and door open” on one side, “alarm” on the other. One is enough. The other two read “night and (door open or alarm)”, which is another rule: under that one, there would never be an alert at three in the afternoon. Today you’ll write conditions to choose rows, and that parenthesis decides which ones are touched."
     },
     "rep-2": {
       "enunciado": "Fictional case. A function takes a list of people and a name, and returns the phone number of the first one with that name. It was tested with five names from a list where none is repeated, and it always worked. Which list would you try in order to find a fault in it?",
