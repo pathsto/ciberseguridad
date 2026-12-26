@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En la página de una escuela de música, cada recibo tiene un número. Una alumna entra con su cuenta y pide el recibo de otra persona. ¿Qué tiene que mirar el servidor antes de mandarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la alumna haya entrado con su contraseña",
+        "Que el recibo sea de la cuenta que lo pide",
+        "Que el número de recibo exista"
+      ],
+      "correcta": 1,
+      "explicacion": "De quién es el recibo. El error más probable es el primero: entrar dice quién sos, y no qué datos te tocan. Que el número exista tampoco lo dice. Es la idea de la clase 3 de este tramo, y hoy se usa con cada archivo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un formulario solo deja elegir archivos terminados en `.pdf`. Alguien concluye que al servidor nunca le va a llegar otra cosa. ¿Es así?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: el pedido se puede armar sin usar ese formulario",
+        "Sí, mientras la página no tenga errores",
+        "Sí, porque el navegador revisa el contenido antes de mandarlo"
+      ],
+      "correcta": 0,
+      "explicacion": "No. El formulario ayuda a quien se equivoca, y corre en la computadora de quien sube. El servidor recibe un pedido y no sabe de qué pantalla salió. El error más probable es el segundo: aunque la página ande perfecto, nadie está obligado a usarla."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Un navegador manda un pedido con `Content-Type: image/png`. ¿Quién escribió ese dato?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servidor, después de mirar el contenido",
+        "La red, según el tamaño de lo que viaja",
+        "El programa que mandó el pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "El programa que mandó el pedido, que suele ser el navegador. Las cabeceras de un pedido las escribe quien pide, y las de una respuesta, quien contesta, como en la clase 12 de Redes de datos. El error más probable es el primero: el servidor puede mirar el contenido, pero esa cabecera ya venía escrita."
+    }
+  ]
+}
