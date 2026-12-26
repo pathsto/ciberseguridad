@@ -1,0 +1,32 @@
+{
+  "original": "cd128a711dbc",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. On Friday at 10:00 someone changed six records at a vet’s clinic. There is one backup per night. Friday’s opens fine. Thursday’s is damaged. Wednesday’s opens fine. What is it best to recover from?",
+      "opciones": [
+        "From Friday’s: it’s the newest of the ones that open",
+        "From Wednesday’s, only those six, checking whether anything in them changed on Thursday",
+        "From all of Wednesday’s, to go back to a moment that is known to be fine"
+      ],
+      "explicacion": "From Wednesday’s six, checking Thursday. Friday’s is healthy and was made after the harm: it has it inside. All of Wednesday’s deletes two days’ work in every other record. As Thursday’s backup is missing, a log of changes says whether those six had anything legitimate that day."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. On a fair’s website, someone is editing stalls with Dino’s account. They change the password and test that the old one doesn’t get in. Ten minutes later, stalls are still being edited with that account. What is the first thing to look at?",
+      "opciones": [
+        "Whether the session that was already open still works",
+        "Whether Dino’s new password is long enough",
+        "Whether last night’s backup has the stalls right"
+      ],
+      "explicacion": "The open session. The password is asked for when signing in, and someone already inside may not go through that again. A short password is a problem, and it’s unlikely they guessed it in ten minutes when there is a simpler explanation. The backup is needed later: recovering with the door open means doing it twice."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a toy library, someone used an account that wasn’t theirs. Between 9:00 and 11:00, which records were opened wasn’t saved. The families have to be written to. Which sentence goes in the notice?",
+      "opciones": [
+        "“There is no sign at all that anyone saw your family’s phone number, so there is no need for you to worry”",
+        "“Between 9:00 and 11:00, a person from outside the toy library opened the record with your family’s phone number”",
+        "“Between 9:00 and 11:00 we didn’t save which records were opened. We can’t rule out that your phone number was seen”"
+      ],
+      "explicacion": "The third says what is known and what isn’t. The first is true in its first half and misleads: there’s no sign because nobody saved it. The second takes for granted something no log shows. With the third, a family can decide what to look out for, and no correction has to be sent later."
+    }
+  }
+}

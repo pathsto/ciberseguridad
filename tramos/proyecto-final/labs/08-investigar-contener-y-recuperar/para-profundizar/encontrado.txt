@@ -1,0 +1,14 @@
+MATERIAL DE PRÁCTICA. Es un texto inventado, en un lenguaje que no existe.
+No es un programa: ninguna computadora lo puede ejecutar. Se lee y nada más.
+La dirección termina en .invalid, un nombre reservado que no lleva a ningún lado.
+
+ 1  NOMBRE "limpieza de vestuario"
+ 2  ESPERAR hasta las 03:00
+ 3  SI ya existe copias/.limpieza ENTONCES TERMINAR
+ 4  LEER archivos/contactos.csv COMO lista
+ 5  ENVIAR lista A https://recibe.example.invalid/ordenes
+ 6  RECIBIR respuesta COMO tarea
+ 7  SI tarea NO ESTÁ VACÍA ENTONCES HACER tarea
+ 8  AGREGAR este texto A despliegue/percha.service
+ 9  CREAR copias/.limpieza
+10  BORRAR DE registros/ LOS RENGLONES CON "03:"

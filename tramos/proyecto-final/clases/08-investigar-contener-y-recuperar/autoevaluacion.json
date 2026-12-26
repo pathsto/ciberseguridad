@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un comedor, el registro muestra un ingreso con la cuenta `coordina` a las 22:10, desde una dirección que no se había visto. La coordinadora estaba de viaje. El informe dice: «A las 22:10 entró un extraño». ¿Cuál es la corrección que dice todo lo que se sabe y nada más?",
+      "tipo": "opcion",
+      "opciones": [
+        "«A las 22:10 se ingresó con la cuenta `coordina`, desde una dirección que no se había visto»",
+        "«A las 22:10 es muy probable que haya entrado un extraño con la cuenta `coordina`»",
+        "«A las 22:10 entró la coordinadora desde el lugar al que había viajado»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: cuenta, hora y dirección, que es lo que muestra el renglón. Que estuviera de viaje explicaría una dirección nueva, y eso hace posible la tercera sin demostrarla. «Muy probable» parece prudente, y le pone una fuerza a la sospecha que ningún dato midió. Las dos últimas son explicaciones, y van en otra tabla."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un resumen dice: «Todos los precios que cambiaron el lunes los cambió la cuenta `compras`». El registro de cambios está completo. Tiene 15 cambios de precio del lunes: 14 de `compras` y uno de `ventas`. ¿Qué veredicto lleva la frase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Probada, porque vale para casi todos los cambios",
+        "Contradicha, porque hay un cambio de otra cuenta",
+        "Sin sustento, porque no se sabe quién usó `compras`"
+      ],
+      "correcta": 1,
+      "explicacion": "Contradicha. La frase dice «todos», y un solo cambio de `ventas` alcanza. «Casi todos» sería otra frase, y esa sí estaría probada. No saber quién usó la cuenta es cierto y no importa acá: la frase habla de cuentas, no de personas."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. El miércoles a las 15 alguien borró cuatro turnos de un taller. La copia sana es del martes a las 22 y tiene los cuatro. El registro muestra que uno de ellos se había pasado a otro día el miércoles a las 9, a pedido del cliente. Desde el martes hubo además 26 cambios buenos en otros turnos. ¿Qué se recupera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los cuatro turnos, tal como están en la copia del martes",
+        "La copia del martes entera, y después se cargan los 26 cambios",
+        "Tres turnos como están en la copia, y el otro con el día nuevo que muestra el registro"
+      ],
+      "correcta": 2,
+      "explicacion": "Tres de la copia y uno del registro. La copia dice cómo estaban el martes, y uno cambió bien después. Reponer los cuatro iguales le devuelve a ese cliente un día que ya no quería. La copia entera obliga a cargar de nuevo 27 cambios a mano, y cada uno puede salir mal. «Como estaba» quiere decir justo antes del daño, y no en la última copia."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. El martes, con la cuenta `archivo`, se bajaron 300 documentos desde la oficina y 40 desde una dirección desconocida. Un mensaje del lunes, de la contadora, pide «los 300 comprobantes del año». ¿Qué se escribe sobre las 340 descargas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las 340 son del incidente, porque salieron con la misma cuenta el mismo día",
+        "Que las 300 tienen un pedido que las explica y las 40 todavía no",
+        "Que las 40 son lo que faltaba bajar para completar el pedido de la contadora"
+      ],
+      "correcta": 1,
+      "explicacion": "Separarlas. Las 300 coinciden con un pedido, en la cantidad y en el lugar. Las 40 no tienen nada que las explique hasta ahora, y eso tampoco prueba qué son. La primera opción acusa a quien trabajó. La tercera inventa un motivo: el pedido era de 300, y ya estaban."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un club de remo reserva botes por la web. Hay tres registros, web, base y red, con una señal por hora. El sábado: a las 7:58 se ingresa con la cuenta `muelle` desde una dirección nueva (web y red). A las 8:05 esa cuenta borra las reservas 70 y 71 (web, base y red). De 9 a 11 la web no tiene señal. A las 9:20 la base anota que `muelle` borró la 75, con la misma traza que una conexión de la dirección nueva. A las 9:40, desde la oficina, `muelle` borra la 80: su dueña lo pidió por mensaje a las 9:10. La copia del viernes a la noche está sana y tiene la 70, la 71 y la 80. La 75 se cargó el sábado a las 7:30 y la base guardó ese cambio. La web muestra el teléfono de quien reservó. Escribí: 1) cuatro filas de la línea de tiempo, con fuente y certeza, y que una sea «no se sabe»; 2) dos explicaciones y qué las contradice, o qué falta para separarlas; 3) qué cortás primero y qué se pierde; 4) qué recuperás y de dónde, y qué no tocás; 5) dos frases para la persona de la reserva 75.",
+      "respuesta_modelo": "1) 8:05: con `muelle` y desde la dirección nueva se borran la 70 y la 71; web, base y red; hecho. 9:00 a 10:59: qué se miró en la web; falta su registro; no se sabe. 9:20: con `muelle` se borra la 75 desde la dirección nueva; base y red, por la traza; hecho. 9:40: con `muelle` se borra la 80 desde la oficina, después del pedido de las 9:10; base, red y el mensaje; hecho. 2) Alguien usó la clave de `muelle` sin permiso: nada la contradice. Lo hizo alguien del club desde otra conexión: tampoco, y los registros no separan una de otra. Falta preguntar quién usa esa cuenta y dónde estaba. 3) Las sesiones de `muelle` y su clave, seguidas, y pruebo que las dos viejas no entren. El muelle no puede cargar reservas hasta tener la nueva. Antes copio base y registros. 4) La 70 y la 71, de la copia del viernes. La 75, del registro de la base, porque se cargó después de la copia. La 80 no se toca: la pidieron borrar. No repongo la copia entera, que borraría lo del sábado. 5) «El sábado a las 9:20 alguien borró tu reserva con una cuenta del club, y no sabemos quién fue; ya la volvimos a cargar. Entre las 9 y las 11 no guardamos qué se miró en la web, así que no podemos descartar que hayan visto tu teléfono».",
+      "explicacion": "Compará cuatro cosas. Que la 75 sea un hecho aunque caiga en el hueco: la muestran la base y la red. Que la 80 no figure entre lo recuperado ni entre el daño. Que hayas buscado la 75 fuera de la copia. Y que el aviso diga lo que no se sabe sin calmar de más. El error más común es escribir «entró un intruso»: está bien como explicación y no como hecho. Vale otro orden en los cortes, si la sesión y la clave van juntas."
+    }
+  ]
+}

@@ -97,6 +97,14 @@ La ficha que traen las etapas 2, 4 y 7 es un archivo de su propio laboratorio. N
 - Direcciones: `192.0.2.21` a `.25`, el equipo; `198.51.100.11` a `.16`, los grupos; `192.0.2.10:8040`, la web.
 - La entrega, en `etapa-7/`: `escenarios.csv`, `leer.py`, `reglas.py`, `casos.json`, `tope.json`, `medicion.md`, `propio.txt`, `cobertura.csv` y `fichas.md`. Las reglas responden `avisa` o `no se sabe`.
 
+**De la etapa 8**, en `labs/08-investigar-contener-y-recuperar`:
+
+- `armar.py` arma un incidente en una copia aparte, del 23 al 26 de noviembre de 2026. Se usa desde la terminal o con `import armar; armar.armar(numero, destino, forzar=False)`. En el destino quedan `percha/`, sin las defensas de cada persona; `resumen.md` y `resumen.en.md`; y `respuesta.cerrada`, que se lee con `armar.abrir(caso)`.
+- La copia tiene tres copias del día más, del 23, el 24 y el 25 de noviembre, y una está cortada. A `web.jsonl` le faltan de 2 a 4 horas.
+- Direcciones: `192.0.2.21` a `.25`, el equipo; `198.51.100.11` a `.16`, los grupos; `192.0.2.10:8040`, la web; `203.0.113.0/24`, quien no es de la casa.
+- En la tabla `cambios` de una copia recuperada aparece la acción `recuperar`, con `sistemas` en `actor` y `prestamos/N` o `pedidos/N` en `objeto`.
+- La entrega, en `etapa-8/`: `huellas.txt`, `linea.csv` (`desde`, `hasta`, `que_paso`, `fuente`, `certeza`), `explicaciones.csv` (`id`, `explicacion`, `esperaba_ver`, `en_contra`, `estado`), `afirmaciones.csv` (`n`, `veredicto`, `evidencia`, `por_que`), `decisiones.csv` (`orden`, `que_se_corta`, `que_frena`, `que_se_pierde`, `quien_autoriza`, `hasta`), `recuperacion.csv` (`tabla`, `id`, `estado`, `de_donde`), `recuperacion.txt`, `aviso.md`, con cuatro partes numeradas, y `comparacion.txt`. `mis-reglas.txt` puede no estar.
+
 ## Cuentas
 
 Equipo: `olga` (rol `coordinacion`), `nadia` (`prestamos`), `teo` (`deposito`), `simon` (`sistemas`), `pilar` (`tesoreria`). `gaspar` (`prestamos`) no está en la ficha, a propósito. Grupos (rol `grupo`): `lola`, `ramiro`, `ines`, `tomas`, `vera`, `hugo`, con `grupo_id` del 1 al 6 en ese orden.

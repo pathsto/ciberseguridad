@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El viernes a las 10 alguien cambió seis fichas de una clínica veterinaria. Hay una copia por noche. La del viernes se abre bien. La del jueves está dañada. La del miércoles se abre bien. ¿Con qué conviene recuperar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con la del viernes: es la más nueva de las que se abren",
+        "Con esas seis fichas de la del miércoles, y mirando si algo de ellas cambió el jueves",
+        "Con la del miércoles entera, para volver a un momento que se sabe que está bien"
+      ],
+      "correcta": 1,
+      "explicacion": "Con las seis del miércoles, revisando el jueves. La del viernes está sana y se hizo después del daño: lo trae adentro. La del miércoles entera borra el trabajo de dos días en todas las demás fichas. Como falta la copia del jueves, un registro de cambios dice si esas seis tuvieron algo legítimo ese día."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En la web de una feria, alguien edita puestos con la cuenta de Dino. Le cambian la clave y prueban que la vieja no entra. Diez minutos después, los puestos se siguen editando con esa cuenta. ¿Qué es lo primero que hay que mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si la sesión que ya estaba abierta sigue andando",
+        "Si la clave nueva de Dino es bastante larga",
+        "Si la copia de anoche tiene los puestos bien"
+      ],
+      "correcta": 0,
+      "explicacion": "La sesión abierta. La clave se pide al ingresar, y quien ya estaba adentro puede no volver a pasar por ahí. Una clave corta es un problema, y es raro que la hayan acertado en diez minutos habiendo una explicación más simple. La copia hace falta después: recuperar con la puerta abierta es hacerlo dos veces."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En una ludoteca, alguien usó una cuenta ajena. Entre las 9 y las 11 no se guardó qué fichas se abrieron. Hay que escribirles a las familias. ¿Qué frase va en el aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "«No hay ninguna señal de que alguien haya visto el teléfono de su familia, así que pueden quedarse tranquilos»",
+        "«Entre las 9 y las 11, una persona ajena a la ludoteca abrió la ficha con el teléfono de su familia»",
+        "«Entre las 9 y las 11 no guardamos qué fichas se abrieron. No podemos descartar que hayan visto su teléfono»"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera dice lo que se sabe y lo que no. La primera es cierta en su primera mitad y engaña: no hay señal porque nadie la guardó. La segunda da por hecho algo que ningún registro muestra. Con la tercera, una familia puede decidir qué cuidar, y no hay que mandar una corrección después."
+    }
+  ]
+}
