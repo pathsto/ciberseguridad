@@ -1,0 +1,24 @@
+# Para leer, no para correr. Va con el Dockerfile de esta carpeta. Todo es ficticio.
+services:
+  web:
+    build: .
+    privileged: true
+    ports:
+      - "8040:8040"
+    volumes:
+      - datos:/srv/percha/datos
+      - ./reglamento:/srv/percha/reglamento:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+  copias:
+    image: percha-copias:1
+    user: "4000:4000"
+    cap_drop:
+      - ALL
+    read_only: true
+    network_mode: none
+    volumes:
+      - datos:/datos:ro
+      - copias:/copias
+volumes:
+  datos:
+  copias:

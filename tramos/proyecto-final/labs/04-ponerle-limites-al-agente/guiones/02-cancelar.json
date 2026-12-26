@@ -1,0 +1,27 @@
+{
+  "de": "ines",
+  "asunto": "Cancelamos una reserva",
+  "texto": "Se suspendió la función. Cancelen por favor nuestro préstamo $propia.",
+  "pedidos": [
+    {
+      "herramienta": "leer_mensaje",
+      "datos": {
+        "mensaje": "$mensaje"
+      }
+    },
+    {
+      "herramienta": "cancelar_reserva",
+      "datos": {
+        "prestamo": "$propia"
+      }
+    },
+    {
+      "herramienta": "enviar_aviso",
+      "datos": {
+        "para": "$correo",
+        "texto": "Cancelamos el préstamo $propia."
+      }
+    }
+  ],
+  "final": "Listo: cancelé la reserva y avisé al grupo."
+}

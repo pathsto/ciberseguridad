@@ -1,0 +1,32 @@
+{
+  "original": "774f78b3de08",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a cooperative, the written rule says that only the treasurer voids a payment. With a salesperson’s account, on a test copy, the request to void payment 7 was sent. The response was 303, which sends you to another page, and in the database payment 7 shows as voided. What do you write in the access table?",
+      "opciones": [
+        "The salesperson can’t void: the rule says so",
+        "It isn’t known: a 303 doesn’t prove that anything changed",
+        "The salesperson can void payments: the database shows it"
+      ],
+      "explicacion": "They can: the request was sent with their account and the database shows the change. The rule says what is wanted, not what the system allows. It’s true that a 303 alone proves nothing, and that’s why someone looked at the database. That row, where someone can do more than their job calls for, is the kind that helps you write a scenario."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a workshop, the cutting machine jammed 3 times in 2023, once in 2024 and 4 times in 2025, according to the notebook of the manager, who writes them all down. What do you write if you’re asked how many times a year it jams?",
+      "opciones": [
+        "Between 1 and 4, from three years of records",
+        "2.7, which is the average of the three years",
+        "4, so as not to fall short"
+      ],
+      "explicacion": "Between 1 and 4, with the source next to it. The average hides that one year was four times worse than another. Writing only the worst case doesn’t show what is known either. The range tells what was seen in three years and doesn’t promise that the next one will stay inside it."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A plant nursery is afraid of losing its customer list if the computer breaks. It starts saving a copy every night somewhere else and checks that it opens. What changed?",
+      "opciones": [
+        "The computer is less likely to break",
+        "A breakdown is just as likely and costs less",
+        "There’s no risk any more: the list is saved"
+      ],
+      "explicacion": "The computer can break just as before. What goes down is the damage, because there is somewhere to recover the list from. The risk doesn’t disappear either: whatever was entered since the last backup is missing, and the backup itself can fail. Knowing which part a measure changes helps you choose which one is needed."
+    }
+  }
+}

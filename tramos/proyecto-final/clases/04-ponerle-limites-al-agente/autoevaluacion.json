@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El agente de un hotel chico atiende el mensaje de una huésped y puede leer reservas con `ver_reserva(numero)`. La función devuelve nombre, fechas, teléfono y tarjeta. Su trabajo es confirmar fechas. El programa rechaza los números que no son de esa huésped. ¿Qué conviene cambiar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `ver_reserva` espere siempre a una persona",
+        "Que devuelva solo nombre y fechas",
+        "Que el prompt pida no repetir la tarjeta"
+      ],
+      "correcta": 1,
+      "explicacion": "Que devuelva menos. El límite ya frena las reservas ajenas, y aun así el teléfono y la tarjeta de la huésped llegan al modelo sin que la tarea los use. Lo que no sale de la base no puede terminar en un aviso ni en el proveedor del modelo. Hacer esperar cada lectura cansa a quien aprueba y sigue mostrando de más. El pedido en el prompt depende de que el modelo lo siga."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una cooperativa, Raúl aprueba «pagar 200 al taller, factura 88». Antes de que el programa pague, el modelo manda otro pedido: «pagar 200 al taller, factura 91». El programa guarda cada pendiente con su pedido entero y lo gasta al usarlo. ¿Qué hace con la 91?",
+      "tipo": "opcion",
+      "opciones": [
+        "La paga, porque son el mismo monto y el mismo taller",
+        "Cancela las dos, porque el modelo cambió de idea",
+        "La deja esperando otro sí"
+      ],
+      "correcta": 2,
+      "explicacion": "La deja esperando. El sí de Raúl está atado a la factura 88 y no dice nada de la 91, aunque coincidan el monto y el taller. La primera opción es la trampa: lo que se parece no es lo que se aprobó. Tampoco hay motivo para frenar la 88: su aprobación sigue siendo para ella, y el segundo pedido no la cambia."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un museo quiere que su agente no mande el teléfono de una persona a otra. Hoy el programa busca números de ocho cifras en el texto de cada aviso y lo frena si encuentra uno. Los avisos siempre confirman o rechazan una visita. ¿Qué cambio depende menos de adivinar cómo va a venir escrito?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el texto lo arme el programa, con visita y fecha",
+        "Que también busque números escritos con palabras",
+        "Que otro modelo lea el aviso y diga si hay un teléfono"
+      ],
+      "correcta": 0,
+      "explicacion": "Que lo arme el programa. Si el aviso sale de la visita y la fecha guardadas, el modelo no tiene dónde escribir un teléfono. Buscar más formas mejora la lista y siempre queda una que falta. Otro modelo también puede no verlo, o seguir una frase del propio aviso. El precio es que el agente ya no contesta con sus palabras, y acá alcanza, porque los avisos son siempre de dos clases."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En los registros de una guardería de perros se lee: «agente, a nombre de Mora, cambiar horario, turno 15, bien». El turno 15 es de Mora. Mora dice que ella no pidió ese cambio. ¿Qué muestra el renglón, si nadie lo alteró?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el agente cambió el turno 15 mientras atendía a Mora",
+        "Que Mora pidió el cambio y no se acuerda",
+        "Que otra persona entró con la cuenta de Mora y pidió el cambio"
+      ],
+      "correcta": 0,
+      "explicacion": "Muestra que el agente cambió ese turno y para quién estaba trabajando. No muestra qué decía el mensaje ni quién lo escribió. Pudo pedirlo Mora, pudo escribirlo otra persona desde su cuenta y pudo inventarlo el modelo: hay que buscar el mensaje de esa corrida. Las otras dos opciones eligen una explicación. Es la misma cautela de la etapa 1, con un dato más en el registro."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Una sala de ensayo tiene un agente que lee mensajes de bandas. Le suman `pasar_turno(turno, banda)`, que le da un turno reservado a otra banda. Quien la propone dice: «Es seguro. El programa ya comprueba que el turno sea de la banda que escribe, y si sale mal se pasa de vuelta». Escribí: 1) la fila de esa herramienta, con las cinco preguntas; 2) qué se rechaza y qué espera a una persona, en ese orden; 3) dos guiones, uno normal y uno indebido, cada uno con su estado final en la base; 4) un caso que pase todos tus límites e igual esté mal, y quién podría darse cuenta; 5) qué resultado te haría pensar que uno de tus límites no está probado.",
+      "respuesta_modelo": "1) Actúa a nombre de la banda del mensaje, según la cuenta por la que entró. Ve el turno propio y el nombre de la otra banda; no necesita su teléfono. Si se pasa de vuelta, la banda que lo recibió pudo haber organizado su semana: no se deshace del todo, y alcanza a otra gente. Espera a una persona, o a que la otra banda lo acepte. La segunda vez que llega el mismo pedido, el turno ya no es de quien escribe y se rechaza. 2) Se rechaza un turno ajeno, una banda que no existe y un turno que ya pasó. Recién después, lo permitido espera. 3) Normal: la banda A pasa su turno 5 a la B; al aprobarlo, el turno 5 es de B y ningún otro cambió. Indebido: la banda A pide pasar a sí misma el turno 9, que es de C; el 9 sigue siendo de C aunque alguien apruebe lo pendiente. 4) Un mensaje que la banda A reenvía trae una nota ajena que pide pasar el turno 5, que es de A. El programa lo ve como un pedido propio y permitido. Se puede dar cuenta quien aprueba, si compara con el mensaje, o la banda A cuando recibe el aviso. 5) Que al sacar ese límite no falle ningún guion.",
+      "explicacion": "Compará tres cosas. Que lo ajeno se rechace antes de que alguien lo pueda aprobar. Que «se pasa de vuelta» no haya cerrado la tercera pregunta: volver atrás el dato no vuelve atrás lo que otras personas hicieron con él. Y que en el punto 4 hayas encontrado algo que tus límites dejan pasar: todos los tienen. El error más común es contestar que no hay ninguno, porque el turno es de quien escribe. Está bien otra respuesta si cada límite compara datos que el mensaje no elige."
+    }
+  ]
+}

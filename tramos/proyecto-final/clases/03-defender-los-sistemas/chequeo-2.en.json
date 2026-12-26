@@ -1,0 +1,32 @@
+{
+  "original": "d500aa6edd6b",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In a gym, any account can open another person’s medical record. You get there from the list, from the search box and from a link in the emails. All three paths use the same function, `leer_ficha` (read record). Where does the check go?",
+      "opciones": [
+        "In the list, which is where the problem was found",
+        "In each of the three paths",
+        "In `leer_ficha`"
+      ],
+      "explicacion": "In `leer_ficha`, which is where all three go through. Putting it in the list leaves the other two open. Putting it in each path works today, and breaks the day somebody adds a fourth and forgets. Afterwards, the test can come in through any of the three, and it’s best if it uses the one that wasn’t obvious."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In the toy library from the reading, somebody makes a single change: what isn’t in the list of permissions is now denied. They don’t add “approve”, which still wasn’t there. What will happen tomorrow when the staff want to approve a request?",
+      "opciones": [
+        "They’ll be able to, because the staff always could",
+        "They won’t, until somebody adds it to the list",
+        "They’ll be able to, and the members no longer will be able to"
+      ],
+      "explicacion": "They won’t be able to. The function only looks at the list, and “approve” isn’t there: it’s denied to everybody. It doesn’t know the staff “always could”; that worked thanks to the oversight. That’s why the two changes go together, and why you run the whole of normal use. The difference from the old version is that now the oversight shows up the next day, instead of staying open without anyone seeing it."
+    },
+    "c2-3": {
+      "enunciado": "A test looks at two things in order: that the database backup has the latest request and that only one account can read the file. Before you fix anything, it fails on the first. You fix both and it passes. What do you still have to see?",
+      "opciones": [
+        "The second check failing, without the fix that goes with it",
+        "Nothing: the test failed before the change and passes after the change",
+        "The test passing on the initial version too"
+      ],
+      "explicacion": "You still have to see the second one fail. The test stopped at the first, so before the fix it never got to look at who reads the file. If that part is badly written, it passes anyway and you don’t find out. Two tests solve it. On the initial version they have to fail: if they passed, they wouldn’t be seeing the problem."
+    }
+  }
+}

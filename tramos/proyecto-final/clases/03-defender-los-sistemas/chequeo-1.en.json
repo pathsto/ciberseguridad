@@ -1,0 +1,32 @@
+{
+  "original": "863e0a28b213",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On a plant nursery’s website, anyone could change the prices. You make a change so that only the manager can. Then you write a test that tries to change a price with another account. You run it for the first time and it passes. How do you know whether that test really sees the problem?",
+      "opciones": [
+        "You run it ten more times in a row, to rule out a coincidence",
+        "You check that the everyday tasks still work",
+        "You take the change out briefly and check the test fails"
+      ],
+      "explicacion": "You take the change out and run it. If it fails, the test sees the problem; if it still passes, it was looking at something else. Repeating it ten times gives the same thing ten times. The everyday tasks answer another question: whether the work still gets done. To avoid having to take anything out, it’s best to write the test and watch it fail before the change."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a library, only the staff approve bookings. Your test tries to approve booking 12 with a member’s account and expects a 403. It gives `AssertionError: 409 != 403`. On that website, 409 means “that booking is already approved”. What do you do?",
+      "opciones": [
+        "You make the test create a new booking, and run it again",
+        "You change the expected value to 409, which is what the website answers in that case",
+        "You move on to another defence: the member’s request was rejected"
+      ],
+      "explicacion": "You create a new booking. The website stopped the request because the booking was already approved, not because a member sent it: with a pending one it might have approved it. Expecting 409 would make the test pass forever without looking at the permission. Closing the matter is the same mistake, only faster. That something is rejected doesn’t say why."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A single test looks after a club’s balance: it checks that a member’s account gets a 403. Somebody touches the website and, by accident, the balance answers 403 to everybody, the treasurer included. What happens with that test?",
+      "opciones": [
+        "It fails, because the treasurer can no longer get in",
+        "It passes, because the member still gets a 403",
+        "It ends in an error, because the page stopped working"
+      ],
+      "explicacion": "It passes. It only asks about the member, and for them nothing changed. Nobody asked it to look at the treasurer. That’s why each test also includes what is needed: the same action, with the account that is allowed. Without that line, the easiest defence to write is the one that breaks everything."
+    }
+  }
+}

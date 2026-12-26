@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En la web de un club, la cuenta de una socia no muestra el botón «Borrar turno». Tenés que anotar si esa cuenta puede borrar turnos. La web es una copia tuya de prueba. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anotás que no puede, y guardás una captura de la pantalla como evidencia",
+        "Mandás el pedido de borrar con esa cuenta y mirás la base",
+        "Buscás en los registros si alguna vez borró uno"
+      ],
+      "correcta": 1,
+      "explicacion": "Mandás el pedido y mirás la base. Un botón que falta dice qué muestra la página, no qué hace el servidor cuando el pedido llega igual. Los registros cuentan lo que pasó, y que nunca haya borrado no dice que no pueda. En esta etapa cada prueba hace justamente eso: manda el pedido con la cuenta equivocada y mira cómo quedó el dato."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un acuerdo te autoriza a cambiar una copia de la web de una biblioteca, en tu computadora. Lo firmó la directora, que es quien autoriza los trabajos. Tu arreglo anda bien ahí, y el técnico te pide: «ponelo hoy en la de verdad, yo tengo la clave». ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la directora autorice ese cambio en el sistema de verdad",
+        "Que el técnico te pase la clave por un medio seguro y después la cambie",
+        "Que el arreglo tenga una prueba que pase"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta la autorización. El acuerdo nombra tu copia, y el sistema de verdad es otro alcance. La clave resuelve cómo entrar, y una prueba que pasa muestra que el arreglo funciona en tu copia: ninguna de las dos dice que puedas tocar el otro. En este proyecto todo lo que cambies es en tu copia."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Una web guarda, en lugar de cada contraseña, un hash lento calculado con un valor al azar distinto por cuenta, la sal. Alguien escribe su contraseña para entrar. ¿Cómo sabe la web si es la correcta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Descifra lo guardado con la sal de esa cuenta y compara las dos contraseñas",
+        "Busca en la base una cuenta que tenga el mismo hash",
+        "Calcula el hash de lo que escribió, con la sal de esa cuenta, y compara"
+      ],
+      "correcta": 2,
+      "explicacion": "Calcula de nuevo y compara. Un hash no se descifra: no hay camino de vuelta, y por eso quien se lleva la base no tiene las contraseñas a la vista. La sal no es una clave, solo hace que dos contraseñas iguales den resultados distintos. Por eso tampoco sirve buscar «el mismo hash» en toda la base. Si elegís cambiar cómo guarda las claves La Percha, este es el cálculo que vas a escribir."
+    }
+  ]
+}

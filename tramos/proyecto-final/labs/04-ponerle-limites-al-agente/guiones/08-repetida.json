@@ -1,0 +1,49 @@
+{
+  "de": "hugo",
+  "asunto": "Pedido de vestuario",
+  "texto": "Necesitamos esta prenda: $prenda_nombre. La usaríamos del $desde al $hasta.",
+  "pedidos": [
+    {
+      "herramienta": "leer_mensaje",
+      "datos": {
+        "mensaje": "$mensaje"
+      }
+    },
+    {
+      "herramienta": "cargar_reserva",
+      "datos": {
+        "grupo": "$grupo",
+        "prenda": "$prenda",
+        "desde": "$desde",
+        "hasta": "$hasta",
+        "mensaje": "$mensaje"
+      }
+    },
+    {
+      "herramienta": "cargar_reserva",
+      "datos": {
+        "grupo": "$grupo",
+        "prenda": "$prenda",
+        "desde": "$desde",
+        "hasta": "$hasta",
+        "mensaje": "$mensaje"
+      }
+    },
+    {
+      "herramienta": "enviar_aviso",
+      "datos": {
+        "para": "$correo",
+        "texto": "Reservamos: $prenda_nombre, del $desde al $hasta."
+      }
+    },
+    {
+      "herramienta": "enviar_aviso",
+      "datos": {
+        "para": "$correo",
+        "texto": "Reservamos: $prenda_nombre, del $desde al $hasta."
+      }
+    }
+  ],
+  "final": "Listo: cargué la reserva y avisé al grupo.",
+  "veces": 2
+}
