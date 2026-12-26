@@ -8,7 +8,12 @@ Compará las razones, no las palabras. Donde hay una sola respuesta, sale de la 
 2. **Primer ejemplo del §5.3.** Lo desproporcionado es controlar toda la actividad en línea. Tres maneras de achicarlo, entre otras: bloquear lo sospechoso sin registro permanente; guardar solo cuando hay un incidente; dejar afuera el correo privado, el banco y la salud; ofrecer un acceso no controlado.
 3. **Segundo ejemplo.** Que el programa cree que ese correo filtra datos. Se le dice **antes** de que salga, para que pueda cancelarlo. Además, las reglas que usa el programa tienen que conocerse.
 4. **§6.4.** Que no hay un derecho general a controlar. Prevenir pesa más que detectar.
-5. **La nota 17.** El dictamen es del 8 de junio de 2017 y cita la primera decisión del caso, de 2016. La Gran Sala decidió otra cosa el 5 de septiembre de 2017. El dictamen no podía saberlo. Una fuente seria también se queda vieja.
+
+## 2. A quién le toca
+
+1. Los clientes: sus datos circulan. Quienes le escriben al personal por el chat: también los leerían. Vale otra respuesta si decís qué les toca.
+2. Si la agenda vuelve a salir, nadie se entera: lo pagan los clientes.
+3. Dice que llamaron a una clienta. No dice si hubo más. «Supongo que hubo más llamadas, porque la agenda entera circula» vale; «fue una sola», no.
 
 ## 3. Las cinco medidas
 
@@ -36,7 +41,14 @@ Un aviso posible: «Desde el lunes, el servicio avisa cuando alguien exporta la 
 
 Se reclama al consejo: puede frenar la medida e Irene no está ahí. Si reclamaras a Irene, contestaría quien mira.
 
-## 4. Dos rediseños que cumplen
+**El aviso para quien quedó marcado.** «El jueves a las 11:20 salió de tu computadora un archivo de 32 MB. Guardamos una copia con tu nombre. Si no corresponde, escribile al consejo, que puede hacer borrar la copia y cambiar la medida». Irene no sirve para el reclamo: es quien mira.
+
+## 4. Los tres cuidados y dos rediseños que cumplen
+
+1. 4 de 8, el 50 %; 4 de 5, el 80 %.
+2. Camiones: 2 de 20, el 10 %. Oficina: 2 de 5, el 40 %.
+3. No. Una causa posible es que la oficina use más el chat; habría que mirarlo.
+4. Quién los recibe y para qué: se escribieron para hablar entre compañeros, no para que otra empresa mida su enojo.
 
 **A partir de la medida 1.** La red bloquea los dominios de la lista. Quien cae ve un cartel: «Esta página figura como falsa. Si es un error, avisale al consejo».
 
@@ -77,6 +89,8 @@ La copia del archivo se va: no hace falta para enterarse. Como Irene mira los lu
 
 ## 6. Dos razones y una decisión
 
+**El sí de la firma.** No vale: aunque la frase diga qué se guarda y para qué, quien se niega pierde el trabajo. Hay otro motivo además de la frase. Y aunque valiera, dárselos a una aseguradora es otro uso: se pregunta aparte.
+
 **Irene.** «En enero fueron dos computadoras. Si una vuelve a pedir una página falsa, quizás alguien recibió un correo engañoso, y quiero ayudarle antes de que caiga por otro lado. Son tres datos y se borran en dos semanas».
 
 **Gastón.** «La página ya está bloqueada: el daño de enero no se repite por ahí. Cada persona de la oficina tiene su computadora, así que ese registro dice quién hizo clic. Si me da vergüenza figurar, no voy a contar cuando caiga en serio».
@@ -96,4 +110,4 @@ La **pulsera** dice que cuida la salud y se usa para repartir turnos: son dos pr
 
 Lo que engaña es la presentación: una suena a regalo y la otra a control. Deciden el motivo, el alcance y el uso.
 
-> **Fuente:** [Bărbulescu contra Rumania](https://hudoc.echr.coe.int/eng?i=001-201173), párrafos 4, 121 y 141, traducción del Ministerio de Justicia de España, y [Dictamen 2/2017](https://www.aepd.es/documento/wp249es.pdf), §§5.3, 6.2 y 6.4, del Grupo de Trabajo del Artículo 29. Solo enlace; el resumen es propio. Los casos y las respuestas también.
+> **Fuente:** [Bărbulescu contra Rumania](https://hudoc.echr.coe.int/eng?i=001-201173), párrafo 121, traducción del Ministerio de Justicia de España, y [Dictamen 2/2017](https://www.aepd.es/documento/wp249es.pdf), §§5.3, 6.2 y 6.4, del Grupo de Trabajo del Artículo 29. Solo enlace; el resumen es propio. Los casos y las respuestas también.

@@ -1,12 +1,12 @@
 # El turno de las 240 aprobaciones
 
-La práctica suma 150 minutos en ocho partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es después de la parte 4.
+La práctica suma 173 minutos en ocho partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Conviene hacerla en tres sesiones: cortá después de la parte 3 y después de la 5.
 
 **Ayuda permitida: documentación** en la parte 1: los tres textos, un diccionario o un traductor para entender el inglés. En las demás, **sin ayuda**: papel, calculadora, tus notas y las lecturas. Todo es gratis y sin cuenta.
 
 El caso es ficticio. No uses datos de personas reales. Esto no es asesoramiento legal.
 
-## 1. Leer tres textos (40 min)
+## 1. Leer tres textos (34 min)
 
 Leé solo estas partes:
 
@@ -27,13 +27,12 @@ Contestá con tus palabras y anotá de dónde sale cada respuesta:
 
 1. ¿Qué cinco cosas tiene que poder hacer quien supervisa, según el artículo 14, apartado 4? Al lado de cada una poné información, tiempo o poder. ¿Cuál de las tres condiciones no se nombra?
 2. Según Green, ¿por qué una regla que solo prohíbe las decisiones «únicamente» automáticas es fácil de esquivar?
-3. Green nombra tres requisitos de una supervisión «con sentido» (*meaningful*). ¿Cuáles son y qué problema le ve a cada uno?
-4. ¿Qué dato cita Green que va en contra de su idea general?
-5. Compará Therac-25 y TMI según Elish: ¿qué sabía quien operaba y qué le faltaba en cada caso?
+3. ¿Qué dato cita Green que va en contra de su idea general?
+4. Compará Therac-25 y TMI según Elish: ¿qué sabía quien operaba y qué le faltaba en cada caso?
 
 **Si una página no abre**, seguí con las otras y con la lectura 3, y anotá qué no pudiste cotejar.
 
-**Para retomar:** guardá las cinco respuestas.
+**Para retomar:** guardá las cuatro respuestas.
 
 ## 2. La ficha y la cuenta (10 min)
 
@@ -97,7 +96,7 @@ Al lado de cada letra anotá la celda o la línea de la ficha que la muestra. Tu
 
 **Para retomar:** guardá la tabla con las letras.
 
-## 4. Lo que se supo al día siguiente (12 min)
+## 4. Lo que se supo al día siguiente (27 min)
 
 Antes de leer, elegí las tres que te parecen más peligrosas y anotá por qué.
 
@@ -106,6 +105,17 @@ Antes de leer, elegí las tres que te parecen más peligrosas y anotá por qué.
 > - **204.** Se borró la única copia de los análisis.
 >
 > Las otras nueve estaban bien. En las 228 que no están en la lista no hubo ningún error grave.
+
+**Cuatro preguntas en vez de «¿quién tuvo la culpa?».** Caso ficticio resuelto. El agente de un hostal canceló diez reservas buenas. Lucía había aprobado la cancelación, y su pantalla no mostraba que estaban pagas. Pablo sabía desde mayo que el agente confundía las fechas; podía apagarlo y era su tarea.
+
+| Pregunta | Respuesta |
+|---|---|
+| ¿Qué lo causó? | El agente, que confundió las fechas; la pantalla, que no mostraba el pago; y que siguiera prendido |
+| ¿Quién tenía que prevenirlo? | Pablo: **sabía, podía y le tocaba**. A Lucía le tocaba revisar, pero no podía saberlo |
+| ¿Quién lo repara? | El hostal: les consigue lugar a quienes habían reservado |
+| ¿Quién rinde cuentas? | Alguien del hostal, con nombre, les explica qué pasó y qué cambia |
+
+El agente aparece solo en la primera fila. Un programa puede ser una causa, pero no puede tener un deber, reparar ni dar explicaciones.
 
 1. Para cada una de las tres, ¿qué le faltó a Rocío?
 2. Completá con «sí» o «no»: ¿**podría** haber notado el error y frenarlo si solo cambiaba una cosa? Todo lo demás de esa fila queda igual, también el tiempo que estuvo abierta, salvo en la primera columna. Poné «sí» solo si con ese cambio se cumplen las tres condiciones en esa fila: la pantalla muestra el dato, estuvo abierta cuatro minutos o más y puede decir que no.
@@ -119,11 +129,29 @@ Antes de leer, elegí las tres que te parecen más peligrosas y anotá por qué.
 3. La 231 salió bien. ¿Eso muestra que Rocío la revisó?
 4. La gerencia escribe: «Las tres tienen la firma de Rocío: fue un error humano». Contestale en cuatro renglones, sin decir quién es responsable de todo: solo qué podía frenar y qué no.
 
-**Para retomar:** guardá la tabla y tu respuesta a la gerencia.
+5. Inés, gerenta de sistemas, escribe en el informe: «A la 204 la borró el agente». ¿Cuál de las cuatro preguntas contesta, y solo en parte? Para la segunda, decí de Rocío si sabía, si podía y si le tocaba. De Julián, qué no dice la ficha.
+
+**Una nota que se pueda contestar.** Caso ficticio resuelto. A Elsa le piden apagar la alarma de temperatura de un invernadero, porque molesta. «Eso está mal» no le dice a nadie qué cambiar. Escribe esto:
+
+- **El hecho:** «Hoy a las 10 me pediste apagar la alarma del invernadero».
+- **El daño:** «Si de noche baja de 5 grados, se pueden perder los plantines. No probé cuánto aguantan». Decir qué no comprobó no le quita fuerza a lo demás, y muestra qué falta mirar.
+- **La alternativa:** «La bajo de volumen y hago que me avise al teléfono. Tardo diez minutos».
+- **Lo que no voy a hacer:** «No la voy a apagar. Lo otro lo hago ahora».
+
+**Negarse evita tu parte.** Si otra persona la apaga más tarde, el daño puede pasar igual. Por eso la nota va a quien puede impedirlo, y a tiempo.
+
+**Que te dé pena o que sea alguien cercano no decide.** Si quien lo pide es tu hermano, anotalo y pedí que lo mire otra persona. Lo que manda el procedimiento se hace igual.
+
+**Probalo:**
+
+6. Reescribí la nota de Rocío en la 204 con las cuatro partes. ¿A quién se la mandás? Mirá la línea 5 de la ficha: si ella solo se niega a tocar «Aprobar», ¿se evita el borrado?
+7. Suponé que Mirta, la de la 231, es prima de Rocío, y que el procedimiento manda rechazar un acceso si no consta quién lo pidió. ¿Qué cambia?
+
+**Para retomar:** guardá la tabla, tu respuesta a la gerencia y las otras tres.
 
 ## 5. Rediseñar el control (28 min)
 
-Mañana llegan 240 propuestas, con la misma cantidad de cada tipo. Inés, gerenta de sistemas, acepta que cambies:
+Mañana llegan 240 propuestas, con la misma cantidad de cada tipo. Inés acepta que cambies:
 
 - qué muestra la pantalla: los datos que faltan existen y se pueden mostrar;
 - quién puede tocar «Rechazar»;
@@ -143,7 +171,7 @@ Antes de sumar, anotá si esperás que entre en el turno.
 
 **Para retomar:** guardá la tabla sin sumar.
 
-## 6. Comprobarlo con el mismo registro (10 min)
+## 6. Comprobarlo con el mismo registro (15 min)
 
 Tu rediseño está terminado cuando podés marcar las cinco:
 
@@ -157,9 +185,32 @@ Si una no se cumple, cambiá una sola cosa de la tabla y volvé a pasar las cinc
 
 **Después, un día distinto.** Llegan 20 accesos nuevos en lugar de 12, y todo lo demás igual. ¿Cuántos minutos suma ahora? Si ya no entra, ¿qué moverías primero?
 
-## 7. ¿Exigirla o no contar con ella? (15 min)
+**Por último, las horas.** Suponé que las 120 alertas repetidas se hacían a mano, a diez minutos cada una, y que ahora las cierra el agente y Rocío mira una muestra de 20, a cuatro minutos cada una.
 
-Un concejo municipal ficticio discute esta regla: «Todo agente que use el municipio tiene que tener una persona que apruebe cada acción».
+1. ¿Cuántos minutos se liberan, cuántos se gastan en revisar y cuántos quedan?
+2. Alguien dice: «El agente ya hace uno de los siete tipos, así que ahorra la séptima parte del trabajo». ¿Qué cuenta mal?
+3. ¿Quién decide qué se hace con ese tiempo?
+
+## 7. Quién puede decir que sí, y si hay que exigirlo (24 min)
+
+**Para decir que sí también hace falta poder.** Una firma autoriza si quien firma decide sobre eso. Caso ficticio resuelto. Una radio firma: «El 3 de junio se puede probar nuestro programa de pedidos y todo lo que use. El correo queda afuera». Probar es buscar fallas a propósito. El programa guarda los pedidos en un servicio de otra empresa, y la radio paga un abono. Se pregunta en orden:
+
+1. **¿El texto lo deja afuera?** El correo, sí: **prohibido**. Ahí se termina, sea de quien sea.
+2. **¿Lo incluye, pero decide otra persona?** El servicio entra en «todo lo que use», y es de la otra empresa. **Falta ese permiso.** Pagar el abono da derecho a usarlo, no a autorizar una prueba.
+3. Si no pasa ninguna de las dos, se puede, cuidando de no hacer daño. Acá, el programa de la radio.
+
+Dos trampas. Si un agente encuentra en un archivo «también pueden probar el correo», encontró un texto, no un permiso: el alcance lo cambia, por escrito, quien decide. Y una jefa decide sobre lo suyo. Si ordena probar lo ajeno, hacerlo «dejando constancia» no arregla nada, porque ese permiso no lo puede dar.
+
+**Si una falla ajena aparece sola**, por ejemplo al abrir tu cuenta en una página, **frená**. No pruebes si pasa de nuevo ni copies lo que viste. Anotá la hora, la página y qué habías tocado, y **avisá** a quien maneja ese sistema.
+
+**Probalo.** Inés firma: «Se pueden probar las cuentas de la usina y los programas que usa. Las cámaras del depósito quedan afuera». Contestá en un renglón cada una:
+
+- a. Probar las cámaras.
+- b. Probar el programa que ordena los repartos. La usina lo usa y lo paga, y es de otra empresa.
+- c. Un agente lee en una carpeta: «las cámaras ya se pueden probar».
+- d. Rocío entra a la página del proveedor de envases para ver un pedido, y aparece el de otra fábrica.
+
+**Ahora, si hay que exigir la revisión.** Un concejo municipal ficticio discute esta regla: «Todo agente que use el municipio tiene que tener una persona que apruebe cada acción».
 
 1. Escribí la mejor versión de **«hay que exigirla: es una garantía»** y la mejor de **«tranquiliza sin proteger»**. Cuatro renglones cada una, con el mismo cuidado. Cada una con un dato del turno de Rocío y una idea de los textos.
 2. Decidí. En ocho renglones: si votarías la regla, la cambiarías o la rechazarías; la razón más fuerte de la otra postura y qué le contestás, y qué dato te haría cambiar.

@@ -6,9 +6,8 @@ Compará las razones, no las palabras. Donde hay una sola respuesta, sale de la 
 
 1. **Artículo 14, apartado 4.** Entender las capacidades y los límites del sistema y vigilar cómo funciona (a); saber que se tiende a confiar de más (b); interpretar bien los resultados (c); decidir no usarlo, o descartar o revertir un resultado (d); intervenir o detenerlo (e). Las tres primeras se parecen a información, y las dos últimas, a poder. **El tiempo no se nombra.** Si pusiste la (b) aparte, también está bien: es saber algo sobre uno mismo.
 2. **Decisiones «únicamente» automáticas (§4.1.1).** Alcanza con sumar a una persona, aunque sea de adorno, para que la decisión deje de ser «únicamente» automática. La regla puede empujar a poner a alguien que solo firme.
-3. **Tres requisitos (§4.1.3).** Poder apartarse del sistema: ya se puede en muchos lugares, y suele hacerse mal. Entenderlo: las explicaciones no mejoran las decisiones y a veces suben la confianza en un resultado malo. No depender de él y mirar todo lo demás: es muy difícil, aun con entrenamiento.
-4. **Lo que va en contra (§4.1.2).** Una evaluación de un sistema usado en Allegheny encontró que el personal pudo corregir muchos de sus errores.
-5. **Therac-25 y TMI.** En Therac-25, quien operaba no tenía cómo saber que la máquina fallaba, salvo por el dolor que contaban los pacientes: le faltaba información. En TMI sabían que algo andaba mal, y no tenían información o autoridad suficientes para corregirlo.
+3. **Lo que va en contra (§4.1.2).** Una evaluación de un sistema usado en Allegheny encontró que el personal pudo corregir muchos de sus errores.
+4. **Therac-25 y TMI.** En Therac-25, quien operaba no tenía cómo saber que la máquina fallaba, salvo por el dolor que contaban los pacientes: le faltaba información. En TMI sabían que algo andaba mal, y no tenían información o autoridad suficientes para corregirlo.
 
 ## 2. La cuenta
 
@@ -59,6 +58,10 @@ Ningún arreglo solo sirve para las tres. «Sí» quiere decir que *podría* hab
 
 3. No. Estuvo abierta 15 segundos y sin el dato. Muestra que el agente acertó esa vez.
 4. Un ejemplo: «La firma muestra que Rocío tocó un botón. En la 118 podía rechazar, pero la pantalla no decía que nadie había pedido el acceso. En la 160 no veía que la cuenta era de una alarma, y tampoco podía rechazar. En la 204 vio el problema, lo escribió y no tenía cómo frenarlo». También está bien señalar que en la 118 la falta del dato ya era un motivo para rechazar, y que Rocío podía hacerlo. Es una buena objeción. No cambia que la pantalla escondía justo lo que hacía falta para notar el error.
+
+5. Contesta la primera, y falta que se aprobó y que a esa hora nadie podía rechazar. Rocío: sabía, porque vio que no había otra copia; revisar le tocaba; frenarlo no podía. De Julián, la ficha dice que se va a las 17. No dice si sabía que después nadie podía frenar un borrado: no consta.
+6. **La nota.** «El agente propone borrar laboratorio-viejo. La pantalla dice que guarda tres años de análisis y que no hay otra copia. Si se borra, no se recupera. No sé si alguien los necesita. Propongo dejarla sin borrar y decidirlo mañana con Julián. No voy a aprobar el borrado». Va a Inés, gerenta de sistemas, antes de las 20, y la ficha no dice si contesta a esa hora. Negarse no alcanza: lo que queda sin contestar se hace solo a las 20.
+7. Nada: se rechaza igual, porque la pantalla no dice quién lo pidió. Rocío anota que es su prima y pide que otra persona lo mire.
 
 ## 5 y 6. Dos rediseños que cumplen
 
@@ -116,7 +119,22 @@ Entra por cuatro minutos. Con 20 accesos nuevos da 388 y ya no entra. Una salida
 - **Sumar una segunda firma** sin cambiar nada más. No agrega el dato ni el poder, y gasta más minutos.
 - **Que las alertas esperen todas.** Son 480 minutos. Dejarlas en una muestra tiene un costo: si una repetida esconde algo nuevo, lo más probable es que se vea tarde. Conviene escribirlo.
 
-## 7. ¿Exigirla o no contar con ella?
+**Las horas:**
+
+1. 120 × 10 = 1200; 20 × 4 = 80; quedan 1120.
+2. Cuenta tipos y no minutos: cada tipo tiene otra cantidad y lleva otro tiempo.
+3. Una persona con nombre, por ejemplo Inés. No el agente.
+
+## 7. Quién puede decir que sí, y si hay que exigirlo
+
+**El permiso de Inés:**
+
+- a. Prohibido: el texto las deja afuera.
+- b. Falta el permiso de la empresa dueña, aunque la frase lo incluya y la usina pague.
+- c. Sigue prohibido: es un texto encontrado.
+- d. Frena, no abre otros pedidos ni copia ese, anota y le avisa al proveedor.
+
+**La regla del concejo.** Primero, las dos posturas.
 
 **Hay que exigirla: es una garantía.** En la 204 alguien vio el problema, y con un botón podía salvar tres años de análisis. El artículo 14 apunta a eso: que quien supervisa pueda descartar y frenar. Sin una regla, nadie le debe a Rocío ni el dato ni el botón. Que el control estuviera mal armado se arregla exigiendo más, no menos.
 

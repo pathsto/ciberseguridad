@@ -1,7 +1,7 @@
 {
   "id": "etica/09",
   "titulo": "Una persona que aprueba no siempre decide",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
     "Encontrar lo que un argumento da por supuesto y buscar un caso que lo rompa, como en las clases 2 y 3 de Pensamiento crítico y argumentación.",
@@ -10,7 +10,8 @@
   "entender": [
     "Por qué una firma puede no mostrar que alguien haya revisado.",
     "Por qué pedir permiso para todo puede proteger menos que elegir qué se revisa.",
-    "Qué permite afirmar una norma que pide supervisión humana, y qué no."
+    "Qué permite afirmar una norma que pide supervisión humana, y qué no.",
+    "Por qué un agente puede causar un daño, y prevenirlo, repararlo y dar explicaciones les toca a personas u organizaciones."
   ],
   "construir": {
     "que": "El rediseño de un control ficticio: qué acciones de un agente esperan un permiso, cuáles se hacen y se revisan por muestra y cuáles no se le dan, con los minutos de cada una.",
@@ -20,10 +21,11 @@
     "Decidir si una revisión humana puede frenar un error o es solo una firma, con tres condiciones: información, tiempo y poder.",
     "Calcular cuántas revisiones completas entran en un turno y compararlas con las que se aprobaron.",
     "Rediseñar un control para que entre en el tiempo que hay: qué espera un permiso, qué se revisa por muestra y qué no se le da al agente.",
-    "Sostener una postura sobre si conviene exigir revisión humana, frente a la mejor razón en contra."
+    "Sostener una postura sobre si conviene exigir revisión humana, frente a la mejor razón en contra.",
+    "Separar qué causó un daño, quién tenía que prevenirlo, quién lo repara y quién rinde cuentas; escribir una objeción que se pueda contestar, y decir si quien autoriza decide sobre eso."
   ],
   "requiere": [],
-  "minutos": 270,
+  "minutos": 294,
   "bibliografia": [
     {
       "ref": "reglamento-ia-es",
@@ -91,7 +93,7 @@
     {
       "id": "lectura-2",
       "tipo": "lectura",
-      "titulo": "Tres destinos para cada acción (8 min)",
+      "titulo": "Tres destinos para cada acción (9 min)",
       "archivo": "lectura-2.md"
     },
     {
@@ -117,7 +119,7 @@
     {
       "id": "practica",
       "tipo": "practica",
-      "titulo": "El turno de las 240 aprobaciones (150 min)",
+      "titulo": "El turno de las 240 aprobaciones (173 min)",
       "archivo": "practica.md",
       "entrega": true,
       "solucion": "solucion-practica.md"
