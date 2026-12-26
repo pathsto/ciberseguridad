@@ -164,7 +164,7 @@ def main(args):
         sys.exit(f"{args[0]} no parece una copia del caso: no tiene conexion.json.")
     if not carpeta.is_dir():
         sys.exit(f"No existe la carpeta {args[1]}.")
-    print("Uso normal, sobre un duplicado de tu copia:")
+    print("Uso normal, sobre un duplicado de tu copia:", flush=True)
     anda = uso_normal(copia)
     entrega = Entrega(copia, carpeta)
     entrega.flechas(entrega.inventario())
