@@ -1,5 +1,5 @@
 ---
-original: 3644194d0979
+original: ef6e0d9e0e4b
 ---
 **Help allowed:** no help for choosing or for the calculations. Use paper or a spreadsheet and this class’s readings. In part 1 you open two pages and you can use a translator. In part 4 you can use the documentation for your spreadsheet or for Python. Write each prediction before doing the calculation.
 
@@ -44,7 +44,7 @@ Then read the opening section of [Cash flow](https://en.wikipedia.org/wiki/Cash_
 
 **If a page doesn’t open,** make a note of it and use this summary. The Green Book gives this name to what an option must have to achieve its objectives. It names five: that it meets the objectives and fits with everything else, that it uses resources well, that there are capable suppliers, that it can be paid for and that it can be carried out. Among the outside conditions it counts what the law requires, ethics, what society accepts and timing. On Wikipedia, cash flow is the payments that go into or out of a business or a project.
 
-> **Source:** summary of “Critical success factors”, in [The Green Book 2026](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026#critical-success-factors), by HM Treasury, [Open Government Licence 3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), and of [Cash flow](https://en.wikipedia.org/wiki/Cash_flow), by Wikipedia contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: summary and translation.
+> **Source:** summary of “Critical success factors”, in [The Green Book 2026](https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026#critical-success-factors), by HM Treasury, [Open Government Licence 3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), and of [Cash flow](https://en.wikipedia.org/wiki/Cash_flow), by Wikipedia contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: summary.
 
 ## 2. The reserve and the sum for the year (14 min)
 
@@ -131,11 +131,13 @@ for minimo, maximo, grupo in entran[:4]:
     print(grupo, minimo, "a", maximo, "horas; saldos:", saldos(grupo))
 ```
 
-The comment above `pedidos` (requests) says what each number is: initial payment, monthly payment, starting month, minimum hours and maximum hours. `combinations` builds the groups without repeating any. `caja` (cash) starts at −2,000 because the reserve comes out of the first part. `saldos` (balances) does your sheet month by month. `cumple` (meets) checks the conditions in line 5. The ones that work are sorted by minimum hours, and the first four are shown. On the screen, `sirven` means “work” and `horas`, “hours”.
+The comment above `pedidos` (requests) says what each number is: initial payment, monthly payment, starting month, minimum hours and maximum hours. `combinations` builds the groups without repeating any. `caja` (cash) starts at −2,000 because the reserve comes out of the first part. `desde` (from) is the month where the count starts, `partes` (parts) says how much comes in and in which month, and `disponibles` (available) lists the requests you can choose. `saldos` (balances) does your sheet month by month. `cumple` (meets) checks the conditions in line 5. The ones that work are sorted by minimum hours, and the first four are shown. On the screen, `sirven` means “work” and `horas`, “hours”.
 
 ### Way B: spreadsheet
 
 In a new sheet, put the eight requests in columns A to H. Row 1 holds their letters. Rows 2 to 5 hold what each one has paid **by the end** of March, June, September and December. Row 6 holds its minimum hours for the year. Column A looks like this: 1500, 2100, 2700, 3300 and 84.
+
+**Control:** rows 2 to 5, added from A to H, come to 3,800, 10,100, 19,050 and 23,700.
 
 Those four months are enough because they’re the last ones before each payment in. From row 11 on, each row is a combination: 1 if the request is in and 0 if it isn’t.
 
@@ -209,7 +211,7 @@ If your choice doesn’t match, first look for an initial payment counted again.
 ## 7. Five lines, and a question (12 min)
 
 1. Write **five lines** for the person who approved the budget: what will no longer be done and since when, what risk remains and what the sum of hours doesn’t say.
-2. The people who do review H tell you it could also start in October. Predict whether anything changes. Then change H’s month and go through the combinations again, or do the sheet for proposal c with H in October. How many hours are gained or lost?
+2. The people who do review H tell you it could also start in October. Predict whether anything changes. Then change H’s month and go through the combinations again, or do the sheet for proposal c with H in October. In the spreadsheet, H becomes 0 in row 4, stays at 2400 in row 5 and drops to 81 hours in row 6. How many hours are gained or lost?
 3. What would you have asked each supplier before cutting?
 
 ## 8. The skating rink, with no guide (22 min)

@@ -134,6 +134,8 @@ for minimo, maximo, grupo in entran[:4]:
 
 En una hoja nueva poné los ocho pedidos en las columnas A a H. En la fila 1 van sus letras. En las filas 2 a 5, lo que cada uno lleva pagado **hasta el final** de marzo, de junio, de septiembre y de diciembre. En la fila 6, sus horas mínimas del año. La columna A queda así: 1500, 2100, 2700, 3300 y 84.
 
+**Control:** las filas 2 a 5, sumadas de A a H, dan 3800, 10 100, 19 050 y 23 700.
+
 Alcanza con esos cuatro meses porque son los últimos antes de cada entrada. Desde la fila 11, cada fila es una combinación: 1 si el pedido está y 0 si no.
 
 ```text
@@ -206,7 +208,7 @@ Si tu elección no coincide, buscá primero un pago inicial contado de nuevo.
 ## 7. Cinco líneas, y una pregunta (12 min)
 
 1. Escribí **cinco líneas** para quien aprobó el presupuesto: qué se dejó de hacer y desde cuándo, qué riesgo queda y qué no dice la cuenta de horas.
-2. Quien hace la revisión H avisa que también podría empezar en octubre. Predecí si cambia algo. Después cambiá el mes de H y volvé a recorrer las combinaciones, o hacé la planilla de la propuesta c con H en octubre. ¿Cuántas horas se ganan o se pierden?
+2. Quien hace la revisión H avisa que también podría empezar en octubre. Predecí si cambia algo. Después cambiá el mes de H y volvé a recorrer las combinaciones, o hacé la planilla de la propuesta c con H en octubre. En la hoja, H pasa a 0 en la fila 4, sigue en 2400 en la 5 y baja a 81 horas en la 6. ¿Cuántas horas se ganan o se pierden?
 3. ¿Qué le habrías preguntado a cada proveedor antes de cortar?
 
 ## 8. La pista de patinaje, sin guía (22 min)

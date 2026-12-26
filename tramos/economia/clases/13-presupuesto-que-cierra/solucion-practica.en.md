@@ -1,5 +1,5 @@
 ---
-original: 04d54a9900eb
+original: 5d475c816ed9
 ---
 # A reference solution
 
@@ -166,4 +166,4 @@ S is cut, T and U stay, and V and W start. In December there’s **1,060** left 
 
 **Two possible lines.** “From July on, access with a card stops working. If someone comes in when they shouldn’t, the card will no longer leave a record, and we may not find out”.
 
-**A fact that would change it.** One is enough. It would be better to keep S and W if S gave more than 13.3 hours per month, that is, more than 80 in six months. That number is **inside** S’s range, from 12 to 18: the choice is the one the criterion asks for, but it isn’t firm. It would also change if V worked without W: S and V would give 218 hours. Or if 440 more came in: there’d be enough for S, V and W.
+**A fact that would change it.** One is enough. It would be better to keep S and W if S gave more than 13.3 hours per month, that is, more than 80 in six months. That number is **inside** S’s range, from 12 to 18. So how firm is it? The choice wins on the minimums, 176 against 168, and also on the maximums, 270 against 258: it doesn’t depend on which of those two criteria you use. But it can stop being the best if S does well and V does badly. Both things are true; your answer works if it says what it rests on. It would also change if V worked without W: S and V would give 218 hours. Or if 440 more came in: there’d be enough for S, V and W.

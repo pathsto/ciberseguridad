@@ -1,5 +1,5 @@
 ---
-original: a55c564fbe84
+original: fef21cdb4fe3
 ---
 # A budget that can be discussed
 
@@ -9,6 +9,7 @@ Copy your answer to the opening question without changing it. Then answer:
 
 - To know whether the three things fitted, I first looked at… Now I look at… because…
 - When the second part went down, I said I’d cut… Now I say… because what can stop being paid is…
+- Control: if all three things are paid in the month requested, June ends at −1,500. If the 1,800 program has already been paid for, cutting it in July frees up 0.
 - A decision I changed in the practice was… The test that changed it was… (for example, a month below zero or a combination better than mine). If I didn’t change any, the test that supported it was…
 
 ## Present your work (7 min)
