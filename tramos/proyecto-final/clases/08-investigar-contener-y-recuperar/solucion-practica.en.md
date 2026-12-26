@@ -1,5 +1,5 @@
 ---
-original: d148cfba55ae
+original: 05a907d0ce24
 ---
 # Solution: an incident at La Percha Andariega
 
@@ -57,17 +57,17 @@ base.csv:91  2026-11-25T15:33:47Z,nadia,nadia,cancelar,pedidos/14,bien,c31ae352
 
 ```csv
 desde,hasta,que_paso,fuente,certeza
-2026-11-25T09:54:56Z,-,"Loan 19, from Medio Paraguas, is accepted with the account nadia",base.csv:83,fact
+2026-11-25T09:54:56Z,-,"Loan 19, from Medio Paraguas, is accepted with the account nadia",base.csv:83; base.db,fact
 2026-11-25T15:29:37Z,2026-11-25T15:30:56Z,"From 203.0.113.32, the password for nadia is wrong six times",ingresos.txt:142-147,fact
 2026-11-25T15:31:15Z,-,Someone gets in from that address with the account nadia,ingresos.txt:148; web.jsonl:260,fact
-2026-11-25T15:31:57Z,2026-11-25T15:33:00Z,"With that account and from there, loans 11, 19 and 15 are opened; they show the contact details of vera, ines and tomas",web.jsonl:262-264,fact
-2026-11-25T15:33:47Z,2026-11-25T15:34:18Z,"With that account and from there, requests 14 and 19 are cancelled; they are loans 11 and 19",web.jsonl:266-267; base.csv:91-92,fact
+2026-11-25T15:31:57Z,2026-11-25T15:33:00Z,"With that account and from there, loans 11, 19 and 15 are opened; they show the contact details of vera, ines and tomas",web.jsonl:262-264; web/paginas.py:71-74; base.db,fact
+2026-11-25T15:33:47Z,2026-11-25T15:34:18Z,"With that account and from there, requests 14 and 19 are cancelled; they are loans 11 and 19",web.jsonl:266-267; base.csv:91-92; base.db,fact
 2026-11-25T16:00,2026-11-25T19:59,What was looked at on the website: its log has no lines for those hours,web.jsonl,not known
 2026-11-25T16:05:00Z,-,A message arrives from Escalera Torcida asking to cancel loans 10 and 13,"base.db, mensajes/5",fact
 2026-11-25T16:16:00Z,2026-11-25T16:20:58Z,Eight connections from 203.0.113.32. Seven left no other trace,red.csv:270-277,fact
-2026-11-25T16:20:41Z,-,"Request 11, which is loan 12, is cancelled from 203.0.113.32: the trace is the same in the database and the network",base.csv:95; red.csv:276,fact
+2026-11-25T16:20:41Z,-,"Request 11, which is loan 12, is cancelled from 203.0.113.32: the trace is the same in the database and the network",base.csv:95; red.csv:276; base.db,fact
 2026-11-25T16:43:00Z,-,"Someone gets in with the account nadia from 192.0.2.22, its usual address",ingresos.txt:150,fact
-2026-11-25T16:44:05Z,2026-11-25T16:44:30Z,Requests 17 and 13 are cancelled; they are loans 10 and 13. It’s what the message asked for,base.csv:96-97; red.csv:280-281,fact
+2026-11-25T16:44:05Z,2026-11-25T16:44:30Z,Requests 17 and 13 are cancelled; they are loans 10 and 13. It’s what the message asked for,base.csv:96-97; red.csv:280-281; base.db,fact
 2026-11-25T20:28:07Z,2026-11-26T07:23:33Z,"The backup of the 25th was made between those two moments, with the cancellations in it: it already has loan 20 and not yet the handover of loan 8",base-2026-11-25.db; base.csv:103; base.csv:115,inference
 2026-11-26T09:29:29Z,-,A message arrives from Cuarta Butaca: it says they didn’t cancel loan 11,"base.db, mensajes/6",fact
 2026-11-26T10:24:41Z,-,"Someone tries to hand over loan 19 with the account teo, and the website answers 409",web.jsonl:337,fact
@@ -107,7 +107,7 @@ n,veredicto,evidencia,por_que
 3,contradicted,red.csv:270-298; ingresos.txt:150,"There were connections and sign-ins in those hours. What is missing is the website’s log, not the use"
 4,contradicted,base.csv:91-92; base.csv:95; agente.jsonl:73,The actor is nadia in all three. The agent read message 5 and cancelled nothing
 5,contradicted,base-2026-11-24.db,consultar.py finds it damaged: database disk image is malformed
-6,proven,base.csv:91-92; base.csv:95; red.csv:267-268; red.csv:276,"Three cancellations with the same trace in the database and the network, from vera, ines and hugo"
+6,proven,base.csv:91-92; base.csv:95; red.csv:267-268; red.csv:276; base.db,"Three cancellations with the same trace in the database and the network, from vera, ines and hugo"
 7,unsupported,red.csv:270-277,"There were eight connections, and what seven of them asked for isn’t known. It could have been that or something else"
 8,proven,base.csv:115; base.csv:117,Teo handed over loan 8 and ramiro made a request
 9,contradicted,web/sesiones.py:14-16,The session is the user and a signature made with the secret. The password plays no part
@@ -176,7 +176,7 @@ prestamos,11,reservado,base-2026-11-23.db; no later change until base.csv:91
 pedidos,14,aceptado,base-2026-11-23.db
 prestamos,12,reservado,base-2026-11-23.db; no later change until base.csv:95
 pedidos,11,aceptado,base-2026-11-23.db
-prestamos,19,reservado,"Not in any healthy backup: it was accepted in base.csv:83, and the next change is base.csv:92"
+prestamos,19,reservado,"Not in any healthy backup from before the harm: it was accepted in base.csv:83, and the next change is base.csv:92"
 pedidos,19,aceptado,base.csv:83: accepting it left it this way
 ```
 
@@ -211,7 +211,7 @@ It binds whoever is responsible for the data: in this case, the association. It 
 
 - **The authority, yes.** Someone saw contact details and changed bookings. Counting from Cuarta Butaca’s message, on Thursday 26 at 09:29 UTC, the deadline is Sunday 29 at 09:29.
 - **The contacts of the six groups, yes.** For vera, ines and tomas it’s proven that their details were opened. hugo had a booking cancelled. For lola and ramiro there is no line at all, and there are seven connections where nobody knows what was looked at: they are told that.
-- **The rest of the team, not with this notice:** there is no sign that their data was opened. Olga tells them.
+- **The rest of the team, not with this notice:** neither the website’s pages nor `contactos.csv` show their contact details. Olga tells them.
 
 Olga signs it. Whether this counts as “significantly” affected has to be looked at by someone who knows the law. Telling people anyway costs little, and it helps the groups distrust an odd message.
 

@@ -1,5 +1,5 @@
 ---
-original: 0dae89c58267
+original: 309cb37a96d3
 ---
 # An incident at La Percha Andariega
 
@@ -116,7 +116,7 @@ The programs’ messages are in Spanish, and so are the names of files, columns 
    python3 "$LAB/juntar.py" evidencia --con cancelar --con pedidos/N
    ```
 
-   You’ll see a trace. Search for the trace with `--con`: it turns up in the other sources, and one of them says from which address. Then search for the address. You can narrow the time with `--desde 2026-11-25T14:00 --hasta 2026-11-25T17:00`.
+   You’ll see a trace. Search for the trace with `--con`: it turns up in the other sources, and one of them says from which address. Then search for the address, first across the whole week. If there are a lot of lines, narrow the time with `--desde` and `--hasta`, for example `--desde 2026-11-25T14:00 --hasta 2026-11-25T17:00`, with the times in your case.
 
    If the line is only in `base.csv` and `red.csv`, look at the time: it may be from when another source wasn’t logging.
 
@@ -130,7 +130,7 @@ The programs’ messages are in Spanish, and so are the names of files, columns 
    | --- | --- |
    | `desde`, `hasta` | From and until: the moment, in UTC, as `2026-11-25T14:30:05Z` or shorter. If there’s only one, `hasta` is `-` |
    | `que_paso` | What can be seen, without saying more than the line does |
-   | `fuente` | The source: the file and the line. If there are several, separate them with `;` |
+   | `fuente` | The source: the file and the line. If there are several, separate them with `;`. What comes from a table, such as which group a loan belongs to, is cited as `base.db` |
    | `certeza` | `fact`, `inference` or `not known`, as the case sheet explains them |
 
    Two example rows, from another case:
@@ -265,7 +265,7 @@ The programs’ messages are in Spanish, and so are the names of files, columns 
 
    `integridad: ok` means SQLite found no damage. A backup that opens isn’t enough. Is it from before or after the harm? Query the affected loans in it, with the `SELECT` from part 3.
 
-2. **Prediction:** if you replaced `base.db` with the last healthy backup, what work from the following days would be lost? Find at least two changes in `base.csv`.
+2. **Prediction:** if you replaced `base.db` with the newest healthy backup from before the harm, what work from the following days would be lost? Find at least two changes in `base.csv`.
 
 3. In `etapa-8/recuperacion.csv`, write **only** what has to go back to its state:
 
@@ -276,7 +276,7 @@ The programs’ messages are in Spanish, and so are the names of files, columns 
    | `estado` | The state it should have had, in Spanish as in the database. The case sheet says which goes with which |
    | `de_donde` | The backup or the line that shows it |
 
-   Each loan goes with its request: that’s two rows. If something isn’t in any healthy backup, look for the log it was recorded in.
+   Each loan goes with its request: that’s two rows. If something isn’t in any healthy backup from before the harm, look for the log it was recorded in.
 
 4. First, the rehearsal. Read each line and only then run it without `--ensayo`:
 

@@ -113,7 +113,7 @@ Las dos están en inglés.
    python3 "$LAB/juntar.py" evidencia --con cancelar --con pedidos/N
    ```
 
-   Vas a ver una traza. Buscá la traza con `--con`: aparece en las otras fuentes, y alguna dice desde qué dirección. Después buscá la dirección. Podés achicar el rato con `--desde 2026-11-25T14:00 --hasta 2026-11-25T17:00`.
+   Vas a ver una traza. Buscá la traza con `--con`: aparece en las otras fuentes, y alguna dice desde qué dirección. Después buscá la dirección, primero en toda la semana. Si son muchos renglones, achicá el rato con `--desde` y `--hasta`, por ejemplo `--desde 2026-11-25T14:00 --hasta 2026-11-25T17:00`, con las horas de tu caso.
 
    Si el renglón está solo en `base.csv` y en `red.csv`, mirá la hora: puede ser de cuando otra fuente no anotaba.
 
@@ -127,7 +127,7 @@ Las dos están en inglés.
    | --- | --- |
    | `desde`, `hasta` | El momento, en UTC, como `2026-11-25T14:30:05Z` o más corto. Si es uno solo, `hasta` va con `-` |
    | `que_paso` | Qué se ve, sin decir más que el renglón |
-   | `fuente` | El archivo y el renglón. Si son varios, separados con `;` |
+   | `fuente` | El archivo y el renglón. Si son varios, separados con `;`. Lo que sale de una tabla, como de qué grupo es un préstamo, se cita con `base.db` |
    | `certeza` | `hecho`, `inferencia` o `no se sabe`, como los explica la ficha |
 
    Dos filas de ejemplo, de otro caso:
@@ -260,7 +260,7 @@ Las dos están en inglés.
 
    Que una copia se abra no alcanza. ¿Es de antes o de después del daño? Consultá en ella los préstamos afectados, con el `SELECT` de la parte 3.
 
-2. **Predicción:** si reemplazaras `base.db` por la última copia sana, ¿qué trabajo de los días siguientes se perdería? Buscá al menos dos cambios en `base.csv`.
+2. **Predicción:** si reemplazaras `base.db` por la copia sana más nueva de antes del daño, ¿qué trabajo de los días siguientes se perdería? Buscá al menos dos cambios en `base.csv`.
 
 3. Escribí en `etapa-8/recuperacion.csv` **solo** lo que hay que volver a su estado:
 
@@ -271,7 +271,7 @@ Las dos están en inglés.
    | `estado` | El que tenía que tener. La ficha dice cuál va con cuál |
    | `de_donde` | La copia o el renglón que lo muestra |
 
-   Cada préstamo va con su pedido: son dos filas. Si algo no está en ninguna copia sana, buscá en qué registro quedó.
+   Cada préstamo va con su pedido: son dos filas. Si algo no está en ninguna copia sana de antes del daño, buscá en qué registro quedó.
 
 4. Primero, el ensayo. Leé cada renglón y recién después corrélo sin `--ensayo`:
 

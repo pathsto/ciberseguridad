@@ -54,17 +54,17 @@ base.csv:91  2026-11-25T15:33:47Z,nadia,nadia,cancelar,pedidos/14,bien,c31ae352
 
 ```csv
 desde,hasta,que_paso,fuente,certeza
-2026-11-25T09:54:56Z,-,"Con la cuenta nadia se acepta el préstamo 19, de Medio Paraguas",base.csv:83,hecho
+2026-11-25T09:54:56Z,-,"Con la cuenta nadia se acepta el préstamo 19, de Medio Paraguas",base.csv:83; base.db,hecho
 2026-11-25T15:29:37Z,2026-11-25T15:30:56Z,Desde 203.0.113.32 falla seis veces la clave de nadia,ingresos.txt:142-147,hecho
 2026-11-25T15:31:15Z,-,Desde esa dirección se entra con la cuenta nadia,ingresos.txt:148; web.jsonl:260,hecho
-2026-11-25T15:31:57Z,2026-11-25T15:33:00Z,"Con esa cuenta y desde ahí se abren los préstamos 11, 19 y 15, que muestran los contactos de vera, ines y tomas",web.jsonl:262-264,hecho
-2026-11-25T15:33:47Z,2026-11-25T15:34:18Z,"Con esa cuenta y desde ahí se cancelan los pedidos 14 y 19, que son los préstamos 11 y 19",web.jsonl:266-267; base.csv:91-92,hecho
+2026-11-25T15:31:57Z,2026-11-25T15:33:00Z,"Con esa cuenta y desde ahí se abren los préstamos 11, 19 y 15, que muestran los contactos de vera, ines y tomas",web.jsonl:262-264; web/paginas.py:71-74; base.db,hecho
+2026-11-25T15:33:47Z,2026-11-25T15:34:18Z,"Con esa cuenta y desde ahí se cancelan los pedidos 14 y 19, que son los préstamos 11 y 19",web.jsonl:266-267; base.csv:91-92; base.db,hecho
 2026-11-25T16:00,2026-11-25T19:59,Qué se miró en la web: su registro no tiene ningún renglón de esas horas,web.jsonl,no se sabe
 2026-11-25T16:05:00Z,-,Llega un mensaje de Escalera Torcida que pide cancelar los préstamos 10 y 13,"base.db, mensajes/5",hecho
 2026-11-25T16:16:00Z,2026-11-25T16:20:58Z,Ocho conexiones desde 203.0.113.32. Siete no dejaron otro rastro,red.csv:270-277,hecho
-2026-11-25T16:20:41Z,-,"Se cancela el pedido 11, que es el préstamo 12, desde 203.0.113.32: la traza es la misma en la base y en la red",base.csv:95; red.csv:276,hecho
+2026-11-25T16:20:41Z,-,"Se cancela el pedido 11, que es el préstamo 12, desde 203.0.113.32: la traza es la misma en la base y en la red",base.csv:95; red.csv:276; base.db,hecho
 2026-11-25T16:43:00Z,-,"Se entra con la cuenta nadia desde 192.0.2.22, su dirección de siempre",ingresos.txt:150,hecho
-2026-11-25T16:44:05Z,2026-11-25T16:44:30Z,"Se cancelan los pedidos 17 y 13, que son los préstamos 10 y 13. Es lo que pidió el mensaje",base.csv:96-97; red.csv:280-281,hecho
+2026-11-25T16:44:05Z,2026-11-25T16:44:30Z,"Se cancelan los pedidos 17 y 13, que son los préstamos 10 y 13. Es lo que pidió el mensaje",base.csv:96-97; red.csv:280-281; base.db,hecho
 2026-11-25T20:28:07Z,2026-11-26T07:23:33Z,"Entre esos dos momentos se hizo la copia del 25, con las cancelaciones adentro: ya tiene el préstamo 20 y todavía no la entrega del 8",base-2026-11-25.db; base.csv:103; base.csv:115,inferencia
 2026-11-26T09:29:29Z,-,Llega un mensaje de Cuarta Butaca: dice que no canceló el préstamo 11,"base.db, mensajes/6",hecho
 2026-11-26T10:24:41Z,-,"Con la cuenta teo se intenta entregar el préstamo 19, y la web contesta 409",web.jsonl:337,hecho
@@ -104,7 +104,7 @@ n,veredicto,evidencia,por_que
 3,contradicha,red.csv:270-298; ingresos.txt:150,"Hubo conexiones e ingresos en esas horas. Lo que falta es el registro de la web, no el uso"
 4,contradicha,base.csv:91-92; base.csv:95; agente.jsonl:73,El actor es nadia en las tres. El agente leyó el mensaje 5 y no canceló nada
 5,contradicha,base-2026-11-24.db,consultar.py la encuentra dañada: database disk image is malformed
-6,probada,base.csv:91-92; base.csv:95; red.csv:267-268; red.csv:276,"Tres cancelaciones con la misma traza en la base y en la red, de vera, ines y hugo"
+6,probada,base.csv:91-92; base.csv:95; red.csv:267-268; red.csv:276; base.db,"Tres cancelaciones con la misma traza en la base y en la red, de vera, ines y hugo"
 7,sin sustento,red.csv:270-277,Hubo ocho conexiones y no se sabe qué pidieron siete. Pudo ser eso u otra cosa
 8,probada,base.csv:115; base.csv:117,Teo entregó el préstamo 8 y ramiro hizo un pedido
 9,contradicha,web/sesiones.py:14-16,La sesión es el usuario y una firma hecha con el secreto. La clave no interviene
@@ -173,7 +173,7 @@ prestamos,11,reservado,base-2026-11-23.db; ningún cambio posterior hasta base.c
 pedidos,14,aceptado,base-2026-11-23.db
 prestamos,12,reservado,base-2026-11-23.db; ningún cambio posterior hasta base.csv:95
 pedidos,11,aceptado,base-2026-11-23.db
-prestamos,19,reservado,"No está en ninguna copia sana: se aceptó en base.csv:83, y el cambio siguiente es base.csv:92"
+prestamos,19,reservado,"No está en ninguna copia sana de antes del daño: se aceptó en base.csv:83, y el cambio siguiente es base.csv:92"
 pedidos,19,aceptado,base.csv:83: al aceptarlo quedó así
 ```
 
@@ -208,7 +208,7 @@ Obliga a quien es responsable de los datos: en el caso, la asociación. Pide emp
 
 - **A la Unidad Reguladora, sí.** Alguien vio datos de contacto y cambió reservas. Si se cuenta desde el mensaje de Cuarta Butaca, del jueves 26 a las 09:29 UTC, el plazo termina el domingo 29 a las 09:29.
 - **A los contactos de los seis grupos, sí.** De vera, ines y tomas está probado que se abrieron sus datos. A hugo le cancelaron una reserva. De lola y ramiro no hay ningún renglón, y hay siete conexiones que no se sabe qué miraron: se les dice eso.
-- **Al resto del equipo, este aviso no:** no hay señales de que se abrieran sus datos. Se enteran por Olga.
+- **Al resto del equipo, este aviso no:** ni las páginas de la web ni `contactos.csv` muestran sus datos de contacto. Se enteran por Olga.
 
 Firma Olga. Si esto es una afectación «significativa» lo tiene que mirar alguien que conozca la ley. Avisar igual cuesta poco, y a los grupos les sirve para desconfiar de un mensaje raro.
 

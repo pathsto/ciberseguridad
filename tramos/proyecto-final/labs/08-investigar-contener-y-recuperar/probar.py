@@ -374,7 +374,7 @@ def verificador():
     rechaza("un hecho sin el renglón", "un hecho cita también el renglón", "sin-renglon",
             cambios={"linea.csv": por(("base.csv:83", "base.csv"))})
     rechaza("un hecho sin fuente", "falta citar un archivo", "sin-fuente",
-            cambios={"linea.csv": por(("base.csv:83", "me lo contaron"))})
+            cambios={"linea.csv": por(("base.csv:83; base.db", "me lo contaron"))})
     rechaza("un hecho con el renglón de otro momento", "la fila dice otro momento", "otro",
             cambios={"linea.csv": por(("base.csv:83", "base.csv:91"))})
     rechaza("dos explicaciones", "van al menos 3 filas", "dos",
