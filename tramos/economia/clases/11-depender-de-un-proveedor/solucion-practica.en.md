@@ -1,5 +1,5 @@
 ---
-original: b5c407791302
+original: 5372565e9302
 ---
 # A reference answer
 
@@ -178,4 +178,4 @@ The contract costs 5400 in both cases. Month to month, 5400 is reached in 27 mon
 
 One possible answer: “It’s true that the data comes out: we tested it. But that shows we aren’t tied on the technical side. The contract does tie us: if the room ends, we pay for 18 months without using anything, 1800 more than going month to month. If the room carries on, we save 1800. I wouldn’t sign for 36 months today. I’d ask them to let us leave without paying in month 18 if we aren’t lent the room. With that condition, I’d sign”.
 
-Signing it as it is can also be defended, if you wrote that you think it’s more likely that the room carries on and that the film club can lose 1800 if it doesn’t. Since the same amount is won or lost, on average it’s worth signing if the probability of carrying on is higher than 50%. What doesn’t hold is “nothing ties us”.
+Signing it as it is can also be defended, if you wrote that you think it’s more likely that the room carries on and that the film club can lose 1800 if it doesn’t. Since the same amount is won or lost, on average it’s worth signing if the probability of carrying on is higher than 50%. Two answers don’t hold: “nothing ties us”, and signing because it’s 50 less per month without saying that 1,800 is lost if the room ends.
