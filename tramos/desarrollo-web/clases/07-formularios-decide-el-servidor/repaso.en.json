@@ -1,0 +1,32 @@
+{
+  "original": "18fcc6660cd9",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A summer camp has the table `grupos` (groups), with `cupo INTEGER CHECK (cupo <= 30)` for the number of places. A program in Python tries to add a group with 45 places. What’s left in the table by that attempt?",
+      "opciones": [
+        "A group with 30 places, the maximum it allows",
+        "No new row, and the program receives an error",
+        "A group with 45 places, marked for review"
+      ],
+      "explicacion": "No new row. As in class 8 of Data and databases, a constraint accepts the whole row or rejects the whole row: it doesn’t correct the value or leave it pending. The rejection reaches the program as an error, and it’s the program that has to do something about it. The first option is tempting because it seems kind, but the database can’t know whether they meant 30. Today you’ll see what a person reads when the program does nothing."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a radio station’s form, the field for the song is `<input id=\"tema\" type=\"text\">`. The label works, you can type and the button sends the form. What does the server receive about the song?",
+      "opciones": [
+        "Nothing: the field has no `name`",
+        "What was typed, with the name `tema`",
+        "An empty text, with the name `tema`"
+      ],
+      "explicacion": "Nothing. What travels is the pair of the `name` and the value, and this field has no `name`: the browser doesn’t send it. The `id` is for joining the label, as in class 2, and that’s why everything seems to work. An empty text doesn’t arrive either: that happens when the field has a `name` and nobody typed. The difference between “it arrived empty” and “it didn’t arrive” is going to matter today."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. `ficha = {\"nombre\": \"Raúl\", \"patio\": \"\"}`. A program does `ficha.get(\"altura\", \"\")` and then `ficha[\"altura\"]`. What happens?",
+      "opciones": [
+        "Both give an empty text",
+        "Both stop, because the key isn’t there",
+        "The first gives an empty text and the second stops"
+      ],
+      "explicacion": "The first gives `\"\"` and the second stops with `KeyError`. `get` returns what you put after the comma when the key isn’t there; square brackets demand that it be there. With `patio` both would give `\"\"`, because the key is there and its value is an empty text. A form’s data are read just like a dictionary, and any of them can be missing."
+    }
+  }
+}

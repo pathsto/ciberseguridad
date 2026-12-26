@@ -1,0 +1,28 @@
+{
+  "original": "040319bc412c",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. 80 reports come in per day. Before the agent, 48 got finished. Now the agent drafts them all, and a single person reviews them, with 240 minutes per day. From how many minutes per report does less get finished than before?",
+      "opciones": [
+        "More than 3",
+        "More than 4",
+        "More than 5"
+      ],
+      "explicacion": "More than 5: 240 divided by 48. With exactly 5, 48 are reviewed, the same as before. With 3, all 80 that come in would be reviewed: that’s another threshold, the one that keeps the queue still. With 4, 60 are reviewed, which is still more than 48. Each threshold answers a different question, so first you have to say what you’re comparing with."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A workshop pays three people 90 per day each. It adds an agent that costs 30 per day and nobody stops being paid. Finished jobs go from 45 to 50 per day. What happened to spending?",
+      "opciones": [
+        "The day’s went up and each job’s went down",
+        "The day’s went up and each job’s stayed the same",
+        "The day’s went down and so did each job’s"
+      ],
+      "explicacion": "The day’s spending went up from 270 to 300. Per job it’s 6 in both cases: 270 divided by 45 and 300 divided by 50. The first option is the most tempting, because more get finished, but you have to do the division. For each job to cost less, more than 50 would have to get finished."
+    },
+    "c2-3": {
+      "enunciado": "At the sound archive, from how many minutes per description does less get finished than without the agent? Show the calculation and how you checked it.",
+      "respuesta_modelo": "From more than 7.5 minutes: 300 divided by 40. With exactly 7.5, 40 are reviewed, the same as without the agent. With 8, 37 whole ones are reviewed, fewer.",
+      "explicacion": "You start from what came out before, 40, and ask how many minutes each one gets out of the 300 available. If you got 5, you divided by the 60 that come in: that’s the threshold for no queue to build up. If you got 6, that’s how long it took before."
+    }
+  }
+}

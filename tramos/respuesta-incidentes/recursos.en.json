@@ -1,0 +1,153 @@
+{
+  "original": "129fe86a8a24",
+  "recursos": {
+    "nist-incidentes": {
+      "titulo": "SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+      "por_que": "Classes 1, 3, 8, 11 and 13. Read: §2.1 and, in the Respond and Recover table, RS.MA, RS.AN, RS.CO-02, RS.MI, RC.RP and RC.CO. It is the guide that covers almost the whole stage: it says what has to be achieved in each part and leaves the how to each organization."
+    },
+    "csf-es": {
+      "titulo": "The NIST Cybersecurity Framework (CSF) 2.0, in Spanish",
+      "por_que": "Classes 1, 3, 8, 11 and 13. Opened for the RS and RC categories of the core. It gives in Spanish the outcomes that SP 800-61r3 comments on in English, without its recommendations. Link only: the Spanish PDF may carry its own translation rights."
+    },
+    "ncsc-plan": {
+      "titulo": "Incident management: “Plan: Your cyber incident response processes”",
+      "por_que": "Classes 1 and 12. Read in full. It gives the minimum for a plan, who can take each decision, an example severity matrix and what is reviewed at closing. The page is from 2019."
+    },
+    "ncsc-capacidades": {
+      "titulo": "Incident management: “Develop: Technical response capabilities”",
+      "por_que": "Class 12. Read: “Making essential information available”, “Log management and evidence capture” and “Log testing”. Useful for reviewing which logs exist, how long they last and whether anyone tried extracting them."
+    },
+    "ncsc-equipo": {
+      "titulo": "Incident management: “Build: A cyber security incident response team (CSIRT)”",
+      "por_que": "Class 1, to go deeper. Read: the roles and what each covers. It shows that the tasks exist even when the team is small."
+    },
+    "ncsc-comunicar": {
+      "titulo": "Guidance on effective communications in a cyber incident",
+      "por_que": "Class 11. Read in full. Principle 2 asks you not to say something that later has to be retracted and gives the example of claiming no data is affected; principle 1 asks for fallback channels."
+    },
+    "guardia-roles": {
+      "titulo": "Incident Response: “Different Roles”",
+      "por_que": "Class 1. Read: Incident Commander, Deputy and Scribe. It says what each role does and that one person can cover several if the incident is small."
+    },
+    "guardia-gravedad": {
+      "titulo": "Incident Response: “Severity Levels”",
+      "por_que": "Class 1. Read in full. Useful for comparing your table with a real one; its levels are for services that go down, not to be copied as they are."
+    },
+    "guardia-seguridad": {
+      "titulo": "Incident Response: “Security Incident Response”",
+      "por_que": "Classes 3, 6 and 11. Read in full. “Compromised Data” and “Assess Risk” say that the keys kept on the affected machine count as compromised. For comparison: it proposes shutting down right away, unlike RFC 3227, and class 3 discusses when each makes sense."
+    },
+    "sre-incidentes": {
+      "titulo": "Site Reliability Engineering, chapter 14: “Managing Incidents”",
+      "por_que": "Class 1, to go deeper. Read: “Recursive Separation of Responsibilities”, “Live Incident State Document” and “When to Declare an Incident”. It argues for declaring early and keeping a living document. Detection already uses the handoff."
+    },
+    "rfc-3227": {
+      "titulo": "RFC 3227: Guidelines for Evidence Collection and Archiving",
+      "por_que": "Classes 2 and 3. Read: §§2, 2.1, 2.2 and 4. It gives an order of volatility and warns that shutting down early or using the machine’s own programs can destroy evidence. It is from 2002: the examples change, the criterion does not."
+    },
+    "nist-forense": {
+      "titulo": "SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
+      "por_que": "Classes 2, 3, 4, 9 and 10. Read: §§3.1.3, 4.1.2, 4.1.3, 4.2.1 to 4.2.4, 5.2.1, 5.2.1.3 and 5.2.2. It explains what is lost by shutting down, how a disk is copied and what the dates say. It is from 2006: where it mentions SHA-1 and MD5, SHA-256 is used here, and its sentence about copying files is put to the test in class 10."
+    },
+    "proc-exe-man": {
+      "titulo": "proc_pid_exe(5)",
+      "por_que": "Class 2. Read in full. It says what /proc/PID/exe shows when the program’s file has already been deleted. Link only."
+    },
+    "debian-tmp": {
+      "titulo": "Release notes for Debian 13, §5.1.6: “The temporary-files directory /tmp is now stored in a tmpfs”",
+      "por_que": "Class 2. Read: §5.1.6. It explains why what is kept in /tmp may be lost on restart and what changes on an upgraded system."
+    },
+    "cisa-respuesta": {
+      "titulo": "Cybersecurity Incident & Vulnerability Response Playbooks",
+      "por_que": "Classes 3 and 8. Read: “Containment” and “Eradication & Recovery”, pages 14 to 16. It says what to weigh before isolating and that evidence has to be collected before eradicating. It is written for United States federal agencies. Link only."
+    },
+    "mount-man": {
+      "titulo": "mount(8)",
+      "por_que": "Class 4. Read: the -r, --read-only option. It warns that ext3 and ext4 may write even when mounted read-only, and how to avoid it. Link only."
+    },
+    "losetup-man": {
+      "titulo": "losetup(8)",
+      "por_que": "Class 4. Opened for the -r option, which sets up a read-only device from an image. Link only."
+    },
+    "mke2fs-man": {
+      "titulo": "mke2fs(8)",
+      "por_que": "Classes 4 and 5, and the project. Read: the -d option, which builds an ext4 image from a folder. Link only."
+    },
+    "fat-en": {
+      "titulo": "Design of the FAT file system",
+      "por_que": "Class 9. Read: “Directory entry”, with the table of the 32 bytes and the value 0xE5. It lets you read an entry by hand."
+    },
+    "fat-es": {
+      "titulo": "File allocation table (in Spanish)",
+      "por_que": "Class 9. Read: “Estructura” and “El directorio raíz”. It is the background in Spanish; it does not include the full table of bytes or explain the value 0xE5, so the class provides them."
+    },
+    "fls-man": {
+      "titulo": "fls(1), from Sleuth Kit",
+      "por_que": "Classes 5 and 9. Read in full. It lists the names in an image, deleted ones too, and with -m it extracts the dates for the timeline. Link only."
+    },
+    "icat-man": {
+      "titulo": "icat(1), from Sleuth Kit",
+      "por_que": "Classes 5 and 9. Read in full. It extracts a file’s content by its number, and with -r it tries to recover a deleted one. Link only."
+    },
+    "istat-man": {
+      "titulo": "istat(1), from Sleuth Kit",
+      "por_que": "Classes 9 and 10. Read in full. It shows a file’s metadata and blocks inside the image, without mounting it. Link only."
+    },
+    "mactime-man": {
+      "titulo": "mactime(1), from Sleuth Kit",
+      "por_que": "Class 5. Read in full. It sorts the dates extracted by fls -m; the -z option sets the time zone. Link only."
+    },
+    "inode-man": {
+      "titulo": "inode(7)",
+      "por_que": "Classes 5 and 10. Read: the four dates and what changes them. It also says that the access date may not be updated, depending on how the disk was mounted. Link only."
+    },
+    "debian-comprometida-es": {
+      "titulo": "The Debian Administrator’s Handbook, §14.7, “Dealing with a Compromised Machine” (Debian 11 edition, in Spanish)",
+      "por_que": "Classes 2, 4, 5 and 8. Read in full. It goes from the first signs to reinstalling and to a real analysis from 2004. Parts of §14.7.4 and §14.7.5 are still in English. For mounting a copy, class 4 adds noload, which this page does not mention. This card opens the Spanish edition."
+    },
+    "debian-comprometida-en": {
+      "titulo": "The Debian Administrator’s Handbook, §14.7, “Dealing with a Compromised Machine” (Debian 11 edition)",
+      "por_que": "Classes 2, 4, 5 and 8. It is the English edition of the same section; useful for the parts the Spanish edition did not translate."
+    },
+    "github-secreto": {
+      "titulo": "Remediating a leaked secret in your repository",
+      "por_que": "Class 6. Read: the introduction and steps 1 to 5. It says that deleting the secret from the code is not enough and when it is better to create the new one before cancelling the old one. The steps are GitHub’s; the criterion works anywhere."
+    },
+    "entra-retirar": {
+      "titulo": "Revoke user access in an emergency in Microsoft Entra ID",
+      "por_que": "Class 6, to go deeper. Read: “Access tokens and refresh tokens” and “Session tokens”. It shows in a real system that cutting off the account does not instantly cut off every session. You do not need an account."
+    },
+    "cosai-incidentes": {
+      "titulo": "AI Incident Response Framework, V1.0",
+      "por_que": "Class 7. Read: §§3.3.3 and 3.3.3.1. It asks you to copy the evidence before containing and to keep instructions, inputs and responses, because the model may not repeat them. It allows derivatives that keep its notice; to be safe, link only."
+    },
+    "owasp-agentes": {
+      "titulo": "AI Agent Security Cheat Sheet",
+      "por_que": "Class 7. Read: “Memory & Context Security”, with the “Memory Write and Read Path” table. The “Recover” row asks for being able to reset the memory and to set suspicious entries aside without losing them."
+    },
+    "nist-recuperar": {
+      "titulo": "SP 800-184: Guide for Cybersecurity Event Recovery",
+      "por_que": "Class 8. Read: §§2.3.3, 2.3.4 and 3.1. It says what is worth knowing before starting to recover and that you have to write down when recovery starts and when it ends. It is from 2016; SP 800-61r3 still cites it."
+    },
+    "google-recuperar": {
+      "titulo": "Building Secure and Reliable Systems, chapter 18: “Recovery and Aftermath”",
+      "por_que": "Classes 6 and 8, to go deeper. Read: “Will your recovery reintroduce attack vectors?”, “Recovery Data” and “Credential and Secret Rotation”. It explains why a backup can bring the problem back. Link only."
+    },
+    "sqlite-pragma": {
+      "titulo": "PRAGMA Statements: integrity_check",
+      "por_que": "Class 8. Read: integrity_check. It checks that the database is well formed; it cannot know whether a price is the right one."
+    },
+    "guardia-culpa": {
+      "titulo": "Postmortems: “Blameless”",
+      "por_que": "Class 12. Read: why it is hard not to blame, the biases and “Key Takeaways”. It suggests telling the facts from before the incident and forwards, not backwards from the end."
+    },
+    "etsy-preguntas": {
+      "titulo": "Debriefing Facilitation Guide: “The Art of Asking Questions”",
+      "por_que": "Class 12. Read: “Remember to Look for Descriptions, Not Explanations” and the table of questions. It replaces “why did you do it” with “what were you seeing”. It is meant for a meeting; the class uses it to read a case file on your own."
+    },
+    "biblioteca-britanica": {
+      "titulo": "Learning lessons from the cyber-attack: British Library cyber incident review",
+      "por_que": "Classes 11 and 12, to go deeper. Read: “Learning Lessons from the Attack”, with its 16 points. It is the public review of a real incident, written by the organization that suffered it. Link only."
+    }
+  }
+}

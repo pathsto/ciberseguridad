@@ -1,0 +1,24 @@
+{
+  "original": "d93d234c712f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A team paid 1,100 for a program and nobody will give it back. Carrying on with it costs 60 per month. Another one that does the same job costs 45 per month, plus 40 to start. They need it for 6 more months. Which is better, and what number did you leave out?",
+      "respuesta_modelo": "Switch: 6 times 45 plus 40 is 310, against 6 times 60, 360. That’s 50 in its favour. The 1,100 stays out, because it has already gone out with either option.",
+      "explicacion": "It’s 310 against 360. What has already been paid doesn’t change with what you choose. If you added it only to switching, you got 1,410 and chose to carry on. Another common mistake is to forget the 40 to start: here it doesn’t change the decision, but with 2 months ahead it does."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A team has 30 hours and three jobs that are done whole. The first takes 20 and saves 210 per year; the second, 16 and 160; the third, 14 and 135. What is it best to do?",
+      "opciones": [
+        "The first, which saves the most",
+        "The second and the third",
+        "The first and the third"
+      ],
+      "explicacion": "The second and the third: they take exactly 30 hours and save 295. The first saves more than any other and also yields more per hour, but it leaves 10 hours in which nothing fits: it stays at 210. The first and the third would add up to 345, but they ask for 34 hours. With whole jobs you compare combinations, not single jobs."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A service charges 480 to start and 35 per month. Over 24 months it costs 1,320. How much does it cost over 12? Is it half?",
+      "respuesta_modelo": "900: the 480 plus 12 times 35, which is 420. It isn’t half, which would be 660.",
+      "explicacion": "It’s 900. What is paid once goes out in full even if the service is used for half the time; only the monthly part drops by half. If you got 660, you also split the initial payment."
+    }
+  }
+}
