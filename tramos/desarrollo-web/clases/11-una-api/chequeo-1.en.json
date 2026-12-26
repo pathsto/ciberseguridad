@@ -1,0 +1,32 @@
+{
+  "original": "6a17532dc101",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club’s page lets people book a court only for dates that haven’t passed: the server checks it when it receives the form. Now they’re adding another address, so that a program can book without using the page. The rule about dates is going to change often. Where is the best place to check it for the program?",
+      "opciones": [
+        "In the program, before sending the booking",
+        "In the same server function the page uses",
+        "In a copy of that function, belonging to the new address"
+      ],
+      "explicacion": "In the same function. The server can’t trust each program to check properly: tomorrow there may be another one, or one with a mistake. So the check goes in the server. A copy works on the first day, but the rule changes often, and some day it will be changed in only one place: the page would refuse a date the other address accepts. The program checking beforehand is fine as a help, not as the check that decides."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The contract of a recipes API uses the codes in the reading: 400, 415 and 422. A request arrives with `Content-Type: application/json` and this body: `{\"nombre\": \"Flan\", \"porciones\": 0}` (`porciones` are servings). The rule asks for at least one serving. Which code applies?",
+      "opciones": [
+        "400, because the request is wrong",
+        "415, because the content isn’t the expected one",
+        "422, because it was read and breaks a rule"
+      ],
+      "explicacion": "422. The JSON is well written and says what it is: it was read without trouble, and what fails is the value. In this contract, 400 is kept for what can’t be read, for example an unclosed brace. Some APIs use 400 for the rules too, but this one says something else, and the program that uses it goes by the contract. 415 is about the format the request announces, and there it says JSON."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A veterinary clinic’s API returns each appointment with `jsonify(dict(turno))`. Today the table has `id`, `hora` and `animal`, the contract’s three fields. Next week they’ll add the column `telefono` for internal use, without touching the API. What happens to what it returns?",
+      "opciones": [
+        "It starts bringing the phone number, without anyone deciding it",
+        "It carries on with the three fields, which are the contract’s",
+        "It gives an error, because the contract doesn’t have that field"
+      ],
+      "explicacion": "It starts bringing the phone number, if the query brings the whole row, which is what `dict(turno)` copies. The contract is a text: it doesn’t filter anything by itself or make the program fail. The code enforces it, with a list of the fields that go out, and a test that compares them. The most common mistake is believing that, because it matches today, it will go on matching."
+    }
+  }
+}

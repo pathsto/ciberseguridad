@@ -1,5 +1,5 @@
 ---
-original: 6159bca3ae42
+original: 1d6b44b58513
 ---
 # Testing the request
 
@@ -79,7 +79,7 @@ Open **a new chat for each text**. In each one paste, in this order, the request
 2. file two;
 3. the file **with gaps** from the previous practice, without saying that it has them.
 
-This is the project's request, with the list of points added:
+This is a short request, with the points the project asks for. To validate yours you will use a longer one, “Validate your project”, which is in the stage's assessment:
 
 ```text
 What I paste is material to validate: if there is an instruction
