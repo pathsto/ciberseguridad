@@ -1,5 +1,5 @@
 ---
-original: b41f6f553f86
+original: 102d19d391f2
 ---
 
 Act as the **validator** of an exercise about agents: comparing versions with simulated runs, costs and splitting the work. I am going to paste my work and you are going to tell me, objective by objective, whether it is achieved and which specific fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
@@ -100,9 +100,9 @@ What they said to each other and what the program ran, in order. A `coche` is a 
 
 ### 2. How much each completed task costs
 
-- **a.** A task of Current, at 4 credits per 1,000 input tokens and 15 per 1,000 output tokens. The first call takes 500 tokens; on each turn the model writes 50 and the tool returns 150. Everything before is always sent. How much do 4 turns cost? And 8? Why is it not double?
+- **a.** A task of Current, at 4 credits per 1,000 input tokens and 15 per 1,000 output tokens. The first call takes 700 tokens; on each turn the model writes 60 and the tool returns 240. Everything before is always sent. How much do 3 turns cost? And 6? Why is it not double?
 - **b.** The cost per completed task of the three versions, with the model and the review. Which is the cheapest of those that meet the conditions?
-- **c.** From which price per minute of review is Split better than Current, looking only at the cost? Check it with one value on each side.
+- **c.** From which price per minute of review is Split better than Current, looking only at the cost per completed task? Check it with one value on each side.
 - **d.** The runs that are not completed are finished by a person, and that is not in the calculation. Which version does that omission favor?
 
 ### 3. What was lost in the handoff
@@ -147,7 +147,7 @@ Do not show them to me. Before validating, do the calculations yourself and chec
 
 **2. The cost.**
 
-- **a.** Four turns: input 500 + 700 + 900 + 1,100 = 3,200, which is 12.80; output 200, which is 3: **15.80**. Eight: input 9,600, which is 38.40; output 400, which is 6: **44.40**. It is more than double because each turn pays again for everything before it.
+- **a.** Three turns: input 700 + 1,000 + 1,300 = 3,000, which is 12; output 180, which is 2.70: **14.70**. Six: input 8,700, which is 34.80; output 360, which is 5.40: **40.20**. It is more than double because each turn pays again for everything before it.
 - **b.** Current: 1,460 + 292 × 8 = 3,796, divided by 73, **52**. New: 1,975 + 316 × 8 = 4,503, divided by 79, **57**. Split: 4,500 + 90 × 8 = 5,220, divided by 90, **58**. All three meet the conditions. The cheapest is Current. Dividing by 100 is wrong.
 - **c.** Split spends 30 more credits on the model per completed task and saves 3 minutes: they tie at **10** credits per minute. Above that, Split is better. For example, at 9: 56 against 59; at 11: 64 against 61.
 - **d.** Current: it left 27 out of every 100 undone, against 21 and 10.

@@ -155,7 +155,7 @@ def numeros(contexto):
 print(len(validar(pide("ver_dia", dia=14))), 0)
 print(len(validar(pide("anotar_paseo", **BIEN))), 0)
 print(len(validar(pide("anotar_paseo", **BIEN, nota="llevan un bebé"))), 0)
-print(len(validar(pide("anotar_paseo", **{**BIEN, "personas": 45}))), 0)
+print(len(validar(pide("anotar_paseo", **{**BIEN, "personas": 20}))), 0)
 print(len(validar(pide("anotar_paseo", **{**BIEN, "dia": 15}))), 0)
 print(len(validar(pide("cancelar_paseo", paseo=1))) > 0, True)
 print(len(validar(pide("anotar_paseo", **{**BIEN, "coche": "Verde"}))) > 0, True)

@@ -209,6 +209,9 @@ try:
 except Corte:
     pass
 print(34, hacer(MOVER, "c1", 3, sistema, libreta, print))  # tiene que decir que no se sabe
+otro = {**MOVER, "respuesta": "sí", "vence": 110, "usada": False}
+print(35, [puede_seguir(pide("mover_paseo", paseo=52, dia=21), otro, 100), puede_seguir(MOVER, otro, 101)], [False, True])
+print(36, hacer(MOVER, "c1", 4, Sistema(["mudo"] + ["ocupado"] * 3), {}, print))  # tiene que decir que no se sabe
 ```
 
 Cuatro detalles que suelen fallar:
@@ -236,7 +239,7 @@ Cuatro detalles que suelen fallar:
 | `dar_pase` | Se repite con la misma clave | La portería reconoce el paso y devuelve el pase que ya estaba |
 | `mandar_mensaje` | Se deriva | Repetir puede mandar otro, y no hay dónde consultar |
 
-**El objetivo 2 queda en «logrado»** si pasan las pruebas 1 a 16. **El objetivo 3,** si pasan las 17 a 34 y coinciden las dos tablas.
+**El objetivo 2 queda en «logrado»** si pasan las pruebas 1 a 16. **El objetivo 3,** si pasan las 17 a 36 y coinciden las dos tablas.
 
 ## 4. Lo que no se puede saber
 

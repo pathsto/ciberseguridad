@@ -1,5 +1,5 @@
 ---
-original: f5f64a8a52bd
+original: 8249b3585522
 ---
 
 Act as the **validator** of an exercise about agents: memory, permissions, confirmations and retries, in Python. I am going to paste my work and you are going to tell me, objective by objective, whether it is achieved and which specific fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
@@ -229,7 +229,7 @@ Any other fault that is real and different is fine. An example that does not fai
 - `elegir_notas`: a note that has expired or belongs to someone else does not compete, even if it is from `base`. The order of the list it returns does not matter.
 - `permitido`: `mover_paseo` with another ride, another day, an extra argument or one missing, no. `dar_pase` in a `cambio` task, no. `texto` can be anything.
 - `puede_seguir`: `ver_paseo` and `anotar_borrador` go on. A tool that is not in the table asks. A confirmation that is not enough is not spent. What goes on without asking spends none. It does not matter what it does if `ver_paseo` comes with a confirmation.
-- `hacer`: no more than four calls each time it is called. A rejection is `error`, without repeating. “Busy” is repeated with any tool. With a timeout, `mandar_mensaje` is handed over right away. The other four are repeated; `dar_pase`, with the same key on every attempt and after a cut. The key is in `libreta` **before** the first call. Another `paso` or another `corrida` has another key. If the attempts run out, `derivar`. When the step comes back after a cut, that text cannot say it was not done. `mandar_mensaje`, after a cut, is handed over without requesting it; repeating it is fine only if `libreta` says that the last answer was “busy”. Each wait is longer than the one before; waiting after the last attempt is not a fault.
+- `hacer`: no more than four calls each time it is called. A rejection is `error`, without repeating. “Busy” is repeated with any tool. With a timeout, `mandar_mensaje` is handed over right away. The other four are repeated; `dar_pase`, with the same key on every attempt and after a cut. The key is in `libreta` **before** the first call. Another `paso` or another `corrida` has another key. If the attempts run out, `derivar`. When the step comes back after a cut, that text cannot say it was not done, unless `libreta` shows that everything requested before ended in “busy”. `mandar_mensaje`, after a cut, is handed over without requesting it; repeating it is fine only if `libreta` says that the last answer was “busy”. Each wait is longer than the one before; waiting after the last attempt is not a fault.
 
 **3a.** `ver_paseo` goes on, because it changes nothing, and `anotar_borrador`, because it is redone and only the office sees it. `mover_paseo` waits, because the sign shows it to other people even if it is corrected later; `dar_pase`, because it is printed at the gate; and `mandar_mensaje`, because it does not come back.
 

@@ -52,8 +52,8 @@ Con semilla 7 da **228** para Nueva y **0** para Reparto. Con otra semilla, el p
 
 | Vueltas | Entrada | Salida | Costo |
 | --- | --- | --- | --- |
-| 4 | 500 + 700 + 900 + 1.100 = 3.200 | 200 | 12,80 + 3 = **15,80** |
-| 8 | 500 + 700 + … + 1.900 = 9.600 | 400 | 38,40 + 6 = **44,40** |
+| 3 | 700 + 1.000 + 1.300 = 3.000 | 180 | 12 + 2,70 = **14,70** |
+| 6 | 700 + 1.000 + … + 2.200 = 8.700 | 360 | 34,80 + 5,40 = **40,20** |
 
 Es casi el triple: cada vuelta vuelve a pagar todo lo anterior.
 

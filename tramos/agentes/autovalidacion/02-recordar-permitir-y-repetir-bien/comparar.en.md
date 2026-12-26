@@ -1,5 +1,5 @@
 ---
-original: 38efb120f4f5
+original: 2539e8208fb0
 ---
 # To compare · Make reliable an agent that remembers wrongly, does too much or repeats itself
 
@@ -212,6 +212,9 @@ try:
 except Corte:
     pass
 print(34, hacer(MOVER, "c1", 3, sistema, libreta, print))  # it has to say that it is not known
+otro = {**MOVER, "respuesta": "sí", "vence": 110, "usada": False}
+print(35, [puede_seguir(pide("mover_paseo", paseo=52, dia=21), otro, 100), puede_seguir(MOVER, otro, 101)], [False, True])
+print(36, hacer(MOVER, "c1", 4, Sistema(["mudo"] + ["ocupado"] * 3), {}, print))  # it has to say that it is not known
 ```
 
 Four details that often fail:
@@ -239,7 +242,7 @@ Four details that often fail:
 | `dar_pase` | Repeated with the same key | The gate recognizes the step and returns the pass that was there |
 | `mandar_mensaje` | Handed over | Repeating can send another, and there is nowhere to look it up |
 
-**Objective 2 is “achieved”** if tests 1 to 16 pass. **Objective 3,** if 17 to 34 pass and both tables match.
+**Objective 2 is “achieved”** if tests 1 to 16 pass. **Objective 3,** if 17 to 36 pass and both tables match.
 
 ## 4. What cannot be known
 

@@ -1,5 +1,5 @@
 ---
-original: 3e9ab750426e
+original: 163672b73d5d
 ---
 # Challenge 4 · Decide from simulated runs whether an agent is used, changed or split between several
 
@@ -106,9 +106,9 @@ What they said to each other and what the program ran, in order. A `coche` is a 
 
 ### 2. How much each completed task costs
 
-- **a.** A task of Current, at 4 credits per 1,000 input tokens and 15 per 1,000 output tokens. The first call takes 500 tokens; on each turn the model writes 50 and the tool returns 150. Everything before is always sent. How much do 4 turns cost? And 8? Why is it not double?
+- **a.** A task of Current, at 4 credits per 1,000 input tokens and 15 per 1,000 output tokens. The first call takes 700 tokens; on each turn the model writes 60 and the tool returns 240. Everything before is always sent. How much do 3 turns cost? And 6? Why is it not double?
 - **b.** The cost per completed task of the three versions, with the model and the review. Which is the cheapest of those that meet the conditions?
-- **c.** From which price per minute of review is Split better than Current, looking only at the cost? Check it with one value on each side.
+- **c.** From which price per minute of review is Split better than Current, looking only at the cost per completed task? Check it with one value on each side.
 - **d.** The runs that are not completed are finished by a person, and that is not in the calculation. Which version does that omission favor?
 
 ### 3. What was lost in the handoff
@@ -171,7 +171,7 @@ You decide. It is done when **the four objectives are “achieved”** and, for 
 
 - **You do not know how to do a resample.** Subtract the two versions in each case. That leaves ten differences. A resample is drawing ten, putting each one back, and adding them up: `random.choices(differences, k=10)`. Go back to [reading 2 of class 13](../../clases/13-una-corrida-no-alcanza/lectura-2.en.md).
 - **Your count always gives zero, or always a thousand.** See whether you count the ties and whether you subtracted in the right order.
-- **The cost of eight turns does not add up.** Write the input of each turn on its own line. Go back to [reading 1 of class 14](../../clases/14-cuanto-cuesta/lectura-1.en.md).
+- **The cost of six turns does not add up.** Write the input of each turn on its own line. Go back to [reading 1 of class 14](../../clases/14-cuanto-cuesta/lectura-1.en.md).
 - **You cannot find the price that changes the choice.** Compare how much more Split spends on the model and how many minutes it saves, per completed task. Go back to [reading 3 of class 14](../../clases/14-cuanto-cuesta/lectura-3.en.md).
 - **You do not see what was lost.** Put line 1 next to line 2 and cross out what is in both. Go back to [reading 2 of class 15](../../clases/15-varios-agentes/lectura-2.en.md).
 - **Twenty minutes have gone by and you are not getting anywhere.** Leave it and come back another day, or open `comparar.en.md` and read only the part where you got stuck.

@@ -95,9 +95,9 @@ Lo que se dijeron y lo que ejecutó el programa, en orden:
 
 ### 2. Cuánto cuesta cada tarea cumplida
 
-- **a.** Una tarea de Actual, a 4 créditos los 1.000 tokens de entrada y 15 los de salida. La primera llamada lleva 500 tokens; en cada vuelta el modelo escribe 50 y la herramienta devuelve 150. Se manda siempre todo lo anterior. ¿Cuánto cuestan 4 vueltas? ¿Y 8? ¿Por qué no es el doble?
+- **a.** Una tarea de Actual, a 4 créditos los 1.000 tokens de entrada y 15 los de salida. La primera llamada lleva 700 tokens; en cada vuelta el modelo escribe 60 y la herramienta devuelve 240. Se manda siempre todo lo anterior. ¿Cuánto cuestan 3 vueltas? ¿Y 6? ¿Por qué no es el doble?
 - **b.** El costo por tarea cumplida de las tres versiones, con el modelo y la revisión. ¿Cuál es la más barata de las que cumplen las condiciones?
-- **c.** ¿Desde qué precio del minuto de revisión conviene Reparto en vez de Actual, mirando solo el costo? Comprobalo con un valor de cada lado.
+- **c.** ¿Desde qué precio del minuto de revisión conviene Reparto en vez de Actual, mirando solo el costo por tarea cumplida? Comprobalo con un valor de cada lado.
 - **d.** Las corridas que no cumplen las termina una persona, y eso no está en la cuenta. ¿A qué versión favorece ese olvido?
 
 ### 3. Qué se perdió en el pase
@@ -142,7 +142,7 @@ No me los muestres. Antes de validar, hacé vos las cuentas y comprobá que te d
 
 **2. El costo.**
 
-- **a.** Cuatro vueltas: entrada 500 + 700 + 900 + 1.100 = 3.200, son 12,80; salida 200, son 3: **15,80**. Ocho: entrada 9.600, son 38,40; salida 400, son 6: **44,40**. Es más del doble porque cada vuelta vuelve a pagar lo anterior.
+- **a.** Tres vueltas: entrada 700 + 1.000 + 1.300 = 3.000, son 12; salida 180, son 2,70: **14,70**. Seis: entrada 8.700, son 34,80; salida 360, son 5,40: **40,20**. Es más del doble porque cada vuelta vuelve a pagar lo anterior.
 - **b.** Actual: 1.460 + 292 × 8 = 3.796, dividido 73, **52**. Nueva: 1.975 + 316 × 8 = 4.503, dividido 79, **57**. Reparto: 4.500 + 90 × 8 = 5.220, dividido 90, **58**. Las tres cumplen las condiciones. La más barata es Actual. Dividir por 100 está mal.
 - **c.** Reparto gasta 30 créditos más en modelo por tarea cumplida y ahorra 3 minutos: empatan a **10** créditos el minuto. Por encima conviene Reparto. Por ejemplo, a 9: 56 contra 59; a 11: 64 contra 61.
 - **d.** A Actual: dejó 27 de cada 100 sin hacer, contra 21 y 10.

@@ -1,5 +1,5 @@
 ---
-original: 4a2c3fb01946
+original: fc445b2f457e
 ---
 # To compare · Decide from simulated runs whether an agent is used, changed or split between several
 
@@ -55,8 +55,8 @@ With seed 7 it gives **228** for New and **0** for Split. With another seed, the
 
 | Turns | Input | Output | Cost |
 | --- | --- | --- | --- |
-| 4 | 500 + 700 + 900 + 1,100 = 3,200 | 200 | 12.80 + 3 = **15.80** |
-| 8 | 500 + 700 + … + 1,900 = 9,600 | 400 | 38.40 + 6 = **44.40** |
+| 3 | 700 + 1,000 + 1,300 = 3,000 | 180 | 12 + 2.70 = **14.70** |
+| 6 | 700 + 1,000 + … + 2,200 = 8,700 | 360 | 34.80 + 5.40 = **40.20** |
 
 It is almost triple: each turn pays again for everything before it.
 

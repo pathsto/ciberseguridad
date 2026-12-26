@@ -102,9 +102,9 @@ Lo que se dijeron y lo que ejecutó el programa, en orden:
 
 ### 2. Cuánto cuesta cada tarea cumplida
 
-- **a.** Una tarea de Actual, a 4 créditos los 1.000 tokens de entrada y 15 los de salida. La primera llamada lleva 500 tokens; en cada vuelta el modelo escribe 50 y la herramienta devuelve 150. Se manda siempre todo lo anterior. ¿Cuánto cuestan 4 vueltas? ¿Y 8? ¿Por qué no es el doble?
+- **a.** Una tarea de Actual, a 4 créditos los 1.000 tokens de entrada y 15 los de salida. La primera llamada lleva 700 tokens; en cada vuelta el modelo escribe 60 y la herramienta devuelve 240. Se manda siempre todo lo anterior. ¿Cuánto cuestan 3 vueltas? ¿Y 6? ¿Por qué no es el doble?
 - **b.** El costo por tarea cumplida de las tres versiones, con el modelo y la revisión. ¿Cuál es la más barata de las que cumplen las condiciones?
-- **c.** ¿Desde qué precio del minuto de revisión conviene Reparto en vez de Actual, mirando solo el costo? Comprobalo con un valor de cada lado.
+- **c.** ¿Desde qué precio del minuto de revisión conviene Reparto en vez de Actual, mirando solo el costo por tarea cumplida? Comprobalo con un valor de cada lado.
 - **d.** Las corridas que no cumplen las termina una persona, y eso no está en la cuenta. ¿A qué versión favorece ese olvido?
 
 ### 3. Qué se perdió en el pase
@@ -167,7 +167,7 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 
 - **No sabés cómo hacer un sorteo.** Restá las dos versiones en cada caso. Quedan diez diferencias. Un sorteo es sacar diez, devolviendo cada una, y sumarlas: `random.choices(diferencias, k=10)`. Volvé a la [lectura 2 de la clase 13](../../clases/13-una-corrida-no-alcanza/lectura-2.md).
 - **Tu cuenta da siempre cero, o siempre mil.** Fijate si contás los empates y si restaste en el orden correcto.
-- **No te cierra el costo de ocho vueltas.** Escribí la entrada de cada vuelta en un renglón. Volvé a la [lectura 1 de la clase 14](../../clases/14-cuanto-cuesta/lectura-1.md).
+- **No te cierra el costo de seis vueltas.** Escribí la entrada de cada vuelta en un renglón. Volvé a la [lectura 1 de la clase 14](../../clases/14-cuanto-cuesta/lectura-1.md).
 - **No encontrás el precio que cambia la elección.** Compará cuánto suma Reparto en modelo y cuántos minutos ahorra, por tarea cumplida. Volvé a la [lectura 3 de la clase 14](../../clases/14-cuanto-cuesta/lectura-3.md).
 - **No ves qué se perdió.** Poné el renglón 1 al lado del 2 y tachá lo que está en los dos. Volvé a la [lectura 2 de la clase 15](../../clases/15-varios-agentes/lectura-2.md).
 - **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la parte en la que te trabaste.
