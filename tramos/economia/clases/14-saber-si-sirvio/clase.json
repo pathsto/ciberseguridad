@@ -1,0 +1,154 @@
+{
+  "id": "economia/14",
+  "titulo": "Saber si el gasto sirvió",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Restar, sacar un promedio y calcular un porcentaje. No hace falta haber hecho otra clase de este tramo.",
+    "Escribir una fórmula en una hoja de cálculo que use el valor de otra celda. También se puede hacer todo con calculadora.",
+    "Saber que una diferencia entre dos grupos puede aparecer por azar, como en la clase 14 de Probabilidad y estadística."
+  ],
+  "entender": [
+    "Por qué comparar el antes con el después no alcanza para saber si un gasto sirvió.",
+    "Por qué hay que mirar cuánto cambiaba solo un número antes de atribuirle el cambio a una herramienta.",
+    "Por qué que algo raro no haya ocurrido dice poco sobre la defensa que se compró."
+  ],
+  "construir": {
+    "que": "Un plan de medición de media página para un gasto que todavía no se hizo, con línea de base, comparación, fecha y el resultado que haría dejar de pagar.",
+    "comprobar": "En la hoja de las dos sedes, poné que la otra bajó lo mismo que la que usa la herramienta: el cambio de lo que las separa tiene que dar cero. Para saber si la hoja detecta un error, probala con cuatro números: una sede pasa de 10 a 6 y la otra, de 12 a 11. Tiene que dar −3. Después probá tu plan con tres resultados inventados: en cada uno tiene que decir, sin dudas, si se sigue pagando."
+  },
+  "objetivos": [
+    "Calcular cuánto de un cambio se le puede atribuir a un gasto, comparando con otra sede, y decir con qué condición.",
+    "Decidir si un cambio supera lo que ya cambiaba solo, y estimar cuántos trimestres más hacen falta si no alcanza.",
+    "Clasificar medidas: dicen que algo se instaló, que funciona, que ahorra tiempo o que cambió algo para la organización.",
+    "Calcular qué tan probable era que un incidente no ocurriera sin la defensa.",
+    "Escribir antes de gastar un plan de medición con el resultado que haría dejar de pagar."
+  ],
+  "minutos": 260,
+  "bibliografia": [
+    {
+      "ref": "magenta-anexo-a",
+      "grupo": "base",
+      "para_que": "En inglés. «A2.7. Difference-in-difference»: la comparación de dos grupos, su condición y sus límites. Es la primera lectura de la práctica."
+    },
+    {
+      "ref": "nist-800-55",
+      "grupo": "base",
+      "para_que": "En inglés. §§3.3.1 a 3.3.4: las cuatro clases de medida, con ejemplos de seguridad. Es la segunda lectura de la práctica."
+    },
+    {
+      "ref": "magenta-ia",
+      "grupo": "base",
+      "para_que": "En inglés. §2.3, «Establishing a baseline»: por qué se juntan los datos antes de empezar y qué hacer si ya es tarde."
+    },
+    {
+      "ref": "error-estandar-es",
+      "grupo": "base",
+      "para_que": "En español, «Valor exacto»: por qué hacen falta cuatro veces más datos para reducir el error a la mitad."
+    },
+    {
+      "ref": "error-estandar-en",
+      "grupo": "base",
+      "para_que": "En inglés, «Exact value»: la misma explicación."
+    },
+    {
+      "ref": "dif-en-dif-es",
+      "grupo": "profundizar",
+      "para_que": "En español, la introducción: el mismo método, con otro ejemplo y la condición de las tendencias paralelas."
+    },
+    {
+      "ref": "dif-en-dif-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «General definition» y «Assumptions»: el método explicado con un gráfico, y lo que supone."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Doce casos menos (8 min)",
+      "texto": "Caso ficticio. Hace un año, una cadena de librerías compró una herramienta contra correos falsos para uno de sus locales. Este año ese local tuvo 12 incidentes menos que el anterior. Alguien dice: «Funcionó. Renovemos». ¿Qué preguntarías antes de darle la razón? ¿Cómo estimarías cuántos incidentes habría habido sin la herramienta? ¿Qué habría que haber anotado antes de comprarla? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que habría pasado igual",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Con qué comparar (7 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "¿Podía pasar igual?",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que cambia solo (8 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Decidirlo antes de gastar",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué dice cada medida (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Dos sedes y un incidente que no ocurrió",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de los dos depósitos (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación que le atribuye algo a un gasto, preguntate qué habría pasado sin él y con qué línea o cuenta lo sabés."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (26 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu plan de medición (16 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

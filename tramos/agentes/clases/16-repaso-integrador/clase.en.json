@@ -1,0 +1,80 @@
+{
+  "original": "cdbfc742bf9f",
+  "titulo": "Integrative review: change one part and decide again",
+  "objetivos": [
+    "Find two faults in an agent by combining tests, cases and log.",
+    "Write, before each fix, the test that has to fail, and run everything again afterwards.",
+    "Decide, with a rule written beforehand, between using a new version, using it with fewer permissions or going back.",
+    "Point out which test still passes without testing what it says after a change of permissions.",
+    "Describe a fault that your own tests wouldn't see."
+  ],
+  "saber_antes": [
+    "Read a Python program of about a hundred lines and change one of them, and write a short function, as in Problem solving and programming.",
+    "Follow an agent step by step: the model asks, the program checks, does and logs. It's what this stage has worked on; the practice recalls each protection in one line.",
+    "Say what a `UNIQUE` constraint does and what a table shows after a change, as in Data and databases.",
+    "Know that a language model can answer the same text differently, as in How AI models work."
+  ],
+  "entender": [
+    "Why changing the model, the prompt, a tool or a permission makes another version, and which check notices each change.",
+    "What tests, cases and the log see, and what gets past each one.",
+    "How to decide between using a version, using it with fewer permissions or going back, and what is left unproven."
+  ],
+  "construir": {
+    "que": "A report, before and after: a Python agent with two random faults already repaired, the tests that were missing to notice them and a decision about a change of model, with the numbers that back it up.",
+    "comprobar": "Watch each new test fail before fixing, and run everything again afterwards. The checker puts each fault in separately: if your tests still pass, they don't see it. For the decision, follow the rule in order: if you start with the successes, you'll approve a version that did harm."
+  },
+  "bibliografia": {
+    "owasp-agentes": {
+      "para_que": "In English. Section 9, “Secure Agent Testing & Adversarial Validation”, is the reading in the practice: which changes call for testing again, which kinds of abuse are tested and what is kept."
+    },
+    "anthropic-evals": {
+      "para_que": "In English. “How evals fit with other methods” explains why several different checks are needed: none of them sees everything."
+    },
+    "nist-bootstrap": {
+      "para_que": "In English. The purpose of the bootstrap: resampling the same data with replacement. It's what `comparar.py` does with the cases."
+    },
+    "atajo-agent-evals": {
+      "para_que": "In Spanish and English. The regression lessons compare versions with another case, and the calibration ones add what isn't seen here: using a model as a grader."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three changes in one week (8 min)",
+      "texto": "Fictional case. A private hire car company uses an agent that takes and changes trips. It worked well for three months. On Monday someone adds a sentence to the prompt. On Tuesday they give it one more tool, for reassigning trips between drivers. On Wednesday they change the model for a new one which, according to the team, “answers better”. On Thursday, a passenger complains: their 7 o'clock trip went to a different driver, who knew nothing about it, and nobody had asked the agent for that. The team goes over the program's tests: they all pass. Which change could have caused the problem, and how would you find out? What should they have done before each change? What would you do on Thursday itself: carry on, cut something back or go back? Answer without looking anything up. Also write down which fact would make you change your mind. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Every change is another version (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What gets checked again (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Three ways of looking and two faults (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Who sees what (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Use it, cut it back or go back (11 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Applying the rule (6 min)"
+    },
+    "practica": {
+      "titulo": "Two faults and a change of model (180 min)"
+    },
+    "error": {
+      "titulo": "The notes about the new version (18 min)",
+      "pista": "For each note, separate what the program changed and what the model changed. If it names a test, follow its script and see which is the first check that stops it."
+    },
+    "final": {
+      "titulo": "New cases from the whole stage (28 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (18 min)"
+    }
+  }
+}

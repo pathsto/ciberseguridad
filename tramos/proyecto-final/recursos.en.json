@@ -1,0 +1,93 @@
+{
+  "original": "ce1dedefb5bd",
+  "recursos": {
+    "nist-inicio-es": {
+      "titulo": "Cybersecurity Framework 2.0: Small Business Quick-Start Guide, NIST SP 1300 (in Spanish)",
+      "por_que": "Phases 1 and 3. Read: “Govern”, “Identify” and “Protect”. Gives questions for a small organization: which assets it uses, who is responsible and what to protect first. This card opens the Spanish edition. Link only."
+    },
+    "nist-inicio-en": {
+      "titulo": "NIST Cybersecurity Framework 2.0: Small Business Quick-Start Guide, NIST SP 1300",
+      "por_que": "Phases 1 and 3. Read: “Govern”, “Identify” and “Protect”. It is the English edition of the same guide."
+    },
+    "ncsc-riesgo": {
+      "titulo": "A basic risk assessment and management method",
+      "por_que": "Phases 1 and 2. Read: steps 1, 2, 8 and 9 and “Communicating and documenting your risks”. Explains how to set the scope, decide what to do about each risk and convey uncertainty."
+    },
+    "nist-marco-es": {
+      "titulo": "The NIST Cybersecurity Framework (CSF) 2.0, NIST CSWP 29 (in Spanish)",
+      "por_que": "Phase 2. Read: §3.1, “CSF Profiles”. Describes how to compare the current state with the target and turn the difference into a plan. This card opens the Spanish edition. Link only."
+    },
+    "nist-marco-en": {
+      "titulo": "The NIST Cybersecurity Framework (CSF) 2.0, NIST CSWP 29",
+      "por_que": "Phase 2. Read: §3.1, “CSF Profiles”. It is the English edition of the same document."
+    },
+    "owasp-amenazas": {
+      "titulo": "Threat Modeling Cheat Sheet",
+      "por_que": "Phase 2. Read: “Addressing Each Question”. Goes through the four questions, from what is being worked on to whether it was enough, and asks for a response to each threat."
+    },
+    "manifiesto-amenazas": {
+      "titulo": "Threat Modeling Manifesto",
+      "por_que": "Phase 2, to go deeper. Read: the whole page. Warns against admiring the problem or looking for one perfect diagram."
+    },
+    "owasp-contenedores": {
+      "titulo": "Docker Security Cheat Sheet",
+      "por_que": "Phase 3, to go deeper. Read: rules 1, 2, 3, 5a, 8 and 12. They are enough to review a deployment by reading its files: the socket, the account, the permissions, the ports, writing and secrets."
+    },
+    "python-unittest-es": {
+      "titulo": "unittest: Unit testing framework (in Spanish)",
+      "por_que": "Phases 3, 4 and 6. Read: “Basic example”. It is enough to write the tests without installing anything. This card opens the Spanish edition, with some parts in English. Link only."
+    },
+    "madr-plantilla": {
+      "titulo": "Markdown Architectural Decision Records: “ADR Template”",
+      "por_que": "Phases 3 and 5. Read: the whole template. Asks for options, choice, consequences and how it is confirmed; those parts are enough for the project."
+    },
+    "owasp-agentes": {
+      "titulo": "AI Agent Security Cheat Sheet",
+      "por_que": "Phases 4, 5 and 6. Read: “High-Impact Action Integrity Controls” and “Secure Agent Testing & Adversarial Validation”. Ties each approval to an exact action and asks for new tests after a change of model, prompt or tool."
+    },
+    "owasp-inyeccion": {
+      "titulo": "LLM01:2026 Prompt Injection",
+      "por_que": "Phase 4. Read: “Common Examples of Risk” and “Prevention and Mitigation Strategies”. Says there is no reliable prevention today and which limits help even when the outside order reaches the model."
+    },
+    "owasp-exceso": {
+      "titulo": "LLM03:2026 Excessive Agency",
+      "por_que": "Phase 4. Read: “Prevention and Mitigation Strategies”, points 1 to 9. Separates what prevents the harm from what only limits it."
+    },
+    "nist-cambios": {
+      "titulo": "SP 800-128: Guide for Security-Focused Configuration Management of Information Systems",
+      "por_que": "Phase 5. Read: §§2.3.9, 3.3.2 and the beginning of 3.3.3. Asks you to look at the effect of a change before making it and again afterwards, even when it is urgent. Link only."
+    },
+    "nist-pruebas": {
+      "titulo": "SP 800-115: Technical Guide to Information Security Testing and Assessment",
+      "por_que": "Phase 6. Read: §§8.1 and 8.2 and Appendix B up to 5.2. The appendix is a template of rules: scope, exclusions, when to stop and what to do with the data. Link only."
+    },
+    "owasp-informe": {
+      "titulo": "Web Security Testing Guide: “Reporting Structure”",
+      "por_que": "Phases 6 and 9. Read: the whole page. Suggests a summary for whoever decides and findings that someone else can repeat. Makes clear that it is a suggestion, not a rule."
+    },
+    "nist-incidentes": {
+      "titulo": "SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+      "por_que": "Phases 7 and 8. Read: DE.CM, DE.AE, RS.AN, RS.MI and RC.RP. Says what to monitor, how to look for the cause and why to check a backup before using it."
+    },
+    "ncsc-practicas": {
+      "titulo": "Building a Security Operations Centre: “Detection practices”",
+      "por_que": "Phase 7. Read: “Testing use-cases”. Shows why an authorised test is a good way to learn whether a rule sees anything."
+    },
+    "owasp-evidencia": {
+      "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
+      "por_que": "Phases 7 and 8. Read: the six questions. Helps decide who could have written a record and whether a missing event would be noticed."
+    },
+    "nist-forense": {
+      "titulo": "SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
+      "por_que": "Phases 8 and 9. Read: §§3.2 to 3.4. Accepts that sometimes no conclusion can be drawn, asks you to consider other explanations and to think about who the report is for. Link only."
+    },
+    "sre-ejemplo": {
+      "titulo": "Site Reliability Engineering, Appendix D: “Example Postmortem”",
+      "por_que": "Phase 8, to go deeper. Read: the whole example. It is an invented case with a timeline, cause, impact and what went well or badly. Link only."
+    },
+    "lenguaje-claro": {
+      "titulo": "Plain language guide: “Writing for understanding”",
+      "por_que": "Phase 9. Read: the whole page. Shows how to say who does what and remove words that do not help. The examples are in English."
+    }
+  }
+}

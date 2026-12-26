@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una tarea lleva 18 horas por mes. Un cambio la baja a 11, con todo incluido, y hacerlo lleva 56 horas. En 6 meses la tarea desaparece sola. Las horas ahorradas tienen otro uso. ¿Conviene? ¿Por cuánto?",
+      "respuesta_modelo": "No conviene, por 14 horas: ahorra 7 por mes durante 6 meses, 42, y cuesta 56.",
+      "explicacion": "56 dividido 7 da 8 meses, y el trabajo dura 6. Que un cambio ahorre todos los meses no alcanza: hay que ver durante cuánto tiempo hay algo para ahorrar. Si multiplicaste 7 por 12, contaste meses en los que la tarea ya no existe."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una mesa de ayuda premia a quien redacta más respuestas por día. En un mes, las respuestas se duplicaron. ¿Qué se puede decir con ese solo dato?",
+      "opciones": [
+        "Que la mesa resuelve el doble de problemas que antes",
+        "Que se redactan más respuestas; de los problemas, nada",
+        "Que las respuestas son peores, porque se hacen apuradas"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que se redactan más. Puede haber más problemas resueltos, o la misma persona recibiendo tres respuestas en vez de una. La tercera opción es posible, pero tampoco la muestra el dato. Contar lo que hace un paso no es contar lo que sale terminado: hoy vas a seguir el trabajo hasta el final."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Quien vende un agente dice en su página: «Nuestros clientes trabajan un 40 % más rápido». No hay nada más. ¿Qué muestra esa frase? Escribí un pedido que te daría información y un resultado que te haría descartarlo.",
+      "respuesta_modelo": "Por ahora es solo su palabra. Pediría probarlo una semana con trabajo inventado parecido al mío y contar cuántos casos quedan terminados y revisados por día. Lo descarto si terminan menos que los que termino hoy.",
+      "explicacion": "No dice quiénes son, qué se midió ni contra qué se comparó. Un buen pedido lo puede perder quien no cumple, y tiene el resultado escrito de antemano. Si pediste «más datos», falta decir cuáles y qué harías con ellos."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "original": "96b1c3848161",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A task takes 18 hours per month. A change brings it down to 11, everything included, and making it takes 56 hours. In 6 months the task disappears by itself. The hours saved have another use. Is it worth it? By how much?",
+      "respuesta_modelo": "It isn’t worth it, by 14 hours: it saves 7 per month for 6 months, 42, and costs 56.",
+      "explicacion": "56 divided by 7 is 8 months, and the work lasts 6. A change that saves every month isn’t enough: you have to see for how long there’s something to save. If you multiplied 7 by 12, you counted months in which the task no longer exists."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A help desk rewards whoever drafts the most replies per day. In a month, replies doubled. What can be said with that fact alone?",
+      "opciones": [
+        "That the desk solves twice as many problems as before",
+        "That more replies are drafted; about the problems, nothing",
+        "That the replies are worse, because they’re done in a rush"
+      ],
+      "explicacion": "Only that more are drafted. There may be more problems solved, or the same person getting three replies instead of one. The third option is possible, but the fact doesn’t show it either. Counting what one step does isn’t counting what comes out finished: today you’ll follow the work to the end."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Someone who sells an agent says on their page: “Our customers work 40% faster”. There’s nothing else. What does that sentence show? Write a request that would give you information and a result that would make you rule it out.",
+      "respuesta_modelo": "For now it’s only their word. I’d ask to try it for a week with made-up work similar to mine and count how many cases end up finished and reviewed per day. I rule it out if fewer get finished than I finish today.",
+      "explicacion": "It doesn’t say who they are, what was measured or what it was compared with. A good request can be failed by whoever doesn’t deliver, and has the result written beforehand. If you asked for “more data”, you still have to say which and what you’d do with it."
+    }
+  }
+}

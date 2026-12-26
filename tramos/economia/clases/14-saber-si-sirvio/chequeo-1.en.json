@@ -1,0 +1,28 @@
+{
+  "original": "cf459832517d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A building installed cameras and bicycle thefts fell from 20 to 10 from one year to the next. In another building on the same block, without cameras, they fell from 19 to 13. The two had always gone up and down almost equally, and nothing else changed in only one. How much of the fall can be attributed to the cameras?",
+      "opciones": [
+        "All 10, because it was in the building that has cameras",
+        "About 4, how much more it fell than the other building",
+        "Nothing, because they also fell in the other building"
+      ],
+      "explicacion": "About 4. The other building fell by 6 without cameras, so the first would also have fallen by around 6. That leaves 4. The 10 includes what was going to fall anyway. And the other one also falling doesn’t wipe everything out: it fell by less."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A branch with a new tool went from 60 to 42 incidents. Another one, without the tool, went from 55 to 61. How many would the first have had if it had changed the same way as the second? How much can be attributed to the tool, if that assumption holds?",
+      "respuesta_modelo": "It would have had 66. A reduction of 24 can be attributed to it: 66 minus 42.",
+      "explicacion": "The second went up by 6, so the first would have gone from 60 to 66. Here what is attributed to it is more than the 18 it fell by. If you got 12, you subtracted the 6 instead of adding it: check which way the other one moved."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A site with 40 incidents per quarter is going to try out a tool. Which other site is more useful for comparison?",
+      "opciones": [
+        "One with 70, which has gone up and down along with it for the last two years",
+        "One with 40 this quarter, which has been rising while the first one falls",
+        "One with 41, which already uses the tool on half of its computers"
+      ],
+      "explicacion": "The one with 70. They don’t need to have the same number: they need to move alike. The second one matches this quarter by coincidence and is heading somewhere else. The third has already received part of the spending, so it doesn’t show what happens without it."
+    }
+  }
+}

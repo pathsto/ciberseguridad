@@ -1,0 +1,88 @@
+{
+  "original": "3592712d096b",
+  "titulo": "Finding out whether the spending did any good",
+  "saber_antes": [
+    "Subtract, take an average and work out a percentage. You don’t need to have done any other class in this stage.",
+    "Write a formula in a spreadsheet that uses the value of another cell. You can also do everything with a calculator.",
+    "Know that a difference between two groups can appear by chance, as in class 14 of Probability and statistics."
+  ],
+  "entender": [
+    "Why comparing before with after isn’t enough to know whether spending did any good.",
+    "Why you have to look at how much a number changed by itself before attributing the change to a tool.",
+    "Why something rare not having happened says little about the defence that was bought."
+  ],
+  "construir": {
+    "que": "A half-page measurement plan for spending that hasn’t happened yet, with a baseline, a comparison, a date and the result that would make you stop paying.",
+    "comprobar": "In the sheet with the two sites, put that the other one fell by the same amount as the one that uses the tool: the change in the gap has to be zero. To know whether the sheet catches a mistake, try it with four numbers: one site goes from 10 to 6 and the other, from 12 to 11. It has to give −3. Then test your plan with three invented results: in each one it has to say, without any doubt, whether you keep paying."
+  },
+  "objetivos": [
+    "Work out how much of a change can be attributed to spending, by comparing with another site, and say on what condition.",
+    "Decide whether a change exceeds what already changed by itself, and estimate how many more quarters are needed if it doesn’t.",
+    "Classify measures: they say that something was installed, that it works, that it saves time or that it changed something for the organization.",
+    "Work out how likely it was for an incident not to happen without the defence.",
+    "Write, before spending, a measurement plan with the result that would make you stop paying."
+  ],
+  "bibliografia": {
+    "magenta-anexo-a": {
+      "para_que": "In English. “A2.7. Difference-in-difference”: the comparison of two groups, its condition and its limits. It’s the first reading in the practice."
+    },
+    "nist-800-55": {
+      "para_que": "In English. §§3.3.1 to 3.3.4: the four kinds of measure, with security examples. It’s the second reading in the practice."
+    },
+    "magenta-ia": {
+      "para_que": "In English. §2.3, “Establishing a baseline”: why data is collected before starting and what to do if it’s already too late."
+    },
+    "error-estandar-es": {
+      "para_que": "In Spanish. The same explanation as the next entry."
+    },
+    "error-estandar-en": {
+      "para_que": "In English, “Exact value”: why it takes four times as much data to halve the error."
+    },
+    "dif-en-dif-es": {
+      "para_que": "In Spanish, the introduction: the same method, with another example and the parallel trends condition."
+    },
+    "dif-en-dif-en": {
+      "para_que": "In English, “General definition” and “Assumptions”: the method explained with a graph, and what it assumes."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Twelve fewer cases (8 min)",
+      "texto": "Fictional case. A year ago, a chain of bookshops bought a tool against fake emails for one of its shops. This year that shop had 12 fewer incidents than the year before. Someone says: “It worked. Let’s renew”. What would you ask before agreeing? How would you estimate how many incidents there would have been without the tool? What should have been recorded before buying it? Answer without looking anything up and keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (6 min)"
+    },
+    "lectura": {
+      "titulo": "What would have happened anyway"
+    },
+    "chequeo-1": {
+      "titulo": "What to compare with (7 min)"
+    },
+    "lectura-2": {
+      "titulo": "Could it have happened anyway?"
+    },
+    "chequeo-2": {
+      "titulo": "What changes by itself (8 min)"
+    },
+    "lectura-3": {
+      "titulo": "Decide it before spending"
+    },
+    "chequeo-3": {
+      "titulo": "What each measure says (7 min)"
+    },
+    "practica": {
+      "titulo": "Two sites and an incident that didn’t happen"
+    },
+    "error": {
+      "titulo": "The report on the two depots (20 min)",
+      "pista": "For each statement that attributes something to spending, ask yourself what would have happened without it, and which line or calculation tells you so."
+    },
+    "final": {
+      "titulo": "New cases (26 min)"
+    },
+    "entrega": {
+      "titulo": "Your measurement plan (16 min)"
+    }
+  }
+}
