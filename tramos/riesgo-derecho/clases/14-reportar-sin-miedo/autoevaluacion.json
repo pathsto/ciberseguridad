@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un acuario de barrio pasó de avisar los problemas en un cuaderno a hacerlo por mensaje. Los tres últimos avisos en el cuaderno tardaron 30, 35 y 50 minutos. Los tres primeros por mensaje, 5, 8 y 200. El de 200 fue de una persona que estaba buceando en la pileta grande cuando lo notó. ¿Qué frase sostienen estos datos?",
+      "opciones": [
+        "Con el mensaje empeoró: el promedio subió de 38 a 71 minutos",
+        "La mediana bajó de 35 a 8 minutos, y la demora de 200 tiene su propia explicación",
+        "El mensaje hace que la gente avise antes: la mediana bajó de 35 a 8 minutos"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. La primera hace bien la cuenta y saca una conclusión que cuelga de un solo caso, que se explica solo: nadie avisa debajo del agua. La tercera también tiene bien los números, pero asegura una causa con tres casos de cada lado. Decir qué bajó, y qué caso hay que mirar aparte, es todo lo que se puede."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un puesto de diarios, Lisandro dejó la caja sin cerrar por sexta vez. La encargada ya habló con él cinco veces. La cerradura está rota desde hace dos meses y no cierra. ¿Qué respuesta corresponde?",
+      "opciones": [
+        "Una conversación a solas, con un cambio acordado y una fecha",
+        "Ninguna: si nadie se llevó nada, no hay de qué ocuparse",
+        "Arreglar la cerradura; hablar de nuevo con él no cambia nada"
+      ],
+      "correcta": 2,
+      "explicacion": "Arreglar la cerradura. «Sexta vez» y «ya habló con él» empujan a pensar en un descuido repetido, pero antes hay que preguntar si se podía cumplir, y no se podía. La segunda opción mira cuánto se perdió, y eso no dice qué pasó ni si va a volver a pasar."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una escuela de fotografía escribió tres acciones después de perder un disco con fotos de alumnos. Todas tienen responsable y fecha. ¿Cuál cambia lo que va a pasar un día en que nadie se acuerde del incidente?",
+      "opciones": [
+        "Pedirle a cada persona que revise su bolso antes de salir",
+        "Guardar las fotos cifradas, de modo que sin la clave no se puedan abrir",
+        "Hacer firmar a todo el equipo que leyó la regla sobre los discos"
+      ],
+      "correcta": 1,
+      "explicacion": "Guardarlas cifradas: si se pierde otro disco, quien lo encuentre no puede ver las fotos sin la clave. No evita perderlo, y por eso conviene además tener otra copia. Revisar el bolso ayuda solo si alguien se acuerda, y ese día nadie se acuerda. La firma muestra que la regla se leyó, no que el disco esté a salvo."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una empresa de mudanzas, Abel avisa: «Dejé la lista de clientes en un taxi». Era la primera vez. A la semana, el dueño quiere contarlo en la reunión para que todos aprendan. ¿Qué texto usarías?",
+      "opciones": [
+        "«Se perdió una lista impresa de clientes en un taxi. Desde hoy, la lista se ve en el teléfono y no se imprime»",
+        "«A un compañero, que prefiere no ser nombrado, se le perdió la lista. Tengamos todos más cuidado»",
+        "«Hubo un problema con unos datos. Ya está resuelto y no hace falta entrar en detalles»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: dice qué pasó y qué cambió, sin hablar de quién. La segunda no da el nombre, pero invita a adivinarlo, y no cambia nada. La tercera cuida a Abel y no le enseña nada a nadie: contar el hecho y el cambio es lo que hace que el próximo aviso valga la pena."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un teatro dice: «Nuestra vía para avisar problemas funciona: hay un número, está en todos los camarines y este año no hubo ningún aviso». ¿Qué muestra cada una de las tres cosas? ¿Qué prueba harías, sin esperar a que pase algo?",
+      "respuesta_modelo": "El número y los carteles muestran que la vía existe. Que no haya avisos muestra que nadie avisó: puede no haber pasado nada, o que nadie atienda, o que dé miedo. Haría una prueba: llamar desde un camarín un sábado a la noche, en plena función, y anotar si atienden, cuánto tardan y qué contestan.",
+      "explicacion": "Junta esta clase con la 5 de este tramo: algo que existe no es algo que funcionó. Una prueba muestra que ese sábado atendieron, no que la gente se anime a llamar. Para eso sirve preguntar, sin nombres, si alguien tuvo un problema este año y no lo contó."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una rotisería, un agente propone las compras y Mabel las aprueba. El informe dice: «El agente hizo un desastre y Mabel, que está siempre en la luna, aprobó 300 kilos de papas. Lo confesó al día siguiente». Se sabe: lo aprobó el lunes a las 22:10; lo notó el martes a las 8, cuando llegó el camión, y lo dijo a las 8:05; ese lunes tuvo que aprobar 60 compras una por una, y la pantalla no marca las cantidades fuera de lo común. Reescribí el informe y proponé una acción.",
+      "respuesta_modelo": "«El lunes a las 22:10 se aprobó una compra de 300 kilos de papas que había propuesto el agente. Era una de 60 compras aprobadas una por una ese día. La pantalla no marca las cantidades fuera de lo común. La persona que la aprobó lo notó el martes a las 8, cuando llegó el camión, y avisó a las 8:05». Acción: quien configura el agente le pone un tope por producto; lo que lo pasa queda aparte y no se aprueba junto con el resto. Con fecha, y se prueba con una compra inventada de 300 kilos.",
+      "explicacion": "«Al día siguiente» suena a que se lo guardó, y tardó cinco minutos desde que lo notó. «El agente hizo un desastre» tampoco sirve: no dice qué cambiar, y un agente no puede hacerse responsable. También hay que averiguar por qué propuso 300. Vale otra acción, si no es pedirle a Mabel que mire mejor."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un club de patín, una regla dice: «Quien pierda una llave será multado». Otra: «Toda llave perdida se avisa en el día». En enero estaban las doce llaves. En todo el año nadie avisó, y en el recuento de diciembre faltan cuatro. ¿Qué muestra el recuento? ¿Cómo dejarías las dos reglas?",
+      "respuesta_modelo": "Muestra que faltan cuatro llaves y que ninguna se avisó. No muestra quién las tenía, ni desde cuándo faltan, ni que nadie avisó por la multa, aunque es una buena sospecha. Dejaría una sola regla: quien nota que falta una llave llama ese día a la encargada; avisar no tiene multa; la encargada cambia esa cerradura y anota la fecha. Si no la encuentra, llama a quien la reemplaza.",
+      "explicacion": "Acá sí se sabe que hubo cosas sin avisar, porque hay otra fuente: el recuento. Las dos reglas se pueden cumplir a la vez, así que no se contradicen como en la clase 4 de este tramo. Pero una le pone precio a cumplir la otra. Lo que hay que proteger es la puerta, y para eso importa saberlo el mismo día."
+    }
+  ]
+}

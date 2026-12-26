@@ -282,7 +282,7 @@
       "url": "https://www.argentina.gob.ar/normativa/nacional/ley-26994-235975/actualizacion",
       "licencia": "CC-BY-4.0",
       "idioma": "es",
-      "por_que": "Clases 7, 8, 9 y 15. Leído: el artículo 5, sobre desde cuándo rige una ley, el 7 de la Ley 26.994, con la fecha en que empezó el código, el 6, sobre cómo se cuentan los días, el 320 y el 328, sobre quién lleva contabilidad y cuánto guarda los comprobantes, y los artículos 263, 959, 961, 1753, 1757 y 1758. Los seis últimos hablan del silencio, de cómo se cambia un contrato, de buena fe y de quién responde por otras personas, cosas y actividades. No nombran a los agentes de IA: aplicarlos a uno es interpretación. Consultada el 23 de diciembre de 2026.",
+      "por_que": "Clases 7, 8, 9 y 15. Leído: el artículo 5, sobre desde cuándo rige una ley, el 7 de la Ley 26.994, con la fecha en que empezó el código, el 16, sobre qué se llama cosa, el 6, sobre cómo se cuentan los días, el 320 y el 328, sobre quién lleva contabilidad y cuánto guarda los comprobantes, y los artículos 263, 959, 961, 1753, 1757 y 1758. Los seis últimos hablan del silencio, de cómo se cambia un contrato, de buena fe y de quién responde por otras personas, cosas y actividades. No nombran a los agentes de IA: aplicarlos a uno es interpretación. Consultada el 23 de diciembre de 2026.",
       "tipo": "documento",
       "revisado": null
     },
@@ -337,7 +337,7 @@
       "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/HTML/?uri=CELEX:02024R1689-20260727",
       "licencia": "CC-BY-4.0",
       "idioma": "es",
-      "por_que": "Clases 7 y 15. Leído: el aviso inicial, los artículos 2, 3, 26, 50, 99, 111 y 113 y el punto 3 del anexo III. Ya trae las fechas que cambió el Reglamento 2026/1744. El propio texto avisa que no tiene efecto jurídico. Consultada el 23 de diciembre de 2026.",
+      "por_que": "Clases 7 y 15. Leído: el aviso inicial, los artículos 2, 3, 6, 25, 26, 50, 99, 111 y 113 y el anexo III. Ya trae las fechas que cambió el Reglamento 2026/1744. El propio texto avisa que no tiene efecto jurídico. Consultada el 23 de diciembre de 2026.",
       "tipo": "documento",
       "revisado": null
     },
@@ -348,7 +348,7 @@
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clases 7 y 15. Es la misma versión en inglés; en esta edición se leyeron el aviso inicial y los artículos 50, 99, 111 y 113. Consultada el 23 de diciembre de 2026.",
+      "por_que": "Clases 7 y 15. Es la misma versión en inglés; en esta edición se leyeron el aviso inicial, los artículos 2, 3, 6, 25, 26, 50, 99, 111 y 113 y el anexo III. Consultada el 23 de diciembre de 2026.",
       "tipo": "documento",
       "revisado": null
     },
@@ -360,6 +360,17 @@
       "licencia": "licencia sin comprobar (solo enlace)",
       "idioma": "es",
       "por_que": "Clases 8 y 15. Leído: V.A, quién decide sobre los datos; IV.C, sobre la memoria; V.D, cómo cambia el registro al sumar un agente; V.E, sobre los derechos de las personas, y el comienzo de VII.A, sobre gobernanza. Es una orientación de 2026 para España.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aepd-agentica-en",
+      "titulo": "Inteligencia artificial agéntica desde la perspectiva de protección de datos (en inglés)",
+      "autor": "Agencia Española de Protección de Datos",
+      "url": "https://www.aepd.es/en/guides/agentic-artificial-intelligence.pdf",
+      "licencia": "licencia sin comprobar (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 15. Es la edición en inglés, versión 1.1 de febrero de 2026; la española es la 1.2. Leído: en VII.A, la lista de elementos básicos, páginas 52 y 53, que coincide con la española. Consultada el 26 de diciembre de 2026.",
       "tipo": "documento",
       "revisado": null
     },
@@ -452,6 +463,50 @@
       "revisado": null
     },
     {
+      "id": "coreutils-sha2",
+      "titulo": "Manual de GNU Coreutils: sha256sum y las demás utilidades SHA-2",
+      "autor": "Free Software Foundation",
+      "url": "https://www.gnu.org/software/coreutils/manual/html_node/sha2-utilities.html",
+      "licencia": "GFDL-1.3-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: la página, y la de opciones comunes de cksum, donde está -c. Es el comando de Linux que calcula y compara hashes.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "shasum-perl",
+      "titulo": "shasum, documentación de Perl",
+      "autor": "Mark Shelor · Perl",
+      "url": "https://perldoc.perl.org/shasum",
+      "licencia": "licencia sin comprobar (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: las opciones y la descripción. Es el comando que trae macOS; con -a 256 calcula SHA-256.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "get-filehash-es",
+      "titulo": "Get-FileHash, documentación de PowerShell",
+      "autor": "Microsoft",
+      "url": "https://learn.microsoft.com/es-es/powershell/module/microsoft.powershell.utility/get-filehash",
+      "licencia": "CC-BY-4.0",
+      "idioma": "es",
+      "por_que": "Clase 11. Leído: la descripción y el primer ejemplo. Es el comando de Windows. Explica que el nombre se puede cambiar sin cambiar el hash.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "get-filehash-en",
+      "titulo": "Get-FileHash, documentación de PowerShell (en inglés)",
+      "autor": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Es la edición original de la misma página.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "ncsc-phishing",
       "titulo": "Ataques de phishing: defender a tu organización",
       "autor": "National Cyber Security Centre (Reino Unido)",
@@ -518,6 +573,28 @@
       "revisado": null
     },
     {
+      "id": "cultura-justa-es",
+      "titulo": "Reglamento (UE) 376/2014, sobre notificación de sucesos en la aviación civil, texto consolidado del 11 de septiembre de 2018",
+      "autor": "Parlamento Europeo y Consejo de la Unión Europea · EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02014R0376-20180911",
+      "licencia": "CC-BY-4.0",
+      "idioma": "es",
+      "por_que": "Clase 14. Leído: el aviso inicial, el artículo 2, punto 12, y el artículo 16. Define la cultura justa, protege a quien avisa y a quien aparece mencionado, y dice cuándo esa protección no vale. Vale para la aviación civil; la clase lo usa como ejemplo. El propio texto dice que no tiene efecto jurídico. Consultado el 26 de diciembre de 2026.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cultura-justa-en",
+      "titulo": "Reglamento (UE) 376/2014, sobre notificación de sucesos en la aviación civil, texto consolidado del 11 de septiembre de 2018 (en inglés)",
+      "autor": "Parlamento Europeo y Consejo de la Unión Europea · EUR-Lex",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02014R0376-20180911",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 14. Es la misma versión, en inglés. Leído: el aviso inicial, el artículo 2, punto 12, y el artículo 16. Consultado el 26 de diciembre de 2026.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "cnudmi-es",
       "titulo": "Ley Modelo de la CNUDMI sobre Contratación Automatizada (2024)",
       "autor": "Comisión de las Naciones Unidas para el Derecho Mercantil Internacional",
@@ -535,7 +612,7 @@
       "url": "https://uncitral.un.org/sites/default/files/mlac_en.pdf",
       "licencia": "© Naciones Unidas (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 15. Es el mismo texto oficial en inglés; los artículos se leyeron en español.",
+      "por_que": "Clase 15. Es el mismo texto oficial en inglés. Leído completo.",
       "tipo": "documento",
       "revisado": null
     }
