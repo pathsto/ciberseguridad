@@ -1,0 +1,28 @@
+{
+  "original": "ae482b85ff78",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "At the planetarium there’s 3,000, P is mandatory and R is useless without S. How much do P, R and S cost together and how many hours do they give, from minimum to maximum? With the highest-minimum criterion, which combination do you choose?",
+      "respuesta_modelo": "They cost 900 plus 850 plus 700, 2,450, and give from 150 to 230 hours. I choose P, R and S: they beat P, Q and S, which give at least 140.",
+      "explicacion": "It’s 2,450 and from 150 to 230 hours. Among those that meet the conditions it has the highest minimum. It would also win on the maximum, 230 against 190: here the two criteria agree. There’s 550 left over, and no other request fits in that."
+    },
+    "c2-2": {
+      "enunciado": "At the planetarium someone proposes P, Q and R: “They cost 2,950, they fit in the 3,000 and they give at least 210 hours”. What do you answer?",
+      "opciones": [
+        "That they’re right: it gives the most hours",
+        "That it can’t be done: R is missing S",
+        "That it can’t be done: it goes over the cap"
+      ],
+      "explicacion": "It can’t be done: R is useless without S, so its 100 hours won’t arrive. The sum of the costs is right and fits under the cap. That’s why it’s better to check the conditions before adding up hours: once the hours are in view, it’s harder to rule it out. Adding S doesn’t fix it either, because it comes to 3,650."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A team wrote down that it would choose by the highest minimum. Two combinations are left: one gives from 300 to 340 hours and the other from 260 to 420. What does it do?",
+      "opciones": [
+        "It chooses the first and says the other would win on the maximum",
+        "It chooses the second, because it can reach 420",
+        "It chooses the second, because its midpoint is higher"
+      ],
+      "explicacion": "The first: 300 against 260. The other two change the criterion after seeing the numbers, and that way you can always make the one you like win. The midpoint is another reasonable criterion, 340 against 320, if it’s chosen beforehand. Saying that the other would win on the maximum gives the reader a fact that matters."
+    }
+  }
+}

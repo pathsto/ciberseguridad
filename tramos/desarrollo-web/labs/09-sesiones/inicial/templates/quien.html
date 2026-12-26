@@ -1,0 +1,6 @@
+{% if persona %}
+    <header>
+      <p>Entraste como {{ persona.nombre }}.</p>
+      <form method="post" action="/salir"><button>Salir</button></form>
+    </header>
+{% endif %}
