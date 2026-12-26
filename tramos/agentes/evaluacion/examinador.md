@@ -76,7 +76,7 @@ Escribila con esta forma:
 3. **Qué repasar**, según esos criterios:
    - Encontrar las fallas: la clase de la falla que no vi. Son la 3 (contratos), 5 (memoria), 6 (permisos), 7 (confirmar), 8 (reintentos), 9 (límites) y 10 (registros).
    - Probar, arreglar y predecir: clases 11 (probar el programa) y 12 (corregir por el estado final).
-   - Elegir quién lo hace: clase 1.
+   - Elegir quién lo hace: clases 2 (al final de la parte 2 de la práctica) y 1.
    - Separar lo que dijo de lo que hizo: clases 2 (quién ejecuta), 8 y 10.
    - Decidir con una serie: clases 13 (corridas) y 14 (costo).
    - Usar los tramos anteriores: el tema de la pregunta, en Cómo funcionan los modelos de IA o en Datos y bases de datos.

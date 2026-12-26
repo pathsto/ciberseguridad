@@ -1,5 +1,5 @@
 ---
-original: 11f34aa3a10f
+original: 040eb25a75d5
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Agent design and verification**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 16. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -80,7 +80,7 @@ Write it in this form:
 3. **What to review**, according to those criteria:
    - Find the faults: the class for the fault I missed. They are 3 (contracts), 5 (memory), 6 (permissions), 7 (confirming), 8 (retries), 9 (limits) and 10 (logs).
    - Test, fix and predict: classes 11 (testing the program) and 12 (marking by the final state).
-   - Choose who does it: class 1.
+   - Choose who does it: classes 2 (at the end of part 2 of the practice) and 1.
    - Separate what it said from what it did: classes 2 (who runs things), 8 and 10.
    - Decide with a series: classes 13 (runs) and 14 (cost).
    - Use the earlier stages: the topic of the question, in How AI models work or in Data and databases.
