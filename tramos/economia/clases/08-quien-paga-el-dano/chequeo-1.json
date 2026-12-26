@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una empresa puede arreglar una falla de su programa por 700. Si no la arregla, ella pierde 200 y cinco clientes pierden 150 cada uno, sin que nadie se los pague. ¿Qué conviene?",
+      "opciones": [
+        "No arreglar, para la empresa y para todos juntos",
+        "Arreglar, para la empresa y para todos juntos",
+        "No arreglar para la empresa; arreglar para todos juntos"
+      ],
+      "correcta": 2,
+      "explicacion": "Son dos cuentas. La empresa compara 200 con 700 y le conviene no arreglar. Todos juntos pierden 200 más 750, o sea 950, y arreglar cuesta 700. La primera opción se queda con la cuenta de la empresa. La segunda supone que la empresa ya mira lo que pierden los demás, y en el caso nadie se lo cobra."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller de bicicletas no actualizó su sistema de turnos y se perdieron los de un día. ¿Cuál de estos costos es una externalidad?",
+      "opciones": [
+        "Las horas que el taller gastó en rearmar la agenda",
+        "El viaje en vano de una clienta, que nadie le paga",
+        "El descuento que el contrato obliga al taller a darle a un cliente"
+      ],
+      "correcta": 1,
+      "explicacion": "El viaje de la clienta: ella no decidió no actualizar y nadie se lo paga. Las horas las pierde el taller, que es quien decidió. El descuento beneficia a otra persona, pero sale del taller por contrato: ya está en su cuenta. Lo que define a la externalidad es que el costo quede afuera de la cuenta de quien decide."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé a Rita: actualizar le cuesta 600; si no, ella pierde 150 y cada comercio, 100. ¿Desde cuántos comercios conviene actualizar, mirando a todos juntos? ¿Cambia con eso la decisión de Rita?",
+      "respuesta_modelo": "Desde 5: 150 más 500 da 650, más que 600. Con 4 son 550 y no conviene. La decisión de Rita no cambia: para ella siguen siendo 150 contra 600, con 5 comercios o con 50.",
+      "explicacion": "La cantidad de gente afectada mueve la cuenta de todos y deja quieta la de quien decide. Por eso «somos muchos» no alcanza como argumento para Rita, mientras nadie le lleve ese costo a su cuenta."
+    }
+  ]
+}

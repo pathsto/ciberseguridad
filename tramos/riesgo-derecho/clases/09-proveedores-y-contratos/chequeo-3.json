@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El contrato de una juguetería con la empresa que aloja su página dice que la juguetería puede probar la seguridad de la página si avisa antes. En la página hay un agente que contesta preguntas, de otra empresa, con otro contrato que no habla de pruebas. La juguetería ya avisó. ¿Puede probar también al agente?",
+      "opciones": [
+        "Sí: el agente aparece dentro de la página",
+        "No por ahora: nadie que pueda darlo dio ese permiso",
+        "No, nunca: a un agente ajeno no se lo puede probar"
+      ],
+      "correcta": 1,
+      "explicacion": "No por ahora. La empresa que aloja la página habló de la página, y el agente es de otra. Hay que pedirle permiso por escrito a la empresa del agente y esperar la respuesta. La primera opción confunde dónde se ve algo con quién decide sobre eso. La tercera cierra una puerta que nadie cerró: con un permiso, se puede."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un proveedor puede tardar semanas en descubrir que alguien leyó datos sin permiso. ¿Cuál de estos plazos no puede vencer antes de que el proveedor lo sepa, y tampoco lo deja elegir cuándo empieza a contar?",
+      "opciones": [
+        "48 horas desde que alguien leyó los datos",
+        "48 horas desde que termina de investigar",
+        "48 horas desde que se entera de la lectura"
+      ],
+      "correcta": 2,
+      "explicacion": "Desde que se entera. El número es el mismo en las tres: cambia el momento. Desde que alguien leyó, el plazo puede vencer antes de que nadie lo sepa. Desde que termina de investigar, el proveedor decide cuándo termina. Conviene pedir también que el aviso diga cuándo se enteró, para que conste."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé a la cláusula del taller: «Los datos se eliminarán oportunamente al finalizar el servicio». Decí qué partes le faltan y escribila de nuevo.",
+      "respuesta_modelo": "Faltan quién borra, cuáles datos, en cuánto tiempo, cómo consta y qué pasa antes con la copia. «Cuando el servicio termina, por cualquier motivo, el Proveedor le entrega al taller una copia de sus datos dentro de los 10 días corridos. A los 20 días borra todo, también de sus copias de respaldo, y lo confirma por escrito. Si el taller no contesta, borra igual».",
+      "explicacion": "El plazo puede ser otro. Lo que no puede faltar es un número y desde cuándo se cuenta, porque «oportunamente» deja la fecha en manos de una sola parte. «Al finalizar» dice cuándo empieza, no cuándo tiene que estar hecho. Si no pusiste la entrega de una copia, fijate el orden: después de borrar ya no hay qué entregar."
+    }
+  ]
+}
