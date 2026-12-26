@@ -1,5 +1,5 @@
 """Otra página, en otro puerto de esta máquina, que intenta mostrar el taller en un marco."""
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PAGINA = """<!doctype html>
 <html lang="es">
@@ -20,4 +20,5 @@ class Otra(BaseHTTPRequestHandler):
 
 
 print("Otra página en http://127.0.0.1:8019 (Ctrl y C para cortar)", flush=True)
-HTTPServer(("127.0.0.1", 8019), Otra).serve_forever()
+# De a varios: hay navegadores que abren una conexión de más y la dejan esperando.
+ThreadingHTTPServer(("127.0.0.1", 8019), Otra).serve_forever()

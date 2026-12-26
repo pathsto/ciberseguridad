@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Con una herramienta nueva, lo que separa a dos sedes bajó 5: el cambio fue −5. En los seis trimestres anteriores, sin herramienta, los cambios habían sido −3, +6, −2, −4 y +3. ¿Qué se puede concluir?",
+      "opciones": [
+        "Que la herramienta bajó 5, porque ninguna baja anterior llegó a eso",
+        "Que la herramienta no sirve, porque antes hubo un cambio mayor",
+        "Que no se sabe, porque sin herramienta ya había cambiado 6"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sabe. El cambio de +6 cuenta aunque sea hacia el otro lado: muestra cuánto se mueve sola esa diferencia. Mirar solo las bajas es elegir los datos. Y que no se destaque no demuestra que la herramienta no sirva: puede haber bajado 5 y no poder verse todavía."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Escribí lo que completaste sobre las piletas y los correos falsos: los cambios que faltaban, la conclusión y cuántos trimestres hacen falta de cada lado.",
+      "respuesta_modelo": "Faltaban +6, −5, −3 y −3: con la charla, Centro queda 3 por debajo de Parque, y lo que las separa cambió −3. Antes ya había cambiado 6, así que no se sabe. Con cuatro trimestres, 6 dividido 2 da 3, que no es menos que 3. Hacen falta cinco: 6 dividido 2,24 da 2,7.",
+      "explicacion": "En orden: +6 en el trimestre 3, −5 en el 4 y, en el 5, −3 en las dos columnas. Si contestaste cuatro, fijate que el cambio tiene que ser mayor que lo que se mueve solo, y ahí son iguales. Los cinco son de cada lado: también hay que tener cinco anteriores para promediar."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un sótano tiene, cada año, un 30 % de probabilidad de inundarse, pase lo que pase los otros años. Pusieron un sensor que corta el agua y en dos años no se inundó. ¿Qué dice eso del sensor?",
+      "opciones": [
+        "Que funciona, porque evitó al menos una inundación",
+        "Muy poco, porque sin sensor pasaba casi la mitad de las veces",
+        "Que no hacía falta, porque el sótano igual no se inundaba"
+      ],
+      "correcta": 1,
+      "explicacion": "Muy poco: 0,7 por 0,7 da 0,49. Sin sensor, dos años secos pasaban 49 de cada 100 veces. La primera opción cuenta como evitada una inundación que quizás no iba a venir. La tercera se pasa para el otro lado: con un 30 % por año, el riesgo existía. Conviene probar el sensor con un balde de agua."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 ---
-original: a24e6d5c0219
+original: c6c709e1498e
 ---
 # A log that answers
 

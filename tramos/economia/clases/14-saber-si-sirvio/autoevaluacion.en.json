@@ -1,0 +1,47 @@
+{
+  "original": "4d37d161d72e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A zoo has two entrances. At one it put a new control in place, and entries with someone else’s pass fell from 50 to 38 per quarter. At the other, without the control, they fell from 47 to 41. In the six previous quarters, the gap between the two entrances changed by 2, 3, 1, 2 and 3. Nothing else changed at only one. What can be concluded?",
+      "opciones": [
+        "The control prevented about 12 entries in the quarter",
+        "The control prevented about 6 entries in the quarter",
+        "We can’t tell, because they also fell without the control"
+      ],
+      "explicacion": "About 6. The first fell by 12 and the other by 6. The gap went from 3 to −3: it changed by 6, twice the most it had changed by itself. The 12 includes what fell anyway. The other one also falling doesn’t stop us from knowing: that’s exactly why it’s subtracted. It’s still an estimate, with a single quarter."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A tool seems to prevent 4 incidents per quarter. Without it, the gap between the two sites had already changed by as much as 10 from one quarter to the next. There’s only one quarter with the tool. What do you conclude? How many quarters would be needed on each side? The square root of 6 is 2.45; that of 7, 2.65. What would you do if nobody wants to wait that long?",
+      "respuesta_modelo": "We can’t tell: 4 is less than 10. Seven are needed on each side: 10 divided by 2.45 is 4.1 and 10 divided by 2.65 is 3.8. Six more with the tool are missing. If that’s a lot, I’d measure something that happens more often, such as the harmful test emails it stops, or add more sites.",
+      "explicacion": "Seven, because with six it still comes to 4.1, more than 4. A year and a half more of waiting may not be worth it, and saying so is also an answer. What isn’t valid is lowering the bar so that the result comes out well. If you proposed another measure, check that it’s about whether it works and not only about whether it was installed."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A printing company hired a service to get back to work quickly after a serious outage. An outage like that happens, on average, once every ten years. In one year it has to decide whether to renew it. What is it best to measure?",
+      "opciones": [
+        "Whether or not there was a serious outage during that year",
+        "On how many computers the service was configured",
+        "How long it takes to get back to work in a practice outage"
+      ],
+      "explicacion": "The practice outage. It can be done several times in the year and shows what was bought: getting back quickly. Not having a serious outage in a year is the most likely thing with or without the service, and besides, the service doesn’t promise to prevent it. The configuration says that it was installed, not how long it takes."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Since March, the Este depot has used a new filter. In March a bonus also started for whoever runs Este if their depot records few incidents. That same person records them. At Oeste there’s no filter and no bonus. Recorded incidents fell by 9 at Este and by 1 at Oeste, and before, that gap never changed by more than 2. Can 8 be attributed to the filter? What would you look at?",
+      "respuesta_modelo": "No. In March two things changed at Este, and the bonus can also bring down what is recorded without bringing down what happens. I’d look at a record that person doesn’t keep, such as the computers the help desk cleaned, at both depots.",
+      "explicacion": "The difference of 8 stands out, but the comparison requires that nothing else has changed on only one side. Standing out says that something changed, not what. Nor do we know that this person hid incidents: the case only shows that recording fewer is in their interest. A second measure, recorded by someone else, is needed."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. Five branches always have between 28 and 34 incidents per quarter. The last one was odd: a single branch reached 48, and that’s why a new tool was put there. The following quarter it had 32, and the other four stayed the same. What can be said?",
+      "opciones": [
+        "That the tool prevented about 16 incidents in the quarter",
+        "That 32 is also what you’d expect if nothing was done",
+        "That the tool is no use, because it went back to the usual"
+      ],
+      "explicacion": "It’s what you’d expect with nothing done. After a very odd quarter, the usual thing is to go back to normal. The gap between that branch and the others had already jumped by about 17 by itself, when it rose to 48. The subtraction gives 16 and is misleading, because the site was chosen for its worst moment. Nor does it prove that the tool is no use. The site should be chosen without looking at the latest figure."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A shipyard paid 5,000 to install a tool, and won’t get it back. Continuing to use it costs 400 per quarter. Each incident costs 100. With four quarters on each side, 3 fewer incidents per quarter are attributed to it, and those averages change by themselves by 0.5 at most. It has no other benefit. Someone says: “With what we’ve put in, we have to carry on”. What’s the best thing to do? Which fact would make you change your mind?",
+      "respuesta_modelo": "Stop paying for it. It saves 300 per quarter and costs 400. Even if it prevented 3.5, that would be 350. The 5,000 doesn’t come back with any option. I’d change my mind if it prevented more than 4 per quarter, if each incident cost more than about 133 or if continuing cost less than 300.",
+      "explicacion": "The tool works and even so it isn’t worth it: they’re two different questions. The 5,000 is already spent, whether they carry on or not. One fact that turns it around, with its number, is enough. If you said we can’t tell, notice that 3 is much more than 0.5: here there are enough quarters."
+    }
+  }
+}
