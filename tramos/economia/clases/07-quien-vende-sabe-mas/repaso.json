@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Cinco cajones de manzanas pesan 2, 4, 6, 8 y 10 kilos. Alguien se lleva el de 10. ¿Cuánto pesan en promedio los que quedan?",
+      "opciones": [
+        "6 kilos",
+        "5 kilos",
+        "4 kilos"
+      ],
+      "correcta": 1,
+      "explicacion": "5 kilos: quedan 2, 4, 6 y 8, que suman 20, y 20 dividido 4 da 5. 6 era el promedio con los cinco cajones. 4 sale de dividir 20 por 5, como si el cajón siguiera ahí con peso cero. Al sacar el más alto, el promedio baja aunque los demás no cambien. Hoy vas a usar eso varias veces seguidas."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una escuela, un sector aprueba solo hasta 400. Pide una impresora por 380 y, a la semana, al mismo proveedor, el cable y la bandeja que le faltan para usarla, por 60. Las compras para la misma necesidad se suman. ¿Puede aprobarlas el sector? ¿Se puede decir que quiso esquivar el tope?",
+      "respuesta_modelo": "No puede: juntas son 440 y pasan de 400. No se puede decir que lo quiso esquivar, porque el caso no cuenta el motivo.",
+      "explicacion": "380 más 60 da 440, así que el sector solo no alcanza. Lo segundo no se sabe: los datos muestran dos pedidos, no por qué se hicieron así. Separar lo que muestra un dato de lo que uno se imagina también te va a servir hoy, con lo que dice un proveedor."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una radio escriben: «Este programa no se paga, así que cualquier ahorro ya es ganancia». ¿Qué falta saber para darles la razón?",
+      "respuesta_modelo": "Qué harían las horas que lleva instalarlo si no se instala. Si servían para algo que ahorra más, se pierde. Si se buscó y no hay otro uso, tienen razón.",
+      "explicacion": "Falta el uso que tenían esas horas. Que algo no se pague no dice cuánto cuesta: hay que mirar la mejor alternativa que se deja. Si contestaste que la frase es falsa, volvé a mirarla: con horas que no servían para otra cosa, es cierta."
+    }
+  ]
+}

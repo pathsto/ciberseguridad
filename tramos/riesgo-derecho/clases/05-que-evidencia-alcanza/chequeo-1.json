@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un diario de barrio tiene una regla: todas las noches se hace una copia de su archivo. Hoy, para comprobarlo, alguien hace una copia a propósito y termina bien. ¿Qué muestra eso?",
+      "opciones": [
+        "Que las copias de este mes se hicieron",
+        "Que hoy se pudo hacer una copia",
+        "Nada, porque es una sola prueba"
+      ],
+      "correcta": 1,
+      "explicacion": "Que hoy se pudo hacer una copia. Es poco, pero es algo: el programa anda y hay lugar para guardarla. No dice si anoche se hizo, porque la de hoy la pidió una persona a propósito. Para saber qué pasó en el mes hay que mirar qué quedó de cada noche. El error más común es estirar una prueba de hoy a todo un período."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un control dice que a cada persona que entra a un sistema se le pide un segundo factor. Te mandan una captura de pantalla. Se ve una lista con las entradas del 1 al 15 de octubre y, en cada una, si se pidió. ¿Qué muestra?",
+      "opciones": [
+        "Que la medida existe: es una captura de hoy",
+        "Que la medida está escrita: es un documento",
+        "Qué pasó con el control en esas entradas"
+      ],
+      "correcta": 2,
+      "explicacion": "Qué pasó con el control en esas entradas. Son casos reales, con fecha y resultado, así que contesta a «¿funcionó?», para esas entradas y nada más. Que haya llegado como captura no cambia lo que muestra. Falta saber si la lista trae todas las entradas de esos días."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La persona de sistemas de un teatro cuenta: «El mes pasado el sistema bloqueó a alguien que probaba contraseñas». ¿Qué muestra eso, y qué le pedirías?",
+      "respuesta_modelo": "Por sí solo no muestra que el bloqueo exista ni que haya funcionado: es lo que cuenta. Dice dónde mirar. Le pediría el registro de ese día, con la hora, la cuenta y el bloqueo.",
+      "explicacion": "No hace falta pensar que miente para pedir el registro. Puede recordar otro mes u otro sistema. Si pediste «una prueba», fijate de qué: probar hoy el bloqueo muestra que existe hoy, y no que haya actuado el mes pasado."
+    }
+  ]
+}

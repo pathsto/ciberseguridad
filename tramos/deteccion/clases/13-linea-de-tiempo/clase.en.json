@@ -1,0 +1,84 @@
+{
+  "original": "147409fbe055",
+  "titulo": "Timeline: in what order it happened and what is not known",
+  "saber_antes": [
+    "Read a log line and say what it proves and what it doesn’t, as in class 11 of System security and identity.",
+    "Use a table in which each row holds between two times, and know why a shared account doesn’t name a person, as in class 3 of this stage.",
+    "Complete a short function in Python and run a program from a terminal, as in class 4 of Computer architecture and operating systems.",
+    "You don’t need to have done class 12: the case comes in summary."
+  ],
+  "entender": [
+    "Why a list sorted by time doesn’t prove in what order things happened.",
+    "Why two events from the same clock keep their order even if their margins touch.",
+    "What separates a fact, a deduction and a gap, and what a “maybe” needs.",
+    "Why a conclusion that changed has to leave in writing what was believed before."
+  ],
+  "construir": {
+    "que": "The timeline of a case with logs from five machines: thirty corrected times with their margins, the pairs whose order isn’t known, eight rows with fact, deduction and gap, and the scope of the case, before and after a late record.",
+    "comprobar": "`check.sh` reviews the times, the pairs, the citations and that no order says more than the clocks give. Then take the clock condition out of `en_duda`: two extra pairs have to appear, and `check.sh` has to say that the same clock recorded them."
+  },
+  "objetivos": [
+    "Correct the time of an event with the known error of its clock, without erasing the original, and write down its margin.",
+    "Decide whether the order of two events is known or in doubt, depending on which clock they are from and whether their margins touch.",
+    "Separate in each row of a timeline the fact, what is deduced and the gap.",
+    "Set the limits of a case: first and last trace, and which accounts, machines and files are certainly affected and which may be.",
+    "Correct a conclusion when a late record arrives and leave in writing what was believed, why it changed and from when it is known."
+  ],
+  "bibliografia": {
+    "nist-registros": {
+      "para_que": "Public domain. “Inconsistent Timestamps”, in §2.3.1, is a reading in part 1 of the practice. Note 24 in §3.2 talks about adding or subtracting time from what an out-of-sync clock recorded."
+    },
+    "nist-incidentes": {
+      "para_que": "Public domain. RS.AN-03 is the other reading in part 1: the sequence of what happened and what was involved in each event. RS.AN-06 asks to record the facts and what was done."
+    },
+    "nist-forense": {
+      "para_que": "Public domain. §4.2.3 gives three reasons why a stored time may not be accurate."
+    },
+    "cisa-respuesta": {
+      "para_que": "“Correlate Events and Document Timeline” asks for a timeline in UTC, with the source of each piece of data and kept up to date with each finding."
+    },
+    "tiempo-rfc": {
+      "para_que": "§5.1 says when times can be sorted as if they were text, which is what the lab does with the corrected ones."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Had Bruno already left? (8 min)",
+      "texto": "Fictional case. At a recording studio, a work session was deleted. The door recorded that Bruno left at 18:02. The computer recorded that the session was deleted at 18:04, with the `sala` account, which several people use. Someone says: “Bruno had already left, so it wasn’t Bruno”. Can you say that with these two rows? What data would you ask for before accepting it, and what would each piece have to say for you to change your mind? Answer without looking anything up and explain why. Save your answer: you will go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "Correcting a time without erasing it"
+    },
+    "chequeo-1": {
+      "titulo": "What a wrong clock tells you (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "When you can say “before”"
+    },
+    "chequeo-2": {
+      "titulo": "Is it known which came first? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Fact, deduction and gap"
+    },
+    "chequeo-3": {
+      "titulo": "What is written and where (5 min)"
+    },
+    "practica": {
+      "titulo": "Thirty events, five clocks"
+    },
+    "error": {
+      "titulo": "The 26 January report (20 min)",
+      "pista": "Before doing the sum, look at two things: which clock each time is from and whether the one used is corrected."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "The case, as far as the clocks allow (20 min)"
+    }
+  }
+}

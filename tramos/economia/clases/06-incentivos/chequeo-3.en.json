@@ -1,0 +1,28 @@
+{
+  "original": "1246a8a6babf",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "The radio archive has 20 systems. In May all 20 are backed up and 18 finish without errors. In June, the company takes the two that fail off the list and 18 are backed up, all without errors. Which second measure gets worse with that change?",
+      "opciones": [
+        "How many backups finish without errors each night",
+        "How many of the 20 systems are on the list",
+        "What percentage of backups finish without errors each week"
+      ],
+      "explicacion": "The systems on the list: they fall from 20 to 18. The rewarded percentage rises from 90% to 100% and there isn’t a single extra good backup. Counting the backups without errors gives 18 in both months: it doesn’t get worse, although it helps you suspect something, because the percentage rose and that number stayed still. The third is the same rewarded measure, counted per week: it improves too."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A desk rewards harm avoided, and each person writes down the harm of the cases they close. In two months, the harm written down per case doubled. There’s no other information. What should be done first?",
+      "opciones": [
+        "Have another area, with no bonus, estimate the harm of some of those cases",
+        "Have the bonus paid back, because the numbers are inflated",
+        "Reward the number of cases, which nobody can exaggerate"
+      ],
+      "explicacion": "Ask for another estimate, from someone who isn’t paid for it. With what there is, you can’t tell whether the cases were more serious or too much was written down. The second takes as proven what still has to be found out. The third goes back to a rule that leaves out the important cases, and besides, the number can be exaggerated too: a case can be split in two."
+    },
+    "c3-3": {
+      "enunciado": "In the case of the two Google teams, why does it help that the error budget is the same number for both and that the monitoring system measures it?",
+      "respuesta_modelo": "Because the same thing now suits both of them: having budget left. Whoever develops doesn’t want to use it up, because their changes get stopped. And since monitoring measures it, neither of them can adjust the number in their favour.",
+      "explicacion": "They’re two different things. The shared number fixes the opposing goals. Having someone else measure it protects the record. If you only gave one, think about what would happen without the other: a shared number written down by one of the teams would bring the argument back."
+    }
+  }
+}

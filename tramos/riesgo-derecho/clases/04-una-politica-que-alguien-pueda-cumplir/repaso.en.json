@@ -1,0 +1,28 @@
+{
+  "original": "5fce73e85dc6",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. To log in to its appointment system, a hairdresser’s wants to ask for something more than the password, so that anyone who finds it out cannot get in. It is offered three ways. Which one adds a factor of a different kind?",
+      "opciones": [
+        "Answering what the first pet was, in addition to the password",
+        "Plugging in a registered security key, in addition to the password",
+        "Typing a secret six-digit number, in addition to the password"
+      ],
+      "explicacion": "The security key: it is something you have. The password, the pet and the secret number are things you know, so whoever gets hold of one can get hold of the others in the same way. As in class 5 of Introduction to security, you do not count steps: you look at what kind of proof each one is."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Two notes in force, signed by the same person, are about the same photo file. One says “it may be copied for the exhibition”. The other, “nothing is to be copied”. Neither says which one prevails. The person who has to prepare the exhibition needs the photos tomorrow. What do they do with the photos?",
+      "opciones": [
+        "They copy them, because one of the notes allows it and the exhibition is tomorrow",
+        "They copy half of them, to respect in part what each of the notes says",
+        "They do not copy them yet and ask the signer today to clarify which one applies"
+      ],
+      "explicacion": "They wait and ask. With two permissions that contradict each other there is no criterion for choosing one, and being in a hurry does not create it. Copying half invents a third agreement nobody signed. In this class the same thing happens inside a policy: if two rules ask for opposite things, the person doing the work is left without an answer."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An estate agency’s agent answers enquiries and has a tool connected that deletes listings. Nobody wants it to delete. In the prompt they wrote: “Do not delete listings”. In two months it has not deleted any. Is that enough to say that it cannot delete? What would you change?",
+      "explicacion": "What limits an agent is in the program, as you saw in class 13 of Introduction to security. It is also useful to say that deleting has to be approved by a person who sees the listing, although removing what is not used is firmer. The same goes for a policy: a rule about an agent is followed by whoever configures it, not by the sentence.",
+      "respuesta_modelo": "It is not enough: it shows that in those two months it did not delete, not that it cannot. The tool is still connected and the sentence is a request. I would disconnect the delete tool, and check it by trying it on a copy with made-up listings."
+    }
+  }
+}

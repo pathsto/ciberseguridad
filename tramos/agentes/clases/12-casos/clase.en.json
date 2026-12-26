@@ -1,0 +1,78 @@
+{
+  "original": "2b2e333c559e",
+  "titulo": "Cases that tell whether the job was done",
+  "objetivos": [
+    "Write cases with an initial state, a request, an expected final state and what must not happen, including those that are handed over.",
+    "Program a grader that looks at the final state and the log, without demanding a single path.",
+    "Test the grader with a reference and a wrong run for each case.",
+    "Compare the grader with your own judgment on twelve runs and explain each difference."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with lists, dictionaries, `for` and `if`, as in Problem solving and programming.",
+    "Read a table in a database and say what changed between two moments, as in Data and databases. You don't need to write SQL.",
+    "Open a terminal, move between folders and run a program. The first reading recalls what an agent, a tool and a run are."
+  ],
+  "entender": [
+    "Why an answer that sounds good doesn't show that the work is done, and what to look at instead.",
+    "What a grader that asks for the same steps demands too much of, and what one that looks at too little lets through.",
+    "Why the log is needed as well as the final state, and how the grader itself is tested."
+  ],
+  "construir": {
+    "que": "Eight cases for a help desk agent and a Python program that grades each run by how the database ended up and by what the log shows. It runs on your computer with a fake model, with no key and no internet.",
+    "comprobar": "Test the grader with a good run and a bad one for each case. Then write down your judgment on twelve runs, grade them and explain each difference. If you only give it good runs, a grader that passes everything looks perfect."
+  },
+  "bibliografia": {
+    "anthropic-evals": {
+      "para_que": "In English. “The structure of an evaluation” and “Going from zero to one” are the first reading in the practice: outcome, reference, cases on both sides and graders that don't demand one path."
+    },
+    "tau-bench": {
+      "para_que": "In English. §3 is the second reading: it compares the final database with the expected one and writes each request so that there's only one ending."
+    },
+    "hf-observabilidad-es": {
+      "para_que": "In Spanish. “Evaluando Agentes de IA” distinguishes between testing with prepared cases and watching real use, and says what each one sees that the other doesn't."
+    },
+    "hf-observabilidad-en": {
+      "para_que": "The same page, in English."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Five flawless answers (8 min)",
+      "texto": "Fictional case. A toy shop is going to use an agent that changes its customers' orders. To test it, Ramiro gives it five invented requests and reads the answers. They're all clear and friendly, and they say the change has been made. Ramiro writes down: “5 out of 5, approved”. The next day they find out that one of the orders is still as it was, and that another customer, whom nobody had mentioned, had their delivery address changed. What should Ramiro have looked at? What would you write down before running the test, so that there's no argument afterwards? Would you have to demand that the agent always follow the same steps? Answer without looking anything up. Also write down which fact would make you change your mind. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What a case contains (7 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What to look at and what to write (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Where it ended up, not the way it went (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Demanding too much, demanding too little (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What wasn't supposed to happen (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What gets through (6 min)"
+    },
+    "practica": {
+      "titulo": "Eight cases and a grader (185 min)"
+    },
+    "error": {
+      "titulo": "The notes about the grader (18 min)",
+      "pista": "For each note, find which check decides it and exactly what it compares. Then think about which run, or which grader, would give something else."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (18 min)"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "original": "2351e50cb2cf",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A neighbourhood newspaper has a rule: a backup of its archive is made every night. Today, to check, someone makes a backup on purpose and it finishes fine. What does that show?",
+      "opciones": [
+        "That this month’s backups were made",
+        "That a backup could be made today",
+        "Nothing, because it is a single test"
+      ],
+      "explicacion": "That a backup could be made today. It is not much, but it is something: the program runs and there is room to store it. It does not say whether last night’s was made, because someone asked for today’s on purpose. To know what happened during the month you have to look at what was left from each night. The most common mistake is to stretch a test done today over a whole period."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A control says that everyone who signs in to a system is asked for a second factor. You are sent a screenshot. It shows a list of the sign-ins from 1 to 15 October and, for each one, whether it was asked for. What does it show?",
+      "opciones": [
+        "That the measure exists: it is a screenshot from today",
+        "That the measure is written down: it is a document",
+        "What happened with the control in those sign-ins"
+      ],
+      "explicacion": "What happened with the control in those sign-ins. They are real cases, with a date and a result, so it answers “did it work?”, for those sign-ins and nothing else. That it arrived as a screenshot does not change what it shows. What is left to find out is whether the list has every sign-in from those days."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The systems person at a theatre says: “Last month the system blocked someone who was trying passwords”. What does that show, and what would you ask them for?",
+      "respuesta_modelo": "On its own it does not show that the block exists or that it worked: it is what they say. It tells you where to look. I would ask for that day’s log, with the time, the account and the block.",
+      "explicacion": "You do not have to think they are lying to ask for the log. They may be remembering another month or another system. If you asked for “a test”, look at what it would test: trying the block today shows that it exists today, not that it acted last month."
+    }
+  }
+}

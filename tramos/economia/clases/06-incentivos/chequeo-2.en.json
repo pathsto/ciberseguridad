@@ -1,0 +1,28 @@
+{
+  "original": "e7ea5bca91c9",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "At the language school there are 100 minutes and five cases (minutes and harm): P, 10 and 5; Q, 20 and 10; R, 30 and 20; S, 70 and 300; T, 40 and 15. Which day avoids the most harm and what does it leave unattended? How do you know there isn’t a better one?",
+      "respuesta_modelo": "S and R: 100 minutes and 320. P, Q and T are left, with 30. They’re the two that yield the most per minute (4.3 and 0.7) and they fill exactly the 100 minutes, so swapping either for another lowers the total.",
+      "explicacion": "You check it by adding up: 320 plus 30 gives the 350 of the total. Two cases are closed instead of four, and 30 is left unattended instead of 300. If you chose S, P and Q, that’s also 100 minutes, but they avoid 315: P and Q together yield less than R."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Dante is rewarded for the lowest average duration, with a minimum of three cases closed. Dante has already closed three, of 10, 15 and 20 minutes. There are two hours left and a 45-minute case that avoids a lot of harm. What happens to Dante’s average if they handle it?",
+      "opciones": [
+        "It falls, because it spreads the time over four cases",
+        "It stays at 15, because the minimum has already been met",
+        "It rises from 15 to 22.5, and the rule punishes them"
+      ],
+      "explicacion": "It rises to 22.5: 90 minutes over 4 cases. A case longer than the average always makes it worse. The first option notices that you divide by more cases and forgets that 45 minutes are added too. The minimum says from when the calculation counts; it doesn’t freeze it. If Dante stops, there’s no need to assume laziness: the rule rewards stopping."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. With the best possible rule, a desk avoids 900 of harm per day and leaves 400 unattended. Whoever delegates says: “Let’s offer a bigger bonus and that’s it”. People already use every minute and do the cases that avoid the most harm. What are they missing?",
+      "opciones": [
+        "That a bonus doesn’t add minutes: it takes more time or less work",
+        "That a bigger bonus takes several months to show results",
+        "That it’s better to reward the number of cases, which is easier to count"
+      ],
+      "explicacion": "That the bonus doesn’t add minutes. If all of them are already used, and on the best cases, there’s nothing left to choose differently: more bonus can bring haste or inflated numbers. The second doesn’t come from the case. The third swaps a rule that chooses well for a more convenient one, and that would leave more harm unattended, not less."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "795a2b486759",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "A fictional case. A library searches with `con.execute(\"SELECT titulo FROM libros WHERE autor = ?\", (autor,))`. Someone searches for `O'Brien`, who has two books on record. What happens?",
+      "opciones": [
+        "It gives an error, because the apostrophe closes the query’s text",
+        "Both books come back: the value travels separately from the query",
+        "None comes back, because the parameter takes out the apostrophe"
+      ],
+      "explicacion": "Both come back. The query arrives complete, with the `?`, and `O'Brien` arrives separately, as a value to compare. Nobody reads it as SQL and nobody takes anything out of it. The error in the first option appears when the surname is pasted into the query’s text. Today you will see what to do with what cannot go as a parameter."
+    },
+    "rep-2": {
+      "enunciado": "A fictional case. In a Bash script, `carpeta` holds `fotos viejas`, with a space. The script runs `ls $carpeta`, without quotes. What does `ls` receive?",
+      "opciones": [
+        "One argument, `fotos viejas`, with the space inside",
+        "One argument, `$carpeta`, because without quotes it is not replaced",
+        "Two arguments, `fotos` and `viejas`, and it looks for each one"
+      ],
+      "explicacion": "Two. Without quotes, Bash replaces the variable and then cuts the value at the spaces. With `\"$carpeta\"` only one would arrive. It matters today for two reasons: the shell reads and separates before calling the program, and a program receives a list of arguments, not a line."
+    },
+    "rep-3": {
+      "enunciado": "A fictional case. A report signs in to the database with a role that can only read two tables. Someone discovers that a query in that program pastes someone else’s text. What does that role achieve?",
+      "opciones": [
+        "It limits what can be done; the query can still be changed",
+        "It fixes the flaw: without write permission, there is no injection",
+        "Nothing: permissions do not count when the query is badly built"
+      ],
+      "explicacion": "It limits the damage. With that role, the database does not allow writing or reading other tables, even if the query changes. But it does change, and it can show rows from those two tables that the report was not meant to show. The third option errs the other way: the database checks permissions on every query. They are two defences, and it is worth having both: the cause is fixed in the program."
+    }
+  }
+}

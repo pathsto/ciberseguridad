@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En el agente de un club, el modelo acaba de contestar `{\"tipo\": \"herramienta\", \"nombre\": \"anotar_socia\", \"argumentos\": {\"nombre\": \"Irma\"}}`. ¿Qué cambió en la base hasta ese momento?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se agregó a Irma, porque el pedido está completo",
+        "Nada: falta que el programa lo ejecute",
+        "Se agregó a Irma, y falta que el modelo lo confirme"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. En el ciclo, el modelo pide y el programa hace. El pedido es un texto que nombra una función y sus datos. Recién cuando el programa la ejecuta, la herramienta puede cambiar algo, o contestar con un error. El error más común es tomar un pedido bien escrito por algo hecho. Hoy vas a mirar qué se ejecutó y cómo quedó todo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El programa de un vivero tiene una tabla con lo que su agente puede usar, y rechaza todo lo demás. Al armarla se olvidaron de `anotar_riego`, que el trabajo necesita. El modelo la pide. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se rechaza, y el olvido se nota porque el riego no queda anotado",
+        "Se ejecuta, porque nadie dejó escrito que estuviera prohibida",
+        "Se ejecuta la primera vez y queda sumada a la tabla"
+      ],
+      "correcta": 0,
+      "explicacion": "Se rechaza. Es la ventaja de enumerar lo permitido: un olvido frena algo bueno y se nota enseguida. Al enumerar lo prohibido, un olvido deja pasar algo malo y se nota tarde. Eso es lo que describe el segundo error. Hoy vas a usar la misma idea para decir qué puede cambiar en cada caso."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, `a = [\"pan\", \"pan\", \"sal\"]` y `b = [\"sal\", \"pan\"]`. ¿Qué dan `sorted(a) == sorted(b)` y `set(a) == set(b)`, en ese orden?",
+      "tipo": "opcion",
+      "opciones": [
+        "`True` y `True`",
+        "`True` y `False`",
+        "`False` y `True`"
+      ],
+      "correcta": 2,
+      "explicacion": "`False` y `True`. `sorted` ordena y conserva los repetidos: quedan tres elementos contra dos. Un `set` guarda cada valor una sola vez, así que los dos quedan con `pan` y `sal`. Si lo que importa es cuántas veces pasó algo, el `set` lo esconde. Hoy eso decide si se ve un aviso mandado dos veces."
+    }
+  ]
+}
