@@ -281,7 +281,7 @@ L2  deposito  15:39:50  contraseña equivocada de limpieza, desde 10.66.7.31
 L3  cata      15:41:20  limpieza borra copias/0818.zip (es a6)
 L4  cata      15:42:05  limpieza borra copias/0816.zip (es a8)
 L5  cata      15:42:40  limpieza cierra la sesión
-L6  router    15:43:12  10.66.7.31 manda 1 MB a 198.51.100.77
+L6  router    15:43:12  10.66.7.31 manda 1 MB a 198.51.100.203
 L7  deposito  15:44:30  ingreso con éxito de rufina, sentada frente al equipo
 ```
 

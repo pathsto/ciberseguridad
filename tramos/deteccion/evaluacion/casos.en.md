@@ -1,5 +1,5 @@
 ---
-original: 000000000000
+original: a549039d3553
 ---
 
 # Cases to validate yourself in Detection and security operations
@@ -287,7 +287,7 @@ L2  deposito  15:39:50  wrong password for limpieza, from 10.66.7.31
 L3  cata      15:41:20  limpieza deletes copias/0818.zip (this is a6)
 L4  cata      15:42:05  limpieza deletes copias/0816.zip (this is a8)
 L5  cata      15:42:40  limpieza signs out
-L6  router    15:43:12  10.66.7.31 sends 1 MB to 198.51.100.77
+L6  router    15:43:12  10.66.7.31 sends 1 MB to 198.51.100.203
 L7  deposito  15:44:30  successful sign-in by rufina, sitting at the machine
 ```
 

@@ -1,5 +1,5 @@
 ---
-original: 000000000000
+original: f68e72fbb48d
 ---
 
 # Checklist for Detection and security operations

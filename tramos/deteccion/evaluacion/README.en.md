@@ -1,5 +1,5 @@
 ---
-original: 000000000000
+original: 84a44bd8dad5
 ---
 
 # Detection and security operations assessment
