@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Volvé al club de remo. La ficha dice que los dos botes grandes son de una escuela. El expediente dice: «El presidente del club autorizó usar todos los botes». ¿Qué le pasa a esa frase?",
+      "opciones": [
+        "Es un hueco: su permiso no cubre los botes de la escuela",
+        "Está completa: es la autoridad más alta del club",
+        "Está completa: los botes están guardados en el club"
+      ],
+      "correcta": 0,
+      "explicacion": "Es un hueco. El presidente puede autorizar los botes del club. Los otros dos son de la escuela, y que estén guardados ahí no cambia de quién son. La reparación no es sacar la firma: es agregar la que falta y, hasta tenerla, repartir solo los botes chicos. El error más probable es mirar qué tan importante es el cargo, en vez de qué cosa autoriza."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La ficha de una radio dice: «Llegan 60 mensajes por día. Leer bien uno lleva 3 minutos. Dora tiene una hora por día para eso». El expediente dice: «Dora lee todos los mensajes antes de que salgan al aire». ¿Cuál de estas reparaciones cierra el hueco?",
+      "opciones": [
+        "«Dora lee todos los mensajes con especial atención a los más delicados»",
+        "«Salen al aire 20 mensajes por día, y Dora los lee antes»",
+        "«Dora y Ciro leen todos los mensajes, con una hora por día cada uno»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: 20 mensajes a 3 minutos son 60, la hora que tiene. Leer los 60 lleva 180 minutos, o sea 3 horas. Con dos personas a una hora cada una son 2: sigue faltando una. «Con especial atención» no agrega ni un minuto. La reparación tiene un costo, que 40 mensajes no salen, y el expediente tiene que decirlo."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "En el expediente del club de remo, reparás la frase de los números y ahora dice: «A la mañana queda sin bote 1 de cada 30 personas y a la tarde, 4 de cada 10». ¿Qué otra parte del expediente conviene volver a mirar, y por qué?",
+      "respuesta_modelo": "A quién afecta: hay que nombrar a quienes reman a la tarde. También lo que gana y pierde cada grupo, porque la opción ya no sale igual para todos, y la mejor razón en contra.",
+      "explicacion": "Alcanza con nombrar una y decir por qué. La reparación hizo visible a un grupo que el total tapaba, y ese grupo tiene que aparecer donde se cuenta quién gana y quién pierde. Si contestaste «ninguna», probá esto: leé la decisión como si remaras a la tarde."
+    }
+  ]
+}

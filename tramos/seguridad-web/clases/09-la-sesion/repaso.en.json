@@ -1,0 +1,32 @@
+{
+  "original": "e4f37b44aa9a",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A veterinary clinic keeps the SHA-256 of each password in a table, without salt. Someone suggests using the same SHA-256 to keep some codes of 32 random bytes that the application generates. In which of the two uses is it enough?",
+      "opciones": [
+        "In both: there is no way back from the hash to the original text",
+        "For the codes: nobody can keep trying values until they hit one",
+        "For the passwords: they are shorter and the calculation ends sooner"
+      ],
+      "explicacion": "For the codes. The hash cannot be undone, but it can be tried: you work out that of each possible password and compare. The ones a person chooses are few and quick to try; that is why they take salt and a slow function. A code of 32 random bytes has too many values to try them. The first option is the most common mistake: not being able to go back does not prevent guessing forwards."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A server receives `turno=41` (appointment 41) with a correct HMAC, a code worked out from the text and a key that only that server has. What does it know?",
+      "opciones": [
+        "That it wrote that text at some point and it has not changed",
+        "That whoever sends it now is the person it gave it to",
+        "That the appointment is still booked and can be used"
+      ],
+      "explicacion": "That it wrote it and that it is the same. The code is worked out from the data and the key. Who brings it does not enter into it: anyone who has a copy presents the same code. What happened afterwards does not enter into it either, so a cancelled appointment keeps its correct HMAC. To know whether it still stands you have to look at something the server keeps."
+    },
+    "rep-3": {
+      "enunciado": "In HTTP, a server answers with the header `Set-Cookie: color=azul`. In the next request to the same server, the browser sends `Cookie: color=azul`. Where was that data kept between the two requests?",
+      "opciones": [
+        "In the browser, which keeps it and sends it again",
+        "In the connection, which stays open between the two",
+        "On the server, which recognises the IP address of whoever asks"
+      ],
+      "explicacion": "In the browser. HTTP does not join one request to the previous one, so the data goes back and forth. The connection may or may not stay open, and it changes nothing: the cookie arrives all the same over a new connection. The IP address is sometimes shared by many people, and it changes. Since the other side keeps the data, it can also change it or copy it."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "564c9ac500d1",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A program opens a transaction in a vet’s database, adds an appointment and hasn’t run `COMMIT` yet. At that moment another program, with its own connection, counts the appointments. Does it see the new one?",
+      "opciones": [
+        "Yes: the row is already written, and `COMMIT` only closes the transaction",
+        "No: whoever added it sees it; the others, only after the `COMMIT`",
+        "Neither of the two sees it until the `COMMIT` is run"
+      ],
+      "explicacion": "Only the one that added it sees it. As in class 9 of Data and databases, the connection that made the change sees its own rows; the others see the last thing that was confirmed. The third option is a common mistake: if the same program asks, the appointment shows up and looks stored. Today you’re going to check what was left in a database, and it’s going to matter which connection you look from."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A cinema has a rule: “children under 12 pay half”. A commit changes this. Who pays a different price from now on?\n\n```text\n-    if edad < 12:\n+    if edad <= 12:\n         precio = precio // 2\n```\n\n`edad` is the age and `precio`, the price.",
+      "opciones": [
+        "Whoever is 12: before, they paid full price and now they pay half",
+        "Whoever is 11: before, they paid half and now they pay full price",
+        "Nobody: the two lines say the same thing in another way"
+      ],
+      "explicacion": "Whoever is 12. The line with `-` goes out and the line with `+` comes in, as in class 3 of this stage. `<` leaves 12 out and `<=` includes it. With 11 or 13 both versions give the same, so you have to test right at the edge. And since the rule says “under 12”, the change breaks it."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program sends a form to a library’s page and gets a 422. What can you be sure of from that alone?",
+      "opciones": [
+        "That the network worked and that someone answered that the problem is in what was sent",
+        "That the server didn’t store anything of what came in the form",
+        "That the server stopped because of an error in its own program"
+      ],
+      "explicacion": "The first one. Codes that start with 4 say the problem is in the request, and if a code arrived, the network worked, as in class 12 of Data networks. An error of the server’s own would be a 5xx. The second is the most tempting: that’s how it should be, but the code is what the server **says**. What it stored you find out by looking at the database."
+    }
+  }
+}
