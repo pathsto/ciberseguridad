@@ -84,6 +84,7 @@
     {
       "numero": 8,
       "titulo": "Quién paga el daño: externalidades",
+      "carpeta": "08-quien-paga-el-dano",
       "practica": "Qué se aprende: encontrar costos que caen sobre quien no decidió y ver cómo cambia la decisión cuando vuelven a quien la toma. Leer el §12.1 de La Economía, de CORE, y, en inglés, la introducción de Why Information Security Is Hard, de Ross Anderson, y el §7.3 de So Long, And No Thanks for the Externalities, de Cormac Herley. Caso ficticio: a un proveedor le cuesta 9000 corregir una falla; si no la corrige, pierde 4000 y sus 30 clientes, 500 cada uno. Decidir desde el proveedor y desde todos juntos. Calcular qué compensación por cliente alcanza para que le convenga corregirla, y comparar con otras dos salidas: una norma y un aviso público. Después mirar hacia adentro: un control nuevo pide un minuto por día a 400 personas durante 220 días. Pasarlo a horas y decir en qué presupuesto no aparece. Resultado: la tabla de quién decide, quién paga y qué lo cambiaría. Se comprueba con la compensación mínima: apenas por debajo, al proveedor no le conviene; apenas por encima, sí. No necesita otra clase del tramo."
     },
     {
@@ -101,6 +102,7 @@
     {
       "numero": 11,
       "titulo": "Depender de un proveedor y poder irse",
+      "carpeta": "11-depender-de-un-proveedor",
       "practica": "Qué se aprende: calcular cuánto costaría cambiar de proveedor, encontrar dependencias que no se ven y decidir cuáles se aceptan. Leer en inglés «The different types of lock-in» y «Balancing risk and opportunity in the cloud» en la guía de GOV.UK sobre dependencia técnica. Primera parte: con ocho servicios de una organización ficticia, anotar proveedor, para qué se usa, formato en que devuelve los datos, plazo para irse y en qué otro proveedor se apoya; tachar uno por vez y contar qué se corta. Después decidir ante un aumento: se paga 500 por mes y va a costar 700; pasarse a otro cuesta 3600 y después 550 por mes. Calcular desde qué mes conviene. Guardar el mapa y la cuenta: se puede cortar acá y seguir otro día. Segunda parte: ensayar una salida y pasar a CSV, con un programa corto que da la clase, doscientos registros inventados que el proveedor entrega en JSON y volver a leerlos. Un dato importante no viene en la exportación: encontrarlo. Resultado: el mapa, la decisión y la salida ensayada. Se comprueba así: coinciden la cantidad de registros y la suma de un campo, y la lista de lo que falta sale de comparar con la pantalla de ejemplo. Recuerda la clase 4 en una frase; se puede hacer sola."
     },
     {
