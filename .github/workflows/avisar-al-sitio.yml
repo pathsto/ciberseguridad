@@ -1,64 +1,74 @@
 name: Avisar al sitio
 
-# Cuando un push a main pasa todas las validaciones de este repo (Laboratorios y Desafíos), le pide a Cloudflare que
-# rearme pathsto.org: un POST al Deploy Hook del Worker del sitio (pathsto/app, docs/cloudflare.md). La dirección del hook
-# es el secreto de la organización PATHSTO_DEPLOY_HOOK; si no está, avisa y termina en verde.
-# workflow_run corre el código de main de este repo, nunca el de un pull request: los PRs (también los de forks) no lo
-# disparan ni ven el secreto. Si se suma o se renombra un workflow de validación, va en workflows: y en VALIDACIONES.
+# Le pide a Cloudflare que rearme pathsto.org: un POST al Deploy Hook del Worker del sitio (pathsto/app, docs/cloudflare.md).
+# La dirección del hook es el secreto de la organización PATHSTO_DEPLOY_HOOK; si no está, lo dice y termina en verde.
+#
+# Corre de dos maneras: como último trabajo de Validación (validacion.yml), tras un push a main en el que pasó todo, o a
+# mano, desde Actions → Avisar al sitio → Run workflow, sin correr las pruebas. Tiene su propio archivo por eso: si el botón
+# estuviera en Validación, usarlo en otra rama dejaría salteados los controles obligatorios, y GitHub los cuenta como pasados.
+#
+# El aviso sale una sola vez. No se reintenta ni se repite al relanzar la corrida, porque si se pierde la respuesta no hay
+# forma de saber desde acá si llegó. En ese caso termina en rojo y decide una persona.
+# No baja el código ni corre nada del repo.
 
 on:
-  workflow_run:
-    workflows: [Laboratorios, Desafíos]
-    types: [completed]
-    branches: [main]
+  workflow_call:
+    secrets:
+      PATHSTO_DEPLOY_HOOK:
+        required: false
   workflow_dispatch:
 
-permissions:
-  actions: read
-  contents: read
-
-concurrency:
-  group: avisar-al-sitio
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  avisar:
-    name: Rearmar pathsto.org
-    # A mano (Actions → Avisar al sitio → Run workflow) avisa siempre; si no, solo tras un push a main que pasó.
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success') }}
+  aviso:
+    # Al relanzar se lo busca por este nombre, unas líneas más abajo: si cambia uno, cambia el otro.
+    name: Aviso a Cloudflare
+    if: ${{ github.repository == 'pathsto/ciberseguridad' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      actions: read # los trabajos de los intentos anteriores
+      contents: read # el último commit de main
     steps:
-      - name: ¿Pasaron todas las validaciones de este commit?
+      - name: ¿Corresponde avisar?
         id: revisar
-        if: ${{ github.event_name == 'workflow_run' }}
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          SHA: ${{ github.event.workflow_run.head_sha }}
-          VALIDACIONES: laboratorios.yml desafios.yml
+          EVENTO: ${{ github.event_name }}
+          SHA: ${{ github.sha }}
+          CORRIDA: ${{ github.run_id }}
+          INTENTO: ${{ github.run_attempt }}
         run: |
-          # El sitio se arma con el main de ahora: si entró otro commit, avisa el workflow de ese cuando pasen las suyas.
-          ultimo=$(gh api "repos/$REPO/commits/main" --jq .sha)
-          if [ "$ultimo" != "$SHA" ]; then
-            echo "::notice::${SHA:0:7} ya no es el último commit de main (${ultimo:0:7}): avisa el de ese commit."
-            echo "listo=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          # Cada validación termina por su cuenta: avisa la última en terminar, cuando ya pasaron todas.
-          for wf in $VALIDACIONES; do
-            estado=$(gh api "repos/$REPO/actions/workflows/$wf/runs?head_sha=$SHA&event=push&per_page=1" --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"')
-            echo "$wf: $estado"
-            if [ "$estado" != "completed success" ]; then
-              echo "::notice::$wf todavía no pasó para ${SHA:0:7} ($estado): no aviso desde acá."
-              echo "listo=false" >> "$GITHUB_OUTPUT"
+          a_mano='Para avisar a mano: Actions → Avisar al sitio → Run workflow, en main.'
+          # El sitio se arma con el main de ahora: si entró otro commit, avisa la corrida de ese cuando pase todo.
+          if [ "$EVENTO" = push ]; then
+            ultimo=$(gh api "repos/$REPO/commits/main" --jq .sha)
+            if [ "$ultimo" != "$SHA" ]; then
+              echo "::notice::${SHA:0:7} ya no es el último commit de main (${ultimo:0:7}): avisa el de ese commit."
               exit 0
             fi
+          fi
+          # Al relanzar, avisa solo si en todos los intentos anteriores este trabajo quedó salteado. Si no aparece en la
+          # lista, tampoco avisa. Salteado lleva el nombre del trabajo de validacion.yml; si corrió, termina con el de acá.
+          for (( n = 1; n < INTENTO; n++ )); do
+            antes=$(gh api --paginate "repos/$REPO/actions/runs/$CORRIDA/attempts/$n/jobs?per_page=100" \
+              --jq '.jobs[] | select((.name | startswith("Rearmar pathsto.org")) or (.name | endswith("Aviso a Cloudflare"))) | .conclusion // "sin terminar"')
+            case $antes in
+              skipped) ;;
+              success)
+                echo "::notice::El aviso ya corrió en el intento $n y terminó sin errores: no mando otro. $a_mano"
+                exit 0 ;;
+              *)
+                echo "::error title=No repito el aviso::En el intento $n el aviso no terminó bien (${antes:-no aparece}) y puede haber llegado igual. Mirá qué dice ese intento y si hay un armado de esa hora en Cloudflare: Workers & Pages → pathsto → Deployments. $a_mano"
+                exit 1 ;;
+            esac
           done
-          echo "listo=true" >> "$GITHUB_OUTPUT"
+          echo "avisar=si" >> "$GITHUB_OUTPUT"
 
       - name: POST al Deploy Hook
-        if: ${{ steps.revisar.outputs.listo != 'false' }}
+        if: ${{ steps.revisar.outputs.avisar == 'si' }}
         env:
           HOOK: ${{ secrets.PATHSTO_DEPLOY_HOOK }}
         run: |
@@ -66,7 +76,24 @@ jobs:
             echo "::warning title=Sin PATHSTO_DEPLOY_HOOK::Falta el secreto de la organización PATHSTO_DEPLOY_HOOK (o este repo no tiene acceso): pathsto.org no se rearma solo. Ver docs/cloudflare.md en pathsto/app."
             exit 0
           fi
-          curl -fsS --retry 3 --retry-all-errors --max-time 30 -X POST "$HOOK" -o respuesta.json
-          # La respuesta dice el build (build_uuid) y si ya había uno en cola (already_exists); no trae la dirección del hook.
-          jq -c '.result // .' respuesta.json
-          echo "Rearmado de pathsto.org pedido: Workers & Pages → pathsto → Deployments en Cloudflare." >> "$GITHUB_STEP_SUMMARY"
+          donde='Cloudflare: Workers & Pages → pathsto → Deployments'
+          a_mano='avisá a mano: Actions → Avisar al sitio → Run workflow, en main'
+          terminar_mal() {
+            echo "::error title=$1::$2"
+            printf '**%s.** %s\n' "$1" "$2" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+          hora=$(date -u +%H:%M)
+          # Un solo POST, sin reintentos. El error de curl no se muestra, porque puede traer la dirección del hook: queda
+          # solo su número. «000» es que no hubo respuesta.
+          salida=0
+          codigo=$(curl -s --max-time 60 -o respuesta.json -w '%{http_code}' -X POST --url "$HOOK" 2>/dev/null) || salida=$?
+          case $codigo in
+            4??) terminar_mal 'Cloudflare rechazó el aviso' "Respondió $codigo: el sitio no se va a rearmar. Revisá que el secreto PATHSTO_DEPLOY_HOOK y el Deploy Hook estén vigentes (docs/cloudflare.md en pathsto/app) y después $a_mano." ;;
+          esac
+          # La respuesta dice el armado (build_uuid) y si ya había uno en cola (already_exists).
+          if [ "$salida" != 0 ] || [[ $codigo != 2?? ]] || ! armado=$(jq -ces 'select(length == 1) | .[0] | select(.success == true and (.result.build_uuid | type) == "string") | .result | {build_uuid, already_exists}' respuesta.json 2>/dev/null); then
+            terminar_mal 'No se sabe si el aviso llegó' "No hubo una respuesta clara (HTTP $codigo, curl $salida). Mirá si hay un armado desde las $hora UTC en $donde. Si no hay ninguno, $a_mano."
+          fi
+          echo "$armado"
+          echo "Rearmado de pathsto.org pedido. Se ve en $donde." >> "$GITHUB_STEP_SUMMARY"

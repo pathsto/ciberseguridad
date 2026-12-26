@@ -109,7 +109,7 @@ problema() {
     fallas=$((fallas + 1))
 }
 
-legible() { jq -es 'length == 1' "$1" >/dev/null 2>&1; }
+legible() { jq -es 'length == 1 and (.[0] | type) == "object"' "$1" >/dev/null 2>&1; }
 
 # Solo la estructura de un desafío de agente: qué archivos y campos van y cuáles no.
 # El esquema completo y las huellas de las traducciones los mira el validador de la app.
@@ -118,7 +118,7 @@ controlar_agente() {
     for archivo in {consigna,validador,comparar}{,.en}.md desafio.en.json; do
         [[ -f $1/$archivo ]] || problema "$1" "falta $archivo"
     done
-    for archivo in pruebas entorno solucion trampas rubrica.md; do
+    for archivo in pruebas entorno solucion trampas rubrica{,.en}.md; do
         [[ ! -e $1/$archivo && ! -L $1/$archivo ]] || problema "$1" "sobra $archivo: es de los desafíos con pruebas"
     done
     for campo in red semillas_ci escrita pruebas; do
@@ -127,7 +127,7 @@ controlar_agente() {
         fi
     done
     if [[ -f $1/desafio.en.json ]] && ! legible "$1/desafio.en.json"; then
-        problema "$1" 'desafio.en.json no se puede leer como JSON'
+        problema "$1" 'desafio.en.json no se puede leer como un objeto JSON'
     fi
     # La autoevaluación es optativa, pero va en los dos idiomas.
     [[ -e $1/autoevaluacion.json || -e $1/autoevaluacion.en.json ]] || return 0
@@ -135,7 +135,7 @@ controlar_agente() {
         if [[ ! -f $1/$archivo ]]; then
             problema "$1" "falta $archivo"
         elif ! legible "$1/$archivo"; then
-            problema "$1" "$archivo no se puede leer como JSON"
+            problema "$1" "$archivo no se puede leer como un objeto JSON"
         elif ! jq -e '.preguntas | type == "array" and length >= 1 and length <= 5' "$1/$archivo" >/dev/null 2>&1; then
             problema "$1" "$archivo tiene que traer de 1 a 5 preguntas"
         fi
