@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "En la lectura quedó una frase por completar. A las 15 falta la señal de la web, y el router anotó veintidós conexiones a ella desde una dirección. ¿Por qué no se puede afirmar qué herramientas miró esa persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el router ve la conexión y no la página pedida",
+        "Porque veintidós conexiones son pocas para saberlo",
+        "Porque sin señal de la web tampoco vale lo que diga el router"
+      ],
+      "correcta": 0,
+      "explicacion": "Porque el router anota quién se conectó con quién y cuándo, y no qué se pidió. Con cien conexiones pasaría lo mismo: no es cuestión de cantidad. La tercera opción confunde las dos fuentes. El router está en otro equipo y su señal está completa, así que lo que falta en la web no le quita valor. Vale para lo que ve: que hubo actividad y desde dónde."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una regla avisa si una cuenta falla cinco veces y después entra. En el registro de un consorcio hay cuatro fallos de `elsa` y un ingreso. La señal está en todas las horas. Hay un renglón rechazado, cortado, que dice `ingreso usuario=elsa resul`, justo entre el cuarto fallo y el ingreso. ¿Qué conviene que conteste la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: los fallos anotados son cuatro y la regla pide cinco",
+        "`avisa`: el renglón cortado tiene que ser el quinto fallo",
+        "`no se sabe`: ese renglón pudo ser el quinto fallo"
+      ],
+      "correcta": 2,
+      "explicacion": "`no se sabe`. El renglón cortado es de esa cuenta y cae en el momento justo, pero perdió el resultado. Contarlo como fallo es completarlo con lo que uno espera. No contarlo, sin decir nada, esconde que faltaba un dato que podía cambiar la respuesta. El error más común es quedarse tranquilo porque la señal está completa: la señal habla de horas, no de cada renglón."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una escuela, alguien quiere saber si el registro del agente está completo. Hace un pedido de prueba, lo encuentra anotado y escribe: «El registro está completo». ¿Con qué se podría sostener una frase así, para el lunes de 8 a 12?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con diez pedidos de prueba más, todos anotados",
+        "Con la lista de pedidos que otro sistema recibió en esas horas",
+        "Con el resumen del día que el mismo agente arma al cerrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Con la lista de otro sistema: se compara pedido por pedido, en un período fijado, y se ve si falta alguno. Diez pruebas más muestran que esas diez se guardaron. El que falta puede ser otro. El resumen del agente viene de la misma fuente, y lo que se perdió antes de anotarse puede faltar en los dos lados."
+    }
+  ]
+}

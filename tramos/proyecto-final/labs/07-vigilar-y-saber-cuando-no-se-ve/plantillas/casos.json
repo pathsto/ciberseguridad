@@ -1,0 +1,25 @@
+[
+  {
+    "regla": "ejemplo",
+    "clase": "avisa",
+    "eventos": [
+      {"momento": "2026-11-10T14:05:00Z", "fuente": "red", "origen": "198.51.100.11", "traza": "aaaa0001"}
+    ]
+  },
+  {
+    "regla": "ejemplo",
+    "clase": "permitido",
+    "eventos": [
+      {"momento": "2026-11-10T14:05:00Z", "fuente": "red", "origen": "198.51.100.11", "traza": "aaaa0001"},
+      {"momento": "2026-11-10T14:05:00Z", "fuente": "web", "actor": "lola", "accion": "GET", "objeto": "/prendas", "resultado": "200", "traza": "aaaa0001"}
+    ]
+  },
+  {
+    "regla": "ejemplo",
+    "clase": "falta",
+    "eventos": [
+      {"momento": "2026-11-10T14:05:00Z", "fuente": "red", "origen": "198.51.100.11", "traza": "aaaa0001"}
+    ],
+    "sin_senal": {"web": ["2026-11-10T14"]}
+  }
+]

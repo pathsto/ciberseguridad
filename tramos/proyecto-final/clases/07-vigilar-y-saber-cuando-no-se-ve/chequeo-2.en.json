@@ -1,0 +1,32 @@
+{
+  "original": "7c423096dcfe",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "The reading left a sentence to complete. At hour 15 the website’s signal is missing, and the router logged twenty-two connections to it from one address. Why can’t you state which tools that person looked at?",
+      "opciones": [
+        "Because the router sees the connection and not the page requested",
+        "Because twenty-two connections are too few to know",
+        "Because with no website signal, what the router says doesn’t count either"
+      ],
+      "explicacion": "Because the router logs who connected with whom and when, and not what was asked for. With a hundred connections it would be the same: it isn’t a matter of quantity. The third option confuses the two sources. The router is on another machine and its signal is complete, so what is missing on the website takes nothing away from it. It’s good for what it sees: that there was activity and where from."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A rule alerts if an account fails five times and then gets in. In a residents’ association log there are four failures by `elsa` and a sign-in. The signal is there for every hour. There’s a rejected line, cut short, that says `ingreso usuario=elsa resul`, right between the fourth failure and the sign-in. What should the rule answer?",
+      "opciones": [
+        "Nothing: four failures are logged and the rule asks for five",
+        "`avisa` (alert): the line cut short has to be the fifth failure",
+        "`no se sabe` (not known): that line may have been the fifth failure"
+      ],
+      "explicacion": "`no se sabe`. The line cut short is from that account and falls at just the right moment, but it lost the result. Counting it as a failure is completing it with what you expect. Not counting it, without saying anything, hides that a piece of data was missing that could change the answer. The most common mistake is to relax because the signal is complete: the signal talks about hours, not about each line."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a school, someone wants to know whether the agent’s log is complete. They make a test request, find it logged and write: “The log is complete”. What could support a sentence like that, for Monday from 8 to 12?",
+      "opciones": [
+        "Ten more test requests, all of them logged",
+        "The list of requests another system received in those hours",
+        "The day’s summary that the same agent builds at closing time"
+      ],
+      "explicacion": "The other system’s list: you compare request by request, over a set period, and see whether any is missing. Ten more tests show that those ten were saved. The missing one may be another. The agent’s summary comes from the same source, and whatever was lost before being logged may be missing in both places."
+    }
+  }
+}

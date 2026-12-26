@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una regla de un vivero dio cinco avisos por error en registros inventados. Alguien miró esos cinco, le agregó una condición y volvió a medir con los mismos registros: ahora no hay ninguno. ¿Qué se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la condición saca esos cinco casos",
+        "Que la regla va a dejar de equivocarse",
+        "Que la condición no sirve, porque se eligió mirando"
+      ],
+      "correcta": 0,
+      "explicacion": "Que saca esos cinco. Puede ser una mejora real o una condición hecha a la medida de esos casos, y con los mismos datos no se distingue. Se mide con otros que nadie haya mirado. La segunda opción da por hecho ese resultado. La tercera exagera para el otro lado: mirar errores es una buena manera de tener ideas. Lo que no se puede es usarlos también como prueba."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En una radio comunitaria hay una regla sobre el registro de la web. Acertó en registros inventados y todavía no se probó en el sistema. Ayer ese registro tuvo señal en 20 de las 24 horas, y no hubo avisos. ¿Qué frase va en el informe de ayer?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Sin avisos en todo el día. La regla está probada: acertó en los registros con que se la midió»",
+        "«Sin avisos en 20 horas. De las otras cuatro no se sabe, y falta probar la regla en el sistema»",
+        "«No hubo problemas en 20 horas. En las otras cuatro la web estuvo apagada, así que tampoco»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda dice lo que se vio, lo que no se pudo mirar y cuánto se conoce de la regla. La primera esconde el hueco y llama probada a una regla que solo acertó en datos inventados. La tercera hace dos saltos: pasa de «no avisó» a «no hubo problemas» y elige un motivo para el hueco. Que falte la señal no dice por qué falta."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un sábado a la noche, a quien atiende los avisos de un club de lectura le llega este: «la cuenta de Bruno falló seis veces y entró». La ficha permite mirar registros y llamar por teléfono; bloquear cuentas lo decide la coordinadora. ¿Qué se hace primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Bloquear la cuenta y avisarle después a la coordinadora",
+        "Escribirle a Bruno por la web del club para preguntarle si fue él",
+        "Mirar desde qué dirección entró y si esa cuenta ya la usaba"
+      ],
+      "correcta": 2,
+      "explicacion": "Mirar el origen: lleva un minuto, no necesita permiso y separa bastante bien a quien se olvidó la clave de otra persona. No lo prueba: después conviene llamar a Bruno. Escribirle por la web tiene un problema: si otra persona está usando la cuenta, le contesta ella. Bloquear puede ser lo correcto más tarde, y lo decide la coordinadora."
+    }
+  ]
+}
