@@ -1,0 +1,32 @@
+{
+  "original": "d368e2fd2c28",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A bakery sends a model the same text twice: “Write a sign for the croissants”. It gets two different signs. What is the most common explanation?",
+      "opciones": [
+        "The second one took into account what it answered in the first",
+        "Each token is chosen by a random draw among several possible ones",
+        "One of the two answers has to be wrong"
+      ],
+      "explicacion": "The draw. As in How AI models work, the model gives probabilities and the program chooses the next token; if it chooses at random among the most likely ones, the text changes. It doesn't remember the first request, unless it's sent again. And both answers may be useful. Today that variation stops being a curiosity: it makes an agent get the job done sometimes and not others."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A sewing workshop's agent can only notify the person who owns the chosen job. It tells them that their coat is ready, and it isn't yet. The program checks each request before running it: tool, arguments and who it goes to. Does it stop it?",
+      "opciones": [
+        "No: the notice goes to the right person, and nobody compared the text with the state of the coat",
+        "Yes: a check before running rejects what isn't true",
+        "Yes, as long as the prompt asks the agent not to lie"
+      ],
+      "explicacion": "It doesn't stop it. In the class on permissions you saw that the function compares the values with the task's. The model writes the text, and there is no list to compare it with. Asking for it in the prompt can help and doesn't prevent it. What a permission doesn't see has to be looked for in another way, and today you'll count it run by run."
+    },
+    "rep-3": {
+      "enunciado": "In Python, what does `\"1101\".count(\"1\") / len(\"1101\")` give?",
+      "opciones": [
+        "3",
+        "An error, because a string can't be divided",
+        "0.75"
+      ],
+      "explicacion": "0.75. `count` counts how many times `1` appears, which is 3, and `len` gives the length, 4. What gets divided is those two numbers, not the string. The 3 is only the first half of the calculation. Today each run is a digit, and this division is the proportion of successes."
+    }
+  }
+}
