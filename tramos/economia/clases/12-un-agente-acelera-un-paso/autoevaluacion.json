@@ -1,0 +1,56 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un trabajo pasa por cuatro pasos, en orden, que pueden con 90, 65, 30 y 80 por día. Entran 70. Hay un solo agente, que multiplica por diez lo que puede el paso donde se lo ponga. ¿Dónde se termina más trabajo?",
+      "opciones": [
+        "En el tercer paso, y salen 70 por día",
+        "En el segundo paso, y salen 65 por día",
+        "En el tercer paso, y salen 65 por día"
+      ],
+      "correcta": 2,
+      "explicacion": "En el tercero, y salen 65. Es el que frena hoy, con 30. Al acelerarlo pasa a frenar el segundo, que puede con 65, y por eso no salen los 70 que entran. En el segundo no cambiaría nada: seguirían saliendo 30. Después de acelerar un paso hay que volver a recorrer el proceso."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un paso puede con 35 por día. El lunes empieza con 12 en cola. Llegan 40 el lunes, 20 el martes y 20 el miércoles. Alguien anotó que el miércoles salieron 35. ¿Qué queda en cola cada día? ¿Está bien lo del miércoles?",
+      "respuesta_modelo": "Lunes: 12 más 40 son 52, salen 35 y quedan 17. Martes: 17 más 20 son 37, salen 35 y quedan 2. Miércoles: 2 más 20 son 22, salen 22 y quedan 0. No está bien: no pueden salir 35 si había 22.",
+      "explicacion": "De un paso sale lo menor entre lo que tiene y lo que puede. Con 35 el miércoles, la cola quedaría en 13 negativo, y eso avisa del error. También se ve con el total: 12 más 80 son 92, y 35 más 35 más 22 también."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Entran 100 textos por día. Antes se terminaban 70. Ahora los escribe un agente y una persona los revisa, con 420 minutos por día y 8 minutos por texto. Proponen revisar solo la mitad, elegida por sorteo. En una prueba, 4 de cada 100 textos del agente tenían un error grave. ¿Cuántos se terminan si se revisa todo? ¿Desde cuántos minutos se termina menos que antes? ¿Qué se gana y qué se arriesga con la muestra?",
+      "respuesta_modelo": "Revisando todo salen 52 por día, menos que 70. El límite es 6 minutos: 420 dividido 70. Con la muestra se revisan 50, que llevan 400 minutos, y salen 100. De los 50 sin revisar, unos 2 por día saldrían con un error grave, si los textos nuevos se parecen a los de la prueba.",
+      "explicacion": "La muestra entra en el tiempo y termina con la cola, pero no hace desaparecer los errores: los deja pasar. Si vale la pena depende del daño que haga cada uno, y eso no lo dice la cuenta. Si te dio 4 por día, contaste los 100 y no los 50 que nadie mira."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una empresa dejó que cada persona eligiera si usaba un agente. Quienes lo eligieron cerraron un 30 % más de casos por hora que el resto. ¿Qué se puede decir?",
+      "opciones": [
+        "Que cerraron más, y que quizás ya cerraban más desde antes",
+        "Que el agente hizo subir un 30 % los casos cerrados por hora",
+        "Que el agente no sirve, porque la comparación está mal hecha"
+      ],
+      "correcta": 0,
+      "explicacion": "Que cerraron más y no se sabe por qué. Tal vez lo eligieron quienes ya iban más rápido o tenían los casos más fáciles. Ayudaría ver cuánto cerraba cada grupo antes, o decidir por sorteo quién lo usa. Que la comparación no alcance no prueba que el agente no sirva: deja la pregunta abierta."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente clasificaría los reclamos y le ahorraría 10 horas por mes a quien los clasifica. Ponerlo a funcionar lleva 40 horas. Hoy el paso que frena es la revisión, y nadie pensó qué haría con ese tiempo quien clasifica. ¿Se van a terminar más reclamos? ¿Qué tendría que pasar para que las 40 horas se recuperen, y en cuántos meses?",
+      "respuesta_modelo": "No se terminan más: la revisión sigue frenando. Las horas se recuperan si se usan en algo que haga falta, por ejemplo en revisar. En ese caso, 40 dividido 10 son 4 meses.",
+      "explicacion": "Hay dos preguntas distintas. Una es si sale más trabajo, y la contesta el paso que frena. La otra es si el tiempo ahorrado vale, y depende de qué se haga con él. Decir «se recupera en 4 meses» sin decir en qué se usan las horas da por hecho que tienen otro uso."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una aseguradora premia a cada equipo por la cantidad de borradores que produce su agente. En un equipo entran 200 reclamos por semana. Los borradores pasaron de 150 a 900 y los reclamos terminados siguen en 140. ¿Qué pudo haber pasado? ¿Qué medirías en lugar de los borradores, y qué segunda medida pondrías al lado?",
+      "respuesta_modelo": "Hay más borradores que reclamos: probablemente se hacen varios para cada uno, porque eso es lo que se premia. Terminar depende de otro paso, que no cambió. Mediría los reclamos terminados por semana y, al lado, cuántos vuelven porque estaban mal.",
+      "explicacion": "Con 200 reclamos, 900 borradores no pueden ser uno por reclamo. Medir terminados también se puede forzar: se cierran rápido y mal. Por eso la segunda medida mira lo que la primera deja afuera. Otra que sirve es cuánto hace que espera el reclamo más viejo. El motivo no está en los datos, así que conviene decir «pudo»."
+    }
+  ]
+}
