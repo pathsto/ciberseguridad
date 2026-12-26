@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club de natación baja sus 90 socios del programa que usa y los pasa a CSV. Los dos archivos tienen 90 registros y la misma suma de cuotas. En la pantalla del programa, cada socio tiene además la fecha en que vence su certificado médico, y en los archivos no está. ¿Qué mostró el ensayo?",
+      "opciones": [
+        "Que la conversión falló: hay que volver a pasar los datos a CSV",
+        "Que coinciden los dos archivos, y que la exportación vino incompleta",
+        "Que la salida está lista, porque la cantidad y la suma dan lo mismo"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dos cosas. En lo que se comparó, la conversión no perdió nada. Lo que falta ya faltaba en lo que entregó el proveedor. Por eso repetir la conversión no lo trae, y por eso cantidad y suma dan bien: comparan con un archivo que tampoco lo tiene."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En marzo, una editorial ensayó la salida de su programa y salió bien. En septiembre, el proveedor avisa que la exportación ahora viene en otro formato. ¿Qué vale hoy aquel ensayo?",
+      "opciones": [
+        "Lo mismo que en marzo, porque los datos de la editorial no cambiaron",
+        "Nada: un ensayo que se vence tan rápido no sirve para decidir",
+        "Sirve como historia; para saber si hoy puede irse, hay que repetirlo"
+      ],
+      "correcta": 2,
+      "explicacion": "Hay que repetirlo con el formato nuevo. El ensayo mostró que ese día se pudo, con lo que el proveedor entregaba. Los datos son los mismos, pero lo que se probó fue la forma de sacarlos. Tampoco fue inútil: dejó los pasos, los programas y una idea del tiempo que lleva."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un diario de barrio usa un servicio que pasa las entrevistas a texto. Le ahorra 30 horas por mes y nadie más hace algo parecido en su idioma. El diario guarda los audios y los textos en sus propias carpetas, y paga mes a mes. Si el servicio falla, desgraban a mano. ¿Aceptarías esa dependencia? Escribí qué te haría revisarla.",
+      "respuesta_modelo": "Sí. Da mucho valor, y si falla se pierde tiempo pero no datos. La revisaría si sube el precio por encima de lo que valen las 30 horas, si aparece otro servicio parecido o si dejan de poder bajar los textos.",
+      "explicacion": "Se puede aceptar: ahorra mucho, los audios y los textos no quedan adentro y hay un plan para una semana sin servicio. Que nadie ofrezca lo mismo la hace difícil de reemplazar, pero no alcanza para rechazarla. Si contestaste que no, fijate si dijiste cuánto cuesta evitarla: 30 horas por mes. Y si aceptaste sin anotar qué te haría revisarla, falta la mitad de la decisión."
+    }
+  ]
+}

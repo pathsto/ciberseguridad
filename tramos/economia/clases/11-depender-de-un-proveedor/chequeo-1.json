@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club usa un programa de turnos del proveedor B. La única forma de entrar es con la cuenta de correo, que da el proveedor A. Un lunes, A deja de funcionar y nadie tiene la sesión abierta. Los servidores de B andan perfecto. ¿Qué pasa con los turnos ese lunes?",
+      "opciones": [
+        "Se usan igual, porque B no tuvo ningún problema",
+        "Nadie del club puede usarlos, aunque B funcione",
+        "Se pueden mirar, pero no se pueden cambiar"
+      ],
+      "correcta": 1,
+      "explicacion": "Nadie puede usarlos. El programa anda, pero para entrar hace falta A. La primera opción es la más tentadora, porque mira si B tuvo una falla y no si el club puede llegar a B. La tercera supone que para mirar no hay que entrar, y el caso dice que no hay otra forma."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Cada noche, el programa de turnos de un gimnasio le manda la lista del día siguiente al servicio de mensajes, que les avisa a los socios. El programa de turnos no recibe nada de los mensajes. Cada uno lo da un proveedor distinto, y ninguno se apoya en nada más. Si falla el servicio de mensajes, ¿qué se corta?",
+      "opciones": [
+        "Los mensajes y los turnos, porque están conectados",
+        "Los turnos, porque ya no tienen a quién mandarle la lista",
+        "Los mensajes, y los turnos se siguen usando"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo los mensajes. Necesitan la lista de los turnos, y no al revés. Las otras dos ven la conexión y no preguntan para qué lado va. Si fallaran los turnos, ahí sí se cortarían los dos: sin lista no hay a quién avisarle."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "En la fábrica de cuadernos, alguien mira las facturas y dice: «No dependemos de F. Nunca le pagamos nada». ¿Qué le contestás?",
+      "respuesta_modelo": "No le pagamos a F, pero la tienda y las fotos usan sus servidores. Si F falla, se cortan las dos, y con la tienda se cortan las etiquetas: tres de los cuatro servicios.",
+      "explicacion": "Las facturas dicen a quién se le paga, no en qué se apoya cada servicio. F corta tres de cuatro y no aparece en ninguna. Si contaste dos, te faltó seguir la cadena: las etiquetas no usan a F, pero necesitan a la tienda."
+    }
+  ]
+}
