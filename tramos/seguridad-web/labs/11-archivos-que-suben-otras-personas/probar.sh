@@ -212,79 +212,97 @@ PY2
         kill "$servidor"; wait "$servidor" 2>/dev/null || true
     fi
 
-    echo '== otras respuestas válidas: el verificador las tiene que aceptar'
+    # Cada variante corre en su propia copia, hasta cuatro a la vez. Los informes salen en orden.
+    variantes=0
+    aparte() {
+        while (( $(jobs -rp | wc -l) >= 4 )); do wait -n || true; done
+        variantes=$((variantes + 1))
+        local lugar="variante-$variantes"
+        mkdir "$lugar"
+        cp ./*.py check.sh "$lugar"
+        (cd "$lugar"; "$@") > "$lugar/informe" 2>&1 || echo "MAL: $* no terminó" >> "$lugar/mal" &
+    }
     # con CUANTOS NOMBRE TEXTO VIEJO NUEVO...: parte de lo resuelto y cambia eso.
     con() {
         local cuantos=$1 nombre=$2 dice=$3
         shift 3
-        cp resuelto.py taller.py
         cambiar taller.py "$@"
         revisar "$cuantos" "$nombre" "$dice"
     }
-    con 0 'otro nombre al azar y la extensión de la lista' '' \
-        'secrets.token_hex(16)' 'secrets.token_urlsafe(24) + pathlib.PurePath(archivo.filename).suffix.lower()'
-    con 0 'nosniff en todas las respuestas' '' \
-        'respuesta.headers["Cache-Control"]' $'respuesta.headers["X-Content-Type-Options"] = "nosniff"\n        respuesta.headers["Cache-Control"]' \
-        $'    respuesta.headers["X-Content-Type-Options"] = "nosniff"\n    return respuesta\n\n\ndef publico' $'    return respuesta\n\n\ndef publico'
-    con 0 'el PDF como application/octet-stream' '' \
-        'mimetype=fila["tipo"],' 'mimetype=fila["tipo"] if fila["tipo"] in IMAGENES else "application/octet-stream",'
-    con 0 '403 para lo ajeno' '' \
-        $'if reparacion_de(cuenta, numero) is None:\n        abort(404)' $'if reparacion_de(cuenta, numero) is None:\n        abort(403)' \
-        $'fila["reparacion"]) is None:\n        abort(404)' $'fila["reparacion"]) is None:\n        abort(403)'
-    con 0 'una subcarpeta por cuenta' '' \
-        '"archivos/" + secrets.token_hex(16)' 'f"archivos/{cuenta}/" + secrets.token_hex(16)' \
-        'lugar(guardado).write_bytes' $'lugar(guardado).parent.mkdir(exist_ok=True)\n    lugar(guardado).write_bytes'
     # Más estricto: rechaza los nombres con «/» y los tipos que no coinciden. Sus pruebas también cambian.
-    cp resuelto.py taller.py
-    cambiar taller.py '    if tipo is None:' '    if tipo is None or tipo != archivo.mimetype or "/" in archivo.filename:'
-    cambiar pruebas.py '        self.assertEqual(self.pedir(ALMA, respuesta).data, FOTO)' '        self.assertEqual(respuesta.status_code, 415)' \
-        'respuesta = self.pedir(ALMA, self.subir(ALMA, 1, "radio.png", FOTO, tipo="text/html"))' \
-        $'self.assertEqual(self.subir(ALMA, 1, "radio.png", FOTO, tipo="text/html").status_code, 415)\n        respuesta = self.pedir(ALMA, self.subir(ALMA, 1, "radio.png", FOTO))'
-    revisar 0 'rechaza nombres con «/» y tipos que no coinciden'
-
-    echo '== arreglos con una falla: el verificador los tiene que ver'
-    cp pruebas_resuelto.py pruebas.py
-    con 9 'sin mirar los primeros bytes' 'no entra: un texto llamado .png' 'contenido.startswith(primeros)' 'True'
-    con 3 'la extensión sin pasar a minúsculas' 'una foto .JPG, en mayúsculas' '.suffix.lower()' '.suffix'
-    con 4 'el nombre que llegó, en la carpeta privada' 'en el disco lleva el nombre que llegó' \
-        'secrets.token_hex(16)' 'archivo.filename'
-    con 2 'en la carpeta pública' 'el nombre y el lugar en el disco: no quedó en archivos/' '"archivos/" + secrets' '"publica/fotos/" + secrets'
-    con 3 'sin tamaño máximo' 'el tamaño máximo: contestó 201' ', MAX_CONTENT_LENGTH=MAXIMO_POR_PEDIDO' ''
-    con 3 'un cupo de once' 'el cupo de 10 archivos: contestó 201' 'usado["archivos"] >= CUPO_ARCHIVOS' 'usado["archivos"] > CUPO_ARCHIVOS'
-    con 1 'sin cupo de bytes' 'el cupo de 5.000.000 de bytes: contestó 201' ' or usado["bytes"] + len(contenido) > CUPO_BYTES' ''
-    con 2 'guarda antes de mirar el tipo' 'contestó 415 y guardó algo igual' \
-        '    tipo = tipo_permitido' $'    lugar("archivos/x").write_bytes(contenido)\n    tipo = tipo_permitido'
-    con 3 'devuelve a cualquiera' 'devolver solo a la cuenta dueña: a otra cuenta le contestó 200' \
-        ' or reparacion_de(cuenta, fila["reparacion"]) is None' ''
-    con 3 'todo se descarga' 'tendría que verse, no descargarse' 'fila["tipo"] not in IMAGENES' 'True'
-    con 3 'el tipo declarado' 'una foto que dice ser otra cosa: volvió como text/html' \
-        'archivo.filename, tipo, len' 'archivo.filename, archivo.mimetype, len'
-
-    echo '== pruebas que no prueban: el verificador las tiene que ver'
-    cp resuelto.py taller.py
-    # sin NOMBRE TEXTO: borra esa prueba.
+    estricto() {
+        cambiar taller.py '    if tipo is None:' '    if tipo is None or tipo != archivo.mimetype or "/" in archivo.filename:'
+        cambiar pruebas.py '        self.assertEqual(self.pedir(ALMA, respuesta).data, FOTO)' '        self.assertEqual(respuesta.status_code, 415)' \
+            'respuesta = self.pedir(ALMA, self.subir(ALMA, 1, "radio.png", FOTO, tipo="text/html"))' \
+            $'self.assertEqual(self.subir(ALMA, 1, "radio.png", FOTO, tipo="text/html").status_code, 415)\n        respuesta = self.pedir(ALMA, self.subir(ALMA, 1, "radio.png", FOTO))'
+        revisar 0 'rechaza nombres con «/» y tipos que no coinciden'
+    }
+    # sin NOMBRE TEXTO [CUANTOS]: borra esa prueba.
     sin() {
         "$python" - "$1" <<'PY2'
 import re, sys
-texto = open("pruebas_resuelto.py", encoding="utf-8").read()
+texto = open("pruebas.py", encoding="utf-8").read()
 nuevo = re.sub(rf"    def {sys.argv[1]}\(.*?(?=    def |if __name__)", "", texto, flags=re.S)
 assert nuevo != texto
 open("pruebas.py", "w", encoding="utf-8").write(nuevo)
 PY2
         revisar "${3:-1}" "sin $1" "si $2, tus pruebas no avisan"
     }
-    sin test_permiso 'acepta un archivo para una reparación ajena'
-    sin test_texto 'acepta algo que no empieza como una foto ni un PDF' 2
-    sin test_puntos 'guarda con el nombre que llegó cuando trae «../»'
-    sin test_iguales 'guarda con el nombre que llegó cuando es un nombre común'
-    sin test_grande 'acepta un pedido de más de 2.000.000 de bytes'
-    sin test_cupo 'no mira el cupo'
-    sin test_ajena 'devuelve un archivo a otra cuenta'
-    sin test_tipo 'devuelve el tipo que dijo quien lo subió' 2
-    sin test_presupuesto 'muestra el PDF en lugar de descargarlo'
-    printf 'def (:\n' > taller.py
-    PYTHON=$python bash check.sh > salida 2>&1 && falla 'pasó un programa que no se puede leer'
-    grep -q 'No pude leer taller.py: SyntaxError' salida || falla 'cambió el aviso del error de escritura'
+    roto() {
+        printf 'def (:\n' > taller.py
+        PYTHON=$python bash check.sh > salida 2>&1 && falla 'pasó un programa que no se puede leer'
+        grep 'No pude leer taller.py: SyntaxError' salida
+    }
+
+    # Otras respuestas válidas: el verificador las tiene que aceptar.
+    aparte con 0 'otro nombre al azar y la extensión de la lista' '' \
+        'secrets.token_hex(16)' 'secrets.token_urlsafe(24) + pathlib.PurePath(archivo.filename).suffix.lower()'
+    aparte con 0 'nosniff en todas las respuestas' '' \
+        'respuesta.headers["Cache-Control"]' $'respuesta.headers["X-Content-Type-Options"] = "nosniff"\n        respuesta.headers["Cache-Control"]' \
+        $'    respuesta.headers["X-Content-Type-Options"] = "nosniff"\n    return respuesta\n\n\ndef publico' $'    return respuesta\n\n\ndef publico'
+    aparte con 0 'el PDF como application/octet-stream' '' \
+        'mimetype=fila["tipo"],' 'mimetype=fila["tipo"] if fila["tipo"] in IMAGENES else "application/octet-stream",'
+    aparte con 0 '403 para lo ajeno' '' \
+        $'if reparacion_de(cuenta, numero) is None:\n        abort(404)' $'if reparacion_de(cuenta, numero) is None:\n        abort(403)' \
+        $'fila["reparacion"]) is None:\n        abort(404)' $'fila["reparacion"]) is None:\n        abort(403)'
+    aparte con 0 'una subcarpeta por cuenta' '' \
+        '"archivos/" + secrets.token_hex(16)' 'f"archivos/{cuenta}/" + secrets.token_hex(16)' \
+        'lugar(guardado).write_bytes' $'lugar(guardado).parent.mkdir(exist_ok=True)\n    lugar(guardado).write_bytes'
+    aparte estricto
+    # Arreglos con una falla: el verificador los tiene que ver.
+    aparte con 9 'sin mirar los primeros bytes' 'no entra: un texto llamado .png' 'contenido.startswith(primeros)' 'True'
+    aparte con 3 'la extensión sin pasar a minúsculas' 'una foto .JPG, en mayúsculas' '.suffix.lower()' '.suffix'
+    aparte con 4 'el nombre que llegó, en la carpeta privada' 'en el disco lleva el nombre que llegó' \
+        'secrets.token_hex(16)' 'archivo.filename'
+    aparte con 2 'en la carpeta pública' 'el nombre y el lugar en el disco: no quedó en archivos/' '"archivos/" + secrets' '"publica/fotos/" + secrets'
+    aparte con 3 'sin tamaño máximo' 'el tamaño máximo: contestó 201' ', MAX_CONTENT_LENGTH=MAXIMO_POR_PEDIDO' ''
+    aparte con 3 'un cupo de once' 'el cupo de 10 archivos: contestó 201' 'usado["archivos"] >= CUPO_ARCHIVOS' 'usado["archivos"] > CUPO_ARCHIVOS'
+    aparte con 1 'sin cupo de bytes' 'el cupo de 5.000.000 de bytes: contestó 201' ' or usado["bytes"] + len(contenido) > CUPO_BYTES' ''
+    aparte con 2 'guarda antes de mirar el tipo' 'contestó 415 y guardó algo igual' \
+        '    tipo = tipo_permitido' $'    lugar("archivos/x").write_bytes(contenido)\n    tipo = tipo_permitido'
+    aparte con 3 'devuelve a cualquiera' 'devolver solo a la cuenta dueña: a otra cuenta le contestó 200' \
+        ' or reparacion_de(cuenta, fila["reparacion"]) is None' ''
+    aparte con 3 'todo se descarga' 'tendría que verse, no descargarse' 'fila["tipo"] not in IMAGENES' 'True'
+    aparte con 3 'el tipo declarado' 'una foto que dice ser otra cosa: volvió como text/html' \
+        'archivo.filename, tipo, len' 'archivo.filename, archivo.mimetype, len'
+    # Pruebas que no prueban: el verificador las tiene que ver.
+    aparte sin test_permiso 'acepta un archivo para una reparación ajena'
+    aparte sin test_texto 'acepta algo que no empieza como una foto ni un PDF' 2
+    aparte sin test_puntos 'guarda con el nombre que llegó cuando trae «../»'
+    aparte sin test_iguales 'guarda con el nombre que llegó cuando es un nombre común'
+    aparte sin test_grande 'acepta un pedido de más de 2.000.000 de bytes'
+    aparte sin test_cupo 'no mira el cupo'
+    aparte sin test_ajena 'devuelve un archivo a otra cuenta'
+    aparte sin test_tipo 'devuelve el tipo que dijo quien lo subió' 2
+    aparte sin test_presupuesto 'muestra el PDF en lugar de descargarlo'
+    aparte roto
+    wait
+    echo "== $variantes variantes del trabajo, buenas y malas"
+    local n
+    for n in $(seq "$variantes"); do
+        cat "variante-$n/informe"
+        cat "variante-$n/mal" >> mal 2>/dev/null || true
+    done
     [[ ! -s mal ]] || falla "$(wc -l < mal) comprobaciones no dieron lo esperado"
     echo "== $2: bien"
 }

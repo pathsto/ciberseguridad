@@ -132,7 +132,8 @@ if __name__ == "__main__":
                 renglones = []
                 for modulo in ("sin_arreglo", "taller"):
                     with tempfile.TemporaryDirectory() as carpeta:
-                        servidor = make_server("127.0.0.1", 0, mirar.preparar(importlib.import_module(modulo), carpeta))
+                        servidor = make_server(
+                            "127.0.0.1", 0, mirar.preparar(importlib.import_module(modulo), carpeta), threaded=True)
                         direccion = atender(servidor)
                         with urllib.request.urlopen(direccion) as r:
                             inicio = r.read().decode()
