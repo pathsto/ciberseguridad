@@ -264,8 +264,9 @@ class Servidor:
             falla(self.registro())
 
     def registro(self):
-        self.archivo.seek(0)
-        return re.sub(r"\x1b\[[0-9;]*m", "", self.archivo.read())  # sin los colores
+        # Con os.pread, y no con seek: el servidor escribe desde esa misma posición, y si se mueve pisa lo anterior.
+        texto = os.pread(self.archivo.fileno(), os.fstat(self.archivo.fileno()).st_size, 0).decode("utf-8")
+        return re.sub(r"\x1b\[[0-9;]*m", "", texto)  # sin los colores
 
     def lineas(self):
         """Las líneas de los pedidos, sin la dirección ni la fecha."""

@@ -290,14 +290,14 @@ def servidor(puerto):
         with tempfile.TemporaryFile("w+") as registro:
             levantado = subprocess.Popen([limpia / ".venv/bin/python", *comandos[5].replace("8066", puerto).split()[1:]],
                                          cwd=limpia, stdout=registro, stderr=subprocess.STDOUT)
+            # Con os.pread, y no con seek: el servidor escribe desde esa misma posición, y si se mueve pisa lo anterior.
+            terminal = lambda: os.pread(registro.fileno(), os.fstat(registro.fileno()).st_size, 0).decode("utf-8")
             try:
                 for _ in range(100):
-                    registro.seek(0)
-                    if "Press CTRL+C" in registro.read() or levantado.poll() is not None:
+                    if "Press CTRL+C" in terminal() or levantado.poll() is not None:
                         break
                     time.sleep(0.1)
-                registro.seek(0)
-                exigir("Debug mode: off" in registro.read(), "el servidor arranca, sin modo debug")
+                exigir("Debug mode: off" in terminal(), "el servidor arranca, sin modo debug")
                 taller, vera, omar = (Navegador(puerto) for _ in range(3))
                 exigir("Entrar" in taller.pedir("/arreglos")[1], "sin sesión, lleva a entrar")
                 for quien, cliente in (("taller", taller), ("vera", vera), ("omar", omar)):

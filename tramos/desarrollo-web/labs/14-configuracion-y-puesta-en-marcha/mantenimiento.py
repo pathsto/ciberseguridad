@@ -145,8 +145,8 @@ class Servidor:
             time.sleep(0.1)
 
     def registro(self):
-        self.archivo.seek(0)
-        return self.archivo.read()
+        # Con os.pread, y no con seek: el servidor escribe desde esa misma posición, y si se mueve pisa lo anterior.
+        return os.pread(self.archivo.fileno(), os.fstat(self.archivo.fileno()).st_size, 0).decode("utf-8")
 
     def __enter__(self):
         return self
