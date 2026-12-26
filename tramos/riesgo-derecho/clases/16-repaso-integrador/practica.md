@@ -86,7 +86,7 @@ Está bien escrita y tiene **exactamente seis fallas, en seis partes distintas**
 |---|---|---|---|---|---|---|
 | E1 | Inscribir y dar clase | Nombre, correo, teléfono y cursos | Plataforma | Alojamiento | Chile | 12 meses después del último curso |
 | E2 | Cobrar | Nombre, importe y fecha | Plataforma | Alojamiento | Chile | A los 6 años; ver la pregunta P1 |
-| E3 | Contestar consultas | Nombre y mensajes | Casilla de consultas e historial del agente | Proveedor del correo y proveedor del agente | Chile | A los 90 días |
+| E3 | Contestar consultas | Nombre, contacto, pagos y mensajes | Casilla de consultas e historial del agente | Proveedor del correo y proveedor del agente | Chile | A los 90 días |
 | E4 | Que cada docente sepa quién está en su grupo | Nombre y correo | Carpeta compartida y computadora de cada docente | Proveedor de la carpeta | Chile | El último día del curso |
 | E5 | Poder recuperar la base | Lo mismo que E1 y E2 | Copias cifradas | Empresa que las guarda | Chile | A los 30 días de cada copia |
 

@@ -1,5 +1,5 @@
 ---
-original: b8406a7fda5d
+original: b76c78d75fe9
 ---
 # Six flaws in a tidy folder
 
@@ -89,7 +89,7 @@ It is well written and it has **exactly six flaws, in six different parts**. The
 |---|---|---|---|---|---|---|
 | E1 | Enrolling and giving classes | Name, email, phone and courses | Platform | Hosting | Chile | 12 months after the last course |
 | E2 | Collecting payments | Name, amount and date | Platform | Hosting | Chile | After 6 years; see question P1 |
-| E3 | Answering enquiries | Name and messages | Enquiries mailbox and the agent’s history | Email supplier and agent supplier | Chile | After 90 days |
+| E3 | Answering enquiries | Name, contact details, payments and messages | Enquiries mailbox and the agent’s history | Email supplier and agent supplier | Chile | After 90 days |
 | E4 | So that each teacher knows who is in their group | Name and email | Shared folder and each teacher’s computer | Folder supplier | Chile | On the last day of the course |
 | E5 | Being able to recover the database | The same as E1 and E2 | Encrypted backups | Company that stores them | Chile | 30 days after each backup |
 
