@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Alguien subió por error la clave de un servicio de pagos a un repositorio que leen quince personas. Se da cuenta a los diez minutos. ¿Qué conviene hacer primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Rehacer la historia del repositorio, para que la clave no quede en ninguna versión",
+        "Pedirle al servicio que deje de aceptar esa clave, y comprobar que la rechaza",
+        "Preguntarles a las quince personas si alguna llegó a copiarla"
+      ],
+      "correcta": 1,
+      "explicacion": "Que deje de servir. Eso vale para todas las copias a la vez, también para las que nadie conoce. Rehacer la historia no toca lo que ya se bajó, y mientras tanto la clave sigue abriendo. Preguntar puede ayudar a entender qué pasó; alguien puede tener una copia sin saberlo, y diez minutos les sobran a un programa que baja todo solo. El error más común es empezar por limpiar, porque es lo que se ve."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un club reescribió la historia de su repositorio para sacar una clave ya revocada. Una semana después, la clave aparece otra vez en la historia. ¿Qué explicación es posible?",
+      "tipo": "opcion",
+      "opciones": [
+        "Git restauró por su cuenta los commits que se habían sacado",
+        "El servicio volvió a emitir la misma clave y la guardó ahí",
+        "Alguien tenía una copia vieja, la unió con la nueva y la subió"
+      ],
+      "correcta": 2,
+      "explicacion": "Una copia vieja. Las copias que ya existían conservan los commits anteriores, y unirlas con la historia nueva los trae de vuelta. GitHub lo nombra como uno de los riesgos de reescribir. Git no restaura nada por su cuenta, y el servicio no escribe en el repositorio. Como la clave estaba revocada, molesta y no abre nada: por eso se empieza por ahí."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un programa hace esto: `clave = os.environ.get(\"CLAVE_MAPAS\", \"mpa_desarrollo_2024\")`. Si la variable no está, usa el segundo texto. El servicio acepta las dos. ¿Qué problema tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si falta la variable, anda con una clave que está a la vista",
+        "Ninguno: la clave de verdad está en la variable, afuera del código",
+        "Una variable puede faltar: conviene escribir la clave de verdad"
+      ],
+      "correcta": 0,
+      "explicacion": "Anda con la que está a la vista. Una instalación mal hecha parece bien hecha, y además esa clave sirve para cualquiera que lea el código. Lo que se busca es lo contrario: si falta, el programa no arranca y dice qué variable falta. La segunda opción mira solo la línea cuando todo sale bien."
+    }
+  ]
+}

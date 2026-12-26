@@ -1,0 +1,32 @@
+{
+  "original": "58da717cf4c9",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A fictional case. Three people can read a private repository. Its page, open to everyone, uses `clima.js`, which has a key written in it. Who could have seen it?",
+      "opciones": [
+        "The three people, because the repository is private",
+        "The three people and the service that issued the key",
+        "Anyone who has opened the page"
+      ],
+      "explicacion": "Anyone who has opened the page, as well as the three people. The repository is one route and the site is another. The first is closed; the second sends the file to every visitor. The most common mistake is to answer from the place where the key is stored and not from all the places it reaches."
+    },
+    "c1-2": {
+      "enunciado": "A fictional case. `git grep` finds nothing with the keys’ prefix. `git log --all -S` shows two commits: one adds `envios.env` and the other deletes it. What can be said?",
+      "opciones": [
+        "That there was a key in that file and it is still in the history",
+        "That there was a key in that file and it can no longer be read",
+        "That the search in the history failed, because there is nothing today"
+      ],
+      "explicacion": "It is still in the history. The first search looks at today’s files and the second at the commits: both are right and answer different questions. Whoever has the repository can see the commit that added the file. Whether the key still works is answered elsewhere: by asking the service."
+    },
+    "c1-3": {
+      "enunciado": "A fictional case. You suspect that a program writes its key to `salida.log`. The file is in the repository’s folder and `.gitignore` names it. The keys start with `zum_`. Which command would find it, if it is there?",
+      "opciones": [
+        "`git grep -n \"zum_\"`",
+        "`git grep -n --untracked --no-exclude-standard \"zum_\"`",
+        "`git log --all --oneline -S\"zum_\"`"
+      ],
+      "explicacion": "The second. `--untracked` adds what Git does not track and `--no-exclude-standard`, what it ignores. The first looks only at the files Git tracks. The third looks at the commits, and a file ignored from the start is in none of them. An empty result with the wrong command looks like good news."
+    }
+  }
+}

@@ -111,6 +111,7 @@
     {
       "numero": 13,
       "titulo": "Secretos que no viajan con el código",
+      "carpeta": "13-secretos-que-no-viajan",
       "practica": "Qué se aprende: encontrar una clave que se escapó, saber hasta dónde llegó y hacer que deje de servir. Leer §8.1 y §9.2 de la guía de manejo de secretos de OWASP, en inglés, y la guía de GitHub sobre quitar datos confidenciales de un repositorio. Un script crea en tu equipo un repositorio con cuatro claves inventadas: en el código, en un archivo borrado en un commit anterior, en el JavaScript que recibe el navegador y en un registro. Buscarlas con git grep y con git log -S, que necesita un texto conocido, como el prefijo que comparten. El registro no está en Git: buscarlo con git grep --untracked --no-exclude-standard. Anotar en cada caso quién pudo verlas. Escribir un detector chico y contar qué encuentra de más y qué se le escapa. Ordenar la respuesta: primero revocar la clave en el servicio simulado y comprobar que ya no sirve; después limpiar. Explicar por qué borrar el archivo o reescribir el historial no alcanza si alguien ya lo copió. Hacer que la aplicación no arranque si falta la clave o si sigue la del ejemplo. Una prueba recorre las respuestas y comprueba que ninguna trae un secreto. Resultado: una tabla con clave, dónde estaba, quién pudo verla, revocación y prueba. No necesita otra clase del tramo."
     },
     {

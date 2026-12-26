@@ -1,0 +1,32 @@
+{
+  "original": "1211693b3fc0",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "A fictional case. A detector flags 20 lines. On review, 4 have a secret. Someone concludes that there are 4 secrets in that repository. What is missing?",
+      "opciones": [
+        "Nothing: all 20 were reviewed and 16 were dismissed",
+        "Knowing how many there are in the lines it did not flag",
+        "Changing the rule so that it flags only those 4"
+      ],
+      "explicacion": "What it did not flag is missing. Reviewing the 20 says how many false alarms there were. The misses do not appear on any list: you have to look for them another way, for example with sample lines where the answer is already known. Adjusting the rule so that it flags just those 4 makes it fit this repository only."
+    },
+    "c2-2": {
+      "enunciado": "A fictional case. A detector runs before each commit. It gives so many false alarms that people have started skipping it. The keys of its three services have a fixed format. Which change is worth trying first?",
+      "opciones": [
+        "Have it look there for the three formats only, and use the broad rule in another review",
+        "Have it flag even more lines, so that none is missed",
+        "Have it run once a year, so that it bothers nobody"
+      ],
+      "explicacion": "Fixed formats give few false alarms: they are good for stopping a commit. The broad rule finds passwords with no format, and someone has to look at what it flags: it fits better at a time set aside for that. Flagging more makes what already happened worse, and an alarm that is skipped finds nothing. Once a year leaves the key in sight for months."
+    },
+    "c2-3": {
+      "enunciado": "A fictional case. A rule was right on the 30 lines someone used to write it. What does that say about how it will do in another repository?",
+      "opciones": [
+        "That it will be right on almost all of them, because 30 lines is a good number",
+        "That it will fail, because a rule that is right about everything is wrong",
+        "Little: it has to be tried with lines that were not used to write it"
+      ],
+      "explicacion": "Little. The rule was adjusted to those lines, so being right there was to be expected. It may do well or badly on others: it has to be measured. The number helps and does not settle this. The second option also jumps ahead: being right is not a flaw, it is a result that still has to be put to the test."
+    }
+  }
+}
