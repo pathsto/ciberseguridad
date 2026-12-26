@@ -70,28 +70,28 @@
     {
       "numero": 5,
       "titulo": "Un servidor que arma la respuesta",
-      "nivel": "profundizar",
+      "nivel": "esencial",
       "carpeta": "05-un-servidor-que-arma-la-respuesta",
       "practica": "Qué se aprende: seguir un pedido desde la dirección hasta la función que lo atiende y la página que vuelve. Leer «Routing», «Rendering Templates» y «HTML Escaping» en la guía de inicio de Flask, en inglés, y §12.2 del tutorial de Python sobre entornos virtuales. Crear un entorno virtual, instalar Flask en la versión que indica la clase y escribir dos rutas, la lista y el detalle de un arreglo, con plantillas y los datos en una lista de Python. Antes de probar, predecir el código y el contenido de seis pedidos: una dirección que existe, una que no, un arreglo que no está, un número que no es número, un método que la ruta no acepta y un título con <b>. Comparar esa última página con la de una ruta dada que arma el HTML pegando textos, y mirar el HTML que llegó, no solo lo que muestra el navegador. El servidor queda en 127.0.0.1 y sin el modo debug, que permite ejecutar código desde el navegador. Resultado: las dos rutas y la tabla de los seis pedidos. Se apoya en las clases 1 y 2; la práctica trae el HTML hecho."
     },
     {
       "numero": 6,
       "titulo": "De la base de datos a la página",
-      "nivel": "profundizar",
+      "nivel": "esencial",
       "carpeta": "06-de-la-base-a-la-pagina",
       "practica": "Qué se aprende: hacer que la página muestre lo que está guardado, y que siga ahí cuando el servidor se reinicia. Leer «Connect to the Database» y «Create the Tables» en el tutorial de Flask, en inglés. Reemplazar la lista de Python por una base SQLite con tres tablas dadas (personas, arreglos y sesiones), abrir una conexión por pedido HTTP, activar en cada una las claves foráneas y cerrarla al terminar. Escribir las consultas de la lista, con un orden explícito, y del detalle, con parámetros. Comprobar cinco casos: la base vacía muestra un aviso y no una página rota; un arreglo que no existe da 404; un cambio hecho desde otra conexión aparece al recargar; al reiniciar el servidor los datos siguen; correr dos veces el comando que crea la base no borra nada. El ejemplo del tutorial sí borra las tablas: encontrar la línea y decidir qué hacer en su lugar. Resultado: las dos páginas con datos guardados y la tabla de casos. Se apoya en la clase 5 y en Datos y bases de datos 12."
     },
     {
       "numero": 7,
       "titulo": "Formularios: el que decide es el servidor",
-      "nivel": "profundizar",
+      "nivel": "esencial",
       "carpeta": "07-formularios-decide-el-servidor",
       "practica": "Qué se aprende: aceptar un dato solo después de comprobarlo en el servidor y, si no sirve, decir qué corregir sin perder lo escrito. Leer «El método POST» en la guía de MDN sobre el envío de formularios, el comienzo de su página de validación, y «Input Validation Strategies» en la hoja de OWASP, en inglés. Escribir las reglas de cada campo y una función que devuelva los errores, separada de la ruta. Preparar diez envíos, entre ellos uno vacío, uno con solo espacios, uno de más largo que el permitido, un sector que no está en la lista, un detalle con un apellido con apóstrofo y un campo que falta. Predecir cuáles entran y mandarlos de dos modos: con el navegador, si la página lo deja, y con un programa propio en Python que no pasa por ella. Comparar cuántas filas hay antes y después. Un envío válido responde 303 y recargar no lo repite; uno que no cumple una regla responde 422, muestra el motivo al lado del campo y conserva lo escrito. El 422 es una elección de esta aplicación; otras responden 400. El programa no sigue la redirección, para poder ver el 303. Resultado: la función, la tabla de los diez envíos y qué frenó cada uno: el navegador, el servidor o la base. Se apoya en la clase 6."
     },
     {
       "numero": 8,
       "titulo": "Pruebas que fallan cuando tienen que fallar",
-      "nivel": "profundizar",
+      "nivel": "esencial",
       "carpeta": "08-pruebas-que-fallan",
       "practica": "Qué se aprende: escribir pruebas que avisen cuando un cambio rompe algo, y comprobar que avisan. Leer «Organización del código de pruebas» en la documentación de unittest y «Sending Requests with the Test Client» en la de Flask, en inglés; Flask usa pytest y la clase muestra la misma idea con unittest, que viene con Python. Escribir pruebas para tres comportamientos: la lista, un envío válido y uno rechazado. Cada una arma su propia base temporal y mira lo que quedó guardado, no solo el código de respuesta. Después, aplicar de a uno seis cambios que trae la clase, cada uno en una copia: cinco rompen algo y uno solo cambia un nombre interno. Predecir qué prueba falla con cada uno. Si uno de los que rompen pasa todas las pruebas, encontrar qué comportamiento quedó sin mirar y escribir la que falta; si ninguno pasa, quitar una comprobación propia y ver cuál se escapa. Comprobar que la base de trabajo no cambió. Resultado: las pruebas y una tabla de cambios, con la prueba que cada uno hizo fallar. Se apoya en la clase 7."
     },
@@ -105,7 +105,7 @@
     {
       "numero": 10,
       "titulo": "Cada pedido pregunta quién puede",
-      "nivel": "profundizar",
+      "nivel": "esencial",
       "carpeta": "10-cada-pedido-pregunta",
       "practica": "Qué se aprende: decidir en el servidor, en cada pedido, si esa persona puede hacer eso con ese dato. Leer «Deny by Default» y «Validate the Permissions on Every Request» en la hoja de autorización de OWASP, en inglés, y §15.5.4 del RFC 9110, sobre el código 403. Escribir primero la tabla: quien pidió un arreglo ve los suyos, quien repara ve todo y cambia el estado, y nadie más. Convertirla en una sola función que recibe persona, acción y arreglo y que niega lo que no está previsto. Como una ruta nueva puede olvidarse de llamarla, sumar un control que corre antes de cada pedido, con before_request de Flask: mira una lista de rutas, cada una con su acción o marcada como pública, y niega la que no figura. Generar las pruebas desde la tabla, también las filas que tienen que fallar, y correrlas con cuentas inventadas en la propia aplicación. Ocultar un botón y pedir la misma dirección con un programa, para ver que ocultarlo no alcanza. Sumar una ruta nueva que no esté en la lista ni llame a la función, predecir qué responde sin el control y con él, y comprobar que con él queda cerrada. Responder 404 si la persona no puede ver ese arreglo, para no revelar que existe, y 403 si lo ve pero no puede cambiarlo. Resultado: la tabla, la función y las pruebas de los dos lados. Se apoya en la clase 9 y usa las pruebas de la 8."
     },
@@ -147,7 +147,7 @@
     {
       "numero": 16,
       "titulo": "Repaso integrador: aceptar o devolver un cambio",
-      "nivel": "profundizar",
+      "nivel": "esencial",
       "carpeta": "16-aceptar-o-devolver",
       "practica": "Qué se aprende: decidir con evidencia si un cambio que escribió otra persona, o un agente, puede entrar, y hacer uno propio con el mismo cuidado. Leer «Tests», «Every Line» y «Context» en la guía de revisión de Google y «What is Small?» en la de cambios chicos, en inglés. La clase trae cuatro propuestas en archivos de parche, escritas para la práctica, con lo que se pidió en cada una. Todas dicen que las pruebas pasan, y pasan. Leer cada diferencia, anotar qué se espera, correrla en una copia y decidir: entra o vuelve. Si vuelve, citar la línea y escribir una prueba que falle con ese cambio y pase al corregirlo; si el problema es que hace más de lo pedido, señalar qué sobra. Después, sin ayuda, sumar a la aplicación la fecha en que cada arreglo se cerró: regla, permiso, prueba, migración, commits separados y arranque en una carpeta limpia. Terminar contando en voz alta o por escrito el camino de un arreglo, del formulario a la base y de vuelta. Resultado: las cuatro decisiones con su evidencia y el cambio propio probado. Se apoya en todas las clases anteriores."
     }
