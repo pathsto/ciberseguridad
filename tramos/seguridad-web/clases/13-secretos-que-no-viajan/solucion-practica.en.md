@@ -1,9 +1,9 @@
 ---
-original: ad9d85f21a87
+original: d32954d4fbdb
 ---
 # Solution: four leaked keys
 
-The outputs on this page are real: they come from the log of this lab’s automated test, on @FECHA@, on @ENTORNO@. That test runs the programs again and compares. It has not been tried on Windows or Mac, and the workshop’s pages were not opened in a browser.
+The outputs on this page are real: they come from the log of this lab’s automated test, on December 26, 2026, on Ubuntu 24.04 with Python 3.12.3, Git 2.56.1 and Flask 3.1.3. That test runs the programs again and compares. It has not been tried on Windows or Mac, and the workshop’s pages were not opened in a browser.
 
 The keys and the commit numbers change in each copy. Here each key appears as `tlr_…`, the other random texts end in `…` and each commit number was replaced with `#######`.
 

@@ -1,6 +1,6 @@
 # Solución: cuatro claves escapadas
 
-Las salidas de esta página son reales: salen del registro de la prueba automática de este laboratorio, el @FECHA@, en @ENTORNO@. Esa prueba vuelve a correr los programas y compara. No se probó en Windows ni en Mac, y las páginas del taller no se abrieron en un navegador.
+Las salidas de esta página son reales: salen del registro de la prueba automática de este laboratorio, el 26 de diciembre de 2026, en Ubuntu 24.04 con Python 3.12.3, Git 2.56.1 y Flask 3.1.3. Esa prueba vuelve a correr los programas y compara. No se probó en Windows ni en Mac, y las páginas del taller no se abrieron en un navegador.
 
 Las claves y los números de commit cambian en cada copia. Acá cada clave aparece como `tlr_…`, los demás textos al azar terminan en `…` y cada número de commit se reemplazó por `#######`.
 
