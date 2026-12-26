@@ -1,0 +1,32 @@
+{
+  "original": "6a1d6cbb7abe",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a publishing house, whoever writes an article cannot change its `pagado` (paid) field. The application saves everything that arrives except the fields on a list: `pagado` and `autor`. Someone adds the column `tapa` (cover), which only management decides, and does not touch the list. What happens if an author sends `tapa=sí` along with their text?",
+      "opciones": [
+        "It is saved: what is not forbidden gets through, and nobody forbade `tapa`",
+        "It is rejected, because `tapa` does not appear in the author’s form",
+        "It is not saved, because a new column starts out closed"
+      ],
+      "explicacion": "It is saved. A list of forbidden fields only stops what someone remembered to write down. The form not showing it does not keep it from arriving. And a column does not start out closed by itself: that depends on how the list is written. With a list of allowed fields, `tapa` would have been left out without anyone thinking about it."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a gym, `/socios/7/congelar` (freeze) changes the column `estado` (status) and only administration can use it. Members correct their details in `/mis-datos`, which saves all the fields that arrive. Someone fixes `/congelar` and tests it with a member’s account: `403`. Can a member freeze their membership?",
+      "opciones": [
+        "No: the only route that freezes now answers `403`",
+        "No, unless they get hold of an administration account",
+        "Yes: `/mis-datos` also saves `estado`, if it arrives"
+      ],
+      "explicacion": "Yes. The test is well made and shows that `/congelar` is closed. It does not show that this is the only way to change the column. `/mis-datos` saves what arrives, and `estado` can arrive. What is protected is the data, and it is worth looking for all the routes that write it. The other two options look at the name of the function and not at what gets saved."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A form lets people change `telefono` (phone). The application ignores the other fields and answers `200`. A test sends `telefono` and `descuento=100` (discount) together, and checks that the code is `200`. What is it missing to make sure `descuento` is not changed?",
+      "opciones": [
+        "Expecting `403`: a field that is not allowed always has to give an error",
+        "Reading `descuento` in the database before and after, and comparing",
+        "Sending `descuento` alone, without the phone, and expecting `200` again"
+      ],
+      "explicacion": "Looking at the database. The response would be `200` whether `descuento` was saved or ignored, so the code does not tell them apart. Rejecting with an error is a possible decision, and this application took the other one, which is also safe if it really does not save. Sending it alone repeats the problem: once more you look at a code that does not say what happened to the data."
+    }
+  }
+}
