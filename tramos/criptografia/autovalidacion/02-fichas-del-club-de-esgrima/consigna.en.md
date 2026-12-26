@@ -1,10 +1,12 @@
 ---
-original: 9989216dafc7
+original: 804977c16819
 ---
 
 # Challenge 2 · Find out why some stored data is not protected and fix it
 
 It covers classes 5 to 8 and is solved with what you have seen up to class 8.
+
+**The whole challenge uses classes to go deeper:** 5, 6, 7 and 8. If you did only the essential classes, leave it until you do those. It is for practice and does not hold anything up.
 
 A club stores its data with AES-256-GCM, and its tests pass. You find out why the data is not protected all the same, read a record without having the key, fix the program and write the tests that were missing. You validate your work with an agent or with the solution for comparing. There is no need to wait for anyone.
 

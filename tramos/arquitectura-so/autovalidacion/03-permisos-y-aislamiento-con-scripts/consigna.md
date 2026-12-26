@@ -2,6 +2,8 @@
 
 Cubre las clases 8 a 12 y se resuelve con lo visto hasta la 12.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 3, la de PowerShell, usa la clase 12, para profundizar: podés saltearla. Hacé las otras tres. Validá con «esencial».
+
 Dos scripts dicen que todo está bien y no miraron casi nada. Primero decidís en papel qué puede hacer cada cuenta. Después corregís los scripts, cerrás lo que quedó abierto y le das a un contenedor solo lo que necesita. Al final validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las clases 8 a 12, `man` y las páginas que enlazan. El asistente entra recién para validar.
@@ -203,8 +205,8 @@ Un solo texto con las cuatro partes numeradas y los dos scripts completos, cada 
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*, que conserva los scripts como están. **Hacelo cuando tengas tu trabajo terminado.**
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales. Si tus salidas muestran tu nombre de usuario, cambialo.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales. Si tus salidas muestran tu nombre de usuario, cambialo.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede leer mal un permiso, decir que un script anda sin haberlo corrido o aprobar de más. No le creas sin mirar:
 
@@ -220,7 +222,7 @@ Usá [`comparar.md`](comparar.md). Trae los diez accesos con su regla, una versi
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

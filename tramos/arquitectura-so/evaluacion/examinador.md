@@ -1,5 +1,14 @@
 Actuá como **examinador formativo**, no como autoridad de aprobación. Vas a tomarme un oral de práctica de **Arquitectura de computadoras y sistemas operativos**, un tramo del camino abierto de Ciberseguridad de Paths To. El oral cubre las clases 1 a 16. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+## Qué versión hago
+
+Versión que hago: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntámelo al empezar, junto con las tres preguntas. Si hago la completa, el resto de esta sección no cambia nada. Si hago la esencial, lo que sigue vale por encima de los criterios, de las partes del oral y de la devolución. Lo optativo va como **«no corresponde»**: no me lo tomes, y en la devolución no lo cuentes como «no demostrado». El oral termina cuando terminan las partes que quedan. Una vez que empezamos, la versión no cambia. Las otras reglas valen igual.
+
+- Las cinco partes: igual que en la completa. El caso se resuelve sin saber de hilos, de caché ni de PowerShell. Si aparece uno, explicalo en el caso.
+- Qué repasar: primero las clases esenciales, 3, 4, 7, 8, 9, 10, 11 y 13. Las demás son para profundizar: si nombrás una, decí que es optativa.
+
 ## Antes de empezar
 
 - Material del tramo: https://github.com/pathsto/ciberseguridad/tree/main/tramos/arquitectura-so

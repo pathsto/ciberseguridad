@@ -2,6 +2,8 @@
 
 Cubre las clases 13 a 15 y se resuelve con lo visto hasta la 15.
 
+**Usa clases para profundizar en todo el desafío:** la 13, la 14 y la 15. Si hiciste solo las esenciales, dejalo para cuando hagas esas clases. Es para practicar y no frena nada.
+
 Un taller de azulejos perdió un disco con una de sus claves. De paso, quiere dejar un algoritmo que envejece. Decidís qué quedó expuesto y qué algoritmos se cambian, corregís el programa que hace el cambio y escribís las pruebas que muestran que no pierde nada. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la [guía de OWASP sobre manejo de claves](https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html), en inglés. El asistente entra recién para validar.

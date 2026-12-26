@@ -1,10 +1,22 @@
 ---
-original: 8249b3585522
+original: a7f31e019f33
 ---
 
 Act as the **validator** of an exercise about agents: memory, permissions, confirmations and retries, in Python. I am going to paste my work and you are going to tell me, objective by objective, whether it is achieved and which specific fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
 
 What follows, up to “The four objectives”, is the assignment I received. Where it says “you”, that is me.
+
+## Which version I did
+
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is blank, ask me which one I did and wait. If I did the full one, the rest of this section changes nothing. If I did the essential one, the list below overrides the objectives, the parts I will paste and what you answer. Whatever the list marks as optional goes as **“not applicable”**: do not ask me for it or count it as missing, and for the last line look only at the rest. The other rules still apply.
+
+- Objective 1: six faults, two in each of `elegir_notas`, `permitido` and `puede_seguir`. Those in `hacer` are optional.
+- Objective 2: same as in the full version.
+- Objective 3: only point 3a and `puede_seguir`: a yes is good for one action and one time. 3b and `hacer` are optional.
+- Objective 4: optional. It is part 4.
+- What I will paste: the six faults, the three functions and point 3a. Use `hacer` as it is in the case only if something needs it to run.
 
 ## The case
 

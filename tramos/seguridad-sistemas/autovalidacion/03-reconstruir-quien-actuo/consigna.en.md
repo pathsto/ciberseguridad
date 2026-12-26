@@ -1,10 +1,12 @@
 ---
-original: 0117ecee8531
+original: 942c4efeef3e
 ---
 
 # Challenge 3 · Reconstruct who acted and decide which access to withdraw
 
 It covers classes 11 to 14 and can be solved with what you have seen up to class 14.
+
+**If you did only the essential classes, there is a shorter version.** Kerberos uses class 12, to go deeper: you can skip statements 8 and 9 in part 2 and ways in c, d, e and f in part 3. Do everything else. Validate with “essential”.
 
 In a chess league the result of a game changed, and on the same day someone stopped working there. You reconstruct what happened, decide what is proved, find which access was left open and fix the program that accepts an agent's permits. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
 
@@ -230,8 +232,8 @@ A single text with the four numbered parts, with the function and the output of 
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific fact from your work. If something is missing, it names everything that is missing and gives you a hint, not the solution. Fix it and paste your whole work again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact from your work. If something is missing, it names everything that is missing and gives you a hint, not the solution. Fix it and paste your whole work again.
 
 **The agent can be wrong**, even when it sounds sure: it can accuse someone without proof, make up a rule or say it ran a program it did not run. Do not believe it without looking:
 
@@ -248,7 +250,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the answers, a function that meet
 
 ## When it is complete
 
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

@@ -2,6 +2,8 @@
 
 Cubre las clases 9 a 12 y se resuelve con lo visto hasta la 12.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Quién puede abrir una copia usa la clase 9, y las explicaciones de E y de H, la 10. Son para profundizar: podés saltear la pregunta final de la parte 1 y esas dos explicaciones. Hacé todo lo demás. Validá con «esencial».
+
 Una cinemateca manda películas cifradas y órdenes firmadas a las salas de unos pueblos. Decidís con qué claves se cifra, qué envíos se proyectan, corregís el programa que lo decide y leés qué dicen los certificados de los proyectores. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y el manual de [openssl verify](https://docs.openssl.org/3.0/man1/openssl-verification-options/), en inglés. El asistente entra recién para validar.
@@ -97,8 +99,8 @@ Un solo texto con las cuatro partes. En la 3, las fallas, la función `decidir` 
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales ni claves verdaderas.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales ni claves verdaderas.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede leer mal un envío, o decir que corrió algo que no corrió. No le creas sin mirar:
 
@@ -114,7 +116,7 @@ Usá [`comparar.md`](comparar.md). Trae las decisiones, un programa que cumple y
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un caso concreto de cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un caso concreto de cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

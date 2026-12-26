@@ -1,5 +1,15 @@
 Actuá como **validador** de un ejercicio sobre permisos, registros de cambios y copias en bases de datos. Voy a pegarte cuatro partes y me vas a decir, objetivo por objetivo, si está logrado y con qué dato concreto lo sabés. No me des la solución: si algo falla, mostrame el caso y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivo 4: igual que en la completa.
+- Objetivos 1, 2 y 3: optativos. Son los permisos, las fechas y la reparación.
+- Qué te voy a pegar: solo la parte 4.
+
 ## El caso
 
 Caso ficticio. Un aeroclub guarda en PostgreSQL sus planeadores, los pilotos y las reservas. `planeadores` tiene `matricula`, `tipo` y `revision`, el día de la próxima revisión en el taller. Con la revisión vencida o vacía, el planeador no vuela. `pilotos` tiene `numero`, `nombre` y `celular`; la vista `pilotos_publicos`, `numero` y `nombre`. `reservas` tiene `id`, `dia`, `planeador`, `piloto` y `estado`, que es `pedida` por defecto o `confirmada`. `cambios` es el registro: un trigger anota ahí cada alta, cambio o baja de `planeadores`, con una función `SECURITY DEFINER` que guarda `session_user`.

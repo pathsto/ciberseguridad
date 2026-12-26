@@ -1,8 +1,18 @@
 ---
-original: ea7be8860434
+original: a41747f39a25
 ---
 
 Act as the **validator** of an exercise on public keys, signatures and certificates. I am going to paste four parts, and you are going to tell me, objective by objective, whether it is achieved and which specific case tells you so. Do not give me the solution: if something fails, show me the case and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later on.
+
+## Which version I did
+
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is blank, ask me which one I did and wait. If I did the full one, the rest of this section changes nothing. If I did the essential one, the list below overrides the objectives, the parts I will paste and what you answer. Whatever the list marks as optional goes as **“not applicable”**: do not ask me for it or count it as missing, and for the last line look only at the rest. The other rules still apply.
+
+- Objective 1: for each theatre, whether to encrypt with the key that arrived, which fact decides it and, if not, what I do. The copy encrypted with the key that arrived from theatre 8 is optional.
+- Objective 2: the twelve shipments with their fact, and only the explanation of C. Those of E and H are optional.
+- Objectives 3 and 4: same as in the full version.
 
 ## The case
 

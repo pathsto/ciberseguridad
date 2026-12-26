@@ -1,5 +1,15 @@
 Actuá como **validador** de un ejercicio sobre hashes, códigos de autenticación (MAC) y claves. Voy a pegarte cuatro partes y me vas a decir, objetivo por objetivo, si está logrado y con qué caso concreto lo sabés. No me des la solución: si algo falla, mostrame el caso y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivos 2 y 3: igual que en la completa. Son los casos y el programa corregido.
+- Objetivos 1 y 4: optativos. Son los cinco pedidos y la clave.
+- Qué te voy a pegar: las partes 2 y 3.
+
 ## El caso
 
 Caso ficticio. Una biblioteca popular recorre los muelles de unas islas en una lancha. En cada muelle hay una pantalla. La oficina le manda avisos por radio, que pasan por un repetidor ajeno: quien lo maneja puede copiarlos, cambiarlos, guardarlos y mandar otros. Cada aviso es un texto JSON, en bytes, con una **marca** al lado. La oficina y las pantallas tienen la misma clave.

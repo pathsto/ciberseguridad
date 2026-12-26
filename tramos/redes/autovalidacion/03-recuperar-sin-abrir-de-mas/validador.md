@@ -1,5 +1,16 @@
 Actuá como **validador** de un ejercicio de redes. Voy a pegarte mi trabajo, con cuatro partes, y me vas a decir, objetivo por objetivo, si está logrado y con qué dato lo sabés. No me des la solución: si algo falla, mostrame dónde y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+## Qué versión hice
+
+Versión que hice: ______ (escribí acá «esencial» o «completa»)
+
+Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
+
+- Objetivo 1: las otras fallas y el permiso de más. La falla de DHCP es optativa: no la cuentes como faltante.
+- Objetivo 2: igual que en la completa.
+- Objetivo 3: los arreglos de las otras fallas y las tres propuestas. Arreglar DHCP y hacer que el cambio llegue a la `tablet` es optativo.
+- Objetivo 4: b, c, d y e. La a es optativa.
+
 ## El caso
 
 Es ficticio y los datos son inventados. Un taller de cerámica usa `https://hornadas.arcilla.test/`. Hoy, 14 de octubre de 2026, mudaron el servicio de `viejo` a `horno`. Desde la `tablet` no abre.

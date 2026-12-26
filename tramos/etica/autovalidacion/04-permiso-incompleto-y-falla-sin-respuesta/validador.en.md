@@ -1,8 +1,18 @@
 ---
-original: 9f0c7e9f37bf
+original: 7001b868800e
 ---
 
 Act as the **validator** of an exercise in security ethics: an incomplete permission and a flaw nobody answers about. Everything is on paper. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which sentence in my work shows it. Do not give me the answer: if something is missing, name it and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
+
+## Which version I did
+
+Version I did: ______ (write “essential” or “full” here)
+
+If that line is blank, ask me which one I did and wait. If I did the full one, the rest of this section changes nothing. If I did the essential one, the list below overrides the objectives, the parts I will paste and what you answer. Whatever the list marks as optional goes as **“not applicable”**: do not ask me for it or count it as missing, and for the last line look only at the rest. The other rules still apply.
+
+- Objective 1: same as in the full version.
+- Objectives 2, 3 and 4: optional.
+- What I will paste: only part 1.
 
 ## The case
 

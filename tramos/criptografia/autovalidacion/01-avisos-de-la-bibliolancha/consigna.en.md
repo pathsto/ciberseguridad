@@ -1,10 +1,12 @@
 ---
-original: 69b241baf72a
+original: 2de70294df93
 ---
 
 # Challenge 1 · Choose the tool and check what it detects in an organization’s notices
 
 It covers classes 1 to 4 and is solved with what you have seen up to class 4.
+
+**If you did only the essential classes, there is a shorter version.** Part 1 uses classes 1, 3 and 4, and part 4 uses class 2. They are to go deeper: you can skip them. Do parts 2 and 3: the rules and the MAC are in the case. Validate with “essential”.
 
 A library that travels by boat uses screens to announce what time it stops at each dock. You choose a tool for each request, find out which false notices the program lets through, fix it and measure how much its key is worth. You validate your work with an agent or with the solution for comparing. There is no need to wait for anyone.
 
@@ -96,8 +98,8 @@ A single text: the table for part 1, your `caso(…)` lines, the fixed `marcar` 
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. **Do it once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. A free one will do. When it asks you for the work, paste your four parts, with no personal data or real keys.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks you for the work, paste your four parts, with no personal data or real keys.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **The agent can be wrong**, even when it sounds sure: it can say it ran something it did not run, or approve too much. Do not believe it without looking:
 
@@ -113,7 +115,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the answers, a program that follo
 
 ## When it is complete
 
-You decide. It is complete when **all four objectives are “achieved”** and you have checked one specific case of each. There is no average: if one is “not yet”, fix it and validate again.
+You decide. It is complete when **all four objectives are “achieved”** and you have checked one specific case of each. There is no average: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 

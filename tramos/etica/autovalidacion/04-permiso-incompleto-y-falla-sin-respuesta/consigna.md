@@ -2,6 +2,8 @@
 
 Cubre las clases 12 a 14 y se resuelve con lo visto hasta la 14.
 
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 2 usa la clase 12; la 3, la 13, y la 4, la 14. Son para profundizar: podés saltearlas. Hacé la 1, la de clasificar los pedidos. Validá con «esencial».
+
 Un planetario te encarga una prueba y firma una hoja que promete más de lo que puede. En el camino aparece una falla que afecta a otros, y quien tiene que arreglarla no contesta. Decidís qué se puede hacer, completás el permiso, elegís cuándo avisar y contestás dos pedidos incómodos. Validás tu trabajo con un agente o con la lista para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: tus clases.** Podés releer las clases 12 a 14. El asistente entra recién para validar.
@@ -115,8 +117,8 @@ Un solo texto con las cuatro partes numeradas.
 ### Con un agente
 
 1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro hay resultados.
-2. Pegalo en un chat nuevo del asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con una frase o una cuenta de tu trabajo. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+2. Pegalo en un chat nuevo del asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con una frase o una cuenta de tu trabajo. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **No le pedís que decida por vos.** El agente mira si tus razones se apoyan en los hechos y si están todas las piezas. Si un «todavía no» discute tu conclusión y no nombra algo que falta, no cuenta.
 
@@ -135,7 +137,7 @@ Usá [`comparar.md`](comparar.md). Trae los resultados, una respuesta que alcanz
 
 ## Cuándo está cumplido
 
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y buscaste en tu texto la frase o la cuenta que muestra cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. Las sugerencias que te haga el agente las tomás o no.
+Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y buscaste en tu texto la frase o la cuenta que muestra cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. Las sugerencias que te haga el agente las tomás o no. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
 
 ## Si te trabás
 

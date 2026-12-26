@@ -1,10 +1,12 @@
 ---
-original: 63b7306e2088
+original: 4fe6e2715dbf
 ---
 
 # Challenge 3 · Turn a noisy rule into a useful alert
 
 It covers classes 11 to 14 and can be solved with what you have seen up to class 14.
+
+**If you did only the essential classes, there is a shorter version.** Part 1 uses class 11; part 2, class 12; and part 3, class 13. They are to go deeper: you can skip them. Do part 4, the record for V1. Validate with “essential”.
 
 A rule alerts 26 times a week and hardly anyone reads it. You measure what is usual, count how useful that queue is, rewrite the rule, test it with another week and write the card for the alert that mattered. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
 
@@ -105,8 +107,8 @@ A single text with the four parts.
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
+3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **The agent can be wrong**, even when it sounds sure: it can misread a rule, say it ran it in Suricata without having it or approve too much. Do not believe it without looking:
 
@@ -127,7 +129,7 @@ If you have the virtual machine from class 12, `suricata -T -S your-file.rules -
 
 ## When it is complete
 
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again.
+You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 
