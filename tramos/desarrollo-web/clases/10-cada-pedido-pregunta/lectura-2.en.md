@@ -1,5 +1,5 @@
 ---
-original: e31f543f00d7
+original: 6d34c36c4b5d
 ---
 # On the server, and on every request
 
@@ -49,7 +49,7 @@ The page that shows all the bookings has to ask about each one. It’s easy to p
 
 ## To complete
 
-Fictional case: a pottery workshop. Each student sees their own pieces; whoever fires the kiln sees all of them and writes down when they come out. In the code, `pieza` is piece and `anotar_salida` is to write down when it came out. Think about what goes in each `…` and why. The first reason is written.
+Fictional case: a pottery workshop. Each student sees their own pieces; whoever fires the kiln sees all of them and writes down when they come out. In the code, `pieza` is piece and `anotar_salida` is to write down when it came out. `persona_actual()` (current person) returns who has signed in, or `None`. Think about what goes in each `…` and why. The first reason is written.
 
 ```python
 @app.post("/piezas/<int:numero>/salida")
@@ -65,5 +65,7 @@ def anotar_salida(numero):
 1. In the first gap goes `"ver"`, even though the request is to write something down: the 404 depends on whether they may view it.
 2. In the second goes … because, if they got that far, that person …
 3. In the third goes whatever changes the database. It can’t go higher up, because …
+
+To compare: the second is 403, because that person can already view the piece. The third goes last, because higher up it would save before asking.
 
 > **Source:** checks in the browser help but don’t decide, adapted from “Verify that Authorization Checks are Performed in the Right Location”, and checking on every request, from “Validate the Permissions on Every Request”, in OWASP’s [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The 403 and the option of the 404, from [RFC 9110, §15.5.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4), which is only linked. Changes: translation, summary and our own examples.

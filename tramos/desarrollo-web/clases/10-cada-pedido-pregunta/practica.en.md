@@ -1,5 +1,5 @@
 ---
-original: 772ef9414a97
+original: a6d326e4f5c1
 ---
 # Who is allowed, on every request
 
@@ -152,7 +152,7 @@ You wrote the table’s columns by hand. What would a test prove if it worked th
    ```
 
 3. Read [`before_request`](https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request) in Flask’s documentation. What happens if that function returns something? And if it returns `None`?
-4. Complete `RUTAS` (routes) in `permisos.py`. The key is the **endpoint**, the name Flask knows each route by: unless another is given, it’s its function’s name. Each one goes with its action, the same word as in your table, or with `PUBLICA` (public). The sign-in page, `estado` and `static`, the route Flask adds on its own for the styles folder, are public. **Don’t add `ver_contactos`.**
+4. Complete `RUTAS` (routes) in `permisos.py`. The key is the **endpoint**, the name Flask knows each route by: unless another is given, it’s its function’s name. Each one goes with its action, the same word as in your table, or with `PUBLICA` (public). `ver_formulario`, the page for asking for a repair, has no row of its own: it takes the same action as `cargar_arreglo`, which saves it. The sign-in page, `estado` and `static`, the route Flask adds on its own for the styles folder, are public. **Don’t add `ver_contactos`.**
 5. Complete `controlar` (to check), in `app.py`, which is already registered with `before_request`. In this order:
    - if `request.endpoint` is `None`, no route matches: let it carry on, and Flask answers 404 or 405;
    - if the route isn’t in `RUTAS`, 403;

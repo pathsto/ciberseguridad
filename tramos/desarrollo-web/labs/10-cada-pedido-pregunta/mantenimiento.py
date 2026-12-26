@@ -176,6 +176,11 @@ VALIDAS = {
     "in en vez de get": [(app, "        accion = RUTAS.get(request.endpoint)\n        if accion is None:\n",
                           "        if request.endpoint not in RUTAS:\n"),
                          (app, "        if accion == PUBLICA:\n", "        accion = RUTAS[request.endpoint]\n        if accion == PUBLICA:\n")],
+    "RUTAS.keys()": [(app, "        if accion is None:\n", "        if request.endpoint not in RUTAS.keys():\n")],
+    "list(RUTAS)": [(app, "        if accion is None:\n", "        if request.endpoint not in list(RUTAS):\n")],
+    "RUTAS.items()": [(app, "        accion = RUTAS.get(request.endpoint)\n",
+                       "        accion = None\n        for nombre, suya in RUTAS.items():\n"
+                       "            if nombre == request.endpoint:\n                accion = suya\n")],
     "el 404 nombra el número": [(app, "abort(404, description=NO_ESTA)", 'abort(404, description=f"No hay un arreglo {numero}.")')],
     "mira el estado antes que el permiso, igual para todos": [
         (app, '        pedir_arreglo(persona, "cambiar_estado", numero)\n        nuevo = request.form.get("estado")\n',
@@ -205,6 +210,10 @@ INVALIDAS = {
     "el control tapa el 404": [(app, "        if request.endpoint is None:\n            return None\n", "")],
     "el control no pregunta la acción": [(app, "        if accion not in SOBRE_UN_ARREGLO and not puede(persona, accion):\n", "        if False:\n")],
     "falta static": [(permisos, '    "static": PUBLICA,\n', "")],
+    "la página del formulario, con una acción inventada": [(permisos, '"ver_formulario": "cargar"', '"ver_formulario": "ver_formulario"')],
+    "la página del formulario no figura": [(permisos, '    "ver_formulario": "cargar",\n', "")],
+    "la página del formulario, pública": [(permisos, '"ver_formulario": "cargar"', '"ver_formulario": PUBLICA')],
+    "la página del formulario, con listar": [(permisos, '"ver_formulario": "cargar"', '"ver_formulario": "listar"')],
     "contactos, marcada como pública": [con_contactos, (permisos, '    "entrar": PUBLICA,\n', '    "entrar": PUBLICA,\n    "ver_contactos": PUBLICA,\n')],
     "pruebas: solo la función": [(pruebas, "    def test_pedidos", "    def otra_cosa")],
     "pruebas: la lista no se mira": [(pruebas, "    def test_lista", "    def otra_cosa")],
@@ -433,10 +442,12 @@ def error():
             falla("el error plantado, 2 o 5")
     with tempfile.TemporaryDirectory() as tmp:  # 7
         carpeta = copia(tmp)
-        cambiar(carpeta / app, NO_VE, "if not encontrados:")
+        cambiar(carpeta / app, 'pedir_arreglo(persona, "ver", numero)',
+                'base.filas("SELECT * FROM arreglos WHERE id = ?", (numero,))[0]')
+        llego = pedir_en(carpeta, ("vive", "GET", "/arreglos/13"))
         fallan, final = fallas_de(carpeta)
-        print("error 7:", final, sorted({prueba for prueba, _ in fallan}))
-        if {prueba for prueba, _ in fallan} != {"test_pedidos"}:
+        print("error 7:", llego, final, sorted({prueba for prueba, _ in fallan}))
+        if llego != "200" or [prueba for prueba, _ in fallan] != ["test_pedidos"] * 3:
             falla("el error plantado, 7")
     with tempfile.TemporaryDirectory() as tmp:  # 9
         carpeta = copia(tmp)

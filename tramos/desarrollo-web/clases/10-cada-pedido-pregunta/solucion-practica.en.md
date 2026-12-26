@@ -1,5 +1,5 @@
 ---
-original: 14f75f246f5e
+original: c9698cd643fc
 ---
 # A reference solution
 
@@ -113,6 +113,8 @@ The last line is the class’s rule. The `agente` role doesn’t appear anywhere
         self.assertEqual(lista("mantenimiento"), {7, 9, 12, 13, 16})
 ```
 
+The code isn’t enough: `nadie`, `cargar` and `vive`, `cargar` both answer 303, and only the second one stored anything.
+
 Before touching `app.py`, `test_pedidos` fails on **10** rows: three for people who live there, one for maintenance and six for the agent. The `nadie` ones pass, because each route already calls `con_sesion`. `test_lista` fails too: Renata sees all five.
 
 ```python
@@ -149,11 +151,15 @@ With that, the template says `{% if puede_cambiar %}` and the rule is written on
 
 **3** rows are still failing: `mantenimiento` adds, and `agente` lists and adds. They aren’t about one repair, so no route asked.
 
+About 13, Renata can suppose that it exists or existed, because the numbers are consecutive. Whose it is and what it says stay unknown, and the 404 doesn’t confirm it.
+
 Filtering the list in the query is also valid, with `WHERE creado_por = ?` for people who live there. With thousands of repairs it’s the better choice, and the rule ends up in two places: `test_lista` is what warns you if one changes and the other doesn’t.
 
 ## 5. The forgotten route
 
-Without the check, `/contactos` answers 200 to anyone, including someone who hasn’t signed in. The `puede` function is well written and was no use: nobody called it.
+Without the check, `/contactos` answers 200 to anyone, including someone who hasn’t signed in. The `puede` function is well written and was no use: nobody called it. No new test warns you: the table has no row for `/contactos`.
+
+If `before_request` returns something, that’s the response and the route doesn’t run; if it returns `None`, the request carries on.
 
 ```python
 RUTAS = {
@@ -162,8 +168,8 @@ RUTAS = {
     "static": PUBLICA,
     "salir": "salir",
     "ver_lista": "listar",
-    "formulario": "cargar",
-    "crear": "cargar",
+    "ver_formulario": "cargar",
+    "cargar_arreglo": "cargar",
     "ver_arreglo": "ver",
     "cambiar_estado": "cambiar_estado",
 }

@@ -63,11 +63,11 @@ def create_app(config=None):
         return render_template("lista.html", persona=persona, arreglos=arreglos)
 
     @app.get("/arreglos/nuevo")
-    def formulario():
+    def ver_formulario():
         return render_template("nuevo.html", persona=sesiones.con_sesion(), datos={})
 
     @app.post("/arreglos")
-    def crear():
+    def cargar_arreglo():
         persona = sesiones.con_sesion()
         datos = {campo: request.form.get(campo, "").strip() for campo in ("titulo", "detalle", "sector")}
         if not all(datos.values()) or len(datos["titulo"]) > 80 or len(datos["detalle"]) > 500:

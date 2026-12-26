@@ -46,7 +46,7 @@ La página que muestra todas las reservas tiene que preguntar por cada una. Es f
 
 ## Para completar
 
-Caso ficticio: un taller de cerámica. Cada alumna o alumno ve sus piezas; quien hornea ve todas y anota cuándo salen. Pensá qué va en cada `…` y por qué. La primera razón está escrita.
+Caso ficticio: un taller de cerámica. Cada alumna o alumno ve sus piezas; quien hornea ve todas y anota cuándo salen. `persona_actual()` devuelve quién entró, o `None`. Pensá qué va en cada `…` y por qué. La primera razón está escrita.
 
 ```python
 @app.post("/piezas/<int:numero>/salida")
@@ -62,5 +62,7 @@ def anotar_salida(numero):
 1. En el primer hueco va `"ver"`, aunque el pedido sea para anotar: el 404 depende de si puede verla.
 2. En el segundo va … porque, si llegó hasta ahí, esa persona …
 3. En el tercero va lo que cambia la base. No puede ir más arriba, porque …
+
+Para comparar: en el segundo va 403, porque esa persona ya ve la pieza. El tercero va al final, porque más arriba guardaría antes de preguntar.
 
 > **Fuente:** la comprobación en el navegador ayuda pero no decide, adaptado de «Verify that Authorization Checks are Performed in the Right Location», y la comprobación en cada pedido, de «Validate the Permissions on Every Request», en la [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El 403 y la opción del 404, de [RFC 9110, §15.5.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4), que solo se enlaza. Cambios: traducción, resumen y ejemplos propios.

@@ -119,15 +119,17 @@ def create_app(config=None):
     return app
 """),
     ("el control deja pasar una ruta que no está en la lista", "the check lets through a route that isn't listed",
-     "permisos.py", """
-class _Abierta(dict):
-    def __contains__(self, clave):
-        return True
-    def __missing__(self, clave):
-        return PUBLICA
-    def get(self, clave, otro=None):
-        return self[clave]
-RUTAS = _Abierta(RUTAS)
+     "app.py", """
+from permisos import PUBLICA, RUTAS
+_create_app = create_app
+def create_app(config=None):
+    app = _create_app(config)
+    sumar = app.add_url_rule
+    def sumar_abierta(regla, endpoint=None, view_func=None, **otras):
+        RUTAS[endpoint or view_func.__name__] = PUBLICA
+        return sumar(regla, endpoint=endpoint, view_func=view_func, **otras)
+    app.add_url_rule = sumar_abierta
+    return app
 """),
 ]
 
@@ -275,6 +277,10 @@ def revisar_control():
         for ruta in ("/entrar", "/estado", "/static/estilos.css"):
             codigo = apoyo.pedir(app, "nadie", "GET", ruta).status_code
             exigir(codigo == 200, f"{ruta} es pública y contestó {codigo}.", f"{ruta} is public and answered {codigo}.")
+        for quien, espera in (("vive", 200), ("mantenimiento", 403), ("agente", 403)):
+            codigo = apoyo.pedir(app, quien, "GET", "/arreglos/nuevo").status_code
+            exigir(codigo == espera, f"GET /arreglos/nuevo contestó {codigo} a «{quien}», no {espera}. ¿Qué acción le pusiste a ver_formulario?",
+                   f"GET /arreglos/nuevo answered {codigo} to “{quien}”, not {espera}. Which action did you give ver_formulario?")
         for metodo, ruta, espera in (("GET", "/no-existe", 404), ("POST", "/no-existe", 404), ("POST", "/estado", 405)):
             for quien in ("nadie", "vive"):
                 codigo = apoyo.pedir(app, quien, metodo, ruta).status_code

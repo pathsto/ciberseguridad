@@ -110,6 +110,8 @@ El último renglón es la regla de la clase. El rol `agente` no aparece en ning�
         self.assertEqual(lista("mantenimiento"), {7, 9, 12, 13, 16})
 ```
 
+El código no alcanza: `nadie`, `cargar` y `vive`, `cargar` contestan 303, y solo el segundo guardó algo.
+
 Antes de tocar `app.py`, `test_pedidos` falla en **10** filas: tres de quien vive ahí, una de mantenimiento y seis del agente. Las de `nadie` pasan, porque cada ruta ya llama a `con_sesion`. `test_lista` también falla: Renata ve los cinco.
 
 ```python
@@ -146,11 +148,15 @@ Con eso, la plantilla dice `{% if puede_cambiar %}` y la regla queda escrita una
 
 Quedan **3** filas en rojo: `mantenimiento` carga, y `agente` lista y carga. No son sobre un arreglo, así que ninguna ruta preguntó.
 
+Del 13, Renata puede suponer que existe o existió, porque los números van seguidos. No sabe de quién es ni qué dice, y el 404 no se lo confirma.
+
 También vale filtrar la lista en la consulta, con `WHERE creado_por = ?` para quien vive ahí. Con miles de arreglos conviene, y la regla queda en dos lugares: `test_lista` es lo que avisa si uno cambia y el otro no.
 
 ## 5. La ruta olvidada
 
-Sin el control, `/contactos` contesta 200 a cualquiera, también a quien no entró. La función `puede` está bien escrita y no sirvió de nada: nadie la llamó.
+Sin el control, `/contactos` contesta 200 a cualquiera, también a quien no entró. La función `puede` está bien escrita y no sirvió de nada: nadie la llamó. Ninguna prueba nueva avisa: la tabla no tiene una fila para `/contactos`.
+
+Si `before_request` devuelve algo, esa es la respuesta y la ruta no corre; si devuelve `None`, sigue.
 
 ```python
 RUTAS = {
@@ -159,8 +165,8 @@ RUTAS = {
     "static": PUBLICA,
     "salir": "salir",
     "ver_lista": "listar",
-    "formulario": "cargar",
-    "crear": "cargar",
+    "ver_formulario": "cargar",
+    "cargar_arreglo": "cargar",
     "ver_arreglo": "ver",
     "cambiar_estado": "cambiar_estado",
 }

@@ -147,7 +147,7 @@ Las columnas de la tabla las escribiste a mano. ¿Qué probaría una prueba que 
    ```
 
 3. Leé [`before_request`](https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request) en la documentación de Flask, en inglés. ¿Qué pasa si esa función devuelve algo? ¿Y si devuelve `None`?
-4. Completá `RUTAS` en `permisos.py`. La clave es el **endpoint**, el nombre con el que Flask conoce a cada ruta: si no se dice otro, es el de su función. Cada una va con su acción, la misma palabra que en tu tabla, o con `PUBLICA`. Son públicas la entrada, `estado` y `static`, la ruta que Flask agrega sola para la carpeta de estilos. **`ver_contactos` no la agregues.**
+4. Completá `RUTAS` en `permisos.py`. La clave es el **endpoint**, el nombre con el que Flask conoce a cada ruta: si no se dice otro, es el de su función. Cada una va con su acción, la misma palabra que en tu tabla, o con `PUBLICA`. `ver_formulario`, la página para pedir un arreglo, no tiene fila propia: lleva la misma acción que `cargar_arreglo`, que lo guarda. Son públicas la entrada, `estado` y `static`, la ruta que Flask agrega sola para la carpeta de estilos. **`ver_contactos` no la agregues.**
 5. Completá `controlar`, en `app.py`, que ya está registrada con `before_request`. En este orden:
    - si `request.endpoint` es `None`, ninguna ruta coincide: que siga, y Flask contesta 404 o 405;
    - si la ruta no figura en `RUTAS`, 403;
