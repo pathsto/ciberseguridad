@@ -1,0 +1,55 @@
+{
+  "original": "62c91a0cdf98",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A museum tried two designs with the same enquiries, and both completed 10. The first spent 100 credits on the model and 20 minutes of review. The second, 160 credits and 5 minutes. A minute costs 8. Which one has the lower cost per completed task?",
+      "opciones": [
+        "The first: 10 credits against 16",
+        "The second: 20 credits against 26",
+        "Neither: 10 tasks against 10"
+      ],
+      "explicacion": "The second. The first costs 100 + 160 = 260, which is 26 per task; the second, 160 + 40 = 200, which is 20. The most likely mistake is 10 against 16, which shares out only the model's bill and forgets the review. Having completed the same number means you divide by the same thing, not that they cost the same."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An agent solves a task in seven turns and always sends everything before it. Someone cuts what each tool returns by half, and the task is still solved in the same seven. On which call is the most saved?",
+      "opciones": [
+        "On the last one",
+        "On the first one",
+        "The same on all of them"
+      ],
+      "explicacion": "On the last one, because it's the one that carries the most results together, and all of them come shortened. The first doesn't change: there is no result to send yet. The most likely mistake is thinking that the same is saved on all of them, as if each result travelled only once."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A cooperative asked its agent for the same number of tasks in March and in April. In March it spent 900 credits, review included, and completed 90. In April it changed the design: it spent 600 and completed 40. The report says: “We cut the cost by a third”. What do you answer?",
+      "opciones": [
+        "That it's an improvement: spending went from 900 to 600 credits",
+        "That each month's price per token is missing",
+        "That each completed task went from 10 to 15 credits"
+      ],
+      "explicacion": "That each completed task costs more: 900 ÷ 90 = 10 and 600 ÷ 40 = 15. Total spending went down, that's true, but it bought less than half of what was wanted. The most likely mistake is the first: 900 and 600 are the spending, not what each result cost. The price per token is already inside the spending, so it isn't needed for this calculation."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A workshop tried design A in March, with 30 requests: 12 credits per completed task. It tried B in April, with another 30: 9 credits. In April almost all the requests were changes of time, which are solved in two turns. What should be done before choosing?",
+      "opciones": [
+        "Choose B, which has already shown the lowest cost per task",
+        "Run both with the same requests and compare",
+        "Repeat only B, to confirm that it gives 9"
+      ],
+      "explicacion": "Run both with the same requests. As in class 16 of How AI models work, to compare two models each case goes with the answers of both. Here April's requests were easier, and the difference may come from that. The most likely mistake is noticing that the quantities match, 30 and 30, and not what was asked for. Repeating B says whether the 9 holds up, but not how much A would have spent on those requests."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. No help. A vet's agent has two versions. Long always sends everything before it: the first call carries 1,000 input tokens, each turn adds 500 and it solves the task in 6 turns. Short sends only the latest: always 1,500 tokens, but it loses facts, asks for them again and uses 9 turns. In both, the model writes 100 tokens per turn. Per 1,000 tokens, input costs 2 credits and output, 10. The same 20 tasks were tried, and all of them used those turns: Long completed 18 and Short, 12. Reviewing each task takes one minute, which costs 5 credits. For each version, work out the spending on the model for one task and the cost per completed task. Someone says: “Short is cheaper, because no call grows”. What do you answer? Also say how many tasks Short would have to complete, with those nine turns, to cost less than Long.",
+      "respuesta_modelo": "Long: the inputs are 1,000, 1,500, 2,000, 2,500, 3,000 and 3,500, which add up to 13,500 tokens, 27 credits. The output is 600 tokens, 6 credits. One task costs 33. All twenty, 660, plus 100 for review: 760. Divided by 18, about 42.2 per completed task. Short: 9 × 1,500 = 13,500 tokens, the same 27 credits, and 900 of output, 9 credits. One task costs 36. All twenty, 720, plus 100: 820. Divided by 12, about 68.3. It's true that in Short no call grows and that each one costs less on average, 4 credits against 5.50. But it makes more calls, so each task costs it more, and it also fails more. To cost less it would have to complete all 20: 820 ÷ 20 = 41. With 19 it gives about 43.2, still more than 42.2.",
+      "explicacion": "The most common mistake is stopping at the cost per call, which here favours Short. Another is dividing by 20 in both and losing sight of the ones that failed. Notice that the total input is the same, 13,500 tokens: not growing per call isn't enough if more calls are needed. With other numbers, trimming could be worth it. What decides is the full calculation, with the completed tasks at the bottom."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Two designs handled the same 20 tasks. Blue completed 19 and Green, 16. Green costs a little less per completed task, review included. A person does the ones that fail afterwards, and takes 15 minutes on each. Those minutes aren't in the calculation. Which one does leaving them out favour?",
+      "opciones": [
+        "Green, which has more tasks to redo",
+        "Blue, which has fewer tasks to redo",
+        "Neither: the minute is worth the same for both"
+      ],
+      "explicacion": "Green. It left four tasks, 60 minutes that aren't seen; Blue left one, 15 minutes. The most likely mistake is the third: the price of the minute is the same, but the number of them isn't. Once they're added, Green may no longer be the cheapest. That's why it's worth writing down what was left out and which way it tilts the calculation."
+    }
+  }
+}
