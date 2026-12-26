@@ -4,7 +4,11 @@ name: Avisar al sitio
 # rearme pathsto.org: un POST al Deploy Hook del Worker del sitio (pathsto/app, docs/cloudflare.md). La dirección del hook
 # es el secreto de la organización PATHSTO_DEPLOY_HOOK; si no está, avisa y termina en verde.
 # workflow_run corre el código de main de este repo, nunca el de un pull request: los PRs (también los de forks) no lo
-# disparan ni ven el secreto. Si se suma o se renombra un workflow de validación, va en workflows: y en VALIDACIONES.
+# disparan ni ven el secreto. No baja ni corre nada del repo.
+# Laboratorios y Desafíos terminan cada uno por su cuenta, y cada final dispara este workflow. Para que haya un solo aviso
+# por commit, el que avisa deja en el commit el estado «Aviso al sitio», y los demás lo ven y no avisan. Tampoco se repite
+# al relanzar una corrida; para avisar otra vez a propósito se corre a mano. Si se suma o se renombra un workflow de
+# validación, va en workflows: y en VALIDACIONES.
 
 on:
   workflow_run:
@@ -16,9 +20,12 @@ on:
 permissions:
   actions: read
   contents: read
+  # Para dejar la marca «Aviso al sitio» en el commit.
+  statuses: write
 
+# De a uno por commit: el segundo empieza cuando el primero ya dejó la marca. Un commit no frena ni cancela el de otro.
 concurrency:
-  group: avisar-al-sitio
+  group: avisar-al-sitio-${{ github.event.workflow_run.head_sha || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -45,6 +52,13 @@ jobs:
             echo "listo=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # «failure» es un aviso que Cloudflare no recibió: ese se puede repetir.
+          marca=$(gh api "repos/$REPO/commits/$SHA/status?per_page=100" --jq '.statuses[] | select(.context == "Aviso al sitio") | .state')
+          if [ -n "$marca" ] && [ "$marca" != "failure" ]; then
+            echo "::notice::${SHA:0:7} ya tiene su aviso ($marca): no lo repito. Para avisar otra vez: Actions → Avisar al sitio → Run workflow."
+            echo "listo=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           # Cada validación termina por su cuenta: avisa la última en terminar, cuando ya pasaron todas.
           for wf in $VALIDACIONES; do
             estado=$(gh api "repos/$REPO/actions/workflows/$wf/runs?head_sha=$SHA&event=push&per_page=1" --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"')
@@ -61,12 +75,26 @@ jobs:
         if: ${{ steps.revisar.outputs.listo != 'false' }}
         env:
           HOOK: ${{ secrets.PATHSTO_DEPLOY_HOOK }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          # Vacío si se avisa a mano: ese aviso no deja marca.
+          SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           if [ -z "$HOOK" ]; then
             echo "::warning title=Sin PATHSTO_DEPLOY_HOOK::Falta el secreto de la organización PATHSTO_DEPLOY_HOOK (o este repo no tiene acceso): pathsto.org no se rearma solo. Ver docs/cloudflare.md en pathsto/app."
             exit 0
           fi
-          curl -fsS --retry 3 --retry-all-errors --max-time 30 -X POST "$HOOK" -o respuesta.json
+          marcar() {
+            [ -z "$SHA" ] || gh api --silent "repos/$REPO/statuses/$SHA" -f context='Aviso al sitio' -f state="$1" -f description="$2"
+          }
+          # La marca va antes del aviso: si algo se corta en el medio, no sale un segundo aviso.
+          marcar pending 'Avisando a Cloudflare'
+          if ! curl -fsS --retry 3 --retry-all-errors --max-time 30 -X POST "$HOOK" -o respuesta.json; then
+            marcar failure 'Cloudflare no recibió el aviso'
+            echo "::error::Cloudflare no recibió el aviso. Se puede relanzar esta corrida."
+            exit 1
+          fi
+          marcar success 'Rearmado de pathsto.org pedido'
           # La respuesta dice el build (build_uuid) y si ya había uno en cola (already_exists); no trae la dirección del hook.
-          jq -c '.result // .' respuesta.json
+          jq -c '.result // .' respuesta.json || echo "La respuesta no es JSON."
           echo "Rearmado de pathsto.org pedido: Workers & Pages → pathsto → Deployments en Cloudflare." >> "$GITHUB_STEP_SUMMARY"
