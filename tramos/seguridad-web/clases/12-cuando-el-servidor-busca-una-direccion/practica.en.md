@@ -1,5 +1,5 @@
 ---
-original: 0ee48a820081
+original: 63be79516f29
 ---
 # What the workshop connects to
 
@@ -50,7 +50,7 @@ From the simulated network you will use this:
 | `red.abrir(enlace)` | An ordinary client: looks up the name, connects, follows redirects and reads everything |
 | `red.resolver(nombre)` | A list with the addresses of that name. Given an address, it returns the same one |
 | `red.conectar(direccion, nombre, ruta, segundos)` | Connects to **that** address and requests the path (`ruta`). It does not look up the name or follow redirects. `segundos` (seconds) applies to each wait |
-| `red.reloj()` | The clock: the seconds that have gone by, according to the simulation |
+| `red.reloj()` | The clock: the seconds that have gone by since the simulated network started, not since your request. The workshop uses the same network for every request |
 | `separar(enlace)` | Gives four values: scheme, name, port and path |
 
 `conectar` returns a response. `respuesta.codigo` is 200 if it went well and 302 if it is a redirect. `respuesta.leer()` gives the chunk that arrived, 1024 bytes at most, and `b""` when nothing is left.
@@ -108,6 +108,8 @@ If the pages do not open, answer with the readings and write down that you did n
 | L | `https://pesada.example/` | a page of 2 million bytes |
 | M | `https://lenta.example/` | a chunk of 1024 bytes every 4 seconds; there are 30 |
 
+The simulation only knows these pages and the ones in the tests. For any other address, even a truly public one such as `8.8.8.8`, it answers with the internal panel: do not use it to judge your rule.
+
 1. **Prediction.** Draw up a table with three columns: link, which address it connects to today and which one it should connect to. Fill it in for all thirteen.
 2. Run `python3 explorar.py ficha`. Compare. `python3 explorar.py agente` gives the same, because both functions do the same.
 3. In which ones did the server get where it should not? Is there any that does no harm today and worries you anyway?
@@ -162,7 +164,7 @@ The agent has to be able to open pages nobody wrote down. These are the rules:
 
 ## 5. The limits, and the data sheets again (20 min)
 
-1. Write a test for `pesada.example` and another for `lenta.example`, with the agent. Both are rejected. The first reads no more than 200,000 bytes and the second takes no more than 20 seconds of the simulation. Run them and keep the output in `antes-topes.txt`.
+1. Write a test for `pesada.example` and another for `lenta.example`, with the agent. Both are rejected. The first reads no more than 200,000 bytes and the second takes no more than 20 seconds of the simulation. For “no more than”, `self.assertLessEqual(value, maximum)`. Run them and keep the output in `antes-topes.txt`.
 2. Add the limits to `abrir_publica`: 100,000 bytes and 10 seconds **in total**, measured with `red.reloj()`. If it goes over, `Rechazado`. **Prediction:** is it enough to pass 10 to `conectar`?
 3. Now `traer_ficha`: keep the list and change `red.abrir` to `abrir_publica`. The test that had stayed red has to pass.
 4. Run all the tests and keep the output in `despues.txt`.

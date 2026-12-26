@@ -1,5 +1,5 @@
 ---
-original: 0d5c3b956bf0
+original: bbfcbc978b38
 ---
 # Solution: what the workshop connects to
 
@@ -338,6 +338,8 @@ def traer_ficha(red, enlace):
     return abrir_publica(red, enlace)
 ```
 
+`empezo` keeps the time at which the request started. Comparing `red.reloj()` with just 10 seems to work in the tests, which use a new network each time. In the workshop, after one slow page, it would reject every page.
+
 `leer_todo` is no longer used and can be deleted. The output of `despues.txt`, minus the time, which changes:
 
 ```text
@@ -455,7 +457,7 @@ F -> 192.31.196.40, 192.168.0.9 | Algo de adentro.
 | E | Fine: it makes a single query and uses that answer |
 | F | **It gets inside.** `red.abrir` follows the redirect, without checking anything |
 
-**The verdict.** It is true that it connects to the same address it checked, and that solves E. It does not follow that it cannot reach anything internal, for two reasons: the check lets through addresses that are not public, and after a redirect there is no check any more. What it proposes to fix is also wrong. Looking only at the first is not a problem **here**, because it is the only one it uses. It would be if it tried the others.
+**The verdict.** It is true of the first request: it connects to the same address it checked, and that solves E. In F it stops being true, because `red.abrir` then connects to another one that nobody checked. It does not follow that it cannot reach anything internal, for two reasons: the check lets through addresses that are not public, and after a redirect there is no check any more. What it proposes to fix is also wrong. Looking only at the first is not a problem **here**, because it is the only one it uses. It would be if it tried the others.
 
 **The changes.** `is_private` for the rule in the practice: it has to be global, not multicast, and looking at the IPv4 address inside. Instead of `red.abrir(respuesta.destino)`, reject; or start again with `traer_foto(red, respuesta.destino)` and a maximum number of hops. `leer_todo` needs the limits on size and total time. The scheme, the port and the connection stay as they are.
 

@@ -56,15 +56,23 @@ def revisar_aplicacion():
     apoyo.es_de_afuera = red.es_de_afuera
     renglones = []
     LISTADO = "fichas.repuestos.example"
+    RELOJ = 1000  # el servidor ya llevaba un rato andando cuando llega el pedido
 
     def anotar(bien, texto, r):
-        detalle = f"código {r.codigo}, se conectó a {r.conexiones}, {r.bytes} bytes, {r.segundos} s"
+        detalle = f"código {r.codigo}, se conectó a {r.conexiones}, {r.bytes} bytes, {r.segundos} s; " \
+                  f"al empezar, el reloj marcaba {RELOJ}"
         renglones.append([bool(bien), texto, detalle])
 
     def pedir(cual, enlace, **cambios):
-        taller = apoyo.Taller(lambda: red.Red(**cambios))
+        def empezada():
+            r = red.Red(**cambios)
+            r._ahora = RELOJ
+            return r
+
+        taller = apoyo.Taller(empezada)
         try:
-            return getattr(taller, cual)(enlace)
+            r = getattr(taller, cual)(enlace)
+            return r._replace(segundos=r.segundos - RELOJ)
         finally:
             taller.cerrar()
 

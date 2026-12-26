@@ -299,6 +299,7 @@ RECHAZA = {
     "acepta http": (cambiar(FINAL, 'esquema != "https" or puerto != 443', 'esquema not in ("http", "https")'), TODAS),
     "sin tope de tamaño": (cambiar(FINAL, "MAX_BYTES = 100_000", "MAX_BYTES = 10**9"), TODAS),
     "sin tiempo total": (cambiar(FINAL, "red.reloj() - empezo > MAX_SEGUNDOS", "False"), TODAS),
+    "sin la hora de inicio": (cambiar(FINAL, "red.reloj() - empezo >", "red.reloj() >"), TODAS),
     "corta páginas comunes": (cambiar(FINAL, "MAX_BYTES = 100_000", "MAX_BYTES = 20_000"), TODAS),
     "rechaza todo": (cambiar(FINAL, "    empezo = red.reloj()\n", "    raise Rechazado('no')\n"), TODAS),
     "solo las pruebas de modelo": (FINAL, PRUEBAS),

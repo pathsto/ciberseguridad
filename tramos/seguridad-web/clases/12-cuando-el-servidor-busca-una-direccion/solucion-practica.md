@@ -335,6 +335,8 @@ def traer_ficha(red, enlace):
     return abrir_publica(red, enlace)
 ```
 
+`empezo` guarda la hora del principio del pedido. Comparar `red.reloj()` solo con 10 parece andar en las pruebas, que usan una red nueva cada vez. En el taller, después de una página lenta, rechazaría todas.
+
 `leer_todo` ya no se usa y se puede borrar. La salida de `despues.txt`, menos el tiempo, que cambia:
 
 ```text
@@ -452,7 +454,7 @@ F -> 192.31.196.40, 192.168.0.9 | Algo de adentro.
 | E | Bien: hace una sola consulta y usa esa respuesta |
 | F | **Llega adentro.** La redirección la sigue `red.abrir`, sin revisar nada |
 
-**El dictamen.** Es cierto que se conecta a la misma dirección que revisó, y eso resuelve E. No se sigue que no pueda llegar a nada interno, por dos motivos: la revisión deja pasar direcciones que no son públicas, y después de una redirección ya no hay revisión. También está equivocado lo que propone arreglar. Mirar solo la primera no es un problema **acá**, porque es la única que usa. Lo sería si probara con las demás.
+**El dictamen.** Es cierto en el primer pedido: se conecta a la misma dirección que revisó, y eso resuelve E. En F deja de serlo, porque `red.abrir` se conecta después a otra que nadie revisó. No se sigue que no pueda llegar a nada interno, por dos motivos: la revisión deja pasar direcciones que no son públicas, y después de una redirección ya no hay revisión. También está equivocado lo que propone arreglar. Mirar solo la primera no es un problema **acá**, porque es la única que usa. Lo sería si probara con las demás.
 
 **Los cambios.** `is_private` por la regla de la práctica: que sea global, que no sea multicast y mirando la IPv4 de adentro. En lugar de `red.abrir(respuesta.destino)`, rechazar; o empezar de nuevo con `traer_foto(red, respuesta.destino)` y un máximo de saltos. `leer_todo` necesita los topes de tamaño y de tiempo total. El esquema, el puerto y la conexión quedan como están.
 

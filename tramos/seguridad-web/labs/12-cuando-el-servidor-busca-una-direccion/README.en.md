@@ -1,5 +1,5 @@
 ---
-original: c4635da6240d
+original: 9e41ccf0c874
 ---
 # When the server fetches someone else’s address
 
@@ -17,7 +17,7 @@ The tests and the checker use Flask’s test client: they open no port. `servir.
 
 The checker works on a temporary copy and with databases of its own. Each line starts with `bien` (fine) or `FALLA` (failure):
 
-- **The application (`La aplicación`):** it asks for ordinary links, which have to keep working, and for links with random internal addresses, written out and behind a name. It looks at what was connected to. For a rejection it accepts 400, 422 or 502. If a name has public and internal addresses, it can be rejected or only the public ones used.
+- **The application (`La aplicación`):** it asks for ordinary links, which have to keep working, and for links with random internal addresses, written out and behind a name. It looks at what was connected to. When each request arrives, the simulation’s clock already shows 1000 seconds, as on a server that has been running for a while. For a rejection it accepts 400, 422 or 502. If a name has public and internal addresses, it can be rejected or only the public ones used.
 - **Your tests (`Tus pruebas`):** they have to pass with your application. Then it swaps the two functions for versions with one defect, thirteen in all, and with each one some test has to fail. If a test of yours also fails with the version without defects, it warns you and does not count it.
 
 A «Todo bien» (all fine) does not check your table or your explanations, and does not say that there are no other flaws. It does not test addresses that translate from IPv6 to IPv4, such as `64:ff9b::/96`.

@@ -45,7 +45,7 @@ De la red simulada vas a usar esto:
 | `red.abrir(enlace)` | Un cliente común: busca el nombre, se conecta, sigue redirecciones y lee todo |
 | `red.resolver(nombre)` | Una lista con las direcciones de ese nombre. Con una dirección, da la misma |
 | `red.conectar(direccion, nombre, ruta, segundos)` | Se conecta a **esa** dirección y pide la ruta. No busca el nombre ni sigue redirecciones. `segundos` vale para cada espera |
-| `red.reloj()` | Los segundos que pasaron, según la simulación |
+| `red.reloj()` | Los segundos que pasaron desde que arrancó la red simulada, no desde tu pedido. El taller usa la misma red para todos los pedidos |
 | `separar(enlace)` | Da cuatro valores: esquema, nombre, puerto y ruta |
 
 `conectar` devuelve una respuesta. `respuesta.codigo` es 200 si salió bien y 302 si es una redirección. `respuesta.leer()` da el pedazo que llegó, de 1024 bytes como mucho, y `b""` cuando no queda nada.
@@ -103,6 +103,8 @@ Si las páginas no abren, contestá con las lecturas y anotá que no lo cotejast
 | L | `https://pesada.example/` | una página de 2 millones de bytes |
 | M | `https://lenta.example/` | un pedazo de 1024 bytes cada 4 segundos; son 30 |
 
+La simulación solo conoce estas páginas y las de las pruebas. Con cualquier otra dirección, aunque sea pública de verdad, como `8.8.8.8`, contesta el panel interno: no la uses para juzgar tu regla.
+
 1. **Predicción.** Armá una tabla con tres columnas: enlace, a qué dirección se conecta hoy y a cuál tendría que conectarse. Completala para los trece.
 2. Corré `python3 explorar.py ficha`. Compará. `python3 explorar.py agente` da lo mismo, porque las dos funciones hacen lo mismo.
 3. ¿En cuáles llegó el servidor adonde no debía? ¿Hay alguno que hoy no hace daño y te preocupa igual?
@@ -157,7 +159,7 @@ El agente tiene que poder abrir páginas que nadie anotó. Estas son las reglas:
 
 ## 5. Los topes, y otra vez las fichas (20 min)
 
-1. Escribí una prueba para `pesada.example` y otra para `lenta.example`, con el agente. Las dos se rechazan. La primera no lee más de 200 000 bytes y la segunda no tarda más de 20 segundos de la simulación. Corrélas y guardá la salida en `antes-topes.txt`.
+1. Escribí una prueba para `pesada.example` y otra para `lenta.example`, con el agente. Las dos se rechazan. La primera no lee más de 200 000 bytes y la segunda no tarda más de 20 segundos de la simulación. Para «no más de», `self.assertLessEqual(valor, máximo)`. Correlas y guardá la salida en `antes-topes.txt`.
 2. Agregá los topes a `abrir_publica`: 100 000 bytes y 10 segundos **en total**, medidos con `red.reloj()`. Si se pasa, `Rechazado`. **Predicción:** ¿alcanza con pasarle 10 a `conectar`?
 3. Ahora `traer_ficha`: dejá la lista y cambiá `red.abrir` por `abrir_publica`. Tiene que pasar la prueba que había quedado en rojo.
 4. Corré todas las pruebas y guardá la salida en `despues.txt`.

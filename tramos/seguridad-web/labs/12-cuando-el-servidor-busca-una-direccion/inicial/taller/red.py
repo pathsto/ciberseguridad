@@ -84,7 +84,7 @@ class Red:
         self.bytes_leidos = 0
 
     def reloj(self):
-        """Los segundos que pasaron, según la simulación."""
+        """Los segundos que pasaron desde que arrancó la red simulada, no desde el pedido."""
         return self._ahora
 
     def _esperar(self, demora, segundos):

@@ -19,7 +19,7 @@ El servidor se conecta a una **dirección IP**. Esa es la que hay que mirar. El 
 
 ## Qué es una dirección pública
 
-En Python, `ipaddress` sabe leer una dirección. `is_global` dice si, según los registros de IANA, se llega a ella por internet. Da falso para estas:
+En Python, `ipaddress` sabe leer una dirección. `is_global` dice si, según los registros de IANA, la organización que reparte los bloques de direcciones, se llega a ella por internet. Da falso para estas:
 
 | Dirección | Qué es |
 | --- | --- |
@@ -34,6 +34,8 @@ Quedan dos casos que `is_global` solo no resuelve:
 
 - **Multicast.** `224.0.0.1` no es un equipo: es un grupo de equipos. Con `is_global` puede dar verdadero, así que se mira aparte, con `is_multicast`.
 - **Una IPv4 escrita como IPv6.** `::ffff:127.0.0.1` es `127.0.0.1` con otra forma, y lleva al mismo lugar. Hay que sacar la IPv4 de adentro, que está en `ipv4_mapped`, y revisar esa. Lo que contesta `ipaddress` sobre la forma larga cambió entre versiones de Python. Sobre la IPv4, no hay esa duda.
+
+Si tu red tiene un traductor de IPv6 a IPv4, hay que rechazar además `64:ff9b::/96`: `is_global` da verdadero, y adentro puede ir una IPv4 interna. La red de la práctica no tiene ninguno.
 
 ## Todas las direcciones
 

@@ -14,7 +14,7 @@ Las pruebas y el verificador usan el cliente de prueba de Flask: no abren ningú
 
 El verificador trabaja en una copia temporal y con bases propias. Cada renglón empieza con `bien` o con `FALLA`:
 
-- **La aplicación:** le pide enlaces comunes, que tienen que seguir andando, y enlaces con direcciones internas al azar, escritas y detrás de un nombre. Mira a qué se conectó. Para un rechazo acepta 400, 422 o 502. Si un nombre tiene direcciones públicas e internas, se puede rechazar o usar solo las públicas.
+- **La aplicación:** le pide enlaces comunes, que tienen que seguir andando, y enlaces con direcciones internas al azar, escritas y detrás de un nombre. Mira a qué se conectó. Cuando llega cada pedido, el reloj de la simulación ya marca 1000 segundos, como en un servidor que lleva un rato andando. Para un rechazo acepta 400, 422 o 502. Si un nombre tiene direcciones públicas e internas, se puede rechazar o usar solo las públicas.
 - **Tus pruebas:** tienen que pasar con tu aplicación. Después cambia las dos funciones por versiones con un defecto, trece en total, y con cada una tiene que fallar alguna. Si una prueba tuya falla también con la versión sin defectos, avisa y no la cuenta.
 
 Un «Todo bien» no comprueba tu tabla ni tus explicaciones, y no dice que no haya otras fallas. No prueba direcciones de traducción de IPv6 a IPv4, como `64:ff9b::/96`.

@@ -1,5 +1,5 @@
 ---
-original: eed156566c55
+original: 2ce4f67762c9
 ---
 # When the list cannot be written
 
@@ -22,7 +22,7 @@ The server connects to an **IP address**. That is the one to look at. The order 
 
 ## What a public address is
 
-In Python, `ipaddress` can read an address. `is_global` says whether, according to IANA’s registries, it can be reached over the internet. It gives false for these:
+In Python, `ipaddress` can read an address. `is_global` says whether, according to the registries of IANA, the organisation that hands out blocks of addresses, it can be reached over the internet. It gives false for these:
 
 | Address | What it is |
 | --- | --- |
@@ -37,6 +37,8 @@ Two cases remain that `is_global` alone does not settle:
 
 - **Multicast.** `224.0.0.1` is not a computer: it is a group of computers. With `is_global` it can give true, so it is checked separately, with `is_multicast`.
 - **An IPv4 address written as IPv6.** `::ffff:127.0.0.1` is `127.0.0.1` in another form, and it leads to the same place. You have to take out the IPv4 address inside, which is in `ipv4_mapped`, and check that one. What `ipaddress` answers about the long form changed between versions of Python. About the IPv4 address, there is no such doubt.
+
+If your network has a translator from IPv6 to IPv4, `64:ff9b::/96` has to be rejected too: `is_global` gives true, and there may be an internal IPv4 address inside. The practice’s network has none.
 
 ## Every address
 
