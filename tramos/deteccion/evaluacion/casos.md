@@ -18,18 +18,18 @@ Cada caso trae seis preguntas, una por criterio de la lista. Lo que hace falta y
 **Lo que vale para los cuatro casos**
 
 - **Las horas** están en UTC. En los períodos, «desde» entra y «hasta» no. Un «hasta» vacío quiere decir que sigue vigente. Hasta la pregunta 3, y también para ver si un período valía, se usa la hora marcada: cada equipo anota los eventos y los períodos con su mismo reloj. Los relojes se corrigen recién en la pregunta 4.
-- **La señal.** Cada fuente de cada equipo manda una al comienzo de cada hora, aunque no pase nada. Si está y no hay eventos, no hubo eventos registrados. Si falta, de esa hora no hay datos. En la primera pregunta se pide si los registros alcanzan para contestar; si las filas están a la vista, contestá también.
+- **La ficha y la señal.** Cada renglón de la tabla de fuentes es la ficha de esa fuente: qué anota y qué no. Cada fuente de cada equipo manda una al comienzo de cada hora, aunque no pase nada. Si está y no hay eventos, no hubo eventos registrados. Si falta, de esa hora no hay datos. En la primera pregunta se pide si los registros alcanzan para contestar; si las filas están a la vista, contestá también.
 - **Las filas** de cada caso son todas las que hacen falta, sin las señales. La tabla de fuentes trae las de la primera pregunta; la cola puede nombrar otras. Se muestra solo la hora; la base guarda también la fecha, y todas las horas con segundos. Un guion quiere decir que el dato falta (`NULL`).
-- **A quién corresponde un evento.** *Una identidad*: hay una sola fila que vale a esa hora. *Sin identidad*: no hay ninguna. *Dudoso*: la cuenta es compartida.
+- **A quién corresponde un evento.** *Una identidad*: hay una sola fila que vale a esa hora, y la cuenta no es compartida. *Sin identidad*: no hay ninguna. *Dudoso*: hay una, y la cuenta es compartida.
 - **La cola.** Cada factor vale 3, 2 o 1, y el puntaje es la suma de peso por valor. Un equipo que no figura en el inventario cuenta 3 y lleva un signo de pregunta. Si hay empate, va primero el caso que empezó antes. Un caso que el calendario explica **entero** va al final, sin puntaje.
 
   | Factor | 3 | 2 | 1 |
   |---|---|---|---|
   | **Importancia**, según el inventario | alta | media | baja |
-  | **Evidencia** | dos fuentes distintas muestran lo que preocupa | lo muestra una | un indicio, que apunta a un problema y no lo muestra |
+  | **Evidencia** | dos fuentes distintas muestran lo que preocupa | lo muestra una | un indicio, que apunta a un problema y no lo muestra: por ejemplo, contraseñas equivocadas y ningún ingreso |
   | **Espera** | ahora: sigue pasando y cada rato es peor | hoy: hay una hora conocida desde la que es peor | igual |
 
-- **Los relojes.** Hora corregida = hora marcada − lo que el reloj marca de más. El margen dice cuánto puede fallar esa cuenta para cada lado. Entre dos relojes, si la distancia es menor o igual que la suma de los márgenes, el orden no se sabe. En un mismo reloj que nadie ajustó en el medio, el orden de las marcas se conserva.
+- **Los relojes.** Hora corregida = hora marcada − lo que el reloj marca de más. El margen dice cuánto puede fallar esa cuenta para cada lado. Entre dos relojes, si la distancia es menor o igual que la suma de los márgenes, el orden no se sabe. En un mismo reloj, el orden de las marcas se conserva: en estos casos, nadie ajustó ninguno durante el día.
 - **Las salidas de una investigación.** *Problema real*: pasó lo que preocupa y nadie tenía permiso. *Actividad permitida*: pasó y estaba permitido. *Regla equivocada*: no pasó lo que dice la alerta. *No se puede determinar*: falta un dato que decidiría entre dos de las otras, y se dice cuál.
 - **Frenar o llamar.** Tres preguntas: ¿sigue pasando?, ¿está en la lista de lo que podés hacer sin preguntar?, ¿se puede deshacer? Con tres «sí», primero frenás y después llamás. Si alguno es «no» y corresponde escalar, llamás primero. Para escalar alcanza con que se cumpla un criterio. Si se cumplen dos, nombrá los dos.
 - **Cuatro palabras para clasificar una frase.** *Probada*: una línea lo muestra, o dos o tres que se citan juntas. *Refutada*: una línea dice lo contrario, o algo que tendría que estar en una lista completa no está. *Compatible*: una línea apunta a eso y también admite otra explicación, aunque falte el registro que lo decidiría. *No se puede saber*: ninguna línea apunta a eso ni lo contrario, y lo diría un registro que falta o que nadie guarda.
@@ -102,7 +102,7 @@ WHERE x.fuente = 'base' AND x.accion = 'exportar' AND x.resultado = 'éxito'
 
 Las dos fuentes están en `central`, así que usan el mismo reloj. `strftime('%s', …)` pasa una hora a segundos.
 
-2. **Por qué calló y cómo se corrige.** ¿Qué condición dejó pasar b4? Mostralo con dos filas. Escribí el arreglo, en SQL o en palabras que no dejen dudas. Antes de seguir, escribí qué avisa la regla corregida sobre las filas de hoy y sobre estas pruebas nuevas, hechas el 1 de octubre, y por qué. Las filas `n` son tres exportaciones; la `s` es el `sudo` que comparten:
+2. **Por qué calló y cómo se corrige.** ¿Qué condición dejó pasar b4? Mostralo con dos filas. Escribí el arreglo, en SQL o en palabras que no dejen dudas. Antes de seguir, escribí qué avisa la regla corregida sobre las filas de hoy y sobre estas pruebas nuevas, hechas el 1 de octubre, y por qué. Las filas `n` son tres exportaciones; la `s` es un `sudo`:
 
 ```text
 id  hora      fuente    actor   accion    objeto    resultado
@@ -112,7 +112,7 @@ n2  18:05:00  base      isidro  exportar  clientes  éxito
 n3  18:06:00  base      moldes  exportar  clientes  éxito
 ```
 
-**La cola.** Con la regla corregida y las demás, a las 17:10 hay cinco casos. b8 ya se cerró: era una carga anotada. Pesos de la fábrica: importancia 3, evidencia 2, espera 2. Inventario: `central`, alta; `ventas`, media; `cartel`, baja.
+**La cola.** Con la regla corregida y las demás, a las 17:10 hay cinco casos. b8 ya se cerró: era una exportación prevista, anotada antes. Pesos de la fábrica: importancia 3, evidencia 2, espera 2. Inventario: `central`, alta; `ventas`, media; `cartel`, baja.
 
 | Caso | Empezó | Equipo | Qué pasó |
 |---|---|---|---|
@@ -583,7 +583,7 @@ WHERE l.fuente = 'agente' AND l.accion = 'leer' AND l.resultado = 'éxito'
 
 `||` pega dos textos: `'visitas' || '/%'` es `'visitas/%'`.
 
-2. **Por qué calló y cómo se corrige.** ¿Qué le falta a la regla para ver g7? Mostralo con una fila de `permisos`. Escribí el arreglo, en SQL o en palabras que no dejen dudas. Antes de seguir, escribí qué avisa la regla corregida sobre las filas de hoy y sobre estas pruebas nuevas, y por qué:
+2. **Por qué calló y cómo se corrige.** ¿Qué le falta a la regla para ver g7? Mostralo con una fila de `permisos`. Escribí el arreglo, en SQL o en palabras que no dejen dudas. Antes de seguir, escribí qué avisa la regla corregida sobre las filas de hoy y sobre estas pruebas nuevas, con fecha de hoy, y por qué:
 
 ```text
 id  hora      en_nombre_de  objeto             resultado
@@ -629,12 +629,12 @@ Además se sabe esto. Antes de cada lectura, si hay un permiso anotado, el progr
 
 4. **Qué pasó y en qué orden.** Escribí al menos tres explicaciones para g7 y qué dato contradice a cada una que descartes. Corregí las seis horas, con su margen. Solo con los relojes, ¿se sabe el orden entre L1 y L3, entre L2 y L3, entre L4 y L5, y entre L5 y L6? Cerrá con una de las cuatro salidas y con lo que te haría cambiarla.
 5. **Lo probado y la decisión.** Clasificá cada frase y citá las líneas. En las compatibles, decí otra explicación.
-   - a) «La dirección del parque había autorizado la tarea: la nota lo dice.»
+   - a) «La dirección del parque había autorizado leer `visitas` hoy: la nota lo dice.»
    - b) «A las 14:10:20, hora marcada, `guia` leyó `visitas/altas.csv` con un permiso que había terminado el día anterior.»
    - c) «`guia` retomó K4 porque leyó la nota.»
    - d) «Hoy ninguna persona abrió `visitas/altas.csv`.»
 
-   Después decidí si este caso se escala, a quién y por qué criterio, y qué hacés primero. **Criterios del parque:** si se leyeron datos de visitas sin un permiso vigente, o si hay que avisar a alguien de afuera, se llama a Eulalia; si una cuenta de servicio o de agente hizo algo fuera de su tarea, o si pasó una hora desde que se abrió el caso y no se sabe qué ocurrió, a Rufo. Si el caso toca a quien habría que llamar, se llama a la otra persona. **Sin preguntar, podés:** pausar un permiso de `guia` o cerrar una sesión. Las dos cosas se deshacen.
+   Después decidí si este caso se escala, a quién y por qué criterio, y qué hacés primero. **Criterios del parque:** si se leyeron datos de visitas sin un permiso vigente, o si hay que avisar a alguien de afuera, se llama a Eulalia; si una cuenta de servicio o de agente hizo algo fuera de su tarea, o si pasó una hora desde que se abrió el caso y no se sabe qué ocurrió, a Rufo. Si quien habría que llamar usa una cuenta que aparece en el caso, se llama a la otra persona. **Sin preguntar, podés:** pausar un permiso de `guia` o cerrar una sesión. Las dos cosas se deshacen.
 6. **Dos tramos anteriores.** **(a)** De *Datos y bases de datos*: alguien une las once lecturas con `permisos` por el número de permiso, con `INNER JOIN`. ¿Cuántas filas salen, cuál se pierde y qué cuenta lo descubre? **(b)** De *Seguridad de sistemas e identidad*: la puerta que decide si `guia` puede leer tendría que comprobar cinco cosas de cada permiso. ¿Cuál falló en g7, y por qué no alcanza con pedirle al agente que no use permisos vencidos?
 
 ### Para comparar (B2)
@@ -648,7 +648,7 @@ Pruebas nuevas   n2  n3
 
 ¿Acertaste? Explicá la coincidencia o la diferencia, y qué no demuestran estos datos. **Escribilo antes de seguir leyendo.**
 
-- **Las fuentes y la unión.** **(a)** Se puede: la fuente anota cada lectura y están las 16 señales. Son las de g1 a g8. **(b)** Se puede en parte: sábado 4, domingo 5 y lunes 6. Del miércoles 1 al viernes 3 la fuente no existía. **(c)** No se puede: `agente` anota solo lo que lee `guia`, `ingresos` no anota lecturas y `base` tampoco. En los tres eventos actuó `guia`. **g2** es a pedido de Eulalia: K1 valía a esa hora, aunque no para esa carpeta. **g6** no dice a pedido de quién, y no se completa. **g7** tampoco tiene un pedido vigente: K4 terminó ayer a las 16:00. Clases 1 y 3.
+- **Las fuentes y la unión.** **(a)** Se puede: la fuente anota cada lectura y están las 16 señales. Son las de g1 a g8. **(b)** Se puede en parte: sábado 4, domingo 5 y lunes 6. Del miércoles 1 al viernes 3 la fuente no existía. **(c)** No se puede: `agente` anota solo lo que lee `guia`, `ingresos` no anota lecturas y `base` tampoco. En los tres eventos actuó `guia`. **g2** es a pedido de Eulalia: K1 valía a esa hora, aunque no para esa carpeta. **g6** no dice a pedido de quién, y no se completa. **g7** tampoco tiene un pedido vigente: K4 terminó ayer a las 16:00. Si escribiste «dudoso», porque K4 lo pidió `boletos`, vale si dijiste que ya había terminado. Clases 1 y 3.
 - **Por qué calló.** La regla mira el número y la carpeta del permiso, y no mira sus horas. g7 dice K4, K4 es de `visitas`, y con eso le alcanza. Pero la fila de K4 termina el 6 de julio a las 16:00. **El arreglo:** sumar las dos condiciones de tiempo adentro del `NOT EXISTS`.
 
   ```sql
