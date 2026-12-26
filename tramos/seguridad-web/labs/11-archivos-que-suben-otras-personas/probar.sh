@@ -189,7 +189,7 @@ def devolver(numero):
         abort(404)
     respuesta = send_file(lugar(fila["guardado"]), mimetype=fila["tipo"],
                           as_attachment=fila["tipo"] not in IMAGENES,
-                          download_name=f"archivo-{numero}" + TERMINACION[fila["tipo"]])
+                          download_name=f"archivo-{numero}" + TERMINACION.get(fila["tipo"], ""))
     respuesta.headers["X-Content-Type-Options"] = "nosniff"
     return respuesta
 PY2
