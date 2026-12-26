@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un vivero, la prueba `test_solo_empleados` entra con la cuenta de una clienta y comprueba que no ve los sueldos. Hoy se crea el rol «pasante». La prueba sigue pasando. ¿Qué dice sobre los pasantes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no ven los sueldos, porque no son empleados",
+        "Que los ven, porque la prueba no los nombra",
+        "Nada: nunca entró con una cuenta de pasante"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Mira a una clienta, y eso sigue bien. Que un pasante vea los sueldos o no depende de cómo está escrita la regla: «solo empleados» lo dejaría afuera, y «todos menos clientes» lo dejaría entrar. Las otras dos opciones adivinan cuál de las dos es. Se resuelve leyendo la regla o entrando con una cuenta de pasante."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Después de un cambio en un club, la prueba «una persona suspendida no puede reservar» pasa. La prueba «una socia al día puede reservar» falla. ¿Qué es lo más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se rechace a todo el mundo",
+        "Que la suspensión funcione mejor que antes",
+        "Que la segunda prueba haya quedado vieja"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se rechace a todos. Así, la primera pasa por un motivo que no tiene que ver con la suspensión. La segunda es la que avisa. Podría haber quedado vieja si ahora se decidió que una socia al día no reserve, y nada de eso figura en el caso. Por eso conviene correr juntas la prueba de lo que se frena y la de lo que se permite."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una radio comunitaria temía que su proveedor de música cortara el servicio, y preparó una lista propia para ese caso. Hoy el proveedor anuncia que va a intercalar publicidad. ¿Dónde quedó el riesgo?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el mismo lugar: sigue siendo el proveedor",
+        "En lo que sale al aire mientras el servicio anda",
+        "En la lista propia, que ahora hay que ampliar"
+      ],
+      "correcta": 1,
+      "explicacion": "En lo que sale al aire. La defensa se activa cuando el servicio se corta, y con publicidad no se corta: nunca se va a activar. Es cierto que viene del mismo proveedor, pero cambió qué puede pasar y cuándo se nota. La lista puede servir para una de las salidas, y ampliarla no contesta dónde está el problema."
+    }
+  ]
+}

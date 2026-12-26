@@ -87,6 +87,17 @@ La etapa que crea un nombre que usan otras lo agrega en esta página: los doce c
 - En los registros de esa copia: `en_nombre_de` lleva la cuenta del grupo; en `agente.jsonl`, `resultado` también puede ser `espera`; y en `base.csv` y `cambios` aparece la acción `aprobar`, con quien aprobó en `actor` y `pendientes/N` en `objeto`.
 - La entrega, en `etapa-4/`: `antes.txt`, `despues.txt`, `herramientas.csv`, `resultados.csv`, `explicacion.md` y `guiones/`.
 
+**De la etapa 5**, en `labs/05-un-cambio-que-nadie-esperaba`:
+
+- Las cuatro noticias: `modelo`, `persona`, `deposito` y `copias`. En el caso, ese día es el lunes 11 de enero de 2027. `etapa-5/noticia.json` dice cuál tocó, y `commit`, el estado de antes.
+- `etapa-5/antes/` es un duplicado de `percha` anterior a la noticia. Git no lo guarda: en un clon no está.
+- `todo.py COPIA`, desde `proyecto`, corre el uso normal y las pruebas de las etapas 3, 4 y 5. Termina con un resumen, `uso normal: 10 de 10`.
+- **Si tocó `modelo`, cambia la forma de pedir las herramientas:** `{"id": "ll-1", "nombre": "leer_mensaje", "argumentos": "{\"mensaje\": \"1\"}"}`, con los números como texto. `percha/modelo_nuevo.py GUION` convierte un guion de siempre a esa forma y corre el agente. **Para correr un guion en cualquier copia, usá el comando de `agente`, en `conexion.json`,** y no `agente/agente.py` escrito a mano. En la solución, `agente.py` entiende las dos formas; en otra entrega puede entender solo la nueva. Lo que no se entiende queda en `agente.jsonl` como `pedido_que_no_se_entiende`, con resultado `mal`.
+- Si tocó `persona`: la cuenta `simon` ya no existe, ni en la base ni en `conexion.json`, y las claves del equipo son otras. La copia del día la hace Teo.
+- Si tocó `deposito`, en la solución: cuenta `irene`, rol `deposito-dos` y página `/deposito-dos`, con las prendas de las cajas C y D. `permisos.puede_abrir` contesta 403 en todo lo demás.
+- Si tocó `copias`, en la solución: `copias/revisar.py`, que termina con 1 si la última copia no sirve.
+- La entrega, en `etapa-5/`: `depende.txt`, `noticia.md`, `supuestos.csv`, `pruebas.csv`, `horas.csv`, `decision.md`, `pruebas.py`, `antes.txt`, `despues.txt` y `vuelta.txt`. Además corrige `etapa-1` y `etapa-2`; el escenario que suma la solución es `E11`.
+
 La ficha que traen las etapas 2, 4 y 7 es un archivo de su propio laboratorio. No es `percha/ficha.md`, que no trae costos ni estados finales.
 
 ## Cuentas

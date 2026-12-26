@@ -1,0 +1,46 @@
+{
+  "original": "7ce1ba4c5d95",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An electricity cooperative receives each meter reading as a number, 120. From today it arrives as text, \"120\". A control compares each reading with the number written down by whoever visited the house and, if they’re different, rejects it. Nobody touched the control. In the test with false readings, it rejects them all, as always. What do you look at before accepting it?",
+      "opciones": [
+        "Whether any true reading is accepted",
+        "Whether false ones are rejected with another meter",
+        "Whether the program takes longer than before"
+      ],
+      "explicacion": "Whether any true one is accepted. In most languages, the text \"120\" and the number 120 are different. If this control compares like that, it rejects everything: the false and the true. Trying more false readings would give the same reassuring result. Time has nothing to do with the change. What gets stopped is tested next to what gets allowed."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a care home, the only person who knew the password for the medication system leaves the job today, on good terms. There are four hours. What has to be made sure of first?",
+      "opciones": [
+        "That nobody else has used that password",
+        "That someone else gets in with a new password and the old one fails",
+        "That the person signs a promise not to enter the system again"
+      ],
+      "explicacion": "That somebody can get in and that the old password no longer works. They’re two problems: the home depends on what one person knew, and that person takes away a password that works. Finding out who used it may be needed later and solves neither. A signature doesn’t change what the password can do. Leaving on good terms doesn’t change the answer: it protects that person too."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A publisher changes printers. The plan for going back says: “If the new one fails, we go back to the previous one”. The previous one closes at the end of the month, and the plan was rehearsed successfully today. What do you correct?",
+      "opciones": [
+        "Have them rehearse it again next week",
+        "Have them say which part of the new work would be lost",
+        "That it works until the end of the month, and what they do after that"
+      ],
+      "explicacion": "The date, and the way out for afterwards. Today’s rehearsal shows that today it’s possible to go back. Repeating it next week will show the same, and next month it won’t be true. What would be lost is worth writing down too, but it doesn’t fix a plan that points to a printer that won’t be there."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An estate agency’s agent cancels viewings. A cancellation waits for Delia, who approves it from Delia’s own account. Today it becomes known that somebody who left yesterday knew Delia’s password. Which part of that defence stops being valid until the password is changed?",
+      "opciones": [
+        "That the yes corresponds to that cancellation and no other",
+        "That whoever gave the yes was Delia",
+        "That the cancellation waits before being carried out"
+      ],
+      "explicacion": "That it was Delia. The account is still Delia’s, and it’s no longer enough to know who was on the other side. The other two parts are done by the program and don’t depend on the password: the request waits, and the yes counts for the saved action, as in phase 4. News can knock down one part of a defence and leave the rest standing."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. A music school uses a program, made by somebody else, that sends class reminders. Today the author announces that they’ll stop maintaining it in a month. No flaw is known. There are 6 hours: replacing it takes 5 and testing everything takes 2. Write: 1) one assumption that fell and one that holds; 2) two options, one of them waiting, with what each one costs; 3) which you choose and which fact would make you choose the other; 4) how you go back, or why it isn’t necessary.",
+      "respuesta_modelo": "An example. 1) “If a flaw appears, somebody fixes it” fell: a month from now, nobody will. “The reminders go out every night” holds: the announcement doesn’t change the program, and you check it by looking at whether last night’s went out. 2) Replacing it takes 5 and testing everything, 2: that’s 7 and doesn’t fit in 6, unless something is cut down and you say what. Waiting takes 2 for testing and one for writing how to notice that it stopped sending. 3) I wait: Nora counts the reminders every Monday until 1 March, and if one is missing it’s brought forward. I’d choose to replace it if a flaw were published or if the program depended on something that is also closing. 4) I didn’t change the program, so there’s nothing to undo; if it’s replaced later, the old one is kept until the new one has been running for a month. Choosing the replacement is fine too if the hours add up: for example, with a smaller version that takes 4. “We replace it because it no longer gets fixes”, with no hours or comparison, isn’t enough, and neither is “we wait” without saying who keeps watch and until when.",
+      "explicacion": "Compare three things. That the hours for each option include testing again: replacing takes 7 and there are 6, and that’s the fact most often missed. That waiting says who keeps watch, until what day and which signal brings it forward. And that the assumption that holds has something to show it. Either choice is valid if the hours add up and it says which fact would change it."
+    }
+  }
+}

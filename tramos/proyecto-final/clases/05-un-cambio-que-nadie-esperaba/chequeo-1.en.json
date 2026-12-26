@@ -1,0 +1,32 @@
+{
+  "original": "4f82f8ac3b3a",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A bakery works out the day’s bread with a program that receives the temperature from an outside service. The service announces that from tomorrow it will send it in Fahrenheit. The value keeps its name and is still a number. What’s the most dangerous thing about the change?",
+      "opciones": [
+        "That the program stops with an error",
+        "That it works out the wrong amount with no error",
+        "That the service answers more slowly"
+      ],
+      "explicacion": "That it gets the amount wrong and nobody finds out. A day at 20 degrees Celsius arrives as 68, and to the program it’s a number like any other. A stop would be annoying and would be seen on the spot. The announcement says nothing about speed. That’s why, faced with news, you look for what was taken for granted, and not only for what breaks."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a library, the inventory says “New members: Marta answers for it”. Marta retires tomorrow. The word “assumption” doesn’t appear in any document. What do you write down?",
+      "opciones": [
+        "That there’s no written assumption about this",
+        "That the whole inventory has to be redone",
+        "That the row took for granted that Marta is still there"
+      ],
+      "explicacion": "The row took it for granted without saying so. A name, a date or a quantity in a document usually hides one. It’s true that the word doesn’t appear, and that’s why you look for what the row needs in order to be any use. Redoing everything wipes out the rows that are still fine: you change that one, and any others where Marta appears."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A gym changes the company that prints its cards. While reviewing the booking system, somebody writes: “Holds: it’s got nothing to do with it”. What does the row lack?",
+      "opciones": [
+        "A fact that shows it, such as no booking reading the card",
+        "Nothing: if it’s unrelated, there’s no need to write it",
+        "Running all the booking tests before writing it down"
+      ],
+      "explicacion": "The fact that shows it. “It’s got nothing to do with it” is an impression, and nobody else can check it. “The booking program doesn’t read the card” can be checked: you open the program and look. Not writing the row leaves people wondering whether anybody looked. Running the tests helps, but if none of them looks at the card, they don’t answer either."
+    }
+  }
+}
