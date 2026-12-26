@@ -1,12 +1,12 @@
 ---
-original: 5a27982bf336
+original: 7a8ef3c71926
 ---
 
 # Challenge 2 · Shrink what a service can do and check that it still works
 
 It covers classes 6 to 10 and can be solved with what you have seen up to class 10.
 
-**If you did only the essential classes, there is a shorter version.** AppArmor uses class 7, to go deeper: in part 2 you can skip a and b, and in part 5, the tests of the profile. Do everything else. Validate with “essential”.
+**If you did only the essential classes, there is a shorter version.** AppArmor uses class 7, to go deeper: in part 2 you can skip a and b, and in part 5, the tests of the profile. So the eight tests in part 5 are not needed: four are enough, one that works and one that fails for the unit, and the same for the key. Do everything else. Validate with “essential”.
 
 An orchestra's sheet music archive works well, and that is the problem: nobody looked at how much more it can do. You write the unit it should have, say who stops each request, decide whether a fix is already running and change a key that was left in plain sight. At every step, the service has to keep working. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
 
