@@ -1,5 +1,5 @@
 ---
-original: d469e9e6d4b8
+original: e9c34b3b9fa7
 ---
 
 # Validate your project
@@ -104,6 +104,8 @@ HOW YOU CHECK IT
   compare that with the time this person has. Information means seeing the piece of data that shows the
   error; power, that if they say no, it is not done. If a permission is missing and the file says that
   part is not done until it is given, it meets the objective.
+  Information, time and power are asked of whoever approves each case. For whoever authorizes the agent,
+  it is enough that they can give that permission.
 - Objective 6: follow the complaint step by step with what is written. If it ends in an inbox, in the
   agent itself or with someone who cannot change anything, it does not meet the objective. “The agent is
   responsible” does not say who.

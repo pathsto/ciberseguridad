@@ -95,6 +95,8 @@ CÓMO LO COMPROBÁS
   tiempo, multiplicá los casos por los minutos que lleva mirar uno y comparalo con el tiempo que tiene
   esa persona. Información es que vea el dato que muestra el error; poder, que si dice que no, no se
   haga. Si falta un permiso y el expediente dice que esa parte no se hace hasta tenerlo, cumple.
+  Información, tiempo y poder se piden para quien aprueba cada caso. De quien autoriza el agente alcanza
+  con que pueda darlo.
 - Objetivo 6: seguí el reclamo paso a paso con lo que está escrito. Si termina en un buzón, en el propio
   agente o en alguien que no puede cambiar nada, no cumple. «Responde el agente» no dice quién.
 - Si la decisión es no usar el agente, los objetivos 3 a 6 se pueden contestar para la opción que se
