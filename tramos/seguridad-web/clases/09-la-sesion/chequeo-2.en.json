@@ -1,0 +1,32 @@
+{
+  "original": "eb41ce178e90",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A pharmacy gives each visitor a row in its session table, even without an account, to remember the basket, which has to carry on after sign-in. At sign-in, it fills in `cuenta_id` in that same row. What should be changed?",
+      "opciones": [
+        "Stop opening sessions for whoever has not signed in yet",
+        "At sign-in, give a new identifier and move the basket to that session",
+        "At sign-in, ask the browser to delete the cookie and store it again"
+      ],
+      "explicacion": "Give a new identifier and keep the basket. The problem is that whoever knew the identifier from before comes to have that person’s session. Not opening sessions beforehand would avoid it too, and would lose the basket. It is enough for the old identifier to stop existing. Storing the same cookie again leaves the same value, and whoever had it still has it."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A session expires after 20 minutes without use and after 6 hours in total. A test signs in, moves the clock forward 7 hours at once and sees that the session does not get in. Later someone deletes the 6-hour rule by accident. What does the test do?",
+      "opciones": [
+        "It fails, because more than 6 hours went by and that rule is no longer there",
+        "It fails, because the session was never used in that time",
+        "It goes on passing, because the other rule closes it too"
+      ],
+      "explicacion": "It goes on passing. In 7 hours without a request, the 20 minutes were reached many times over, and that is enough to close it. The test does not tell which of the two rules acted. To look after the total you have to send requests less than 20 minutes apart until past the 6 hours: then there is only one rule left that can close it."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Someone has a copy of the cookie of an open session and makes a request every 5 minutes. The session expires after 15 minutes without use; there is no other limit. What happens with the copy?",
+      "opciones": [
+        "It gets in as long as it keeps sending requests and nobody ends the session",
+        "It gets in for 15 minutes, which is how long each session lasts",
+        "It stops getting in when the person closes the browser"
+      ],
+      "explicacion": "It gets in as long as it goes on. Each request starts the count of 15 minutes again, so that limit is never reached. It measures the time since the last request, not since the start. Closing the browser tells the server nothing. What is missing is a total time, which does not move with use."
+    }
+  }
+}
