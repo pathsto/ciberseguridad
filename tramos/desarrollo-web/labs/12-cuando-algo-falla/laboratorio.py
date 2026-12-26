@@ -375,7 +375,7 @@ def revisar_a_la_vez(b):
 # --- tus pruebas
 
 ROTAS = {
-    "ignora": ("el servidor ignora la clave", "the server ignores the key"),
+    "repite": ("el mismo pedido, otra vez, guarda otro arreglo", "the same request, again, stores another repair"),
     "contenido": ("la misma clave con otro contenido no se rechaza", "the same key with different content isn't rejected"),
     "cuenta": ("una cuenta recibe el arreglo de otra que usó la misma clave", "an account gets the repair of another that used the same key"),
     "guarda": ("contesta 422 y guarda el arreglo igual", "it answers 422 and stores the repair anyway"),
@@ -392,13 +392,15 @@ class Rota:
         clave = entorno.get("HTTP_IDEMPOTENCY_KEY")
         if entorno["REQUEST_METHOD"] != "POST" or entorno["PATH_INFO"] != RUTA or not clave:
             return self.wsgi(entorno, empezar)
-        if self.como == "ignora":
-            del entorno["HTTP_IDEMPOTENCY_KEY"]
-            return self.wsgi(entorno, empezar)
         quien = {c: entorno[c] for c in ("HTTP_AUTHORIZATION", "HTTP_COOKIE") if c in entorno}
-        if self.como == "contenido":
+        if self.como in ("repite", "contenido"):
             cuerpo = entorno["wsgi.input"].read(int(entorno.get("CONTENT_LENGTH") or 0))
-            cuerpo = self.vistas.setdefault((clave, *quien.values()), cuerpo)
+            ya_vino = (clave, *quien.values()) in self.vistas
+            primero = self.vistas.setdefault((clave, *quien.values()), cuerpo)
+            if self.como == "contenido":
+                cuerpo = primero
+            elif ya_vino and cuerpo == primero:
+                del entorno["HTTP_IDEMPOTENCY_KEY"]
             entorno.update({"wsgi.input": io.BytesIO(cuerpo), "CONTENT_LENGTH": str(len(cuerpo))})
         elif self.como == "cuenta":
             for cabecera in quien:
