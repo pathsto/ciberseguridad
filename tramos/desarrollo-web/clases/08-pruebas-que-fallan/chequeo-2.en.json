@@ -1,0 +1,32 @@
+{
+  "original": "614399ee4c4d",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A form for signing up to a workshop answers “Done, you’re signed up”. You want an automatic check that warns you if one day the page stops signing people up. After sending a test form, what does it have to look at?",
+      "opciones": [
+        "That the page answers “Done, you’re signed up”",
+        "That the page answers right away and without errors",
+        "That that person is on the list of people signed up"
+      ],
+      "explicacion": "The list of people signed up. The message is what the page **says**; the list, what it **did**. If storing breaks, it may keep saying “Done” right away and without errors, and with the first two you wouldn’t find out. The message is worth looking at too, because it’s what the person sees, but on its own it isn’t enough."
+    },
+    "c2-2": {
+      "enunciado": "Ten tests use the same database, and nobody empties it between one and the next. One of them signs Ema up and requires there to be **one** row. It passes if it runs alone and fails if they all run. What’s the best thing to do?",
+      "opciones": [
+        "Have each test build its own database in `setUp`",
+        "Have it require eleven rows, which is what there is when they all run",
+        "Run it alone, which is how it passes, and take it out of the group"
+      ],
+      "explicacion": "One database each. What fails isn’t the application: the test depends on what others left. With eleven rows it would pass today and break when you add a test or change their order. Running it separately hides the problem, and the other nine still have it."
+    },
+    "c2-3": {
+      "enunciado": "A page’s rule asks for a name and an email address with an at sign. You want to check that it rejects an address without one. What do you send?",
+      "opciones": [
+        "An empty name and the address `ema.example.org`",
+        "The name `Ema` and the address `ema.example.org`",
+        "The name `Ema` and the address `ema@example.org`"
+      ],
+      "explicacion": "The name right and the address wrong. That way, if a rejection arrives, it’s because of the address. With an empty name it would arrive too, but because of the other rule: the day someone deletes the one for the address, the test would still pass. The third is completely right, so it doesn’t test any rejection."
+    }
+  }
+}

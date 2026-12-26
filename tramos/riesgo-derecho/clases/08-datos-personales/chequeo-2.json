@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una fila del registro de un vivero dice: «Para qué: avisar cuándo regar. Datos: nombre, teléfono y fecha de nacimiento. Se borran: 6 meses después de la última compra». La fecha de nacimiento no se usa en los avisos ni en ninguna otra cosa. ¿Qué hueco hay?",
+      "opciones": [
+        "Un dato sin propósito",
+        "Un dato sin fecha de borrado",
+        "Ninguno: la fila tiene para qué y hasta cuándo"
+      ],
+      "correcta": 0,
+      "explicacion": "La fecha de nacimiento no sirve para avisar cuándo regar. El error más probable es el tercero: la fila está completa, y la fila entera tiene propósito, pero hay que preguntarlo dato por dato. Fecha de borrado tiene, porque vale para toda la fila."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "En la lectura, el dueño de la ludoteca decía que el agente no agrega datos, porque lee los mismos mensajes. ¿Cómo terminaste la frase?",
+      "respuesta_modelo": "Sí agrega, porque guarda notas en su memoria y la conversación en su historial. Son copias nuevas, en otro lugar y con otra duración, y las recibe su proveedor.",
+      "explicacion": "Leer lo mismo no quiere decir guardar lo mismo. La nota «vuelve los jueves» no estaba en ningún mensaje: el agente la sacó de varios. Tu frase sirve si nombra algo que antes no existía: una nota, un historial o alguien más que recibe. El error más probable es mirar solo qué entra y no qué queda."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un museo de Argentina descubre que la empresa que manda sus invitaciones guarda la lista en otro país. Lo anota en el registro. ¿Qué queda por hacer?",
+      "opciones": [
+        "Nada: el envío ya está registrado",
+        "Averiguar si ese país da una protección adecuada o qué excepción corresponde",
+        "Sacar la lista hoy mismo: ningún dato personal puede salir de Argentina"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta la pregunta del artículo 12: si el país protege de manera adecuada y, si no, qué excepción vale. El error más probable es el primero. Anotar deja el envío a la vista y no lo autoriza. El tercero exagera la prohibición: alcanza a países que no dan una protección adecuada y tiene excepciones. El museo puede frenar envíos nuevos mientras pregunta, pero todavía no sabe si están prohibidos."
+    }
+  ]
+}

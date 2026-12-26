@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Iris entra a la página de un club desde una computadora prestada y aprieta «Salir». La página vuelve a pedir la contraseña. Alguien había copiado antes la cookie de ese navegador. ¿Qué hace falta para saber si esa copia todavía sirve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mirar si el navegador que usó Iris borró su cookie",
+        "Mirar qué anota el servidor al salir, y si después lo consulta",
+        "Mirar si la cookie viaja cifrada entre el navegador y el servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Mirar el servidor. La copia está en otro lado, y a ella no le llega la orden de borrarse. Solo deja de servir si el servidor anota que esa sesión terminó y lo revisa en cada pedido. Que la página pida la contraseña muestra que ese navegador ya no tiene la cookie. El cifrado del viaje dificulta copiarla, pero acá ya está copiada. El error más común es tomar lo que se ve en una pantalla como prueba de lo que pasa en las demás."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. La cookie firmada de una aplicación lleva `{\"cuenta_id\": 7, \"nota\": \"debe dos cuotas\"}`. Quien la escribió dice: «está firmada, así que la nota es privada». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón, siempre que la clave de la firma no salga del servidor",
+        "Que tiene razón a medias: solo la puede leer el navegador, no la persona",
+        "Que la persona puede leer la nota; lo que no puede es cambiarla"
+      ],
+      "correcta": 2,
+      "explicacion": "Que la puede leer. La firma impide cambiar los datos sin que se note, y no los esconde. Están escritos en base64, que se deshace sin clave. Guardar bien la clave cuida la firma, no la lectura. Y lo que guarda el navegador lo puede ver quien lo usa. Si la nota no es para esa persona, va en el servidor."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una aplicación con cookies firmadas necesita cortar las sesiones de **una** cuenta, sin sacar a las demás personas. ¿Cuál de estos cambios lo logra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardar en la cuenta una fecha y rechazar las cookies firmadas antes de ella",
+        "Cambiar la clave con la que el servidor firma todas las cookies",
+        "Agregar a los datos de la cookie el nombre completo de la persona"
+      ],
+      "correcta": 0,
+      "explicacion": "La fecha en la cuenta. En cada pedido se compara con el momento de la firma, y al adelantarla quedan afuera todas las sesiones de esa cuenta. Cambiar la clave también corta, pero a todo el mundo. El nombre es un dato más dentro de la cookie: la copia lo lleva igual. Una tabla no es la única manera. Lo que tienen en común las que sirven es que el servidor guarda algo y lo consulta."
+    }
+  ]
+}

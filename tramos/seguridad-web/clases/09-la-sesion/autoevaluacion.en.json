@@ -1,0 +1,55 @@
+{
+  "original": "f170fc83ef0d",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A music school keeps its sessions in a table. At sign-out, it deletes the row. The function that handles each request looks for the row and, if it does not find it, creates a new one **with the same identifier that arrived**, without an account. At sign-in, it fills in the account in that row. What problem does that leave?",
+      "opciones": [
+        "Whoever signed out is still in, because the row appears again",
+        "An identifier chosen by someone else becomes a valid session",
+        "None: the new row has no account, so it opens nothing"
+      ],
+      "explicacion": "It accepts identifiers it did not create. Today that row has no account, and so whoever signed out is not still in. But when someone signs in, that same row becomes theirs, and whoever chose the identifier knows it from before. The server has to make up all the identifiers: faced with an unknown one it creates another at random, and at sign-in it changes it. That the row is empty now does not say what it will be worth later."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A community garden has a session table with all its rules. A test copies Teo’s cookie, waits a minute with the simulated clock, and the copy gets in. Teo has not signed out or changed anything. Someone notes: “a flaw in the table: the copy should not get in”. What do you answer?",
+      "opciones": [
+        "That it is as expected: the server does not tell the copy apart while the session is still open",
+        "That they are right: the identifier should work only in the browser where it was born",
+        "That the hash is missing: with it in the database, the copy would not have got in"
+      ],
+      "explicacion": "It is as expected. The copy carries the same identifier, and for the server it is Teo. None of the table’s rules promises otherwise: they set an end and make it possible to cut off earlier. The second option describes something an ordinary cookie does not give. The hash protects what is read in the database, and here the cookie was copied. A test only shows a flaw if it contradicts something the rule said."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A cooperative puts `Max-Age=1800` on its session cookie, so that the browser deletes it after half an hour. There is no date in the table. Someone copied the identifier at 9:00 and presents it at 15:00 with a program of their own. The person has not signed out. What happens?",
+      "opciones": [
+        "It does not get in: at 9:30 the cookie stopped being valid",
+        "It does not get in: the server sees that `Max-Age` has passed",
+        "It gets in: nothing on the server says it ended"
+      ],
+      "explicacion": "It gets in. `Max-Age` tells the browser when to delete the cookie. A program that sends the identifier has no obligation to take notice, and the browser does not return that data to the server: only the name and the value arrive in the request. The limit has to be in the table. Putting it on the cookie too does no harm, but it does not replace the other."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An animal shelter changes a rule: now the role is read from the account on each request, and not from the session. Bea, who has the page open, loses the permission to approve adoptions. No session is deleted. On the next request, can she approve one?",
+      "opciones": [
+        "No: the permission is looked up in the account, and it has already changed there",
+        "Yes: her session started when she still had the permission",
+        "Yes, until it expires for lack of use or for total time"
+      ],
+      "explicacion": "She cannot. The session says who she is, and what she can do is asked at that moment. The other two options would hold if the role had been copied into the session at sign-in. That is why, before deciding whether a session has to be cut off, you should look at what it remembers. OWASP also recommends renewing the identifier when permissions change; that protects against old copies and is not what stops the approval here."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A copy shop has computers for the public. Its application uses cookies with an identifier and a session table. It wants three new rules: that a session opened on those computers end after 5 minutes without use, and on the others after 30; a “sign out everywhere” button; and that the person who presses it also be signed out where they are. Say what the table still has to remember, what is deleted with the button and who decides whether a computer is for the public. Then describe three tests with a simulated clock: one that fails if someone puts 30 minutes on all of them, one for the button and one for what has to stay open. What would they not test?",
+      "respuesta_modelo": "The table has to remember each session’s limit, or whether it was opened on a computer for the public. The server decides it, or whoever manages those computers: if a piece of data sent by the browser were enough, anyone could ask for the long limit. The button deletes all of that account’s rows, that browser’s too, and does not create another. First test: open a session on one for the public and another on an ordinary one, move forward 10 minutes; the first does not get in and the second does. Second: the same account in two browsers, plus a copy of each cookie; the button is pressed in one and none of the four gets in. Third: another person, with their session open, is still in after the button. They do not test the total time, or what a real browser does with the cookie, or that the computers are correctly identified.",
+      "explicacion": "What is most often forgotten is the second half of each test: what has to go on. If you only look at whether the one for the public closes, an application that closes everything after 5 minutes passes too. With the button, the difference from changing the password is that here the person asks to be signed out of that browser as well, so they do not receive a new session. If you suggested a “shared computer” box that the person ticks, it works as an aid: it only shortens the limit. It is no use if it is all there is, because it can be forgotten."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An email says that a backup copy of a gym’s database has leaked. The copy is from an hour ago. For each session, the table has the account, the time of last use and the SHA-256 hash of an identifier of 32 random bytes. What does that table allow whoever has it to do?",
+      "opciones": [
+        "Get in with the open sessions, if they present the hashes in the cookie",
+        "Know which accounts had a session and when they used it, without being able to get in with that",
+        "Get in once they manage to undo the hash, because SHA-256 is quick to calculate"
+      ],
+      "explicacion": "Know who had a session and when, and that is already personal data. To get in you need the identifier. If they present the hash, the server calculates the hash **of the hash** and finds nothing. That SHA-256 is quick matters when there are few values to try, as with a password; with 32 random bytes no list is long enough. The answer is only about that table: whatever else the copy contains has to be looked at separately."
+    }
+  }
+}
