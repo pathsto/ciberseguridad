@@ -1,5 +1,20 @@
 # Y, o, no y los paréntesis
 
+## Tres palabras para unir condiciones
+
+Cada comparación da verdadero (V) o falso (F) en una fila. `AND`, «y», pide que se cumplan **las dos**. `OR`, «o», pide **al menos una**: si se cumplen las dos, también vale. Con dos condiciones hay cuatro casos posibles, y esta tabla los tiene todos:
+
+| Primera | Segunda | Primera `AND` segunda | Primera `OR` segunda |
+| --- | --- | --- | --- |
+| V | V | V | V |
+| V | F | F | V |
+| F | V | F | V |
+| F | F | F | F |
+
+`NOT`, «no», da vuelta el valor de una condición: lo verdadero pasa a falso, y lo falso, a verdadero.
+
+Con el aviso 5, un disco cerrado: `tipo = 'disco' AND estado = 'abierto'` da V y F, o sea F, y queda afuera. Con `OR` en el medio da V, y pasa.
+
 ## Un pedido, dos lecturas
 
 Irene pide: «Los avisos abiertos que sean de acceso o de red». Son dos condiciones unidas por «y», y la segunda tiene una «o» adentro. Bruno la escribe en el orden en que la escuchó:
@@ -59,7 +74,7 @@ También hay que repetir la columna. `tipo = 'acceso' OR 'red'` no compara `tipo
 
 ## Para completar: qué niega NOT
 
-`NOT` da vuelta un valor. Como se agrupa antes que `AND`, sin paréntesis niega solo la comparación que tiene al lado:
+`NOT` se agrupa antes que `AND`. Por eso, sin paréntesis, niega solo la comparación que tiene al lado:
 
 | Condición | Filas que pasan |
 | --- | --- |
