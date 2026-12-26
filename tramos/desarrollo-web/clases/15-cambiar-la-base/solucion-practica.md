@@ -14,6 +14,7 @@ Hay muchas soluciones correctas. Compará qué queda en la base, no los renglone
 - `prioridad TEXT`: entra, y las 300 filas quedan en `NULL`.
 - `prioridad TEXT NOT NULL`: no entra. `Cannot add a NOT NULL column with default value NULL`.
 - La misma, con la tabla vacía: entra sin ningún aviso. No hay ninguna fila que quede en falta. Quien prueba en una base recién creada no se entera, así que la prueba tiene que tener filas.
+- La instrucción del paso 4 es la que está en `migrar.py`, acá abajo. Con ella, `UPDATE arreglos SET prioridad = 'urgente' WHERE id = 1` se frena: `CHECK constraint failed`. Sin el `CHECK`, ese `UPDATE` pasa.
 
 `migrar.py`, completo, con el cambio de `copiar` que se hace en la parte 3:
 

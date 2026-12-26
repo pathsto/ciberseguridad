@@ -230,6 +230,12 @@ def salidas(final, con_flask="si"):
         todo = {"crear": correr(carpeta, "crear.py", "arreglos.db").stdout, "mirar": consulta(0, carpeta)}
         for numero, nombre in ((1, "nullable"), (2, "not null"), (3, "not null, vacía")):
             todo[nombre] = consulta(numero, carpeta)
+        agregar = "ALTER TABLE arreglos ADD COLUMN prioridad TEXT NOT NULL DEFAULT 'normal'"
+        exigir(agregar in resuelta and CHECK in resuelta, "la solución publica esa instrucción")
+        urgente = re.search(r"`(UPDATE [^`]*)`", (CLASE / ("solucion-practica" + final)).read_text(encoding="utf-8"))[1]
+        con_regla, sin_regla = (correr(carpeta, "consultar.py", "arreglos.db", orden, urgente) for orden in (agregar + CHECK, agregar))
+        exigir(con_regla.returncode != 0 and "CHECK constraint failed" in con_regla.stdout, "con el CHECK, la base rechaza 'urgente'")
+        exigir(sin_regla.returncode == 0, "sin el CHECK, lo acepta")
         corte = correr(carpeta, "cortar.py", "arreglos.db")
         exigir(corte.returncode == 9, "el corte mata el proceso")
         todo["corte"], todo["después del corte"] = corte.stdout, consulta(4, carpeta)
@@ -418,6 +424,14 @@ def preguntas():
                 salida = subprocess.run([sys.executable, "-c", programa, str(ruta)]).returncode
                 quedo = (salida, "pagada" in columnas(ruta, "reservas"), pedir(ruta, "PRAGMA user_version")[0][0])
                 exigir(quedo == ((9, False, 1) if corte else (0, True, 2)), f"la cancha, corte = {corte}: {quedo}")
+            # En una base que ya pasó por la migración 3: con el PRAGMA fuera del if, repetirla baja el número; adentro, no.
+            fuera = '    con.execute("PRAGMA user_version = 2")'
+            exigir(codigo.count(fuera) == 1, "la cancha publica el PRAGMA fuera del if")
+            for version, texto in ((2, codigo), (3, codigo.replace(fuera, "    " + fuera))):
+                ruta = Path(tmp) / f"cancha-3-{version}-{archivo}.db"
+                pedir(ruta, "CREATE TABLE reservas (id INTEGER PRIMARY KEY, pagada TEXT, cancha TEXT)", "PRAGMA user_version = 3")
+                subprocess.run([sys.executable, "-c", "import sqlite3, sys\n" + texto + "\nmigrar(sys.argv[1])\n", str(ruta)], check=True)
+                exigir(pedir(ruta, "PRAGMA user_version") == [(version,)], f"la cancha, repetida en la versión 3: queda en {version}")
 
 
 if __name__ == "__main__":

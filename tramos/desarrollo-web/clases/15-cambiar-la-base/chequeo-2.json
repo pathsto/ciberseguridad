@@ -26,7 +26,7 @@
     },
     {
       "id": "c2-3",
-      "enunciado": "Una migración copia la base en `antes.db`, siempre con ese nombre, y después hace sus cambios en una transacción. Se cortó antes del `COMMIT`. Alguien la corre de nuevo. ¿Qué hay que esperar?",
+      "enunciado": "Caso ficticio. Una migración copia la base con `VACUUM INTO 'antes.db'`, siempre con ese nombre, y después hace sus cambios en una transacción. Se cortó antes del `COMMIT`, con la copia ya terminada. Alguien la corre de nuevo. ¿Qué hay que esperar?",
       "tipo": "opcion",
       "opciones": [
         "Que copie encima: la copia del primer intento ya no sirve",

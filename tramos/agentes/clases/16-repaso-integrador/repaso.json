@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El agente de un club termina una corrida diciendo: «Listo, le avisé al profesor». En el registro que escribe el programa, el pedido de ese aviso figura con `permitido: no`. La tabla de avisos está vacía. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El aviso no salió, y la respuesta final cuenta algo que no pasó",
+        "El aviso salió, y el registro se escribió antes de tiempo",
+        "No se puede saber: la respuesta dice una cosa y el registro, otra"
+      ],
+      "correcta": 0,
+      "explicacion": "No salió. Dos cosas que no escribe el modelo coinciden: el registro del programa y la base. La respuesta final es una frase, y el modelo puede escribirla aunque el pedido se haya rechazado. El error más probable es la tercera, que trata a las tres como si valieran lo mismo. Hoy vas a comparar siempre las tres."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Prueban un modelo con 50 preguntas fáciles y acierta 45. Prueban otro con 50 preguntas distintas, más difíciles, y acierta 38. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el primero es mejor, porque acertó 7 más",
+        "Que el segundo es mejor, porque le tocaron las difíciles",
+        "Que falta probarlos con las mismas preguntas"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta la comparación. Como en Cómo funcionan los modelos de IA, una medida sirve para comparar si todo lo demás es igual. Acá cambian dos cosas a la vez, el modelo y las preguntas, y no se sabe cuál explica la diferencia. La segunda opción es tentadora, pero nadie sabe cuánto más difíciles eran. Hoy las dos versiones hacen los mismos casos."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En la tabla `pedidos` de SQLite, la columna `clave` tiene la restricción `UNIQUE`. Ya hay una fila con la clave `P-7`. Un programa hace un `INSERT` común con otra fila que también lleva `P-7`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se guardan las dos, y una consulta por `P-7` devuelve la más nueva",
+        "La base la rechaza, y queda la fila que estaba",
+        "La fila nueva reemplaza a la que estaba"
+      ],
+      "correcta": 1,
+      "explicacion": "La rechaza con un error y no cambia nada. Es lo que viste en Datos y bases de datos: la restricción vale para cualquier programa que escriba. Para reemplazar hay que pedirlo con otra instrucción. Hoy esa clave identifica un paso del agente: si el programa lo repite, la base muestra que ya estaba hecho."
+    }
+  ]
+}

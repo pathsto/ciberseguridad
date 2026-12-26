@@ -1,5 +1,5 @@
 {
-  "original": "b3d820826039",
+  "original": "e2234d41d13b",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. A migration adds the `peso` (weight) column and raises the version from 4 to 5, without a transaction. The process dies between the two changes. Someone runs it again. What happens?",
@@ -20,7 +20,7 @@
       "explicacion": "Yes. `with con:` undoes the transaction that is open, and nobody opened one here: Python opens it only before `INSERT`, `UPDATE`, `DELETE` or `REPLACE`. The `ALTER` was saved as soon as it finished. The first option is what the shape of the code suggests, and it would be true if there were a `BEGIN` first. You had to ask yourself who opens the transaction, not only who closes it."
     },
     "c2-3": {
-      "enunciado": "A migration copies the database to `antes.db`, always with that name, and then makes its changes in a transaction. It was cut before the `COMMIT`. Someone runs it again. What should be expected?",
+      "enunciado": "Fictional case. A migration copies the database with `VACUUM INTO 'antes.db'`, always with that name, and then makes its changes in a transaction. It was cut before the `COMMIT`, with the copy already finished. Someone runs it again. What should be expected?",
       "opciones": [
         "That it copies over it: the first attempt’s copy is no longer any use",
         "That it skips the copy, because there already is one, and goes on with the changes",

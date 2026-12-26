@@ -1,0 +1,185 @@
+{
+  "id": "desarrollo-web/07",
+  "titulo": "Formularios: el que decide es el servidor",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir una función en Python con condiciones y usar listas y diccionarios, como en Programación.",
+    "Saber qué frenan `NOT NULL` y `CHECK` y pasar un valor a una consulta con `?`, como en las clases 8 y 12 de Datos y bases de datos.",
+    "Reconocer el método y el código de un pedido HTTP, como en la clase 12 de Redes de datos, y el `name` de un campo, como en la clase 2 de este tramo. La primera lectura los recuerda.",
+    "Entrar en una carpeta desde la terminal, correr un programa y cerrarlo con Ctrl-C, como en Arquitectura de computadoras y sistemas operativos.",
+    "No hace falta haber usado Flask: la clase explica lo que usa, y la práctica trae la aplicación, la base y las páginas."
+  ],
+  "entender": [
+    "Por qué una regla que está solo en la página no es una regla, y qué puede frenar el navegador, el servidor y la base.",
+    "Qué tiene que recibir quien manda un dato que no sirve, y por qué un guardado termina en otra página."
+  ],
+  "construir": {
+    "que": "Un formulario que corre en tu computadora y guarda un arreglo solo después de comprobarlo, con sus reglas en una función aparte. Y una tabla de diez envíos, hechos con el navegador y con un programa tuyo, que dice qué frenó cada uno.",
+    "comprobar": "Escribí qué esperás de cada envío antes de mandarlo y contá las filas antes y después. `python ../laboratorio.py revisar` manda los tuyos, y otros, a tu aplicación. Para probar que las reglas están donde tienen que estar, poné un momento `errores = {}` en lugar de la llamada a `revisar` y repetí la tanda con el programa: si no entra ninguno de los malos, las reglas están en otro lado. Después dejala como estaba."
+  },
+  "objetivos": [
+    "Escribir las reglas de cada campo como lo que se acepta, y una función que devuelva todos los errores.",
+    "Guardar solo lo que cumple, y contestar 303 o 422 según el caso.",
+    "Devolver el formulario con el motivo al lado del campo y lo escrito en su lugar.",
+    "Mandar el mismo envío con el navegador y sin él, y decir qué frenó cada uno: el navegador, el servidor o la base."
+  ],
+  "requiere": [
+    "redes/12",
+    "datos/12"
+  ],
+  "minutos": 314,
+  "bibliografia": [
+    {
+      "ref": "mdn-envio-es",
+      "grupo": "base",
+      "para_que": "En español, con una traducción despareja. «El método POST»: en qué parte del pedido van los datos."
+    },
+    {
+      "ref": "mdn-envio-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés, más clara."
+    },
+    {
+      "ref": "mdn-validacion-es",
+      "grupo": "base",
+      "para_que": "En español. El comienzo: qué revisa el navegador y por qué hay que revisar también en el servidor."
+    },
+    {
+      "ref": "mdn-validacion-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "owasp-validacion",
+      "grupo": "base",
+      "para_que": "En inglés: no hay edición en español. «Input Validation Strategies» y «Allowlist vs Denylist»: qué regla va con cada tipo de campo, y por qué no prohibir el apóstrofo."
+    },
+    {
+      "ref": "flask-inicio",
+      "grupo": "base",
+      "para_que": "En inglés. «The Request Object» y «Redirects and Errors»: cómo se lee un formulario, qué pasa si falta un campo y cómo se redirige."
+    },
+    {
+      "ref": "mdn-redirecciones-en",
+      "grupo": "base",
+      "para_que": "En inglés. «Temporary responses to unsafe requests»: por qué un guardado contesta 303 y qué pasa al recargar."
+    },
+    {
+      "ref": "mdn-422-en",
+      "grupo": "base",
+      "para_que": "En inglés. Qué dice un 422."
+    },
+    {
+      "ref": "mdn-aria-invalid-en",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se le avisa a un lector de pantalla que un campo tiene un error."
+    },
+    {
+      "ref": "mdn-maxlength-en",
+      "grupo": "base",
+      "para_que": "En inglés. Qué cuenta `maxlength` y cuándo se aplica."
+    },
+    {
+      "ref": "python-urllib-request",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo mandar un formulario desde un programa, y qué hace `urllib` con un 303 si nadie se lo cambia."
+    },
+    {
+      "ref": "w3c-avisos-formulario",
+      "grupo": "profundizar",
+      "para_que": "En inglés, del W3C. Otras maneras de mostrar los errores de un formulario, con ejemplos."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El puesto que no existe (8 min)",
+      "texto": "Caso ficticio. Una feria de barrio anota puestos con un formulario en su página. El rubro se elige de una lista de cinco, y el nombre del puesto es obligatorio. Ramiro mira lo que quedó guardado y encuentra tres cosas raras: un puesto con el rubro «Fuegos artificiales», que nunca estuvo en la lista; uno con el nombre en blanco, y uno cargado dos veces, con un minuto de diferencia. Además, una feriante cuenta que completó todo, que la página le contestó «Dato inválido» y que tuvo que escribir de nuevo. Ramiro prueba la página en su computadora y no logra repetir nada: no lo deja elegir otro rubro ni dejar el nombre vacío. ¿Cómo pudo entrar cada una de las tres cosas? ¿Dónde pondrías cada regla: en la página, en el programa del servidor o en la base de datos? ¿Qué tendría que haber visto la feriante? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Tres lugares donde se puede decir que no (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Quién lo frena? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Una regla por campo (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que deja pasar una regla (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Contestar: sí, o qué corregir (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué contesta el servidor (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/07-formularios-decide-el-servidor",
+      "verifica": "labs/07-formularios-decide-el-servidor/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Diez envíos para un formulario (200 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate quién lo decide: el navegador, tu función, Flask o la base. Después buscá el envío de la práctica que la pone a prueba, y contá filas.",
+      "titulo": "Las notas para quien sigue (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

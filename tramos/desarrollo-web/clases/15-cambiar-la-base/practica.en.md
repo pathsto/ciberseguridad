@@ -1,5 +1,5 @@
 ---
-original: 66a7025f3760
+original: 15d862b0bfe1
 ---
 # The priority of each repair
 
@@ -59,7 +59,7 @@ You need Python 3.10 or later. SQLite comes with Python. Part 4 also uses Flask,
    ```
 
    What’s the difference between the second and the third? What would you say to someone who tests their migrations on a freshly created database?
-4. Write the `ALTER TABLE` statement that meets what the cooperative decided and try it with `consultar.py`. In `esquema.sql`, the `estado` column already has a similar rule: look at its `CHECK`.
+4. Write the `ALTER TABLE` statement that meets what the cooperative decided and try it with `consultar.py`. In `esquema.sql`, the `estado` column already has a similar rule: look at its `CHECK`. In the same request, add an `UPDATE` that sets a repair to `'urgente'`: the database has to reject it.
 5. Open `migrar.py`. It comes with `leer_version` (read the version) and `copiar` (copy) already done, and `migrar` (migrate) is missing. Write it following the three comments and remove the `raise NotImplementedError`. If a change fails, the program has to roll back and end with an error, for example with `raise`. Don’t run it yet, and don’t change `copiar`: its problem appears in part 3.
 
 **To pick up again:** save `migrar.py` and `cuentas.txt`.
@@ -215,7 +215,7 @@ The new program does the same with the cover and names every column. Rufina wrot
 Hand in:
 
 - each sentence, true or false, with the line that decides it; if it’s false, what would be seen;
-- the changes you’d make, written out, in the migration and in the old program;
+- the changes you’d make in the migration and in the old program: write only the lines that change and where they go;
 - the order of the steps for making the change, and what makes it different from the one for the repairs;
 - this decision: they migrated on Tuesday, with everything already corrected, and on Thursday there are 9 more jobs. The new page shows the covers cut off, and in the database they’re fine. Do you go back to the copy?
 

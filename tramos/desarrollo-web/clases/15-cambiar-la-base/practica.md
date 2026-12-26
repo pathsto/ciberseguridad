@@ -56,7 +56,7 @@ Hace falta Python 3.10 o posterior. SQLite viene con Python. La parte 4 usa adem
    ```
 
    ¿Qué diferencia hay entre el segundo y el tercero? ¿Qué le dirías a quien prueba sus migraciones en una base recién creada?
-4. Escribí la instrucción `ALTER TABLE` que cumple lo que decidió la cooperativa y probala con `consultar.py`. En `esquema.sql`, la columna `estado` ya tiene una regla parecida: mirá su `CHECK`.
+4. Escribí la instrucción `ALTER TABLE` que cumple lo que decidió la cooperativa y probala con `consultar.py`. En `esquema.sql`, la columna `estado` ya tiene una regla parecida: mirá su `CHECK`. En el mismo pedido, sumá un `UPDATE` que ponga `'urgente'` en un arreglo: la base lo tiene que rechazar.
 5. Abrí `migrar.py`. Trae hechas `leer_version` y `copiar`, y falta `migrar`. Escribila siguiendo los tres comentarios y sacá el `raise NotImplementedError`. Si un cambio falla, el programa tiene que volver atrás y terminar con error, por ejemplo con `raise`. Todavía no la corras, y no cambies `copiar`: su problema aparece en la parte 3.
 
 **Para retomar:** guardá `migrar.py` y `cuentas.txt`.
@@ -212,7 +212,7 @@ El programa nuevo hace lo mismo con la tapa y nombra todas las columnas. Rufina 
 Entregá:
 
 - cada frase, cierta o falsa, con la línea que lo decide; si es falsa, qué se vería;
-- los cambios que harías, escritos, en la migración y en el programa viejo;
+- los cambios que harías en la migración y en el programa viejo: escribí solo las líneas que cambian y dónde van;
 - el orden de los pasos para hacer el cambio, y qué lo hace distinto del de los arreglos;
 - esta decisión: migraron el martes, ya con todo corregido, y el jueves hay 9 trabajos más. La página nueva muestra las tapas cortadas, y en la base están bien. ¿Volvés a la copia?
 

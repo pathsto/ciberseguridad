@@ -1,5 +1,5 @@
 ---
-original: 39d58f0e19df
+original: 69f2021fd4b9
 ---
 # All or nothing, with its number and its copy
 
@@ -73,4 +73,4 @@ def migrar(ruta):
 2. In the second goes … It’s after the copy because …
 3. In the third goes … And the `raise` below is needed because, without it, whoever runs the program …
 
-> **Source:** `VACUUM INTO`, that it asks for a new or empty file and that a cut may leave it incomplete, from “VACUUM with an INTO clause”, in [VACUUM](https://www.sqlite.org/lang_vacuum.html), from the SQLite project, in the public domain; changes: translation, summary and our own examples. When the Python module opens a transaction, and what `with` and `executescript` do, from the [sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html), by the Python Software Foundation, which is only linked; it warns that this mode may change in a future version. The table of cuts, the example with `with` and the messages were checked in the lab’s test.
+> **Source:** `VACUUM INTO`, that it asks for a new or empty file and that a cut may leave it incomplete, from “VACUUM with an INTO clause”, in [VACUUM](https://www.sqlite.org/lang_vacuum.html), from the SQLite project, in the public domain; changes: translation, summary and our own examples. When the Python module opens a transaction, and what `with` and `executescript` do, from the [sqlite3 documentation](https://docs.python.org/3/library/sqlite3.html), by the Python Software Foundation, which is only linked; it warns that this mode will change in a future version. In 3.15 it’s still as told here. When it changes, Python will open the transaction by itself, and the program in “To complete” will stop at `VACUUM INTO` with `cannot VACUUM from within a transaction`. The table of cuts, the example with `with` and the messages were checked in the lab’s test.

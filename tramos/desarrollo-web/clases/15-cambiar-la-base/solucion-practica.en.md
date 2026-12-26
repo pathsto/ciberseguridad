@@ -1,5 +1,5 @@
 ---
-original: e02426e25bf9
+original: 760f2f695657
 ---
 # A reference solution
 
@@ -17,6 +17,7 @@ There are many correct solutions. Compare what’s left in the database, not the
 - `prioridad TEXT`: it goes in, and the 300 rows are left as `NULL`.
 - `prioridad TEXT NOT NULL`: it doesn’t. `Cannot add a NOT NULL column with default value NULL`.
 - The same one, with the table empty: it goes in without any warning. There’s no row left lacking it. Whoever tests on a freshly created database doesn’t find out, so the test has to have rows.
+- The statement in step 4 is the one in `migrar.py`, below. With it, `UPDATE arreglos SET prioridad = 'urgente' WHERE id = 1` is stopped: `CHECK constraint failed`. Without the `CHECK`, that `UPDATE` goes through.
 
 `migrar.py`, complete, with the change to `copiar` that’s made in part 3:
 
