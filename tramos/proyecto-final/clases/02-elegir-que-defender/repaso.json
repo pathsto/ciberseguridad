@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una cooperativa, la regla escrita dice que solo la tesorera anula un pago. Con la cuenta de un vendedor, en una copia de prueba, se mandó el pedido de anular el pago 7. La respuesta fue 303, que manda a otra página, y en la base el pago 7 figura anulado. ¿Qué anotás en la tabla de accesos?",
+      "tipo": "opcion",
+      "opciones": [
+        "El vendedor no puede anular: lo dice la regla",
+        "No se sabe: un 303 no prueba que algo haya cambiado",
+        "El vendedor puede anular pagos: se ve en la base"
+      ],
+      "correcta": 2,
+      "explicacion": "Puede: el pedido se mandó con su cuenta y la base muestra el cambio. La regla dice lo que se quiere, no lo que el sistema permite. Es cierto que un 303 solo no prueba nada, y por eso se miró la base. Esa fila, donde alguien puede más de lo que le toca, es de las que sirven para escribir un escenario."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un taller, la cortadora se trabó 3 veces en 2023, 1 en 2024 y 4 en 2025, según el cuaderno de la encargada, que anota todas. ¿Qué escribís si te piden cuántas veces por año se traba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entre 1 y 4, según tres años de registro",
+        "2,7, que es el promedio de los tres años",
+        "4, para no quedarse corto"
+      ],
+      "correcta": 0,
+      "explicacion": "Entre 1 y 4, con la fuente al lado. El promedio esconde que un año fue cuatro veces peor que otro. Poner solo el peor caso tampoco muestra lo que se sabe. El rango cuenta lo que se vio en tres años y no promete que el próximo quede adentro."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un vivero tiene miedo de perder la lista de clientes si se rompe la computadora. Empieza a guardar una copia cada noche en otro lugar y comprueba que se abre. ¿Qué cambió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Es menos probable que la computadora se rompa",
+        "Romperse sigue siendo igual de probable y cuesta menos",
+        "Ya no hay riesgo: la lista está guardada"
+      ],
+      "correcta": 1,
+      "explicacion": "La computadora se puede romper igual que antes. Lo que baja es el daño, porque hay de dónde recuperar la lista. Tampoco desaparece el riesgo: falta lo que se cargó desde la última copia, y la copia misma puede fallar. Saber qué parte cambia una medida ayuda a elegir cuál hace falta."
+    }
+  ]
+}

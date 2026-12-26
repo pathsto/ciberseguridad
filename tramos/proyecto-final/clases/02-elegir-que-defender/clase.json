@@ -1,0 +1,147 @@
+{
+  "id": "proyecto-final/02",
+  "titulo": "Elegir qué defender primero",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Haber hecho la etapa 1 de este proyecto: la copia de La Percha Andariega, su inventario, su diagrama y la tabla de quién puede hacer qué.",
+    "Escribir un riesgo con su causa, lo que pasa y su daño, y estimarlo con un rango.",
+    "Distinguir reducir, evitar, transferir y aceptar un riesgo.",
+    "Abrir y completar una tabla en CSV, y guardar un cambio con Git."
+  ],
+  "entender": [
+    "Por qué un temor no se puede comparar y un escenario con evidencia sí.",
+    "Por qué dos rangos que se superponen no dicen cuál riesgo cuesta más, y qué daño no se mide en horas.",
+    "Por qué lo que se deja sin resolver necesita el nombre de quien responde y una fecha."
+  ],
+  "construir": {
+    "que": "El plan de defensa de tu proyecto final: al menos seis escenarios con su evidencia, un plan que entra en 40 horas ficticias, una decisión para cada escenario y la prueba que tendría que fallar hoy para cada defensa.",
+    "comprobar": "Pasá el verificador sobre tu entrega: suma las horas, cuenta los grupos y mira que cada pieza nombre a otra que existe. Después cambiá un supuesto y volvé a ordenar los escenarios. El caso que descubre un trabajo flojo es un escenario alto que nadie decidió: si no podés decir quién lo acepta y hasta cuándo, el plan no está terminado."
+  },
+  "objetivos": [
+    "Escribir escenarios con causa, hecho, a quién dañan y la evidencia que los hace posibles, también sin atacante",
+    "Estimar frecuencia y daño con un rango, y nombrar el supuesto que más lo movería",
+    "Armar un plan que entre en 40 horas y diga qué se hace, qué se posterga y qué se acepta, con quién y hasta cuándo",
+    "Proponer para cada defensa una prueba que tendría que fallar hoy",
+    "Mostrar qué cambia en las prioridades si cambia un supuesto o si una norma pone una obligación"
+  ],
+  "minutos": 504,
+  "bibliografia": [
+    {
+      "ref": "owasp-amenazas",
+      "grupo": "base",
+      "para_que": "En inglés. «Addressing Each Question» es la lectura de la parte 1: las cuatro preguntas y qué responder a cada amenaza."
+    },
+    {
+      "ref": "nist-marco-es",
+      "grupo": "base",
+      "para_que": "En español. §3.1: el perfil actual, el objetivo y el plan que sale de compararlos."
+    },
+    {
+      "ref": "nist-marco-en",
+      "grupo": "base",
+      "para_que": "En inglés. Es el mismo documento; la sección se llama «CSF Profiles»."
+    },
+    {
+      "ref": "ncsc-riesgo",
+      "grupo": "base",
+      "para_que": "En inglés. Los pasos 1 y 8 y «Communicating and documenting your risks»: qué no se tolera, qué hacer con cada riesgo y cómo contar la incertidumbre."
+    },
+    {
+      "ref": "manifiesto-amenazas",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Una página con principios y errores frecuentes, como quedarse mirando el problema sin llegar a una solución."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Cuarenta horas y una lista larga (8 min)",
+      "texto": "Caso ficticio. Ya conocés La Percha Andariega, la asociación que presta vestuario: su web, su base, sus copias y el agente que lee mensajes y carga reservas. Te dan 40 horas para defenderla, y no alcanzan para todo. Escribí: 1) las tres cosas que defenderías primero, en orden, y por qué; 2) algo que dejarías sin resolver, y quién tendría que estar de acuerdo; 3) qué noticia te haría cambiar ese orden. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "De un temor a un escenario (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué sirve para decidir (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un rango, una línea y un supuesto (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Cuál pesa más y quién lo acepta (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un plan que entra (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Horas, pruebas y normas (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/02-elegir-que-defender",
+      "verifica": "labs/02-elegir-que-defender/check.sh",
+      "titulo": "Elegir qué defender en La Percha Andariega (380 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "Un plan ajeno de esta etapa (20 min)",
+      "pista": "Para cada frase, fijate si la cuenta da, si alguien averiguó lo que afirma y qué parte del problema cambia la medida. Si habla de aceptar, mirá quién puede."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (23 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu plan para defender La Percha Andariega (25 min)"
+    }
+  ]
+}
