@@ -1,0 +1,32 @@
+{
+  "original": "d6ba3b4e4d52",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In a plant nursery, `cantidad` (quantity) arrives from a form and the function says `if datos[\"cantidad\"] not in (1, 2, 3): errores[\"cantidad\"] = \"De 1 a 3.\"`. Someone asks for 2 from the page. What happens?",
+      "opciones": [
+        "It’s accepted: 2 is among the three",
+        "It’s rejected, and 1 and 3 would be rejected too",
+        "It’s accepted, and 9 would be accepted as well"
+      ],
+      "explicacion": "It’s always rejected. What arrives from a form is text: `\"2\"` isn’t equal to `2`, so no quantity is in that list. It’s fixed by comparing with `(\"1\", \"2\", \"3\")`. The first option is what you read at first glance. That’s why you test a rule with a case that has to pass and not only with the ones that have to fail: rejecting everything also stops the errors."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A music school offers Piano and Violín. A month ago someone managed to sign up for “Batería” (drums), and since then the server says `if datos[\"curso\"] == \"Batería\": errores[\"curso\"] = \"Ese curso no existe.\"`. What would you say about that rule?",
+      "opciones": [
+        "It’s enough: the only value that arrived wrong no longer gets through",
+        "It’s enough if “Batería” is also removed from the page",
+        "It isn’t enough: “Canto” (singing) would get in; you have to compare with the two that exist"
+      ],
+      "explicacion": "It isn’t enough. It forbids one value and accepts all the others, including those nobody imagined. `if datos[\"curso\"] not in (\"Piano\", \"Violín\")` says what’s accepted and the rest stays out by itself. The page never offered Batería, so there’s nothing to remove there. The criterion: if the rule only keeps working by adding a value every time something goes wrong, it’s written the wrong way round."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In a championship, the server does `if len(nombre.strip()) > 0: guardar(nombre)`, where `guardar` saves. `\"  Ona  \"` arrives. What ends up saved?",
+      "opciones": [
+        "`\"  Ona  \"`, with the spaces",
+        "`\"Ona\"`, without the spaces",
+        "Nothing, because spaces aren’t accepted"
+      ],
+      "explicacion": "`\"  Ona  \"`. `strip()` doesn’t change `nombre`: it returns another text, and that one was only used for counting. One was checked and the other was saved. Here it’s a nuisance when you look for Ona and can’t find that entry; with a maximum length, it can make something pass the rule and fail in the database. It’s fixed by cleaning first, `nombre = nombre.strip()`, and using that value both for checking and for saving."
+    }
+  }
+}

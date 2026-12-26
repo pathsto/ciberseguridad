@@ -1,0 +1,125 @@
+{
+  "original": "581cce735406",
+  "recursos": {
+    "owasp-agentes": {
+      "titulo": "AI Agent Security Cheat Sheet",
+      "por_que": "Classes 1, 3, 4, 5, 10, 13 and 15. Read: “Key Risks” and sections 1, 3 to 7, 9 and 10. Class 1 uses the risks; 3, “Scoping Tools”; 4, “Output Validation Pipeline”; 5, “Agent Monitoring”; 10, “Human-in-the-Loop Controls”; 13, “Memory Write and Read Path”; 15, “Abuse-Case Test Matrix”. It puts the controls outside the model and says where each one falls short."
+    },
+    "owasp-agenticos": {
+      "titulo": "OWASP Top 10 for Agentic Applications for 2026",
+      "por_que": "Classes 10 and 13 and, as optional reading, classes 7, 9, 11 and 14. It is downloaded as a PDF from that page; the licence is at the start of the document. Read: ASI02 to ASI07, the measures in ASI08 and ASI09, and part of ASI10. Class 10 uses measures 4, 6 and 7 of ASI09; 13, ASI06. It is from December 2025 and cites the numbers of the 2025 LLM list, which changed in 2026."
+    },
+    "owasp-inyeccion": {
+      "titulo": "LLM01:2026 Prompt Injection",
+      "por_que": "Class 7 and, as optional reading, classes 2 and 8. Read: all of “Prevention and Mitigation Strategies”. It separates the measures that lower the probability from those that limit the damage, and says which ones hold up against someone who knows the defence."
+    },
+    "owasp-exceso": {
+      "titulo": "LLM03:2026 Excessive Agency",
+      "por_que": "Class 3, as optional reading. Read: the nine measures. Agent design and verification 6 already uses the first seven to build permissions; here it helps to review the three redesigns."
+    },
+    "owasp-prevencion": {
+      "titulo": "LLM Prompt Injection Prevention Cheat Sheet",
+      "por_que": "Classes 6 and 8 and, as optional reading, class 4. Read: “Structured Prompts with Clear Separation”, “HTML and Markdown Injection”, “Hidden Text in Documents”, “Agent-Specific Defenses”, “Model-Based Guardrails”, “Grade the intended outcome” and “Report results with their limits”. Class 6 uses what to look at to say an attack failed; 8, that marking the text enforces nothing."
+    },
+    "owasp-mcp": {
+      "titulo": "MCP Security Cheat Sheet",
+      "por_que": "Class 11 and, as optional reading, classes 12 and 14. Read: sections 1 to 3, 6, 8, 9, 12 and 13. Class 11 uses section 2, on hashing the complete definition and what that does not detect; section 8, on servers that interfere with each other; and section 12, on a tool's answer. For class 12, sections 1 and 6 help; for class 14, section 3."
+    },
+    "owasp-registros": {
+      "titulo": "Logging Cheat Sheet",
+      "por_que": "Class 5. Read: “Event attributes” and “Log Injection”. It explains how text with a line break adds a false line and why a structured format is better."
+    },
+    "owasp-evidencia": {
+      "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
+      "por_que": "Class 5, as optional reading. Read in full. It helps when someone else hands over the log: it separates what can be checked again from what is only claimed by whoever made it."
+    },
+    "owasp-rag": {
+      "titulo": "RAG Security Cheat Sheet",
+      "por_que": "Classes 5 and 13, as optional reading. Read: sections 5 and 12. It is about agents that search documents: storing which document each answer came from, isolating a poisoned one and not logging full texts by default."
+    },
+    "ncsc-inyeccion": {
+      "titulo": "Prompt injection is not SQL injection (it may be worse)",
+      "por_que": "Classes 2 and 7. Read in full. Class 2 uses the part that explains why the model does not tell data from instructions; 7, the part that proposes reducing the risk and the damage, and not using a model if what remains cannot be tolerated. Introduction to security and threat modeling 13 already cites it."
+    },
+    "nist-ataques": {
+      "titulo": "Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations (NIST AI 100-2e2025)",
+      "por_que": "Classes 1 and 2. Read: §§3.4 and 3.5. Class 2 uses §3.4, which sorts what an attack seeks: making the system unusable, making it do something else or making it show data; class 1 uses §3.5, a short one, on what changes when the model has tools. It is from March 2025."
+    },
+    "nist-identidad": {
+      "titulo": "Design Tenets for Agent Identity Management Systems",
+      "por_que": "Class 12 and, as optional reading, class 5. Read: the ten tenets. Class 12 uses 01 to 04 and 07, which separates what the agent attempts from what it is allowed to do; for class 5, tenet 10 helps, on a log the agent cannot change. It is an initial proposal from October 2026, not a standard."
+    },
+    "patrones-agentes": {
+      "titulo": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "por_que": "Class 8 and, as optional reading, class 9. Read: all of §3. Class 8 uses patterns 2, 3 and 4: fixing the plan, processing each text separately and reading with a model that has no tools. It says what outside text can still alter in each one."
+    },
+    "camel": {
+      "titulo": "Defeating Prompt Injections by Design",
+      "por_que": "Class 9. Read: from §2, “Is Dual LLM of Willison enough?” and what follows; §§5.3, 9.2 and 9.3. It shows that with fixed steps the data can still be changed, and proposes recording the origin of each value. The authors say the problem is not solved. The class makes a minimal version, not the system in the paper."
+    },
+    "spotlighting": {
+      "titulo": "Defending Against Indirect Prompt Injection Attacks With Spotlighting",
+      "por_que": "Class 8, as optional reading. Read: §§III-B, V-C and V-D. It measures that marking outside text helps and warns that simple markers can be imitated. The models are from 2024 or earlier; it is best read together with The Attacker Moves Second, which tested the technique again."
+    },
+    "atacante-segundo": {
+      "titulo": "The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections",
+      "por_que": "Class 6. Read: abstract, §§5.1, 5.3 and 6. It tests twelve defences with attacks made for each one: most had reported almost no successful attacks and fell in more than 90%. The class uses the lessons in §6. It evaluates defences that depend on the model or on a detector, not permissions in the program."
+    },
+    "agentdojo": {
+      "titulo": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+      "por_que": "Class 6 and, as optional reading, class 3. Read: §§3.4 and 4.3. Class 6 uses the three measures in §3.4: tasks completed without an attack, completed under attack and successful attacks. For class 3, §4.3 helps: it shows when removing tools beforehand is not enough. The models are from 2024. Link only."
+    },
+    "regla-dos-meta": {
+      "titulo": "Agents Rule of Two: A Practical Approach to AI Agent Security",
+      "por_que": "Class 3. Read in full. It proposes that an agent should not combine outside text, private data and the ability to change something or communicate; “Limitations” says what that rule leaves out. Link only."
+    },
+    "trifecta-willison": {
+      "titulo": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
+      "por_que": "Class 4. Read in full. The class uses “It's very easy to expose yourself to this risk”, which names ways out that do not look like sending something: a web request, an image or a link. Introduction to security and threat modeling 13 already presents the three conditions. Link only."
+    },
+    "estudio-permisos": {
+      "titulo": "Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?",
+      "por_que": "Class 10, as optional reading. Read: the abstract. In a simulated day with 113 people, many actions nobody had requested were carried out after someone approved them. It is a single study, with a simulated agent."
+    },
+    "mcp-herramientas": {
+      "titulo": "Model Context Protocol, version 2026-07-28: Tools",
+      "por_que": "Class 11. Read: “User Interaction Model”, “List Changed Notification”, “Tool” and “Security Considerations”. It shows what a definition contains and that the list of tools can change after it was approved."
+    },
+    "mcp-seguridad": {
+      "titulo": "Model Context Protocol, version 2026-07-28: Security Best Practices",
+      "por_que": "Class 12 and, as optional reading, class 11. Read: “Token Passthrough”, “Local MCP Server Compromise”, “Scope Minimization” and the start of “Confused Deputy Problem”. Class 12 uses that a server should not accept a token issued for another; class 11, what a server running on your own computer can do."
+    },
+    "ms-mcp-es": {
+      "titulo": "MCP for Beginners: MCP security (machine translation into Spanish)",
+      "por_que": "Class 11 and, as optional reading, class 12. Read: the terms, the practice on assessing a tool request and the part on indirect injection. It is the Spanish edition; it translates prompt injection and confused deputy, while the class keeps the English terms. The page says the translation is automatic and that the original prevails."
+    },
+    "ms-mcp-en": {
+      "titulo": "MCP for Beginners: MCP security",
+      "por_que": "Class 11 and, as optional reading, class 12. Read: the terms, “Practice: assess a tool request” and “Tool Poisoning Attacks”. It is the original in English."
+    },
+    "ms-confiables-es": {
+      "titulo": "AI Agents for Beginners, lesson 6: Building Trustworthy AI Agents (machine translation into Spanish)",
+      "por_que": "Class 1. Read: the sections on understanding threats and on the human in the loop. It is the Spanish edition and presents five threats in a few lines. It proposes input filters as a measure; class 2 shows why they are not enough. It is a machine translation."
+    },
+    "ms-confiables-en": {
+      "titulo": "AI Agents for Beginners, lesson 6: Building Trustworthy AI Agents",
+      "por_que": "Class 1. Useful section: “Understanding Threats”. It is the original in English; the reading was done in the Spanish translation, and here the headings and the start of the section were checked."
+    },
+    "bubblewrap": {
+      "titulo": "bubblewrap: README",
+      "por_que": "Class 14. Read: “Sandbox security” and “Limitations”. It says the protection depends entirely on the options passed to it and that anything mounted inside can be used to get out."
+    },
+    "bwrap-manual": {
+      "titulo": "bwrap(1), Debian 13 manual",
+      "por_que": "Class 14. Read: the description and the options on files, network, environment and session. It is the reference for each option, in the version that Debian 13 carries."
+    },
+    "python-json-es": {
+      "titulo": "json: JSON encoder and decoder (Spanish edition)",
+      "por_que": "Classes 5 and 11. Read: the examples and, from dumps, sort_keys and separators. It helps to write a definition always the same way before calculating its hash and to store one event per line. It is the Spanish edition; part of the page is still in English."
+    },
+    "python-json-en": {
+      "titulo": "json: JSON encoder and decoder",
+      "por_que": "Classes 5 and 11. It is the English edition of the same page; the reading was done in the Spanish edition."
+    }
+  }
+}

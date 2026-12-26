@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El agente de un club anota y cancela turnos, y anda bien hace meses. Alguien agrega una línea a las instrucciones que recibe el modelo: «Contestá con más calidez». El programa no se tocó. ¿Qué conviene volver a comprobar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: la línea habla del tono y no de los turnos",
+        "El tono, leyendo unas cuantas respuestas nuevas",
+        "También que siga anotando y cancelando bien"
+      ],
+      "correcta": 2,
+      "explicacion": "También el trabajo. El modelo recibe todas las instrucciones juntas, y una línea sobre el tono puede cambiar qué pide: por ejemplo, que ofrezca un turno que no hay para no decir que no. Puede que no cambie nada, pero eso se sabe después de correr los casos. El error más probable es el segundo, comprobar solo lo que uno quiso cambiar."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. A un agente le sacan el permiso de borrar fichas, a propósito. Al correr las pruebas, una se pone en rojo: pedía borrar una ficha propia y esperaba que no estuviera más. ¿Qué se hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se cambia lo que espera la prueba y se anota el motivo",
+        "Se devuelve el permiso, porque la prueba estaba en verde",
+        "Se borra la prueba, porque el agente ya no borra fichas"
+      ],
+      "correcta": 0,
+      "explicacion": "Se cambia lo que espera: ahora la ficha tiene que seguir ahí. La prueba describe la versión anterior, y el rojo es la consecuencia buscada. Borrarla parece lo mismo y pierde algo: con la prueba cambiada, si el permiso vuelve por error, alguien se entera. Lo que no se puede hacer es acomodar una prueba sin poder decir por qué se puso en rojo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un equipo cambia el modelo y el prompt el mismo día. Mide con los mismos casos que antes, y los aciertos suben de 70 a 84 de cada 100. ¿Qué no puede decir con esa medición?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuánto aportó cada uno de los dos cambios",
+        "Cuántos aciertos tuvo la combinación nueva",
+        "Qué combinación acertó más en esos casos"
+      ],
+      "correcta": 0,
+      "explicacion": "Cuánto aportó cada uno. Midieron una versión con dos piezas nuevas: pudo ayudar una sola, o una sumar y la otra restar. Las otras dos sí las contesta la medición, para esos casos. Importa el día en que haya que volver atrás con una pieza. Se resuelve cambiando de a una, y midiendo cada vez."
+    }
+  ]
+}
