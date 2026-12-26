@@ -3,7 +3,7 @@ original: 826e9cc1f6fe
 ---
 # Getting to know the organization: La Percha Andariega
 
-The lab for phase 1 of the Final integrating project, and the organization the other phases use: a fictional association that lends costumes, with a website, a SQLite database, a shared folder, backups and a simulated agent. You need Python 3.10 or later and nothing else. No `sudo` or connection needed. The people, the data and the passwords are invented.
+The lab for phase 1 of the Integrative final project, and the organization the other phases use: a fictional association that lends costumes, with a website, a SQLite database, a shared folder, backups and a simulated agent. You need Python 3.10 or later and nothing else. No `sudo` or connection needed. The people, the data and the passwords are invented.
 
 1. `python3 preparar.py --numero 27 --destino FOLDER` builds your copy. The same number gives the same copy. If the folder exists, it leaves it alone; `--forzar` deletes it and builds it again.
 2. In your copy, start with `ficha.en.md`. `python3 web/servir.py` opens the website, and `python3 uso_normal.py`, in another terminal, runs the ten tasks of a normal week. `python3 uso_normal.py --levantar` does both.

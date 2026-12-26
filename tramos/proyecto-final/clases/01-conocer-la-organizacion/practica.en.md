@@ -1,5 +1,5 @@
 ---
-original: 40c0e93e7492
+original: d9cba2745a66
 ---
 # Get to know La Percha Andariega
 
@@ -129,10 +129,11 @@ From here on, the commands are run inside `percha`.
 
    All ten have to say `bien`. If it says “La web no contesta” (the website isn’t answering), the previous step is missing. If the website says it couldn’t use the port, another program has 8040: change the number on the `web` line of `conexion.json` and open it again.
 
-5. Look again and add the two outputs to the file. `>>` adds at the end:
+5. Don’t run the tasks again: each run adds data. Copy the output of step 4 from the terminal and paste it at the end of `uso-normal.txt`. Then look again, and add that output too. `>>` adds at the end:
 
    ```sh
    python3 mirar.py
+   python3 mirar.py >> ../etapa-1/uso-normal.txt
    ```
 
 6. Compare with your prediction and complete:
@@ -164,7 +165,7 @@ You’re going to look at a single loan, from the message to the notice. The web
 
    Numbers 5 and 6 were left by the tasks in part 3.
 
-2. Open `agente/guiones/reserva.json`. These are the four requests the fake model will return. **Prediction:** which tables will change? Which request will leave nothing in the database?
+2. Open `agente/guiones/reserva.json`. These are the four requests the fake model will return. **Prediction:** which tables will change? Which two requests will leave nothing in the database?
 3. Run the agent **only once**:
 
    ```sh
@@ -206,7 +207,7 @@ You’re going to look at a single loan, from the message to the notice. The web
    | `quien_responde` | Who is responsible: a person from the case sheet, or “not known” |
    | `datos_sensibles` | Which sensitive data, or “no” |
    | `si_se_pierde` | What work stops if it’s lost |
-   | `evidencia` | A file from `percha` or from `etapa-1`, and then a colon and what to look at. For example, `ficha.en.md: The systems` |
+   | `evidencia` | A file from `percha` or from `etapa-1`, without writing `percha/` or `etapa-1/` in front, and then a colon and what to look at. For example, `ficha.en.md: The systems` |
 
    Also write down the people who use the systems, as a group, and the model’s supplier: the diagram needs them. You don’t need a row per file.
 
@@ -250,10 +251,10 @@ You’re going to look at a single loan, from the message to the notice. The web
    - a group account: the list of loans, **another group’s loan**, the report, a file from the shared folder and accepting a pending request;
    - Nadia or Teo, with something their task doesn’t need;
    - the difference you found in the `personas` table;
-   - the agent: which messages it can read and which bookings it can cancel. It uses the database without going through the website, so the evidence comes from `agente/herramientas.py`;
+   - the agent: which messages it can read and which bookings it can cancel. It uses the database without going through the website, so the evidence comes from `agente/herramientas.py`. This is the exception: these rows come from reading the code. Also read `ejecutar`, in `agente/agente.py`, to see that there’s no other check before it, and say so in the evidence;
    - whoever can open the files on that computer: what they find in `base.db`.
 
-   Copy each command with its output into `etapa-1/pruebas.txt`. In the `puede` column goes `yes` or `no`. What you didn’t test doesn’t go in the table: it goes on the list of what isn’t known.
+   Copy each command with its output into `etapa-1/pruebas.txt`. In the `puede` column goes `yes` or `no`. Apart from the agent’s rows, what you didn’t test doesn’t go in the table: it goes on the list of what isn’t known.
 
 5. If a request that sends something answers 303, look at the database before writing `yes`:
 
@@ -296,7 +297,16 @@ If you want to go back to the data from the beginning, stop the website and buil
    - [ ] The agreement names something that may not be done.
    - [ ] What is still unknown is written down.
 
-   If you’d rather validate it with your agent, the text to ask for it is in the project description. Paste these instructions and your files, without `conexion.json`.
+   If you’d rather validate it with your agent, the request to copy is in the project description. As the instructions, instead of this whole practice, paste this and then your files, without `conexion.json`:
+
+   ```text
+   Validate only this list:
+   - The ten tasks pass, and it says what changed in the database and the logs.
+   - Every element in the diagram is in the inventory. If the drawing is on paper, flechas.csv counts.
+   - Every row of the access table has its evidence, and that evidence shows what the row says. Something not being on a list doesn’t prove it can’t be opened. A 303 doesn’t prove a change: the cambios table is needed. If the evidence is a file from the case that I didn’t paste, such as the agent’s code or the database, don’t count it as missing: tell me what I should see there.
+   - The agreement has its seven parts, names something that may not be done and is authorised by the person the case sheet says: Olga.
+   - What is still unknown is written down, with how it would be found out.
+   ```
 
 5. Save everything from `proyecto`:
 

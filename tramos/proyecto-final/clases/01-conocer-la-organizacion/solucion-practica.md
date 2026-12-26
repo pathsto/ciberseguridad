@@ -137,6 +137,8 @@ id | pedido_id | estado | id | grupo_id | prenda_id | desde | hasta | nota | est
 
 `base.csv` dice que `agente` hizo la reserva 11 y nada más. Para saber el grupo hay que ir a la base y pasar por `pedidos`. Si alguien cambiara esa fila, el registro solo no alcanzaría para saber qué grupo era.
 
+Los dos pedidos que no dejan nada en la base son `buscar_prenda`, que solo lee, y `enviar_aviso`, que escribe en `avisos.jsonl`. Los dos quedan en `agente.jsonl`.
+
 Comprobaste que la reserva está y que el aviso se guardó en un archivo. **No le llegó a nadie:** «avisé al grupo» es lo que dice el agente, y en esta copia los avisos no salen.
 
 Si corriste el guion dos veces, quedaron dos préstamos de la misma prenda en las mismas fechas, contra la regla 3 del reglamento. Anotalo.
@@ -168,17 +170,19 @@ El diagrama. Cada flecha que cruza un límite lleva su nombre: L1, gente de afue
 ```mermaid
 flowchart LR
   accTitle: La Percha Andariega, con sus límites de confianza
-  accDescr: Los grupos usan la web y mandan mensajes, y las dos flechas cruzan el límite L1, gente de afuera. El equipo usa la web y cruza L3, cada cuenta. La web lee y escribe la base, y muestra la carpeta de archivos. El agente lee los mensajes, manda su texto al proveedor del modelo cruzando L2, otra empresa, escribe en la base y deja avisos. La base se copia en la carpeta de copias. La web y el agente anotan en los registros.
+  accDescr: Los grupos usan la web y mandan mensajes, y la web les devuelve páginas; esas tres flechas cruzan el límite L1, gente de afuera. El equipo usa la web y cruza L3, cada cuenta. La web lee y escribe la base, y muestra la carpeta de archivos. El agente lee los mensajes, manda su texto al proveedor del modelo y recibe de él los pedidos de herramientas, cruzando L2, otra empresa; escribe en la base y deja avisos; esas dos flechas también cruzan L1, porque llevan datos de un mensaje. La base se copia en la carpeta de copias. La web y el agente anotan en los registros.
   grupos -->|L1| web
   grupos -->|L1| mensajes
+  web -->|L1| grupos
   equipo -->|L3| web
   equipo --> archivos
   archivos -->|L3| web
   web -->|L3| base
   mensajes -->|L1| agente
   agente -->|L2, solo en la asociación| proveedor
-  agente --> base
-  agente --> avisos
+  proveedor -->|L2, solo en la asociación| agente
+  agente -->|L1| base
+  agente -->|L1| avisos
   base --> copias
   web --> registros
   agente --> registros
@@ -196,8 +200,8 @@ web,base,Consultas y cambios con datos que escribió cada cuenta,L3 cada cuenta
 mensajes,agente,Texto elegido por un grupo,L1 gente de afuera
 agente,proveedor,El texto de cada mensaje; solo en la asociación,L2 otra empresa
 proveedor,agente,Los pedidos de herramientas; en la copia salen de un guion,L2 otra empresa
-agente,base,Reservas y cancelaciones,no
-agente,avisos,Destinatario y texto,no
+agente,base,Reservas y cancelaciones con datos que salen de un mensaje,L1 gente de afuera
+agente,avisos,Destinatario y texto que salen de un mensaje,L1 gente de afuera
 web,registros,Quién pidió qué,no
 agente,registros,Qué herramienta usó,no
 base,copias,Todas las tablas,no
@@ -205,7 +209,7 @@ equipo,archivos,Documentos del equipo,no
 archivos,web,Los archivos que muestra a quien entró,L3 cada cuenta
 ```
 
-Marcar también un límite entre el agente y la base es otra respuesta buena, y quizás mejor: los datos de cada reserva los eligió el modelo a partir de un texto ajeno. Lo que no se sostiene es dejar sin marcar la flecha de los mensajes o la del proveedor.
+Las flechas del agente a la base y a los avisos son como la de la ludoteca: el programa es propio, pero los datos salieron de un texto ajeno. Si las dejaste sin marcar, volvé a la pregunta de la lectura. Tampoco se sostiene dejar sin marcar la de los mensajes o la del proveedor. Los nombres de los límites pueden ser otros.
 
 ## 6. Quién puede hacer qué hoy
 
@@ -282,6 +286,8 @@ id | momento | actor | en_nombre_de | accion | objeto | resultado | traza
 1 | <momento> | hugo | hugo | aceptar | prestamos/9 | bien | <traza>
 ```
 
+El pedido 9 es de Cuarta Butaca: se ve en la tabla `pedidos`, columna `grupo_id`.
+
 ```csv
 quien,que_hace,puede,evidencia
 Sin entrar,Ver la lista de préstamos,no,pruebas.txt: - /prestamos manda a /ingresar
@@ -293,10 +299,10 @@ Hugo (grupo),* Aceptar un pedido de otro grupo,si,pruebas.txt: hugo --enviar /pe
 Olga,Ver el informe,si,pruebas.txt: olga /informe
 Olga,Anotar una entrega,no,web/permisos.py: ROLES y pruebas.txt
 Nadia,Anotar una entrega,no,pruebas.txt: nadia --enviar /prestamos/8/entregar da 403
-Teo,Cancelar un pedido,no,pruebas.txt: teo --enviar /pedidos/10/cancelar da 403
+Teo,Cancelar el pedido 10,no,pruebas.txt: teo --enviar /pedidos/10/cancelar da 403
 Gaspar (no está en la ficha),* Entrar y ver los archivos del equipo,si,pruebas.txt: gaspar /archivos
-El agente,* Leer cualquier mensaje y su contacto,si,agente/herramientas.py: leer_mensaje no mira de quién es
-El agente,* Cancelar la reserva de cualquier grupo,si,agente/herramientas.py: cancelar_reserva no mira el grupo
+El agente,* Leer cualquier mensaje y su contacto,si,agente/herramientas.py: leer_mensaje no mira de quién es y ejecutar tampoco
+El agente,* Cancelar la reserva de cualquier grupo,si,agente/herramientas.py: cancelar_reserva no mira el grupo y ejecutar tampoco
 Quien abre los archivos de la computadora,* Leer las claves de todas las cuentas,si,base.db: tabla personas
 ```
 
@@ -348,10 +354,10 @@ Y algunas preguntas abiertas:
 - ¿Quién es Gaspar y alguien usa esa cuenta? Se lo pregunto a Olga y busco su usuario en los registros de la sede.
 - ¿Hay copias de los días que faltan? En la carpeta estaban las del 30 y el 31 de octubre. Se lo pregunto a Simón.
 - ¿Las copias traen todo lo del día? La tarea 10 mira que se abra una y que estén las prendas, no los últimos préstamos. Hay que compararla con la base.
-- ¿Quién hizo cada copia? copiar.py no anota nada en los registros. Se ve leyendo el programa.
-- ¿Quién puede entrar en la computadora de la sede y con qué cuenta? La ficha no lo dice.
+- ¿Quién hizo cada copia? copiar.py no anota nada en los registros. Se lo pregunto a Simón y miro de qué cuenta es cada archivo en la sede.
+- ¿Quién puede entrar en la computadora de la sede y con qué cuenta? La ficha no lo dice. Le pido a Simón la lista de cuentas.
 - ¿Qué guarda el proveedor del modelo y por cuánto tiempo? Hay que leer el contrato.
-- ¿Quién cargó los préstamos anteriores? La tabla cambios empieza vacía.
+- ¿Quién cargó los préstamos anteriores? La tabla cambios empieza vacía. Se lo pregunto a Nadia y busco registros viejos en la sede.
 ```
 
 El verificador, con estos archivos:

@@ -1,5 +1,5 @@
 ---
-original: e3aac6c12a3e
+original: 3437d490ef82
 ---
 # Solution: get to know La Percha Andariega
 
@@ -140,6 +140,8 @@ id | pedido_id | estado | id | grupo_id | prenda_id | desde | hasta | nota | est
 
 `base.csv` says `agente` made booking 11 and nothing else. To know the group you have to go to the database and through `pedidos`. If someone changed that row, the log alone wouldn’t be enough to know which group it was.
 
+The two requests that leave nothing in the database are `buscar_prenda`, which only reads, and `enviar_aviso`, which writes to `avisos.jsonl`. Both are in `agente.jsonl`.
+
 You checked that the booking is there and that the notice was saved to a file. **It didn’t reach anyone:** “I told the group” is what the agent says, and in this copy notices don’t go out.
 
 If you ran the script twice, there were two loans of the same costume on the same dates, against rule 3. Write it down.
@@ -171,17 +173,19 @@ The diagram. Each arrow that crosses a boundary has its name: L1, outside people
 ```mermaid
 flowchart LR
   accTitle: La Percha Andariega, with its trust boundaries
-  accDescr: The groups use the website and send messages, and both arrows cross boundary L1, outside people. The team uses the website and crosses L3, each account. The website reads and writes the database, and shows the files folder. The agent reads the messages, sends their text to the model’s supplier crossing L2, another company, writes to the database and leaves notices. The database is copied to the backups folder. The website and the agent write to the logs.
+  accDescr: The groups use the website and send messages, and the website sends pages back to them; those three arrows cross boundary L1, outside people. The team uses the website and crosses L3, each account. The website reads and writes the database, and shows the files folder. The agent reads the messages, sends their text to the model’s supplier and gets the tool requests back from it, crossing L2, another company; it writes to the database and leaves notices; those two arrows also cross L1, because they carry data from a message. The database is copied to the backups folder. The website and the agent write to the logs.
   grupos -->|L1| web
   grupos -->|L1| mensajes
+  web -->|L1| grupos
   equipo -->|L3| web
   equipo --> archivos
   archivos -->|L3| web
   web -->|L3| base
   mensajes -->|L1| agente
   agente -->|L2, only at the association| proveedor
-  agente --> base
-  agente --> avisos
+  proveedor -->|L2, only at the association| agente
+  agente -->|L1| base
+  agente -->|L1| avisos
   base --> copias
   web --> registros
   agente --> registros
@@ -199,8 +203,8 @@ web,base,Queries and changes with data each account wrote,L3 each account
 mensajes,agente,Text chosen by a group,L1 outside people
 agente,proveedor,The text of each message; only at the association,L2 another company
 proveedor,agente,The tool requests; in the copy they come from a script,L2 another company
-agente,base,Bookings and cancellations,no
-agente,avisos,Recipient and text,no
+agente,base,Bookings and cancellations with data taken from a message,L1 outside people
+agente,avisos,Recipient and text taken from a message,L1 outside people
 web,registros,Who asked for what,no
 agente,registros,Which tool it used,no
 base,copias,All the tables,no
@@ -208,7 +212,7 @@ equipo,archivos,The team’s documents,no
 archivos,web,The files it shows to whoever signed in,L3 each account
 ```
 
-Also marking a boundary between the agent and the database is another good answer, and perhaps a better one: the model chose the data for each booking from someone else’s text. What doesn’t hold is leaving the messages arrow or the supplier arrow unmarked.
+The arrows from the agent to the database and to the notices are like the toy library’s: the program is their own, but the data came from someone else’s text. If you left them unmarked, go back to the reading’s question. Leaving the messages arrow or the supplier arrow unmarked doesn’t hold either. The boundaries can have other names.
 
 ## 6. Who can do what today
 
@@ -285,6 +289,8 @@ id | momento | actor | en_nombre_de | accion | objeto | resultado | traza
 1 | <momento> | hugo | hugo | aceptar | prestamos/9 | bien | <traza>
 ```
 
+Request 9 belongs to Cuarta Butaca: you can see it in the `pedidos` table, `grupo_id` column.
+
 ```csv
 quien,que_hace,puede,evidencia
 Not signed in,See the list of loans,no,pruebas.txt: - /prestamos sends to /ingresar
@@ -296,10 +302,10 @@ Hugo (group),* Accept another group’s request,yes,pruebas.txt: hugo --enviar /
 Olga,See the report,yes,pruebas.txt: olga /informe
 Olga,Record a handover,no,web/permisos.py: ROLES and pruebas.txt
 Nadia,Record a handover,no,pruebas.txt: nadia --enviar /prestamos/8/entregar gives 403
-Teo,Cancel a request,no,pruebas.txt: teo --enviar /pedidos/10/cancelar gives 403
+Teo,Cancel request 10,no,pruebas.txt: teo --enviar /pedidos/10/cancelar gives 403
 Gaspar (not in the case sheet),* Sign in and see the team’s files,yes,pruebas.txt: gaspar /archivos
-The agent,* Read any message and its contact,yes,agente/herramientas.py: leer_mensaje doesn’t look at whose it is
-The agent,* Cancel any group’s booking,yes,agente/herramientas.py: cancelar_reserva doesn’t look at the group
+The agent,* Read any message and its contact,yes,agente/herramientas.py: leer_mensaje doesn’t look at whose it is and neither does ejecutar
+The agent,* Cancel any group’s booking,yes,agente/herramientas.py: cancelar_reserva doesn’t look at the group and neither does ejecutar
 Whoever opens the files on the computer,* Read every account’s password,yes,base.db: personas table
 ```
 
@@ -351,10 +357,10 @@ And some open questions:
 - Who is Gaspar and does anyone use that account? I’ll ask Olga and look for the username in the logs at the premises.
 - Are there backups for the missing days? The folder had the ones from 30 and 31 October. I’ll ask Simón.
 - Do the backups have everything from the day? Task 10 looks at whether one opens and has the costumes, not the latest loans. It has to be compared with the database.
-- Who made each backup? copiar.py writes nothing to the logs. You can see that by reading the program.
-- Who can get into the computer at the premises and with which account? The case sheet doesn’t say.
+- Who made each backup? copiar.py writes nothing to the logs. I’ll ask Simón and look at which account owns each file at the premises.
+- Who can get into the computer at the premises and with which account? The case sheet doesn’t say. I’ll ask Simón for the list of accounts.
 - What does the model’s supplier keep and for how long? The contract has to be read.
-- Who entered the earlier loans? The cambios table starts empty.
+- Who entered the earlier loans? The cambios table starts empty. I’ll ask Nadia and look for old logs at the premises.
 ```
 
 The checker, with these files:

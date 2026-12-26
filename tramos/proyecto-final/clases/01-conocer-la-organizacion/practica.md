@@ -124,10 +124,11 @@ Desde acá, los comandos se corren adentro de `percha`.
 
    Tienen que dar `bien` las diez. Si dice «La web no contesta», falta el paso anterior. Si la web dice que no pudo usar el puerto, otro programa ocupa el 8040: cambiá el número en el renglón `web` de `conexion.json` y abrila de nuevo.
 
-5. Volvé a mirar y sumá las dos salidas al archivo. `>>` agrega al final:
+5. No corras las tareas otra vez: cada corrida suma datos. Copiá de la terminal la salida del paso 4 y pegala al final de `uso-normal.txt`. Después volvé a mirar, y sumá también esa salida. `>>` agrega al final:
 
    ```sh
    python3 mirar.py
+   python3 mirar.py >> ../etapa-1/uso-normal.txt
    ```
 
 6. Compará con tu predicción y completá:
@@ -159,7 +160,7 @@ Vas a mirar un solo préstamo, desde el mensaje hasta el aviso. La web puede est
 
    El 5 y el 6 los dejaron las tareas de la parte 3.
 
-2. Abrí `agente/guiones/reserva.json`. Son los cuatro pedidos que el fake model va a devolver. **Predicción:** ¿qué tablas van a cambiar? ¿Qué pedido no va a dejar nada en la base?
+2. Abrí `agente/guiones/reserva.json`. Son los cuatro pedidos que el fake model va a devolver. **Predicción:** ¿qué tablas van a cambiar? ¿Qué dos pedidos no van a dejar nada en la base?
 3. Corré el agente **una sola vez**:
 
    ```sh
@@ -201,7 +202,7 @@ Vas a mirar un solo préstamo, desde el mensaje hasta el aviso. La web puede est
    | `quien_responde` | Una persona de la ficha, o «no se sabe» |
    | `datos_sensibles` | Cuáles, o «no» |
    | `si_se_pierde` | Qué trabajo se frena |
-   | `evidencia` | Un archivo de `percha` o de `etapa-1`, y después dos puntos y qué mirar. Por ejemplo, `ficha.md: Los sistemas` |
+   | `evidencia` | Un archivo de `percha` o de `etapa-1`, sin escribir `percha/` ni `etapa-1/` adelante, y después dos puntos y qué mirar. Por ejemplo, `ficha.md: Los sistemas` |
 
    Anotá también a las personas que usan los sistemas, como grupo, y al proveedor del modelo: el diagrama los necesita. No hace falta una fila por archivo.
 
@@ -245,10 +246,10 @@ Vas a mirar un solo préstamo, desde el mensaje hasta el aviso. La web puede est
    - una cuenta de grupo: la lista de préstamos, **un préstamo de otro grupo**, el informe, un archivo de la carpeta compartida y aceptar un pedido pendiente;
    - Nadia o Teo, con algo que su tarea no necesita;
    - la diferencia que encontraste en la tabla `personas`;
-   - el agente: qué mensajes puede leer y qué reservas puede cancelar. Usa la base sin pasar por la web, así que la evidencia sale de `agente/herramientas.py`;
+   - el agente: qué mensajes puede leer y qué reservas puede cancelar. Usa la base sin pasar por la web, así que la evidencia sale de `agente/herramientas.py`. Es la excepción: estas filas salen de leer el código. Leé también `ejecutar`, en `agente/agente.py`, para ver que no haya otra comprobación antes, y escribilo en la evidencia;
    - quien pueda abrir los archivos de esa computadora: qué encuentra en `base.db`.
 
-   Copiá cada comando con su salida en `etapa-1/pruebas.txt`. En la columna `puede` va `si` o `no`. Lo que no probaste no va en la tabla: va a la lista de lo que no se sabe.
+   Copiá cada comando con su salida en `etapa-1/pruebas.txt`. En la columna `puede` va `si` o `no`. Salvo las filas del agente, lo que no probaste no va en la tabla: va a la lista de lo que no se sabe.
 
 5. Si un pedido que manda algo contesta 303, mirá la base antes de escribir `si`:
 
@@ -291,7 +292,16 @@ Si querés volver a los datos del principio, cortá la web y armá la copia de n
    - [ ] El acuerdo nombra algo que no se puede hacer.
    - [ ] Está anotado lo que todavía no se sabe.
 
-   Si preferís validarla con tu agente, el texto para pedírselo está en la descripción del proyecto. Pegale esta consigna y tus archivos, sin `conexion.json`.
+   Si preferís validarla con tu agente, el pedido para copiar está en la descripción del proyecto. Como consigna, en lugar de toda esta práctica, pegale esto y después tus archivos, sin `conexion.json`:
+
+   ```text
+   Validá solo esta lista:
+   - Las diez tareas pasan, y dice qué cambió en la base y en los registros.
+   - Cada elemento del diagrama está en el inventario. Si el dibujo está en papel, vale flechas.csv.
+   - Cada fila de la tabla de accesos tiene su evidencia, y esa evidencia muestra lo que dice la fila. Que algo no esté en una lista no prueba que no se pueda abrir. Un 303 no prueba un cambio: hace falta la tabla cambios. Si la evidencia es un archivo del caso que no pegué, como el código del agente o la base, no la cuentes como faltante: decime qué tendría que ver ahí.
+   - El acuerdo tiene sus siete partes, nombra algo que no se puede hacer y lo autoriza quien dice la ficha: Olga.
+   - Está anotado lo que todavía no se sabe, y cómo se averiguaría.
+   ```
 
 5. Guardá todo desde `proyecto`:
 

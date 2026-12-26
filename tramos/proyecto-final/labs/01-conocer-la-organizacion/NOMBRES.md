@@ -22,6 +22,29 @@ Las fallas puestas a propósito están al final de la solución de la práctica.
 | `uso_normal.py`, `navegar.py`, `mirar.py` | Herramientas del ejercicio |
 | `comun.py` | Rutas, base y registros |
 
+## La entrega
+
+Quien estudia trabaja en `proyecto/`, con la copia en `percha/` y lo que entrega en `etapa-1/`, `etapa-2/`… En `etapa-1/`:
+
+| Archivo | Qué trae |
+| --- | --- |
+| `uso-normal.txt` | Las salidas de `mirar.py`, antes y después, y la de las diez tareas |
+| `inventario.csv` | `id`, `que_es`, `quien_responde`, `datos_sensibles`, `si_se_pierde`, `evidencia` |
+| `flechas.csv` | `desde`, `hacia`, `que_lleva`, `limite` |
+| `accesos.csv` | `quien`, `que_hace`, `puede`, `evidencia` |
+| `pruebas.txt` | Cada comando con su salida |
+| `acuerdo.md` | Siete partes numeradas |
+| `no-se-sabe.md` | Las preguntas abiertas |
+| `diagrama` | El dibujo, en el formato que haya elegido. También puede estar en papel |
+
+Los `id` del inventario los elige cada persona: ninguna etapa puede darlos por fijos.
+
+## Lo que agregan las otras etapas
+
+La etapa que crea un nombre que usan otras lo agrega en esta página: los doce costos en horas de la 2, los ocho guiones de la 4 y el formato nuevo de herramientas de la 5, que también usa la 6.
+
+La ficha que traen las etapas 2, 4 y 7 es un archivo de su propio laboratorio. No es `percha/ficha.md`, que no trae costos ni estados finales.
+
 ## Cuentas
 
 Equipo: `olga` (rol `coordinacion`), `nadia` (`prestamos`), `teo` (`deposito`), `simon` (`sistemas`), `pilar` (`tesoreria`). `gaspar` (`prestamos`) no está en la ficha, a propósito. Grupos (rol `grupo`): `lola`, `ramiro`, `ines`, `tomas`, `vera`, `hugo`, con `grupo_id` del 1 al 6 en ese orden.
@@ -58,6 +81,8 @@ Herramientas: `leer_mensaje(mensaje)`, `buscar_prenda(texto)`, `cargar_reserva(g
 | `base.csv` | `momento,actor,en_nombre_de,accion,objeto,resultado,traza` | Las mismas columnas |
 | `red.csv` | `momento,origen,destino,resultado,traza` | Actúa: `origen`; objeto: `destino`. No sabe la cuenta |
 
+- Valores de `base.csv` y de la tabla `cambios`, además de la señal, que va solo en `base.csv`. Web: `pedir` y `cancelar` sobre `pedidos/N`; `aceptar`, `entregar` y `devolver` sobre `prestamos/N`. Agente: `leer` sobre `mensajes/N`; `reservar` y `cancelar` sobre `prestamos/N`. El resultado es siempre `bien`: un cambio rechazado no se anota ahí.
+- En `ingresos.txt` y `agente.jsonl`, el resultado es `bien` o `mal`. En `red.csv` es `aceptada`, con destino `127.0.0.1:PUERTO`, y `senal` en la señal; ahí no figuran las salidas del agente al proveedor.
 - Los momentos van en UTC, `AAAA-MM-DDTHH:MM:SSZ`. Un `-` quiere decir que esa fuente no lo sabe.
 - `traza` es el «id del pedido» del plan, con otro nombre para no confundirlo con la tabla `pedidos`: ocho cifras hexadecimales, iguales en todas las fuentes de un mismo pedido a la web o de una misma corrida del agente.
 - La señal por hora es un renglón con acción `senal` (en la web, `metodo` `SENAL`). La web la escribe al arrancar y cada hora para ingresos, web, base y red. El agente la escribe cuando corre, porque acá no queda encendido. En los registros armados de las etapas 7 y 8, cada fuente manda una por hora.
