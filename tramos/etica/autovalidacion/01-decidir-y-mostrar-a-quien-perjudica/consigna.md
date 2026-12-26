@@ -2,6 +2,8 @@
 
 Cubre las clases 1 a 3 y se resuelve con lo visto hasta la 3.
 
+**Alcanza con lo que trae esta página.** Las clases 1, 2 y 3 ayudan, pero son para profundizar: no hacen falta.
+
 Una asociación quiere que un agente reparta los lugares de su combi. Mirás a quién le cambia algo, hacés las cuentas, escribís dos posturas que chocan y decidís, diciendo quién paga tu decisión. Validás tu trabajo con un agente o con la lista para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: tus clases.** Podés releer las clases 1 a 3. El asistente entra recién para validar.

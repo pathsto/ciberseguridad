@@ -23,7 +23,7 @@ Caso ficticio. Un aeroclub guarda en PostgreSQL sus planeadores, los pilotos y l
 | `reservas` | `id`, `dia`, `planeador`, `piloto`, `estado`: `pedida`, el valor por defecto, o `confirmada` |
 | `cambios` | el registro: `id`, `cuando`, `rol`, `operacion`, `planeador`, `revision_antes`, `revision_despues` |
 
-Cada vez que alguien agrega, cambia o borra una fila de `planeadores`, un trigger anota en `cambios`. Su función es `SECURITY DEFINER` y guarda `session_user`, como en la clase 15.
+Cada vez que alguien agrega, cambia o borra una fila de `planeadores`, un trigger anota en `cambios`. Su función es `SECURITY DEFINER` y guarda `session_user`, como en la clase 15. Un **trigger** es una regla de la base que corre una función sola cada vez que cambia una tabla. Una **vista** es una consulta guardada que se lee como si fuera una tabla.
 
 Esto es lo que necesita cada rol:
 

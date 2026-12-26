@@ -2,6 +2,8 @@
 
 Cubre las clases 8 a 11 y se resuelve con lo visto hasta la 11.
 
+**Alcanza con las clases esenciales.** La 8, la 10 y la 11 ayudan, pero son para profundizar: no hacen falta.
+
 Catorce personas que habían pagado perdieron su puesto en un mercado, y el mensaje dice que fue «un error del sistema». Reconstruís qué pasó, repartís lo que le toca a cada parte, escribís el mensaje que debió llegar y cambiás el procedimiento. Validás tu trabajo con un agente o con la lista para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: tus clases.** Podés releer las clases 8 a 11. El asistente entra recién para validar.

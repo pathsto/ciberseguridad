@@ -1,5 +1,5 @@
 ---
-original: 174bcee445a3
+original: 9aab6be437e6
 ---
 
 # Challenge 3 · Review who can change what, reconstruct a change and recover the data from a backup
@@ -27,7 +27,7 @@ Fictional case. A gliding club keeps its gliders, pilots and bookings in Postgre
 | `reservas` (bookings) | `id`, `dia` (day), `planeador`, `piloto`, `estado` (status): `pedida` (requested), the default value, or `confirmada` (confirmed) |
 | `cambios` (changes) | the log: `id`, `cuando` (when), `rol` (role), `operacion`, `planeador`, `revision_antes` (before), `revision_despues` (after) |
 
-Every time someone adds, changes or deletes a row in `planeadores`, a trigger writes an entry in `cambios`. Its function is `SECURITY DEFINER` and stores `session_user`, as in class 15.
+Every time someone adds, changes or deletes a row in `planeadores`, a trigger writes an entry in `cambios`. Its function is `SECURITY DEFINER` and stores `session_user`, as in class 15. A **trigger** is a rule in the database that runs a function by itself every time a table changes. A **view** is a saved query that you read as if it were a table.
 
 This is what each role needs:
 

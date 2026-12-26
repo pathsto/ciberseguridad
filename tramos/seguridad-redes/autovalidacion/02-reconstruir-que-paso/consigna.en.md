@@ -1,10 +1,12 @@
 ---
-original: db41b75db1e3
+original: b8451b51d5a7
 ---
 
 # Challenge 2 · Reconstruct what happened from logs in several places and say what is unknown
 
 It covers classes 6 to 10 and can be solved with what you have seen up to class 10.
+
+**The essential classes are enough.** Classes 7 and 10 help, but they are to go deeper: you do not need them.
 
 At a station that measures a glacier, someone read hundreds of photos one night and afterwards something big went out to the internet. With logs from six places, one of them with the wrong time, you build the timeline, decide what is proved and limit the access that was left open. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
 

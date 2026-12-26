@@ -1,11 +1,11 @@
 ---
-original: 87674a657831
+original: 404e19155ca1
 ---
 # Challenge 2 · Make reliable an agent that remembers wrongly, does too much or repeats itself
 
 It covers classes 5 to 8 and is solved with what you have seen up to class 8.
 
-**If you did only the essential classes, there is a shorter version.** Repeating after a timeout uses class 8, to go deeper: you can skip `hacer`, point 3b and part 4. Do `elegir_notas`, `permitido` and `puede_seguir`, with six faults instead of eight. Validate with “essential”.
+**If you did only the essential classes, there is a shorter version.** Repeating after a timeout uses class 8, to go deeper: you can skip `hacer`, point 3b and part 4. Do `elegir_notas`, `permitido` and `puede_seguir`, with six faults instead of eight. The notes belong to class 5, also to go deeper: the rules you need are in the case. Validate with “essential”.
 
 You receive the four functions that decide what an agent remembers, what it can do, when it asks and when it repeats. With an ordinary request they work, and all of them have faults. You show them, fix them and say what is still not known. You validate your work with an agent or with the solution to compare. There is no need to wait for anyone.
 

@@ -2,7 +2,7 @@
 
 Cubre las clases 5 a 8 y se resuelve con lo visto hasta la 8.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Repetir después de un timeout usa la clase 8, para profundizar: podés saltear `hacer`, el punto 3b y la parte 4. Hacé `elegir_notas`, `permitido` y `puede_seguir`, con seis fallas en lugar de ocho. Validá con «esencial».
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Repetir después de un timeout usa la clase 8, para profundizar: podés saltear `hacer`, el punto 3b y la parte 4. Hacé `elegir_notas`, `permitido` y `puede_seguir`, con seis fallas en lugar de ocho. Las notas son de la clase 5, también para profundizar: las reglas que hacen falta están en el caso. Validá con «esencial».
 
 Recibís las cuatro funciones que deciden qué recuerda un agente, qué puede hacer, cuándo pregunta y cuándo repite. Con un pedido normal andan, y todas tienen fallas. Las mostrás, las arreglás y decís qué sigue sin saberse. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 

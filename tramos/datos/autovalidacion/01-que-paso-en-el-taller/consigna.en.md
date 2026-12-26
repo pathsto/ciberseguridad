@@ -1,10 +1,12 @@
 ---
-original: 5631f62ebfa4
+original: 02e8dfa17d06
 ---
 
 # Challenge 1 · Use queries to answer what happened in a fictional organization, without losing or repeating rows
 
 It covers classes 1 to 5 and can be solved with what you have seen up to class 5.
+
+**The essential classes are enough.** Class 1 helps, but it is to go deeper: you do not need it.
 
 You get four small tables and four questions. You write the queries, use a count to show that nothing was lost or repeated, and correct someone else’s conclusion. You validate your work with an agent or with the results for comparing. You do not have to wait for anyone.
 
