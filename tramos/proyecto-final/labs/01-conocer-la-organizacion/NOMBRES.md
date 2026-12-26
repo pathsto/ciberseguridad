@@ -39,6 +39,20 @@ Quien estudia trabaja en `proyecto/`, con la copia en `percha/` y lo que entrega
 
 Los `id` del inventario los elige cada persona: ninguna etapa puede darlos por fijos.
 
+## Lo que deja la etapa 3
+
+En `etapa-3/`, además de `caso.py` y `comparar.py`, que se copian del laboratorio de esa etapa:
+
+| Archivo | Qué trae |
+| --- | --- |
+| `pruebas.py` | La clase `Pruebas`: una función `test_…` por defensa |
+| `pruebas.csv` | `defensa`, `grupo`, `prueba`, `antes`, `despues`, `commit`, `decision` |
+| `decisiones/` | Un `.md` por decisión, con cuatro partes numeradas |
+| `restauracion.txt` | La salida de `comparar.py` |
+| `sin-comprobar.csv` | `configuracion`, `prueba_que_falta`, `por_que`. Puede no estar |
+
+Las defensas las elige cada persona: ninguna etapa puede dar por hecho que está una en particular. En la solución, el secreto nuevo queda en `percha/web/secreto.txt`, que Git ignora, y `web/ajustes.json` ya no existe.
+
 ## Lo que agregan las otras etapas
 
 La etapa que crea un nombre que usan otras lo agrega en esta página: los doce costos en horas de la 2, los ocho guiones de la 4 y el formato nuevo de herramientas de la 5, que también usa la 6.

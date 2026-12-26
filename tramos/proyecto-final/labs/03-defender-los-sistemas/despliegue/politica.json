@@ -1,0 +1,30 @@
+{
+  "nota": "Para leer. Formato y servicio inventados: no es la política de ninguna nube.",
+  "regla": "Lo que no figura en permite, se niega.",
+  "cuentas": [
+    {
+      "cuenta": "servicio-web",
+      "tarea": "Leer y cambiar los datos de los préstamos",
+      "permite": [
+        { "accion": ["leer", "escribir"], "sobre": "datos/*" },
+        { "accion": ["*"], "sobre": "copias/*" }
+      ]
+    },
+    {
+      "cuenta": "servicio-copias",
+      "tarea": "Leer los datos y guardar una copia por día",
+      "permite": [
+        { "accion": ["leer"], "sobre": "datos/*" },
+        { "accion": ["crear"], "sobre": "copias/*" }
+      ]
+    },
+    {
+      "cuenta": "persona-sistemas",
+      "tarea": "Restaurar una copia cuando hace falta",
+      "permite": [
+        { "accion": ["leer"], "sobre": "copias/*" },
+        { "accion": ["leer", "escribir"], "sobre": "datos/*" }
+      ]
+    }
+  ]
+}

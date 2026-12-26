@@ -1,0 +1,32 @@
+{
+  "original": "be084082fdb2",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A website’s key is in `config.json`, a file Git is already tracking. Ana puts a new key in that same file and checks that the old one opens nothing. Then she adds `config.json` to `.gitignore`, runs `git add .` and makes a commit. Where did the new key end up?",
+      "opciones": [
+        "Only on her computer, because Git ignores that file",
+        "In the commit she has just made",
+        "In no commit, until she runs `git push`"
+      ],
+      "explicacion": "In the new commit. `.gitignore` only applies to files Git isn’t tracking yet, and `config.json` was already there. `git push` sends commits somewhere else, but the commit exists before that, on her computer. What she did well is that the old one no longer works. She now needs yet another key, in a file Git has never tracked, or to stop tracking this one with `git rm --cached` before writing it."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A doctor’s surgery restores last night’s backup into an empty folder. It opens fine, has all the tables and 412 appointments. When it was made, the database had 415. What do you write?",
+      "opciones": [
+        "That it works: it opens fine and has all the tables",
+        "That it works: the three missing ones were entered after the backup was made",
+        "That it doesn’t match; which appointments are missing is still unknown"
+      ],
+      "explicacion": "That it doesn’t match. The 415 were already there when the backup was made, so later appointments don’t explain it. That it opens and has the tables is what reassures people, and it’s exactly what happens when the latest data is missing: the file is healthy and lacks rows. The next step is to see which ones and why, before trusting the other backups."
+    },
+    "c3-3": {
+      "enunciado": "You wrote a network rule for this project and have no virtual machine to test it on. You already have six checked defences from four groups. Where does the rule go?",
+      "opciones": [
+        "In the “not checked” table, with the missing test and why",
+        "Among the defences, as the seventh, because the configuration is written",
+        "Nowhere: what wasn’t tested isn’t submitted"
+      ],
+      "explicacion": "Separately, with the missing test and the reason. Counting it as the seventh would say somebody saw it work. Deleting it loses useful work and hides a gap: whoever comes next wouldn’t know the network rules still need reviewing. “Not checked” isn’t a low mark, it’s a fact."
+    }
+  }
+}

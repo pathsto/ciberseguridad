@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un comedor pusiste que lo que no figura en la lista de permisos se niega. Tu prueba pasa y las ocho tareas de uso normal también. Tres semanas después, la contadora entra a cerrar el mes y recibe un 403. Es una tarea suya, que hace una vez por mes. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a dejar abierto lo que no figura, hasta revisar todo",
+        "Darle ese permiso a su rol y sumar el cierre a las tareas de uso normal",
+        "Decirle que el problema es de su cuenta, porque las ocho tareas siguen pasando"
+      ],
+      "correcta": 1,
+      "explicacion": "Darle el permiso que su tarea necesita y sumar la tarea a la lista. El uso normal decía que esas ocho tareas andaban, no que fueran todas: la que se hace una vez por mes no estaba. Volver a abrir todo recupera el cierre y también el problema que habías cerrado. La tercera opción usa el uso normal para algo que no puede demostrar. Lo que pasó es el costo conocido de negar por defecto, y se arregla escribiendo lo que faltaba."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una prueba comprueba que un socio no pueda borrar el turno de otro. La viste fallar antes de tu arreglo. Hoy, en una copia, sacás el arreglo para confirmarlo y la prueba sigue pasando. En el medio agregaste otras defensas. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscás qué otra defensa frena lo mismo, sacás las dos y mirás si falla",
+        "Borrás la prueba: ya no distingue si el arreglo está",
+        "Borrás el arreglo: la prueba muestra que ya no hace falta tenerlo en el código"
+      ],
+      "correcta": 0,
+      "explicacion": "Buscás la otra. La prueba sirve, porque ya la viste fallar; lo que cambió es que ahora hay dos cosas que frenan el mismo pedido. Al sacar las dos tendría que fallar, y eso se anota. Borrar la prueba deja sin mirar a las dos. Borrar el arreglo puede terminar siendo razonable, pero todavía no sabés qué está cubriendo ni si lo cubre siempre."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. El mes pasado diste de baja la cuenta de alguien que se fue, borrándola de la base; agregaste en el código quién puede ver el informe, y arreglaste en el código la búsqueda. Hoy se rompe la base y se restaura una copia de hace dos meses. El código queda como está. ¿Qué hay que revisar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si el informe volvió a quedar abierto para todos",
+        "Si la búsqueda volvió a romperse",
+        "Si la cuenta dada de baja volvió a existir"
+      ],
+      "correcta": 2,
+      "explicacion": "La cuenta. Estaba borrada en la base, y la copia es de antes: al restaurarla, vuelve. Los otros dos arreglos están en el código, que no se tocó. Una defensa vive en algún lado, y ese lado puede volver atrás sin que nadie toque la defensa. Por eso, después de restaurar, se corren otra vez todas las pruebas y no solo la comparación de datos."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un registro de la semana pasada dice: «bruno, aprobar, pedido 14, bien». Bruno es socio, y aprobar es tarea del equipo. Ayer cerraste ese permiso; tu prueba falló antes y pasa ahora. Nadie alteró el registro. ¿Qué podés decir de la semana pasada?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ese día se aprobó el pedido 14 con la cuenta de Bruno",
+        "Que el pedido 14 dejó de estar aprobado, porque ahora esa cuenta no puede",
+        "Que Bruno sabía que no le correspondía, porque la regla estaba escrita"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se usó esa cuenta para aprobarlo. Tu arreglo cambia lo que pasa desde ayer y no deshace lo anterior: para saber cómo está hoy el pedido hay que mirar la base. Tampoco dice quién estaba usando la cuenta ni qué sabía. Cerrar una falla y revisar lo que ya pasó son dos trabajos, y el segundo suele olvidarse porque la prueba está en verde."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En la web de una radio, cada conductora carga su programa. Descubrís que cualquiera que haya entrado puede borrar el programa de otra: la página solo muestra el botón «Borrar» en el propio, pero el servidor no pregunta. La productora, Greta, sí puede borrar cualquiera. Se llega a borrar desde la página del programa y desde una aplicación de teléfono; las dos usan la función `borrar_programa`. No tenés el teléfono para probar. Escribí: 1) la prueba, paso por paso, en palabras: qué datos arma, qué intenta y qué tiene que quedar en la base; 2) qué tendrías que ver antes del cambio, y un resultado que te diría que falló por otro motivo; 3) dónde va el cambio y por qué ahí; 4) la decisión en cuatro partes; 5) qué dejás como «sin comprobar».",
+      "respuesta_modelo": "1) La prueba crea un programa nuevo con la cuenta de una conductora, Nora. Con la cuenta de otra, Pía, manda el pedido de borrarlo, aunque la página no muestre el botón. Espera un 403 y que el programa siga en la base. Después lo borra Nora, y tiene que desaparecer. Con otro programa nuevo, lo mismo con Greta. 2) Antes del cambio tiene que fallar porque el programa de Nora ya no está. Un 404 o un «ya fue borrado» me diría que usé un programa que no existía; un error del programa, que ni llegó a intentar. 3) En `borrar_programa`: pasan por ahí la página y el teléfono. Esconder el botón ya se hacía y no alcanzó. 4) Opciones: comprobar en la página, o en la función. Elección: en la función, dejando a la dueña y a producción. Consecuencia: cubre los dos caminos; si mañana hay que dejar borrar a alguien más, hay que escribirlo ahí. Se confirma con la prueba y con el uso normal completo. 5) El borrado desde el teléfono: usa la misma función, y nadie mandó un pedido desde la aplicación. Falta hacerlo con dos cuentas de prueba.",
+      "explicacion": "Mirá cinco cosas en tu respuesta. Que la prueba arme su propio programa. Que mire la base y no solo el código que contesta la web. Que incluya a la dueña y también a Greta: olvidarse de ella es el error más común, porque la regla parece «solo la dueña». Que el cambio esté en la función compartida. Y que lo del teléfono figure como algo que no se vio, aunque sea razonable esperar que ande."
+    }
+  ]
+}

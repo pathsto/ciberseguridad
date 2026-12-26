@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La clave de una web está en `config.json`, un archivo que Git ya sigue. Ana pone una clave nueva en ese mismo archivo y comprueba que la vieja no abre nada. Después agrega `config.json` a `.gitignore`, hace `git add .` y un commit. ¿Dónde quedó la clave nueva?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo en su computadora, porque Git ignora ese archivo",
+        "En el commit que acaba de hacer",
+        "En ningún commit, hasta que haga `git push`"
+      ],
+      "correcta": 1,
+      "explicacion": "En el commit nuevo. `.gitignore` solo vale para archivos que Git todavía no sigue, y `config.json` ya estaba. `git push` manda commits a otro lado, pero el commit existe desde antes, en su computadora. Lo que hizo bien es que la vieja ya no sirva. Le falta otra clave más, en un archivo que Git nunca haya seguido, o dejar de seguir este con `git rm --cached` antes de escribirla."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un consultorio restauran la copia de anoche en una carpeta vacía. Abre bien, tiene todas las tablas y 412 turnos. En el momento de hacerla, la base tenía 415. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sirve: abre bien y tiene todas las tablas",
+        "Que sirve: los tres que faltan son turnos cargados después de la copia",
+        "Que no coincide, y que falta saber qué turnos no están"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no coincide. Los 415 ya estaban cuando se hizo la copia, así que no se explica por turnos posteriores. Que abra y tenga las tablas es lo que tranquiliza, y es justo lo que pasa cuando falta lo último: el archivo está sano y le faltan filas. El paso que sigue es ver cuáles y por qué, antes de confiar en las otras copias."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Escribiste una regla de red para este proyecto y no tenés una máquina virtual donde probarla. Ya tenés seis defensas comprobadas de cuatro grupos. ¿Dónde va la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la tabla de «sin comprobar», con la prueba que falta y por qué",
+        "Entre las defensas, como la séptima, porque la configuración está escrita",
+        "En ningún lado: lo que no se probó no se entrega"
+      ],
+      "correcta": 0,
+      "explicacion": "Aparte, con la prueba que falta y el motivo. Contarla como séptima diría que alguien la vio funcionar. Borrarla pierde un trabajo útil y esconde un hueco: quien siga no sabría que las reglas de red están por revisarse. «Sin comprobar» no es una nota baja, es un dato."
+    }
+  ]
+}
