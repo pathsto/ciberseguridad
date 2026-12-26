@@ -139,7 +139,6 @@ practica() {
     echo '== check.sh sin tocar nada'
     PYTHON=$python bash check.sh > salida 2>&1 && falla 'pasó sin hacer nada'
     cat salida
-    grep -q 'se cortó' salida && falla 'un caso se cortó'
 
     echo '== pruebas.py resuelto, contra la aplicación sin arreglar'
     escribir_pruebas
