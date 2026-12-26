@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. A una editorial le llega un correo desde la dirección de siempre de su imprenta. Pide que el próximo pago vaya a otra cuenta y trae un teléfono «para confirmar». ¿Cómo confirmás?",
+      "opciones": [
+        "Respondo ese correo, porque la dirección es la de siempre",
+        "Llamo al teléfono del correo y pregunto por el cambio",
+        "Llamo al teléfono que figura en el contrato firmado"
+      ],
+      "correcta": 2,
+      "explicacion": "Al teléfono del contrato. En la clase 8 de Introducción a la seguridad viste el canal independiente: un contacto que no eligió el propio mensaje. Si alguien entró a la casilla de la imprenta, también lee las respuestas y también pudo escribir ese teléfono."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una veterinaria tiene esta regla: cada día que abre, la caja se cierra con dos firmas. Te muestran la planilla de cierres de noviembre: 24 cierres, los 24 con dos firmas. ¿Qué falta para saber si se cumplió siempre, y de dónde lo sacás?",
+      "respuesta_modelo": "Falta la lista de los días que abrió en noviembre, sacada de otro lugar, por ejemplo los turnos o las ventas. Después, buscar el cierre de cada uno de esos días.",
+      "explicacion": "Un día sin cierre no deja ninguna línea en la planilla. Por eso la lista de casos no puede salir del mismo control que se revisa. Si contestaste «nada, son 24 de 24», contaste los cierres que se hicieron y no los que faltaban. En esta clase vuelve la misma pregunta: ¿de cuántos?"
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La regla de una empresa de mudanzas dice: «El personal tendrá mucho cuidado con los correos raros». ¿Qué le falta para que alguien la pueda cumplir y se note?",
+      "opciones": [
+        "Qué hacer con uno, a quién avisar y qué queda anotado",
+        "Qué sanción le toca a quien no haya tenido cuidado",
+        "La firma de cada persona, para que nadie diga que no sabía"
+      ],
+      "correcta": 0,
+      "explicacion": "Qué hacer, a quién avisar y qué queda anotado. «Tener cuidado» no dice qué hacer un martes a las diez, ni deja nada para mirar después. Una sanción castiga algo que nadie definió. La firma muestra que la leyeron, no que se pueda cumplir. Un curso sobre esa regla tendría el mismo problema."
+    }
+  ]
+}

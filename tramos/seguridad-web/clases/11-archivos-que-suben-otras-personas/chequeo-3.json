@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una página HTML quedó guardada como `cartel.png`. El servidor la devuelve con `Content-Type: image/png` y `nosniff`. ¿Qué hace el navegador?",
+      "tipo": "opcion",
+      "opciones": [
+        "La trata como una imagen y no la puede mostrar",
+        "La abre como página, porque el contenido es HTML",
+        "La descarga, porque el tipo y el contenido no coinciden"
+      ],
+      "correcta": 0,
+      "explicacion": "La trata como imagen: respeta el tipo que mandó el servidor, y sale una imagen rota. El error más probable es el segundo, que supone que decide el contenido. Con `text/html` en la cabecera sí se abriría como página, con `nosniff` o sin él. Para que se descargue hace falta `Content-Disposition: attachment`."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una consultora recibe informes en `.docx` y fotos en `.jpg`. En la página solo hace falta ver las fotos. ¿Cómo conviene devolver los informes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con el tipo `text/html`, para que se lean sin descargar",
+        "Con el tipo que declaró quien los subió y `nosniff`",
+        "Con el tipo de su lista y `Content-Disposition: attachment`"
+      ],
+      "correcta": 2,
+      "explicacion": "Con el tipo de su lista y como descarga. Recibir un formato no obliga a mostrarlo. El error más probable es el segundo: `nosniff` hace respetar el tipo que viaja, y ahí ese tipo lo eligió otra persona. En la biblioteca de semillas pasa algo parecido: con `text/html`, `nosniff` no frena nada y el script de una ficha corre como parte del sitio. Las fichas `.html` se pueden recibir si se descargan con `attachment`."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un PNG pasó la regla de la extensión y la firma. Después alguien descubre que tiene un texto pegado al final. ¿Qué se puede decir de la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falló: tendría que haberlo visto",
+        "Hizo lo suyo: mira cómo empieza, y no el resto",
+        "Falta sumar el tipo declarado, que lo habría mostrado"
+      ],
+      "correcta": 1,
+      "explicacion": "Hizo lo suyo. Comprueba el comienzo, y el comienzo es de un PNG. El error más probable es el primero, que le pide a la firma algo que no mira. El tipo declarado también diría `image/png`. Para el resto del archivo hacen falta otras capas, y ninguna lo garantiza sola."
+    }
+  ]
+}

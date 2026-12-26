@@ -1,0 +1,59 @@
+{
+  "original": "bc312015925d",
+  "titulo": "When a deception is not enough: processes that hold",
+  "saber_antes": [
+    "Confirm a request by a route that the message itself did not choose, as in class 8 of Introduction to security and threat modelling.",
+    "Fill in a table and add up hours by hand. No programming is needed."
+  ],
+  "entender": [
+    "Why a process cannot depend on someone noticing that a request is false.",
+    "Why two people who read the same message stop the same as one, and why an instruction to the agent does not replace a permission.",
+    "Why an urgent request, or one from management, cannot be an exception, and what is done so that genuine requests finish all the same."
+  ],
+  "construir": {
+    "que": "Three processes for a fictional school, with the barriers they need, how long each one takes and ten cards solved before and after.",
+    "comprobar": "Take the ten cards through assuming that everyone believes everything: each deception is stopped in a written step and the three genuine requests finish. Then take away one barrier at a time: some card should fail again. If a deception is only stopped because someone was suspicious, a barrier is missing."
+  },
+  "objetivos": [
+    "Mark in a process the step where a single person, or an agent, can cause all the harm, and who brought the data they look at",
+    "Choose the smallest barrier that stops a false request even if it is believed",
+    "Tell apart a barrier that uses another source from one that repeats the request’s",
+    "Calculate how long each barrier takes and get genuine requests to finish",
+    "Test a process with cards, before and after, and say what that test does not prove"
+  ],
+  "bibliografia": {
+    "ncsc-phishing": {
+      "para_que": "In English only. Layers 2 and 3: processes confirmed by another route and accounts with fewer permissions. It is the one read in the practice."
+    },
+    "ic3-correo": {
+      "para_que": "In English only. The definition and the recommendations: verifying through another channel a request to change account information. It is the one read in the practice."
+    },
+    "csf-es": {
+      "para_que": "In Spanish. PR.AA-05, on page 21 of appendix A: least privilege and separation of duties."
+    },
+    "csf-en": {
+      "para_que": "The same framework, in English. PR.AA-05 is on page 20 of appendix A."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The choir that pays for its hall (7 min)",
+      "texto": "Fictional case. Every month a choir pays for the hall where it rehearses. Today an email arrived from the hall’s usual address: “We have changed accounts. Please pay today into the new one”. Iris, who makes the payments, receives it. Iris reads everything twice and there is nothing odd to find. Write down: 1) what the choir’s process would have to be like so that the money does not go to another account if the email is false, even if Iris believes it; 2) how long what you propose takes; 3) what happens to the hall if the email was genuine. Answer without looking anything up. Save your answer: you will review it at the end."
+    },
+    "repaso": { "titulo": "What you already bring (6 min)" },
+    "lectura": { "titulo": "The step where everything is at stake (7 min)" },
+    "chequeo-1": { "titulo": "Before the action (7 min)" },
+    "lectura-2": { "titulo": "Five barriers and what each one stops (8 min)" },
+    "chequeo-2": { "titulo": "Does it stop it or just look like it? (7 min)" },
+    "lectura-3": { "titulo": "Genuine requests have to finish too (8 min)" },
+    "chequeo-3": { "titulo": "What is urgent and what is written (7 min)" },
+    "practica": { "titulo": "Three processes and ten cards (140 min)" },
+    "caso-nuevo": { "titulo": "More signatures and more days (20 min)" },
+    "error": {
+      "titulo": "The notes from the instrument warehouse (20 min)",
+      "pista": "Before accepting that a signature or a cap stops something, look for what that person checks and what is still allowed under the cap."
+    },
+    "final": { "titulo": "New cases (21 min)" },
+    "entrega": { "titulo": "Your processes, tested (20 min)" }
+  }
+}

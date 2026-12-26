@@ -1,0 +1,145 @@
+{
+  "id": "etica/15",
+  "titulo": "Una decisión que otra persona pueda examinar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Encontrar lo que un argumento da por supuesto y separar lo que está probado de lo que se supone, como en las clases 2 y 3 de Pensamiento crítico y argumentación.",
+    "Sumar, dividir y calcular un porcentaje a mano o con calculadora.",
+    "Ayuda, pero no hace falta: haber hecho las otras clases de este tramo. Lo que se usa de ellas se recuerda acá."
+  ],
+  "entender": [
+    "Qué necesita encontrar en un expediente alguien que no estuvo cuando se decidió.",
+    "Por qué una frase puede ser cierta, sonar completa y dejar un punto sin cumplir.",
+    "Qué diferencia hay entre examinar una decisión y opinar sobre ella."
+  ],
+  "construir": {
+    "que": "El expediente ficticio de un agente que atiende reclamos, con sus huecos encontrados, citados y reparados, y la prueba de un pedido para que un agente lo examine, o el mismo examen hecho con una lista.",
+    "comprobar": "Compará tus huecos con la lista de la solución recién al final. Después cambiá un hecho, por ejemplo, que revisar lleve 5 minutos y no 10: tiene que moverse por lo menos una frase, y podés señalar cuál. Si nada cambia, tus razones no dependen de los hechos."
+  },
+  "objetivos": [
+    "Encontrar en un expediente los puntos que no se cumplen y citar la frase y el hecho que lo muestran.",
+    "Reparar cada hueco con hechos de la ficha y corregir lo que esa reparación arrastra.",
+    "Comprobar si un examen mide el expediente u opina sobre su conclusión.",
+    "Resolver casos nuevos eligiendo qué criterio decide en cada uno."
+  ],
+  "requiere": [],
+  "minutos": 320,
+  "bibliografia": [
+    {
+      "ref": "menlo",
+      "grupo": "base",
+      "para_que": "En inglés. El §C.5: qué son la transparencia y la rendición de cuentas, y por qué mostrar no es publicar todo. Se relee en la práctica."
+    },
+    {
+      "ref": "green-supervision",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §4.1: por qué que haya una persona revisando no alcanza por sí solo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Un aviso en la puerta (8 min)",
+      "sin_ia": true,
+      "texto": "Caso ficticio. En la oficina de una cooperativa de agua pegaron este aviso: «Desde junio, un agente contesta los reclamos por boletas altas. Está probado, lo supervisa una persona y lo aprobó el consejo. Ante cualquier duda, escribinos». Vos pagás una boleta ahí. ¿Qué tres cosas querrías saber para decidir si estás de acuerdo? ¿Qué frase del aviso te tranquiliza más, y qué tendría que ser cierto para que lo merezca? Contestá sin buscar nada: vas a volver a esto al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (7 min)",
+      "sin_ia": true,
+      "archivo": "repaso.json"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que necesita quien no estuvo (7 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Se puede examinar o no (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-1.json"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Frases que suenan completas (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Cruzar y reparar (7 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-2.json"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Pedir un examen, no una opinión (7 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Falta u opinión (7 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-3.json"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "El expediente del agua (95 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "pedido",
+      "tipo": "practica",
+      "titulo": "Probar el pedido (45 min)",
+      "archivo": "pedido.md",
+      "entrega": true,
+      "solucion": "pedido-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El examen de las visitas (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Buscá cada cita en el expediente. Después leé el motivo de cada «todavía no»."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (28 min)",
+      "sin_ia": true,
+      "archivo": "autoevaluacion.json"
+    },
+    {
+      "id": "ensayo",
+      "tipo": "practica",
+      "titulo": "Para otro día: un ensayo (60 min)",
+      "archivo": "ensayo.md",
+      "entrega": true,
+      "solucion": "ensayo-solucion.md"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu expediente, revisado (17 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

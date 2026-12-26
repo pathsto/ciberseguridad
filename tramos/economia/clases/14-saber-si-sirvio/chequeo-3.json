@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club pagó un curso para reconocer correos falsos. ¿Cuál de estos datos dice que cambió algo para el club, y no solo que el curso se hizo o que funciona?",
+      "opciones": [
+        "De 80 personas, 76 terminaron el curso y aprobaron",
+        "En el correo de prueba, avisaron 60 personas y antes 22",
+        "En pagos hechos a cuentas falsas se perdieron 700 menos"
+      ],
+      "correcta": 2,
+      "explicacion": "Los 700 menos: hablan de lo que el club dejó de perder. Terminar el curso dice que se hizo. Avisar más en la prueba dice que funciona, y es muy útil, pero no cuánto valía. Ninguno de los tres alcanza para atribuirle el cambio al curso: falta una comparación."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un servicio cuesta 540 por trimestre y cada incidente cuesta 90. En la fecha acordada, la sede que lo usa bajó 9 incidentes por trimestre y la otra bajó 4. Los cambios se midieron con suficientes trimestres. No hay otro beneficio. ¿Cuántos incidentes hay que evitar para cubrirlo? ¿Se sigue pagando?",
+      "respuesta_modelo": "Hay que evitar 6: 540 dividido 90. Se le pueden atribuir 5: 9 menos 4. No llega, así que se deja de pagar.",
+      "explicacion": "Si contestaste que se sigue, usaste los 9 que bajaron en total. Cuatro de esos iban a bajar igual. Con 5 se ahorran 450 y se pagan 540."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una bodega va a probar una herramienta durante un año. ¿Cuándo conviene escribir qué resultado haría dejar de pagarla?",
+      "opciones": [
+        "Antes de empezar, con el costo y lo que vale cada incidente",
+        "A mitad de año, cuando ya se vea cuánto varían los números",
+        "Al final, cuando se conozca el resultado completo"
+      ],
+      "correcta": 0,
+      "explicacion": "Antes de empezar. Con el resultado a la vista, cualquier número parece razonable. Mirar a mitad de año cuánto varían los datos suena prudente, pero eso se saca de los trimestres anteriores, sin esperar. Si después aparece un error en el plan, se corrige y se anota por qué."
+    }
+  ]
+}
