@@ -82,7 +82,8 @@ class Plan(BASE.Entrega):
             condiciones |= {n for n, p in CONDICIONES if re.search(p, llano(fila["condicion"]))}
             if fila["evidencia"] and not self.hay_evidencia(fila["evidencia"]):
                 self.falta("escenarios.csv", renglon, f"no encuentro el archivo de «"
-                           f"{fila['evidencia']}» ni en tu copia ni en la etapa 1")
+                           f"{fila['evidencia']}» ni en tu copia ni en la etapa 1, y no es "
+                           "la ficha de esta etapa")
             rangos = [ordenar.rango(fila, que) for que in ("veces", "horas")]
             for que, valor in zip(("veces", "horas"), rangos):
                 if valor is None and fila[f"{que}_min"] and fila[f"{que}_max"]:
@@ -104,8 +105,10 @@ class Plan(BASE.Entrega):
         return hallados
 
     def hay_evidencia(self, texto):
-        """El archivo está en la copia o en la entrega de la etapa 1, con su carpeta o sin ella."""
+        """Un archivo de la copia o de la etapa 1, con su carpeta o sin ella, o la ficha de esta etapa."""
         texto = texto.replace("\\", "/").replace("`", "").strip()
+        if re.match(rf"{re.escape(self.carpeta.name)}/ficha(\.en)?\.md\b", texto):
+            return True
         texto = re.sub(rf"^({re.escape(self.copia.name)}|{re.escape(self.etapa_1.name)})/", "", texto)
         posibles = {texto.split(":")[0].strip(), re.split(r"[\s,;:]", texto)[0]}
         return any(self.esta(raiz, a) for a in posibles for raiz in (self.copia, self.etapa_1))

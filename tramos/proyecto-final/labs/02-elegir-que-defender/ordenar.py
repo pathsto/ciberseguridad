@@ -55,7 +55,15 @@ def leer(archivo):
     lector = csv.DictReader(io.StringIO(texto), delimiter=max(",;\t", key=encabezado.count),
                             skipinitialspace=True)
     lector.fieldnames = [(c or "").strip().lower() for c in lector.fieldnames or []]
-    return [{c: (v or "").strip() for c, v in f.items() if isinstance(v, str)} for f in lector]
+    filas = list(lector)
+    for fila in filas:
+        # Un 0,5 sin comillas son dos celdas: corre las que siguen y el orden saldría mal.
+        corrida = ("hay más celdas que columnas" if None in fila else
+                   "en supuesto hay un número" if numero(fila.get("supuesto") or "") is not None else "")
+        if corrida:
+            sys.exit(f"{fila.get('id')}: {corrida}. Un texto o un número con coma va entre comillas "
+                     'dobles, como "0,5".')
+    return [{c: (v or "").strip() for c, v in f.items() if isinstance(v, str)} for f in filas]
 
 
 def main(args):

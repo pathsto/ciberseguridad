@@ -18,15 +18,15 @@ Son diez, para que puedas comparar. Con seis alcanza.
 
 ```csv
 id,condicion,causa,que_pasa,a_quien,evidencia,veces_min,veces_max,horas_min,horas_max,supuesto,nivel
-E1,texto-ajeno,El agente cancela la reserva que le digan y no mira de qué grupo es el mensaje,El mensaje de un grupo hace cancelar la reserva de otro,Al grupo que se queda sin vestuario,accesos.csv: el agente cancela la reserva de cualquier grupo,"0,5",6,1,10,Cuántos mensajes traen un número de préstamo ajeno; nadie los contó,alto
+E1,texto-ajeno,El agente cancela la reserva que le digan y no mira de qué grupo es el mensaje,El mensaje de un grupo hace cancelar la reserva de otro,Al grupo que se queda sin vestuario,accesos.csv: el agente cancela la reserva de cualquier grupo,"0,5",6,1,10,Que a lo sumo 6 mensajes por año traen un número de préstamo ajeno; nadie los contó,alto
 E2,error,La copia se hace con la web abierta y toma un solo archivo,Se rompe el disco y la copia no trae lo último que se cargó,A los grupos con reservas de esos días,copias/copiar.py: copia base.db y nada más,"0,1","0,5",10,30,Que el disco dure como hasta ahora: una rotura en cinco años,alto
 E3,proveedor,El agente depende de una empresa externa,El proveedor no contesta y los mensajes quedan sin leer,A Nadia; y al grupo que espera respuesta,ficha.md: Los sistemas,2,6,1,6,Que el año que viene falle parecido a este,medio
-E4,personas,La web no mira de quién es un préstamo y la carpeta compartida se abre con cualquier cuenta,Un grupo ve el correo y el teléfono de otro,A las seis personas de contacto,pruebas.txt: hugo /prestamos/1 y hugo /archivos/contactos.csv,2,10,2,5,Cuántos casos no llegaron a contarse: hay dos preguntas y ningún registro,alto
-E5,personas,El secreto que firma las sesiones está en una nota de la carpeta compartida,Alguien arma la sesión de otra cuenta y entra sin su clave,A todas las personas con cuenta,archivos/como-arrancar.txt: punto 2,0,1,8,30,Quién leyó la nota; no se sabe,alto
-E6,-,Aceptar un pedido no pide ser de Préstamos,Un grupo acepta su propio pedido y Depósito prepara algo que Nadia no revisó,A Nadia y a Teo,accesos.csv: hugo acepta el pedido 9,1,6,1,3,Que los grupos sigan sin saber que se puede,medio
+E4,personas,La web no mira de quién es un préstamo y la carpeta compartida se abre con cualquier cuenta,Un grupo ve el correo y el teléfono de otro,A las seis personas de contacto,pruebas.txt: hugo /prestamos/1 y hugo /archivos/contactos.csv,2,10,2,5,Que pasa a lo sumo 10 veces por año; hay dos preguntas y ningún registro,alto
+E5,personas,El secreto que firma las sesiones está en una nota de la carpeta compartida,Alguien arma la sesión de otra cuenta y entra sin su clave,A todas las personas con cuenta,archivos/como-arrancar.txt: punto 2,0,1,8,30,Que alguien usa ese secreto a lo sumo una vez por año; no se sabe quién leyó la nota,alto
+E6,-,Aceptar un pedido no pide ser de Préstamos,Un grupo acepta su propio pedido y Depósito prepara algo que Nadia no revisó,A Nadia y a Teo,accesos.csv: hugo acepta el pedido 9,1,6,1,3,Que a lo sumo 6 veces por año un grupo acepta su propio pedido; nadie los contó,medio
 E7,-,La búsqueda pega lo que se escribe adentro de la consulta a la base,Un apóstrofo la rompe; un texto armado para eso podría leer otras tablas,A Teo casi siempre; a todas las cuentas en el peor caso,web/rutas.py: ver_prendas,12,24,"0,2","0,5",Que nadie lo use a propósito; si pasa el daño no se mide en horas,alto
-E8,-,La nota de un pedido se muestra como parte de la página,Lo que escribió un grupo se ejecuta en el navegador de Nadia y usa sus permisos,A Nadia y a los demás grupos,web/paginas.py: pedidos muestra la nota sin cambiarla,0,1,4,20,Que quienes piden sean gente conocida,alto
-E9,personas,Las copias quedan con permiso de lectura para cualquier cuenta de la computadora y traen las claves tal cual,Quien usa esa computadora se lleva los contactos y las claves,A todas las personas con cuenta,copias/copiar.py: chmod,0,"0,5",8,30,Cuántas cuentas tiene la computadora de la sede; no se sabe,alto
+E8,-,La nota de un pedido se muestra como parte de la página,Lo que escribió un grupo se ejecuta en el navegador de Nadia y usa sus permisos,A Nadia y a los demás grupos,web/paginas.py: pedidos muestra la nota sin cambiarla,0,1,4,20,Que nadie escribe código en una nota más de una vez por año,alto
+E9,personas,Las copias quedan con permiso de lectura para cualquier cuenta de la computadora y traen las claves tal cual,Quien usa esa computadora se lleva los contactos y las claves,A todas las personas con cuenta,copias/copiar.py: chmod,0,"0,5",8,30,Que en la computadora de la sede entra solo Simón; falta preguntarle cuántas cuentas tiene,alto
 E10,personas,Hay una cuenta con rol de Préstamos que no figura en la ficha,Alguien que ya no está entra y ve los préstamos de todos,A los seis grupos,pruebas.txt: gaspar /archivos,0,1,2,8,Que la cuenta sea de alguien que se fue; todavía no se preguntó,alto
 ```
 
@@ -70,11 +70,11 @@ medida,grupo,horas,responde,prueba
 limites-agente,agente,12,E1,Con el mensaje 1 el agente pide cancelar la reserva 8 que es de otro grupo; hoy queda cancelada
 prestamo-del-grupo,cuentas y permisos,4,E4,Hugo abre /prestamos/1 que es de otro grupo; hoy contesta 200 con el contacto de Vera
 carpeta-del-equipo,cuentas y permisos,3,E4,Hugo abre /archivos/contactos.csv; hoy contesta 200
-secreto-nuevo,secretos y cifrado,5,E5,Una sesión firmada con el secreto de la nota abre /informe; hoy contesta 200
-copia-completa,base y copias,5,E2,Con la web abierta se carga un pedido y se copia; hoy la copia no trae ese pedido
-copia-privada,base y copias,2,E9,Se hace una copia y se mira su permiso; hoy la puede leer cualquier cuenta de la computadora
+secreto-nuevo,secretos y cifrado,5,E5,Lola firma una sesión de Olga con el secreto de la nota y abre /informe; hoy contesta 200
+copia-completa,base y copias,5,E2,Con la web abierta Lola carga un pedido y Simón hace la copia; hoy la copia no trae ese pedido
+copia-privada,base y copias,2,E9,Simón hace una copia y otra cuenta de la computadora la abre; hoy la puede leer
 busqueda-segura,aplicación web,4,E7,Nadia busca d'Artagnan; hoy contesta 500 y no encuentra la capa
-texto-escapado,aplicación web,2,E8,Un pedido lleva <b>hola</b> en la nota; hoy Nadia la ve en negrita y no como la escribieron
+texto-escapado,aplicación web,2,E8,Lola carga un pedido con <b>hola</b> en la nota; hoy Nadia la ve en negrita y no como Lola la escribió
 aceptar-prestamos,cuentas y permisos,2,E6,Hugo manda aceptar el pedido 9; hoy queda aceptado
 ```
 
@@ -90,7 +90,7 @@ E5,hacer,-,-,Cruza la línea B; el secreto ya se vio y hay que cambiarlo
 E6,hacer,-,-,Es medio y cuesta 2 horas que quedaban
 E7,hacer,-,-,El peor caso cruza la línea B y además molesta todos los meses
 E8,hacer,-,-,Cruza la línea B con los permisos de Nadia
-E9,hacer,-,-,Cierra quién lee las copias; las claves siguen escritas tal cual hasta el próximo período
+E9,hacer,Olga,31 de marzo de 2027,Cierra quién lee las copias; hasta esa fecha Olga acepta que las claves sigan escritas tal cual
 E10,postergar,Olga,15 de enero de 2027,Primero hay que preguntarle a Olga de quién es la cuenta; darla de baja a ciegas puede cortar algo
 ```
 
@@ -178,4 +178,4 @@ Con los números del plan de referencia. Con los tuyos cambian las cuentas, no e
 
 **Pilar: el dato nuevo mueve un supuesto.** El rango de E4 iba de 2 a 10 veces por año, con dos casos conocidos en un año entero. Ahora hay dos en un mes. Si siguiera a ese ritmo serían 24 por año: con hasta 5 horas cada vez, 120. No se sabe si va a seguir, y el extremo de arriba ya no puede ser 10. E4 pasa del segundo puesto al primero. En el plan de referencia ya estaba adentro, así que cambia el orden: `prestamo-del-grupo` y `carpeta-del-equipo` se hacen antes que lo demás. **Respuesta:** «Pasa a ser lo primero que hago. Anotá la fecha, quién preguntó y qué dato tenía el otro grupo, y avisale hoy a Olga: puede haber una obligación de avisar, con plazo». **Cambiaría si** los grupos se hubieran pasado el teléfono entre ellos para una función compartida: entonces no salió de los sistemas.
 
-**Olga: ocho horas menos.** Quedan 32. No se achica cada medida un poco: se saca alguna entera y se dice qué queda abierto. Las medidas que responden a E2, E4, E5, E7, E8 y E9 suman 25 horas y, sin contar los límites del agente, hay 20. **Algún escenario alto queda abierto con cualquier plan**, y eso es lo que hay que contarle. Una salida es sacar `copia-completa` y `busqueda-segura`: quedan 30 horas, seis defensas y cuatro grupos. E2 y E7 pasan a postergados, con el nombre de Olga y una fecha cercana. **Respuesta:** «Entra, pero la copia sigue sin traer lo último y la búsqueda queda como está. ¿Lo aceptás hasta fin de enero, o conseguimos cinco horas para la copia?». Otra salida deja afuera E4 y salva la copia; después del mensaje de Pilar es más difícil de defender. **Cambiaría si** alguien consiguiera otro disco para las copias o si el de la sede empezara a fallar: E2 pasaría primero.
+**Olga: ocho horas menos.** Quedan 32. No se achica cada medida un poco: se saca alguna entera y se dice qué queda abierto. Las medidas que responden a E2, E4, E5, E7, E8 y E9 suman 25 horas y, sin contar los límites del agente, hay 20. **Algún escenario alto queda abierto con cualquier plan**, y eso es lo que hay que contarle. Una salida es sacar `copia-completa` y `busqueda-segura`: quedan 30 horas, seis defensas y cuatro grupos. E2 y E7 pasan a postergados, con el nombre de Olga y una fecha cercana. **Respuesta:** «Entra, pero la copia sigue sin traer lo último y la búsqueda queda como está. ¿Lo aceptás hasta fin de enero, o conseguimos tres horas más para la copia?». Otra salida deja afuera E4 y salva la copia; después del mensaje de Pilar es más difícil de defender. **Cambiaría si** alguien consiguiera otro disco para las copias o si el de la sede empezara a fallar: E2 pasaría primero.

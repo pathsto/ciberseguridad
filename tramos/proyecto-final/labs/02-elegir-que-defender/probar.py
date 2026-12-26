@@ -169,7 +169,7 @@ def plan(*medidas):
     """Un plan.csv y sus decisiones con otras medidas de la ficha."""
     filas = "".join(f"{m},{MEDIDAS[m][0]},{MEDIDAS[m][1]},E1,Hoy falla\n" for m in medidas)
     return [("plan.csv", r"\A.*\Z", "medida,grupo,horas,responde,prueba\n" + filas),
-            ("decisiones.csv", r"^(E\d+),hacer,-,-,", r"\1,aceptar,Olga,31 de marzo,")]
+            ("decisiones.csv", r"^(E\d+),hacer,[^,\n]*,[^,\n]*,", r"\1,aceptar,Olga,31 de marzo,")]
 
 
 for sufijo in ("", ".en"):
@@ -235,6 +235,23 @@ for condicion, celda in (("texto ajeno", "texto-ajeno"), ("error", "error"), ("p
                          ("personas", "personas")):
     rechaza(f"escenarios sin «{condicion}»", f"«{condicion}»", ("escenarios.csv", rf",{celda},", ",-,"))
 rechaza("un rango al revés", "el mínimo no pasa", ("escenarios.csv", ",2,6,1,6,", ",6,2,1,6,"))
+# En la parte 4 se ordena antes de completar el nivel: la última celda está vacía o no está.
+for que, motivo, *cambios in (
+        ("dos números", "más celdas", ('"0,1","0,5"', "0,1,0,5")),
+        ("un número, con el nivel vacío", "más celdas", ('"0,1","0,5"', "0,1,1"), (r",(alto|medio)$", ",")),
+        ("un número, sin la celda del nivel", "hay un número", ('"0,1","0,5"', "0,1,1"), (r",(alto|medio)$", ""))):
+    raiz = con(*(("escenarios.csv", *c) for c in cambios))
+    codigo, salida = correr(sys.executable, "-B", LAB / "ordenar.py", raiz / "etapa-2")
+    pedir(codigo == 1 and salida.startswith("E2: ") and motivo in salida,
+          f"ordenar.py frena si falta poner comillas: {que}", salida)
+raiz = con(("escenarios.csv", r",(alto|medio)$", ","))
+codigo, salida = correr(sys.executable, "-B", LAB / "ordenar.py", raiz / "etapa-2")
+pedir(codigo == 0 and salida == bloques("solucion-practica", "text")[0],
+      "ordenar.py anda con el nivel sin completar", salida)
+rechaza("el propio plan como evidencia", "no encuentro",
+        ("escenarios.csv", "ficha.md: Los sistemas", "etapa-2/plan.csv: E3"))
+acepta("la ficha de esta etapa como evidencia",
+       ("escenarios.csv", "ficha.md: Los sistemas", "etapa-2/ficha.md: Lo que contó el equipo"))
 rechaza("un rango sin números", "son números", ("escenarios.csv", ",2,6,1,6,", ",pocas,6,1,6,"))
 rechaza("un escenario sin supuesto", "falta supuesto", ("escenarios.csv", r"(^E6,.*?,1,6,1,3,)[^,]*", r"\1"))
 rechaza("una evidencia que no existe", "no encuentro", ("escenarios.csv", "web/rutas.py", "web/otro.py"))

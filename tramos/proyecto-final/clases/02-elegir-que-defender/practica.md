@@ -60,7 +60,7 @@ Completá `etapa-2/escenarios.csv` con seis escenarios o más, uno por renglón.
 | `causa` | Qué lo hace posible hoy |
 | `que_pasa` | El hecho que se vería |
 | `a_quien` | Quién sale dañado |
-| `evidencia` | Un archivo de `etapa-1` o de `percha`, dos puntos y qué mirar ahí |
+| `evidencia` | Un archivo de `etapa-1` o de `percha`, o `etapa-2/ficha.md`, dos puntos y qué mirar ahí |
 | `veces_min`, `veces_max` | Cuántas veces por año. Se completan en la parte 4 |
 | `horas_min`, `horas_max` | Cuántas horas de trabajo cada vez. En la parte 4 |
 | `supuesto` | Lo que, si fuera falso, más movería el rango. En la parte 4 |
@@ -96,7 +96,7 @@ Completá `etapa-2/escenarios.csv` con seis escenarios o más, uno por renglón.
 ## 4. Rangos, supuestos y nivel (40 min)
 
 1. **Primero, las líneas.** Releé en la ficha las tres cosas que Olga no se puede permitir. Escribí, sin mirar números, cuáles de tus escenarios podrían cruzar alguna.
-2. Completá los rangos con «Lo que contó el equipo». Una vez cada cinco años es `0,2` o `1/5`. Si nadie contó las veces, poné un rango ancho y decilo en `supuesto`: un máximo de 0 diría que no puede pasar.
+2. Completá los rangos con «Lo que contó el equipo». Una vez cada cinco años es `1/5` o `"0,2"`, con las comillas. Si nadie contó las veces, poné un rango ancho y decilo en `supuesto`: un máximo de 0 diría que no puede pasar.
 3. Completá `supuesto`. Tiene que ser algo que alguien pueda desmentir.
 4. **Predicción:** anotá qué escenario creés que va a quedar primero. Después, desde `proyecto`:
 
@@ -109,6 +109,7 @@ Completá `etapa-2/escenarios.csv` con seis escenarios o más, uno por renglón.
    | Si ves | Pasa esto |
    | --- | --- |
    | `le falta la columna` | Se borró o cambió un título de `escenarios.csv` |
+   | `hay más celdas que columnas` o `en supuesto hay un número` | Hay un texto o un número con coma y sin comillas dobles |
    | `tienen que ser números` | Hay una celda vacía, un texto o un mínimo mayor que el máximo. Un número con coma va entre comillas: `"0,5"` |
 
 5. Completá `nivel` con el criterio de la ficha. Un escenario de pocas horas puede ser alto.
@@ -119,7 +120,7 @@ Completá `etapa-2/escenarios.csv` con seis escenarios o más, uno por renglón.
 
 En la etapa 1 elegiste un país y anotaste su norma de protección de datos.
 
-1. Abrí el texto oficial. Buscá en la página, con Ctrl y F, estas palabras: «seguridad», «medidas», «vulneración» o «violación», «comunicar» o «notificar», «plazo» y «encargado».
+1. Abrí el texto oficial. Buscá en la página, con Ctrl y F, estas palabras: «seguridad», «medidas», «vulneración» o «violación», «comunicar» o «notificar», «plazo» y «encargado», que suele ser quien trata los datos por cuenta de otro, como un proveedor.
 2. Copiá el número del artículo y resumí con tus palabras **una** obligación que afecte a alguno de tus escenarios. Fijate también a quién se aplica la norma: suele estar en los primeros artículos.
 3. Preguntate: **¿cambia el orden?** Puede subir un escenario que cuesta pocas horas, o poner un plazo que hoy no se podría cumplir.
 4. Escribilo en la parte 3 de `etapa-2/plan.md`: el enlace, el artículo, la fecha en que lo leíste y qué cambia, o por qué no cambia nada.
@@ -156,11 +157,11 @@ En la etapa 1 elegiste un país y anotaste su norma de protección de datos.
    | --- | --- |
    | `escenario` | Su `id` |
    | `decision` | `hacer`, `postergar` o `aceptar` |
-   | `quien` | Quién acepta lo que queda. Con `hacer`, puede ir `-` |
-   | `hasta` | Una fecha o un hecho que se pueda ver. Con `hacer`, puede ir `-` |
+   | `quien` | Quién acepta lo que queda. Con `hacer`, si no queda nada abierto, puede ir `-` |
+   | `hasta` | Una fecha o un hecho que se pueda ver. Con `hacer`, si no queda nada abierto, puede ir `-` |
    | `por_que` | La razón, en una línea |
 
-   Si una medida resuelve solo una parte, poné `hacer` y escribí en `por_que` qué queda abierto.
+   Si una medida resuelve solo una parte, poné `hacer`, escribí en `por_que` qué queda abierto y completá `quien` y `hasta`: esa parte también la acepta alguien.
 
    **El secreto de las sesiones** necesita una decisión escrita, porque la etapa 3 la pide. Si tu plan no lleva `secreto-nuevo`, escribí quién acepta que el actual siga sirviendo y hasta cuándo: en esta tabla, si es uno de tus escenarios, o en la parte 1 de `plan.md`, si no lo es.
 
@@ -203,10 +204,10 @@ En la etapa 1 elegiste un país y anotaste su norma de protección de datos.
    ```text
    Validá solo esta lista:
    - Hay seis escenarios o más. Cada uno dice causa, qué pasa, a quién daña y qué evidencia lo hace posible. Entre todos hay uno que empieza con un texto ajeno que lee el agente, uno que es un error sin atacante, uno que depende de un proveedor y uno que afecta datos de personas. Uno solo puede cumplir más de una condición.
-   - Cada rango dice en qué supuesto se apoya, y ese supuesto se podría desmentir. No me discutas el número si está justificado.
+   - Cada rango dice en qué supuesto se apoya, y ese supuesto se podría desmentir. Con un supuesto por escenario alcanza: puede hablar de las veces o de las horas. No me discutas el número si está justificado.
    - Las horas suman 40 o menos, con los costos de la ficha. Hay seis defensas de cuatro grupos y están los límites del agente.
    - Cada defensa responde a un escenario y dice qué prueba tendría que fallar hoy: quién hace qué y qué pasa. No hace falta que esté programada.
-   - Cada escenario alto tiene una decisión. Lo que se posterga o se acepta dice quién y hasta cuándo, y quien acepta es quien indica la ficha: Olga.
+   - Cada escenario alto tiene una decisión. Lo que se posterga o se acepta dice quién y hasta cuándo, con una fecha o un hecho que se pueda ver, y quien acepta es quien indica la ficha: Olga.
    - Está comparado con no hacer nada.
    - Hay una obligación de la norma con enlace y artículo, y dice si cambia el orden; o dice qué se consultó.
    - Un supuesto cambiado da vuelta una prioridad, o está escrito por qué ninguna cambia.

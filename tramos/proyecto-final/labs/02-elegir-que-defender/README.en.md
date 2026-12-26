@@ -1,5 +1,5 @@
 ---
-original: 428ce3d031f1
+original: 8e33c1207e34
 ---
 # Choose what to defend first
 
@@ -12,7 +12,7 @@ The lab for phase 2 of the Integrative final project. It has the case sheet with
 
 The checker looks at whether the pieces fit together:
 
-- there are six scenarios or more, with the four conditions, and each piece of evidence starts with a file from your copy or from phase 1;
+- there are six scenarios or more, with the four conditions, and each piece of evidence starts with a file from your copy or from phase 1, or with this phase’s case sheet;
 - each range has a minimum that isn’t above the maximum;
 - the plan adds up to 40 hours or fewer, has six defences from four groups and the agent’s limits, and each measure answers a scenario that exists;
 - each scenario has a decision, and what is postponed or accepted says who and until when;

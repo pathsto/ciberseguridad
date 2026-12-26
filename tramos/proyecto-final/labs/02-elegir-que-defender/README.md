@@ -9,7 +9,7 @@ El laboratorio de la etapa 2 del Proyecto final integrador. Trae la ficha con la
 
 El verificador mira que las piezas encajen:
 
-- hay seis escenarios o más, con las cuatro condiciones, y cada evidencia empieza con un archivo de tu copia o de la etapa 1;
+- hay seis escenarios o más, con las cuatro condiciones, y cada evidencia empieza con un archivo de tu copia o de la etapa 1, o con la ficha de esta etapa;
 - cada rango tiene un mínimo que no pasa al máximo;
 - el plan suma 40 horas o menos, tiene seis defensas de cuatro grupos y los límites del agente, y cada medida responde a un escenario que existe;
 - cada escenario tiene una decisión, y lo que se posterga o se acepta dice quién y hasta cuándo;

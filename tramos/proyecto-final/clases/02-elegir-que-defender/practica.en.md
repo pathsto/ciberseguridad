@@ -1,5 +1,5 @@
 ---
-original: f110414a3a82
+original: 4b42f10f2ad8
 ---
 # Choose what to defend at La Percha Andariega
 
@@ -63,7 +63,7 @@ Fill in `etapa-2/escenarios.csv` with six scenarios or more, one per line. If a 
 | `causa` | Cause: what makes it possible today |
 | `que_pasa` | What happens: the event that would be seen |
 | `a_quien` | Who is harmed |
-| `evidencia` | Evidence: a file from `etapa-1` or from `percha`, a colon and what to look at there |
+| `evidencia` | Evidence: a file from `etapa-1` or from `percha`, or `etapa-2/ficha.en.md`, a colon and what to look at there |
 | `veces_min`, `veces_max` | How many times a year. Filled in in part 4 |
 | `horas_min`, `horas_max` | How many hours of work each time. In part 4 |
 | `supuesto` | The assumption that, if false, would move the range most. In part 4 |
@@ -112,6 +112,7 @@ Fill in `etapa-2/escenarios.csv` with six scenarios or more, one per line. If a 
    | If you see | This is happening |
    | --- | --- |
    | `le falta la columna` | A column title in `escenarios.csv` was deleted or changed |
+   | `hay más celdas que columnas` or `en supuesto hay un número` | There are more cells than columns, or a number in `supuesto`: a text or a number has a comma and no double quotes |
    | `tienen que ser números` | There’s an empty cell, a text or a minimum greater than the maximum. A number with a comma goes in quotes: `"0,5"` |
 
 5. Fill in `nivel` with the case sheet’s criterion. A scenario of few hours can be high.
@@ -122,7 +123,7 @@ Fill in `etapa-2/escenarios.csv` with six scenarios or more, one per line. If a 
 
 In phase 1 you chose a country and wrote down its data protection law.
 
-1. Open the official text. Search the page, with Ctrl and F, for these words or their equivalents in its language: “security”, “measures”, “breach” or “violation”, “communicate” or “notify”, “deadline” and “processor”.
+1. Open the official text. Search the page, with Ctrl and F, for these words or their equivalents in its language: “security”, “measures”, “breach” or “violation”, “communicate” or “notify”, “deadline” and “processor”, usually whoever handles the data on someone else’s behalf, such as a provider.
 2. Copy the article number and summarise in your own words **one** obligation that affects one of your scenarios. Also check who the law applies to: it’s usually in the first articles.
 3. Ask yourself: **does it change the order?** It can raise a scenario that costs few hours, or set a deadline that couldn’t be met today.
 4. Write it in part 3 of `etapa-2/plan.md`: the link, the article, the date you read it and what it changes, or why it changes nothing.
@@ -159,11 +160,11 @@ In phase 1 you chose a country and wrote down its data protection law.
    | --- | --- |
    | `escenario` | Its `id` |
    | `decision` | `do`, `postpone` or `accept` |
-   | `quien` | Who accepts what is left. With `do`, it can be `-` |
-   | `hasta` | Until when: a date or an event that can be seen. With `do`, it can be `-` |
+   | `quien` | Who accepts what is left. With `do`, if nothing stays open, it can be `-` |
+   | `hasta` | Until when: a date or an event that can be seen. With `do`, if nothing stays open, it can be `-` |
    | `por_que` | The reason, in one line |
 
-   If a measure solves only a part, put `do` and write in `por_que` what stays open.
+   If a measure solves only a part, put `do`, write in `por_que` what stays open and fill in `quien` and `hasta`: someone accepts that part too.
 
    **The session secret** needs a written decision, because phase 3 asks for it. If your plan doesn’t include `secreto-nuevo`, write who accepts that the current one keeps working, and until when: in this table, if it’s one of your scenarios, or in part 1 of `plan.md`, if it isn’t.
 
@@ -206,10 +207,10 @@ In phase 1 you chose a country and wrote down its data protection law.
    ```text
    Validate only this list:
    - There are six scenarios or more. Each one states the cause, what happens, who is harmed and which evidence makes it possible. Between them there is one that starts with outside text the agent reads, one that is a mistake with no attacker, one that depends on a supplier and one that affects people’s data. A single one can meet more than one condition.
-   - Each range says which assumption it rests on, and that assumption could be proved false. Don’t argue with me about the number if it’s justified.
+   - Each range says which assumption it rests on, and that assumption could be proved false. One assumption per scenario is enough: it can be about the times or about the hours. Don’t argue with me about the number if it’s justified.
    - The hours add up to 40 or fewer, with the costs on the case sheet. There are six defences from four groups, and the agent’s limits are included.
    - Each defence answers a scenario and says which test should fail today: who does what and what happens. It doesn’t have to be programmed.
-   - Every high scenario has a decision. What is postponed or accepted says who and until when, and the one who accepts is the person the case sheet names: Olga.
+   - Every high scenario has a decision. What is postponed or accepted says who and until when, with a date or an event that can be seen, and the one who accepts is the person the case sheet names: Olga.
    - It is compared with doing nothing.
    - There is an obligation from the law with a link and an article, and it says whether it changes the order; or it says what was consulted.
    - Changing one assumption reverses a priority, or it’s written why none changes.
