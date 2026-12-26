@@ -1,0 +1,28 @@
+{
+  "original": "9a9d35f4bf76",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A distribution company sends test messages to its staff. After a course, those who took it go from 24 clicks per 100 people to 9. Which piece of data helps most to know whether it was because of the course?",
+      "opciones": [
+        "How many people passed the exam at the end of the course",
+        "How many say they now look at messages more carefully",
+        "How many clicks there were before and after among those who did not take it"
+      ],
+      "explicacion": "The clicks of those who did not take the course, before and after. If they also went down there from 24 to 10, almost all of the drop happened without the course. The exam shows what they answered that day. What each person says about themselves is useful, and it does not show what they did or why. The most common mistake is to look for more proof that people liked or understood the course, and not to ask what would have happened without it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a guest house, 80 people are split by drawing lots: 40 take a course and 40 do not. Before, 16 in each group had their password on a piece of paper in plain view. After, 6 with the course and 8 without it. What part of the drop in the group with the course also shows up without it?",
+      "opciones": [
+        "8 out of 10",
+        "2 out of 10",
+        "6 out of 8"
+      ],
+      "explicacion": "8 out of 10. With the course it went down 16 − 6 = 10. Without it, 16 − 8 = 8. So 8 of those 10 fewer pieces of paper also show up without the course. The 2 out of 10 is what is left, the part that could come from the course. The 6 out of 8 compares the final amounts and not the drops."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Two groups, made by drawing lots, receive the same two test messages. The second message is much easier to spot than the first. Someone says: “Then these data are no use for anything”. What do you answer?",
+      "respuesta_modelo": "That they are no use for comparing before with after, because the message changed. They are useful for comparing one group with the other each time: both received the same thing.",
+      "explicacion": "The easy message lowers clicks in both groups in a similar way, and that is why it does not explain well a difference between them. It has a cost: if almost nobody falls for it, there are few clicks left to compare. If you answered that they are useful without saying for what, you still need to separate the two comparisons."
+    }
+  }
+}

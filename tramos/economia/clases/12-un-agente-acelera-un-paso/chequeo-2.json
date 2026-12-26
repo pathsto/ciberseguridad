@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Entran 80 informes por día. Antes del agente se terminaban 48. Ahora el agente redacta todos, y una sola persona los revisa, con 240 minutos por día. ¿Desde cuántos minutos por informe se termina menos que antes?",
+      "opciones": [
+        "Más de 3",
+        "Más de 4",
+        "Más de 5"
+      ],
+      "correcta": 2,
+      "explicacion": "Más de 5: 240 dividido 48. Con 5 justos se revisan 48, lo mismo que antes. Con 3 se revisarían los 80 que entran: es otro límite, el que deja la cola quieta. Con 4 se revisan 60, que todavía es más que 48. Cada límite contesta una pregunta distinta, así que primero hay que decir contra qué se compara."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller paga a tres personas 90 por día a cada una. Suma un agente que cuesta 30 por día y nadie deja de cobrar. Los trabajos terminados pasan de 45 a 50 por día. ¿Qué pasó con el gasto?",
+      "opciones": [
+        "Subió el del día y bajó el de cada trabajo",
+        "Subió el del día y el de cada trabajo quedó igual",
+        "Bajó el del día y también el de cada trabajo"
+      ],
+      "correcta": 1,
+      "explicacion": "El gasto del día subió de 270 a 300. Por trabajo son 6 en los dos casos: 270 dividido 45 y 300 dividido 50. La primera opción es la más tentadora, porque se terminan más, pero hay que hacer la división. Para que cada trabajo costara menos, tendrían que terminarse más de 50."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "En el archivo sonoro, ¿desde cuántos minutos por descripción se termina menos que sin el agente? Mostrá la cuenta y cómo la comprobaste.",
+      "respuesta_modelo": "Desde más de 7,5 minutos: 300 dividido 40. Con 7,5 justos se revisan 40, lo mismo que sin el agente. Con 8 se revisan 37 enteras, menos.",
+      "explicacion": "Se parte de lo que salía antes, 40, y se pregunta cuántos minutos le tocan a cada una con los 300 que hay. Si te dio 5, dividiste por las 60 que entran: ese es el límite para que no se junte cola. Si te dio 6, es lo que se tardaba antes."
+    }
+  ]
+}

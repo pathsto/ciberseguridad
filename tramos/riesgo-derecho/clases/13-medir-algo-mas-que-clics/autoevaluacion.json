@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Las 90 personas de una cooperativa hicieron un curso. En el mensaje de prueba de marzo hizo clic el 40 %. En el de mayo, otro mensaje, el 12 %. El informe dice: «El curso evitó 28 puntos de clics». ¿Qué sostienen estos datos?",
+      "opciones": [
+        "Que los clics bajaron 28 puntos, sin saber por qué",
+        "Que el curso bajó los clics, aunque quizá menos de 28 puntos",
+        "Que el curso no tuvo nada que ver con la baja"
+      ],
+      "correcta": 0,
+      "explicacion": "Que bajaron, sin saber por qué. No hay nadie sin curso para comparar, y además cambió el mensaje. La segunda opción parece prudente porque achica el número, pero igual da por segura la causa. La tercera también: con estos datos no se puede descartar el curso."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una inmobiliaria se avisaba de unos 14 mensajes raros por mes. En junio se publicó una lista con el nombre de quienes habían hecho clic. En julio hubo 3 avisos. ¿Qué se puede decir de julio?",
+      "opciones": [
+        "Que llegaron menos mensajes raros que antes",
+        "Que se avisó menos, y hay que averiguar por qué",
+        "Que la gente ya los reconoce y no necesita avisar"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se avisó menos. Un aviso que falta no es un mensaje que no llegó. El NCSC advierte que, si alguien teme por su trabajo, no cuenta sus errores: la lista de nombres es una explicación posible, y hay que comprobarla. Las otras dos leen el silencio como una buena noticia."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una empresa de catering quiere saber si su personal avisa a tiempo cuando llega un mensaje raro. Puede mirar una sola cosa por mes. ¿Cuál elegís?",
+      "opciones": [
+        "Cuántas personas terminaron el curso sobre mensajes raros",
+        "Qué nota sacaron en el cuestionario sobre cómo se avisa",
+        "Cuánto pasó entre que llegó cada mensaje y su primer aviso"
+      ],
+      "correcta": 2,
+      "explicacion": "El tiempo entre el mensaje y el aviso: es justo lo que quiere saber, medido en casos reales. Terminar el curso muestra asistencia. La nota muestra que saben cómo se avisa, no que avisen. Ojo con un límite: los mensajes que nadie avisó no aparecen en esa cuenta, así que conviene buscarlos por otro lado."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una cadena de farmacias compara, por sorteo, 15.000 personas con un curso de dos horas y 15.000 sin él. Con curso hacen clic 9 de cada 100; sin curso, 10 de cada 100. Una diferencia así saldría por azar muy rara vez. La directora concluye: «No es azar, así que el curso es muy bueno». ¿Qué le contestás?",
+      "respuesta_modelo": "Que es razonable pensar que el curso ayudó, pero que ayudó poco: 1 punto. Con tanta gente se distingue hasta una diferencia chica. Falta decidir si 1 clic menos cada 100 personas vale dos horas de cada una, y siguen cayendo 9 de cada 100.",
+      "explicacion": "Son dos preguntas distintas: si la diferencia se puede separar del azar y si es grande. Si contestaste que no se sabe si es azar, eso valía para la red de academias, con 100 personas por grupo. Acá el dato dice otra cosa. Pasó algo parecido en el estudio real que leíste."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una empresa de reparto da una charla de 40 minutos: «Qué hacer si perdés el teléfono del trabajo». El trámite es llamar a la central desde cualquier teléfono, decir el número de equipo y anotar el código que contestan. Convertila en un ensayo de diez minutos: escribí el resultado, la situación, qué se ve al final y qué hacés si no sale.",
+      "respuesta_modelo": "Resultado: al terminar, la persona puede avisar a la central que perdió el equipo y anotar el código. Situación: «Estás en la calle y no encontrás el teléfono del trabajo». Al final se ve un papel con el número de equipo correcto y el código que dio la central. Si no sale, se anota qué faltó, por ejemplo que nadie sabe de memoria el número de la central, y se corrige.",
+      "explicacion": "Mirá dos cosas en la tuya. Que el resultado no diga «conocer» o «comprender». Y que el ensayo no dé por hecho lo que en la calle no vas a tener: si el número de la central está guardado en el teléfono que se perdió, el ensayo tiene que mostrarlo. La central tiene que saber que es un ensayo."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un laboratorio de fotos se ensayó este trámite: antes de borrar el archivo de un cliente, se le pide permiso y se anota. Tres meses después, la hoja de permisos tiene 11 anotaciones, las 11 completas. Alguien escribe: «El ensayo funcionó: 11 de 11». ¿Qué le falta a esa conclusión? Da dos cosas distintas.",
+      "respuesta_modelo": "Falta la lista de archivos borrados en esos tres meses, sacada del sistema: un borrado sin permiso no aparece en la hoja. Y falta saber cómo era antes del ensayo, o qué pasó con quienes no lo hicieron: aunque fueran 11 de 11, quizá ya se hacía así.",
+      "explicacion": "Se juntan dos temas. Uno es de revisar controles: la lista de casos sale de un lugar distinto del control. El otro es de esta clase: aunque se cumpla, no se sabe si fue por el ensayo. Si pusiste una sola, fijate cuál de las dos preguntas te faltó: «¿de cuántos?» o «¿comparado con qué?»."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una productora de radio logró que hagan clic solo 3 de cada 100 personas. Recibe cientos de mensajes por semana. El jefe dice: «Con 3 de 100 ya estamos cubiertos». Usá los tres momentos de la clase 14 de Introducción a la seguridad, prevenir, detectar y responder, para mostrarle qué falta. No propongas más cursos.",
+      "respuesta_modelo": "Con muchos mensajes, 3 de cada 100 alcanza para que alguien caiga. Prevenir: que un clic no baste, por ejemplo con un segundo factor o permisos mínimos. Detectar: una vía simple para avisar y alguien que mire los avisos. Responder: poder bloquear la cuenta, borrar el mensaje de las otras casillas y restaurar una copia.",
+      "explicacion": "Valen otras medidas si cada una actúa en su momento y no depende de que alguien se dé cuenta del engaño. Es la idea de defensa en capas. Si todas las tuyas evitan el clic, están en el mismo momento: preguntate qué pasa un minuto después de que alguien cae."
+    }
+  ]
+}
