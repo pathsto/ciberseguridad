@@ -1,0 +1,15 @@
+{% extends "marco.html" %}
+{% block titulo %}Mi cuenta{% endblock %}
+{% block cuerpo %}
+<h1>Mi cuenta</h1>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<p>Mi correo: <strong id="actual">{{ g.cuenta.correo }}</strong></p>
+<form method="post" action="{{ url_for('cuenta.correo') }}">
+  <p><label>Correo nuevo <input name="correo" type="email" required maxlength="100"></label></p>
+  <button>Cambiar el correo</button>
+</form>
+{% set otro = "no" if g.cuenta.avisos == "si" else "si" %}
+<p>Recibo avisos: <strong id="avisos">{{ g.cuenta.avisos }}</strong></p>
+<p><a href="{{ url_for('cuenta.avisos', recibir=otro) }}">Cambiar a «{{ otro }}»</a></p>
+<p><a href="{{ url_for('cuenta.lista') }}">Mis reparaciones</a></p>
+{% endblock %}

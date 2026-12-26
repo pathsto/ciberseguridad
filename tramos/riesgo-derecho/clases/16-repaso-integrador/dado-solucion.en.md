@@ -1,5 +1,5 @@
 ---
-original: 5053b9303c68
+original: 726459266bea
 ---
 # What to review, at the very least
 
@@ -29,7 +29,7 @@ The marks are on the folder with the repairs from the previous solution. If you 
 ## 2. An office in Spain
 
 - **A** adds the office, its internet and Marina as the person who answers for it.
-- **E** adds the people in Spain and corrects “Country”. Those people’s data will be in Chile.
+- **E** does not lose any line: “Country: Chile” is still true, because the data is stored in the same systems. Something is **missing**: there is now also data about people in Spain, which is collected in Madrid and travels to Chile. And if someone in Madrid downloads a list to their computer, that place is not noted either.
 - **F6** is no longer true. The [General Data Protection Regulation](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679) requires a contract with certain contents for whoever processes data on someone’s behalf (Article 28(3)).
 - **G** adds a law. The regulation applies to the processing of data in the context of the activities of an establishment in the Union (Article 3(1)). Article 33 requires telling the authority without undue delay and, where feasible, within 72 hours of becoming aware, unless a risk to people is unlikely. Article 34 requires telling them if a high risk is likely.
 - **What applies to Chile is not deleted.** G2 and G3 still hold for the original office. Replacing one law with the other is the most common mistake.
@@ -71,8 +71,9 @@ The marks are on the folder with the repairs from the previous solution. If you 
 
 ## 6. A deception that almost works
 
+- **The first thing:** remove the fake account from the bank’s program today, after saving a screenshot, and go back to the one in the contract.
 - **H4 is used:** Celia is thanked and not punished. Because she also told what she did not do, we know where the procedure fails.
-- **H1 changes.** It was well written and it could be skipped: the bank let a single person do everything. The program should ask for another person in order to save a new account, and there should be a wait before the first payment.
+- **H1 changes.** It was well written and it could be skipped: the bank let a single person do everything. The program should ask for another person in order to save a new account, and there should be a wait before the first payment. If you wrote it as a new rule in C, that is just as valid.
 - **B4** is reopened. “It never happened or came close” is no longer true, and the line itself asked to be looked at if a request like that arrived. Besides, it expires on Friday.
 - **G5 is used:** the email is kept before someone deletes it. And the hosting company is told using the number in the contract: its email account may have been taken over.
 - **F** may change if the supplier is asked to confirm in writing that it never changes the account by email.

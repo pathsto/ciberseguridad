@@ -1,5 +1,5 @@
 ---
-original: b76c78d75fe9
+original: d08e65ab6e88
 ---
 # Six flaws in a tidy folder
 
@@ -84,6 +84,8 @@ It is well written and it has **exactly six flaws, in six different parts**. The
 - **D6.** The plan is printed, with the phone numbers, at the office and at the homes of Elvira, Darío and Raúl.
 
 ### E. Personal data
+
+This table covers students and people who make enquiries. The data of the people who work at the school, including their phone numbers and the H4 reports, is in another record. Nora keeps it, it was reviewed in October and it is not needed for this practice.
 
 | | What for | Which data | Where | Who else receives it | Country | When it is deleted |
 |---|---|---|---|---|---|---|

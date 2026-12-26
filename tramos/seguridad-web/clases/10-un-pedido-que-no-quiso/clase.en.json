@@ -1,0 +1,98 @@
+{
+  "original": "ad5b3d2538a1",
+  "titulo": "A request the person did not mean to make: cross-site request forgery (CSRF)",
+  "saber_antes": [
+    "Read an HTTP request and response: method, path, headers and status code, as in class 12 of Data networks.",
+    "Say what random text adds compared with text that can be calculated, as in class 2 of Applied cryptography. The review recalls it.",
+    "Read and complete short functions in Python, and recognize a form in HTML. What the browser sends with each request, and what a session is, are recalled in the reading.",
+    "Open a terminal, move between folders and run a program. Flask and testing with unittest are explained here."
+  ],
+  "entender": [
+    "Why a correct cookie doesn’t say which page a request came from.",
+    "What separates same site from same origin, and which defence looks at each.",
+    "Why two defences together can hide that one is broken."
+  ],
+  "construir": {
+    "que": "A table of what your browser sent from two other pages, and two defences in a Flask application, each with tests that check it on its own.",
+    "comprobar": "Run the tests before each fix: they have to fail. Afterwards they all pass. The case that uncovers badly done work is the request from 127.0.0.1:8019 with the correct token: if it changes the email, the origin check accepts too much, and without that case it doesn’t show. Also check that the shop’s forms still work."
+  },
+  "objetivos": [
+    "Predict and observe whether the browser sends the cookie depending on the page, the method and SameSite, and note with which browser.",
+    "Explain why two addresses are the same site and two origins.",
+    "Write an origin check and a token tied to the session, and take data changes out of GETs.",
+    "Test each defence with the other letting the request through, with a missing token, an old one and one from another session.",
+    "Explain why CORS doesn’t prevent the change and why an XSS flaw gets round both defences."
+  ],
+  "bibliografia": {
+    "csrf-mdn": {
+      "para_que": "In English. “Fetch metadata” and “Defense in depth: SameSite cookies” are the reading for part 1."
+    },
+    "csrf-owasp": {
+      "para_que": "In English. “Synchronizer Token Pattern” is the reading for part 5."
+    },
+    "cookies-mdn": {
+      "para_que": "In English. The three values of `SameSite`, and the two minutes when the attribute is missing."
+    },
+    "fetch-site-mdn": {
+      "para_que": "In English. What each value of `Sec-Fetch-Site` means."
+    },
+    "origen-mdn": {
+      "para_que": "In English. When the browser sends the `Origin` header, and when it says `null`."
+    },
+    "sitio-mdn": {
+      "para_que": "In English. What counts in saying that two addresses are the same site."
+    },
+    "cors-mdn": {
+      "para_que": "In English. What CORS decides, and which requests are sent without asking first."
+    },
+    "cookies-rfc": {
+      "para_que": "In English. Section 8.5: cookies aren’t separated by port."
+    },
+    "sitio-whatwg": {
+      "para_que": "In English. The exact definition of site, with the case of an IP address. Optional reading."
+    },
+    "flask-seguridad": {
+      "para_que": "In English. What Flask leaves to whoever writes the code, with a section on CSRF."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The cancellation nobody asked for (8 min)",
+      "texto": "Fictional case. A food cooperative has a page where each member puts together their weekly box. On Thursday, Elsa signs in with their password, puts together theirs and leaves the tab open. Then they open another page, which promises recipes, and press “See more”. On Friday they’re told their box was cancelled. The cooperative’s log says the request arrived from Elsa’s browser, with their session open and with no error. Elsa didn’t press “Cancel”, and nobody else used their computer or learned their password. How could it have happened? What should the server look at, besides the session, so as not to accept that request? Answer without looking anything up and explain why. Also note down what test would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "The cookie comes along by itself (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who built the request (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Where the request came from (11 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Same site, another origin (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Something the other page doesn’t have (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who answered the 403 (6 min)"
+    },
+    "practica": {
+      "titulo": "Two defences against another page’s request (185 min)"
+    },
+    "error": {
+      "titulo": "The notes for whoever comes next (17 min)",
+      "pista": "For each note, ask yourself what the rule it names compares: a site, an origin or a token. If it’s about a test, count how many reasons there were to reject that request."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

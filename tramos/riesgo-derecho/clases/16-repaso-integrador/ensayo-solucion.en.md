@@ -1,5 +1,5 @@
 ---
-original: 306a34e9a5e1
+original: c42cb0d1a441
 ---
 # Solution: rehearsal of the assessment
 
@@ -33,8 +33,8 @@ Another answer is valid if it can be checked against the fact sheet. Below is wh
 
 ## 4. A change
 
-- **1 or 2. Leo on leave.** Answers 1, 3 and 5 change: they depended on him. The task, the account and the button have to be handed over **before Monday**, and tried out. The scenario in answer 2, if it was that one, is no longer a distant possibility. Answer 4, which does not name him, and answer 6 stay the same.
-- **3 or 4. Another hosting company.** Answer 1 changes, because it is another supplier, and so does 3, because the times were measured at the previous one. A new contract is needed, and the previous company has to delete the data and confirm it. Answer 5 stays the same: the agent belongs to another company. Another question may come up in 7 if the data goes to another country.
+- **1 or 2. Leo on leave.** Answers 1, 3 and 5 change: they depended on him. The task, the account and the button have to be handed over **before Monday**, and tried out. The scenario in answer 2, if it was that one, is no longer a distant possibility. Answer 4, which does not name him, and answers 6 and 7 stay the same.
+- **3 or 4. Another hosting company.** Answer 1 changes, because it is another supplier, and so does 3, because the times were measured at the previous one. A new contract is needed, and the previous company has to delete the data and confirm it. Answer 5 stays the same: the agent belongs to another company. Answers 4 and 6 also stay the same; answer 2 changes only if your scenario named the hosting company. Another question may come up in 7 if the data goes to another country.
 - **5 or 6. Three hours.** Answer 3 changes: two hours have to come off, not one. It calls for another solution, because speeding up each step a little may not be enough. Answer 2 may change if the hours came from that limit. Answers 1, 4, 5, 6 and 7 stay the same.
 
 It counts as achieved if all the parts are there, the sums add up and each decision has someone who answers for it, even if you chose differently.

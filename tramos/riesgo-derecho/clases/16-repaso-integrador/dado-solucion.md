@@ -26,7 +26,7 @@ Las marcas son sobre la carpeta con las reparaciones de la solución anterior. S
 ## 2. Una sede en España
 
 - **A** suma la oficina, su internet y a Marina como responsable.
-- **E** suma a las personas de España y corrige «País». Los datos de esas personas van a estar en Chile.
+- **E** no pierde ninguna línea: «País: Chile» sigue siendo cierto, porque los datos se guardan en los mismos sistemas. Le **falta** algo: que ahora también hay datos de personas de España, que se juntan en Madrid y viajan a Chile. Y si alguien de Madrid baja una lista a su computadora, ese lugar tampoco está anotado.
 - **F6** deja de ser cierta. El [Reglamento General de Protección de Datos](https://www.boe.es/buscar/doc.php?id=DOUE-L-2016-80807) pide un contrato con ciertos contenidos para quien trata datos por encargo (artículo 28, apartado 3).
 - **G** suma una norma. El reglamento se aplica al tratamiento de datos en el contexto de las actividades de un establecimiento en la Unión (artículo 3, apartado 1). El artículo 33 pide avisar a la autoridad sin dilación indebida y, de ser posible, dentro de las 72 horas de tener constancia, salvo que sea improbable que haya un riesgo para las personas. El 34 pide avisarles a ellas si es probable un alto riesgo.
 - **Lo de Chile no se borra.** G2 y G3 siguen valiendo para la sede de siempre. Reemplazar una norma por la otra es el error más común.
@@ -68,8 +68,9 @@ Las marcas son sobre la carpeta con las reparaciones de la solución anterior. S
 
 ## 6. Un engaño que casi funciona
 
+- **Lo primero:** sacar hoy la cuenta falsa del programa del banco, después de guardar una captura, y volver a la que figura en el contrato.
 - **H4 se usa:** se le agradece a Celia y no se la sanciona. Gracias a que contó también lo que no hizo, se sabe dónde falla el trámite.
-- **H1 cambia.** Estaba bien escrito y se podía saltear: el banco dejó que una sola persona hiciera todo. Que el programa pida a otra persona para guardar una cuenta nueva, y que haya una espera antes del primer pago.
+- **H1 cambia.** Estaba bien escrito y se podía saltear: el banco dejó que una sola persona hiciera todo. Que el programa pida a otra persona para guardar una cuenta nueva, y que haya una espera antes del primer pago. Si lo escribiste como regla nueva en C, vale igual.
 - **B4** se reabre. «Nunca pasó ni estuvo cerca» ya no es cierto, y la propia línea pedía mirarla si llegaba un pedido así. Además, vence el viernes.
 - **G5 se usa:** se guarda el correo antes de que alguien lo borre. Y se le avisa al alojamiento por el número del contrato: su cuenta de correo puede estar tomada.
 - **F** puede cambiar si se le pide al proveedor que confirme por escrito que nunca cambia la cuenta por correo.

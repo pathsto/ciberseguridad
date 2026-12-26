@@ -1,0 +1,28 @@
+{
+  "original": "2590ad263947",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club uses a bookings program from supplier B. The only way to sign in is with the email account, which supplier A provides. One Monday, A stops working and nobody has an open session. B’s servers are running perfectly. What happens with the bookings that Monday?",
+      "opciones": [
+        "They’re used as usual, because B had no problem",
+        "Nobody in the club can use them, even though B is working",
+        "They can be looked at, but they can’t be changed"
+      ],
+      "explicacion": "Nobody can use them. The program works, but A is needed to get in. The first option is the most tempting, because it looks at whether B had a failure and not at whether the club can reach B. The third assumes that you don’t need to sign in to look, and the case says there’s no other way."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Every night, a gym’s bookings program sends the next day’s list to the messaging service, which notifies the members. The bookings program receives nothing from the messages. A different supplier provides each one, and neither relies on anything else. If the messaging service fails, what stops?",
+      "opciones": [
+        "The messages and the bookings, because they’re connected",
+        "The bookings, because they no longer have anyone to send the list to",
+        "The messages, and the bookings can still be used"
+      ],
+      "explicacion": "Only the messages. They need the list from the bookings, and not the other way round. The other two see the connection and don’t ask which way it goes. If the bookings failed, then both would stop: without the list there’s nobody to notify."
+    },
+    "c1-3": {
+      "enunciado": "At the notebook factory, someone looks at the bills and says: “We don’t depend on F. We’ve never paid them anything”. What do you answer?",
+      "respuesta_modelo": "We don’t pay F, but the shop and the photos use its servers. If F fails, both stop, and with the shop the labels stop: three of the four services.",
+      "explicacion": "The bills say who gets paid, not what each service relies on. F stops three out of four and isn’t on any of them. If you counted two, you didn’t follow the chain: the labels don’t use F, but they need the shop."
+    }
+  }
+}

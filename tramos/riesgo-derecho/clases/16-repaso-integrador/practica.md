@@ -82,6 +82,8 @@ Está bien escrita y tiene **exactamente seis fallas, en seis partes distintas**
 
 ### E. Datos personales
 
+Esta tabla es la de estudiantes y de quienes consultan. Los datos de quienes trabajan en la academia, incluidos sus teléfonos y los reportes de H4, están en otro registro. Lo lleva Nora, se revisó en octubre y no hace falta para esta práctica.
+
 | | Para qué | Qué datos | Dónde | Quién más los recibe | País | Cuándo se borran |
 |---|---|---|---|---|---|---|
 | E1 | Inscribir y dar clase | Nombre, correo, teléfono y cursos | Plataforma | Alojamiento | Chile | 12 meses después del último curso |

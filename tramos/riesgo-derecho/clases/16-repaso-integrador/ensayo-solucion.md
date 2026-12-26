@@ -30,8 +30,8 @@ Otra respuesta vale si se puede comprobar con la ficha. Abajo está qué tiene q
 
 ## 4. Un cambio
 
-- **1 o 2. Leo de licencia.** Cambian la 1, la 3 y la 5: dependían de él. Hay que pasar la tarea, la cuenta y el botón **antes del lunes**, y probarlo. El escenario de la 2, si era ese, deja de ser una posibilidad lejana. Quedan iguales la 4, que no lo nombra, y la 6.
-- **3 o 4. Otro alojamiento.** Cambia la 1, porque es otro proveedor, y la 3, porque los tiempos se midieron en el anterior. Falta un contrato nuevo, y que el anterior borre los datos y lo confirme. La 5 queda igual: el agente es de otra empresa. En la 7 puede aparecer otra pregunta si los datos van a otro país.
+- **1 o 2. Leo de licencia.** Cambian la 1, la 3 y la 5: dependían de él. Hay que pasar la tarea, la cuenta y el botón **antes del lunes**, y probarlo. El escenario de la 2, si era ese, deja de ser una posibilidad lejana. Quedan iguales la 4, que no lo nombra, la 6 y la 7.
+- **3 o 4. Otro alojamiento.** Cambia la 1, porque es otro proveedor, y la 3, porque los tiempos se midieron en el anterior. Falta un contrato nuevo, y que el anterior borre los datos y lo confirme. La 5 queda igual: el agente es de otra empresa. La 4 y la 6 también quedan iguales; la 2 cambia solo si tu escenario nombraba al alojamiento. En la 7 puede aparecer otra pregunta si los datos van a otro país.
 - **5 o 6. Tres horas.** Cambia la 3: hay que sacar dos horas y no una. Pide otra solución, porque apurar cada paso un poco puede no alcanzar. La 2 puede cambiar si las horas salían de ese límite. Quedan iguales la 1, la 4, la 5, la 6 y la 7.
 
 Cuenta como logrado si están todas las partes, las sumas cierran y cada decisión tiene quien responda, aunque hayas elegido distinto.
