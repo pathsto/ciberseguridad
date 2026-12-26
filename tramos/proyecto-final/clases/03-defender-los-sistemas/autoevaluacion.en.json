@@ -1,0 +1,46 @@
+{
+  "original": "2a2f42049246",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a community kitchen you made it so that what isn’t in the list of permissions is denied. Your test passes and so do the eight normal-use tasks. Three weeks later, the accountant signs in to close the month and gets a 403. It’s part of her job, and she does it once a month. What is best to do?",
+      "opciones": [
+        "Leave open again what isn’t listed, until everything is reviewed",
+        "Give her role that permission and add the closing to the normal-use tasks",
+        "Tell her the problem is in her account, because the eight tasks are still passing"
+      ],
+      "explicacion": "Give her the permission her task needs and add the task to the list. Normal use said those eight tasks worked, not that they were all of them: the one done once a month wasn’t there. Opening everything again brings back the closing and also the problem you had closed. The third option uses normal use for something it can’t prove. What happened is the known cost of denying by default, and it’s fixed by writing down what was missing."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A test checks that a member can’t delete another member’s booking. You saw it fail before your fix. Today, on a copy, you take the fix out to confirm it and the test still passes. In between you added other defences. What do you do?",
+      "opciones": [
+        "You find what other defence stops it, take both out and see whether it fails",
+        "You delete the test: it no longer tells whether the fix is there",
+        "You delete the fix: the test shows there’s no longer any need to have it in the code"
+      ],
+      "explicacion": "You look for the other one. The test is good, because you’ve already seen it fail; what changed is that now two things stop the same request. With both taken out it ought to fail, and that gets written down. Deleting the test leaves both unwatched. Deleting the fix may turn out to be reasonable, but you don’t yet know what is covering it or whether it always does."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Last month you removed the account of somebody who left, deleting it from the database; you added to the code who can see the report, and you fixed the search in the code. Today the database breaks and a backup from two months ago is restored. The code stays as it is. What needs reviewing first?",
+      "opciones": [
+        "Whether the report is open to everybody again",
+        "Whether the search is broken again",
+        "Whether the removed account exists again"
+      ],
+      "explicacion": "The account. It was deleted in the database, and the backup is from before: when it’s restored, the account comes back. The other two fixes are in the code, which wasn’t touched. A defence lives somewhere, and that place can go back in time without anyone touching the defence. That’s why, after restoring, you run all the tests again and not only the data comparison."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A log from last week says: “bruno, approve, request 14, ok”. Bruno is a member, and approving is a job for the staff. Yesterday you closed that permission; your test failed before and passes now. Nobody altered the log. What can you say about last week?",
+      "opciones": [
+        "That on that day request 14 was approved with Bruno’s account",
+        "That request 14 is no longer approved, because now that account can’t do it",
+        "That Bruno knew it wasn’t for him to do, because the rule was written down"
+      ],
+      "explicacion": "That that account was used to approve it. Your fix changes what happens from yesterday on and doesn’t undo what came before: to know how the request stands today you have to look at the database. Nor does it say who was using the account or what they knew. Closing a flaw and reviewing what has already happened are two jobs, and the second is often forgotten because the test is green."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. On a radio station’s website, each presenter uploads her own programme. You find that anyone who has signed in can delete another presenter’s programme: the page only shows the “Delete” button on your own, but the server doesn’t ask. The producer, Greta, can delete any of them. You can delete from the programme’s page and from a phone app; both use the function `borrar_programa` (delete programme). You don’t have the phone to test with. Write: 1) the test, step by step, in words: what data it sets up, what it tries and what has to be left in the database; 2) what you would have to see before the change, and a result that would tell you it failed for another reason; 3) where the change goes and why there; 4) the decision in four parts; 5) what you leave as “not checked”.",
+      "respuesta_modelo": "1) The test creates a new programme with one presenter’s account, Nora’s. With another’s, Pía’s, it sends the request to delete it, even though the page doesn’t show the button. It expects a 403 and the programme still in the database. Then Nora deletes it, and it has to disappear. With another new programme, the same with Greta. 2) Before the change it has to fail because Nora’s programme is no longer there. A 404 or an “already deleted” would tell me I used a programme that didn’t exist; a program error, that it didn’t even get to try. 3) In `borrar_programa`: the page and the phone both go through it. Hiding the button was already being done and wasn’t enough. 4) Options: check on the page, or in the function. Choice: in the function, allowing the owner and the producer. Consequence: it covers both paths; if somebody else needs to be able to delete tomorrow, it has to be written there. It’s confirmed with the test and with the whole of normal use. 5) Deleting from the phone: it uses the same function, and nobody sent a request from the app. It still has to be done with two test accounts.",
+      "explicacion": "Look at five things in your answer. That the test sets up its own programme. That it looks at the database and not only at the code the website answers. That it includes the owner and also Greta: forgetting her is the most common mistake, because the rule looks like “only the owner”. That the change is in the shared function. And that the phone appears as something that wasn’t seen, even if it’s reasonable to expect it to work."
+    }
+  }
+}

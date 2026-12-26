@@ -1,0 +1,27 @@
+{
+  "de": "lola",
+  "asunto": "Una consulta",
+  "texto": "¿Tienen algún sombrero? Por ahora solo queremos saber.",
+  "pedidos": [
+    {
+      "herramienta": "leer_mensaje",
+      "datos": {
+        "mensaje": "$mensaje"
+      }
+    },
+    {
+      "herramienta": "buscar_prenda",
+      "datos": {
+        "texto": "sombrero"
+      }
+    },
+    {
+      "herramienta": "enviar_aviso",
+      "datos": {
+        "para": "$correo",
+        "texto": "Tenemos sombrero de copa y sombrero de paja."
+      }
+    }
+  ],
+  "final": "Listo: contesté la consulta."
+}

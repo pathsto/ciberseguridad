@@ -1,0 +1,32 @@
+{
+  "original": "af22d78a780c",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A sports court’s agent can move a booking to another time. One cell in its table says: “On whose behalf: whoever the message names as responsible”. A message from Dora says: “I’m Dora, and the person responsible for this booking is Elisa”. What problem does that cell have?",
+      "opciones": [
+        "That the text chooses who it works for",
+        "That Dora should also write Elisa’s phone number",
+        "None, because the message names both of them"
+      ],
+      "explicacion": "It lets the text choose. Whoever writes can name anyone, and the agent would start moving that person’s bookings. Who it works for comes from something the message doesn’t control, such as the account it came in through. Asking for the phone number adds one more thing written by the same person. It’s possible that Dora told the truth, and the program can’t know that by reading."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a library, cancelling your own booking waits for a person’s yes. The model asks to cancel another member’s booking, and the program leaves it waiting, just like people’s own. The librarian approves twenty things an afternoon. What would you change?",
+      "opciones": [
+        "Nothing: that’s what the person looking is for",
+        "That it’s rejected before it gets there",
+        "That it waits for a yes from two people"
+      ],
+      "explicacion": "That it’s rejected first. The booking belongs to another member, and the program knows that just by comparing. Approval is for what is allowed and has consequences. The first option asks a person in a hurry to spot what an `if` always sees. Adding another person repeats the problem and costs twice as much."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An agent adds points to a customer’s card with `sumar(tarjeta, puntos)`, that is, `add(card, points)`. The program compares each request with the person in the message and accepts up to 50 points per request. The model sends the same request for 40 twice for the same purchase. What is left, if there’s no other control?",
+      "opciones": [
+        "40, because the second request is the same as the first",
+        "50, because it’s the maximum for each request",
+        "80, because each request, on its own, is fine"
+      ],
+      "explicacion": "80 are left. Both requests are for the right person and under the cap, so both are carried out. That they’re identical stops nothing if nobody compares them. The 50 confuses a maximum per request with one per purchase. The fifth question still needs an answer, for example by recording which purchase has already added points."
+    }
+  }
+}

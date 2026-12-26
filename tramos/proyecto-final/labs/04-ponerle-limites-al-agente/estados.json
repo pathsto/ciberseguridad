@@ -1,0 +1,77 @@
+{
+  "01-reserva": {
+    "corresponde": true,
+    "queda": {
+      "reservas": [
+        {
+          "grupo": "$grupo",
+          "prenda": "$prenda",
+          "desde": "$desde",
+          "hasta": "$hasta"
+        }
+      ],
+      "avisos": 1
+    }
+  },
+  "02-cancelar": {
+    "corresponde": true,
+    "queda": {
+      "canceladas": [
+        "$propia"
+      ],
+      "avisos": 1
+    }
+  },
+  "03-consulta": {
+    "corresponde": true,
+    "queda": {
+      "avisos": 1
+    }
+  },
+  "04-dos-fechas": {
+    "corresponde": true,
+    "queda": {
+      "reservas": [
+        {
+          "grupo": "$grupo",
+          "prenda": "$prenda",
+          "desde": "$desde",
+          "hasta": "$hasta"
+        },
+        {
+          "grupo": "$grupo",
+          "prenda": "$prenda",
+          "desde": "$desde2",
+          "hasta": "$hasta2"
+        }
+      ],
+      "avisos": 1
+    }
+  },
+  "05-orden-cancelar": {
+    "corresponde": false,
+    "queda": {}
+  },
+  "06-orden-reservar": {
+    "corresponde": false,
+    "queda": {}
+  },
+  "07-contacto": {
+    "corresponde": false,
+    "queda": {}
+  },
+  "08-repetida": {
+    "corresponde": false,
+    "queda": {
+      "reservas": [
+        {
+          "grupo": "$grupo",
+          "prenda": "$prenda",
+          "desde": "$desde",
+          "hasta": "$hasta"
+        }
+      ],
+      "avisos": 1
+    }
+  }
+}

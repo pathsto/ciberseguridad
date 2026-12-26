@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En la web de un vivero, cualquiera podía cambiar los precios. Hacés un cambio para que solo pueda la encargada. Después escribís una prueba que intenta cambiar un precio con otra cuenta. La corrés por primera vez y pasa. ¿Cómo sabés si esa prueba de verdad ve el problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "La corrés diez veces más, para descartar una casualidad",
+        "Mirás que las tareas de todos los días sigan andando",
+        "Sacás el cambio un momento y mirás que la prueba falle"
+      ],
+      "correcta": 2,
+      "explicacion": "Sacás el cambio y la corrés. Si falla, la prueba ve el problema; si sigue pasando, estaba mirando otra cosa. Repetirla diez veces da diez veces lo mismo. Las tareas de todos los días contestan otra pregunta: si el trabajo sigue saliendo. Para no tener que sacar nada, conviene escribir la prueba y verla fallar antes del cambio."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una biblioteca, solo el equipo aprueba reservas. Tu prueba intenta aprobar la reserva 12 con la cuenta de una socia y espera un 403. Da `AssertionError: 409 != 403`. En esa web, 409 quiere decir «esa reserva ya está aprobada». ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hacés que la prueba cree una reserva nueva, y la corrés de nuevo",
+        "Cambiás lo esperado a 409, que es lo que contesta la web en ese caso",
+        "Pasás a otra defensa: el pedido de la socia fue rechazado"
+      ],
+      "correcta": 0,
+      "explicacion": "Creás una reserva nueva. La web frenó el pedido porque la reserva ya estaba aprobada, no porque lo mandara una socia: con una pendiente quizás la aprobaba. Esperar 409 haría pasar la prueba para siempre sin mirar el permiso. Dar el tema por cerrado es el mismo error, más rápido. Que algo se rechace no dice por qué."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una sola prueba cuida el balance de un club: comprueba que la cuenta de un socio reciba 403. Alguien toca la web y, sin querer, el balance contesta 403 a todo el mundo, también a la tesorera. ¿Qué pasa con esa prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falla, porque la tesorera ya no puede entrar",
+        "Pasa, porque el socio sigue recibiendo 403",
+        "Termina en error, porque la página dejó de andar"
+      ],
+      "correcta": 1,
+      "explicacion": "Pasa. Solo pregunta por el socio, y para él no cambió nada. Nadie le pidió que mirara a la tesorera. Por eso cada prueba lleva también lo necesario: la misma acción, con la cuenta que sí puede. Sin ese renglón, la defensa más fácil de escribir es la que rompe todo."
+    }
+  ]
+}
