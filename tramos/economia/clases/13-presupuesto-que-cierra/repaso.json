@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un equipo pagó 1100 por un programa que nadie le devuelve. Seguir con él cuesta 60 por mes. Otro que hace lo mismo cuesta 45 por mes, más 40 por empezar. Lo necesitan 6 meses más. ¿Qué conviene, y qué número dejaste afuera?",
+      "respuesta_modelo": "Cambiar: 6 veces 45 más 40 son 310, contra 6 veces 60, 360. Quedan 50 a favor. Los 1100 quedan afuera, porque ya salieron con cualquiera de las dos opciones.",
+      "explicacion": "Son 310 contra 360. Lo ya pagado no cambia según lo que se elija. Si se lo sumaste solo a cambiar, te dio 1410 y elegiste seguir. Otro error común es olvidar los 40 de empezar: acá no cambia la decisión, pero con 2 meses por delante sí."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un equipo tiene 30 horas y tres trabajos que se hacen enteros. El primero lleva 20 y ahorra 210 por año; el segundo, 16 y 160; el tercero, 14 y 135. ¿Qué conviene hacer?",
+      "opciones": [
+        "El primero, que es el que más ahorra",
+        "El segundo y el tercero",
+        "El primero y el tercero"
+      ],
+      "correcta": 1,
+      "explicacion": "El segundo y el tercero: llevan 30 horas justas y ahorran 295. El primero ahorra más que cualquiera y también rinde más por hora, pero deja 10 horas en las que no entra nada: se queda en 210. El primero y el tercero sumarían 345, pero piden 34 horas. Con trabajos enteros se comparan combinaciones, no trabajos sueltos."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un servicio cobra 480 al empezar y 35 por mes. En 24 meses cuesta 1320. ¿Cuánto cuesta en 12? ¿Es la mitad?",
+      "respuesta_modelo": "900: los 480 más 12 veces 35, que son 420. No es la mitad, que serían 660.",
+      "explicacion": "Son 900. Lo que se paga una vez sale entero aunque el servicio se use la mitad del tiempo; solo lo mensual baja a la mitad. Si te dio 660, partiste también el pago inicial."
+    }
+  ]
+}
