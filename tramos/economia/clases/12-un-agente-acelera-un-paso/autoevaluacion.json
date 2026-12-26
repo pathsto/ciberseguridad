@@ -48,9 +48,9 @@
     {
       "id": "final-6",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. Una aseguradora premia a cada equipo por la cantidad de borradores que produce su agente. En un equipo entran 200 reclamos por semana. Los borradores pasaron de 150 a 900 y los reclamos terminados siguen en 140. ¿Qué pudo haber pasado? ¿Qué medirías en lugar de los borradores, y qué segunda medida pondrías al lado?",
+      "enunciado": "Caso ficticio. Una aseguradora premia a cada equipo por la cantidad de borradores que produce su agente. En un equipo entran 200 reclamos por semana. Los borradores pasaron de 200 a 900 por semana, sin reclamos viejos esperando borrador, y los reclamos terminados siguen en 140 por semana. ¿Qué pudo haber pasado? ¿Qué medirías en lugar de los borradores, y qué segunda medida pondrías al lado?",
       "respuesta_modelo": "Hay más borradores que reclamos: probablemente se hacen varios para cada uno, porque eso es lo que se premia. Terminar depende de otro paso, que no cambió. Mediría los reclamos terminados por semana y, al lado, cuántos vuelven porque estaban mal.",
-      "explicacion": "Con 200 reclamos, 900 borradores no pueden ser uno por reclamo. Medir terminados también se puede forzar: se cierran rápido y mal. Por eso la segunda medida mira lo que la primera deja afuera. Otra que sirve es cuánto hace que espera el reclamo más viejo. El motivo no está en los datos, así que conviene decir «pudo»."
+      "explicacion": "Con 200 reclamos por semana y ninguno viejo esperando borrador, 900 borradores no pueden ser uno por reclamo. Medir terminados también se puede forzar: se cierran rápido y mal. Por eso la segunda medida mira lo que la primera deja afuera. Otra que sirve es cuánto hace que espera el reclamo más viejo. El motivo no está en los datos, así que conviene decir «pudo»."
     }
   ]
 }

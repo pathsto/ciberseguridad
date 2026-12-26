@@ -33,7 +33,7 @@ Adding up the three generations of tools they looked at, the effect was 240% mor
 
 **METR, second study.** It started in August 2025, with newer tools. For the 10 people who came back, the estimate is 18% less time, with an interval, the range compatible with the data, that goes from 38% less to 9% more. For the 47 new ones, 4% less, from 15% less to 9% more.
 
-In February 2026, the same team warned that those numbers aren’t reliable. More and more people were choosing not to take part because they didn’t want to work without AI. Between 30% and 50% said they weren’t submitting some tasks for the same reason. If the tasks missing are precisely the ones where it helps most, the study sees less help than there is.
+In February 2026, the same team warned that those numbers aren’t reliable. More and more people were choosing not to take part because they didn’t want to work without AI. Between 30% and 50% said they weren’t submitting some tasks for the same reason. The hourly pay, lower than in the first study, probably played a part too. If the tasks missing are precisely the ones where it helps most, the study sees less help than there is.
 
 On the first study’s page, METR added a note: it believes those results no longer reflect the current effect.
 

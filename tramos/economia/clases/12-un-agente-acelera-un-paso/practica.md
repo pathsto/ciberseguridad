@@ -45,6 +45,8 @@ Completá la tabla:
 | METR, primer estudio (2025) | | | | |
 | METR, informe de febrero de 2026 | | | | |
 
+La fila del primer estudio de METR se completa con la lectura 3. Si un resumen no dice cuándo, escribí «no lo dice»: también es un dato.
+
 **Comprobala:** cada frase permitida dice a quiénes y qué se midió. Si le sacás eso y sigue sonando bien, dice de más.
 
 **Si alguna página no abre,** anotalo y usá la lectura 3, que tiene los datos de las dos últimas. La primera acepción de Wikipedia dice que es una fase más lenta que las otras, que frena el proceso completo, y que determina cuántas piezas se pueden hacer en un tiempo dado.

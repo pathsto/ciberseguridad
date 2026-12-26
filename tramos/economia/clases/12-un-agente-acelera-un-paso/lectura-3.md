@@ -30,7 +30,7 @@ Sumando las tres generaciones de herramientas que miraron, el efecto fue de 240 
 
 **METR, segundo estudio.** Empezó en agosto de 2025, con herramientas más nuevas. En las 10 personas que repitieron, la estimación es un 18 % menos de tiempo, con un intervalo, el rango compatible con los datos, que va de 38 % menos a 9 % más. En las 47 nuevas, 4 % menos, de 15 % menos a 9 % más.
 
-En febrero de 2026, el mismo equipo avisó que esos números no son confiables. Cada vez más personas elegían no participar porque no querían trabajar sin IA. Entre el 30 % y el 50 % dijo que no anotaba algunas tareas por la misma razón. Si faltan justo las tareas donde más ayuda, el estudio ve menos ayuda de la que hay.
+En febrero de 2026, el mismo equipo avisó que esos números no son confiables. Cada vez más personas elegían no participar porque no querían trabajar sin IA. Entre el 30 % y el 50 % dijo que no anotaba algunas tareas por la misma razón. Es probable que también haya influido la paga por hora, menor que en el primer estudio. Si faltan justo las tareas donde más ayuda, el estudio ve menos ayuda de la que hay.
 
 En la página del primer estudio, METR agregó una nota: cree que esos resultados ya no reflejan el efecto actual.
 

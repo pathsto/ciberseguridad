@@ -37,7 +37,7 @@ El gasto total baja solo si se deja de pagar algo: horas, un servicio, una licen
 
 ## Cuando la cola queda en la revisión
 
-Hay tres maneras de frenarla, y cada una se paga de otra forma:
+Estas son tres maneras de frenarla, y cada una se paga de otra forma. Otra es que revisar lleve menos minutos, pero eso hay que lograrlo y medirlo:
 
 - **Sumar tiempo de revisión.** Alguien más revisa. Se pagan las horas, o lo que esa persona deja de hacer.
 - **Revisar una parte.** Pasa más trabajo, y pasan también los errores de lo que nadie miró.

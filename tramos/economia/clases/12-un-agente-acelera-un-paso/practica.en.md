@@ -48,6 +48,8 @@ Complete the table:
 | METR, first study (2025) | | | | |
 | METR, February 2026 report | | | | |
 
+The row for METR’s first study is completed with reading 3. If an abstract doesn’t say when, write “it doesn’t say”: that’s information too.
+
 **Check it:** each allowed sentence says who and what was measured. If you take that out and it still sounds fine, it says too much.
 
 **If a page doesn’t open,** write that down and use reading 3, which has the data from the last two. Wikipedia’s first paragraph says it’s a process in a chain whose limited capacity reduces the capacity of the whole chain, and that it leads to stalls and build-ups.

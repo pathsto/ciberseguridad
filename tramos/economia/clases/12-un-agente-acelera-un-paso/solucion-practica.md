@@ -11,7 +11,7 @@ Tus frases pueden ser otras. Los números de las partes 2 a 7 tienen que coincid
 
 | Estudio | A quiénes y cuándo | Qué midió | Permite | No permite |
 | --- | --- | --- | --- | --- |
-| Generative AI at Work | 5172 personas que atienden clientes, a medida que recibían el asistente | Casos resueltos por hora | «En ese trabajo, con el asistente se resolvieron en promedio 15 % más casos por hora» | «Cualquier equipo va a gastar 15 % menos» |
+| Generative AI at Work | 5172 personas que atienden clientes, a medida que recibían el asistente; el resumen no dice cuándo | Casos resueltos por hora | «En ese trabajo, con el asistente se resolvieron en promedio 15 % más casos por hora» | «Cualquier equipo va a gastar 15 % menos» |
 | METR, primer estudio | 16 personas con experiencia, en proyectos propios, a comienzos de 2025 | Tiempo por tarea, con sorteo | «En esas tareas y con esas herramientas, tardaron 19 % más y creyeron que tardaban menos» | «La IA hace más lentos a quienes programan» |
 | METR, febrero de 2026 | 57 personas, desde agosto de 2025 | Tiempo por tarea, con sorteo, pero con personas y tareas que se fueron | «Es probable que hoy acelere más que a comienzos de 2025, y estos datos no alcanzan para decir cuánto» | «Ahora está probado que acelera un 18 %» |
 
@@ -79,7 +79,7 @@ En A se pueden revisar 53 más 42, 95, y entran 90. En B, 45 por 7 son 315 minut
 
 **5.** 37 por día, **370**. No terminó más: 53 por día, igual que sin cambios. La cola no desapareció, se dejó de contar. Puede servir por un tiempo, si se avisa y se dice cuándo volver.
 
-**6.** Por ejemplo, revisar siempre los 25 de sueldos y datos de clientes, y sortear 28 de los otros 65. Son 53 y 371 minutos. Quedan 37 sin revisar, ninguno de los más delicados. Todavía puede salir un permiso de más en esos 37, y si alguien clasifica mal un pedido delicado, entra en el sorteo. Otra regla vale si entra en los 375 minutos y dice qué deja sin mirar.
+**6.** Por ejemplo, revisar siempre los 25 de sueldos y datos de clientes, y sortear 28 de los otros 65. Son 53 y 371 minutos. Quedan 37 sin revisar, ninguno de los más delicados. Si el agente se equivoca igual en todos los tipos de pedido, serían unos 37 permisos de más en diez días, contra 45 con el sorteo. Nadie midió si se equivoca más en los delicados. Todavía puede salir un permiso de más en esos 37, y si alguien clasifica mal un pedido delicado, entra en el sorteo. Otra regla vale si entra en los 375 minutos y dice qué deja sin mirar.
 
 **7.** Una respuesta defendible: A, porque es la única en la que sale todo y todo revisado. Cambiaría si una prueba con errores puestos a propósito mostrara que quien ayuda encuentra muchos menos, o si sus 300 minutos hicieran falta en otra tarea. También se puede defender la muestra de la pregunta 6, si se acepta por escrito el riesgo que deja. Lo que no se sostiene es elegir C porque «baja la cola», ni B sin decir que salen errores.
 
@@ -106,7 +106,7 @@ En A se pueden revisar 53 más 42, 95, y entran 90. En B, 45 por 7 son 315 minut
 | Con el agente | 8 | 0 | 120 |
 | Con la media jornada | 12 | 80 | 0 |
 
-**Qué es cierto en la nota.** La cola que más crece hoy es la de reproducir: 8 por día contra 4 en corregir.
+**Qué es cierto en la nota.** La cola que más crece hoy es la de reproducir: 8 por día contra 4 en corregir. También es cierto que el agente reproduce lo que harían varias personas: 100 contra 12. De ahí no sale que se gaste menos.
 
 **Qué no.** El paso que decide cuántas salen es corregir, que puede con 8. La cola más larga no siempre está en el paso más lento: acá reproducir recibe 20 y ya frena una parte antes de que llegue. Con el agente se siguen corrigiendo 8 y los mismos 120 avisos esperan, todos en corregir. El gasto sube 100 por día: la nota no dice que se deje de pagar nada.
 

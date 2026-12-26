@@ -40,7 +40,7 @@ Total spending goes down only if you stop paying for something: hours, a service
 
 ## When the queue ends up at the review
 
-There are three ways to hold it back, and each one is paid for differently:
+Here are three ways to hold it back, and each one is paid for differently. Another is for each review to take fewer minutes, but that has to be achieved and measured:
 
 - **Add review time.** Someone else reviews. You pay for the hours, or for what that person stops doing.
 - **Review a part.** More work gets through, and so do the errors in what nobody looked at.

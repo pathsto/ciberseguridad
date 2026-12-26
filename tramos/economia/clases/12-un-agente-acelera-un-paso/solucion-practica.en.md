@@ -14,7 +14,7 @@ Your sentences may be different. The numbers in parts 2 to 7 have to match.
 
 | Study | Who and when | What it measured | Allows | Doesn’t allow |
 | --- | --- | --- | --- | --- |
-| Generative AI at Work | 5,172 people who support customers, as they were given the assistant | Cases resolved per hour | “In that job, with the assistant, 15% more cases were resolved per hour on average” | “Any team will spend 15% less” |
+| Generative AI at Work | 5,172 people who support customers, as they were given the assistant; the abstract doesn’t say when | Cases resolved per hour | “In that job, with the assistant, 15% more cases were resolved per hour on average” | “Any team will spend 15% less” |
 | METR, first study | 16 experienced people, in their own projects, in early 2025 | Time per task, with a random draw | “In those tasks and with those tools, they took 19% longer and believed they took less” | “AI makes people who program slower” |
 | METR, February 2026 | 57 people, from August 2025 | Time per task, with a random draw, but with people and tasks that dropped out | “It’s likely that today it speeds things up more than in early 2025, and this data isn’t enough to say how much” | “It’s now proven that it speeds things up by 18%” |
 
@@ -82,7 +82,7 @@ In A, 53 plus 42 can be reviewed, 95, and 90 come in. In B, 45 times 7 is 315 mi
 
 **5.** 37 per day, **370**. It didn’t finish more: 53 per day, the same as with no change. The queue didn’t disappear, it stopped being counted. It can work for a while, if people are warned and told when to come back.
 
-**6.** For example, always review the 25 about salaries and customer data, and draw 28 of the other 65 at random. That’s 53 and 371 minutes. 37 are left unreviewed, none of the most sensitive ones. An excess permission can still get out in those 37, and if someone sorts a sensitive request wrongly, it goes into the draw. Another rule is fine if it fits in the 375 minutes and says what it leaves unchecked.
+**6.** For example, always review the 25 about salaries and customer data, and draw 28 of the other 65 at random. That’s 53 and 371 minutes. 37 are left unreviewed, none of the most sensitive ones. If the agent gets things wrong equally in every kind of request, that would be about 37 excess permissions in ten days, against 45 with the random draw. Nobody measured whether it gets more wrong in the sensitive ones. An excess permission can still get out in those 37, and if someone sorts a sensitive request wrongly, it goes into the draw. Another rule is fine if it fits in the 375 minutes and says what it leaves unchecked.
 
 **7.** One answer you can defend: A, because it’s the only one where everything comes out and everything is reviewed. It would change if a trial with errors planted on purpose showed that the helper finds far fewer, or if their 300 minutes were needed for another task. You can also defend the sample from question 6, if the risk it leaves is accepted in writing. What doesn’t hold is choosing C because “the queue goes down”, or B without saying that errors get out.
 
@@ -109,7 +109,7 @@ In A, 53 plus 42 can be reviewed, 95, and 90 come in. In B, 45 times 7 is 315 mi
 | With the agent | 8 | 0 | 120 |
 | With the half day | 12 | 80 | 0 |
 
-**What’s true in the note.** The queue that grows most today is the one at reproducing: 8 per day against 4 at fixing.
+**What’s true in the note.** The queue that grows most today is the one at reproducing: 8 per day against 4 at fixing. It’s also true that the agent reproduces what several people would: 100 against 12. It doesn’t follow that less is spent.
 
 **What isn’t.** The step that decides how many come out is fixing, which can do 8. The longest queue isn’t always at the slowest step: here reproducing gets 20 and already holds some back before they arrive. With the agent, 8 still get fixed and the same 120 reports wait, all at fixing. Spending goes up by 100 per day: the note doesn’t say that anything stops being paid for.
 
