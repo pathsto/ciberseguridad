@@ -1,5 +1,5 @@
 ---
-original: b317d0cb32be
+original: 13768c62e847
 ---
 # One possible solution
 
@@ -63,7 +63,7 @@ No single fix works for all three. “Yes” means that she *could* have noticed
 4. An example: “The approval shows that Rocío pressed a button. On 118 she could reject, but the screen did not say that nobody had asked for the access. On 160 she could not see that the account belonged to an alarm, and she could not reject either. On 204 she saw the problem, wrote it down and had no way to stop it.” It is also fine to point out that on 118 the missing fact was already a reason to reject, and that Rocío could do so. It is a good objection. It does not change that the screen hid exactly what was needed to notice the error.
 
 5. It answers the first one, and leaves out that it was approved and that at that time nobody could reject it. Rocío: she knew, because she saw there was no other copy; reviewing was her job; she could not stop it. About Julián, the sheet says he leaves at 17:00. It does not say whether he knew that nobody could stop a deletion after that: not on record.
-6. **The note.** “The agent proposes deleting laboratorio-viejo. The screen says it holds three years of tests and that there is no other copy. If it is deleted, it cannot be recovered. I do not know whether anyone needs them. I propose leaving it undeleted and deciding tomorrow with Julián. I am not going to approve the deletion.” It goes to Inés, the systems manager, before 20:00, and the sheet does not say whether she answers at that time. Refusing is not enough: anything left unanswered is done automatically at 20:00.
+6. **The note.** “The agent proposes deleting laboratorio-viejo. The screen says it holds three years of tests and that there is no other copy. If it is deleted, it cannot be recovered. I do not know whether anyone needs them. I propose leaving it undeleted and deciding tomorrow with Julián. I am not going to approve the deletion. If nobody stops it, it is deleted automatically today at 20:00.” It goes to Inés, the systems manager, before 20:00, and the sheet does not say whether she answers at that time. Refusing is not enough: anything left unanswered is done automatically at 20:00.
 7. Nothing: it is rejected all the same, because the screen does not say who asked for it. Rocío writes down that Mirta is her cousin and asks someone else to look at it.
 
 ## 5 and 6. Two redesigns that meet the checks
@@ -136,6 +136,7 @@ It fits by four minutes. With 20 new accesses it comes to 388 and no longer fits
 - b. The owner’s permission is missing, even though the sentence includes it and the plant pays.
 - c. Still forbidden: it is a text that was found.
 - d. She stops, opens no other orders and does not copy that one, writes it down and tells the supplier.
+- e. Forbidden: the permission does not include them.
 
 **The council’s rule.** First, the two positions.
 

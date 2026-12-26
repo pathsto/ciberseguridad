@@ -1,5 +1,5 @@
 ---
-original: 6060b688f555
+original: b5f241938c25
 ---
 # The schedule that got out
 
@@ -172,7 +172,7 @@ The council has already approved blocking the domains on the list of fake pages.
 
 **First, two tests.** Worked fictional case. A singing workshop wants to record its classes.
 
-**What is inside a reason?** “With the recording, more mistakes get corrected” is a **fact**: it can be found out by counting, even if nobody has counted yet. “It matters more that nobody sings in fear” is a **value**: it says what weighs more. Two people can accept the same facts, give the values different weight and decide differently, without either of them reasoning badly. On the other hand, “we have to look after the group” works for whoever wants to record and for whoever does not: the reason that decides is missing.
+**What is inside a reason?** “With the recording, more mistakes get corrected” is a **fact**: it can be found out by counting, even if nobody has counted yet. “It matters more that nobody sings in fear” is a **value**: it says what weighs more. Two people can accept the same facts, give the values different weight and decide differently, without either of them reasoning badly. On the other hand, “we have to do things properly” works for whoever wants to record and for whoever does not: the reason that decides is missing.
 
 **Is that yes valid?** The workshop asks people to sign: “I accept the processing of my voice.” Whoever does not sign does not sing in the show.
 

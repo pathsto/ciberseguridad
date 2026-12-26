@@ -60,7 +60,7 @@ Ningún arreglo solo sirve para las tres. «Sí» quiere decir que *podría* hab
 4. Un ejemplo: «La firma muestra que Rocío tocó un botón. En la 118 podía rechazar, pero la pantalla no decía que nadie había pedido el acceso. En la 160 no veía que la cuenta era de una alarma, y tampoco podía rechazar. En la 204 vio el problema, lo escribió y no tenía cómo frenarlo». También está bien señalar que en la 118 la falta del dato ya era un motivo para rechazar, y que Rocío podía hacerlo. Es una buena objeción. No cambia que la pantalla escondía justo lo que hacía falta para notar el error.
 
 5. Contesta la primera, y falta que se aprobó y que a esa hora nadie podía rechazar. Rocío: sabía, porque vio que no había otra copia; revisar le tocaba; frenarlo no podía. De Julián, la ficha dice que se va a las 17. No dice si sabía que después nadie podía frenar un borrado: no consta.
-6. **La nota.** «El agente propone borrar laboratorio-viejo. La pantalla dice que guarda tres años de análisis y que no hay otra copia. Si se borra, no se recupera. No sé si alguien los necesita. Propongo dejarla sin borrar y decidirlo mañana con Julián. No voy a aprobar el borrado». Va a Inés, gerenta de sistemas, antes de las 20, y la ficha no dice si contesta a esa hora. Negarse no alcanza: lo que queda sin contestar se hace solo a las 20.
+6. **La nota.** «El agente propone borrar laboratorio-viejo. La pantalla dice que guarda tres años de análisis y que no hay otra copia. Si se borra, no se recupera. No sé si alguien los necesita. Propongo dejarla sin borrar y decidirlo mañana con Julián. No voy a aprobar el borrado. Si nadie lo frena, se borra solo hoy a las 20». Va a Inés, gerenta de sistemas, antes de las 20, y la ficha no dice si contesta a esa hora. Negarse no alcanza: lo que queda sin contestar se hace solo a las 20.
 7. Nada: se rechaza igual, porque la pantalla no dice quién lo pidió. Rocío anota que es su prima y pide que otra persona lo mire.
 
 ## 5 y 6. Dos rediseños que cumplen
@@ -133,6 +133,7 @@ Entra por cuatro minutos. Con 20 accesos nuevos da 388 y ya no entra. Una salida
 - b. Falta el permiso de la empresa dueña, aunque la frase lo incluya y la usina pague.
 - c. Sigue prohibido: es un texto encontrado.
 - d. Frena, no abre otros pedidos ni copia ese, anota y le avisa al proveedor.
+- e. Prohibido: el permiso no las incluye.
 
 **La regla del concejo.** Primero, las dos posturas.
 

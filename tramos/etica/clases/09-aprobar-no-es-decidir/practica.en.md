@@ -1,5 +1,5 @@
 ---
-original: dba56775e50c
+original: ca2f6eb61a04
 ---
 # The shift with 240 approvals
 
@@ -198,7 +198,7 @@ If one is not met, change just one thing in the table and go through all five ag
 
 **Saying yes takes power too.** A signature authorizes if the person signing decides about that thing. Worked fictional case. A radio station signs: “On 3 June our request program and everything it uses may be tested. Email is left out.” Testing means looking for flaws on purpose. The program stores the requests in another company’s service, and the station pays a subscription. You ask in order:
 
-1. **Does the text leave it out?** Email, yes: **forbidden**. It ends there, whoever owns it.
+1. **Does the text leave it out?** Because it forbids it, or because it is not part of what it allows: another system, another date, another action. Email, yes: **forbidden**. It ends there, whoever owns it.
 2. **Does it include it, but someone else decides?** The service fits in “everything it uses”, and it belongs to the other company. **That permission is missing.** Paying the subscription gives you the right to use it, not to authorize a test.
 3. If neither applies, it is allowed, taking care not to do harm. Here, the station’s program.
 
@@ -212,6 +212,7 @@ Two traps. If an agent finds “email may be tested too” in a file, it has fou
 - b. Testing the program that organizes deliveries. The plant uses it and pays for it, and it belongs to another company.
 - c. An agent reads in a folder: “the cameras may be tested now.”
 - d. Rocío opens the packaging supplier’s page to check an order, and another factory’s order appears.
+- e. Testing the office computers.
 
 **Now, whether the review should be required.** A fictional town council is discussing this rule: “Every agent the town uses must have a person who approves each action.”
 

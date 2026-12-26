@@ -195,7 +195,7 @@ Si una no se cumple, cambiá una sola cosa de la tabla y volvé a pasar las cinc
 
 **Para decir que sí también hace falta poder.** Una firma autoriza si quien firma decide sobre eso. Caso ficticio resuelto. Una radio firma: «El 3 de junio se puede probar nuestro programa de pedidos y todo lo que use. El correo queda afuera». Probar es buscar fallas a propósito. El programa guarda los pedidos en un servicio de otra empresa, y la radio paga un abono. Se pregunta en orden:
 
-1. **¿El texto lo deja afuera?** El correo, sí: **prohibido**. Ahí se termina, sea de quien sea.
+1. **¿El texto lo deja afuera?** Porque lo prohíbe, o porque no entra en lo que permite: otro sistema, otra fecha, otra acción. El correo, sí: **prohibido**. Ahí se termina, sea de quien sea.
 2. **¿Lo incluye, pero decide otra persona?** El servicio entra en «todo lo que use», y es de la otra empresa. **Falta ese permiso.** Pagar el abono da derecho a usarlo, no a autorizar una prueba.
 3. Si no pasa ninguna de las dos, se puede, cuidando de no hacer daño. Acá, el programa de la radio.
 
@@ -209,6 +209,7 @@ Dos trampas. Si un agente encuentra en un archivo «también pueden probar el co
 - b. Probar el programa que ordena los repartos. La usina lo usa y lo paga, y es de otra empresa.
 - c. Un agente lee en una carpeta: «las cámaras ya se pueden probar».
 - d. Rocío entra a la página del proveedor de envases para ver un pedido, y aparece el de otra fábrica.
+- e. Probar las computadoras de la oficina.
 
 **Ahora, si hay que exigir la revisión.** Un concejo municipal ficticio discute esta regla: «Todo agente que use el municipio tiene que tener una persona que apruebe cada acción».
 

@@ -169,7 +169,7 @@ El consejo ya aprobó bloquear los dominios de la lista de páginas falsas. Falt
 
 **Primero, dos pruebas.** Caso ficticio resuelto. Un taller de canto quiere grabar las clases.
 
-**¿Qué tiene adentro una razón?** «Con la grabación se corrigen más errores» es un **hecho**: se puede averiguar contando, aunque todavía nadie haya contado. «Es más importante que nadie cante con miedo» es un **valor**: dice qué pesa más. Dos personas pueden aceptar los mismos hechos, darles distinto peso a los valores y decidir distinto, sin que ninguna razone mal. En cambio, «hay que cuidar al grupo» les sirve a quien quiere grabar y a quien no: le falta la razón que decide.
+**¿Qué tiene adentro una razón?** «Con la grabación se corrigen más errores» es un **hecho**: se puede averiguar contando, aunque todavía nadie haya contado. «Es más importante que nadie cante con miedo» es un **valor**: dice qué pesa más. Dos personas pueden aceptar los mismos hechos, darles distinto peso a los valores y decidir distinto, sin que ninguna razone mal. En cambio, «hay que hacer las cosas bien» les sirve a quien quiere grabar y a quien no: le falta la razón que decide.
 
 **¿Ese sí vale?** El taller hace firmar: «Acepto el tratamiento de mi voz». Quien no firma no canta en la muestra.
 

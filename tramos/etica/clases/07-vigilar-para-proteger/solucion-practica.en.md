@@ -1,5 +1,5 @@
 ---
-original: d75ce96bb0e0
+original: 67121c4cd2f9
 ---
 # One possible solution
 
@@ -15,7 +15,7 @@ Compare the reasons, not the words. Where there is only one answer, it comes fro
 ## 2. Who is affected
 
 1. The customers: their data is circulating. People who write to the staff on the chat: their messages would be read too. Another answer is fine if you say how they are affected.
-2. If the schedule gets out again, nobody finds out: the customers pay for it.
+2. If the schedule gets out again, nobody finds out from the network or from the service: the customers pay for it. The fake pages stay unblocked, and that affects the staff: someone may fall for one again.
 3. It says one customer was called. It does not say whether there were more. “I suppose there were more calls, because the whole schedule is circulating” is fine; “there was only one” is not.
 
 ## 3. The five measures

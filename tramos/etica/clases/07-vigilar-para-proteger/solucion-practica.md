@@ -12,7 +12,7 @@ Compará las razones, no las palabras. Donde hay una sola respuesta, sale de la 
 ## 2. A quién le toca
 
 1. Los clientes: sus datos circulan. Quienes le escriben al personal por el chat: también los leerían. Vale otra respuesta si decís qué les toca.
-2. Si la agenda vuelve a salir, nadie se entera: lo pagan los clientes.
+2. Si la agenda vuelve a salir, nadie se entera por la red ni por el servicio: lo pagan los clientes. Las páginas falsas siguen sin bloquearse, y eso le toca al personal: alguien puede volver a caer en una.
 3. Dice que llamaron a una clienta. No dice si hubo más. «Supongo que hubo más llamadas, porque la agenda entera circula» vale; «fue una sola», no.
 
 ## 3. Las cinco medidas
