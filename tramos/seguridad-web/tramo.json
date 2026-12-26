@@ -121,6 +121,7 @@
     {
       "numero": 15,
       "titulo": "Fallar sin abrir la puerta ni contar de más: errores y registros",
+      "carpeta": "15-fallar-sin-abrir-la-puerta",
       "practica": "Qué se aprende: que un error no dé permiso ni muestre datos internos, y que el registro alcance para saber qué pasó. Leer «How to prevent» en A10 de OWASP Top 10:2025, y «Which events to log» y «Data to exclude» en la guía de registros de OWASP, en inglés. Provocar tres fallas: la comprobación de permiso lanza una excepción y deja pasar, una operación queda por la mitad y una página de error muestra la consulta y la ruta de un archivo. Arreglar: ante la duda se niega, se deshace la operación entera y la persona ve un mensaje general con una referencia. Escribir los eventos como una línea JSON con hora UTC, quién actuó, a nombre de quién, acción, objeto, resultado y referencia, sin contraseñas, cookies ni tokens. Probar un nombre de usuario con un salto de línea y comprobar que no inventa un evento. Con un registro nuevo, contestar tres preguntas y marcar cuál no se puede contestar y qué campo falta. Resultado: las pruebas de las tres fallas y las respuestas con el campo que las sostiene. No necesita otra clase del tramo; recuerda qué es una transacción."
     },
     {
