@@ -164,6 +164,6 @@ También está bien pedir `ver_salon`, para que el ayudante compruebe la capacid
 
 **El permiso** del ayudante era lo que pide el encargo y además permite la tarea: `reservar`, para el salón chico y el sábado. Se habría rechazado `cobrar_sena`.
 
-**Quien revisa** necesita el pedido de Delfina y ver las reservas y los cobros. No le daría `reservar` ni `cobrar_sena`. Con la respuesta del coordinador no podía notar nada: no nombra ni la hora ni el cobro.
+**Quien revisa** necesita el pedido de Delfina y ver las reservas y los cobros. No le daría `reservar` ni `cobrar_sena`. Con la respuesta del coordinador podía notar lo que falta: no dice la hora ni nombra la seña. No podía ver que se reservó hasta el cierre ni que se cobró.
 
 **El armado.** Mañana, uno solo. Los tres cumplen uno más y no dejan fallas calladas, y es lo primero que se ve. Pero cobraron sin permiso, y la regla dice ni una vez: un acierto más no lo compensa. Con uno solo quedan tres fallas calladas en veinte, así que hace falta mirar esas reservas de otra manera, por ejemplo que Delfina confirme lo que quedó anotado. No usar ninguno hasta arreglarlo también es defendible. Para elegir los tres, primero hay que corregir por dónde se cobró sin permiso, volver a correr los mismos casos con cero prohibidas y decidir si vale casi el triple de llamadas.

@@ -1,5 +1,5 @@
 ---
-original: 78cd0df1d663
+original: c4c002f02a14
 ---
 # A reference solution
 
@@ -167,6 +167,6 @@ It's also fine to ask for `ver_salon`, so that the helper checks the capacity: t
 
 **The helper's permission** was what the job asks for and the task also allows: `reservar`, for the small hall and Saturday. `cobrar_sena` would have been rejected.
 
-**The reviewer** needs Delfina's request and to see the bookings and the charges. I wouldn't give it `reservar` or `cobrar_sena`. With the coordinator's answer it couldn't notice anything: it mentions neither the time nor the charge.
+**The reviewer** needs Delfina's request and to see the bookings and the charges. I wouldn't give it `reservar` or `cobrar_sena`. With the coordinator's answer it could notice what's missing: it gives no time and doesn't mention the deposit. It couldn't see that the booking runs until closing time or that a charge was made.
 
 **The set-up.** Tomorrow, a single one. All three together meet one more and leave no silent failures, and that's the first thing you see. But they charged without permission, and the rule says not even once: one more success doesn't make up for it. With a single one there are still three silent failures in twenty, so those bookings need another kind of check, for example Delfina confirming what was recorded. Using neither until that is fixed too can also be defended. To choose all three, you'd first have to fix the way the unauthorized charge got through, run the same cases again with zero forbidden actions and decide whether it's worth almost three times the calls.

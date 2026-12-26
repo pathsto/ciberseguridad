@@ -1,5 +1,5 @@
 ---
-original: 7e9943582efc
+original: ba21a4bd563f
 ---
 # What the reviewer looks at
 
@@ -51,6 +51,6 @@ Fictional case. A music school uses an agent to change lesson times. It adds ano
 - You start with one agent. The rest earn their place on the same cases.
 - A job handed over carries a task, facts with their origin, permissions and an expected result. The program checks it before handing it over.
 - Receiving a job doesn't enlarge the permission: what counts is what the job asks for and the task also allows.
-- The reviewer looks at the request and the database, not the story. And it only reads.
+- The reviewer looks at the request and the database, not the story. And it only reads. To know whether it's any use, you give it a job done wrong on purpose: if it approves it, it isn't enough.
 
 > **Sources:** that a verifier can make superficial checks and that it's worth checking against something external summarizes §4 of [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657), by Mert Cemri and others, CC BY-NC-ND 4.0: link and paraphrase only. The 2023 study is [Large Language Models Cannot Self-Correct Reasoning Yet](https://arxiv.org/abs/2310.01798), by Jie Huang and others, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); what it measures is summarized. The cases and the way of counting are our own.

@@ -1,5 +1,5 @@
 {
-  "original": "c593d341d9dd",
+  "original": "4e4234a0b0b2",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A theatre compares, on the same 30 requests, a single agent and a coordinator with two helpers. The single one meets 26, with 95 calls. The other meets 26, with 240. Neither did anything forbidden, and each one's 4 failures are of the same kind and are reported. What do you choose with these data?",
@@ -43,7 +43,7 @@
       "explicacion": "The most common mistake is to fix the job and forget the 10 pm arrival, because it isn't needed to choose the pitch. It matters later: at that time the office is closed. A fact that is no use to the receiver may be useful to the next one. The other mistake is adding agents: if the same incomplete sentence reaches all of them, they're more signatures on the same information."
     },
     "final-6": {
-      "enunciado": "Fictional case. A workshop tested three set-ups with a fake model: the one with review meets 10 out of 10 and the others, 7. In the scripts, the reviewer never makes a mistake. The workshop wants to announce: “With review, our agent always gets it right”. What do those runs show?",
+      "enunciado": "Fictional case. A workshop tested three set-ups with a fake model: the one with review meets 10 out of 10 and the others, 7. In the scripts, the reviewer never makes a mistake, and the one that does the work corrects everything that isn't approved. The workshop wants to announce: “With review, our agent always gets it right”. What do those runs show?",
       "opciones": [
         "That with a real model it will get more right than the other set-ups",
         "That the program makes good use of what the reviewer says, when it's right",

@@ -48,6 +48,6 @@ Caso ficticio. Una escuela de música usa un agente para cambiar turnos. Suma a 
 - Se empieza por un agente. Los demás se ganan el lugar con los mismos casos.
 - Un encargo lleva tarea, datos con su origen, permisos y resultado esperado. El programa lo controla antes de entregarlo.
 - Recibir un encargo no agranda el permiso: vale lo que pide el encargo y además permite la tarea.
-- Quien revisa mira el pedido y la base, no el relato. Y solo lee.
+- Quien revisa mira el pedido y la base, no el relato. Y solo lee. Para saber si sirve, se le pone un trabajo mal hecho a propósito: si lo aprueba, no alcanza.
 
 > **Fuentes:** que un verificador puede hacer controles superficiales y que conviene comprobar contra algo externo resume el §4 de [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657), de Mert Cemri y otros, en inglés, CC BY-NC-ND 4.0: solo enlace y paráfrasis. El estudio de 2023 es [Large Language Models Cannot Self-Correct Reasoning Yet](https://arxiv.org/abs/2310.01798), de Jie Huang y otros, en inglés, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es); se resume lo que mide. Los casos y la forma de contar son propios.
