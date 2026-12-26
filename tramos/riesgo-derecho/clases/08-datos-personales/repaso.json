@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una sastrería anota las medidas de cada cliente en un cuaderno, les saca una foto con el teléfono y las manda por mensaje a la costurera. Alguien tacha una hoja del cuaderno y dice: «Listo, ya no tenemos sus medidas». ¿Es cierto?",
+      "respuesta_modelo": "No. Quedan la foto en el teléfono y el mensaje, en el teléfono de la sastrería y en el de la costurera.",
+      "explicacion": "El dato es uno y sus copias son varias. Tachar una hoja cambia una sola. El error más probable es pensar en el lugar donde se anotó primero y olvidarse de los lugares por donde pasó. Para encontrarlos, seguí el recorrido: quién lo escribió, quién lo recibió y con qué. Si alguno de esos teléfonos guarda copias automáticas, hay más."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca borra el lunes la ficha de una persona. El miércoles se rompe el disco y restaura la copia de seguridad del domingo. ¿Qué pasa con esa ficha?",
+      "opciones": [
+        "Sigue borrada, porque borrar es definitivo",
+        "Vuelve a aparecer, porque la copia es anterior",
+        "Queda dañada, porque la copia y el disco no coinciden"
+      ],
+      "correcta": 1,
+      "explicacion": "Vuelve. La copia del domingo guarda lo que había el domingo, y la ficha estaba. El error más probable es creer que borrar en un lugar borra también en las copias anteriores. Restaurar trae de vuelta lo que hacía falta y lo que ya se había sacado: por eso hay que saber qué se borró después de la copia."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una ferretería averigua si un proveedor borró una lista de clientes. Nadie se lo preguntó y no hay ningún mensaje sobre el tema. ¿Qué se puede escribir?",
+      "opciones": [
+        "Que la borró, porque nadie avisó de un problema",
+        "Que la guarda, porque nadie le pidió nada",
+        "Que no consta, y a quién preguntarle"
+      ],
+      "correcta": 2,
+      "explicacion": "No consta. Falta el dato y se puede pedir. Las otras dos convierten un silencio en una respuesta. El error más probable es el primero, porque es el que tranquiliza. En esta clase, cada «ya está borrado» va a necesitar que alguien lo haya hecho o lo haya confirmado."
+    }
+  ]
+}
