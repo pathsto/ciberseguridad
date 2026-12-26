@@ -1,0 +1,167 @@
+{
+  "id": "seguridad-web/09",
+  "titulo": "La sesión: del ingreso a la salida",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un pedido y una respuesta HTTP: método, ruta, cabeceras y código de estado, como en la clase 12 de Redes de datos. La lectura recuerda para qué sirve una cookie.",
+    "Decir qué aporta un texto al azar y por qué una contraseña lleva un hash lento, como en las clases 2 y 7 de Criptografía aplicada. El repaso lo recuerda.",
+    "Leer y completar un programa corto en Python, con funciones y diccionarios, y una consulta SQL con parámetros, como en la clase 12 de Datos y bases de datos.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Flask y las pruebas con unittest se explican acá."
+  ],
+  "entender": [
+    "Por qué una cookie firmada y correcta puede ser de una sesión que ya terminó.",
+    "Qué tiene que recordar el servidor para poder cortar una sesión, y en qué momentos hacerlo.",
+    "Qué limita cada atributo de la cookie, y qué se ve y qué no con un cliente de prueba."
+  ],
+  "construir": {
+    "que": "Las reglas de una tabla de sesiones para una aplicación en Flask, con una prueba por regla y una tabla de ocho momentos donde se prueba una copia vieja de la cookie.",
+    "comprobar": "Corré las pruebas antes de cada arreglo: tienen que fallar en la línea de la copia. Después pasan todas. El caso que descubre un trabajo mal hecho es la copia de la cookie del mismo navegador que cambió la contraseña: si entra, falta un identificador nuevo. Comprobá también lo que tiene que seguir abierto: el otro navegador después de salir, y la cuenta de otra persona siempre."
+  },
+  "objetivos": [
+    "Leer el contenido de una cookie firmada sin su clave y decir qué impide la firma y qué no.",
+    "Predecir y comprobar en qué momentos una copia de la cookie sigue entrando.",
+    "Escribir las reglas que cambian, vencen y borran una sesión en el servidor, cada una con una prueba que falle antes.",
+    "Decidir qué sesiones se cortan al salir y al cambiar la contraseña, y cuáles tienen que seguir.",
+    "Explicar qué limita y qué deja sin cubrir cada atributo de la cookie, y separar la configuración de producción de la local."
+  ],
+  "minutos": 295,
+  "bibliografia": [
+    {
+      "ref": "sesiones-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Session Expiration» y «Renew the Session ID After Any Privilege Level Change» son las lecturas de las partes 1 y 3."
+    },
+    {
+      "ref": "flask-sesiones",
+      "grupo": "base",
+      "para_que": "En inglés. Qué puede hacer con la cookie de Flask la persona que la tiene."
+    },
+    {
+      "ref": "flask-config",
+      "grupo": "base",
+      "para_que": "En inglés. `PERMANENT_SESSION_LIFETIME`: hasta cuándo acepta Flask una firma."
+    },
+    {
+      "ref": "cookies-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Los atributos de la cookie y los prefijos del nombre, para la parte 6."
+    },
+    {
+      "ref": "guia-cookies-mdn-es",
+      "grupo": "base",
+      "para_que": "En castellano. Para qué sirve una cookie, y `Secure`, `HttpOnly` y `SameSite`. No trata los prefijos."
+    },
+    {
+      "ref": "guia-cookies-mdn-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma guía, más completa: prefijos y la excepción de `localhost`."
+    },
+    {
+      "ref": "ingreso-owasp-es",
+      "grupo": "base",
+      "para_que": "En castellano. Lista corta para repasar tus reglas de sesión."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se mandan pedidos a la aplicación sin abrir un puerto. Usa pytest; acá se usa unittest."
+    },
+    {
+      "ref": "asvs-owasp",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El capítulo V7 es una lista numerada de requisitos de sesión para comparar con la tuya."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La computadora de la biblioteca (8 min)",
+      "texto": "Caso ficticio. El lunes, Nora entra a la página de su club de remo desde una computadora de la biblioteca, reserva un bote y aprieta «Salir». La página le vuelve a pedir la contraseña. El martes ve una reserva que no hizo y cambia la contraseña desde su casa. El miércoles aparece otra. En la computadora de la biblioteca, alguien había copiado el lunes la cookie de ese navegador, mientras Nora estaba adentro. ¿Cómo puede ser que siguieran entrando el martes y el miércoles? Anotá en qué momentos tendría que haber dejado de servir esa copia, y qué tendría que hacer el servidor en cada uno. Contestá sin buscar y explicá por qué. Guardá la respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "La cookie que se lee y no se corta (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué sabe el servidor (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cuándo nace, cuándo cambia y cuánto dura (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "El identificador y los dos relojes (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuándo termina, y qué se le pide al navegador (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué queda abierto (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/09-la-sesion",
+      "verifica": "labs/09-la-sesion/check.sh",
+      "titulo": "Que el servidor pueda cortar la sesión (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate a quién le llega lo que describe: al navegador que hizo el pedido, a la copia o a la tabla. Si habla de una prueba, preguntate qué otra regla podría dar el mismo resultado.",
+      "titulo": "Las notas para quien siga (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

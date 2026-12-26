@@ -1,0 +1,28 @@
+{
+  "original": "f604bf2bc64e",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A toy shop’s contract with the company that hosts its website says that the shop may test the security of the website if it gives notice. On the website there is an agent that answers questions, from another company, with another contract that does not mention tests. The shop has already given notice. Can it test the agent as well?",
+      "opciones": [
+        "Yes: the agent appears inside the website",
+        "Not for now: nobody who can give that permission has given it",
+        "No, never: someone else’s agent cannot be tested"
+      ],
+      "explicacion": "Not for now. The company that hosts the website spoke about the website, and the agent belongs to another one. You have to ask the agent’s company for permission in writing and wait for the answer. The first option confuses where something is seen with who decides about it. The third closes a door that nobody closed: with a permission, it can be done."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A supplier may take weeks to discover that someone read data without permission. Which of these time limits cannot run out before the supplier knows, and does not let it choose when it starts counting either?",
+      "opciones": [
+        "48 hours from when someone read the data",
+        "48 hours from when it finishes investigating",
+        "48 hours from when it finds out about the reading"
+      ],
+      "explicacion": "From when it finds out. The number is the same in all three: what changes is the moment. From when someone read, the time may run out before anyone knows. From when it finishes investigating, the supplier decides when it finishes. It is also worth asking for the report to say when it found out, so that there is a record."
+    },
+    "c3-3": {
+      "enunciado": "Go back to the workshop’s clause: “Data will be deleted in due course at the end of the service”. Say which parts are missing and write it again.",
+      "respuesta_modelo": "Missing: who deletes, which data, within how long, what record is left and what happens with the copy first. “When the service ends, for any reason, the Supplier gives the workshop a copy of its data within 10 calendar days. At 20 days it deletes everything, from its backup copies too, and confirms it in writing. If the workshop does not answer, it deletes it anyway”.",
+      "explicacion": "The time limit may be different. What cannot be missing is a number and when it is counted from, because “in due course” leaves the date in the hands of one side. “At the end” says when it starts, not when it has to be done. If you did not include handing over a copy, look at the order: after deleting there is nothing left to hand over."
+    }
+  }
+}

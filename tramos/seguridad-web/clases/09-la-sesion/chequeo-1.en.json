@@ -1,0 +1,32 @@
+{
+  "original": "deca5d53837b",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Iris signs in to a club’s page from a borrowed computer and presses “Sign out”. The page asks for the password again. Someone had copied that browser’s cookie before. What do you need to find out whether that copy still works?",
+      "opciones": [
+        "Look at whether the browser Iris used deleted its cookie",
+        "Look at what the server writes down at sign-out, and whether it checks it later",
+        "Look at whether the cookie travels encrypted between the browser and the server"
+      ],
+      "explicacion": "Look at the server. The copy is somewhere else, and the order to delete it does not reach it. It only stops working if the server writes down that that session ended and checks it on each request. That the page asks for the password shows that that browser no longer has the cookie. Encryption on the way makes it harder to copy, but here it has already been copied. The most common mistake is taking what is seen on one screen as proof of what happens on the others."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An application’s signed cookie carries `{\"cuenta_id\": 7, \"nota\": \"debe dos cuotas\"}`: the account, and a note that says the person owes two instalments. Whoever wrote it says: “it is signed, so the note is private”. What do you answer?",
+      "opciones": [
+        "That they are right, as long as the signing key does not leave the server",
+        "That they are half right: only the browser can read it, not the person",
+        "That the person can read the note; what they cannot do is change it"
+      ],
+      "explicacion": "That they can read it. The signature prevents the data from being changed unnoticed, and does not hide it. It is written in base64, which is undone without a key. Keeping the key safe protects the signature, not the reading. And what the browser keeps can be seen by whoever uses it. If the note is not for that person, it goes on the server."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An application with signed cookies needs to cut off the sessions of **one** account, without throwing out everyone else. Which of these changes does it?",
+      "opciones": [
+        "Keep a date on the account and reject the cookies signed before it",
+        "Change the key with which the server signs all the cookies",
+        "Add the person’s full name to the cookie’s data"
+      ],
+      "explicacion": "The date on the account. On each request it is compared with the moment of the signature, and moving it forward leaves out all of that account’s sessions. Changing the key also cuts off, but everyone. The name is one more piece of data inside the cookie: the copy carries it all the same. A table is not the only way. What those that work have in common is that the server keeps something and checks it."
+    }
+  }
+}

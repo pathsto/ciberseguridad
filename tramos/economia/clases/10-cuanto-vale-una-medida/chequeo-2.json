@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Una medida evita la mitad de lo que una organización pierde por año en incidentes. Otra, distinta, también evita la mitad. Cada una funciona igual, esté o no la otra. ¿Qué parte evitan las dos juntas?",
+      "opciones": [
+        "Toda la pérdida",
+        "Tres cuartos",
+        "La mitad"
+      ],
+      "correcta": 1,
+      "explicacion": "Tres cuartos. Una deja la mitad, y la otra evita la mitad de eso: queda un cuarto. «Toda» suma los porcentajes, como si las dos actuaran sobre la pérdida completa. «La mitad» sería cierto si las dos evitaran exactamente lo mismo, pero acá cada una funciona igual con o sin la otra."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Volvé a la radio: pierde 8000 por año en promedio; la A cuesta 1000 y evita el 40 %; la B cuesta 1500 y evita el 25 %. La A ya está puesta. Por el promedio, ¿conviene sumar la B?",
+      "opciones": [
+        "Conviene: evita 2000 y cuesta 1500",
+        "No conviene: evita 1200 y cuesta 1500",
+        "Conviene: las dos juntas evitan 4400 y cuestan 2500"
+      ],
+      "correcta": 1,
+      "explicacion": "No conviene. Con la A quedan 4800, y la B evita el 25 % de eso, 1200. El total sube de 5800 a 6100. Los 2000 son lo que evita la B cuando está sola. Los 4400 contra 2500 son ciertos, pero comparan las dos con no hacer nada, y de esos 4400, la A sola ya evitaba 3200. Lo que tenías que completar: la B deja el 75 % y su total es 7500; las dos dejan el 45 %, 3600; con 2500 de costo, 6100."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un folleto dice: «Nuestro filtro evita el 60 % de la pérdida y nuestro aviso, el 50 %. Juntos, 110 %: protección total y un margen extra». Cada uno funciona igual con o sin el otro. ¿Qué parte evitan juntos? ¿Qué te avisaba, sin hacer la cuenta, que algo estaba mal?",
+      "respuesta_modelo": "El 80 %: uno deja el 40 % y el otro, la mitad de eso, el 20 %. Avisaba el 110 %: no se puede evitar más de lo que se pierde.",
+      "explicacion": "Se multiplica lo que cada uno deja, 0,4 por 0,5, y el resto es lo evitado. Aunque la suma diera menos de 100 %, también estaría mal: con 40 y 25 % da 65, y lo correcto es 55."
+    }
+  ]
+}
