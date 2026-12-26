@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca pierde 9000 pesos por año, en promedio, por incidentes. Le ofrecen una medida de 4000 por año que evita un tercio de esa pérdida. Mirando solo el promedio, ¿conviene?",
+      "opciones": [
+        "Conviene: deja la pérdida en 6000, que es menos que 9000",
+        "No conviene: evita 3000 por año y cuesta 4000",
+        "Conviene: evita pérdidas todos los años y su costo es fijo"
+      ],
+      "correcta": 1,
+      "explicacion": "No conviene. Evita 3000 y cuesta 4000: el total pasa de 9000 a 10 000. La primera opción mira solo lo que queda y se olvida de lo que se paga. La tercera no compara montos. Puede haber otras razones para pagarla, pero no salen del promedio."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un taller, cada mes hay un 1 % de probabilidad de un incidente que cuesta 25 000 pesos en promedio. Una medida baja a la mitad cada pérdida. Con la medida puesta, ¿cuánto se pierde en promedio por año, sin contar lo que cuesta la medida?",
+      "opciones": [
+        "125",
+        "1500",
+        "3000"
+      ],
+      "correcta": 1,
+      "explicacion": "1500. Son 0,12 incidentes por año, y cada uno cuesta 12 500 en lugar de 25 000. 125 es la pérdida de un mes. 3000 es la de un año sin la medida."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "En el club de remo, alguien escribe: «Sin la medida perdemos 2400 y con ella, 1200: evitamos 1200. Además, el total baja de 2400 a 1680: otros 720. Ganamos 1920 por año». ¿Qué está bien y qué está mal?",
+      "respuesta_modelo": "Están bien los 1200 evitados y los 720 de diferencia entre los totales. Está mal sumarlos: los 720 ya son los 1200 menos los 480 que cuesta la medida. Se ganan 720.",
+      "explicacion": "Hay dos caminos y los dos dan 720: restar los totales, o tomar lo evitado y descontar el costo. Una señal de que algo se contó dos veces: nadie puede ganar 1920 con una medida que evita 1200."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El registro de la puerta de un depósito anota cada entrada, con hora y tarjeta. No anota las salidas. A las 20:00 muestra que hoy entraron tres personas. ¿Qué podés decir con ese registro?",
+      "opciones": [
+        "Que a las 20:00 no queda nadie adentro",
+        "Que hoy entraron tres personas",
+        "Que las tres siguen adentro"
+      ],
+      "correcta": 1,
+      "explicacion": "Que entraron tres personas. El registro no anota salidas, así que no sirve para saber si alguien sigue adentro ni si se fueron todas. En la clase 5 separaste lo que una evidencia muestra de lo que no muestra. El error más común es tomar lo que un registro no anota como algo que no pasó."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una cooperativa, solo la directora puede aceptar riesgos. El técnico escribe: «Porque el disco es viejo, podemos perder un día de pedidos. Lo aceptamos hasta el 31 de marzo». Lo firma él. ¿Qué pasa con esa aceptación?",
+      "opciones": [
+        "Vale: explica el riesgo y tiene fecha",
+        "Vale: la firmó quien mejor conoce el disco",
+        "No vale: falta la firma de quien puede"
+      ],
+      "correcta": 2,
+      "explicacion": "No vale todavía, porque la firma alguien que no puede aceptar ese riesgo. En la clase 3 viste que una aceptación necesita las tres cosas: quien puede, sabiendo qué queda y hasta cuándo. Acá están las dos últimas. Conocer bien el disco sirve para explicarlo, no para decidir por la directora."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un permiso escrito dice: «Del 1 al 5 de marzo podés probar el sitio de reservas de la hostería». El 4 de marzo, el encargado te pide por teléfono que pruebes también el correo de los empleados. ¿El permiso alcanza?",
+      "respuesta_modelo": "No. El permiso nombra el sitio de reservas y no el correo. La fecha está bien, pero el alcance no. Hace falta un permiso escrito que nombre el correo, dado por quien puede autorizarlo.",
+      "explicacion": "Un permiso dice qué cubre, cuándo y quién lo da, y hay que mirar las tres cosas. Lo practicaste en la clase 4 de Introducción a la seguridad. Si contestaste que sí porque el 4 de marzo está dentro del plazo, miraste solo la fecha."
+    }
+  ]
+}

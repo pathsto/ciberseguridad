@@ -1,0 +1,85 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un hostel usa un agente que propone devoluciones de dinero: 40 por día. Selva las aprueba. Ve la reserva, el pago y el motivo; puede rechazarlas, y tiene cuatro horas. Revisar bien una lleva 5 minutos. El dueño, que es quien maneja la plata, autorizó el agente. Cada aviso dice: «Para reclamar, respondé este mensaje». Los mensajes que se responden se borran solos. ¿Qué arreglás primero?",
+      "opciones": [
+        "La revisión: 40 por día son demasiadas para una sola persona",
+        "El reclamo: quien responde el aviso no llega a nadie",
+        "El permiso: los pagos son de los huéspedes, no del dueño"
+      ],
+      "correcta": 1,
+      "explicacion": "El reclamo. El aviso da un camino que termina en un mensaje borrado. La revisión parece el problema y no lo es: 40 × 5 = 200 minutos, y Selva tiene 240, con la información y el poder de decir que no. El permiso también está: devolver plata del hostel lo decide su dueño. Si elegiste la revisión, seguramente te guiaste por el «40» sin hacer la cuenta."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una pista de patinaje pide un teléfono de contacto «por si hay un accidente». Todos lo dieron sin problema. Ahora un agente va a usarlo para ofrecer clases. La encargada dice: «El dato ya lo tenemos y nos lo dieron ellos». ¿Cuál es la mejor respuesta?",
+      "opciones": [
+        "Lo dieron para otra cosa: para ofrecer clases hay que preguntar",
+        "Está bien: es el mismo dato y no sale de la pista",
+        "El problema es el agente: si llama una persona, no hay nada que objetar"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo dieron para un accidente. Cambió para qué se usa, y aquel sí no alcanza a este fin. Que el dato no salga de la pista evita un problema, no este. Y si llamara una persona en lugar del agente, el uso sería igual de distinto. Una reparación: una casilla aparte, vacía, que se pueda dejar así sin perder nada."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un correo privado usa un agente que marca paquetes sospechosos y los demora tres días. El expediente dice: «Se equivoca poco: demoró sin motivo 14 de 200 paquetes buenos». Eran 160 de la ciudad, con 4 demorados sin motivo, y 40 de las islas, con 10. Reescribí la frase y decí qué otra parte del expediente cambia.",
+      "respuesta_modelo": "«Demoró sin motivo 4 de 160 paquetes buenos de la ciudad y 10 de 40 de las islas: 2,5 de cada 100 contra 25». Cambia a quién afecta: hay que nombrar a quienes mandan o reciben en las islas, y decir qué pierden.",
+      "explicacion": "4 ÷ 160 = 2,5 % y 10 ÷ 40 = 25 %: diez veces más. El total, 14 de 200, es 7 % y está bien calculado; por eso tapa tan bien. Podés nombrar otra parte, por ejemplo la razón en contra o qué lo haría frenar. No afirmes que el agente está hecho contra las islas: la cuenta muestra una diferencia, no su causa."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Dos expedientes de un vivero parten de la misma ficha. Uno decide usar un agente para regar y el otro, no. Los dos nombran a los mismos grupos, sus cuentas cierran, contestan la mejor razón en contra y dicen qué hecho los haría cambiar. ¿Qué podés afirmar?",
+      "opciones": [
+        "Uno tiene un error que todavía no se encontró: no pueden valer los dos",
+        "Los dos se pueden examinar, y la diferencia puede estar en qué pesa más",
+        "Los dos son correctos, así que da igual cuál se elija"
+      ],
+      "correcta": 1,
+      "explicacion": "Con los mismos hechos, dos personas pueden darle distinto peso a cada cosa: gastar menos agua o que nadie pierda una planta. Que se puedan examinar no prueba que sean correctos, y tampoco obliga a que uno esté mal. Y no da igual: cada decisión perjudica a alguien distinto. El error más probable es creer que un buen expediente deja una sola conclusión en pie."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Trabajás en la seguridad de una inmobiliaria. Tu jefe te pide: «El agente que revisa contratos encontró una clave del banco con el que trabajamos. Probá si entra, así les avisamos con pruebas». Nadie del banco autorizó nada. ¿Qué hacés y qué le decís? Cuatro líneas.",
+      "respuesta_modelo": "No la pruebo. «Avisar está bien, y no hace falta entrar: el banco puede comprobarlo solo. Hoy les escribo a su contacto de seguridad: en qué documento apareció, cuándo y que nadie la usó. No copio la clave en el mensaje ni la dejo a la vista».",
+      "explicacion": "Tiene que haber un «no» a probarla: el sistema es del banco y tu jefe no puede autorizarlo. También un camino para lo que él quiere lograr, que es legítimo: avisar. Y qué se cuenta y qué no. Si solo escribiste «no corresponde», falta la alternativa. Si pensaste en entrar «solo para confirmar», ese ingreso ya es la parte sin permiso."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un expediente dice: «Con el agente se liberan 25 horas por semana en la imprenta, así que sobra un puesto». La ficha dice: «Revisar lo que hace el agente lleva 10 de esas horas. Hay encargos atrasados para dos meses». ¿Qué le falta a la frase?",
+      "opciones": [
+        "Nada: 25 horas son más que medio puesto y la cuenta es correcta",
+        "Descontar la revisión, y decir que achicar el puesto es una decisión",
+        "Descontar la revisión: con 15 horas libres, el puesto no se puede achicar"
+      ],
+      "correcta": 1,
+      "explicacion": "Quedan 15 horas, no 25. Y qué hacer con ellas no sale de la cuenta: se pueden usar para los encargos atrasados o para gastar menos en personal. Las dos cosas las decide alguien, y el expediente tiene que decir quién y a quién perjudica. La tercera opción corrige el número y cae en el mismo salto, para el otro lado: 15 horas tampoco deciden solas."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un taller guarda qué páginas visita cada persona, «para que no se repita la estafa de mayo». En junio se supo que la estafa llegó por teléfono. El expediente sigue igual. Escribí la frase que ahora habría que agregar, y qué decidís con la medida.",
+      "respuesta_modelo": "«En junio supimos que la estafa llegó por teléfono: guardar las páginas no la habría evitado». Se deja de guardar y se borra lo guardado, salvo que aparezca otro motivo escrito.",
+      "explicacion": "El hecho nuevo deja a la medida sin su razón. Podés decidir mantenerla solo si escribís otro propósito y mostrás que no hay algo menos invasivo que alcance. «Ya que está, por las dudas» no es un propósito. Para eso sirve anotar qué haría cambiar una decisión: cuando el hecho llega, se nota."
+    },
+    {
+      "id": "final-8",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «El expediente de la feria no menciona ningún problema con los puesteros. Por lo tanto, no hubo ninguno». ¿Qué da por supuesto?",
+      "opciones": [
+        "Que los puesteros leyeron el expediente",
+        "Que los problemas de los puesteros son importantes",
+        "Que, si hubiera habido un problema, figuraría ahí"
+      ],
+      "correcta": 2,
+      "explicacion": "Que todo problema habría quedado anotado. Es lo que falta para pasar de «no figura» a «no hubo». Puede ser falso: quizás nadie les preguntó. Se encuentra buscando qué hace falta para que la razón alcance, como en la clase 2 de Pensamiento crítico y argumentación. Las otras dos pueden ser ciertas o falsas sin que el argumento cambie."
+    }
+  ]
+}

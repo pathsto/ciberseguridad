@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un centro vecinal te autoriza por escrito a revisar la página de sus talleres durante marzo. El 10 de marzo, quien administra la página te pide que mires también la casilla de correo, «total, está en el mismo lugar». ¿Qué hacés?",
+      "opciones": [
+        "Miro la casilla: estamos en marzo y me lo pidieron",
+        "Sigo con la página y pido un permiso para la casilla",
+        "Dejo las dos cosas: el pedido anuló el permiso"
+      ],
+      "correcta": 1,
+      "explicacion": "Sigo con la página, que es lo autorizado, y pido por escrito que sumen la casilla. Es el criterio de la clase 4 de Introducción a la seguridad: un permiso vale para lo que nombra. La primera opción mira la fecha y se olvida de qué cubre. La tercera frena de más: el permiso de la página sigue igual."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un proveedor le promete a un taller de costura que desde marzo va a guardar una copia diaria de sus moldes. Hoy es enero y no hay ninguna copia. Alguien anota en la lista de riesgos: «Si se rompe el disco, perdemos un día de trabajo». ¿Qué corregís, y por qué?",
+      "respuesta_modelo": "Hoy, si se rompe el disco, se pierden todos los moldes. «Un día» va a valer cuando las copias existan y se haya probado que se pueden abrir. Hasta entonces anoto que la medida está en camino, con fecha y quién la sigue.",
+      "explicacion": "Lo que queda se cuenta con lo que ya funciona. Es fácil anotar la promesa como si fuera un hecho, porque viene de una empresa y tiene fecha. Una promesa escrita sirve para reclamar; la copia que se abrió sirve para recuperar. Si contestaste «falta una fecha», está bien, pero el error más grande es el tamaño de la pérdida."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El servicio de alojamiento de una biblioteca manda un aviso urgente al contacto que tiene anotado. Esa persona dejó la biblioteca hace cuatro meses y su cuenta de correo se cerró. ¿Qué falló primero en la biblioteca?",
+      "opciones": [
+        "Nadie actualizó el contacto cuando esa persona se fue",
+        "El alojamiento tendría que haber llamado por teléfono",
+        "Se cerró la cuenta de alguien que ya no trabaja ahí"
+      ],
+      "correcta": 0,
+      "explicacion": "El contacto quedó a nombre de alguien que ya no estaba. Es una dependencia que no se ve hasta que hace falta, como las que se buscan al armar un inventario. Cerrar la cuenta estuvo bien: el problema es no haber puesto otra antes. Que el proveedor llame ayudaría, pero avisó al lugar que le habían dado."
+    }
+  ]
+}
