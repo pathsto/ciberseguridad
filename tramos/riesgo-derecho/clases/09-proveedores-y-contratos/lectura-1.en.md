@@ -1,5 +1,5 @@
 ---
-original: d1765b514e58
+original: deb65dfeb8d3
 ---
 # Three answers and one clause
 
@@ -31,7 +31,7 @@ The three answers always come from the same place, the text:
 - **Forbidden:** a clause prevents it, promises the opposite or permits it only with a condition that is not met here.
 - **It does not say:** no clause answers it, or the one on the topic uses a word that is not enough to decide.
 
-A condition is part of the permission. If the notice of the rise had arrived ten days before, clause 3 did not permit it: **forbidden as it stands**.
+A condition is part of the permission. If the notice had arrived on 21 June, only ten days before the rise, clause 3 would not have permitted it: **forbidden as it stands**.
 
 ## How to search
 

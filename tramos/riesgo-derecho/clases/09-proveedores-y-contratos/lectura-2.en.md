@@ -1,5 +1,5 @@
 ---
-original: 922563fae2bf
+original: 0e743150e932
 ---
 # What the law adds when there is data
 
@@ -29,6 +29,7 @@ The decree that regulates that law, 1558/2001, adds in its article 25 that there
 | --- | --- |
 | Other companies | Prior written authorization from the controller. If it is general, the processor gives notice of each change and the controller can object (paragraph 2) |
 | What for | Only on documented instructions (3, point a) |
+| If something happens to the data | Help the controller comply with Articles 32 to 36 (3, point f). One of them, Article 33, asks the processor to notify without undue delay (paragraph 2) |
 | When it ends | Delete or return, **at the controller’s choice** (3, point g) |
 | How it is checked | Give the information needed to show compliance and allow audits (3, point h) |
 
@@ -55,4 +56,4 @@ Proportionate means that you do not ask the same of whoever stores the data of 9
 
 **Complete a reason.** A plant nursery ends its contract with the company that stored its customer list, and wants a copy. The contract does not mention the end. Finish this on your sheet: “Article 25 asks the company to… It says nothing about… That is why I…”.
 
-> **Sources:** National Congress of Argentina, [Law 25.326, updated text](https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion) (in Spanish), article 25, and National Executive of Argentina, [Decree 1558/2001, updated text](https://www.argentina.gob.ar/normativa/nacional/70368/actualizacion) (in Spanish), article 25 of Annex I, both [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). European Union, [Regulation (EU) 2016/679](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679), Article 28, on EUR-Lex, CC BY 4.0. Also adapted from [II. Establish control](https://www.ncsc.gov.uk/collection/supply-chain-security/principles-supply-chain-security/ii-establish-control), by the UK National Cyber Security Centre. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Accessed on 23 December 2026. Changes: translation, summary, table and our own cases. On that day there was a proposal to change other parts of the European regulation ([2025/0360(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD))), not yet approved: before using an article, open it again.
+> **Sources:** National Congress of Argentina, [Law 25.326, updated text](https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion) (in Spanish), article 25, and National Executive of Argentina, [Decree 1558/2001, updated text](https://www.argentina.gob.ar/normativa/nacional/70368/actualizacion) (in Spanish), article 25 of Annex I, both [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). European Union, [Regulation (EU) 2016/679](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679), Articles 28 and 33, on EUR-Lex, CC BY 4.0. Also adapted from [II. Establish control](https://www.ncsc.gov.uk/collection/supply-chain-security/principles-supply-chain-security/ii-establish-control), by the UK National Cyber Security Centre. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Accessed on 23 December 2026. Changes: translation, summary, table and our own cases. On that day there was a proposal to change other parts of the European regulation ([2025/0360(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360(COD))), not yet approved: before using an article, open it again.

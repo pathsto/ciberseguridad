@@ -1,6 +1,6 @@
 # Solución: dos contratos y diez situaciones
 
-En las partes 3, 4 y 7 la respuesta es una sola. Las cláusulas de la parte 5 admiten muchas redacciones: vale la tuya si pasa la parte 6.
+En las partes 3 y 7 la respuesta es una sola. En la 4, lo que cuenta es la cita. Las cláusulas de la parte 5 admiten muchas redacciones: vale la tuya si pasa la parte 6.
 
 ## 1. Las fuentes
 
@@ -26,7 +26,7 @@ Cada contrato resuelve bien algo que el otro calla. A dice qué pasa con los dat
 | 2 | **Permitido** | A3: del 20 de noviembre al 1 de enero hay 42 días y pedía 30; 12 % es menos que 15 %; es la primera suba del año |
 | 3 | **Prohibido** | B3: «No los usa, enteros ni en parte, para otros productos». Un mensaje sin el nombre sigue siendo una parte del mensaje |
 | 4 | **No lo dice** | A6 toca el tema, pero «cuando corresponda» no dice cuántos días ni quién decide. Las 24 horas de B6 son del otro contrato |
-| 5 | **Permitido** | A7: la consultora está designada por escrito, hay 14 días de aviso y pedía 10, y se indican días y horarios |
+| 5 | **Permitido** | A7: la consultora está designada por escrito, hay 14 días de aviso y pedía 10, y se indican días y horarios. A8 deja afuera las computadoras compartidas, no la aplicación que corre en ellas |
 | 6 | **No lo dice** | B7 obliga a contestar el correo, y lo contestaron al día siguiente. Ninguna cláusula habla de un registro ni de entregarlo |
 | 7 | **Prohibido** | A9: pide 60 días corridos y hay 20. Hasta ese plazo sigue prestando el servicio |
 | 8 | **No lo dice** | A7 permite probar «la aplicación del Cliente», que A1 define como la plataforma y su base de datos. B no habla de pruebas |
@@ -43,7 +43,7 @@ Cada contrato resuelve bien algo que el otro calla. A dice qué pasa con los dat
 
 **Si en la 4 pusiste «prohibido»** porque ocho días es demasiado, tenés un argumento, y sale del artículo 961: alguien cuidadoso habría avisado antes. Sirve para reclamar. No está escrito en A6, y esta tabla pide lo escrito.
 
-**Si en la 8 pusiste «prohibido»**, el resultado práctico es el mismo: hoy no se prueba. La diferencia es qué hacés después. A lo prohibido se le busca otra manera; a lo que nadie contestó se le manda una pregunta.
+**Si en la 8 pusiste «prohibido»**, el resultado práctico es el mismo: hoy no se prueba. La diferencia es qué hacés después. A lo prohibido se le busca otra manera; a lo que nadie contestó se le manda una pregunta. Si hiciste la clase 12 de Ética, ahí «prohibida» contestaba si quien prueba puede hacerlo. Acá la tabla cuenta qué dice el contrato.
 
 **Qué hacer con una prohibida, además de reclamar.** La 7 es la más clara: bajar hoy una copia completa de la base, comprobar que abre y buscar otro alojamiento. A9 da la razón y no mantiene prendida ninguna computadora. En la 3: contestar por escrito que B3 no lo permite y pedir que confirmen que los mensajes de la academia quedan afuera.
 
@@ -56,6 +56,8 @@ Cada contrato resuelve bien algo que el otro calla. A dice qué pasa con los dat
 | 6 | No lo menciona | Apartado 3, letra h): dar la información necesaria para demostrar que se cumple. No dice «registro» |
 | 8 | No lo menciona | Apartado 3, letra h): permitir auditorías. No nombra pruebas de seguridad: que las incluya hay que acordarlo |
 | 10 | Párrafo 2: destruirlos. No menciona una copia | Apartado 3, letra g): devolver o borrar, a elección del responsable |
+
+**Si en la 4, la 6 o la 8 pusiste «no lo menciona»** para el artículo 28, también vale si aclaraste que no nombra un plazo de aviso, un registro o una prueba de seguridad. Las letras f) y h) tocan el tema sin nombrar el caso.
 
 La 1 y la 10 muestran por qué se separan las capas. En la 1, el contrato calla y la ley pone un freno: tu pregunta cita el artículo. En la 10, la ley no te da la copia: hay que pedirla antes de que borren.
 

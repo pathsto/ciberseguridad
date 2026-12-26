@@ -1,9 +1,9 @@
 ---
-original: 36ef0a43d773
+original: 95b4d82badab
 ---
 # Solution: two contracts and ten situations
 
-In parts 3, 4 and 7 there is only one answer. The clauses in part 5 can be worded in many ways: yours is valid if it passes part 6.
+In parts 3 and 7 there is only one answer. In part 4, what counts is the citation. The clauses in part 5 can be worded in many ways: yours is valid if it passes part 6.
 
 ## 1. The sources
 
@@ -29,7 +29,7 @@ Each contract handles well something the other leaves out. A says what happens t
 | 2 | **Allowed** | A3: from 20 November to 1 January there are 42 days and it asked for 30; 12% is less than 15%; it is the first rise of the year |
 | 3 | **Forbidden** | B3: “It does not use them, whole or in part, for other products”. A message without the name is still part of the message |
 | 4 | **It does not say** | A6 touches the topic, but “when appropriate” does not say how many days or who decides. The 24 hours in B6 belong to the other contract |
-| 5 | **Allowed** | A7: the consultancy is designated in writing, there are 14 days’ notice and it asked for 10, and the days and times are stated |
+| 5 | **Allowed** | A7: the consultancy is designated in writing, there are 14 days’ notice and it asked for 10, and the days and times are stated. A8 leaves out the shared computers, not the application that runs on them |
 | 6 | **It does not say** | B7 requires answering the email, and they answered the next day. No clause mentions a log or handing it over |
 | 7 | **Forbidden** | A9: it asks for 60 calendar days and there are 20. Until then the service continues |
 | 8 | **It does not say** | A7 permits testing “the Client’s application”, which A1 defines as the platform and its database. B does not mention tests |
@@ -46,7 +46,7 @@ Each contract handles well something the other leaves out. A says what happens t
 
 **If you put “forbidden” in 4** because eight days is too long, you have an argument, and it comes from article 961: someone careful would have reported it sooner. It is useful for complaining. It is not written in A6, and this table asks for what is written.
 
-**If you put “forbidden” in 8**, the practical result is the same: there is no test today. The difference is what you do next. For something forbidden you look for another way; for something nobody answered you send a question.
+**If you put “forbidden” in 8**, the practical result is the same: there is no test today. The difference is what you do next. For something forbidden you look for another way; for something nobody answered you send a question. If you took class 12 of Ethics, “forbidden” there answered whether the tester may do it. Here the table records what the contract says.
 
 **What to do with a forbidden one, besides complaining.** Number 7 is the clearest: download a full copy of the database today, check that it opens and look for other hosting. A9 puts you in the right and does not keep any computer running. In 3: answer in writing that B3 does not permit it and ask them to confirm that the school’s messages are left out.
 
@@ -59,6 +59,8 @@ Each contract handles well something the other leaves out. A says what happens t
 | 6 | It does not mention it | Paragraph 3, point (h): give the information needed to show compliance. It does not say “log” |
 | 8 | It does not mention it | Paragraph 3, point (h): allow audits. It does not name security tests: whether they are included has to be agreed |
 | 10 | Paragraph 2: destroy it. It does not mention a copy | Paragraph 3, point (g): return or delete, at the controller’s choice |
+
+**If you put “it does not mention it” in 4, 6 or 8** for Article 28, that is also valid if you made clear that it does not name a time limit for notice, a log or a security test. Points (f) and (h) touch the topic without naming the case.
 
 Numbers 1 and 10 show why the layers are kept apart. In 1, the contract is silent and the law puts on a brake: your question cites the article. In 10, the law does not give you the copy: you have to ask for it before they delete.
 

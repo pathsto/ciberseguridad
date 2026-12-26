@@ -28,7 +28,7 @@ Las tres respuestas salen siempre del mismo lugar, el texto:
 - **Prohibido:** una cláusula lo impide, promete lo contrario o lo deja solo con una condición que acá no se cumple.
 - **No lo dice:** ninguna cláusula lo contesta, o la que toca el tema usa una palabra que no alcanza para decidir.
 
-Una condición es parte del permiso. Si el aviso de la suba hubiera llegado diez días antes, la cláusula 3 no la dejaba: **prohibido así como está**.
+Una condición es parte del permiso. Si el aviso hubiera llegado el 21 de junio, solo diez días antes de la suba, la cláusula 3 no la dejaba: **prohibido así como está**.
 
 ## Cómo buscar
 

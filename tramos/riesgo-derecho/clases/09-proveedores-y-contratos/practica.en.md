@@ -1,5 +1,5 @@
 ---
-original: a8352349203b
+original: df55780b166b
 ---
 # Two contracts and ten situations
 
@@ -40,7 +40,7 @@ Open each text, find the article by its number and note the date you read it.
 
 **School fact sheet.** A language school in Argentina has 22 people and 900 adult students. Its enrollment platform runs on a hosting company’s computers. Another company provides it with an agent that answers enquiries. Elvira is the director and the one who decides on contracts. Today is Tuesday 1 December 2026.
 
-Both contracts are complete: there are no annexes, messages or side agreements. The “Client” is the school. “In writing” includes email.
+Both contracts are complete: there are no annexes, messages or side agreements. The “Client” is the school. “In writing” includes email. “Working days” are Monday to Friday, holidays excluded.
 
 ### Contract A: hosting
 
@@ -108,7 +108,7 @@ To finish, choose one of the forbidden ones: what would you do this week, beside
 Take the five that the contract does not answer. For each one write, with the article number:
 
 - what **article 25 of Law 25.326** says about it, or “it does not mention it”;
-- what **Article 28 of the European regulation** would ask of a contract under that regulation, or “it does not mention it”.
+- what **Article 28 of the European regulation** would ask of a contract under that regulation, or “it does not mention it”. If it touches the topic without naming the case, cite the point and say what it does not name.
 
 If a row ends up as “it does not mention it” in both, that does not mean that no law covers the topic: you read two articles.
 
@@ -131,7 +131,7 @@ You choose the time limits. Next to each one, write in one line why you think it
 Pretend that both companies accepted your clauses and that they were valid from the signature.
 
 1. Note which answer you now expect for each of the five that had none.
-2. Solve **all ten** again, with the corrected contract. The five have to give allowed or forbidden, with their clause. The other five should not change: if one did, say which clause of yours touched it and whether that is what you wanted.
+2. Solve **all ten** again, with the corrected contract. The five have to give allowed or forbidden, with their clause. For the other five, it is enough to see whether any clause of yours covers the same thing. They should not change: if one did, say which clause of yours touched it and whether that is what you wanted.
 3. Test your clauses with these three cases:
    - The hosting company finds out about a reading without permission on a Friday at 19:00 and reports it on Monday at 9:00.
    - The hosting company asks whether another company may store the copies. Nobody at the school answers the email.
@@ -167,4 +167,4 @@ For each situation, answer with the clause:
 
 Write the clause that is missing.
 
-When you finish, save in the practice field the two tables, the five clauses, the result of solving again and this last case. Only then does the solution open.
+When you finish, save in the practice field the table from part 3, the ten answers from part 4, the five clauses, the result of solving again and this last case. Only then does the solution open.

@@ -37,7 +37,7 @@ Abrí cada texto, buscá el artículo por su número y anotá la fecha en que lo
 
 **Ficha de la academia.** Una academia de idiomas de Argentina tiene 22 personas y 900 estudiantes adultos. Su plataforma de inscripciones funciona en las computadoras de una empresa de alojamiento. Otra empresa le presta un agente que contesta consultas. Elvira dirige y es quien decide sobre los contratos. Hoy es martes 1 de diciembre de 2026.
 
-Los dos contratos están completos: no hay anexos, mensajes ni acuerdos aparte. «Cliente» es la academia. «Por escrito» incluye el correo electrónico.
+Los dos contratos están completos: no hay anexos, mensajes ni acuerdos aparte. «Cliente» es la academia. «Por escrito» incluye el correo electrónico. Los «días hábiles» son de lunes a viernes, sin feriados.
 
 ### Contrato A: alojamiento
 
@@ -105,7 +105,7 @@ Para terminar, elegí una de las prohibidas: ¿qué harías esta semana, además
 Tomá las cinco que el contrato no contesta. Para cada una escribí, con el número de artículo:
 
 - qué dice sobre eso el **artículo 25 de la Ley 25.326**, o «no lo menciona»;
-- qué pediría el **artículo 28 del reglamento europeo** a un contrato que esté bajo ese reglamento, o «no lo menciona».
+- qué pediría el **artículo 28 del reglamento europeo** a un contrato que esté bajo ese reglamento, o «no lo menciona». Si toca el tema sin nombrar el caso, citá la letra y decí qué no nombra.
 
 Si una fila queda «no lo menciona» en los dos, no quiere decir que ninguna ley hable del tema: leíste dos artículos.
 
@@ -128,7 +128,7 @@ Los plazos los elegís vos. Al lado de cada uno escribí en una línea por qué 
 Hacé de cuenta que las dos empresas aceptaron tus cláusulas y que valían desde la firma.
 
 1. Anotá qué respuesta esperás ahora en cada una de las cinco que no la tenían.
-2. Resolvé otra vez **las diez**, con el contrato corregido. Las cinco tienen que dar permitido o prohibido, con su cláusula. Las otras cinco no tendrían que cambiar: si una cambió, decí qué cláusula tuya la tocó y si era lo que querías.
+2. Resolvé otra vez **las diez**, con el contrato corregido. Las cinco tienen que dar permitido o prohibido, con su cláusula. En las otras cinco alcanza con mirar si alguna cláusula tuya habla de lo mismo. No tendrían que cambiar: si una cambió, decí qué cláusula tuya la tocó y si era lo que querías.
 3. Probá tus cláusulas con estos tres casos:
    - La empresa de alojamiento se entera de una lectura sin permiso un viernes a las 19 y avisa el lunes a las 9.
    - La empresa de alojamiento pregunta si otra empresa puede guardar las copias. En la academia nadie contesta el correo.
@@ -164,4 +164,4 @@ Para cada situación, contestá con la cláusula:
 
 Escribí la cláusula que falta.
 
-Al terminar, guardá en el campo de la práctica las dos tablas, las cinco cláusulas, el resultado de volver a resolver y este último caso. Recién ahí se abre la solución.
+Al terminar, guardá en el campo de la práctica la tabla de la parte 3, las diez respuestas de la parte 4, las cinco cláusulas, el resultado de volver a resolver y este último caso. Recién ahí se abre la solución.
