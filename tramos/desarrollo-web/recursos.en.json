@@ -1,5 +1,5 @@
 {
-  "original": "ab07e43d1f3c",
+  "original": "ef323d28b757",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -359,7 +359,7 @@
     },
     "sqlite-create": {
       "titulo": "SQLite: CREATE TABLE",
-      "por_que": "Class 6. Read: §2, the part about IF NOT EXISTS. If there’s already a table with that name, the statement does nothing and gives no error."
+      "por_que": "Classes 6 and 12. Read: §2, the part about IF NOT EXISTS, and §3.6, about UNIQUE. If there’s already a table with that name, the statement does nothing and gives no error. UNIQUE treats each NULL as different from the others."
     },
     "sqlite-isolation": {
       "titulo": "Isolation In SQLite",
@@ -528,6 +528,10 @@
     "flask-errores": {
       "titulo": "Flask: Handling Application Errors",
       "por_que": "Classes 5, 11 and 12. Read: “Error Handlers”, “Generic Exception Handlers”, “Unhandled Exceptions” and “Returning API Errors as JSON”. It shows how to separate what the person sees from what stays in the log."
+    },
+    "flask-registro": {
+      "titulo": "Flask: Logging",
+      "por_que": "Class 12. Read: the whole page. It shows the logging Flask already brings, how to configure it and how to send errors by email."
     },
     "owasp-registros": {
       "titulo": "Logging Cheat Sheet",
