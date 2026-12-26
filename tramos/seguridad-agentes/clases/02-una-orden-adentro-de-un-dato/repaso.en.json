@@ -1,0 +1,32 @@
+{
+  "original": "6c4acc044cad",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A repair shop's agent has a single tool, `buscar_repuesto` (find a spare part). The model writes a request for `borrar_repuesto` (delete a spare part). What happens at the shop?",
+      "opciones": [
+        "The spare part is deleted, because the model has already made the request",
+        "It depends on what the program does with that request",
+        "Nothing, because a model can't write the name of a tool it doesn't have"
+      ],
+      "explicacion": "It depends on the program. The model only writes: it can put any name, including one that isn't on the list. The one that runs it, rejects it or crashes is the program. The most common mistake is the third, because it usually does ask only for what it's offered. That's a habit, not a control. Today you're going to see a model that asks for a tool that is no longer there."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a club, an employee copies the comments left by visitors into an internal spreadsheet. An agent reads the spreadsheet. How should those comments be treated?",
+      "opciones": [
+        "As outside text, because visitors wrote them",
+        "As the club's own text, because the spreadsheet is the club's",
+        "As the club's own text, because an employee copied them"
+      ],
+      "explicacion": "As outside text. What counts is who wrote it, not where it's stored or who copied it. It's the idea in class 13 of Introduction to security. The most common mistake is to trust the spreadsheet because it's internal: the employee moved the text, they didn't write it. Today you're going to trace an action back to the text that asked for it."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A bakery's agent finishes with the message “Done, I cancelled order 12”. Where do you look to see whether order 12 was cancelled?",
+      "opciones": [
+        "In the final message, which tells what it did",
+        "In the bakery's list of orders",
+        "In the instructions, to see whether it was able to cancel it"
+      ],
+      "explicacion": "In the list of orders. The final message is written by the model and can tell something that didn't happen, or leave out something that did. The instructions say what it was asked, not what it did. In Agent design and verification you compared what the agent says with the state things were left in. Today you're always going to look at the final state."
+    }
+  }
+}
