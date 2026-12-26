@@ -1,0 +1,32 @@
+{
+  "original": "7e6cce60535d",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a museum, the entrance price turned up changed. One explanation says: “It was changed by the program that updates prices at 18:00.” Which finding contradicts it?",
+      "opciones": [
+        "The price changed at 11:20, and that day the program ran only at 18:00",
+        "The program recorded no errors all week",
+        "Three people have permission to change prices"
+      ],
+      "explicacion": "The change at 11:20: it can’t be true together with the explanation. There being no errors says nothing, because a program can change a price without failing. Other people having permission opens more explanations and doesn’t close this one. Looking for what contradicts is shorter than collecting hints in favour."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An assistant sums up an incident at a club: “Whoever used the account didn’t look at the members’ list.” The club’s system doesn’t record which pages are looked at. The account was able to open that list. Which verdict does the sentence get?",
+      "opciones": [
+        "Proven: no log shows them looking at it",
+        "Contradicted: with that account they could open it",
+        "Unsupported: there’s no way to know"
+      ],
+      "explicacion": "Unsupported. If nobody records what is looked at, not finding it proves nothing. It isn’t contradicted either: being able to open it isn’t having opened it. The first two take something missing and read it as an answer, each in its own direction."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A piece of data was changed from the front desk computer, with Bruna’s account. Two explanations leave the same lines: Bruna did it, or it was done by someone who found her session open. What goes in the report?",
+      "opciones": [
+        "The first, because it’s Bruna’s account, and the second in a note",
+        "Both, undecided, and what it would take to separate them",
+        "Neither, until there is a log that says which it was"
+      ],
+      "explicacion": "Both, and what is missing: asking Bruna, or knowing who was at the desk. Putting first the one that names a person accuses them with a fact that doesn’t single them out. Putting neither hides what is known, and that log may never turn up."
+    }
+  }
+}
