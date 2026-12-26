@@ -59,7 +59,8 @@ class Pruebas(Caso):
         """La nota de un grupo se muestra tal cual, sin volverse parte de la página."""
         self.pedido_nuevo("lola", nota="va con <b>sombrero</b>")
         pagina = self.ver("nadia", "/pedidos")[1]
-        self.assertTrue("va con &lt;b&gt;sombrero" in pagina, "la nota llegó sin escape")
+        self.assertFalse("<b>sombrero" in pagina, "la nota llegó sin escape")
+        self.assertTrue("va con &lt;b&gt;sombrero" in pagina, "la nota no está en la página")
 
     def test_copia_trae_lo_ultimo(self):
         """La copia tiene un pedido recién hecho, aunque la web esté abierta."""
@@ -93,7 +94,7 @@ La tabla. Donde dice `el tuyo` va el identificador de tu commit:
 ```csv
 defensa,grupo,prueba,antes,despues,commit,decision
 Un grupo ve solo sus préstamos,cuentas y permisos,test_prestamo_ajeno,200 != 403,pasa,el tuyo,decisiones/permisos.md
-Aceptar es de Préstamos y lo que no figura se niega,cuentas y permisos,test_aceptar_solo_prestamos,'aceptado' != 'pendiente',pasa,el tuyo,decisiones/permisos.md
+Aceptar es de Préstamos,cuentas y permisos,test_aceptar_solo_prestamos,'aceptado' != 'pendiente',pasa,el tuyo,decisiones/permisos.md
 La búsqueda viaja como dato,aplicación web,test_buscar_con_apostrofo,500 != 200,pasa,el tuyo,decisiones/web.md
 La nota sale con escape,aplicación web,test_nota_es_texto,la nota llegó sin escape,pasa,el tuyo,decisiones/web.md
 La copia trae lo último,base y copias,test_copia_trae_lo_ultimo,el último pedido no está en la copia,pasa,el tuyo,decisiones/copias.md
@@ -309,11 +310,11 @@ En el servidor, y las dos cosas para aceptar. Los botones ya no se mostraban y e
 
 ## 3. Consecuencia
 
-Un grupo ve y cambia solo lo suyo. Quien agregue una acción va a tener que anotarla, o no va a andar para nadie. Un 403 le confirma a un grupo que ese número de préstamo existe.
+Un grupo abre solo sus préstamos, y aceptar queda para Nadia. Quien agregue una acción va a tener que anotarla, o no va a andar para nadie. Un 403 le confirma a un grupo que ese número de préstamo existe.
 
 ## 4. Cómo se confirma
 
-Con test_prestamo_ajeno y test_aceptar_solo_prestamos, y con las diez tareas. Ninguna mira la carpeta compartida: los grupos la siguen leyendo entera.
+Con test_prestamo_ajeno y test_aceptar_solo_prestamos, y con las diez tareas. Ninguna prueba mira que se niegue una acción que nadie anotó: eso se lee en el código. Tampoco miran la carpeta compartida: los grupos la siguen leyendo entera.
 ```
 
 `decisiones/web.md`:
@@ -444,7 +445,7 @@ NO COINCIDE: 2 de 7 tablas.
 
 Falta justo lo último, y esa copia abre sin quejas.
 
-La copia solo tiene la base. No trae el código, los registros, la carpeta compartida, los avisos ni el secreto. Si se restaura la del 31 de octubre, vuelven los datos de ese día: si habías dado de baja a `gaspar` o cambiado cómo se guardan las claves, eso estaba en la base y se pierde. Lo que arreglaste en el código sigue. Por eso, después de restaurar, se corren todas las pruebas.
+La copia solo tiene la base. No trae el código, los registros, la carpeta compartida, los avisos ni el secreto. Si se restaura la del 31 de octubre, vuelven los datos de ese día: si habías dado de baja a `gaspar` o cambiado cómo se guardan las claves, eso estaba en la base y se pierde. Lo que arreglaste en el código sigue: de las siete de esta solución no se pierde ninguna, porque no están en la base. Por eso, después de restaurar, se corren todas las pruebas.
 
 ## 6. Sin comprobar
 

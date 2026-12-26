@@ -193,8 +193,8 @@ for nombre, identificador in zip(DEFENSAS, commits):
     fallas, detalle = pruebas(proyecto)
     pedir(codigo == 0 and set(fallas) == {nombre}, f"sin su cambio falla solo {nombre}",
           salida + detalle)
-    correr("bash", "-c", sacar[3], cwd=proyecto)
-    (percha / "web/ajustes.json").unlink(missing_ok=True)
+    correr("bash", "-c", sacar[3].replace("IDENTIFICADOR", identificador), cwd=proyecto)
+    pedir(not git(proyecto, "status", "--short")[1], "y vuelve a quedar como estaba")
 pedir(not git(proyecto, "status", "--short")[1], "todo volvió a su lugar")
 busqueda, propio = next(b for b in bloques("practica", "sh") if "git log --oneline -S" in b).splitlines()
 pedir(correr("bash", "-c", busqueda, cwd=proyecto)[1].split("\n")[0].startswith(commits[-1])

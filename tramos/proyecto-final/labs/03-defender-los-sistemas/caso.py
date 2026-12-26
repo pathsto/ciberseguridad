@@ -51,9 +51,11 @@ class Caso(unittest.TestCase):
     def abrir_web(self):
         web = subprocess.Popen([sys.executable, "-B", *self.conexion["arrancar"]], cwd=self.copia,
                                stdout=subprocess.DEVNULL)
-        self.addCleanup(web.wait, 10)
+        self.addCleanup(web.wait, 60)
         self.addCleanup(web.terminate)
-        for _ in range(100):
+        # Suele tardar menos de un segundo. El margen es para una computadora muy ocupada.
+        limite = time.monotonic() + 60
+        while time.monotonic() < limite:
             if web.poll() is not None:
                 break
             try:

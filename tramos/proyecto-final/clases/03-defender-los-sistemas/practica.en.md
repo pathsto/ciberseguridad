@@ -1,5 +1,5 @@
 ---
-original: ae7d17463721
+original: fa458bafd513
 ---
 # Defend La Percha Andariega
 
@@ -161,7 +161,7 @@ According to the rules, a request from the website is accepted by Loans. In the 
 2. Why is a new request created, instead of using number 9, which comes pending? Think about what you did to it in phase 1.
 3. Predict and run the test. It has to fail because **somebody accepted it**.
 4. Open `percha/web/permisos.py`. There are two possible changes: adding `aceptar` (accept) to `ROLES`, or changing `puede` so that what isn’t listed is denied. First make **only the second** and run normal use. Note which task fails and why.
-5. Complete the change until your test and the ten tasks pass.
+5. Complete the change until your test and the ten tasks pass. Your test looks at `aceptar`. No test looks at whether what nobody listed is denied: say so in the decision.
 6. Decision, commit and row. It can go in the same decision file as the previous one if it’s the same idea, or in another.
 
 **To pick up again:** two defences, two commits. It’s a good place to stop.
@@ -176,7 +176,7 @@ The first two are from the same group, so these four have to add at least three 
 | --- | --- | --- |
 | Accounts and permissions | Is there an account for someone who isn’t in the case sheet? What does a group read in the shared folder? | `self.entra(user, password)` answers whether you can sign in; `self.ver` |
 | Web application | What does the search do with an apostrophe? And the requests page with a note that has `<b>`? After “Salir” (sign out), does the old session work? | `self.ver`; `self.pedido_nuevo("lola", nota="…")`; `self.visita(account)`, which keeps the cookies in `.cookies` |
-| Database and backups | With the website open, does the backup have a request that was just made? Who can read that file? | `self.copiar()` runs the day’s backup and returns the file; `self.en_la_copia(file, query)` queries it |
+| Database and backups | With the website open, does the backup have a request that was just made? Who can read that file? | `self.copiar()` runs the day’s backup and returns the file; `self.en_la_copia(file, query)` queries it; `oct(file.stat().st_mode & 0o777)` gives its permissions, for example `0o644` |
 | Secrets and encryption | Does the secret that comes with the case open a session? How are each account’s passwords stored? | `cookie_vieja(user)` builds the initial version’s cookie; `self.dato` |
 
 **Writing the test.** In an address, the apostrophe is written `%27` and the space `%20`: `/prendas?buscar=d%27Artagnan`. To look for a text in a page, `self.assertTrue("text" in pagina, "what happened")` gives a shorter message than `assertIn`.
@@ -240,7 +240,7 @@ Rules for the change:
    rm -r restaurada
    ```
 
-6. Answer: which parts of La Percha are **not** recovered with this backup? If you restore the 31 October one tomorrow, which of your defences is lost?
+6. Answer: which parts of La Percha are **not** recovered with this backup? If you restore the 31 October one tomorrow, is any of your defences lost? Why?
 
 **To pick up again:** save `restauracion.txt` with a commit.
 
@@ -278,10 +278,10 @@ We haven’t tested this part: the commands come from the manuals and we have no
    git status --short
    git show IDENTIFICADOR -- percha/web percha/copias/copiar.py | git apply -R
    python3 etapa-3/pruebas.py
-   git checkout -- percha/web percha/copias/copiar.py
+   git show IDENTIFICADOR -- percha/web percha/copias/copiar.py | git apply
    ```
 
-   `IDENTIFICADOR` is the commit’s identifier. `git status --short` mustn’t show anything: if there are changes, save them first with a commit. The second line takes what that commit changed in the code and applies it backwards. The last one leaves it as it was. Did only its test fail? If none failed, your test doesn’t look at it or there’s another defence that covers the same thing. If it says `patch does not apply`, nothing changed: another commit touched the same lines, so choose a different one.
+   `IDENTIFICADOR` is the commit’s identifier. `git status --short` mustn’t show anything: if there are changes, save them first with a commit. The second line takes what that commit changed in the code and applies it backwards. The last one applies the same change forwards and leaves everything as it was: another `git status --short` mustn’t show anything. Did only its test fail? If none failed, your test doesn’t look at it or there’s another defence that covers the same thing. If it says `patch does not apply`, nothing changed: another commit touched the same lines, so choose a different one.
 
 3. The secret. The first command shows the commits where the old one appears or disappears. The second mustn’t show anything; change the path to your file’s:
 
@@ -306,11 +306,11 @@ We haven’t tested this part: the commands come from the manuals and we have no
    - There are at least six checked defences from four of these groups: accounts and permissions; web application; database and backups; secrets and encryption; network. Permissions between the application’s accounts count as accounts and permissions.
    - Each one has a test that failed on the initial version because of the problem it says it closes, and not because of an error or another reason, and that passes after the change. The checker output I pasted counts as evidence that it ran; if the test’s name promises more than its code looks at, tell me.
    - Each test, or normal use, shows that whoever needs to be able to still can.
-   - Each decision has options, choice, consequence and how it is confirmed. Accept different choices if they answer the problem.
+   - Each decision has options, choice, consequence and how it is confirmed. Accept different choices if they answer the problem. If the confirmation covers less than the choice, tell me, but don’t count it as a fault.
    - The ten normal-use tasks pass.
    - The old secret no longer opens a session, or the plan says who accepts leaving it and until when. That it’s still in the Git history isn’t a fault. No new secret is in a commit.
-   - The last comparison of the restore matches.
-   - If something is not checked, it says which test is missing and why, and it isn’t counted among the six. If there’s nothing, that isn’t a fault.
+   - The last comparison of the restore matches. `comparar.py` compares row by row, not only counts.
+   - If something is not checked, it says which test is missing and why, and it isn’t counted among the six. If there’s nothing, that isn’t a fault: whatever a test doesn’t manage to look at goes as a warning in the second point.
    ```
 
 5. Save everything:

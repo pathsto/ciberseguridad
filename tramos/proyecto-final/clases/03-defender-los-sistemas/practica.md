@@ -158,7 +158,7 @@ Según el reglamento, un pedido de la web lo acepta Préstamos. En la versión i
 2. ¿Por qué se crea un pedido nuevo, en lugar de usar el 9, que viene pendiente? Pensá qué le hiciste en la etapa 1.
 3. Predecí y corré la prueba. Tiene que fallar porque **alguien lo aceptó**.
 4. Abrí `percha/web/permisos.py`. Hay dos cambios posibles: agregar «aceptar» a `ROLES`, o cambiar `puede` para que lo que no figura se niegue. Hacé primero **solo el segundo** y corré el uso normal. Anotá qué tarea falla y por qué.
-5. Completá el cambio hasta que pasen tu prueba y las diez tareas.
+5. Completá el cambio hasta que pasen tu prueba y las diez tareas. Tu prueba mira «aceptar». Que se niegue lo que nadie anotó no lo mira ninguna: decilo en la decisión.
 6. Decisión, commit y fila. Puede ir en el mismo archivo de decisión que la anterior si es la misma idea, o en otro.
 
 **Para retomar:** dos defensas, dos commits. Es un buen lugar para cortar.
@@ -173,7 +173,7 @@ Las dos primeras son del mismo grupo, así que estas cuatro tienen que sumar por
 | --- | --- | --- |
 | Cuentas y permisos | ¿Hay una cuenta de alguien que no está en la ficha? ¿Qué lee un grupo en la carpeta compartida? | `self.entra(usuario, clave)` contesta si se puede entrar; `self.ver` |
 | Aplicación web | ¿Qué hace la búsqueda con un apóstrofo? ¿Y la página de pedidos con una nota que trae `<b>`? Después de «Salir», ¿la sesión vieja sirve? | `self.ver`; `self.pedido_nuevo("lola", nota="…")`; `self.visita(cuenta)`, que guarda las cookies en `.cookies` |
-| Base y copias | Con la web abierta, ¿la copia trae un pedido recién hecho? ¿Quién puede leer ese archivo? | `self.copiar()` corre la copia del día y devuelve el archivo; `self.en_la_copia(archivo, consulta)` la consulta |
+| Base y copias | Con la web abierta, ¿la copia trae un pedido recién hecho? ¿Quién puede leer ese archivo? | `self.copiar()` corre la copia del día y devuelve el archivo; `self.en_la_copia(archivo, consulta)` la consulta; `oct(archivo.stat().st_mode & 0o777)` da sus permisos, por ejemplo `0o644` |
 | Secretos y cifrado | ¿Abre una sesión el secreto que trae el caso? ¿Cómo están guardadas las claves de cada cuenta? | `cookie_vieja(usuario)` arma la cookie de la versión inicial; `self.dato` |
 
 **Escribir la prueba.** En una dirección, el apóstrofo se escribe `%27` y el espacio `%20`: `/prendas?buscar=d%27Artagnan`. Para buscar un texto en una página, `self.assertTrue("texto" in pagina, "qué pasó")` da un mensaje más corto que `assertIn`.
@@ -237,7 +237,7 @@ Reglas para el cambio:
    rm -r restaurada
    ```
 
-6. Contestá: ¿qué partes de La Percha **no** se recuperan con esta copia? Si mañana restaurás la del 31 de octubre, ¿cuál de tus defensas se pierde?
+6. Contestá: ¿qué partes de La Percha **no** se recuperan con esta copia? Si mañana restaurás la del 31 de octubre, ¿se pierde alguna de tus defensas? ¿Por qué?
 
 **Para retomar:** guardá `restauracion.txt` con un commit.
 
@@ -275,10 +275,10 @@ No probamos esta parte: los comandos salen de los manuales y no tenemos una sali
    git status --short
    git show IDENTIFICADOR -- percha/web percha/copias/copiar.py | git apply -R
    python3 etapa-3/pruebas.py
-   git checkout -- percha/web percha/copias/copiar.py
+   git show IDENTIFICADOR -- percha/web percha/copias/copiar.py | git apply
    ```
 
-   `git status --short` no tiene que mostrar nada: si hay cambios, guardalos antes con un commit. El segundo renglón toma lo que ese commit cambió en el código y lo aplica al revés. El último lo vuelve a dejar como estaba. ¿Falló solo su prueba? Si no falló ninguna, tu prueba no la mira o hay otra defensa que cubre lo mismo. Si dice `patch does not apply`, no cambió nada: otro commit tocó los mismos renglones, así que elegí otro.
+   `git status --short` no tiene que mostrar nada: si hay cambios, guardalos antes con un commit. El segundo renglón toma lo que ese commit cambió en el código y lo aplica al revés. El último aplica el mismo cambio al derecho y deja todo como estaba: otro `git status --short` no tiene que mostrar nada. ¿Falló solo su prueba? Si no falló ninguna, tu prueba no la mira o hay otra defensa que cubre lo mismo. Si dice `patch does not apply`, no cambió nada: otro commit tocó los mismos renglones, así que elegí otro.
 
 3. El secreto. El primer comando muestra los commits donde aparece o desaparece el viejo. El segundo no tiene que mostrar nada; cambiá la ruta por la de tu archivo:
 
@@ -303,11 +303,11 @@ No probamos esta parte: los comandos salen de los manuales y no tenemos una sali
    - Hay al menos seis defensas comprobadas de cuatro de estos grupos: cuentas y permisos; aplicación web; base y copias; secretos y cifrado; red. Los permisos entre cuentas de la aplicación cuentan como cuentas y permisos.
    - Cada una tiene una prueba que falló en la versión inicial por el problema que dice cerrar, y no por un error o por otro motivo, y que pasa después del cambio. La salida del verificador que pegué cuenta como evidencia de que corrió; si el nombre de la prueba promete más de lo que mira su código, decímelo.
    - Cada prueba, o el uso normal, muestra que quien tiene que poder sigue pudiendo.
-   - Cada decisión tiene opciones, elección, consecuencia y cómo se confirma. Aceptá elecciones distintas si responden al problema.
+   - Cada decisión tiene opciones, elección, consecuencia y cómo se confirma. Aceptá elecciones distintas si responden al problema. Si la confirmación cubre menos que la elección, avisame, pero no lo cuentes como falta.
    - Las diez tareas de uso normal pasan.
    - El secreto viejo ya no abre una sesión, o el plan dice quién acepta dejarlo y hasta cuándo. Que siga en el historial de Git no es una falta. Ningún secreto nuevo está en un commit.
-   - La última comparación de la restauración coincide.
-   - Si hay algo sin comprobar, dice qué prueba falta y por qué, y no está contado entre las seis. Si no hay nada, no es una falta.
+   - La última comparación de la restauración coincide. `comparar.py` compara fila por fila, no solo cantidades.
+   - Si hay algo sin comprobar, dice qué prueba falta y por qué, y no está contado entre las seis. Si no hay nada, no es una falta: lo que una prueba no alcanza a mirar va como aviso en el segundo punto.
    ```
 
 5. Guardá todo:

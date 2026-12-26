@@ -1,5 +1,5 @@
 ---
-original: c884ff859731
+original: 1092bdd0db3b
 ---
 # Solution: defend La Percha Andariega
 
@@ -62,7 +62,8 @@ class Pruebas(Caso):
         """A group's note is shown as it is, without becoming part of the page."""
         self.pedido_nuevo("lola", nota="va con <b>sombrero</b>")
         pagina = self.ver("nadia", "/pedidos")[1]
-        self.assertTrue("va con &lt;b&gt;sombrero" in pagina, "the note arrived unescaped")
+        self.assertFalse("<b>sombrero" in pagina, "the note arrived unescaped")
+        self.assertTrue("va con &lt;b&gt;sombrero" in pagina, "the note isn't on the page")
 
     def test_copia_trae_lo_ultimo(self):
         """The backup has a request just made, even with the website open."""
@@ -96,7 +97,7 @@ The table. Where it says `yours` goes your commit’s identifier. In the failure
 ```csv
 defensa,grupo,prueba,antes,despues,commit,decision
 A group sees only its own loans,accounts and permissions,test_prestamo_ajeno,200 != 403,passes,yours,decisiones/permisos.md
-Accepting is for Loans and what isn't listed is denied,accounts and permissions,test_aceptar_solo_prestamos,'aceptado' != 'pendiente',passes,yours,decisiones/permisos.md
+Accepting is for Loans,accounts and permissions,test_aceptar_solo_prestamos,'aceptado' != 'pendiente',passes,yours,decisiones/permisos.md
 The search travels as data,web application,test_buscar_con_apostrofo,500 != 200,passes,yours,decisiones/web.md
 The note comes out escaped,web application,test_nota_es_texto,the note arrived unescaped,passes,yours,decisiones/web.md
 The backup has the latest data,database and backups,test_copia_trae_lo_ultimo,the last request isn't in the backup,passes,yours,decisiones/copias.md
@@ -312,11 +313,11 @@ On the server, and both things for accepting. The buttons were already hidden an
 
 ## 3. Consequence
 
-A group sees and changes only what is its own. Whoever adds an action will have to list it, or it won't work for anyone. A 403 confirms to a group that that loan number exists.
+A group opens only its own loans, and accepting is left to Nadia. Whoever adds an action will have to list it, or it won't work for anyone. A 403 confirms to a group that that loan number exists.
 
 ## 4. How it is confirmed
 
-With test_prestamo_ajeno and test_aceptar_solo_prestamos, and with the ten tasks. None of them looks at the shared folder: the groups still read all of it.
+With test_prestamo_ajeno and test_aceptar_solo_prestamos, and with the ten tasks. No test looks at whether an action nobody listed is denied: you read that in the code. None of them looks at the shared folder either: the groups still read all of it.
 ```
 
 `decisiones/web.md`:
@@ -447,7 +448,7 @@ NO COINCIDE: 2 de 7 tablas.
 
 Exactly the latest data is missing, and that backup opens without complaint.
 
-The backup only has the database. It doesn’t bring the code, the logs, the shared folder, the notices or the secret. If the 31 October one is restored, that day’s data come back: if you had removed `gaspar` or changed how passwords are stored, that was in the database and is lost. What you fixed in the code stays. That’s why, after restoring, you run all the tests.
+The backup only has the database. It doesn’t bring the code, the logs, the shared folder, the notices or the secret. If the 31 October one is restored, that day’s data come back: if you had removed `gaspar` or changed how passwords are stored, that was in the database and is lost. What you fixed in the code stays: none of this solution’s seven is lost, because they aren’t in the database. That’s why, after restoring, you run all the tests.
 
 ## 6. Not checked
 
