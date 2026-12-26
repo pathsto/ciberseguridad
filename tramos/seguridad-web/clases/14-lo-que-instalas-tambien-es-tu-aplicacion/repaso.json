@@ -10,7 +10,7 @@
         "Que son distintos, porque un hash no se puede reemplazar"
       ],
       "correcta": 1,
-      "explicacion": "Nada seguro. Si cambió solo el archivo, dan distinto; si cambió los dos, coinciden. En la clase 3 de Criptografía viste que una referencia sirve si quien hizo el cambio no puede escribirla. El hash no se puede invertir, pero el renglón donde está escrito se reemplaza como cualquier texto. El error más probable es el primero: «coincide» suena a «está bien», y solo dice que los dos salieron del mismo archivo. Hoy vas a decidir dónde guardar esa referencia."
+      "explicacion": "Nada seguro. Si cambió solo el archivo, dan distinto; si cambió los dos, coinciden. Una referencia sirve si quien hizo el cambio no puede escribirla, como en la clase 2 de Introducción a la seguridad, donde los hashes del cierre se guardaban aparte. El hash no se puede invertir, pero el renglón donde está escrito se reemplaza como cualquier texto. El error más probable es el primero: «coincide» suena a «está bien», y solo dice que los dos salieron del mismo archivo. Hoy vas a decidir dónde guardar esa referencia."
     },
     {
       "id": "rep-2",

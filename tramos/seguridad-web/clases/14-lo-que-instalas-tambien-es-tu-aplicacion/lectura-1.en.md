@@ -38,7 +38,7 @@ Each wheel carries a file, `RECORD`, with the hash of what it holds. A **hash** 
 
 The format says that whoever installs has to compare that list with the content. pip does not: if someone changes the code and leaves the old list, it installs it all the same.
 
-And comparing it would not be enough either. Whoever changes the code can redo the list too, because it is in the same zip. You already saw this in Cryptography: **the reference is useful if whoever could make the change cannot write to it.**
+And comparing it would not be enough either. Whoever changes the code can redo the list too, because it is in the same zip. It is as in class 2 of Introduction to security, where the closing hashes were kept apart: **the reference is useful if whoever could make the change cannot write to it.**
 
 ## A worked case
 

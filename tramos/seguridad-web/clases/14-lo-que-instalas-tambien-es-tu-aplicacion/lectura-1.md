@@ -35,7 +35,7 @@ Cada wheel trae un archivo `RECORD`, con el hash de lo que lleva adentro. Un **h
 
 El formato dice que quien instala tiene que comparar esa lista con el contenido. pip no lo hace: si alguien cambia el código y deja la lista vieja, lo instala igual.
 
-Y si la comparara, tampoco alcanzaría. Quien cambia el código puede rehacer también la lista, que está en el mismo zip. Ya lo viste en Criptografía: **la referencia sirve si quien pudo hacer el cambio no puede escribirla.**
+Y si la comparara, tampoco alcanzaría. Quien cambia el código puede rehacer también la lista, que está en el mismo zip. Es como en la clase 2 de Introducción a la seguridad, donde los hashes del cierre se guardaban aparte: **la referencia sirve si quien pudo hacer el cambio no puede escribirla.**
 
 ## Un caso resuelto
 
