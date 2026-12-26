@@ -1,0 +1,24 @@
+{
+  "original": "440012191009",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A team has 30 free hours this quarter. It can install a program that isn’t paid for, which takes all 30 and would save 90 over the year, or fix a form, which also takes all 30 and would save 140. Someone says: “The program is free, so anything it saves is pure gain”. What do you answer?",
+      "respuesta_modelo": "That it costs what isn’t done with those 30 hours: fixing the form, which would save 140. With the program you save 90 and give up 140. The form is the better choice.",
+      "explicacion": "Not having to pay doesn’t mean it has no cost. The hours are enough for only one thing and the other is lost: 140 against 90. If you answered that the program leaves 60 in favour, 90 minus 30, the calculation is right, but it still has to be compared with the other use of the same hours."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A change saves 10 hours per month, not counting what it takes to maintain it. Making it takes 48 hours and it would be used for 12 months. Up to how many hours of maintenance per month are those 48 recovered?",
+      "opciones": [
+        "Up to 10 hours",
+        "Up to 6 hours",
+        "Up to 4 hours"
+      ],
+      "explicacion": "Up to 6. To recover 48 hours in 12 months you have to save 4 per month, and out of the 10 that leaves 6 to maintain it. With 10 of maintenance nothing is saved. 4 is what has to be saved, not what can be spent."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Each month there’s a 2% probability that a piece of equipment fails, whatever happened before. How likely is it that it doesn’t fail even once in 24 months? Write the calculation. Then say whether “most likely it won’t fail” is the same as “it isn’t going to fail”.",
+      "respuesta_modelo": "0.98 to the power of 24: about 62%. It isn’t the same: that leaves a 38% probability that it fails at least once.",
+      "explicacion": "Each month without failures has a 98% probability, and all 24 have to happen in a row: you multiply 0.98 by itself 24 times. Adding 2% 24 times gives 48%, which is the number of failures expected on average, 0.48, and not the probability that there’s one."
+    }
+  }
+}
