@@ -1,5 +1,5 @@
 ---
-original: 4a5095141b40
+original: ab3e21a4f8ee
 ---
 # Measuring without fooling yourself
 
@@ -47,4 +47,4 @@ Exceptions carry a date. “Don’t watch this group” solves today’s nuisanc
 - The cap is set beforehand. What gets adjusted is measured again with other data.
 - An alert says something doesn’t add up. It doesn’t say who did it.
 
-> **Sources:** testing the rule with the action and not only with the fields, and taking care of how many alerts it produces, come from “Testing use-cases” in [Detection practices](https://www.ncsc.gov.uk/collection/building-a-security-operations-centre/detection/detection-practices), by the UK National Cyber Security Centre, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). That whoever handles it gets the alert with its context comes from DE.AE-06 and DE.AE-07 in [SP 800-61r3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf), by NIST, public domain in the United States. Changes: summary, our own translation and examples.
+> **Sources:** testing the rule with the action and not only with the fields comes from “Testing use-cases”, and taking care of how many alerts it produces, from “Triage as an objective” and “Use-case lifecycle”, in [Detection practices](https://www.ncsc.gov.uk/collection/building-a-security-operations-centre/detection/detection-practices), by the UK National Cyber Security Centre, [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). That whoever handles it gets the alert with its context comes from DE.AE-06 and DE.AE-07 in [SP 800-61r3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf), by NIST, public domain in the United States. Changes: summary, our own translation and examples.

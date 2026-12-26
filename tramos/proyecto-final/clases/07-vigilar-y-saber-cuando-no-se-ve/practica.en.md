@@ -1,5 +1,5 @@
 ---
-original: c1ab34b1d1d9
+original: 8f4b7e45c157
 ---
 # Watch La Percha Andariega
 
@@ -211,7 +211,7 @@ All three are in English.
 
    If you looked only at the list of alerts, would you notice?
 
-3. Repeat it with five hours of the agent, in a duplicate called `sin-agente`, and look at the rule that joins the agent and the database. Does it accuse anyone over the lines you deleted?
+3. Repeat it with five hours of the agent, in a duplicate called `sin-agente`, and look at the rule that joins the agent and the database. Does it accuse anyone over the lines you deleted? Choose hours in which the agent made a booking or a cancellation: look for them in `tablas/eventos.csv`.
 
 4. In `sin-web`, look again at “Pedidos que están en red y no en web”. The network logs separately. What can you say about those five hours thanks to it? What can’t you say?
 

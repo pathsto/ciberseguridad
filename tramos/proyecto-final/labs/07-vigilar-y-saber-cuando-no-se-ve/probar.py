@@ -407,6 +407,55 @@ acepta("números distintos y un tope más alto", "numeros",
        casos_json=por(('"2026-11-10T15:59:00Z"', '"2026-11-10T15:58:50Z"')),
        tope_json=por((": 2,", ": 3.5,")))
 
+
+
+def del_agente(resultado, *cambios):
+    """Una cancelación que pidió el agente, y los cambios que dejó en la base."""
+    pedido = {"momento": "2026-11-10T19:30:00Z", "fuente": "agente", "actor": "agente",
+              "en_nombre_de": "lola", "accion": "cancelar_reserva", "objeto": "prestamos/6",
+              "resultado": resultado, "traza": "aaaa0002"}
+    return [pedido, *({**pedido, "momento": "2026-11-11T12:10:00Z", "fuente": "base",
+                       "actor": actor, "accion": accion, "objeto": objeto, "resultado": "bien"}
+                      for actor, accion, objeto in cambios)]
+
+
+def dijo_y_no_esta(permitido):
+    """Otros tres casos de R1: el agente dice que reservó y en la base no hay nada."""
+    dijo = [{**del_agente("bien")[0], "accion": "cargar_reserva", "objeto": "-"}]
+    propios = [{"clase": "avisa", "eventos": dijo}, {"clase": "permitido", "eventos": permitido},
+               {"clase": "falta", "eventos": dijo, "sin_senal": {"base": ["2026-11-10T19"]}}]
+    return lambda texto: json.dumps([c for c in json.loads(texto) if c["regla"] != "R1"]
+                                    + [{"regla": "R1", **c} for c in propios])
+
+
+# Lo permitido que la ficha propone para el tipo A.
+for que, nombre, permitido in (
+        ("lo que Nadia aprobó más tarde", "aprobada", del_agente(
+            "espera", ("nadia", "aprobar", "pendientes/1"), ("agente", "cancelar", "prestamos/6"))),
+        ("lo que salió mal", "salio-mal", del_agente("mal")),
+        ("lo que sigue esperando", "espera", del_agente("espera"))):
+    acepta(f"R1 con otros casos y, como permitido, {que}", nombre,
+           casos_json=dijo_y_no_esta(permitido))
+
+SOLO_AGENTE = '''
+
+def solo_agente(eventos, vista):
+    return [aviso("no se sabe" if vista.horas_sin_senal("base", e.momento, e.momento) else "avisa",
+                  [e], "el agente no pudo") for e in eventos
+            if e.fuente == "agente" and e.resultado == "mal"]
+
+
+REGLAS = ['''
+rechaza("una regla que mira la señal de la base y no sus cambios",
+        "ninguna regla junta las dos cosas", "solo-agente",
+        reglas_py=por(("\n\nREGLAS = [", SOLO_AGENTE),
+                      ('"funcion": agente_y_base', '"funcion": solo_agente')),
+        casos_json=lambda t: json.dumps([c for c in json.loads(t) if c["regla"] != "R1"] + [
+            {"regla": "R1", "clase": "avisa", "eventos": del_agente("mal")},
+            {"regla": "R1", "clase": "permitido", "eventos": del_agente("bien")},
+            {"regla": "R1", "clase": "falta", "eventos": del_agente("mal"),
+             "sin_senal": {"base": ["2026-11-10T19"]}}]))
+
 rechaza("la plantilla sin completar", "se puede leer y tu lector lo rechazó", "sin-completar",
         leer_py=lambda t: (LAB / "plantillas/leer.py").read_text("utf-8"))
 rechaza("un lector que completa lo cortado", "agente.jsonl, renglón .* dio por bueno", "completa",

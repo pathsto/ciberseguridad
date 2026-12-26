@@ -208,7 +208,7 @@ Las tres están en inglés.
 
    Si solo miraras la lista de avisos, ¿te darías cuenta?
 
-3. Repetilo con cinco horas del agente, en un duplicado `sin-agente`, y mirá la regla que junta el agente y la base. ¿Acusa a alguien por los renglones que borraste?
+3. Repetilo con cinco horas del agente, en un duplicado `sin-agente`, y mirá la regla que junta el agente y la base. ¿Acusa a alguien por los renglones que borraste? Elegí horas en las que el agente haya hecho una reserva o una cancelación: buscalas en `tablas/eventos.csv`.
 
 4. En `sin-web`, mirá otra vez «Pedidos que están en red y no en web». La red anota por separado. ¿Qué podés decir de esas cinco horas gracias a ella? ¿Qué no?
 

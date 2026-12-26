@@ -100,20 +100,31 @@ def revisar_reglas(reglas):
     return faltas
 
 
-def junta(regla, propios):
-    """¿El resultado de algún caso cambia si falta el agente, y el de alguno si falta la base?"""
-    return all(any(sorted(casos.resultado(regla, c)) != sorted(casos.resultado(regla, c, fuente))
-                   for c in propios) for fuente in ("agente", "base"))
+def junta(regla, propios, lectura):
+    """¿Cambia lo que devuelve si falta el agente, y si falta la base? En un caso o en la quincena."""
+    def en_quincena(sin):
+        return [(a["estado"], a["trazas"]) for a in apoyo.correr_regla(
+            regla, [e for e in lectura.eventos if e.fuente != sin], lectura.vista())]
+
+    def cambia(correr, fuente):
+        completo = sorted(correr(None))
+        try:
+            return sorted(correr(fuente)) != completo
+        except Problema:            # sin esa fuente se corta: la estaba usando
+            return True
+
+    corridas = [lambda sin, c=c: casos.resultado(regla, c, sin) for c in propios] + [en_quincena]
+    return all(any(cambia(c, fuente) for c in corridas) for fuente in ("agente", "base"))
 
 
-def revisar_union(entrega, reglas):
+def revisar_union(entrega, reglas, lectura):
     todos = casos.leer_casos(entrega)
     for regla in reglas:
         propios = [c for c in todos if c["regla"] == regla["id"]]
-        if {"agente", "base"} <= set(regla["fuentes"]) and junta(regla, propios):
+        if {"agente", "base"} <= set(regla["fuentes"]) and junta(regla, propios, lectura):
             return []
-    return ["ninguna regla junta las dos cosas: en tus casos, sacar los eventos del agente o los "
-            "de la base no cambia ningún resultado"]
+    return ["ninguna regla junta las dos cosas: hace falta una que cambie su resultado al sacar los "
+            "eventos del agente y también al sacar los de la base, en tus casos o en la quincena"]
 
 
 def bloque(carpeta, lectura):
@@ -223,7 +234,7 @@ def main():
            for r, c, e, bien in filas if not bien], "cada regla pasa sus tres casos")
     if problemas:
         return
-    decir(revisar_union(entrega, reglas), "una regla junta lo que dijo el agente con la base")
+    decir(revisar_union(entrega, reglas, completa), "una regla junta lo que dijo el agente con la base")
     for regla in reglas:
         apoyo.correr_regla(regla, completa.eventos, completa.vista())
     with tempfile.TemporaryDirectory() as tmp:
