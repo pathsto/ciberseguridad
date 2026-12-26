@@ -1,0 +1,74 @@
+{
+  "original": "0e7ace83ccbb",
+  "titulo": "Investigate, contain and recover",
+  "saber_antes": [
+    "Have the project folder from phase 1, with Git, and know La Percha Andariega: its website, its database, its agent and its five logs.",
+    "Read a line of JSON and one of CSV, and follow a single request by its trace.",
+    "Run a simple query on a SQLite database from the terminal.",
+    "Separate what a log shows from what you assume."
+  ],
+  "entender": [
+    "Why the evidence is copied before fixing anything, and what a hash shows and what it doesn’t.",
+    "Why an explanation is tested by looking for what contradicts it, and when the right thing to say is “not known”.",
+    "Why changing a password may not be enough, and why a healthy backup may be no use."
+  ],
+  "construir": {
+    "que": "The full investigation of an incident built in a separate copy: evidence with its hashes, timeline, explanations, a verdict for each sentence in a summary, decisions, recovery and notice.",
+    "comprobar": "Run the checker and the checklist, save a commit and only then open the sealed answer. What uncovers careless work is the permitted activity: if your recovery also undoes what a group had asked for, the timeline looked at the account and not at the reason."
+  },
+  "objetivos": [
+    "Save the evidence with its hashes before touching anything",
+    "Build a timeline where each fact cites its source and the gap says “not known”",
+    "Test at least three explanations and each sentence in a confident-sounding summary",
+    "Decide what is cut off first, say what is lost and test that it really is cut off",
+    "Recover only what was affected and write the notice, or the reason for not sending one"
+  ],
+  "bibliografia": {
+    "nist-incidentes": {
+      "para_que": "In English. In table 3, RS.AN, RS.MI and RC.RP: what to keep, how to contain, and what to check before and after recovering."
+    },
+    "nist-forense": {
+      "para_que": "In English. Sections 3.3 and 3.4: draw a conclusion or say that none can be drawn yet, and consider the other explanations."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Fix it now (8 min)",
+      "texto": "Fictional case. At a chess club, twelve entries for tomorrow’s tournament disappeared. They were deleted with the account of Ulises, who manages them. Someone suggests: “Change Ulises’s password, put last night’s backup back and tell everyone he deleted them.” Write: 1) what you would do first, and what you might lose by doing it; 2) three different explanations of what happened; 3) what you would tell the twelve people today. Answer without looking anything up. Save your answer: you’ll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Save first, and cite (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What a line shows (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Several explanations (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Proven, contradicted, unsupported (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Cut off, recover and tell people (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "The order, and what is missing (6 min)"
+    },
+    "practica": {
+      "titulo": "An incident at La Percha Andariega (505 min)"
+    },
+    "error": {
+      "titulo": "Someone else’s report (20 min)",
+      "pista": "For each sentence, ask which fact shows it. If it’s about something that didn’t happen or can no longer happen, see whether anyone checked it."
+    },
+    "final": {
+      "titulo": "New cases (23 min)"
+    },
+    "entrega": {
+      "titulo": "Your phase 8 submission (25 min)"
+    }
+  }
+}

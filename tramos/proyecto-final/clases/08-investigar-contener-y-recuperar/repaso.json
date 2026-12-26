@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una regla avisa si alguien falla cinco veces la clave y después entra. Anoche no avisó. El registro de ingresos no tiene ni la señal entre las 2 y las 5. ¿Qué se puede decir de anoche?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie probó claves, porque la regla está bien probada",
+        "Que alguien apagó el registro para que la regla no avisara",
+        "Que de esas tres horas no se sabe si alguien probó claves"
+      ],
+      "correcta": 2,
+      "explicacion": "Que de esas tres horas no se sabe. La regla solo ve lo que el registro anota, y ahí no anotó. Que la regla sea buena no agrega datos. La segunda opción puede ser cierta y todavía es una sospecha: también pudo llenarse el disco. Hoy vas a investigar un caso con un hueco, y la tentación va a ser completarlo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El agente de una pileta contesta: «Listo, cancelé el turno 12». Querés saber si se canceló. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El turno 12 en la base",
+        "El mensaje que recibió el agente",
+        "Otra respuesta del agente a la misma pregunta"
+      ],
+      "correcta": 0,
+      "explicacion": "El turno 12 en la base. Lo que dice el agente es una afirmación, y lo que cambió se ve en los datos. El mensaje explica por qué pudo hacerlo, no si lo hizo. Preguntarle otra vez da otro texto suyo. Hoy te toca lo mismo con un resumen: cada frase se compara con un renglón."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un coro, la tesorera propone cerrar la web dos días para cambiar cómo se guardan las claves. El responsable de la web está de acuerdo. ¿Qué falta para decidirlo bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una estimación exacta de cuántas veces por año habría un robo",
+        "Qué se pierde en esos dos días y que lo acepte quien coordina",
+        "Que una persona de afuera confirme que cambiar las claves es seguro"
+      ],
+      "correcta": 1,
+      "explicacion": "Qué se pierde y quién lo acepta. Toda medida tiene un costo, y lo decide quien responde por la organización. La frecuencia exacta casi nunca se conoce, y alcanza con un rango. Una opinión de afuera puede ayudar y no reemplaza la decisión. Hoy vas a cortar accesos con el problema en curso, y las dos preguntas son las mismas."
+    }
+  ]
+}

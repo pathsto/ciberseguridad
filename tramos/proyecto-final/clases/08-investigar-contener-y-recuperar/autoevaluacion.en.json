@@ -1,0 +1,46 @@
+{
+  "original": "df76189762d8",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a community kitchen, the log shows a sign-in with the account `coordina` at 22:10, from an address that hadn’t been seen before. The coordinator was travelling. The report says: “At 22:10 a stranger got in.” Which correction says everything that is known and nothing more?",
+      "opciones": [
+        "“At 22:10 someone signed in with the account `coordina`, from an address that hadn’t been seen before”",
+        "“At 22:10 it’s very likely that a stranger got in with the account `coordina`”",
+        "“At 22:10 the coordinator got in from the place they had travelled to”"
+      ],
+      "explicacion": "The first: account, time and address, which is what the line shows. Being away would explain a new address, and that makes the third possible without proving it. “Very likely” sounds careful, and gives the suspicion a strength that no data measured. The last two are explanations, and they go in another table."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A summary says: “Every price that changed on Monday was changed by the account `compras`.” The log of changes is complete. It has 15 price changes for Monday: 14 by `compras` and one by `ventas`. Which verdict does the sentence get?",
+      "opciones": [
+        "Proven, because it holds for nearly all the changes",
+        "Contradicted, because there is a change by another account",
+        "Unsupported, because it isn’t known who used `compras`"
+      ],
+      "explicacion": "Contradicted. The sentence says “every”, and a single change by `ventas` is enough. “Nearly every” would be another sentence, and that one would be proven. Not knowing who used the account is true and doesn’t matter here: the sentence is about accounts, not people."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. On Wednesday at 15:00 someone deleted four appointments at a repair shop. The healthy backup is from Tuesday at 22:00 and has all four. The log shows that one of them had been moved to another day on Wednesday at 9:00, at the customer’s request. Since Tuesday there have also been 26 good changes to other appointments. What is recovered?",
+      "opciones": [
+        "All four appointments, just as they are in Tuesday’s backup",
+        "All of Tuesday’s backup, and then the 26 changes are entered",
+        "Three appointments as they are in the backup, and the other with the new day the log shows"
+      ],
+      "explicacion": "Three from the backup and one from the log. The backup says how they were on Tuesday, and one was properly changed afterwards. Putting all four back the same gives that customer a day they no longer wanted. The whole backup means entering 27 changes again by hand, and each one can go wrong. “As it was” means right before the harm, and not in the last backup."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. On Tuesday, with the account `archivo`, 300 documents were downloaded from the office and 40 from an unknown address. A message from Monday, from the accountant, asks for “the year’s 300 receipts”. What do you write about the 340 downloads?",
+      "opciones": [
+        "That all 340 are part of the incident, because they used the same account on the same day",
+        "That the 300 have a request that explains them and the 40 don’t yet",
+        "That the 40 are what was left to download to complete the accountant’s request"
+      ],
+      "explicacion": "Separate them. The 300 match a request, in number and in place. The 40 have nothing that explains them so far, and that doesn’t prove what they are either. The first option accuses someone who was working. The third invents a reason: the request was for 300, and they were already there."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. A rowing club takes boat bookings on its website. There are three logs, website, database and network, with a signal every hour. On Saturday: at 7:58 someone signs in with the account `muelle` from a new address (website and network). At 8:05 that account deletes bookings 70 and 71 (website, database and network). From 9:00 to 11:00 the website’s log has no signal. At 9:20 the database records that `muelle` deleted 75, with the same trace as a connection from the new address. At 9:40, from the office, `muelle` deletes 80: its owner had asked for it in a message at 9:10. Friday night’s backup is healthy and has 70, 71 and 80. 75 was entered on Saturday at 7:30 and the database saved that change. The website shows the phone number of whoever booked. Write: 1) four rows of the timeline, with source and certainty, one of them “not known”; 2) two explanations and what contradicts them, or what is missing to separate them; 3) what you cut off first and what is lost; 4) what you recover and from where, and what you leave alone; 5) two sentences for the person with booking 75.",
+      "respuesta_modelo": "1) 8:05: with `muelle` and from the new address, 70 and 71 are deleted; website, database and network; fact. 9:00 to 10:59: what was looked at on the website; its log is missing; not known. 9:20: with `muelle`, 75 is deleted from the new address; database and network, by the trace; fact. 9:40: with `muelle`, 80 is deleted from the office, after the 9:10 request; database, network and the message; fact. 2) Someone used the password for `muelle` without permission: nothing contradicts it. Someone from the club did it from another connection: nothing does either, and the logs don’t separate one from the other. Someone has to ask who uses that account and where they were. 3) The sessions for `muelle` and its password, one straight after the other, and I test that neither of the old ones gets in. The boathouse can’t enter bookings until it has the new one. Before that I copy the database and the logs. 4) 70 and 71, from Friday’s backup. 75, from the database’s log, because it was entered after the backup. 80 is left alone: they asked for it to be deleted. I don’t put the whole backup back, which would delete Saturday’s work. 5) “On Saturday at 9:20 someone deleted your booking with a club account, and we don’t know who it was; we’ve already entered it again. Between 9:00 and 11:00 we didn’t save what was looked at on the website, so we can’t rule out that your phone number was seen.”",
+      "explicacion": "Compare four things. That 75 is a fact even though it falls in the gap: the database and the network show it. That 80 isn’t among what was recovered or among the harm. That you looked for 75 outside the backup. And that the notice says what isn’t known without reassuring too much. The most common mistake is writing “an intruder got in”: that’s fine as an explanation and not as a fact. A different order for the cuts is fine, if the session and the password go together."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una cooperativa de agua, el registro de la web no tiene nada entre las 3 y las 6, ni la señal. A las 4:10 la base anotó un cambio de tarifa con la cuenta `oficina`. ¿Qué fila va en la línea de tiempo para las 4:10?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Con la cuenta `oficina` se cambió la tarifa», hecho, con el renglón de la base",
+        "«Alguien entró por la web y cambió la tarifa», inferencia, con el renglón de la base",
+        "«Cambio de tarifa», no se sabe, porque a esa hora falta el registro de la web"
+      ],
+      "correcta": 0,
+      "explicacion": "El cambio es un hecho: la base lo anotó, y anota por separado. Que falte la web no borra lo que otra fuente muestra. La segunda opción suma algo que el renglón no dice: pudo haber sido desde otro programa. La tercera trata toda la hora como perdida. Lo que no se sabe es por dónde se hizo, y va en su propia fila."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El viernes copiaste un registro y calculaste su huella. El lunes la calculás otra vez y coincide. En el registro no hay ningún ingreso del jueves a la noche. ¿Qué demuestra que las huellas coincidan?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el jueves a la noche no ingresó nadie",
+        "Que el archivo es el mismo que copiaste el viernes",
+        "Que el registro estaba completo hasta el viernes"
+      ],
+      "correcta": 1,
+      "explicacion": "Que es el mismo archivo. La huella compara contenidos y nada más. Si el jueves alguien borró un renglón, la copia del viernes ya venía sin él y la huella coincide igual. Para saber si está completo hace falta otra fuente, como la señal de cada hora o el registro de la red."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En la web de un consultorio, los turnos de mañana están desapareciendo de a uno, cada pocos segundos. Copiar toda la evidencia lleva 40 minutos. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Terminar la copia y cortar el acceso después, para no perder rastros",
+        "Cortar el acceso ya, anotar qué se hizo y a qué hora, y copiar después",
+        "Restaurar la copia de anoche mientras se van borrando los turnos"
+      ],
+      "correcta": 1,
+      "explicacion": "Cortar ya y anotarlo. Copiar primero es la regla cuando se puede esperar. Acá cada minuto suma daño, y cuarenta son todos los turnos. Algo se va a perder al cortar, y por eso se escribe. Restaurar con el acceso abierto deja que vuelva a pasar, y encima pisa la base que habría que mirar."
+    }
+  ]
+}

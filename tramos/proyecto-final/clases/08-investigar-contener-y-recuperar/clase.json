@@ -1,0 +1,132 @@
+{
+  "id": "proyecto-final/08",
+  "titulo": "Investigar, contener y recuperar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Tener la carpeta del proyecto de la etapa 1, con Git, y conocer La Percha Andariega: su web, su base, su agente y sus cinco registros.",
+    "Leer un renglón de JSON y uno de CSV, y seguir un mismo pedido por su traza.",
+    "Hacer una consulta simple a una base SQLite desde la terminal.",
+    "Separar lo que muestra un registro de lo que uno supone."
+  ],
+  "entender": [
+    "Por qué se copia la evidencia antes de arreglar, y qué demuestra una huella y qué no.",
+    "Por qué una explicación se pone a prueba buscando lo que la contradice, y cuándo corresponde decir «no se sabe».",
+    "Por qué cambiar una clave puede no alcanzar, y por qué una copia sana puede no servir."
+  ],
+  "construir": {
+    "que": "La investigación completa de un incidente armado en una copia aparte: evidencia con sus huellas, línea de tiempo, explicaciones, veredicto de cada frase de un resumen, decisiones, recuperación y aviso.",
+    "comprobar": "Pasá el verificador y la lista, guardá un commit y recién después abrí la respuesta cerrada. Lo que descubre un trabajo flojo es la actividad permitida: si tu recuperación también deshace lo que un grupo había pedido, la línea de tiempo miró la cuenta y no el motivo."
+  },
+  "objetivos": [
+    "Guardar la evidencia con sus huellas antes de tocar nada",
+    "Armar una línea de tiempo donde cada hecho cite su fuente y el hueco diga «no se sabe»",
+    "Poner a prueba al menos tres explicaciones y cada frase de un resumen que suena seguro",
+    "Decidir qué se corta primero, decir qué se pierde y probar que quedó cortado",
+    "Recuperar solo lo afectado y escribir el aviso, o la razón para no avisar"
+  ],
+  "minutos": 629,
+  "bibliografia": [
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés. En la tabla 3, RS.AN, RS.MI y RC.RP: qué guardar, cómo contener y qué comprobar antes y después de recuperar."
+    },
+    {
+      "ref": "nist-forense",
+      "grupo": "base",
+      "para_que": "En inglés. Secciones 3.3 y 3.4: sacar una conclusión o decir que todavía no se puede, y considerar las otras explicaciones."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Arreglarlo ya (8 min)",
+      "texto": "Caso ficticio. En un club de ajedrez desaparecieron doce inscripciones al torneo de mañana. Se borraron con la cuenta de Ulises, que las administra. Alguien propone: «Cambiale la clave a Ulises, poné la copia de anoche y avisá a todos que él las borró». Escribí: 1) qué harías primero, y qué podrías perder al hacerlo; 2) tres explicaciones distintas de lo que pasó; 3) qué les dirías hoy a las doce personas. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Guardar primero y citar (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Lo que muestra un renglón (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Varias explicaciones (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Probada, contradicha, sin sustento (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cortar, recuperar y avisar (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "El orden y lo que falta (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/08-investigar-contener-y-recuperar",
+      "verifica": "labs/08-investigar-contener-y-recuperar/check.sh",
+      "titulo": "Un incidente en La Percha Andariega (505 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El informe de otra persona (20 min)",
+      "pista": "Para cada frase, preguntá qué dato la muestra. Si habla de algo que no pasó o que ya no puede pasar, fijate si alguien lo comprobó."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (23 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu entrega de la etapa 8 (25 min)"
+    }
+  ]
+}

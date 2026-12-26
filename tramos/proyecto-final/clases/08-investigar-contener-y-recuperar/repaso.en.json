@@ -1,0 +1,32 @@
+{
+  "original": "3c26e58fe602",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A rule alerts if someone gets the password wrong five times and then gets in. Last night it didn’t alert. The sign-ins log doesn’t even have the signal between 2:00 and 5:00. What can be said about last night?",
+      "opciones": [
+        "That nobody tried passwords, because the rule is well tested",
+        "That someone turned the log off so the rule wouldn’t alert",
+        "That for those three hours it isn’t known whether anyone tried"
+      ],
+      "explicacion": "That for those three hours it isn’t known. The rule only sees what the log records, and there it recorded nothing. The rule being good adds no data. The second option may be true and is still a suspicion: the disk may have filled up too. Today you’re going to investigate a case with a gap, and the temptation will be to fill it in."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A swimming pool’s agent answers: “Done, I cancelled slot 12.” You want to know whether it was cancelled. What do you look at first?",
+      "opciones": [
+        "Slot 12 in the database",
+        "The message the agent received",
+        "Another answer from the agent to the same question"
+      ],
+      "explicacion": "Slot 12 in the database. What the agent says is a statement, and what changed can be seen in the data. The message explains why it might have done it, not whether it did. Asking again gives you more of its text. Today you’ll do the same with a summary: each sentence is compared with a line."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a choir, the treasurer suggests closing the website for two days to change how passwords are stored. The person in charge of the website agrees. What is missing to decide it properly?",
+      "opciones": [
+        "An exact estimate of how many times a year there would be a theft",
+        "What is lost in those two days, and that the coordinator accepts it",
+        "For someone from outside to confirm that changing passwords is safe"
+      ],
+      "explicacion": "What is lost and who accepts it. Every measure has a cost, and it’s decided by whoever answers for the organization. The exact frequency is hardly ever known, and a range is enough. An outside opinion can help and doesn’t replace the decision. Today you’re going to cut off access with the problem still going on, and the two questions are the same."
+    }
+  }
+}
