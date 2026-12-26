@@ -111,6 +111,50 @@
       "revisado": null
     },
     {
+      "id": "owasp-autorizacion",
+      "titulo": "Authorization Cheat Sheet",
+      "autor": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Etapa 3. Leído: «Deny by Default» y «Validate the Permissions on Every Request». Sirven para decidir dónde va la comprobación y qué pasa con lo que nadie anotó.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "owasp-secretos",
+      "titulo": "Secrets Management Cheat Sheet",
+      "autor": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Etapa 3. Leído: §9.2. Dice qué hacer con un secreto que quedó a la vista: revocarlo, reemplazarlo y recién después pensar en el historial.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "owasp-claves",
+      "titulo": "Password Storage Cheat Sheet",
+      "autor": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Etapa 3. Leído: la parte de scrypt. Da los valores para guardar las claves de las cuentas con lo que trae Python.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-wal",
+      "titulo": "Write-Ahead Logging",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/wal.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Etapa 3. Leído: §4, «The WAL File». Explica por qué copiar solo el archivo principal puede perder lo último que se escribió.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "owasp-agentes",
       "titulo": "AI Agent Security Cheat Sheet",
       "autor": "OWASP Cheat Sheet Series",

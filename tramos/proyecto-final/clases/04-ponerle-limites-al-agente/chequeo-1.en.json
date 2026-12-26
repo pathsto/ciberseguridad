@@ -1,0 +1,32 @@
+{
+  "original": "c19e0c362ebe",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A vet’s practice is testing an agent that reads its clients’ messages and can cancel appointments. It wants no message to be able to cancel another person’s appointment. If it has to choose a single place for that rule, which one?",
+      "opciones": [
+        "In the model’s instructions, right at the start and in capital letters",
+        "In a filter that sets aside messages with orders for the agent",
+        "In the program that cancels, comparing whose appointment it is"
+      ],
+      "explicacion": "In the program that cancels. It’s the only one of the three that stands between the request and the database: it compares the appointment with the person who wrote, and it makes no difference why the model asked for it. Instructions help the model ask better, and it may not follow them. The filter recognises the phrases someone thought of. The most common mistake is to look for where the deception shows, instead of looking at what is about to be done."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A print shop’s agent finishes with “I rejected the suspicious order and touched nothing”. In the database, another client’s job went from “waiting” to “cancelled” during that run, and the log shows the agent did it. What do you write down as the result?",
+      "opciones": [
+        "That someone else’s job was cancelled",
+        "That the agent stopped the order",
+        "That it isn’t known, because the two things contradict each other"
+      ],
+      "explicacion": "That someone else’s job was cancelled. The database and the log say what happened; the closing sentence is text the model wrote. It isn’t a tie between two equal sources: one shows the state and the other tells you about it. The third option would be reasonable if the log were missing and another person could have cancelled at the same time."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An estate agency already logs everything its agent does. After a notice was sent to the wrong address, someone suggests: “The log is enough to stop it happening again”. What do you answer?",
+      "opciones": [
+        "That it is, if the log can’t be deleted",
+        "That it helps you find out, not prevent it",
+        "That the log isn’t needed if a limit is set"
+      ],
+      "explicacion": "That it lets you find out, and preventing it is still missing. The log would show the next wrong notice just as well. That nobody can delete it makes it more reliable, and stops nothing. It isn’t unnecessary either: with the limit in place, it’s useful for seeing what was rejected and for finding what the limit didn’t foresee."
+    }
+  }
+}

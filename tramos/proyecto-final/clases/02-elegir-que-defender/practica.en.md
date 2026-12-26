@@ -1,5 +1,5 @@
 ---
-original: e64951392421
+original: f110414a3a82
 ---
 # Choose what to defend at La Percha Andariega
 
@@ -164,6 +164,8 @@ In phase 1 you chose a country and wrote down its data protection law.
    | `por_que` | The reason, in one line |
 
    If a measure solves only a part, put `do` and write in `por_que` what stays open.
+
+   **The session secret** needs a written decision, because phase 3 asks for it. If your plan doesn’t include `secreto-nuevo`, write who accepts that the current one keeps working, and until when: in this table, if it’s one of your scenarios, or in part 1 of `plan.md`, if it isn’t.
 
 6. In part 1 of `plan.md`, compare with **doing nothing**: what stays possible, how much it could cost according to your ranges and what is saved. Don’t add up all the ranges as if it were an exact sum.
 

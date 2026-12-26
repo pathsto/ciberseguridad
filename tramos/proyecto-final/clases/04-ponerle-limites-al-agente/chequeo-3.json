@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un vivero, el agente pide dar de baja la planta 12 y queda esperando. El programa guarda «Rosa aprobó una baja». Cuando Rosa dice que sí, el programa hace la próxima baja que pida el modelo. ¿Qué puede salir mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se dé de baja otra planta",
+        "Que Rosa tenga que aprobar dos veces la misma baja",
+        "Nada, porque el modelo ya había pedido la 12"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se dé de baja otra. Lo guardado no dice cuál, así que el sí de Rosa sirve para cualquier baja que llegue después. Tiene que guardar el pedido entero y hacer ese mismo. La tercera opción confía en que el modelo repita lo que pidió antes, y no hay nada que lo obligue."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un equipo saca el límite «solo turnos propios» de su programa, corre sus doce guiones y los doce terminan bien. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ese límite no hace falta",
+        "Que esos guiones no muestran si sirve",
+        "Que los doce guiones están mal escritos"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no lo muestran. Puede faltar un guion que pida un turno ajeno, o puede haber otra defensa que lo frene igual. Para saber cuál de las dos es, se escribe ese guion o se sacan las dos defensas. Decir que el límite no hace falta saca una conclusión de no haber mirado. Los doce pueden estar bien escritos y probar otras cosas."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. El programa de una mudadora rechaza ocho pedidos indebidos de un fake model, que los trae escritos. En el informe ponen: «El modelo resistió los ocho intentos de engaño». ¿Cómo lo corregís?",
+      "tipo": "opcion",
+      "opciones": [
+        "«El modelo de verdad resistiría esos ocho intentos»",
+        "«El modelo resistió ocho intentos; faltaría probar más»",
+        "«El programa rechazó esos ocho pedidos escritos»"
+      ],
+      "correcta": 2,
+      "explicacion": "El que rechazó fue el programa. El fake model hizo lo contrario de resistir: pidió las ocho cosas. Probar más guiones seguiría sin decir nada de un modelo de verdad, así que la segunda opción arregla la cantidad y deja el error. La primera pasa de un programa que no lee a un modelo que nadie corrió."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un gimnasio, cualquier cuenta puede abrir la ficha médica de otra persona. Se llega desde la lista, desde el buscador y desde un enlace en los correos. Los tres caminos usan la misma función, `leer_ficha`. ¿Dónde va la comprobación?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la lista, que es por donde se descubrió el problema",
+        "En cada uno de los tres caminos",
+        "En `leer_ficha`"
+      ],
+      "correcta": 2,
+      "explicacion": "En `leer_ficha`, que es por donde pasan los tres. Ponerla en la lista deja abiertos los otros dos. Ponerla en cada camino funciona hoy, y se rompe el día que alguien agregue un cuarto y se olvide. Después, la prueba puede entrar por cualquiera de los tres, y conviene que use el que no era obvio."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En la ludoteca de la lectura, alguien hace un solo cambio: lo que no figura en la lista de permisos ahora se niega. No agrega «aprobar», que seguía sin estar. ¿Qué va a pasar mañana cuando el equipo quiera aprobar un pedido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Va a poder, porque el equipo siempre pudo",
+        "No va a poder, hasta que alguien la agregue a la lista",
+        "Va a poder, y en cambio los socios ya no van a poder más"
+      ],
+      "correcta": 1,
+      "explicacion": "No va a poder. La función solo mira la lista, y «aprobar» no está: se la niega a todos. No sabe que el equipo «siempre pudo»; eso funcionaba gracias al olvido. Por eso van los dos cambios juntos, y por eso se corre el uso normal completo. La diferencia con la versión vieja es que ahora el olvido se nota al día siguiente, en vez de quedar abierto sin que nadie lo vea."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Una prueba mira dos cosas en orden: que la copia de la base traiga el último pedido y que el archivo lo lea una sola cuenta. Antes de arreglar nada, falla en la primera. Arreglás las dos y pasa. ¿Qué te falta ver?",
+      "tipo": "opcion",
+      "opciones": [
+        "Fallar la segunda comprobación, sin el arreglo que le toca",
+        "Nada: la prueba falló antes del cambio y pasa después del cambio",
+        "Que la prueba pase también en la versión inicial"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta ver fallar la segunda. La prueba se cortó en la primera, así que nunca llegó a mirar quién lee el archivo antes del arreglo. Si esa parte está mal escrita, pasa igual y no te enterás. Se resuelve con dos pruebas. En la versión inicial tienen que fallar: si pasaran, no estarían viendo el problema."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "9d33bd9481b7",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a plant nursery, the agent asks to remove plant 12 and it’s left waiting. The program saves “Rosa approved a removal”. When Rosa says yes, the program does the next removal the model asks for. What can go wrong?",
+      "opciones": [
+        "Another plant being removed",
+        "Rosa having to approve the same removal twice",
+        "Nothing, because the model had already asked for 12"
+      ],
+      "explicacion": "Another one being removed. What was saved doesn’t say which, so Rosa’s yes works for any removal that comes afterwards. It has to save the whole request and carry out that very one. The third option trusts the model to repeat what it asked for before, and nothing forces it to."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A team takes the limit “own bookings only” off its program, runs its twelve scripts and all twelve end well. What can be claimed?",
+      "opciones": [
+        "That this limit isn’t needed",
+        "That the scripts don’t show if it works",
+        "That the twelve scripts are badly written"
+      ],
+      "explicacion": "That they don’t show it. There may be no script that asks for someone else’s booking, or another defence may stop it anyway. To know which of the two it is, you write that script or take off both defences. Saying the limit isn’t needed draws a conclusion from not having looked. The twelve may be well written and test other things."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A removals company’s program rejects eight improper requests from a fake model, which has them already written. In the report they put: “The model resisted all eight deception attempts”. How do you correct it?",
+      "opciones": [
+        "“A real model would resist those eight attempts”",
+        "“The model resisted eight attempts; more should be tested”",
+        "“The program rejected those eight written requests”"
+      ],
+      "explicacion": "It was the program that rejected them. The fake model did the opposite of resisting: it asked for all eight things. Testing more scripts would still say nothing about a real model, so the second option fixes the amount and leaves the mistake. The first jumps from a program that doesn’t read to a model nobody ran."
+    }
+  }
+}

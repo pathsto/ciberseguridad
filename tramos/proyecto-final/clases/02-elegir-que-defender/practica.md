@@ -162,6 +162,8 @@ En la etapa 1 elegiste un país y anotaste su norma de protección de datos.
 
    Si una medida resuelve solo una parte, poné `hacer` y escribí en `por_que` qué queda abierto.
 
+   **El secreto de las sesiones** necesita una decisión escrita, porque la etapa 3 la pide. Si tu plan no lleva `secreto-nuevo`, escribí quién acepta que el actual siga sirviendo y hasta cuándo: en esta tabla, si es uno de tus escenarios, o en la parte 1 de `plan.md`, si no lo es.
+
 6. En la parte 1 de `plan.md`, compará con **no hacer nada**: qué sigue siendo posible, cuánto podría costar según tus rangos y qué se ahorra. No sumes todos los rangos como si fueran una cuenta exacta.
 
 **Para retomar:** guardá los tres archivos.

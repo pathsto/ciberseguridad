@@ -1,5 +1,5 @@
 {
-  "original": "ce1dedefb5bd",
+  "original": "29c4dfa93335",
   "recursos": {
     "nist-inicio-es": {
       "titulo": "Cybersecurity Framework 2.0: Small Business Quick-Start Guide, NIST SP 1300 (in Spanish)",
@@ -40,6 +40,22 @@
     "madr-plantilla": {
       "titulo": "Markdown Architectural Decision Records: “ADR Template”",
       "por_que": "Phases 3 and 5. Read: the whole template. Asks for options, choice, consequences and how it is confirmed; those parts are enough for the project."
+    },
+    "owasp-autorizacion": {
+      "titulo": "Authorization Cheat Sheet",
+      "por_que": "Phase 3. Read: “Deny by Default” and “Validate the Permissions on Every Request”. They help decide where the check goes and what happens with what nobody wrote down."
+    },
+    "owasp-secretos": {
+      "titulo": "Secrets Management Cheat Sheet",
+      "por_que": "Phase 3. Read: §9.2. It says what to do with a secret that was left in view: revoke it, replace it and only then think about the history."
+    },
+    "owasp-claves": {
+      "titulo": "Password Storage Cheat Sheet",
+      "por_que": "Phase 3. Read: the scrypt part. It gives the values for storing the accounts’ passwords with what comes with Python."
+    },
+    "sqlite-wal": {
+      "titulo": "Write-Ahead Logging",
+      "por_que": "Phase 3. Read: §4, “The WAL File”. It explains why copying only the main file can lose the last thing that was written."
     },
     "owasp-agentes": {
       "titulo": "AI Agent Security Cheat Sheet",
