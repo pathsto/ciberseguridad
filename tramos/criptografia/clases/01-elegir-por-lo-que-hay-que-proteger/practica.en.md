@@ -1,9 +1,9 @@
 ---
-original: e17eda552ff3
+original: 97b7d0816762
 ---
 # Ten requests and three checks
 
-The practice adds up to 175 minutes in five parts. You can stop at the end of any of them: the “To pick up again” note says what to save. If you do it in two sessions, the best break is after part 2.
+The essential part of the practice is parts 2, 3 and 4, and adds up to 120 minutes. Parts 1 and 5 are **optional** and add 55. You can do the rest of the class in full without them. You can stop at the end of any of them: the “To pick up again” note says what to save. If you do it in two sessions, the best break is after part 2.
 
 **Help allowed: documentation** in parts 1 and 3: the class texts, a dictionary, the linked pages and your system's help. In parts 2, 4 and 5, **no help**: only your notes, the readings and what the instructions show. Everything is free and needs no account.
 
@@ -11,7 +11,9 @@ The practice adds up to 175 minutes in five parts. You can stop at the end of an
 
 All the cases are fictional, and so is the data you're going to protect: don't use real documents, accounts or passwords.
 
-## 1. Reading NIST (35 min)
+## 1. Optional: reading NIST (35 min)
+
+**This part is optional.** If you skip it, you don't read in the standard itself what each tool promises. What you need to go on is already in the three readings: go to part 2.
 
 NIST is the United States' standards institute. Its guide [SP 800-175B Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf) (PDF) explains what each tool is for. It's from 2020: use it for the properties, not to choose a specific algorithm.
 
@@ -219,7 +221,9 @@ Close with two sentences: something your outputs prove and something they don't.
 
 **To pick up again:** save the programs, your predictions and the outputs.
 
-## 5. The payment notice (20 min)
+## 5. Optional: the payment notice (20 min)
+
+**This part is optional.** If you skip it, you miss one more case to practice on, and no other part uses it: go to the cooperative's guide.
 
 No help: only your table. Fictional case.
 
@@ -272,4 +276,4 @@ falso, con otra clave: False
 falso, desde una pantalla: True
 ```
 
-> **Source:** the reading in part 1 is from [SP 800-175B Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf), by Elaine Barker, NIST. What a module is and where Python looks for it, from the [Python tutorial, §§6 and 6.1.2](https://docs.python.org/3/tutorial/modules.html). The functions, from the documentation of [base64](https://docs.python.org/3/library/base64.html), [hashlib](https://docs.python.org/3/library/hashlib.html) and [hmac](https://docs.python.org/3/library/hmac.html). Python's documentation is only linked. The requests, the programs and the cases are our own.
+> **Source:** the reading in part 1, which is optional, is from [SP 800-175B Rev. 1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf), by Elaine Barker, NIST. What a module is and where Python looks for it, from the [Python tutorial, §§6 and 6.1.2](https://docs.python.org/3/tutorial/modules.html). The functions, from the documentation of [base64](https://docs.python.org/3/library/base64.html), [hashlib](https://docs.python.org/3/library/hashlib.html) and [hmac](https://docs.python.org/3/library/hmac.html). Python's documentation is only linked. The requests, the programs and the cases are our own.

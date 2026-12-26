@@ -1,5 +1,5 @@
 ---
-original: 1752fb59d2c0
+original: fa91e349bcc4
 ---
 # Your revised decision
 
@@ -19,8 +19,8 @@ Write, in your own words and without copying the reading, what AES-GCM checks wh
 Leave a clean copy of:
 
 - the route you used: with the library installed, and which version, or with saved output;
-- your four answers about RFC 5116;
-- the table from part 2, with your predictions, what came out and the two masks you found;
+- your four answers about RFC 5116, if you did that optional reading;
+- the table from part 2, with your predictions, what came out and, if you did the optional section, the two masks you found;
 - what `gcm.py` gave and what can't be concluded from an `InvalidTag`;
 - the two lines you changed, and the swapped ledger before and after;
 - why opening with the name the record carries isn't enough;

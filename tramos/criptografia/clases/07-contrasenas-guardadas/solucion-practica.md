@@ -2,7 +2,7 @@
 
 Las salidas son reales. Se obtuvieron el 23 de diciembre de 2026 en una computadora con macOS y procesador M4 Pro, que en ese momento hacía otras tareas, con Python 3.12.8 y `cryptography` 50.0.2. En las tablas, los ocho caracteres del salt y del resultado cambian en cada corrida: los tuyos van a ser otros.
 
-## 1. Lo que dice la guía
+## 1. Lo que dice la guía (optativa)
 
 1. Obliga a atacar un hash por vez, inutiliza lo calculado de antes y no deja ver si dos personas tienen la misma contraseña.
 2. Porque cada ingreso también lo paga: la aplicación se vuelve lenta y alguien puede agotar el servidor con muchos intentos. Como regla general, menos de un segundo por cálculo.

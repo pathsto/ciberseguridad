@@ -1,5 +1,5 @@
 ---
-original: fa0e50587b1a
+original: da21f304ce50
 ---
 # Your revised decision
 
@@ -20,7 +20,7 @@ Write, in your own words and without copying the reading, what the agent checks 
 Leave a clean copy of:
 
 - the route you used: with Python or without installing;
-- your classification of the four statements with the OWASP table;
+- your classification of the four statements with the OWASP table, if you did part 2;
 - the table of the six cases, with your predictions and what each one gave;
 - what the agent can show with a MAC and what it can show with a signature;
 - your `decidir` function, and a case it accepts that would still be a problem;

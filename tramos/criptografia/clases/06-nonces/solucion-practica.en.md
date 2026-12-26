@@ -1,11 +1,11 @@
 ---
-original: 92422cd7d94a
+original: e911ef77eae8
 ---
 # A reference solution
 
 The outputs are from the lab, run on 23 December 2026 on macOS with Python 3.12.8 and cryptography 51.0.1. Those of `contar.py` are random: yours will be different.
 
-## 1. Read the standards
+## 1. Read the standards (optional)
 
 1. Distinct for a given key: “*for any fixed value of the key*”. With another key, a nonce can be used again.
 2. A format with a field that differs for each machine: “*a field that is distinct for each one of the devices*”.
@@ -41,13 +41,13 @@ The secret message says “station 3: nest on the north wall, there are 4 eggs�
 | `nuevo.txt` | Nothing: loose signs | The sequences are different and don't cancel out. There are no `00`s at the start either |
 | `gcm.txt` | `puesto 6: cambio el nido, ahora esta en el p` (“station 6: the nest changed, now it's on the b…”) | AES-GCM encrypts with a variant of CTR. The tag hides nothing |
 
-With your messages, the whole secret can be read if the known one is the same length or longer. A letter with an accent takes up two bytes. With `avisos.py gcm`, if the known one is longer, loose signs may appear at the end: they're the tags, which have no text to recover.
+**With your messages (optional),** the whole secret can be read if the known one is the same length or longer. A letter with an accent takes up two bytes. With `avisos.py gcm`, if the known one is longer, loose signs may appear at the end: they're the tags, which have no text to recover.
 
 The office gets no error. It could find out if it keeps the nonces it receives and looks for repeats. That warns late: the messages have already gone out.
 
 **What this doesn't prove:** that a message with a nonce that wasn't repeated can be read, or that AES is broken. Nor did we see forgery in AES-GCM: we know that from the standards.
 
-## 3. Count until the first repeat
+## 3. Count until the first repeat (optional)
 
 The calculation is 1.25 x 256 = 320. If your first prediction was half of 65,536, that's the most common one: it's thinking of **a given one** repeating, not of any pair.
 

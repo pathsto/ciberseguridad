@@ -1,13 +1,13 @@
 ---
-original: 0431f6898263
+original: fb5c5d623c9b
 ---
 # A reference solution
 
 The output is from the lab, run on macOS with Python 3.12.16 and cryptography 51.0.1. If yours says something else, yours counts: write it down and look for the cause.
 
-## 1. Read and do the calculation by hand
+## 1. Do the calculation by hand
 
-**The reading.**
+**The reading (optional).**
 
 1. p, g and the two public keys travel in view. The two kept numbers and the secret are never sent.
 2. One of the two kept numbers. With either of them and the other party's public key, the secret can be calculated. Finding it is the discrete logarithm problem.
@@ -26,7 +26,7 @@ Nine values were enough. In the worst case it's 36, from 1 to 36. Looking for th
 
 **What this doesn't prove:** that there's a shortcut for large numbers. You found the number because the list was short.
 
-## 2. Let the computer try
+## 2. Let the computer try (optional)
 
 `numeros.py 37 2 9 15` shows 31, 23 and the secret 6 on both sides. The 15 comes from continuing the list up to 23.
 

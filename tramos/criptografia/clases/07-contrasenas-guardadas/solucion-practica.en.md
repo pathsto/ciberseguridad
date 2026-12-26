@@ -1,11 +1,11 @@
 ---
-original: 7264d3719c3d
+original: 653aa7004e8d
 ---
 # Solution: three accounts to book the kiln
 
 The outputs are real. They were obtained on 23 December 2026 on a computer with macOS and an M4 Pro processor, which was doing other work at the time, with Python 3.12.8 and `cryptography` 50.0.2. In the tables, the eight characters of the salt and of the result change on every run: yours will be different.
 
-## 1. What the guide says
+## 1. What the guide says (optional)
 
 1. It forces attacking one hash at a time, makes earlier calculations useless and hides whether two people have the same password.
 2. Because each sign-in pays for it too: the application becomes slow and someone can exhaust the server with many attempts. As a general rule, less than one second per calculation.

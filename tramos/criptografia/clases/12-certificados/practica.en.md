@@ -1,9 +1,9 @@
 ---
-original: c7514c348479
+original: c304cf6f88af
 ---
 # A chain of your own, and how it's cut
 
-The practice adds up to 195 minutes in six parts. You can stop at the end of any of them: the “To pick up again” note says what to save. If you do it in two sessions, the best break is at the end of part 3.
+The essential part of the practice is parts 1, 3, 4 and 6, and adds up to 145 minutes. Parts 2 and 5 are **optional** and add 50. You can do the rest of the class in full without them. You can stop at the end of any of them: the “To pick up again” note says what to save. If you do it in two sessions, the best break is at the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 5: the class texts, the lab's README and the linked pages. It's for looking up how something is used, not for being given the result. In part 6, **no help**. Everything is free and needs no account.
 
@@ -71,13 +71,15 @@ With saved output: **output A**.
 
 **To pick up again:** save your predictions and the output. Each time you open a new terminal, repeat the `cd`. Don't delete `trabajo`: you'll use it until part 4.
 
-## 2. Two readings in English (25 min)
+## 2. Optional: two readings in English (25 min)
+
+**This part is optional.** If you skip it, you don't read in the standard who may sign or how revocation works. The readings already explain it, and part 3 gives the only sentence from the standard that it uses: go to that part.
 
 Open [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), the document that defines this kind of certificate on the internet. It's long: read only these two sections, which you can find by number.
 
 1. **§4.2.1.9, Basic Constraints**, the first three paragraphs. *Certification path* is the chain; *end entity*, the final certificate; *self-issued*, one where the signer and the holder are the same. Answer:
    - If a certificate says nothing about whether it's an authority, can its key be used to check others?
-   - Does the last certificate in the chain count towards `pathLenConstraint`? Find the sentence that says so: you'll need it in part 3.
+   - Does the last certificate in the chain count towards `pathLenConstraint`? Find the sentence that says so: it's the one part 3 uses.
 2. **§3.3, Revocation**, the first four paragraphs, up to “frequency that CRLs are issued”. A page break splits the fourth. Answer:
    - Besides an exposed key, which other two reasons for revoking does it name?
    - Which piece of data from the certificate is looked up in the list?
@@ -130,7 +132,7 @@ Open [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), the document that 
 5. Read the errors. Each one has a number, a depth (`depth`: 0 is the certificate you're verifying, 1 whoever signed it, 2 whoever signed that one) and, on the line above, the name of the one with the problem. `openssl verify` tries to show every one it finds, not just the first.
    - In case 2 there are three errors. Which line of `limites.cnf` explains each one?
    - In case 4 only one is left. Which limit kept working even though `norte` made a mistake?
-   - Why does case 3 give what it gives? Use the sentence you found in the RFC.
+   - Why does case 3 give what it gives? Use this sentence about `pathLenConstraint` from §4.2.1.9 of [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.2.1.9): “*The last certificate in the certification path is not an intermediate certificate, and is not included in this limit*”.
 6. Can you tell case 1 apart from a clock signed by a stranger by the error? What would you do before saying a clock is fake?
 
 With saved output: **output B**.
@@ -227,7 +229,9 @@ With saved output: **output C**.
 
 **To pick up again:** save the table and your answers. Once you finish this part you can delete the `trabajo` folder.
 
-## 5. The desk's program (25 min)
+## 5. Optional: the desk's program (25 min)
+
+**This part is optional.** If you skip it, you don't write the program that decides on its own. You already tested by hand in part 4 what it has to look at, and what's missing, a revoked intermediate, is in the third reading: go to part 6.
 
 `aceptar.sh` decides whether the desk accepts a certificate. It's been started: it builds the chain up to the root and doesn't look at any list. `if` runs the command and looks at its exit code: if it's 0, it goes through `then`; if not, through `else`.
 
@@ -402,4 +406,4 @@ REVISAR  falta la lista de la raíz. Tu programa dijo: ACEPTA
 Casos para revisar: 5 de 9
 ```
 
-> **Source:** both readings in part 2 are from [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), by D. Cooper and colleagues. The `verify` options, from [openssl-verify](https://docs.openssl.org/3.5/man1/openssl-verify/) and [openssl-verification-options](https://docs.openssl.org/3.5/man1/openssl-verification-options/). They're only linked. The lab and the cases are our own.
+> **Source:** both optional readings in part 2 are from [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), by D. Cooper and colleagues. The `verify` options, from [openssl-verify](https://docs.openssl.org/3.5/man1/openssl-verify/) and [openssl-verification-options](https://docs.openssl.org/3.5/man1/openssl-verification-options/). They're only linked. The lab and the cases are our own.

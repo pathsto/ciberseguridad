@@ -16,8 +16,8 @@ Escribí, con tus palabras y sin copiar la lectura, qué comprueba AES-GCM cuand
 Dejá en limpio:
 
 - la vía que usaste: con la biblioteca instalada, y qué versión, o con salidas guardadas;
-- tus cuatro respuestas sobre el RFC 5116;
-- la tabla de la parte 2, con tus predicciones, lo que salió y las dos máscaras que encontraste;
+- tus cuatro respuestas sobre el RFC 5116, si hiciste esa lectura optativa;
+- la tabla de la parte 2, con tus predicciones, lo que salió y, si hiciste la sección optativa, las dos máscaras que encontraste;
 - qué dio `gcm.py` y qué no se puede concluir de un `InvalidTag`;
 - las dos líneas que cambiaste, y la libreta intercambiada antes y después;
 - por qué abrir con el nombre que trae el registro no alcanza;

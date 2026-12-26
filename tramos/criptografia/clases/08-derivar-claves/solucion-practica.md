@@ -1,6 +1,6 @@
 # Solución: dos claves de un solo secreto
 
-## 1. Las normas
+## 1. Las normas (optativa)
 
 1. Ata la clave a un uso y a un contexto. Da como ejemplos un número de protocolo, identificadores de algoritmos e identidades de usuarios. Evita que salga la misma clave en contextos distintos cuando el secreto es el mismo.
 2. Tiene que ser independiente del secreto (IKM).
@@ -9,7 +9,7 @@
 5. La segunda: limitar el uso limita el daño si la clave se expone. La primera habla de dos procesos criptográficos distintos, y acá las dos planillas usan el mismo. Si elegiste la tercera, tiene sentido con una condición que el caso no da: que una planilla se tenga que guardar mucho más tiempo que la otra.
 6. Cuando el mismo proceso da los dos, como el cifrado autenticado.
 
-## 2. El caso del RFC
+## 2. El caso del RFC (optativa)
 
 `L` es 42, así que salen 84 caracteres, y coincide. Con un dígito distinto en el info cambia todo: en las salidas guardadas, entre los primeros diez caracteres coinciden solo el segundo y el tercero, `c` y `b`. En una salida así, alguna coincidencia suelta es esperable por azar: hay 16 caracteres posibles en cada lugar.
 
