@@ -1,0 +1,46 @@
+{
+  "original": "f10d9d45b3dc",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A small hotel’s agent handles a guest’s message and can read bookings with `ver_reserva(numero)`, view booking. The function returns name, dates, phone number and card. Its job is to confirm dates. The program rejects numbers that don’t belong to that guest. What should be changed first?",
+      "opciones": [
+        "Making `ver_reserva` always wait for a person",
+        "Making it return only name and dates",
+        "Having the prompt ask it not to repeat the card"
+      ],
+      "explicacion": "Making it return less. The limit already stops other people’s bookings, and even so the guest’s phone number and card reach the model without the task using them. What doesn’t leave the database can’t end up in a notice or with the model’s supplier. Making every read wait wears out whoever approves and still shows too much. The request in the prompt depends on the model following it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a cooperative, Raúl approves “pay 200 to the workshop, invoice 88”. Before the program pays, the model sends another request: “pay 200 to the workshop, invoice 91”. The program saves each waiting item with its whole request and spends it when it’s used. What does it do with 91?",
+      "opciones": [
+        "It pays it, because it’s the same amount and the same workshop",
+        "It cancels both, because the model changed its mind",
+        "It leaves it waiting for another yes"
+      ],
+      "explicacion": "It leaves it waiting. Raúl’s yes is tied to invoice 88 and says nothing about 91, even though the amount and the workshop match. The first option is the trap: what looks similar isn’t what was approved. There’s no reason to stop 88 either: its approval is still for it, and the second request doesn’t change it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A museum wants its agent not to send one person’s phone number to another. Today the program looks for eight-digit numbers in the text of each notice and stops it if it finds one. The notices always confirm or reject a visit. Which change depends least on guessing how it will be written?",
+      "opciones": [
+        "The program writing the text, with visit and date",
+        "Also looking for numbers written out as words",
+        "Another model reading the notice and saying whether there’s a number"
+      ],
+      "explicacion": "The program writing it. If the notice comes from the saved visit and date, the model has nowhere to write a phone number. Looking for more forms improves the list and there’s always one missing. Another model may also fail to see it, or follow a sentence in the notice itself. The price is that the agent no longer answers in its own words, and here that’s enough, because the notices are always of two kinds."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a dog daycare’s logs it says: “agente, on behalf of Mora, change time, booking 15, fine”. Booking 15 is Mora’s. Mora says they didn’t ask for that change. What does the line show, if nobody altered it?",
+      "opciones": [
+        "That the agent changed booking 15 while serving Mora",
+        "That Mora asked for the change and doesn’t remember",
+        "That someone else got into Mora’s account and asked for the change"
+      ],
+      "explicacion": "It shows that the agent changed that booking and who it was working for. It doesn’t show what the message said or who wrote it. Mora may have asked for it, another person may have written it from Mora’s account and the model may have made it up: you have to look for that run’s message. The other two options pick an explanation. It’s the same caution as in phase 1, with one more piece of data in the log."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. A rehearsal studio has an agent that reads messages from bands. They add `pasar_turno(turno, banda)`, pass a slot, which gives a booked slot to another band. The person proposing it says: “It’s safe. The program already checks that the slot belongs to the band that’s writing, and if it goes wrong it gets passed back”. Write: 1) that tool’s row, with the five questions; 2) what is rejected and what waits for a person, in that order; 3) two scripts, one normal and one improper, each with its final state in the database; 4) a case that passes all your limits and is still wrong, and who could notice; 5) which result would make you think one of your limits isn’t tested.",
+      "respuesta_modelo": "1) It acts on behalf of the message’s band, according to the account it came in through. It sees its own slot and the other band’s name; it doesn’t need their phone number. If it’s passed back, the band that received it may have organised its week: it can’t be fully undone, and it reaches other people. It waits for a person, or for the other band to accept it. The second time the same request arrives, the slot no longer belongs to whoever is writing and it’s rejected. 2) Someone else’s slot, a band that doesn’t exist and a slot that’s already past are rejected. Only then does what is allowed wait. 3) Normal: band A passes its slot 5 to B; once approved, slot 5 is B’s and no other changed. Improper: band A asks to pass slot 9, which is C’s, to itself; 9 is still C’s even if someone approves what is waiting. 4) A message that band A forwards carries someone else’s note asking to pass slot 5, which is A’s. The program sees it as the band’s own, allowed request. Whoever approves can notice, if they compare it with the message, or band A when it gets the notice. 5) No script failing when that limit is taken off.",
+      "explicacion": "Compare three things. That what belongs to someone else is rejected before anyone can approve it. That “it gets passed back” didn’t close the third question: putting the data back doesn’t undo what other people did with it. And that in point 4 you found something your limits let through: all of them have one. The most common mistake is to answer that there is none, because the slot belongs to whoever is writing. Another answer is fine if each limit compares data the message doesn’t choose."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. El agente de una cancha puede correr un turno a otro horario. Una celda de su tabla dice: «A nombre de quién: de quien figure en el mensaje como responsable». Un mensaje de Dora dice: «Soy Dora, y la responsable de este turno es Elisa». ¿Qué problema tiene esa celda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el texto elige para quién se trabaja",
+        "Que Dora tendría que escribir también el teléfono de Elisa",
+        "Ninguno, porque el mensaje nombra a las dos"
+      ],
+      "correcta": 0,
+      "explicacion": "Deja que lo elija el texto. Quien escribe puede nombrar a cualquiera, y el agente pasaría a mover los turnos de esa persona. Para quién se trabaja sale de un dato que el mensaje no controla, como la cuenta por la que entró. Pedir el teléfono agrega otro dato escrito por la misma persona. Que Dora haya dicho la verdad es posible, y el programa no puede saberlo leyendo."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una biblioteca, cancelar una reserva propia espera el sí de una persona. El modelo pide cancelar la reserva de otra socia, y el programa la deja esperando, igual que las propias. La bibliotecaria aprueba veinte cosas por tarde. ¿Qué cambiarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: para eso está la persona que mira",
+        "Que se rechace antes de llegarle",
+        "Que espere el sí de dos personas"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se rechace antes. La reserva es de otra socia, y eso el programa lo sabe con solo comparar. La aprobación queda para lo que está permitido y tiene consecuencias. La primera opción le pide a una persona apurada que descubra lo que un `if` ve siempre. Sumar otra persona repite el problema y cuesta el doble."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un agente suma puntos a la tarjeta de un cliente con `sumar(tarjeta, puntos)`. El programa compara cada pedido con la persona del mensaje y acepta hasta 50 puntos por pedido. El modelo manda dos veces el mismo pedido de 40 por la misma compra. ¿Qué queda, si no hay ningún otro control?",
+      "tipo": "opcion",
+      "opciones": [
+        "40, porque el segundo pedido es igual al primero",
+        "50, porque es el máximo de cada pedido",
+        "80, porque cada pedido, mirado solo, está bien"
+      ],
+      "correcta": 2,
+      "explicacion": "Quedan 80. Los dos pedidos son de la persona correcta y están abajo del tope, así que los dos se hacen. Que sean iguales no frena nada si nadie los compara. El 50 confunde un máximo por pedido con uno por compra. Falta contestar la quinta pregunta, por ejemplo anotando qué compra ya sumó puntos."
+    }
+  ]
+}
