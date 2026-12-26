@@ -1,0 +1,137 @@
+{
+  "original": "d14fd7194b6a",
+  "recursos": {
+    "nist-ataques-ia": {
+      "titulo": "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
+      "por_que": "Classes 1, 3, 9 and 11. Read: §§2.1.2 to 2.1.4, 2.3.1 to 2.3.3 and 2.4.2. It is the source that names and orders the attacks in the stage, and says what limits each defense has. It dates from March 2025."
+    },
+    "aesia-guia11": {
+      "titulo": "AESIA Guide 11, Cybersecurity, version 2.0 (in Spanish)",
+      "por_que": "Classes 1, 3, 8 and 12. Read: §§2.2, 4.3.1, 4.4.1 and 5. Explains in Spanish the types of attack and which measures to take with the data and the model. It is a non-binding guide for high-risk systems in the European Union: here it is used as a list of controls. In Spanish only; each class also has a source in English."
+    },
+    "wilson-nist": {
+      "titulo": "e-Handbook of Statistical Methods, §7.2.4.1, “Confidence intervals”",
+      "por_que": "Class 2. Read: §7.2.4.1. Gives the Wilson formula for a proportion, which also works with few failures and never goes below zero."
+    },
+    "badnets": {
+      "titulo": "BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain",
+      "por_que": "Class 9. Read: §§1 and 6.1. Shows that a model with a backdoor can be right on ordinary tests and fail only with the trigger. Link only."
+    },
+    "backdoors-indetectables": {
+      "titulo": "Planting Undetectable Backdoors in Machine Learning Models",
+      "por_que": "Class 9, to go further. Read: §1. Argues, under cryptographic assumptions, that some backdoors cannot be detected efficiently: that is why not finding one does not prove it is not there. It is theoretical; the introduction is enough. Link only."
+    },
+    "envenenar-llm": {
+      "titulo": "Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples",
+      "por_que": "Classes 3 and 9, to go further. Read: abstract, §2 and §6. In their tests, about 250 documents were enough to plant a backdoor in models from 600 million to 13 billion parameters. They tested narrow behaviors: it does not say the same happens with any other."
+    },
+    "antagonico-wiki": {
+      "titulo": "Adversarial machine learning (Wikipedia, in Spanish)",
+      "por_que": "Class 10. Read: “Estrategias”, “Ejemplos antagónicos” and “Defensas”. Gives a first explanation in Spanish. For English, use the paper by Goodfellow and colleagues."
+    },
+    "fgsm": {
+      "titulo": "Explaining and Harnessing Adversarial Examples",
+      "por_que": "Class 10. Read: §3. Explains why many small changes, all in the direction of the weights, add up until the answer changes. Link only."
+    },
+    "evaluar-robustez": {
+      "titulo": "On Evaluating Adversarial Robustness",
+      "por_que": "Class 5. Read: §§2.2, 2.5 and 4.2. Asks you to state what the attacker can do and to test each defense with attacks that know it. Link only."
+    },
+    "ataque-segundo": {
+      "titulo": "The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections",
+      "por_que": "Class 5. Read: abstract and §6. Twelve published defenses hardly failed against fixed attacks; against adapted attacks, most of them failed more than 90% of the time."
+    },
+    "inyeccion-ncsc": {
+      "titulo": "Prompt injection is not SQL injection (it may be worse)",
+      "por_que": "Class 4. Read: “No ‘data’, no ‘instructions’ – only the ‘next token’” and “Make it harder”. Explains why the model does not separate data from instructions and why a list of forbidden phrases is not enough."
+    },
+    "owasp-inyeccion-2026": {
+      "titulo": "LLM01:2026 Prompt Injection",
+      "por_que": "Class 4. Read: “Prevention and Mitigation Strategies”. Says there is no reliable prevention and asks for defenses to be tested by someone who has read them."
+    },
+    "salida-modelos-owasp": {
+      "titulo": "LLM10:2026 Improper Output Handling",
+      "por_que": "Class 4, to go further. Read: “Prevention and Mitigation Strategies”. Proposes treating the model’s output like that of any user: validate it before using it."
+    },
+    "secret-sharer": {
+      "titulo": "The Secret Sharer: Evaluating and Testing Unintended Memorization in Neural Networks",
+      "por_que": "Class 6. Read: §§4.2 and 5. Proposes measuring memorisation with a canary and seeing where it ranks among all the possible values. Link only."
+    },
+    "sacar-repetidos": {
+      "titulo": "Deduplicating Training Data Makes Language Models Better",
+      "por_que": "Class 6. Read: abstract. In their tests, removing repeated texts lowered about tenfold the amount of memorised text the model gave back. Link only."
+    },
+    "extraer-datos": {
+      "titulo": "Extracting Training Data from Large Language Models",
+      "por_que": "Class 6, to go further. Read: “Mitigating Privacy Leakage in LMs”. Explains why removing duplicates and cleaning data helps but is not enough. Link only."
+    },
+    "owasp-filtracion-2026": {
+      "titulo": "LLM02:2026 Sensitive Information Disclosure",
+      "por_que": "Class 6. Read: “Tier 1”. Lists the basic measures so that a model does not reveal data, starting with not giving it the data."
+    },
+    "pertenencia-lira": {
+      "titulo": "Membership Inference Attacks From First Principles",
+      "por_que": "Class 11. Read: §III.B. Explains why to measure at few false positives and not with average accuracy. Link only."
+    },
+    "nist-privacidad-diferencial": {
+      "titulo": "NIST SP 800-226, Guidelines for Evaluating Differential Privacy Guarantees",
+      "por_que": "Class 11, to go further. Read: §§2.1, 2.2 and 2.4.2. Says what differential privacy promises and what it does not, how the budget adds up and whom it protects depending on the chosen unit."
+    },
+    "robar-modelos": {
+      "titulo": "Stealing Machine Learning Models via Prediction APIs",
+      "por_que": "Class 12. Read: §7. Compares defensive measures: rounding or removing the confidence means more queries are needed, but does not prevent the copy. Link only."
+    },
+    "owasp-exchange-uso": {
+      "titulo": "AI Exchange, 2. Input threats",
+      "por_que": "Classes 11, 12 and 13, to go further. Read: §§2.3.2 and 2.4, and the controls MONITOR USE, RATE LIMIT and OBSCURE CONFIDENCE. Gives the controls for a model that is already answering queries, with the risk that remains in each."
+    },
+    "owasp-exchange-desarrollo": {
+      "titulo": "AI Exchange, 3. Development-time threats",
+      "por_que": "Classes 3 and 7, to go further. Read: the controls DATA QUALITY CONTROL and SUPPLY CHAIN MANAGE. Explains how to review data and record where a model came from, and why the review also sets aside good data."
+    },
+    "python-pickle-es": {
+      "titulo": "pickle, Python documentation in Spanish",
+      "por_que": "Class 7. Read: beginning and “Command-line interface”. Warns that loading a pickle can run code. This card opens the Spanish edition."
+    },
+    "python-pickle-en": {
+      "titulo": "pickle, Python documentation",
+      "por_que": "Class 7. Read: beginning and “Command-line interface”. Warns that loading a pickle can run code."
+    },
+    "python-pickletools-es": {
+      "titulo": "pickletools, Python documentation in Spanish",
+      "por_que": "Class 7. Read: “Command-line usage” and “Programmatic interface”. Shows how to list a pickle’s instructions without running them. This card opens the Spanish edition."
+    },
+    "python-pickletools-en": {
+      "titulo": "pickletools, Python documentation",
+      "por_que": "Class 7. Read: “Command-line usage” and “Programmatic interface”. Shows how to list a pickle’s instructions without running them."
+    },
+    "hf-pickle": {
+      "titulo": "Pickle Scanning",
+      "por_que": "Class 7, to go further. Read: “What is a pickle?” and “Hub’s Security Scanner”. Shows the instructions in a pickle and makes clear that a scanner may not see everything. The class does not use its harmful code examples."
+    },
+    "safetensors": {
+      "titulo": "safetensors, README",
+      "por_que": "Class 7. Read: “Format” and “Benefits”. Describes the file byte by byte, with what must be rejected, and warns that it does not check for invalid values."
+    },
+    "owasp-suministro-2026": {
+      "titulo": "LLM04:2026 Supply Chain",
+      "por_que": "Class 7, to go further. Read: examples 3 and 4 and scenario 6. Says that a scanner or a safer format can be bypassed, and that a signature proves origin and integrity, not that the model is safe."
+    },
+    "firma-modelos-openssf": {
+      "titulo": "OpenSSF Model Signing (OMS) Specification",
+      "por_que": "Class 7. Read: “What Model Signing is NOT” and “OMS Signature Format”. Separates what a signature proves from what it does not, and shows how the hashes of all the files are put together. The practice uses a simpler manifest of its own, not this format."
+    },
+    "nist-monitoreo-ia": {
+      "titulo": "NIST AI 800-4, Challenges to the Monitoring of Deployed AI Systems",
+      "por_que": "Class 13. Read: §§2, 3.2.1 and 3.2.4. Sorts out what is monitored and explains the difficulties: choosing the baseline and the thresholds, and not having the right answer. It dates from March 2026."
+    },
+    "d2l-cambio": {
+      "titulo": "Dive into Deep Learning, §3.6, “Environment and Distribution Shift”",
+      "por_que": "Class 13. Read: §§3.6.1 and 3.6.4. Shows with examples that some changes cannot be seen by looking only at the inputs. The formulas can be skipped."
+    },
+    "hf-ficha-comentada": {
+      "titulo": "Annotated Model Card Template",
+      "por_que": "Class 8. Read: “Uses”, “Bias, Risks, and Limitations” and “Evaluation”. Says what goes in each part of the card. It has no section on attacks: the class adds it."
+    }
+  }
+}
