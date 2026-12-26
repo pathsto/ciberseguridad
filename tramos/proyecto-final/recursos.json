@@ -1,0 +1,246 @@
+{
+  "recursos": [
+    {
+      "id": "nist-inicio-es",
+      "titulo": "Marco de Seguridad Cibernética 2.0: guía de inicio rápido para pequeñas empresas, NIST SP 1300",
+      "autor": "National Institute of Standards and Technology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1300.spa.pdf",
+      "licencia": "Derechos reservados, Secretaría de Comercio de EE. UU. (solo enlace)",
+      "idioma": "es",
+      "por_que": "Etapas 1 y 3. Leído: «Gobernar», «Identificar» y «Proteger». Da preguntas para una organización chica: qué activos usa, quién responde y qué proteger primero. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nist-inicio-en",
+      "titulo": "NIST Cybersecurity Framework 2.0: Small Business Quick-Start Guide, NIST SP 1300",
+      "autor": "National Institute of Standards and Technology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1300.pdf",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Etapas 1 y 3. Leído: «Govern», «Identify» y «Protect». Es la edición en inglés de la misma guía.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ncsc-riesgo",
+      "titulo": "A basic risk assessment and management method",
+      "autor": "National Cyber Security Centre (Reino Unido)",
+      "url": "https://www.ncsc.gov.uk/collection/risk-management/a-basic-risk-assessment-and-management-method",
+      "licencia": "OGL-UK-3.0",
+      "idioma": "en",
+      "por_que": "Etapas 1 y 2. Leído: los pasos 1, 2, 8 y 9 y «Communicating and documenting your risks». Explica cómo fijar el alcance, decidir qué hacer con cada riesgo y contar la incertidumbre.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "nist-marco-es",
+      "titulo": "Marco de Seguridad Cibernética (CSF) 2.0 del NIST, NIST CSWP 29",
+      "autor": "National Institute of Standards and Technology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.spa.pdf",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "es",
+      "por_que": "Etapa 2. Leído: §3.1, «Perfiles de CSF». Describe cómo comparar el estado actual con el buscado y pasar la diferencia a un plan. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nist-marco-en",
+      "titulo": "The NIST Cybersecurity Framework (CSF) 2.0, NIST CSWP 29",
+      "autor": "National Institute of Standards and Technology",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Etapa 2. Leído: §3.1, «CSF Profiles». Es la edición en inglés del mismo documento.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-amenazas",
+      "titulo": "Threat Modeling Cheat Sheet",
+      "autor": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Etapa 2. Leído: «Addressing Each Question». Recorre las cuatro preguntas, desde qué se está haciendo hasta si alcanzó, y pide una respuesta para cada amenaza.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "manifiesto-amenazas",
+      "titulo": "Threat Modeling Manifesto",
+      "autor": "Zoe Braiterman, Adam Shostack y otros",
+      "url": "https://www.threatmodelingmanifesto.org/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Etapa 2, para profundizar. Leído: la página completa. Advierte contra quedarse admirando el problema o buscar un único dibujo perfecto.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "owasp-contenedores",
+      "titulo": "Docker Security Cheat Sheet",
+      "autor": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Etapa 3. Leído: las reglas 1, 2, 3, 5a, 8 y 12. Alcanzan para revisar un despliegue leyendo sus archivos: el socket, la cuenta, los permisos, los puertos, la escritura y los secretos.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "python-unittest-es",
+      "titulo": "unittest: infraestructura de tests unitarios",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/unittest.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Etapas 3, 4 y 6. Leído: «Ejemplo sencillo». Alcanza para escribir las pruebas sin instalar nada. Tiene partes en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "madr-plantilla",
+      "titulo": "Markdown Architectural Decision Records: «ADR Template»",
+      "autor": "Oliver Kopp, Anita Armbruster y Olaf Zimmermann",
+      "url": "https://adr.github.io/madr/decisions/adr-template.html",
+      "licencia": "MIT o CC0-1.0",
+      "idioma": "en",
+      "por_que": "Etapas 3 y 5. Leído: la plantilla completa. Pide opciones, elección, consecuencias y cómo se confirma; para el proyecto alcanza con esas partes.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-agentes",
+      "titulo": "AI Agent Security Cheat Sheet",
+      "autor": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Etapas 4, 5 y 6. Leído: «High-Impact Action Integrity Controls» y «Secure Agent Testing & Adversarial Validation». Une cada aprobación con una acción exacta y pide volver a probar tras un cambio de modelo, prompt o herramienta.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "owasp-inyeccion",
+      "titulo": "LLM01:2026 Prompt Injection",
+      "autor": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Etapa 4. Leído: «Common Examples of Risk» y «Prevention and Mitigation Strategies». Dice que hoy no hay una prevención confiable y qué límites sirven aunque la orden ajena llegue al modelo.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "owasp-exceso",
+      "titulo": "LLM03:2026 Excessive Agency",
+      "autor": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Etapa 4. Leído: «Prevention and Mitigation Strategies», puntos 1 a 9. Separa lo que evita el daño de lo que solo lo limita.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "nist-cambios",
+      "titulo": "SP 800-128: Guide for Security-Focused Configuration Management of Information Systems",
+      "autor": "Arnold Johnson, Kelley Dempsey, Ron Ross, Sarbari Gupta y Dennis Bailey",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-128.pdf",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "en",
+      "por_que": "Etapa 5. Leído: §§2.3.9, 3.3.2 y el comienzo de 3.3.3. Pide mirar el efecto de un cambio antes de hacerlo y otra vez después, también cuando es urgente. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nist-pruebas",
+      "titulo": "SP 800-115: Technical Guide to Information Security Testing and Assessment",
+      "autor": "Karen Scarfone, Murugiah Souppaya, Amanda Cody y Angela Orebaugh",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "en",
+      "por_que": "Etapa 6. Leído: §§8.1 y 8.2 y el apéndice B hasta 5.2. El apéndice es un modelo de reglas: alcance, exclusiones, cuándo frenar y qué hacer con los datos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-informe",
+      "titulo": "Web Security Testing Guide: «Reporting Structure»",
+      "autor": "OWASP Foundation",
+      "url": "https://wstg.owasp.org/latest/18-Reporting/01-Reporting_Structure/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Etapas 6 y 9. Leído: la página completa. Propone un resumen para quien decide y hallazgos que otra persona pueda repetir. Aclara que es una propuesta, no una regla.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "nist-incidentes",
+      "titulo": "SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+      "autor": "Alex Nelson, Sanjay Rekhi, Murugiah Souppaya y Karen Scarfone",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Etapas 7 y 8. Leído: DE.CM, DE.AE, RS.AN, RS.MI y RC.RP. Dice qué vigilar, cómo buscar la causa y por qué comprobar una copia antes de usarla.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ncsc-practicas",
+      "titulo": "Building a Security Operations Centre: «Detection practices»",
+      "autor": "National Cyber Security Centre (Reino Unido)",
+      "url": "https://www.ncsc.gov.uk/collection/building-a-security-operations-centre/detection/detection-practices",
+      "licencia": "OGL-UK-3.0",
+      "idioma": "en",
+      "por_que": "Etapa 7. Leído: «Testing use-cases». Muestra por qué conviene usar una prueba autorizada para saber si una regla ve algo.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "owasp-evidencia",
+      "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
+      "autor": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Etapas 7 y 8. Leído: las seis preguntas. Ayuda a decidir quién pudo escribir un registro y si se notaría un hecho que falta.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "nist-forense",
+      "titulo": "SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
+      "autor": "Karen Kent, Suzanne Chevalier, Tim Grance y Hung Dang",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "en",
+      "por_que": "Etapas 8 y 9. Leído: §§3.2 a 3.4. Admite que a veces no se puede concluir, pide considerar las otras explicaciones y pensar para quién es el informe. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sre-ejemplo",
+      "titulo": "Site Reliability Engineering, apéndice D: «Example Postmortem»",
+      "autor": "Google",
+      "url": "https://sre.google/sre-book/example-postmortem/",
+      "licencia": "CC-BY-NC-ND-4.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Etapa 8, para profundizar. Leído: el ejemplo completo. Es un caso inventado con línea de tiempo, causa, efecto y qué salió bien o mal. Solo enlace.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "lenguaje-claro",
+      "titulo": "Plain language guide: «Writing for understanding»",
+      "autor": "U.S. General Services Administration, Digital.gov",
+      "url": "https://digital.gov/guides/plain-language/writing",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Etapa 9. Leído: la página completa. Muestra cómo decir quién hace qué y sacar palabras que no ayudan. Los ejemplos son en inglés.",
+      "tipo": "articulo",
+      "revisado": null
+    }
+  ]
+}
