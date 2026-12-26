@@ -1,12 +1,12 @@
 ---
-original: 2de70294df93
+original: d46be86270f2
 ---
 
 # Challenge 1 · Choose the tool and check what it detects in an organization’s notices
 
 It covers classes 1 to 4 and is solved with what you have seen up to class 4.
 
-**If you did only the essential classes, there is a shorter version.** Part 1 uses classes 1, 3 and 4, and part 4 uses class 2. They are to go deeper: you can skip them. Do parts 2 and 3: the rules and the MAC are in the case. Validate with “essential”.
+**If you did only the essential classes, there is a shorter version.** Part 4 uses class 2, which is to go deeper: you can skip it. Do the other three. The rules and the MAC are in the case. Validate with “essential”.
 
 A library that travels by boat uses screens to announce what time it stops at each dock. You choose a tool for each request, find out which false notices the program lets through, fix it and measure how much its key is worth. You validate your work with an agent or with the solution for comparing. There is no need to wait for anyone.
 

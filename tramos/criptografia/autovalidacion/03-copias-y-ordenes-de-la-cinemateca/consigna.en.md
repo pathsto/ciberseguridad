@@ -1,12 +1,12 @@
 ---
-original: 5512633ea8b2
+original: 0f1cd38eee3f
 ---
 
 # Challenge 3 · Decide which copies and which orders are accepted, and with which keys
 
 It covers classes 9 to 12 and is solved with what you have seen up to class 12.
 
-**If you did only the essential classes, there is a shorter version.** Who can open a copy uses class 9, and the explanations of E and H use class 10. They are to go deeper: you can skip the last question of part 1 and those two explanations. Do everything else. Validate with “essential”.
+**The essential classes are enough.** Class 10 helps, but it is to go deeper: you do not need it.
 
 A film archive sends encrypted films and signed orders to the theatres of some towns. You decide which keys to encrypt with and which shipments are shown, fix the program that decides it and read what the projectors’ certificates say. You validate your work with an agent or with the solution for comparing. There is no need to wait for anyone.
 
@@ -130,8 +130,8 @@ A single text with the four parts. In part 3, the faults, the fixed `decidir` fu
 ### With an agent
 
 1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. **Do it once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks you for the work, paste your four parts, with no personal data or real keys.
-3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+2. Paste it into the assistant you use. A free one will do. When it asks you for the work, paste your four parts, with no personal data or real keys.
+3. For each objective it answers **“achieved”** or **“not yet”**, with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **The agent can be wrong**, even when it sounds sure: it can misread a shipment, or say it ran something it did not run. Do not believe it without looking:
 
@@ -147,7 +147,7 @@ Use [`comparar.en.md`](comparar.en.md). It has the decisions, a program that fol
 
 ## When it is complete
 
-You decide. It is complete when **all four objectives are “achieved”** and you have checked one specific case of each. There is no average: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
+You decide. It is complete when **all four objectives are “achieved”** and you have checked one specific case of each. There is no average: if one is “not yet”, fix it and validate again.
 
 ## If you get stuck
 

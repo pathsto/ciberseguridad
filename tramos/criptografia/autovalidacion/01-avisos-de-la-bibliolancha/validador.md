@@ -6,9 +6,9 @@ Versión que hice: ______ (escribí acá «esencial» o «completa»)
 
 Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
 
-- Objetivos 2 y 3: igual que en la completa. Son los casos y el programa corregido.
-- Objetivos 1 y 4: optativos. Son los cinco pedidos y la clave.
-- Qué te voy a pegar: las partes 2 y 3.
+- Objetivos 1, 2 y 3: igual que en la completa.
+- Objetivo 4: optativo. Es la clave.
+- Qué te voy a pegar: las partes 1, 2 y 3.
 
 ## El caso
 

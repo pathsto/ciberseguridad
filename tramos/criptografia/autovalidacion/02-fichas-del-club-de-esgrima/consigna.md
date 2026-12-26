@@ -2,8 +2,6 @@
 
 Cubre las clases 5 a 8 y se resuelve con lo visto hasta la 8.
 
-**Usa clases para profundizar en todo el desafío:** la 5, la 6, la 7 y la 8. Si hiciste solo las esenciales, dejalo para cuando hagas esas clases. Es para practicar y no frena nada.
-
 Un club guarda sus datos con AES-256-GCM, y sus pruebas pasan. Encontrás por qué igual no están protegidos, leés una ficha sin tener la clave, corregís el programa y escribís las pruebas que faltaban. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases, la [guía de contraseñas de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) y el manual de la biblioteca cryptography sobre [cifrado autenticado](https://cryptography.io/en/stable/hazmat/primitives/aead/) y [derivación de claves](https://cryptography.io/en/stable/hazmat/primitives/key-derivation-functions/), en inglés. El asistente entra recién para validar.

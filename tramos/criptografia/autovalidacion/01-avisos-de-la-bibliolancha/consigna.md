@@ -2,7 +2,7 @@
 
 Cubre las clases 1 a 4 y se resuelve con lo visto hasta la 4.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa las clases 1, 3 y 4, y la 4 usa la 2. Son para profundizar: podés saltearlas. Hacé la 2 y la 3: las reglas y el MAC están en el caso. Validá con «esencial».
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 4 usa la clase 2, que es para profundizar: podés saltearla. Hacé las otras tres. Las reglas y el MAC están en el caso. Validá con «esencial».
 
 Una biblioteca que viaja en lancha avisa por pantallas a qué hora pasa por cada muelle. Elegís una herramienta para cada pedido, descubrís qué avisos falsos deja pasar el programa, lo corregís y medís cuánto vale su clave. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
 

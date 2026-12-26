@@ -6,11 +6,11 @@ Versión que hago: ______ (escribí acá «esencial» o «completa»)
 
 Si esa línea quedó vacía, preguntámelo al empezar, junto con las tres preguntas. Si hago la completa, el resto de esta sección no cambia nada. Si hago la esencial, lo que sigue vale por encima de los criterios, de las partes del oral y de la devolución. Lo optativo va como **«no corresponde»**: no me lo tomes, y en la devolución no lo cuentes como «no demostrado». El oral termina cuando terminan las partes que quedan. Una vez que empezamos, la versión no cambia. Las otras reglas valen igual.
 
-- Partes 1, 2 y 3: igual que en la completa. Las fallas del programa son solo de firmas o de certificados: la clave con la que se comprueba, qué cubre la firma, para quién es, la fecha o un pedido repetido.
-- Parte 4: optativa. Es elegir entre todas las herramientas.
-- Parte 5: que se haya copiado una clave privada de firma o que haya vencido un certificado. No uses nonces ni claves derivadas.
+- Partes 1, 2 y 3: igual que en la completa. No uses fallas de generadores de azar que se pueden adivinar, de HPKE, de claves guardadas en un sobre de una clave maestra ni de cambio de algoritmo.
+- Parte 4: igual que en la completa, con pedidos que no necesiten HPKE ni una clave maestra.
+- Parte 5: que se haya copiado una clave o que se haya repetido un nonce, sin claves maestras.
 - Parte 6: una pregunta de Introducción a la seguridad y otra de seguir un programa. La de Lógica es optativa.
-- Qué repasar: primero las clases esenciales, 11 y 12. Las demás son para profundizar: si nombrás una, decí que es optativa.
+- Qué repasar: primero las clases esenciales, 1, 5, 6, 7, 8, 9, 11 y 12. Las demás son para profundizar: si nombrás una, decí que es optativa.
 
 ## Antes de empezar
 
