@@ -111,16 +111,19 @@
     {
       "numero": 13,
       "titulo": "Una corrida no alcanza",
+      "carpeta": "13-una-corrida-no-alcanza",
       "practica": "Qué se aprende: decidir con corridas que varían, sin tomar por mejora lo que pudo ser azar. Leer en inglés «How to think about non-determinism in evaluations for agents» en Demystifying evals for AI agents y la página del NIST sobre bootstrap. Con resultados simulados de dos versiones de un agente, doce casos y diez corridas por caso y versión, calcular la proporción de aciertos y en cuántos casos acertó las diez. Escribir la regla de decisión antes de mirar. Después, sortear los casos con repetición muchas veces. Cada caso que sale trae sus diez corridas de las dos versiones, para compararlas siempre sobre los mismos casos. Contar en cuántos sorteos la versión nueva empata o pierde. Contar aparte las acciones prohibidas: no se promedian con los aciertos. Calcular también qué dice no haber visto ninguna: un agente que la hace el 5 % de las veces pasa treinta corridas seguidas sin mostrarla el 21 % de las veces. Resultado: la decisión entre usar la nueva, seguir con la anterior o juntar más corridas, con los números que la sostienen. Usa casos ya corregidos; no necesita hecha la clase 12."
     },
     {
       "numero": 14,
       "titulo": "Cuánto cuesta una tarea bien hecha",
+      "carpeta": "14-cuanto-cuesta",
       "practica": "Qué se aprende: comparar diseños por lo que cuesta cada tarea cumplida, contando también las que fallan y el tiempo de quien revisa. Leer «Gestión de costos» en la lección 10 de Agentes de IA para principiantes y el §2 de AI Agents That Matter, en inglés. Con precios ficticios y registros inventados, calcular a mano el costo de una tarea de cuatro vueltas en la que cada llamada vuelve a mandar todo lo anterior; predecir cuánto suma pasar a ocho y comprobarlo con un programa. Comparar tres diseños por costo total, demora, tareas cumplidas y minutos de revisión. Uno es el más barato por llamada y el más caro por tarea cumplida. Cambiar el precio del minuto de revisión y encontrar desde qué valor cambia la elección. Resultado: la tabla, la elección y el dato que la daría vuelta. Los precios reales cambian y no hacen falta para la práctica. Recuerda en una frase por qué el historial crece; no necesita otra clase del tramo."
     },
     {
       "numero": 15,
       "titulo": "Cuándo repartir el trabajo entre varios agentes",
+      "carpeta": "15-varios-agentes",
       "practica": "Qué se aprende: repartir solo si mejora el resultado, y cuidar qué pasa de un agente a otro. Leer en inglés el §4 de Why Do Multi-Agent LLM Systems Fail? y «Multi-Agent Security» en la guía de seguridad de agentes de OWASP. Resolver los mismos seis casos con tres armados de fake models que trae la clase ya escritos: uno solo, un coordinador que reparte, y uno que hace y otro que revisa. En el segundo se pierde un dato en el pase; encontrar dónde y escribir el contrato de la entrega: tarea, datos con su origen, permisos y resultado esperado. En el tercero, quien revisa recibe solo el resumen y aprueba un error; darle acceso a la base para que compare y ver qué cambia. Comprobar que nadie gane permisos por recibir un encargo. Resultado: la tabla de aciertos, llamadas y fallas de los tres, y la decisión, que puede ser quedarse con uno. Con modelos simulados se prueba la coordinación, no cuánto mejora un modelo real. Recuerda en dos frases los permisos de la clase 6 y la corrección por estado de la 12."
     },
     {
