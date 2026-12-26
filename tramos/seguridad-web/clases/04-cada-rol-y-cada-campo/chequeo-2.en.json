@@ -1,0 +1,32 @@
+{
+  "original": "ec9f2b249ee6",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In an application, the function that runs before each request does this: if the route has no rule, it writes a warning in the log and lets the request go on. Someone adds `/respaldo` (backup) and forgets the rule. What happens when any account requests it?",
+      "opciones": [
+        "It answers that it does not exist, because without a rule the route is not registered",
+        "It answers with the backup, and a warning is left in the log",
+        "It answers `403`, because the function runs before the route"
+      ],
+      "explicacion": "It answers with the backup. Running first gives the chance to stop, and this function does not stop: it warns. The warning is useful if someone reads it, and it comes after the data has gone out. The route exists even without a rule: Flask registers it, and the table of rules is something else. To deny by default, the “there is no rule” case has to end in a rejection."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A town archive’s tests build their matrix like this: they import the table of rules from the application and check that each role can do exactly what that table says. In the table, by mistake, `prensa` (press) can delete documents. What do the tests say?",
+      "opciones": [
+        "They all pass: they compare the table with an application that obeys the same table",
+        "The `prensa` cell fails, because deleting is a sensitive action",
+        "The `prensa` cell fails, because the test goes through all the roles"
+      ],
+      "explicacion": "They all pass. The table says `prensa` can, the application lets it and the test expects it. Going through all the roles does not help if what is expected comes from the same place as the mistake. And no test knows what is sensitive: the archive knows that. To find it, what is expected is written separately, from what the people who decide say."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An application saves the role in the session at sign-in, in a signed cookie, and decides with that. Sessions last a month. Leo’s editor role is taken away in the database. Leo’s session is still open. What fixes the problem?",
+      "opciones": [
+        "Signing the cookie with a longer key, so that Leo cannot change the role",
+        "Removing the editing buttons from the screen as soon as the role changes",
+        "Reading the role from the database on each request and deciding with that one"
+      ],
+      "explicacion": "Reading it from the database. Leo changed nothing: the cookie says what was true at sign-in, and the signature only assures that nobody touched it. A longer key gives better protection to old data. Buttons do not decide. There are other ways out that also work, such as ending the account’s sessions when its role changes. They have something in common: the next request no longer gets through."
+    }
+  }
+}

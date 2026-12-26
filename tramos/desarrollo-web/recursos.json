@@ -755,7 +755,7 @@
       "url": "https://docs.python.org/es/3/tutorial/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clases 5 y 13. Leído: §§12.1 a 12.3. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
+      "por_que": "Clases 5, 6, 8 y 13. Leído: §§12.1 a 12.3; las clases 6 y 8 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -766,7 +766,7 @@
       "url": "https://docs.python.org/3/tutorial/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 5 y 13. Leído: §§12.1 a 12.3. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
+      "por_que": "Clases 5, 6, 8 y 13. Leído: §§12.1 a 12.3; las clases 6 y 8 usan el §12.2. Explica cómo tener los paquetes de una aplicación separados del resto del equipo, en Windows, macOS y Linux.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -1074,7 +1074,7 @@
       "url": "https://docs.python.org/es/3/library/unittest.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 8. Leído: «Ejemplo sencillo», «Organización del código de pruebas» y «Distinguiendo iteraciones de tests empleando subtests». Viene con Python: no hay que instalar nada más para probar.",
+      "por_que": "Clase 8. Leído: «Ejemplo sencillo», «Descubrimiento de pruebas», «Organización del código de pruebas» y «Distinguiendo iteraciones de tests empleando subtests». Viene con Python: no hay que instalar nada más para probar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1085,7 +1085,7 @@
       "url": "https://docs.python.org/3/library/unittest.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: «Basic example», «Organizing test code» y «Distinguishing test iterations using subtests». Viene con Python: no hay que instalar nada más para probar.",
+      "por_que": "Clase 8. Leído: «Basic example», «Test Discovery», «Organizing test code» y «Distinguishing test iterations using subtests». Viene con Python: no hay que instalar nada más para probar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1097,6 +1097,28 @@
       "licencia": "BSD-3-Clause",
       "idioma": "en",
       "por_que": "Clase 8. Leído: «Sending Requests with the Test Client», «Form Data» y «JSON Data». El cliente de pruebas sirve igual con unittest; los ejemplos de la página usan pytest.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-tempfile-es",
+      "titulo": "tempfile — Generate temporary files and directories (edición en español)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/tempfile.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 8. Leído: TemporaryDirectory. Crea una carpeta que se borra al terminar; con ella cada prueba arma su propia base.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-tempfile-en",
+      "titulo": "tempfile — Generate temporary files and directories",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/tempfile.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: TemporaryDirectory. Crea una carpeta que se borra al terminar; con ella cada prueba arma su propia base.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1175,6 +1197,17 @@
       "idioma": "en",
       "por_que": "Clase 10. Leído: before_request y preprocess_request. Si la función que corre antes del pedido devuelve algo, el pedido no llega a la ruta.",
       "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-403-en",
+      "titulo": "403 Forbidden",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 10. Leída completa. Dice en qué se diferencia del 401 y que se puede contestar 404 para no mostrar que algo existe. La edición en español no trae eso último.",
+      "tipo": "articulo",
       "revisado": null
     },
     {
@@ -1338,7 +1371,7 @@
       "url": "https://flask.palletsprojects.com/en/stable/config/",
       "licencia": "BSD-3-Clause",
       "idioma": "en",
-      "por_que": "Clases 7 y 14. Leído: MAX_CONTENT_LENGTH y las opciones de cookies, «Configuring from Environment Variables» y «Configuration Best Practices». Muestra cómo leer la configuración desde afuera del código.",
+      "por_que": "Clases 7, 8 y 14. Leído: TESTING, MAX_CONTENT_LENGTH y las opciones de cookies, «Configuring from Environment Variables» y «Configuration Best Practices». Muestra cómo leer la configuración desde afuera del código.",
       "tipo": "documento",
       "revisado": null
     },

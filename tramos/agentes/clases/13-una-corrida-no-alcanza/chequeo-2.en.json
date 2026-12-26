@@ -1,0 +1,32 @@
+{
+  "original": "e5b7df76e578",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to the resample in the reading: B, D, D, A, with differences of +1 in B, −1 in D and 0 in A. What do you write down?",
+      "opciones": [
+        "It adds up to 0: they tie",
+        "It adds up to −1: the new one loses",
+        "It adds up to +3: the new one wins, as in the total"
+      ],
+      "explicacion": "It adds up to −1: 1 − 1 − 1 + 0. D came out twice and goes in twice. The 0 comes from counting it only once. The +3 is the difference over the four original cases, and here C didn't come out. This resample goes into the count of those that leave the new one without an advantage, along with the ties."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. To compare two versions of an agent with 15 cases, a program draws 15 cases for the old version and another 15, separately, for the new one. What problem does that bring?",
+      "opciones": [
+        "None: with two draws there is twice the information",
+        "That with replacement some cases come out twice",
+        "That it mixes the difference between versions with the difference between cases"
+      ],
+      "explicacion": "It mixes two things. If the new one gets more easy cases, it wins without being better. With a single draw for both, each case brings the runs of both and that advantage cancels out. A case coming out twice isn't a problem: it's what makes each resample different. And drawing more doesn't add data."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A team wrote before measuring: “we use the new one if it's left without an advantage in 25 of 1000 resamples or fewer”. It gave 31. Someone proposes raising the cap to 40, “which is also low”. What is best?",
+      "opciones": [
+        "Leave it at 25 and collect more runs",
+        "Raise it to 40 and write down the reason",
+        "Repeat the resampling with another seed until it gives 25"
+      ],
+      "explicacion": "Leave it at 25. 40 could have been a reasonable cap if it had been chosen beforehand. Chosen now, the result chose it. Writing down the reason is more honest, and the problem is still there: if it had given 45, a cap of 50 would have looked low too. Looking for a seed that gives 25 is the same thing, better hidden. For the next measurement, another cap can be written."
+    }
+  }
+}

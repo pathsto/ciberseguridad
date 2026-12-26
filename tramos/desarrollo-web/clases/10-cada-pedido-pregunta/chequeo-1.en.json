@@ -1,0 +1,32 @@
+{
+  "original": "d737607ad551",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In a club’s application, each member sees their receipts at addresses such as `/recibos/310`. The server checks that the person has signed in and that their role is “member”. Then it fetches the receipt and shows it. What’s missing?",
+      "opciones": [
+        "Checking that the receipt belongs to that person",
+        "Checking the password again on each receipt",
+        "Nothing: only members can open receipts"
+      ],
+      "explicacion": "The third part of the question is missing: on which one. As it stands, any member who changes the number in the address sees another’s receipt. Asking for the password again confirms who they are, which is already known, and not whose receipt it is. The last option is the most common mistake: the rule “members see receipts” is true and is incomplete."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A permission function says: if the role is `invitado` (guest), no; if the role is `alumno` (student) and the action is `calificar` (grade), no; in any other case, yes. Today there are three roles: `invitado`, `alumno` and `docente` (teacher), and it answers correctly for all three. Next month the role `familia` (family) is created. What happens with that role?",
+      "opciones": [
+        "It can’t do anything until someone adds it",
+        "It can do the same as a student",
+        "It can do everything, including grading"
+      ],
+      "explicacion": "It can do everything. No “no” names it, and the last line says yes. Answering correctly today doesn’t protect against the role created tomorrow. If the function ended in “in any other case, no”, `familia` couldn’t do anything until someone decided it: that’s the first option, and it’s what happens when you deny by default. What you had to look at: what the function answers when nothing matches."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The rules of an allotment say: “Whoever has a plot sees their own and writes down waterings. Whoever coordinates sees all of them”. A gap appears when the table is written: can whoever coordinates write down waterings on someone else’s plot? There’s nobody to ask today. What do you put?",
+      "opciones": [
+        "Yes, because whoever coordinates has more responsibility",
+        "No, and you write it down as something to decide",
+        "You leave the cell empty and the function unwritten"
+      ],
+      "explicacion": "No, and it’s written down. The rules don’t grant that permission, and if it turns out to be needed, someone will ask for it. A yes that nobody decided goes unnoticed. “More responsibility” is an assumption about a position, not a rule: seeing everything and changing everything are different permissions. Leaving the cell empty doesn’t avoid the decision, because the function is going to answer something anyway."
+    }
+  }
+}

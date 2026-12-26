@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un acuario pierde 5000 pesos por año en promedio por incidentes que puede pagar sin problemas. Compara tres medidas y va a elegir una sola. ¿Cuál conviene?",
+      "opciones": [
+        "Cuesta 3900 y evita el 90 % de la pérdida",
+        "Cuesta 2000 y evita el 60 % de la pérdida",
+        "Cuesta 400 y evita el 20 % de la pérdida"
+      ],
+      "correcta": 1,
+      "explicacion": "La de 2000. Deja 2000 y el total es 4000. La de 3900 deja 500: 4400. La de 400 deja 4000: 4400. Elegir la que más evita o la que menos cuesta mira una sola de las dos columnas."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una editorial pierde 12 000 pesos por año en promedio. La medida A cuesta 2000 y evita el 40 %. La B cuesta 2500 y evita el 25 %. Cada una funciona igual con o sin la otra. Calculá el total de no hacer nada, de cada una y de las dos juntas. Por el promedio, ¿qué conviene? ¿Cuánto tendría que costar la B para que valga la pena sumarla a la A?",
+      "respuesta_modelo": "No hacer nada, 12 000. La A deja 7200: 9200. La B deja 9000: 11 500. Las dos dejan el 45 %, 5400, y cuestan 4500: 9900. Conviene la A sola. La B tendría que costar menos de 1800, que es lo que evita cuando la A ya está.",
+      "explicacion": "Si te dio 4200 para lo que queda con las dos, sumaste 40 y 25 %. La B conviene más que nada, pero esa no es la pregunta cuando la A ya está: se compara con lo que la A dejó, el 25 % de 7200."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una póliza tiene una franquicia de 10 000 y paga como mucho 40 000 por incidente. Hay un incidente cubierto que cuesta 70 000. ¿Cuánto paga la organización por ese incidente?",
+      "opciones": [
+        "10 000",
+        "30 000",
+        "40 000"
+      ],
+      "correcta": 1,
+      "explicacion": "30 000. Por encima de la franquicia hay 60 000, pero el seguro paga hasta 40 000. Quedan los 10 000 de la franquicia y los 20 000 que pasan del tope. 10 000 se olvida del tope. 40 000 es lo que paga el seguro."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. A mano, el costo más la pérdida promedio da 4800 para la medida A y 5100 para la B. Después alguien simula mil años en dos hojas distintas, cada una con sus sorteos. Le da 5250 para la A y 4900 para la B, y escribe: «La simulación es más completa: gana la B». ¿Qué le contestás y qué cambiarías de la simulación?",
+      "respuesta_modelo": "En promedio conviene la A: esa cuenta no depende de la suerte. Mil años pueden dar vuelta una diferencia de 300, y cada hoja tuvo sorteos distintos. Usaría los mismos sorteos para las dos y los repetiría, para ver cuánto se mueve cada una.",
+      "explicacion": "La simulación sirve para lo que no sale fácil a mano: la probabilidad de pasar un monto. Usar los mismos sorteos ayuda a comparar, pero tampoco asegura el orden de los promedios."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una medida conviene mientras se cumplan dos cosas: que evite al menos el 30 % de la pérdida y que su cuota no pase de 2400. Se cree que evita entre 20 y 60 %, y la cuota va a estar entre 1500 y 2100. ¿Qué dato averiguás primero?",
+      "opciones": [
+        "La cuota, porque es el único gasto seguro",
+        "Cuánto evita, porque puede quedar por debajo de 30 %",
+        "Ninguno: el centro de los dos rangos está del lado que conviene"
+      ],
+      "correcta": 1,
+      "explicacion": "Cuánto evita. Su rango cruza el valor límite: con 25 % no conviene y con 50 % sí. La cuota, aun en 2100, no cambia la decisión. Que el centro del rango caiga del buen lado no alcanza: el dato puede terminar del otro."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela de música pagó 4000 por instalar una medida. Nadie los devuelve. Renovarla cuesta 1500 por año y evita 1100 por año en promedio. La escuela puede pagar cualquiera de sus incidentes sin problemas y dejar la medida no cuesta nada. Alguien dice: «Hay que renovar, o perdemos los 4000». ¿Qué conviene, por el promedio, y qué le contestás?",
+      "respuesta_modelo": "No renovar: cuesta 1500 y evita 1100, 400 en contra por año. Los 4000 ya se gastaron, se renueve o no, y no cambian la cuenta.",
+      "explicacion": "Convendría renovar si evitara más de 1500. Si la escuela no pudiera pagar un incidente grande, además del promedio habría que mirar la probabilidad de tener uno."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una clínica veterinaria cierra si paga más de 30 000 por incidentes en un año. Tiene, como mucho, un incidente por año, con 10 % de probabilidad: la mitad de las veces cuesta 10 000 y la otra mitad, 50 000. Una medida de 300 por año evita todos los de 10 000 y ninguno de los otros. Un seguro de 1800 por año tiene una franquicia de 15 000 y ningún tope, y paga si las copias de seguridad se probaron en el último mes. Solo puede contratar una de las dos cosas. Alguien elige la medida: «Es la que menos cuesta en total». ¿Tiene razón en la cuenta? ¿Qué le conviene a la clínica y qué tiene que comprobar?",
+      "respuesta_modelo": "En la cuenta tiene razón: la medida deja 2500 y suma 2800; el seguro deja 1250 y suma 3050. Pero con la medida la clínica cierra un 5 % de los años, igual que sin nada. Con el seguro paga como mucho 15 000 y no cierra. Le conviene el seguro, por 250 más, si comprueba cada mes que las copias se probaron.",
+      "explicacion": "La pérdida que cierra la clínica es la de 50 000, y la medida no la toca. Si las copias no se probaron, el seguro no paga: la clínica gasta los 1800 y vuelve al 5 %. Otra solución vale si baja esa probabilidad y dice de qué depende."
+    }
+  ]
+}

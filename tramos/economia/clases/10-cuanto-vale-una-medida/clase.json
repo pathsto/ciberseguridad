@@ -1,0 +1,144 @@
+{
+  "id": "economia/10",
+  "titulo": "Cuánto vale una medida de seguridad",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Calcular un promedio con probabilidades: multiplicar cada valor por su probabilidad y sumar.",
+    "Escribir una fórmula en una hoja de cálculo y copiarla a otras filas, o correr un programa corto de Python. Si no podés, la clase trae la salida ya hecha.",
+    "Ayuda, pero no hace falta, haber simulado un riesgo con sorteos: la clase recuerda qué es y trae la hoja y el programa armados."
+  ],
+  "entender": [
+    "Por qué dos medidas que evitan la mitad cada una no evitan todo cuando se ponen juntas.",
+    "Por qué el mismo promedio puede esconder un año que cierra una organización.",
+    "Por qué un seguro puede costar más que no hacer nada y aun así convenir, y cuándo no sirve."
+  ],
+  "construir": {
+    "que": "Una tabla que compara no hacer nada, dos medidas, las dos juntas y un seguro, con el total del año promedio y la probabilidad de un año muy malo, y dos decisiones con su razón.",
+    "comprobar": "En las opciones sin seguro, la pérdida que queda más la que evita tiene que dar siempre la pérdida de no hacer nada. El ahorro de las dos medidas juntas tiene que ser menor que la suma de los dos ahorros: si da igual, la tabla contó dos veces el mismo beneficio. En la hoja, los valores de control de la parte 4 tienen que dar 140 000, 40 000, 70 000 y 20 000."
+  },
+  "objetivos": [
+    "Calcular la pérdida promedio que una medida evita y la que todavía deja, y compararla con su costo.",
+    "Combinar dos medidas sin sumar dos veces el mismo beneficio.",
+    "Encontrar cuánto tiene que bajar un riesgo una medida para pagarse sola.",
+    "Comparar opciones por la probabilidad de un año muy malo, y reconocer cuándo un sorteo no alcanza para ordenarlas.",
+    "Decidir entre medidas y un seguro según lo que la organización puede soportar y de qué depende cada opción."
+  ],
+  "minutos": 262,
+  "bibliografia": [
+    {
+      "ref": "green-book-2026",
+      "grupo": "base",
+      "para_que": "En inglés. «Expressing uncertainty in quantitative terms»: el promedio con probabilidades, el rango y los resultados raros con costos extremos. Está escrito para el gasto público británico."
+    },
+    {
+      "ref": "sre-riesgo",
+      "grupo": "base",
+      "para_que": "En inglés. El primer apartado «Cost»: una cuenta corta que compara lo que cuesta una mejora con lo que da."
+    },
+    {
+      "ref": "ncsc-seguros",
+      "grupo": "base",
+      "para_que": "En inglés. «Inclusions and exclusions» y «Common policy exclusions»: qué puede quedar sin pagar. Describe seguros del Reino Unido."
+    },
+    {
+      "ref": "nist-8286a",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §2.3.2.4 explica para qué sirve simular un riesgo y muestra un histograma."
+    },
+    {
+      "ref": "python-random-es",
+      "grupo": "profundizar",
+      "para_que": "En español, con partes en inglés. Qué hacen random y la semilla, si usaste el programa y querés cambiarlo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Con las dos, nada (8 min)",
+      "texto": "Caso ficticio. Un refugio de animales pierde 6000 pesos por año en promedio por incidentes: muchos años nada, alguno 50 000. Una medida de 1200 por año baja a la mitad la cantidad de incidentes. Otra, también de 1200, baja a la mitad lo que cuesta cada uno. Una persona dice: «Pongamos las dos y no perdemos más nada». Otra propone un seguro, y le contestan: «En el año promedio sale más caro que no hacer nada, así que no conviene». ¿Qué le dirías a cada una? ¿Qué te falta saber del refugio para decidir? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que evita y lo que todavía deja",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Cuánto vale (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Dos medidas no se suman",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué queda con las dos (7 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "El año muy malo",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Quién puede soportarlo (8 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Cinco opciones para un mismo riesgo",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota del teatro (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Fijate si la frase habla de la pérdida que queda o del total, y si habla de un incidente o de un año entero."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu tabla y tus dos decisiones (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
