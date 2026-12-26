@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un edificio puso cámaras y los robos de bicicletas bajaron de 20 a 10 de un año al otro. En otro edificio de la misma cuadra, sin cámaras, bajaron de 19 a 13. Los dos siempre habían subido y bajado casi igual, y nada más cambió en uno solo. ¿Cuánto de la baja se les puede atribuir a las cámaras?",
+      "opciones": [
+        "Los 10, porque fue en el edificio que tiene cámaras",
+        "Unos 4, lo que bajó de más que el otro edificio",
+        "Nada, porque en el otro edificio también bajaron"
+      ],
+      "correcta": 1,
+      "explicacion": "Unos 4. El otro edificio bajó 6 sin cámaras, así que el primero también habría bajado alrededor de 6. Quedan 4. Los 10 incluyen lo que iba a bajar igual. Y que el otro también haya bajado no borra todo: bajó menos."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una sucursal con una herramienta nueva pasó de 60 a 42 incidentes. Otra, sin herramienta, pasó de 55 a 61. ¿Cuántos habría tenido la primera si hubiera cambiado igual que la segunda? ¿Cuánto se le puede atribuir a la herramienta, si esa suposición vale?",
+      "respuesta_modelo": "Habría tenido 66. Se le pueden atribuir 24 menos: 66 menos 42.",
+      "explicacion": "La segunda subió 6, así que la primera habría pasado de 60 a 66. Acá lo que se le atribuye es más que los 18 que bajó. Si te dio 12, restaste los 6 en vez de sumarlos: fijate hacia dónde se movió la otra."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una sede con 40 incidentes por trimestre va a probar una herramienta. ¿Qué otra sede sirve más para comparar?",
+      "opciones": [
+        "Una con 70, que en los últimos dos años subió y bajó junto con ella",
+        "Una con 40 este trimestre, que viene subiendo mientras la primera baja",
+        "Una con 41, que ya usa la herramienta en la mitad de sus equipos"
+      ],
+      "correcta": 0,
+      "explicacion": "La de 70. No hace falta que tengan la misma cantidad: hace falta que se muevan parecido. La segunda coincide este trimestre por casualidad y va para otro lado. La tercera ya recibió una parte del gasto, así que no muestra qué pasa sin él."
+    }
+  ]
+}
