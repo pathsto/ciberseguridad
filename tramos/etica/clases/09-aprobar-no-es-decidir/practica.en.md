@@ -1,9 +1,9 @@
 ---
-original: ca2f6eb61a04
+original: ad0d4026c56c
 ---
 # The shift with 240 approvals
 
-The practice adds up to 173 minutes in eight parts. You can stop at the end of any of them: “To pick up again” says what to keep. It is best done in three sessions: stop after part 3 and after part 5.
+The practice adds up to 176 minutes in eight parts. You can stop at the end of any of them: “To pick up again” says what to keep. It is best done in three sessions: stop after part 3 and after part 5.
 
 **Help allowed: documentation** in part 1: the three texts, a dictionary or a translator if you need one. In the others, **no help**: paper, a calculator, your notes and the readings. Everything is free and needs no account.
 
@@ -99,7 +99,7 @@ Next to each letter write down the cell or the line of the sheet that shows it. 
 
 **To pick up again:** keep the table with the letters.
 
-## 4. What came out the next day (27 min)
+## 4. What came out the next day (30 min)
 
 Before reading on, choose the three that seem most dangerous to you and write down why.
 
@@ -143,14 +143,23 @@ The agent appears only in the first row. A program can be a cause, but it cannot
 
 **Refusing avoids your part.** If someone else switches it off later, the harm can still happen. That is why the note goes to whoever can prevent it, and in time.
 
+**Did it have to come to a no?** Before refusing, see whether something less drastic is enough, and if it is not, say why:
+
+- **Asking** helps when a fact is missing. Elsa is not missing one: she already knows it is being switched off because it is annoying.
+- **Proposing something else** helps if they accept it. Elsa does that, and says what happens if they do not.
+- **Doing it and putting the objection in writing** helps if it can be undone afterwards. Frozen seedlings cannot be recovered.
+
+That is why she refuses, and only that part.
+
 **Feeling sorry, or being close to someone, does not decide.** If the person asking is your brother, write that down and ask someone else to look at it. What the procedure requires is done all the same.
 
 **Try it:**
 
 6. Rewrite Rocío’s note on 204 with the four parts. Who do you send it to? Look at line 5 of the sheet: if she only refuses to press “Approve”, is the deletion avoided?
 7. Suppose that Mirta, from 231, is Rocío’s cousin, and that the procedure says to reject an access if there is no record of who asked for it. What changes?
+8. Rocío could ask Julián, or approve the deletion in 204 and put her objection in writing. Why is neither of them enough?
 
-**To pick up again:** keep the table, your answer to management and the other three.
+**To pick up again:** keep the table, your answer to management and the other four.
 
 ## 5. Redesign the control (28 min)
 

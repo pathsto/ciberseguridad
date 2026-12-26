@@ -1,5 +1,5 @@
 ---
-original: 67121c4cd2f9
+original: 9152dc5b5ca3
 ---
 # One possible solution
 
@@ -44,7 +44,7 @@ A possible notice: “From Monday, the service gives an alert when someone expor
 
 People complain to the council: it can stop the measure and Irene is not on it. If you complained to Irene, the one who looks would be the one answering.
 
-**The notice for the person who was flagged.** “On Thursday at 11:20 a 32 MB file was sent from your computer. We stored a copy with your name. If that is not right, write to the council, which can have the copy deleted and change the measure.” Irene is not the person to complain to: she is the one who looks.
+**The notice for the person who was flagged.** “On Thursday at 11:20 a 32 MB file was sent from your computer. Because of that we stored a copy with your name. If that is not right, write to the council, which can have the copy deleted and change the measure. You have ten days. In the meantime nobody opens the copy and no decision is made about you.” The ten days are a proposal: the sheet does not say. Irene is not the person to complain to: she is the one who looks.
 
 ## 4. The three things to be careful about, and two redesigns that comply
 

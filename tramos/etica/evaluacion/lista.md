@@ -105,8 +105,8 @@ Destacado:
 | 2. Comparar opciones | 2, una fila por grupo; 6, de qué total es cada proporción; 8, qué se hace con las horas |
 | 3. Decidir y sostener la decisión | 3, la mejor versión de la otra postura; 7, cuándo un motivo alcanza |
 | 4. Poner límites que funcionen | 5, el dato que sobra; 9, información, tiempo y poder; 12, quién puede dar un permiso |
-| 5. Decir quién responde | 10, el aviso; 11, las cuatro preguntas |
-| 6. Cambiar con los hechos, y saber negarse | 7, un motivo se vence; 13, avisar de una falla; 14, la respuesta menos drástica que alcanza |
+| 5. Decir quién responde | 7, el aviso a quien quedó señalado; 9, las cuatro preguntas; 10, el aviso; 11, las cuatro preguntas |
+| 6. Cambiar con los hechos, y saber negarse | 7, un motivo se vence; 9, la nota y el no; 13, avisar de una falla; 14, la respuesta menos drástica que alcanza |
 
 Los casos no piden contar combinaciones en una planilla sin nombres, leer qué contó un estudio sobre trabajo ni decidir cuándo se publica una falla. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
 

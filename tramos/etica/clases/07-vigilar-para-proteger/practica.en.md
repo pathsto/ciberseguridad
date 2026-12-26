@@ -1,9 +1,9 @@
 ---
-original: b5f241938c25
+original: 2fa740611b08
 ---
 # The schedule that got out
 
-The practice adds up to 160 minutes in seven parts. You can stop at the end of any of them: “To pick up again” says what to keep. If you do it in two sessions, the best place to stop is after part 3.
+The practice adds up to 162 minutes in seven parts. You can stop at the end of any of them: “To pick up again” says what to keep. If you do it in two sessions, the best place to stop is after part 3.
 
 **Help allowed: documentation** in part 1: the two texts and a dictionary. In the others, **no help**: paper, your notes and the readings. Everything is free and needs no account.
 
@@ -82,7 +82,7 @@ Now, with the cooperative’s sheet:
 
 **To pick up again:** keep your prediction and the three answers.
 
-## 3. The five measures (39 min)
+## 3. The five measures (41 min)
 
 First, the reason:
 
@@ -103,9 +103,9 @@ Finally, two things that can be the same for all of them:
 1. How and when are people told? Write the notice in three lines.
 2. Whom do people complain to? It has to be someone who can change the measure and is not the one who looks.
 
-**When the measure points at someone.** A notice works if the person can dispute it. “Inappropriate conduct” names the offence and leaves nothing to answer. “On Tuesday at 10 a 60 MB file was sent from your computer” states **the fact**: the person can say “it was a quote” or “I was not in that day.” The notice also says whom to write to, and that person has to be **able to change the decision**. An address that only stores messages is not enough.
+**When the measure points at someone.** A notice works if the person can dispute it. “Inappropriate conduct” names the offence and leaves nothing to answer. “On Tuesday at 10 a 60 MB file was sent from your computer” states **the fact**: the person can say “it was a quote” or “I was not in that day.” The notice also says whom to write to, and that person has to be **able to change the decision**. An address that only stores messages is not enough. Two things are missing: **a deadline** and **what happens in the meantime**. “You can reply until Friday. Until then, nobody uses the copy.” Without that, the person does not know whether they are in time or whether they are already being treated as guilty.
 
-3. Measure 3 flagged someone in the office over a quote. Write them the notice in three lines: the fact, what was stored and whom they complain to.
+3. Measure 3 flagged someone in the office over a quote. Write them the notice in five lines: the fact, what it was decided to store, whom they complain to, until when and what happens in the meantime. The sheet does not give the deadline: propose one and mark it as yours.
 
 **To pick up again:** keep the two tables and the two notices.
 

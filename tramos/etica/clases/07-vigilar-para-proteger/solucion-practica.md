@@ -41,7 +41,7 @@ Un aviso posible: «Desde el lunes, el servicio avisa cuando alguien exporta la 
 
 Se reclama al consejo: puede frenar la medida e Irene no está ahí. Si reclamaras a Irene, contestaría quien mira.
 
-**El aviso para quien quedó marcado.** «El jueves a las 11:20 salió de tu computadora un archivo de 32 MB. Guardamos una copia con tu nombre. Si no corresponde, escribile al consejo, que puede hacer borrar la copia y cambiar la medida». Irene no sirve para el reclamo: es quien mira.
+**El aviso para quien quedó marcado.** «El jueves a las 11:20 salió de tu computadora un archivo de 32 MB. Por eso guardamos una copia con tu nombre. Si no corresponde, escribile al consejo, que puede hacer borrar la copia y cambiar la medida. Tenés diez días. Mientras tanto nadie abre la copia ni se toma ninguna decisión sobre vos». Los diez días son una propuesta: la ficha no los dice. Irene no sirve para el reclamo: es quien mira.
 
 ## 4. Los tres cuidados y dos rediseños que cumplen
 

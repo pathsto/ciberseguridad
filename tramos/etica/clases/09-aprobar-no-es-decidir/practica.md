@@ -1,6 +1,6 @@
 # El turno de las 240 aprobaciones
 
-La práctica suma 173 minutos en ocho partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Conviene hacerla en tres sesiones: cortá después de la parte 3 y después de la 5.
+La práctica suma 176 minutos en ocho partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Conviene hacerla en tres sesiones: cortá después de la parte 3 y después de la 5.
 
 **Ayuda permitida: documentación** en la parte 1: los tres textos, un diccionario o un traductor para entender el inglés. En las demás, **sin ayuda**: papel, calculadora, tus notas y las lecturas. Todo es gratis y sin cuenta.
 
@@ -96,7 +96,7 @@ Al lado de cada letra anotá la celda o la línea de la ficha que la muestra. Tu
 
 **Para retomar:** guardá la tabla con las letras.
 
-## 4. Lo que se supo al día siguiente (27 min)
+## 4. Lo que se supo al día siguiente (30 min)
 
 Antes de leer, elegí las tres que te parecen más peligrosas y anotá por qué.
 
@@ -140,14 +140,23 @@ El agente aparece solo en la primera fila. Un programa puede ser una causa, pero
 
 **Negarse evita tu parte.** Si otra persona la apaga más tarde, el daño puede pasar igual. Por eso la nota va a quien puede impedirlo, y a tiempo.
 
+**¿Hacía falta llegar al no?** Antes de negarte, mirá si alcanza con algo menos drástico, y si no alcanza, decí por qué:
+
+- **Preguntar** sirve cuando falta un dato. A Elsa no le falta: ya sabe que la apagan porque molesta.
+- **Proponer otra cosa** sirve si la aceptan. Elsa lo hace, y dice qué pasa si no.
+- **Hacerlo y dejar escrita la objeción** sirve si después se puede deshacer. Unos plantines helados no se recuperan.
+
+Por eso se niega, y solo a esa parte.
+
 **Que te dé pena o que sea alguien cercano no decide.** Si quien lo pide es tu hermano, anotalo y pedí que lo mire otra persona. Lo que manda el procedimiento se hace igual.
 
 **Probalo:**
 
 6. Reescribí la nota de Rocío en la 204 con las cuatro partes. ¿A quién se la mandás? Mirá la línea 5 de la ficha: si ella solo se niega a tocar «Aprobar», ¿se evita el borrado?
 7. Suponé que Mirta, la de la 231, es prima de Rocío, y que el procedimiento manda rechazar un acceso si no consta quién lo pidió. ¿Qué cambia?
+8. Rocío podría preguntarle a Julián, o aprobar el borrado de la 204 y dejar escrita su objeción. ¿Por qué no alcanza ninguna de las dos?
 
-**Para retomar:** guardá la tabla, tu respuesta a la gerencia y las otras tres.
+**Para retomar:** guardá la tabla, tu respuesta a la gerencia y las otras cuatro.
 
 ## 5. Rediseñar el control (28 min)
 

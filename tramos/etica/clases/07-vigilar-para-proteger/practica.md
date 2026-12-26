@@ -1,6 +1,6 @@
 # La agenda que se escapó
 
-La práctica suma 160 minutos en siete partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es después de la parte 3.
+La práctica suma 162 minutos en siete partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es después de la parte 3.
 
 **Ayuda permitida: documentación** en la parte 1: los dos textos y un diccionario. En las demás, **sin ayuda**: papel, tus notas y las lecturas. Todo es gratis y sin cuenta.
 
@@ -79,7 +79,7 @@ Ahora, con la ficha de la cooperativa:
 
 **Para retomar:** guardá tu predicción y las tres respuestas.
 
-## 3. Las cinco medidas (39 min)
+## 3. Las cinco medidas (41 min)
 
 Primero, el motivo:
 
@@ -100,9 +100,9 @@ Por último, dos cosas que pueden ser iguales para todas:
 1. ¿Cómo y cuándo se avisa? Escribí el aviso en tres renglones.
 2. ¿A quién se le reclama? Tiene que poder cambiar la medida y no ser quien mira.
 
-**Cuando la medida señala a alguien.** Un aviso sirve si la persona puede discutirlo. «Conducta inapropiada» nombra la falta y no deja nada para contestar. «El martes a las 10 salió de tu computadora un archivo de 60 MB» cuenta **el hecho**: la persona puede decir «era un presupuesto» o «ese día no vine». El aviso dice también a quién escribirle, y esa persona tiene que **poder cambiar la decisión**. Una dirección que solo guarda mensajes no alcanza.
+**Cuando la medida señala a alguien.** Un aviso sirve si la persona puede discutirlo. «Conducta inapropiada» nombra la falta y no deja nada para contestar. «El martes a las 10 salió de tu computadora un archivo de 60 MB» cuenta **el hecho**: la persona puede decir «era un presupuesto» o «ese día no vine». El aviso dice también a quién escribirle, y esa persona tiene que **poder cambiar la decisión**. Una dirección que solo guarda mensajes no alcanza. Faltan dos cosas: **un plazo** y **qué pasa mientras tanto**. «Podés contestar hasta el viernes. Hasta entonces, nadie usa la copia». Sin eso, la persona no sabe si llega a tiempo ni si ya la están tratando como culpable.
 
-3. La medida 3 marcó a alguien de la oficina por un presupuesto. Escribile el aviso en tres renglones: el hecho, qué se guardó y a quién le reclama.
+3. La medida 3 marcó a alguien de la oficina por un presupuesto. Escribile el aviso en cinco renglones: el hecho, qué se decidió guardar, a quién le reclama, hasta cuándo y qué pasa mientras tanto. La ficha no da el plazo: proponé uno y marcalo como tuyo.
 
 **Para retomar:** guardá las dos tablas y los dos avisos.
 
