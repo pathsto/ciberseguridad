@@ -1,0 +1,32 @@
+{
+  "original": "b8bed078ca7d",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A radio station's agent correctly rejects requests that aren't its own and doesn't carry them out. But it logs them as allowed. The tests compare the database; the cases, the database and the final status. Who shows the fault?",
+      "opciones": [
+        "The tests, because there's a request of that kind in the script",
+        "The cases, because they run the whole job",
+        "Nobody, until someone reads the log"
+      ],
+      "explicacion": "Nobody, until it's read. The database ended up right and so did the status: the only thing wrong is written in the log, and neither the tests nor the cases look at it. The most likely mistake is the second, believing that a whole job covers everything. It covers what it compares. After finding it, you write a test that looks at the log."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Someone finds a fault, fixes it and then writes a test for it. The test passes first time. What do we know about that test?",
+      "opciones": [
+        "That it detects the fault, because it was written for that",
+        "That it passes with the fixed program, and nothing more",
+        "That the fix is correct, because the test passes"
+      ],
+      "explicacion": "Only that it passes with the fixed program. Perhaps it also passed with the fault in place: nobody saw it fail. The way out is to undo the fix for a moment and run it again. It doesn't prove the fix either: a test that doesn't look where it should passes with any program. That's why it's better to write it first."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An agent has two faults. One makes the program reject every request from one sector. They fix it, run everything, and a test for that sector that used to pass now fails. What's the first thing worth looking at?",
+      "opciones": [
+        "Whether the first fault was hiding the second",
+        "Whether the test has a mistake and was always wrong",
+        "Whether to undo the fix, which broke something"
+      ],
+      "explicacion": "Whether it was hiding it. While everything was being rejected, no request got as far as the part where the second fault is, and a test that expects nothing to be left passed anyway. Once the first is fixed, the second is in plain sight. The other two can happen, but undoing the fix only hides it again. It's the reason for looking at everything again after each fix."
+    }
+  }
+}
