@@ -1,5 +1,5 @@
 ---
-original: 8d049fd14ad9
+original: c3535148fd6e
 ---
 # Where each number comes from (8 min)
 
@@ -7,7 +7,7 @@ The radio station’s table started from a 20% and two costs. In a real case som
 
 ## Ask for three values
 
-If you ask “how much does an incident cost us?”, you’ll get one number. It looks solid and doesn’t say how unsure the person who gave it is. The NIST guide suggests asking someone who knows the subject for **three values** (*three-point estimation*):
+If you ask “how much does an incident cost us?”, you’ll get one number. It looks solid and doesn’t say how unsure the person who gave it is. The guide from NIST, the United States standards institute, suggests asking someone who knows the subject for **three values** (*three-point estimation*):
 
 - **optimistic**: what it would cost if it goes well;
 - **most likely**;

@@ -1,9 +1,9 @@
 ---
-original: e02a86c0cd73
+original: fa761ac331a1
 ---
 # A reference solution
 
-Your draws are different, so the numbers in parts 3 to 5 don’t have to match exactly. The separate calculations and those in parts 1 and 7 do.
+If you used the sheet, your draws are different and the numbers in parts 3 to 5 don’t have to match exactly. If you used the program with seeds 1, 2 and 3, they do. The separate calculations and those in parts 1 and 7 always match.
 
 ## 1. The source
 
@@ -79,8 +79,8 @@ And it doesn’t wait to happen exactly once every 50 years: the probability of 
 
 > “In 98 out of every 100 years nothing happens; in the other 2, 360,000 is lost and the distributor closes, because it has 15,000 set aside.
 >
-> The 2% is an estimate, because it has never happened; we don’t know whether it’s 1 or 4%, and the cost hasn’t been measured either.”
+> The 2% is an estimate, because it has never happened; we don’t know how far it is from the real value, and the cost hasn’t been measured either.”
 
 **With 1 or with 4%** the decision is the same. In both cases the average and the frequency change, but when it happens there’s nothing to pay it with. Here, knowing the frequency better doesn’t change which risk goes first, although it can change how much is worth spending on it.
 
-Dealing with it first doesn’t mean spending any amount or forgetting about the outages, which do cost 7,200 per year.
+Dealing with it first doesn’t mean spending any amount or forgetting about the outages, which do cost 7,200 per year. If you chose the outages because they’re more certain or easier to fix, check which figure you used: the case doesn’t say what fixing either one costs, and the outages never go over what’s set aside.

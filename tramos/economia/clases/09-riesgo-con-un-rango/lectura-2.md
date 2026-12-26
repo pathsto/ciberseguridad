@@ -4,7 +4,7 @@ La tabla de la radio partía de un 20 % y de dos costos. En un caso real, alguie
 
 ## Pedir tres valores
 
-Si preguntás «¿cuánto nos cuesta un incidente?», te van a dar un número. Parece firme y no dice cuánto duda quien lo dio. La guía del NIST propone pedirle a alguien que conozca el tema **tres valores** (*three-point estimation*):
+Si preguntás «¿cuánto nos cuesta un incidente?», te van a dar un número. Parece firme y no dice cuánto duda quien lo dio. La guía del NIST, el instituto de estándares de Estados Unidos, propone pedirle a alguien que conozca el tema **tres valores** (*three-point estimation*):
 
 - **optimista**: cuánto costaría si sale bien;
 - **más probable**;

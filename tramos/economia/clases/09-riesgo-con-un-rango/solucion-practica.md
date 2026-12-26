@@ -1,6 +1,6 @@
 # Una resolución de referencia
 
-Tus sorteos son otros, así que los números de las partes 3 a 5 no tienen que coincidir justo. Las cuentas aparte y las de las partes 1 y 7, sí.
+Si usaste la hoja, tus sorteos son otros y los números de las partes 3 a 5 no tienen que coincidir justo. Si usaste el programa con las semillas 1, 2 y 3, sí. Las cuentas aparte y las de las partes 1 y 7 coinciden siempre.
 
 ## 1. La fuente
 
@@ -76,8 +76,8 @@ Y no espera a pasar justo una vez cada 50 años: la probabilidad de que ocurra a
 
 > «En 98 de cada 100 años no pasa nada; en los otros 2 se pierden 360 000 y la distribuidora cierra, porque tiene 15 000 apartados.
 >
-> El 2 % es una estimación, porque nunca pasó; no sabemos si es 1 o 4 %, y tampoco está medido el costo».
+> El 2 % es una estimación, porque nunca pasó; no sabemos cuánto se aleja del valor real, y tampoco está medido el costo».
 
 **Con 1 o con 4 %** la decisión es la misma. En los dos casos el promedio y la frecuencia cambian, pero cuando ocurre no hay con qué pagarlo. Acá conocer mejor la frecuencia no cambia qué riesgo va primero, aunque sí puede cambiar cuánto conviene gastar en él.
 
-Atender primero no quiere decir gastar cualquier monto ni olvidarse de los cortes, que sí cuestan 7200 por año.
+Atender primero no quiere decir gastar cualquier monto ni olvidarse de los cortes, que sí cuestan 7200 por año. Si elegiste los cortes porque son más seguros o más fáciles de arreglar, fijate qué dato usaste: el caso no dice cuánto cuesta arreglar ninguno de los dos, y los cortes nunca pasan lo apartado.

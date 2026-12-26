@@ -15,7 +15,7 @@ Podés cortar al final de la parte 4 y seguir otro día. Guardá la hoja o el pr
 
 ## 1. Lo que dice la fuente (20 min)
 
-Abrí [NIST IR 8286A r1](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286Ar1.pdf). Está en inglés. Leé dos secciones: «2.3.2.2. Three-Point Estimation» (páginas 52 a 54 del documento, 63 a 65 del archivo) y «2.3.2.4. Monte Carlo Simulation» (56 y 57; 67 y 68 del archivo). Palabras que ayudan: *likelihood*, probabilidad de que pase; *impact*, el daño si pasa; *SME*, persona que conoce el tema; *expected value* (EV), promedio o valor esperado; *sigma* (σ), una medida de cuánto se dispersan los valores.
+Abrí [NIST IR 8286A r1](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286Ar1.pdf). Está en inglés. Leé dos secciones: «2.3.2.2. Three-Point Estimation» (páginas 52 a 54 del documento, 63 a 65 del archivo) y «2.3.2.4. Monte Carlo Simulation» (56 y 57; 67 y 68 del archivo). Palabras que ayudan: *likelihood*, probabilidad de que pase; *impact*, el daño si pasa; *SME*, persona que conoce el tema; *phishing*, un engaño por mensaje para que alguien entregue datos o acceso; *expected value* (EV), promedio o valor esperado; *sigma* (σ), una medida de cuánto se dispersan los valores.
 
 Contestá con tus palabras:
 
@@ -41,12 +41,12 @@ Elegí **una** de las dos formas. Las dos hacen lo mismo. Si no podés usar ning
 
 ### Con una hoja de cálculo
 
-Las fórmulas están escritas para LibreOffice Calc en español, que es gratuito. Si tu hoja las rechaza, probá con coma en lugar de punto y coma. Los nombres en inglés están en la tabla. En Excel en español, `ÍNDICE` va sin acento.
+Las fórmulas están escritas para LibreOffice Calc en español, que es gratuito. Si tu hoja las rechaza, probá con coma en lugar de punto y coma. Los nombres en inglés están en la tabla. `INDICE` va sin acento.
 
 1. En A1 escribí `Probabilidad por mes` y en B1, `0,03`. En A4 a A13 escribí los diez costos de la ficha, uno por celda.
 2. **Los sorteos.** En D2 escribí `=ALEATORIO()`: da un número entre 0 y 1. Copiá D2. En el cuadro de nombre, a la izquierda de la barra de fórmulas, escribí `D2:AA1001` y apretá Intro: se selecciona el bloque. Pegá. Si la hoja no llega hasta la columna AN o la fila 1001, agregalas antes. Las columnas D a O dicen si hubo un incidente en cada mes; las P a AA, cuánto costó.
 3. **Dejalos fijos.** La hoja sortea de nuevo cada vez que recalcula. Con el bloque seleccionado, copialo y pegalo encima con Editar ▸ Pegado especial, solo los números. Tocá D2: tiene que mostrar un número, no una fórmula.
-4. **Las pérdidas.** En AB2 escribí `=SI(D2<$B$1;ÍNDICE($A$4:$A$13;ENTERO(P2*10)+1);0)`. Si el sorteo del mes es menor que la probabilidad, elige uno de los diez costos; si no, pone 0. Copiala y pegala en `AB2:AM1001`.
+4. **Las pérdidas.** En AB2 escribí `=SI(D2<$B$1;INDICE($A$4:$A$13;ENTERO(P2*10)+1);0)`. Si el sorteo del mes es menor que la probabilidad, elige uno de los diez costos; si no, pone 0. Copiala y pegala en `AB2:AM1001`.
 5. **El año.** En AN2 escribí `=SUMA(AB2:AM2)`. Copiala y pegala en `AN2:AN1001`.
 6. En B15 a B20 escribí estas fórmulas, con su nombre al lado, en la columna A:
 
@@ -113,7 +113,7 @@ Anotá los seis números en la primera fila de tu tabla:
 1. Calculá **sin sortear** cuántos años de mil terminan sin pérdidas: 0,97 multiplicado por sí mismo doce veces, por mil. En la hoja, `=0,97^12*1000`.
 2. Calculá el promedio sin sortear: 12 por 0,03 por el promedio de los diez costos.
 3. Compará con tu corrida. Al armar la clase se corrió este modelo 12 000 veces: los años sin pérdidas quedaron siempre entre 634 y 745, y el promedio, entre 4730 y 9942. Si el tuyo queda afuera, lo más probable es un error. Revisá, en este orden, la probabilidad de B1, la lista de costos y que AN sume las doce columnas.
-4. Repetí el sorteo dos veces y anotá las corridas 2 y 3. En la hoja, escribí otra vez `=ALEATORIO()` en D2, copialo en `D2:AA1001` y dejalo fijo. En Python, cambiá la semilla. **Guardá aparte los sorteos de la corrida 1**, o anotá su semilla: los usás en la parte 5.
+4. **Guardá primero la corrida 1:** en la hoja, hacé una copia del archivo; en Python, anotá la semilla. La usás en la parte 5. Después repetí el sorteo dos veces y anotá las corridas 2 y 3. En la hoja, escribí otra vez `=ALEATORIO()` en D2, copialo en `D2:AA1001` y dejalo fijo. En Python, cambiá la semilla.
 5. ¿Cuál de los seis números cambió más de una corrida a otra? ¿Cuál menos? ¿Por qué el promedio se mueve tanto, si son mil años?
 6. Volvé a tus predicciones de la parte 2 y explicá la que más se alejó.
 
@@ -134,7 +134,7 @@ Reescribí «Perdemos 7200 por año» en **dos frases**, para alguien que admini
 
 - dicen cada cuánto no se pierde nada o cómo es un año común;
 - dicen cada cuánto se pasa un monto alto, y cuál;
-- cada número que depende de la probabilidad tiene un rango, de 1 a 4 %;
+- cada número que depende de la probabilidad va con dos valores: el que da con 1 % y el que da con 4 %;
 - si aparece el promedio, no suena a lo que se pierde cada año;
 - dicen de dónde salen la probabilidad y los costos;
 - dicen algo que no se sabe y que más sorteos no van a contestar;

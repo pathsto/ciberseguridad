@@ -22,7 +22,7 @@ Alguien escribió este informe. **Tres de las nueve afirmaciones están equivoca
 > 4. Sin sortear, el promedio con 2 % da 3600; que la simulación haya dado 3560 no indica un error.
 > 5. Con 5 %, el percentil 95 es 70 000: como mucho 50 de los mil años simulados perdieron más que ese monto.
 > 6. Con 2 %, el percentil 95 es 20 000: ninguno de los mil años simulados perdió más que ese monto.
-> 7. Si se simularan cien mil años, los promedios de las dos columnas quedarían casi iguales.
+> 7. Si se simularan cien mil años, los promedios de las dos columnas quedarían casi iguales entre sí.
 > 8. Pasar los 25 000 es más del doble de frecuente en la simulación con 5 % que en la simulación con 2 %.
 > 9. Si alguien averigua que la probabilidad real está cerca del 2 %, el rango que hay que informar se achica, aunque no se simule ni un año más.
 

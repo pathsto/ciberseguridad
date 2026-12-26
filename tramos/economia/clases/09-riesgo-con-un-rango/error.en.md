@@ -1,5 +1,5 @@
 ---
-original: 8eb6f4967a78
+original: ebdfe735431e
 ---
 # The removals report
 
@@ -25,7 +25,7 @@ Someone wrote this report. **Three of the nine statements are wrong:** the table
 > 4. Without drawing, the average with 2% is 3,600; the simulation giving 3,560 doesn’t point to a mistake.
 > 5. With 5%, the 95th percentile is 70,000: at most 50 of the thousand simulated years lost more than that amount.
 > 6. With 2%, the 95th percentile is 20,000: none of the thousand simulated years lost more than that amount.
-> 7. If a hundred thousand years were simulated, the averages of the two columns would end up almost equal.
+> 7. If a hundred thousand years were simulated, the averages of the two columns would end up almost equal to each other.
 > 8. Going over 25,000 is more than twice as frequent in the simulation with 5% as in the simulation with 2%.
 > 9. If someone finds out that the real probability is close to 2%, the range that has to be reported shrinks, even if not one more year is simulated.
 

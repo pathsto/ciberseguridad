@@ -1,5 +1,5 @@
 ---
-original: f7898b55b142
+original: 6adb100c238a
 ---
 **Help allowed:** no help for predicting, calculating and writing. Use paper, a calculator, this class’s readings and a spreadsheet or Python. To find out how a function or a menu works, you can use the program’s help. In part 1 you open a document and you can use a dictionary. Write each prediction before checking it.
 
@@ -18,7 +18,7 @@ You can stop at the end of part 4 and carry on another day. Save the sheet or th
 
 ## 1. What the source says (20 min)
 
-Open [NIST IR 8286A r1](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286Ar1.pdf). Read two sections: “2.3.2.2. Three-Point Estimation” (pages 52 to 54 of the document, 63 to 65 of the file) and “2.3.2.4. Monte Carlo Simulation” (56 and 57; 67 and 68 of the file). Words that help: *likelihood*, the probability that it happens; *impact*, the damage if it does; *SME*, a person who knows the subject; *expected value* (EV), the average; *sigma* (σ), a measure of how spread out the values are.
+Open [NIST IR 8286A r1](https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286Ar1.pdf). Read two sections: “2.3.2.2. Three-Point Estimation” (pages 52 to 54 of the document, 63 to 65 of the file) and “2.3.2.4. Monte Carlo Simulation” (56 and 57; 67 and 68 of the file). Words that help: *likelihood*, the probability that it happens; *impact*, the damage if it does; *SME*, a person who knows the subject; *phishing*, a deceptive message meant to make someone hand over data or access; *expected value* (EV), the average; *sigma* (σ), a measure of how spread out the values are.
 
 Answer in your own words:
 
@@ -62,7 +62,7 @@ The formulas are written for LibreOffice Calc in English, which is free. If your
 | B19 | Years over 30,000 | `=COUNTIF(AN2:AN1001,">30000")` | `=CONTAR.SI(AN2:AN1001;">30000")` |
 | B20 | Most expensive year: place 1,000 | `=SMALL(AN2:AN1001,1000)` | `=K.ESIMO.MENOR(AN2:AN1001;1000)` |
 
-The other functions, in Spanish, are `ALEATORIO`, `SI`, `ÍNDICE` (`INDICE` in Excel), `ENTERO` and `SUMA`.
+The other functions, in Spanish, are `ALEATORIO`, `SI`, `INDICE` (no accent), `ENTERO` and `SUMA`.
 
 ### With Python
 
@@ -116,7 +116,7 @@ Write the six numbers in the first row of your table:
 1. Work out **without drawing** how many years out of a thousand end with no losses: 0.97 multiplied by itself twelve times, times a thousand. In the sheet, `=0.97^12*1000`.
 2. Work out the average without drawing: 12 times 0.03 times the average of the ten costs.
 3. Compare with your run. This model was run 12,000 times when the class was put together: the years with no losses were always between 634 and 745, and the average, between 4,730 and 9,942. If yours falls outside, the most likely reason is a mistake. Check, in this order, the probability in B1, the list of costs and that AN adds up the twelve columns.
-4. Repeat the draw twice and write down runs 2 and 3. In the sheet, write `=RAND()` in D2 again, copy it into `D2:AA1001` and fix it. In Python, change the seed. **Keep the draws from run 1 separately**, or write down their seed: you use them in part 5.
+4. **Save run 1 first:** in the sheet, make a copy of the file; in Python, write down the seed. You use it in part 5. Then repeat the draw twice and write down runs 2 and 3. In the sheet, write `=RAND()` in D2 again, copy it into `D2:AA1001` and fix it. In Python, change the seed.
 5. Which of the six numbers changed most from one run to another? Which changed least? Why does the average move so much, if there are a thousand years?
 6. Go back to your predictions from part 2 and explain the one that was furthest off.
 
@@ -137,7 +137,7 @@ Rewrite “We lose 7,200 per year” in **two sentences**, for someone who works
 
 - they say how often nothing is lost or what an ordinary year is like;
 - they say how often a high amount is passed, and which amount;
-- every number that depends on the probability has a range, from 1 to 4%;
+- every number that depends on the probability comes with two values: the one you get with 1% and the one you get with 4%;
 - if the average appears, it doesn’t sound like what’s lost every year;
 - they say where the probability and the costs come from;
 - they say something that isn’t known and that more draws won’t answer;
