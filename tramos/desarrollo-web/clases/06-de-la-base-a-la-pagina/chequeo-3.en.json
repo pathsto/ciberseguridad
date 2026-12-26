@@ -1,0 +1,32 @@
+{
+  "original": "e2b9d3406730",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A soup kitchen’s `esquema.sql` says `CREATE TABLE IF NOT EXISTS viandas (id INTEGER PRIMARY KEY, dia TEXT)`. The table already has 200 rows. Someone adds `, turno TEXT` in that file and runs the command that creates the database. What is left?",
+      "opciones": [
+        "The table from before, without `turno`, with its 200 rows",
+        "The table with `turno`, and the 200 rows with that place empty",
+        "The table with `turno`, with no rows"
+      ],
+      "explicacion": "The one from before, the same. `IF NOT EXISTS` asks whether there’s a table with that name; since there is, it does nothing else. It doesn’t compare columns or give a warning. The second option is what was wanted, and another statement is needed to get it. The third would be the result of deleting and creating again. That the command ends without an error doesn’t say that the table is as the file says."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. From a console, Teo changes the time of a pottery class and leaves the console open, without committing. Teo reloads the page, which queries the database in each request, and sees the old time. What does Teo have to do?",
+      "opciones": [
+        "Restart the server, so that it reads the database again",
+        "Commit the change in the console and reload",
+        "Close the console, which stores what’s pending"
+      ],
+      "explicacion": "Commit and reload. Until the commit, the change exists only for Teo’s connection. The page already reads the database in each request, so restarting adds nothing: it would read the same again. Closing the console without committing does the opposite of storing: the change is discarded. What you had to look at: whether the data were already visible to another connection."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Vera restarts a library’s server and the page shows the same 340 books. Vera writes: “The data are safe: we tested the restart”. Which part does that test support?",
+      "opciones": [
+        "That there’s a copy you can go back to",
+        "That the 340 books would still be there if the disk breaks",
+        "That those books didn’t depend on the server’s memory"
+      ],
+      "explicacion": "Only that they didn’t depend on memory. The restart throws away what the program had loaded, and the books came back: they were somewhere else. That somewhere else can be a single file on a single disk. If it breaks, or if someone deletes it, the restart doesn’t help. To say “safe” you need a copy, and to have restored it at some point."
+    }
+  }
+}

@@ -53,7 +53,7 @@ def abrir(archivo):
 def conexion():
     """Una conexión por pedido HTTP. / One connection per HTTP request."""
     if "conexion" not in g:
-        g.conexion = abrir(current_app.config["BASE"])
+        g.conexion = abrir(current_app.config["DATABASE"])
     return g.conexion
 
 

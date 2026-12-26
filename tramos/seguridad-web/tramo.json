@@ -72,6 +72,7 @@
     {
       "numero": 7,
       "titulo": "Cabeceras que le ponen límites al navegador",
+      "carpeta": "07-cabeceras-que-limitan",
       "practica": "Qué se aprende: usar cabeceras como segunda barrera y comprobar que están en todas las respuestas. Leer «Strict CSP» en la guía de Content Security Policy de OWASP, y «X-Content-Type-Options» y «Referrer-Policy» en la de cabeceras HTTP, en inglés. Partir de una copia con una falla de XSS dejada a propósito. Escribir una política con nonce, mandarla primero en modo de solo aviso y leer en la consola del navegador qué bloquearía. Pasar a la página los scripts propios que no la cumplen y recién entonces activarla. Ver que el texto de prueba ya no se ejecuta, aunque la falla sigue ahí. Agregar nosniff, Referrer-Policy y frame-ancestors, y comprobar esto último con una página propia en otro puerto de 127.0.0.1 que intenta mostrar la aplicación en un marco. Una prueba recorre respuestas normales, 404 y 500, y revisa que el nonce cambie cada vez. HSTS se decide en papel, porque necesita HTTPS. Resultado: una tabla con cabecera, qué limita, qué no y su prueba. Se apoya en la clase 6; si se hace sola, recuerda qué es XSS."
     },
     {

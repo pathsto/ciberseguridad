@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El registro de un depósito dice: «19:42:10 puerta-2 abierta con la tarjeta 118». La tarjeta 118 es de Celia. ¿Cuál de estas frases va en «hecho»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Celia abrió la puerta 2 del depósito",
+        "La puerta 2 se abrió con la tarjeta 118",
+        "Alguien entró al depósito con la tarjeta de Celia"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda repite lo que dice la línea. La primera pasa de la tarjeta a la persona: pudo haberla prestado. La tercera parece más prudente y agrega algo también: que la puerta se abriera no muestra que alguien haya entrado. Las dos pueden ir en «se deduce», con su motivo: la lista de tarjetas dice que la 118 es de Celia."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En una ferretería se copiaron facturas a un pendrive desde `caja`. De `oficina`, donde están las mismas facturas, no llegó el registro de copias de esa semana. ¿Cómo queda `oficina` en el alcance?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quizás: falta su registro de copias de esa semana",
+        "Fuera: ningún evento la muestra en el caso",
+        "Seguro: tiene las mismas facturas que `caja`"
+      ],
+      "correcta": 0,
+      "explicacion": "Quizás, y con el hueco al lado. Si también se copió desde ahí, hoy no se vería. «Fuera» convierte la falta de datos en una respuesta, que es el error de leer «no aparece» como «no pasó». «Seguro» pide un evento que la muestre, y tener las facturas no es eso. El hueco dice además qué pedir: ese registro."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. El lunes, un informe dice «la última copia fue a las 18:20» y con eso se decide no cambiar una clave. El miércoles llega una línea con otra copia, de las 19:05 del domingo. ¿Qué hacés con el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar 18:20 por 19:05, para que nadie lea un dato viejo",
+        "Dejar 18:20 y anotar en otro lado que apareció una línea",
+        "Poner 19:05 y dejar escrito que hasta el miércoles se creía 18:20"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera: la conclusión se corrige y queda a la vista qué se creía, por qué cambió y desde cuándo se sabe. Con la primera, dentro de un mes parece que el lunes alguien vio las 19:05 y no hizo nada. Con la segunda, quien lea el informe sigue con el dato equivocado. Después hay que volver a mirar la decisión sobre la clave, porque se tomó con la hora vieja."
+    }
+  ]
+}

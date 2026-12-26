@@ -810,7 +810,7 @@
       "url": "https://jinja.palletsprojects.com/en/stable/templates/",
       "licencia": "BSD-3-Clause",
       "idioma": "en",
-      "por_que": "Clase 5. Leído: «Variables», «HTML Escaping» y «For». Dice qué pasa con un nombre que no existe, cómo se repite una parte y qué hace |safe.",
+      "por_que": "Clases 5 y 6. Leído: «Variables», «HTML Escaping» y «For». Dice qué pasa con un nombre que no existe, cómo se repite una parte, qué muestra else si no hubo elementos y qué hace |safe.",
       "tipo": "documento",
       "revisado": null
     },
@@ -911,6 +911,72 @@
       "idioma": "en",
       "por_que": "Clase 6. Leído: la página completa. Muestra una conexión por pedido y cómo cerrarla. Su esquema borra las tablas cada vez que se crea la base: sirve para empezar, no para una base con datos.",
       "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "flask-contexto",
+      "titulo": "Flask: The Application Context",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/appcontext/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la página completa. Dice qué es g, que se vacía al terminar cada pedido y cómo cerrar lo que se dejó ahí.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-sqlite",
+      "titulo": "Flask: Using SQLite 3 with Flask",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/patterns/sqlite3/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la página completa. Muestra otra forma de atar la conexión al pedido y una función que acorta las consultas.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-claves",
+      "titulo": "SQLite Foreign Key Support",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/foreignkeys.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §2. Las claves foráneas vienen desactivadas y se activan en cada conexión; avisa que ese valor podría cambiar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-select",
+      "titulo": "SQLite: SELECT",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_select.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §4, «The ORDER BY clause». Sin ORDER BY, el orden de las filas no está definido.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-create",
+      "titulo": "SQLite: CREATE TABLE",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_createtable.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §2, la parte sobre IF NOT EXISTS. Si ya hay una tabla con ese nombre, la instrucción no hace nada y no da error.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-isolation",
+      "titulo": "Isolation In SQLite",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/isolation.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la página completa. Una conexión no ve los cambios de otra hasta que se confirman.",
+      "tipo": "documento",
       "revisado": null
     },
     {

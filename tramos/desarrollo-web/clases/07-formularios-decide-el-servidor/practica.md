@@ -130,7 +130,7 @@ Sin el modo debug, Flask no se entera de los cambios. **Después de tocar un arc
 2. **Antes de mandar,** completá «previsto» en las diez líneas `con` de `envios.txt`, con el código, y las filas que esperás con el programa y con la pantalla.
 3. **Con el programa.** Levantá el servidor, contá, corré `python enviar.py` una vez y volvé a contar. Completá «programa» y las filas contadas.
 4. **Con el navegador.** Probá los diez en `http://127.0.0.1:8057/arreglos/nuevo`, copiando los valores de `envios.py`. Anotá el código, que se ve en la terminal del servidor: es el del `POST`. Escribí `no` si la página no te dejó armarlo o mandarlo **tal cual**. No cambies la página para lograrlo. Tres cuidados:
-   - En el 4, contá qué quedó en el campo. Algunos navegadores cortan el título al llegar a 80 y otros avisan al enviar. Si quedó cortado, ya es otro envío: no lo mandes.
+   - En el 4, contá qué quedó en el campo. Si quedó cortado, ya es otro envío: no lo mandes.
    - Hay envíos que la página no tiene cómo armar, porque no ofrece esa opción o ese campo. También es `no`.
    - Contá las filas antes y después.
 5. Completá «frenó»: lo primero que lo paró **desde la pantalla**. Es `navegador`, `servidor`, `base` o `nada`.
@@ -219,7 +219,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
 Press CTRL+C to quit
 ```
 
-**B. Recargar en la versión sin reglas** (parte 1). El registro, después de guardar un arreglo desde Chrome 158 sin ventana y recargar, aceptando el aviso. Había tres arreglos y quedaron cinco:
+**B. Recargar en la versión sin reglas** (parte 1). El registro, después de guardar un arreglo desde Firefox 161 sin ventana y recargar, aceptando el aviso. Había tres arreglos y quedaron cinco:
 
 ```text
 "GET /arreglos/nuevo HTTP/1.1" 200 -
@@ -375,7 +375,7 @@ arreglos: 7
         </p>
 ```
 
-**G. Los mismos diez, desde la página** (parte 5). PENDIENTE
+**G. Los mismos diez, desde la página** (parte 5). Chrome 158 y Firefox 161, sin ventana, dieron lo mismo. El 1, el 5 y el 7 recibieron 303, y el 3 recibió 422. El 2 no salió: el navegador pidió completar el título. En el 4 y en el 10 cortó lo escrito, y quedaron 80 y 500 caracteres. El 6, el 8 y el 9 no se pueden armar en la página. Había tres arreglos y quedaron seis. Al recargar después del 303 no preguntaron nada.
 
 **H. Recargar después del 303.** Guardar, la página que sigue y la recarga. No se sumó ninguna fila:
 

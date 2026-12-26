@@ -1,0 +1,152 @@
+{
+  "id": "riesgo-derecho/06",
+  "titulo": "Seguir trabajando cuando algo falta: continuidad",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Probar una copia de seguridad aparte antes de usarla y notar si está atrasada, como en la clase 3 de Introducción a la seguridad y modelado de amenazas.",
+    "Sumar horas y minutos y completar una tabla a mano o en una planilla. No hace falta programar."
+  ],
+  "entender": [
+    "Por qué el tiempo parado y el trabajo perdido son dos límites distintos, que se arreglan con cosas distintas.",
+    "Por qué el orden cambia cuándo vuelve un servicio, y por qué sumar gente a veces no cambia nada.",
+    "Qué muestra un ejercicio de mesa, qué muestra una prueba y por qué un plan bien sumado puede fallar igual."
+  ],
+  "construir": {
+    "que": "El plan de una academia ficticia para volver a inscribir: dos límites, orden, horas, teléfonos y avisos en una hoja que se lee sin sistemas.",
+    "comprobar": "Recorré la hoja con una carta que no conocías, como «la persona que lo arregla no está», y sumá las horas desde la falla hasta que lo anotado en papel quede cargado. Si una línea usa algo que en ese momento no anda, o si la suma se pasa del límite, falta algo. Un plan que solo suma lo que tarda cada sistema no pasa esta prueba."
+  },
+  "objetivos": [
+    "Fijar cuánto puede estar parado un servicio y cuánto trabajo se puede perder a partir del daño",
+    "Calcular cuándo vuelve un servicio según las dependencias, el orden y la carga de lo pendiente",
+    "Calcular cuánto se pierde el día de la falla y en el peor caso, según cada cuánto se copia",
+    "Elegir mejoras que cumplan los dos límites juntas y descartar las que no los cambian",
+    "Ensayar un plan con cartas, encontrar qué usa que no anda y corregirlo en una hoja impresa"
+  ],
+  "requiere": [
+    "intro-seguridad/03"
+  ],
+  "minutos": 272,
+  "bibliografia": [
+    {
+      "ref": "nist-80034",
+      "grupo": "base",
+      "para_que": "Solo en inglés. En §3.2.1, páginas 16 y 17, los tres plazos; en §3.5, páginas 27 a 30, las pruebas y los ejercicios. Es la que se lee en la práctica."
+    },
+    {
+      "ref": "csf-pyme-es",
+      "grupo": "base",
+      "para_que": "En español. «Recuperar», la página 8 del archivo: qué lleva un plan de recuperación y qué mirar en las copias antes de usarlas. Es la que se lee en la práctica."
+    },
+    {
+      "ref": "csf-pyme-en",
+      "grupo": "base",
+      "para_que": "La misma guía, en inglés. «Recover», la página 8 del archivo. Es la que se lee en la versión en inglés de la práctica."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La florería, un viernes (7 min)",
+      "texto": "Caso ficticio. Una florería anota sus encargos en un programa. Es viernes, son las 11 y el programa deja de andar. Mañana hay cuatro casamientos. Escribí: 1) cuántas horas puede estar sin el programa y en qué te fijás para decidirlo; 2) qué es lo primero que harías y qué necesitás para hacerlo; 3) qué pasa con los encargos que ya estaban cargados. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dos límites que se deciden antes (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Para qué lado corre el reloj (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Sumar el camino completo (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Llega o no llega? (7 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Ensayar el plan y pasarlo a papel (7 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Lo escrito y lo comprobado (6 min)"
+    },
+    {
+      "id": "ordenes",
+      "tipo": "practica",
+      "archivo": "ordenes.md",
+      "entrega": true,
+      "solucion": "ordenes-solucion.md",
+      "titulo": "La inscripción tiene que volver (75 min)"
+    },
+    {
+      "id": "reloj",
+      "tipo": "practica",
+      "archivo": "reloj.md",
+      "entrega": true,
+      "solucion": "reloj-solucion.md",
+      "titulo": "El reloj de cartas (60 min)"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md",
+      "titulo": "La librería tranquila (20 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El plan de los kayaks (20 min)",
+      "pista": "Antes de aceptar un «nunca», buscá el rato más largo entre dos copias. Antes de aceptar un «mostró», mirá qué se hizo de verdad."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu plan revisado (20 min)"
+    }
+  ]
+}

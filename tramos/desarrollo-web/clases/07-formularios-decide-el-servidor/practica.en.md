@@ -1,5 +1,5 @@
 ---
-original: 9dd2f6ebc556
+original: ff401b6bb30d
 ---
 # Ten submissions for a form
 
@@ -133,7 +133,7 @@ Without debug mode, Flask doesn’t notice changes. **After touching a file, clo
 2. **Before sending,** complete “expected” on the ten `with` lines of `envios.txt`, with the code, and the rows you expect with the program and with the screen.
 3. **With the program.** Start the server, count, run `python enviar.py` once and count again. Complete “program” and the rows counted.
 4. **With the browser.** Try all ten at `http://127.0.0.1:8057/arreglos/nuevo`, copying the values from `envios.py`. Write down the code, which you can see in the server’s terminal: it’s the one for the `POST`. Write `no` if the page didn’t let you build it or send it **exactly as it is**. Don’t change the page to manage it. Take care with three things:
-   - In number 4, count what’s left in the field. Some browsers cut the title at 80 and others warn you when you send. If it was cut, it’s already another submission: don’t send it.
+   - In number 4, count what’s left in the field. If it was cut, it’s already another submission: don’t send it.
    - There are submissions the page has no way of building, because it doesn’t offer that option or that field. That’s also `no`.
    - Count the rows before and after.
 5. Complete “stopped by”: the first thing that stopped it **from the screen**. It’s `browser`, `server`, `database` or `nothing`.
@@ -222,7 +222,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
 Press CTRL+C to quit
 ```
 
-**B. Reloading in the version without rules** (part 1). The log, after saving a repair from Chrome 158 without a window and reloading, accepting the warning. There were three repairs and five were left:
+**B. Reloading in the version without rules** (part 1). The log, after saving a repair from Firefox 161 without a window and reloading, accepting the warning. There were three repairs and five were left:
 
 ```text
 "GET /arreglos/nuevo HTTP/1.1" 200 -
@@ -378,7 +378,7 @@ arreglos: 7
         </p>
 ```
 
-**G. The same ten, from the page** (part 5). PENDING
+**G. The same ten, from the page** (part 5). Chrome 158 and Firefox 161, without a window, gave the same. Numbers 1, 5 and 7 got 303, and number 3 got 422. Number 2 wasn’t sent: the browser asked for the title to be filled in. In 4 and 10 it cut what was typed, leaving 80 and 500 characters. Numbers 6, 8 and 9 can’t be put together on the page. There were three repairs and six were left. On reloading after the 303 they didn’t ask anything.
 
 **H. Reloading after the 303.** Saving, the page that follows and the reload. No row was added:
 

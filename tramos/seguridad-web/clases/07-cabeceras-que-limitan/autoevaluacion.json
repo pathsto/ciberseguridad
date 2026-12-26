@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un diario manda en su portada una política con un nonce nuevo por respuesta. Una prueba pide la portada dos veces a la aplicación y comprueba que los nonces sean distintos. Para ahorrar trabajo, otro servidor guarda la portada ya armada y la entrega igual, con sus cabeceras, a todo el mundo durante diez minutos. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cada lector recibe un nonce distinto, como muestra la prueba",
+        "Que durante esos minutos muchos lectores reciben el mismo nonce",
+        "Que la política deja de valer, porque la entrega otro servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Reciben el mismo. La prueba dice la verdad sobre la aplicación, pero a los lectores les llega la copia. Durante diez minutos el nonce se puede leer y volver a usar. La política sigue activa: el navegador no mira quién se la entrega. Hay que evitar que un servidor compartido guarde esas respuestas, por ejemplo con `Cache-Control: private`, y hacer la comprobación en el lugar por donde entran los lectores. Es distinto preguntar qué arma el programa y qué recibe el navegador."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una clínica, las direcciones son como `/turnos/cardiologia/ana-rivas`. Las páginas enlazan a un mapa de otro sitio. El equipo agrega `Referrer-Policy: same-origin` a todas las respuestas. ¿Dónde puede seguir apareciendo ese nombre?",
+      "tipo": "opcion",
+      "opciones": [
+        "En lo que recibe el sitio del mapa cuando alguien sigue el enlace",
+        "En el registro de pedidos del servidor de la clínica",
+        "En ningún lado: la cabecera lo saca de la dirección"
+      ],
+      "correcta": 1,
+      "explicacion": "En el registro de la clínica. El pedido llega con la dirección completa, y muchos servidores la anotan. También puede quedar en el historial del navegador. La cabecera limita solo lo que el navegador le cuenta a otros sitios, así que el del mapa no lo recibe. Si el nombre no tiene que quedar en esos lugares, el arreglo es no ponerlo en la dirección y usar un número que no diga nada. Después hace falta comprobar quién puede abrirlo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un club tiene esta prueba, que recorre todas sus páginas y pasa: `self.assertIn(\"Content-Security-Policy\", str(respuesta.headers))`. Sin embargo, un `<script>` puesto en un comentario se ejecuta en una de las páginas recorridas. En esa página se ve la cabecera `Content-Security-Policy-Report-Only: script-src 'nonce-…'`. ¿Por qué pasa la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el nonce del comentario coincide con el de la cabecera",
+        "Porque a la lista de páginas le falta la del comentario",
+        "Porque el nombre de la cabecera de aviso contiene el de la otra"
+      ],
+      "correcta": 2,
+      "explicacion": "Por el nombre. La prueba busca un texto en todas las cabeceras juntas, y `Content-Security-Policy-Report-Only` empieza con `Content-Security-Policy`. Encuentra la de solo aviso y queda conforme. La página está en el recorrido, así que la lista no es el problema. Con una política que no bloquea, el script se ejecuta tenga el nonce que tenga. Se arregla pidiendo la cabecera por su nombre exacto, con `respuesta.headers.get(...)`, y mirando la prueba fallar antes de confiar en ella."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un consorcio, cada vecino ve sus expensas en `/expensas/31`. Si cambia el número, ve las de otro. La página escapa los textos, manda una política con nonce, `frame-ancestors 'none'`, nosniff y HSTS, y está en HTTPS. ¿Qué se hace primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Comprobar en el servidor que esas expensas sean de quien las pide",
+        "Cambiar el valor de `Referrer-Policy`, para que el número no salga del sitio",
+        "Agregar la política también a las respuestas 404 y 500"
+      ],
+      "correcta": 0,
+      "explicacion": "Comprobar el permiso en el servidor. La falla es que cualquier cuenta llega a los datos de otra, y para eso no hace falta ejecutar nada ni usar un marco. Las cabeceras le ponen límites al navegador; no deciden quién puede ver qué. Las otras dos opciones son mejoras posibles y dejan todo igual: el número se puede escribir a mano. Es información expuesta, no una página alterada. Antes de elegir la defensa conviene preguntarse qué está pasando y quién tiene que decidirlo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un teatro tiene un sitio en Flask, en `https://teatro.example`. Muestra opiniones del público, hoy bien escapadas. Usa tres scripts propios: un archivo, un bloque en la página y un `onclick`. La cartelera, `/cartelera`, se tiene que poder mostrar en un marco dentro de `https://turismo.example`; las demás páginas, en ninguno. `fotos.teatro.example` todavía anda solo por HTTP. Escribí qué cabeceras mandarías y con qué valores, qué cambiaría en la cartelera, en qué orden lo pondrías en marcha y cuatro pruebas. Decí también qué no resuelve nada de eso.",
+      "respuesta_modelo": "En todas las respuestas: `Content-Security-Policy: script-src 'nonce-…'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'`, con un nonce al azar y nuevo cada vez; `X-Content-Type-Options: nosniff`; y `Referrer-Policy: same-origin` o `strict-origin-when-cross-origin`. En `/cartelera` cambia una sola parte: `frame-ancestors https://turismo.example`. HSTS con un plazo corto, como `max-age=86400`, y sin `includeSubDomains`, porque las fotos quedarían inaccesibles. Orden: política en solo aviso, recorrer las páginas, nonce en el archivo y en el bloque, `addEventListener` en lugar del `onclick`, activar; HSTS aparte, y subir el plazo cuando las renovaciones del certificado anden. Pruebas: una respuesta 200, una 404 y una 500 traen las cabeceras activas; dos respuestas seguidas tienen nonces distintos y los scripts llevan el de su cabecera; `/cartelera` permite solo a `https://turismo.example` y otra página a nadie; una opinión con `<` sale como texto. Nada de esto resuelve quién puede comprar o ver una entrada, una opinión falsa pero sin código, ni la primera visita por HTTP.",
+      "explicacion": "Lo más fácil de olvidar es que la excepción de la cartelera cambia solo `frame-ancestors`: aflojar toda la política para una página la deja sin la segunda barrera. En HSTS, el dato que decide es el de las fotos. Copiar `includeSubDomains` las deja afuera por el tiempo que diga `max-age`, y sacar la línea al día siguiente no lo deshace. Si propusiste probar en el navegador que el marco se ve desde un sitio y no desde otro, está muy bien: las pruebas con el cliente de Flask miran la cabecera, no lo que hace el navegador. Aunque hoy las opiniones estén bien escapadas, la prueba que lo cuida va igual."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un agente arma cada mañana el resumen de una cooperativa, en HTML, a partir de los mensajes de sus socios. El programa le agrega el nonce del día a cada `<script>` que encuentra en ese resumen y lo muestra. La política está activa. ¿Cuál es el problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que un script que llegue en un mensaje puede salir con el nonce puesto",
+        "Que los navegadores no aceptan un nonce en una página que arma un agente",
+        "Ninguno: el nonce del día es al azar y la política está activa"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el programa aprueba lo que encuentra. Si un mensaje trae un `<script>` y el agente lo repite, le va a poner el nonce como a los demás. El nonce no revisa el código: dice «esto lo escribimos nosotros», y acá se lo pone a algo que nadie escribió. Al navegador le da igual quién armó la página. El resumen es texto ajeno: hay que escaparlo, y poner el nonce solo en las etiquetas de las plantillas propias. Que dure un día es otro problema, porque se puede copiar."
+    }
+  ]
+}

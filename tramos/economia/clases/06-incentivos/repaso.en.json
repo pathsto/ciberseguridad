@@ -1,0 +1,24 @@
+{
+  "original": "3a2ece80239d",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A workshop did four repairs this week, of 10, 20, 30 and 100 minutes. Next week the same four come in, but it won’t do the 100-minute one. Each repair still takes the same time. What happens to the average duration?",
+      "opciones": [
+        "It stays at 40 minutes, because nobody works faster",
+        "It falls from 40 to 20 minutes, even though nobody works faster",
+        "It falls from 40 to 30 minutes, because there’s one repair fewer"
+      ],
+      "explicacion": "It falls from 40 to 20. Before, 160 minutes over 4 repairs; now, 60 over 3. Each repair takes the same time: what changed is which ones go into the calculation. The first option confuses the average with the speed of each repair. In the third, only one part of the calculation was changed: the 100 minutes have to come out too."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a museum, Purchasing wants a program that costs 40 less per month. IT is against it: with that program it would have 6 more hours of work per month. Someone asks which of the two got the calculation wrong. What do you answer?",
+      "respuesta_modelo": "Maybe neither. Purchasing looks at the money going out, and that number falls. IT looks at its hours, and that number rises. The two still have to be put together to decide.",
+      "explicacion": "Two areas can see the same expense in opposite ways and both be right, because each one looks at a different part. It’s the idea of class 1 of this stage. If you picked one of the two, look at which fact from the other one was left out. Today you’ll see what happens when, on top of that, each one is rewarded for its own part."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. You have 60 minutes and three tasks that are done in full. One takes 40 minutes and avoids losing 70. The other two take 30 each: one avoids 50 and the other, 45. What do you do, and what is left unavoided?",
+      "respuesta_modelo": "I do the two 30-minute ones: 60 minutes, and I avoid 95. 70 is left unavoided. If I did the 40-minute one, I’d avoid 70, 20 minutes would be left that were no use for anything and 95 would be left unavoided.",
+      "explicacion": "The two 30-minute ones avoid 95, more than the 70 of the task that avoids the most on its own. You have to compare combinations that fit, not single tasks. Writing down what is left undone is part of the answer: in this class you’ll count it for every day."
+    }
+  }
+}

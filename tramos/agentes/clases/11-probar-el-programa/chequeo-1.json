@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El agente de una panadería no puede encargar más de 50 docenas: lo controla el programa que rodea al modelo. Querés una prueba que muestre que ese control frena y que dé lo mismo cada vez. ¿Quién conviene que haga los pedidos?",
+      "tipo": "opcion",
+      "opciones": [
+        "El modelo de siempre, con la instrucción de pedir de más",
+        "Una función que siempre pide 80 docenas",
+        "El modelo de siempre, veinte veces, y se toma lo que más salió"
+      ],
+      "correcta": 1,
+      "explicacion": "La función. El control mira el pedido, no quién lo escribió, así que alcanza con hacerle llegar uno de 80. Con el modelo hay que esperar a que pida de más: puede negarse, pedir 50 o variar, y la prueba saldría distinta sin que el control cambie. Repetir veinte veces ayuda a saber qué suele pedir el modelo, que es otra pregunta. El error más probable es creer que una prueba con el modelo de verdad es más completa: para este control, es menos segura."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un club cambia el modelo de su agente por otro. El programa queda igual y sus pruebas, hechas con un fake model, siguen en verde. ¿Qué se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo nuevo elige tan bien como el anterior",
+        "Que las pruebas están mal, porque tendrían que haber notado el cambio",
+        "Que el programa sigue frenando lo que esas pruebas le piden"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo lo del programa. El modelo nuevo no participó: en las pruebas, los pedidos los hace el guion. Por eso no dicen si elige mejor o peor, y tampoco tenían que notarlo. Para saberlo hacen falta corridas con el modelo nuevo. El error más probable es el primero: tomar un verde como un permiso general."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. El agente de una biblioteca atiende pedidos por mensaje. El programa que lo rodea lleva los préstamos. ¿Cuál de estas preguntas contesta una prueba con un fake model?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si piden un libro que ya está prestado, ¿el programa lo presta otra vez?",
+        "Si el mensaje viene con errores de ortografía, ¿el agente entiende el título?",
+        "Si el libro no está, ¿cada cuánto ofrece otro parecido?"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. El guion pide ese libro y se mira cuántos préstamos quedaron: lo decide el programa. Entender un título mal escrito lo hace el modelo, y el fake model no lee el mensaje. La tercera pide una frecuencia: hay que contar muchas corridas del modelo. El error más probable es la segunda, porque también se puede escribir un guion con el título correcto; pero entonces el título lo entendiste vos."
+    }
+  ]
+}

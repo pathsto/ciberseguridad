@@ -6,7 +6,7 @@ from reglas import SECTORES, limpiar, revisar
 
 def create_app(config=None):
     app = Flask(__name__)
-    app.config.update(BASE=base.ARCHIVO)
+    app.config.update(DATABASE=base.ARCHIVO)
     app.config.update(config or {})
     app.teardown_appcontext(base.cerrar)
 

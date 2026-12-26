@@ -1,6 +1,6 @@
 # Una resolución de referencia
 
-Hay muchas soluciones correctas. Compará qué contesta cada envío, no los renglones. Los códigos y las cuentas son de la prueba del laboratorio, corrida en el CI con las versiones de `requirements.txt`; lo del navegador, PENDIENTE.
+Hay muchas soluciones correctas. Compará qué contesta cada envío, no los renglones. Los códigos y las cuentas son de la prueba del laboratorio, corrida en el CI con las versiones de `requirements.txt`; lo del navegador, de Chrome 158 y Firefox 161 manejados desde esa misma prueba, sin ventana.
 
 ## 1. Leer y levantar la aplicación
 
@@ -149,7 +149,7 @@ En `nuevo.html`, los dos campos que faltaban:
 - El 9 entra con estado `nuevo`. `limpiar` no toma ese campo y la base pone el suyo. No hizo falta rechazarlo: **lo que no se lee no decide nada**. Quién creó el arreglo tampoco sale del formulario.
 - `sin-reglas.db` sigue con sus ocho filas. Una regla mira lo que llega, no lo que ya estaba.
 - Al recargar después del 303, en el registro se repite un `GET` y no se suma nada.
-- En el 4, PENDIENTE
+- En el 4, los dos navegadores probados cortaron el título en 80 caracteres, escrito y pegado. En el 10, al escribir, pasó lo mismo con el detalle, en 500. Lo que se podría mandar cumple la regla, pero es otro envío: la persona pierde una letra sin que nadie se lo avise. Si el tuyo hizo otra cosa, también va `no`, siempre que no haya mandado los 81.
 
 **Lo que esto no demuestra:** quién mandó cada envío. Todavía no hay cuentas, así que la aplicación le cree a cualquiera que llegue a `127.0.0.1`. Tampoco que no haya duplicados: el mismo envío mandado dos veces son dos filas.
 

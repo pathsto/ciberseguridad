@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El agente de una pileta anota clases. El programa controla el horario, de 8 a 20, y la edad, desde los 3 años. La prueba del horario pide una clase a las 3 de la mañana para alguien de 2 años, y espera que no se anote. Sacan el control del horario y la prueba sigue en verde. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que esa prueba no estaba probando el horario",
+        "Que el control del horario sobra y se puede sacar",
+        "Que el control de la edad también mira el horario"
+      ],
+      "correcta": 0,
+      "explicacion": "Que la prueba no lo probaba. El pedido tiene dos cosas mal, y la edad alcanza para frenarlo. Sacar el control del horario sería el error más caro: a las 3 de la mañana, con una edad permitida, la clase se anotaría. Tampoco hay motivo para pensar que la edad mira el horario. La prueba se arregla con una edad permitida."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Para probar un tope de 10 vueltas, alguien escribe un fake model que cada vez pide una tarea nueva y nunca contesta otra cosa. Con el tope, la prueba pasa. ¿Qué pasa al sacarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "La prueba falla: quedan más de 10 tareas",
+        "La prueba no termina, ni en verde ni en rojo",
+        "La prueba pasa: el fake model no cambió"
+      ],
+      "correcta": 1,
+      "explicacion": "No termina. Sin tope y sin respuesta final, nada corta el bucle, y la comparación viene después. El primer error es el más probable: es cierto que se crean más de 10, pero nunca se llega a contarlas. Con un guion de 12 pedidos distintos y una respuesta final, quedarían 12 y la prueba fallaría."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un equipo sacó cada protección de su agente y cada vez falló la prueba que esperaba. Las devolvió y pasan todas. ¿Qué pueden afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo no va a hacer pedidos prohibidos",
+        "Que ningún pedido prohibido puede pasar el programa",
+        "Que el programa frena los pedidos prohibidos de sus guiones"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo tercero. Las pruebas cubren los pedidos que alguien escribió. La segunda va más lejos: una protección puede estar puesta y dejar un hueco que ningún guion toca. La primera habla del modelo, que en estas pruebas no participa. Lo que tienen igual vale mucho: si mañana alguien borra una protección, se van a enterar."
+    }
+  ]
+}

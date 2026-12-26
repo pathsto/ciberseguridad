@@ -1,0 +1,152 @@
+{
+  "id": "deteccion/13",
+  "titulo": "Línea de tiempo: en qué orden pasó y qué no se sabe",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una línea de registro y decir qué prueba y qué no, como en la clase 11 de Seguridad de sistemas e identidad.",
+    "Usar una tabla en la que cada fila vale entre dos horas, y saber por qué una cuenta compartida no nombra a una persona, como en la clase 3 de este tramo.",
+    "Completar una función corta en Python y correr un programa desde una terminal, como en la clase 4 de Arquitectura de computadoras y sistemas operativos.",
+    "No hace falta haber hecho la clase 12: el caso viene resumido."
+  ],
+  "entender": [
+    "Por qué una lista ordenada por hora no prueba en qué orden pasaron las cosas.",
+    "Por qué dos eventos del mismo reloj conservan su orden aunque sus márgenes se toquen.",
+    "Qué separa un hecho, una deducción y un hueco, y qué le hace falta a un «quizás».",
+    "Por qué una conclusión que cambió tiene que dejar escrito qué se creía antes."
+  ],
+  "construir": {
+    "que": "La línea de tiempo de un caso con registros de cinco equipos: treinta horas corregidas con su margen, los pares cuyo orden no se sabe, ocho renglones con hecho, deducción y hueco, y el alcance del caso, antes y después de un registro atrasado.",
+    "comprobar": "`check.sh` revisa las horas, los pares, las citas y que ningún orden diga más de lo que dan los relojes. Después sacá de `en_duda` la condición del reloj: tienen que aparecer dos pares de más, y `check.sh` tiene que decir que los anotó el mismo reloj."
+  },
+  "objetivos": [
+    "Corregir la hora de un evento con el error conocido de su reloj, sin borrar la original, y anotar su margen.",
+    "Decidir si el orden de dos eventos se sabe o queda en duda, según de qué reloj sean y si sus márgenes se tocan.",
+    "Separar en cada renglón de una línea de tiempo el hecho, lo que se deduce y el hueco.",
+    "Delimitar un caso: primer y último rastro, y qué cuentas, equipos y archivos están tocados con seguridad y cuáles quizás.",
+    "Corregir una conclusión cuando llega un registro atrasado y dejar escrito qué se creía, por qué cambió y desde cuándo se sabe."
+  ],
+  "requiere": [
+    "seguridad-sistemas/11",
+    "deteccion/03"
+  ],
+  "minutos": 311,
+  "bibliografia": [
+    {
+      "ref": "nist-registros",
+      "grupo": "base",
+      "para_que": "En inglés, dominio público. «Inconsistent Timestamps», en el §2.3.1, es una lectura de la parte 1 de la práctica. La nota 24 del §3.2 habla de sumar o restar tiempo a lo que anotó un reloj corrido."
+    },
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, dominio público. RS.AN-03 es la otra lectura de la parte 1: la secuencia de lo que pasó y qué participó en cada evento. RS.AN-06 pide registrar los hechos y lo que se hizo."
+    },
+    {
+      "ref": "nist-forense",
+      "grupo": "base",
+      "para_que": "En inglés, dominio público. El §4.2.3 da tres motivos por los que una hora guardada puede no ser exacta."
+    },
+    {
+      "ref": "cisa-respuesta",
+      "grupo": "base",
+      "para_que": "En inglés. «Correlate Events and Document Timeline» pide una línea de tiempo en UTC, con la fuente de cada dato y al día con cada hallazgo."
+    },
+    {
+      "ref": "tiempo-rfc",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §5.1 dice cuándo se pueden ordenar horas como si fueran texto, que es lo que hace el laboratorio con las corregidas."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "¿Ya se había ido? (8 min)",
+      "texto": "Caso ficticio. En un estudio de grabación se borró una sesión de trabajo. La puerta anotó que Bruno salió a las 18:02. La computadora anotó que la sesión se borró a las 18:04, con la cuenta `sala`, que usan varias personas. Alguien dice: «Bruno ya se había ido, así que no fue». ¿Se puede decir eso con estos dos renglones? ¿Qué datos pedirías antes de aceptarlo, y qué tendría que decir cada uno para que cambies de idea? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Corregir una hora sin borrarla",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué dice un reloj corrido (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Cuándo se puede decir «antes»",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Se sabe cuál fue primero? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Hecho, deducción y hueco",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué se escribe y dónde (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Treinta eventos, cinco relojes",
+      "archivo": "practica.md",
+      "lab": "labs/13-linea-de-tiempo",
+      "verifica": "labs/13-linea-de-tiempo/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del 26 de enero (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Antes de hacer la cuenta, mirá dos cosas: de qué reloj es cada hora y si la que se usó está corregida."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "El caso, hasta donde dan los relojes (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

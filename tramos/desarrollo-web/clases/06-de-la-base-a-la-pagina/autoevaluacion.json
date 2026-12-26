@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una radio mueve su aplicación a otra computadora. El archivo con los datos se llama `radio.db`; en la configuración nueva dice `radios.db`. El servidor arranca bien, y la página da un 500 con `no such table: programas`. ¿Qué explica las tres cosas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Al mover el archivo se perdieron las tablas",
+        "El programa abrió `radios.db`, que no existía, y SQLite lo creó vacío",
+        "La consulta de la página tiene mal escrito el nombre de la tabla"
+      ],
+      "correcta": 1,
+      "explicacion": "Se abrió otro archivo. `sqlite3.connect` crea el que falta sin avisar, por eso el arranque no dice nada y el error llega con la primera consulta. `radio.db` sigue intacto. Correr ahí el comando que crea las tablas haría desaparecer el 500, y la página mostraría una base vacía: parecería que se perdió todo. Primero hay que mirar qué archivo se abre."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En el club de lectura, `conexion()` activa las claves foráneas. La página rechaza un comentario de un libro que no existe. Una noche corre un programa aparte, que importa comentarios de una planilla con su propio `sqlite3.connect`. A la mañana hay tres comentarios de libros que no existen. ¿Dónde está la falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el programa que importa: su conexión no activó las claves foráneas",
+        "En `conexion()`: tendría que haberlas activado para todo el archivo",
+        "En el esquema: `REFERENCES` no alcanza para comentarios importados"
+      ],
+      "correcta": 0,
+      "explicacion": "En el programa que importa. Cada conexión pide ese control para sí misma, y la de la página no puede pedirlo por las demás: no hay una manera de dejarlo activado en el archivo. El esquema está bien, porque la misma regla frenó a la página. Además de agregar la línea en el importador, hay que buscar lo que ya entró: activar las claves después no lo revisa."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Mora hizo una aplicación para su biblioteca, con los socios en `biblioteca.db`. Va a guardar el proyecto en Git y quiere que quien lo clone pueda ponerlo a andar. ¿Qué conviene poner en el commit?",
+      "tipo": "opcion",
+      "opciones": [
+        "`biblioteca.db`, para que quien clone ya tenga las tablas",
+        "`biblioteca.db` ahora, y sacarlo en el commit siguiente",
+        "`esquema.sql`, con `biblioteca.db` en `.gitignore`"
+      ],
+      "correcta": 2,
+      "explicacion": "El esquema, y la base ignorada. Con `esquema.sql` y el comando que lo corre, quien clone arma su propia base, vacía. El archivo `.db` trae las tablas, pero también a los socios. Sacarlo en el commit siguiente no lo borra de la historia: como en la clase 3, el commit anterior lo sigue teniendo. El orden importa: primero se ignora y después se hace el commit, porque `.gitignore` no actúa sobre lo que ya está registrado."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. La página de un turno de peluquería muestra «Día: martes» y, al lado de «Atiende:», nada. La plantilla escribe `{{ turno.dia }}` y `{{ turno.atiende }}`. La función pide `SELECT id, dia FROM turnos WHERE id = ?` y contesta 404 si no hay fila. En la base, ese turno tiene `atiende` cargado. ¿Por qué sale en blanco?",
+      "tipo": "opcion",
+      "opciones": [
+        "El turno no está, y la plantilla escribió nada",
+        "La consulta no trajo esa columna",
+        "La conexión se cerró antes de llegar a la plantilla"
+      ],
+      "correcta": 1,
+      "explicacion": "La consulta no la trajo. La fila tiene `id` y `dia`, y nada más; la plantilla pide `atiende`, no la encuentra y escribe nada, sin avisar. Si el turno faltara, habría un 404, y el día tampoco se vería. Si la conexión se hubiera cerrado antes de tiempo, fallaría la consulta y no saldría ninguna página; una vez leída, la fila no la necesita. Se corrige sumando la columna al `SELECT`."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club de ajedrez publica sus partidas. `conexion()` y `cerrar()` están bien hechas y registradas. Este es el resto del programa:\n\n```python\ndef leer_todas(ruta):\n    con = sqlite3.connect(ruta)\n    con.row_factory = sqlite3.Row\n    filas = con.execute(\"SELECT id, blancas FROM partidas ORDER BY id DESC\").fetchall()\n    con.close()\n    return filas\n\n\ndef create_app(config):\n    app = Flask(__name__)\n    app.config.update(config)\n    app.teardown_appcontext(cerrar)\n    partidas = leer_todas(app.config[\"DATABASE\"])\n\n    @app.get(\"/partidas\")\n    def ver_partidas():\n        return render_template(\"partidas.html\", partidas=partidas)\n\n    @app.get(\"/partidas/<int:numero>\")\n    def ver_partida(numero):\n        fila = conexion().execute(\n            \"SELECT id, blancas FROM partidas WHERE id = ?\", (numero,)\n        ).fetchone()\n        if fila is None:\n            abort(404)\n        return render_template(\"partida.html\", partida=fila)\n\n    return app\n```\n\nEl servidor arrancó a las 9, con 30 partidas. A las 10, otro programa agrega la 31 y confirma. A las 10:05 alguien pide `/partidas` y `/partidas/31`. Predecí qué ve en cada una y por qué. Alguien propone reiniciar el servidor cada hora: decí qué arregla y qué no. Escribí el cambio que harías, qué prueba lo mostraría y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "A las 10:05, `/partidas` muestra 30 y no está la 31: la función usa la lista que `create_app` leyó una vez, a las 9. `/partidas/31` da 200 y la muestra, porque esa función consulta la base en cada pedido y el cambio está confirmado. Reiniciar hace que la lista se lea otra vez y aparezca la 31, pero la siguiente partida vuelve a faltar hasta el próximo reinicio. No arregla la causa. Cambiaría `ver_partidas` para que haga la consulta ella misma, con `conexion()` y el mismo `ORDER BY`, y borraría `leer_todas` y la línea que la llama. La prueba: con el servidor andando, pedir la lista, agregar una partida desde otra conexión, confirmar y volver a pedirla sin reiniciar. Antes del cambio no aparece; después, sí. Me haría cambiar de idea que la 31 tampoco se viera en `/partidas/31`: ahí miraría si se confirmó y si es el mismo archivo.",
+      "explicacion": "Las dos páginas hablan de los mismos datos y no coinciden, y esa es la pista: una lee al arrancar y la otra en cada pedido. Los datos están en una base y aun así la lista envejece, porque lo que se muestra es una copia en memoria. Si dijiste que la 31 falta en las dos, revisá cuándo corre cada consulta. Si dijiste que se ve en las dos, mirá quién llama a `leer_todas` y cuántas veces. El reinicio engaña: hace desaparecer el síntoma, y por eso parece un arreglo. Y si en tu cambio dejaste `leer_todas` adentro de `ver_partidas`, la lista se pone al día, pero abre una segunda manera de conectarse, sin las claves foráneas ni lo demás que prepara `conexion()`."
+    }
+  ]
+}

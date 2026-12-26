@@ -1,9 +1,9 @@
 ---
-original: 01b5e8643087
+original: 67953751c10a
 ---
 # A reference solution
 
-There are many correct solutions. Compare what each submission gets back, not the lines. The codes and counts are from the lab’s test, run in CI with the versions in `requirements.txt`; the browser part, PENDING.
+There are many correct solutions. Compare what each submission gets back, not the lines. The codes and counts are from the lab’s test, run in CI with the versions in `requirements.txt`; the browser part, from Chrome 158 and Firefox 161 driven by that same test, without a window.
 
 ## 1. Read and start the application
 
@@ -154,7 +154,7 @@ In `nuevo.html`, the two fields that were missing:
 - Number 9 gets in with the status `nuevo` (new). `limpiar` doesn’t take that field and the database sets its own. There was no need to reject it: **what isn’t read decides nothing**. Who created the repair doesn’t come from the form either.
 - `sin-reglas.db` still has its eight rows. A rule looks at what arrives, not at what was already there.
 - On reloading after the 303, the log shows a repeated `GET` and nothing is added.
-- In number 4, PENDING
+- In number 4, both browsers we tested cut the title at 80 characters, typed or pasted. When typing, the same happened in number 10 with the detail, at 500. What could be sent meets the rule, but it’s another submission: the person loses a letter and nobody tells them. If yours did something else, it’s still `no`, as long as it didn’t send all 81.
 
 **What this doesn’t prove:** who sent each submission. There are no accounts yet, so the application believes anyone who reaches `127.0.0.1`. Nor that there are no duplicates: the same submission sent twice is two rows.
 

@@ -71,6 +71,7 @@
     {
       "numero": 6,
       "titulo": "De la base de datos a la página",
+      "carpeta": "06-de-la-base-a-la-pagina",
       "practica": "Qué se aprende: hacer que la página muestre lo que está guardado, y que siga ahí cuando el servidor se reinicia. Leer «Connect to the Database» y «Create the Tables» en el tutorial de Flask, en inglés. Reemplazar la lista de Python por una base SQLite con tres tablas dadas (personas, arreglos y sesiones), abrir una conexión por pedido HTTP, activar en cada una las claves foráneas y cerrarla al terminar. Escribir las consultas de la lista, con un orden explícito, y del detalle, con parámetros. Comprobar cinco casos: la base vacía muestra un aviso y no una página rota; un arreglo que no existe da 404; un cambio hecho desde otra conexión aparece al recargar; al reiniciar el servidor los datos siguen; correr dos veces el comando que crea la base no borra nada. El ejemplo del tutorial sí borra las tablas: encontrar la línea y decidir qué hacer en su lugar. Resultado: las dos páginas con datos guardados y la tabla de casos. Se apoya en la clase 5 y en Datos y bases de datos 12."
     },
     {

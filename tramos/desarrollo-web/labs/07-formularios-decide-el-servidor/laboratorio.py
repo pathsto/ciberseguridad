@@ -225,7 +225,7 @@ class Aplicacion:
         modulo = importar("app", carpeta)
         sys.modules["base"].crear(self.archivo)
         try:
-            self.app = modulo.create_app({"BASE": self.archivo})
+            self.app = modulo.create_app({"DATABASE": self.archivo})
         except Exception as error:
             raise Falla(di("app.py no arranca: ", "app.py doesn't start: ") + explicar(error)) from error
         exigir(hasattr(self.app, "test_client"), "create_app tiene que terminar con «return app».",

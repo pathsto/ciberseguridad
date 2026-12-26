@@ -1,5 +1,5 @@
 {
-  "original": "10822f7614fe",
+  "original": "a6afae5bfd39",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -148,6 +148,30 @@
     "nosniff-mdn": {
       "titulo": "X-Content-Type-Options header",
       "por_que": "Classes 7 and 11. Read in full. It explains what the browser does with the declared type when it receives nosniff."
+    },
+    "marcos-mdn": {
+      "titulo": "Content-Security-Policy: frame-ancestors directive",
+      "por_que": "Class 7. Read in full. It says who can show a page in a frame, that default-src does not replace it and that it does not count in a <meta> tag."
+    },
+    "referrer-mdn": {
+      "titulo": "Referrer-Policy header",
+      "por_que": "Class 7. Read: the values, the effect on the Origin header and the examples. The Spanish version still gives as the default a value that has changed."
+    },
+    "hsts-mdn-es": {
+      "titulo": "Strict-Transport-Security (in Spanish)",
+      "por_que": "Class 7. Read in full. It explains in Spanish what the browser remembers, for how long, and that it ignores the header if it arrives over HTTP."
+    },
+    "hsts-mdn-en": {
+      "titulo": "Strict-Transport-Security header",
+      "por_que": "Class 7. Read in full. It is more complete than the Spanish version: IP addresses, subdomains, expired certificates and how to turn it off."
+    },
+    "hsts-owasp": {
+      "titulo": "HTTP Strict Transport Security Cheat Sheet",
+      "por_que": "Class 7. Read: “Threats” and “Examples”. It proposes a short period to begin with and warns about the consequences of preload."
+    },
+    "flask-api": {
+      "titulo": "API (Flask)",
+      "por_que": "Class 7. Read: after_request in Flask and in Blueprint, and handle_exception. It says which responses each one reaches. Link only."
     },
     "ingreso-owasp": {
       "titulo": "Authentication Cheat Sheet",

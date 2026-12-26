@@ -1,0 +1,185 @@
+{
+  "id": "desarrollo-web/06",
+  "titulo": "De la base de datos a la página",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir consultas SQL con WHERE y ORDER BY, y pasar valores con `?` desde Python, como en las clases 2 y 12 de Datos y bases de datos.",
+    "Saber qué es una clave foránea y qué quiere decir confirmar una transacción, como en las clases 8 y 9 de Datos y bases de datos. La clase lo recuerda en una frase.",
+    "Reconocer el método, la ruta y el código de un pedido HTTP, como en la clase 12 de Redes de datos.",
+    "No hace falta haber usado Flask: la primera lectura explica lo que se usa, y la práctica trae una aplicación que ya anda."
+  ],
+  "entender": [
+    "Por qué lo que está en una lista del programa se pierde al reiniciar y lo que está en la base no, y qué no prueba un reinicio.",
+    "Qué tiene que pasar la segunda vez que alguien corre el comando que crea la base."
+  ],
+  "construir": {
+    "que": "Las dos páginas de una aplicación chica en Flask, la lista y el detalle de los arreglos, con los datos guardados en una base SQLite: una conexión por pedido, consultas con orden y con parámetros, y un comando que crea las tablas sin borrar lo que hay. Y una tabla de cinco casos, con lo previsto y lo observado.",
+    "comprobar": "Escribí lo que esperás en cada caso antes de probarlo. Después cambiá un dato desde otro programa, reiniciá el servidor y corré otra vez el comando que crea la base: las filas tienen que seguir. `python ../laboratorio.py revisar` repite todo con otros arreglos, en bases nuevas. Para probar que la entendiste, explicá por qué un cambio sin confirmar no se ve: si tu respuesta es «hay que reiniciar», falta algo."
+  },
+  "objetivos": [
+    "Abrir una conexión por pedido HTTP, con las claves foráneas activadas, y cerrarla al terminar.",
+    "Escribir la consulta de una lista con un orden explícito, y la de un detalle con parámetros y su 404.",
+    "Distinguir una base sin filas de una base sin tablas, y decidir qué se muestra.",
+    "Comprobar con cinco casos que los datos siguen después de un reinicio y de volver a crear la base.",
+    "Explicar qué hace el comando que crea la base la segunda vez que se corre, y qué no resuelve."
+  ],
+  "requiere": [
+    "datos/12",
+    "redes/12"
+  ],
+  "minutos": 287,
+  "bibliografia": [
+    {
+      "ref": "flask-base",
+      "grupo": "base",
+      "para_que": "En inglés: no hay edición en español. «Connect to the Database» y «Create the Tables» son la lectura de la práctica."
+    },
+    {
+      "ref": "flask-contexto",
+      "grupo": "base",
+      "para_que": "En inglés. «Storing Data»: qué es `g`, cuánto dura y cómo se cierra lo que se dejó ahí."
+    },
+    {
+      "ref": "sqlite-claves",
+      "grupo": "base",
+      "para_que": "En inglés. §2: las claves foráneas se activan en cada conexión."
+    },
+    {
+      "ref": "sqlite-select",
+      "grupo": "base",
+      "para_que": "En inglés. §4: sin `ORDER BY`, el orden de las filas no está definido."
+    },
+    {
+      "ref": "sqlite-create",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hace `IF NOT EXISTS` cuando la tabla ya está."
+    },
+    {
+      "ref": "sqlite-isolation",
+      "grupo": "base",
+      "para_que": "En inglés. Cuándo ve una conexión lo que cambió otra."
+    },
+    {
+      "ref": "python-sqlite-es",
+      "grupo": "base",
+      "para_que": "En español, con partes sin traducir. `connect`, `fetchone`, `fetchall` y los marcadores de posición."
+    },
+    {
+      "ref": "python-sqlite-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "jinja-plantillas",
+      "grupo": "base",
+      "para_que": "En inglés. Qué muestra `{% else %}` en un `for` que no tuvo elementos."
+    },
+    {
+      "ref": "python-venv-es",
+      "grupo": "base",
+      "para_que": "En español, con algunos párrafos sin traducir. §12.2: crear y activar un entorno virtual en cada sistema."
+    },
+    {
+      "ref": "python-venv-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "flask-sqlite",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Otra forma de escribir lo mismo, con una función que acorta las consultas."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Los turnos del taller (8 min)",
+      "texto": "Caso ficticio. Un taller de bicicletas anota los turnos en una página, que los guarda en una lista del propio programa. El jueves cargan ocho. A la noche se reinicia la computadora, y el viernes no queda ninguno. Alguien cambia el programa para que guarde los turnos en una base de datos. Funciona: reinician el sábado y el domingo, y los turnos siguen. El lunes, quien abre el taller sigue el instructivo: «Paso 1: crear la base. Paso 2: levantar el servidor». El paso 1 contesta «Listo.» y no hay ningún error, pero la página está vacía. ¿Por qué se perdieron los turnos del jueves? ¿Pasó lo mismo el lunes? ¿Qué mirarías para saberlo? ¿Qué le pedirías a quien arma el programa o el instructivo? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo que sigue cuando el programa se cierra (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Dónde está el dato? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "De la consulta a la página (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Filas, huecos y orden (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Crear sin borrar (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "La segunda vez (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/06-de-la-base-a-la-pagina",
+      "verifica": "labs/06-de-la-base-a-la-pagina/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Los arreglos, guardados (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate quién lo garantiza: el archivo, la conexión, la consulta o la función. Después buscá en la práctica un caso que la ponga a prueba.",
+      "titulo": "La guía de la base (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}
