@@ -98,6 +98,28 @@ El total sale de sumar los litros de `tanques` y los de `barricas`.
 | `orq_app` | leer, agregar, modificar | leer, agregar, borrar |
 | `orq_lectura` | leer | nada |
 
+5. Nada: `taller` tiene `UPDATE` sobre la tabla entera, así que sigue cambiando precios.
+6. La tabla completa, porque la línea sin nombre se la da a todos los roles. También la vista.
+7. Se rompe marcar un arreglo como listo: `WHERE id = 7` necesita leer `id`, y da `42501`. También deja de leer. Agregar arreglos sigue andando.
+8. Las órdenes:
+
+   ```sql
+   REVOKE SELECT ON arreglos FROM reparto, PUBLIC;
+   REVOKE INSERT, UPDATE ON arreglos FROM taller;
+   GRANT INSERT (id, prenda, precio), UPDATE (listo) ON arreglos TO taller;
+   ```
+
+   `taller` conserva `SELECT`. Si le dejaste `INSERT` sobre toda la tabla, puede agregar un arreglo ya listo.
+9. Por ejemplo:
+
+   | Rol | Intento | Código |
+   | --- | --- | --- |
+   | `taller` | `UPDATE arreglos SET precio = 1 WHERE id = 7` | `42501` |
+   | `taller` | `UPDATE arreglos SET listo = true WHERE id = 7` | `00000` |
+   | `reparto` | `SELECT * FROM arreglos` | `42501` |
+   | `reparto` | `SELECT * FROM arreglos_listos` | `00000` |
+10. No. Tenía permiso para agregar, y el valor no cumplió la regla. Si faltara el permiso, daría `42501`.
+
 ## 6. Restaurar en una máquina sin historia
 
 1. El archivo tiene las órdenes para crear las tablas y, a continuación de cada `COPY`, **las filas a la vista**. Quien lo consiga tiene los datos sin pasar por ningún permiso.

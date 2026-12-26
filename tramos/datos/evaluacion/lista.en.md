@@ -1,5 +1,5 @@
 ---
-original: 552c2fc9aad3
+original: 3a5ffc537282
 ---
 
 # Checklist for Data and databases
@@ -101,10 +101,10 @@ Outstanding:
 | Criterion | Classes of the stage |
 |---|---|
 | 1. Query without losing or repeating rows | 3, what is not known; 4, joining tables; 5, counting by groups |
-| 2. Write a rule and test it | 1, keys; 8, constraints; 16, cleaning up before adding the rule |
+| 2. Write a rule and test it | 3, rules of a table, at the end of part 3 of the practice. To go deeper: 1, keys; 8, constraints; 16, cleaning up before adding the rule |
 | 3. All or nothing | 9, transactions; 10, two sessions at once |
 | 4. Reconstruct a change from the log | 15, audit logs |
-| 5. Take a privilege away and say what changes | 13, roles and privileges |
+| 5. Take a privilege away and say what changes | 14, taking a privilege away, at the end of part 5 of the practice. To go deeper: 13, roles and privileges |
 | 6. Recover from a backup | 14, backups that can be restored; 16, checking after repairing |
 
 The cases do not ask you to split a spreadsheet into tables, choose an index, pass parameters from a program or build a `DELETE` from a `SELECT`. The true or false test looks at those, with its minimum per criterion. The two questions from earlier stages have no box either: if you cannot answer one, go back to that stage.

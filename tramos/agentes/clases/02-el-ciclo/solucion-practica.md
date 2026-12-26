@@ -39,6 +39,15 @@ Nadie agrega nada a la lista. El modelo recibe siempre lo mismo y pide siempre l
 | Observación | Resultado |
 | Pensamiento | No lo guardamos |
 
+| | Quién | Dato | Por qué no algo más simple | Qué lo cambiaría |
+| --- | --- | --- | --- | --- |
+| a | Reglas | La planilla dice quién y cuándo | Es lo más simple | Si los horarios llegaran en mensajes escritos de cualquier manera: una llamada para leerlos |
+| b | Una llamada; alguien del taller confirma | Cada persona escribe distinto, y el mail trae todo | Las reglas necesitan palabras fijas, y «poco viento» se dice de muchas formas | Si el encargo viniera en un formulario con edad y viento para marcar: reglas |
+| c | Una persona | No hay criterio escrito, y la venta no se deshace | Un programa o un modelo tendrían que inventar el criterio | Si el taller escribiera «se le vende a quien la pidió primero», y la fecha de cada pedido estuviera anotada: reglas |
+| d | Un agente que solo lee y entrega un borrador | El registro que sigue depende del anterior | Una llamada no puede ir a buscar el registro siguiente, y las reglas necesitan un recorrido fijo | Si siempre se miraran los tres registros en el mismo orden: reglas |
+
+Vale otra elección si se apoya en un dato del trabajo. «Es más moderno» o «es más rápido» no son datos del trabajo.
+
 ## 3. Los mensajes previstos
 
 `tres-vueltas`:

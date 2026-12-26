@@ -1,6 +1,6 @@
 # El programa que hace lo que el modelo pide
 
-La práctica suma 160 minutos en seis partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+La práctica suma 177 minutos en seis partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, el README del laboratorio y la [documentación de Python](https://docs.python.org/es/3/). Sirve para buscar cómo se escribe algo, no para que te den el programa hecho. En la parte 6, **sin ayuda**. Todo es gratis, sin cuenta y sin clave.
 
@@ -49,7 +49,7 @@ Si algo falla, mirá «Si algo falla» en el README del laboratorio.
 
 **Para retomar:** la carpeta `ciclo` y tus respuestas.
 
-## 2. Dos lecturas sobre el ciclo (30 min)
+## 2. Dos lecturas sobre el ciclo (47 min)
 
 1. Abrí [Entendiendo los Agentes de IA a través del Ciclo Pensamiento-Acción-Observación](https://huggingface.co/learn/agents-course/es/unit1/agent-steps-and-structure), del curso de agentes de Hugging Face. Leela completa y contestá:
    - ¿Con qué estructura de programación compara el ciclo? ¿Hasta cuándo sigue?
@@ -62,7 +62,37 @@ Si algo falla, mirá «Si algo falla» en el README del laboratorio.
    - ¿Qué modelo usa el artículo? ¿Alcanza para decir cómo se comporta uno de hoy?
 3. Armá una tabla de tres filas que una los nombres de las lecturas con los de la clase: pedido, resultado y lo que en la clase no guardamos.
 
-**Para retomar:** tus respuestas y la tabla.
+**Antes de armar un ciclo: ¿hace falta?** El ciclo de esta clase es una de cuatro maneras de resolver un trabajo. Preguntá en este orden y quedate con la primera que alcance:
+
+1. ¿Alcanza con datos y condiciones que alguien puede escribir de antemano? **Reglas**: un programa común, sin modelo.
+2. ¿Hay que interpretar un texto, y todo lo necesario está en ese texto? **Una llamada** al modelo, y alguien revisa.
+3. ¿Lo que hay que mirar después depende de lo que se encontró antes? **Un agente**, con el ciclo de esta clase.
+
+Antes de elegir cualquiera de las tres, mirá dos cosas. Si nadie escribió con qué criterio se decide, o si un error no se puede deshacer, decide **una persona**.
+
+Caso ficticio resuelto. Una quesería reparte cuatro trabajos:
+
+| Trabajo | Quién | El dato que lo justifica |
+| --- | --- | --- |
+| Avisar si la cámara pasa de 8 grados | Reglas | El termómetro da un número y el límite está escrito |
+| Resumir en dos renglones, para la etiqueta, lo que la maestra quesera escribió de cada queso | Una llamada; ella lo corrige antes de imprimir | Cada descripción está escrita distinta, así que copiar siempre la primera oración no alcanza. Todo está en la descripción: no hay nada más que ir a mirar |
+| Averiguar por qué una partida salió amarga | Un agente que solo lee y entrega un borrador | Si la leche estaba bien, se mira el fermento; si no, el tambo. El segundo paso depende del primero, y una sola llamada no puede ir a buscarlo |
+| Decidir si una partida dudosa sale a la venta | Una persona | Un queso que ya se comió no vuelve, y nadie escribió cuándo corresponde |
+
+**Que tenga muchos pasos no lo hace un agente.** Si para cada partida amarga se miran siempre los mismos cuatro registros, en el mismo orden, alcanza con un programa que los junte. Ese es el dato que cambiaría la tercera elección: de agente a reglas. En la cuarta, si la quesería escribiera «con más de tal acidez, se aparta», y apartar se pudiera deshacer, eso lo harían reglas. Venderla igual seguiría siendo decisión de una persona.
+
+**Probalo.** Caso ficticio. Un taller que hace cometas tiene estos trabajos:
+
+- a. Cada noche, mandar el recordatorio a quienes tienen clase al día siguiente. Los nombres y los horarios están en una planilla.
+- b. La gente encarga por mail, con sus palabras: «algo para una nena de seis, que vuele con poco viento». Hay que proponer una de las ocho cometas del catálogo. El mail trae todo lo que hace falta, y el catálogo entero entra en la llamada.
+- c. Queda una sola cometa de un tipo que ya no se hace, y la quieren dos clientes. Hay que decir a quién se le vende. No hay nada escrito sobre eso, y una vez vendida no vuelve.
+- d. Las cometas de la última tanda se van para un costado. Puede ser el corte, la varilla o el hilo, y según lo que diga cada registro se mira otro.
+
+4. Para cada uno, elegí reglas, una llamada, un agente o una persona, y copiá el dato del trabajo en que te apoyás.
+5. En los que elegiste una llamada o un agente, escribí por qué no alcanza algo más simple.
+6. Elegí dos y escribí, para cada uno, un dato que cambiaría tu elección, y a cuál.
+
+**Para retomar:** tus respuestas, la tabla y tus respuestas sobre quién hace cada trabajo.
 
 ## 3. Predecir los mensajes (15 min)
 
