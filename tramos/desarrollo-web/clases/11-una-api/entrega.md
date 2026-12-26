@@ -18,7 +18,7 @@ Dejá en limpio:
 - la versión de Python y de Flask, y si trabajaste con el laboratorio o con las salidas guardadas;
 - el contrato: las cuatro operaciones y los 18 casos;
 - la API, la función que reconoce el token y el rol del agente;
-- tus tres pruebas, y cómo hiciste fallar cada una;
+- tus tres pruebas, y cómo hiciste fallar una de ellas;
 - qué dijo el botón en cada situación, y qué mostró el agente;
 - la tabla de los dos cambios de nombre y el campo nuevo, con lo previsto y lo observado;
 - tu dictamen sobre la sala de ensayo y las dos funciones corregidas.

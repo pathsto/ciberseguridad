@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "En la imprenta, quien lleva las cuentas dijo 3000, 6000 y 18 000. ¿Qué promedios salen, primero con los tres pesando igual y después con el más probable pesando cuatro veces?",
+      "opciones": [
+        "9000 y 7500",
+        "9000 y 15 000",
+        "7500 y 9000"
+      ],
+      "correcta": 0,
+      "explicacion": "3000 más 6000 más 18 000 son 27 000, dividido 3, 9000. Con más peso en el medio son 3000 más 24 000 más 18 000, 45 000, dividido 6, 7500. La segunda opción divide los 45 000 por 3, pero ahí hay seis partes: una, cuatro y una. La tercera los da vuelta. Al pesar más el valor del medio, el pesimista tira menos y el promedio baja."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Cada año hay entre un 10 y un 20 % de probabilidad de un incidente que cuesta 100 000, y nunca hay más de uno por año. Un informe dice: «Por año perdemos entre 10 000 y 20 000». ¿Qué le corregirías primero?",
+      "opciones": [
+        "Pondría 15 000, el valor del medio, que se entiende mejor",
+        "Aclararía que ese es el rango del promedio: en un año se pierden 0 o 100 000",
+        "Nada: ya da un rango, y sale bien de los datos"
+      ],
+      "correcta": 1,
+      "explicacion": "La cuenta está bien, pero la frase dice «por año perdemos», y ningún año se pierde un monto entre 10 000 y 20 000. Quien la lea puede apartar 20 000 y creer que está cubierto. Pasar a 15 000 saca además lo único que mostraba la duda."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La única persona que contestó estima que un incidente cuesta 1000, 3000 u 8000, y agrega: «Más de 8000 es imposible». ¿Qué le preguntarías y qué anotarías?",
+      "respuesta_modelo": "De dónde saca los 8000, si conoce algún caso peor, propio o de otra organización, y qué tendría que pasar para superarlo. Le preguntaría lo mismo a otra persona. Anotaría los tres valores, quién los dio, en qué fecha y en qué se basó.",
+      "explicacion": "Que nadie haya visto algo peor no prueba que no pueda pasar. Tampoco hace falta descartar la estimación: se usa, y se escribe que sale de una sola persona. Así, quien decide sabe cuánto apoyarse en ella."
+    }
+  ]
+}

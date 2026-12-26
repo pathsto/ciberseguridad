@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Cada mes hay un 10 % de probabilidad de que falle una impresora, sin que un mes influya en otro. ¿Qué probabilidad hay de pasar tres meses seguidos sin fallas?",
+      "opciones": [
+        "70 %",
+        "Casi 73 %",
+        "90 %"
+      ],
+      "correcta": 1,
+      "explicacion": "Casi 73 %. Cada mes hay 0,9 de no fallar, y los tres tienen que salir bien: 0,9 × 0,9 × 0,9 da 0,729. 70 % sale de restar 10 tres veces, y así, a los diez meses, una falla sería segura. 90 % es la de un solo mes."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un cambio ahorra 9 horas por mes y hacerlo lleva 72. Se va a usar 12 meses. ¿Cuánto podría llevar hacerlo, como máximo, para que el saldo no sea negativo? ¿Cómo lo comprobás?",
+      "respuesta_modelo": "108 horas: 12 meses por 9. Lo compruebo rehaciendo la cuenta con 108: el saldo tiene que dar cero.",
+      "explicacion": "Es un valor límite: el número en el que la decisión se da vuelta. Hoy el saldo es 108 menos 72, 36 a favor. Si contestaste 36, dijiste cuánto se puede pasar de lo calculado, no hasta dónde puede llegar."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En siete años, una oficina perdió 0, 0, 0, 0, 0, 2000 y 26 000 pesos en roturas. Los próximos veinte años serán parecidos. ¿Con qué número estimás cuánto va a perder en total en esos veinte años?",
+      "opciones": [
+        "Con la mediana, 0",
+        "Con el promedio, 4000",
+        "Con el máximo, 26 000"
+      ],
+      "correcta": 1,
+      "explicacion": "Con el promedio: 28 000 dividido 7 son 4000, y en veinte años, unos 80 000. La mediana describe el año del medio, en el que no se rompe nada, pero deja afuera los años que cuestan. El máximo supone que todos los años son el peor. El 4000 sirve para el total; no describe ningún año en particular."
+    }
+  ]
+}

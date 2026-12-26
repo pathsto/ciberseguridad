@@ -1,5 +1,5 @@
 ---
-original: c201af328c6b
+original: ec826d047c17
 ---
 # An API for the repairs
 
@@ -46,7 +46,7 @@ You need Python 3.10 or later, a browser and the Internet to install Flask once.
    ```
 
    Open `http://127.0.0.1:8111/arreglos`, sign in as `vera` and then as `taller`. What does each one see? In repair 2, which piece of someone else’s data does `taller` see?
-6. Look at `permisos.py`. It has the `PERMISOS` table, the function `puede`, which denies whatever isn’t listed, and `pedir_arreglo`, which answers 404 or 403. In `app.py`, `controlar` runs before each request. What does it do with a route that isn’t in `ACCIONES`?
+6. Look at `permisos.py`. It has the `PERMISOS` table, the function `puede`, which denies whatever isn’t listed, and `pedir_arreglo`, which answers 404 or 403. In `app.py`, `controlar` runs before each request and leaves the account that made it in `g.persona`. What does it do with a route that isn’t in `RUTAS`?
 
 **To pick up again:** save the passwords and close the server with Ctrl-C. Next time, go into `trabajo` and activate the environment; there’s no need to install or create the database again.
 
@@ -92,7 +92,7 @@ In `api.py`, inside `agregar_api`, with the same indentation as `contestar_error
 
    `pedir.py` makes a request and shows what arrived. `--token` sends the agent’s. Look for any contact data in what arrived: there mustn’t be any.
 4. **View.** It’s one line, with `pedir_arreglo`.
-5. **Create.** With `request.get_json()`, `limpiar`, `buscar_errores` and `guardar_arreglo`. Return the stored repair, with 201. OWASP also asks for the address of what was created, in the `Location` header: `url_for` builds it. Add it.
+5. **Create.** With `request.get_json()`, `limpiar`, `buscar_errores` and `guardar_arreglo`. Return the stored repair, with 201.
 6. Run `test_contrato`. With the rules as they came, case 9 gives 500. Read the last line of the error. Why did it never happen with the form? Correct it in `reglas.py`, which belongs to both: a field that isn’t text gives 422, and the page has to carry on the same. Turning everything into text with `str()` doesn’t meet the contract. Why not?
 7. And if the JSON is read fine, but isn’t an object, like `[]`? Decide it with the contract.
 8. **Change the status.** Ask about the permission first and look at the body afterwards. The valid statuses are in `ESTADOS`.
@@ -105,7 +105,7 @@ In `api.py`, inside `agregar_api`, with the same indentation as `contestar_error
    python -m unittest test_api
    ```
 
-10. **Check that they warn you.** For each one, break the API on purpose, see that test fail and put it right again. For example, return `dict(arreglo)`.
+10. **Check that they warn you.** Choose one of the three, break the API on purpose, see that test fail and put it right again. For example, return `dict(arreglo)`. The checker tries the others in part 6.
 
 **To pick up again:** save everything. The API is finished here: it’s the best point to continue another day.
 
@@ -192,7 +192,7 @@ Renata maintains the API and wrote:
 1. “Booking 31 wasn’t cancelled: the door’s request gave 403.”
 2. “The door received the phone number of the band in booking 31.”
 3. “For the door to be able to cancel, it has to be given a new token for its same account.”
-4. “A reason was stored along with the cancellation of 32.”
+4. “The office sent a reason when it cancelled 32.”
 5. “Booking 90 wasn’t in the database when the door asked for it.”
 
 Hand in:
@@ -252,7 +252,6 @@ AssertionError: '500' != '422'
 ```text
 POST /api/arreglos -> 201 CREATED
 Content-Type: application/json
-Location: /api/arreglos/5
 
 {"id":5,"titulo":"Persiana trabada","detalle":"","sector":"Lavadero","estado":"nuevo","creado_en":"[…]"}
 ```

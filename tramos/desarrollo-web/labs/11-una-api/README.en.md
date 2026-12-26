@@ -1,5 +1,5 @@
 ---
-original: 873ebff56dfe
+original: dcec063bab13
 ---
 # An API for the repairs, in Flask
 
@@ -83,7 +83,7 @@ To run a single test, for example the one for case 9: `python -m unittest test_c
 - **You lost the passwords**: delete `arreglos.db` and `token-agente.txt`, and run `crear-base` again. Any repairs you added are lost.
 - **`Address already in use`**, or on Windows an error accessing the port: another program is using 8111, or an earlier server was left open. Close it, or change the number in the command. For `pedir.py` and the agent, put the same one in the variables `PUERTO` and `ARREGLOS_SERVIDOR`, for example `http://127.0.0.1:8112`.
 - **You changed a Python file and everything is the same**: close the server and start it again. If you changed `estado.js`, reload the page.
-- **The API gives 403 to everyone**: the function’s name isn’t in `ACCIONES`, in `permisos.py`.
+- **The API gives 403 to everyone**: the function’s name isn’t in `RUTAS`, in `permisos.py`.
 - **The API gives 404 to everyone**: the route didn’t end up inside `agregar_api`, or the address isn’t the one in the contract.
 - **`500`**: your program stopped. The cause is in the server’s or the tests’ terminal, on the last line of the error.
 - **You want to start again**: rename `trabajo` and run `preparar` again. In the new folder you have to create the environment and the database again.

@@ -7,20 +7,23 @@ from base import buscar_arreglo, listar_arreglos
 # Para cada rol, sus acciones y sobre qué arreglos. / For each role, its actions and on which repairs.
 PERMISOS = {
     "vive": {"listar": "propios", "ver": "propios", "cargar": "todos"},
-    "mantenimiento": {"listar": "todos", "ver": "todos", "cambiar": "todos"},
+    "mantenimiento": {"listar": "todos", "ver": "todos", "cambiar_estado": "todos"},
 }
 
-# Rutas que no preguntan quién es. / Routes that don't ask who it is.
-PUBLICAS = {"entrar", "salir", "ver_estado", "static"}
+PUBLICA = "publica"
 
-# Las demás: el nombre de la función y la acción que pide. La que no figura queda cerrada.
-# The rest: the function's name and the action it asks for. A route that isn't listed stays closed.
-ACCIONES = {
+# Cada ruta, por el nombre de su función, con la acción que pide o con PUBLICA. La que no figura queda cerrada.
+# Each route, by its function's name, with the action it asks for or with PUBLICA (public). If it isn't listed, it stays closed.
+RUTAS = {
+    "entrar": PUBLICA,
+    "salir": PUBLICA,
+    "ver_estado": PUBLICA,
+    "static": PUBLICA,
     "ver_lista": "listar",
     "ver_arreglo": "ver",
     "ver_formulario": "cargar",
     "cargar_arreglo": "cargar",
-    "cambiar_arreglo": "cambiar",
+    "cambiar_arreglo": "cambiar_estado",
 }
 
 

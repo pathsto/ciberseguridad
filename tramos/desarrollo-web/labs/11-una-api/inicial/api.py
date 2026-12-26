@@ -1,5 +1,5 @@
 """La API: lo mismo que las páginas, para un programa. / The API: the same as the pages, for a program."""
-from flask import abort, g, jsonify, request, url_for
+from flask import abort, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
 from base import buscar_arreglo, cambiar_estado, guardar_arreglo

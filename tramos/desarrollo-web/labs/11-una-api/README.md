@@ -78,7 +78,7 @@ Para correr una sola prueba, por ejemplo la del caso 9: `python -m unittest test
 - **Perdiste las contraseñas**: borrá `arreglos.db` y `token-agente.txt`, y corré `crear-base` otra vez. Se pierden los arreglos que hayas cargado.
 - **`Address already in use`**, o en Windows un error de acceso al puerto: otro programa usa el 8111, o quedó abierto un servidor anterior. Cerralo, o cambiá el número en el comando. Para `pedir.py` y el agente, poné el mismo en las variables `PUERTO` y `ARREGLOS_SERVIDOR`, por ejemplo `http://127.0.0.1:8112`.
 - **Cambiaste un archivo de Python y todo sigue igual**: cerrá el servidor y volvé a levantarlo. Si cambiaste `estado.js`, recargá la página.
-- **La API da 403 a todos**: el nombre de la función no figura en `ACCIONES`, en `permisos.py`.
+- **La API da 403 a todos**: el nombre de la función no figura en `RUTAS`, en `permisos.py`.
 - **La API da 404 a todos**: la ruta no quedó adentro de `agregar_api`, o la dirección no es la del contrato.
 - **`500`**: tu programa se frenó. La causa está en la terminal del servidor o de las pruebas, en la última línea del error.
 - **Querés empezar de nuevo**: cambiale el nombre a `trabajo` y corré `preparar` otra vez. En la carpeta nueva hay que crear el entorno y la base de nuevo.

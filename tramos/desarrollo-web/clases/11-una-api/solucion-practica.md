@@ -8,7 +8,7 @@ Hay muchas soluciones correctas. Compará qué contesta cada pedido, no los reng
 - 422 no está en la tabla de OWASP. Está en la norma, RFC 9110. Usarlo es una decisión de este contrato.
 - El token no está en la base: `huella` calcula su SHA-256, y eso es lo que se guarda.
 - `vera` ve los dos arreglos que cargó. `taller` ve los tres y, en el 2, el nombre y el contacto de quien lo pidió. Lo necesita para coordinar, y sale solo en la página.
-- `controlar` contesta 403 a una ruta que no está en `ACCIONES`, sea quien sea el que pide.
+- `controlar` contesta 403 a una ruta que no está en `RUTAS`, sea quien sea el que pide.
 
 ## 2. El contrato
 
@@ -52,7 +52,7 @@ En `cuentas.py`:
 
 ```python
 def persona_del_token(token):
-    return abrir().execute(
+    return conexion().execute(
         "SELECT personas.* FROM tokens JOIN personas ON personas.id = tokens.persona_id WHERE hash_token = ?",
         (huella(token),),
     ).fetchone()
@@ -65,7 +65,7 @@ def quien_pide():
     return persona_de_la_sesion()
 ```
 
-En `permisos.py`, un renglón más en `PERMISOS` y cuatro en `ACCIONES`:
+En `permisos.py`, un renglón más en `PERMISOS` y cuatro en `RUTAS`:
 
 ```python
     "agente": {"listar": "todos", "ver": "todos", "cargar": "todos"},
@@ -75,19 +75,19 @@ En `permisos.py`, un renglón más en `PERMISOS` y cuatro en `ACCIONES`:
     "api_listar": "listar",
     "api_ver": "ver",
     "api_cargar": "cargar",
-    "api_cambiar": "cambiar",
+    "api_cambiar": "cambiar_estado",
 ```
 
 - Con `Basic`, o cualquier otra cosa, `quien_pide` devuelve `None` y la respuesta es 401. También se puede leer con `request.authorization`, si se comprueba el tipo antes de usar `.token`.
 - **Un token falso con una cookie buena da 401.** Si la función probara después con la cookie, el pedido saldría a nombre de otra cuenta, y quien mandó el token no se enteraría de que está mal.
-- Que el agente no puede cambiar estados no está escrito en ningún lado: `cambiar` no figura en su rol, y `puede` niega lo que no figura.
+- Que el agente no puede cambiar estados no está escrito en ningún lado: `cambiar_estado` no figura en su rol, y `puede` niega lo que no figura.
 
 ## 4. Las cuatro operaciones
 
 `api.py`, completo:
 
 ```python
-from flask import abort, g, jsonify, request, url_for
+from flask import abort, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
 from base import buscar_arreglo, cambiar_estado, guardar_arreglo
@@ -136,12 +136,11 @@ def agregar_api(app):
         if errores:
             return jsonify(error="Hay datos que no cumplen una regla.", campos=errores), 422
         numero = guardar_arreglo(datos, g.persona)
-        cabeceras = {"Location": url_for("api_ver", numero=numero)}
-        return jsonify(publicar(buscar_arreglo(numero))), 201, cabeceras
+        return jsonify(publicar(buscar_arreglo(numero))), 201
 
     @app.post("/api/arreglos/<int:numero>/estado")
     def api_cambiar(numero):
-        pedir_arreglo(numero, "cambiar")
+        pedir_arreglo(numero, "cambiar_estado")
         estado = leer_objeto().get("estado")
         if estado not in ESTADOS:
             abort(422, description="Ese estado no existe.")
@@ -150,7 +149,8 @@ def agregar_api(app):
 ```
 
 - **Lo que no tiene que salir:** la consulta de `base.py` trae `nombre` y `contacto`, además de `creado_por`. Con `dict(arreglo)` salen los tres. También vale sacarlos uno por uno, pero la próxima columna saldría sola.
-- **El caso 1 da 403** hasta que `api_listar` figura en `ACCIONES`. No es el permiso del agente: es el control previo, que cierra la ruta que nadie anotó.
+- **El caso 1 da 403** hasta que `api_listar` figura en `RUTAS`. No es el permiso del agente: es el control previo, que cierra la ruta que nadie anotó.
+- **Con `201` alcanza.** OWASP recomienda sumar la cabecera `Location`, con la dirección de lo creado. También vale; el contrato no la pide.
 - **`[]` da 422.** El contrato pide un objeto. Se leyó bien, así que 400 no corresponde.
 - **La cabecera** va en `contestar_error` porque ahí pasan todos los 401. `error.get_response()` conserva además las que ya trae el error, como `Allow` en un 405.
 
@@ -286,7 +286,7 @@ El tercero es el peor: nada se queja, y la página miente. `test_contrato` mira 
 1. **«La reserva 31 no se canceló»: el código la contradice.** `cancelar` corre y confirma antes de que se pregunte por el permiso. El 403 llegó después de cancelar.
 2. **«La puerta recibió el teléfono»: se sostiene.** El `GET` dio 200, y `dict(reserva)` copia la fila entera, con `telefono`.
 3. **«Un token nuevo de su misma cuenta»: el código la contradice.** El servidor ya supo quién era: si no, habría dado 401. `puede` mira la cuenta, y con otro token sería la misma.
-4. **«Quedó guardado un motivo»: no alcanza.** Si el cuerpo no decía ser JSON, o no traía `motivo`, se guardó un texto vacío y la respuesta fue la misma. Hay que mirar la base.
+4. **«La administración mandó un motivo»: no alcanza.** El registro no muestra el cuerpo del pedido. Con un motivo, sin él o con un cuerpo que no dice ser JSON, la respuesta es la misma: 200. Si en la base hay un texto, lo mandó; si está vacío, tampoco se sabe, porque `silent=True` pudo descartarlo.
 5. **«La 90 no estaba»: se sostiene.** En este código, el 404 sale solo si `buscar_reserva` devuelve `None`. No hay ningún caso en que conteste 404 para esconder algo, como sí pasa en los arreglos.
 
 Las dos funciones, corregidas:
@@ -318,7 +318,7 @@ def api_cancelar(numero):
 
 Si `grupo` sale o no depende de para qué lo use la puerta; el teléfono, no. También vale que el motivo sea optativo, si el contrato lo dice.
 
-**Después:** el `GET` de la 31 da 200, sin el teléfono; el `POST` de la puerta, 403, y no cancela; sin token, 401; la 90, 404. De la cancelación de la 32 no hay seguridad: 200 si el cuerpo era JSON y traía un motivo; si no, 415, 400 o 422.
+**Después:** el `GET` de la 31 da 200, sin el teléfono; el `POST` de la puerta, 403, y no cancela; sin token, 401; la 90, 404. De la cancelación de la 32 no hay seguridad: 404 si esa reserva no estaba, porque el código de antes no lo preguntaba; si estaba, 200 con un cuerpo en JSON que traiga un motivo, y 415, 400 o 422 sin eso.
 
 **La prueba de la frase 1:** con el token de la puerta, pedir la cancelación y después mirar la reserva en la base. Tiene que seguir sin cancelar. El 403 es el mismo antes y después del arreglo, así que comparar solo el código no muestra la diferencia.
 

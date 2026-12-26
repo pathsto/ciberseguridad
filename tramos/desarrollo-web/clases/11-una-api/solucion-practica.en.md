@@ -1,5 +1,5 @@
 ---
-original: fe12c9066a49
+original: f1d838843a43
 ---
 # A reference solution
 
@@ -11,7 +11,7 @@ There are many correct solutions. Compare what each request gets, not the lines.
 - 422 isn’t in OWASP’s table. It’s in the standard, RFC 9110. Using it is a decision of this contract.
 - The token isn’t in the database: `huella` computes its SHA-256, and that’s what gets stored.
 - `vera` sees the two repairs added from that account. `taller` sees all three and, in number 2, the name and contact details of whoever asked for it. Maintenance needs them to arrange the visit, and they only go out on the page.
-- `controlar` answers 403 to a route that isn’t in `ACCIONES`, whoever is asking.
+- `controlar` answers 403 to a route that isn’t in `RUTAS`, whoever is asking.
 
 ## 2. The contract
 
@@ -55,7 +55,7 @@ In `cuentas.py`:
 
 ```python
 def persona_del_token(token):
-    return abrir().execute(
+    return conexion().execute(
         "SELECT personas.* FROM tokens JOIN personas ON personas.id = tokens.persona_id WHERE hash_token = ?",
         (huella(token),),
     ).fetchone()
@@ -68,7 +68,7 @@ def quien_pide():
     return persona_de_la_sesion()
 ```
 
-In `permisos.py`, one more line in `PERMISOS` and four in `ACCIONES`:
+In `permisos.py`, one more line in `PERMISOS` and four in `RUTAS`:
 
 ```python
     "agente": {"listar": "todos", "ver": "todos", "cargar": "todos"},
@@ -78,19 +78,19 @@ In `permisos.py`, one more line in `PERMISOS` and four in `ACCIONES`:
     "api_listar": "listar",
     "api_ver": "ver",
     "api_cargar": "cargar",
-    "api_cambiar": "cambiar",
+    "api_cambiar": "cambiar_estado",
 ```
 
 - With `Basic`, or anything else, `quien_pide` returns `None` and the response is 401. It can also be read with `request.authorization`, if the type is checked before using `.token`.
 - **A fake token with a good cookie gives 401.** If the function then tried the cookie, the request would go out under another account’s name, and whoever sent the token wouldn’t find out it’s wrong.
-- That the agent can’t change statuses isn’t written anywhere: `cambiar` isn’t listed in its role, and `puede` denies whatever isn’t listed.
+- That the agent can’t change statuses isn’t written anywhere: `cambiar_estado` isn’t listed in its role, and `puede` denies whatever isn’t listed.
 
 ## 4. The four operations
 
 `api.py`, complete:
 
 ```python
-from flask import abort, g, jsonify, request, url_for
+from flask import abort, g, jsonify, request
 from werkzeug.exceptions import HTTPException
 
 from base import buscar_arreglo, cambiar_estado, guardar_arreglo
@@ -139,12 +139,11 @@ def agregar_api(app):
         if errores:
             return jsonify(error="Hay datos que no cumplen una regla.", campos=errores), 422
         numero = guardar_arreglo(datos, g.persona)
-        cabeceras = {"Location": url_for("api_ver", numero=numero)}
-        return jsonify(publicar(buscar_arreglo(numero))), 201, cabeceras
+        return jsonify(publicar(buscar_arreglo(numero))), 201
 
     @app.post("/api/arreglos/<int:numero>/estado")
     def api_cambiar(numero):
-        pedir_arreglo(numero, "cambiar")
+        pedir_arreglo(numero, "cambiar_estado")
         estado = leer_objeto().get("estado")
         if estado not in ESTADOS:
             abort(422, description="Ese estado no existe.")
@@ -153,7 +152,8 @@ def agregar_api(app):
 ```
 
 - **What mustn’t go out:** the query in `base.py` brings `nombre` and `contacto`, as well as `creado_por`. With `dict(arreglo)` all three go out. Removing them one by one also works, but the next column would go out by itself.
-- **Case 1 gives 403** until `api_listar` is listed in `ACCIONES`. It isn’t the agent’s permission: it’s the earlier check, which closes any route nobody noted down.
+- **Case 1 gives 403** until `api_listar` is listed in `RUTAS`. It isn’t the agent’s permission: it’s the earlier check, which closes any route nobody noted down.
+- **`201` is enough.** OWASP recommends adding the `Location` header, with the address of what was created. That’s fine too; the contract doesn’t ask for it.
 - **`[]` gives 422.** The contract asks for an object. It was read fine, so 400 doesn’t apply.
 - **The header** goes in `contestar_error` because every 401 passes through there. `error.get_response()` also keeps the ones the error already brings, such as `Allow` in a 405.
 
@@ -291,7 +291,7 @@ The third is the worst: nothing complains, and the page lies. `test_contrato` lo
 1. **“Booking 31 wasn’t cancelled”: the code contradicts it.** `cancelar` runs and commits before the permission is asked about. The 403 came after cancelling.
 2. **“The door received the phone number”: it’s supported.** The `GET` gave 200, and `dict(reserva)` copies the whole row, with `telefono`.
 3. **“A new token for its same account”: the code contradicts it.** The server already knew who it was: otherwise, it would have given 401. `puede` looks at the account, and with another token it would be the same one.
-4. **“A reason was stored”: it isn’t enough.** If the body didn’t say it was JSON, or didn’t bring `motivo`, an empty text was stored and the response was the same. You have to look at the database.
+4. **“The office sent a reason”: it isn’t enough.** The log doesn’t show the request’s body. With a reason, without one or with a body that doesn’t say it’s JSON, the response is the same: 200. If the database has a text, it was sent; if it’s empty, you still can’t tell, because `silent=True` may have discarded it.
 5. **“Number 90 wasn’t there”: it’s supported.** In this code, the 404 only comes out if `buscar_reserva` returns `None`. There’s no case in which it answers 404 to hide something, as there is with the repairs.
 
 The two functions, corrected:
@@ -323,7 +323,7 @@ def api_cancelar(numero):
 
 Whether `grupo` goes out or not depends on what the door uses it for; the phone number doesn’t. It’s also fine for the reason to be optional, if the contract says so.
 
-**Afterwards:** the `GET` for 31 gives 200, without the phone number; the door’s `POST`, 403, and it doesn’t cancel; with no token, 401; number 90, 404. There’s no certainty about the cancellation of 32: 200 if the body was JSON and brought a reason; if not, 415, 400 or 422.
+**Afterwards:** the `GET` for 31 gives 200, without the phone number; the door’s `POST`, 403, and it doesn’t cancel; with no token, 401; number 90, 404. There’s no certainty about the cancellation of 32: 404 if that booking wasn’t there, because the earlier code didn’t ask; if it was, 200 with a JSON body that brings a reason, and 415, 400 or 422 without that.
 
 **The test for sentence 1:** with the door’s token, request the cancellation and then look at the booking in the database. It must still not be cancelled. The 403 is the same before and after the fix, so comparing only the code doesn’t show the difference.
 

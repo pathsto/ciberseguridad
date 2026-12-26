@@ -11,13 +11,13 @@ from werkzeug.security import generate_password_hash
 from api import agregar_api
 from base import cambiar_estado, cerrar, crear_tablas, guardar_arreglo
 from cuentas import COOKIE, abrir_sesion, cerrar_sesion, huella, persona_de_la_sesion, quien_pide
-from permisos import ACCIONES, PUBLICAS, pedir_arreglo, puede, visibles
+from permisos import PUBLICA, RUTAS, pedir_arreglo, puede, visibles
 from reglas import ESTADOS, SECTORES, buscar_errores, limpiar
 
 
 def create_app(config=None):
     app = Flask(__name__)
-    app.config["BASE"] = Path(__file__).with_name("arreglos.db")
+    app.config["DATABASE"] = Path(__file__).with_name("arreglos.db")
     app.config.update(config or {})
     app.json.sort_keys = False  # los campos salen en el orden escrito / fields keep the order written
     app.json.ensure_ascii = False  # la ó viaja como ó / the ó travels as ó
@@ -26,7 +26,8 @@ def create_app(config=None):
     @app.before_request
     def controlar():
         """Corre antes de cada pedido. / Runs before every request."""
-        if request.endpoint is None or request.endpoint in PUBLICAS:
+        accion = RUTAS.get(request.endpoint)
+        if request.endpoint is None or accion == PUBLICA:
             return None  # si ninguna ruta coincide, Flask contesta 404 o 405 / Flask answers 404 or 405
         es_api = request.path.startswith("/api/")
         g.persona = quien_pide() if es_api else persona_de_la_sesion()
@@ -34,7 +35,6 @@ def create_app(config=None):
             if es_api:
                 abort(401, description="Falta una sesión o un token válidos.")
             return redirect(url_for("entrar"), code=303)
-        accion = ACCIONES.get(request.endpoint)
         if accion is None:
             abort(403, description="Esa ruta no figura en la lista de permisos.")
         # Si la ruta habla de un arreglo, decide pedir_arreglo, que sabe cuál es.
@@ -64,11 +64,11 @@ def create_app(config=None):
     def ver_arreglo(numero):
         arreglo = pedir_arreglo(numero)
         return render_template("detalle.html", arreglo=arreglo, estados=ESTADOS,
-                               cambia=puede(g.persona, "cambiar", arreglo))
+                               cambia=puede(g.persona, "cambiar_estado", arreglo))
 
     @app.post("/arreglos/<int:numero>/estado")
     def cambiar_arreglo(numero):
-        pedir_arreglo(numero, "cambiar")
+        pedir_arreglo(numero, "cambiar_estado")
         if request.form.get("estado") not in ESTADOS:
             abort(422, description="Ese estado no existe.")
         cambiar_estado(numero, request.form["estado"])
@@ -99,7 +99,7 @@ def create_app(config=None):
     @app.cli.command("crear-base")
     def crear_base():
         """Crea la base, con cuentas y arreglos inventados. / Creates the database, with made-up data."""
-        ruta = Path(app.config["BASE"])
+        ruta = Path(app.config["DATABASE"])
         if ruta.exists():
             raise SystemExit(f"Ya existe / already exists: {ruta.name}")
         crear_tablas(ruta)

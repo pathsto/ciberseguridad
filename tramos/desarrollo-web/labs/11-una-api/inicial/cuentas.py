@@ -7,7 +7,7 @@ import time
 from flask import request
 from werkzeug.security import check_password_hash
 
-from base import abrir
+from base import conexion
 
 COOKIE = "sesion"
 DURACION = 8 * 60 * 60  # segundos / seconds
@@ -20,7 +20,7 @@ def huella(token):
 
 def abrir_sesion(usuario, clave):
     """El token de una sesión nueva, o None si la cuenta o la contraseña no coinciden."""
-    base = abrir()
+    base = conexion()
     persona = base.execute("SELECT * FROM personas WHERE usuario = ?", (usuario,)).fetchone()
     if persona is None or not persona["hash_clave"] or not check_password_hash(persona["hash_clave"], clave):
         return None
@@ -32,14 +32,14 @@ def abrir_sesion(usuario, clave):
 
 
 def cerrar_sesion():
-    base = abrir()
+    base = conexion()
     base.execute("DELETE FROM sesiones WHERE hash_token = ?", (huella(request.cookies.get(COOKIE, "")),))
     base.commit()
 
 
 def persona_de_la_sesion():
     """La persona de la cookie, o None. / The person behind the cookie, or None."""
-    return abrir().execute(
+    return conexion().execute(
         "SELECT personas.* FROM sesiones JOIN personas ON personas.id = sesiones.persona_id"
         " WHERE hash_token = ? AND vence_en > ?",
         (huella(request.cookies.get(COOKIE, "")), int(time.time())),

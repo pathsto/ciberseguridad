@@ -36,7 +36,7 @@ class Prueba(unittest.TestCase):
                               for rol, persona in SESIONES.items()])
             base.execute("INSERT INTO tokens (hash_token, persona_id) VALUES (?, 4)", (huella("token-agente"),))
             base.commit()
-        self.app = create_app({"BASE": self.base})
+        self.app = create_app({"DATABASE": self.base})
 
     def pedir(self, quien, pedido, tipo="", cuerpo=""):
         """Hace un pedido y devuelve la respuesta. / Makes a request and returns the response.

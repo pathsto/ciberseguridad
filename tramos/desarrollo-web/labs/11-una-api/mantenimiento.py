@@ -67,7 +67,7 @@ def resolver(carpeta, archivo="solucion-practica.md", partes="2346 5"):
     if "3" in partes:
         poner_funciones(carpeta / "cuentas.py", cuentas)
         cambiar(carpeta / "permisos.py", "PERMISOS = {\n", "PERMISOS = {\n" + rol)
-        cambiar(carpeta / "permisos.py", "ACCIONES = {\n", "ACCIONES = {\n" + acciones)
+        cambiar(carpeta / "permisos.py", "RUTAS = {\n", "RUTAS = {\n" + acciones)
     if "4" in partes:
         (carpeta / "api.py").write_text(api, encoding="utf-8")
         poner_funciones(carpeta / "reglas.py", reglas)
@@ -137,13 +137,13 @@ VALIDAS = {
         (api, CABECERA, "            pass\n")],
     "saca los que sobran": [(api, PUBLICAR, "    datos = dict(arreglo)\n    for sobra in ('creado_por', 'nombre', 'contacto'):\n"
                                              "        del datos[sobra]\n    return datos")],
-    "sin Location": [(api, ", 201, cabeceras", ", 201")],
+    "con Location": [(api, "arreglo(numero))), 201", 'arreglo(numero))), 201, {"Location": url_for("api_ver", numero=numero)}'),
+                     (api, "jsonify, request\n", "jsonify, request, url_for\n")],
     "422 sin campos": [(api, ", campos=errores)", ")")],
     "propiedad json": [(api, "request.get_json()", "request.json")],
     "otro nombre para el número": [(api, '"/api/arreglos/<int:numero>")', '"/api/arreglos/<int:n>")'),
                                              (api, "def api_ver(numero):\n        return jsonify(publicar(pedir_arreglo(numero)))",
-                                              "def api_ver(n):\n        return jsonify(publicar(pedir_arreglo(n)))"),
-                                             (api, 'url_for("api_ver", numero=numero)', 'url_for("api_ver", n=numero)')],
+                                              "def api_ver(n):\n        return jsonify(publicar(pedir_arreglo(n)))")],
     "permiso para cargar, propios": [(permisos, '"agente": {"listar": "todos", "ver": "todos", "cargar": "todos"}',
                                       '"agente": {"cargar": "propios", "ver": "todos", "listar": "todos"}')],
     "prueba con dos afirmaciones": [(pruebas, CAMPOS_PRUEBA, '            self.assertIn("titulo", arreglo)\n'
@@ -174,20 +174,22 @@ INVALIDAS = {
     "no usa el token": [(cuentas, 'if "Authorization" in request.headers', "if False")],
     "401 sin la cabecera": [(api, CABECERA, "            pass\n")],
     "Bearer sin parámetro": [(api, """'Bearer realm="arreglos"'""", '"Bearer"')],
-    "el agente puede cambiar": [(permisos, '"cargar": "todos"},\n    "vive"', '"cargar": "todos", "cambiar": "todos"},\n    "vive"')],
+    "el agente puede cambiar": [(permisos, '"cargar": "todos"},\n    "vive"', '"cargar": "todos", "cambiar_estado": "todos"},\n    "vive"')],
     "el agente ve solo los suyos": [(permisos, '"agente": {"listar": "todos", "ver": "todos"', '"agente": {"listar": "propios", "ver": "propios"')],
     "el agente no carga": [(permisos, '"ver": "todos", "cargar": "todos"},\n    "vive"', '"ver": "todos"},\n    "vive"')],
-    "falta en ACCIONES": [(permisos, '    "api_ver": "ver",\n', "")],
-    "la lista, pública": [(permisos, 'PUBLICAS = {', 'PUBLICAS = {"api_listar", ')],
+    "al cambiar, devuelve solo el estado": [(api, "        cambiar_estado(numero, estado)\n        return jsonify(publicar(buscar_arreglo(numero)))",
+                                             "        cambiar_estado(numero, estado)\n        return jsonify(estado=estado)")],
+    "falta en RUTAS": [(permisos, '    "api_ver": "ver",\n', "")],
+    "la lista, pública": [(permisos, '"api_listar": "listar"', '"api_listar": PUBLICA')],
     "la ruta que no figura, abierta": [("app.py", 'abort(403, description="Esa ruta no figura en la lista de permisos.")', "return None")],
     "lista sin filtrar": [(api, "in visibles()", 'in __import__("base").listar_arreglos()')],
     "ve cualquiera": [(api, "publicar(pedir_arreglo(numero))", "publicar(buscar_arreglo(numero))")],
-    "cambia antes de preguntar": [(api, '        pedir_arreglo(numero, "cambiar")\n', '        cambiar_estado(numero, "cerrado")\n'
-                                                                                      '        pedir_arreglo(numero, "cambiar")\n')],
-    "cambia sin preguntar cambiar": [(api, 'pedir_arreglo(numero, "cambiar")', "pedir_arreglo(numero)")],
+    "cambia antes de preguntar": [(api, '        pedir_arreglo(numero, "cambiar_estado")\n', '        cambiar_estado(numero, "cerrado")\n'
+                                                                                      '        pedir_arreglo(numero, "cambiar_estado")\n')],
+    "cambia sin preguntar cambiar": [(api, 'pedir_arreglo(numero, "cambiar_estado")', "pedir_arreglo(numero)")],
     "limpiar como venía": [(reglas, 'valor.strip() if isinstance(valor, str) else None', "valor.strip()")],
     "limpiar con str()": [(reglas, 'valor.strip() if isinstance(valor, str) else None', "str(valor).strip()")],
-    "200 al crear": [(api, ", 201, cabeceras", ", 200, cabeceras")],
+    "200 al crear": [(api, "arreglo(numero))), 201", "arreglo(numero))), 200")],
     "400 por una regla": [(api, "campos=errores), 422", "campos=errores), 400")],
     "sin validar": [(api, "        if errores:", "        if False:")],
     "creado_por del pedido": [(api, "guardar_arreglo(datos, g.persona)", 'guardar_arreglo(datos, {"id": request.get_json().get("creado_por", g.persona["id"])})')],
@@ -518,7 +520,7 @@ def textos():
         # La sala de ensayo, como viene y corregida.
         caso = [b for b in bloques("practica" + final, "python") if "reserva" in b][0]
         arreglo = [b for b in bloques("solucion-practica" + final, "python") if "reserva" in b][0]
-        for codigo, cancela, telefono, sin_motivo in ((caso, True, True, 200), (arreglo, False, False, 415)):
+        for codigo, cancela, telefono, sin_motivo, no_esta in ((caso, True, True, 200, 200), (arreglo, False, False, 415, 404)):
             app = flask.Flask("ensayo")
             hechas = []
             exec(codigo, {**dado, "app": app, "g": SimpleNamespace(persona="puerta"), "puede": lambda persona, accion: puerta[0],
@@ -531,7 +533,8 @@ def textos():
                 falla("la sala de ensayo no hace lo que dice la solución")
             puerta[0] = True
             pedidos(app, ("POST", "/api/reservas/32/cancelar", {}, sin_motivo, ""),
-                    ("POST", "/api/reservas/32/cancelar", {"json": {"motivo": "m"}}, 200, "cancelada"))
+                    ("POST", "/api/reservas/32/cancelar", {"json": {"motivo": "m"}}, 200, "cancelada"),
+                    ("POST", "/api/reservas/90/cancelar", {"json": {"motivo": "m"}}, no_esta, ""))
 
         # La última pregunta de la autoevaluación.
         nombre = "autoevaluacion" + final.replace(".md", ".json")

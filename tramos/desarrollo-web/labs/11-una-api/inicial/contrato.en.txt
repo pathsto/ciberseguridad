@@ -7,8 +7,10 @@
 # - What gets sent is a JSON object, such as {"titulo": "...", "sector": "..."}.
 # - titulo, detalle and sector are text; detalle can be left out. Anything else gives 422.
 # - Whatever else the request carries is ignored: a new repair always starts as nuevo.
+# - Adding a repair and changing its status both return that repair as it ended up, with the six fields.
 #
 # 1. The four operations.
+# If it receives nothing, write: nothing.
 # operation | receives | returns | which codes it fails with
 GET /api/arreglos | | |
 GET /api/arreglos/<number> | | |

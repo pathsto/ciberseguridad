@@ -41,7 +41,7 @@ Hacen falta Python 3.10 o posterior, un navegador e Internet para instalar Flask
    ```
 
    Abrí `http://127.0.0.1:8111/arreglos`, entrá con `vera` y después con `taller`. ¿Qué ve cada una? En el arreglo 2, ¿qué dato de otra persona ve `taller`?
-6. Mirá `permisos.py`. Tiene la tabla `PERMISOS`, la función `puede`, que niega lo que no figura, y `pedir_arreglo`, que contesta 404 o 403. En `app.py`, `controlar` corre antes de cada pedido. ¿Qué hace con una ruta que no está en `ACCIONES`?
+6. Mirá `permisos.py`. Tiene la tabla `PERMISOS`, la función `puede`, que niega lo que no figura, y `pedir_arreglo`, que contesta 404 o 403. En `app.py`, `controlar` corre antes de cada pedido y deja en `g.persona` la cuenta que lo hizo. ¿Qué hace con una ruta que no está en `RUTAS`?
 
 **Para retomar:** guardá las contraseñas y cerrá el servidor con Ctrl-C. La próxima vez, entrá en `trabajo` y activá el entorno; no hay que instalar ni crear la base de nuevo.
 
@@ -87,7 +87,7 @@ En `api.py`, adentro de `agregar_api`, con la misma sangría que `contestar_erro
 
    `pedir.py` hace un pedido y muestra lo que llegó. `--token` manda el del agente. Buscá en lo que llegó algún dato de contacto: no tiene que haber.
 4. **Ver.** Es una línea, con `pedir_arreglo`.
-5. **Crear.** Con `request.get_json()`, `limpiar`, `buscar_errores` y `guardar_arreglo`. Devolvé el arreglo guardado, con 201. OWASP pide además la dirección de lo que se creó, en la cabecera `Location`: `url_for` la arma. Sumala.
+5. **Crear.** Con `request.get_json()`, `limpiar`, `buscar_errores` y `guardar_arreglo`. Devolvé el arreglo guardado, con 201.
 6. Corré `test_contrato`. Con las reglas como vinieron, el caso 9 da 500. Leé la última línea del error. ¿Por qué nunca pasó con el formulario? Corregilo en `reglas.py`, que es de los dos: un campo que no es texto da 422, y la página tiene que seguir igual. Pasar todo a texto con `str()` no cumple el contrato. ¿Por qué?
 7. ¿Y si el JSON se lee bien, pero no es un objeto, como `[]`? Decidilo con el contrato.
 8. **Cambiar el estado.** Preguntá primero por el permiso y mirá el cuerpo después. Los estados válidos están en `ESTADOS`.
@@ -100,7 +100,7 @@ En `api.py`, adentro de `agregar_api`, con la misma sangría que `contestar_erro
    python -m unittest test_api
    ```
 
-10. **Comprobá que avisan.** Para cada una, rompé la API a propósito, mirá que esa prueba falle y volvé a dejarla bien. Por ejemplo, devolvé `dict(arreglo)`.
+10. **Comprobá que avisan.** Elegí una de las tres, rompé la API a propósito, mirá que esa prueba falle y volvé a dejarla bien. Por ejemplo, devolvé `dict(arreglo)`. Las otras las prueba el revisor en la parte 6.
 
 **Para retomar:** guardá todo. Acá la API está terminada: es el mejor punto para seguir otro día.
 
@@ -187,7 +187,7 @@ Renata mantiene la API y escribió:
 1. «La reserva 31 no se canceló: el pedido de la puerta dio 403.»
 2. «La puerta recibió el teléfono del grupo de la reserva 31.»
 3. «Para que la puerta pueda cancelar, hay que darle un token nuevo de su misma cuenta.»
-4. «Junto con la cancelación de la 32 quedó guardado un motivo.»
+4. «La administración mandó un motivo al cancelar la 32.»
 5. «La reserva 90 no estaba en la base cuando la puerta la pidió.»
 
 Entregá:
@@ -247,7 +247,6 @@ AssertionError: '500' != '422'
 ```text
 POST /api/arreglos -> 201 CREATED
 Content-Type: application/json
-Location: /api/arreglos/5
 
 {"id":5,"titulo":"Persiana trabada","detalle":"","sector":"Lavadero","estado":"nuevo","creado_en":"[…]"}
 ```

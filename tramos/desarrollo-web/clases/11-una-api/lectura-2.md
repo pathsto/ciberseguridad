@@ -84,4 +84,6 @@ def api_retirar(numero):
 
 `request.get_json()` contesta por su cuenta 415 si el pedido no dice ser JSON, y 400 si no lo puede leer. No hay que escribir esos dos.
 
+Para el último: guardar algo nuevo da 201; cambiar algo que ya estaba, 200.
+
 > **Fuente:** 401, 403 y 404, de [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.2), §§15.5.2, 15.5.4 y 15.5.5; `Bearer` y `realm`, de [RFC 6750](https://www.rfc-editor.org/rfc/rfc6750.html), §§2.1 y 3. Los dos solo se enlazan. `HttpOnly`, de [Using HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies), de los colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es). `errorhandler`, adaptado de «Generic Exception Handlers», en [Handling Application Errors](https://flask.palletsprojects.com/en/stable/errorhandling/#generic-exception-handlers), y `get_json`, de [API](https://flask.palletsprojects.com/en/stable/api/#flask.Request.get_json), de Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). Cambios: traducción, resumen y ejemplos propios.

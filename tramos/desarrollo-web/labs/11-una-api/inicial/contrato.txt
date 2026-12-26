@@ -7,8 +7,10 @@
 # - Lo que se manda es un objeto en JSON, como {"titulo": "...", "sector": "..."}.
 # - titulo, detalle y sector son texto; detalle se puede omitir. Otra cosa da 422.
 # - Lo que el pedido trae de más se ignora: un arreglo nuevo entra siempre como nuevo.
+# - Crear un arreglo y cambiarle el estado devuelven ese arreglo como quedó, con los seis campos.
 #
 # 1. Las cuatro operaciones.
+# Si no recibe nada, escribí: nada.
 # operación | recibe | devuelve | con qué códigos falla
 GET /api/arreglos | | |
 GET /api/arreglos/<número> | | |

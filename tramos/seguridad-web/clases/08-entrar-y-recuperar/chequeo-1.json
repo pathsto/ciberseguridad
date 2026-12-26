@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un sitio cambió sus dos mensajes de ingreso por uno solo: «El nombre o la clave no coinciden». Si la cuenta no existe contesta con el código 404, y si la clave está mal, con el 401. ¿Todavía se puede saber quién tiene cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí, el código es distinto en cada caso",
+        "No, la persona ve la misma página en los dos casos",
+        "Solo si además tardan distinto en contestar"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. El código viaja en la respuesta y cualquier programa lo lee, aunque la página no lo muestre. La segunda opción mira solo lo que se ve en pantalla. La tercera agrega una condición que no hace falta: alcanza con una diferencia. Para que las respuestas no digan nada tienen que coincidir el código, la página y el trabajo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Para igualar el trabajo, alguien agregó una pausa de 80 milisegundos cuando la cuenta no existe. En su máquina, calcular el hash tarda 80. ¿Qué problema tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno: las dos respuestas tardan lo mismo",
+        "Que en otra máquina, o con mucha carga, el hash tarda otra cosa y la pausa no",
+        "Que la pausa tendría que estar también cuando la cuenta existe"
+      ],
+      "correcta": 1,
+      "explicacion": "El hash no tarda siempre 80. Depende de la máquina y de cuánto trabajo tenga en ese momento, y la pausa no se entera: la diferencia vuelve a aparecer. Agregar la misma pausa en los dos casos deja la diferencia igual, 80 más arriba. Hacer el mismo cálculo en los dos casos resiste esos cambios, porque los dos cambian juntos."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Escribiste la prueba que compara a `ana` con `nadie` después de arreglar el ingreso, y pasa. ¿Qué hacés antes de confiar en ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correrla varias veces, para ver si alguna vez falla",
+        "Agregar más nombres que no existan",
+        "Correrla sin el arreglo y ver que falla en la línea que esperabas"
+      ],
+      "correcta": 2,
+      "explicacion": "Correrla sin el arreglo. Si también pasa, no mira lo que creías: por ejemplo, puede estar comparando dos nombres que no existen. Repetirla no agrega nada, porque hace siempre lo mismo. Más nombres pueden servir después, pero si la prueba no distingue, ninguno lo va a arreglar."
+    }
+  ]
+}

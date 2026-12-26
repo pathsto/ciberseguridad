@@ -121,7 +121,7 @@ class Banco:
                            (cuentas.huella("vencida"), 13, ahora - 5)])
             c.execute("INSERT INTO tokens VALUES (?, 14)", (cuentas.huella("t14"),))
             c.commit()
-        self.app = app.create_app({"BASE": self.ruta})
+        self.app = app.create_app({"DATABASE": self.ruta})
         exigir(hasattr(self.app, "test_client"), "create_app tiene que terminar con «return app».",
                "create_app has to end with “return app”.")
         exigir(not self.app.debug, "La aplicación queda en modo debug. Sacalo.",
@@ -219,7 +219,7 @@ def revisar_quien(b):
     b.espera(401, "vencida", "GET", "/api/arreglos", que=("con una sesión vencida", "with an expired session"))
     b.espera(200, AGENTE, "GET", "/api/arreglos", que=("con el token del agente", "with the agent's token"))
     b.espera(200, MANTIENE, "GET", "/api/arreglos", que=("con la cookie de mantenimiento", "with maintenance's cookie"))
-    b.espera(403, AGENTE, "GET", "/api/revision", que=("una ruta que no figura en ACCIONES", "a route that isn't in ACCIONES"))
+    b.espera(403, AGENTE, "GET", "/api/revision", que=("una ruta que no figura en RUTAS", "a route that isn't in RUTAS"))
 
 
 @banco
@@ -345,7 +345,7 @@ def romper(app, como):
         if como == "cabecera":
             respuesta.headers.pop("WWW-Authenticate", None)
         elif como == "estado" and respuesta.status_code == 403 and request.path.endswith("/estado"):
-            with closing(sqlite3.connect(app.config["BASE"])) as c:
+            with closing(sqlite3.connect(app.config["DATABASE"])) as c:
                 c.execute("UPDATE arreglos SET estado = CASE estado WHEN 'cerrado' THEN 'nuevo' ELSE 'cerrado' END"
                           " WHERE id = ?", (next(iter(request.view_args.values())),))
                 c.commit()

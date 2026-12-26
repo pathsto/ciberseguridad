@@ -1,5 +1,5 @@
 ---
-original: 19d7dd54db32
+original: 39a5a15168e7
 ---
 # Your revised decision
 
@@ -21,7 +21,7 @@ Leave in its final form:
 - the Python and Flask versions, and whether you worked with the lab or with the saved outputs;
 - the contract: the four operations and the 18 cases;
 - the API, the function that recognises the token and the agent’s role;
-- your three tests, and how you made each one fail;
+- your three tests, and how you made one of them fail;
 - what the button said in each situation, and what the agent showed;
 - the table of the two name changes and the new field, with what you expected and what you observed;
 - your verdict on the rehearsal studio and the two corrected functions.
