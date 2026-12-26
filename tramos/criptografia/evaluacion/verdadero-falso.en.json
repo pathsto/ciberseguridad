@@ -1,5 +1,5 @@
 {
-  "original": "d9653ef61e33",
+  "original": "866de747f5e6",
   "preguntas": {
     "vf-ele-01": {
       "enunciado": "An optician keeps the SHA-256 of each prescription next to the file, in the same folder. If someone who can write there changes a prescription, the check will show it.",
@@ -504,6 +504,42 @@
         "I don't know"
       ],
       "explicacion": "True. If it were converted, something nobody knows who wrote would carry a new and valid signature. Class 14."
+    },
+    "vf-cla-09": {
+      "enunciado": "A printing house derives one key per client with HKDF, with the same secret and the same salt, and puts each one's name in the info. As the salt doesn't change, they all get the same key.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The info separates them: a different info gives a different key. The same salt can be used for all of them. Class 8."
+    },
+    "vf-cla-10": {
+      "enunciado": "Two computers run the same HKDF program with the same secret, the same salt, the same info and the same length. Both get the same key, without sending it to each other.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. HKDF adds nothing random. With the four inputs equal, the result is the same on any machine. Class 8."
+    },
+    "vf-cla-11": {
+      "enunciado": "A club encrypts its records with a derived key and later changes the info from `v1` to `v2`. From then on, the file that was already encrypted opens with the `v2` key.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Changing the info gives another key for what is encrypted from now on. The old file still opens with the `v1` key until it is encrypted again. Class 8."
+    },
+    "vf-cla-12": {
+      "enunciado": "The list of public keys that a program accepts can be in plain view of anyone. What has to be guarded is who can change it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A public key checks signatures and can't make them. But whoever adds their own key to the list gets the program to accept what they sign. Class 11."
     },
     "vf-pru-01": {
       "enunciado": "A program encrypts a text, opens it and it comes out the same. That test shows that whoever does not have the key cannot read what was stored.",

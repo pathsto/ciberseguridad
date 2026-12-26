@@ -1,5 +1,5 @@
 {
-  "original": "e1a789762b75",
+  "original": "87af59d50de1",
   "preguntas": {
     "vf-cue-01": {
       "enunciado": "At a plant nursery, Dalia stopped working there. `passwd -S dalia` shows an `L`. That is enough to say she can no longer log in with her SSH key.",
@@ -72,6 +72,24 @@
         "I don't know"
       ],
       "explicacion": "False. A rule that says yes without looking at the password would pass the same test. You also have to try someone who should stay out. Class 2."
+    },
+    "vf-cue-09": {
+      "enunciado": "On Debian, `chage -l` shows `Password expires` with tomorrow's date and `Account expires : never`. What expires tomorrow is the password; the account still has no closing date.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. They are two similar lines. The first forces a password change, and the one that closes the account is the second. Class 1."
+    },
+    "vf-cue-10": {
+      "enunciado": "On Debian, the account `melina` has expired. Because of that, someone who is already root can't run a command as that account with `runuser`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Expiry closes the way in for whoever used it. Root can act as any account without going through that way in. Class 1."
     },
     "vf-seg-01": {
       "enunciado": "A six-digit code that changes every 30 seconds can be stolen: all it takes is for the person to type it into a fake page and for someone to use it right away.",
@@ -289,6 +307,24 @@
       ],
       "explicacion": "True. Permissions from several entries add up. In ordinary Linux permissions only one class is used. Class 8."
     },
+    "vf-apa-09": {
+      "enunciado": "A file's list gives read to `BUILTIN\\Administrators`. On a Windows in Spanish, where the group is called Administradores, that entry reaches the same group.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The list stores the SID, and that group's SID is the same on every Windows machine. The name is for people. Class 8."
+    },
+    "vf-apa-10": {
+      "enunciado": "On Windows, with the default settings, a file's list doesn't let its owner account read it. That also stops the owner from changing the list.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. By default, the owner account can read and change the list even if it can't read the file. It could add the permission it lacks. Class 8."
+    },
     "vf-ver-01": {
       "enunciado": "`apt` checked the signature and the hashes of what it installed. That says where the package comes from; it does not say the program has no flaws.",
       "opciones": [
@@ -432,6 +468,24 @@
         "I don't know"
       ],
       "explicacion": "True. Tickets carry times. By default a difference of five minutes is tolerated. Class 12."
+    },
+    "vf-reg-09": {
+      "enunciado": "In Linux auditing, two events have the same `auid` and a different `ses`. That is what you would see if the same account had logged in twice.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The `auid` says which account the session started with, and `ses`, which session it was. Two logins by one account give two session numbers. Class 11."
+    },
+    "vf-reg-10": {
+      "enunciado": "On Linux, an audit rule was added with `auditctl` and yesterday the machine was rebooted. The rule is still watching the file, because the kernel stored it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. What is added with `auditctl` is lost on reboot. If nothing about that file shows up today, the first thing to check is whether the rule is in place. Class 11."
     },
     "vf-tok-01": {
       "enunciado": "An application uses an access token to decide who logged in. That is a mistake, even if the provider's signature is correct.",

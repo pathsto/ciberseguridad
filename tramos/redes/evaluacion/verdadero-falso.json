@@ -193,6 +193,30 @@
       "explicacion": "Falso. Alcanza. La ruta por defecto, `0.0.0.0/0`, incluye a cualquier destino, y se usa si ninguna otra fila lo incluye. Sin ella, lo descartaría. Clase 4."
     },
     {
+      "id": "vf-loc-09",
+      "tipo": "opcion",
+      "enunciado": "Los pedidos de una computadora a un servidor pasan por un router, y las respuestas vuelven por otro. Eso puede pasar en una red que anda bien.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Cada equipo elige por la dirección de destino, con su propia tabla. La vuelta tiene otro destino y se decide aparte de la ida. Clase 4."
+    },
+    {
+      "id": "vf-loc-10",
+      "tipo": "opcion",
+      "enunciado": "Una computadora está conectada solo a `172.20.5.0/24`. Para llegar a `172.20.9.0/24`, su ruta tiene que poner como siguiente salto `172.20.9.1`, que está en la red de destino.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El siguiente salto tiene que estar en una red a la que el equipo ya está conectado, como un router de `172.20.5.0/24`. A `172.20.9.1` no tiene cómo entregarle una trama. Clase 4."
+    },
+    {
       "id": "vf-icm-01",
       "tipo": "opcion",
       "enunciado": "En una traza, el salto 4 no contesta y los saltos 5 y 6 sí. Eso muestra que el router del salto 4 descarta el tráfico que pasa por él.",
@@ -287,6 +311,54 @@
       ],
       "correcta": 1,
       "explicacion": "Falso. El registro A da una dirección de IPv4, y ese equipo no tiene con qué usarla. Le haría falta que el nombre tenga un AAAA y que el servidor atienda por IPv6. Clase 6."
+    },
+    {
+      "id": "vf-icm-09",
+      "tipo": "opcion",
+      "enunciado": "Un router con Linux reenvía bien los paquetes de IPv4 entre dos redes. Con eso se sabe que también reenvía los de IPv6.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Son dos ajustes y dos tablas de rutas distintas. Puede tener encendido el de IPv4 y apagado el de IPv6. Clase 4."
+    },
+    {
+      "id": "vf-icm-10",
+      "tipo": "opcion",
+      "enunciado": "En IPv6, un equipo manda un mensaje para averiguar la dirección física de un vecino. El router no pasa ese mensaje a sus otras redes.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Los mensajes de vecinos no cruzan routers: quien los manda está en el mismo cable. Por eso, en el router se permiten en `input` y no en `forward`. Clase 14."
+    },
+    {
+      "id": "vf-icm-11",
+      "tipo": "opcion",
+      "enunciado": "En una `table inet` de nftables, la regla `ip daddr 10.9.0.0/16 drop` descarta también los paquetes de IPv6 que van a esos mismos equipos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La tabla ve las dos versiones, pero la condición `ip daddr` la cumple solo un paquete de IPv4. Uno de IPv6 sigue a la regla siguiente o a la política. Clase 14."
+    },
+    {
+      "id": "vf-icm-12",
+      "tipo": "opcion",
+      "enunciado": "Un filtro de Linux tiene anotada una conexión de IPv6. Un router lejano avisa por ICMPv6 que un paquete de esa conexión no entra en un enlace. Para el filtro, el aviso es `related`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El aviso no es parte de la conexión, pero la nombra. Por eso hace falta permitir `established` y también `related`. Clase 14."
     },
     {
       "id": "vf-tcp-01",
@@ -481,6 +553,30 @@
       "explicacion": "Verdadero. `502` lo pone quien hace de intermediario cuando no obtuvo una respuesta válida del servidor al que le pasó el pedido. Clase 12."
     },
     {
+      "id": "vf-con-09",
+      "tipo": "opcion",
+      "enunciado": "Un cliente manda un `GET` y recibe una respuesta con código `204`. La respuesta termina en la línea vacía, aunque ninguna cabecera diga un largo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Con un 204 no hay cuerpo. Es lo primero que se pregunta para saber dónde termina una respuesta, antes de buscar un largo. Clase 12."
+    },
+    {
+      "id": "vf-con-10",
+      "tipo": "opcion",
+      "enunciado": "Un pedido HTTP/1.1 no trae `Content-Length` ni `Transfer-Encoding`. El servidor tiene que esperar a que el cliente cierre la conexión para saber si falta el cuerpo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Un pedido sin ninguna de las dos no tiene cuerpo: termina en la línea vacía. Terminar con el cierre vale solo para algunas respuestas. Clase 12."
+    },
+    {
       "id": "vf-nom-01",
       "tipo": "opcion",
       "enunciado": "Un equipo recibió su dirección hace una hora, con un préstamo de ocho. El servidor DHCP se apaga. El equipo puede seguir usando esa dirección hasta que venza el préstamo.",
@@ -575,6 +671,30 @@
       ],
       "correcta": 1,
       "explicacion": "Falso. Los que lo guardaron recibieron el TTL de un día y cuentan con ese. Hay que bajarlo antes, y esperar que venza el viejo, para que sirva. Clase 11."
+    },
+    {
+      "id": "vf-nom-09",
+      "tipo": "opcion",
+      "enunciado": "Un registro tiene un TTL de una hora. Un resolver que lo guardó vuelve a preguntar por él a los diez minutos. Eso no contradice al TTL.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El TTL es un máximo. El resolver puede tirar la copia antes, por ejemplo si se reinicia. Clase 11."
+    },
+    {
+      "id": "vf-nom-10",
+      "tipo": "opcion",
+      "enunciado": "Un servidor DNS contesta `REFUSED` por un nombre de una zona que no atiende. Esa respuesta muestra que el nombre no existe.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `REFUSED` dice que el servidor no contesta esa consulta, y no dice nada del nombre. Que no existe lo dice `NXDOMAIN`. Clase 11."
     },
     {
       "id": "vf-fil-01",

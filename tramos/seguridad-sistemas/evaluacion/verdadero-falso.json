@@ -97,6 +97,30 @@
       "explicacion": "Falso. Una regla que dice que sí sin mirar la contraseña pasaría la misma prueba. Hay que probar a quien tiene que quedar afuera. Clase 2."
     },
     {
+      "id": "vf-cue-09",
+      "tipo": "opcion",
+      "enunciado": "En Debian, `chage -l` muestra `Password expires` con la fecha de mañana y `Account expires : never`. Lo que vence mañana es la contraseña; la cuenta sigue sin fecha de cierre.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Son dos renglones parecidos. El primero obliga a cambiar la contraseña, y el que cierra la cuenta es el segundo. Clase 1."
+    },
+    {
+      "id": "vf-cue-10",
+      "tipo": "opcion",
+      "enunciado": "En Debian, la cuenta `melina` está vencida. Por eso, alguien que ya es root no puede correr un comando con esa cuenta usando `runuser`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El vencimiento cierra la entrada de quien la usaba. Root puede actuar como cualquier cuenta sin pasar por esa entrada. Clase 1."
+    },
+    {
       "id": "vf-seg-01",
       "tipo": "opcion",
       "enunciado": "Un código de seis números que cambia cada 30 segundos se puede robar: alcanza con que la persona lo escriba en una página falsa y alguien lo use enseguida.",
@@ -385,6 +409,30 @@
       "explicacion": "Verdadero. Los permisos de varias entradas se juntan. En los permisos comunes de Linux se usa una sola clase. Clase 8."
     },
     {
+      "id": "vf-apa-09",
+      "tipo": "opcion",
+      "enunciado": "La lista de un archivo da lectura a `BUILTIN\\Administrators`. En un Windows en español, donde el grupo se llama Administradores, esa entrada alcanza al mismo grupo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La lista guarda el SID, y el de ese grupo es igual en todas las máquinas con Windows. El nombre es para las personas. Clase 8."
+    },
+    {
+      "id": "vf-apa-10",
+      "tipo": "opcion",
+      "enunciado": "En Windows, con los valores por defecto, la lista de un archivo no deja leerlo a su cuenta dueña. Eso también le impide cambiar la lista.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La cuenta dueña puede, por defecto, leer y cambiar la lista aunque no pueda leer el archivo. Podría agregarse el permiso que le falta. Clase 8."
+    },
+    {
       "id": "vf-ver-01",
       "tipo": "opcion",
       "enunciado": "`apt` comprobó la firma y los hashes de lo que instaló. Eso dice de dónde viene el paquete; no dice que el programa no tenga fallas.",
@@ -575,6 +623,30 @@
       ],
       "correcta": 0,
       "explicacion": "Verdadero. Los tickets tienen horas. Por defecto se toleran cinco minutos de diferencia. Clase 12."
+    },
+    {
+      "id": "vf-reg-09",
+      "tipo": "opcion",
+      "enunciado": "En auditoría de Linux, dos eventos tienen el mismo `auid` y distinto `ses`. Eso es lo que se vería si la misma cuenta hubiera entrado dos veces.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El `auid` dice con qué cuenta empezó la sesión, y `ses`, cuál sesión fue. Dos ingresos de una cuenta dan dos números de sesión. Clase 11."
+    },
+    {
+      "id": "vf-reg-10",
+      "tipo": "opcion",
+      "enunciado": "En Linux, una regla de auditoría se agregó con `auditctl` y ayer se reinició el equipo. La regla sigue vigilando el archivo, porque el kernel la guardó.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Lo que se agrega con `auditctl` se pierde al reiniciar. Si hoy no aparece nada de ese archivo, primero hay que ver si la regla está puesta. Clase 11."
     },
     {
       "id": "vf-tok-01",
