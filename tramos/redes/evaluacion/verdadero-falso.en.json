@@ -1,5 +1,5 @@
 {
-  "original": "e58d993c4c65",
+  "original": "e87e0d4a8bda",
   "preguntas": {
     "vf-tra-01": {
       "enunciado": "The total length of an IPv4 packet says 640. With 20 bytes of IP header and 32 of TCP, the data is 574 bytes, because the 14 of Ethernet are subtracted too.",
@@ -146,7 +146,7 @@
       "explicacion": "False. It is enough. The default route, `0.0.0.0/0`, includes any destination, and is used if no other row includes it. Without it, the router would discard the packet. Class 4."
     },
     "vf-loc-09": {
-      "enunciado": "A computer's requests to a server go through one router, and the replies come back through another. That can happen in a network that works well.",
+      "enunciado": "A computer's requests to a server go through one router, and the replies come back through another. That alone doesn't show a fault.",
       "opciones": [
         "True",
         "False",

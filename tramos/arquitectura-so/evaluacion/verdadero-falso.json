@@ -687,7 +687,7 @@
     {
       "id": "vf-scr-10",
       "tipo": "opcion",
-      "enunciado": "Un script de Bash llega a su última línea, que es `exit 3`. Justo después, `echo $?` muestra un 0, porque el script corrió hasta el final.",
+      "enunciado": "Un script de Bash corre hasta su última línea, que es `exit 3`. Justo después, `echo $?` muestra un 0.",
       "opciones": [
         "Verdadero",
         "Falso",

@@ -1,5 +1,5 @@
 {
-  "original": "866de747f5e6",
+  "original": "50463cb4541e",
   "preguntas": {
     "vf-ele-01": {
       "enunciado": "An optician keeps the SHA-256 of each prescription next to the file, in the same folder. If someone who can write there changes a prescription, the check will show it.",
@@ -506,7 +506,7 @@
       "explicacion": "True. If it were converted, something nobody knows who wrote would carry a new and valid signature. Class 14."
     },
     "vf-cla-09": {
-      "enunciado": "A printing house derives one key per client with HKDF, with the same secret and the same salt, and puts each one's name in the info. As the salt doesn't change, they all get the same key.",
+      "enunciado": "A printing house derives one key per client with HKDF, with the same secret and the same salt, and puts each one's name in the info. They all get the same key.",
       "opciones": [
         "True",
         "False",
@@ -515,13 +515,13 @@
       "explicacion": "False. The info separates them: a different info gives a different key. The same salt can be used for all of them. Class 8."
     },
     "vf-cla-10": {
-      "enunciado": "Two computers run the same HKDF program with the same secret, the same salt, the same info and the same length. Both get the same key, without sending it to each other.",
+      "enunciado": "A hardware shop derives one key per box, always with the same secret, salt and length. The info joins the shelf number and the box number, with no separator. Shelf 1 with box 34 and shelf 13 with box 4 share the key, because their info ends up the same.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "True. HKDF adds nothing random. With the four inputs equal, the result is the same on any machine. Class 8."
+      "explicacion": "True. Both give `134`, and the same secret, salt, info and length give the same key. With `shelf=1;box=34` there is no confusion. Class 8."
     },
     "vf-cla-11": {
       "enunciado": "A club encrypts its records with a derived key and later changes the info from `v1` to `v2`. From then on, the file that was already encrypted opens with the `v2` key.",

@@ -1,5 +1,5 @@
 {
-  "original": "26b2d9891c54",
+  "original": "718013d2cacc",
   "preguntas": {
     "vf-inv-01": {
       "enunciado": "On a server, `ss -ltunp` shows `0.0.0.0:8081` with the program column empty. So no program is listening on that port.",
@@ -449,7 +449,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. In Suricata, 1 is the top of the scale: 2 is more serious than 3. Even so, that order is only a starting point. Class 14."
+      "explicacion": "False. In Suricata, 1 is the highest severity: 2 is more serious than 3. Even so, that order is only a starting point. Class 14."
     },
     "vf-ale-01": {
       "enunciado": "Out of 5,000 connections, 5 are a problem. A rule detects all 5 and is wrong on 1 % of the rest. It raises more useless alerts than useful ones.",

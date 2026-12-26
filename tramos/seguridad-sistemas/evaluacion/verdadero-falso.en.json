@@ -1,5 +1,5 @@
 {
-  "original": "87af59d50de1",
+  "original": "8666a402f0ea",
   "preguntas": {
     "vf-cue-01": {
       "enunciado": "At a plant nursery, Dalia stopped working there. `passwd -S dalia` shows an `L`. That is enough to say she can no longer log in with her SSH key.",
@@ -479,7 +479,7 @@
       "explicacion": "True. The `auid` says which account the session started with, and `ses`, which session it was. Two logins by one account give two session numbers. Class 11."
     },
     "vf-reg-10": {
-      "enunciado": "On Linux, an audit rule was added with `auditctl` and yesterday the machine was rebooted. The rule is still watching the file, because the kernel stored it.",
+      "enunciado": "On Linux, an audit rule was added with `auditctl` and yesterday the machine was rebooted. Today the rule is still watching the file.",
       "opciones": [
         "True",
         "False",

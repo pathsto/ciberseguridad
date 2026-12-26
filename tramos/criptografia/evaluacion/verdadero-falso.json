@@ -675,7 +675,7 @@
     {
       "id": "vf-cla-09",
       "tipo": "opcion",
-      "enunciado": "Una imprenta deriva con HKDF una clave por cliente, con el mismo secreto y el mismo salt, y pone en el info el nombre de cada uno. Como el salt no cambia, a todos les toca la misma clave.",
+      "enunciado": "Una imprenta deriva con HKDF una clave por cliente, con el mismo secreto y el mismo salt, y pone en el info el nombre de cada uno. A todos les toca la misma clave.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -687,14 +687,14 @@
     {
       "id": "vf-cla-10",
       "tipo": "opcion",
-      "enunciado": "Dos computadoras corren el mismo programa de HKDF con el mismo secreto, el mismo salt, el mismo info y el mismo largo. Las dos obtienen la misma clave, sin mandársela.",
+      "enunciado": "Una ferretería deriva una clave por caja, siempre con el mismo secreto, salt y largo. El info pega el número de estante y el de caja, sin separador. El estante 1 con la caja 34 y el estante 13 con la caja 4 comparten la clave, porque el info les queda igual.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. HKDF no agrega nada al azar. Con los cuatro datos iguales, el resultado es el mismo en cualquier máquina. Clase 8."
+      "explicacion": "Verdadero. Los dos dan `134`, y con el mismo secreto, salt, info y largo sale la misma clave. Con `estante=1;caja=34` no se confunden. Clase 8."
     },
     {
       "id": "vf-cla-11",
