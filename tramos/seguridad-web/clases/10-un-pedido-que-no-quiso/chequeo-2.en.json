@@ -1,0 +1,32 @@
+{
+  "original": "ab5eba7e73d2",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The cookie of `https://agenda.example.org` carries `SameSite=Strict`. A page at `https://blog.example.org` sends a form with `POST` to the agenda. What does a browser that respects the attribute do?",
+      "opciones": [
+        "It sends the cookie, because they’re the same site",
+        "It doesn’t send it, because they’re two origins",
+        "It doesn’t send it, because the method is `POST`"
+      ],
+      "explicacion": "It sends it. `SameSite` looks at the site, and both addresses share scheme and registrable domain. The second option is the mistake that comes up most: they are two origins, yes, but this attribute doesn’t compare origins. The method counts in `Lax`, and only for requests from another site. To tell these two pages apart you have to look at something else, such as `Sec-Fetch-Site`."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A server accepts a `POST` if `Sec-Fetch-Site` is anything other than `cross-site`. Which `POST` from elsewhere does it let through, in a current browser?",
+      "opciones": [
+        "One from a page on another registrable domain",
+        "One from a page on another subdomain of the same site",
+        "One from a page on another site, if the cookie carries `SameSite=None`"
+      ],
+      "explicacion": "The one from another subdomain: it says `same-site`, which isn’t `cross-site`. The first option is exactly what that rule stops. In the third, the cookie travels, but the header still says `cross-site`: the rule looks at where the request came from, not at the cookie. It’s better to write what is accepted than what is rejected: with “only `same-origin`”, every value you didn’t think of is left out."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A cookie goes out without `SameSite`. Whoever programmed it sent a form from another site with one browser, saw that the cookie didn’t travel and noted: “the attribute isn’t needed”. What is missing from that conclusion?",
+      "opciones": [
+        "Nothing, if the test was repeated several times in that browser",
+        "That the server doesn’t read the attribute, so it can’t fail",
+        "That another browser, or the same cookie just set, may give another result"
+      ],
+      "explicacion": "What’s missing is that the result changes. Without the attribute, each browser uses its own rule, and in some a cookie less than two minutes old travels anyway. Repeating the same test in the same browser doesn’t show it. That the server doesn’t read the attribute is true and doesn’t help: the one that carries it out is the browser. Writing it removes that doubt."
+    }
+  }
+}

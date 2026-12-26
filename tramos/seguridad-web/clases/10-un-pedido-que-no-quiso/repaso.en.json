@@ -1,0 +1,32 @@
+{
+  "original": "c9b333c131e6",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A plant nursery sends a form with the hidden field `descuento=0` (discount). A person receives that page in their browser. What can they do with that field?",
+      "opciones": [
+        "See it and change it before sending the form",
+        "See it, but not change it: the browser protects it",
+        "Neither see it nor change it: that’s why it’s called hidden"
+      ],
+      "explicacion": "See it and change it. “Hidden” means it isn’t drawn on the page. The value is in the HTML, and whoever receives it can read it and send another. That’s why a hidden field is no good for deciding a price. Today you’ll use one for something else: a value the person may see without harm, and that the server compares with the one it stored."
+    },
+    "rep-2": {
+      "enunciado": "A program asks for `GET /turnos/12` and the connection drops before the response. It asks again. Why can it be repeated without fear, if the server respects what the method means?",
+      "opciones": [
+        "Because the server discards repeated requests",
+        "Because a `GET` asks for something and shouldn’t change data",
+        "Because a `GET` travels without cookies or data about the person"
+      ],
+      "explicacion": "Because `GET` is for asking. Repeating it shouldn’t leave anything different. The server doesn’t discard repeats on its own. And a `GET` can indeed carry cookies: the mistake in the third option is believing that, since it carries no form, it says nothing about who is asking. What makes it safe to repeat is a promise by the program, and a badly made program breaks it."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A club needs a code per member that nobody outside can anticipate. It has everyone’s email address, and the addresses are known. Which one works?",
+      "opciones": [
+        "The SHA-256 of the email address",
+        "The member number, with leading zeros",
+        "32 random bytes, stored with the member"
+      ],
+      "explicacion": "The 32 random bytes. The SHA-256 looks like random text and isn’t: anyone who knows the address does the same calculation and gets the same value. The member number can be tried in order. A random value can’t be calculated from anything, and that’s why it has to be stored. The most common mistake is confusing something that looks odd with something that can’t be predicted."
+    }
+  }
+}
