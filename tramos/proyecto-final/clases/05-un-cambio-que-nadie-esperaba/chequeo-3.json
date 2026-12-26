@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un taller decide no cambiar todavía un programa que dejó de recibir arreglos. ¿Cuál de estas notas es una decisión de esperar que se puede revisar?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Pilar lo mira el 1 de junio, o antes si aparece una falla»",
+        "«Seguimos igual: hasta ahora nunca dio problemas»",
+        "«Lo cambiamos cuando haya tiempo y presupuesto»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: dice quién, hasta cuándo y qué señal la adelanta. «Nunca dio problemas» habla del pasado, y lo que cambió es quién va a arreglar los que aparezcan. «Cuando haya tiempo» no vence nunca. Esperar puede ser lo mejor en los tres casos; lo que cambia es si alguien se va a acordar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un museo, el martes se dio de baja la cuenta de alguien que se fue y se corrigió un error de la web. El jueves restauran la carpeta entera del lunes, porque el arreglo salió mal. ¿Qué hay que volver a mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo la web, que es lo que se quiso deshacer",
+        "La cuenta dada de baja, que volvió con la carpeta",
+        "Nada: el lunes todo funcionaba bien"
+      ],
+      "correcta": 1,
+      "explicacion": "La cuenta. La carpeta del lunes trae el estado completo de ese día, también lo que se había sacado a propósito. El lunes todo andaba, y esa persona podía entrar. Hay que repetir la baja y probar que no entra. Si los cambios de datos están en un programa guardado, es correrlo otra vez."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un comedor va a dar acceso a una voluntaria. Un cambio en el programa limita lo que ella puede ver, y además se crea su cuenta. ¿En qué orden se deshace, si algo sale mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Da lo mismo, si al final se deshacen las dos cosas",
+        "Primero el programa, después la cuenta",
+        "Primero la cuenta, después el programa"
+      ],
+      "correcta": 2,
+      "explicacion": "Primero la cuenta. Mientras exista, lo único que la limita es el programa: si ese vuelve antes, hay un rato en que la voluntaria ve todo. El final es el mismo en los dos órdenes, y el rato del medio no. Para hacerlo, el orden es el contrario: primero el límite y después la cuenta."
+    }
+  ]
+}

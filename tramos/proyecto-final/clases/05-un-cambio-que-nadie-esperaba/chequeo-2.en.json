@@ -1,0 +1,32 @@
+{
+  "original": "7b3cb77da59c",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a plant nursery, the test `test_staff_only` signs in with a customer’s account and checks that it can’t see the wages. Today the “intern” role is created. The test still passes. What does it say about interns?",
+      "opciones": [
+        "That they can’t see the wages, because they aren’t staff",
+        "That they can see them, because the test doesn’t name them",
+        "Nothing: it never signed in with an intern’s account"
+      ],
+      "explicacion": "Nothing. It looks at a customer, and that’s still fine. Whether an intern sees the wages depends on how the rule is written: “staff only” would keep them out, and “everyone except customers” would let them in. The other two options guess which of the two it is. You settle it by reading the rule or by signing in with an intern’s account."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. After a change at a club, the test “a suspended person can’t book” passes. The test “a member with fees up to date can book” fails. What’s most likely?",
+      "opciones": [
+        "That everybody is being rejected",
+        "That the suspension works better than before",
+        "That the second test is out of date"
+      ],
+      "explicacion": "That everybody is rejected. Then the first one passes for a reason that has nothing to do with the suspension. The second is the one that warns. It could be out of date if it had now been decided that a member with fees up to date can’t book, and nothing like that appears in the case. That’s why it’s worth running together the test of what gets stopped and the test of what gets allowed."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A community radio station feared that its music provider would cut the service, and prepared its own playlist for that case. Today the provider announces that it’s going to insert advertising. Where is the risk now?",
+      "opciones": [
+        "In the same place: it’s still the provider",
+        "In what goes on air while the service is working",
+        "In the station’s own playlist, which has to grow"
+      ],
+      "explicacion": "In what goes on air. The defence starts when the service is cut, and with advertising it isn’t cut: it will never start. It’s true that it comes from the same provider, but what can happen changed, and so did when it’s noticed. The playlist may be useful for one of the ways out, and making it longer doesn’t answer where the problem is."
+    }
+  }
+}
