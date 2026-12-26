@@ -1,5 +1,5 @@
 {
-  "original": "6477515f25af",
+  "original": "944de99eaf84",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -97,6 +97,10 @@
       "titulo": "unittest: Distinguishing test iterations using subtests",
       "por_que": "Classes 4 and 16. Read: that section. With subTest, one failing row does not hide the others. Link only."
     },
+    "flask-before-request": {
+      "titulo": "API: before_request and request.endpoint (Flask)",
+      "por_que": "Class 4. Read: before_request, request.endpoint and request.url_rule. It says that a function registered this way runs before each request and can stop it, and how to know which route matched. Link only."
+    },
     "inyeccion-owasp": {
       "titulo": "Injection Prevention Cheat Sheet",
       "por_que": "Class 5. Read: “Injection Prevention Rules” and the part on SQL. It joins the different cases into a single cause: data and commands mixed together."
@@ -161,13 +165,45 @@
       "titulo": "LLM10:2026 Improper Output Handling",
       "por_que": "Classes 5 and 6. Read in full. It treats what a model writes as someone else’s text before passing it to a page, a query or a program."
     },
+    "xss-mdn": {
+      "titulo": "Cross-site scripting (XSS)",
+      "por_que": "Class 6. Read: “Overview”, “Anatomy of an XSS attack” and “Output encoding”, with its contexts. It explains what code running in a page can do and why each place needs a different encoding."
+    },
+    "innerhtml-mdn-es": {
+      "titulo": "Element: innerHTML",
+      "por_que": "Class 6. Read: the security considerations. It says that a <script> added this way does not run and that there are other ways of running code. In Spanish."
+    },
+    "innerhtml-mdn-en": {
+      "titulo": "Element: innerHTML property",
+      "por_que": "Class 6. Read: “Security considerations”, in English."
+    },
+    "textcontent-mdn-es": {
+      "titulo": "Node: textContent",
+      "por_que": "Class 6. Read: the differences from innerHTML. It says that the text is not processed as HTML. In Spanish."
+    },
+    "textcontent-mdn-en": {
+      "titulo": "Node: textContent property",
+      "por_que": "Class 6. Read: “Differences from innerHTML”, in English."
+    },
+    "esquema-javascript-mdn": {
+      "titulo": "javascript: URLs",
+      "por_que": "Class 6. Read: the description and the examples with href. It explains when an address with that scheme runs and what void is for."
+    },
+    "flask-plantillas": {
+      "titulo": "Templates (Flask)",
+      "por_que": "Class 6. Read: “Jinja Setup” and “Controlling Autoescaping”. It says in which templates Flask escapes on its own and what the safe filter does. Link only."
+    },
+    "script-whatwg": {
+      "titulo": "HTML Standard, “Restrictions for contents of script elements”",
+      "por_que": "Class 6. Read: the first paragraph of that section. It recommends escaping “</script” inside the strings of a script."
+    },
     "csp-owasp": {
       "titulo": "Content Security Policy Cheat Sheet",
       "por_que": "Class 7. Read: “Defense in Depth”, “Policy Delivery” and “Strict CSP”. It shows a policy with a nonce and the report-only mode."
     },
     "csp-mdn": {
       "titulo": "Content Security Policy (CSP)",
-      "por_que": "Class 7. Read: the parts on nonces, inline scripts, protection against framing and testing a policy. It expands on how the browser applies the policy."
+      "por_que": "Classes 6 and 7. Read: the parts on nonces, inline scripts, protection against framing and testing a policy. It expands on how the browser applies the policy; class 6 mentions it as a second barrier."
     },
     "cabeceras-owasp": {
       "titulo": "HTTP Security Response Headers Cheat Sheet",
@@ -203,7 +239,7 @@
     },
     "ingreso-owasp": {
       "titulo": "Authentication Cheat Sheet",
-      "por_que": "Class 8. Read: “Authentication and Error Messages” and “Login Throttling”. It compares responses that reveal whether an account exists, and ways to limit attempts."
+      "por_que": "Class 8. Read: “Authentication and Error Messages”, “Protect Against Automated Attacks” and “Login Throttling”. It compares responses that reveal whether an account exists, and ways to limit attempts."
     },
     "ingreso-owasp-es": {
       "titulo": "Implement Digital Identity (OWASP Developer Guide, in Spanish)",
@@ -211,11 +247,31 @@
     },
     "recuperacion-owasp": {
       "titulo": "Forgot Password Cheat Sheet",
-      "por_que": "Class 8. Read: “Forgot Password Request”, “URL Tokens” and the notes on the Host header. It gives the conditions a recovery link has to meet."
+      "por_que": "Class 8. Read: “Forgot Password Request”, “User Resets Password”, “URL Tokens” and the notes on the Host header. It gives the conditions a recovery link has to meet."
     },
     "intentos-nist": {
       "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
       "por_que": "Class 8. Read: §3.2.2. It sets a maximum of consecutive failed attempts and suggests increasing waits. Link only."
+    },
+    "secrets-python-es": {
+      "titulo": "secrets: Generate secure random numbers for managing secrets (Python, in Spanish)",
+      "por_que": "Class 8. Read: “Generating tokens” and “How many bytes should tokens use?”. It gives the function that builds the link’s token, and its size. This card opens the Spanish edition, with parts in English. Link only."
+    },
+    "secrets-python-en": {
+      "titulo": "secrets: Generate secure random numbers for managing secrets",
+      "por_que": "Class 8. Read: “Generating tokens” and “How many bytes should tokens use?”. It is the same documentation in English. Link only."
+    },
+    "host-mdn-es": {
+      "titulo": "Host (MDN, in Spanish)",
+      "por_que": "Class 8. Read in full. It is a request header: it says which server is being addressed, and it is sent by whoever makes the request. This card opens the Spanish edition."
+    },
+    "host-mdn-en": {
+      "titulo": "Host header",
+      "por_que": "Class 8. Read in full. It is the same page in English."
+    },
+    "mock-python": {
+      "titulo": "unittest.mock: mock object library",
+      "por_que": "Class 8. Read: wraps, call_count and “Where to patch”. It is what the practice uses to count how many times a hash is calculated without changing its result. Link only."
     },
     "sesiones-owasp": {
       "titulo": "Session Management Cheat Sheet",
@@ -224,6 +280,18 @@
     "flask-sesiones": {
       "titulo": "Quickstart: Sessions (Flask)",
       "por_que": "Class 9. Read: that section. It warns that Flask’s session cookie is signed, but its content can be read. Link only."
+    },
+    "flask-config": {
+      "titulo": "Configuration Handling (Flask)",
+      "por_que": "Class 9. Read: SECRET_KEY, the options that start with SESSION_COOKIE and PERMANENT_SESSION_LIFETIME. It says which attributes the session cookie has if nothing is changed and that a signature is accepted for up to 31 days. Link only."
+    },
+    "guia-cookies-mdn-es": {
+      "titulo": "HTTP cookies",
+      "por_que": "Class 9. Read: what they are used for, session cookies, Secure and HttpOnly, and SameSite. It does not cover the name prefixes, and some parts are older than those on the English page. In Spanish."
+    },
+    "guia-cookies-mdn-en": {
+      "titulo": "Using HTTP cookies",
+      "por_que": "Class 9. Read: what they are used for, how long they last, the security section and the prefixes. It recommends renewing the session cookie when the person signs in."
     },
     "cookies-mdn": {
       "titulo": "Set-Cookie header",
@@ -275,7 +343,7 @@
     },
     "url-python": {
       "titulo": "urllib.parse: URL parsing security",
-      "por_que": "Class 12. Read: that section. It warns that splitting an address into parts is not the same as validating it. Link only."
+      "por_que": "Classes 6 and 12. Read: that section and, for class 6, urlsplit. It warns that splitting an address into parts is not the same as validating it. Link only."
     },
     "secretos-owasp": {
       "titulo": "Secrets Management Cheat Sheet",

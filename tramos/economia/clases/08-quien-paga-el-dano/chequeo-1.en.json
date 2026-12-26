@@ -1,0 +1,28 @@
+{
+  "original": "64499558b98d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A company can fix a flaw in its program for 700. If it doesn’t, it loses 200 and five customers lose 150 each, with nobody paying them for it. What’s the better choice?",
+      "opciones": [
+        "Not fixing, for the company and for everyone together",
+        "Fixing, for the company and for everyone together",
+        "Not fixing for the company; fixing for everyone together"
+      ],
+      "explicacion": "There are two calculations. The company compares 200 with 700 and is better off not fixing. Everyone together loses 200 plus 750, that is 950, and fixing costs 700. The first option stops at the company’s calculation. The second assumes the company already looks at what the others lose, and in this case nobody charges it for that."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A bicycle workshop didn’t update its booking system and one day’s bookings were lost. Which of these costs is an externality?",
+      "opciones": [
+        "The hours the workshop spent rebuilding its diary",
+        "A customer’s wasted trip, which nobody pays her for",
+        "The discount the contract makes the workshop give a customer"
+      ],
+      "explicacion": "The customer’s trip: she didn’t decide not to update and nobody pays her for it. The hours are lost by the workshop, which is the one that decided. The discount benefits someone else, but it comes out of the workshop’s pocket by contract: it’s already in its calculation. What makes something an externality is that the cost stays out of the calculation of whoever decides."
+    },
+    "c1-3": {
+      "enunciado": "Go back to Rita: updating costs her 600; if she doesn’t, she loses 150 and each shop, 100. From how many shops is it better to update, looking at everyone together? Does that change Rita’s decision?",
+      "respuesta_modelo": "From 5: 150 plus 500 is 650, more than 600. With 4 it’s 550 and it isn’t worth it. Rita’s decision doesn’t change: for her it’s still 150 against 600, with 5 shops or with 50.",
+      "explicacion": "The number of people affected moves everyone’s calculation and leaves the decider’s where it was. That’s why “there are many of us” isn’t enough of an argument for Rita, as long as nobody brings that cost into her calculation."
+    }
+  }
+}

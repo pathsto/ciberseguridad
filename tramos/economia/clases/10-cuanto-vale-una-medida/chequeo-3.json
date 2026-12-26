@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Volvé a la imprenta: como mucho un incidente por año, con 5 % de probabilidad, de 80 000. Cierra si paga más de 40 000 por incidentes en un año. ¿Qué opción deja más chica la probabilidad de cerrar?",
+      "opciones": [
+        "A: medida de 1000 que baja la probabilidad a la mitad",
+        "B: seguro de 3500, con franquicia de 20 000 y tope de 100 000",
+        "C: seguro de 2000, con franquicia de 10 000 y tope de 30 000"
+      ],
+      "correcta": 1,
+      "explicacion": "La B. Si hay un incidente, el seguro paga 60 000 y la imprenta, 20 000: no cierra, mientras el seguro pague. Con la A, un 2,5 % de los años hay un incidente entero y cierra. La C tiene la franquicia más baja, pero paga como mucho 30 000: quedan 50 000, y la probabilidad de cerrar sigue en 5 %."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "La misma imprenta, pero ahora puede pagar 80 000 en un año sin problemas. Quiere gastar lo menos posible a lo largo de muchos años. ¿Qué le conviene?",
+      "opciones": [
+        "La A",
+        "La B",
+        "No hacer nada"
+      ],
+      "correcta": 0,
+      "explicacion": "La A: cuesta 1000 y deja 2000, 3000 en total. No hacer nada son 4000. La B cuesta 3500 y deja 1000: 4500. El mismo riesgo y los mismos precios dan otra decisión, porque cambió lo que la imprenta puede soportar."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Se simulan mil años. Con la medida P, 21 años pasan un monto que importa. Con la Q, 18. Al repetir la simulación, la P da 17, 25, 20 y 23. Alguien concluye: «La Q protege más». ¿Se sostiene?",
+      "respuesta_modelo": "No. La diferencia es de 3 años, y la P sola se movió entre 17 y 25 al repetir. Con esos sorteos no se ordenan.",
+      "explicacion": "Tampoco se probó que protejan igual: solo que esta simulación no alcanza para distinguirlas. Para elegir se puede mirar el costo más la pérdida promedio, que se calcula sin sorteos."
+    }
+  ]
+}

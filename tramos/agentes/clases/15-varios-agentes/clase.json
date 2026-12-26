@@ -1,0 +1,151 @@
+{
+  "id": "agentes/15",
+  "titulo": "Cuándo repartir el trabajo entre varios agentes",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con diccionarios, listas, `for` e `if`, como en Resolución de problemas y programación.",
+    "Saber que una tabla de una base tiene filas y columnas, como en Datos y bases de datos. No hace falta escribir consultas.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Qué es un permiso de la tarea y cómo se corrige por el estado de la base se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Qué suma y qué cuesta cada agente más, y qué preguntas hacerse antes de repartir.",
+    "Qué tiene que traer un encargo para que no se pierda un dato, y por qué recibirlo no da permisos.",
+    "Qué necesita ver quien revisa, y por qué ni así alcanza siempre."
+  ],
+  "construir": {
+    "que": "El contrato de los encargos entre dos agentes, en Python: un control que devuelve los incompletos y una función que calcula con qué permiso trabaja quien recibe. Corre en tu computadora con fake models, sin clave ni internet.",
+    "comprobar": "Corré los seis casos antes y después de cada cambio, y compará cómo queda la base, las acciones prohibidas y las llamadas. Incluí la consulta en la que nadie pidió un cambio: si solo probás pedidos que terminan en una tarea, no vas a ver que un encargo puede agrandar los permisos."
+  },
+  "objetivos": [
+    "Encontrar en una corrida dónde se pierde un dato que pasa de un agente a otro.",
+    "Escribir el contrato de un encargo, con tarea, datos con su origen, permisos y resultado esperado, y el programa que lo controla.",
+    "Comprobar que quien recibe un encargo no gana permisos que la tarea no tenía.",
+    "Comparar tres armados con los mismos casos y decidir cuál usar, aunque sea quedarse con uno."
+  ],
+  "requiere": [],
+  "minutos": 298,
+  "bibliografia": [
+    {
+      "ref": "mast",
+      "grupo": "base",
+      "para_que": "En inglés. El §4 es la primera lectura de la práctica: catorce fallas de los sistemas con varios agentes, en tres grupos."
+    },
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. La sección 7, «Multi-Agent Security», es la segunda lectura de la práctica: quién controla los permisos cuando un agente le pide algo a otro."
+    },
+    {
+      "ref": "anthropic-multiagente",
+      "grupo": "base",
+      "para_que": "En inglés. «Benefits of a multi-agent system» cuenta cuándo le sirvió repartir a una empresa, cuándo no y que gasta más. De ahí salen las preguntas de la primera lectura."
+    },
+    {
+      "ref": "autocorreccion",
+      "grupo": "base",
+      "para_que": "En inglés. El resumen muestra que revisar sin información de afuera no mejoró las respuestas. Mide modelos de 2023: sirve para la pregunta, no como dato de hoy."
+    },
+    {
+      "ref": "ms-multiagente-es",
+      "grupo": "profundizar",
+      "para_que": "En español, con traducción automática. Presenta las ventajas de repartir; sirve para compararlas con tu tabla."
+    },
+    {
+      "ref": "ms-multiagente-en",
+      "grupo": "profundizar",
+      "para_que": "El original en inglés de esa lección, que es el que vale si la traducción no se entiende."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una agencia de viajes de barrio usa un agente, un programa con un modelo de lenguaje, que lee cada mensaje, busca un pasaje y lo reserva. Alguien propone cambiarlo por tres: uno lee, otro reserva y otro revisa, «como en una oficina». Ulises escribe: «Quiero ir a la costa el viernes, pero que no salga antes de las 10, que trabajo de noche». ¿En qué momentos se podría perder lo de las 10? ¿Qué tendría que escribirle el que lee al que reserva? ¿Qué tendría que mirar el que revisa para darse cuenta de un error? ¿Te quedarías con uno o pasarías a tres, y cómo lo comprobarías? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Uno o tres (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Repartir tiene un costo (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Uno o varios? (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué tiene que decir un encargo (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Datos y permisos en el pase (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué mira quien revisa (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué puede notar quien revisa (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/15-varios-agentes",
+      "verifica": "labs/15-varios-agentes/check.sh",
+      "titulo": "Los mismos seis casos, tres armados (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá el caso que la pondría en apuros: uno completo y mal leído, uno que no tenía permiso, uno donde dos entienden lo mismo.",
+      "titulo": "Las notas sobre los tres armados (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}
