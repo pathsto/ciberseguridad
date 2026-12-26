@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "c1-1",
-      "enunciado": "Caso ficticio. En un club de remo, dos socias suben cada una su `equipo.jpg`, y la segunda foto tapa a la primera. Otra persona sube `../portada.jpg` y cambia la portada del sitio. ¿Qué cambio arregla las dos cosas?",
+      "enunciado": "Caso ficticio. En un club de remo, dos socias suben cada una su `equipo.jpg`, y la segunda foto tapa a la primera. Otra persona sube `../cartel.jpg`, un nombre que no existía, y su foto queda fuera de la carpeta de fotos, entre las imágenes del sitio. ¿Qué cambio arregla las dos cosas?",
       "tipo": "opcion",
       "opciones": [
         "Avisar que ya hay un archivo con ese nombre y pedir otro",
@@ -10,7 +10,7 @@
         "Que el servidor elija el nombre y la carpeta"
       ],
       "correcta": 2,
-      "explicacion": "Que elija el servidor. Las dos fallas tienen la misma causa: el nombre que llega decide el lugar. El error más probable es el segundo, que apunta a la portada: las dos `equipo.jpg` se siguen tapando, y `....//portada.jpg` vuelve a armar el `../`. Avisar del nombre repetido cuida solo la primera."
+      "explicacion": "Que elija el servidor. Las dos fallas tienen la misma causa: el nombre que llega decide el lugar. El error más probable es el segundo, que apunta al cartel: las dos `equipo.jpg` se siguen tapando, y `....//cartel.jpg` vuelve a armar el `../`. Avisar del nombre repetido cuida solo la primera: `../cartel.jpg` no estaba repetido."
     },
     {
       "id": "c1-2",

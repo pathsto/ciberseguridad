@@ -2,13 +2,13 @@
   "original": "d446548201bd",
   "preguntas": {
     "final-1": {
-      "enunciado": "Fictional case. A museum receives photo collections in a `.zip`, which is a file with others inside. It saves the `.zip` under a random name, in a private folder. Then it opens it and writes each photo under the name it carries inside. What’s missing?",
+      "enunciado": "Fictional case. A museum receives photo collections in a `.zip`, which is a file with others inside. It saves the `.zip` under a random name, in a private folder. Then it opens it and writes each photo under the name it carries inside. What’s missing so that no photo overwrites another or lands outside the folder?",
       "opciones": [
         "Nothing: the name of the file that arrived is no longer used",
         "Choosing the name of each photo inside as well",
         "Checking the signature of the `.zip` before opening it"
       ],
-      "explicacion": "The names inside were also written by whoever built the `.zip`, and one can carry `../`. The most likely mistake is the first one: the rule was followed with the outer file and not with the others. The signature of the `.zip` says how it starts and not what the photos are called. Checking the resolved path of each one works too."
+      "explicacion": "The names inside were also written by whoever built the `.zip`, and one can carry `../`. The most likely mistake is the first one: the rule was followed with the outer file and not with the others. The signature of the `.zip` says how it starts and not what the photos are called. Checking the resolved path of each one keeps it from landing outside, but doesn’t stop one from overwriting another with the same name."
     },
     "final-2": {
       "enunciado": "Fictional case. A recipe site accepts photos of up to 5 MB and a total of 100 MB per account. One account uploads 200,000 allowed files of 100 bytes: about 20 MB. The server becomes extremely slow. Which limit was missing?",

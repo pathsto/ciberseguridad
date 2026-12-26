@@ -135,6 +135,8 @@ Without installing: use **outputs B**, **C** and the first half of **D**.
    | `test_cupo` | After 10 files, Alma’s next one receives 409, and Bruno can still upload |
 
    `datos.imagen(60, 160, 80)` builds another photo; the three numbers are the color. `datos.imagen(1, 2, 3, lado=1000, nivel=0)` builds a huge one. To repeat something ten times: `for _ in range(10):`.
+
+   To start, copy `test_permiso` with its indentation, and change its name and what it uploads. `self.assertEqual(a, b)` fails if `a` and `b` are different; `self.assertIn(a, (403, 404))`, if `a` isn’t in the list. `PAGINA` and `FOTO` are contents ready to upload.
 3. Predict which ones will fail and run `python pruebas.py`. The five new ones and `test_permiso` have to fail. If one passes without the fix, it isn’t testing what it says.
 
 **Then, the fix** (40 min). Change `subir` piece by piece and run the tests after each one.
@@ -161,7 +163,7 @@ Without installing: write the tests, `tipo_permitido` and `subir` on paper. Foll
    | `test_tipo` | A real photo that says it’s `text/html` comes back as `image/png`, with `nosniff`, and is displayed |
    | `test_presupuesto` | The PDF comes back whole and with a `Content-Disposition` that starts with `attachment` |
 
-   Headers are read with `respuesta.headers.get("X-Content-Type-Options")`. All three have to fail.
+   Headers are read with `respuesta.headers.get("X-Content-Type-Options")`. The PDF is `pdf()`, and the declared type goes at the end: `tipo="application/pdf"`. All three have to fail.
 2. Fix `devolver`:
    - look up the row and then the repair, with `reparacion_de(cuenta, fila["reparacion"])`. If either is missing, 404;
    - pass `send_file` `mimetype=fila["tipo"]`, which the server has now decided, and `as_attachment=fila["tipo"] not in IMAGENES`;
@@ -193,7 +195,7 @@ All six routes require being signed in. `persona` (person) is always the session
 | | Route | What it does |
 | --- | --- | --- |
 | A | Upload | Converts the extension to lowercase and checks that it’s `.pdf` or `.jpg`. Notes the type that goes with that extension. Saves under a random name in a private folder |
-| B | Cover | Joins `/coro/portadas` with the name that comes in the address and resolves the path. If the text of the path starts with `/coro/portadas`, it opens that file. If not, 404 |
+| B | Cover | The covers are JPG photos that the choir put there, not a member, and they’re for everyone. Joins `/coro/portadas` with the name that comes in the address and resolves the path. If the text of the path starts with `/coro/portadas`, it sends that file as `image/jpeg`, with `nosniff`. If not, 404 |
 | C | View | Looks up the file by number and by `persona`; if there’s none, 404. Sends the noted type and `nosniff`. Displays the JPGs and downloads the PDFs |
 | D | Thumbnail | Looks up the small copy of a photo by number and sends it as `image/jpeg`, with `nosniff` |
 | E | Previous version | Looks up by number and by `persona`; if there’s none, 404. Sends the type the browser declared when it was uploaded, with `nosniff`, and displays it |

@@ -120,6 +120,8 @@ Sin instalar: usá las **salidas B**, **C** y la primera mitad de **D**.
    | `test_cupo` | Después de 10 archivos, el siguiente de Alma recibe 409, y Bruno todavía puede subir |
 
    `datos.imagen(60, 160, 80)` arma otra foto; los tres números son el color. `datos.imagen(1, 2, 3, lado=1000, nivel=0)` arma una enorme. Para repetir algo diez veces: `for _ in range(10):`.
+
+   Para empezar, copiá `test_permiso` con su sangría, cambiale el nombre y lo que sube. `self.assertEqual(a, b)` falla si `a` y `b` son distintos; `self.assertIn(a, (403, 404))`, si `a` no está en la lista. `PAGINA` y `FOTO` ya son contenidos listos para subir.
 3. Predecí cuáles van a fallar y corré `python pruebas.py`. Tienen que fallar las cinco nuevas y `test_permiso`. Si una pasa sin el arreglo, no está probando lo que dice.
 
 **Después, el arreglo** (40 min). Cambiá `subir` por partes y corré las pruebas después de cada una.
@@ -146,7 +148,7 @@ Sin instalar: escribí las pruebas, `tipo_permitido` y `subir` en papel. Seguí 
    | `test_tipo` | Una foto de verdad que dice ser `text/html` vuelve como `image/png`, con `nosniff`, y se muestra |
    | `test_presupuesto` | El PDF vuelve entero y con `Content-Disposition` que empieza con `attachment` |
 
-   Las cabeceras se leen con `respuesta.headers.get("X-Content-Type-Options")`. Tienen que fallar las tres.
+   Las cabeceras se leen con `respuesta.headers.get("X-Content-Type-Options")`. El PDF es `pdf()`, y el tipo declarado va al final: `tipo="application/pdf"`. Tienen que fallar las tres.
 2. Arreglá `devolver`:
    - buscá la fila y después la reparación, con `reparacion_de(cuenta, fila["reparacion"])`. Si no hay una u otra, 404;
    - a `send_file` pasale `mimetype=fila["tipo"]`, que ahora lo decidió el servidor, y `as_attachment=fila["tipo"] not in IMAGENES`;
@@ -178,7 +180,7 @@ Las seis rutas piden haber entrado. `persona` es siempre la cuenta de la sesión
 | | Ruta | Qué hace |
 | --- | --- | --- |
 | A | Subir | Pasa la extensión a minúsculas y mira que sea `.pdf` o `.jpg`. Anota el tipo que le toca a esa extensión. Guarda con un nombre al azar en una carpeta privada |
-| B | Portada | Une `/coro/portadas` con el nombre que llega en la dirección y resuelve la ruta. Si el texto de la ruta empieza con `/coro/portadas`, abre ese archivo. Si no, 404 |
+| B | Portada | Las portadas son fotos JPG que puso el coro, no un integrante, y son para todos. Une `/coro/portadas` con el nombre que llega en la dirección y resuelve la ruta. Si el texto de la ruta empieza con `/coro/portadas`, manda ese archivo como `image/jpeg`, con `nosniff`. Si no, 404 |
 | C | Ver | Busca el archivo por número y por `persona`; si no hay, 404. Manda el tipo anotado y `nosniff`. Muestra los JPG y descarga los PDF |
 | D | Miniatura | Busca por número la copia chica de una foto y la manda como `image/jpeg`, con `nosniff` |
 | E | Versión anterior | Busca por número y por `persona`; si no hay, 404. Manda el tipo que declaró el navegador al subirla, con `nosniff`, y la muestra |

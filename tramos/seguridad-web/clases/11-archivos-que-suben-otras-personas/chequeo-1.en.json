@@ -2,13 +2,13 @@
   "original": "96b2d3c31742",
   "preguntas": {
     "c1-1": {
-      "enunciado": "Fictional case. In a rowing club, two members each upload their own `equipo.jpg`, and the second photo overwrites the first. Someone else uploads `../portada.jpg` and changes the site’s cover. Which change fixes both things?",
+      "enunciado": "Fictional case. In a rowing club, two members each upload their own `equipo.jpg`, and the second photo overwrites the first. Someone else uploads `../cartel.jpg`, a name that didn’t exist yet, and their photo ends up outside the photos folder, among the site’s own images. Which change fixes both things?",
       "opciones": [
         "Warning that there’s already a file with that name and asking for another",
         "Removing `../` from the name before saving",
         "The server choosing the name and the folder"
       ],
-      "explicacion": "The server choosing. Both faults have the same cause: the name that arrives decides the place. The most likely mistake is the second one, which targets the cover: the two `equipo.jpg` still overwrite each other, and `....//portada.jpg` puts the `../` back together. Warning about the repeated name only takes care of the first."
+      "explicacion": "The server choosing. Both faults have the same cause: the name that arrives decides the place. The most likely mistake is the second one, which targets the poster (`cartel`): the two `equipo.jpg` still overwrite each other, and `....//cartel.jpg` puts the `../` back together. Warning about the repeated name only takes care of the first: `../cartel.jpg` wasn’t repeated."
     },
     "c1-2": {
       "enunciado": "Fictional case. A program opens floor plans by name. It joins the folder with the name, resolves the path and accepts it if it starts with the text `/datos/planos`. Which name passes the check and is outside?",

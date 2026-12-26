@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio. Un museo recibe colecciones de fotos en un `.zip`, que es un archivo con otros adentro. Guarda el `.zip` con un nombre al azar, en una carpeta privada. Después lo abre y escribe cada foto con el nombre que trae adentro. ¿Qué falta?",
+      "enunciado": "Caso ficticio. Un museo recibe colecciones de fotos en un `.zip`, que es un archivo con otros adentro. Guarda el `.zip` con un nombre al azar, en una carpeta privada. Después lo abre y escribe cada foto con el nombre que trae adentro. ¿Qué falta para que ninguna foto tape a otra ni caiga fuera de la carpeta?",
       "tipo": "opcion",
       "opciones": [
         "Nada: el nombre del archivo que llegó ya no se usa",
@@ -10,7 +10,7 @@
         "Comprobar la firma del `.zip` antes de abrirlo"
       ],
       "correcta": 1,
-      "explicacion": "Los nombres de adentro también los escribió quien armó el `.zip`, y uno puede traer `../`. El error más probable es el primero: la regla se cumplió con el archivo de afuera y no con los otros. La firma del `.zip` dice cómo empieza y no cómo se llaman las fotos. También sirve comprobar la ruta resuelta de cada una."
+      "explicacion": "Los nombres de adentro también los escribió quien armó el `.zip`, y uno puede traer `../`. El error más probable es el primero: la regla se cumplió con el archivo de afuera y no con los otros. La firma del `.zip` dice cómo empieza y no cómo se llaman las fotos. Comprobar la ruta resuelta de cada una evita que caiga afuera, pero no que una tape a otra con el mismo nombre."
     },
     {
       "id": "final-2",

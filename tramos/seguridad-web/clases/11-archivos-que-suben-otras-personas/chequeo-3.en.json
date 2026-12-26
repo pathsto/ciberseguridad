@@ -17,7 +17,7 @@
         "With the type declared by whoever uploaded them and `nosniff`",
         "With the type from its list and `Content-Disposition: attachment`"
       ],
-      "explicacion": "With the type from its list and as a download. Accepting a format doesn’t oblige you to display it. The most likely mistake is the second one: `nosniff` makes the browser respect the type that travels, and there someone else chose that type."
+      "explicacion": "With the type from its list and as a download. Accepting a format doesn’t oblige you to display it. The most likely mistake is the second one: `nosniff` makes the browser respect the type that travels, and there someone else chose that type. Something similar happens in the seed library: with `text/html`, `nosniff` stops nothing and a fact sheet’s script runs as part of the site. The `.html` fact sheets can be accepted if they’re downloaded with `attachment`."
     },
     "c3-3": {
       "enunciado": "Fictional case. A PNG passed the extension and signature rule. Later someone discovers that it has a text stuck on at the end. What can be said about the rule?",
