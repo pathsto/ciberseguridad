@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una página muestra las opiniones de sus visitantes tal como llegan, con sus etiquetas. Para evitar problemas, el equipo le indica al navegador que ejecute solo los scripts que el servidor marcó como propios. El navegador lo cumple. ¿Qué queda sin resolver?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: si no se ejecuta código, una opinión ya es solo texto",
+        "Que una opinión todavía puede cambiar lo que la página muestra",
+        "Que los scripts propios también dejan de ejecutarse"
+      ],
+      "correcta": 1,
+      "explicacion": "Que una opinión puede cambiar lo que se ve. Con sus etiquetas puede agregar un título, un enlace o un aviso falso, y nada de eso es un script. Los propios siguen andando, porque están marcados. El error más común es pensar que lo único peligroso es el código. La página sigue mezclando lo que escribió el sitio con lo que escribió otra persona, y eso se arregla al armarla."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un foro manda una política con nonce. Para ahorrar trabajo, el programa inventa un valor al azar cada medianoche y lo usa todo el día. A las 10, alguien copia el nonce del código de la página y publica un mensaje con un `<script>` que lo lleva. El foro no escapa los mensajes. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se ejecuta para quien abra ese mensaje hasta la medianoche",
+        "No se ejecuta: el navegador nota que ese nonce ya se usó",
+        "No se ejecuta: el nonce de un mensaje no vale como el de la página"
+      ],
+      "correcta": 0,
+      "explicacion": "Se ejecuta. El navegador compara dos textos, el de la cabecera y el de la etiqueta, y ese día son iguales. No lleva la cuenta de cuáles ya vio, ni sabe qué etiqueta vino en un mensaje. Que sea al azar no alcanza: también tiene que ser nuevo en cada respuesta. Así, el valor que alguien copia ya no sirve para la siguiente."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un sitio muestra los comentarios sin escape y manda una política activa con `script-src` y un nonce nuevo por respuesta. Llegan dos comentarios: `<b onmouseover=\"document.title='x'\">Hola</b>` y `<a href=\"https://otro.example\">Pagá acá</a>`. ¿Qué hace cada uno?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno hace nada, porque los dos traen etiquetas ajenas",
+        "El primero cambia el título, porque no usa `<script>`; el segundo es un enlace",
+        "El primero no ejecuta su código; el segundo es un enlace que anda"
+      ],
+      "correcta": 2,
+      "explicacion": "El primero queda en negrita y su código no se ejecuta: `script-src` también frena lo que está escrito en un atributo, que no puede llevar nonce. El segundo no tiene código, así que aparece como cualquier enlace del sitio, y lleva a otro lado. Quien elige la segunda opción cree que la política mira solo las etiquetas `<script>`. El arreglo de los dos es el mismo: escapar el comentario."
+    }
+  ]
+}

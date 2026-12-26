@@ -1,0 +1,32 @@
+{
+  "original": "839cc1bb17d0",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A program opens a connection to a server and requests two pages in a row. The first response is a 200 and brings `Content-Language: es`. The second is a 404 and does not bring that header. What does the program know about the language of the second page?",
+      "opciones": [
+        "That it is in Spanish: both came over the same connection",
+        "That it is in Spanish: it is the same server, and it already said so",
+        "Nothing: each response brings its own headers"
+      ],
+      "explicacion": "Nothing. A header describes the response that brings it. The connection carries one response after another, and none inherits what the previous one said. Being the same server is not enough either: it may build its error pages somewhere else. It matters today because the limits you are going to set on the browser also travel in headers: if a response does not bring them, it does not have them."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A site builds each invitation code from the date and time of creation, down to the second, and the order number: `20270310-184502-000000417`. Whoever wrote it says that with 25 characters nobody will guess it. What do you answer?",
+      "opciones": [
+        "That it can be hit: someone who knows how it is built tries few combinations",
+        "That they are right: with 25 characters there are too many combinations to try",
+        "That passing it through SHA-256 is enough, so it stops looking like a date"
+      ],
+      "explicacion": "It can be hit. What matters is not the length, but how many values are possible for someone who knows the recipe: a few seconds of margin and a number that goes up. SHA-256 disguises it and adds nothing: whoever is trying calculates the same hash. A value that must not be guessed comes from a random generator meant for security, such as Python’s `secrets` module. Today you are going to need one for each page."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Because of a mistake, a prescription system lets people download any patient’s prescriptions. While they look for the mistake, the team limits downloads to five per hour and sets up a warning when someone reaches the limit. What best describes what they did?",
+      "opciones": [
+        "They fixed the flaw: nobody can download the whole list",
+        "They reduced the damage and can find out; the flaw is still there",
+        "It is no use at all until they find the mistake"
+      ],
+      "explicacion": "They reduced the damage. Each person can still download five of other people’s prescriptions per hour, so the cause is untouched. Nor is it useless: five are fewer than all of them, and the warning may show that someone is using it. The two layers answer different questions, how serious it can get and why it happens. Today’s headers are of the kind that reduces the damage: it is best to say so and not to call them a fix."
+    }
+  }
+}

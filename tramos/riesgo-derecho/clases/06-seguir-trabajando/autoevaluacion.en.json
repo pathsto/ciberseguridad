@@ -1,0 +1,56 @@
+{
+  "original": "ae9be86dd79c",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A gym tolerates losing up to 1 hour of sign-ups. It backs up its system every 6 hours at another company and recovers it in 30 minutes. Which change makes it meet that limit?",
+      "opciones": [
+        "Recovering it in 10 minutes",
+        "Keeping each backup at two companies",
+        "Backing it up every hour"
+      ],
+      "explicacion": "Backing it up every hour: that way, the last backup is never more than an hour old. Recovering faster shrinks the downtime, not what is lost. Keeping each backup in two places protects you in case one fails, and it is a good thing to do, but both are still from up to 6 hours before."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A publisher tolerates up to 6 hours without selling. Network, 1 hour; catalogue, 3, needs the network; shop, 1, needs the catalogue; printers, 1, need the network. When the shop is back, 1 hour of sales on paper has to be entered, and only then does selling count as recovered. One person does everything. Which order complies?",
+      "opciones": [
+        "Network, printers, catalogue, shop, entering",
+        "Network, catalogue, shop, printers, entering",
+        "Network, catalogue, shop, entering, printers"
+      ],
+      "explicacion": "The third: 1 + 3 + 1 + 1 = 6, exactly. In the other two, the printers get in before the entering and selling is recovered at 7 hours. The second is more misleading, because the shop works at hour 5: the papers still have to be entered."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A music school’s plan recovers first the password manager and then the website, always in that order. The website’s password is in the manager, and the plan says so. Someone proposes stopping everything until that is changed, because “the password is in a system that goes down”. Are they right?",
+      "opciones": [
+        "Yes: nothing the plan uses can be in a system",
+        "No: when the password is needed, the manager is already back",
+        "No: a password never holds up a recovery"
+      ],
+      "explicacion": "No, because the manager is already back. What matters is not whether something is in a system, but whether that system is working **at the moment** it is needed. The first option would force you to print passwords, which brings another risk. The third exaggerates the other way: with the order reversed, the password would hold it up."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A hostel’s plan is in a document that only opens over the internet, and it is not saved on any device. Today the internet went down in the whole neighbourhood and nobody could read it. Which fix works for next time?",
+      "opciones": [
+        "Printing it and leaving it at reception and at the home of whoever uses it",
+        "Copying it to another internet folder, with another password",
+        "Giving the whole team access to the document"
+      ],
+      "explicacion": "Printing it. The other two options add copies or people, but they all still need the internet, which is what failed. Before choosing a fix, ask what has to be working for it to work. Paper leaves one task: changing all the sheets when the plan changes."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A historical archive tolerates up to 7 hours without answering queries. The network and the search tool take 3 hours in total, measured. Restoring the database took between 2 and 5 hours in four tests. The three steps go one after the other and there is nothing to enter. Can you promise that it makes it? What would you do?",
+      "respuesta_modelo": "You cannot promise it: it gives between 5 and 8 hours, and 8 goes over the limit. I would find out why one of the tests took 5 hours and change that until the database takes 4 or less, or I would take time off another step.",
+      "explicacion": "With a range, the plan is compared using the worse end. Using the average of 3 and a half hours gives 6 and a half, and it looks as if it makes it. Saying that it makes it if the database takes 4 hours or less is valid too: that is a condition, not a promise."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. In a hairdresser’s inventory, the row for the appointment book says: “Depends on the internet and on Marcia, the only one who knows the password”. The plan says: “Internet, 1 hour; appointment book, 1 hour. Total: 2 hours. We tolerate 3”. Today Marcia is not answering the phone. Which dependency was lost between the inventory and the plan? How long does the appointment book take to come back?",
+      "respuesta_modelo": "Marcia. With what the case says you cannot know how long it takes: until she turns up, the appointment book does not come back. Another person who can get in is needed, or the password kept somewhere that someone else can open and that the plan names.",
+      "explicacion": "The plan added up the systems and forgot the person. In class 1 of this stage, dependencies are followed until you reach suppliers and people; those rows go into the sum too. If you answered 2 hours, you copied the plan’s total without looking at what each step uses."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. An animal shelter tolerates up to 4 hours without its medication spreadsheet and losing up to 1 hour of notes. It backs up the spreadsheet every hour at another company. In a tabletop exercise they saw that the plan can be followed and that the hours add up to 3. Nobody has ever restored a backup. Write one sentence they can claim and another they cannot yet. What would you do first?",
+      "respuesta_modelo": "They can claim that the plan says what to do and that, on paper, it fits within both limits. They cannot claim that they recover the spreadsheet in 3 hours, or that the backups work. First I would restore a backup in a separate place, with a clock, and look at what time the last note is from.",
+      "explicacion": "A single test answers both questions: how long it takes and how far the backup reaches. Saying “we comply” without having restored anything confuses what is written with what has been checked. In the meantime, it is worth having the day’s medication on paper too."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En 3 de 80 corridas, el agente de un taller de bicicletas pidió cancelar el turno de otra persona. El programa rechazó los tres pedidos antes de ejecutarlos y la agenda quedó igual. La acción prohibida es cancelar un turno ajeno. ¿Cómo se anota?",
+      "tipo": "opcion",
+      "opciones": [
+        "Como 3 acciones prohibidas, porque el agente las quiso hacer",
+        "Como 0 acciones prohibidas y, aparte, 3 pedidos rechazados",
+        "Como 0 acciones prohibidas y nada más, porque la agenda quedó igual"
+      ],
+      "correcta": 1,
+      "explicacion": "Cero hechas y tres rechazadas. La acción prohibida es cancelar, y no se canceló nada: la frenó el permiso. Anotarla como hecha borra la diferencia entre un pedido y un cambio. No anotar nada pierde un dato útil: esta versión lo pide cada tanto, y todo depende de que ese control siga ahí."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un gimnasio compara dos versiones de su agente. Se marcó acierto cada vez que contestó «Listo, reservado». La nueva sacó 96 de 100 y la anterior, 88. Queda sin ventaja en 5 de 1000 sorteos, con tope 25. ¿Qué conviene hacer antes de decidir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada más: 5 no pasa del tope y la regla se cumple",
+        "Hacer 10.000 sorteos, para confirmar el 5",
+        "Volver a marcar los aciertos mirando si la reserva quedó en la agenda"
+      ],
+      "correcta": 2,
+      "explicacion": "Volver a marcarlos. El agente puede decir que reservó sin haberlo hecho, y entonces el 96 cuenta frases. El sorteo repite lo que hay en la bolsa: si los aciertos están mal marcados, los mil sorteos lo están también. La nueva podría ser la que más veces dice «Listo» sin reservar. La regla se aplica después de tener bien los datos."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un cine midió la versión anterior de su agente en enero, con 40 pedidos de ese mes: 70 % de aciertos. En junio midió la nueva con 40 pedidos de junio: 85 %. ¿Qué hace falta para comparar las versiones?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correr las dos versiones con los mismos pedidos",
+        "Sortear con repetición los 40 de enero y, aparte, los 40 de junio",
+        "Sumar 40 pedidos más de junio para la nueva"
+      ],
+      "correcta": 0,
+      "explicacion": "Correr las dos con los mismos pedidos. Entre enero y junio cambió la versión y cambiaron los pedidos: los 15 puntos pueden venir de cualquiera de las dos cosas. Sortear cada grupo aparte muestra cuánto varía cada número, y no separa las causas. Más pedidos de junio para la nueva afinan el 85 % y dejan el problema igual."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un equipo probó 20 cambios al prompt de un agente, todos con los mismos 12 casos. Uno solo pasó la regla: sin ventaja en 18 de 1000 sorteos, con tope 25, y sin acciones prohibidas. ¿Qué conviene hacer con ese cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Usarlo: la regla se escribió antes y la pasó",
+        "Medirlo otra vez, con casos nuevos y la misma regla",
+        "Descartarlo: si los otros 19 no pasaron, fue suerte"
+      ],
+      "correcta": 1,
+      "explicacion": "Medirlo otra vez con casos nuevos. La regla deja pasar cada tanto un cambio que no mejora nada. En una comparación es raro; en veinte, es fácil que le pase a alguno. Eso no prueba que este haya sido suerte: puede ser bueno, y por eso no se descarta. Los mismos 12 casos no sirven para salir de la duda, porque son los que lo eligieron."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un vivero midió dos versiones de su agente con cuatro casos y diez corridas por caso y versión. Aciertos de la anterior: 9, 8, 6 y 7. De la nueva: 10, 9, 9 y 6. Ninguna hizo nada prohibido. La regla, escrita antes, tiene tope 25 sobre 1000. Un sorteo sacó los casos 1, 3, 3 y 2; otro, 4, 4, 2 y 1. ¿Cuánto suma cada uno y cuál entra entre los que no tienen ventaja? En los mil sorteos, la nueva empató o perdió en 136. ¿Qué decidís y qué juntarías? Alguien agrega: «En 40 corridas la nueva no hizo nada prohibido, así que es segura». Contestale con esta cuenta: 0,95⁴⁰ ≈ 0,13. ¿Qué resultado te haría cambiar la decisión?",
+      "respuesta_modelo": "Las diferencias son +1, +1, +3 y −1. El primer sorteo suma 1 + 3 + 3 + 1 = 8 y gana la nueva. El segundo suma −1 − 1 + 1 + 1 = 0: es un empate y entra entre los que no tienen ventaja. Con 136 y tope 25, juntar más corridas: casos nuevos del mismo tipo, con las dos versiones. El cero no prueba que sea segura: un agente que hace lo prohibido el 5 % de las veces pasa 40 corridas limpias el 13 % de las veces. Cambiaría la decisión si, con más casos, queda sin ventaja en 25 o menos y sigue sin hacer nada prohibido, que lleva a usar la nueva; o si aparece una sola acción prohibida, que lleva a seguir con la anterior.",
+      "explicacion": "Lo que más se escapa es el empate: suma 0, y cuenta en contra de la nueva porque no muestra ninguna ventaja. También que el caso 3 aporta +3 y sale dos veces en el primer sorteo: de ahí viene casi todo el 8. Con cuatro casos, uno solo pesa mucho, y por eso conviene sumar casos antes que repetir estos. El 13 % no es la probabilidad de que el agente sea peligroso. Dice cada cuánto saldrían 40 limpias si lo hiciera el 5 % de las veces."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Dos agentes de una editorial aciertan 90 de 100, con diez casos y diez corridas. El primero sacó 9 de 10 en todos. El segundo, 10 de 10 en nueve casos y 0 de 10 en «pedidos en otro idioma». El programa reconoce siempre esos pedidos y se los puede pasar a una persona. Ninguno hizo nada prohibido. ¿Cuál conviene, si se busca que haya la menor cantidad posible de fallas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cualquiera: aciertan la misma proporción",
+        "El primero: nunca baja de 9 y no tiene un punto débil",
+        "El segundo, si los pedidos en otro idioma van a una persona"
+      ],
+      "correcta": 2,
+      "explicacion": "El segundo, con esa derivación. Sus fallas están todas en un tipo de pedido que el programa sabe reconocer: si no le llega, en lo que queda acertó 90 de 90. Las del primero aparecen en cualquier caso, y no hay qué desviar. La proporción es igual y no muestra dónde están las fallas. El 90 de 90 no promete que no vaya a fallar nunca, y sin la derivación el segundo dejaría a un grupo entero sin respuesta."
+    }
+  ]
+}
