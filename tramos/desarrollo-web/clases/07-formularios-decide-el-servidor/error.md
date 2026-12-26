@@ -11,7 +11,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 3. Si alguien guarda, vuelve atrás y toca «Guardar» otra vez con los mismos datos, queda una sola fila, porque contestamos 303.
 > 4. Recargar la página de un 422 puede repetir el envío, pero no suma una fila: con los mismos datos y las mismas reglas, vuelve a dar 422.
 > 5. Cuando la base rechazaba un envío, en la versión sin reglas, quedaba una fila a medias. Conviene buscarlas y borrarlas.
-> 6. Los arreglos con sector «Terraza» que entraron antes de tener reglas siguen en aquella base. `revisar` mira lo que llega, no lo que ya está.
+> 6. Los arreglos con sector «Sótano» que entraron antes de tener reglas siguen en aquella base. `revisar` mira lo que llega, no lo que ya está.
 > 7. Si falta un campo, el 422 lo pone Flask. Por eso, en `limpiar`, daría lo mismo `formulario[campo]` que `formulario.get(campo, "")`.
 > 8. El sector se compara con la lista en el servidor, aunque la página ofrezca solo esos cinco. No está de más.
 > 9. Podríamos contestar 400 en vez de 422 cuando un dato no cumple. Habría que avisarles a quienes ya esperan el 422.

@@ -1,7 +1,9 @@
 ---
-original: b655ee6416ed
+original: c56cc65eb685
 ---
 # Answering: yes, or what to correct
+
+What was missing in the library in the second reading: `("2", "3", "4", "5", "6", "7", "8")`, because what arrives is text, and `len(datos["motivo"]) > 100`, with no need to ask whether it’s empty, because an empty text has length 0 and is accepted.
 
 ## The route stays short
 

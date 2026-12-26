@@ -1,5 +1,7 @@
 # Contestar: sí, o qué corregir
 
+Lo que faltaba en la biblioteca de la segunda lectura: `("2", "3", "4", "5", "6", "7", "8")`, porque lo que llega es texto, y `len(datos["motivo"]) > 100`, sin preguntar si está vacío, porque un texto vacío tiene largo 0 y se acepta.
+
 ## La ruta queda corta
 
 Con las reglas en su función, la ruta solo elige entre dos respuestas:

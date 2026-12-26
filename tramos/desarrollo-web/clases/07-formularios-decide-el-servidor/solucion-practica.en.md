@@ -1,5 +1,5 @@
 ---
-original: 67953751c10a
+original: c093a2440a5e
 ---
 # A reference solution
 
@@ -18,7 +18,7 @@ There are many correct solutions. Compare what each submission gets back, not th
 
 The table doesn’t let in a title, a detail or an area that’s `NULL`, nor a title of more than 80 characters. Nor a status that isn’t one of the three.
 
-The submissions that were missing, in `envios.py`. The area Terraza (roof terrace) isn’t on the list:
+The submissions that were missing, in `envios.py`. The area Sótano (basement) isn’t on the list:
 
 ```python
 ENVIOS = {
@@ -29,7 +29,7 @@ ENVIOS = {
         "detalle": "Pasa con lluvia fuerte.", "sector": "Garaje"},
     5: {"titulo": "Botón del ascensor que hay que apretar varias veces para que pare en el piso dos",
         "detalle": "Los otros andan bien.", "sector": "Ascensor"},
-    6: {"titulo": "Barandas flojas", "detalle": "Las del lado del tanque.", "sector": "Terraza"},
+    6: {"titulo": "Barandas flojas", "detalle": "Las del lado del tanque.", "sector": "Sótano"},
     7: {"titulo": "Llave del patio", "detalle": "La tiene la señora D'Arco.", "sector": "Patio"},
     8: {"titulo": "Escalón roto", "detalle": "Es el tercero."},
     9: {"titulo": "Espejo rajado", "detalle": "El del fondo.", "sector": "Ascensor", "estado": "cerrado"},
@@ -58,7 +58,7 @@ def mandar(campos, direccion=DIRECCION):
 | 4. Title of 81 | 500 | No | The database: `CHECK (length(titulo) <= 80)` |
 | 8. `sector` missing | 500 | No | The database: `NOT NULL` |
 
-That’s **eight** new rows. A repair with no title, no detail and no area got in, and one on the “Terraza”, which isn’t on the list. Whoever sent number 8 is told by the page “Internal Server Error” and that the server is overloaded or has an error. It doesn’t name the field.
+That’s **eight** new rows. A repair with no title, no detail and no area got in, and one on the “Sótano”, which isn’t on the list. Whoever sent number 8 is told by the page “Internal Server Error” and that the server is overloaded or has an error. It doesn’t name the field.
 
 **What this doesn’t prove:** that the database is badly made. It enforced every rule it had written down.
 
@@ -142,7 +142,7 @@ In `nuevo.html`, the two fields that were missing:
 | 3. Title of spaces | 422 | 422 | Server |
 | 4. Title of 81 | 422 | no | Browser: `maxlength` |
 | 5. Title of 80 | 303 | 303 | Nothing |
-| 6. Area “Terraza” | 422 | no | Browser: the list doesn’t offer it |
+| 6. Area “Sótano” | 422 | no | Browser: the list doesn’t offer it |
 | 7. Detail with D'Arco | 303 | 303 | Nothing |
 | 8. `sector` missing | 422 | no | Browser: the page always sends all three |
 | 9. With an extra `estado` | 303 | no | Browser: the page doesn’t have that field |

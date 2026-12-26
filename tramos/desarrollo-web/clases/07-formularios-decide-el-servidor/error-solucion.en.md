@@ -1,5 +1,5 @@
 ---
-original: 6693e66cdb78
+original: 7dac836bf7a3
 ---
 # Solution: the notes for whoever comes next
 
@@ -18,7 +18,7 @@ The wrong ones are **3**, **5** and **7**.
 - **1** is what submission 3 and the screen gave. For `required`, a space is already something.
 - **2** separates two things that often get mixed up: protecting the database and deciding what’s accepted.
 - **4** is about reloading, as 3 is about going back, and it’s correct: here the `POST` is repeated, but it doesn’t meet the rules. That’s why there’s no need for a 303 after an error.
-- **6** is also about rows from the earlier version, and it’s correct: adding a rule doesn’t correct what got in without it. You can see it in `sin-reglas.db`, which still has its “Terraza” row.
+- **6** is also about rows from the earlier version, and it’s correct: adding a rule doesn’t correct what got in without it. You can see it in `sin-reglas.db`, which still has its “Sótano” row.
 - **8** is the idea of the class. The page’s list is a help; the server’s, the rule.
 - **9** is correct: 422 is a choice. What breaks something is changing it without telling anyone.
 

@@ -15,7 +15,7 @@ Las equivocadas son la **3**, la **5** y la **7**.
 - **1** es lo que dieron el envío 3 y la pantalla. Para `required`, un espacio ya es algo.
 - **2** separa dos cosas que se mezclan seguido: cuidar la base y decidir qué se acepta.
 - **4** habla de recargar, como la 3 habla de volver atrás, y es correcta: acá el `POST` se repite, pero no cumple. Por eso no hace falta un 303 después de un error.
-- **6** también habla de filas de la versión anterior, y es correcta: poner una regla no corrige lo que entró sin ella. Se ve en `sin-reglas.db`, que sigue con su fila de «Terraza».
+- **6** también habla de filas de la versión anterior, y es correcta: poner una regla no corrige lo que entró sin ella. Se ve en `sin-reglas.db`, que sigue con su fila de «Sótano».
 - **8** es la idea de la clase. La lista de la página es una ayuda; la del servidor, la regla.
 - **9** es correcta: 422 es una elección. Lo que rompe algo es cambiarlo sin avisar.
 

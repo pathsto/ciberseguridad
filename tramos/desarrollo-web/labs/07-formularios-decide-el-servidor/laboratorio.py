@@ -42,6 +42,7 @@ TABLA = {
 # previsto y programa: el código, con enviar.py.
 # pantalla: el código, con el navegador; no, si la página no te dejó armarlo o mandarlo tal cual.
 # frenó: qué lo paró primero desde la pantalla: navegador, servidor, base o nada.
+# si en pantalla va no, frenó es navegador, también si la página no tiene cómo armarlo.
 # envío | previsto | programa | pantalla | frenó
 {con}
 #
@@ -64,6 +65,7 @@ con reglas, pantalla | |
 # expected and program: the code, with enviar.py.
 # screen: the code, with the browser; no, if the page didn't let you build it or send it as it is.
 # stopped by: what stopped it first from the screen: browser, server, database or nothing.
+# if screen is no, stopped by is browser, also if the page has no way of building it.
 # submission | expected | program | screen | stopped by
 {con}
 #
@@ -359,9 +361,9 @@ def revisar_reglas():
         exigir(not malos, f"revisar rechaza algo que cumple: {resumen(cambios)}.",
                f"revisar rejects something that meets the rules: {resumen(cambios)}.")
     no_sirven = [{campo: valor} for campo in CAMPOS for valor in ("", "   ", None)]
-    no_sirven += [{"titulo": "x" * 81}, {"titulo": "x" * 5000}, {"detalle": "y" * 501}, {"sector": "Sótano"},
+    no_sirven += [{"titulo": "x" * 81}, {"titulo": "x" * 5000}, {"detalle": "y" * 501}, {"sector": "Altillo"},
                   {"sector": "Patio y algo"}, {"sector": "Pat"}, {"sector": "Garaje, Patio"},
-                  {campo: "" for campo in CAMPOS}, {"titulo": "x" * 81, "sector": "Sótano"},
+                  {campo: "" for campo in CAMPOS}, {"titulo": "x" * 81, "sector": "Altillo"},
                   {"detalle": "y" * 501, "titulo": ""}]
     for cambios in no_sirven:
         malos = pasar(cambios)
@@ -424,7 +426,7 @@ def revisar_ruta():
         reglas = sys.modules["reglas"]
         escrito = {"titulo": 'Cartel "SALIDA" <samp>', "detalle": "Se cae </textarea><samp> & hace ruido", "sector": "Garaje"}
         casos = [{"titulo": ""}, {"titulo": "   "}, {"titulo": "x" * 81}, {"detalle": ""}, {"detalle": "y" * 501}, {"sector": ""},
-                 {"sector": "Sótano"}, {"titulo": None}, {"detalle": None}, {"sector": None}, {c: "" for c in CAMPOS}]
+                 {"sector": "Altillo"}, {"titulo": None}, {"detalle": None}, {"sector": None}, {c: "" for c in CAMPOS}]
         for cambios in casos:
             campos = {k: v for k, v in {**escrito, **cambios}.items() if v is not None}
             donde = di("Con ", "With ") + ", ".join(
@@ -598,8 +600,8 @@ def revisar_tabla():
                f"envios.txt: in “{nombre}”, that isn't the code your application gives the program.")
         exigir(vista == pantalla, f"envios.txt: en «{nombre}», probá otra vez desde la página, con el envío tal cual.",
                f"envios.txt: in “{nombre}”, try again from the page, with the submission exactly as it is.")
-        exigir(quien == freno, f"envios.txt: en «{nombre}», revisá qué lo frenó primero desde la pantalla.",
-               f"envios.txt: in “{nombre}”, check what stopped it first from the screen.")
+        exigir(quien == freno, f"envios.txt: en «{nombre}», revisá qué lo frenó primero desde la pantalla. Si en pantalla va no, es navegador.",
+               f"envios.txt: in “{nombre}”, check what stopped it first from the screen. If screen is no, it's browser.")
     nombres = {"sin": ("sin reglas, programa", "without rules, program"), "con": ("con reglas, programa", "with rules, program"),
                "pantalla": ("con reglas, pantalla", "with rules, screen")}
     for clave, suma in visto["filas"].items():

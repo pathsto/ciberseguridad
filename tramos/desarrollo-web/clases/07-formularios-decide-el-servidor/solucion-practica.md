@@ -26,7 +26,7 @@ ENVIOS = {
         "detalle": "Pasa con lluvia fuerte.", "sector": "Garaje"},
     5: {"titulo": "Botón del ascensor que hay que apretar varias veces para que pare en el piso dos",
         "detalle": "Los otros andan bien.", "sector": "Ascensor"},
-    6: {"titulo": "Barandas flojas", "detalle": "Las del lado del tanque.", "sector": "Terraza"},
+    6: {"titulo": "Barandas flojas", "detalle": "Las del lado del tanque.", "sector": "Sótano"},
     7: {"titulo": "Llave del patio", "detalle": "La tiene la señora D'Arco.", "sector": "Patio"},
     8: {"titulo": "Escalón roto", "detalle": "Es el tercero."},
     9: {"titulo": "Espejo rajado", "detalle": "El del fondo.", "sector": "Ascensor", "estado": "cerrado"},
@@ -55,7 +55,7 @@ def mandar(campos, direccion=DIRECCION):
 | 4. Título de 81 | 500 | No | La base: `CHECK (length(titulo) <= 80)` |
 | 8. Falta `sector` | 500 | No | La base: `NOT NULL` |
 
-Son **ocho** filas nuevas. Entraron un arreglo sin título, sin detalle y sin sector, y uno en la «Terraza», que no está en la lista. A quien mandó el 8, la página le dice «Internal Server Error» y que el servidor está sobrecargado o tiene un error. No nombra el campo.
+Son **ocho** filas nuevas. Entraron un arreglo sin título, sin detalle y sin sector, y uno en el «Sótano», que no está en la lista. A quien mandó el 8, la página le dice «Internal Server Error» y que el servidor está sobrecargado o tiene un error. No nombra el campo.
 
 **Lo que esto no demuestra:** que la base esté mal hecha. Cumplió cada regla que tenía escrita.
 
@@ -137,7 +137,7 @@ En `nuevo.html`, los dos campos que faltaban:
 | 3. Título de espacios | 422 | 422 | Servidor |
 | 4. Título de 81 | 422 | no | Navegador: `maxlength` |
 | 5. Título de 80 | 303 | 303 | Nada |
-| 6. Sector «Terraza» | 422 | no | Navegador: la lista no lo ofrece |
+| 6. Sector «Sótano» | 422 | no | Navegador: la lista no lo ofrece |
 | 7. Detalle con D'Arco | 303 | 303 | Nada |
 | 8. Falta `sector` | 422 | no | Navegador: la página manda siempre los tres |
 | 9. Con `estado` de más | 303 | no | Navegador: la página no tiene ese campo |

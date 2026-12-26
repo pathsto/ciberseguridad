@@ -133,7 +133,7 @@ Sin el modo debug, Flask no se entera de los cambios. **Después de tocar un arc
    - En el 4, contá qué quedó en el campo. Si quedó cortado, ya es otro envío: no lo mandes.
    - Hay envíos que la página no tiene cómo armar, porque no ofrece esa opción o ese campo. También es `no`.
    - Contá las filas antes y después.
-5. Completá «frenó»: lo primero que lo paró **desde la pantalla**. Es `navegador`, `servidor`, `base` o `nada`.
+5. Completá «frenó»: lo primero que lo paró **desde la pantalla**. Es `navegador`, `servidor`, `base` o `nada`. Si en «pantalla» pusiste `no`, va `navegador`, también cuando la página no tiene cómo armar ese envío: no salió de ahí.
 6. Mandá el 1 desde la página y **recargá la que quedó**. ¿Se sumó otra fila? Compará con lo que pasó en el paso 8 de la parte 1 y mirá qué pedido se repitió. Hacelo después de contar, para que no entre en la cuenta.
 7. Mirá con `python base.py ver` qué estado tiene el arreglo del envío 9. ¿Por qué?
 8. **Antes de revisar**, anotá qué línea te da más dudas. Después corré, sin salir de `trabajo`:
@@ -254,7 +254,7 @@ Las filas, con `python base.py ver`:
 5 | '' | '' | nuevo | 1
 6 | '   ' | Patio | nuevo | 1
 7 | 'Botón del ascensor que hay que apretar varias veces para que pare en el piso dos' | Ascensor | nuevo | 1
-8 | 'Barandas flojas' | Terraza | nuevo | 1
+8 | 'Barandas flojas' | Sótano | nuevo | 1
 9 | 'Llave del patio' | Patio | nuevo | 1
 10 | 'Espejo rajado' | Ascensor | nuevo | 1
 11 | 'Humedad en la pared' | Pasillo | nuevo | 1

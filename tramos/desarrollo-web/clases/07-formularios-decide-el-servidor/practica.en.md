@@ -1,5 +1,5 @@
 ---
-original: ff401b6bb30d
+original: 6726951d9779
 ---
 # Ten submissions for a form
 
@@ -136,7 +136,7 @@ Without debug mode, Flask doesn’t notice changes. **After touching a file, clo
    - In number 4, count what’s left in the field. If it was cut, it’s already another submission: don’t send it.
    - There are submissions the page has no way of building, because it doesn’t offer that option or that field. That’s also `no`.
    - Count the rows before and after.
-5. Complete “stopped by”: the first thing that stopped it **from the screen**. It’s `browser`, `server`, `database` or `nothing`.
+5. Complete “stopped by”: the first thing that stopped it **from the screen**. It’s `browser`, `server`, `database` or `nothing`. If you put `no` under “screen”, it’s `browser`, also when the page has no way of building that submission: it never left the page.
 6. Send number 1 from the page and **reload the one you’re left on**. Was another row added? Compare it with what happened in step 8 of part 1 and look at which request was repeated. Do it after counting, so that it doesn’t get into the count.
 7. Look with `python base.py ver` at the status of the repair from submission 9. Why is that?
 8. **Before checking**, note which line you have most doubts about. Then run, without leaving `trabajo`:
@@ -257,7 +257,7 @@ The rows, with `python base.py ver`:
 5 | '' | '' | nuevo | 1
 6 | '   ' | Patio | nuevo | 1
 7 | 'Botón del ascensor que hay que apretar varias veces para que pare en el piso dos' | Ascensor | nuevo | 1
-8 | 'Barandas flojas' | Terraza | nuevo | 1
+8 | 'Barandas flojas' | Sótano | nuevo | 1
 9 | 'Llave del patio' | Patio | nuevo | 1
 10 | 'Espejo rajado' | Ascensor | nuevo | 1
 11 | 'Humedad en la pared' | Pasillo | nuevo | 1
