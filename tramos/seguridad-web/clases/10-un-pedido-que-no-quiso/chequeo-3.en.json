@@ -1,0 +1,32 @@
+{
+  "original": "efb36b5bc3ba",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A server rejects a form if its token isn’t in the session table. Rita builds another page, and has their own account in that application. Which token can they write in the form so that it gets through from another person’s browser?",
+      "opciones": [
+        "None: tokens are random and can’t be guessed",
+        "The one from their own session, which is in the table",
+        "The other person’s, which they read from their page"
+      ],
+      "explicacion": "Their own. Rita doesn’t have to guess anything: the application shows it to them when they sign in. It’s in the table, and that’s the whole check. What’s missing is comparing it with the request’s session. The first option is true of somebody else’s token, and that wasn’t the one needed. The third can’t be done: the browser doesn’t let them read that response."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An application has both defences. To test the origin one, someone sends a `POST` with `Sec-Fetch-Site: cross-site` and no token. It answers 403. Then they delete the origin check and repeat: 403 again. What should be changed in the test?",
+      "opciones": [
+        "Send the correct token in that request",
+        "Send `Sec-Fetch-Site: same-origin` in that request",
+        "Look at the text of the 403 as well as the code"
+      ],
+      "explicacion": "Send the correct token. That way the only one that can reject is the origin check, and if someone deletes it, the test fails. With `same-origin`, exactly the rule that was to be tested would let it through. Looking at the text may tell which one answered today, but it depends on a phrase and on the order in which they’re checked: if the token were looked at first, the origin one would still be untested."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A script on another page sends a form to your application with `fetch`. The console shows a CORS error, and the script doesn’t see the response. What can you say about your application’s data?",
+      "opciones": [
+        "That it didn’t change, because the browser stopped the request",
+        "That it changed, because the request arrived with the cookie",
+        "That you have to look: the error is about the response"
+      ],
+      "explicacion": "That you have to look. The error says the script couldn’t read. A request like a form’s is sent all the same, and it may have changed something. The first option takes the error for a brake. The second goes too far the other way: the case doesn’t say whether the cookie travelled or what the server checked. The one that answers is the database."
+    }
+  }
+}

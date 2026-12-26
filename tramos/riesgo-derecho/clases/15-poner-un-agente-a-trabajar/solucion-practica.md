@@ -44,7 +44,7 @@ Hay otras. La tuya vale si cumple los seis puntos de la lista.
 > 9. **Cómo se frena.** *Propuesta: el agente trabaja solo en el horario de la sede; Darío programa la pausa.* De lunes a viernes frena Darío; si falta, Nora o Tomás. El sábado, quien coordina. Darío les da antes a Nora y a Tomás la forma de hacer los dos cortes cualquier día. Prueba: viernes 18 de diciembre a las 10, los tres, con reloj.
 > 10. **Cambios.** Nora manda los mismos veinte mensajes de prueba cada lunes y antes de cambiar permisos o instrucciones. Si algo contesta distinto y nadie lo pidió, se frena y se pregunta.
 >
-> **Si algo sale mal.** Frena: Darío; si falta, Nora o Tomás; el sábado, quien coordina. Se avisa a Elvira y a la persona perjudicada. Repara: Nora, por la academia; lo que cuesta dinero lo decide Elvira.
+> **Si algo sale mal.** Frena: Darío; si falta, Nora o Tomás; el sábado, quien coordina. Se avisa a Elvira y a la persona perjudicada. Repara, por la academia: Nora; si falta, Tomás; lo que cuesta dinero lo decide Elvira.
 >
 > **Lo que queda.** Entre un lunes y el siguiente, un cambio puede pasar sin que nadie lo note. Elvira lo acepta hasta el 31 de enero o hasta que el contrato incluya el aviso.
 

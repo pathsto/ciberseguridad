@@ -1,5 +1,5 @@
 ---
-original: f90f3e148bbe
+original: 17cda8d77676
 ---
 # Solution: the school’s agent sheet
 
@@ -47,7 +47,7 @@ There are others. Yours is valid if it meets the six points on the list.
 > 9. **How it is stopped.** *Proposal: the agent works only during office hours; Darío schedules the pause.* Monday to Friday Darío stops it; if he is away, Nora or Tomás. On Saturday, whoever is coordinating. Beforehand, Darío gives Nora and Tomás a way to make both cuts on any day. Test: Friday 18 December at 10, the three of them, with a clock.
 > 10. **Changes.** Nora sends the same twenty test messages every Monday and before changing permissions or instructions. If something answers differently and nobody asked for it, it is stopped and questions are asked.
 >
-> **If something goes wrong.** Stops it: Darío; if he is away, Nora or Tomás; on Saturday, whoever is coordinating. Told: Elvira and the person harmed. Makes it good: Nora, for the school; whatever costs money is decided by Elvira.
+> **If something goes wrong.** Stops it: Darío; if he is away, Nora or Tomás; on Saturday, whoever is coordinating. Told: Elvira and the person harmed. Makes it good, for the school: Nora; if she is away, Tomás; whatever costs money is decided by Elvira.
 >
 > **What is left.** Between one Monday and the next, a change can happen without anyone noticing. Elvira accepts it until 31 January or until the contract includes the notice.
 

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club recibe un correo de su proveedor de camisetas: pide cobrar en otra cuenta. La dirección es la de siempre y no hay nada raro. En realidad, alguien entró en la casilla del proveedor. ¿Qué cambio evita el pago aunque quien lea el correo lo crea?",
+      "opciones": [
+        "Llamar siempre al teléfono que figura en el contrato",
+        "Que otra persona del club lea también cada correo de este tipo",
+        "Un curso para reconocer mejor los correos falsos"
+      ],
+      "correcta": 0,
+      "explicacion": "Llamar al teléfono del contrato: contesta el proveedor y dice que no pidió nada. La segunda persona leería el mismo correo, sin nada raro, y lo creería igual. El curso puede ayudar con otros mensajes, pero en este no hay nada para reconocer. Fijate en «siempre»: si se llama solo cuando algo parece raro, este pago sale."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una administración de edificios entrega copias de llaves. 1: llega el pedido. 2: Mateo mira que el nombre esté en la lista de quienes viven ahí. 3: Mateo entrega la copia. 4: a la noche le avisa por teléfono a quien vive en ese departamento. ¿Qué cambio frena una entrega a otra persona que sabe el nombre?",
+      "opciones": [
+        "Que otra persona vuelva a mirar el nombre en la lista",
+        "Que el aviso del paso 4 salga en el momento de la entrega",
+        "Que la llamada del paso 4 se haga antes del paso 3"
+      ],
+      "correcta": 2,
+      "explicacion": "Hacer la llamada antes de entregar. El trámite ya tenía el dato que hacía falta, pero lo usaba tarde: después del paso 3 la llave ya no está. Avisar en el momento de la entrega acorta el rato hasta enterarse, y no la impide. Mirar dos veces el nombre no agrega nada, porque quien engaña lo sabe."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una pensión para perros, quien llama por teléfono puede cambiar quién retira al animal. Sonia pide el nombre del perro y la raza, y cambia el dato en la ficha. A la tarde, otra persona entrega el perro a quien figura ahí. ¿Cuál es la acción dañina, en qué paso alguien solo puede causarla y qué mira para decidir?",
+      "respuesta_modelo": "La acción dañina es entregarle el perro a alguien a quien su dueño no mandó. Se decide cuando Sonia cambia la ficha: quien entrega solo sigue lo que figura ahí. Sonia mira el nombre y la raza, que los dice quien llama.",
+      "explicacion": "También vale marcar la entrega, si dijiste que ahí ya nadie decide. El error más probable es pensar que hay dos personas y, por eso, un control. La segunda persona no comprueba nada: cumple lo que cambió la primera."
+    }
+  ]
+}
