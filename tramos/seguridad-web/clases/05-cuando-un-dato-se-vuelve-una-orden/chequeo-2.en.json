@@ -1,0 +1,32 @@
+{
+  "original": "7734edf500f1",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "A fictional case. A page sorts a list with `con.execute(\"SELECT nombre FROM cursos ORDER BY ?\", (columna,))`. It gives no error, and the list always comes out the same, whatever is chosen. What is happening?",
+      "opciones": [
+        "The database compares every row with the same text, and does not sort by the column",
+        "The `?` needs quotes around it, so that the database takes it as a name",
+        "The table does not have that column, and the database uses the first one it finds"
+      ],
+      "explicacion": "A parameter is a value. The database sorts by the text that arrived, which is the same for every row, so none goes before another. Between quotes, `'?'` would also be a fixed text, and there would be one value too many. The third option makes up something the database does not do. The column’s name is chosen from a list written in the program."
+    },
+    "c2-2": {
+      "enunciado": "A fictional case. A club lets people save “my favourite search”. It saves it with parameters and, when someone opens it, pastes that text into a query. There are 400 saved searches. Where does the fix go?",
+      "opciones": [
+        "Where it is saved: the apostrophes are deleted before the `INSERT`",
+        "In the 400 saved ones: they are checked by hand and the suspicious ones deleted",
+        "Where it is opened: the saved text now goes as a parameter"
+      ],
+      "explicacion": "Where it is opened, which is where the command is built. There it works for the 400 that already exist and for the ones to come. Cleaning when saving does not touch the earlier ones and ruins correct searches, such as `d'oro`. Checking them by hand can help to find out whether anyone has already taken advantage. It does not close the flaw: the next one saved goes into the query again."
+    },
+    "c2-3": {
+      "enunciado": "A fictional case. A function receives `direccion`, which has to be `sube` (up) or `baja` (down), and does this: `sentido = {\"sube\": \"ASC\", \"baja\": \"DESC\"}.get(direccion, \"ASC\")`. Then it pastes `sentido` into the `ORDER BY`. Is there anything of someone else’s left in the query?",
+      "opciones": [
+        "Yes: `sentido` is pasted with a `+`, so it has to go as a parameter",
+        "No: what reaches the query is `ASC` or `DESC`, both written in the program",
+        "Yes: with an unknown word, `get` returns what was sent"
+      ],
+      "explicacion": "Nothing of someone else’s is left. `get` looks up the word and, if it is not there, returns `ASC`, not what arrived. What is sent is used for choosing and is never pasted. `ASC` cannot go as a parameter, because it is part of the command. Look at where the pasted text comes from, not at whether there is a `+`."
+    }
+  }
+}
