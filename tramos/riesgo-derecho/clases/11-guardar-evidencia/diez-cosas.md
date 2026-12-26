@@ -41,7 +41,7 @@ Darío junta. Es la regla de esta academia ficticia, no la ley de ningún país:
 | 6 | Lo que guardó el proveedor del agente sobre D-207 | Es el único lugar donde está el texto completo que recibió el modelo y lo que contestó. Las instrucciones solas no lo muestran |
 | 7 | El teléfono y el documento de Abril | Están en su ficha de inscripción, en la plataforma. «Por si hay que ubicarla» |
 | 8 | Todo lo que hizo Celia en la plataforma durante 2026 | «Para ver si siempre aprueba sin mirar» |
-| 9 | Una medición de cuánto difieren los relojes del panel y de la plataforma | Nadie la hizo. El aviso lo anotó un reloj y la aprobación, el otro. Los dos se pusieron en hora el 1 de diciembre y desde entonces nadie los tocó |
+| 9 | Una medición de cuánto difieren los relojes del panel y de la plataforma | Nadie la hizo. El aviso lo anotó un reloj y la aprobación, el otro, y entre las dos anotaciones hay menos de un minuto. Los dos se pusieron en hora el 1 de diciembre y desde entonces nadie los tocó ni los comparó |
 | 10 | El movimiento del banco con el pago de D-207 | La plataforma dice «Pagada». El importe que salió lo muestra el banco |
 
 ## Qué hacer
@@ -49,7 +49,7 @@ Darío junta. Es la regla de esta academia ficticia, no la ley de ningún país:
 1. Antes de empezar, anotá cuántas de las diez creés que se van a juntar.
 2. Para cada una, escribí la **primera respuesta que corresponda**: no se junta, falta una autorización o se junta. Al lado, la razón:
    - si no se junta, por qué no hace falta o qué «menos» alcanza;
-   - si falta una autorización, qué pregunta contesta, a quién se la pedís y a quién le pedís que no lo borre mientras tanto;
+   - si falta una autorización, qué pregunta contesta, a quién se la pedís y, si alguien lo puede borrar, a quién le pedís que no lo haga mientras tanto;
    - si se junta, qué pregunta contesta.
 3. A las que se juntan y a las que esperan una autorización, ponele **quién accede** y **cuándo se borra**, con una fecha y alguien que lo haga. A las otras, «no se guarda».
 4. Revisá tu lista: ninguna razón puede ser «es privado» o «por las dudas», sin más.

@@ -1,5 +1,5 @@
 ---
-original: 2bf53300d4b4
+original: 9a795bb64dfe
 ---
 # Being able to show it did not change (9 min)
 
@@ -11,7 +11,7 @@ Keeping it well has two parts. One is being able to show that it has not changed
 
 A **hash** is a number of fixed length that a program computes from the whole content of a file. The same content always gives the same number, and changing a single letter gives a very different one.
 
-These two come from an almost identical line (*Heladera 2: 4 grados*, “Fridge 2: 4 degrees”, and the same with 8), computed with **SHA-256**, the way of computing hashes used in this class:
+These two come from an almost identical line (*Heladera 2: 4 grados*, “Fridge 2: 4 degrees”, and the same with 8), including the line break at the end, computed with **SHA-256**, the way of computing hashes used in this class:
 
 ```text
 Heladera 2: 4 grados

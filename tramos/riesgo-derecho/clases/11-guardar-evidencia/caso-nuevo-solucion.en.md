@@ -1,5 +1,5 @@
 ---
-original: 9f8da587b8d0
+original: d844f7598197
 ---
 # Solution: the notice with another date
 
@@ -27,4 +27,4 @@ Something is still unknown: whether the system’s clock is right. For the answe
 - **First row:** the time zone is missing; “12/11” can be read as 11 December and has no year; where it was downloaded from is missing, and so is the full hash, which stayed in their notebook.
 - **Second row:** the date, the time and the time zone are missing; so are who handed it over and **which person** received it. “The committee” is several people.
 
-For example: “USB stick with `aviso-cargado.txt`, 2026-11-13, [time], UTC−3, from Lucía to [name], for the committee to read it”. What you do not know, you ask; you do not fill it in from memory.
+For example: “USB stick with `aviso-cargado.txt`, [date], [time], UTC−3, from Lucía to [name], for the committee to read it”. What you do not know, you ask; you do not fill it in from memory.

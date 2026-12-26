@@ -165,9 +165,9 @@ Esto contó cada persona. Todo pasó en la sede, donde la hora es UTC−3, salvo
 
 > El viernes 11 de diciembre de 2026, Darío exportó `agente.log` del panel del agente. El panel trabaja en UTC y marcaba las 13:05. Ivana exportó los dos correos de la casilla `consultas`, que es de la academia, a las 10:12. Nora hizo la captura en la plataforma, desde su computadora, a las 10:20. Darío bajó `cuotas.csv` de la carpeta compartida, y el servidor anotó la bajada a las 13:31 UTC.
 >
-> Ivana le pasó los dos correos a Darío a las 10:40. Nora le pasó la captura a las 10:45. Los dejaron en una carpeta que abren los tres. A las 10:50, Darío hizo la copia, calculó los cinco hashes y guardó la lista en esa misma carpeta.
+> Ivana le pasó los dos correos a Darío a las 10:40. Nora le pasó la captura a Darío a las 10:45. Los archivos quedaron en una carpeta que abren los tres. A las 10:50, Darío hizo la copia, calculó los cinco hashes y guardó la lista en esa misma carpeta.
 >
-> A las 11:30 le dio a Elvira un pendrive con los cinco originales y la lista de hashes impresa, para que los guarde bajo llave.
+> A las 11:30, Darío le dio a Elvira un pendrive con los cinco originales y la lista de hashes impresa, para que los guarde bajo llave.
 >
 > El lunes 14, a las 9:15, Elvira le dio a Bruno otro pendrive, con una copia de los cinco archivos, para que escriba la explicación. Bruno se lo devolvió el martes 15 a las 17:40.
 

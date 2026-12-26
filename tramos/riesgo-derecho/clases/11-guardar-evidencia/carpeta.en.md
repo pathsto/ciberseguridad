@@ -1,5 +1,5 @@
 ---
-original: ccf811f8f26c
+original: 472654936c6d
 ---
 # The folder and the custody sheet
 
@@ -168,9 +168,9 @@ This is what each person said. Everything happened at the school’s building, w
 
 > On Friday 11 December 2026, Darío exported `agente.log` from the agent’s panel. The panel works in UTC and showed 13:05. Ivana exported the two emails from the `consultas` mailbox, which belongs to the school, at 10:12. Nora took the screenshot on the platform, from their computer, at 10:20. Darío downloaded `cuotas.csv` from the shared folder, and the server recorded the download at 13:31 UTC.
 >
-> Ivana passed the two emails to Darío at 10:40. Nora passed them the screenshot at 10:45. They left them in a folder all three can open. At 10:50, Darío made the copy, computed the five hashes and saved the list in that same folder.
+> Ivana passed the two emails to Darío at 10:40. Nora passed the screenshot to Darío at 10:45. The files were left in a folder all three can open. At 10:50, Darío made the copy, computed the five hashes and saved the list in that same folder.
 >
-> At 11:30 they gave Elvira a USB stick with the five originals and the printed list of hashes, to keep under lock and key.
+> At 11:30 Darío gave Elvira a USB stick with the five originals and the printed list of hashes, to keep under lock and key.
 >
 > On Monday 14, at 9:15, Elvira gave Bruno another USB stick, with a copy of the five files, so that they could write the explanation. Bruno gave it back on Tuesday 15 at 17:40.
 

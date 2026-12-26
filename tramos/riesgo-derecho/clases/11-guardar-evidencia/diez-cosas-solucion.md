@@ -23,7 +23,7 @@ Son **tres** que se juntan, **tres** que esperan y **cuatro** que no.
 
 **La 8** puede servir para otra cosa: revisar cómo se aprueban las devoluciones en general. Es otra pregunta. Alguien la tiene que escribir, y se puede contestar sin mirar solo a Celia.
 
-**La 9** es fácil de tirar porque parece un detalle técnico. Suponé que la plataforma anotó 15:05:40 en UTC−3, o sea 18:05:40 UTC: 32 segundos antes del aviso. Si su reloj atrasaba un minuto, la aprobación fue después. Sin la medición, P2 queda abierta. Y lo que se mide hoy es lo que difieren hoy, no el día 9: se anota así.
+**La 9** es fácil de tirar porque parece un detalle técnico. Entre las dos anotaciones hay menos de un minuto. Suponé que la plataforma anotó 15:05:40 en UTC−3, o sea 18:05:40 UTC: 32 segundos antes del aviso. Si su reloj atrasaba un minuto, la aprobación fue después. Que los hayan puesto en hora el 1 no alcanza: un reloj se corre solo, y hasta el 9 pasaron ocho días. Con tan poca distancia, sin la medición P2 queda abierta. Y lo que se mide hoy es lo que difieren hoy, no el día 9: se anota así.
 
 ## Quién accede y cuándo se borra
 

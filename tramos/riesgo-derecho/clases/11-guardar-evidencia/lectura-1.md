@@ -8,7 +8,7 @@ Guardarla bien tiene dos partes. Una es poder mostrar que no cambió desde que l
 
 Un **hash** es un número de largo fijo que un programa calcula con todo el contenido de un archivo. El mismo contenido da siempre el mismo número, y cambiar una sola letra da otro muy distinto.
 
-Estos dos salen de un renglón casi igual, calculados con **SHA-256**, la manera de calcular hashes que se usa en esta clase:
+Estos dos salen de un renglón casi igual, con su salto de línea al final, calculados con **SHA-256**, la manera de calcular hashes que se usa en esta clase:
 
 ```text
 Heladera 2: 4 grados

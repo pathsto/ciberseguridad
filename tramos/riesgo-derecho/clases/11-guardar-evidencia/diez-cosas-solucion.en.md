@@ -1,5 +1,5 @@
 ---
-original: 64e6c538dc18
+original: 5ac149dd4dae
 ---
 # Solution: ten things someone proposes to collect
 
@@ -26,7 +26,7 @@ That makes **three** that are collected, **three** that wait and **four** that a
 
 **Number 8** may be useful for something else: reviewing how refunds are approved in general. That is another question. Someone has to write it down, and it can be answered without looking only at Celia.
 
-**Number 9** is easy to throw out because it looks like a technical detail. Suppose the platform recorded 15:05:40 in UTC−3, that is, 18:05:40 UTC: 32 seconds before the notice. If its clock was one minute slow, the approval came after. Without the measurement, P2 stays open. And what is measured today is how far apart they are today, not on the 9th: write it down that way.
+**Number 9** is easy to throw out because it looks like a technical detail. The two records are less than a minute apart. Suppose the platform recorded 15:05:40 in UTC−3, that is, 18:05:40 UTC: 32 seconds before the notice. If its clock was one minute slow, the approval came after. Having set them on the 1st is not enough: a clock drifts by itself, and eight days went by until the 9th. With so little between them, without the measurement P2 stays open. And what is measured today is how far apart they are today, not on the 9th: write it down that way.
 
 ## Who has access and when it is deleted
 

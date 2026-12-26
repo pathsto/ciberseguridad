@@ -1,5 +1,5 @@
 ---
-original: 5138c1b3cea7
+original: 7a1dcf6bd5e5
 ---
 # Ten things someone proposes to collect (40 min)
 
@@ -44,7 +44,7 @@ Darío is collecting. This is the rule of this fictional school, not the law of 
 | 6 | What the agent’s supplier kept about D-207 | It is the only place with the full text the model received and what it answered. The instructions alone do not show it |
 | 7 | Abril’s phone number and identity document | They are on their enrolment record, on the platform. “In case we need to reach them” |
 | 8 | Everything Celia did on the platform during 2026 | “To see whether they always approve without looking” |
-| 9 | A measurement of how far apart the panel’s clock and the platform’s are | Nobody has done it. One clock recorded the notice and the other the approval. Both were set on 1 December and nobody has touched them since |
+| 9 | A measurement of how far apart the panel’s clock and the platform’s are | Nobody has done it. One clock recorded the notice and the other the approval, and the two records are less than a minute apart. Both were set on 1 December and nobody has touched or compared them since |
 | 10 | The bank movement with the D-207 payment | The platform says “Paid”. The bank shows the amount that left |
 
 ## What to do
@@ -52,7 +52,7 @@ Darío is collecting. This is the rule of this fictional school, not the law of 
 1. Before you start, write down how many of the ten you think will be collected.
 2. For each one, write the **first answer that fits**: do not collect it, an authorisation is missing or collect it. Next to it, the reason:
    - if it is not collected, why it is not needed or what “less” is enough;
-   - if an authorisation is missing, which question it answers, who you ask for it and who you ask not to delete it in the meantime;
+   - if an authorisation is missing, which question it answers, who you ask for it and, if someone could delete it, who you ask not to do so in the meantime;
    - if it is collected, which question it answers.
 3. For the ones that are collected and the ones waiting for an authorisation, set **who has access** and **when it is deleted**, with a date and someone to do it. For the others, “not kept”.
 4. Review your list: no reason can be just “it is private” or “just in case”.

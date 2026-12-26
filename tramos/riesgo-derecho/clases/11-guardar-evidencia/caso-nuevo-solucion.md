@@ -24,4 +24,4 @@ Queda algo sin saber: si el reloj del sistema marca bien. Para que cambie la res
 - **Primer renglón:** falta el huso; «12/11» se puede leer como 11 de diciembre y no tiene año; falta de dónde lo bajó, y el hash entero, que quedó en su cuaderno.
 - **Segundo renglón:** falta la fecha, la hora y el huso; quién lo entregó y **qué persona** lo recibió. «La comisión» son varias.
 
-Por ejemplo: «Pendrive con `aviso-cargado.txt`, 2026-11-13, [hora], UTC−3, de Lucía a [nombre], para que la comisión lo lea». Lo que no sabés se pregunta y no se completa de memoria.
+Por ejemplo: «Pendrive con `aviso-cargado.txt`, [fecha], [hora], UTC−3, de Lucía a [nombre], para que la comisión lo lea». Lo que no sabés se pregunta y no se completa de memoria.
