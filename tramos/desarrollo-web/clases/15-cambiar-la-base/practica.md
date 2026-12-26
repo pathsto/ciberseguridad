@@ -291,7 +291,7 @@ sqlite3.OperationalError: output file already exists
 **E. Con otro nombre** (parte 3, paso 4):
 
 ```text
-Copia: antes-de-1-20261226-120000.db
+Copia: antes-de-1-20261226-185653.db
 Migrada a la versión 1
 ```
 
