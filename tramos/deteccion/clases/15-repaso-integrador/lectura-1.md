@@ -22,7 +22,7 @@ Tres ideas para recordar antes de usarlas:
 
 **Caso ficticio.** Una escuela de buceo tiene dos computadoras, `recepcion` y `taller`, y una regla: avisa si alguien cambia la fecha de revisión de un tanque de aire. El martes avisa por la cuenta `boya`, a las 10:12, en `recepcion`.
 
-1. **Fuentes.** El registro de ingresos de `recepcion` está completo. Al de `taller` le faltan las señales de 11 a 14.
+1. **Fuentes.** El registro de ingresos de `recepcion` está completo. Al de `taller` le faltan tres señales: las de las 11, las 12 y las 13. La de las 14 llegó, así que el hueco va de 11 a 14.
 2. **Unión.** `boya` es la cuenta de Lautaro desde marzo. Antes fue de otra persona.
 3. **Investigación.** Dos explicaciones: Lautaro corrigió un error de carga, o alguien usó su cuenta. El cambio está en la lista de trabajos del martes, con su nombre, ese tanque y esa hora. Nada contradice la primera.
 4. **Nota.** «Cambio autorizado, trabajo 31. **No se sabe** si `boya` entró a `taller` entre las 11 y las 14: faltan los registros.»

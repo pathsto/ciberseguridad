@@ -1,6 +1,6 @@
 # La semana número 15
 
-La práctica suma 180 minutos en siete partes. Podés cortar al terminar cualquiera. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3, con los casos ya ordenados.
+La práctica suma 190 minutos en siete partes. Podés cortar al terminar cualquiera. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3, con los casos ya ordenados.
 
 **Ayuda permitida: documentación.** Los textos del tramo, tus apuntes, el README del laboratorio y los manuales de SQLite y Python. Sirve para buscar cómo se escribe algo, no para que te den la consulta ni la conclusión. Todo es gratis y sin cuenta.
 
@@ -12,7 +12,7 @@ Necesitás Linux o macOS, con Bash y Python 3.9 o posterior. En Windows sirve WS
 
 **Caso ficticio.** La Biblioteca Rodante Amancay presta libros en una sede y en un ómnibus. Trabajan Irene Paz, Tomás Luna y Rocío Vera. Hay una cuenta compartida, `mostrador`; un servicio de copias, `copias`; y un agente de IA que ordena el catálogo, `asistente-catalogo`. Te toca revisar una semana de registros. El README explica las tablas, las reglas de la biblioteca y la ficha de cada regla de detección.
 
-## 1. El recorrido, con el nombre que le da el NIST (15 min)
+## 1. El recorrido, con el nombre que le da el NIST (25 min)
 
 1. Releé en inglés **DE.AE**, con todas sus partes, en la tabla 3 de la guía [SP 800-61r3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf): son las páginas 25 y 26 del documento. Las partes son DE.AE-02, 03, 04, 06, 07 y 08; la guía no trae ni 01 ni 05. *CTI* es información sobre amenazas. *SIEM* y *SOAR* son programas que juntan registros y automatizan respuestas. Si la guía no abre, el texto de esas partes, sin las recomendaciones, está en español en el [CSF 2.0](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.spa.pdf).
 2. Al lado de cada parte, anotá en cuál de los siete pasos de la primera lectura la vas a hacer. Una puede ir en más de un paso.

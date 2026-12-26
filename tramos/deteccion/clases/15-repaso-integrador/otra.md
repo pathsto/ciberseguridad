@@ -18,7 +18,7 @@ Son 60 minutos. **Caso ficticio**, la misma biblioteca.
 2. Completá todo, en el orden que te parezca. Antes de cada consulta, qué esperás ver.
 3. Escribí el diagnóstico de la regla y su prueba **antes** de pedir la respuesta. Corregila.
 
-Si a los 45 minutos no terminaste, pará. Anotá en qué paso quedaste: ese es el que conviene repasar.
+Si a los 45 minutos no terminaste, anotá en qué paso vas: ese es el que conviene repasar. Seguí hasta terminar, ese día u otro, antes de pedir la respuesta.
 
 ## 2. Compararla (15 min)
 

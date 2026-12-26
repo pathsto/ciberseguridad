@@ -1,5 +1,5 @@
 ---
-original: 0860a3a7eb6d
+original: afcce7761d88
 ---
 # Another week, another day
 
@@ -21,7 +21,7 @@ It’s 60 minutes. **Fictional case**, the same library.
 2. Complete everything, in whatever order you like. Before each query, what you expect to see.
 3. Write the diagnosis of the rule and its test **before** asking for the answer. Fix it.
 
-If you haven’t finished after 45 minutes, stop. Write down which step you got to: that’s the one worth reviewing.
+If you haven’t finished after 45 minutes, write down which step you’re on: that’s the one worth reviewing. Carry on until you finish, that day or another, before asking for the answer.
 
 ## 2. Compare it (15 min)
 

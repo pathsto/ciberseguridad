@@ -48,6 +48,18 @@ bash check.sh regla
 
 The programs’ messages are in Spanish. “bien” means right; “FALTA”, something is missing; “ojo”, a remark that isn’t a mistake; “FALLA … se espera avisa y salió no”, that test fails: an alert was expected and none came out; “Pasan todos”, all pass; “se lee”, the file can be read; “Todavía no”, not yet.
 
+When something doesn’t match, `check.sh` adds a hint. The most frequent ones:
+
+- **«hay N horas sin señal que no están en tu lista»:** there are N hours without a signal that aren’t on your list. Count distinct hours, not rows.
+- **«tu lista tiene N horas que sí tienen señal»:** your list has N hours that do have a signal.
+- **«N filas de más» / «faltan N eventos»:** the join has N extra rows, or N events are missing.
+- **«junta alertas de asuntos distintos»:** that case puts together alerts about different matters.
+- **«no lo cubre»:** that permission doesn’t cover it.
+- **«se te escapó la conexión»:** you missed the connection that went out afterwards.
+- **«la hora corregida no da»:** the corrected time doesn’t come out. If the clock runs fast, subtract.
+- **«revisá si el orden es seguro o dudoso»:** review whether the order is sure or doubtful.
+- **«el hueco quedó sin decir»:** the gap wasn’t stated. See whether all the signals for those hours are there.
+
 ## The tables
 
 | Table | A row says |

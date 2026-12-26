@@ -1,5 +1,5 @@
 ---
-original: 5ba708590d49
+original: 640e20dc953d
 ---
 # What each step leaves for the next (8 min)
 
@@ -25,7 +25,7 @@ Three ideas to recall before using them:
 
 **Fictional case.** A diving school has two computers, `recepcion` and `taller`, and one rule: raise an alert if someone changes the inspection date of an air tank. On Tuesday it raises one for the account `boya`, at 10:12, on `recepcion`.
 
-1. **Sources.** The login log for `recepcion` is complete. The one for `taller` is missing the signals from 11 to 14.
+1. **Sources.** The login log for `recepcion` is complete. The one for `taller` is missing three signals: the ones for 11, 12 and 13. The one for 14 arrived, so the gap goes from 11 to 14.
 2. **Join.** `boya` has been Lautaro’s account since March. Before that it belonged to someone else.
 3. **Investigation.** Two explanations: Lautaro fixed a data entry mistake, or someone used that account. The change is on Tuesday’s job list, with Lautaro’s name, that tank and that time. Nothing contradicts the first one.
 4. **Note.** “Authorized change, job 31. **It’s not known** whether `boya` logged in to `taller` between 11 and 14: the logs are missing.”

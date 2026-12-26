@@ -1,9 +1,9 @@
 ---
-original: 2f50f24d81a4
+original: 9d8ec5e2fb30
 ---
 # Week number 15
 
-The practice adds up to 180 minutes in seven parts. You can stop at the end of any of them. If you do it in two sessions, the best place to stop is the end of part 3, with the cases already in order.
+The practice adds up to 190 minutes in seven parts. You can stop at the end of any of them. If you do it in two sessions, the best place to stop is the end of part 3, with the cases already in order.
 
 **Help allowed: documentation.** The stage’s texts, your notes, the lab’s README and the SQLite and Python manuals. Use them to look up how something is written, not to be given the query or the conclusion. Everything is free and needs no account.
 
@@ -15,7 +15,7 @@ You need Linux or macOS, with Bash and Python 3.9 or later. On Windows, WSL will
 
 **Fictional case.** The Amancay Mobile Library (Biblioteca Rodante Amancay) lends books at one main site and from a bus. Irene Paz, Tomás Luna and Rocío Vera work there. There’s a shared account, `mostrador`; a backup service, `copias`; and an AI agent that tidies the catalogue, `asistente-catalogo`. It’s your turn to review a week of logs. The README explains the tables, the library’s rules and the card for each detection rule. The programs’ messages are in Spanish; the README translates the ones you need.
 
-## 1. The route, with the name NIST gives it (15 min)
+## 1. The route, with the name NIST gives it (25 min)
 
 1. Reread **DE.AE**, with all its parts, in table 3 of the [SP 800-61r3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf) guide: it’s on pages 25 and 26 of the document. The parts are DE.AE-02, 03, 04, 06, 07 and 08; the guide has neither 01 nor 05. *CTI* is cyber threat intelligence, information about threats. *SIEM* and *SOAR* are programs that gather logs and automate responses. If the guide doesn’t open, the text of those parts, without the recommendations, is in Spanish in the [CSF 2.0](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.spa.pdf).
 2. Next to each part, write in which of the seven steps from the first reading you’re going to do it. One can go in more than one step.

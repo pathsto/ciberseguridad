@@ -130,6 +130,9 @@ def la_quince():
     for dato in ("la cuenta tomas, desde 10.4.1.21", "P-48", "P-75", "conexión flujos.csv:493", "puesto-1, desde 2027-08-26T16:00:00Z hasta 2027-08-26T21"):
         if dato not in ver("respuesta"):
             falla(f"la respuesta de la semana 15 no dice «{dato}»")
+    for idioma, dato in (("es", "Preguntas: 1, no se puede saber; 2, no; 3, sí; 4, sí."), ("en", "Questions: 1, cannot be known; 2, no; 3, yes; 4, yes.")):
+        if dato not in ver("respuesta", idioma):
+            falla(f"la respuesta en {idioma} no termina con «{dato}»")
 
 
 def el_error():

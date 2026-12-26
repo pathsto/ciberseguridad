@@ -70,7 +70,7 @@ TEXTOS = {
         regla="Regla que falla: {regla}. Su consulta {que}.",
         hueco="Hueco: {fuente} de {equipo}, desde {desde} hasta {hasta}. Las filas de señal son 168 porque hay un lote repetido.",
         tarde="No es un hueco: {fuente} de {equipo}, desde {desde} hasta {hasta}, llegó tarde y está completo.",
-        preguntas="Preguntas: "),
+        preguntas="Preguntas: ", dice={}),
     "en": dict(
         titulo="Answer for week number {numero}",
         real="Real problem: account {cuenta}, from {origen}. No permission covers it; {casi} looks similar and fails on {por}.",
@@ -81,7 +81,7 @@ TEXTOS = {
         regla="Rule that fails: {regla}. Its query {que}.",
         hueco="Gap: {fuente} on {equipo}, from {desde} to {hasta}. There are 168 signal rows because a batch is repeated.",
         tarde="Not a gap: {fuente} on {equipo}, from {desde} to {hasta}, arrived late and is complete.",
-        preguntas="Questions: "),
+        preguntas="Questions: ", dice={"sí": "yes", "no se puede saber": "cannot be known"}),
 }
 
 
@@ -98,7 +98,7 @@ def respuesta(idioma):
     print(t["regla"].format(regla=r["regla"], que=reglas.FALLAS[r["regla"], r["falla"]][1 if idioma == "es" else 2]))
     print(t["hueco"].format(**r["hueco"]))
     print(t["tarde"].format(**r["tarde"]))
-    print(t["preguntas"] + "; ".join(f"{p['numero']}, {p['respuesta']}" for p in r["preguntas"]) + ".")
+    print(t["preguntas"] + "; ".join(f"{p['numero']}, {t['dice'].get(p['respuesta'], p['respuesta'])}" for p in r["preguntas"]) + ".")
 
 
 def resumen(papel, lista):
