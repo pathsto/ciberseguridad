@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. A Noemí le piden borrar hoy un archivo que nadie más tiene. Contesta «No» y sigue con otra cosa. Una hora después, un compañero lo borra. ¿Qué logró Noemí, y qué le faltó?",
+      "respuesta_modelo": "Logró no hacerlo ella. Le faltó avisarle a tiempo a quien podía frenarlo, o proponer una copia antes de borrar.",
+      "explicacion": "Negarse deja afuera tu parte, y el daño puede ocurrir igual. Una objeción útil dice el hecho, el daño, qué se puede hacer en cambio y qué no vas a hacer, y le llega a quien puede decidir. Hoy vas a escribir para esa misma persona: alguien que tiene que poder contestarte."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente mandó 30 facturas con el monto equivocado. Abel había apretado «Aprobar». Su pantalla mostraba «30 facturas listas», sin los montos, y no tenía otra forma de verlos. ¿Qué frase cuenta mejor lo que pasó?",
+      "opciones": [
+        "«El agente decidió mandar 30 facturas equivocadas»",
+        "«Abel aprobó 30 facturas equivocadas sin revisarlas»",
+        "«Pusimos a Abel a aprobar sin mostrarle los montos»"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera nombra a quienes armaron el control y podían cambiarlo. La primera deja la responsabilidad en un programa, que no responde ante nadie. La segunda es cierta a medias: Abel aprobó, pero no tenía cómo ver el error, y la frase lo hace parecer descuidado. Una aprobación sin información es solo una firma."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un comedor tiene un programa nuevo para los turnos. Antes, sus 100 comensales esperaban 10 minutos. Ahora 80 esperan 5 y 20 esperan 25. ¿Cuánto da el promedio de ahora? Escribí una frase que lo cuente sin tapar a nadie.",
+      "respuesta_modelo": "9 minutos: (80 × 5 + 20 × 25) ÷ 100. «El promedio bajó de 10 a 9: 80 personas esperan 5 minutos menos y 20 esperan 15 más».",
+      "explicacion": "80 × 5 = 400 y 20 × 25 = 500; juntas, 900 entre 100 personas. Si te dio 15, promediaste 5 y 25 sin contar cuánta gente hay en cada grupo. La frase tiene que decir cuántas personas son y cuánto cambia para cada grupo. «La espera bajó» es cierto del promedio y falso para 20 personas."
+    }
+  ]
+}

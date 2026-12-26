@@ -1,0 +1,56 @@
+{
+  "original": "88a7d0cf8899",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A payroll company stores data on behalf of a bakery in Spain. On Tuesday at 12:00 it writes: “Yesterday someone without permission read the salaries and identity documents of your 30 employees. We attach the log that shows it”. The bakery reads it at that moment. According to the guidelines, from when is it aware, in principle?",
+      "opciones": [
+        "From Tuesday at 12:00",
+        "From when it finishes its own investigation",
+        "From Monday, when it happened"
+      ],
+      "explicacion": "From Tuesday at 12:00. The one giving the warning is the processor of the data and it is no longer talking about a suspicion: it brings the fact and the proof. The bakery can keep investigating, but the clock is running. On Monday it knew nothing. Compare it with a message saying “something may have happened”: there, there is room for a short investigation."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A Chilean company of ten people manages other companies’ servers. On 3 December 2026 someone gets into a system with the data of thousands of people. Law 21.663 requires a report within 3 hours and its article 4 names, among others, “information technology services managed by third parties”. What do you do first with that deadline?",
+      "opciones": [
+        "Rule it out: it is a very small company",
+        "Take it seriously: its activity is on the list",
+        "Rule it out: the deadline is for its customers"
+      ],
+      "explicacion": "You take it seriously and start preparing the alert. The law looks at the activity, and this one is there. In addition, article 27 counts as significant an incident that affects systems with personal data. Size is not in that article. The customers will have to see which law applies to them, depending on what they do."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. You are writing a notice. The supplier told you on the phone: “Don’t worry, nothing got out”. You asked for the log and it has not arrived yet. What do you write?",
+      "opciones": [
+        "“No data got out”",
+        "Nothing: what someone says on the phone, without a log, does not count as information",
+        "“The supplier says nothing got out. We asked for the log and have not seen it yet”"
+      ],
+      "explicacion": "The third. It says who said it and what is missing to check it. The first turns an account into a fact of yours. The second leaves out something the reader would want to know: an account proves nothing, but it says where to look."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A bookshop in Spain loses a work phone with customer data. It is properly encrypted, the key did not get out and there is a backup of everything. The bookshop concludes that a risk to people is unlikely. What does it still have to do about that event?",
+      "opciones": [
+        "Tell each customer anyway, because it is always mandatory",
+        "Write down what happened and why it decided not to give notice",
+        "Nothing, because without a risk there was no incident"
+      ],
+      "explicacion": "Write it down, with its effects, the measures and the reason for the decision. Article 33(5) requires it for any breach, including one that is not notified. Losing the phone was an incident even if nobody can read it. And telling each person is not always mandatory: it depends on a high risk. If tomorrow it turns out that the key got out, the decision has to be made again."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A club in Argentina has an agreement with a company that sends its employees to swim. The agreement says: “Each party tells the other within 48 straight hours of confirming that someone without permission saw employee data”. On Thursday 10 December 2026 at 14:00 the club confirms it. The manager says: “Law 25.326 sets no deadline, we’ll look at it in February”. What do you answer?",
+      "respuesta_modelo": "It is true that the law sets no deadline, but the agreement does. The 48 hours end on Saturday 12 at 14:00, and it is best to give notice today. Waiting until February does not look after the employees either: the club has to decide whether to tell them and whether to inform the agency. It still has to find out whether another law requires anything more.",
+      "explicacion": "The deadline came from a contract, not from a law. That is why, when a law is silent, you keep looking. If you answered 72 hours, you brought in the European deadline. If you gave Monday 14, you skipped the weekend, and the agreement says straight hours."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. On Thursday night someone without permission read 90 people’s purchases at a theatre’s box office. It was confirmed on Friday at 9:00, and at 9:30 the way in was closed. Each purchase has a name, an email address and the chosen show. There are no passwords or payment data. The log does not record whether anything was copied. The contact is `sala@teatro.example`. The theatre decided to tell them. Write the message in five sentences at most.",
+      "respuesta_modelo": "On Thursday night, someone without permission read your purchase at our box office: your name, your email address and the show you chose. No passwords or payment data were seen, and we do not know whether they copied the data. Today at 9:30 we closed the way in they used. If someone writes to you about that show asking for a payment or more data, do not reply: ask us. Write to sala@teatro.example.",
+      "explicacion": "Go over your message: what happened, which data, what may happen, what was done, what the person can do and who to ask. The two most common faults are keeping quiet about not knowing whether there was a copy, and giving advice that has nothing to do with the data, such as changing the password."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A company in Spain confirms that someone read the identity documents and bank accounts of 200 customers. The director, who is the one who can accept risks in the company, signs: “We accept the risk of not telling the authority, until 30 June”. It has a signature, a reason and a date, as in class 3. Is that enough?",
+      "respuesta_modelo": "No. An acceptance is for living with a risk that is the company’s to decide. Giving notice, when a risk to people is not unlikely, is a duty set by Article 33, and an internal signature does not remove it. Besides, it is other people who suffer the damage. Notice has to be given without delay.",
+      "explicacion": "Two topics are mixed. From class 3 comes who can accept and what to write. From this one, that a legal duty is not among the things the company can accept on its own. If the signature convinced you, look at who bears the damage and what the law says."
+    }
+  }
+}
