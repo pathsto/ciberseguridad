@@ -1,9 +1,9 @@
 ---
-original: 14176c8bbfaf
+original: ca17f8793075
 ---
 # A reference solution
 
-There are many correct ways of fixing the proposals and of writing the change. Compare what each HTTP request answers and what’s left in the database, not the lines. The output is from the lab’s test, run in CI on 26 December 2026 with @@V@@.
+There are many correct ways of fixing the proposals and of writing the change. Compare what each HTTP request answers and what’s left in the database, not the lines. The output is from the lab’s test, run in CI on 26 December 2026 with Python 3.12.3, Flask 3.1.3 and SQLite 3.45.1.
 
 ## 1. Read and prepare
 
@@ -38,7 +38,19 @@ class Revision(Caso):
 With the proposal as it arrived:
 
 ```text
-@@RA@@
+F
+======================================================================
+FAIL: test_resumen_ajeno (test_revision.Revision.test_resumen_ajeno)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "copias/a/test_revision.py", line 8, in test_resumen_ajeno
+    self.assertEqual(respuesta.status_code, 404)
+AssertionError: 200 != 404
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
 ```
 
 The correction, in `app.py`, replaces three lines with one:
@@ -98,7 +110,19 @@ class Revision(Caso):
 With the proposal as it arrived:
 
 ```text
-@@RD@@
+F
+======================================================================
+FAIL: test_una_copia_de_la_cookie_no_entra (test_revision.Revision.test_una_copia_de_la_cookie_no_entra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "copias/d/test_revision.py", line 10, in test_una_copia_de_la_cookie_no_entra
+    self.assertEqual(self.con_token(token).get("/arreglos").status_code, 303)
+AssertionError: 200 != 303
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
 ```
 
 The correction: put back the missing line, and leave the notice.

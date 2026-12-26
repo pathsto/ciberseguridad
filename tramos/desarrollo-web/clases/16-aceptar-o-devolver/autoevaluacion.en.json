@@ -5,7 +5,7 @@
       "enunciado": "Fictional case. A hardware shop requested that the quantity discount start at 5 units instead of 10. In the proposal, the test that said “with 9, full price; with 10, discount” now says “with 4, full price; with 5, discount”. The 10 appeared in a single place in the program, and that place now says 5. There are no other changes. What do you do?",
       "opciones": [
         "I send it back: a test that was already there isn’t to be touched",
-        "I accept it: the test changed along with what was requested and checks the same thing",
+        "I accept it: the test changed with the request and checks the same thing",
         "I send it back: it should also keep the cases with 9 and 10"
       ],
       "explicacion": "It goes in. The rule changed, and the test follows it: it looks at one just below and one exactly at the number, as before. Leaving the old test would be demanding the old rule: with 9 there’s now a discount. The 10 can be added, but it checks nothing different. What you have to look at isn’t whether a test was touched, but whether it stopped checking something that’s still promised."
@@ -22,7 +22,7 @@
     "final-3": {
       "enunciado": "Fictional case. A film club stores its screenings in a database already in use. The proposal adds the column `sala` (screen) with a migration, and gives the 90 old screenings “Screen 1”. The message says: “I put Screen 1 because it’s the one used most”. There are two screens, and nobody noted down which it was. What do you answer?",
       "opciones": [
-        "That it goes back: that piece of data isn’t known, and this way it looks as if it is",
+        "That it goes back: it isn’t known, and this way it looks known",
         "That it goes in: a likely piece of data is better than a gap",
         "That it goes in, if the commit message explains the criterion"
       ],

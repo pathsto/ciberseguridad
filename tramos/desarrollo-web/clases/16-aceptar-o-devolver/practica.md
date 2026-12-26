@@ -280,19 +280,27 @@ Son salidas reales de este laboratorio, corrido por su `probar.sh` el 26 de dici
 **A. Las pruebas que trae la aplicación**, con `python -m unittest`:
 
 ```text
-@@A@@
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK
 ```
 
 **B. Cada propuesta como llegó**, en el mismo orden, con `python -m unittest` en su copia. La `b`, con sus dos paquetes instalados:
 
 ```text
-@@B@@
+a: Ran 11 tests in 0.000s, OK
+b: Ran 11 tests in 0.000s, OK
+c: Ran 10 tests in 0.000s, OK
+d: Ran 10 tests in 0.000s, OK
 ```
 
 **C. La migración**, dos veces sobre la base de la parte 1, con `python -m flask --app app migrar`:
 
 ```text
-@@C@@
+version 1 -> 2, copia / copy: arreglos-v1-00000000-000000-000000.db
+version 2: nada que hacer / nothing to do
 ```
 
 > **Fuente:** las guías de Google, [What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) y [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.es), se enlazan y se leen en la parte 1; de ahí sale el acuerdo de la parte 2. Cambios: resumen y adaptación. Qué hace `git apply`, del [manual de Git](https://git-scm.com/docs/git-apply), que solo se enlaza. El laboratorio y los casos son propios.

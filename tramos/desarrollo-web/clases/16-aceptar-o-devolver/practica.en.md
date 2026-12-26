@@ -1,5 +1,5 @@
 ---
-original: 3a60335bb958
+original: 826bff9c4e70
 ---
 # Four proposals and a change of your own
 
@@ -283,19 +283,27 @@ This is real output from this lab, run by its `probar.sh` on 26 December 2026 on
 **A. The tests the application brings**, with `python -m unittest`:
 
 ```text
-@@A@@
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK
 ```
 
 **B. Each proposal as it arrived**, in the same order, with `python -m unittest` in its copy. `b`, with its two packages installed:
 
 ```text
-@@B@@
+a: Ran 11 tests in 0.000s, OK
+b: Ran 11 tests in 0.000s, OK
+c: Ran 10 tests in 0.000s, OK
+d: Ran 10 tests in 0.000s, OK
 ```
 
 **C. The migration**, twice on the database from part 1, with `python -m flask --app app migrar`:
 
 ```text
-@@C@@
+version 1 -> 2, copia / copy: arreglos-v1-00000000-000000-000000.db
+version 2: nada que hacer / nothing to do
 ```
 
 > **Source:** Google’s guides, [What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html) and [Small CLs](https://google.github.io/eng-practices/review/developer/small-cls.html), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), are linked and read in part 1; the agreement in part 2 comes from them. Changes: summary and adaptation. What `git apply` does, from [Git’s manual](https://git-scm.com/docs/git-apply), which is only linked. The lab and the cases are our own.

@@ -13,7 +13,7 @@
     "c3-2": {
       "enunciado": "Fictional case. A library adds `devuelto_en` (returned at) to its loans. For 400 that were already returned, nobody knows when. The library wants to work out how long a loan lasts, on average. What’s best to put in those 400?",
       "opciones": [
-        "Nothing: they’re left as `NULL`, and the average is taken over the ones with a date",
+        "Nothing: they stay `NULL`, and the average uses the ones with a date",
         "The date the migration was run, which is the first one known",
         "The date they went out, so that the calculation doesn’t stop"
       ],

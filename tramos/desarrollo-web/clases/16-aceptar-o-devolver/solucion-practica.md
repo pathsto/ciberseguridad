@@ -1,6 +1,6 @@
 # Una resolución de referencia
 
-Hay muchas maneras correctas de corregir las propuestas y de escribir el cambio. Compará qué contesta cada pedido y qué queda en la base, no los renglones. Las salidas son de la prueba del laboratorio, corrida en el CI el 26 de diciembre de 2026 con @@V@@.
+Hay muchas maneras correctas de corregir las propuestas y de escribir el cambio. Compará qué contesta cada pedido y qué queda en la base, no los renglones. Las salidas son de la prueba del laboratorio, corrida en el CI el 26 de diciembre de 2026 con Python 3.12.3, Flask 3.1.3 y SQLite 3.45.1.
 
 ## 1. Leer y preparar
 
@@ -35,7 +35,19 @@ class Revision(Caso):
 Con la propuesta como llegó:
 
 ```text
-@@RA@@
+F
+======================================================================
+FAIL: test_resumen_ajeno (test_revision.Revision.test_resumen_ajeno)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "copias/a/test_revision.py", line 8, in test_resumen_ajeno
+    self.assertEqual(respuesta.status_code, 404)
+AssertionError: 200 != 404
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
 ```
 
 La corrección, en `app.py`, reemplaza tres líneas por una:
@@ -95,7 +107,19 @@ class Revision(Caso):
 Con la propuesta como llegó:
 
 ```text
-@@RD@@
+F
+======================================================================
+FAIL: test_una_copia_de_la_cookie_no_entra (test_revision.Revision.test_una_copia_de_la_cookie_no_entra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "copias/d/test_revision.py", line 10, in test_una_copia_de_la_cookie_no_entra
+    self.assertEqual(self.con_token(token).get("/arreglos").status_code, 303)
+AssertionError: 200 != 303
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
 ```
 
 La corrección: devolver la línea que falta, y dejar el aviso.

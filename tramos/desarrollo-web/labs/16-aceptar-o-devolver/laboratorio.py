@@ -285,8 +285,8 @@ def revisar_commits():
     cuantos = int(git(TRABAJO, "rev-list", "--count", "--no-merges", "main..HEAD") or 0)
     if not cuantos:  # ya lo uniste a main, o trabajaste ahí
         cuantos = int(git(TRABAJO, "rev-list", "--count", "--no-merges", "inicio..HEAD") or 0)
-    exigir(cuantos >= 3, f"tu cambio tiene {cuantos} commits; hacen falta al menos tres.",
-           f"your change has {cuantos} commits; at least three are needed.")
+    exigir(cuantos >= 3, f"los commits de tu cambio son {cuantos}; hacen falta al menos tres.",
+           f"commits in your change: {cuantos}; at least three are needed.")
 
 
 def columnas(ruta):
