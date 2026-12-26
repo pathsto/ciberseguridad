@@ -147,6 +147,9 @@ probar('rechaza cada total equivocado', all(
 probar('rechaza cada ganador cambiado', all(
     cuantas(buena.replace(r, r.replace('reglas', 'X').replace('agente', 'reglas').replace('X', 'agente'))) == 1
     for r in renglones if '.gana' in r))
+sin_salida = completar(7, lambda n: str(n - 1000) if n != 45840 and n != 41040 else str(n)).replace('todos.gana: reglas', 'todos.gana: agente')
+probar('a quien le falta la salida le marca sus cuatro totales y el ganador', cuantas(sin_salida) == 5
+       and 'con los totales correctos gana la otra' in '\n'.join(pedido.revisar(sin_salida)[0]))
 probar('rechaza un ganador que no se entiende', cuantas(buena.replace('todos.gana: reglas', 'todos.gana: reglas o agente')) == 1)
 probar('rechaza las respuestas de otro sorteo', cuantas(buena.replace('sorteo: 7', 'sorteo: 2')) > 0)
 probar('rechaza un archivo sin sorteo', cuantas(buena.replace('sorteo: 7', '')) == 1)

@@ -22,6 +22,7 @@ Los totales se pueden escribir como `45840`, `45 840`, `45.840` o `45,840`, con 
 | `Ya hay un sorteo en trabajo/` | Seguí con ese, o mové la carpeta `trabajo` a otro lugar y sorteá de nuevo |
 | `no es el total con ese dato` en un solo caso | Mirá si volviste a los valores originales antes de poner ese cambio |
 | `no es el total con ese dato` en todos | Revisá la hoja corregida: con los datos originales tiene que dar 45 840 y 47 000 |
+| `con los totales correctos gana la otra` | Mirá primero los totales de ese caso. Si están bien, gana la que cuesta menos |
 | Solo falla `frecuencia.agente` y `todos.agente` | La probabilidad del agente es la mitad de la nueva: `=B5/2` en B10 |
 
 Mantenimiento: `sh probar.sh` prueba el sorteo, comprueba que el verificador acepte respuestas correctas escritas de varias maneras y rechace las que no cumplen, y rehace las cuentas de la hoja publicada en la clase. `sh preparar.sh` es lo mismo que `sortear`.

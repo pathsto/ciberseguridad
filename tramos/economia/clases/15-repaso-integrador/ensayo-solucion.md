@@ -4,7 +4,7 @@ No hay una sola forma de escribirla. Esta sirve para comparar:
 
 > 1. Recomiendo ajustar las reglas de las alertas y no contratar el agente por ahora. Comparé esas dos opciones con seguir igual, a 24 meses.
 > 2. Ajustar las reglas cuesta unos 45 840; el agente, 47 000, y seguir igual, 55 200. Según cada cuánto haya incidentes, ajustar las reglas va de 41 040 a 50 640 en promedio, y el agente, de 44 600 a 49 400.
-> 3. Los minutos y la cantidad de alertas están medidos. La frecuencia de incidentes es una estimación con solo dos casos en cinco años. No hay que pagarle a nadie de afuera: el trabajo lo pone Sistemas, 60 horas para empezar y 3 por mes, y el turno sigue atendiendo 450 alertas por mes en lugar de 600.
+> 3. Los 4 minutos de revisar cada alerta del agente se midieron en la prueba; las 450 alertas que quedarían, las horas y los incidentes son estimaciones, estos últimos con solo dos casos en cinco años. Con esta opción no se le paga a nadie de afuera: Sistemas pone 60 horas para empezar y 3 por mes, y el turno sigue atendiendo las alertas, 450 por mes en lugar de 600.
 > 4. No sabemos si el agente baja los incidentes a la mitad: lo dice el proveedor y no cuenta cómo lo midió. Si no los baja, cuesta 50 600.
 > 5. Recomendaría el agente si el proveedor muestra una prueba de esa mitad y, además, el precio baja a 551 por mes o vemos que la probabilidad de un incidente es del 4 % por mes o más.
 

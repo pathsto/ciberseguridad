@@ -1,11 +1,11 @@
 ---
-original: c6e6dbb063c8
+original: 398f5f1731d0
 ---
 **Help allowed:** in parts 1 and 2, no help. In part 3, assistant allowed, and it’s optional: the same review can be done with the list there.
 
 # Five lines, another day (32 min)
 
-Do this step **on another day**, not straight after the practice. It’s a rehearsal for this stage’s project, where you’ll write a request of your own. You can have your corrected sheet at hand. Don’t open the original request, the solution or the readings.
+Do this step **on another day**, not straight after the practice. It’s a rehearsal for this stage’s project, where you’ll write a request of your own. You can have your corrected sheet and the practice’s “What you found out” list at hand. Don’t open the rest of the request, the solution or the readings.
 
 ## 1. The recommendation (14 min)
 
@@ -56,6 +56,8 @@ For each point tell me "achieved" or "not yet" and quote the sentence or the cel
 3. what was measured, what was estimated and what only the provider says; who pays and who puts in the hours;
 4. what is not known;
 5. which figure would change the recommendation and from which value.
+If a number contradicts the sheet, that point is "not yet".
+For point 3, one figure of each kind is enough: do not ask for the origin of all of them.
 If something is missing, give me a hint and do not write it for me.
 Do not give an opinion on whether to spend. Do not say you recalculated something if you did not.
 ```

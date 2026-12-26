@@ -147,6 +147,8 @@ Que el agente baje la probabilidad a la mitad solo lo dice el proveedor. Por aho
 
 La hoja corregida da una respuesta con los datos de hoy. Un programa corto sortea otros tres: el precio del agente, sus horas de mantenimiento y la probabilidad de un incidente por mes.
 
+**Antes de sortear, comprobá tu hoja.** Con los datos de hoy, los totales corregidos son 55 200, 45 840 y 47 000. Si no te dan, falta una corrección o sobra una. Si no coincide seguir igual o ajustar las reglas, volvé a mirar la fila 17. Si no coincide el agente, las filas 16, 18 y 20. Buscá en «Lo que averiguaste» qué dice de ese renglón, corregilo y anotá que lo viste recién acá.
+
 Necesitás una terminal y Python 3.8 o más nuevo. Si todavía no tenés el camino en tu computadora, corré antes `git clone https://github.com/pathsto/ciberseguridad.git`, que baja una copia. No leas `pedido.py`: adentro están las cuentas.
 
 ```sh
@@ -177,7 +179,7 @@ Escribí tus predicciones en trabajo/respuestas.txt antes de tocar la hoja.
    ```
 
    Cada renglón empieza con `bien` o con `FALLA`. Que una predicción no coincida no es una falla: explicá en una línea qué no habías visto. Si falla un total, mirá primero si volviste a los valores originales entre un caso y otro.
-5. Encontrá los tres valores que empatan ajustar las reglas con el agente, cambiando un solo dato cada vez: qué precio, cuántas horas de mantenimiento y qué probabilidad. Comprobalos en la hoja. Si redondeás, los totales van a quedar casi iguales.
+5. Encontrá los tres valores que empatan ajustar las reglas con el agente, cambiando un solo dato cada vez: qué precio, cuántas horas de mantenimiento y qué probabilidad. Comprobalos en la hoja. Si redondeás, los totales van a quedar casi iguales. Una forma: mirá cuánto se acercan los dos totales cuando el dato cambia en 1, y repartí los 1160 entre eso.
 6. ¿Cuál de los tres averiguarías primero? Mirá de cuál se sabe menos y si lo que se sabe hoy deja el empate adentro de su rango.
 
 **Para retomar:** volvé a poner los datos originales y anotá los tres empates.

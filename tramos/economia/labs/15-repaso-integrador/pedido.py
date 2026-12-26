@@ -147,7 +147,7 @@ def revisar(texto):
             salida.append(f'bien   {clave}')
         else:
             fallas += 1
-            salida.append(f'FALLA  {clave}: ' + ('gana la de menor total' if elegida
+            salida.append(f'FALLA  {clave}: ' + ('con los totales correctos gana la otra' if elegida
                                                 else 'escribí reglas o agente'))
         if prediccion is None:
             fallas += 1

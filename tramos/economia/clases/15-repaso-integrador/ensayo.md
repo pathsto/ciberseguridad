@@ -2,7 +2,7 @@
 
 # Cinco líneas, otro día (32 min)
 
-Hacé este paso **otro día**, no enseguida después de la práctica. Es un ensayo del proyecto del tramo, donde vas a escribir un pedido propio. Podés tener a mano tu hoja corregida. No abras el pedido original, la solución ni las lecturas.
+Hacé este paso **otro día**, no enseguida después de la práctica. Es un ensayo del proyecto del tramo, donde vas a escribir un pedido propio. Podés tener a mano tu hoja corregida y la lista «Lo que averiguaste» de la práctica. No abras el resto del pedido, la solución ni las lecturas.
 
 ## 1. La recomendación (14 min)
 
@@ -53,6 +53,8 @@ Por cada punto decime «logrado» o «todavía no» y citá la frase o la celda 
 3. qué se midió, qué se estimó y qué solo dice el proveedor; quién paga y quién pone las horas;
 4. qué no se sabe;
 5. qué dato cambiaría la recomendación y desde qué valor.
+Si un número contradice la hoja, ese punto es «todavía no».
+En el 3 alcanza con un dato de cada clase: no pidas el origen de todos.
 Si falta algo, dame una pista y no lo escribas por mí.
 No opines si conviene gastar. No digas que recalculaste algo si no lo hiciste.
 ```

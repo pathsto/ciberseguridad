@@ -1,5 +1,5 @@
 ---
-original: d935875459a0
+original: b9316d27eec9
 ---
 # One possible version
 
@@ -7,7 +7,7 @@ There isn’t only one way to write it. This one is for comparing:
 
 > 1. I recommend adjusting the alert rules and not hiring the agent for now. I compared those two options with carrying on as now, over 24 months.
 > 2. Adjusting the rules costs about 45,840; the agent, 47,000, and carrying on as now, 55,200. Depending on how often there are incidents, adjusting the rules goes from 41,040 to 50,640 on average, and the agent, from 44,600 to 49,400.
-> 3. The minutes and the number of alerts are measured. The frequency of incidents is an estimate based on only two cases in five years. There’s nobody outside to pay: Systems puts in the work, 60 hours to start and 3 per month, and the shift goes on handling 450 alerts per month instead of 600.
+> 3. The 4 minutes to review each alert the agent handles were measured in the trial; the 450 alerts that would be left, the hours and the incidents are estimates, the last of these from only two cases in five years. With this option nobody outside has to be paid: Systems puts in 60 hours to start and 3 per month, and the shift goes on handling the alerts, 450 per month instead of 600.
 > 4. We don’t know whether the agent halves the incidents: the provider says so and doesn’t explain how it measured it. If it doesn’t, it costs 50,600.
 > 5. I’d recommend the agent if the provider shows evidence of that halving and, in addition, the price goes down to 551 per month or we see that the probability of an incident is 4% per month or more.
 

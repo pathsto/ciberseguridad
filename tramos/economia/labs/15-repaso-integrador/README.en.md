@@ -1,5 +1,5 @@
 ---
-original: 7349758cec07
+original: 7fbeec09b430
 ---
 # The request for the agent: three figures that change
 
@@ -27,6 +27,7 @@ The program writes in Spanish: `bien` is right and `FALLA`, fails. `precio` is t
 | `Ya hay un sorteo en trabajo/` (there’s already a draw) | Go on with that one, or move the `trabajo` folder somewhere else and draw again |
 | `no es el total con ese dato` (not the total with that figure) in only one case | Look at whether you went back to the original values before putting in that change |
 | `no es el total con ese dato` in all of them | Check the corrected sheet: with the original data it has to give 45,840 and 47,000 |
+| `con los totales correctos gana la otra` (with the right totals, the other one wins) | Look first at that case’s totals. If they’re right, the one that costs less wins |
 | Only `frecuencia.agente` and `todos.agente` fail | The agent’s probability is half the new one: `=B5/2` in B10 |
 
 Maintenance: `sh probar.sh` tests the draw, checks that the checker accepts correct answers written in several ways and rejects the ones that don’t comply, and redoes the calculations of the sheet published in the class. `sh preparar.sh` is the same as `sortear`.

@@ -1,5 +1,5 @@
 ---
-original: 17869a553c21
+original: e40e5ad8582a
 ---
 **Help allowed:** no help. Use a spreadsheet, or paper and a calculator, and this class’s readings. In part 1 you open a page and you can use a dictionary. Write each prediction before doing the calculation.
 
@@ -150,6 +150,8 @@ That the agent halves the probability is only stated by the provider. For now le
 
 The corrected sheet gives an answer with today’s data. A short program draws three others at random: the agent’s price, its maintenance hours and the probability of an incident per month.
 
+**Before drawing, check your sheet.** With today’s data, the corrected totals are 55,200, 45,840 and 47,000. If yours are different, a correction is missing or there’s one too many. If carrying on as now or adjusting the rules doesn’t match, look at row 17 again. If the agent doesn’t match, rows 16, 18 and 20. Look in “What you found out” for what it says about that row, correct it and note that you only saw it here.
+
 You need a terminal and Python 3.8 or newer. If you don’t have the path on your computer yet, first run `git clone https://github.com/pathsto/ciberseguridad.git`, which downloads a copy. Don’t read `pedido.py`: the calculations are inside.
 
 ```sh
@@ -182,7 +184,7 @@ The program writes in Spanish. Those lines say, in order: the agent’s price pe
    ```
 
    Each line starts with `bien` (right) or with `FALLA` (fails). A prediction that doesn’t match isn’t a failure: explain in one line what you hadn’t seen. If a total fails, first look at whether you went back to the original values between one case and the next.
-5. Find the three values that tie adjusting the rules with the agent, changing a single figure each time: which price, how many maintenance hours and which probability. Check them in the sheet. If you round, the totals will end up almost equal.
+5. Find the three values that tie adjusting the rules with the agent, changing a single figure each time: which price, how many maintenance hours and which probability. Check them in the sheet. If you round, the totals will end up almost equal. One way: see how much closer the two totals get when the figure changes by 1, and divide the 1,160 by that.
 6. Which of the three would you find out first? Look at which one is least known, and whether what’s known today leaves the tie inside its range.
 
 **To pick it up again:** put the original data back and write down the three ties.
