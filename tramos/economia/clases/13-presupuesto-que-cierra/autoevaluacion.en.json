@@ -1,0 +1,52 @@
+{
+  "original": "67eac07a4c33",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A map publisher receives 900 on the first day of January, April, July and October. It has no savings and no other expenses. From the first part it sets aside a reserve of 200. It wants to pay 1,000 just once. What’s the first month in which it can?",
+      "opciones": [
+        "January",
+        "April",
+        "July"
+      ],
+      "explicacion": "April: 700 from January plus 900 is 1,600. In January there’s only 700. Whoever chooses January is looking at the 3,600 for the year. Whoever chooses July waits too long: perhaps they compared 1,000 with each part of 900 and didn’t count what was already in the balance."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. It’s 1 September and there’s 1,000 left until December, with nothing else coming in. There are two requests and they don’t both fit. One is already running: it cost 1,500 to start, asks for 200 per month and saves 10 hours per month. The other would start now: 300 and then 150 per month, counting September, and it saves 14 hours per month. Someone says: “We’ve already put 1,500 into the first one”. Which do you choose, if you want the most hours between now and December?",
+      "respuesta_modelo": "The second: what’s left to pay is 300 plus 4 times 150, 900, and it gives 56 hours. The first asks for 800 and gives 40. The 1,500 doesn’t come back with either.",
+      "explicacion": "Each one fits on its own, 900 and 800, so the hours decide: 56 against 40. The 1,500 is sunk. You may prefer the first for another reason, for example that the new one takes time to work, but you have to say it: the 1,500 isn’t a reason."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A budget ends the year with monthly payments that add up to 1,100. Next year there’s 14,400, and 1,000 is set aside as a reserve. If everything carries on as it is, how much is left for new requests?",
+      "opciones": [
+        "200",
+        "1,200",
+        "13,300"
+      ],
+      "explicacion": "200: 14,400 minus 1,000 for the reserve minus 13,200, which is 12 times 1,100. With 1,200 you forgot the reserve. With 13,300 you subtracted a single month. It’s the time to say that almost all of next year is already decided."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. On a hostel’s list there’s a report that costs 700 and saves 0 hours. It’s marked as mandatory. Someone says: “It gives zero. Let’s take it out and add a request that saves 60”. What do you answer, and what do you find out first?",
+      "respuesta_modelo": "That what is mandatory doesn’t compete on hours: it’s in every combination. First I find out who requires it, in what text and by what date. If that’s confirmed, it stays. If nobody requires it, it’s no longer mandatory and competes like the others.",
+      "explicacion": "A condition is either met or not met; the zero doesn’t make it optional. But the fact that someone marked it as mandatory doesn’t prove it either: that’s why you look for the law or the contract. You’re missing half if you only said “it’s mandatory” or only said “it gives zero”."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A team went through all its combinations. The one that saves the most gives 520 hours, but in April it ends at −40. After it come one with 480, another with 465 and another with 300, which balance every month. It chooses the 480 one. What’s its opportunity cost?",
+      "opciones": [
+        "465 hours",
+        "520 hours",
+        "765 hours"
+      ],
+      "explicacion": "465: it’s the best alternative the team could really have chosen. The 520 one couldn’t be paid for, so choosing the 480 one didn’t make it lose that. The 765 adds up two alternatives, and only one could be chosen."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. With the highest-minimum criterion, a combination of 410 to 500 hours wins. The second gives from 405 to 700. You have to write the recommendation in two or three sentences. What do you put?",
+      "respuesta_modelo": "“By the criterion we set, the first one wins, 410 against 405. The difference is 5 hours and the other can reach 700. If we accept risking those 5, the second is better; I suggest we decide that and write down the reason”.",
+      "explicacion": "What can’t be missing is that the advantage is 5 hours and that on the maximum the other would win, 700 against 500. It’s fine to recommend either one if you say by which criterion. It isn’t fine to recommend the second as if the earlier criterion had chosen it."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. In October, a plant nursery’s 1,500 reserve is still whole. It was set aside to replace equipment that breaks. Someone suggests spending it on a request that was left out, “because if it isn’t used, it’s lost”. What do you ask before answering? With what answers would you say yes?",
+      "respuesta_modelo": "I ask whether it’s really lost in December, whether something can still break between now and the end of the year, how much that would cost and what would pay for it. Also whether the request leaves monthly payments. I’d say yes if there’s another way to pay for a breakage, or if keeping part of it is enough, and if the request doesn’t commit next year’s money without that having been decided.",
+      "explicacion": "That it hasn’t been used doesn’t mean it was too much: there are almost three months left in which something can break. It doesn’t force you to say no either. What makes the answer good is looking at what it was set aside for, what would happen without it and what it leaves to be paid later."
+    }
+  }
+}

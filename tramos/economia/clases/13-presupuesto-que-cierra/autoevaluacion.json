@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una editorial de mapas recibe 900 el primer día de enero, abril, julio y octubre. No tiene ahorros ni otros gastos. De la primera parte aparta 200 de reserva. Quiere pagar 1000 una sola vez. ¿Cuál es el primer mes en que puede?",
+      "opciones": [
+        "Enero",
+        "Abril",
+        "Julio"
+      ],
+      "correcta": 1,
+      "explicacion": "Abril: 700 de enero más 900 son 1600. En enero solo hay 700. Quien elige enero mira los 3600 del año. Quien elige julio espera de más: quizás comparó 1000 con cada parte de 900 y no contó lo que ya estaba en el saldo."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Es 1 de septiembre y quedan 1000 hasta diciembre, sin otra entrada. Hay dos pedidos y no entran los dos. Uno ya corre: costó 1500 al empezar, pide 200 por mes y ahorra 10 horas por mes. El otro empezaría ahora: 300 y después 150 por mes, contando septiembre, y ahorra 14 horas por mes. Alguien dice: «En el primero ya pusimos 1500». ¿Cuál elegís, si buscás más horas de acá a diciembre?",
+      "respuesta_modelo": "El segundo: falta pagar 300 más 4 veces 150, 900, y da 56 horas. El primero pide 800 y da 40. Los 1500 no vuelven con ninguno de los dos.",
+      "explicacion": "Entran los dos por separado, 900 y 800, así que deciden las horas: 56 contra 40. Los 1500 están hundidos. Podés preferir el primero por otra razón, por ejemplo que el nuevo tarde en funcionar, pero hay que decirla: los 1500 no son una razón."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un presupuesto termina el año con pagos mensuales que suman 1100. El año que viene hay 14 400, y se apartan 1000 de reserva. Si todo sigue igual, ¿cuánto queda para pedidos nuevos?",
+      "opciones": [
+        "200",
+        "1200",
+        "13 300"
+      ],
+      "correcta": 0,
+      "explicacion": "200: 14 400 menos 1000 de reserva menos 13 200, que son 12 veces 1100. Con 1200 te olvidaste de la reserva. Con 13 300 restaste un solo mes. Es el momento de avisar que casi todo el año que viene ya está decidido."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En la lista de un hostal hay un informe que cuesta 700 y ahorra 0 horas. Figura como obligatorio. Alguien dice: «Da cero. Saquémoslo y sumamos un pedido que ahorra 60». ¿Qué le contestás y qué averiguás antes?",
+      "respuesta_modelo": "Que lo obligatorio no compite por horas: va en todas las combinaciones. Antes averiguo quién lo exige, en qué texto y para qué fecha. Si es así, queda. Si nadie lo exige, deja de ser obligatorio y compite como los demás.",
+      "explicacion": "Una condición se cumple o no se cumple; el cero no la vuelve optativa. Pero que alguien la haya anotado como obligatoria tampoco lo prueba: por eso se busca la ley o el contrato. Faltan las dos partes si solo dijiste «es obligatorio» o solo dijiste «da cero»."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un equipo recorrió todas sus combinaciones. La que más ahorra da 520 horas, pero en abril termina en −40. Después vienen una de 480, otra de 465 y otra de 300, que cierran todos los meses. Elige la de 480. ¿Cuál es su costo de oportunidad?",
+      "opciones": [
+        "465 horas",
+        "520 horas",
+        "765 horas"
+      ],
+      "correcta": 0,
+      "explicacion": "465: es la mejor alternativa que de verdad podía hacer. La de 520 no se podía pagar, así que elegir la de 480 no la hizo perder. Las 765 suman dos alternativas, y solo se podía elegir una."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Con el criterio del mayor mínimo gana una combinación de 410 a 500 horas. La segunda da de 405 a 700. Tenés que escribir la recomendación en dos o tres frases. ¿Qué ponés?",
+      "respuesta_modelo": "«Por el criterio que fijamos gana la primera, 410 contra 405. La diferencia es de 5 horas y la otra puede llegar a 700. Si aceptamos arriesgar esas 5, conviene la segunda; propongo decidirlo y dejar escrito el motivo».",
+      "explicacion": "Lo que no puede faltar es que la ventaja es de 5 horas y que por el máximo ganaría la otra, 700 contra 500. Vale recomendar cualquiera de las dos si decís con qué criterio. No vale recomendar la segunda como si el criterio de antes la hubiera elegido."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En octubre, la reserva de 1500 de un vivero sigue entera. Se apartó para reponer equipos que se rompan. Alguien propone gastarla en un pedido que quedó afuera, «porque si no se usa, se pierde». ¿Qué preguntás antes de contestar? ¿Con qué respuestas dirías que sí?",
+      "respuesta_modelo": "Pregunto si de verdad se pierde en diciembre, si todavía se puede romper algo de acá a fin de año, cuánto costaría y con qué se pagaría. También si el pedido deja pagos mensuales. Diría que sí si hay otra forma de pagar una rotura, o si alcanza con dejar una parte, y si el pedido no compromete el año que viene sin que se haya decidido.",
+      "explicacion": "Que no se haya usado no quiere decir que sobraba: quedan casi tres meses en los que algo se puede romper. Tampoco obliga a decir que no. Lo que hace buena a la respuesta es mirar para qué se apartó, qué pasaría sin ella y qué deja pago para después."
+    }
+  ]
+}
