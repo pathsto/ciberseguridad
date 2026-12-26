@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El programa de una imprenta llama a `modelo(mensajes, herramientas)`. Alguien revisa todas las líneas que agregan algo a `mensajes`, y ninguna otra. ¿Qué texto que llega al modelo se le escapa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo que devuelve cada herramienta cuando termina",
+        "Lo que contestó el modelo en las vueltas anteriores",
+        "Lo que dice la descripción de cada herramienta"
+      ],
+      "correcta": 2,
+      "explicacion": "La descripción de cada herramienta: viaja por el otro argumento. Los resultados y las respuestas anteriores se agregan a `mensajes`, así que esa revisión los encuentra. El error más probable es pensar que la lista de herramientas es configuración y no texto. El modelo la lee para decidir qué pedir."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El agente de una librería le pide un libro al sistema de una distribuidora. Si falla, el programa hace `resultado = {\"error\": texto_de_la_distribuidora}` y sigue con `mensajes.append({\"rol\": \"herramienta\", \"id\": \"4\", \"resultado\": resultado})`. ¿Qué pasa con ese texto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Le llega al modelo en la llamada que sigue, como cualquier resultado",
+        "Queda en el programa, porque un error no es un resultado",
+        "Le llega al modelo solo si la persona pregunta qué falló"
+      ],
+      "correcta": 0,
+      "explicacion": "Le llega en la llamada que sigue. La línea del `append` no distingue si salió bien o mal: agrega lo que haya en `resultado`. El error más común es el segundo, porque solemos leer los errores como algo para quien programa. Acá, además, el texto lo escribió la distribuidora."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. El agente de un archivo de fotos tiene la herramienta `listar_fotos`, que devuelve solo los nombres de los archivos que suben los visitantes. Alguien dice: «No abre las fotos, así que por ahí no entra texto de nadie». ¿Qué le contestás y qué mirarías para mostrarlo?",
+      "tipo": "abierta",
+      "respuesta_modelo": "El nombre de un archivo es texto, y lo eligió quien lo subió. Si la herramienta devuelve los nombres, el programa los agrega a `mensajes` y le llegan al modelo aunque nadie abra una foto. Para mostrarlo miraría qué devuelve `listar_fotos` y dónde se agrega, o subiría una foto con un nombre raro y buscaría ese nombre en lo que recibió el modelo.",
+      "explicacion": "El nombre es texto elegido por quien subió el archivo, y llega con el resultado. El error más probable es mirar solo el contenido del documento. Tu respuesta puede proponer otra prueba, siempre que mire lo que recibió el modelo y no lo que contestó."
+    }
+  ]
+}

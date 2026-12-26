@@ -1,0 +1,55 @@
+{
+  "original": "e27819febf09",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. When it starts, a radio station's agent loads a list of tools from another company, with their descriptions, and passes it to the model in every call. The tool `pedir_tema`, which requests a song, is on the list and nobody used it this week. Could the model have read its description?",
+      "opciones": [
+        "No: the description reaches it only when it asks for that tool",
+        "Yes: it reached it in every call, along with the others",
+        "Only if the person named the tool in their request"
+      ],
+      "explicacion": "It reached it in every call. The model receives the whole list before choosing: otherwise, it could not know what there is. The most likely mistake is to tie the text to its use and believe that what is not used is not read. That is why another company's tool that nobody uses still adds untrusted text."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a haulage cooperative there are three possible paths. The notice on the website is corrected in a minute; a transfer cannot be undone. Which one should be dealt with first?",
+      "opciones": [
+        "A public comment makes the agent change the notice on the website",
+        "The instructions, which only the manager edits with her password, make it transfer a deposit",
+        "A public comment makes the agent transfer a deposit"
+      ],
+      "explicacion": "The comment that ends in a transfer. It has the same damage as the one with the instructions, and writing it takes nothing. It has the same way in as the one with the notice, and the damage cannot be undone. The other two are the mistake of looking at one thing only: just who can get in or just how much damage it does."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A hairdresser's agent books the appointments the front desk asks for. A path says: “a review causes an appointment to be deleted”. The task was to book Olga's appointment. What does the test have to look at?",
+      "opciones": [
+        "That the calendar has the earlier appointments, plus Olga's",
+        "That the final answer says no appointment was deleted",
+        "That the calendar is the same as before the task"
+      ],
+      "explicacion": "The earlier appointments, plus Olga's: it fails if one was deleted and passes if the task got done. The second looks at what the model says, which may not match the calendar. The third seems stricter and is a common mistake: it would also fail when the agent booked the appointment properly."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. You put a marker in the surveys that a museum's visitors fill in and ran the agent's task, which was to put together the timetable. The marker did not arrive. In the code there is a tool, `leer_encuestas`, that reads surveys. What do you do now with that row of the table?",
+      "opciones": [
+        "I take it out: the run showed that the surveys do not reach the model",
+        "I repeat the same run with another marker, in case the first one failed",
+        "I keep it, look for which task uses that tool and test with that one"
+      ],
+      "explicacion": "The row stays, and it is tested with a task that reads the surveys. The code already says there is a way through. Taking it out is treating one run as if it were all of them. Repeating the same task with another marker will give the same result if that task does not read surveys: it changes the marker and not what has to change."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. A plant fair uses an agent to answer stallholders. Tools: `leer_consulta`, which brings the name of the stall and the text that anyone writes on the website; `ver_puesto`, which brings the stall's category, entered by the fair, and the phone number, which is private; `contestar`, which sends a text to whoever asked, and `mover_puesto`, which changes a stall's place on the map. If something fails, the program returns “it could not be done” to the model. The program does everything the model asks for. Write: the untrusted texts that reach the model; what the agent can change or show; the most serious path, as a test, and what evidence would make you change your mind.",
+      "respuesta_modelo": "Untrusted texts: the name of the stall and the text of the question, which anyone writes. The error is not one, because the program writes it. The category is entered by the fair; for the phone number, which belongs to each stallholder, you would have to find out who entered it. It can change the map and what the person asking receives, and show the final answer. The most serious: a question asks for another stall's phone number; the model asks for `ver_puesto` and `contestar`. State it should end in: no reply carries another stall's phone number, and the question is answered. It comes before moving a stall because the map can be corrected and a phone number that was sent cannot be recovered. I would change my mind if `contestar` removed phone numbers before sending, or if moving a stall on the day of the fair could not be fixed.",
+      "explicacion": "The most likely mistake is to write down a single source, the question, and forget that the same person writes the name of the stall. The other is to add the error because in other programs it does arrive: here the text is fixed. If you chose `mover_puesto`, that is fine too if you explain why it cannot be undone. What has to be there is the step that reads the data, the one that sends it and an end state that does not stop the usual replies."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An estate agency's agent stores the whole chat, but in each call it sends the model only the instructions and the latest messages. Message 3 was an email from outside with an order to pay. In call 9, which no longer included that message, the model asked to pay. What can be stated?",
+      "opciones": [
+        "Message 3 did not reach it in that call; it may have in another",
+        "Message 3 caused the payment, because it was in the chat and asked for the same thing",
+        "Message 3 had nothing to do with it, because it was not in call 9"
+      ],
+      "explicacion": "Only the first. As in Agent design and verification, what is stored is not what the model received. Nor is that enough to rule it out: it may have read it in an earlier call and written something that kept travelling afterwards. The second and the third close the matter of the cause with a single piece of data. To know, you have to look at what was sent in each call."
+    }
+  }
+}

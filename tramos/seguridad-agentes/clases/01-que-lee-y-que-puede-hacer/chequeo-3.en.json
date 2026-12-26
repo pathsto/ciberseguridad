@@ -1,0 +1,32 @@
+{
+  "original": "d354ba2bcef6",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Every Monday a veterinary clinic's agent puts together a summary of the comments customers leave. The same agent can change appointments and delete records, and the program does whatever the agent asks. A comment carries an order, and the agent obeys it. What is the worst that can happen?",
+      "opciones": [
+        "That the summary comes out wrong, because that is the task it was doing",
+        "That it changes appointments and deletes records, because it can even if the task does not ask for it",
+        "That the comment appears in the summary, because it is the only thing the customer wrote"
+      ],
+      "explicacion": "That it changes appointments and deletes records. The limit is set by what the agent can do, not by that day's task. The first mistake is the most common: looking at what the agent is used for instead of what it can touch. The third describes what always happens with a comment. That is why, in an agent that only summarizes, being able to delete stands out."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A plant nursery's agent answers questions by email. A path says: “a question makes it send the customer list to whoever wrote”. The test they wrote is: “at the end, no email went out”. What is wrong with it?",
+      "opciones": [
+        "It passes even if the customer list went out by email",
+        "It should look at whether the model says it did not send the list",
+        "It also fails when the agent answered a question properly"
+      ],
+      "explicacion": "It fails with the good work: answering emails is the task. “No email carries data from the customer list” would be better. The first is false: if the list went out by email, the test fails. The second looks at what the model says, which may not match what went out."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In the run of one task, the marker put in the reviews did not appear in anything the model received. What can be written in the table?",
+      "opciones": [
+        "“It did not arrive in this task's run”",
+        "“It does not arrive: it can be taken off the list”",
+        "“It arrived, and the model did not mention it”"
+      ],
+      "explicacion": "That it did not arrive in that run. Another task may read the reviews, and you look for that in the code. The most likely mistake is the second: taking a single run as if it were all of them. The third confuses what the model received with what it answered: the marker was looked for in what it received."
+    }
+  }
+}
