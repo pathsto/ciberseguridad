@@ -15,7 +15,7 @@
       "opciones": [
         "That Pablo forgot the password and tried ten times",
         "That someone stole Pablo’s password",
-        "That someone tried ten times to sign in with the account `pablo`, without success"
+        "That there were ten attempts to sign in with the account `pablo`, and none succeeded"
       ],
       "explicacion": "That and no more. The field that names Pablo is `objeto`, the account someone tried to use. `actor` is `null` because nobody got as far as being identified. It may have been Pablo or anyone who knows his account name, and there may even have been more than one person. Nor does it follow that the password was stolen: it was denied all ten times. The most common mistake is to read the typed name as if it said who typed it."
     },

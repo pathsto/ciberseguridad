@@ -146,11 +146,11 @@ OK
 
 Tres cosas para mirar:
 
-- **`except Exception` está bien acá.** `json.loads("5")` da el número 5, y `1 in 5` lanza `TypeError`, que no es un error de JSON. También sirve nombrar las dos: `except (ValueError, TypeError)`. Con `ValueError` solo, un `5` corta la lista de todo el mundo.
+- **`except Exception` está bien acá.** `json.loads("5")` da el número 5, y `1 in 5` lanza `TypeError`, que no es un error de JSON. También sirve nombrar las dos: `except (ValueError, TypeError)`. Con `ValueError` solo, un `5` en la 4 deja a Ana sin su lista entera, aunque las demás reparaciones estén bien.
 - **Primero lo que no depende de la lista.** Así Bruno sigue viendo su reparación y Tomás puede trabajar. Con todo adentro del `try` también se niega, y ellos dos pagan por un dato mal cargado.
 - **Otras formas de la operación también sirven:** un solo `con.commit()` al final, porque lo que no se guardó se pierde al cerrar la conexión, o `rollback` a mano en un `except` que después vuelve a lanzar la excepción con `raise`. Sin ese `raise`, Tomás creería que terminó.
 
-**El repuesto primero, con los tres `commit`.** Tu prueba pasa: sin baterías, falla el primer cambio y no hay nada que deshacer. Pero si hay repuesto y falla el estado o el comentario, queda una pantalla menos en el depósito y la reparación sin terminar. La prueba mira una sola falla. El verificador hace fallar cada paso.
+**El repuesto primero, con los tres `commit`.** Tu prueba pasa: sin baterías, falla el primer cambio y no hay nada que deshacer. Pero si hay repuesto y falla el estado, queda una pantalla menos en el depósito y la reparación sin terminar. Si falla el comentario, la reparación queda terminada y sin el aviso para retirarla. La prueba mira una sola falla. El verificador hace fallar cada paso.
 
 ## 4. Un registro que se pueda leer
 

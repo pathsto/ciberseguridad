@@ -25,7 +25,7 @@ What goes well is recorded and so is what does not: sign-ins, denied permissions
 
 ## One line, one event
 
-The workshop writes each event as running text. Someone sends, in the name box, one with a line break. It imitates an event: `salir` means “sign out”, and `ingresar`, “sign in”.
+The workshop writes each event as running text. Someone builds a request by hand, without using the page, and sends a name with a line break. The browser’s box would not allow it, but the server receives whatever it is sent. It imitates an event: `salir` means “sign out”, and `ingresar`, “sign in”.
 
 ```python
 import json

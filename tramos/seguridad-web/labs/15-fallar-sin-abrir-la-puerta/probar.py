@@ -304,7 +304,9 @@ SIN_SALTOS = en("registro", ('"objeto": objeto,', '"objeto": " ".join(objeto.spl
 PRUEBAS_SIN_SALTOS = en("pruebas/test_fallas.py", ('"cuenta:" + nombre)', '"cuenta:" + nombre.replace("\\n", " "))'))
 CON_409 = cambiar(ORIGINAL["taller/reparaciones.py"], "    terminar(abierta(), reparacion, cuenta)\n", '''    try:
         terminar(abierta(), reparacion, cuenta)
-    except sqlite3.IntegrityError:
+    except sqlite3.IntegrityError as error:
+        if "cantidad" not in str(error):
+            raise  # se rompió otra regla, no la del depósito
         anotar("terminar", f"reparacion:{numero}", "negado")
         return pagina(reparacion, "No queda ese repuesto."), 409
 ''').replace("from datetime import date,", "import sqlite3\nfrom datetime import date,")

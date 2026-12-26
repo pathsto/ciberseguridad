@@ -7,7 +7,7 @@ original: 272b08e9f1f8
 
 **Before checking,** write what you expect to see. **Afterwards,** compare and explain the difference. Close each part with something your evidence demonstrates and something it does not.
 
-The practice adds up to 180 minutes in six parts. The best place to stop is at the end of part 3: up to there it is the three failures, and then comes the log. The minutes for each part do not include the preparation.
+The practice adds up to 195 minutes in six parts. The best place to stop is at the end of part 3: up to there it is the three failures, and then comes the log. The minutes for each part do not include the preparation.
 
 **The failures are caused only in this copy of the workshop,** which runs on your machine with made-up data. Causing errors in someone else’s application, without written authorisation, is not part of this practice and is not right.
 
@@ -117,11 +117,11 @@ If the pages do not open, answer with the readings and write down that you did n
 
 **If you get stuck:** `with con:` goes in place of the `commit` calls, with the three changes inside. If after the fix all the tests give `ERROR`, read the last line of the first block: usually an `import` is missing.
 
-**If you would rather tell Tomás “there are no batteries left”** with a 400 or 409 code, that is fine: it is an expected error, and in part 4 it goes in the log as `negado` (denied). To test the general page, cause another failure, for example with `self.taller.en_la_base("DROP TABLE comentarios")`, which deletes the comments table in the test database, and then asking for `/reparaciones/1` with Ana’s account.
+**If you would rather tell Tomás “there are no batteries left”** with a 400 or 409 code, that is fine: it is an expected error, and in part 4 it goes in the log as `negado` (denied). Give that answer only if what failed is the storeroom: `IntegrityError` also comes up when another rule of the database is broken. To test the general page, cause another failure, for example with `self.taller.en_la_base("DROP TABLE comentarios")`, which deletes the comments table in the test database, and then asking for `/reparaciones/1` with Ana’s account.
 
 **To pick up again:** keep the files and the two outputs.
 
-## 4. A log that can be read (45 min)
+## 4. A log that can be read (60 min)
 
 1. These are the rules. One event per line, each one a JSON object:
 

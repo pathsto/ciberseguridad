@@ -22,7 +22,7 @@ Se anota lo que sale bien y lo que no: ingresos, permisos negados, cambios y err
 
 ## Un renglón, un evento
 
-El taller escribe cada evento como texto corrido. Alguien, en el casillero del nombre, manda uno con un salto de línea:
+El taller escribe cada evento como texto corrido. Alguien arma un pedido a mano, sin usar la página, y manda un nombre con un salto de línea. El casillero del navegador no lo dejaría, pero el servidor recibe lo que le manden:
 
 ```python
 import json

@@ -151,11 +151,11 @@ OK
 
 Three things to look at:
 
-- **`except Exception` is fine here.** `json.loads("5")` gives the number 5, and `1 in 5` raises `TypeError`, which is not a JSON error. Naming both also works: `except (ValueError, TypeError)`. With `ValueError` alone, a `5` cuts off everyone’s list.
+- **`except Exception` is fine here.** `json.loads("5")` gives the number 5, and `1 in 5` raises `TypeError`, which is not a JSON error. Naming both also works: `except (ValueError, TypeError)`. With `ValueError` alone, a `5` in repair 4 leaves Ana without her whole list, even though the other repairs are fine.
 - **First what does not depend on the list.** That way Bruno still sees his repair and Tomás can work. With everything inside the `try` it also denies, and those two pay for badly entered data.
 - **Other forms of the operation also work:** a single `con.commit()` at the end, because what was not saved is lost when the connection closes, or a `rollback` by hand in an `except` that then raises the exception again with `raise`. Without that `raise`, Tomás would believe he had finished.
 
-**The spare part first, with the three `commit` calls.** Your test passes: without batteries, the first change fails and there is nothing to undo. But if there is a spare part and the status or the comment fails, there is one screen less in the storeroom and the repair is unfinished. The test looks at a single failure. The checker makes each step fail.
+**The spare part first, with the three `commit` calls.** Your test passes: without batteries, the first change fails and there is nothing to undo. But if there is a spare part and the status fails, there is one screen less in the storeroom and the repair is unfinished. If the comment fails, the repair is left finished and without the notice to collect it. The test looks at a single failure. The checker makes each step fail.
 
 ## 4. A log that can be read
 
