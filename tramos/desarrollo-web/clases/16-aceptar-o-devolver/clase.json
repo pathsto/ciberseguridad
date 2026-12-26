@@ -1,0 +1,169 @@
+{
+  "id": "desarrollo-web/16",
+  "titulo": "Repaso integrador: aceptar o devolver un cambio",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Guardar cambios en commits, mirar una diferencia y trabajar en una rama con Git, como en la clase 3 de este tramo.",
+    "Seguir un pedido en una aplicación con Flask, desde la ruta hasta la plantilla, y leer y guardar datos en SQLite con parámetros, como en las clases 5 y 6.",
+    "Leer una función de Python y una prueba corta. Las pruebas, las sesiones, los permisos y las migraciones se recuerdan en una o dos frases donde hacen falta, y la aplicación ya los trae hechos."
+  ],
+  "entender": [
+    "Por qué un cambio puede estar mal aunque todas sus pruebas pasen, y dónde mirar lo que ellas no miran.",
+    "Qué hace falta decidir, probar y conservar para agregar un dato a una aplicación que ya tiene otros."
+  ],
+  "construir": {
+    "que": "Las decisiones sobre cuatro propuestas de cambio, cada una con su evidencia: la línea que decide y una prueba que falla antes de corregir y pasa después, o lo que sobra. Y un cambio propio en la misma aplicación, la fecha de cierre de cada arreglo, con sus reglas, sus pruebas, su migración y commits separados.",
+    "comprobar": "Escribí qué esperás antes de correr cada propuesta. Para saber si una prueba tuya sirve, corréla con el código mal y con el código bien: si da lo mismo, no sirve. `python ../laboratorio.py revisar` compara tus decisiones con lo que hace cada propuesta, y prueba tu cambio desde un clon limpio, con una base que ya tenía datos. Si tu cambio anda solo en tu carpeta, falta algo."
+  },
+  "objetivos": [
+    "Decidir si una propuesta entra o vuelve, comparando lo pedido, lo prometido y lo que trae.",
+    "Distinguir una prueba que cambió porque cambió lo pedido de una que dejó de controlar algo.",
+    "Devolver un cambio con la línea que decide y una prueba que falla antes de corregirlo y pasa después.",
+    "Agregar un dato a una aplicación con filas cargadas, con sus reglas, sus pruebas, su migración y commits separados.",
+    "Contar el camino de un dato, del formulario a la base y de vuelta, y decir dónde se comprueba cada regla."
+  ],
+  "requiere": [
+    "desarrollo-web/03",
+    "desarrollo-web/06"
+  ],
+  "minutos": 352,
+  "bibliografia": [
+    {
+      "ref": "google-revision",
+      "grupo": "base",
+      "para_que": "En inglés: no hay edición en español. «Tests», «Every Line» y «Context» son la lectura de la práctica."
+    },
+    {
+      "ref": "google-cambios-chicos",
+      "grupo": "base",
+      "para_que": "En inglés. «What is Small?»: un cambio mínimo, que resuelve una sola cosa y trae sus pruebas."
+    },
+    {
+      "ref": "google-estandar",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué una propuesta puede entrar sin ser perfecta."
+    },
+    {
+      "ref": "git-apply",
+      "grupo": "base",
+      "para_que": "En inglés. «Description»: qué hace Git con un archivo de parche."
+    },
+    {
+      "ref": "sqlite-alter",
+      "grupo": "base",
+      "para_que": "En inglés. «ALTER TABLE ADD COLUMN»: qué columnas se pueden agregar a una tabla con filas."
+    },
+    {
+      "ref": "sqlite-pragma",
+      "grupo": "base",
+      "para_que": "En inglés. `user_version`, el número que dice en qué versión está la base."
+    },
+    {
+      "ref": "sqlite-vacuum",
+      "grupo": "base",
+      "para_que": "En inglés. «VACUUM with an INTO clause»: la copia que se saca antes de migrar."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Más cosas que se pueden hacer con el cliente de prueba."
+    },
+    {
+      "ref": "google-descripciones",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cómo escribir el mensaje de un cambio para que se entienda dentro de un año."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El cambio de la pileta (8 min)",
+      "texto": "Caso ficticio. Una pileta de barrio lleva sus turnos con una aplicación propia. Piden un cambio: «que cada persona pueda cancelar sus turnos desde la página». A la media hora llega hecho, con este mensaje: «Listo. Agregué el botón, la ruta y 6 pruebas. Pasan todas, las 31. De paso ordené un poco la página». Son 140 líneas en cinco archivos. Quien coordina tiene que contestar hoy. ¿Lo aceptarías? ¿Qué mirarías primero, y qué después? ¿Qué probarías que quizá no esté en esas 31 pruebas? Si decidieras devolverlo, ¿qué le mandarías a quien lo hizo, para que sepa qué corregir? ¿Cambia algo si lo escribió un agente? Contestá sin buscar y explicá por qué. Anotá también qué te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué se pidió y qué llegó (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Pasan todas (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Lo que el parche no dice solo (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que falta y lo que sobra (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El tuyo, con el mismo cuidado (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Datos viejos y pruebas que avisan (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/16-aceptar-o-devolver",
+      "verifica": "labs/16-aceptar-o-devolver/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Cuatro propuestas y un cambio propio (240 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Seguí cada dato desde donde entra hasta donde se usa. Y leé las líneas que salen: cuentan cómo era antes.",
+      "titulo": "El informe sobre el horno (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

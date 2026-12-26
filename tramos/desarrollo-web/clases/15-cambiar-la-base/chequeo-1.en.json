@@ -1,0 +1,32 @@
+{
+  "original": "022ec975c28b",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club has an empty `socios` (members) table on the programmer’s computer and another with 800 rows on the club’s. The migration adds `telefono TEXT NOT NULL`, with no default value. On the first computer it ends well. What happens on the club’s?",
+      "opciones": [
+        "It ends well, and the 800 are left with the phone as `NULL`",
+        "It fails, and the table is still as it was",
+        "It ends well, and the 800 are left with an empty text"
+      ],
+      "explicacion": "It fails: `Cannot add a NOT NULL column with default value NULL`. The column forbids the value from being missing, and there are 800 rows that don’t have it. In the empty table there was none lacking it, and that’s why it passed. SQLite doesn’t make up an empty text or leave a `NULL` where it’s forbidden. The likely mistake is trusting the test: you had to look at which data it was done with."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A library adds to its 2000 books the column `estado_tapa TEXT NOT NULL DEFAULT 'buena'` (cover condition, “good”). Nobody checked the covers. The migration ends without errors. What’s the problem?",
+      "opciones": [
+        "None: the old rows have no value until someone edits them",
+        "The database will reject new books that don’t say the condition of the cover",
+        "The database claims that 2000 covers are good, and nobody knows that"
+      ],
+      "explicacion": "The database claims something nobody checked. When they’re read, the 2000 old rows answer `buena`, just like a book someone did look at. A value such as `sin revisar` (not checked) makes nothing up. The first option confuses this case with a column without `DEFAULT`. The second, with a `NOT NULL` column with no default value. Ending without errors says that the database accepted the change, not that what was left is true."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Someone opens a workshop’s database, types `PRAGMA user_version = 2` by hand and leaves. Migration 2, which adds the `color` column, never ran. Tomorrow they run it, and it looks at the number before starting. What does it do?",
+      "opciones": [
+        "Nothing, and `color` still isn’t there",
+        "It adds `color`, because it sees it’s missing",
+        "It fails, because the number and the table don’t match"
+      ],
+      "explicacion": "Nothing. The program asks for the number, and the number says that change is already in. SQLite doesn’t compare it with the tables: it stores it and returns it. That’s why the number is only useful if it changes together with the column, and never separately. If you answered that it fails or that it notices, you were asking the database for a check nobody wrote."
+    }
+  }
+}

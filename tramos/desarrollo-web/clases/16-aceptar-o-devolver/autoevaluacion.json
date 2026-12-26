@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una ferretería pidió que el descuento por cantidad empiece en 5 unidades y no en 10. En la propuesta, la prueba que decía «con 9, precio lleno; con 10, descuento» ahora dice «con 4, precio lleno; con 5, descuento». El 10 aparecía en un solo lugar del programa y ahora ahí dice 5. No hay más cambios. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "La devuelvo: una prueba que ya estaba no se toca",
+        "La acepto: la prueba cambió junto con lo pedido y controla lo mismo",
+        "La devuelvo: tendría que conservar también los casos de 9 y 10"
+      ],
+      "correcta": 1,
+      "explicacion": "Entra. La regla cambió, y la prueba la sigue: mira uno justo por debajo y uno justo en el número, como antes. Dejar la prueba vieja sería exigir la regla vieja: con 9 ahora hay descuento. El 10 se puede sumar, pero no controla nada distinto. Lo que hay que mirar no es si se tocó una prueba, sino si dejó de controlar algo que sigue prometido."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una revista escolar, cada autora edita solo sus notas. Llega una ruta para borrar: la función llama a `pedir_nota(numero, \"ver\")`, que contesta 404 si esa cuenta no puede **ver** la nota, y después borra. Todas las autoras pueden ver las notas publicadas de las demás. Las pruebas: la autora borra la suya; sin sesión, no se borra. Pasan. ¿Qué prueba muestra el problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una autora intenta borrar una nota que no existe",
+        "Alguien sin sesión pide la lista de notas",
+        "Una autora intenta borrar una nota publicada de otra"
+      ],
+      "correcta": 2,
+      "explicacion": "La de otra autora. La función pregunta, y por eso parece cuidada, pero pregunta por **ver**. Como todas ven las publicadas, cualquiera puede borrarlas. Con la propuesta, la nota desaparece; tendría que quedar. Las otras dos pasan con el código mal: un número que no existe da 404, y la lista es otra ruta. No alcanza con que haya una pregunta: tiene que ser la de esa acción, sobre ese dato."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un cineclub guarda sus funciones en una base que ya usa. La propuesta suma la columna `sala` con una migración, y a las 90 funciones viejas les pone «Sala 1». El mensaje dice: «Puse Sala 1 porque es la que más se usa». Hay dos salas, y nadie anotó cuál fue. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que vuelve: ese dato no se sabe, y así parece que sí",
+        "Que entra: es mejor un dato probable que un hueco",
+        "Que entra, si el mensaje del commit explica el criterio"
+      ],
+      "correcta": 0,
+      "explicacion": "Vuelve. Después de la migración, esas 90 van a verse igual que las cargadas a mano, y nadie va a poder separar lo que se sabe de lo que se supuso. El mensaje del commit lo explica, pero quien mire la base o la página no lo lee. Se deja vacío y se muestra «sin dato». Si alguien quiere la sala probable, que figure con ese nombre."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Antes de entregar, Nadia corre todas sus pruebas en su carpeta: pasan. Clona el repositorio en otra, sigue el README y las pruebas fallan con `No module named 'fechas'`. En su carpeta hay un `fechas.py` que escribió ayer. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El README se olvidó de pedir que se instale un paquete",
+        "`fechas.py` no está en ningún commit",
+        "El entorno virtual de la carpeta nueva está mal creado"
+      ],
+      "correcta": 1,
+      "explicacion": "No está en ningún commit. `git clone` trae solo lo que se guardó ahí, y en la carpeta de Nadia el archivo está aunque Git no lo tenga. `git status` lo mostraría como no registrado. No es un paquete para instalar: lo escribió ella. Para eso sirve la carpeta limpia: muestra lo que se entrega, no lo que uno tiene."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Una sala de ensayo anota reservas. Lo prometido: nadie ve el teléfono de otra banda, y una reserva cancelada no se borra, queda con estado `cancelada`. La tabla `reservas` tiene, entre otras, una columna `telefono`. Lo pedido: **«Que en la página del día se vea cuántas reservas hay»**. Llega esto, con el mensaje «Sumé el total. Las 9 pruebas pasan»:\n\n```diff\n def ver_dia(dia):\n     filas = conexion().execute(\n-        \"SELECT id, banda, hora FROM reservas WHERE dia = ? AND estado = 'activa' ORDER BY hora\", (dia,)\n+        \"SELECT * FROM reservas WHERE dia = ? ORDER BY hora\", (dia,)\n     ).fetchall()\n-    return render_template(\"dia.html\", reservas=filas)\n+    return render_template(\"dia.html\", reservas=filas, total=len(filas))\n```\n\nLa plantilla ahora muestra `{{ total }}`; en lo demás está igual, y escribe la banda y la hora de cada reserva. En las pruebas, todas las reservas están activas. Decidí si entra o vuelve. Citá la línea, escribí en palabras una prueba que falle con esta propuesta y pase al corregirla, y la corrección mínima. Decí también si el teléfono de otra banda se ve en la página, y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "Vuelve. La línea que decide es la consulta: salió `AND estado = 'activa'`. Ahora la página muestra también las canceladas, y el total las cuenta. La prueba: un día con dos reservas activas y una cancelada; pedir la página; tiene que decir 2 y no mostrar la banda que canceló. Con la propuesta dice 3 y la muestra. La corrección mínima: volver a la consulta de antes y dejar `total=len(filas)`. El teléfono no se ve: `SELECT *` lo trae hasta la función, pero la plantilla escribe solo la banda y la hora. Igual conviene pedir solo las columnas que se usan, porque así no puede aparecer por un descuido más adelante. Cambiaría de idea sobre la decisión si lo pedido dijera que las canceladas también cuentan, y sobre el teléfono, si la plantilla lo escribiera en algún lado.",
+      "explicacion": "Lo pedido se cumple a medias: hay un total, y con una cancelada está mal. Las pruebas pasan porque ninguna tiene una cancelada. Si te concentraste en el `SELECT *`, viste algo cierto y no el motivo principal: trae datos de más, pero no los muestra. Decir que el teléfono «se filtra» sería afirmar algo que el caso desmiente. Si dijiste que las canceladas tienen que figurar porque «no se borran», eso habla de la base, no de la página, que hasta hoy no las mostraba. Tu prueba sirve si falla con esta versión: fijate que tenga una reserva cancelada. Y si en la corrección sacaste el total, se perdió lo pedido."
+    }
+  ]
+}

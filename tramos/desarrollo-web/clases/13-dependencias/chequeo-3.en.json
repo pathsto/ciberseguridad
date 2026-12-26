@@ -1,0 +1,32 @@
+{
+  "original": "a3358116ab3f",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An application has a single route, `/libros/<codigo>`, with no converter, and looks the code up as text. Werkzeug’s notes say: “the `int` converter returns 404 instead of 500 for extremely long numbers”. How do you record it?",
+      "opciones": [
+        "It affects us: addresses can have numbers in them too",
+        "It affects us: Werkzeug handles all of Flask’s requests",
+        "It doesn’t affect us: no route uses that converter"
+      ],
+      "explicacion": "It doesn’t affect it. The line is about the `int` converter, and that route doesn’t use it: a code made of digits arrives as text. The second option is true and doesn’t answer the question: Werkzeug handling the requests doesn’t mean every line of its notes concerns you. The test is to search for `<int:` in the code. If a route with that converter is added tomorrow, the answer changes."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Vera updates a library in a new environment. All 40 tests pass. Vera writes: “The update didn’t change anything”. Which part do the tests support?",
+      "opciones": [
+        "That what those 40 tests look at is still the same",
+        "That nothing changed that matters to the people using the application",
+        "That the library didn’t change: otherwise, one of them would fail"
+      ],
+      "explicacion": "Only what they look at. If none looks at how a date is written, the date may have changed and all 40 pass anyway. The second is what Vera wants to know, and to get closer to it you have to read the notes and ask, for each change that concerns you, which test would see it. The third is false: the library did change, that’s why another version came out."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Leo is on a branch. Leo changes a package’s version in the list, saves that change in a commit and installs the list in the usual environment. The tests fail. Leo goes back to `main` with `git switch main`, without touching anything else, and they still fail. Why?",
+      "opciones": [
+        "The branch wasn’t properly separated from `main`",
+        "The environment still has the new version",
+        "The commit still has to be undone with `git revert`"
+      ],
+      "explicacion": "Because of the environment. Git brought back `main`'s list, but what’s installed isn’t in Git: the new version is still there. Leo has to install again from the list or, better, should have used a separate environment for the test. The third option undoes files, and the files are already right. What to look at: `pip freeze` next to the list."
+    }
+  }
+}

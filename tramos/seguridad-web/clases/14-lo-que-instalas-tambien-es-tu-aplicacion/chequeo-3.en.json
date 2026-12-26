@@ -1,0 +1,32 @@
+{
+  "original": "a67890cd79bb",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "A fictional case. A critical advisory affects a package from version 4.2.0 to 4.9.1. A program has 4.11.0 installed, and uses the function in the advisory with data the public writes. What is the right thing to do?",
+      "opciones": [
+        "Deal with it first: it is critical, and the program uses that function",
+        "Write down that 4.11.0 is outside the range, and move on to another",
+        "Go back to 4.2.0, which is the closest to the installed number"
+      ],
+      "explicacion": "Write it down and move on. Part by part, 11 is greater than 9, so 4.11.0 comes after 4.9.1 and is not in the range. The other two questions, whether the function is reached and with what data, matter when the version is affected. Severity pushes you to start with that advisory, which is why it is best to ask about the version first. Going back to 4.2.0 would put the flaw into the program."
+    },
+    "c3-2": {
+      "enunciado": "A fictional case. An advisory affects the function `girar` of a package, in the installed version. The program does not call it anywhere, and neither do the other packages. There is a fixed version. Which decision is best supported?",
+      "opciones": [
+        "Dismiss the advisory, because a function nobody calls can never do any harm",
+        "Drop everything else and update right now, because the version is affected",
+        "Write down what was looked at, update with the next changes and review it if someone uses it"
+      ],
+      "explicacion": "Write it down and plan. Not reaching the function lowers the urgency today, and does not lower it for ever: code changes. Dismissing it loses the reason, and nobody will look again. Updating right now is not wrong if there is nothing more urgent. But dropping everything else spends on this advisory the time of another that is reached."
+    },
+    "c3-3": {
+      "enunciado": "A fictional case. An assistant suggests a package to work out the average of a list of numbers. It exists, it is five years old, several people maintain it and it is the one being looked for. Which question is missing?",
+      "opciones": [
+        "Whether it is needed: Python already includes a way to compute it",
+        "Whether it exists, because an assistant may make names up",
+        "Whether it has many downloads, because that proves it is safe"
+      ],
+      "explicacion": "Whether it is needed. Python computes it with `sum` and `len`, or with the `statistics` module. Each package you add is code that runs with your permissions and that someone has to keep up to date. That it exists is already in the case. Downloads say many people use it; they do not prove it is safe."
+    }
+  }
+}

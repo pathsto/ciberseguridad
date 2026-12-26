@@ -1,0 +1,46 @@
+{
+  "original": "2269348a86e3",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A hardware shop requested that the quantity discount start at 5 units instead of 10. In the proposal, the test that said “with 9, full price; with 10, discount” now says “with 4, full price; with 5, discount”. The 10 appeared in a single place in the program, and that place now says 5. There are no other changes. What do you do?",
+      "opciones": [
+        "I send it back: a test that was already there isn’t to be touched",
+        "I accept it: the test changed with the request and checks the same thing",
+        "I send it back: it should also keep the cases with 9 and 10"
+      ],
+      "explicacion": "It goes in. The rule changed, and the test follows it: it looks at one just below and one exactly at the number, as before. Leaving the old test would be demanding the old rule: with 9 there’s now a discount. The 10 can be added, but it checks nothing different. What you have to look at isn’t whether a test was touched, but whether it stopped checking something that’s still promised."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a school magazine, each author edits only their own articles. A route for deleting arrives: the function calls `pedir_nota(numero, \"ver\")`, which answers 404 if that account can’t **see** (*ver*) the article (*nota*), and then deletes. Every author can see the others’ published articles. The tests: the author deletes their own; with no session, nothing is deleted. They pass. Which test shows the problem?",
+      "opciones": [
+        "An author tries to delete an article that doesn’t exist",
+        "Someone with no session requests the list of articles",
+        "An author tries to delete someone else’s published article"
+      ],
+      "explicacion": "The one with someone else’s article. The function asks, and that’s why it looks careful, but it asks about **seeing**. Since everyone sees the published ones, anyone can delete them. With the proposal, the article disappears; it should stay. The other two pass with the wrong code: a number that doesn’t exist gives 404, and the list is another route. It isn’t enough for there to be a question: it has to be the one for that action, about that piece of data."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A film club stores its screenings in a database already in use. The proposal adds the column `sala` (screen) with a migration, and gives the 90 old screenings “Screen 1”. The message says: “I put Screen 1 because it’s the one used most”. There are two screens, and nobody noted down which it was. What do you answer?",
+      "opciones": [
+        "That it goes back: it isn’t known, and this way it looks known",
+        "That it goes in: a likely piece of data is better than a gap",
+        "That it goes in, if the commit message explains the criterion"
+      ],
+      "explicacion": "It goes back. After the migration, those 90 will look the same as the ones entered by hand, and nobody will be able to separate what’s known from what was assumed. The commit message explains it, but whoever looks at the database or the page doesn’t read it. It’s left empty and “no data” is shown. If someone wants the likely screen, let it appear under that name."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Before handing in, Nadia runs all their tests in their folder: they pass. Nadia clones the repository into another one, follows the README, and the tests fail with `No module named 'fechas'`. In the original folder there’s a `fechas.py` that Nadia wrote yesterday. What happened?",
+      "opciones": [
+        "The README forgot to ask for a package to be installed",
+        "`fechas.py` isn’t in any commit",
+        "The new folder’s virtual environment was created wrongly"
+      ],
+      "explicacion": "It isn’t in any commit. `git clone` brings only what was saved there, and the file is in Nadia’s folder even though Git doesn’t have it. `git status` would show it as untracked. It isn’t a package to install: Nadia wrote it. That’s what the clean folder is for: it shows what you hand over, not what you have."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. A rehearsal studio records bookings (*reservas*). What’s promised: nobody sees another band’s phone number, and a cancelled booking isn’t deleted, it’s left with the state `cancelada` (cancelled; *activa* is active). The table `reservas` has, among others, a column `telefono` (phone). What was requested: **“The day’s page should show how many bookings there are”**. This arrives, with the message “I added the total. All 9 tests pass”:\n\n```diff\n def ver_dia(dia):\n     filas = conexion().execute(\n-        \"SELECT id, banda, hora FROM reservas WHERE dia = ? AND estado = 'activa' ORDER BY hora\", (dia,)\n+        \"SELECT * FROM reservas WHERE dia = ? ORDER BY hora\", (dia,)\n     ).fetchall()\n-    return render_template(\"dia.html\", reservas=filas)\n+    return render_template(\"dia.html\", reservas=filas, total=len(filas))\n```\n\nThe template now shows `{{ total }}`; otherwise it’s the same, and it writes each booking’s band (*banda*) and time (*hora*). In the tests, all the bookings are active. Decide whether it goes in or goes back. Quote the line, write in words a test that fails with this proposal and passes once it’s corrected, and the smallest correction. Say too whether another band’s phone number can be seen on the page, and what evidence would change your mind.",
+      "respuesta_modelo": "It goes back. The line that decides is the query: `AND estado = 'activa'` went out. Now the page also shows the cancelled bookings, and the total counts them. The test: a day with two active bookings and one cancelled; request the page; it has to say 2 and not show the band that cancelled. With the proposal it says 3 and shows it. The smallest correction: go back to the earlier query and leave `total=len(filas)`. The phone number can’t be seen: `SELECT *` brings it as far as the function, but the template writes only the band and the time. It’s still best to ask only for the columns that are used, because that way it can’t appear through an oversight later on. I’d change my mind about the decision if what was requested said that the cancelled ones count too, and about the phone number, if the template wrote it somewhere.",
+      "explicacion": "What was requested is half met: there’s a total, and with a cancelled booking it’s wrong. The tests pass because none of them has a cancelled one. If you concentrated on the `SELECT *`, you saw something true and not the main reason: it fetches extra data, but doesn’t show them. Saying that the phone number “leaks” would be claiming something the case contradicts. If you said that the cancelled ones have to appear because they “aren’t deleted”, that’s about the database, not about the page, which until today didn’t show them. Your test is useful if it fails with this version: check that it has a cancelled booking. And if you took out the total in the correction, what was requested was lost."
+    }
+  }
+}
