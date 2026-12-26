@@ -1,5 +1,5 @@
 {
-  "original": "b7c40a68f68c",
+  "original": "6040e17883c7",
   "recursos": {
     "csf-pyme-es": {
       "titulo": "Cybersecurity Framework 2.0: Small Business Quick-Start Guide, NIST SP 1300 (in Spanish)",
@@ -103,7 +103,7 @@
     },
     "cccn-ar": {
       "titulo": "Argentina’s Civil and Commercial Code, updated text (in Spanish)",
-      "por_que": "Classes 7, 8, 9 and 15. Read: article 5, on from when a law is in force, article 7 of Law 26.994, with the date the code started, article 6, on how days are counted, articles 320 and 328, on who keeps accounts and how long receipts are kept, and articles 263, 959, 961, 1753, 1757 and 1758. The last six cover silence, how a contract is changed, good faith and who answers for other people, things and activities. They do not mention AI agents: applying them to one is interpretation. Accessed on 23 December 2026."
+      "por_que": "Classes 7, 8, 9 and 15. Read: article 5, on from when a law is in force, article 7 of Law 26.994, with the date the code started, article 16, on what is called a thing, article 6, on how days are counted, articles 320 and 328, on who keeps accounts and how long receipts are kept, and articles 263, 959, 961, 1753, 1757 and 1758. The last six cover silence, how a contract is changed, good faith and who answers for other people, things and activities. They do not mention AI agents: applying them to one is interpretation. Accessed on 23 December 2026."
     },
     "rgpd-es": {
       "titulo": "Regulation (EU) 2016/679, General Data Protection Regulation (in Spanish)",
@@ -123,15 +123,19 @@
     },
     "reglamento-ia-es": {
       "titulo": "Regulation (EU) 2024/1689 on Artificial Intelligence, consolidated text of 27 July 2026 (in Spanish)",
-      "por_que": "Classes 7 and 15. Read: the opening notice, Articles 2, 3, 26, 50, 99, 111 and 113 and point 3 of Annex III. It already has the dates changed by Regulation 2026/1744. The text itself says it has no legal effect. This card opens the Spanish edition. Accessed on 23 December 2026."
+      "por_que": "Classes 7 and 15. Read: the opening notice, Articles 2, 3, 6, 25, 26, 50, 99, 111 and 113 and Annex III. It already has the dates changed by Regulation 2026/1744. The text itself says it has no legal effect. This card opens the Spanish edition. Accessed on 23 December 2026."
     },
     "reglamento-ia-en": {
       "titulo": "Regulation (EU) 2024/1689 on Artificial Intelligence, consolidated text of 27 July 2026",
-      "por_que": "Classes 7 and 15. It is the same version in English; in this edition the opening notice and Articles 50, 99, 111 and 113 were read. Accessed on 23 December 2026."
+      "por_que": "Classes 7 and 15. It is the same version in English; in this edition the opening notice, Articles 2, 3, 6, 25, 26, 50, 99, 111 and 113 and Annex III were read. Accessed on 23 December 2026."
     },
     "aepd-agentica": {
       "titulo": "Agentic artificial intelligence from a data protection perspective (in Spanish)",
       "por_que": "Classes 8 and 15. Read: V.A, who decides about the data; IV.C, on memory; V.D, how the record changes when an agent is added; V.E, on people’s rights, and the start of VII.A, on governance. It is 2026 guidance for Spain."
+    },
+    "aepd-agentica-en": {
+      "titulo": "Agentic artificial intelligence from the perspective of data protection",
+      "por_que": "Class 15. It is the English edition, version 1.1 of February 2026; the Spanish one is 1.2. Read: in VII.A, the list of basic elements, pages 52 and 53, which matches the Spanish one. Accessed on 26 December 2026."
     },
     "ncsc-proveedores": {
       "titulo": "Supply chain security guidance, II: Establish control",
@@ -165,6 +169,22 @@
       "titulo": "Guide to Integrating Forensic Techniques into Incident Response, NIST SP 800-86",
       "por_que": "Class 11. Read: §3.1.2, on acquiring the data, verifying that the copy is the same and recording custody. Forensic technique is left for another stage."
     },
+    "coreutils-sha2": {
+      "titulo": "GNU Coreutils manual: sha256sum and the other SHA-2 utilities",
+      "por_que": "Class 11. Read: the page, and the one on cksum common options, where -c is. It is the Linux command that computes and compares hashes."
+    },
+    "shasum-perl": {
+      "titulo": "shasum, Perl documentation",
+      "por_que": "Class 11. Read: the options and the description. It is the command that comes with macOS; with -a 256 it computes SHA-256."
+    },
+    "get-filehash-es": {
+      "titulo": "Get-FileHash, PowerShell documentation (in Spanish)",
+      "por_que": "Class 11. Read: the description and the first example. It is the Windows command. It explains that the name can change without changing the hash."
+    },
+    "get-filehash-en": {
+      "titulo": "Get-FileHash, PowerShell documentation",
+      "por_que": "Class 11. It is the original edition of the same page."
+    },
     "ncsc-phishing": {
       "titulo": "Phishing attacks: defending your organisation",
       "por_que": "Classes 12 and 13. Read: the introduction, “The problems with phishing simulations” and layers 2 and 3. It proposes processes that withstand a false request and explains why punishing a click makes things worse."
@@ -189,13 +209,21 @@
       "titulo": "Site Reliability Engineering, chapter 15, “Postmortem Culture: Learning from Failure”",
       "por_que": "Class 14. Read: the introduction and “Google’s Postmortem Philosophy”, with one example that blames and one that does not. It comes from a very large company; the class scales it down."
     },
+    "cultura-justa-es": {
+      "titulo": "Regulation (EU) No 376/2014, on occurrence reporting in civil aviation, consolidated text of 11 September 2018 (in Spanish)",
+      "por_que": "Class 14. Read: the opening notice, Article 2, point 12, and Article 16. It defines just culture, protects the person who reports and anyone mentioned, and says when that protection does not apply. It applies to civil aviation; the class uses it as an example. The text itself says it has no legal effect. This card opens the Spanish edition. Accessed on 26 December 2026."
+    },
+    "cultura-justa-en": {
+      "titulo": "Regulation (EU) No 376/2014, on occurrence reporting in civil aviation, consolidated text of 11 September 2018",
+      "por_que": "Class 14. It is the same version, in English. Read: the opening notice, Article 2, point 12, and Article 16. Accessed on 26 December 2026."
+    },
     "cnudmi-es": {
       "titulo": "UNCITRAL Model Law on Automated Contracting (2024) (in Spanish)",
       "por_que": "Class 15. Read in full. Article 7 attributes what an automated system does to the person who uses it for that purpose, unless agreed otherwise. It is a model for countries: it does not bind where it has not been adopted. This card opens the Spanish edition."
     },
     "cnudmi-en": {
       "titulo": "UNCITRAL Model Law on Automated Contracting (2024)",
-      "por_que": "Class 15. It is the same official text in English; the articles were read in Spanish."
+      "por_que": "Class 15. It is the same official text in English. Read in full."
     }
   }
 }

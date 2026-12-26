@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "En la cooperativa ficticia de verdura, el informe dice: «Recién lo contó una hora después». Julia pasó esa hora buscando cómo anular el envío, porque nadie le había dicho que no se puede. ¿Cómo queda esa fila en el informe nuevo?",
+      "opciones": [
+        "«Se avisó con demora. Condición: falta de comunicación en el equipo»",
+        "«Lo contó una hora después. Condición: no está escrito que un envío no se puede anular»",
+        "«Se avisó. Condición: el programa de correo no permite anular un envío»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: conserva la hora, saca «recién» y nombra algo que se puede cambiar mañana, escribiéndolo donde se vea. La primera pierde el dato, porque «demora» no dice cuánto, y «falta de comunicación» no dice qué arreglar. La tercera también esconde la hora, que es incómoda y es un hecho."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un vivero, alguien borró la planilla de riego creyendo que era una copia. Los dos archivos se llaman igual y están en la misma carpeta. ¿Qué acción ayuda aunque el lunes alguien trabaje apurado?",
+      "opciones": [
+        "Que las copias vayan solas a otra carpeta, donde se pueden leer y no borrar. Lo hace Ema antes del viernes",
+        "Que cada persona lea dos veces el nombre del archivo antes de borrar. Lo controla Ema desde el viernes",
+        "Que quien borró la planilla les explique a los demás cómo distinguirlas. Lo organiza Ema el viernes"
+      ],
+      "correcta": 0,
+      "explicacion": "La de la carpeta: el lunes, quien trabaje apurado ya no tiene los dos archivos juntos. Las tres tienen responsable y fecha, y eso no alcanza. La segunda depende de acordarse. La tercera también, y además pone a esa persona delante de todos por un error."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un informe de un estudio de tatuajes dice: «A las 17:10, el irresponsable de Bautista dejó entrar a un desconocido al depósito. Ni le preguntó quién era». Se sabe que esa persona dijo que venía a arreglar el aire, que ese día se esperaba a alguien para eso y que nadie le había dado a Bautista un nombre ni una hora. Reescribí el informe y proponé una acción.",
+      "respuesta_modelo": "«A las 17:10, una persona del estudio dejó entrar al depósito a alguien que dijo venir a arreglar el aire. Ese día se esperaba un arreglo. Quien atendía no tenía el nombre ni la hora de la visita». Acción: desde el lunes, quien pide un arreglo anota en la agenda de la entrada el nombre, la empresa y la hora; si no está anotado, no se pasa y se llama a quien lo pidió. Se ve en la agenda.",
+      "explicacion": "Los hechos son la hora, que alguien entró y lo que dijo. «Irresponsable» y «desconocido» opinan. «Ni le preguntó quién era» es dudosa: si nadie lo vio, sale o se le pregunta a Bautista. También vale otra acción, si no depende de que quien atiende desconfíe más."
+    }
+  ]
+}

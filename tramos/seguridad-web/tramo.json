@@ -99,6 +99,7 @@
     {
       "numero": 11,
       "titulo": "Archivos que suben otras personas",
+      "carpeta": "11-archivos-que-suben-otras-personas",
       "practica": "Qué se aprende: recibir, guardar y devolver un archivo ajeno sin confiar en su nombre ni en lo que dice ser. Leer «File Upload Protection» en la guía de archivos subidos de OWASP y «Validate the Resolved Path» en la de rutas de archivos, en inglés. Un script genera archivos inofensivos: un texto llamado .png, un nombre con «../», una página HTML que dice ser foto, dos archivos con el mismo nombre y uno demasiado grande. Predecir dónde termina cada uno y con qué tipo vuelve. Arreglar por partes: permiso para subir, tamaño máximo y cupo por cuenta, tipos permitidos mirando extensión y primeros bytes, nombre elegido por el servidor y carpeta fuera de los archivos públicos. Al devolverlo, comprobar de quién es la reparación y mandar el tipo decidido por el servidor, nosniff y descarga cuando no es una imagen permitida. Explicar qué queda sin resolver: los primeros bytes no prueban que el resto del archivo sea sano. Resultado: una tabla de archivos con lo previsto, lo observado y la regla que decidió, y una foto legítima que sigue funcionando. Se apoya en las clases 3 y 6; si se hace sola, las recuerda en dos frases."
     },
     {

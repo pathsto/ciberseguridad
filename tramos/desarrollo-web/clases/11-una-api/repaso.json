@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En la página de un taller, un botón pone «Terminado» al lado de una bicicleta con `estado.textContent = \"Terminado\"`. No hace ningún pedido. A la mañana siguiente, otra persona abre la página. ¿Qué ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Terminado», porque la página quedó cambiada",
+        "Lo que haya mandado el servidor, sin ese cambio",
+        "Un error, porque el servidor y la página no coinciden"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo que mandó el servidor. Como en la clase 4, JavaScript cambia la copia que tiene ese navegador, y nada más. Nadie avisó al servidor, así que para él la bicicleta sigue igual, y no hay nada que comparar ni que dé error. Para que el cambio quede hay que pedírselo. Hoy un botón va a hacer eso sin cambiar de página."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una aplicación en Flask tiene una sola ruta: `@app.get(\"/libros/<int:numero>\")`, que llama a `abort(404)` si el libro no está. Un programa manda `POST /libros/7`, y el libro 7 está. ¿Qué código recibe?",
+      "tipo": "opcion",
+      "opciones": [
+        "405, porque la dirección existe y no acepta `POST`",
+        "404, porque ninguna ruta atiende ese pedido",
+        "200, porque el libro está"
+      ],
+      "correcta": 0,
+      "explicacion": "405. La dirección tiene la forma de la ruta, pero el método no es el que acepta. Flask contesta sin llamar a la función, así que nadie llegó a buscar el libro. El 404 es para cuando ninguna ruta tiene esa forma, o cuando la función no encuentra el dato. Hoy una misma dirección va a aceptar `GET` y `POST`, con una función para cada uno."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un kiosco guarda sus ventas en SQLite. Un programa hace el `INSERT` de una venta y se cierra sin llamar a `commit()`. No hubo errores. Después, otro programa consulta la tabla. ¿Encuentra esa venta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí, porque el `INSERT` no dio error",
+        "Sí, pero solo si consulta el mismo día",
+        "No, porque el cambio no se confirmó"
+      ],
+      "correcta": 2,
+      "explicacion": "No. Como en Datos y bases de datos, con `sqlite3` un `INSERT` abre una transacción, y lo que hay adentro queda recién con `commit()`. Si el programa se cierra antes, se descarta. Que no haya habido un error dice que la instrucción se aceptó, no que quedó guardada. Hoy vas a comprobar en la base lo que un código de respuesta solo sugiere."
+    }
+  ]
+}

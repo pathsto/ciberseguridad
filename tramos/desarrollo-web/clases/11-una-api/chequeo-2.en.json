@@ -1,0 +1,32 @@
+{
+  "original": "66c30b366463",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A program that waters a square sends its token and gets 403 when requesting `POST /api/valvulas/3/abrir` (open valve 3). With the same token, `GET /api/valvulas/3` gives 200. What should be checked first?",
+      "opciones": [
+        "The permissions of the program’s account",
+        "The token, which may have expired",
+        "The valve’s number, which may not exist"
+      ],
+      "explicacion": "Its account’s permissions. The 403 says that the server knew who it was and that it can’t do that. An expired token would give 401, and it wouldn’t work for the `GET` either. And valve 3 is there: the `GET` brought it. Asking for another token is what almost everyone tries, but a new one for the same account would give the same result."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A vegetable garden’s page has a button that requests `/api/canteros` with `fetch`. Whoever programs it wrote a service account’s token in the file `huerta.js`, “because without it the API gives 401”. People already sign in to the page with their accounts. What’s the best thing to do?",
+      "opciones": [
+        "Move the token to another file, which `huerta.js` reads when it starts",
+        "Remove the token and make the API accept the session’s cookie too",
+        "Leave the token, and let that service account only view"
+      ],
+      "explicacion": "Remove it and use the cookie. The browser already sends it on its own, and it says who pressed the button. A file that `huerta.js` reads also reaches the browser: whoever opens the page can read it all the same. Letting the account only view reduces the damage, but leaves a token in plain sight and every request under the same account’s name. After removing it, it has to be revoked, because it has already been shown."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In a case-files API, each person sees only their own. Bruno requests number 812, which exists and belongs to someone else. The contract doesn’t want it known which numbers exist. What should Bruno receive?",
+      "opciones": [
+        "403, because the server knows who is asking and they can’t view it",
+        "401, because Bruno’s session isn’t valid for that file",
+        "404, the same as if 812 didn’t exist"
+      ],
+      "explicacion": "404. A 403 would say “it exists, but it isn’t for you”, and by trying numbers one could find out which ones are there. For it not to show, the response has to be the same as for a number that doesn’t exist, in its text too. Without this condition, 403 would be a correct response. 401 never applies here: the server knows who Bruno is."
+    }
+  }
+}

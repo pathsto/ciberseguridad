@@ -77,6 +77,7 @@
     {
       "numero": 7,
       "titulo": "Formularios: el que decide es el servidor",
+      "carpeta": "07-formularios-decide-el-servidor",
       "practica": "Qué se aprende: aceptar un dato solo después de comprobarlo en el servidor y, si no sirve, decir qué corregir sin perder lo escrito. Leer «El método POST» en la guía de MDN sobre el envío de formularios, el comienzo de su página de validación, y «Input Validation Strategies» en la hoja de OWASP, en inglés. Escribir las reglas de cada campo y una función que devuelva los errores, separada de la ruta. Preparar diez envíos, entre ellos uno vacío, uno con solo espacios, uno de más largo que el permitido, un sector que no está en la lista, un detalle con un apellido con apóstrofo y un campo que falta. Predecir cuáles entran y mandarlos de dos modos: con el navegador, si la página lo deja, y con un programa propio en Python que no pasa por ella. Comparar cuántas filas hay antes y después. Un envío válido responde 303 y recargar no lo repite; uno que no cumple una regla responde 422, muestra el motivo al lado del campo y conserva lo escrito. El 422 es una elección de esta aplicación; otras responden 400. El programa no sigue la redirección, para poder ver el 303. Resultado: la función, la tabla de los diez envíos y qué frenó cada uno: el navegador, el servidor o la base. Se apoya en la clase 6."
     },
     {
@@ -100,6 +101,7 @@
     {
       "numero": 11,
       "titulo": "Una API: el mismo servicio para un programa",
+      "carpeta": "11-una-api",
       "practica": "Qué se aprende: ofrecer a un programa lo mismo que a una persona, con un contrato escrito que se puede comprobar. Leer «Returning API Errors as JSON» en la documentación de Flask y «Validate content types» y «HTTP Return Code» en la hoja de OWASP sobre servicios REST, en inglés, y «Comprobando que la petición es satisfactoria» en la guía de fetch de MDN. Escribir primero el contrato de cuatro operaciones (listar, ver, crear y cambiar el estado): qué recibe cada una, qué devuelve y con qué código falla. Sumar al agente a la tabla de permisos: ve todos los arreglos y puede cargar uno, pero no cambia el estado de ninguno. Escribir también cómo se sabe quién pide: la página usa la cookie de la sesión; el agente manda su token en la cabecera Authorization, y ese token nunca va en el JavaScript de la página. Implementar las cuatro con las mismas funciones de validación y de permisos que usan las páginas. Usarlas desde dos lados: un botón de la página, con fetch, y un agente simulado, un script en Python sin modelo que tiene su propia cuenta y su propio token, lee arreglos, carga uno y recibe 403 si intenta cambiar un estado. Probar un JSON mal formado (400), un cuerpo que no dice ser JSON (415), un dato que no cumple una regla (422), un pedido sin cookie ni token (401, con la cabecera WWW-Authenticate) y un token sin permiso (403). Predecir qué cliente se rompe al agregar un campo y cuál al cambiarle el nombre a otro. Comprobar que la respuesta no trae datos de contacto. Resultado: el contrato y una prueba por renglón. Se apoya en las clases 4 y 10."
     },
     {

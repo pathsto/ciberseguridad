@@ -1,0 +1,166 @@
+{
+  "id": "riesgo-derecho/11",
+  "titulo": "Guardar evidencia sin alterarla ni guardar de más",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Comparar un pedido con un permiso escrito, como en la clase 4 de Introducción a la seguridad y modelado de amenazas. Aparece en el repaso.",
+    "Copiar y pegar un comando en una terminal. La clase explica cada comando, y quien no pueda usar una terminal hace esa parte leyendo las salidas. No hace falta programar ni saber derecho."
+  ],
+  "entender": [
+    "Por qué un hash que coincide habla solo del tiempo que pasó desde que se calculó.",
+    "Por qué una lista de hashes deja de servir contra quien puede escribir en ella.",
+    "Por qué juntar todo «por si acaso» no es más prudente, y qué se hace cuando algo hace falta y no te toca decidirlo."
+  ],
+  "construir": {
+    "que": "La carpeta de evidencia de un caso ficticio: cinco archivos con su copia, una hoja de custodia con sus pases y diez decisiones sobre qué juntar.",
+    "comprobar": "Recalculá los cinco hashes y comparalos con tu hoja. Después cambiá una letra en la copia: si la comparación sigue diciendo que todo coincide, estás comparando el archivo equivocado. En la hoja, tapá un pase del medio y leela en orden: quien entrega no va a ser quien recibió. Si no lo notás, estás mirando cada renglón por separado."
+  },
+  "objetivos": [
+    "Conservar un original, trabajar en una copia y comprobar con un hash que las dos son iguales.",
+    "Completar una hoja de custodia con hora, huso y cada cambio de manos, y encontrar el pase que falta.",
+    "Decir desde cuándo habla un hash y contra quién sirve una lista según dónde esté guardada.",
+    "Decidir si algo no se junta, necesita una autorización o se junta, a partir de las preguntas del caso.",
+    "Fijar quién accede a cada cosa guardada, cuándo se borra y quién la borra."
+  ],
+  "minutos": 298,
+  "bibliografia": [
+    {
+      "ref": "rfc-3227",
+      "grupo": "base",
+      "para_que": "En inglés, las secciones 2 y 4. Qué anotar, cómo cuidar la privacidad y cómo registrar cada cambio de manos."
+    },
+    {
+      "ref": "nist-80086",
+      "grupo": "base",
+      "para_que": "En inglés, §3.1.2. Tres pasos para conseguir los datos y comprobar que la copia es igual. Al final de §4.2.2, dónde guardar la lista de hashes."
+    },
+    {
+      "ref": "get-filehash-es",
+      "grupo": "base",
+      "para_que": "En español. El comando de Windows, y por qué el nombre del archivo no cambia el hash."
+    },
+    {
+      "ref": "get-filehash-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "coreutils-sha2",
+      "grupo": "base",
+      "para_que": "En inglés. El comando de Linux que calcula y compara los hashes."
+    },
+    {
+      "ref": "shasum-perl",
+      "grupo": "base",
+      "para_que": "En inglés. El comando equivalente de macOS y sus opciones."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Todo a un pendrive (8 min)",
+      "texto": "Caso ficticio. En una veterinaria, el lunes aparecieron cambiados cinco turnos del sábado. Hoy es martes. La dueña quiere guardar lo necesario para explicarlo, porque puede haber un reclamo en dos meses. Alguien propone copiar la computadora entera de la recepción a un pendrive y dejarlo en un cajón. ¿Qué guardarías vos y qué no? ¿Cómo mostrarías, dentro de dos meses, que lo guardado no cambió? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (7 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Que se pueda mostrar que no cambió",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "El original, la hora y las manos (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Qué muestra un hash y qué no",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Desde cuándo y contra quién (6 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "No llevarse de más",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué hace falta y quién decide (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "La carpeta y la hoja de custodia",
+      "archivo": "carpeta.md",
+      "entrega": true,
+      "solucion": "carpeta-solucion.md",
+      "lab": "labs/11-guardar-evidencia",
+      "verifica": "labs/11-guardar-evidencia/check.sh"
+    },
+    {
+      "id": "diez-cosas",
+      "tipo": "practica",
+      "titulo": "Diez cosas que alguien propone juntar",
+      "archivo": "diez-cosas.md",
+      "entrega": true,
+      "solucion": "diez-cosas-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "El aviso con otra fecha",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de las bicicletas (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, anotá de qué momento a qué momento habla y contra qué se compara. Después buscá el punto que cubre justo eso."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu carpeta de evidencia (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

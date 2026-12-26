@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una imprenta le da permiso escrito a Rita para revisar las facturas de marzo. Mientras las mira, nota algo raro que podría venir de febrero. ¿Qué hace?",
+      "opciones": [
+        "Mira también febrero, porque sirve para la misma revisión",
+        "Anota lo que vio y pide que le amplíen el permiso",
+        "Deja de revisar marzo hasta que alguien le conteste"
+      ],
+      "correcta": 1,
+      "explicacion": "Anota y pide que lo amplíen. En la clase 4 de Introducción a la seguridad comparaste un pedido con un permiso escrito: el permiso dice marzo, y que febrero sea útil no lo agrega. La primera opción confunde «sirve» con «está permitido». La tercera frena de más, porque marzo sigue autorizado."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En la lista de turnos de un dentista, alguien cambió «martes» por «jueves». Nadie de afuera la leyó y la lista se puede abrir. ¿Qué se perdió?",
+      "opciones": [
+        "La confidencialidad de la lista",
+        "La disponibilidad de la lista",
+        "La integridad de la lista"
+      ],
+      "correcta": 2,
+      "explicacion": "La integridad: el dato ya no es el que tenía que ser. La viste en la clase 1 de Introducción a la seguridad. La confidencialidad se pierde cuando lo lee quien no debe, y la disponibilidad, cuando no se puede usar. Acá la lista abre bien, y por eso el cambio es difícil de notar."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un coro guarda su lista de socios en un archivo. Alguien la arruinó, y hay una copia de seguridad. ¿Qué mirás antes de ponerla en el lugar de la lista arruinada?",
+      "respuesta_modelo": "Abro la copia aparte, sin pisar nada. Miro que abra, de qué día es y qué se cargó después de ese día. Recién entonces la uso, y guardo la lista arruinada por si hace falta ver qué pasó.",
+      "explicacion": "En la clase 3 de Introducción a la seguridad probaste una copia aparte antes de usarla. El error más común es copiarla encima enseguida: si estaba atrasada o tampoco abre, perdiste las dos. Lo de guardar la lista arruinada se une con esta clase."
+    }
+  ]
+}

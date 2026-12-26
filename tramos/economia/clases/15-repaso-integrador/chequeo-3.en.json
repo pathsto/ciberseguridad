@@ -1,0 +1,24 @@
+{
+  "original": "358d004e565f",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A recommendation says: “Let’s hire the service: at 600 per month, it saves 100 per month”. Which of these sentences says which figure would flip it?",
+      "opciones": [
+        "“In 6 months we’ll review it with the 3 areas that use it”",
+        "“If the price goes above 700 per month, it no longer saves anything”",
+        "“The price may go up by as much as 10% over the next 12 months”"
+      ],
+      "explicacion": "The second one names a figure and the value from which something else would be recommended: 600 plus the 100 saved. The first gives a date, but doesn’t say which result would change things. The third gives a range: it’s useful for comparing, and it shows that 660 still doesn’t reach 700."
+    },
+    "c3-2": {
+      "enunciado": "Write the five lines for the diving school.",
+      "respuesta_modelo": "1. I recommend hiring the service for 12 months, instead of going on making the copies by hand. 2. It costs about 3,240 against 4,000: it saves 760; depending on the maintenance hours, between 280 and 1,240. 3. The 4,000 is measured and the price is fixed; the hours were estimated from another similar program. Administration pays and the person who makes the copies today maintains it. 4. We don’t know whether it’ll ask for the same hours as that other program. 5. It would stop being worth it if it asks for more than 9 hours per month; we’ll look at that after three months.",
+      "explicacion": "With 6 hours per month it’s 1,440 a year, plus 1,800, 3,240. With 4 it’s 2,760 and with 8, 3,720. The threshold comes from sharing out 4,000 minus 1,800, 2,200, among 240, which is what one hour per month costs in a year: 9.17. The whole range is below it, so the recommendation holds. You choose the date for looking at it."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Someone writes: “I recommend changing programs for one year, instead of going on with the current one. It costs 3,000 against 3,500. Purchasing pays and Systems maintains it. We don’t know how many hours it’ll ask for. I’d go back to the current one if it goes above 8 hours per month”. Which two things from the five lines are missing?",
+      "respuesta_modelo": "The range of the 3,000 and where the numbers come from: what was measured, what was estimated and from what.",
+      "explicacion": "It says the hours aren’t known and still gives a single total: if the hours vary, so does the total. Without the origin of the 3,000 and the 3,500, nobody can argue with them. The rest is there: what it recommends and against what, who pays, who works, what isn’t known and a value that would change it."
+    }
+  }
+}

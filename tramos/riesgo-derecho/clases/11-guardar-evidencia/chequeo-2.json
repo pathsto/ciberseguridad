@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un correo de un hotel se exportó el lunes y ese día se calculó su hash. El jueves coincide. Alguien dice: «El hash demuestra que lo que dice el correo es cierto». ¿Qué le contestás?",
+      "opciones": [
+        "Que sí, porque nadie lo cambió desde el lunes",
+        "Que muestra que es el mismo archivo, no que sea cierto",
+        "Que no muestra nada, porque lo exportó una persona"
+      ],
+      "correcta": 1,
+      "explicacion": "Muestra que es el mismo archivo que el lunes. Un correo con una mentira también tiene hash, y coincide igual. La primera opción junta dos cosas distintas: que no cambió y que dice la verdad. La tercera tira algo que sirve: desde el lunes hasta el jueves, el contenido es el mismo."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Pedro administra una carpeta compartida. Ahí están tres archivos y la lista con sus hashes. Hoy los tres coinciden. ¿Qué agregarías para poder mostrar, dentro de un mes, que Pedro no los cambió?",
+      "opciones": [
+        "Una segunda lista, en otra carpeta que también administra Pedro",
+        "Un hash de la lista, guardado al lado de la lista",
+        "La lista impresa, en manos de alguien que no sea Pedro"
+      ],
+      "correcta": 2,
+      "explicacion": "La lista impresa, en manos de otra persona. Tiene que estar donde Pedro no pueda escribir. Una segunda carpeta suya no agrega nada. Un hash de la lista, guardado al lado, se cambia igual que la lista: es el mismo problema un paso más allá."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé a los tres lugares donde Sol guardó la lista de hashes. ¿Por qué la carpeta compartida no sirve si el cambio lo hizo Leandro? ¿Y sirve la hoja impresa si el cambio lo hizo Sol?",
+      "respuesta_modelo": "La carpeta no sirve porque Leandro es parte del personal y puede escribir ahí. La hoja impresa no sirve contra Sol: es la única que abre el cajón y puede cambiarla por otra.",
+      "explicacion": "El mismo papel sirve contra una persona y no contra otra. Por eso la pregunta no es si el lugar es seguro, sino quién puede escribir ahí. Para que sirviera en los dos casos, otra persona tendría que guardar una segunda hoja. En el pendrive pasa lo mismo que en la carpeta: Leandro cambia el archivo y la lista."
+    }
+  ]
+}

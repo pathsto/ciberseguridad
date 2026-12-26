@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una galería calcula el hash de una foto, le cambia el nombre de `IMG_20.jpg` a `cuadro-roto.jpg` y lo vuelve a calcular. ¿Qué da?",
+      "opciones": [
+        "El mismo hash: el nombre no es parte del contenido",
+        "Otro hash: cambió una parte del archivo",
+        "Un hash parecido, con algunos signos distintos"
+      ],
+      "correcta": 0,
+      "explicacion": "El mismo. El hash se calcula con el contenido, y el nombre queda afuera. Por eso en la hoja conviene anotar también el nombre con el que llegó. La tercera opción espera que un cambio chico dé un hash parecido: cuando el contenido cambia, no pasa eso."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El 3 de marzo se borró una reserva en un hostel. El 6 se exportó la base y se calculó el hash. Se quiere saber si alguien tocó la base entre el 3 y el 6. ¿Qué ayuda?",
+      "opciones": [
+        "Recalcular hoy el hash de lo exportado",
+        "Calcular el hash con otros dos programas",
+        "Una copia que hizo la empresa que aloja la base, el 4 a la noche"
+      ],
+      "correcta": 2,
+      "explicacion": "La copia del 4: existía antes del 6 y la guardó otro. Comparada con lo exportado, muestra qué cambió desde el 4; del 3 al 4 sigue sin saberse. Las otras dos opciones recalculan sobre el archivo del 6. Van a coincidir, y no dicen nada de los días anteriores."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente de una inmobiliaria mandó un contrato a quien no correspondía. Quien junta la evidencia administra el agente y el correo compartido. Alguien propone sumar el contrato entero, con los datos del garante. El registro del envío anota la dirección y el nombre del archivo. La única pregunta es a qué dirección se mandó y qué archivo era. ¿Qué corresponde?",
+      "opciones": [
+        "Se junta: está en un sistema que administra",
+        "No se junta: alcanza con el registro del envío",
+        "Falta una autorización: tiene datos del garante"
+      ],
+      "correcta": 1,
+      "explicacion": "No se junta. El registro del envío dice a qué dirección salió y qué archivo era; lo que dice el contrato no contesta la pregunta. La primera opción mira solo si puede tomarlo, que es la última pregunta. La tercera pide permiso para algo que no hace falta. Para avisarle al garante quizás haya que abrirlo, y eso es otra tarea."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente te entrega un informe: «Verifiqué la integridad de los ocho archivos. Todos correctos». No agrega nada más. ¿Qué le pedís para poder comprobarlo vos?",
+      "opciones": [
+        "Que lo confirme, con la fecha y la hora en que terminó",
+        "Los ocho hashes, y contra qué lista y de cuándo los comparó",
+        "Que lo repita otra vez y te diga si da lo mismo"
+      ],
+      "correcta": 1,
+      "explicacion": "Los hashes y la lista con la que los comparó, con su fecha y su lugar. Con eso podés recalcularlos vos. Lo que entregó es un relato, y repetirlo o ponerle hora da otro relato. La lista importa tanto como los hashes: si estaba al lado de los archivos, coincidir dice poco."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. A una productora le llegó una factura pagada dos veces. Leo, que lleva los pagos, exportó el registro el martes, calculó el hash y guardó la lista en su propia computadora. El viernes coincide. Alguien dice: «Entonces Leo no tocó nada». ¿Qué muestra la coincidencia y qué hubieras hecho distinto el martes?",
+      "respuesta_modelo": "Muestra que el archivo es igual al de la lista que tiene Leo. No muestra qué pasó antes del martes. Tampoco sirve contra Leo, porque puede cambiar el archivo y la lista. El martes le habría dado una copia impresa de la lista a otra persona, con fecha, hora y huso, o habría pedido que exportara el registro alguien que no lleva los pagos.",
+      "explicacion": "Hay dos huecos: el tiempo anterior al hash y el lugar de la lista. Si viste uno solo, volvé a preguntarte desde cuándo y quién puede escribir. Decir esto no acusa a Leo. La copia en otras manos también le habría servido a él."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un teatro se vendieron dos veces las mismas butacas. Las preguntas son qué anotó el sistema de entradas y si el cartel de la boletería mostraba esas butacas como libres. Quien junta administra el sistema, y nada más. Alguien propone: a) el registro de ventas de esa función; b) el video de seguridad del hall de toda la semana; c) los renglones del cuaderno personal de la boletera donde anotó, esa noche, qué mostraba el cartel, que no quedó guardado en otro lado. Decidí las tres.",
+      "respuesta_modelo": "a) Se junta: contesta la primera pregunta y está en el sistema que administra. b) No se junta: una semana es mucho más que esa función, y lo que mostraba el cartel ya lo dice el cuaderno; el video trae a todo el público. c) Falta una autorización: contesta la segunda pregunta y no hay otra cosa, pero el cuaderno es de ella. Se le pide a ella, y solo esos renglones.",
+      "explicacion": "En b podrías pensar que el video también muestra el cartel. El caso no lo dice, y aun así alcanzaría con unos minutos: toda la semana no se junta. En c, lo personal no alcanza para decir que no. Primero se mira si hace falta, y hace falta. Lo que cambia es quién lo decide."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una veterinaria les cierra la cuenta a las personas el día que se van. Para mostrarlo, entregan la regla firmada, `regla.pdf`, con su hash y una hoja de custodia impecable. ¿Queda mostrado que las cuentas se cerraron? Recordá que un control puede estar escrito y no haberse cumplido.",
+      "respuesta_modelo": "No. El hash y la hoja muestran que la regla es el mismo archivo y quién lo tuvo. La regla muestra que la medida está escrita. Para saber si las cuentas se cerraron hacen falta la lista de personas que se fueron y las fechas de cierre, comparadas caso por caso.",
+      "explicacion": "Se mezclan dos preguntas. Una es si el archivo cambió, y la contesta esta clase. La otra es si ese archivo muestra lo que se quiere saber. Una custodia perfecta no mejora una evidencia que habla de otra cosa."
+    }
+  ]
+}
