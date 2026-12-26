@@ -1,5 +1,5 @@
 ---
-original: b3cc8837289b
+original: 7dfa7d91aeac
 ---
 # Validate your project
 
@@ -17,7 +17,7 @@ Here “your agent” is the assistant you ask to validate. There is another one
 
 1. Finish the project and repeat the full test table on a clean machine. Then open a new chat in whichever assistant you use; this is written so that a free one is enough.
 2. Copy the whole box below and paste it. When it asks, paste your work.
-3. For each objective it answers **“achieved”** or **“not yet”**, with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
+3. For each objective it answers **“achieved”** or **“not yet”** (or “not applicable”, if you did the essential version), with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
 
 **The assistant can be wrong**, even when it sounds sure: it may miss something, approve too much or ask for something the project does not ask for. Find in your work each detail it quotes and check that it says that. If it does not match, show it and ask it to look again.
 

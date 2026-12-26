@@ -10,7 +10,7 @@ No pegues datos personales, contraseñas, claves ni información confidencial, t
 
 ## Si hacés solo las clases esenciales
 
-Si hacés solo las clases esenciales, son optativos los reintentos (clase 8), el tope (9), las pruebas con un fake model (11) y el costo (14). Al validar, salteá lo optativo que no hayas hecho.
+Si hacés solo las clases esenciales, son optativos explicar por qué no alcanza con reglas ni con una sola llamada (clase 1), los reintentos (clase 8), el tope (9), las pruebas con un fake model (11) y el costo (14). Al validar, salteá lo optativo que no hayas hecho.
 
 Cuando pegues tu trabajo, decile a tu agente que hacés solo las esenciales. El prompt ya sabe qué saltear.
 
@@ -60,6 +60,7 @@ OBJETIVOS
 
 SI HAGO SOLO LAS CLASES ESENCIALES
 Vale solo si te lo digo. Si no te digo nada, validá todo, sin preguntármelo. Son optativas estas partes:
+- del objetivo 1, por qué no alcanza con reglas ni con una sola llamada a un modelo;
 - del objetivo 3, no repetir una acción por un reintento y cortar por un tope;
 - el objetivo 4 entero, y las pruebas dentro del 7. Las corridas del objetivo 5 siguen haciendo falta;
 - del objetivo 6, el costo.
@@ -153,7 +154,7 @@ Lo decidís vos. El proyecto está cuando los siete objetivos quedan en «lograd
 
 Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hacés solo las clases esenciales, salteá lo que dice «optativo» y no hiciste. Si hacés el tramo completo, van todas.
 
-- [ ] **Página.** Dice qué hace, qué no hace, cuándo deriva y por qué no alcanzan unas reglas ni una sola llamada.
+- [ ] **Página.** Dice qué hace, qué no hace, cuándo deriva y por qué no alcanzan unas reglas ni una sola llamada (esto último, optativo).
 - [ ] **Herramientas.** Son entre tres y cinco. Una cambia datos y una hace algo que no se deshace, simulado.
 - [ ] **Programa.** Señalé la línea que valida, la que mira el permiso, la que espera la confirmación, la que evita repetir (optativo) y la que corta (optativo). Una acción confirmada y después cambiada no se ejecuta.
 - [ ] **Registro.** Lo escribe el programa y no deja a la vista datos reservados, tampoco en los pedidos rechazados.

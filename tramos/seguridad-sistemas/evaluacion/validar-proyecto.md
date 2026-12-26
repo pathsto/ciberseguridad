@@ -14,7 +14,7 @@ Acá «tu agente» es el asistente al que le pedís la validación. En el proyec
 
 1. Terminá el proyecto, armá todo en una máquina virtual limpia con tus scripts y probá la tabla completa ahí. Después abrí un chat nuevo en el asistente que uses; está escrito para que alcance con uno gratuito.
 2. Copiá el cuadro entero que está abajo y pegalo. Cuando te lo pida, pegá tu trabajo.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con el dato de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o «no corresponde», si hiciste la esencial), con el dato de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
 
 **El asistente puede equivocarse**, también cuando suena seguro: puede no ver algo, aprobar de más o pedir algo que el proyecto no pide. Buscá en tu trabajo cada dato que cita y mirá si dice eso. Si no coincide, mostráselo y pedile que revise.
 
