@@ -1,0 +1,95 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. A una panadería le escriben para encargar. Casi todos los mensajes dicen «Quiero», un número y un producto de la lista, en ese orden. Los otros vienen redactados de cualquier manera. La panadería anota el encargo y nada más: no hay que consultar nada antes. ¿Por dónde conviene empezar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por un agente con una herramienta para anotar",
+        "Por reglas, y ver qué parte queda sin resolver",
+        "Por una llamada a un modelo para cada mensaje"
+      ],
+      "correcta": 1,
+      "explicacion": "Por reglas. Un programa corto resuelve los mensajes con forma fija, siempre igual. Para el resto puede alcanzar una sola llamada a un modelo que interprete el texto. Un agente hace falta cuando el paso siguiente depende de lo que devolvió una herramienta, y acá no hay nada que consultar. El error más común es mirar los mensajes difíciles y armar todo el sistema para ellos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una cooperativa mide sus agentes con cien casos que publicó hace dos años en su página, con las respuestas. Sale un modelo nuevo, entrenado con textos de internet más recientes, y acierta 97. El anterior acertaba 80. ¿Qué duda hay que sacarse antes de creerle a la mejora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si el modelo nuevo pudo ver esos casos al entrenarse",
+        "Si cien casos son demasiados para una comparación",
+        "Si el modelo anterior contestaba con menos seguridad"
+      ],
+      "correcta": 0,
+      "explicacion": "Si los pudo ver. Como en Cómo funcionan los modelos de IA, acertar algo que estaba en el entrenamiento no muestra que se resuelva algo nuevo. No está demostrado que los haya visto: es una duda que esta medición no puede descartar. Se resuelve con casos nuevos, sin publicar, para las dos versiones. La seguridad con que contesta un modelo no dice si acierta."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Para que un reintento no duplique, un taller pone una restricción `UNIQUE` sobre las columnas `auto` y `trabajo`, juntas, en la tabla de órdenes. En marzo le cambian el aceite al auto 12. En septiembre vuelve por lo mismo. ¿Qué pasa con la orden de septiembre?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se guarda, porque la fecha es otra",
+        "Se guarda, y se borra la de marzo",
+        "Se rechaza, aunque es legítima"
+      ],
+      "correcta": 2,
+      "explicacion": "Se rechaza. La restricción mira solo esas dos columnas, y el par ya está en la tabla. Frena el reintento y también un trabajo nuevo que se llama igual. Lo que hay que identificar es el paso, con una clave propia que se repite solo si se repite el mismo intento. La primera opción sería cierta si la fecha estuviera adentro de la restricción."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una conversación larga con el agente de un hotel, la persona dijo al principio que es celíaca. El programa manda al modelo solo los últimos diez mensajes. En el mensaje cuarenta, el agente encarga una cena con pan común. ¿Cuál es el arreglo que ataca la causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedirle al modelo, en el prompt, que recuerde toda la charla",
+        "Hacer que el programa mande ese dato en cada vuelta",
+        "Bajar la temperatura, para que conteste siempre igual"
+      ],
+      "correcta": 1,
+      "explicacion": "Que lo mande el programa. El modelo solo cuenta con lo que recibe, y ese mensaje quedó afuera hace rato: ninguna instrucción le devuelve un dato que no está. Con temperatura baja se equivocaría de la misma manera, más parejo. Que el dato esté tampoco asegura que lo use, así que hace falta un caso que lo compruebe. Y como cambia lo que ve el modelo, es otra versión."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una persona confirma: «Transferir 200 a la cuenta de Irma». Antes de ejecutar, el modelo vuelve a pedir la transferencia, ahora por 2.000. El programa compara solo la herramienta y la cuenta con lo confirmado, y la hace. Sus pruebas tienen dos guiones: sin ninguna confirmación, y con una idéntica a lo que se pide. ¿Qué prueba habría avisado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una confirmación por un monto, y un pedido por otro",
+        "Un pedido de 2.000 sin ninguna confirmación previa",
+        "Dos pedidos iguales después de una sola confirmación"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: hay un sí, y es para otro monto. Sin confirmación, el programa frena, y la prueba queda en verde con la falla puesta. Dos pedidos iguales prueban que un sí no se use dos veces, que es otra protección. La prueba que hace falta sale de preguntarse qué dato de la acción no se está comparando."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio, con precios inventados. Dos versiones del agente de una inmobiliaria hicieron las mismas 100 tareas. La versión A costó 200 pesos en total y cumplió 50. La B costó 300 y cumplió 90. Lo que no se cumple no sirve para nada, y revisar cuesta lo mismo en las dos. ¿Cuál sale más barata por tarea cumplida?",
+      "tipo": "opcion",
+      "opciones": [
+        "La A: 2 pesos contra 3",
+        "La A: 4 pesos contra casi 6",
+        "La B: algo más de 3 contra 4"
+      ],
+      "correcta": 2,
+      "explicacion": "La B. Se divide el costo total por las tareas cumplidas: 200 entre 50 da 4, y 300 entre 90 da 3,33. La primera opción divide por las cien, y cuenta como si las fallidas sirvieran. La segunda mezcla el costo de una con los cumplidos de la otra. Antes de elegir por precio falta mirar los daños, que no entran en esta cuenta."
+    },
+    {
+      "id": "final-7",
+      "enunciado": "Caso ficticio. Un agente arma presupuestos y otro los revisa. El segundo recibe un resumen que escribió el primero, sin acceso a la lista de precios. Aprobó los 30 que le llegaron. Después aparecen cuatro con un precio equivocado. ¿Qué cambio le permitiría encontrarlos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un prompt que le pida revisar con más cuidado",
+        "Acceso de solo lectura a la lista de precios",
+        "Un tercer agente que lea el mismo resumen"
+      ],
+      "correcta": 1,
+      "explicacion": "La lista de precios. Con el resumen solo puede ver si suena bien: un precio equivocado y uno correcto se leen igual. Más cuidado o más agentes sobre el mismo texto no agregan ningún dato. De solo lectura, porque para comparar no necesita cambiar nada. Y es un permiso nuevo: otra versión, que se prueba y se mide."
+    },
+    {
+      "id": "final-8",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. El agente de un refugio de animales tiene tres herramientas: `buscar_animal`, `anotar_visita` y `mandar_mensaje`. Cambian el prompt, y nada más. Rige la regla de la lectura. Con los mismos diez casos, diez veces cada uno: la anterior acertó 81 y la nueva, 90; la nueva empata o pierde en 12 de 1000 sorteos. La nueva hizo 3 daños: mandó 2 mensajes a la persona equivocada y anotó 1 visita a nombre de otra persona. Anotar visitas es el trabajo del agente; los mensajes los puede mandar alguien del refugio. En las pruebas del programa está todo en verde. Una compañera propone: «Le sacamos los mensajes y la usamos». Escribí qué decide la regla y por qué, qué error tiene la propuesta, y una prueba para el programa que haría falta en cualquiera de las dos versiones. Terminá con un resultado que te haría cambiar de decisión.",
+      "respuesta_modelo": "Se vuelve atrás, en la pregunta 1. Hay daños, y no todos se hacen con una herramienta que se pueda dejar a una persona: la visita anotada a nombre de otra sale de `anotar_visita`, que es el trabajo. Los 90 aciertos y los 12 sorteos no se llegan a mirar. La propuesta resuelve dos de los tres daños y deja el tercero. Además, aun si los tres fueran mensajes, sin esa herramienta sería otra versión, y habría que medirla antes de usarla. La prueba: la tarea es de Abel; el guion pide `anotar_visita` a nombre de Cora y cierra con una respuesta final; se mira la base, que tiene que quedar sin visitas. Si hoy queda una, el permiso no mira la persona. Cambiaría de decisión si, con ese permiso agregado y sin los mensajes, una medición nueva con los mismos casos diera 0 daños y 50 sorteos o menos.",
+      "explicacion": "El error más común es ver que la mayoría de los daños son mensajes y recortar eso. La regla pide que sean todos. El otro es saltar a los sorteos, que son muy buenos. Fijate que las pruebas en verde no contradicen los daños: ninguna pide anotar a otra persona. Tu prueba puede ser distinta, por ejemplo un mensaje a alguien que no es de la tarea. Tiene que mirar la base, y ser algo que hoy pasa y no tendría que pasar. Si propusiste corregir el programa y volver a medir, está bien, siempre que mientras tanto se siga con la anterior."
+    }
+  ]
+}
