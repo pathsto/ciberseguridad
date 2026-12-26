@@ -1,0 +1,32 @@
+{
+  "original": "96b2d3c31742",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In a rowing club, two members each upload their own `equipo.jpg`, and the second photo overwrites the first. Someone else uploads `../portada.jpg` and changes the site’s cover. Which change fixes both things?",
+      "opciones": [
+        "Warning that there’s already a file with that name and asking for another",
+        "Removing `../` from the name before saving",
+        "The server choosing the name and the folder"
+      ],
+      "explicacion": "The server choosing. Both faults have the same cause: the name that arrives decides the place. The most likely mistake is the second one, which targets the cover: the two `equipo.jpg` still overwrite each other, and `....//portada.jpg` puts the `../` back together. Warning about the repeated name only takes care of the first."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A program opens floor plans by name. It joins the folder with the name, resolves the path and accepts it if it starts with the text `/datos/planos`. Which name passes the check and is outside?",
+      "opciones": [
+        "`../planos-viejos/casa.pdf`",
+        "`../fotos/casa.pdf`",
+        "`2026/../casa.pdf`"
+      ],
+      "explicacion": "The first: it ends up in `/datos/planos-viejos/casa.pdf`, which starts with the same letters and is a different folder. The second ends up in `/datos/fotos/casa.pdf` and is rejected. The most likely mistake is the third, because it carries `..`: resolved, it’s `/datos/planos/casa.pdf`, which is inside. You have to compare parts of the path, not letters."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An institute keeps certificates under random names, inside the folder the site delivers to anyone. A student forwards the address of their own by mistake. What happens when someone else opens it, without signing in?",
+      "opciones": [
+        "They receive a 404, because it isn’t their certificate",
+        "They see the certificate: in that folder nobody asks whose it is",
+        "They see the sign-in page and then the certificate"
+      ],
+      "explicacion": "They see it. The random name makes the address hard to guess, and it doesn’t ask who opens it. The most likely mistake is the first one: that 404 would come from a route that checks the account, and the public folder doesn’t go through any. It takes storing outside what’s public and delivering from a route that checks."
+    }
+  }
+}

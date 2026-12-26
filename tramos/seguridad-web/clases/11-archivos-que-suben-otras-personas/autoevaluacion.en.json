@@ -1,0 +1,55 @@
+{
+  "original": "d446548201bd",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A museum receives photo collections in a `.zip`, which is a file with others inside. It saves the `.zip` under a random name, in a private folder. Then it opens it and writes each photo under the name it carries inside. What’s missing?",
+      "opciones": [
+        "Nothing: the name of the file that arrived is no longer used",
+        "Choosing the name of each photo inside as well",
+        "Checking the signature of the `.zip` before opening it"
+      ],
+      "explicacion": "The names inside were also written by whoever built the `.zip`, and one can carry `../`. The most likely mistake is the first one: the rule was followed with the outer file and not with the others. The signature of the `.zip` says how it starts and not what the photos are called. Checking the resolved path of each one works too."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A recipe site accepts photos of up to 5 MB and a total of 100 MB per account. One account uploads 200,000 allowed files of 100 bytes: about 20 MB. The server becomes extremely slow. Which limit was missing?",
+      "opciones": [
+        "A lower one per file",
+        "A lower one on the total of bytes in each account",
+        "One on the number of files per account"
+      ],
+      "explicacion": "The number. The most likely mistake is the second one, because it sounds like a quota: with a total of 50 MB, those 20 would still get in. Each file also takes up a place in the folder and a row in the database, whatever it weighs. That’s why the quota is counted in bytes and in files."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A real estate agency fixed its site: **new** files go to a private folder and are delivered to the account that owns them. It touched nothing else. What happens with a contract uploaded last year to the public folder?",
+      "opciones": [
+        "Whoever has the address still receives it, without signing in",
+        "It’s protected, because the new route checks the account",
+        "It can no longer be seen, because the folder changed"
+      ],
+      "explicacion": "It’s still there. The fix changed what gets in from now on, and the public folder is delivered the same as before. The most likely mistake is the second one: the new route checks, but the old address doesn’t go through it. What came before has to be moved and reviewed with the new rule."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An application accepts `.png` and `.pdf`, and looks at extension and signature. You want a test that fails if someone deletes **only** the part that looks at the signature. What do you upload?",
+      "opciones": [
+        "A text called `notas.txt`",
+        "An HTML page called `frente.html`",
+        "An HTML page called `frente.png`"
+      ],
+      "explicacion": "The page called `frente.png`: the extension is on the list and only the signature can stop it. The most likely mistake is the second one, because the content is the same. But `.html` isn’t on the list, and the test would keep passing without the signature. The same goes for `notas.txt`."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An animal shelter lets each family upload photos and certificates of their pet. The application does this: **(a)** it checks that the pet belongs to the family before reading the file; **(b)** it accepts `.jpg` and `.pdf`, if the declared type is `image/jpeg` or `application/pdf`; **(c)** it saves in a private folder under the name `mascota-` plus the pet’s number plus the extension, for example `mascota-12.jpg`; **(d)** when returning, it checks the family, sends the type according to the extension and `nosniff`, displays the photos and downloads the PDFs. Say which parts are right and which aren’t, and why. For each one that’s wrong, write the smallest change and a test. What couldn’t you claim about the files even if everything were fixed?",
+      "respuesta_modelo": "(a) Right: permission goes first. (d) Right: it looks at whose it is, the server decides the type, it sends `nosniff` and downloads what isn’t a photo. (b) Wrong: the name and the declared type are written by whoever uploads, and nobody looks at the content. Change: check that it starts with the signature of that extension. Test: upload a text called `foto.jpg` that says it’s `image/jpeg`; expect 415 and nothing to appear in the folder; then upload a real photo and receive it unchanged. (c) Wrong: the server chooses the name, but it repeats. The second photo of pet 12 overwrites the first. Change: a different name per file, for example a random one. Test: upload two different photos of the same pet and request both; each one has to come back as it was sent. Even once it’s fixed, I couldn’t claim that the files are safe: the signature shows how they start.",
+      "explicacion": "(c) is the most misleading one: it follows “the server chooses” and the private folder, and it still loses photos, because the name isn’t unique. In (b) there are two checks and neither looks at the content. If you also proposed limits on size and quantity, that’s fine: the case doesn’t mention them. If in (c) you proposed warning before replacing, it works if the family can keep both."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A bookbinding workshop answers 403 if you request someone else’s file and 404 if it doesn’t exist. The numbers go one by one. What can someone find out with their own account?",
+      "opciones": [
+        "The content of the files in other accounts",
+        "Which numbers exist, without opening them",
+        "Whose each file is"
+      ],
+      "explicacion": "Which numbers exist: the 403 says so. The content doesn’t arrive, and neither does the owner. It’s the decision from class 3 in this stage: answering 404 in both cases avoids it, and in some systems knowing that something exists doesn’t matter. The most likely mistake is the first one, which confuses “it exists” with “I can see it”."
+    }
+  }
+}

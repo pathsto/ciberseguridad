@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un club de remo, dos socias suben cada una su `equipo.jpg`, y la segunda foto tapa a la primera. Otra persona sube `../portada.jpg` y cambia la portada del sitio. ¿Qué cambio arregla las dos cosas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Avisar que ya hay un archivo con ese nombre y pedir otro",
+        "Borrar `../` del nombre antes de guardar",
+        "Que el servidor elija el nombre y la carpeta"
+      ],
+      "correcta": 2,
+      "explicacion": "Que elija el servidor. Las dos fallas tienen la misma causa: el nombre que llega decide el lugar. El error más probable es el segundo, que apunta a la portada: las dos `equipo.jpg` se siguen tapando, y `....//portada.jpg` vuelve a armar el `../`. Avisar del nombre repetido cuida solo la primera."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un programa abre planos por su nombre. Une la carpeta con el nombre, resuelve la ruta y la acepta si empieza con el texto `/datos/planos`. ¿Qué nombre pasa la comprobación y está afuera?",
+      "tipo": "opcion",
+      "opciones": [
+        "`../planos-viejos/casa.pdf`",
+        "`../fotos/casa.pdf`",
+        "`2026/../casa.pdf`"
+      ],
+      "correcta": 0,
+      "explicacion": "El primero: queda en `/datos/planos-viejos/casa.pdf`, que empieza con las mismas letras y es otra carpeta. El segundo queda en `/datos/fotos/casa.pdf` y se rechaza. El error más probable es el tercero, porque trae `..`: resuelto, es `/datos/planos/casa.pdf`, que está adentro. Hay que comparar partes de la ruta, no letras."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un instituto guarda certificados con nombres al azar, dentro de la carpeta que el sitio entrega a cualquiera. Un alumno reenvía por error la dirección del suyo. ¿Qué pasa cuando otra persona la abre, sin entrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Recibe un 404, porque no es su certificado",
+        "Ve el certificado: en esa carpeta nadie pregunta de quién es",
+        "Ve la página de ingreso y después el certificado"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo ve. El nombre al azar hace difícil adivinar la dirección, y no pregunta quién la abre. El error más probable es el primero: ese 404 lo daría una ruta que comprueba la cuenta, y la carpeta pública no pasa por ninguna. Hace falta guardar afuera de lo público y entregar desde una ruta que lo compruebe."
+    }
+  ]
+}

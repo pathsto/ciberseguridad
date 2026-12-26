@@ -1,0 +1,32 @@
+{
+  "original": "f7240b01994d",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a music school’s site, each receipt has a number. A student signs in with their account and requests someone else’s receipt. What does the server have to look at before sending it?",
+      "opciones": [
+        "That the student signed in with their password",
+        "That the receipt belongs to the account requesting it",
+        "That the receipt number exists"
+      ],
+      "explicacion": "Whose receipt it is. The most likely mistake is the first one: signing in says who you are, not which data is yours. The number existing doesn’t say it either. It’s the idea of class 3 in this stage, and today it’s used with each file."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A form only lets you choose files ending in `.pdf`. Someone concludes that nothing else will ever reach the server. Is that so?",
+      "opciones": [
+        "No: the request can be put together without using that form",
+        "Yes, as long as the page has no errors",
+        "Yes, because the browser reviews the content before sending it"
+      ],
+      "explicacion": "No. The form helps someone who makes a mistake, and it runs on the computer of whoever uploads. The server receives a request and doesn’t know which screen it came from. The most likely mistake is the second one: even if the page works perfectly, nobody is obliged to use it."
+    },
+    "rep-3": {
+      "enunciado": "A browser sends a request with `Content-Type: image/png`. Who wrote that value?",
+      "opciones": [
+        "The server, after looking at the content",
+        "The network, according to the size of what travels",
+        "The program that sent the request"
+      ],
+      "explicacion": "The program that sent the request, which is usually the browser. The headers of a request are written by whoever asks, and those of a response by whoever answers, as in class 12 of Data networks. The most likely mistake is the first one: the server can look at the content, but that header was already written."
+    }
+  }
+}

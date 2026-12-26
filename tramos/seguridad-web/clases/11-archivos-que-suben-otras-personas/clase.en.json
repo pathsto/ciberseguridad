@@ -1,0 +1,90 @@
+{
+  "original": "ed9eddaa47a7",
+  "titulo": "Files other people upload",
+  "saber_antes": [
+    "Read and complete a short Python function with `if`, dictionaries and `return`, as in Problem solving and programming. What’s specific to Flask is explained.",
+    "Read an HTTP request and response: method, path, headers and code, as in class 12 of Data networks.",
+    "Tell showing who you are from having permission for something, as in class 5 of Introduction to security."
+  ],
+  "entender": [
+    "Why a file’s name, type and content are data from whoever uploads it.",
+    "What a file’s first bytes check, and what they don’t."
+  ],
+  "construir": {
+    "que": "An application that receives other people’s photos and quotes, saves them under a name of its own outside what’s public and returns them only to their owner, with ten tests and a table of ten files with the rule that decided each one.",
+    "comprobar": "First write down where each file ends up. Run your ten tests without the fix: nine have to fail. With the fix all ten pass, the legitimate photo comes back the same and `python check.py` ends in “Todo coincide” (everything matches). If a test looks at the code and not at the disk, `check.py` points it out."
+  },
+  "objetivos": [
+    "Predict from the code where a file ends up and with what type it comes back.",
+    "Receive a file with permission, a maximum size, allowed types and a quota, so that a rejection leaves nothing on the disk.",
+    "Save it under a name chosen by the server, outside the public files.",
+    "Return it only to its owner, with the type the server decided, `nosniff` and a download when it isn’t an allowed photo.",
+    "Explain what’s still unsolved after checking the first bytes."
+  ],
+  "bibliografia": {
+    "archivos-owasp": {
+      "para_que": "In English. “File Upload Protection” is the first reading in the practice."
+    },
+    "rutas-owasp": {
+      "para_que": "In English. “Validate the Resolved Path”, up to the Python example, is the second reading in the practice."
+    },
+    "asvs-owasp": {
+      "para_que": "In English. Requirements 5.2.1, 5.2.2 and 5.2.4: size, extension with content, and quota per person."
+    },
+    "nosniff-mdn": {
+      "para_que": "In English. What the browser does with the type it receives when `nosniff` comes along."
+    },
+    "disposicion-mdn": {
+      "para_que": "In English. `attachment`: downloading instead of displaying. It also shows the shape of a request with files."
+    },
+    "firmas-whatwg": {
+      "para_que": "In English. The tables with the first bytes of PNG, JPEG and PDF."
+    },
+    "flask-archivos": {
+      "para_que": "In English. How to receive a file in Flask and set a maximum size."
+    },
+    "disposicion-mdn-es": {
+      "para_que": "In Spanish. The same header, `Content-Disposition`."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The plant nursery’s photos (8 min)",
+      "texto": "Fictional case. A community plant nursery has a site where each person signs in with their account and uploads photos of their plants. The program saves each photo under the name it came with, in the same folder as the site’s own images. When someone requests it, it returns it saying it’s of the type that the uploader said. Someone proposes a fix: “let’s accept only what ends in `.jpg`, and that’s it”. What could go wrong today, with or without bad intentions? Make a list. Which part does that proposal fix and what does it leave the same? What should the program decide, rather than whoever uploads? Answer without looking anything up. Also note down what test would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "The name is data too (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who chose the place? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What it says it is and what it is (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What gets in and what doesn’t (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Returning someone else’s file (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What the browser does (5 min)"
+    },
+    "practica": {
+      "titulo": "Ten files for the shop (205 min)"
+    },
+    "error": {
+      "titulo": "The notes for whoever comes next (16 min)",
+      "pista": "For each note, ask yourself what the rule it names looked at and which data was left out."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}
