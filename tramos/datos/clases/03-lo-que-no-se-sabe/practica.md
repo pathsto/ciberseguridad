@@ -2,7 +2,7 @@
 
 **Ayuda permitida: documentación** en las partes 1 a 3: los textos de la clase, el `README.md` del laboratorio y la página de la parte 1. Sirve para buscar cómo se escribe algo, no para que te den la consulta hecha. En la parte 4, **sin ayuda**. Todo es gratis y sin cuenta.
 
-Son 125 minutos en cuatro partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
+Son 147 minutos en cuatro partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
@@ -98,7 +98,7 @@ Si una consulta da mal, no la cambies al azar. Elegí una fila que falta o que s
 
 **Para retomar:** guardá las cuatro consultas, sus cuentas y la primera versión de las que corregiste.
 
-## 3. La consulta que no trae a nadie (25 min)
+## 3. La consulta que no trae a nadie (47 min)
 
 La tabla `equipo` tiene a las cinco personas que pueden aprobar un acceso: Vera, Nico, Olga, Ramiro y Delfina. Alguien quiso saber quiénes de ellas no figuran en ninguna fila de `accesos` como quien aprobó. `trabajo/sin-aprobar.sql` tiene su consulta:
 
@@ -119,7 +119,67 @@ Lo que va entre paréntesis es otra consulta. La base la resuelve y usa la colum
 
 Si a los 15 minutos no encontraste la causa, volvé a la sección «Un NULL adentro de la lista» de la lectura 3 y repetí el punto 3.
 
-**Para retomar:** guardá la consulta corregida y tu oración.
+**Que la base no deje entrar la fila.** Hasta acá buscaste filas dudosas que ya estaban. Una **regla** de la tabla rechaza la fila antes de guardarla. Acá vas a usar dos, en papel:
+
+- `UNIQUE (a, b)`: no puede haber dos filas con los mismos valores en **todas** esas columnas a la vez.
+- `CHECK (condición)`: rechaza la fila si la condición da **falso**. Si da NULL, la deja pasar. Es al revés que `WHERE`, que solo trae lo verdadero.
+
+Caso ficticio resuelto. Un club de lectura presta libros:
+
+| id | ejemplar | persona | salida | modo | sena |
+| --- | --- | --- | --- | --- | --- |
+| 1 | L-12 | Pía | 2026-05-04 | gratis | NULL |
+| 2 | L-12 | Teo | 2026-06-01 | con seña | 800 |
+| 3 | L-30 | Pía | 2026-06-01 | con seña | NULL |
+| 4 | L-08 | Ema | 2026-06-08 | gratis | NULL |
+| 5 | L-08 | Teo | 2026-06-08 | gratis | NULL |
+
+**Pedido 1: un ejemplar sale una sola vez por día.** Para juzgar una regla, buscá una fila que tenga que entrar y otra que no, y probá las dos.
+
+| Regla | Qué hace |
+| --- | --- |
+| `UNIQUE (ejemplar, persona, salida)` | **Deja pasar de más.** Las filas 4 y 5 entran, porque cambia la persona |
+| `UNIQUE (ejemplar)` | **Frena de más.** Rechaza la fila 2, que es otro día |
+| `UNIQUE (ejemplar, salida)` | Cumple. Acepta L-12 el 15 de junio y rechaza otro L-12 el 1 de junio |
+
+Van las columnas que nombra el pedido, ni una más ni una menos. Queda un hueco: dos filas de L-12 **sin fecha** entran las dos, porque un NULL no es igual a otro. Si la fecha es obligatoria, se agrega `NOT NULL` a la columna.
+
+**Pedido 2: con seña, lleva un importe mayor que cero; gratis, no lleva importe.** `CHECK (sena > 0)` deja pasar la fila 3: `NULL > 0` da NULL. También deja pasar un préstamo gratis con 300 de seña. Se escribe un caso por cada modo, y se dice qué pasa con el NULL:
+
+```sql
+CHECK (
+  (modo = 'gratis' AND sena IS NULL)
+  OR (modo = 'con seña' AND sena IS NOT NULL AND sena > 0)
+)
+```
+
+Acepta la 1 y la 2, y rechaza la 3. Si `modo` pudiera ser NULL, la condición volvería a dar NULL: esa columna también lleva `NOT NULL`.
+
+**Pedido 3: entre todas sus señas, nadie puede tener más de 5000.** No se puede escribir así. Un `CHECK` mira la fila que entra, y acá hay que sumar otras. Lo cuida el programa antes de guardar, y una consulta que sume por persona muestra si alguien se pasó. Esa consulta la escribís en la clase 5.
+
+**Antes de agregar la regla, mirá lo que ya está.** Si una fila guardada no la cumple, la base no agrega la regla.
+
+- **Las filas 4 y 5 chocan.** Una sobra, y la tabla no dice cuál. Se busca afuera, por ejemplo en la ficha de papel firmada. Si por la que sobra se anotó algo en otra tabla, como un cobro en la caja, se corrige también. Los dos cambios van juntos: o se guardan los dos, o ninguno.
+- **La fila 3 no tiene importe.** Se le pregunta a quien cobró. Poner 800 para que entre es inventar un dato.
+
+**Y aunque esté la regla,** nadie controla que la fecha o el importe sean ciertos: solo que tengan la forma pedida.
+
+**Probalo, en papel.** Caso ficticio. Un centro cultural anota los encuentros de sus grupos. `grupo`, `fecha`, `turno` y `tipo` son `NOT NULL`:
+
+| id | grupo | fecha | turno | tipo | invitado |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Ancla | 2026-07-03 | mañana | abierto | NULL |
+| 2 | Ancla | 2026-07-03 | tarde | con invitado | Nora Paz |
+| 3 | Brújula | 2026-07-04 | tarde | con invitado | NULL |
+| 4 | Brújula | 2026-07-10 | mañana | abierto | NULL |
+| 5 | Brújula | 2026-07-10 | mañana | abierto | NULL |
+
+7. Piden que un grupo no tenga dos encuentros en el mismo turno del mismo día. Alguien propone `UNIQUE (grupo, fecha)`. ¿Qué fila legítima frena? Escribí la regla que cumple, con una fila nueva que acepta y otra que rechaza.
+8. Piden que «con invitado» lleve un nombre y «abierto» no lleve ninguno. Alguien propone `CHECK (invitado <> '')`, donde `''` es un texto vacío. Escribí dos filas que deja pasar y no debería. Después escribí la regla que cumple, con una fila que acepta y otra que rechaza.
+9. Piden que cada grupo se reúna por lo menos una vez por mes. ¿Por qué no sale con un `CHECK`? ¿Quién lo cuida?
+10. ¿Qué filas de la tabla impiden agregar tus dos reglas? ¿Qué averiguás antes de tocarlas, y a quién le preguntás?
+
+**Para retomar:** guardá la consulta corregida, tu oración y tus reglas.
 
 ## 4. Las llaves del taller (30 min)
 

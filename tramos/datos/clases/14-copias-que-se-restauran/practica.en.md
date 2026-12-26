@@ -1,14 +1,14 @@
 ---
-original: 7a4bc493693c
+original: 75733c2cb67f
 ---
 # Copy, break and restore
 
 **Help allowed: documentation** in parts 1 to 3 and 5 to 7: the class texts, the two sources you read and the SQLite and PostgreSQL manuals. It's for looking up how something is written, not for being handed the prediction. In part 4, **no help**. Everything is free and needs no account.
 
-It's 172 minutes in two sections, meant for different days:
+It's 196 minutes in two sections, meant for different days:
 
 - **Section 1, SQLite** (parts 1 to 4, 92 minutes). It can be done in full on any computer.
-- **Section 2, PostgreSQL** (parts 5 to 7, 80 minutes). It goes on a virtual machine of your own with Debian. If you don't have one, the end says what to do.
+- **Section 2, PostgreSQL** (parts 5 to 7, 104 minutes). It goes on a virtual machine of your own with Debian. If you don't have one, the end says what to do.
 
 **Before running** each thing, write what you expect to see. **Afterwards**, compare and explain the difference.
 
@@ -147,7 +147,7 @@ To add up a column you use `SELECT SUM(litros) FROM tanques;`, and to see the di
 
 **To pick it up later:** section 1 ends here. Save the verdict, the list from part 3 and the table from part 2. Section 2 doesn't use these files: you can start it another day.
 
-## 5. Two practice servers (30 min)
+## 5. Two practice servers (54 min)
 
 Open [§25.1, SQL Dump](https://www.postgresql.org/docs/17/backup-dump.html). Read the introduction, §25.1.1 and §25.1.2. A *dump* is the backup that `pg_dump` writes.
 
@@ -184,7 +184,71 @@ The script sets up two servers of your own: `origen` (origin), with the orchid h
 - `No arrancó` (it didn't start): read the log file the message names.
 - `connection to server on socket … failed`: the environment isn't loaded in that terminal, or the server is stopped. Run `iniciar` again, and then the environment.
 
-**To pick it up later:** save the permissions table. `bash postgres/servidor.sh parar` shuts them down without losing anything, and `iniciar` turns them back on.
+**Taking away a permission and knowing what changes.** This is on paper. In PostgreSQL, a role can do nothing on someone else's table until it is given permission. `GRANT` gives and `REVOKE` takes away. Each attempt returns a code: `00000` if it worked, `42501` if permission was missing.
+
+Fictional case, solved. A herbarium has the table `fichas` (records), with `id`, `especie` (species), `lugar` (place) and `revision` (review), and the view `fichas_publicas`, which shows only `id` and `especie`. A **view** is a saved query that is read like a table. `\dp` shows this for `fichas`:
+
+```text
+jefa=arwdDxtm/jefa
+carga=arw/jefa
+consulta=r/jefa
+=r/jefa
+```
+
+The last line has no name: it is `PUBLIC`, that is, **every role**. In the owner's line, the letters after `d` are other permissions, which you don't use here. The plan says:
+
+- `carga` (data entry) reads, adds records with number, species and place, and corrects only the place. The review is marked by `jefa`, the head.
+- `consulta` (lookup) reads the view and nothing else. It already has permission on it.
+
+Someone proposes four separate changes. For each one: what stops working and what goes on.
+
+| Change | Stops working | Still works |
+| --- | --- | --- |
+| `REVOKE UPDATE ON fichas FROM carga` | Correcting any column, the place included | Reading and adding. It can add a record that already says `hecha` (done): `INSERT` doesn't look at which value goes in |
+| `REVOKE UPDATE (revision) ON fichas FROM carga` | Nothing | Everything. The permission is on the whole table, and taking away one column doesn't shrink it |
+| `REVOKE SELECT ON fichas FROM consulta` | Nothing | It still reads the table through the `PUBLIC` line |
+| `REVOKE SELECT ON fichas FROM carga, PUBLIC` | Reading, and also correcting with `WHERE id = 12`: finding the row means reading `id` | Adding. `consulta` keeps its own permission |
+
+To shrink a table permission to a few columns, take all of it away and give it again:
+
+```sql
+REVOKE SELECT ON fichas FROM consulta, PUBLIC;
+REVOKE INSERT, UPDATE ON fichas FROM carga;
+GRANT INSERT (id, especie, lugar), UPDATE (lugar) ON fichas TO carga;
+```
+
+`carga` keeps its `SELECT`, which it needs for correcting. `consulta` no longer reads the table and still reads the view: the view reads `fichas` with its owner's permissions, not with those of whoever asks.
+
+**Test in pairs:** one attempt that must fail and one that must work, with the role that will use it. The administrator role is no good for this, because its permissions aren't checked.
+
+| Role | Attempt | Code |
+| --- | --- | --- |
+| `carga` | `UPDATE fichas SET revision = 'hecha' WHERE id = 12` | `42501` |
+| `carga` | `UPDATE fichas SET lugar = 'delta' WHERE id = 12` | `00000` |
+| `consulta` | `SELECT id FROM fichas` | `42501` |
+| `consulta` | `SELECT id FROM fichas_publicas` | `00000` |
+
+Another code doesn't prove that permission is missing. `23514` is a `CHECK` rule that rejected the value: the permission was there. And `UPDATE 0`, with `00000`, says it was allowed and didn't find the row.
+
+**Try it.** Fictional case. A sewing workshop has `arreglos` (repairs), with `id`, `prenda` (garment), `precio` (price) and `listo` (ready), and the view `arreglos_listos` (repairs that are ready), which `reparto` (delivery) can already read. `listo` starts as false if it isn't named, and `precio` has `CHECK (precio > 0)`. The owner of everything is `modista`, the dressmaker; `taller` is the workshop:
+
+```text
+modista=arwdDxtm/modista
+taller=arw/modista
+reparto=r/modista
+=r/modista
+```
+
+The plan: `taller` reads, adds repairs with number, garment and price, and marks which ones are ready. It doesn't change a price already entered or add a repair that is already marked ready. `reparto` only reads the view.
+
+5. They propose `REVOKE UPDATE (precio) ON arreglos FROM taller`. What stops working?
+6. They propose `REVOKE SELECT ON arreglos FROM reparto`. What can `reparto` still read, and why?
+7. They propose taking `SELECT` away from `taller` and `PUBLIC`, “it only enters data anyway”. Which part of the plan breaks and which doesn't?
+8. Write the statements that leave the plan's permissions, with nothing extra.
+9. Write, for each role, one attempt that must fail and one that must work, with its code.
+10. `taller` tries to add a repair with price 0 and gets `23514`. Is it missing a permission?
+
+**To pick it up later:** save the permissions table and your statements with their attempts. `bash postgres/servidor.sh parar` shuts them down without losing anything, and `iniciar` turns them back on.
 
 ## 6. Restoring on a machine with no history (25 min)
 
@@ -255,6 +319,6 @@ The script sets up two servers of your own: `origen` (origin), with the orchid h
 
 **To pick it up later:** save the output of `check.sh postgres`, the list from point 5 and the times.
 
-**If you don't have the virtual machine:** open `postgres/salidas.txt`. It has the outputs of these same commands, in sections A to E, run with PostgreSQL 16. Cover each output, predict it and use it to answer the questions in parts 6 and 7. The times remain unmeasured: write that down.
+**If you don't have the virtual machine:** the end of part 5 is on paper: do it anyway. For the rest, open `postgres/salidas.txt`. It has the outputs of these same commands, in sections A to E, run with PostgreSQL 16. Cover each output, predict it and use it to answer the questions in parts 6 and 7. The times remain unmeasured: write that down.
 
-> **Source:** part 1 follows [How To Corrupt An SQLite Database File](https://www.sqlite.org/howtocorrupt.html), SQLite documentation, public domain. Parts 5 to 7 follow [§25.1](https://www.postgresql.org/docs/17/backup-dump.html) of the PostgreSQL 17 documentation, and the permission letters, [§5.8](https://www.postgresql.org/docs/17/ddl-priv.html), © The PostgreSQL Global Development Group, [PostgreSQL License](https://www.postgresql.org/about/licence/). Changes: our own questions, cases and programs.
+> **Source:** part 1 follows [How To Corrupt An SQLite Database File](https://www.sqlite.org/howtocorrupt.html), SQLite documentation, public domain. Parts 5 to 7 follow [§25.1](https://www.postgresql.org/docs/17/backup-dump.html) of the PostgreSQL 17 documentation, and the permission letters, column permissions and `PUBLIC`, [§5.8](https://www.postgresql.org/docs/17/ddl-priv.html), © The PostgreSQL Global Development Group, [PostgreSQL License](https://www.postgresql.org/about/licence/). Changes: our own questions, cases and programs.

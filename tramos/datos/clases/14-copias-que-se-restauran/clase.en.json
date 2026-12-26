@@ -1,5 +1,5 @@
 {
-  "original": "a5c835b61a2f",
+  "original": "f4f40c1a23fc",
   "titulo": "Backups that restore",
   "objetivos": [
     "Copy a SQLite database in use with VACUUM INTO and explain the risk of copying only the file in the middle of a write.",
@@ -10,7 +10,7 @@
   "saber_antes": [
     "Work in a terminal: move between folders, save an output to a file with `>` and compare two files with `diff`, as in class 13 of Computer architecture and operating systems.",
     "Read the permissions that `ls -l` shows and say who can open a file, as in class 9 of Architecture.",
-    "For the second section of the practice, a Linux virtual machine of your own, like the one in class 3 of Architecture. Without it, the SQLite part can be done in full. What you need about tables, transactions, constraints and roles is recalled in the readings."
+    "For the second section of the practice, a Linux virtual machine of your own, like the one in class 3 of Architecture. Without it, the SQLite part and the one on taking away a permission, which is on paper, can be done in full. What you need about tables, transactions, constraints and roles is recalled in the readings."
   ],
   "entender": [
     "Why a copy can open without complaint and have a state the database never had.",
@@ -85,7 +85,7 @@
       "titulo": "Choosing a copy (6 min)"
     },
     "practica": {
-      "titulo": "Copy, break and restore (172 min)"
+      "titulo": "Copy, break and restore (196 min)"
     },
     "error": {
       "titulo": "The orchid house notes (20 min)",
