@@ -426,6 +426,7 @@ def revisar_agente(b):
             pass
 
     b.app.testing = False
+    b.app.logger.disabled = True
     servidor = make_server("127.0.0.1", 0, b.app, threaded=True, request_handler=Callado)
     threading.Thread(target=servidor.serve_forever, daemon=True).start()
     antes = b.filas()

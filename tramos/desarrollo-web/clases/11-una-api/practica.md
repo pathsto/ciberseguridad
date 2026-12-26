@@ -125,7 +125,7 @@ El navegador puede guardar una copia de `estado.js`. Después de cambiarlo, reca
 3. En `pedir`, agregá la cabecera con el token, que da `leer_token()`. **Predecí** cuántas líneas va a mostrar antes de cortarse, y corrélo.
 4. Atrapá `HTTPError` para que `pedir` devuelva siempre el código y lo que llegó. Corrélo otra vez. ¿Por qué ahora dice «ya estaba»?
 5. Abrí la lista con `taller` y buscá el arreglo del agente. ¿A nombre de quién está, y quién decidió eso?
-6. **Dos cambios en la API.** Completá primero esta tabla, sin probar:
+6. **Tres cambios en la API.** Completá primero esta tabla, sin probar:
 
    | Cambio en lo que devuelve la API | ¿El botón? | ¿El agente? | ¿`test_contrato`? | ¿`test_api`? |
    | --- | --- | --- | --- | --- |

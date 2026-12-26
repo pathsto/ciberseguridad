@@ -39,6 +39,8 @@ export TRABAJO=$tmp/trabajo
 "$python" mantenimiento.py resolver solucion-practica.md
 bash check.sh
 
+echo '== el código de las lecturas y de los casos en papel'
+"$python" mantenimiento.py textos
 echo '== a la vez: el botón en Chrome y las salidas publicadas; las versiones válidas e inválidas'
 "$python" mantenimiento.py variantes > "$tmp/variantes" 2>&1 &
 variantes=$!

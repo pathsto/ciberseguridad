@@ -1,5 +1,5 @@
 {
-  "original": "d9ba480a6a10",
+  "original": "bb74e0961e63",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -363,7 +363,7 @@
     },
     "rfc9110": {
       "titulo": "RFC 9110: HTTP Semantics",
-      "por_que": "Classes 1, 7, 10, 11 and 12. Read: §§9.2.1, 9.2.2, 15.4.4, 15.4.5, 15.5.2, 15.5.4, 15.5.6, 15.5.21 and 15.6.2. It is the standard: which methods can be repeated and what 303, 304, 401, 403, 405, 422 and 501 mean."
+      "por_que": "Classes 1, 7, 10, 11 and 12. Read: §§9.2.1, 9.2.2, 15.3.2, 15.4.4, 15.4.5, 15.5.1, 15.5.2, 15.5.4 to 15.5.6, 15.5.16, 15.5.21 and 15.6.2. It is the standard: which methods can be repeated and what 201, 303, 304, 400, 401, 403, 404, 405, 415, 422 and 501 mean."
     },
     "python-unittest-es": {
       "titulo": "unittest — Unit testing framework (in Spanish)",
@@ -383,7 +383,7 @@
     },
     "mdn-cookies-en": {
       "titulo": "Using HTTP cookies",
-      "por_que": "Classes 9 and 14. Read: “Security” and “Controlling third-party cookies with SameSite”. It explains what each attribute of a cookie limits. It warns that Safari does not accept Secure on localhost without HTTPS."
+      "por_que": "Classes 9, 11 and 14. Read: “Security” and “Controlling third-party cookies with SameSite”. It explains what each attribute of a cookie limits. It warns that Safari does not accept Secure on localhost without HTTPS."
     },
     "owasp-sesiones": {
       "titulo": "Session Management Cheat Sheet",
@@ -399,11 +399,11 @@
     },
     "owasp-autorizacion": {
       "titulo": "Authorization Cheat Sheet",
-      "por_que": "Class 10. Read: “Deny by Default”, “Validate the Permissions on Every Request” and “Create Unit and Integration Test Cases for Authorization Logic”. It is the rule of the class: deny what was not provided for and always ask on the server."
+      "por_que": "Classes 10 and 11. Read: “Deny by Default”, “Validate the Permissions on Every Request” and “Create Unit and Integration Test Cases for Authorization Logic”. It is the rule of those classes: deny what was not provided for and always ask on the server."
     },
     "flask-api": {
       "titulo": "Flask: API",
-      "por_que": "Class 10. Read: before_request and preprocess_request. If the function that runs before the request returns something, the request never reaches the route."
+      "por_que": "Classes 10 and 11. Read: before_request and preprocess_request, and get_json. If the function that runs before the request returns something, the request never reaches the route; get_json answers 415 or 400 on its own."
     },
     "owasp-rest": {
       "titulo": "REST Security Cheat Sheet",
@@ -415,15 +415,27 @@
     },
     "mdn-fetch-en": {
       "titulo": "Using the Fetch API",
-      "por_que": "Class 11. Read: “Checking response status” and “Setting a body”. It makes clear that fetch does not fail on a 404 or a 500: you have to look at the response."
+      "por_que": "Class 11. Read: “Checking response status”, “Setting a body” and “Including credentials”. It makes clear that fetch does not fail on a 404 or a 500: you have to look at the response."
     },
     "python-urllib-request": {
       "titulo": "urllib.request — Extensible library for opening URLs",
       "por_que": "Classes 7, 11 and 12. Read: urlopen, with its timeout parameter, and “Request Objects”. It is the client used in the practices and does not need installing."
     },
+    "rfc6750": {
+      "titulo": "RFC 6750: The OAuth 2.0 Authorization Framework: Bearer Token Usage",
+      "por_que": "Class 11. Read: §§2.1 and 3. It is the standard for `Bearer`: how the token is sent in Authorization and what WWW-Authenticate carries in a 401."
+    },
+    "rfc8259": {
+      "titulo": "RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format",
+      "por_que": "Class 11. Read: §1. It says which types of data a JSON can carry: that is why a value may not be text."
+    },
+    "python-urllib-error": {
+      "titulo": "urllib.error — Exception classes raised by urllib.request",
+      "por_que": "Class 11. Read: HTTPError. It makes clear that this error also works as a response: it brings the code and the body."
+    },
     "flask-errores": {
       "titulo": "Flask: Handling Application Errors",
-      "por_que": "Classes 5, 11 and 12. Read: “Error Handlers”, “Unhandled Exceptions” and “Returning API Errors as JSON”. It shows how to separate what the person sees from what stays in the log."
+      "por_que": "Classes 5, 11 and 12. Read: “Error Handlers”, “Generic Exception Handlers”, “Unhandled Exceptions” and “Returning API Errors as JSON”. It shows how to separate what the person sees from what stays in the log."
     },
     "owasp-registros": {
       "titulo": "Logging Cheat Sheet",

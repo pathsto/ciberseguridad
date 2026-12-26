@@ -1,17 +1,28 @@
-# Una resolución de referencia
+---
+original: 3d5a75ef31ef
+---
+# A reference solution
 
-Hay muchas soluciones correctas. Compará qué contesta cada pedido, no los renglones. Las salidas son de la prueba del laboratorio, corrida en el CI el 23 de diciembre de 2026 con Python 3.12.3, Flask 3.1.3 y Chrome sin ventana.
+There are many correct solutions. Compare what each request gets, not the lines. The outputs are from the lab’s test, run in CI on 23 December 2026 with Python 3.12.3, Flask 3.1.3 and Chrome without a window.
 
-## 2. El contrato
+## 1. Read and prepare
 
-| Operación | Recibe | Devuelve | Falla con |
+- If nobody deals with them, Flask answers errors in `text/html`. A person reads that page; a program expecting JSON gets nothing out of it.
+- 422 isn’t in OWASP’s table. It’s in the standard, RFC 9110. Using it is a decision of this contract.
+- The token isn’t in the database: `huella` computes its SHA-256, and that’s what gets stored.
+- `vera` sees the two repairs added from that account. `taller` sees all three and, in number 2, the name and contact details of whoever asked for it. Maintenance needs them to arrange the visit, and they only go out on the page.
+- `controlar` answers 403 to a route that isn’t in `ACCIONES`, whoever is asking.
+
+## 2. The contract
+
+| Operation | Receives | Returns | Fails with |
 | --- | --- | --- | --- |
-| Listar | Nada | 200 y `{"arreglos": [...]}`, solo los que esa cuenta puede ver | 401 |
-| Ver | El número, en la dirección | 200 y el arreglo | 401, 404 |
-| Crear | `titulo`, `sector` y, si se quiere, `detalle` | 201 y el arreglo guardado | 400, 401, 403, 415, 422 |
-| Cambiar el estado | El número, en la dirección, y `estado` | 200 y el arreglo ya cambiado | 400, 401, 403, 404, 415, 422 |
+| List | Nothing | 200 and `{"arreglos": [...]}`, only the ones that account can view | 401 |
+| View | The number, in the address | 200 and the repair | 401, 404 |
+| Create | `titulo`, `sector` and, optionally, `detalle` | 201 and the stored repair | 400, 401, 403, 415, 422 |
+| Change the status | The number, in the address, and `estado` | 200 and the repair already changed | 400, 401, 403, 404, 415, 422 |
 
-Los casos, con el código en la última columna y dos agregados:
+The cases, with the code in the last column and two added:
 
 ```text
 1 | agente | GET /api/arreglos | | | 200
@@ -34,9 +45,13 @@ Los casos, con el código en la última columna y dos agregados:
 18 | mantenimiento | POST /api/arreglos/2/estado | texto | {"estado": "cerrado"} | 415
 ```
 
-## 3. Quién pide
+Changing someone else’s repair, case 17, gives 404 to a resident: with 403 they would find out that it exists. Two other cases are also fine, if your API answers what you wrote.
 
-En `cuentas.py`:
+**Before programming, three pass: 5, 6 and 17.** They expect 404, and 404 is what Flask answers to any address that has no route. They pass for another reason, so they prove nothing about your API. A test starts to say something once you’ve seen it fail.
+
+## 3. Who is asking
+
+In `cuentas.py`:
 
 ```python
 def persona_del_token(token):
@@ -53,7 +68,7 @@ def quien_pide():
     return persona_de_la_sesion()
 ```
 
-En `permisos.py`, un renglón más en `PERMISOS` y cuatro en `ACCIONES`:
+In `permisos.py`, one more line in `PERMISOS` and four in `ACCIONES`:
 
 ```python
     "agente": {"listar": "todos", "ver": "todos", "cargar": "todos"},
@@ -66,9 +81,13 @@ En `permisos.py`, un renglón más en `PERMISOS` y cuatro en `ACCIONES`:
     "api_cambiar": "cambiar",
 ```
 
-## 4. Las cuatro operaciones
+- With `Basic`, or anything else, `quien_pide` returns `None` and the response is 401. It can also be read with `request.authorization`, if the type is checked before using `.token`.
+- **A fake token with a good cookie gives 401.** If the function then tried the cookie, the request would go out under another account’s name, and whoever sent the token wouldn’t find out it’s wrong.
+- That the agent can’t change statuses isn’t written anywhere: `cambiar` isn’t listed in its role, and `puede` denies whatever isn’t listed.
 
-`api.py`, completo:
+## 4. The four operations
+
+`api.py`, complete:
 
 ```python
 from flask import abort, g, jsonify, request, url_for
@@ -82,12 +101,12 @@ CAMPOS = ("id", "titulo", "detalle", "sector", "estado", "creado_en")
 
 
 def publicar(arreglo):
-    """Solo los campos del contrato."""
+    """Only the contract's fields."""
     return {campo: arreglo[campo] for campo in CAMPOS}
 
 
 def leer_objeto():
-    datos = request.get_json()  # 415 si no dice ser JSON; 400 si no se puede leer
+    datos = request.get_json()  # 415 if it doesn't say it's JSON; 400 if it can't be read
     if not isinstance(datos, dict):
         abort(422, description="Se espera un objeto.")
     return datos
@@ -133,7 +152,12 @@ def agregar_api(app):
         return jsonify(publicar(buscar_arreglo(numero)))
 ```
 
-En `reglas.py`, que también usan las páginas:
+- **What mustn’t go out:** the query in `base.py` brings `nombre` and `contacto`, as well as `creado_por`. With `dict(arreglo)` all three go out. Removing them one by one also works, but the next column would go out by itself.
+- **Case 1 gives 403** until `api_listar` is listed in `ACCIONES`. It isn’t the agent’s permission: it’s the earlier check, which closes any route nobody noted down.
+- **`[]` gives 422.** The contract asks for an object. It was read fine, so 400 doesn’t apply.
+- **The header** goes in `contestar_error` because every 401 passes through there. `error.get_response()` also keeps the ones the error already brings, such as `Allow` in a 405.
+
+In `reglas.py`, which the pages use too:
 
 ```python
 def limpiar(datos):
@@ -156,7 +180,9 @@ def buscar_errores(datos):
     return errores
 ```
 
-Las tres pruebas, en `test_api.py`, adentro de la clase:
+A form always sends text, which is why `strip` had never failed. With `str(valor)`, the title 5 would be stored as “5” and would give 201: the contract asks for 422.
+
+The three tests, in `test_api.py`, inside the class:
 
 ```python
     def test_salen_los_campos_del_contrato(self):
@@ -175,9 +201,13 @@ Las tres pruebas, en `test_api.py`, adentro de la clase:
         self.assertEqual(despues["estado"], "nuevo")
 ```
 
-## 5. El botón
+To make them fail: return `dict(arreglo)`, delete the header’s line and call `cambiar_estado` before `pedir_arreglo`. In the last case, the code is still 403.
 
-`static/estado.js`, completo:
+**What this doesn’t prove:** that there’s no other way of requesting something that isn’t allowed. These cases were tested, with these accounts.
+
+## 5. The button
+
+`static/estado.js`, complete:
 
 ```js
 const boton = document.querySelector("#empezar");
@@ -209,9 +239,23 @@ if (boton) {
 }
 ```
 
-## 6. El agente
+The messages mean: “Listo.”, done; “No se cambió (401). Falta una sesión o un token válidos.”, it wasn’t changed, a valid session or token is missing; “No sabemos si se cambió. Recargá la página para ver cómo quedó.”, we don’t know whether it was changed, reload the page to see how it ended up.
 
-En `agente.py`:
+| Situation | The message | The status on the page |
+| --- | --- | --- |
+| As it came | Listo. | `nuevo`: the server answered 415 |
+| Corrected | Listo. | `en_curso` |
+| After signing out in another tab | No se cambió (401). Falta una sesión o un token válidos. | The one that was there |
+| With the server closed | No sabemos si se cambió. Recargá la página para ver cómo quedó. | The one that was there |
+
+- A 404 doesn’t make `fetch` fail: there was a response.
+- The 415 came because `Content-Type` was missing, and the browser sent the text as `text/plain`.
+- With the server closed before pressing, the request didn’t arrive. But the page can’t tell that from a cut after storing: in both cases, it received no response.
+- The API knew it was `taller` from the cookie. With the agent’s token in the JavaScript, anyone who opens the page could copy it and add repairs under the agent’s name.
+
+## 6. The agent
+
+In `agente.py`:
 
 ```python
 def pedir(metodo, ruta, datos=None):
@@ -227,3 +271,60 @@ def pedir(metodo, ruta, datos=None):
     except urllib.error.HTTPError as error:
         return error.code, json.load(error)
 ```
+
+- It reads `id` and `titulo` from the repairs; `error`, from a response that failed.
+- Without the token it stops: `urlopen` turns the 401 into an error. `fetch` carried on as if nothing had happened.
+- With the token and without catching the error, it shows two lines, `listar 200` and `cargar 201`, and stops with the 403.
+- The second time it says “ya estaba” because the previous run got as far as adding the repair. The first rule finds it and doesn’t repeat it.
+- The repair is under the name of the agent’s account. The server decided it, from the token: the request doesn’t say it, and if it did it would be ignored.
+
+| Change | The button | The agent | `test_contrato` | `test_api` |
+| --- | --- | --- | --- | --- |
+| `prioridad` is added | Carries on the same | Carries on the same | Passes | Fails |
+| `titulo` becomes `nombre` | Carries on the same | Stops: `KeyError: 'titulo'` | Passes | Fails |
+| `estado` becomes `situacion` | Says “Listo.” and the status is left empty | Carries on the same | Passes | Fails |
+
+The third is the worst: nothing complains, and the page lies. `test_contrato` looks at codes, and all three changes return the same ones. Your fields test also fails when `prioridad` is added, even though it doesn’t break these clients: it warns that the contract changed, and that has to be decided.
+
+## 7. The rehearsal studio
+
+1. **“Booking 31 wasn’t cancelled”: the code contradicts it.** `cancelar` runs and commits before the permission is asked about. The 403 came after cancelling.
+2. **“The door received the phone number”: it’s supported.** The `GET` gave 200, and `dict(reserva)` copies the whole row, with `telefono`.
+3. **“A new token for its same account”: the code contradicts it.** The server already knew who it was: otherwise, it would have given 401. `puede` looks at the account, and with another token it would be the same one.
+4. **“A reason was stored”: it isn’t enough.** If the body didn’t say it was JSON, or didn’t bring `motivo`, an empty text was stored and the response was the same. You have to look at the database.
+5. **“Number 90 wasn’t there”: it’s supported.** In this code, the 404 only comes out if `buscar_reserva` returns `None`. There’s no case in which it answers 404 to hide something, as there is with the repairs.
+
+The two functions, corrected:
+
+```python
+CAMPOS = ("id", "sala", "hora", "grupo")
+
+
+@app.get("/api/reservas/<int:numero>")
+def api_ver(numero):
+    reserva = buscar_reserva(numero)
+    if reserva is None:
+        abort(404)
+    return jsonify({campo: reserva[campo] for campo in CAMPOS})
+
+
+@app.post("/api/reservas/<int:numero>/cancelar")
+def api_cancelar(numero):
+    if not puede(g.persona, "cancelar"):
+        abort(403)
+    if buscar_reserva(numero) is None:
+        abort(404)
+    datos = request.get_json()
+    if not isinstance(datos, dict) or not isinstance(datos.get("motivo"), str):
+        abort(422)
+    cancelar(numero, datos["motivo"])
+    return jsonify(estado="cancelada")
+```
+
+Whether `grupo` goes out or not depends on what the door uses it for; the phone number doesn’t. It’s also fine for the reason to be optional, if the contract says so.
+
+**Afterwards:** the `GET` for 31 gives 200, without the phone number; the door’s `POST`, 403, and it doesn’t cancel; with no token, 401; number 90, 404. There’s no certainty about the cancellation of 32: 200 if the body was JSON and brought a reason; if not, 415, 400 or 422.
+
+**The test for sentence 1:** with the door’s token, request the cancellation and then look at the booking in the database. It must still not be cancelled. The 403 is the same before and after the fix, so comparing only the code doesn’t show the difference.
+
+> **Source:** `errorhandler` and errors in JSON, from [Handling Application Errors](https://flask.palletsprojects.com/en/stable/errorhandling/), by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). `Location` and the codes in the table, from [REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). `Content-Type` and `ok`, from [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch), by MDN contributors, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). The code and the cases are our own.

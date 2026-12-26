@@ -52,7 +52,7 @@ La regla compartida tiene que mirar también de qué tipo es cada cosa. Es la ú
 La API ya tiene clientes, y no los manejás vos. Dos cambios parecidos en el código no son iguales para ellos:
 
 - **Agregar un campo.** Quien lee solo lo que conoce sigue igual. No está garantizado: un cliente que exige exactamente ciertos campos se rompe. Por eso conviene que el contrato avise que pueden aparecer otros, o que diga que no va a pasar.
-- **Cambiarle el nombre a un campo.** Se rompe quien lo lee, y solo ese. En Python, buscar una clave que no está da `KeyError`. En JavaScript da `undefined`, sin ningún error: el programa sigue y muestra cualquier cosa.
+- **Cambiarle el nombre a un campo.** Se rompe quien lo lee, y solo ese. En Python, buscar una clave que no está da `KeyError`. En JavaScript da `undefined`, sin ningún error: el programa sigue, y si eso se pone en la página con `textContent`, el lugar queda vacío.
 
 Los dos cambios devuelven 200. Mirar códigos no alcanza para verlos: hace falta una prueba que compare los campos.
 

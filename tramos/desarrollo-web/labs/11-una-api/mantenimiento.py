@@ -54,7 +54,7 @@ def poner_funciones(ruta, bloque):
 
 def resolver(carpeta, archivo="solucion-practica.md", partes="2346 5"):
     """Pone en `carpeta` la solución publicada, entera o hasta donde se pida."""
-    cuentas, rol, acciones, api, reglas, pruebas, agente = bloques(archivo, "python")
+    cuentas, rol, acciones, api, reglas, pruebas, agente = bloques(archivo, "python")[:7]
     if "2" in partes:
         texto = (carpeta / "contrato.txt").read_text(encoding="utf-8")
         casos = bloques(archivo, "text")[0]
@@ -469,7 +469,7 @@ def navegador():
         probar("sin servidor", ("No sabemos si se cambió. Recargá la página para ver cómo quedó.", "en_curso"))
         contrastar({"registro del botón": "\n".join(lineas)})
 
-        for viejo, otro, estado in (("titulo", "nombre", "en_curso"), ("estado", "situacion", "undefined")):
+        for viejo, otro, estado in (("titulo", "nombre", "en_curso"), ("estado", "situacion", "")):
             shutil.copy(TRABAJO / api, carpeta / api)
             cambiar(carpeta / api, PUBLICAR, renombrar(viejo, otro))
             with Servidor(carpeta):
@@ -478,12 +478,81 @@ def navegador():
                 probar(f"{viejo} pasa a {otro}", ("Listo.", estado))
 
 
+# --- el código de las lecturas y de los casos en papel
+
+def pedidos(app, *lista):
+    for metodo, ruta, opciones, codigo, llega in lista:
+        respuesta = app.test_client().open(ruta, method=metodo, **opciones)
+        texto = respuesta.get_data(as_text=True)
+        if respuesta.status_code != codigo or llega not in texto:
+            falla(f"{metodo} {ruta} {opciones}: {respuesta.status_code}\n{texto}")
+        print("bien", metodo, ruta, opciones, codigo, llega)
+
+
+def textos():
+    from types import SimpleNamespace
+
+    import flask
+    from werkzeug.exceptions import HTTPException
+    dado = {n: getattr(flask, n) for n in ("abort", "jsonify", "request")} | {"HTTPException": HTTPException}
+    for final in (".md", ".en.md"):
+        # La semilla del ejemplo, con el hueco de la lectura 2 completado: retirar, 422 y 201.
+        app = flask.Flask("semillas")
+        semilla = {"id": 4, "nombre": "Zapallo", "sobres": 12, "telefono": "555"}
+        nombres = {**dado, "app": app, "pedir_semilla": lambda numero, accion: None, "guardar_retiro": lambda numero, datos: None,
+                   "buscar_errores": lambda datos: {"sobres": "mal"} if datos["sobres"] < 1 else {},
+                   "buscar_semilla": lambda numero: semilla}
+        entera, publicar = bloques("lectura-1" + final, "python")
+        errores, hueco = bloques("lectura-2" + final, "python")
+        for vale in ('"retirar"', "422", "201"):
+            hueco = re.sub(r'"…"|…', vale, hueco, count=1)
+        for codigo in (publicar, errores, hueco):
+            exec(codigo, nombres)
+        app.add_url_rule("/entera", "entera", lambda: eval(entera.split("return ")[1].split("#")[0], nombres, {"semilla": semilla}))
+        ruta = "/api/semillas/4/retiros"
+        pedidos(app, ("GET", "/entera", {}, 200, "telefono"), ("POST", ruta, {"json": {"sobres": 2}}, 201, '"sobres":12'),
+                ("POST", ruta, {"json": {"sobres": -3}}, 422, "campos"), ("POST", ruta, {"data": '{"sobres": 2}'}, 415, "error"),
+                ("POST", ruta, {"data": '{"sob', "content_type": "application/json"}, 400, "error"),
+                ("GET", "/api/nada", {}, 404, "error"), ("GET", "/nada", {}, 404, "<!doctype html>"))
+
+        # La sala de ensayo, como viene y corregida.
+        caso = [b for b in bloques("practica" + final, "python") if "reserva" in b][0]
+        arreglo = [b for b in bloques("solucion-practica" + final, "python") if "reserva" in b][0]
+        for codigo, cancela, telefono, sin_motivo in ((caso, True, True, 200), (arreglo, False, False, 415)):
+            app = flask.Flask("ensayo")
+            hechas = []
+            exec(codigo, {**dado, "app": app, "g": SimpleNamespace(persona="puerta"), "puede": lambda persona, accion: puerta[0],
+                          "cancelar": lambda numero, motivo: hechas.append((numero, motivo)),
+                          "buscar_reserva": lambda n: None if n == 90 else {"id": n, "sala": "A", "hora": "20", "grupo": "x", "telefono": "555"}})
+            puerta = [False]
+            pedidos(app, ("GET", "/api/reservas/31", {}, 200, '"telefono"' if telefono else '"sala"'),
+                    ("POST", "/api/reservas/31/cancelar", {"json": {"motivo": "m"}}, 403, ""), ("GET", "/api/reservas/90", {}, 404, ""))
+            if bool(hechas) != cancela or telefono != ("telefono" in app.test_client().get("/api/reservas/31").get_json()):
+                falla("la sala de ensayo no hace lo que dice la solución")
+            puerta[0] = True
+            pedidos(app, ("POST", "/api/reservas/32/cancelar", {}, sin_motivo, ""),
+                    ("POST", "/api/reservas/32/cancelar", {"json": {"motivo": "m"}}, 200, "cancelada"))
+
+        # La última pregunta de la autoevaluación.
+        nombre = "autoevaluacion" + final.replace(".md", ".json")
+        preguntas = json.loads((CLASE / nombre).read_text(encoding="utf-8"))["preguntas"]
+        abierta = preguntas["final-5"] if final == ".en.md" else preguntas[-1]
+        app = flask.Flask("paquetes")
+        app.logger.disabled = True
+        exec(re.search(r"```python\n(.*?)```", abierta["enunciado"], re.S)[1], {
+            **dado, "app": app, "guardar_paquete": lambda depto, detalle: 1, "buscar_paquete": lambda numero: {"id": 1, "telefono": "555"}})
+        bueno = '{"depto": 3, "detalle": "caja"}'
+        pedidos(app, ("POST", "/api/paquetes", {"data": bueno, "content_type": "application/json"}, 200, "telefono"),
+                ("POST", "/api/paquetes", {"data": bueno, "content_type": "text/plain"}, 200, "telefono"),
+                ("POST", "/api/paquetes", {"data": '{"detalle": "caja"}'}, 500, ""))
+
+
 if __name__ == "__main__":
     orden_pedida, *resto = sys.argv[1:]
     if orden_pedida == "resolver":
         resolver(TRABAJO, *resto)
     else:
-        for parte in {"variantes": [variantes], "salidas": [navegador, salidas]}[orden_pedida]:
+        for parte in {"variantes": [variantes], "salidas": [navegador, salidas], "textos": [textos]}[orden_pedida]:
             parte()
         if MAL:
             falla("hay salidas publicadas que no son las de esta corrida: " + ", ".join(MAL))

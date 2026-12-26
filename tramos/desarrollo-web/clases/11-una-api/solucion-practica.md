@@ -2,6 +2,14 @@
 
 Hay muchas soluciones correctas. Compará qué contesta cada pedido, no los renglones. Las salidas son de la prueba del laboratorio, corrida en el CI el 23 de diciembre de 2026 con Python 3.12.3, Flask 3.1.3 y Chrome sin ventana.
 
+## 1. Leer y preparar
+
+- Si nadie se ocupa, Flask contesta los errores en `text/html`. Una persona lee esa página; un programa que espera JSON no saca nada de ahí.
+- 422 no está en la tabla de OWASP. Está en la norma, RFC 9110. Usarlo es una decisión de este contrato.
+- El token no está en la base: `huella` calcula su SHA-256, y eso es lo que se guarda.
+- `vera` ve los dos arreglos que cargó. `taller` ve los tres y, en el 2, el nombre y el contacto de quien lo pidió. Lo necesita para coordinar, y sale solo en la página.
+- `controlar` contesta 403 a una ruta que no está en `ACCIONES`, sea quien sea el que pide.
+
 ## 2. El contrato
 
 | Operación | Recibe | Devuelve | Falla con |
@@ -34,6 +42,10 @@ Los casos, con el código en la última columna y dos agregados:
 18 | mantenimiento | POST /api/arreglos/2/estado | texto | {"estado": "cerrado"} | 415
 ```
 
+Cambiar un arreglo ajeno, el caso 17, da 404 a quien vive ahí: con 403 se enteraría de que existe. También valen otros dos casos, si tu API contesta lo que escribiste.
+
+**Antes de programar pasan tres: la 5, la 6 y la 17.** Esperan 404, y 404 es lo que Flask contesta a cualquier dirección que no tiene ruta. Pasan por otro motivo, así que no demuestran nada de tu API. Una prueba empieza a decir algo cuando la viste fallar.
+
 ## 3. Quién pide
 
 En `cuentas.py`:
@@ -65,6 +77,10 @@ En `permisos.py`, un renglón más en `PERMISOS` y cuatro en `ACCIONES`:
     "api_cargar": "cargar",
     "api_cambiar": "cambiar",
 ```
+
+- Con `Basic`, o cualquier otra cosa, `quien_pide` devuelve `None` y la respuesta es 401. También se puede leer con `request.authorization`, si se comprueba el tipo antes de usar `.token`.
+- **Un token falso con una cookie buena da 401.** Si la función probara después con la cookie, el pedido saldría a nombre de otra cuenta, y quien mandó el token no se enteraría de que está mal.
+- Que el agente no puede cambiar estados no está escrito en ningún lado: `cambiar` no figura en su rol, y `puede` niega lo que no figura.
 
 ## 4. Las cuatro operaciones
 
@@ -133,6 +149,11 @@ def agregar_api(app):
         return jsonify(publicar(buscar_arreglo(numero)))
 ```
 
+- **Lo que no tiene que salir:** la consulta de `base.py` trae `nombre` y `contacto`, además de `creado_por`. Con `dict(arreglo)` salen los tres. También vale sacarlos uno por uno, pero la próxima columna saldría sola.
+- **El caso 1 da 403** hasta que `api_listar` figura en `ACCIONES`. No es el permiso del agente: es el control previo, que cierra la ruta que nadie anotó.
+- **`[]` da 422.** El contrato pide un objeto. Se leyó bien, así que 400 no corresponde.
+- **La cabecera** va en `contestar_error` porque ahí pasan todos los 401. `error.get_response()` conserva además las que ya trae el error, como `Allow` en un 405.
+
 En `reglas.py`, que también usan las páginas:
 
 ```python
@@ -156,6 +177,8 @@ def buscar_errores(datos):
     return errores
 ```
 
+Un formulario manda siempre texto, y por eso `strip` nunca había fallado. Con `str(valor)`, el título 5 se guardaría como «5» y daría 201: el contrato pide 422.
+
 Las tres pruebas, en `test_api.py`, adentro de la clase:
 
 ```python
@@ -174,6 +197,10 @@ Las tres pruebas, en `test_api.py`, adentro de la clase:
         despues = self.pedir("mantenimiento", "GET /api/arreglos/2").get_json()
         self.assertEqual(despues["estado"], "nuevo")
 ```
+
+Para hacerlas fallar: devolver `dict(arreglo)`, borrar la línea de la cabecera y llamar a `cambiar_estado` antes que a `pedir_arreglo`. En el último caso, el código sigue siendo 403.
+
+**Lo que esto no demuestra:** que no haya otra manera de pedir algo que no corresponde. Se probaron estos casos, con estas cuentas.
 
 ## 5. El botón
 
@@ -209,6 +236,18 @@ if (boton) {
 }
 ```
 
+| Situación | El aviso | El estado en la página |
+| --- | --- | --- |
+| Como venía | Listo. | `nuevo`: el servidor contestó 415 |
+| Corregido | Listo. | `en_curso` |
+| Después de salir en otra pestaña | No se cambió (401). Falta una sesión o un token válidos. | El que había |
+| Con el servidor cerrado | No sabemos si se cambió. Recargá la página para ver cómo quedó. | El que había |
+
+- Un 404 no hace fallar a `fetch`: hubo respuesta.
+- El 415 salió porque faltaba `Content-Type`, y el navegador mandó el texto como `text/plain`.
+- Con el servidor cerrado antes de apretar, el pedido no llegó. Pero la página no puede distinguirlo de un corte después de guardar: en los dos casos, no recibió respuesta.
+- La API supo que era `taller` por la cookie. Con el token del agente en el JavaScript, cualquiera que abra la página podría copiarlo y cargar arreglos a nombre del agente.
+
 ## 6. El agente
 
 En `agente.py`:
@@ -227,3 +266,60 @@ def pedir(metodo, ruta, datos=None):
     except urllib.error.HTTPError as error:
         return error.code, json.load(error)
 ```
+
+- Lee `id` y `titulo` de los arreglos; `error`, de una respuesta que falló.
+- Sin el token se corta: `urlopen` convierte el 401 en un error. `fetch` seguía como si nada.
+- Con el token y sin atrapar el error, muestra dos líneas, `listar 200` y `cargar 201`, y se corta con el 403.
+- La segunda vez dice «ya estaba» porque la corrida anterior alcanzó a cargar el arreglo. La primera regla lo encuentra y no lo repite.
+- El arreglo está a nombre de la cuenta del agente. Lo decidió el servidor, por el token: el pedido no lo dice, y si lo dijera se ignoraría.
+
+| Cambio | El botón | El agente | `test_contrato` | `test_api` |
+| --- | --- | --- | --- | --- |
+| Se agrega `prioridad` | Sigue igual | Sigue igual | Pasa | Falla |
+| `titulo` pasa a `nombre` | Sigue igual | Se corta: `KeyError: 'titulo'` | Pasa | Falla |
+| `estado` pasa a `situacion` | Dice «Listo.» y el estado queda vacío | Sigue igual | Pasa | Falla |
+
+El tercero es el peor: nada se queja, y la página miente. `test_contrato` mira códigos, y los tres cambios devuelven los mismos. Tu prueba de los campos falla también al agregar `prioridad`, aunque no rompe a estos clientes: avisa que el contrato cambió, y hay que decidirlo.
+
+## 7. La sala de ensayo
+
+1. **«La reserva 31 no se canceló»: el código la contradice.** `cancelar` corre y confirma antes de que se pregunte por el permiso. El 403 llegó después de cancelar.
+2. **«La puerta recibió el teléfono»: se sostiene.** El `GET` dio 200, y `dict(reserva)` copia la fila entera, con `telefono`.
+3. **«Un token nuevo de su misma cuenta»: el código la contradice.** El servidor ya supo quién era: si no, habría dado 401. `puede` mira la cuenta, y con otro token sería la misma.
+4. **«Quedó guardado un motivo»: no alcanza.** Si el cuerpo no decía ser JSON, o no traía `motivo`, se guardó un texto vacío y la respuesta fue la misma. Hay que mirar la base.
+5. **«La 90 no estaba»: se sostiene.** En este código, el 404 sale solo si `buscar_reserva` devuelve `None`. No hay ningún caso en que conteste 404 para esconder algo, como sí pasa en los arreglos.
+
+Las dos funciones, corregidas:
+
+```python
+CAMPOS = ("id", "sala", "hora", "grupo")
+
+
+@app.get("/api/reservas/<int:numero>")
+def api_ver(numero):
+    reserva = buscar_reserva(numero)
+    if reserva is None:
+        abort(404)
+    return jsonify({campo: reserva[campo] for campo in CAMPOS})
+
+
+@app.post("/api/reservas/<int:numero>/cancelar")
+def api_cancelar(numero):
+    if not puede(g.persona, "cancelar"):
+        abort(403)
+    if buscar_reserva(numero) is None:
+        abort(404)
+    datos = request.get_json()
+    if not isinstance(datos, dict) or not isinstance(datos.get("motivo"), str):
+        abort(422)
+    cancelar(numero, datos["motivo"])
+    return jsonify(estado="cancelada")
+```
+
+Si `grupo` sale o no depende de para qué lo use la puerta; el teléfono, no. También vale que el motivo sea optativo, si el contrato lo dice.
+
+**Después:** el `GET` de la 31 da 200, sin el teléfono; el `POST` de la puerta, 403, y no cancela; sin token, 401; la 90, 404. De la cancelación de la 32 no hay seguridad: 200 si el cuerpo era JSON y traía un motivo; si no, 415, 400 o 422.
+
+**La prueba de la frase 1:** con el token de la puerta, pedir la cancelación y después mirar la reserva en la base. Tiene que seguir sin cancelar. El 403 es el mismo antes y después del arreglo, así que comparar solo el código no muestra la diferencia.
+
+> **Fuente:** `errorhandler` y los errores en JSON, de [Handling Application Errors](https://flask.palletsprojects.com/en/stable/errorhandling/), de Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). `Location` y los códigos de la tabla, de [REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). `Content-Type` y `ok`, de [Using the Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch), de los colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es). El código y los casos son propios.
