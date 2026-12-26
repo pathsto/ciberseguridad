@@ -1,0 +1,137 @@
+{
+  "id": "proyecto-final/06",
+  "titulo": "Probar con autorización lo que defendiste",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Tener la carpeta `proyecto` con la copia de La Percha Andariega, el acuerdo de la etapa 1, los escenarios de la 2 y las defensas de la 3 y la 4. Pueden ser distintas de las soluciones.",
+    "Escribir una prueba en Python que prepara algo, lo hace y mira cómo quedó la base, como en la etapa 3.",
+    "Leer el guion de un agente y decir qué límite lo frena.",
+    "Saber que solo se prueba lo propio o lo que tiene autorización escrita."
+  ],
+  "entender": [
+    "Por qué una clave o un permiso de palabra no alcanzan para probar un sistema.",
+    "Por qué una prueba que no llegó a correr se parece a una que no encontró nada, y cómo se separan.",
+    "Qué diferencia hay entre lo que pasa, lo que causa que pase y lo que se arregla."
+  ],
+  "construir": {
+    "que": "Una ronda de pruebas sobre tu proyecto: las reglas, cuatro pruebas corridas en la versión inicial y en la defendida, los hallazgos, lo que se arregló en 6 horas ficticias y una segunda vuelta.",
+    "comprobar": "Corré tus pruebas en las dos versiones y pasá el verificador. El caso que descubre un trabajo flojo es la prueba que nunca encontró nada: sacá la defensa en una copia y corréla ahí. Si sigue sin encontrar, todavía no sabés si mira donde tiene que mirar."
+  },
+  "objetivos": [
+    "Escribir reglas que digan qué se prueba, qué queda excluido y qué señal obliga a frenar",
+    "Escribir pruebas con un control que separe «nada» de «no corrió»",
+    "Comparar la versión inicial y la defendida, y mostrar que cada prueba sabe encontrar",
+    "Redactar un hallazgo que otra persona pueda repetir y que nombre la causa",
+    "Elegir qué se arregla en un tope de horas y comprobarlo con una segunda vuelta"
+  ],
+  "minutos": 629,
+  "bibliografia": [
+    {
+      "ref": "nist-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. El apéndice B, un modelo de reglas: qué se acuerda antes de probar, qué queda excluido, cuándo se frena y qué se hace con los datos."
+    },
+    {
+      "ref": "owasp-informe",
+      "grupo": "base",
+      "para_que": "En inglés. «Findings»: qué tiene que traer un hallazgo para que otra persona lo entienda, lo repita y lo arregle."
+    },
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Secure Agent Testing & Adversarial Validation»: por qué se vuelve a probar un agente cuando cambian sus herramientas o su modelo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Antes de tocar nada (8 min)",
+      "texto": "Caso ficticio. Una biblioteca te pide que pruebes si, en su web, una persona socia puede ver los préstamos de otra. Contestá sin buscar: 1) ¿qué tres cosas querrías tener escritas antes de empezar?; 2) abrís el préstamo de otra persona y la web muestra un mensaje de error: ¿qué informarías?; 3) en otra página sí ves un préstamo ajeno: ¿qué le escribirías a quien lo tiene que arreglar? Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Reglas antes que pruebas (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Dónde termina el permiso (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Encontró, nada o no corrió (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que vale un «nada» (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un hallazgo que otra persona pueda usar (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "La causa y la segunda vuelta (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/06-probar-con-autorizacion",
+      "verifica": "labs/06-probar-con-autorizacion/check.sh",
+      "titulo": "Probar La Percha Andariega (505 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "Las pruebas de otra persona (20 min)",
+      "pista": "Para cada frase, buscá qué prueba la sostiene, en qué versión y a qué hora se corrió. Después fijate si la frase dice más de lo que esa prueba miró."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (23 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu entrega de la etapa 6 (25 min)"
+    }
+  ]
+}

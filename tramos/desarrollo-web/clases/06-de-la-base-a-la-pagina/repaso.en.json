@@ -1,5 +1,5 @@
 {
-  "original": "c0a5f6aec6a9",
+  "original": "99a578e7e7da",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A program looks in SQLite for the members of a chess club with `filas = con.execute(\"SELECT id, nombre FROM socios WHERE apellido = ?\", (apellido,)).fetchall()`. Nobody has that surname. What is in `filas`?",
@@ -17,7 +17,7 @@
         "It rejects it: the rule is written in the table",
         "It goes in"
       ],
-      "explicacion": "It goes in. As in class 8 of Data and databases, if SQLite comes with foreign keys turned off, each connection has to ask for them with `PRAGMA foreign_keys = ON`. The rule is in the table, but that connection doesn’t check it. And turning them on in one program leaves nothing noted in the file for the others. Today your application is going to open a new connection in each request."
+      "explicacion": "It goes in. As in class 12 of Data and databases, if SQLite comes with foreign keys turned off, each connection has to ask for them with `PRAGMA foreign_keys = ON`. The rule is in the table, but that connection doesn’t check it. And turning them on in one program leaves nothing noted in the file for the others. Today your application is going to open a new connection in each request."
     },
     "rep-3": {
       "enunciado": "Fictional case. You ask a film library’s application for record 40 and a 500 arrives. You ask for 41 and a 404 arrives with the text “That film isn’t here”. Which of the two says that the program failed?",

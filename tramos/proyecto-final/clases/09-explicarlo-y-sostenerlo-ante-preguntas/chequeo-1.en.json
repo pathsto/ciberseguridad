@@ -1,0 +1,32 @@
+{
+  "original": "d5409b6bcde5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. You have to tell the chair of a club, who doesn’t know about computers, that the list of members was left in plain view. Which sentence helps them decide?",
+      "opciones": [
+        "“There’s a high-severity permissions flaw in the members’ list, and it should be corrected as soon as possible”",
+        "“Any member can see everyone else’s phone number. Closing it takes three hours. What they already copied can’t be taken back”",
+        "“The members’ list was left in view because of a configuration error that we already know how to solve”"
+      ],
+      "explicacion": "The second: what is happening, how much fixing it costs and what remains even once it’s fixed. The first names a flaw and a severity, and doesn’t say who it affects or what it costs: “as soon as possible” hands the problem back. The third explains the cause and reassures. Neither of them can be answered with a yes or a no."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The first page of a report for a cooperative says: “Suppliers’ access was reviewed and the accounts that didn’t belong were closed.” Which piece of information is the coordinator missing?",
+      "opciones": [
+        "Who did it, so they know who to ask",
+        "The name of the program the accounts were closed with",
+        "The definition of “access” used by whoever is writing"
+      ],
+      "explicacion": "Who. “Was reviewed” and “were closed” hide the person, and if a supplier complains tomorrow nobody knows who to call. The program goes in the technical part. “Access” is understood in that sentence without defining it. A verb with nobody doing it almost always hides a piece of information."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. One of the three decisions in a report says: “Get a backup kept away from the shop. Cost: 5 hours. Risk that remains: none.” What would you change first?",
+      "opciones": [
+        "The cost, which should be in money so that it can be understood",
+        "The order, because the most expensive one always goes last",
+        "The risk that remains: that backup can fail too"
+      ],
+      "explicacion": "The risk. A backup can be damaged, be a month old or fall into someone else’s hands. With “none”, whoever decides believes the matter is over and nobody looks at it again. Hours are a cost people understand, if that’s the unit they work with there. The order has no fixed rule: usually what matters most goes first."
+    }
+  }
+}

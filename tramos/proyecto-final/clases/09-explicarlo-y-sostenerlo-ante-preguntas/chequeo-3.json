@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Defendés un informe que dice: «El asistente propone turnos y una persona los confirma». Tu agente pregunta: «¿Por qué permitieron que el asistente confirme turnos sin control?». ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscar en el informe y en el programa quién confirma",
+        "Explicar qué ventajas tenía dejar que confirme solo",
+        "Agregar al informe que el asistente confirma sin control"
+      ],
+      "correcta": 0,
+      "explicacion": "Comprobar lo que la pregunta da por cierto. El informe dice lo contrario, así que uno de los dos está mal: lo dice el programa, no el tono de la pregunta. Explicar las ventajas acepta algo que quizás no pasó. Agregarlo al informe es peor: una afirmación tuya pasaría a apoyarse en lo que dijo un agente."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Sin mirar, contestaste que la copia se hace todas las noches. Después encontrás en el registro que los domingos no se hace. El informe dice «todas las noches». ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar tu respuesta anotada, para que coincida con el registro",
+        "Dejar la respuesta como salió y corregir la frase del informe",
+        "Dejar las dos cosas, porque seis de siete noches es casi siempre"
+      ],
+      "correcta": 1,
+      "explicacion": "Se corrige el informe y la respuesta queda como salió. La respuesta muestra qué creías, y es lo que hace útil la defensa. Si la emprolijás, dentro de un mes nadie sabe de dónde vino la corrección. «Casi siempre» sería otra frase: la del informe dice «todas»."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Te preguntan: «¿Cuántas personas usan la cuenta compartida del mostrador?». No lo sabés. ¿Cuál es la mejor respuesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Calculo que tres o cuatro, porque es la cantidad de turnos que hay por semana»",
+        "«No lo sé, y no cambia nada: la cuenta tiene una clave buena»",
+        "«No lo sé. Se lo pregunto a la encargada y miro los ingresos de una semana»"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera dice que falta el dato y cómo se consigue. La primera puede ser una buena sospecha, y dicha así va a terminar en el informe como si alguien hubiera contado. La segunda contesta otra pregunta: cuánta gente usa una cuenta importa para saber quién hizo algo, aunque la clave sea buena."
+    }
+  ]
+}

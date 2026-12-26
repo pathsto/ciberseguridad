@@ -1,5 +1,5 @@
 {
-  "original": "b49c28894c72",
+  "original": "b07afb2beb42",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. On a page, a button uses JavaScript to delete a workshop’s row from the table on view. The page’s program sends no request to the server. Another person opens the same page from home. What do they see?",
@@ -8,7 +8,7 @@
         "The table with that row, because the server never found out",
         "A 404 in place of the row"
       ],
-      "explicacion": "The complete table. JavaScript changed the copy that had already arrived at one browser, and nothing else. The server builds each person’s page with the data it has, and nobody asked it to change them. It’s the idea of class 4 in this stage: what changes in the browser isn’t stored. Today it comes back from the other side: taking something off the page doesn’t change what the server accepts either."
+      "explicacion": "The complete table. JavaScript changed the copy that had already arrived at one browser, and nothing else. The server builds each person’s page with the data it has, and nobody asked it to change them. What changes in the browser isn’t stored. Today it comes back from the other side: taking something off the page doesn’t change what the server accepts either."
     },
     "rep-2": {
       "enunciado": "Fictional case. The only route of a Flask application is `@app.get(\"/turnos/<int:numero>\")`; a `turno` is an appointment. `POST /turnos/8` arrives. Appointment 8 exists. Who answers, and with which code?",

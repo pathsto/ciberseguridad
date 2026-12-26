@@ -1,5 +1,5 @@
 {
-  "original": "564c9ac500d1",
+  "original": "6d5f258da376",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A program opens a transaction in a vet’s database, adds an appointment and hasn’t run `COMMIT` yet. At that moment another program, with its own connection, counts the appointments. Does it see the new one?",
@@ -8,7 +8,7 @@
         "No: whoever added it sees it; the others, only after the `COMMIT`",
         "Neither of the two sees it until the `COMMIT` is run"
       ],
-      "explicacion": "Only the one that added it sees it. As in class 9 of Data and databases, the connection that made the change sees its own rows; the others see the last thing that was confirmed. The third option is a common mistake: if the same program asks, the appointment shows up and looks stored. Today you’re going to check what was left in a database, and it’s going to matter which connection you look from."
+      "explicacion": "Only the one that added it sees it. As in class 6 of this stage, the connection that made the change sees its own rows; the others see the last thing that was confirmed. The third option is a common mistake: if the same program asks, the appointment shows up and looks stored. Today you’re going to check what was left in a database, and it’s going to matter which connection you look from."
     },
     "rep-2": {
       "enunciado": "Fictional case. A cinema has a rule: “children under 12 pay half”. A commit changes this. Who pays a different price from now on?\n\n```text\n-    if edad < 12:\n+    if edad <= 12:\n         precio = precio // 2\n```\n\n`edad` is the age and `precio`, the price.",

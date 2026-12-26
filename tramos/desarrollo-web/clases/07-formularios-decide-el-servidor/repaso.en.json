@@ -1,5 +1,5 @@
 {
-  "original": "18fcc6660cd9",
+  "original": "ff39cd6eee0c",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A summer camp has the table `grupos` (groups), with `cupo INTEGER CHECK (cupo <= 30)` for the number of places. A program in Python tries to add a group with 45 places. What’s left in the table by that attempt?",
@@ -8,10 +8,10 @@
         "No new row, and the program receives an error",
         "A group with 45 places, marked for review"
       ],
-      "explicacion": "No new row. As in class 8 of Data and databases, a constraint accepts the whole row or rejects the whole row: it doesn’t correct the value or leave it pending. The rejection reaches the program as an error, and it’s the program that has to do something about it. The first option is tempting because it seems kind, but the database can’t know whether they meant 30. Today you’ll see what a person reads when the program does nothing."
+      "explicacion": "No new row. As in class 12 of Data and databases, a constraint accepts the whole row or rejects the whole row: it doesn’t correct the value or leave it pending. The rejection reaches the program as an error, and it’s the program that has to do something about it. The first option is tempting because it seems kind, but the database can’t know whether they meant 30. Today you’ll see what a person reads when the program does nothing."
     },
     "rep-2": {
-      "enunciado": "Fictional case. In a radio station’s form, the field for the song is `<input id=\"tema\" type=\"text\">`. The label works, you can type and the button sends the form. What does the server receive about the song?",
+      "enunciado": "Optional, for anyone who did class 2 of this stage. If you haven’t done it, choose any option and move on: it does not count as a mistake. Fictional case. In a radio station’s form, the field for the song is `<input id=\"tema\" type=\"text\">`. The label works, you can type and the button sends the form. What does the server receive about the song?",
       "opciones": [
         "Nothing: the field has no `name`",
         "What was typed, with the name `tema`",

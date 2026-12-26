@@ -1,0 +1,32 @@
+{
+  "original": "6f299e4e51e2",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. On a choir’s website, any account opens the list of salaries by typing its address, even though the menu doesn’t show it. What is the cause?",
+      "opciones": [
+        "Any account can read the salaries",
+        "The page doesn’t ask what role the account has",
+        "The address of the list is easy to guess"
+      ],
+      "explicacion": "The page doesn’t ask for the role. That’s what has to change for it to stop happening. The first option repeats what is achieved: it’s the effect. The third helps someone find it, and giving it an odd address leaves it just as open for anyone who gets it in a message."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A finding says: “With the account `coro3` I opened `/sueldos`. I expected a rejection and the full list opened”. The person who has to fix it repeats the steps and gets the rejection. What information was missing to understand the difference?",
+      "opciones": [
+        "Which version of the website was tested",
+        "The salaries that appeared in the list",
+        "The risk level of the flaw"
+      ],
+      "explicacion": "The version. The steps and what was expected are there, and they give something else: maybe someone already fixed it, or the test was on another copy. Without the version there’s no knowing which. The salaries don’t help to repeat it and put the data on one more piece of paper. The risk helps to decide the order, not to understand why it gives something different today."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The salary list was fixed. The test that opened it with `coro3` now gives “nothing”. What is missing to close the finding?",
+      "opciones": [
+        "Wait a month to see whether someone opens it again",
+        "Repeat the same test with the choir’s other accounts",
+        "See that the treasurer can open it and run the other tests"
+      ],
+      "explicacion": "See that the treasurer can still open it and run everything else. A page that opens for nobody also gives “nothing”, and a change in permissions may have moved something else. Testing more accounts like `coro3` adds little and doesn’t answer that. A month in which nobody opens it may mean nobody tried."
+    }
+  }
+}

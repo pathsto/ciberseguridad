@@ -1,0 +1,32 @@
+{
+  "original": "f6468e214547",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A test looks for whether one member can delete another’s booking. On the new version, the website answers “error 500” and the other person’s booking is still there. With their own booking it also answers 500, and it isn’t deleted either. What is noted for the new version?",
+      "opciones": [
+        "Didn’t run: it didn’t work with what is allowed either",
+        "Nothing: the other person’s booking wasn’t deleted",
+        "Found: an error 500 is a permissions flaw"
+      ],
+      "explicacion": "Didn’t run. Deleting works for nobody, so it isn’t known whether the website tells one’s own booking from someone else’s. “Nothing” looks only at the booking and misses that. The 500 is a problem to report, but it doesn’t show that anyone managed to do something that isn’t theirs to do. When it works again, the test is repeated."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A test looks for whether one reader can renew another’s loan. The control works. It found nothing on the old version or on the new one. What should be done before counting that result?",
+      "opciones": [
+        "Repeat it several times, on both versions",
+        "Report that neither version has that flaw",
+        "Remove that defence in a copy and run it there"
+      ],
+      "explicacion": "Remove the defence in a copy. With the control working, we know the test reaches the page. We don’t know whether it would notice someone else’s loan being renewed. If it finds it once the defence is removed, it can see it. Repeating it gives the same every time, because nothing changed. And saying the flaw doesn’t exist goes from one way of trying to all of them."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. With the defence removed in a copy, the renewals test found the flaw. With the defence in place, it didn’t. What can be stated about the version with the defence?",
+      "opciones": [
+        "That a reader can’t change anything of another’s",
+        "That someone else’s loan wasn’t renewed through that page",
+        "That the defence works on every page that uses it"
+      ],
+      "explicacion": "That it wasn’t renewed through that page. Now we know the test sees the flaw and the defence stops it, there. Booking, cancelling or asking by message are other doors. The fact that another page uses the same defence is a good reason to test it, and nobody has done so yet."
+    }
+  }
+}

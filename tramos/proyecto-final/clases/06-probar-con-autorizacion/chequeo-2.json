@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una prueba busca si un socio puede borrar la reserva de otro. En la versión nueva, la web contesta «error 500» y la reserva ajena sigue ahí. Con una reserva propia también contesta 500, y tampoco se borra. ¿Qué se anota para la versión nueva?",
+      "tipo": "opcion",
+      "opciones": [
+        "No corrió: tampoco anduvo con lo permitido",
+        "Nada: la reserva ajena no se borró",
+        "Encontró: un error 500 es una falla de permisos"
+      ],
+      "correcta": 0,
+      "explicacion": "No corrió. Borrar no le anda a nadie, así que no se sabe si la web distingue lo propio de lo ajeno. «Nada» mira solo la reserva y se pierde ese dato. El 500 es un problema para avisar, pero no muestra que alguien haya podido hacer algo que no le toca. Cuando vuelva a andar, se repite."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una prueba busca si una lectora puede renovar el préstamo de otra. El control anda. No encontró nada en la versión vieja ni en la nueva. ¿Qué conviene hacer antes de contar ese resultado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetirla varias veces, en las dos versiones",
+        "Informar que esa falla no existe en ninguna",
+        "Sacar esa defensa en una copia y correrla ahí"
+      ],
+      "correcta": 2,
+      "explicacion": "Sacar la defensa en una copia. Con el control bien, sabemos que la prueba llega a la página. No sabemos si se daría cuenta de una renovación ajena. Si encuentra al sacar la defensa, sabe ver. Repetirla da lo mismo cada vez, porque nada cambió. Y decir que la falla no existe pasa de una manera de intentarlo a todas."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Al sacar la defensa en una copia, la prueba de las renovaciones encontró. Con la defensa puesta, no. ¿Qué se puede afirmar de la versión con la defensa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que una lectora no puede cambiar nada de otra",
+        "Que por esa página no se renovó el préstamo ajeno",
+        "Que la defensa anda en todas las páginas que la usan"
+      ],
+      "correcta": 1,
+      "explicacion": "Que por esa página no se renovó. Ahora sabemos que la prueba ve la falla y que la defensa la frena, ahí. Reservar, cancelar o pedirlo por mensaje son otras puertas. Que otra página use la misma defensa es un buen motivo para probarla, y todavía nadie lo hizo."
+    }
+  ]
+}

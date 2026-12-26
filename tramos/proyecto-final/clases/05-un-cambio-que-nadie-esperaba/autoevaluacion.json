@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una cooperativa eléctrica recibe la lectura de cada medidor como un número, 120. Desde hoy llega como texto, \"120\". Un control compara cada lectura con el número que anotó quien pasó por la casa y, si son distintos, la rechaza. Nadie tocó el control. En la prueba de lecturas falsas, las rechaza todas, como siempre. ¿Qué mirás antes de darlo por bueno?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si alguna lectura verdadera se acepta",
+        "Si las falsas se rechazan con otro medidor",
+        "Si el programa tarda más que antes"
+      ],
+      "correcta": 0,
+      "explicacion": "Si alguna verdadera se acepta. En la mayoría de los lenguajes, el texto \"120\" y el número 120 son distintos. Si este control compara así, rechaza todo: lo falso y lo verdadero. Probar más lecturas falsas daría el mismo resultado tranquilizador. El tiempo no tiene relación con el cambio. Lo que se frena se prueba al lado de lo que se permite."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una residencia, la única persona que sabía la clave del sistema de medicación deja el trabajo hoy, en buenos términos. Hay cuatro horas. ¿Qué es lo primero que hay que asegurar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie más que ella haya usado esa clave",
+        "Que otra persona entre con una clave nueva y la de antes no sirva",
+        "Que ella firme que no va a volver a entrar al sistema"
+      ],
+      "correcta": 1,
+      "explicacion": "Que alguien pueda entrar y que la clave de antes ya no. Son dos problemas: la residencia depende de lo que sabía una persona, y esa persona se lleva una clave que funciona. Averiguar quién la usó puede hacer falta después y no resuelve ninguno de los dos. Una firma no cambia lo que la clave puede hacer. Que se vaya bien no cambia la respuesta: también la protege."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una editorial cambia de imprenta. El plan de vuelta atrás dice: «Si la nueva falla, volvemos a la anterior». La anterior cierra a fin de mes, y el plan se ensayó hoy con éxito. ¿Qué le corregís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo ensayen otra vez la semana que viene",
+        "Que digan qué parte del trabajo nuevo se perdería",
+        "Que sirve hasta fin de mes, y qué hacen después"
+      ],
+      "correcta": 2,
+      "explicacion": "La fecha, y la salida para después. El ensayo de hoy muestra que hoy se puede volver. Repetirlo la semana que viene va a mostrar lo mismo, y el mes que viene ya no. Lo que se perdería también vale la pena escribirlo, pero no arregla que el plan apunte a una imprenta que no va a estar."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un agente de una inmobiliaria cancela visitas. Una cancelación espera a Delia, que la aprueba con su cuenta. Hoy se sabe que la clave de Delia la conocía alguien que se fue ayer. ¿Qué parte de esa defensa deja de valer hasta que se cambie la clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el sí corresponda a esa cancelación y a ninguna otra",
+        "Que quien dio el sí haya sido Delia",
+        "Que la cancelación espere antes de hacerse"
+      ],
+      "correcta": 1,
+      "explicacion": "Que haya sido Delia. La cuenta sigue siendo la suya, y ya no alcanza para saber quién estaba del otro lado. Las otras dos partes las hace el programa y no dependen de la clave: el pedido espera, y el sí vale para la acción guardada, como en la etapa 4. Una noticia puede voltear una parte de una defensa y dejar en pie el resto."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio, sin ayuda. Una escuela de música usa un programa, hecho por otra persona, que manda los recordatorios de clase. Hoy el autor avisa que deja de mantenerlo en un mes. No se conoce ninguna falla. Hay 6 horas: reemplazarlo lleva 5 y probar todo lleva 2. Escribí: 1) un supuesto que cayó y uno que sigue; 2) dos opciones, una de ellas esperar, con lo que cuesta cada una; 3) cuál elegís y qué dato te haría elegir la otra; 4) cómo se vuelve atrás, o por qué no hace falta.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Un ejemplo. 1) Cayó «si aparece una falla, alguien la arregla»: desde dentro de un mes, nadie. Sigue «los recordatorios salen cada noche»: el aviso no cambia el programa, y se comprueba mirando si salieron los de anoche. 2) Reemplazarlo lleva 5 y probar todo, 2: son 7 y no entran en 6, salvo que se achique algo y se diga qué. Esperar lleva 2 de prueba y una de escribir cómo darse cuenta de que dejó de mandar. 3) Espero: Nora cuenta los recordatorios cada lunes hasta el 1 de marzo, y si falta uno se adelanta. Elegiría reemplazarlo si se publicara una falla o si el programa dependiera de algo que también cierra. 4) No cambié el programa, así que no hay nada que deshacer; si más adelante se reemplaza, el viejo queda guardado hasta que el nuevo pase un mes. También está bien elegir el reemplazo si las horas cierran: por ejemplo, con una versión más chica que lleve 4. No alcanza con «lo cambiamos porque ya no tiene arreglos», sin horas ni comparación, ni con «esperamos» sin decir quién mira y hasta cuándo.",
+      "explicacion": "Compará tres cosas. Que las horas de cada opción incluyan volver a probar: reemplazar lleva 7 y hay 6, y ese es el dato que más se pasa por alto. Que esperar diga quién mira, hasta qué día y qué señal lo adelanta. Y que el supuesto que sigue tenga algo que lo muestre. Vale cualquiera de las dos elecciones si las horas cierran y está dicho qué dato la cambiaría."
+    }
+  ]
+}

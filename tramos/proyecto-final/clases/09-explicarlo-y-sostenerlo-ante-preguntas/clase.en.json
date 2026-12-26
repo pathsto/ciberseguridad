@@ -1,0 +1,74 @@
+{
+  "original": "cd07e3535597",
+  "titulo": "Explain it and stand by it under questioning",
+  "saber_antes": [
+    "Have the project folder, with Git and whatever you did in the earlier phases. If one is missing, the report says so.",
+    "Know La Percha Andariega: who coordinates, who administers and what the agent does.",
+    "Fill in a Markdown table and a CSV sheet, and run a program from the terminal.",
+    "Separate what was done from what was checked."
+  ],
+  "entender": [
+    "Why the person who decides and the person who maintains need different texts, and what a decision needs so that it can be answered.",
+    "Why a sentence can’t say more than the file that supports it, and how to make it smaller.",
+    "Why a question can be wrong too, and when “I don’t know” is a good answer."
+  ],
+  "construir": {
+    "que": "A report of up to eight pages, with a first page for deciding and a reference for each claim, and its defence: eight questions answered without looking, their evidence and a correction.",
+    "comprobar": "Run the checker and the checklist. What uncovers careless work is opening three references at random: if the file says less than the sentence, you can’t stand by the report yet."
+  },
+  "objetivos": [
+    "Write one page with three decisions, their cost in hours and the risk that remains, without acronyms",
+    "Support each claim with a file or a test, and say what was not tested",
+    "Decide whether the agent keeps working, within what limits and what fact would make you stop it",
+    "Answer eight questions without looking, and find the evidence afterwards",
+    "Correct the report with what the defence showed, without relying on what an agent said"
+  ],
+  "bibliografia": {
+    "owasp-informe": {
+      "para_que": "In English. Sections 2 and 3: what the summary for whoever is in charge contains, and what each finding needs so that someone else can repeat it and fix it."
+    },
+    "lenguaje-claro": {
+      "para_que": "In English. The whole page: say who does each thing and take out the hidden verbs."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“All verified” (8 min)",
+      "texto": "Fictional case. Mirta chairs a neighbourhood association and doesn’t know about computers. A colleague of yours wrote to her: “We implemented access controls and backup. All verified.” You know two more things: only one page was tested, in a copy, and the backup was in the plan but nobody saw whether it was done. Today Mirta decides whether the assistant that answers the members’ messages keeps working. Write: 1) what you would tell Mirta, in three sentences; 2) which question you wouldn’t want her to ask you; 3) what would have to happen for you to recommend stopping the assistant. Answer without looking anything up. Save your answer: you’ll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "One report, two readers (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Something they can decide on (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "A sentence the size of its evidence (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "How far a test reaches (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Stand by it, correct it or say “I don’t know” (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Questions that also make claims (6 min)"
+    },
+    "practica": {
+      "titulo": "The La Percha Andariega report and its defence (505 min)"
+    },
+    "error": {
+      "titulo": "Someone else’s report (20 min)",
+      "pista": "For each sentence, ask how much was looked at: one thing, some or all of them? Then, who or what did it, and whether anything was logging at that moment."
+    },
+    "final": {
+      "titulo": "New cases (23 min)"
+    },
+    "entrega": {
+      "titulo": "Your phase 9 submission (25 min)"
+    }
+  }
+}

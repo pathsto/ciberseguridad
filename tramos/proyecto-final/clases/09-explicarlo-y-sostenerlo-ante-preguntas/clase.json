@@ -1,0 +1,132 @@
+{
+  "id": "proyecto-final/09",
+  "titulo": "Explicarlo y sostenerlo ante preguntas",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Tener la carpeta del proyecto, con Git y lo que hayas hecho de las etapas anteriores. Si falta alguna, el informe lo dice.",
+    "Conocer La Percha Andariega: quién coordina, quién administra y qué hace el agente.",
+    "Completar una tabla de Markdown y una planilla CSV, y correr un programa desde la terminal.",
+    "Separar lo que se hizo de lo que se comprobó."
+  ],
+  "entender": [
+    "Por qué quien decide y quien mantiene necesitan textos distintos, y qué lleva una decisión para que se pueda contestar.",
+    "Por qué una frase no puede decir más que el archivo que la sostiene, y cómo se achica.",
+    "Por qué una pregunta también puede estar equivocada, y cuándo «no lo sé» es una buena respuesta."
+  ],
+  "construir": {
+    "que": "Un informe de hasta ocho páginas, con una primera página para decidir y una referencia por afirmación, y su defensa: ocho preguntas contestadas sin mirar, su evidencia y una corrección.",
+    "comprobar": "Pasá el verificador y la lista. Lo que descubre un trabajo flojo es abrir tres referencias al azar: si el archivo dice menos que la frase, el informe todavía no se puede sostener."
+  },
+  "objetivos": [
+    "Escribir una página con tres decisiones, su costo en horas y el riesgo que queda, sin siglas",
+    "Sostener cada afirmación con un archivo o una prueba, y decir qué no se probó",
+    "Decidir si el agente sigue trabajando, con qué límites y qué hecho lo haría frenar",
+    "Contestar ocho preguntas sin mirar y buscar después la evidencia",
+    "Corregir el informe con lo que mostró la defensa, sin apoyarse en lo que dijo un agente"
+  ],
+  "minutos": 629,
+  "bibliografia": [
+    {
+      "ref": "owasp-informe",
+      "grupo": "base",
+      "para_que": "En inglés. Secciones 2 y 3: qué lleva el resumen para quien dirige y qué necesita cada hallazgo para que otra persona lo repita y lo corrija."
+    },
+    {
+      "ref": "lenguaje-claro",
+      "grupo": "base",
+      "para_que": "En inglés. La página entera: decir quién hace cada cosa y sacar los verbos escondidos."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Todo verificado» (8 min)",
+      "texto": "Caso ficticio. Mirta preside una sociedad de fomento y no sabe de sistemas. Un compañero tuyo le escribió: «Implementamos controles de acceso y backup. Todo verificado». Vos sabés dos cosas más: se probó una sola página, en una copia, y la copia de seguridad estaba en el plan, pero nadie vio si se hizo. Hoy Mirta decide si el asistente que contesta los mensajes de los socios sigue trabajando. Escribí: 1) qué le dirías a Mirta, en tres frases; 2) qué pregunta no querrías que te haga; 3) qué tendría que pasar para que le recomiendes frenar al asistente. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un informe con dos lectores (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Que se pueda decidir (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Una frase del tamaño de su evidencia (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Hasta dónde llega una prueba (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Sostener, corregir o decir «no lo sé» (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Preguntas que también afirman (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/09-explicarlo-y-sostenerlo-ante-preguntas",
+      "verifica": "labs/09-explicarlo-y-sostenerlo-ante-preguntas/check.sh",
+      "titulo": "El informe de La Percha Andariega y su defensa (505 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El informe de otra persona (20 min)",
+      "pista": "Para cada frase, preguntá cuánto se miró: ¿una cosa, algunas o todas? Después, quién o qué lo hizo, y si algo estaba anotando en ese momento."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (23 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu entrega de la etapa 9 (25 min)"
+    }
+  ]
+}
