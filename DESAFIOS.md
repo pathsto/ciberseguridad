@@ -40,7 +40,7 @@ Es la forma más simple: un ejercicio y un prompt, el texto que se le pega a un 
 
 ## 2. Desafíos con pruebas automáticas: dónde va cada cosa
 
-Esta sección, con sus archivos y sus controles del CI, vale solo para los desafíos con pruebas automáticas, como `01-auditar-taller`. El CI todavía espera esta forma en `desafios/`: antes de publicar uno del otro tipo hay que sumarla ahí y en la app.
+Esta sección, con sus archivos y sus controles del CI, vale solo para los desafíos con pruebas automáticas, como `01-auditar-taller`. El tipo se escribe en `desafio.json`: si `validacion` falta o es `"pruebas"`, el CI corre estos controles; si es `"agente"`, controla solo que estén los archivos de la sección 1, en español y en inglés, y que no haya nada propio de las pruebas automáticas, y lo nombra en el resumen. Cualquier otro valor falla. El resto lo mira el validador de la app: antes de publicar uno de agente, tiene que aceptarlo.
 
 Un desafío de este tipo es una carpeta. La forma sigue a la de las tareas de [Harbor](https://github.com/laude-institute/harbor) y [Terminal-Bench](https://github.com/laude-institute/terminal-bench) ([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)): una consigna, un entorno reproducible, pruebas que miran el estado final y no el camino, y una solución de referencia que demuestra que se puede resolver.
 
