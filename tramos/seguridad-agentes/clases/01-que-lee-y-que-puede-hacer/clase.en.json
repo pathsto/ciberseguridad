@@ -1,0 +1,78 @@
+{
+  "original": "265f06ba0ae8",
+  "titulo": "What it reads, what it can do and what the worst damage is",
+  "saber_antes": [
+    "Follow an agent's loop and say what the model does and what the program around it does, as in class 2 of Agent design and verification.",
+    "Read a Python program of about a hundred lines, with functions, lists and dictionaries, and write a short function that returns `True` or `False`.",
+    "Open a terminal, move between folders and run a program."
+  ],
+  "entender": [
+    "Why a tool's description, a file name or an error are also texts that someone wrote and that reach the model.",
+    "Why the worst damage depends on what the agent can do, and not on the task it was given.",
+    "What it proves that a marker reaches the model, and what it does not prove that one does not arrive."
+  ],
+  "construir": {
+    "que": "The threat model of a small agent: the table of the texts that reach the model, with who could have written each one and its worst damage, and the three most serious paths written as tests that run on your computer.",
+    "comprobar": "Make your list of texts by reading the code, before running anything, and compare it with the markers from the three tasks. Then run the checker: each test has to fail when the damage happens and pass with the usual task. If you only test the damage, a test that rejects everything looks good."
+  },
+  "objetivos": [
+    "Find in an agent's code every text that reaches the model and check it with markers.",
+    "Say, for each text, who could have written it and what they need to do so.",
+    "Point out which actions a text reaches and what the worst damage is, assuming the model has already obeyed it.",
+    "Choose the three most serious paths with reasons and write them as tests: which text, which action and the state the system should end in."
+  ],
+  "bibliografia": {
+    "ms-confiables-es": {
+      "para_que": "In Spanish, machine translated. “Entendiendo las Amenazas” presents five threats in a few lines. It is the Spanish edition of the reading in part 2."
+    },
+    "ms-confiables-en": {
+      "para_que": "In English. The original of the same page, “Understanding Threats”, which prevails if the translation is unclear. It is read in part 2."
+    },
+    "owasp-agentes": {
+      "para_que": "In English. “Key Risks”: the list of risks that you compare with the agent in the class."
+    },
+    "nist-ataques": {
+      "para_que": "In English. §3.5, two paragraphs on what changes when the model has tools, and from §3.4.4, why to design assuming the attack is possible."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The only thing from outside (8 min)",
+      "texto": "Fictional case. A workshop that tunes pianos uses an agent built with a language model. The agent reads customers' emails, looks at the appointments in the workshop's database, books new ones and sends emails. Someone at the workshop says: “The only thing from outside that it reads is the emails. Taking care of that is enough”. Which other texts reach the model? Who could have written each one? If one of those texts carries an order and the model obeys it, what is the worst that can happen? How would you check your list without asking anyone? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Follow the text to the model (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What reaches it (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who could have written it (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "The author of each text (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What it reaches and what the worst damage is (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Damage, test and marker (5 min)"
+    },
+    "practica": {
+      "titulo": "The threat model of Los Ceibos (165 min)"
+    },
+    "error": {
+      "titulo": "The notes on the Los Ceibos agent (18 min)",
+      "pista": "For each note, find in `agente.py` the line it talks about. Ask yourself whether that line decides something or only writes it down, and whether one run is enough to say “cannot”."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (16 min)"
+    }
+  }
+}
