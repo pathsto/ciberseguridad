@@ -1,0 +1,191 @@
+{
+  "id": "riesgo-derecho/15",
+  "titulo": "Poner un agente a trabajar: quién responde",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Mirar si una medida está escrita, existe o funcionó, como en la clase 5 de este tramo. Aparece en el repaso.",
+    "Ver en un cuadro quién puede aceptar un riesgo y hasta cuánto, como en la clase 3 de este tramo. Aparece en el repaso.",
+    "Buscar un artículo en un texto oficial y decir a quién nombra, como en la clase 7 de este tramo. No hace falta saber derecho ni programar."
+  ],
+  "entender": [
+    "Por qué quien frena a un agente no siempre es quien más manda ni quien más sabe.",
+    "Por qué el mismo agente puede tener reglas distintas según para qué se usa.",
+    "Por qué decir de quién es una acción no contesta cuánto cuesta ni si se puede deshacer."
+  ],
+  "construir": {
+    "que": "La ficha del agente de una academia ficticia, de diez líneas, con las normas que se miraron y quién frena, a quién se avisa y quién repara, probada con cinco incidentes.",
+    "comprobar": "Tomá un incidente que no esté en la clase, con día y hora, y contestá las tres preguntas solo con la ficha. Si aparece «el agente», un área, o alguien que a esa hora no está o no tiene el permiso, la ficha falla. Después buscá una afirmación legal: tiene que señalar un artículo o decir que es una interpretación o una pregunta."
+  },
+  "objetivos": [
+    "Escribir una ficha de agente que otra persona pueda comprobar línea por línea.",
+    "Nombrar, para un incidente con día y hora, quién frena, a quién se avisa y quién repara.",
+    "Clasificar cada uso de un agente con el artículo que lo nombra, a quién le habla y desde cuándo.",
+    "Separar lo que un texto dice, lo que alguien interpreta y lo que hay que preguntarle a una abogada o un abogado.",
+    "Corregir la ficha después de probarla."
+  ],
+  "requiere": [
+    "riesgo-derecho/03",
+    "riesgo-derecho/05",
+    "riesgo-derecho/07"
+  ],
+  "minutos": 289,
+  "bibliografia": [
+    {
+      "ref": "aepd-agentica",
+      "grupo": "base",
+      "para_que": "En español. VII.A, páginas 56 y 57: qué hay que incorporar a la gestión de una organización que usa agentes."
+    },
+    {
+      "ref": "aepd-agentica-en",
+      "grupo": "base",
+      "para_que": "La edición en inglés, que es una versión anterior del mismo mes. La lista de VII.A está en las páginas 52 y 53."
+    },
+    {
+      "ref": "cnudmi-es",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 5, 7, 8 y 10, en tres páginas: de quién es lo que hace un sistema automatizado."
+    },
+    {
+      "ref": "cnudmi-en",
+      "grupo": "base",
+      "para_que": "El mismo texto oficial en inglés."
+    },
+    {
+      "ref": "reglamento-ia-es",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 26 y 50 y el punto 3 del anexo III. Para las soluciones, también el 6 y el 25."
+    },
+    {
+      "ref": "reglamento-ia-en",
+      "grupo": "base",
+      "para_que": "El mismo texto en inglés, con los mismos números de artículo."
+    },
+    {
+      "ref": "cccn-ar",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 1753, 1757 y 1758, sobre quién responde por un daño, y el 16, sobre qué es una cosa."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Se equivocó el agente» (7 min)",
+      "texto": "Caso ficticio. Una panadería puso un agente a tomar pedidos por mensaje. El viernes a las 23 le confirma a una clienta una torta de casamiento para el sábado al mediodía. Nadie la va a hacer: la panadería no hace tortas de casamiento. La dueña lo lee el sábado a las 8 y dice: «Se equivocó el agente». Contestá sin buscar: ¿quién lo podía frenar el viernes a las 23? ¿Quién habla con la clienta, y qué hace por ella? ¿Qué tendría que haber quedado escrito antes del primer pedido? Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "«El agente» no es una respuesta",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Quién y cuánto (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La norma mira el uso, no el agente",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Lo nombra la lista? (7 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo que dice, lo que se interpreta, lo que se pregunta",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Dónde lo dice? (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "La ficha del agente de la academia",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "usos",
+      "tipo": "practica",
+      "titulo": "Tres usos, tres respuestas",
+      "archivo": "usos.md",
+      "entrega": true,
+      "solucion": "usos-solucion.md"
+    },
+    {
+      "id": "licencias",
+      "tipo": "practica",
+      "titulo": "Quinientas en lugar de cincuenta",
+      "archivo": "licencias.md",
+      "entrega": true,
+      "solucion": "licencias-solucion.md"
+    },
+    {
+      "id": "incidentes",
+      "tipo": "practica",
+      "titulo": "Cinco incidentes contra una ficha",
+      "archivo": "incidentes.md",
+      "entrega": true,
+      "solucion": "incidentes-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "Una ficha que parece completa",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del club de remo",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá la frase que la sostiene. Si la encontrás, fijate si dice eso o algo más chico."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu ficha probada",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

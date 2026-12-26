@@ -1,9 +1,9 @@
 ---
-original: 68f501ed1e1b
+original: 5dfd6fbfeaf6
 ---
 # For another day: a rehearsal (60 min)
 
-**Let at least one day go by.** It is a rehearsal of the stage's evaluation, with a case already chosen. In the evaluation, you look for the case yourself and have about 90 minutes.
+**Let at least one day go by.** It is a rehearsal of the stage's evaluation, with a case already chosen. In the evaluation, you choose one of the practice cases on the assessment page, and the new fact comes with the case, without a die. Allow about 90 minutes.
 
 **Help allowed: no help.** Paper, a calculator and a die. No notes or readings. If you don't have a die, write the numbers 1 to 6 on slips of paper and draw one.
 

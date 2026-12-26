@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. La página de un club deja reservar una cancha solo para fechas que no pasaron: el servidor lo comprueba al recibir el formulario. Ahora suman otra dirección, para que un programa reserve sin usar la página. La regla de las fechas va a cambiar seguido. ¿Dónde conviene comprobarla para el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el programa, antes de mandar la reserva",
+        "En la misma función del servidor que usa la página",
+        "En una copia de esa función, propia de la dirección nueva"
+      ],
+      "correcta": 1,
+      "explicacion": "En la misma función. El servidor no puede confiar en que cada programa revise bien: mañana puede haber otro, o uno con un error. Así que la comprobación va en el servidor. Una copia funciona el primer día, pero la regla cambia seguido, y alguna vez se va a cambiar en un solo lugar: la página rechazaría una fecha que la otra dirección acepta. Que el programa revise antes está bien como ayuda, no como la comprobación que decide."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El contrato de una API de recetas usa los códigos de la lectura: 400, 415 y 422. Llega un pedido con `Content-Type: application/json` y este cuerpo: `{\"nombre\": \"Flan\", \"porciones\": 0}`. La regla pide al menos una porción. ¿Qué código corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "400, porque el pedido está mal",
+        "415, porque el contenido no es el esperado",
+        "422, porque se leyó y no cumple una regla"
+      ],
+      "correcta": 2,
+      "explicacion": "422. El JSON está bien escrito y dice lo que es: se leyó sin problema, y lo que falla es el valor. En este contrato, 400 queda para lo que no se puede leer, por ejemplo una llave sin cerrar. Hay APIs que usan 400 también para las reglas, pero esta dice otra cosa, y el programa que la usa se guía por el contrato. 415 habla del formato que anuncia el pedido, y ahí dice JSON."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. La API de una veterinaria devuelve cada turno con `jsonify(dict(turno))`. Hoy la tabla tiene `id`, `hora` y `animal`, los tres campos del contrato. La semana que viene agregan la columna `telefono` para uso interno, sin tocar la API. ¿Qué pasa con lo que devuelve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Empieza a traer el teléfono, sin que nadie lo decida",
+        "Sigue con los tres campos, que son los del contrato",
+        "Da un error, porque el contrato no tiene ese campo"
+      ],
+      "correcta": 0,
+      "explicacion": "Empieza a traer el teléfono, si la consulta trae la fila entera, que es lo que `dict(turno)` copia. El contrato es un texto: no filtra nada por sí solo ni hace fallar al programa. Lo hace cumplir el código, con una lista de los campos que salen, y una prueba que los compara. El error más común es creer que, como hoy coincide, va a seguir coincidiendo."
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "id": "seguridad-web/11",
+  "titulo": "Archivos que suben otras personas",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, diccionarios y `return`, como en Resolución de problemas y programación. Lo que es propio de Flask está explicado.",
+    "Leer un pedido y una respuesta HTTP: método, ruta, cabeceras y código, como en la clase 12 de Redes de datos.",
+    "Distinguir mostrar quién sos de tener permiso para algo, como en la clase 5 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Por qué el nombre, el tipo y el contenido de un archivo son datos de quien lo sube.",
+    "Qué comprueban los primeros bytes de un archivo, y qué no."
+  ],
+  "construir": {
+    "que": "Una aplicación que recibe fotos y presupuestos ajenos, los guarda con un nombre propio fuera de lo público y los devuelve solo a su dueño, con diez pruebas y una tabla de diez archivos con la regla que decidió cada uno.",
+    "comprobar": "Escribí antes dónde termina cada archivo. Corré tus diez pruebas sin el arreglo: tienen que fallar nueve. Con el arreglo pasan las diez, la foto legítima vuelve igual y `python check.py` termina en «Todo coincide». Si una prueba mira el código y no el disco, `check.py` te lo marca."
+  },
+  "objetivos": [
+    "Predecir dónde termina un archivo y con qué tipo vuelve, a partir del código.",
+    "Recibir un archivo con permiso, tamaño máximo, tipos permitidos y cupo, y que un rechazo no deje nada en el disco.",
+    "Guardarlo con un nombre elegido por el servidor, fuera de los archivos públicos.",
+    "Devolverlo solo a su dueño, con el tipo que decidió el servidor, `nosniff` y descarga cuando no es una foto permitida.",
+    "Explicar qué queda sin resolver después de comprobar los primeros bytes."
+  ],
+  "requiere": [
+    "intro-seguridad/05",
+    "redes/12"
+  ],
+  "minutos": 319,
+  "bibliografia": [
+    {
+      "ref": "archivos-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «File Upload Protection» es la primera lectura de la práctica."
+    },
+    {
+      "ref": "rutas-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Validate the Resolved Path», hasta el ejemplo de Python, es la segunda lectura de la práctica."
+    },
+    {
+      "ref": "asvs-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. Los requisitos 5.2.1, 5.2.2 y 5.2.4: tamaño, extensión con contenido, y cupo por persona."
+    },
+    {
+      "ref": "nosniff-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hace el navegador con el tipo que recibe cuando viene `nosniff`."
+    },
+    {
+      "ref": "disposicion-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. `attachment`: descargar en lugar de mostrar. También muestra la forma de un pedido con archivos."
+    },
+    {
+      "ref": "firmas-whatwg",
+      "grupo": "base",
+      "para_que": "En inglés. Las tablas con los primeros bytes de PNG, JPEG y PDF."
+    },
+    {
+      "ref": "flask-archivos",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo recibir un archivo en Flask y poner un tamaño máximo."
+    },
+    {
+      "ref": "disposicion-mdn-es",
+      "grupo": "profundizar",
+      "para_que": "En español. La misma cabecera, `Content-Disposition`."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Las fotos del vivero (8 min)",
+      "texto": "Caso ficticio. Un vivero comunitario tiene una página donde cada persona entra con su cuenta y sube fotos de sus plantas. El programa guarda cada foto con el nombre que traía, en la misma carpeta donde están las imágenes de la página. Cuando alguien la pide, la devuelve diciendo que es del tipo que dijo quien la subió. Alguien propone un arreglo: «aceptemos solo lo que termina en `.jpg`, y listo». ¿Qué podría salir mal hoy, con mala intención o sin ella? Hacé una lista. ¿Qué parte arregla esa propuesta y qué deja igual? ¿Qué tendría que decidir el programa, y no quien sube? Contestá sin buscar. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "El nombre también es un dato (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Quién eligió el lugar? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué dice ser y qué es (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué entra y qué no (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Devolver un archivo ajeno (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué hace el navegador (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/11-archivos-que-suben-otras-personas",
+      "verifica": "labs/11-archivos-que-suben-otras-personas/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Diez archivos para el taller (205 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué miró la regla que nombra y qué dato quedó afuera.",
+      "titulo": "Las notas para quien siga (16 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}
