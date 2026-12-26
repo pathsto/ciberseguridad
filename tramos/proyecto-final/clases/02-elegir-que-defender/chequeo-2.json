@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un museo chico compara dos problemas. El de la boletería puede costar entre 4 y 40 horas de trabajo por año. El de la web, entre 10 y 30. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con esos datos no se sabe cuál cuesta más",
+        "El de la boletería cuesta más, porque llega a 40",
+        "El de la web cuesta más, porque su mínimo es mayor"
+      ],
+      "correcta": 0,
+      "explicacion": "No se sabe. El rango de la web queda adentro del otro: los dos órdenes son posibles. Mirar solo el máximo o solo el mínimo elige un extremo y se olvida del resto. Para ordenarlos hace falta otro dato, o una razón que no sean las horas. Ordenar por el máximo sirve para decidir qué se mira primero, siempre que se diga."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una guardería calcula que, si la lista de teléfonos de las familias queda a la vista, arreglarlo lleva 2 horas. Perder la planilla de compras lleva 15. ¿Qué hacés con ese orden?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo dejás así: 15 es más que 2, y las horas se miden igual en los dos",
+        "Ponés 20 horas en el de los teléfonos, para que quede arriba",
+        "Lo revisás: las horas no cuentan el daño a las familias"
+      ],
+      "correcta": 2,
+      "explicacion": "Las horas miden el trabajo de la guardería, no lo que pierde una familia que no quería dar su teléfono. Por eso se fijan antes las cosas que no se pueden permitir, y un escenario de pocas horas puede ser alto. Inflar el número lleva al mismo lugar escondiendo la razón: quien lea va a discutir las 20 horas y no el motivo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una radio, el plan dice: «La clave compartida del estudio: aceptado». ¿Qué le falta para que alguien pueda volver a discutirlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "La lista de quienes conocen la clave",
+        "Quién responde por eso y hasta cuándo vale",
+        "Una frase que explique por qué el riesgo es bajo"
+      ],
+      "correcta": 1,
+      "explicacion": "Quién lo acepta y hasta cuándo. Sin nombre no se sabe quién responde, y sin fecha queda para siempre. La lista ayuda a cambiar la clave, y se puede hacer aparte. Explicar por qué se acepta conviene, pero no hace falta que el riesgo sea bajo: a veces se acepta algo alto porque no hay otra salida, y entonces importa más que se sepa quién y hasta cuándo."
+    }
+  ]
+}
