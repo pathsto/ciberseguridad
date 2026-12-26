@@ -1,0 +1,32 @@
+{
+  "original": "477b398666ea",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a hardware shop’s repository, `clientes.csv` went into a commit on Monday. On Tuesday someone lists it in `.gitignore` and saves that change in another commit. On Wednesday you clone the repository. What’s in your folder?",
+      "opciones": [
+        "Everything except `clientes.csv`: Git ignores it now",
+        "`clientes.csv` too, because it was already tracked",
+        "`clientes.csv`, empty: the name stays and the content doesn’t"
+      ],
+      "explicacion": "`clientes.csv` too. As in class 3, `.gitignore` keeps a new file from going in, and doesn’t take out one that’s already tracked. The first option is what they wanted to do. Whether a file is ignored depends on two things: the rule, and its not having gone in before. Today you’re going to clone a folder and look at what arrives and what doesn’t."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In an empty folder you run a program with a single useful line: `sqlite3.connect(\"socios.db\").close()`. It ends without showing anything. What’s in the folder?",
+      "opciones": [
+        "Nothing: the program failed and didn’t say so",
+        "Nothing: with no tables there’s nothing to write",
+        "A new file, `socios.db`, of 0 bytes"
+      ],
+      "explicacion": "An empty file. As in class 6, `connect` creates the one that’s missing and doesn’t warn. The error comes later, with the first query. It matters today because a wrong name in the configuration isn’t noticed when the database is opened: it’s noticed later, or not at all."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A dance school’s page fails, and instead of a short message it shows lines of the program and a place to type Python. The application uses Flask. What do you look at first?",
+      "opciones": [
+        "Whether it was started in debug mode",
+        "Whether the template escapes what people type",
+        "Whether the database has its tables created"
+      ],
+      "explicacion": "Debug mode. As in class 5, it opens a debugger in the browser that allows code to be run on the server’s computer. The database may be the cause of the error, but not of its being shown like that. And unescaped text changes what’s seen on a page; it doesn’t open a debugger. Today you’re going to check what your application shows when it fails."
+    }
+  }
+}

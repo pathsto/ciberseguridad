@@ -1,0 +1,32 @@
+{
+  "original": "f4ac15fc2387",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Tomás writes the README of their application, which starts by creating and activating a new environment. They clone it into another folder and follow it in the terminal where they’d been working all afternoon. It works first time. What may be missing from the README without that test showing it?",
+      "opciones": [
+        "A file they never saved in a commit",
+        "The variables they had already set in that terminal",
+        "The command that installs the packages in the clone’s new environment"
+      ],
+      "explicacion": "The variables. The terminal is the same one and passes them to the program, whether or not they’re in the README. A file with no commit doesn’t reach the clone, so it’s noticed. If it didn’t install anything, that would be noticed too: the new environment is empty. You have to ask yourself which things from your machine are still present during the test. The folder was new; the terminal wasn’t."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A book club’s application uses SQLite. Its `/estado` runs `SELECT 1` and answers 200. The list page gives a 500. What explains both things?",
+      "opciones": [
+        "The database file is empty, with no tables",
+        "The server is switched off",
+        "The list has no books added"
+      ],
+      "explicacion": "The tables are missing. `SELECT 1` doesn’t read any, and SQLite answers it with an empty file. The list does read one, and fails. With the server switched off neither the 200 nor the 500 would arrive. A table with no rows isn’t an error: the query returns zero. A status route is useful when it uses the same things the rest needs."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Two instances of an application run on `127.0.0.1`, on ports 8050 and 8051, with different databases. In the same browser you sign in to the first and then to the second. On going back to the first, it asks for the password again. What happened?",
+      "opciones": [
+        "Both use the same database",
+        "The first one’s session expired when the second was started",
+        "The second one’s cookie replaced the first one’s"
+      ],
+      "explicacion": "The cookie was overwritten. The browser stores them by machine name and doesn’t look at the port: there’s a single place for both. The first receives a token, the random value the cookie carries, that isn’t in its database, and that’s why it rejects it. That is just what shows that the databases are different: with only one, the token would have worked in both. The first one’s sessions are still stored and unexpired."
+    }
+  }
+}

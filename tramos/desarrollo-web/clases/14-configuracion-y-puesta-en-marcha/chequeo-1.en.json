@@ -1,0 +1,32 @@
+{
+  "original": "d505cd1c0f61",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A newsstand keeps its orders in an application. It’s also going to be installed at another stand, with the same program. Which of these should come from outside the code?",
+      "opciones": [
+        "That an order can’t have a negative quantity",
+        "The port the server answers on",
+        "That the list shows the newest orders first"
+      ],
+      "explicacion": "The port. On the other computer it may be taken, and changing it doesn’t make another application. The other two are rules: they hold equally at both stands. If each installation could accept negative quantities or not, you’d no longer know what the program does. The most common mistake is to move everything outside “just in case”: each variable is one more thing that can be written wrongly."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Pilar runs `export IMPRENTA_PUERTO=8090` in a terminal. Then they open another one and start the program there, which needs that variable. What does the program receive?",
+      "opciones": [
+        "8090, because it’s the same computer",
+        "8090, if they start it from the same folder",
+        "Nothing: the variable isn’t in that terminal"
+      ],
+      "explicacion": "Nothing. The variable holds in the terminal where it was set and in whatever is started from it. The computer and the folder don’t change that. What you had to look at: who started the program, because that’s where it receives the variables from. It’s the most frequent cause of “it was working a moment ago”."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A veterinary clinic’s program says `if entorno.get(\"VETE_AVISOS\"): mandar_avisos()`, that is, send notices. So that it sends nothing, someone sets `VETE_AVISOS=false` and starts it. What does the program do?",
+      "opciones": [
+        "It sends the notices",
+        "It doesn’t send them",
+        "It stops, because `false` isn’t a Python value"
+      ],
+      "explicacion": "It sends them. `entorno.get` returns the text `\"false\"`, and a text that isn’t empty counts as true. There’s no error at all: the program does exactly the opposite of what it was asked. You have to compare with the texts that are accepted, `true` and `false`, and stop on any other."
+    }
+  }
+}

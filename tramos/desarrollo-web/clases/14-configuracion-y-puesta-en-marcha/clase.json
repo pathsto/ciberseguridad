@@ -1,0 +1,205 @@
+{
+  "id": "desarrollo-web/14",
+  "titulo": "Configuración y puesta en marcha en tu máquina",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Guardar un cambio en un commit y saber qué hace `.gitignore`, como en la clase 3 de este tramo.",
+    "Leer una aplicación chica en Flask con su base SQLite y ponerla a andar en un entorno virtual, como en las clases 5 y 6 de este tramo.",
+    "Escribir una función en Python que recibe un diccionario, lo revisa y devuelve otro, como en Programación.",
+    "No hace falta haber hecho cuentas, sesiones ni pruebas automáticas: la práctica trae las cuentas, las sesiones y tres pruebas hechas, y la clase explica lo que usa."
+  ],
+  "entender": [
+    "Por qué un dato que falta tiene que frenar el arranque si nadie notaría el error, y cuándo alcanza un valor por defecto.",
+    "Qué cosas de tu máquina hacen andar una aplicación sin estar en el código, y cómo se nota si el README se las olvidó."
+  ],
+  "construir": {
+    "que": "La configuración de una aplicación en Flask leída del entorno, un arranque con Waitress solo en tu máquina, una ruta de estado que avisa si la base falla y un README probado en un clon nuevo. Y dos instancias andando con el mismo código y bases distintas, con una tabla de once comprobaciones.",
+    "comprobar": "Cloná el repositorio, abrí una terminal nueva y seguí solo el README, hasta que no tengas que adivinar nada. Después quitá una variable obligatoria: el programa tiene que frenarse y nombrarla. `python ../../laboratorio.py revisar` repite las comprobaciones con otras bases. Para probar que lo entendiste, explicá qué hace tu aplicación con `ARREGLOS_COOKIE_SECURE=False`, con mayúscula: si tu respuesta es «lo apaga, obvio», mirá qué línea lo decide."
+  },
+  "objetivos": [
+    "Separar lo que cambia entre una instalación y otra de lo que es parte de la aplicación.",
+    "Leer la configuración del entorno en un solo lugar, y frenar el arranque con el nombre de lo que falta o no sirve.",
+    "Comprobar el efecto de un valor con el cliente de prueba, y no solo que se haya leído.",
+    "Probar un README en un clon nuevo, con una terminal nueva, y corregir lo que hubo que adivinar.",
+    "Poner en marcha dos instancias con el mismo código y mostrar qué comparten y qué no."
+  ],
+  "requiere": [
+    "desarrollo-web/03",
+    "desarrollo-web/06"
+  ],
+  "minutos": 315,
+  "bibliografia": [
+    {
+      "ref": "flask-config",
+      "grupo": "base",
+      "para_que": "En inglés: no hay edición en español. «Configuring from Environment Variables» es una de las lecturas de la práctica."
+    },
+    {
+      "ref": "doce-config-es",
+      "grupo": "base",
+      "para_que": "En español. Por qué la configuración va en el entorno y no en el código."
+    },
+    {
+      "ref": "doce-config-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "flask-waitress",
+      "grupo": "base",
+      "para_que": "En inglés. «Running» y «Binding Externally»: qué pasa si no se dice por qué dirección escuchar."
+    },
+    {
+      "ref": "waitress-argumentos",
+      "grupo": "base",
+      "para_que": "En inglés. Los valores por defecto de `host` y `port`."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. El cliente de prueba, con el que se lee `Set-Cookie`."
+    },
+    {
+      "ref": "mdn-cookies-en",
+      "grupo": "base",
+      "para_que": "En inglés. «Block access to your cookies»: qué hace `Secure` y la excepción de `localhost`. La edición en español no la nombra."
+    },
+    {
+      "ref": "mdn-503-es",
+      "grupo": "base",
+      "para_que": "En español. Cuándo se contesta 503."
+    },
+    {
+      "ref": "mdn-503-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y más completa."
+    },
+    {
+      "ref": "rfc6265",
+      "grupo": "base",
+      "para_que": "En inglés. §8.5: las cookies no se separan por puerto."
+    },
+    {
+      "ref": "git-clone",
+      "grupo": "base",
+      "para_que": "En inglés. Qué copia `git clone`."
+    },
+    {
+      "ref": "python-os-es",
+      "grupo": "base",
+      "para_que": "En español, con partes sin traducir. `os.environ`."
+    },
+    {
+      "ref": "python-os-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "python-venv-es",
+      "grupo": "base",
+      "para_que": "En español, con algunos párrafos sin traducir. Crear y activar un entorno virtual en cada sistema."
+    },
+    {
+      "ref": "python-venv-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "flask-errores",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cómo cambiar la página de error por una propia sin mostrar de más."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Los doce préstamos (8 min)",
+      "texto": "Caso ficticio. Una biblioteca popular anota sus préstamos con un programa que anda bien en la computadora de Elsa. Lucio lo copia en otra, siguiendo un instructivo de tres renglones. Arranca sin ningún error y muestra una lista vacía, como esperaba. Durante la semana carga doce préstamos. El lunes siguiente arranca el programa desde otra carpeta y la lista está vacía otra vez. En la computadora de Elsa tampoco están. ¿Dónde pueden estar los doce? ¿Qué tendría que haber hecho el programa el primer día? ¿Cómo sabrías si el instructivo le alcanza a alguien que nunca vio el programa? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo que cambia y lo que no (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué recibe el programa? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Que no arranque (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Quién se entera? (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Una carpeta limpia y una lista (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Qué muestra esa prueba? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/14-configuracion-y-puesta-en-marcha",
+      "verifica": "labs/14-configuracion-y-puesta-en-marcha/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "El mismo código, otra carpeta (200 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate quién tiene ese dato y desde cuándo: el código, la terminal, el programa que ya arrancó o el valor por defecto de otra pieza.",
+      "titulo": "La nota para instalarla (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

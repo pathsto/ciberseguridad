@@ -593,6 +593,34 @@
       "titulo": "Flask: Waitress",
       "por_que": "Class 14. Read: “Installing”, “Running” and “Binding Externally”. It gives the command to serve the application only on your own machine, on Windows too."
     },
+    "waitress-argumentos": {
+      "titulo": "Waitress: Arguments to waitress.serve",
+      "por_que": "Class 14. Read: “host”, “port”, “listen” and “expose_tracebacks”. It says that, without host, it listens on all the machine’s addresses. There is no Spanish edition."
+    },
+    "mdn-503-es": {
+      "titulo": "503 Service Unavailable (in Spanish)",
+      "por_que": "Class 14. Read: the whole page. It says when a server answers that it can’t serve right now. It’s shorter than the English edition."
+    },
+    "mdn-503-en": {
+      "titulo": "503 Service Unavailable",
+      "por_que": "Class 14. Read: the whole page. It says when a server answers that it can’t serve right now."
+    },
+    "rfc6265": {
+      "titulo": "RFC 6265: HTTP State Management Mechanism",
+      "por_que": "Class 14. Read: §8.5. It says that cookies aren’t separated by port: it explains what happens with two instances in the same browser."
+    },
+    "git-clone": {
+      "titulo": "git-clone, Git manual",
+      "por_que": "Class 14. Read: “Description” and the “--local” option. It says what a clone copies, also when the source is another folder on the same machine."
+    },
+    "python-os-es": {
+      "titulo": "os — Miscellaneous operating system interfaces (in Spanish)",
+      "por_que": "Class 14. Read: os.environ. It has untranslated parts. It says when environment variables are read: when Python starts."
+    },
+    "python-os-en": {
+      "titulo": "os — Miscellaneous operating system interfaces",
+      "por_que": "Class 14. Read: os.environ. It says when environment variables are read: when Python starts."
+    },
     "sqlite-alter": {
       "titulo": "SQLite: ALTER TABLE",
       "por_que": "Class 15. Read: “ALTER TABLE ADD COLUMN” and “Making Other Kinds Of Table Schema Changes”. It says which columns can be added to a table with rows and what to do for the other changes."
