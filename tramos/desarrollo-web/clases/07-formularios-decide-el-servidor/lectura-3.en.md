@@ -1,5 +1,5 @@
 ---
-original: bcf4ca32ea76
+original: b655ee6416ed
 ---
 # Answering: yes, or what to correct
 
@@ -82,4 +82,4 @@ There are three problems. Look for them before the check: what ends up saved, wh
 - If it doesn’t meet a rule: no row, a code that says so, the reason next to the field and what was typed in its place.
 - If it does: it’s saved once and a 303 leads to a page that can be reloaded.
 
-> **Source:** the 303 after a `POST` and what happens on reloading, adapted from “Temporary responses to unsafe requests”, in [Redirections in HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections); the 422, from [422 Unprocessable Content](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/422), and `aria-invalid`, from [aria-invalid](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid), all three by MDN contributors, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). `redirect`, from “Redirects and Errors”, in Flask’s [Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/#redirects-and-errors), by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). Changes: translation, summary and our own examples. The code and the three log lines were checked in the lab’s test.
+> **Source:** the 303 after a `POST` and what happens on reloading, adapted from “Temporary responses to unsafe requests”, in [Redirections in HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections); the 422, from [422 Unprocessable Content](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/422), and `aria-invalid`, from [aria-invalid](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid), all three by MDN contributors, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). `redirect`, from “Redirects and Errors”, in Flask’s [Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/#redirects-and-errors), by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). Changes: translation, summary and our own examples. The code was run in the lab’s test; the three log lines came up in the practice’s test, and here the address is different.

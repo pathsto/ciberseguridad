@@ -31,10 +31,10 @@ CREATE TABLE IF NOT EXISTS arreglos (
     sector      TEXT NOT NULL,
     estado      TEXT NOT NULL DEFAULT 'nuevo' CHECK (estado IN ('nuevo', 'en_curso', 'cerrado')),
     creado_por  INTEGER NOT NULL REFERENCES personas (id),
-    creado_en   TEXT NOT NULL DEFAULT (datetime('now'))
+    creado_en   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%d %H:%M', 'now'))
 );
 INSERT OR IGNORE INTO personas (id, usuario, nombre, contacto, rol) VALUES
-    (1, 'vecina1', 'Vecina de prueba', 'Timbre 4', 'vecina'),
+    (1, 'vecina1', 'Vecina de prueba', 'Timbre 4', 'vive'),
     (2, 'mantenimiento1', 'Mantenimiento de prueba', 'Timbre 0', 'mantenimiento');
 INSERT OR IGNORE INTO arreglos (id, titulo, detalle, sector, estado, creado_por) VALUES
     (1, 'Luz quemada en el pasillo', 'La segunda desde el ascensor, en el primer piso.', 'Pasillo', 'cerrado', 1),
