@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa en Python borra una reserva de una base SQLite con `con.execute(\"DELETE FROM reservas WHERE id = ?\", (8,))`, sin `with con` y sin `con.commit()`. Después cierra la conexión y termina, sin ningún error. La conexión se abrió con las opciones por defecto. ¿Qué encuentra el programa que abre la base después?",
+      "tipo": "opcion",
+      "opciones": [
+        "La reserva 8 no está: el `DELETE` corrió sin error",
+        "La reserva 8 sigue ahí",
+        "La base bloqueada: quedó un cambio a medias"
+      ],
+      "correcta": 1,
+      "explicacion": "Sigue ahí. Como en la clase 12 de Datos y bases de datos, el cambio queda pendiente hasta que alguien lo confirma, y cerrar la conexión sin confirmar lo descarta. Que no haya un error engaña: la instrucción anduvo, pero nadie guardó. `with con` confirma cuando el bloque termina bien. Hoy, si un borrado no se confirma, alguien que cree haber salido sigue adentro."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa manda dos pedidos por la misma conexión: `GET /precio` y después `GET /horario`. Cada uno lleva `Host` y nada más. El servidor atiende a muchos programas. ¿Qué hay en el segundo pedido que diga quién hizo el primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: cada pedido trae solo lo que está escrito en él",
+        "El código de estado de la primera respuesta",
+        "La cabecera `Host`, que se repite en los dos"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. Como en la clase 12 de Redes de datos, un pedido es una primera línea, sus cabeceras y, a veces, un cuerpo. `Host` dice a qué sitio se le habla, no quién habla. El código de estado va en la respuesta, del servidor al programa. Compartir la conexión tampoco alcanza para saber quién es: puede cerrarse en cualquier momento, y un intermediario puede usar una sola para varias personas. Si el servidor quiere reconocer a alguien, ese dato tiene que viajar escrito en cada pedido."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa busca una socia con `con.execute(f\"SELECT id FROM socias WHERE cuenta = '{cuenta}'\")`. La cuenta la escribe quien usa la página. ¿Cuál es el arreglo que corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Rechazar las cuentas que tengan un apóstrofo",
+        "Pasar la cuenta aparte, con `?`",
+        "Comprobar antes que la cuenta esté en la tabla, con otra consulta igual"
+      ],
+      "correcta": 1,
+      "explicacion": "Pasarla aparte. Como en la clase 12 de Datos y bases de datos, con `?` el texto de la consulta queda fijo y la cuenta llega siempre como un valor. Rechazar el apóstrofo frena un caso y deja la causa; de paso, rechaza cuentas válidas. La consulta previa tiene el mismo defecto. Hoy vas a recibir de afuera tres datos: la cuenta, la contraseña y el token."
+    }
+  ]
+}
