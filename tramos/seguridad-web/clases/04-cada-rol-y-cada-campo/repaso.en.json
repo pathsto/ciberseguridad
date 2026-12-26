@@ -1,0 +1,32 @@
+{
+  "original": "52b8ff3bfa36",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A library asks for a username, a password and a code that changes every 30 seconds. A reader signs in with their own details and deletes the catalogue. What failed?",
+      "opciones": [
+        "Authentication: a third piece of information was needed to sign in",
+        "Authorization: nobody checked whether that reader could delete",
+        "Both: if it had really been them, they would not have deleted it"
+      ],
+      "explicacion": "Authorization. Authentication answers who it is, and it answered well: they signed in with their own details. The other question is missing, what that person can do. Adding steps to sign in changes nothing, because the reader would go through them all. The third option confuses being who you say you are with having permission. Today all the accounts sign in correctly; what we look at is what happens afterwards."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A network filter has two rules: it lets traffic through to port 443, and to port 22 from a single address. At the end it says that everything else is dropped. Someone installs on that machine a database that listens on 5432 and tells nobody. What happens to a request from outside to that port?",
+      "opciones": [
+        "It is dropped, even though nobody thought about that database",
+        "It gets in, because no rule mentions port 5432",
+        "It gets in only if it comes from the address allowed for port 22"
+      ],
+      "explicacion": "It is dropped. No rule mentions it, so the last one applies, which denies the rest. That protects exactly what nobody foresaw. The second option describes a filter that ends the other way round, letting through whatever is left. The third mixes two rules: that address counts for port 22 and for no other. Today you will look for the same thing in an application: what happens with what nobody wrote down."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A table of appointments has `CHECK (estado IN ('pedido', 'confirmado', 'cancelado'))` (requested, confirmed, cancelled). A patient changes the status of their appointment to `confirmado`, something only reception does at that practice. What does the database do with that change?",
+      "opciones": [
+        "It rejects it, because the patient does not work in reception",
+        "It saves it as `pedido`, which is the previous status",
+        "It accepts it, because `confirmado` is one of the allowed values"
+      ],
+      "explicacion": "It accepts it. The constraint looks at the value, and that value is on the list. It does not know who sends it or whether it is up to them. Nor does it correct: a constraint accepts or rejects, it does not choose another value. Whether an item of data is correct and whether this person can set it are two questions, and the second one has to be written down somewhere."
+    }
+  }
+}

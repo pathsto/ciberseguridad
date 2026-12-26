@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un club bloquea la cuenta después de cinco claves equivocadas, y se desbloquea llamando a la oficina. ¿Qué puede hacer alguien que solo conoce el nombre de una socia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: cinco intentos no alcanzan para adivinar una clave",
+        "Dejarla sin poder entrar cada vez que quiera",
+        "Entrar con su cuenta mientras está bloqueada"
+      ],
+      "correcta": 1,
+      "explicacion": "Dejarla afuera. Con cinco claves cualquiera la cuenta se cierra, y cuando ella llama y se la abren, se puede repetir. La primera opción piensa solo en adivinar: el bloqueo frena eso, y a la vez le da a cualquiera un poder que no tenía. Una espera que crece y tiene un tope también molesta, pero se termina sola."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un sitio espera cada vez más después de tres fallos. `marta` tiene cuenta y `zzz` no. Estos son los códigos de seis intentos seguidos. `marta`: 401, 401, 401, 429, 429, 429. `zzz`: 401, 401, 401, 401, 401, 401. ¿Qué está mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se cuentan los fallos solo de las cuentas que existen",
+        "Nada: la cuenta que no existe no necesita protección",
+        "El límite de tres es muy bajo y hay que subirlo"
+      ],
+      "correcta": 0,
+      "explicacion": "Los fallos de `zzz` no se cuentan, y desde el cuarto intento se sabe cuál existe. Es cierto que `zzz` no necesita protección: la necesita el dato de que no existe. Subir el límite corre la diferencia más adelante y no la saca. Se arregla contando por el nombre escrito, y se prueba comparando las dos cuentas también después de varios fallos."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una prueba necesita comprobar que una espera de 15 minutos se termina. ¿Cuál es la mejor manera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Bajar la espera a 1 segundo en la aplicación, solo mientras se prueba",
+        "Dormir la prueba 15 minutos y correrla de noche",
+        "Darle a la aplicación un reloj que la prueba pueda adelantar"
+      ],
+      "correcta": 2,
+      "explicacion": "El reloj que se adelanta. La espera sigue siendo de 15 minutos, así que se prueba la regla de verdad, y la prueba tarda un instante. Con la espera en 1 segundo se prueba otra regla: nadie sabría si la de 15 minutos está bien escrita. Dormir la prueba funciona, y casi nadie corre seguido algo que tarda tanto."
+    }
+  ]
+}

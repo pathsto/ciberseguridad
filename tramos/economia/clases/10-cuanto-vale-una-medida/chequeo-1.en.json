@@ -1,0 +1,28 @@
+{
+  "original": "c04deddc1599",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A library loses 9,000 pesos a year, on average, to incidents. It’s offered a measure costing 4,000 a year that avoids a third of that loss. Looking only at the average, is it worth it?",
+      "opciones": [
+        "It’s worth it: it leaves the loss at 6,000, which is less than 9,000",
+        "It isn’t worth it: it avoids 3,000 a year and costs 4,000",
+        "It’s worth it: it avoids losses every year and its cost is fixed"
+      ],
+      "explicacion": "It isn’t worth it. It avoids 3,000 and costs 4,000: the total goes from 9,000 to 10,000. The first option looks only at what’s left and forgets what’s paid. The third doesn’t compare amounts. There may be other reasons to pay for it, but they don’t come from the average."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a workshop, each month there’s a 1% probability of an incident that costs 25,000 pesos on average. A measure halves each loss. With the measure in place, how much is lost on average per year, not counting what the measure costs?",
+      "opciones": [
+        "125",
+        "1,500",
+        "3,000"
+      ],
+      "explicacion": "1,500. That’s 0.12 incidents a year, and each one costs 12,500 instead of 25,000. 125 is the loss for one month. 3,000 is the loss for a year without the measure."
+    },
+    "c1-3": {
+      "enunciado": "At the rowing club, someone writes: “Without the measure we lose 2,400 and with it, 1,200: we avoid 1,200. Also, the total drops from 2,400 to 1,680: another 720. We gain 1,920 a year”. What’s right and what’s wrong?",
+      "respuesta_modelo": "The 1,200 avoided and the difference of 720 between the totals are right. Adding them is wrong: the 720 is already the 1,200 minus the 480 the measure costs. The gain is 720.",
+      "explicacion": "There are two ways and both give 720: subtracting the totals, or taking what’s avoided and taking off the cost. One sign that something was counted twice: nobody can gain 1,920 with a measure that avoids 1,200."
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "original": "fde24ca3d378",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A zoo has a rule: five distinct failed attempts in ten minutes and then a login. For the account `tucan` there are four failures, one of them with another identical line that arrived later, and then the login. How does it stand?",
+      "opciones": [
+        "It raises an alert: there are five lines in the log",
+        "It doesn’t: the repeated line is discarded and four are left",
+        "Doubtful: five is only reached with the repeated line"
+      ],
+      "explicacion": "Doubtful. The identical line may be the same failure sent twice, or two failures in the same second. The log doesn’t let you know. The first one counts lines as if they were events. The second decides, without proof, that it was sent again. Marking it as doubtful keeps the case in view and says what would have to be found out."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a printing house, the account `prensa` was Ema’s until 10 June at 12:00 and Gael’s from that same time. “From” is included and “until” isn’t. Whose is an event on 10 June at 12:00:00, by the same clock used by whoever wrote down the change?",
+      "opciones": [
+        "Gael’s",
+        "Ema’s",
+        "Both: it’s best to leave it as doubtful"
+      ],
+      "explicacion": "Gael’s. With “from” included and “until” left out, each instant falls in a single period. If both ends were included, the event would come out twice and the join would have extra rows. It isn’t a doubt about the log, but a rule for reading periods: that’s why it’s set once and used in every join. Whose account it is doesn’t say who was at the keyboard."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A toy hospital has two cases in the queue. A: a single alert, about a machine whose importance nobody wrote down; someone is copying files and the copy is still going on. B: 14 alerts from the same rule, about a printer of little importance, finished yesterday. Which goes first?",
+      "opciones": [
+        "A: it’s still happening, and not knowing the importance doesn’t make it low",
+        "B: 14 alerts are firmer evidence than one",
+        "B, until someone writes down the importance of A’s machine"
+      ],
+      "explicacion": "A. Waiting makes it worse, and what’s missing can be found out in the meantime. Fourteen alerts from the same rule are one source repeating itself, not fourteen sources. The third turns a missing piece of data into a reason to wait: that way, the machines nobody wrote down always come last."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. You’re investigating who turned off a pool’s pumps on Monday at 15. One explanation is “the automatic service did it”, which always leaves a line in `tareas`. You search `tareas` for Monday: zero rows. That log has signals from 0 to 12 and from 18 to 23. What happens to the explanation?",
+      "opciones": [
+        "It’s still standing",
+        "It’s ruled out",
+        "It’s confirmed"
+      ],
+      "explicacion": "It’s still standing. At 15 the log had no data: the line may have existed and not arrived. An empty search rules something out only in a source that’s complete for those hours. It doesn’t confirm it either: missing data is compatible with both. You have to look in another source, such as the pumps’ log."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. You fix a rule, its 20 tests pass and you run it on last month: three new alerts appear. One is the one you were looking for. What do you do with the other two?",
+      "opciones": [
+        "Adjust the rule until only the one you were looking for is left",
+        "Leave them: if the 20 tests pass, they’re fine",
+        "Open them and see whether the card asks for an alert for them"
+      ],
+      "explicacion": "Open them. They may be problems the rule was keeping silent about for the same reason, or unwanted alerts that no test covers. Adjusting until a single one is left is writing the rule for the case you already know. The 20 tests say nothing about these two alerts, unless one resembles them. Whatever you decide about each one can become a new test."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A radio station has four machines and a rule to detect that a programme gets deleted. On three it raised an alert in a test this month; on the fourth, `movil`, it did too, but it has sent no signals since yesterday. Someone reports: “Coverage: four out of four”. What do you correct?",
+      "opciones": [
+        "Nothing: the test is from this month and the rule hasn’t changed",
+        "Three out of four: today, on `movil`, it wouldn’t be seen",
+        "Zero out of four: with one machine without data, the rule isn’t working"
+      ],
+      "explicacion": "Three out of four. The test showed that the rule sees that event when the data arrives, and `movil` is missing it today. The first uses an old test to speak about today. The third extends the problem to machines that do send. Coverage is stated per machine and with a date, and this gap is closed by fixing the sending, not a rule."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A correspondence chess club keeps its members’ addresses. Its criterion: escalate if someone downloads them without a permission that covers it. You have this, with the times already corrected and margins of 1 second. `ingresos:8`, 11:02:00, the account `alfil` logs in to `sede`, with no failures. `base:5`, 11:04:00, the account `alfil` downloads “direcciones” (addresses) from `sede`. `flujos:9`, 11:06:00, connection from `sede` to a site that isn’t usual. A rule should have raised an alert for that connection and didn’t. The only permission for “direcciones” is `alfil`’s, from `sede`, and it expired the day before. The `flujos` signals for 12 to 14 are missing. Write the note: what is known, what is deduced, what isn’t known, whether you escalate and which two things you’d do next.",
+      "respuesta_modelo": "It’s known that the account `alfil` logged in to `sede` at 11:02:00 (`ingresos:8`) and downloaded the addresses at 11:04:00 (`base:5`). At 11:06:00 a connection went out from `sede` to a site that isn’t usual (`flujos:9`), after the download. It’s deduced, from how close they are, that the connection may have carried the addresses. It isn’t known who was using the account, what travelled, or whether there was another connection between 12 and 15, because the logs are missing. `alfil`’s permission expired the day before and doesn’t cover the download. Escalate: the criterion is met. Next, I’d ask the person who owns `alfil` whether they did it and whether they knew the permission had expired, and I’d write a test with that connection to find out why the rule stayed silent.",
+      "explicacion": "Look at five things. That each fact cites its event. That it says “the account” and not a person. That the transfer appears as possible and not as a fact. That the gap is written down, with its hours: with the signals for 12 to 14 missing, there’s no data until 15. And that the decision names the criterion. The order between the download and the connection is sure: they’re 120 seconds apart and the margins add up to 2. An expired permission doesn’t cover it, even if it makes an oversight more likely; you ask about that, and it doesn’t change the fact that you escalate. The two actions can be others: checking what that site is, or asking for the network logs to be restored. Writing “there were no more connections” is the easiest mistake to make."
+    }
+  }
+}

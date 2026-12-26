@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una escuela de música guarda las sesiones en una tabla. Al salir, borra la fila. La función que atiende cada pedido busca la fila y, si no la encuentra, crea una nueva **con el mismo identificador que llegó**, sin cuenta. Al ingresar, completa la cuenta en esa fila. ¿Qué problema deja?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quien salió sigue adentro, porque la fila vuelve a aparecer",
+        "Un identificador que eligió otra persona pasa a ser una sesión válida",
+        "Ninguno: la fila nueva no tiene cuenta, así que no abre nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Acepta identificadores que no creó. Hoy esa fila no tiene cuenta, y por eso quien salió no sigue adentro. Pero cuando alguien ingresa, esa misma fila pasa a ser suya, y quien eligió el identificador lo conoce de antes. El servidor tiene que inventar todos los identificadores: ante uno desconocido crea otro al azar, y al ingresar lo cambia. Que la fila esté vacía ahora no dice qué va a valer después."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una huerta comunitaria tiene una tabla de sesiones con todas sus reglas. Una prueba copia la cookie de Teo, espera un minuto con el reloj simulado, y la copia entra. Teo no salió ni cambió nada. Alguien anota: «falla de la tabla: la copia no tendría que entrar». ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es lo esperado: el servidor no distingue la copia mientras la sesión sigue abierta",
+        "Que tiene razón: el identificador debería servir solo en el navegador donde nació",
+        "Que falta el hash: con la huella en la base, la copia no habría entrado"
+      ],
+      "correcta": 0,
+      "explicacion": "Es lo esperado. La copia lleva el mismo identificador, y para el servidor es Teo. Ninguna regla de la tabla promete otra cosa: ponen un final y permiten cortar antes. La segunda opción describe algo que una cookie común no da. El hash cuida lo que se lee en la base, y acá se copió la cookie. Una prueba solo muestra una falla si contradice algo que la regla decía."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una cooperativa pone `Max-Age=1800` en su cookie de sesión, para que el navegador la borre a la media hora. En la tabla no hay ninguna fecha. Alguien copió el identificador a las 9:00 y lo presenta a las 15:00 con un programa propio. La persona no salió. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No entra: a las 9:30 la cookie dejó de valer",
+        "No entra: el servidor ve que `Max-Age` ya pasó",
+        "Entra: nada en el servidor dice que terminó"
+      ],
+      "correcta": 2,
+      "explicacion": "Entra. `Max-Age` le dice al navegador cuándo borrar la cookie. Un programa que manda el identificador no tiene por qué hacerle caso, y el navegador no le devuelve ese dato al servidor: en el pedido llega solo el nombre y el valor. El plazo tiene que estar en la tabla. Ponerlo también en la cookie no molesta, pero no reemplaza al otro."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un refugio de animales cambia una regla: ahora el rol se lee de la cuenta en cada pedido, y no de la sesión. A Bea, que tiene la página abierta, le sacan el permiso de aprobar adopciones. No se borra ninguna sesión. En el pedido siguiente, ¿puede aprobar una?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: el permiso se mira en la cuenta, y ahí ya cambió",
+        "Sí: su sesión empezó cuando todavía tenía el permiso",
+        "Sí, hasta que venza por falta de uso o por tiempo total"
+      ],
+      "correcta": 0,
+      "explicacion": "No puede. La sesión dice quién es, y qué puede hacer se pregunta en ese momento. Las otras dos opciones valdrían si el rol se hubiera copiado en la sesión al entrar. Por eso, antes de decidir si hay que cortar una sesión, conviene mirar qué recuerda. OWASP también recomienda renovar el identificador ante un cambio de permisos; eso protege de copias viejas y no es lo que acá frena la aprobación."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un centro de copiado tiene computadoras para el público. Su aplicación usa cookies con un identificador y una tabla de sesiones. Quiere tres reglas nuevas: que una sesión abierta en esas computadoras termine a los 5 minutos sin uso, y en las demás a los 30; un botón «salir de todos lados»; y que la persona que lo aprieta también salga de donde está. Decí qué le falta recordar a la tabla, qué se borra con el botón y quién decide si una computadora es del público. Después describí tres pruebas con reloj simulado: una que falle si alguien pone 30 minutos en todas, una para el botón y una para lo que tiene que seguir abierto. ¿Qué no probarían?",
+      "respuesta_modelo": "La tabla tiene que recordar el plazo de cada sesión, o si se abrió en una computadora del público. Lo decide el servidor o quien administra esas computadoras: si alcanzara con un dato que manda el navegador, cualquiera podría pedir el plazo largo. El botón borra todas las filas de esa cuenta, también la de ese navegador, y no crea otra. Primera prueba: abrir una sesión en una del público y otra en una común, adelantar 10 minutos; la primera no entra y la segunda sí. Segunda: la misma cuenta en dos navegadores, más una copia de cada cookie; se aprieta el botón en uno y no entra ninguno de los cuatro. Tercera: otra persona, con su sesión abierta, sigue adentro después del botón. No prueban el tiempo total, ni qué hace un navegador real con la cookie, ni que las computadoras estén bien identificadas.",
+      "explicacion": "Lo que más se olvida es la segunda mitad de cada prueba: lo que tiene que seguir. Si solo mirás que la del público se cierre, una aplicación que cierra todo a los 5 minutos también pasa. En el botón, la diferencia con cambiar la contraseña es que acá la persona pide salir también de ese navegador, así que no recibe una sesión nueva. Si propusiste una casilla «computadora compartida» que marca la persona, sirve como ayuda: solo acorta el plazo. No sirve si es lo único que hay, porque se puede olvidar."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un correo dice que se filtró una copia de respaldo de la base de un gimnasio. La copia es de hace una hora. Por cada sesión, la tabla trae la cuenta, la hora del último uso y la huella SHA-256 de un identificador de 32 bytes al azar. ¿Qué permite esa tabla a quien la tenga?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entrar con las sesiones abiertas, si presenta las huellas en la cookie",
+        "Saber qué cuentas tenían sesión y cuándo la usaron, sin poder entrar con eso",
+        "Entrar cuando logre deshacer el hash, porque SHA-256 es rápido de calcular"
+      ],
+      "correcta": 1,
+      "explicacion": "Saber quién tenía sesión y cuándo, y eso ya es un dato personal. Para entrar hace falta el identificador. Si presenta la huella, el servidor calcula el hash **de la huella** y no encuentra nada. Que SHA-256 sea rápido importa cuando hay pocos valores para probar, como en una contraseña; con 32 bytes al azar no hay lista que alcance. La respuesta habla solo de esa tabla: lo demás que traiga la copia hay que mirarlo aparte."
+    }
+  ]
+}
