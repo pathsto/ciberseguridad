@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un camping, una regla dice que quien ve un vidrio roto lo anota en el cuaderno de la oficina apenas lo ve. La oficina cierra a las 18. Los vidrios que se rompen de noche aparecen anotados a las 9 del día siguiente. ¿Qué conviene mirar primero?",
+      "opciones": [
+        "Quién estaba de turno cada una de esas noches",
+        "Si de noche hay alguna manera de anotarlos",
+        "Si la regla está escrita con letra bien grande"
+      ],
+      "correcta": 1,
+      "explicacion": "Si hay manera de anotarlos. Con la oficina cerrada, a las 23 nadie puede cumplir la regla, la haya leído o no. Como en la clase 4 de este tramo: cuando una regla no se cumple, la primera pregunta es si se podía cumplir. Empezar por el turno es buscar a alguien antes de mirar la puerta."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca pide que quien encuentra un libro dañado lo anote en una planilla. En octubre la planilla quedó vacía. ¿Qué muestra eso?",
+      "opciones": [
+        "Que en octubre no se dañó ningún libro",
+        "Que la gente no cumplió con la planilla",
+        "Que en octubre nadie anotó un libro dañado"
+      ],
+      "correcta": 2,
+      "explicacion": "Que nadie lo anotó, y nada más. Pudo no haber daños, o haberlos y que nadie los contara. Las otras dos opciones eligen una de esas historias sin tener con qué. Como en la clase 5 de este tramo, antes de sacar una conclusión hay que decir qué guarda el registro. En esta clase vas a leer una tabla de avisos con ese mismo cuidado."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una maderera piensa dos medidas para los correos con archivos peligrosos. Una: un filtro que frena la mayoría antes de que lleguen. Otra: que quien abre uno llame enseguida, para desconectar esa computadora. ¿Cuál baja la probabilidad y cuál el impacto? ¿Qué le pasa a la segunda si la gente tarda tres horas en llamar?",
+      "respuesta_modelo": "El filtro baja la probabilidad de que alguien abra uno. La llamada baja el impacto: el archivo ya se abrió, pero el daño llega a menos equipos. Si tardan tres horas, la segunda medida casi no sirve, porque el problema tuvo tiempo de extenderse.",
+      "explicacion": "Son las dos preguntas de la clase 3 de Introducción a la seguridad: qué tan probable es y cuánto se pierde si pasa. Una no reemplaza a la otra. La segunda depende de que alguien se anime y pueda llamar rápido, y de eso trata esta clase."
+    }
+  ]
+}

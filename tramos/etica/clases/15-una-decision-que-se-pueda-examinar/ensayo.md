@@ -1,6 +1,6 @@
 # Para otro día: un ensayo (60 min)
 
-**Dejá pasar por lo menos un día.** Es un ensayo de la evaluación del tramo, con un caso ya elegido. En la evaluación, el caso lo buscás vos y tenés unos 90 minutos.
+**Dejá pasar por lo menos un día.** Es un ensayo de la evaluación del tramo, con un caso ya elegido. En la evaluación, elegís uno de los casos prácticos de la página de evaluación, y el dato nuevo viene con el caso, sin dado. Calculá unos 90 minutos.
 
 **Ayuda permitida: sin ayuda.** Papel, calculadora y un dado. Sin notas ni lecturas. Si no tenés un dado, escribí los números del 1 al 6 en papelitos y sacá uno.
 
