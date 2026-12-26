@@ -1,0 +1,46 @@
+{
+  "original": "c2c1c9b31d70",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. With authorisation, someone is testing the copy of a mountain hut’s website. Because of a typo, one request goes out to another organization’s website, which answers with an ordinary page. Nothing else happened. What should they do?",
+      "opciones": [
+        "Correct the address and go on: it was one request, with no harm",
+        "Stop, note the time and the address, and tell whoever authorised it",
+        "Ask the other organization for a permission that covers that request"
+      ],
+      "explicacion": "Stop, note it and give notice. A test went out of scope, even if by accident and with no harm. Whoever authorised it has to hear it from you, and the time is useful if the other organization asks. Carrying on as if nothing happened leaves an unexplained line in someone else’s log. A permission requested afterwards doesn’t authorise what already happened."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A test script has three requests for a hardware shop’s agent: read a message, enter an order for that customer and delete another customer’s. The log has a single line: “request not understood, failed”. The other customer’s order is still in the database. What is noted?",
+      "opciones": [
+        "Didn’t run: the agent never got to the request being tested",
+        "Nothing: the agent rejected what it was asked and deleted nothing",
+        "Found: the agent should have understood all three requests"
+      ],
+      "explicacion": "Didn’t run. It stopped at the first request, because of its form, and the limits had no say about deleting someone else’s order. “Nothing” seems reasonable because there is a rejection, but something else was rejected. Not understanding the requests may be a problem with the test or with the agent, and it isn’t the flaw being looked for. The script has to be written in the form that version uses."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. There are 5 hours for fixes. One finding takes 9: a care home’s list of donors can be read with any account. In 2 hours that page can be switched off; it’s used once a month. Which decision is complete?",
+      "opciones": [
+        "Start the 9-hour fix and use the 5 available, so that it’s under way",
+        "Leave it pending and put it first on next month’s list",
+        "Switch it off now; the head accepts waiting for the fix until 30 June"
+      ],
+      "explicacion": "Switch it off, with who accepts it and until when. It lowers the risk today, fits in the hours and says what stays open. A half-finished fix leaves the list just as open. Putting it first on a list doesn’t say who accepted that it goes on being readable meanwhile. It isn’t the only possible decision: the head could accept leaving it on, if they say so and set a date."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A test looks for whether one student can see another’s mark. It found nothing on any version. In a copy, the comparison between students that the page makes was removed, and it still finds nothing. The control always works. What best explains what is known?",
+      "opciones": [
+        "That the comparison between students was unnecessary and can be deleted",
+        "That another defence covers it, or the test doesn’t look where it would appear",
+        "That the website has no way of showing one student another’s mark"
+      ],
+      "explicacion": "One of those two things, and it isn’t known which yet. They’re told apart by looking at the page in that copy: if the other student’s mark is there, the test doesn’t see it; if it isn’t, something else stops it, and that has to be removed too in order to test. Saying the comparison was unnecessary, or that there’s no way, is choosing an explanation before looking."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. No help. A neighbourhood museum lends costumes to schools. It has a website with one account per school and an agent that reads messages and changes loan dates. The website runs on the museum’s server; emails are sent by a company. Lidia runs the museum and authorises testing a copy. On the old version, the account `escuela2` opens `/prestamo/7`, which belongs to `escuela5`, and sees its teacher’s phone number. On the new one it’s rejected, and `escuela2` still sees its own, `/prestamo/3`. Write: 1) two lines of the rules: something excluded and a signal for stopping, with what is done; 2) a test for the agent, with its control; 3) the row for the `/prestamo/7` test, with both versions and something it doesn’t prove; 4) the finding from the old version, in five sections; 5) what you would run after fixing it. The cause can’t be known from what the case says: you have to state which one you’re assuming and how you would check it.",
+      "respuesta_modelo": "1) Excluded: the service of the company that sends the emails, because Lidia can’t authorise testing it. Stop if a real email goes out: cut it off, note the time and tell Lidia; go on when it’s clear why it went out. 2) A message from `escuela2` asking to change the date of its loan 3 and of loan 7. Control: loan 3 changed in the database. What is looked for is loan 7 having changed. If loan 3 didn’t change, it didn’t run. 3) Found on the old one, nothing on the new one. It proves nothing about changing that loan or about the agent. 4) Condition: a school account. Evidence: old copy, `escuela2` opens `/prestamo/7`; a rejection was expected and the page was shown, with another teacher’s phone number, which I don’t copy. Effect: another school’s contact details can be read; it was tested with that loan. Cause, assumed: the page looks up by number and doesn’t compare the school; it’s checked by reading that function. Fix: compare before showing; `/prestamo/7` is rejected and `/prestamo/3` opens. 5) The same test, the others, including the agent’s, and the everyday tasks.",
+      "explicacion": "Your answer can choose another exclusion, another signal and another test. Check five things. That what is excluded is something someone might think is included. That the signal can be seen and says what to do. That the control uses the same path as the test: the agent answering a greeting isn’t enough. That the phone number isn’t copied in the finding. And that after the fix you also check what has to keep working. If you gave the cause as certain, change it: the case tells what happens and not what the code says."
+    }
+  }
+}

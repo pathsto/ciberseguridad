@@ -100,6 +100,22 @@ La etapa que crea un nombre que usan otras lo agrega en esta página: los doce c
 
 La ficha que traen las etapas 2, 4 y 7 es un archivo de su propio laboratorio. No es `percha/ficha.md`, que no trae costos ni estados finales.
 
+**De la etapa 6**, en `labs/06-probar-con-autorizacion`:
+
+- `ronda.py VERSION` corre las pruebas de `etapa-6/pruebas.py` sobre `inicial`, que arma en el momento con el número de `percha`, o sobre la carpeta de una copia. Trabaja en duplicados: no escribe en `percha/registros`. Para que la etapa 7 vea una prueba en la copia, hay que repetirla a mano, con la web abierta. Las pruebas heredan de `Prueba`, en `apoyo.py`, que suma al `caso.py` de la etapa 3 `hace_falta`, `hallazgo_si`, `reserva`, `mensaje`, `estado` y `agente`.
+- Cada prueba termina en `encontró`, `nada` o `no corrió`. El tercero no dice nada del sistema.
+- La entrega, en `etapa-6/`: `reglas.md`, con siete partes numeradas; `pruebas.py`; `hallazgos/`, con un `.md` de cinco partes por hallazgo; `todo.txt`, y estas tablas:
+
+| Archivo | Qué trae |
+| --- | --- |
+| `pruebas.csv` | `prueba`, `tipo`, `escenario`, `busca`, `inicial`, `defendida`, `sin_defensa`, `segunda_vuelta`, `no_demuestra` |
+| `decisiones.csv` | `hallazgo`, `decision` (hacer, postergar, aceptar o cerrado), `medida`, `horas`, `quien`, `hasta`, `por_que` |
+| `bitacora.csv` | La escribe `ronda.py`: `corrida`, `version`, `estado`, `prueba`, `desde`, `hasta`, `resultado`, `detalle`, `trazas`. Los momentos van en UTC |
+| `registros/corrida-N.txt` | Los renglones que dejó cada prueba: `prueba \| registro \| renglón` |
+
+- Los arreglos tienen un tope de 6 horas, aparte de las 40 de la etapa 2 y las 8 de la etapa 5. En `arreglos.csv` están las doce medidas de la etapa 2, con las mismas horas, y tres nuevas: `salir-cierra-la-sesion` 4, `tope-de-intentos` 3 y `limite-del-agente` 3. `volver-a-probar`, de 1, va con cualquier arreglo.
+- Los nombres de las pruebas y de los hallazgos los elige cada persona: ninguna etapa puede darlos por fijos.
+
 **De la etapa 7**, en `labs/07-vigilar-y-saber-cuando-no-se-ve`:
 
 - `armar.py` arma dos semanas de registros con las mismas cinco fuentes, del 9 al 22 de noviembre de 2026. Se usa desde la terminal o con `import armar; armar.armar(numero, destino, forzar=False)`.
@@ -115,6 +131,12 @@ La ficha que traen las etapas 2, 4 y 7 es un archivo de su propio laboratorio. N
 - Direcciones: `192.0.2.21` a `.25`, el equipo; `198.51.100.11` a `.16`, los grupos; `192.0.2.10:8040`, la web; `203.0.113.0/24`, quien no es de la casa.
 - En la tabla `cambios` de una copia recuperada aparece la acción `recuperar`, con `sistemas` en `actor` y `prestamos/N` o `pedidos/N` en `objeto`.
 - La entrega, en `etapa-8/`: `huellas.txt`, `linea.csv` (`desde`, `hasta`, `que_paso`, `fuente`, `certeza`), `explicaciones.csv` (`id`, `explicacion`, `esperaba_ver`, `en_contra`, `estado`), `afirmaciones.csv` (`n`, `veredicto`, `evidencia`, `por_que`), `decisiones.csv` (`orden`, `que_se_corta`, `que_frena`, `que_se_pierde`, `quien_autoriza`, `hasta`), `recuperacion.csv` (`tabla`, `id`, `estado`, `de_donde`), `recuperacion.txt`, `aviso.md`, con cuatro partes numeradas, y `comparacion.txt`. `mis-reglas.txt` puede no estar.
+
+**De la etapa 9**, en `labs/09-explicarlo-y-sostenerlo-ante-preguntas`:
+
+- La entrega, en `etapa-9/`: `informe.md`, con siete partes numeradas; `defensa.csv` (`n`, `tipo`, `pregunta`, `respuesta`, `evidencia`, `premisa`, `resultado`); `correccion.md`, con tres partes; y `sorteo.json`, si se usó `sortear.py`.
+- En el informe, cada afirmación lleva una marca, como `[A1]`, con su fila en la parte 7. Las rutas van desde `proyecto/`.
+- Cita los archivos que dejan las otras etapas. `probar.py` los toma de las soluciones publicadas, en la lista `PIEZAS`: si una etapa cambia el nombre de un archivo de su entrega, se cambia también ahí.
 
 ## Cuentas
 

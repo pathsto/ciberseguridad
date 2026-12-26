@@ -1,0 +1,32 @@
+{
+  "original": "3fecfd739c81",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a cooperative’s website, someone tests whether one account can change another’s phone number. They send the form and the page answers “Done”. What should they look at to know whether it worked?",
+      "opciones": [
+        "The phone number that ended up saved",
+        "The code the website answered with",
+        "The message, by sending it a second time"
+      ],
+      "explicacion": "The saved phone number. “Done” is what the page says, and it can say so even if nothing changed or if what changed was the sender’s own number. The code has the same problem: it tells how the request ended and not what ended up written. Repeating it gives the same answer again. Today you’ll always look at the effect."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A gym hired Ariel last month to fix its website. They were given an administration password, which still works. Today they want to look for flaws in that website, in their free time and at no charge. What are they missing?",
+      "opciones": [
+        "Nothing, as long as they don’t change any data",
+        "Telling the gym when they finish",
+        "Written permission for that test"
+      ],
+      "explicacion": "Written permission for that test. The password was for fixing the website, and the fact that it still works is an oversight by the gym. Not changing data lowers the harm, but looking at other people’s data is already something nobody authorised. Telling them at the end is too late: the gym never got to say what wasn’t to be touched or at what time."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A club moved its website to another server and improved the permissions. Then it ran a test that looks for other people’s records, and it passed. It turns out the test was still pointing at the old server. What is known about the new permissions?",
+      "opciones": [
+        "That they work, because the test is the same one",
+        "Nothing yet: the other server was tested",
+        "That they fail, because the old one didn’t have them"
+      ],
+      "explicacion": "Nothing yet. A test speaks about the system it asked. Passing on the old one doesn’t carry over. Nor does it show that the new ones fail: nobody looked at them. That’s why each run today notes which version it was done with."
+    }
+  }
+}

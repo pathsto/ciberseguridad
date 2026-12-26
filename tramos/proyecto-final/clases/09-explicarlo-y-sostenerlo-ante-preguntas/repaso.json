@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un club cerró la sesión de una cuenta ajena y le cambió la clave. Quien arma el informe quiere escribir «ya no puede entrar». ¿Qué tiene que buscar antes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una nota que muestre que quien coordina autorizó los dos cortes",
+        "Una prueba posterior con la sesión y la clave viejas",
+        "La hora exacta en que se hizo cada uno de los dos cambios"
+      ],
+      "correcta": 1,
+      "explicacion": "Una prueba hecha después de los cortes. «Cerré la sesión y cambié la clave» dice qué se hizo; «ya no puede entrar» dice qué se logró. La autorización y la hora también se anotan, y ninguna de las dos muestra que el acceso esté cortado. Hoy vas a revisar esa diferencia frase por frase."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una regla dio 20 avisos en un mes y 18 eran ciertos. En ese mes hubo 60 problemas conocidos. ¿Qué frase se puede poner en un informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "La regla encuentra el 90 % de los problemas que hubo en el mes",
+        "La regla no sirve y conviene apagarla, porque se le escaparon 42 de los 60 problemas del mes",
+        "La mayoría de los avisos eran ciertos, y se vio menos de un tercio de los problemas"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Son dos cuentas distintas: 18 de 20 dice cuánto creerle a un aviso, y 18 de 60, cuánto se ve. La primera opción usa el número de los avisos para hablar de los problemas. La segunda parte de un dato cierto y saca de más: ver 18 puede valer, si se sabe que faltan los otros."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un acta dice: «Lo de cambiar de proveedor queda para más adelante. El riesgo es bajo». ¿Qué le falta para ser una decisión de esperar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quién responde, hasta qué día y qué señal la adelantaría",
+        "Un cálculo de cuánto dinero se ahorra esperando",
+        "La firma de alguien de afuera que confirme que el riesgo es bajo"
+      ],
+      "correcta": 0,
+      "explicacion": "Quién, hasta cuándo y qué la adelanta. Sin eso, «más adelante» no llega nunca y nadie se da cuenta de que el riesgo cambió. El ahorro ayuda a elegir y no convierte la espera en una decisión. Una firma externa tampoco: quien acepta es quien responde por la organización. En tu informe, cada cosa abierta lleva esos tres datos."
+    }
+  ]
+}

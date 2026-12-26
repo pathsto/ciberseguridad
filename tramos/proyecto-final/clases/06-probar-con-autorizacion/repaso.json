@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En la web de una cooperativa, alguien prueba si una cuenta puede cambiar el teléfono de otra. Manda el formulario y la página contesta «Listo». ¿Qué conviene mirar para saber si lo logró?",
+      "tipo": "opcion",
+      "opciones": [
+        "El teléfono que quedó guardado",
+        "El código con el que contestó la web",
+        "El mensaje, enviándolo por segunda vez"
+      ],
+      "correcta": 0,
+      "explicacion": "El teléfono guardado. «Listo» es lo que dice la página, y puede decirlo aunque no haya cambiado nada o aunque haya cambiado el teléfono de quien lo mandó. El código tiene el mismo problema: cuenta cómo terminó el pedido y no qué quedó escrito. Repetirlo da la misma respuesta otra vez. Hoy vas a mirar siempre el efecto."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un gimnasio contrató a Ariel el mes pasado para arreglar la web. Le dieron una clave de administración, que todavía funciona. Hoy quiere buscar fallas en esa web, en su tiempo libre y gratis. ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, mientras no cambie ningún dato",
+        "Avisar al gimnasio cuando termine",
+        "Un permiso escrito para esa prueba"
+      ],
+      "correcta": 2,
+      "explicacion": "Un permiso escrito para esa prueba. La clave era para arreglar la web, y que siga funcionando es un descuido del gimnasio. No cambiar datos baja el daño, pero mirar los de otras personas ya es algo que nadie autorizó. Avisar al final llega tarde: el gimnasio no pudo decir qué no se tocaba ni a qué hora."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un club cambió su web de servidor y mejoró los permisos. Después corrió una prueba que busca fichas ajenas, y salió bien. Resulta que la prueba seguía apuntando al servidor viejo. ¿Qué se sabe de los permisos nuevos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que andan, porque la prueba es la misma",
+        "Todavía nada: se probó el otro servidor",
+        "Que fallan, porque el viejo no los tenía"
+      ],
+      "correcta": 1,
+      "explicacion": "Todavía nada. La prueba habla del sistema al que le preguntó. Que haya salido bien en el viejo no se traslada. Tampoco muestra que los nuevos fallen: nadie los miró. Es el motivo por el que hoy cada corrida anota con qué versión se hizo."
+    }
+  ]
+}

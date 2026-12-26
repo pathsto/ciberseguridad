@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En la web de un coro, cualquier cuenta abre la lista de sueldos escribiendo su dirección, aunque el menú no la muestre. ¿Cuál es la causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cualquier cuenta puede leer los sueldos",
+        "La página no pregunta qué rol tiene la cuenta",
+        "La dirección de la lista es fácil de adivinar"
+      ],
+      "correcta": 1,
+      "explicacion": "La página no pregunta el rol. Es lo que hay que cambiar para que deje de pasar. La primera opción repite lo que se logra: es el efecto. La tercera ayuda a que alguien la encuentre, y ponerle una dirección rara la deja abierta igual para quien la reciba por mensaje."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un hallazgo dice: «Con la cuenta `coro3` abrí `/sueldos`. Esperaba un rechazo y se abrió la lista completa». Quien lo tiene que arreglar repite los pasos y recibe el rechazo. ¿Qué dato faltaba para entender la diferencia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con qué versión de la web se probó",
+        "Los sueldos que aparecieron en la lista",
+        "El nivel de riesgo que tiene la falla"
+      ],
+      "correcta": 0,
+      "explicacion": "La versión. Los pasos y lo esperado están, y dan otra cosa: quizás alguien ya lo arregló, o la prueba fue en otra copia. Sin la versión no se sabe cuál. Los sueldos no ayudan a repetirlo y ponen el dato en un papel más. El riesgo sirve para decidir el orden, no para entender por qué hoy da distinto."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Se arregló la lista de sueldos. La prueba que la abría con `coro3` ahora da «nada». ¿Qué falta para cerrar el hallazgo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Esperar un mes para ver si alguien vuelve a abrirla",
+        "Repetir la misma prueba con las demás cuentas del coro",
+        "Ver que Tesorería la abra y correr las otras pruebas"
+      ],
+      "correcta": 2,
+      "explicacion": "Ver que Tesorería la siga abriendo y correr lo demás. Una página que no le abre a nadie también da «nada», y un cambio en los permisos puede haber movido otra cosa. Probar con más cuentas iguales a `coro3` suma poco y no contesta eso. Un mes sin que nadie la abra puede querer decir que nadie lo intentó."
+    }
+  ]
+}

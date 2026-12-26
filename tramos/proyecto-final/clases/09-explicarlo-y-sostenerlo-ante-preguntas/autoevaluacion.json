@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un informe para la directora de una escuela de música dice en su primera página: «Se probaron 14 defensas y pasaron todas». La directora pregunta si puede dejar de preocuparse. ¿Qué le faltaba a esa página?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué quedó sin arreglar o sin probar, y qué riesgo acepta ella",
+        "El nombre de cada una de las 14 defensas y la fecha en que se probó",
+        "Una comparación con las defensas de otra escuela"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo que queda. «Pasaron todas» habla de 14 cosas que alguien eligió mirar, y a una directora le suena a «no hay problemas». Los nombres y las fechas van en la parte técnica: con ellos seguiría sin saber qué falta. Compararse con otra escuela tampoco se lo dice."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En el informe de un refugio de animales: «La lista de adoptantes solo la abre el equipo. [A4]». En las referencias, A4 dice: «prueba del 6 de junio: con la cuenta de una adoptante la lista no abre». Hay otras dos clases de cuenta que no son del equipo: voluntariado y veterinarias. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarla: la prueba muestra que la lista está cerrada para quien es de afuera",
+        "Achicarla a las cuentas de adoptantes, o probar las otras dos",
+        "Sacarla: con una sola prueba no se puede afirmar nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Achicarla o probar lo que falta. «Solo el equipo» habla de todas las cuentas de afuera, y se miró una clase de tres. La prueba no alcanza para la frase entera, y sí para una más chica: por eso sacarla tira un dato bueno. Que una cuenta quede afuera no dice qué pasa con las demás."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un agente responde reclamos en una distribuidora. El informe propone que siga y dice: «Lo frena la encargada si promete una devolución que nadie autorizó». Una semana después pasa. La encargada pregunta: «¿Y ahora quién contesta los 40 reclamos por día?». ¿Qué le faltaba al informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una condición más estricta, para frenarlo antes",
+        "Una prueba de que el agente nunca promete devoluciones",
+        "Quién hace ese trabajo mientras el agente está frenado"
+      ],
+      "correcta": 2,
+      "explicacion": "El día siguiente. La condición funcionó: se vio el hecho y la encargada sabía que le tocaba. Lo que nadie había pensado es quién contesta. Sin eso, frenar cuesta tanto que se posterga. Una prueba de «nunca» no la da ningún conjunto de casos, y una condición más estricta trae la misma pregunta, antes."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En la investigación de un corte en una radio, el registro del portón faltó de 1 a 4. El informe dice: «Nadie entró a la sala de madrugada». En la defensa, alguien pregunta cómo lo sabés. ¿Qué hacés con la frase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se corrige: «De 1 a 4 no se sabe si alguien entró: el registro del portón no anotó»",
+        "Se sostiene: el registro del portón no muestra que alguien haya entrado durante esas tres horas",
+        "Se corrige: «Es probable que alguien haya entrado entre la 1 y las 4»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Una fuente que no estaba anotando no muestra ausencia: no muestra nada. La segunda lee el hueco como si fuera un dato. La tercera se va para el otro lado: un registro que falta tampoco hace probable una entrada. Es el mismo cuidado que en una línea de tiempo, ahora en la frase que va a leer quien decide."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un comedor comunitario anota sus entregas en una web, y un agente contesta los mensajes de las familias. El plan tenía tres cambios, y al escribir el informe tenés esto: a) una prueba, en una copia: con la cuenta de una familia ya no se abre la ficha de otra; b) en el plan, «copia fuera del comedor: 4 horas», y ninguna otra mención; c) ocho mensajes escritos por vos: en los ocho, el programa le impidió al agente cambiar una entrega; d) Delia, que coordina, aceptó hasta el 30 de junio que las claves sigan sin cambiar. Cambiarlas lleva 6 horas. Escribí: 1) la primera página para Delia, en seis frases o menos, con una decisión, su costo y el riesgo que queda; 2) dos frases que no pondrías en el informe, y por qué; 3) si el agente sigue, qué hecho lo haría frenar y qué pasa después; 4) la respuesta a esta pregunta de un agente: «¿Cómo van a corregir que el agente cambia entregas sin permiso?»; 5) una pregunta que no podés contestar con estos datos, y cómo lo averiguarías.",
+      "respuesta_modelo": "1) «Delia: en la copia que probé, una familia ya no puede abrir la ficha de otra. Todavía no lo probé en la web que usan. Guardar una copia fuera del comedor estaba en el plan y no encuentro nada que muestre que se hizo. Te pido que decidas si la hacemos ahora: son 4 horas. Aunque digas que sí, si se rompe la computadora se pierde lo cargado desde la última copia. Lo de las claves sigue como lo aceptaste, hasta el 30 de junio». 2) «Los datos de las familias están protegidos»: se probó una página, en una copia. «El agente nunca cambia una entrega»: fueron ocho mensajes, y los escribí yo. 3) Sigue. Se frena si aparece en la base una entrega cambiada por el agente. Lo decide Delia. Mientras tanto, los mensajes los contesta una persona del comedor, y falta escribir quién. 4) «La pregunta da por cierto que las cambia. En mis ocho pruebas el programa se lo impidió, y eso está en la salida de esas pruebas. Lo que no sé es qué pasa con un mensaje distinto. Para mirarlo, busco en la base si alguna entrega la cambió el agente». 5) Cuántas familias escriben por semana. Cuento los mensajes de un mes.",
+      "explicacion": "Compará cinco cosas. Que la página no use siglas y Delia pueda contestar sí o no. Que la copia no figure como hecha. Que «en la copia» aparezca donde corresponde. Que el hecho que frena al agente se pueda ver igual entre dos personas, y que alguien haga su trabajo después. Y que la respuesta 4 no acepte lo que la pregunta da por cierto. El error más común es defenderse: explicar cómo se va a corregir algo que no pasó. También vale elegir las claves como la decisión, con sus 6 horas y lo que queda, o frenar al agente, si decís qué lo muestra."
+    }
+  ]
+}
